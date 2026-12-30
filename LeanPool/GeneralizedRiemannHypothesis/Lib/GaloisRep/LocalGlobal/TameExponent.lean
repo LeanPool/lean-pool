@@ -24,7 +24,8 @@ open NumberField Polynomial Ideal Quotient IsAlgClosed Fint IsLocalRing RingHom 
 variable {E : Type} [Field E] [EmbeddedNumberField E] (w : FinPlace E) (A : ClosurePlace) {K : Type}
   [Field K] [Algebra (ResField w) K] (T) [IsFaithfulMulChar K T] (f) (s : Gal(Ω/E)) (a)
 
-lemma exists_resField_hom {R} [Field R] (g : _ →+* R) (h : w.1 ≤ ker g) : ∃ j : ResField w →+* R,
+lemma exists_resField_hom {R} [Field R] (g : _ →+* R) (h : w.asIdeal ≤ ker g) : ∃ j : ResField w →+*
+    R,
     ∀ x, j (algebraMap _ _ x) = g x :=
   ⟨_, liftOfSurjective_comp_apply _ (algebraMap_ResField_surjective w) ⟨g, by simpa [LE.le]⟩⟩
 
@@ -46,8 +47,8 @@ def IsLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] A T f (P : _ → _ → Prop
 local unit with local Artin image s. Then (T^a)(x_χ) = χ(residue of u) for every character χ
 of k_w^×, x_χ = `charName` T χ. -/
 lemma IsTameExponent.pow_apply_charName {d} (h : IsTameExponent w A T f s a) {u} (hu :
-  Valued.v u.1 = 1) (b : localArtin _ A w u =
-  ⟦⟨s, d⟩⟧) χ : (T ^ a) ((charName T χ).1 : ResField w) = χ (residue _ ⟨u, hu.le⟩) := by
+  Valued.v u.val = 1) (b : localArtin _ A w u =
+  ⟦⟨s, d⟩⟧) χ : (T ^ a) ((charName T χ).val : ResField w) = χ (residue _ ⟨u, hu.le⟩) := by
   obtain ⟨⟨c, q, _, ρ, π, z, t, o, _, p, r, _, e⟩, ⟨k, l⟩, x, g⟩ := h,
     w.q.sub_one_dvd_pow_sub_one f, algebraMap_ResField_surjective w (residue _ ⟨u, hu.le⟩)
   rw [l, pow_mul'] at r
@@ -70,15 +71,15 @@ lemma IsLabel.root_pow_eq_one {c : (ResField w)[X]} {r} (h : IsLabel r c) {x : K
 exponent a (`IsTameExponent`), which can be taken coprime to Q − 1 for the chosen tame
 generator, and some s has exponent 1. -/
 lemma exists_isTameExponent (hA : IsPlaceOver A w) f :
-  (∃ s : inertiaGroup _ A, IsTameExponent w A T (f)! s.1 1) ∧ ∀ s ∈ inertiaGroup _ A, ∃ a,
+  (∃ s : inertiaGroup _ A, IsTameExponent w A T (f)! s.val 1) ∧ ∀ s ∈ inertiaGroup _ A, ∃ a,
   IsTameExponent w A T (f)! s a ∧ (s = hA.tameGenerator → a.Coprime (w.q ^ (f)! - 1)) := by
   obtain ⟨_, H : NeZero ((w.q ^ (f)! - 1 :) : ResField w)⟩ := hA.centrePrime_liesOver,
     ⟨by simp [← card_ResField, Fin.pos']⟩
-  let := Quotient.field w.1
-  let := Algebra.compHom K (lift w.1 (algebraMap _ (ResField w)) (by simp))
-  let ρ := (lift : _ →ₐ[_ ⧸ w.1] K).1.comp (mk (centrePrime Ω A))
+  let := Quotient.field w.asIdeal
+  let := Algebra.compHom K (lift w.asIdeal (algebraMap _ (ResField w)) (by simp))
+  let ρ := (lift : _ →ₐ[_ ⧸ w.asIdeal] K).toRingHom.comp (mk (centrePrime Ω A))
   obtain ⟨_, n, hv⟩ := H.of_faithfulSMul _ K, H.of_neZero_natCast,
-    hA.valuation_natCast_eq_one_iff.2 (mt algebraMap_ResField_eq_zero.2 (mod_cast H.1))
+    hA.valuation_natCast_eq_one_iff.2 (mt algebraMap_ResField_eq_zero.2 (mod_cast H.out))
   choose π z u hz g using hA.exists_tameGenerator.choose_spec _ hv
   have root : (cyclotomic (w.q ^ (f)! - 1) K).IsRoot (ρ g.toInteger) := by
     rw [← map_cyclotomic _ ρ]
@@ -86,13 +87,14 @@ lemma exists_isTameExponent (hA : IsPlaceOver A w) f :
   have primitive : IsPrimitiveRoot (ρ g.toInteger) (w.q ^ (f)! - 1) :=
     isRoot_cyclotomic_iff.1 root
   choose j _ G k using (primitive.map_of_injective
-    IsFaithfulMulChar.injective).isPrimitiveRoot_iff.1 (Complex.isPrimitiveRoot_exp _ n.1)
+    IsFaithfulMulChar.injective).isPrimitiveRoot_iff.1 (Complex.isPrimitiveRoot_exp _ n.out)
   apply g.pow_of_coprime at G
   have r s h {a} e : IsTameExponent w A T _ s a := ⟨hA, by simp, h, ρ, π, z, (g.toInteger ^ j) ^
-     a, by grw [← comap_ker, ← ker_le_comap, mk_ker], (lift.2 <| mk _ ·), u, hz, e, by
+     a, by grw [← comap_ker, ← ker_le_comap, mk_ker], (lift.commutes' <| mk _ ·), u, hz, e, by
        simp only [map_pow]
        exact congrArg (fun z : ℂ ↦ z ^ a) k⟩
-  use ⟨_, r _ (hA.tameGenerator ^ j).2 (inertia_pow_smul_div hA.tameGenerator.2 hv hz _ ▸ pow_one
+  use ⟨_, r _ (hA.tameGenerator ^ j).property (inertia_pow_smul_div hA.tameGenerator.property hv hz
+      _ ▸ pow_one
     _)⟩, ((G.eq_pow_of_pow_eq_one (by simp_all [div_pow, ← map_pow])).imp fun a ⟨_, e⟩ ↦ ⟨r · · e,
     (by rwa [← G.pow_iff_coprime n.pos, e, ·])⟩)
 

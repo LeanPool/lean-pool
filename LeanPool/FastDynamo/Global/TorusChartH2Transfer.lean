@@ -334,7 +334,7 @@ theorem integral_schwartz_smul_l2_apply
       (fun x : WholePlane ↦ phi x • (f x : C3)) volume :=
     memLp_one_iff_integrable.mp <|
       (ContinuousLinearMap.lsmul ℂ ℂ : ℂ →L[ℂ] C3 →L[ℂ] C3).memLp_of_bilin
-        1 (phi.memLp 2 volume) (Lp.memLp f)
+        1 (phi.memLp 2 (by norm_num) volume) (Lp.memLp f)
   change (EuclideanSpace.proj i)
       (∫ x : WholePlane, phi x • (f x : C3) ∂volume) = _
   calc
@@ -453,18 +453,18 @@ support of the complete jet is what excludes boundary delta terms after
 quotient descent. -/
 def chartSupportedWholePlaneH2Submodule : Submodule ℂ WholePlaneC3H2 where
   carrier := {u | ∀ q : WholePlaneJet2Index,
-    IsSupportedInWholePlaneFundamentalBox (u.1 q)}
+    IsSupportedInWholePlaneFundamentalBox (u.val q)}
   zero_mem' := by
     intro q
     change IsSupportedInWholePlaneFundamentalBox (0 : WholePlaneC3L2)
     exact supportedInFundamentalBox_zero
   add_mem' := by
     intro u v hu hv q
-    change IsSupportedInWholePlaneFundamentalBox (u.1 q + v.1 q)
+    change IsSupportedInWholePlaneFundamentalBox (u.val q + v.val q)
     exact supportedInFundamentalBox_add (hu q) (hv q)
   smul_mem' := by
     intro c u hu q
-    change IsSupportedInWholePlaneFundamentalBox (c • u.1 q)
+    change IsSupportedInWholePlaneFundamentalBox (c • u.val q)
     exact supportedInFundamentalBox_smul c (hu q)
 
 /-- The normed source space for the bounded chart transfer, carrying the
@@ -476,24 +476,24 @@ box. -/
 theorem chartSupported_value
     (u : ChartSupportedWholePlaneC3H2) :
     IsSupportedInWholePlaneFundamentalBox
-      (wholePlaneH2Embedding C3 u.1) := by
-  exact u.2 (Sum.inl none)
+      (wholePlaneH2Embedding C3 u.val) := by
+  exact u.property (Sum.inl none)
 
 /-- Each stored first derivative of a chart-supported jet vanishes a.e. outside the fundamental
 box. -/
 theorem chartSupported_firstDerivative
     (u : ChartSupportedWholePlaneC3H2) (j : Fin 2) :
     IsSupportedInWholePlaneFundamentalBox
-      (wholePlaneH2FirstDerivative C3 j u.1) := by
-  exact u.2 (Sum.inl (some j))
+      (wholePlaneH2FirstDerivative C3 j u.val) := by
+  exact u.property (Sum.inl (some j))
 
 /-- Each stored ordered second derivative of a chart-supported jet vanishes a.e. outside the
 fundamental box. -/
 theorem chartSupported_secondDerivative
     (u : ChartSupportedWholePlaneC3H2) (j k : Fin 2) :
     IsSupportedInWholePlaneFundamentalBox
-      (wholePlaneH2SecondDerivative C3 j k u.1) := by
-  exact u.2 (Sum.inr (j, k))
+      (wholePlaneH2SecondDerivative C3 j k u.val) := by
+  exact u.property (Sum.inr (j, k))
 
 /-- Torus value of a supported whole-plane `H²` jet. -/
 def chartValueL2 : ChartSupportedWholePlaneC3H2 →L[ℂ] TransverseC3L2 :=
@@ -516,7 +516,7 @@ def chartSecondDerivativeL2 (j k : Fin 2) :
 
 /-- The torus value of a chart-supported jet is the restriction of its whole-plane value. -/
 @[simp] theorem chartValueL2_apply (u : ChartSupportedWholePlaneC3H2) :
-    chartValueL2 u = wholePlaneToTorusL2 (wholePlaneH2Embedding C3 u.1) :=
+    chartValueL2 u = wholePlaneToTorusL2 (wholePlaneH2Embedding C3 u.val) :=
   rfl
 
 /-- The torus descent of the `j`-th stored derivative is the restriction of that whole-plane
@@ -524,7 +524,7 @@ derivative. -/
 @[simp] theorem chartFirstDerivativeL2_apply
     (j : Fin 2) (u : ChartSupportedWholePlaneC3H2) :
     chartFirstDerivativeL2 j u =
-      wholePlaneToTorusL2 (wholePlaneH2FirstDerivative C3 j u.1) :=
+      wholePlaneToTorusL2 (wholePlaneH2FirstDerivative C3 j u.val) :=
   rfl
 
 /-- The torus descent of the ordered stored derivative `∂_k ∂_j` is the restriction of that
@@ -532,7 +532,7 @@ whole-plane derivative. -/
 @[simp] theorem chartSecondDerivativeL2_apply
     (j k : Fin 2) (u : ChartSupportedWholePlaneC3H2) :
     chartSecondDerivativeL2 j k u =
-      wholePlaneToTorusL2 (wholePlaneH2SecondDerivative C3 j k u.1) :=
+      wholePlaneToTorusL2 (wholePlaneH2SecondDerivative C3 j k u.val) :=
   rfl
 
 /-! ## First, ordered-second, and Laplacian weak identities on the torus -/
@@ -546,7 +546,7 @@ theorem chartFirstDerivative_hasFourierDerivative
       (chartValueL2 u) (chartFirstDerivativeL2 j u) := by
   exact hasTransverseFourierDerivative_wholePlaneToTorusL2
     (wholePlaneIntegralWeakDerivative_of_distributionIdentity
-      (wholePlaneH2_firstDerivative_distribution C3 u.1 j))
+      (wholePlaneH2_firstDerivative_distribution C3 u.val j))
     (chartSupported_value u) (chartSupported_firstDerivative u j)
 
 /-- The descended ordered second derivative is the periodic Fourier weak derivative, in
@@ -557,7 +557,7 @@ theorem chartSecondDerivative_hasFourierDerivative
       (chartFirstDerivativeL2 j u) (chartSecondDerivativeL2 j k u) := by
   exact hasTransverseFourierDerivative_wholePlaneToTorusL2
     (wholePlaneIntegralWeakDerivative_of_distributionIdentity
-      (wholePlaneH2_secondDerivative_distribution C3 u.1 j k))
+      (wholePlaneH2_secondDerivative_distribution C3 u.val j k))
     (chartSupported_firstDerivative u j)
     (chartSupported_secondDerivative u j k)
 
@@ -579,7 +579,7 @@ jet. -/
 theorem chartLaplacianL2_eq_wholePlaneLaplacian
     (u : ChartSupportedWholePlaneC3H2) :
     chartLaplacianL2 u =
-      wholePlaneToTorusL2 (wholePlaneLaplacian C3 u.1) := by
+      wholePlaneToTorusL2 (wholePlaneLaplacian C3 u.val) := by
   rw [chartLaplacianL2_apply, wholePlaneLaplacian_apply, map_add]
   rfl
 

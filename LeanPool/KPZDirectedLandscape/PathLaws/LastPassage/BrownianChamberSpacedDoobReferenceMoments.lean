@@ -26,14 +26,14 @@ open scoped NNReal ENNReal
  `brownianChamber_entrance_doob_density_cancel`. -/
 theorem spaced_doob_endpoint_suffix_density_cancel {n : ℕ}
     (a x : BrownianChamber n) (y : Fin n → ℝ) :
-    (((Matrix.of fun (i j : Fin n) => gaussianPDFReal (a.1 i) 1 (x.1 j)).det *
-      (Matrix.vandermonde x.1).det) / (Matrix.vandermonde a.1).det) *
-      ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det) =
-    ((Matrix.of fun (i j : Fin n) => gaussianPDFReal (a.1 i) 1 (x.1 j)).det /
-      (Matrix.vandermonde a.1).det) * (Matrix.vandermonde y).det := by
+    (((Matrix.of fun (i j : Fin n) => gaussianPDFReal (a.val i) 1 (x.val j)).det *
+      (Matrix.vandermonde x.val).det) / (Matrix.vandermonde a.val).det) *
+      ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det) =
+    ((Matrix.of fun (i j : Fin n) => gaussianPDFReal (a.val i) 1 (x.val j)).det /
+      (Matrix.vandermonde a.val).det) * (Matrix.vandermonde y).det := by
   -- Strict ordering makes the intermediate determinant nonzero.
-  have hx : (Matrix.vandermonde x.1).det ≠ 0 :=
-    ne_of_gt (vandermonde_det_pos_of_strictMono x.1 x.2)
+  have hx : (Matrix.vandermonde x.val).det ≠ 0 :=
+    ne_of_gt (vandermonde_det_pos_of_strictMono x.val x.property)
   field_simp
 
 /-- The compact Doob path first moment is finite in rank zero, using
@@ -51,24 +51,24 @@ polynomial bound, by `brownianChamberPath_endpoint_vandermonde_bound` and
 `brownianChamberPath_norm_le_product`. -/
 theorem brownianChamberPath_terminal_mul_norm_bound {n : ℕ}
     (x : BrownianChamber n) (w : Fin n → C(ℝ≥0, ℝ)) :
-    |(Matrix.vandermonde (fun i => x.1 i + w i 1)).det| *
-      ‖fun i => brownianChamberPath 1 (x.1 i) (w i)‖ ≤
-      (n : ℝ) * (∏ i : Fin n, (1 + |x.1 i|) ^ (2 * n + 1)) *
+    |(Matrix.vandermonde (fun i => x.val i + w i 1)).det| *
+      ‖fun i => brownianChamberPath 1 (x.val i) (w i)‖ ≤
+      (n : ℝ) * (∏ i : Fin n, (1 + |x.val i|) ^ (2 * n + 1)) *
       (∏ i : Fin n, (1 + ‖(w i).restrict (Set.Icc 0 (1 : ℝ≥0))‖) ^ (2 * n + 1)) := by
   -- Combine the terminal and path bounds and collect coordinate powers.
-  have hv := brownianChamberPath_endpoint_vandermonde_bound x.1 w
-  have hn := brownianChamberPath_norm_le_product x.1 w
-  change |(Matrix.vandermonde (fun i => x.1 i + w i 1)).det| ≤ _ at hv
+  have hv := brownianChamberPath_endpoint_vandermonde_bound x.val w
+  have hn := brownianChamberPath_norm_le_product x.val w
+  change |(Matrix.vandermonde (fun i => x.val i + w i 1)).det| ≤ _ at hv
   calc
-    _ ≤ ((∏ i : Fin n, (1 + |x.1 i|) ^ (2 * n)) *
+    _ ≤ ((∏ i : Fin n, (1 + |x.val i|) ^ (2 * n)) *
         (∏ i : Fin n, (1 + ‖(w i).restrict (Set.Icc 0 (1 : ℝ≥0))‖) ^ (2 * n))) *
-        ((n : ℝ) * (∏ i : Fin n, (1 + |x.1 i|)) *
+        ((n : ℝ) * (∏ i : Fin n, (1 + |x.val i|)) *
         (∏ i : Fin n, (1 + ‖(w i).restrict (Set.Icc 0 (1 : ℝ≥0))‖))) := by
       exact mul_le_mul hv hn (norm_nonneg _) (by positivity)
     _ = _ := by
-      have hx : (∏ i : Fin n, (1 + |x.1 i|) ^ (2 * n)) *
-          (∏ i : Fin n, (1 + |x.1 i|)) =
-          ∏ i : Fin n, (1 + |x.1 i|) ^ (2 * n + 1) := by
+      have hx : (∏ i : Fin n, (1 + |x.val i|) ^ (2 * n)) *
+          (∏ i : Fin n, (1 + |x.val i|)) =
+          ∏ i : Fin n, (1 + |x.val i|) ^ (2 * n + 1) := by
         rw [← Finset.prod_mul_distrib]
         apply Finset.prod_congr rfl
         intro i hi
@@ -81,8 +81,8 @@ theorem brownianChamberPath_terminal_mul_norm_bound {n : ℕ}
         intro i hi
         rw [pow_succ]
       calc
-        _ = (n : ℝ) * ((∏ i : Fin n, (1 + |x.1 i|) ^ (2 * n)) *
-            (∏ i : Fin n, (1 + |x.1 i|))) *
+        _ = (n : ℝ) * ((∏ i : Fin n, (1 + |x.val i|) ^ (2 * n)) *
+            (∏ i : Fin n, (1 + |x.val i|))) *
             ((∏ i : Fin n, (1 + ‖(w i).restrict (Set.Icc 0 (1 : ℝ≥0))‖) ^ (2 * n)) *
             (∏ i : Fin n, (1 + ‖(w i).restrict (Set.Icc 0 (1 : ℝ≥0))‖))) := by ring
         _ = _ := by rw [hx, hw]
@@ -93,12 +93,12 @@ first supremum moment, by `brownianChamberDoobPathLaw_lintegral` and
 theorem brownianChamberDoobPathLaw_unit_moment {n : ℕ} (x : BrownianChamber n) :
     (∫⁻ X, ENNReal.ofReal ‖X‖ ∂brownianChamberDoobPathLaw 1 x) < ⊤ := by
   classical
-  let A : ℝ := ∏ i : Fin n, (1 + |x.1 i|) ^ (2 * n + 1)
+  let A : ℝ := ∏ i : Fin n, (1 + |x.val i|) ^ (2 * n + 1)
   let B : (Fin n → C(ℝ≥0, ℝ)) → ℝ := fun w =>
     ∏ i : Fin n, (1 + ‖(w i).restrict (Set.Icc 0 (1 : ℝ≥0))‖) ^ (2 * n + 1)
-  let c : ℝ := (n : ℝ) * A / (Matrix.vandermonde x.1).det
-  have hd : 0 < (Matrix.vandermonde x.1).det :=
-    vandermonde_det_pos_of_strictMono x.1 x.2
+  let c : ℝ := (n : ℝ) * A / (Matrix.vandermonde x.val).det
+  have hd : 0 < (Matrix.vandermonde x.val).det :=
+    vandermonde_det_pos_of_strictMono x.val x.property
   have hI : Integrable (fun w => c * B w) (DL.brownianRowLaw n) := by
     exact (standardWienerPathLaw_product_sup_envelope_integrable n (2 * n + 1)).const_mul c
   have hfinite : (∫⁻ w, ENNReal.ofReal (c * B w) ∂DL.brownianRowLaw n) < ⊤ :=
@@ -110,19 +110,19 @@ theorem brownianChamberDoobPathLaw_unit_moment {n : ℕ} (x : BrownianChamber n)
   rw [brownianChamberDoobPathLaw_lintegral 1 x _ measurable_norm.ennreal_ofReal]
   calc
     _ ≤ ∫⁻ w in {w : Fin n → C(ℝ≥0, ℝ) |
-        (fun i => brownianChamberPath 1 (x.1 i) (w i)) ∈ brownianChamberSurvival 1},
+        (fun i => brownianChamberPath 1 (x.val i) (w i)) ∈ brownianChamberSurvival 1},
         ENNReal.ofReal (c * B w) ∂DL.brownianRowLaw n := by
       apply lintegral_mono
       intro w
       calc
-        _ ≤ ENNReal.ofReal (|(Matrix.vandermonde (fun i => x.1 i + w i 1)).det| /
-            (Matrix.vandermonde x.1).det) *
-            ENNReal.ofReal ‖fun i => brownianChamberPath 1 (x.1 i) (w i)‖ := by
+        _ ≤ ENNReal.ofReal (|(Matrix.vandermonde (fun i => x.val i + w i 1)).det| /
+            (Matrix.vandermonde x.val).det) *
+            ENNReal.ofReal ‖fun i => brownianChamberPath 1 (x.val i) (w i)‖ := by
           exact mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal
             (div_le_div_of_nonneg_right (le_abs_self _) hd.le)) bot_le
-        _ = ENNReal.ofReal ((|(Matrix.vandermonde (fun i => x.1 i + w i 1)).det| *
-            ‖fun i => brownianChamberPath 1 (x.1 i) (w i)‖) /
-            (Matrix.vandermonde x.1).det) := by
+        _ = ENNReal.ofReal ((|(Matrix.vandermonde (fun i => x.val i + w i 1)).det| *
+            ‖fun i => brownianChamberPath 1 (x.val i) (w i)‖) /
+            (Matrix.vandermonde x.val).det) := by
           rw [← ENNReal.ofReal_mul (div_nonneg (abs_nonneg _) hd.le)]
           congr 1
           ring
@@ -228,27 +228,27 @@ theorem brownianChamberDoobKernel_one_lintegral {n : ℕ} (a : BrownianChamber n
     ∫⁻ x, f x ∂brownianChamberDoobKernel 1 a =
     ∫⁻ x : BrownianChamber n,
       ENNReal.ofReal (((Matrix.of fun (i j : Fin n) =>
-        gaussianPDFReal (a.1 i) 1 (x.1 j)).det * (Matrix.vandermonde x.1).det) /
-        (Matrix.vandermonde a.1).det) * f x
+        gaussianPDFReal (a.val i) 1 (x.val j)).det * (Matrix.vandermonde x.val).det) /
+        (Matrix.vandermonde a.val).det) * f x
       ∂((volume : Measure (Fin n → ℝ)).comap Subtype.val) := by
   let ρ := fun y : Fin n → ℝ => ENNReal.ofReal
-    (((Matrix.of fun (i j : Fin n) => gaussianPDFReal (a.1 i) 1 (y j)).det *
-      (Matrix.vandermonde y).det) / (Matrix.vandermonde a.1).det)
+    (((Matrix.of fun (i j : Fin n) => gaussianPDFReal (a.val i) 1 (y j)).det *
+      (Matrix.vandermonde y).det) / (Matrix.vandermonde a.val).det)
   let F : (Fin n → ℝ) → ℝ≥0∞ := Function.extend Subtype.val f (fun _ => 0)
   have hF : Measurable F :=
-    (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n)).measurable_extend
+    (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).measurable_extend
       hf measurable_const
-  have hFeq (x : BrownianChamber n) : F x.1 = f x :=
+  have hFeq (x : BrownianChamber n) : F x.val = f x :=
     Subtype.val_injective.extend_apply f (fun _ => 0) x
   have hρ : Measurable ρ := by
     apply Measurable.ennreal_ofReal
     apply Measurable.div_const
     apply Measurable.mul
-    · exact (continuous_brownian_chamber_det 1 a.1).measurable
+    · exact (continuous_brownian_chamber_det 1 a.val).measurable
     · simp_rw [Matrix.det_vandermonde]
       fun_prop
   -- Push the test to ambient coordinates and expand the density.
-  have hmap := (MeasurableEmbedding.subtype_coe
+  have hmap := (MeasurableEmbedding.subtypeVal
     (measurableSet_brownian_chamber n)).lintegral_map
       (μ := brownianChamberDoobKernel 1 a) F
   rw [brownianChamberDoobKernel_map 1 (by norm_num) a] at hmap
@@ -264,16 +264,16 @@ literal Doob first moment, by `brownianChamberDoobPathLaw_lintegral` and
 theorem spaced_doob_density_mul_first_moment {n : ℕ} {ε : ℝ} (hε : 0 < ε)
     (x : BrownianChamber n) :
     ENNReal.ofReal (((Matrix.of fun (i j : Fin n) =>
-      gaussianPDFReal (ε * (i : ℝ)) 1 (x.1 j)).det * (Matrix.vandermonde x.1).det) /
+      gaussianPDFReal (ε * (i : ℝ)) 1 (x.val j)).det * (Matrix.vandermonde x.val).det) /
       (Matrix.vandermonde (fun i : Fin n => ε * (i : ℝ))).det) *
       (∫⁻ X, ENNReal.ofReal ‖X‖ ∂brownianChamberDoobPathLaw 1 x) =
     ∫⁻ w in {w : Fin n → C(ℝ≥0, ℝ) |
-        (fun i => brownianChamberPath 1 (x.1 i) (w i)) ∈ brownianChamberSurvival 1},
+        (fun i => brownianChamberPath 1 (x.val i) (w i)) ∈ brownianChamberSurvival 1},
       ENNReal.ofReal (((Matrix.of fun (i j : Fin n) =>
-        gaussianPDFReal (ε * (i : ℝ)) 1 (x.1 j)).det /
+        gaussianPDFReal (ε * (i : ℝ)) 1 (x.val j)).det /
         (Matrix.vandermonde (fun i : Fin n => ε * (i : ℝ))).det) *
-        (Matrix.vandermonde (fun i => x.1 i + w i 1)).det) *
-      ENNReal.ofReal ‖fun i => brownianChamberPath 1 (x.1 i) (w i)‖
+        (Matrix.vandermonde (fun i => x.val i + w i 1)).det) *
+      ENNReal.ofReal ‖fun i => brownianChamberPath 1 (x.val i) (w i)‖
         ∂(DL.brownianRowLaw n) := by
   -- Expand the literal compact law, and move the finite density inside.
   rw [brownianChamberDoobPathLaw_lintegral 1 x _
@@ -282,10 +282,10 @@ theorem spaced_doob_density_mul_first_moment {n : ℕ} {ε : ℝ} (hε : 0 < ε)
   intro w
   -- The spaced density is nonnegative on the ordered chamber.
   have hρ := spaced_gaussian_chamber_density_nonneg (n := n) (t := 1)
-    (by norm_num) hε x.1 x.2
+    (by norm_num) hε x.val x.property
   rw [← mul_assoc, ← ENNReal.ofReal_mul hρ]
   exact congrArg (fun z => ENNReal.ofReal z *
-    ENNReal.ofReal ‖fun i => brownianChamberPath 1 (x.1 i) (w i)‖)
+    ENNReal.ofReal ‖fun i => brownianChamberPath 1 (x.val i) (w i)‖)
       (spaced_doob_endpoint_suffix_density_cancel
         ⟨fun i => ε * (i : ℝ), strictMono_spaced_start hε⟩ x _)
 
@@ -324,35 +324,35 @@ theorem brownianChamberDoobPathLaw_spaced_suffix_unit_moment {n : ℕ} :
   simp_rw [spaced_doob_density_mul_first_moment hε]
   -- Bound the canceled density and terminal moment by the common product envelope.
   calc
-    _ ≤ ∫⁻ x : BrownianChamber n, ∫⁻ w, ENNReal.ofReal (E (x.1, w)) ∂ν
+    _ ≤ ∫⁻ x : BrownianChamber n, ∫⁻ w, ENNReal.ofReal (E (x.val, w)) ∂ν
         ∂(μ.comap Subtype.val) := by
       apply lintegral_mono
       intro x
       calc
         _ ≤ ∫⁻ w in {w : Fin n → C(ℝ≥0, ℝ) |
-            (fun i => brownianChamberPath 1 (x.1 i) (w i)) ∈ brownianChamberSurvival 1},
-            ENNReal.ofReal (E (x.1, w)) ∂ν := by
+            (fun i => brownianChamberPath 1 (x.val i) (w i)) ∈ brownianChamberSurvival 1},
+            ENNReal.ofReal (E (x.val, w)) ∂ν := by
           apply lintegral_mono
           intro w
           let D : ℝ := (Matrix.of fun (i j : Fin n) =>
-            gaussianPDFReal (ε * (i : ℝ)) 1 (x.1 j)).det /
+            gaussianPDFReal (ε * (i : ℝ)) 1 (x.val j)).det /
               (Matrix.vandermonde (fun i : Fin n => ε * (i : ℝ))).det
-          let V : ℝ := (Matrix.vandermonde (fun i => x.1 i + w i 1)).det
-          let N : ℝ := ‖fun i => brownianChamberPath 1 (x.1 i) (w i)‖
-          have hD := hMb ε hε hε1 x.1
+          let V : ℝ := (Matrix.vandermonde (fun i => x.val i + w i 1)).det
+          let N : ℝ := ‖fun i => brownianChamberPath 1 (x.val i) (w i)‖
+          have hD := hMb ε hε hε1 x.val
           have hVN := brownianChamberPath_terminal_mul_norm_bound x w
           have hB0 : 0 ≤ B w := Finset.prod_nonneg (fun i _ => by positivity)
-          have hpoint : |D * V| * N ≤ E (x.1, w) := by
+          have hpoint : |D * V| * N ≤ E (x.val, w) := by
             rw [abs_mul]
             calc
               _ = |D| * (|V| * N) := by ring
-              _ ≤ |D| * ((n : ℝ) * (∏ i : Fin n, (1 + |x.1 i|) ^ (2 * n + 1)) * B w) :=
+              _ ≤ |D| * ((n : ℝ) * (∏ i : Fin n, (1 + |x.val i|) ^ (2 * n + 1)) * B w) :=
                 mul_le_mul_of_nonneg_left hVN (abs_nonneg _)
-              _ = (n : ℝ) * (|D| * (∏ i : Fin n, (1 + |x.1 i|) ^ (2 * n + 1))) * B w := by ring
-              _ ≤ (n : ℝ) * M x.1 * B w := by
+              _ = (n : ℝ) * (|D| * (∏ i : Fin n, (1 + |x.val i|) ^ (2 * n + 1))) * B w := by ring
+              _ ≤ (n : ℝ) * M x.val * B w := by
                 exact mul_le_mul_of_nonneg_right
                   (mul_le_mul_of_nonneg_left hD (Nat.cast_nonneg _)) hB0
-              _ = E (x.1, w) := by dsimp [E]; ring
+              _ = E (x.val, w) := by dsimp [E]; ring
           calc
             _ ≤ ENNReal.ofReal |D * V| * ENNReal.ofReal N :=
               mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal (le_abs_self _)) bot_le

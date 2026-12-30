@@ -83,11 +83,11 @@ theorem IsSkHat.E_nonempty {cap : IsCappedSurface S Shat} {Γ : Painting S} {D :
       have hinf : (discBd (closure c)).Infinite := by
         obtain ⟨φ⟩ := hdisc.isOArc_discBd
         have hconn : IsPreconnected (discBd (closure c)) := by
-          have : discBd (closure c) = range fun z ↦ (φ z).1 := by
+          have : discBd (closure c) = range fun z ↦ (φ z).val := by
             ext x
-            exact ⟨fun hx ↦ ⟨φ.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨z, rfl⟩; exact (φ z).2⟩
+            exact ⟨fun hx ↦ ⟨φ.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨z, rfl⟩; exact (φ z).property⟩
           rw [this]
-          exact isPreconnected_range (continuous_subtype_val.comp φ.continuous)
+          exact isPreconnected_range (continuous_subtypeVal.comp φ.continuous)
         exact IsPreconnected.infinite_of_nontrivial hconn hnt
       obtain ⟨y, hy, hyn⟩ := hinf.exists_notMem_finite hfin
       refine ⟨y, Or.inr (mem_iUnion₂.2 ⟨c, ⟨hc, h3⟩, hy⟩), fun hyV ↦ hyn ?_⟩

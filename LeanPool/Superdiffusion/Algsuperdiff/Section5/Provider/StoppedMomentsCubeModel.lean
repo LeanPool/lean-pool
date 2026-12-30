@@ -258,7 +258,7 @@ theorem vecNormSq_cubeStoppedMean_le (M : ABKModel d) (omega : FullSample d M.ga
     (hren : ∀ L : ℤ, m ≤ L →
       ∀ (u v h : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d)
         (Kg Kh KhInf : ℝ),
-        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField
+        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField
           (originCube d m) u h g →
         IsDirichletSolutionOn (fun _ : Vec d => sigmaBarM • (1 : Mat d)) (originCube d m) v h g →
         HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kg g →
@@ -329,7 +329,7 @@ theorem abs_cubeStoppedQuadratic_sub_le (M : ABKModel d) (omega : FullSample d M
     (hren : ∀ L : ℤ, m ≤ L →
       ∀ (u v h : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d)
         (Kg Kh KhInf : ℝ),
-        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField
+        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField
           (originCube d m) u h g →
         IsDirichletSolutionOn (fun _ : Vec d => sigmaBarM • (1 : Mat d)) (originCube d m) v h g →
         HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kg g →
@@ -497,7 +497,7 @@ theorem ae_renormalizationCorrector_fullSample (M : ABKModel d) {sigmaBar : ℤ 
       ∀ L : ℤ, m ≤ L →
         ∀ (u v h : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d)
           (Kg Kh KhInf : ℝ),
-          IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField
+          IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField
             (originCube d m) u h g →
           IsDirichletSolutionOn (fun _ : Vec d => sigmaBar m • (1 : Mat d))
             (originCube d m) v h g →
@@ -507,11 +507,11 @@ theorem ae_renormalizationCorrector_fullSample (M : ABKModel d) {sigmaBar : ℤ 
           HasGradientOn (openCubeSet (originCube d m)) h.toFun h.grad →
           ∀ᵐ x ∂(volume.restrict (openCubeSet (originCube d m))),
             Real.rpow 3 (-(m : ℝ)) * |u.toFun x - v.toFun x| ≤
-              EB m omega.1 * ((sigmaBar m)⁻¹ * Real.rpow 3 ((m : ℝ) / 2) * Kg +
+              EB m omega.val * ((sigmaBar m)⁻¹ * Real.rpow 3 ((m : ℝ) / 2) * Kg +
                 (KhInf + Real.rpow 3 ((m : ℝ) / 2) * Kh)) := by
   have hall := ae_all_iff.2 hdir
   rw [← map_fullSampleLaw_val M] at hall
-  exact ae_of_ae_map measurable_subtype_coe.aemeasurable hall
+  exact ae_of_ae_map measurable_subtypeVal.aemeasurable hall
 
 end
 

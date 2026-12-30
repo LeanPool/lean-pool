@@ -58,7 +58,7 @@ open MvPolynomial
 /-- The exact first - coordinate moment from the retained rational certificate. -/
 theorem moment_first_coordinate : sphereFunctional (X 0) = 423308963 / 1000000000 := by
   simp only [X, sphereFunctional_monomial, exponentKey_single]
-  norm_num [momentNumerator]
+  norm_num [momentNumerator, momentNumeratorPart1]
 
 /-- Multiplication by the sphere equation preserves the first - coordinate moment. -/
 theorem moment_first_coordinate_q :

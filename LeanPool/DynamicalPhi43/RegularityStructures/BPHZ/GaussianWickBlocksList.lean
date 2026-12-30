@@ -30,8 +30,8 @@ def listMatchSum {ι : Type*} (W : ι → ι → ℝ) : List ι → ℝ
   | x :: t => ∑ i : Fin t.length, W x t[i] * listMatchSum W (t.eraseIdx i)
 termination_by l => l.length
 decreasing_by
-  have := i.2
-  simp [List.length_eraseIdx_of_lt i.2]
+  have := i.isLt
+  simp [List.length_eraseIdx_of_lt i.isLt]
   omega
 
 /-- Remove each entry of a list in turn: the pairs `(y, rest)` with `y` an entry and `rest` the
@@ -159,11 +159,11 @@ theorem matchingSum_toFinset_eq_listMatchSum (W : ι → ι → ℝ) :
       exact ⟨⟨i, hi⟩, Finset.mem_coe.2 (Finset.mem_univ _), rfl⟩
     · intro i _
       have hfin : (t.eraseIdx i).toFinset = t.toFinset.erase t[i] := by
-        rw [← hnd.erase_getElem i.1 i.2]
+        rw [← hnd.erase_getElem i.val i.isLt]
         ext b
         simp [hnd.mem_erase_iff]
       have hlen : (t.eraseIdx i).length < k := by
-        simp [List.length_eraseIdx_of_lt i.2] at hn ⊢
+        simp [List.length_eraseIdx_of_lt i.isLt] at hn ⊢
         omega
       rw [← ih _ hlen (t.eraseIdx i) rfl (ht.sublist (List.eraseIdx_sublist _ _)), hfin]
 

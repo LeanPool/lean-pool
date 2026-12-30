@@ -101,7 +101,7 @@ theorem lower_raise_exponent_cancel (i : Option V) (m : Option V →₀ ℕ)
   ext j
   by_cases hji : j = i
   · subst j
-    simpa only [Finsupp.add_apply, Finsupp.tsub_apply, Finsupp.single_eq_same]
+    simpa only [add_apply, Finsupp.tsub_apply, Finsupp.single_eq_same]
       using Nat.sub_add_cancel hk
   · simp [Finsupp.single_eq_of_ne hji]
 
@@ -133,7 +133,7 @@ theorem site_raised_power_monomial (i : V) (r : ℕ)
     (siteA i ^ r * siteC i ^ r) (MvPolynomial.monomial m z) =
       MvPolynomial.monomial m (z * ((m (some i) + r).descFactorial r : ℂ)) := by
   rw [mul_apply_eq_comp, siteC_pow_monomial, siteA_pow_monomial]
-  simp only [add_tsub_cancel_right, Finsupp.add_apply, Finsupp.single_eq_same]
+  simp only [add_tsub_cancel_right, add_apply, Finsupp.single_eq_same]
 
 /-- This action is on every monomial, including arbitrary root occupation. -/
 theorem site_power_bracket_monomial (i : V) (r : ℕ)

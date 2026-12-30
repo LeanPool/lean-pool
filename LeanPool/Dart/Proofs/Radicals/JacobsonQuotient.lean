@@ -10,6 +10,7 @@ module
 public import LeanPool.Dart.RingProperties.P20.Def
 public import LeanPool.Dart.Proofs.Regular.Semiregular
 public import Mathlib.RingTheory.SimpleRing.Congr
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 
 /-!
 # The Jacobson radical of a surjective image, and the properties it carries

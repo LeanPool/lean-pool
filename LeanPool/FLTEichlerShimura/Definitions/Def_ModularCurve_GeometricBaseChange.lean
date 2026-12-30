@@ -130,7 +130,7 @@ theorem baseChangeRatAlgHom_tmul (c : L) (f : F₀) :
 /-- The `L`-algebra map realizing scalar extension of a rational Laurent-series field inside
 `LaurentSeries L`. -/
 def baseChangeHom : L ⊗[ℚ] F₀ →ₐ[L] LaurentSeries L :=
-  { baseChangeRatAlgHom L F₀ with
+  { (baseChangeRatAlgHom L F₀).toRingHom with
     commutes' := fun c => by
       change baseChangeRatAlgHom L F₀ (algebraMap L (L ⊗[ℚ] F₀) c) =
         algebraMap L (LaurentSeries L) c
@@ -193,7 +193,7 @@ theorem baseChangeHom_mem (x : L ⊗[ℚ] F₀) :
   | tmul c f =>
       rw [baseChangeHom_tmul]
       exact mul_mem ((laurentBaseChange L F₀).algebraMap_mem c)
-        (coeffEmb_mem_laurentBaseChange L f.2)
+        (coeffEmb_mem_laurentBaseChange L f.property)
   | add x y hx hy => rw [map_add]; exact add_mem hx hy
 
 instance instIsDomainTensorProduct : IsDomain (L ⊗[ℚ] F₀) :=
@@ -230,7 +230,7 @@ def baseChangeEquiv : L ⊗[ℚ] F₀ ≃ₐ[L] laurentBaseChange L F₀ :=
       map_add' := fun x y => Subtype.ext (map_add _ x y)
       commutes' := fun c => Subtype.ext ((baseChangeHom L F₀).commutes c) }
     ⟨fun x y h => baseChangeHom_injective L F₀ (congrArg Subtype.val h), fun y => by
-      obtain ⟨x, hx⟩ := exists_baseChangeHom_eq L F₀ y.2
+      obtain ⟨x, hx⟩ := exists_baseChangeHom_eq L F₀ y.property
       exact ⟨x, Subtype.ext hx⟩⟩
 
 @[simp]
@@ -238,17 +238,18 @@ theorem coe_baseChangeEquiv_apply (x : L ⊗[ℚ] F₀) :
     (baseChangeEquiv L F₀ x : LaurentSeries L) = baseChangeHom L F₀ x := rfl
 
 theorem baseChangeEquiv_one_tmul (f : F₀) :
-    baseChangeEquiv L F₀ (1 ⊗ₜ f) = ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.2⟩ :=
+    baseChangeEquiv L F₀ (1 ⊗ₜ f) = ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.property⟩ :=
   Subtype.ext (baseChangeHom_one_tmul L F₀ f)
 
 theorem baseChangeEquiv_symm_coeffEmb (f : F₀) :
-    (baseChangeEquiv L F₀).symm ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.2⟩ = 1 ⊗ₜ f := by
+    (baseChangeEquiv L F₀).symm ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.property⟩ =
+        1 ⊗ₜ f := by
   rw [← baseChangeEquiv_one_tmul, AlgEquiv.symm_apply_apply]
 
 theorem baseChangeEquiv_tmul (c : L) (f : F₀) :
     baseChangeEquiv L F₀ (c ⊗ₜ f) =
       algebraMap L (laurentBaseChange L F₀) c *
-        ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.2⟩ := by
+        ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.property⟩ := by
   rw [show c ⊗ₜ[ℚ] f = algebraMap L (L ⊗[ℚ] F₀) c * (1 ⊗ₜ f) by
       rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
         Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul],
@@ -284,12 +285,12 @@ theorem geomAut_baseChangeEquiv_tmul (σ : F₀ ≃ₐ[ℚ] F₀) (c : L) (f : F
   rfl
 
 theorem geomAut_coeffEmb (σ : F₀ ≃ₐ[ℚ] F₀) (f : F₀) :
-    geomAut L F₀ σ ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.2⟩ =
-      ⟨coeffEmb L (σ f), coeffEmb_mem_laurentBaseChange L (σ f).2⟩ := by
+    geomAut L F₀ σ ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.property⟩ =
+      ⟨coeffEmb L (σ f), coeffEmb_mem_laurentBaseChange L (σ f).property⟩ := by
   rw [← baseChangeEquiv_one_tmul, geomAut_baseChangeEquiv_tmul, baseChangeEquiv_one_tmul]
 
 theorem coe_geomAut_coeffEmb (σ : F₀ ≃ₐ[ℚ] F₀) (f : F₀) :
-    (geomAut L F₀ σ ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.2⟩ : LaurentSeries L) =
+    (geomAut L F₀ σ ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.property⟩ : LaurentSeries L) =
       coeffEmb L (σ f) :=
   congrArg Subtype.val (geomAut_coeffEmb L F₀ σ f)
 

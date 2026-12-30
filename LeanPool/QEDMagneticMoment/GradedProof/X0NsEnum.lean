@@ -36,10 +36,10 @@ theorem card_zSet_zLine (C : Contraction 1 nA κ) :
     (zSet C).card = Fintype.card (ZLine C (zOf C)) := by
   classical
   rw [← Finset.card_univ]
-  refine (Finset.card_bij (fun f _ => (Sum.inl f.1 : Line C)) (fun f _ => ?_)
+  refine (Finset.card_bij (fun f _ => (Sum.inl f.val : Line C)) (fun f _ => ?_)
     (fun f _ f' _ h => Subtype.ext (Sum.inl_injective h)) (fun l hl => ?_)).symm
   · simp only [zSet, Finset.mem_filter, Finset.mem_univ, true_and, isZL_inl, decide_eq_true_eq]
-    exact f.2
+    exact f.property
   · simp only [zSet, Finset.mem_filter, Finset.mem_univ, true_and] at hl
     rcases l with fl | g
     · exact ⟨⟨fl, by simpa using hl⟩, Finset.mem_univ _, rfl⟩
@@ -63,7 +63,7 @@ theorem jointEnergyFirstIntegrable_of_nsCrit (P : Params) {F : Type} [Fintype F]
 
 /-- The non-separated test for one fermion pairing. -/
 def NsCheckσ (σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex (gauges 5))) : Prop :=
-  ∀ C ∈ withSigma σ, C.1.2 (.inl 0) ≠ .inl 0 →
+  ∀ C ∈ withSigma σ, C.val.2 (.inl 0) ≠ .inl 0 →
     (∀ (h : 0 < 5) (w : Fin 5), w ∈ reachE (lineData C) (fun _ => true) ⟨0, h⟩ 5) →
       ¬ SepLines C → NsCrit C
 

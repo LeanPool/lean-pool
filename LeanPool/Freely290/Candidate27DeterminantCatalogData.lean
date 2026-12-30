@@ -229,10 +229,9 @@ def cross (i : Fin 1062) : Fin 3 → ℤ :=
   if hi : i.val < 950 then oneTwoFiveNeighborTwentySevenUpgradeQuadTargetCross ⟨i.val, hi⟩
   else extraCross ⟨i.val - 950, by omega⟩
 
-/-- The index data used in the quadratic-form certificates. -/
-def index (d : ℕ) : Fin 1062 :=
-  ⟨((((packedWordAppend 23612
-              (packedWordAppend 11804
+/-- Chunk 0 of the table `index`. -/
+def indexChunk0 : ℕ :=
+  packedWordAppend 11804
                 (packedWordAppend 5904
                   (packedWordAppend 2952
                     freelyPackedNat%[
@@ -350,8 +349,11 @@ def index (d : ℕ) : Fin 1062 :=
                         0x0000000001c000000000000000000df800000000df1bd000000de1bb00000000,
                         0x000000000dd1b9000000dc000000000db800000000db00000000000000000000,
                         0xda9b4000000d99b2000000d89b000000000000000000001af000000001ae0000
-                      ])))
-              (packedWordAppend 11804
+                      ]))
+
+/-- Chunk 1 of the table `index`. -/
+def indexChunk1 : ℕ :=
+  packedWordAppend 11804
                 (packedWordAppend 5904
                   (packedWordAppend 2952
                     freelyPackedNat%[
@@ -469,11 +471,11 @@ def index (d : ℕ) : Fin 1062 :=
                         0xe33c500000000000000001e23c3000001e13c1000000003c0000000000000000,
                         0x01df80000000000000000001df000000000003bd000001de000000000003bb00,
                         0x0000003ba000001dc800000001dc000000000003b7000001db00000000000000
-                      ])))) :
-            ℕ) >>>
-          (11 * d)) %
-        2048) %
-      1062,
+                      ]))
+
+/-- The index data used in the quadratic-form certificates. -/
+def index (d : ℕ) : Fin 1062 :=
+  ⟨((((packedWordAppend 23612 indexChunk0 indexChunk1) : ℕ) >>> (11 * d)) % 2048) % 1062,
     Nat.mod_lt _ (by decide)⟩
 
 /-- The value data used in the quadratic-form certificates. -/

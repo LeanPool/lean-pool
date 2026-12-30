@@ -246,7 +246,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (ComplexModel 
 /-- The wedge with a real `(1,1)`-form, `testSpace q → testSpace (q + 1)`. -/
 def wedgeTestLM {β : SmoothRealForm n M 2} (hβ : β.IsTypeOneOne) (q : ℕ) :
     testSpace n M q →ₗ[ℝ] testSpace n M (q + 1) where
-  toFun φ := ⟨wedgeTwo (φ : SmoothRealForm n M (2 * q)) β, wedgeTwo_mem_testSpace φ.2 hβ⟩
+  toFun φ := ⟨wedgeTwo (φ : SmoothRealForm n M (2 * q)) β, wedgeTwo_mem_testSpace φ.property hβ⟩
   map_add' φ ψ := Subtype.ext (wedgeTwo_add_left (φ : SmoothRealForm n M (2 * q)) ψ β)
   map_smul' c φ := by
     ext1

@@ -59,7 +59,7 @@ lemma symOfNat_injective_of_lt {a b : Nat} (ha : a < n) (hb : b < n) :
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def labelGet (t : LabelTriple) (i : Fin 3) : SymN :=
-  match i.1 with
+  match i.val with
   | 0 => symOfNat t.1
   | 1 => symOfNat t.2.1
   | _ => symOfNat t.2.2
@@ -70,7 +70,7 @@ def tupleOfLabels (t : LabelTriple) : Tuple 3 n :=
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def labelGetNat (t : LabelTriple) (i : Fin 3) : Nat :=
-  match i.1 with
+  match i.val with
   | 0 => t.1
   | 1 => t.2.1
   | _ => t.2.2
@@ -118,21 +118,21 @@ lemma tupleOfLabels_injective_of_labelsDistinct (t : LabelTriple) (h : LabelsDis
   exact labelGetNat_injective_of_labelsDistinct (t := t) h
     (symOfNat_injective_of_lt (labelGetNat_lt (t := t) hr i) (labelGetNat_lt (t := t) hr j) hijSym)
 
-theorem varRepU_injective : ∀ i : Var, Function.Injective (tupleOfLabels (varRepU[i.1]!)) := by
+theorem varRepU_injective : ∀ i : Var, Function.Injective (tupleOfLabels (varRepU[i.val]!)) := by
   intro i
   fin_cases i <;> exact tupleOfLabels_injective_of_labelsDistinct _ (by decide) (by decide)
 
-theorem varRepV_injective : ∀ i : Var, Function.Injective (tupleOfLabels (varRepV[i.1]!)) := by
+theorem varRepV_injective : ∀ i : Var, Function.Injective (tupleOfLabels (varRepV[i.val]!)) := by
   intro i
   fin_cases i <;> exact tupleOfLabels_injective_of_labelsDistinct _ (by decide) (by decide)
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 abbrev varRepUAt (i : Var) : LabelTriple :=
-  varRepU[i.1]!
+  varRepU[i.val]!
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 abbrev varRepVAt (i : Var) : LabelTriple :=
-  varRepV[i.1]!
+  varRepV[i.val]!
 
 theorem varRepUAt_labelsDistinct (i : Var) : LabelsDistinct (varRepUAt i) := by
   fin_cases i <;> decide
@@ -172,7 +172,7 @@ def edgeVarVar : Var :=
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def edgeRepTuple : Tuple 4 n :=
   fun i =>
-    match i.1 with
+    match i.val with
     | 0 => symOfNat 3
     | 1 => symOfNat 0
     | 2 => symOfNat 1

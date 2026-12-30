@@ -195,7 +195,7 @@ theorem repeatedWitness_limit {s : ℝ≥0} (hs : 0 < s) :
   have hE : Complex.exp ((n : ℂ) * (jointLead s (witnessZ s n) -
       (drift s : ℂ) * witnessX s n)) =
       Complex.exp (jointLead s (witnessZ s n)) ^ n * witnessPhase s n := by
-    rw [← Complex.exp_nat_mul, witnessPhase, ← Complex.exp_add]
+    rw [← Complex.exp_natCast_mul, witnessPhase, ← Complex.exp_add]
     congr 1
     ring
   rw [repeatedWitness, fourier_convPower, jointLaw_physical_normalized hs 1 (witnessZ_norm s n)

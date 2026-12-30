@@ -215,10 +215,10 @@ theorem treePNet_inst_bind
     -- the trees on the ports, and the names of the internal wires
     (args : Fin n → Term sig ℕ)
     (h : ℕ → ℕ) :
-    (treePNet n t hp hw).inst args (fun w => h ((wireNum n t).symm w).1)
+    (treePNet n t hp hw).inst args (fun w => h ((wireNum n t).symm w).val)
       = t.bind fun x => if hx : x < n then args ⟨x, hx⟩ else var (h x) := by
   change (t.bind (treeLeaf n t)).bind (Sum.elim args
-    fun w : Fin (wireSet n t).card => var (h ((wireNum n t).symm w).1)) = _
+    fun w : Fin (wireSet n t).card => var (h ((wireNum n t).symm w).val)) = _
   rw [Term.bind_bind]
   refine Term.bind_congr fun x hx => ?_
   unfold treeLeaf
@@ -283,7 +283,7 @@ theorem codeNetE_inst_eq
   set s₂ : ℕ → ℕ := fun x => k₀ + (x - MB)
   set ρ : ℕ → ℕ := fun x => if x < KB then s₂ x else K + (x - KB)
   set h : ℕ → ℕ := fun x => if x = S.arity β then ℓ else if x < MB then g (s₁ x) else g' (ρ x)
-  refine ⟨fun w => h ((wireNum (S.arity β) (codeTreeE e side β)).symm w).1, ?_⟩
+  refine ⟨fun w => h ((wireNum (S.arity β) (codeTreeE e side β)).symm w).val, ?_⟩
   have hMB : S.arity β + 1 ≤ MB := Nat.le_add_right _ _
   have hKB : MB ≤ KB := Nat.le_add_right _ _
   have hΓv : ∀ x ∈ (menu (codeCellMenuE e side β (S.arity β + 1))).vars,

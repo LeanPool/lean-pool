@@ -70,15 +70,49 @@ theorem fringeAt_zero (T : PlaneTree) : fringeAt T 0 = T := by
 
 @[simp] theorem vertexCount_leaf : (node []).vertexCount = 1 := by simp [vertexCount]
 
+private theorem forest_fringe_prefix_local {ts : List PlaneTree}
+    (ih : ∀ t ∈ ts, ∀ (i : ℕ) (hi : i < t.fringeTrees.length),
+      (t.fringeTrees[i]).dfsSeq <+: t.dfsSeq.drop i)
+    (i : ℕ) (hi : i < (ts.flatMap fringeTrees).length) :
+    ((ts.flatMap fringeTrees)[i]).dfsSeq <+: (forestSeq ts).drop i := by
+  induction ts generalizing i with
+  | nil => simp at hi
+  | cons t ts ihl =>
+    have hlt : t.dfsSeq.length = t.fringeTrees.length := length_dfsSeq t
+    simp only [List.flatMap_cons, forestSeq_cons] at hi ⊢
+    rcases lt_or_ge i t.fringeTrees.length with hit | hit
+    · rw [List.getElem_append_left hit, List.drop_append_of_le_length (by omega)]
+      exact (ih t (by simp) i hit).trans (List.prefix_append _ _)
+    · rw [List.getElem_append_right hit, List.drop_append, List.drop_eq_nil_of_le (by omega),
+        List.nil_append, hlt]
+      exact ihl (fun u hu => ih u (by simp [hu])) _ _
+
+private theorem dfsSeq_fringeTrees_prefix_local (T : PlaneTree) (i : ℕ)
+    (hi : i < T.fringeTrees.length) :
+    (T.fringeTrees[i]).dfsSeq <+: T.dfsSeq.drop i := by
+  induction T using induction_children generalizing i with
+  | step T ih =>
+    cases T with
+    | node ts =>
+      cases i with
+      | zero => simp
+      | succ i =>
+        simp only [fringeTrees_node, List.getElem_cons_succ, dfsSeq_node, List.drop_succ_cons]
+        simp only [fringeTrees_node, List.length_cons] at hi
+        exact forest_fringe_prefix_local
+          (fun t ht => ih t (by simpa using ht)) i (by omega)
+
 /-- The DFS sequence of `T` splits around the block of the fringe subtree at DFS index `i`. -/
 theorem dfsSeq_eq_append_fringeAt (T : PlaneTree) {i : ℕ} (h : i < T.vertexCount) :
     T.dfsSeq = T.dfsSeq.take i ++ (fringeAt T i).dfsSeq ++
       T.dfsSeq.drop (i + (fringeAt T i).vertexCount) := by
-  obtain ⟨z, hz⟩ := dfsSeq_fringeTrees_prefix T i h
-  rw [← fringeAt_eq_getElem h] at hz
+  obtain ⟨z, hz⟩ := dfsSeq_fringeTrees_prefix_local T i h
+  have hz' : (fringeAt T i).dfsSeq ++ z = T.dfsSeq.drop i := by
+    rw [fringeAt_eq_getElem h]
+    exact hz
   have hd : T.dfsSeq.drop (i + (fringeAt T i).vertexCount) = z := by
-    rw [← List.drop_drop, ← hz, List.drop_left' (length_dfsSeq _)]
-  rw [hd, List.append_assoc, hz, List.take_append_drop]
+    rw [← List.drop_drop, ← hz', List.drop_left' (length_dfsSeq _)]
+  rw [hd, List.append_assoc, hz', List.take_append_drop]
 
 /-! ### Splicing DFS sequences -/
 
@@ -372,12 +406,12 @@ theorem mem_cutFamily_iff {ℓ : ℕ} {A : MarkedTree} : A ∈ cutFamily ℓ ↔
 `T ↦ (Cut_ℓ(T), T_{u_{ℓ+1}(T)})`, with inverse `(A, S) ↦ A[S]`. -/
 noncomputable def cutEquiv (ℓ : ℕ) :
     {T : PlaneTree // ℓ + 1 ≤ T.vertexCount} ≃ {A : MarkedTree // A.pos = ℓ} × PlaneTree where
-  toFun T := (⟨cut ℓ T.1, cut_pos T.2⟩, fringeAt T.1 ℓ)
-  invFun p := ⟨p.1.1.graft p.2, by
-    have := p.1.1.pos_lt_vertexCount_graft p.2
-    rw [p.1.2] at this
+  toFun T := (⟨cut ℓ T.val, cut_pos T.property⟩, fringeAt T.val ℓ)
+  invFun p := ⟨p.1.val.graft p.2, by
+    have := p.1.val.pos_lt_vertexCount_graft p.2
+    rw [p.1.property] at this
     exact this⟩
-  left_inv T := Subtype.ext (graft_cut T.2)
+  left_inv T := Subtype.ext (graft_cut T.property)
   right_inv p := by
     obtain ⟨⟨A, hA⟩, S⟩ := p
     subst hA
@@ -392,7 +426,7 @@ theorem bienayme_cut_mem (μ : PMF ℕ) (ℓ : ℕ) (R : Set MarkedTree) (hR : R
       ∑' A, R.indicator (fun A => A.weight μ * bienayme μ (F A)) A := by
   set G := {T : PlaneTree | ℓ + 1 ≤ T.vertexCount ∧ cut ℓ T ∈ R ∧ fringeAt T ℓ ∈ F (cut ℓ T)}
     with hG
-  let g : {A : MarkedTree // A.pos = ℓ} × PlaneTree → PlaneTree := fun p => p.1.1.graft p.2
+  let g : {A : MarkedTree // A.pos = ℓ} × PlaneTree → PlaneTree := fun p => p.1.val.graft p.2
   have hg : Function.Injective g := by
     rintro ⟨⟨A, hA⟩, S⟩ ⟨⟨A', hA'⟩, S'⟩ h
     obtain ⟨rfl, rfl⟩ := graft_inj (hA.trans hA'.symm) h
@@ -403,7 +437,7 @@ theorem bienayme_cut_mem (μ : PMF ℕ) (ℓ : ℕ) (R : Set MarkedTree) (hR : R
     exact ⟨(⟨cut ℓ T, cut_pos hTG.1⟩, fringeAt T ℓ), graft_cut hTG.1⟩
   rw [bienayme_apply, ← hg.tsum_eq hsupp, tsum_prod']
   have key : ∀ A : {A : MarkedTree // A.pos = ℓ}, ∑' S, G.indicator (weight μ) (g (A, S)) =
-      R.indicator (fun A => A.weight μ * bienayme μ (F A)) A.1 := by
+      R.indicator (fun A => A.weight μ * bienayme μ (F A)) A.val := by
     rintro ⟨A, hA⟩
     have hmem : ∀ S, g (⟨A, hA⟩, S) ∈ G ↔ A ∈ R ∧ S ∈ F A := by
       intro S

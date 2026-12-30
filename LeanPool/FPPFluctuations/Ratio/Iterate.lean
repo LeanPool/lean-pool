@@ -94,7 +94,7 @@ private theorem iterate_exists_record_max (X : Setting.{u} 1) {M : ℝ} (hM : X.
     refine le_antisymm ?_ (hnorm t ht hL.2)
     have : Nonempty (Icc (1 : ℝ) t) := ⟨⟨1, le_rfl, ht⟩⟩
     rw [envelope, mul_comm, mul_div_cancel_right₀ _ (hp t ht).ne']
-    exact max_le hfloor (ciSup_le fun v => hmax' v v.2)
+    exact max_le hfloor (ciSup_le fun v => hmax' v v.property)
   have hsL : s < L := by
     by_contra! hLs
     exact (not_le_of_gt (heq ▸ hrise)) (hnorm s hs hLs)

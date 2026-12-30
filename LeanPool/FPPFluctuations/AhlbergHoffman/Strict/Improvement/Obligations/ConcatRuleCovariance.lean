@@ -59,13 +59,13 @@ theorem concatRule_covariance (n : ℕ+) (d : Plane)
     (hrule : ∀ ω : Config, ∃ S : ℤ → ℤ, S 0 = 0 ∧
       (∀ k : ℤ, S (k + 1) = S k + ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℤ)) ∧
       (∀ (k : ℤ) (j : ℕ), j ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length →
-        (rule ω).1.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
+        (rule ω).val.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
       (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-        (rule ω).1.2 u =
+        (rule ω).val.2 u =
           ((k : ℝ) + (u - S k) / ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℝ)) / m)) :
     ∀ ω : Config, ∀ (i : ℤ) (z' : ℤ × ℤ), toPlane z' = (n : ℝ) • ((i : ℝ) • d) →
-      ∃ k : ℤ, (∀ j : ℤ, (rule ω).1.1 (j + k) = (rule (ω ∘ Bridge.edgeShift z')).1.1 j + z') ∧
-        ∀ t : ℝ, (rule ω).1.2 (t + k) = (rule (ω ∘ Bridge.edgeShift z')).1.2 t + i := by
+      ∃ k : ℤ, (∀ j : ℤ, (rule ω).val.1 (j + k) = (rule (ω ∘ Bridge.edgeShift z')).val.1 j + z') ∧
+        ∀ t : ℝ, (rule ω).val.2 (t + k) = (rule (ω ∘ Bridge.edgeShift z')).val.2 t + i := by
   intro ω i z' hz'
   exact ConcatRuleCovarianceAux.covariance_main n d m hm z hz hzd γ rule hrule ω i z' hz'
 

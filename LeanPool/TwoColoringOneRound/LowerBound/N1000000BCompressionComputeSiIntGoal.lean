@@ -28,18 +28,18 @@ open Distributed2Coloring.LowerBound.N1000000Z
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 abbrev SiIntGoal (r : Block) (i : Var) (p q : Fin 3) : Prop :=
   let d : DirIdx := varOrbit i
-  let s : Int := N1000000Z.matGet (SiNum r i) p.1 q.1
+  let s : Int := N1000000Z.matGet (SiNum r i) p.val q.val
   let g : Nat := Nat.gcd s.natAbs D
   let s' : Int := s / (g : Int)
   let D' : Nat := D / g
-  if tTr[d.1]! = d.1 then
-    compBasisIntEntry (r := r) (d := d) p q * Int.ofNat ((blockScales[r.1]! : Q).den * D') =
-      (blockScales[r.1]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r)
+  if tTr[d.val]! = d.val then
+    compBasisIntEntry (r := r) (d := d) p q * Int.ofNat ((blockScales[r.val]! : Q).den * D') =
+      (blockScales[r.val]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r)
   else
     (compBasisIntEntry (r := r) (d := d) p q +
           compBasisIntEntry (r := r) (d := invDir d) p q) *
-        Int.ofNat ((blockScales[r.1]! : Q).den * D') =
-      (blockScales[r.1]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r)
+        Int.ofNat ((blockScales[r.val]! : Q).den * D') =
+      (blockScales[r.val]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r)
 
 end N1000000BCompressionCompute
 

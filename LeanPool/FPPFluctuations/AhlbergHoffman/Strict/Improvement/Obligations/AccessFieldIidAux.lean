@@ -250,7 +250,7 @@ theorem accessField_iid_aux
         letI : MeasurableSpace (World π.U (Bool × ℤ)) := worldMeasurableSpace π.U (Bool × ℤ)
         (∀ z : ℤ × ℤ, Measurable (accessField π S rObs z)) ∧
         iIndepFun (fun z : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} =>
-            accessField π S rObs z.1) (worldLaw P π.U (Bool × ℤ)) ∧
+            accessField π S rObs z.val) (worldLaw P π.U (Bool × ℤ)) ∧
         ∀ z z' : ℤ × ℤ, (S : ℤ) ∣ z.1 - c.1 → (S : ℤ) ∣ z.2 - c.2 →
           (S : ℤ) ∣ z'.1 - c.1 → (S : ℤ) ∣ z'.2 - c.2 →
           IdentDistrib (accessField π S rObs z) (accessField π S rObs z')
@@ -261,18 +261,19 @@ theorem accessField_iid_aux
   obtain ⟨a, b, ha, hb⟩ := hq n hqn
   let : MeasurableSpace (World π.U (Bool × ℤ)) := worldMeasurableSpace π.U (Bool × ℤ)
   have hdisj : Pairwise fun k k' : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} =>
-      Disjoint (observationRegion g n rObs k.1) (observationRegion g n rObs k'.1) :=
-    fun k k' hkk' => disjoint_observationRegion S rObs r₀ hS c k.2 k'.2 fun h => hkk' (Subtype.ext
+      Disjoint (observationRegion g n rObs k.val) (observationRegion g n rObs k'.val) :=
+    fun k k' hkk' => disjoint_observationRegion S rObs r₀ hS c k.property k'.property fun h => hkk'
+        (Subtype.ext
       h)
   have hind : iIndepFun (fun k : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} =>
-      accessField π S rObs k.1) (worldLaw P π.U (Bool × ℤ)) :=
+      accessField π S rObs k.val) (worldLaw P π.U (Bool × ℤ)) :=
     WorldLawIndep.worldLaw_indep_disjoint_aux P hPF.1 π.U (Λ := Bool × ℤ)
       (fun k : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} => observationRegion g n
-        rObs k.1)
-      hdisj (β := fun _ => ℝ) (fun k => accessField π S rObs k.1)
-      (fun k => measurable_accessField π S rObs k.1)
+        rObs k.val)
+      hdisj (β := fun _ => ℝ) (fun k => accessField π S rObs k.val)
+      (fun k => measurable_accessField π S rObs k.val)
       (fun k => Filter.Eventually.of_forall fun x => Filter.Eventually.of_forall fun y =>
-        accessField_mergeWorld π S rObs k.1 x y)
+        accessField_mergeWorld π S rObs k.val x y)
   refine ⟨fun z => measurable_accessField π S rObs z, hind, ?_⟩
   intro z z' _ _ _ _
   exact identDistrib_accessField F hPF p hp hMoment hAtom hμ π ha hb S rObs z z'

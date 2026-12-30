@@ -289,13 +289,12 @@ def stabilizerAlgEquiv (g : stabilizer Gal(L/K) w) :
     letI := mapAlgebra _ h
     Gal(w.Completion/v.Completion) :=
   letI := mapAlgebra _ h
-  { mapEquiv g.val.toRingEquiv (stabilizer_comap g) with
-    commutes' x := by
-      change map _ (stabilizer_comap g) (map _ h x) = map _ h x
-      rw [← map_comp_apply]
-      have he : (g.val : L →+* L).comp (algebraMap K L) = algebraMap K L :=
-        RingHom.ext g.val.commutes
-      simp only [he] }
+  .ofCommutes (mapEquiv g.val.toRingEquiv (stabilizer_comap g)) fun x => by
+    change map _ (stabilizer_comap g) (map _ h x) = map _ h x
+    rw [← map_comp_apply]
+    have he : (g.val : L →+* L).comp (algebraMap K L) = algebraMap K L :=
+      RingHom.ext g.val.commutes
+    simp only [he]
 
 open scoped Classical in
 lemma stabilizerAlgEquiv_apply (g : stabilizer Gal(L/K) w) (x) :

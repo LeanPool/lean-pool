@@ -81,12 +81,12 @@ theorem infra_10_7_st_known (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     have hM'c : D.lam0 ≤ Model.card M' :=
       hBc.trans (Cardinal.mk_le_of_injective b.injective)
     let pre : {j : Fin ys.length // j < i} → M'.carrier :=
-      fun j => Classical.choose (hprev j.1 j.2)
+      fun j => Classical.choose (hprev j.val j.property)
     obtain ⟨M'', c, hM'', hc, hM''c, hcov'⟩ := exists_strong_hull_exact_card K D.lam0 hls0 hinf
       M' hM' hM'c (Set.range (b.comp sA) ∪ Set.range pre) (by
         refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hinf ?_ ?_)
         · exact (Cardinal.mk_range_le).trans (by simpa [Model.card] using hAc.le)
-        · exact ((Set.finite_range pre).lt_aleph0.le).trans hinf)
+        · exact ((Set.finite_range pre).mk_lt_aleph0.le).trans hinf)
     have hbA : ∀ x, ∃ y, c y = (b.comp sA) x := fun x => hcov' _ (Or.inl ⟨x, rfl⟩)
     refine ⟨M'', k.comp c, factorEmbedding (b.comp sA) c hbA, hM'', K.strong_trans _ _ hc hk,
       strongFactorEmbedding (b.comp sA) c (K.strong_trans _ _ hsA hb) hc hbA, hM''c, ?_, ?_, ?_⟩

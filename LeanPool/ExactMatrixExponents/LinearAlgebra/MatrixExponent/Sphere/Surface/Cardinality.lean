@@ -330,7 +330,7 @@ theorem Move.exit (u : Move s) (p l : ℕ) [ExpChar F p] {src dst : E → V}
     have h := u.ready; rw [← hL] at h; exact h
   have old := cross_terms (g := g) p l rfl hv u.atCell w i L R u.mover a u.clock
     vhere hw ne rfl rfl u.role hc ready fits vl vr other
-    (fun k hk => (mem_sdiff.mp (hu' k.2)).2 (List.mem_toFinset.mpr (hL ▸ hk)))
+    (fun k hk => (mem_sdiff.mp (hu' k.property)).2 (List.mem_toFinset.mpr (hL ▸ hk)))
     (fun k hk => (mem_sdiff.mp (hw' (hf k))).2 (List.mem_toFinset.mpr (hw.symm ▸ hk)))
   apply old.mono
   exact hop_card ((s.scene.level i + u.mover.a + L.base.bigA s.scene.level) / 2)

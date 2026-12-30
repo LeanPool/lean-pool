@@ -228,8 +228,8 @@ theorem AnalyticDerivativeTail.analytic_factorial_shift
 theorem AnalyticDerivativeTail.torusCharacter_line_eq_local {n : ℕ} (i : Fin (n + 1))
     (k : Fin (n + 1) → ℤ) (z : Vec n) (t : ℝ) :
     Torus.torusCharacter k (i.insertNth t z) =
-      fourier (-(k i)) (t : UnitAddCircle) *
-        ∏ j : Fin n, fourier (-(k (i.succAbove j)))
+      AddCircle.fourier (-(k i)) (t : UnitAddCircle) *
+        ∏ j : Fin n, AddCircle.fourier (-(k (i.succAbove j)))
           (z j : UnitAddCircle) := by
   simp [Torus.torusCharacter, UnitAddTorus.mFourier,
     ContinuousMap.coe_mk, Torus.toUnitTorus, i.prod_univ_succAbove]
@@ -240,12 +240,12 @@ theorem AnalyticDerivativeTail.torusCharacter_line_hasDerivAt_local {n : ℕ}
       ((-2 * Real.pi * Complex.I * (k i : ℂ)) *
         Torus.torusCharacter k (i.insertNth t z)) t := by
   let c : ℂ := ∏ j : Fin n,
-    fourier (-(k (i.succAbove j))) (z j : UnitAddCircle)
+    AddCircle.fourier (-(k (i.succAbove j))) (z j : UnitAddCircle)
   have hline : ∀ s, Torus.torusCharacter k (i.insertNth s z) =
-      fourier (-(k i)) (s : UnitAddCircle) * c := by
+      AddCircle.fourier (-(k i)) (s : UnitAddCircle) * c := by
     intro s
     simpa [c] using AnalyticDerivativeTail.torusCharacter_line_eq_local i k z s
-  have h := (hasDerivAt_fourier_neg (T := 1) (k i) t).mul_const c
+  have h := (AddCircle.hasDerivAt_fourier_neg (T := 1) (k i) t).mul_const c
   convert h using 1
   · exact funext hline
   · rw [hline t]

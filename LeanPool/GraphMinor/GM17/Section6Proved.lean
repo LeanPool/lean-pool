@@ -226,7 +226,7 @@ theorem Portrayal.restrictQuotient_walk_lift {α : Type u} {β : Type v} {G : Hy
     ∃ W' : (π.cellGraph c ∩ B).skeleton.Walk u v,
       W'.support = W.support ∧ {z | z ∈ W'.support} ⊆ (π.cellGraph c).vertexSet \ A.vertexSet := by
   classical
-  have huG : u ∈ G.vertexSet := (π.cellGraph_le c hc).1 hu.1
+  have huG : u ∈ G.vertexSet := (π.cellGraph_le c hc).vertexSet_subset hu.1
   have huAB : u ∈ A.vertexSet ∪ B.vertexSet := hsep.vertexSet_union ▸ huG
   have huB : u ∈ B.vertexSet := huAB.resolve_left hu.2
   have huZ : u ∉ A.vertexSet ∩ B.vertexSet := fun hZ => hu.2 hZ.1
@@ -368,26 +368,26 @@ private theorem disjoint_paths_with_one_extra {α : Type*} {g : SimpleGraph α}
     (hQ_sub : ∀ i, {z | z ∈ (Q i).walk.support} ⊆ Aᶜ)
     (hQ_extra : {z | z ∈ Q_extra.walk.support} ⊆ A) :
     let Q_all : Fin (p + 1) → PathFromTo g U V :=
-      fun i => if h : i.1 < p then Q ⟨i.1, h⟩ else Q_extra
+      fun i => if h : i.val < p then Q ⟨i.val, h⟩ else Q_extra
     Pairwise fun i j => Disjoint {z | z ∈ (Q_all i).walk.support}
       {z | z ∈ (Q_all j).walk.support} := by
   dsimp only
   intro i j hij
   refine Set.disjoint_left.mpr fun z hzi hzj => ?_
-  change z ∈ (if h : i.1 < p then Q ⟨i.1, h⟩ else Q_extra).walk.support at hzi
-  change z ∈ (if h : j.1 < p then Q ⟨j.1, h⟩ else Q_extra).walk.support at hzj
-  by_cases hi : i.1 < p <;> by_cases hj : j.1 < p
+  change z ∈ (if h : i.val < p then Q ⟨i.val, h⟩ else Q_extra).walk.support at hzi
+  change z ∈ (if h : j.val < p then Q ⟨j.val, h⟩ else Q_extra).walk.support at hzj
+  by_cases hi : i.val < p <;> by_cases hj : j.val < p
   · rw [dite_eq_left hi] at hzi
     rw [dite_eq_left hj] at hzj
-    have hij' : (⟨i.1, hi⟩ : Fin p) ≠ ⟨j.1, hj⟩ :=
+    have hij' : (⟨i.val, hi⟩ : Fin p) ≠ ⟨j.val, hj⟩ :=
       fun h => hij (Fin.ext (Fin.mk.inj_iff.mp h))
     exact Set.disjoint_left.mp (hQ_disj hij') hzi hzj
   · rw [dite_eq_left hi] at hzi
     rw [dite_eq_right hj] at hzj
-    exact hQ_sub ⟨i.1, hi⟩ hzi (hQ_extra hzj)
+    exact hQ_sub ⟨i.val, hi⟩ hzi (hQ_extra hzj)
   · rw [dite_eq_right hi] at hzi
     rw [dite_eq_left hj] at hzj
-    exact hQ_sub ⟨j.1, hj⟩ hzj (hQ_extra hzi)
+    exact hQ_sub ⟨j.val, hj⟩ hzj (hQ_extra hzi)
   · exact hij (Fin.ext (by omega))
 
 private theorem ncard_endsets_ge_of_disjoint_paths {α : Type*} {g : SimpleGraph α}
@@ -461,7 +461,7 @@ theorem theorem_6_5_walk_subset
   obtain ⟨c', hc', hc'Θ, hc'warp⟩ := π.exists_cell_cellWarp_eq_warpAt hΘ hΘ_arc
   set Z := A.vertexSet ∩ B.vertexSet
   have hsep := h𝒯.isSeparation hAB
-  have hZ_sub : Z ⊆ G.vertexSet := inter_subset_left.trans hsep.left_le.1
+  have hZ_sub : Z ⊆ G.vertexSet := inter_subset_left.trans hsep.left_le.vertexSet_subset
   have hZ_le : (A.vertexSet ∩ B.vertexSet).ncard ≤ z := by
     change (A ∩ B).vertexSet.ncard ≤ z
     exact hord
@@ -588,8 +588,8 @@ theorem theorem_6_5_walk_subset
     refine ⟨c, hc, hcΘ, m₁, m₂, hm_ne, htilde_m, hm₁_dom'.1, hm₂_dom'.1, hm₁_dom'.2, hm₂_dom'.2,
       ?_, hm₁_card, hm₂_card, hp_ge2⟩
     intro u₀ hu₀ v₀ hv₀ W_c hW_sub
-    let W_cp := W_c.toPath.1
-    have hW_cp_path : W_cp.IsPath := W_c.toPath.2
+    let W_cp := W_c.toPath.val
+    have hW_cp_path : W_cp.IsPath := W_c.toPath.property
     have hW_cp_supp_A : {z | z ∈ W_cp.support} ⊆ A.vertexSet :=
       fun z hz => hW_sub (SimpleGraph.Walk.support_toPath_subset_support W_c hz)
     let Q_extra : PathFromTo (π.cellGraph c).skeleton (π.borderPlus m₁) (π.borderPlus m₂) :=
@@ -606,7 +606,7 @@ theorem theorem_6_5_walk_subset
     choose Q hQ_first hQ_last hQ_supp hQ_sub using hlift_linkage
     let Q_all : Fin (p + 1) →
         PathFromTo (π.cellGraph c).skeleton (π.borderPlus m₁) (π.borderPlus m₂) :=
-      fun i => if h : i.1 < p then Q ⟨i.1, h⟩ else Q_extra
+      fun i => if h : i.val < p then Q ⟨i.val, h⟩ else Q_extra
     have hQ_all_disj : Pairwise fun i j =>
         Disjoint {z | z ∈ (Q_all i).walk.support} {z | z ∈ (Q_all j).walk.support} := by
       apply disjoint_paths_with_one_extra Q Q_extra _ _ hW_cp_supp_A
@@ -626,9 +626,9 @@ theorem theorem_6_5_walk_subset
       hspec_c.2.2 (by omega) (by omega) Q_all hQ_all_disj
     dsimp only [Q_all] at hfirst_i hlast_i
     split_ifs at hfirst_i hlast_i with hi
-    · exact hP_not_pair ⟨i.1, hi⟩
-        ((hQ_first ⟨i.1, hi⟩).symm.trans hfirst_i)
-        ((hQ_last ⟨i.1, hi⟩).symm.trans hlast_i)
+    · exact hP_not_pair ⟨i.val, hi⟩
+        ((hQ_first ⟨i.val, hi⟩).symm.trans hfirst_i)
+        ((hQ_last ⟨i.val, hi⟩).symm.trans hlast_i)
     · have hu₀_A : u₀ ∈ A.vertexSet := hW_cp_supp_A W_cp.start_mem_support
       exact hm₁_dom'.2 (hfirst_i ▸ hu₀_A)
 
@@ -804,8 +804,7 @@ $\Sigma$-normal $I$-arc with ends $n_1, n_2$ and with $|F \cap dom(\gamma)| \le 
 $\Delta$ be as in (6.3). Then $\beta(n_1 +) \cap \beta(n_2 +) \subseteq \beta(n+)$ for all $n \in
 N(\Gamma) \cap \Delta \cap bd(\Sigma)$." (The paper writes "$\Sigma$-normal" for
 "$\Gamma$-normal".) -/
-theorem theorem_6_7_proof
-    {α : Type u} {β : Type v} {G : Hypergraph α β}
+theorem theorem_6_7_proof {α : Type u} {β : Type v} {G : Hypergraph α β}
     {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p z : ℕ}
     (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G) (hT : π.IsCentral 𝒯)
     (hwarp : π.warp ≤ p) (hred : π.IsRedundant 𝒯 θ z)
@@ -837,8 +836,7 @@ theorem theorem_6_7_proof
     GraphMinor.GM17.normalIArcDiscPainting π.S π.isSurface π.Γ F Δ Θ n₁ n₂ hnorm hF hFbd hΘ hn₁Θ
       hn₂Θ hΔ hF_bd hbd_sub
   set q := π.warpAt Θ
-  have hq_pos : 1 ≤ q :=
-    theorem_5_1_proof π hT (hred.isZeroRedundant h𝒯) hΘ
+  have hq_pos : 1 ≤ q := theorem_5_1_proof π hT (hred.isZeroRedundant h𝒯) hΘ
   let I₁ := {c ∈ π.Γ.C | c ⊆ Δ}
   let I₂ := π.Γ.C \ I₁
   have hI₁_sub : I₁ ⊆ π.Γ.C := fun _ hc => hc.1
@@ -850,10 +848,9 @@ theorem theorem_6_7_proof
     have hw_inter : w ∈ (π.cellsUnion I₁ ∩ π.cellsUnion I₂).vertexSet := by
       rcases hw with ⟨hw₁, e, ⟨heG, he_not₁⟩, hew⟩
       obtain ⟨c₂, hc₂, hec₂⟩ := π.p1_edge e heG
-      have hc₂_I₂ : c₂ ∈ I₂ :=
-        ⟨hc₂, fun hc₂_I₁ => he_not₁ (mem_biUnion ⟨hc₂_I₁, hc₂⟩ hec₂)⟩
+      have hc₂_I₂ : c₂ ∈ I₂ := ⟨hc₂, fun hc₂_I₁ => he_not₁ (mem_biUnion ⟨hc₂_I₁, hc₂⟩ hec₂)⟩
       have hwc₂ : w ∈ (π.cellGraph c₂).vertexSet := by
-        have hends := (π.cellGraph_le c₂ hc₂).3 e hec₂
+        have hends := (π.cellGraph_le c₂ hc₂).ends_eq e hec₂
         exact (π.cellGraph c₂).vertex_mem_of_inc
           (by change w ∈ (π.cellGraph c₂).ends e; rw [← hends]; exact hew)
       exact ⟨hw₁, mem_biUnion ⟨hc₂_I₂, hc₂⟩ hwc₂⟩
@@ -880,12 +877,9 @@ theorem theorem_6_7_proof
       rcases hn_pair with rfl | rfl
       · exact Or.inl (Or.inl hwn)
       · exact Or.inl (Or.inr hwn)
-  have hn₁_card : (π.borderSet n₁).ncard ≤ p :=
-    (π.ncard_borderSet_le_warp hn₁_bd).trans hwarp
-  have hn₂_card : (π.borderSet n₂).ncard ≤ p :=
-    (π.ncard_borderSet_le_warp hn₂_bd).trans hwarp
-  have hFγ_fin : (F ∩ π.domγ).Finite :=
-    (π.Γ.finite_N.subset π.domγ_subset).inter_of_right F
+  have hn₁_card : (π.borderSet n₁).ncard ≤ p := (π.ncard_borderSet_le_warp hn₁_bd).trans hwarp
+  have hn₂_card : (π.borderSet n₂).ncard ≤ p := (π.ncard_borderSet_le_warp hn₂_bd).trans hwarp
+  have hFγ_fin : (F ∩ π.domγ).Finite := (π.Γ.finite_N.subset π.domγ_subset).inter_of_right F
   have hatt_le : (attachments G (π.areaGraph Δ)).ncard ≤ z - 1 := by
     have hfin_u : (π.borderSet n₁ ∪ π.borderSet n₂ ∪ π.nodeVertex '' (F ∩ π.domγ)).Finite :=
       ((π.borderSet_finite hn₁_bd).union (π.borderSet_finite hn₂_bd)).union (hFγ_fin.image _)
@@ -898,7 +892,7 @@ theorem theorem_6_7_proof
     have hvc₁ : v ∈ (π.cellGraph c₁).vertexSet :=
       π.borderPlus_subset_cellGraph hc₁ hc₁bd hn₁_c₁ hv₁
     exact mem_biUnion ⟨⟨hc₁, hc₁Δ⟩, hc₁⟩ hvc₁
-  have hvG : v ∈ G.vertexSet := (π.cellsUnion_le I₁).1 hv_in_Δ
+  have hvG : v ∈ G.vertexSet := (π.cellsUnion_le I₁).vertexSet_subset hv_in_Δ
   let u : α :=
     if h : ∃ n ∈ π.Γ.N ∩ Θ ∩ π.domγ, π.nodeVertex n = v ∧ (π.borderSet n).Nonempty then
       Classical.choose (Classical.choose_spec h).2.2
@@ -939,8 +933,7 @@ theorem theorem_6_7_proof
     rw [separationOrder_complSubhypergraph]
     exact hatt_A_le
   have hAB : (A, B) ∈ 𝒯 := theorem_4_1_i h𝒯 hsmall_A hsep_AB (by omega)
-  rcases theorem_6_5_proof h𝒯 π hT hwarp hred hθ hAB hord_AB hΘ rfl with
-    ⟨n, hn, hcard, hdisj⟩ |
+  rcases theorem_6_5_proof h𝒯 π hT hwarp hred hθ hAB hord_AB hΘ rfl with ⟨n, hn, hcard, hdisj⟩ |
     ⟨c, hc, hcΘ, m₁, m₂, _, htilde, hm₁_dom, hm₂_dom, hm₁_notA, hm₂_notA, hno_walk, _, _, _⟩
   · have hΘ_arc : IsOArc Θ := (GraphMinor.Surface.cuff_statement.{0} π.S π.isSurface).2.2 Θ hΘ
     obtain ⟨E⟩ := π.Γ.exists_cuffEnumeration hΘ hΘ_arc
@@ -969,8 +962,7 @@ theorem theorem_6_7_proof
       exact hp7.resolve_left hvn'
     rcases hvn with hvn_bs | ⟨hn_dom, hEq_v⟩
     · exact Set.disjoint_left.mp hdisj hvn_bs hvA
-    · have hex : ∃ m ∈ π.Γ.N ∩ Θ ∩ π.domγ,
-          π.nodeVertex m = v ∧ (π.borderSet m).Nonempty :=
+    · have hex : ∃ m ∈ π.Γ.N ∩ Θ ∩ π.domγ, π.nodeVertex m = v ∧ (π.borderSet m).Nonempty :=
         ⟨E.node i, ⟨hn, hn_dom⟩, hEq_v.symm, hbs_ne⟩
       have hu_mem : u ∈ π.borderSet (E.node i) := by
         dsimp only [u]
@@ -991,8 +983,7 @@ theorem theorem_6_7_proof
       exact hm₁_notA (Or.inl (mem_biUnion ⟨⟨hc, hcΔ⟩, hc⟩ hvc))
     obtain ⟨hn'Θ, hord₁⟩ := hord_Θ n' hn' c hc hcΘ hc_not_Δ m₁ hm₁_t
     obtain ⟨_, hord₂⟩ := hord_Θ n' hn' c hc hcΘ hc_not_Δ m₂ hm₂_t
-    have hvm₁ : v ∈ π.borderPlus m₁ :=
-      (π.p7 Θ hΘ n₁ ⟨hn₁_bd.1, hn₁Θ⟩ n' ⟨hn'.1.1, hn'Θ⟩
+    have hvm₁ : v ∈ π.borderPlus m₁ := (π.p7 Θ hΘ n₁ ⟨hn₁_bd.1, hn₁Θ⟩ n' ⟨hn'.1.1, hn'Θ⟩
         n₂ ⟨hn₂_bd.1, hn₂Θ⟩ m₁ hm₁_Θ hord₁ v hv₁ hv₂).resolve_left hvn'
     have hvm₂ : v ∈ π.borderPlus m₂ :=
       (π.p7 Θ hΘ n₁ ⟨hn₁_bd.1, hn₁Θ⟩ n' ⟨hn'.1.1, hn'Θ⟩

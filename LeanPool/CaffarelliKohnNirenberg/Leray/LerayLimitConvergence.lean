@@ -105,7 +105,7 @@ theorem lerayLimit_spaceTime_outputs
     have hdiff : MemLp (F n - u) (ENNReal.ofReal 3)
         ((volume : Measure ParabolicPoint).restrict
           (spaceTimeSet Set.univ (Ioo 0 T))) := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_pos (by norm_num)]
       exact hn.trans (by norm_num)
     have heq : u = F n - (F n - u) := by
       funext z

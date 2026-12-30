@@ -7,7 +7,6 @@ module
 
 public import LeanPool.Egrs75.DigitAtToolkit
 import LeanPool.Egrs75.RoundUp
-import Mathlib.Data.Finset.Attr
 
 /-!
 The HIGH-case clearing: when the floor `N` lies below `q^j` (the scale of the

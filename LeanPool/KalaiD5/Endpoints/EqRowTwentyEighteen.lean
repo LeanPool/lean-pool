@@ -113,7 +113,7 @@ theorem false_of_twenty_eighteen_shore [FiniteDimensional ℝ E] {X : Set E}
       | h G =>
         rw [pairCharge_eq_pairLift, pairLift_mk] at hπu ⊢
         rw [pairLift_mk]
-        exact (charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr G.2 hπu).1
+        exact (charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr G.property hπu).1
     · exfalso
       have hmem : π ∈ {π : AntipodalPairs X 5 | IsSourcePair π} := hs
       rw [hsrc] at hmem
@@ -145,7 +145,7 @@ theorem false_of_twenty_eighteen_shore [FiniteDimensional ℝ E] {X : Set E}
     rw [pairLift_mk] at h1
     omega
   -- Step 4: the receivers of `F` lie in `N \ {ν₁}`
-  have hrec : ∀ π ∈ ridgeReceivers F.1, π ∈ N.erase (Quotient.mk (antipodalSetoid X 5) F) := by
+  have hrec : ∀ π ∈ ridgeReceivers F.val, π ∈ N.erase (Quotient.mk (antipodalSetoid X 5) F) := by
     intro π hπ
     have h1 := ridgeReceivers_subset_compl_star hX hfull hc h5 h18 hF₀ hA hK4 hu F
       ((hmemN _).1 hν₁N) hπ
@@ -154,10 +154,10 @@ theorem false_of_twenty_eighteen_shore [FiniteDimensional ℝ E] {X : Set E}
   have h9 : (extremePoints ℝ ((F : Face X) : Set E)).ncard ≤ 9 := by
     have := two_mul_ncard_facet_le hX hfull hc h5 F
     omega
-  have hjoint := joint_ridge_moments_le_finsum_pairCharge hX hfull hc h5 F.2 h9 fun π hπ ↦
+  have hjoint := joint_ridge_moments_le_finsum_pairCharge hX hfull hc h5 F.property h9 fun π hπ ↦
     ⟨hzN π (Finset.mem_of_mem_erase (hrec π hπ)) (Finset.ne_of_mem_erase (hrec π hπ)),
       (hNnode π (Finset.mem_of_mem_erase (hrec π hπ))).2⟩
-  have hsub : ∑ᶠ π ∈ ridgeReceivers F.1, pairCharge π ≤
+  have hsub : ∑ᶠ π ∈ ridgeReceivers F.val, pairCharge π ≤
       ∑ π ∈ N.erase (Quotient.mk (antipodalSetoid X 5) F), pairCharge π := by
     rw [finsum_mem_eq_toFinset_sum]
     exact Finset.sum_le_sum_of_subset_of_nonneg (fun π hπ ↦ hrec π (Set.mem_toFinset.1 hπ))

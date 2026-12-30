@@ -122,8 +122,8 @@ theorem conj_mem {x : ℂ} (hx : x ∈ hexPair.lattice) :
 
 /-- Multiplication by `ρ` as a self-equivalence of the lattice. -/
 @[expose] noncomputable def rotEquiv : hexPair.lattice ≃ hexPair.lattice where
-  toFun x := ⟨rho * x, rho_mul_mem x.2⟩
-  invFun x := ⟨(1 - rho) * x, one_sub_rho_mul_mem x.2⟩
+  toFun x := ⟨rho * x, rho_mul_mem x.property⟩
+  invFun x := ⟨(1 - rho) * x, one_sub_rho_mul_mem x.property⟩
   left_inv x := Subtype.ext (by
     simp only; rw [← mul_assoc, mul_comm (1 - rho), rho_mul_one_sub, one_mul])
   right_inv x := Subtype.ext (by
@@ -131,8 +131,8 @@ theorem conj_mem {x : ℂ} (hx : x ∈ hexPair.lattice) :
 
 /-- Complex conjugation as a self-equivalence of the lattice. -/
 @[expose] noncomputable def conjEquiv : hexPair.lattice ≃ hexPair.lattice where
-  toFun x := ⟨(starRingEnd ℂ) x, conj_mem x.2⟩
-  invFun x := ⟨(starRingEnd ℂ) x, conj_mem x.2⟩
+  toFun x := ⟨(starRingEnd ℂ) x, conj_mem x.property⟩
+  invFun x := ⟨(starRingEnd ℂ) x, conj_mem x.property⟩
   left_inv x := Subtype.ext (by simp)
   right_inv x := Subtype.ext (by simp)
 

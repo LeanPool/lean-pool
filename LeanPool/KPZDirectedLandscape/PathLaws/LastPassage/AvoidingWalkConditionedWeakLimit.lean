@@ -27,7 +27,7 @@ private theorem bridgeUnitTime_surjective {T : ℝ} (hT : 0 < T) :
     Function.Surjective (bridgeUnitTime hT) := by
   -- Divide physical time by the duration to recover its unit parameter.
   intro t
-  refine ⟨⟨t.val / T, div_nonneg t.2.1 hT.le, (div_le_one hT).2 t.2.2⟩, ?_⟩
+  refine ⟨⟨t.val / T, div_nonneg t.property.1 hT.le, (div_le_one hT).2 t.property.2⟩, ?_⟩
   apply Subtype.ext
   change 0 + (T - 0) * (t.val / T) = t.val
   field_simp

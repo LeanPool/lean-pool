@@ -157,7 +157,7 @@ private lemma edgeCount_9 : edgeCount n = 3024 := by
   have : edgeCount n = (9 : Nat).descFactorial 4 := by
     have : Fintype.card (Edge n) = Fintype.card (Fin 4 ↪ Sym n) :=
       Fintype.card_congr
-        { toFun := fun e => ⟨e.1, e.2⟩
+        { toFun := fun e => ⟨e.val, e.property⟩
           invFun := fun x => ⟨x, x.injective⟩
           left_inv := by intro e; apply Subtype.ext; funext i; rfl
           right_inv := by intro x; ext i; rfl }
@@ -293,7 +293,7 @@ private lemma edgeCount_eq_descFactorial : edgeCount n = n.descFactorial 4 := by
   have :
       Fintype.card (Edge n) = Fintype.card (Fin 4 ↪ Sym n) :=
     Fintype.card_congr
-      { toFun := fun e => ⟨e.1, e.2⟩
+      { toFun := fun e => ⟨e.val, e.property⟩
         invFun := fun x => ⟨x, x.injective⟩
         left_inv := by intro e; apply Subtype.ext; funext i; rfl
         right_inv := by intro x; ext i; rfl }
@@ -431,10 +431,10 @@ theorem monoFraction_f_le_one_quarter : monoFraction (f (n := n) hn) ≤ (1 : �
     -- For `n ≥ 5`, the set of edges is nonempty (take `0,1,2,3`).
     have hn4 : 4 ≤ n := le_trans (by decide : 4 ≤ 5) hn
     let e0 : Edge n :=
-      ⟨fun i => ⟨i.1, lt_of_lt_of_le i.2 hn4⟩, by
+      ⟨fun i => ⟨i.val, lt_of_lt_of_le i.isLt hn4⟩, by
         intro i j hij
         apply Fin.ext
-        exact congrArg (fun x : Fin n => x.1) hij⟩
+        exact congrArg (fun x : Fin n => x.val) hij⟩
     have : Nonempty (Edge n) := ⟨e0⟩
     have : 0 < Fintype.card (Edge n) := Fintype.card_pos_iff.2 this
     simpa [edgeCount] using (show (0 : ℚ) < (Fintype.card (Edge n) : ℚ) from by exact_mod_cast this)

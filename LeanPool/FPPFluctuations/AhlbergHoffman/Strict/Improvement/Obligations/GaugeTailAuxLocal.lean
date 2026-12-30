@@ -90,7 +90,7 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 /-- The level of the occurrence at offset `v` from the first cut at `⌊lo⌋`. -/
 noncomputable def lvl (π : RoadPair P g n) (c : RoadCopy Λ) (lo : ℝ) (w : World π.U Λ) (v : ℝ) : ℝ
 :=
-  (copyWalk π c w).1.2 (copyCut π c w (⌊lo⌋ : ℝ) + v)
+  (copyWalk π c w).val.2 (copyCut π c w (⌊lo⌋ : ℝ) + v)
 
 /-- The occurrence at offset `v` from the first cut at `⌊lo⌋` has its level in `[lo, hi]`. -/
 def InWindow (π : RoadPair P g n) (c : RoadCopy Λ) (lo hi : ℝ) (w : World π.U Λ) (v : ℝ) : Prop :=
@@ -185,10 +185,10 @@ whole family.
 -/
 theorem zFam_le_of_bounds (π : RoadPair P g n) (S : Finset (RoadCopy Λ)) (lo hi : RoadCopy Λ → ℝ)
     (x : World π.U Λ) (B : ℝ≥0∞)
-    (hG : ∀ c ∈ S, ∀ u : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
+    (hG : ∀ c ∈ S, ∀ u : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
       ENNReal.ofReal |gaugeAt π c x u| ≤ B)
-    (hE : ∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-      lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+    (hE : ∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+      lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
       ENNReal.ofReal |signedExcess f.h n x.1 (copyWalk π c x) u u'| ≤ B) :
     ∀ i, zFam π S lo hi i x ≤ B := by
   classical
@@ -216,14 +216,14 @@ windows.
 -/
 theorem bounds_of_zFam_le (π : RoadPair P g n) (S : Finset (RoadCopy Λ)) (lo hi : RoadCopy Λ → ℝ)
     (x : World π.U Λ) (B : ℝ≥0∞) (h : ∀ i, zFam π S lo hi i x ≤ B) :
-    (∀ c ∈ S, ∀ u : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
+    (∀ c ∈ S, ∀ u : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
       ENNReal.ofReal |gaugeAt π c x u| ≤ B) ∧
-    (∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-      lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+    (∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+      lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
       ENNReal.ofReal |signedExcess f.h n x.1 (copyWalk π c x) u u'| ≤ B) := by
   classical
   have hlvl : ∀ (c : RoadCopy Λ) (u : ℝ), lvl π c (lo c) x (u - copyCut π c x (⌊lo c⌋ : ℝ)) =
-      (copyWalk π c x).1.2 u := by
+      (copyWalk π c x).val.2 u := by
     intro c u
     unfold lvl
     rw [add_sub_cancel]

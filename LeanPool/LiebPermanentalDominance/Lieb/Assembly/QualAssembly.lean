@@ -12,6 +12,7 @@ public import LeanPool.LiebPermanentalDominance.Lieb.Rep.SchurWeyl
 public import LeanPool.LiebPermanentalDominance.Lieb.Assembly.HeavyLightSplit
 
 import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Data.Fin.Tuple.Sort
 
 /-!
 # The qualitative assembly in `paper/paper.tex`
@@ -172,15 +173,15 @@ theorem exists_fin_gram_of_support {X : Type*} [Fintype X] (w : Fin n → X → 
     [DecidablePred p] (hw : ∀ i x, ¬ p x → w i x = 0) :
     ∃ q : Fin n → Fin (Fintype.card {x // p x}) → ℂ,
       ∀ i l, ∑ x, w i x * star (w l x) = ∑ r, q i r * star (q l r) := by
-  refine ⟨fun i r => w i ((Fintype.equivFin {x // p x}).symm r).1, fun i l => ?_⟩
-  have h1 : ∑ r, w i ((Fintype.equivFin {x // p x}).symm r).1 *
-      star (w l ((Fintype.equivFin {x // p x}).symm r).1) =
-      ∑ y : {x // p x}, w i y.1 * star (w l y.1) :=
+  refine ⟨fun i r => w i ((Fintype.equivFin {x // p x}).symm r).val, fun i l => ?_⟩
+  have h1 : ∑ r, w i ((Fintype.equivFin {x // p x}).symm r).val *
+      star (w l ((Fintype.equivFin {x // p x}).symm r).val) =
+      ∑ y : {x // p x}, w i y.val * star (w l y.val) :=
     Equiv.sum_comp (Fintype.equivFin {x // p x}).symm
-      (fun y : {x // p x} => w i y.1 * star (w l y.1))
+      (fun y : {x // p x} => w i y.val * star (w l y.val))
   rw [h1, ← Fintype.sum_subtype_add_sum_subtype p (fun x => w i x * star (w l x))]
-  have h0 : ∑ x : {x // ¬ p x}, w i x.1 * star (w l x.1) = 0 :=
-    Finset.sum_eq_zero fun x _ => by rw [hw i x.1 x.2, zero_mul]
+  have h0 : ∑ x : {x // ¬ p x}, w i x.val * star (w l x.val) = 0 :=
+    Finset.sum_eq_zero fun x _ => by rw [hw i x.val x.property, zero_mul]
   rw [h0, add_zero]
 
 /-- The pinching inequality `Q ≼ 2 Q_HH ⊕ 2 Q_LL`. -/
@@ -759,28 +760,19 @@ private theorem light_band_offDiag_frob {A U : Matrix (Fin n) (Fin n) ℂ}
 `Q ≼ 2 Q_HH ⊕ 2 Q_LL` in place of the `ε`-split). Six bands `(τ^{4s+4}, τ^{4s+8}]` cover the
 spectrum above `τ⁴`; the heavy parts form the low-rank spike `Qtot`, and the bulk together with the
 light parts forms `Ptot`. -/
-theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
-    (hdiag : ∀ i, A i i = 1) {u₀ τ : ℝ} (hτ : τ = Real.exp u₀) (hlogn : Real.log n = 48 * u₀)
-    (hu₀ : 2 ≤ u₀) (hτ0 : 1029 ≤ τ) (hP : u₀ ^ 2 ≤ Real.log A.permanent.re)
-    (hop : ∀ j, hA.isHermitian.eigenvalues j ≤ τ ^ 28) :
-    ∃ (k : ℕ) (Ptot Qtot : Matrix (Fin n) (Fin n) ℂ) (q : Fin n → Fin k → ℂ)
-      (Hall : Finset (Fin n)) (TG : ℝ),
-      Ptot.PosSemidef ∧ (Ptot + Qtot - A).PosSemidef ∧
-      (∀ i j, Qtot i j = ∑ r, q i r * star (q j r)) ∧
-      TG ≤ 12 * Real.log A.permanent.re / u₀ ∧
-      (k : ℝ) * τ ^ 4 ≤ TG ∧
-      ∑ i, (Qtot i i).re ≤ 2 * TG ∧
-      (∀ i, i ∉ Hall → Qtot i i = 0) ∧
-      (Hall.card : ℝ) ≤ 6 * (Real.log A.permanent.re / u₀) ∧
-      ∑ i, max ((Ptot i i).re - 1) 0 ≤
-        6 * (Real.exp (1 + Real.eulerMascheroniConstant) *
-          (3 * τ / u₀ + Real.exp 1 * (1 + 48 * u₀)) * (TG / τ ^ 4)) ∧
-      ∑ i, ∑ j, (if i = j then 0 else ‖Ptot i j‖ ^ 2) ≤
-        2 * ((1 + max 1 ((8 - 1) ^ 2)) / (47 / 2000 : ℝ) * Real.log A.permanent.re +
-          2 * τ ^ 4 * (12 * Real.log A.permanent.re /
-            Real.log (1 + (8 / 1029 : ℝ) * (2 - 1))) + TG / τ ^ 4) +
-        2 * 6 * (6 * (4 * (τ ^ 4 * TG * (Real.exp (1 + Real.eulerMascheroniConstant) *
-          (3 * τ / u₀ + Real.exp 1 * (1 + 48 * u₀)))))) := by
+theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef) (hdiag : ∀ i, A i i
+    = 1) {u₀ τ : ℝ} (hτ : τ = Real.exp u₀) (hlogn : Real.log n = 48 * u₀) (hu₀ : 2 ≤ u₀) (hτ0 :
+    1029 ≤ τ) (hP : u₀ ^ 2 ≤ Real.log A.permanent.re) (hop : ∀ j, hA.isHermitian.eigenvalues j ≤ τ
+    ^ 28) : ∃ (k : ℕ) (Ptot Qtot : Matrix (Fin n) (Fin n) ℂ) (q : Fin n → Fin k → ℂ) (Hall :
+    Finset (Fin n)) (TG : ℝ), Ptot.PosSemidef ∧ (Ptot + Qtot - A).PosSemidef ∧ (∀ i j, Qtot i j =
+    ∑ r, q i r * star (q j r)) ∧ TG ≤ 12 * Real.log A.permanent.re / u₀ ∧ (k : ℝ) * τ ^ 4 ≤ TG ∧ ∑
+    i, (Qtot i i).re ≤ 2 * TG ∧ (∀ i, i ∉ Hall → Qtot i i = 0) ∧ (Hall.card : ℝ) ≤ 6 * (Real.log
+    A.permanent.re / u₀) ∧ ∑ i, max ((Ptot i i).re - 1) 0 ≤ 6 * (Real.exp (1 +
+    Real.eulerMascheroniConstant) * (3 * τ / u₀ + Real.exp 1 * (1 + 48 * u₀)) * (TG / τ ^ 4)) ∧ ∑
+    i, ∑ j, (if i = j then 0 else ‖Ptot i j‖ ^ 2) ≤ 2 * ((1 + max 1 ((8 - 1) ^ 2)) / (47 / 2000 :
+    ℝ) * Real.log A.permanent.re + 2 * τ ^ 4 * (12 * Real.log A.permanent.re / Real.log (1 + (8 /
+    1029 : ℝ) * (2 - 1))) + TG / τ ^ 4) + 2 * 6 * (6 * (4 * (τ ^ 4 * TG * (Real.exp (1 +
+    Real.eulerMascheroniConstant) * (3 * τ / u₀ + Real.exp 1 * (1 + 48 * u₀)))))) := by
   classical
   set P := Real.log A.permanent.re with hPdef
   set ev := hA.isHermitian.eigenvalues with hev
@@ -795,8 +787,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
   have hAspec : A = specMat U ev := by
     rw [specMat_eq]
     conv_lhs => rw [hA.isHermitian.spectral_theorem, Unitary.conjStarAlgAut_apply]
-    rw [Matrix.star_eq_conjTranspose]
-    rfl
+    rw [Matrix.star_eq_conjTranspose]; rfl
   have hev0 : ∀ j, 0 ≤ ev j := fun j => hA.eigenvalues_nonneg j
   -- constants
   have hτ1 : 1 ≤ τ := by linarith
@@ -815,15 +806,13 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
   have ha_mono : ∀ s, a s ≤ a (s + 1) := fun s => pow_le_pow_right₀ hτ1 (by omega)
   have ha_ge : ∀ s, τ ^ 4 ≤ a s := fun s => pow_le_pow_right₀ hτ1 (by omega)
   have ha_succ : ∀ s, a (s + 1) = τ ^ 4 * a s := fun s => by
-    simp only [ha, ← pow_add]
-    ring_nf
+    simp only [ha, ← pow_add]; ring_nf
   have ha_pos : ∀ s, 0 < a s := fun s => lt_of_lt_of_le hτ4pos (ha_ge s)
   have ha0 : a 0 = τ ^ 4 := by simp [ha]
   have ha6 : a 6 = τ ^ 28 := by simp [ha]
   -- the giant trace `TG`
   set TG := ∑ j, cut (τ ^ 4) (ev j) with hTG
-  have hTG_le : TG ≤ 12 * P / u₀ :=
-    upper_tail_trace_bound hA hdiag hτ0 hlogτ hτ4 hτ4pos hu0pos
+  have hTG_le : TG ≤ 12 * P / u₀ := upper_tail_trace_bound hA hdiag hτ0 hlogτ hτ4 hτ4pos hu0pos
   -- bands
   set cb : Fin 6 → Fin n → ℝ := fun s j => cut (a s) (ev j) - cut (a (s + 1)) (ev j) with hcb
   have hcbp : ∀ s j, 0 ≤ cb s j ∧ cb s j ≤ ev j ∧ cb s j ≤ a (s + 1) ∧
@@ -861,8 +850,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
       exact specMat_sub_posSemidef U fun j => (hcbp s j).2.2.1
   have hfac : ∀ s : Fin 6, ∃ V : Matrix (Fin n) (Fin (Fintype.card {j // cb s j ≠ 0})) ℂ,
       Qb s = V * Vᴴ := fun s => exists_specMat_gram_of_support U (cb s) fun j => (hcbp s j).1
-  have hks : ∀ s : Fin 6, (Fintype.card {j // cb s j ≠ 0} : ℝ) * a s ≤ TG := by
-    intro s
+  have hks : ∀ s : Fin 6, (Fintype.card {j // cb s j ≠ 0} : ℝ) * a s ≤ TG := fun s => by
     refine le_trans ?_ (hcbTG' s)
     rw [Fintype.card_subtype, Finset.card_eq_sum_ones, Nat.cast_sum, Finset.sum_mul,
       Finset.sum_filter]
@@ -881,8 +869,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
     exact h2
   choose H hHc hHt using hheavy
   -- light traces
-  have hTL : ∀ s : Fin 6, ∑ i ∈ (H s)ᶜ, (Qb s i i).re ≤ Cγ * Λ * (TG / τ ^ 4) := by
-    intro s
+  have hTL : ∀ s : Fin 6, ∑ i ∈ (H s)ᶜ, (Qb s i i).re ≤ Cγ * Λ * (TG / τ ^ 4) := fun s => by
     refine (hHt s).trans ?_
     have hk : (Fintype.card {j // cb s j ≠ 0} : ℝ) ≤ TG / τ ^ 4 := by
       rw [le_div_iff₀ hτ4pos]
@@ -894,14 +881,11 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
       τ ^ 4 * TG * (Cγ * Λ) := by
     intro s
     have ha1 : 0 ≤ a ((s : ℕ) + 1) := (ha_pos _).le
-    calc a ((s : ℕ) + 1) * ∑ i ∈ (H s)ᶜ, (Qb s i i).re
-        ≤ a ((s : ℕ) + 1) * (Cγ * (Fintype.card {j // cb s j ≠ 0} : ℝ) * Λ) :=
-          mul_le_mul_of_nonneg_left (hHt s) ha1
-      _ = τ ^ 4 * ((Fintype.card {j // cb s j ≠ 0} : ℝ) * a s) * (Cγ * Λ) := by
-          rw [ha_succ]; ring
-      _ ≤ τ ^ 4 * TG * (Cγ * Λ) :=
-          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hks s) hτ4pos.le)
-            (mul_nonneg hCγ0 hΛ0)
+    calc a ((s : ℕ) + 1) * ∑ i ∈ (H s)ᶜ, (Qb s i i).re ≤ a ((s : ℕ) + 1) * (Cγ * (Fintype.card {j
+        // cb s j ≠ 0} : ℝ) * Λ) := mul_le_mul_of_nonneg_left (hHt s) ha1
+      _ = τ ^ 4 * ((Fintype.card {j // cb s j ≠ 0} : ℝ) * a s) * (Cγ * Λ) := by rw [ha_succ]; ring
+      _ ≤ τ ^ 4 * TG * (Cγ * Λ) := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hks s)
+          hτ4pos.le) (mul_nonneg hCγ0 hΛ0)
   -- the split matrices
   set Q1 : Fin 6 → Matrix (Fin n) (Fin n) ℂ :=
     fun s => (2 : ℂ) • blockRestrict (H s) (Qb s) with hQ1
@@ -924,14 +908,11 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
       exact h'
   -- the Gram factor of the spike
   obtain ⟨q, hq⟩ := exists_fin_gram_of_support (X := Fin 6 × Fin n)
-    (fun i x => (if i ∈ H x.1 then ((√2 : ℝ) : ℂ) else 0) *
-      (((√(cb x.1 x.2) : ℝ) : ℂ) * U i x.2))
-    (fun x => cb x.1 x.2 ≠ 0)
-    (fun i x hx => by
+    (fun i x => (if i ∈ H x.1 then ((√2 : ℝ) : ℂ) else 0) * (((√(cb x.1 x.2) : ℝ) : ℂ) * U i x.2))
+    (fun x => cb x.1 x.2 ≠ 0) (fun i x hx => by
       simp only [not_not] at hx
       simp [hx])
-  have hgram : ∀ i l, Qtot i l = ∑ r, q i r * star (q l r) := by
-    intro i l
+  have hgram : ∀ i l, Qtot i l = ∑ r, q i r * star (q l r) := fun i l => by
     rw [← hq i l, Fintype.sum_prod_type, hQtot, Matrix.sum_apply]
     refine Finset.sum_congr rfl fun s _ => ?_
     have hg := specMat_gram U (fun j => (hcbp s j).1) i l
@@ -948,8 +929,7 @@ theorem band_decomposition {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef)
     refine Finset.sum_congr rfl fun s _ => ?_
     simp only [hQ1, Matrix.smul_apply, smul_eq_mul, blockRestrict_apply, and_self]
     split_ifs <;> simp
-  have htraceQb : ∀ s, ∑ i, (Qb s i i).re = ∑ j, cb s j := by
-    intro s
+  have htraceQb : ∀ s, ∑ i, (Qb s i i).re = ∑ j, cb s j := fun s => by
     have h := congrArg Complex.re (specMat_trace U hU' (cb s))
     simp only [Matrix.trace, Matrix.diag, Complex.re_sum, Complex.ofReal_re] at h
     exact h
@@ -1013,7 +993,7 @@ theorem rowLen_le_sqrt_bound {N : ℕ} {C x : ℝ} (hC : 0 ≤ C) (hx : x ≤ C 
 theorem tau_pow48 (hn : 1 ≤ n) {τ : ℝ} (hτ : τ = Real.exp (Real.log n / 48)) :
     τ ^ 48 = n := by
   have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
-  rw [hτ, ← Real.exp_nat_mul]
+  rw [hτ, ← Real.exp_natCast_mul]
   push_cast
   rw [show (48 : ℝ) * (Real.log n / 48) = Real.log n by ring, Real.exp_log hnpos]
 

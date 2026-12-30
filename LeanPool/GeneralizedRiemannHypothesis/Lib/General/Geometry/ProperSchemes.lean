@@ -34,16 +34,16 @@ lemma exists_finiteType_atlas [IsProper s] : ∃ T a, @LocallyOfFiniteType _ X a
   let U := X.affineCover.finiteSubcover (H := QuasiCompact.compactSpace_of_compactSpace s)
   ⟨_, inv (toSpecΓ _) ≫ Sigma.desc U.f, locallyOfFiniteType_comp (hg :=
     HasRingHomProperty.instIsZariskiLocalAtSource.sigmaDesc inferInstance) .., fun O h z ↦ by
-  choose m M l using fun x : Spec O ↦ exists_le_maximal _ x.2.1
+  choose m M l using fun x : Spec O ↦ exists_le_maximal _ x.isPrime.ne_top'
   choose g n k using (exists_range_iff.1 <| isTopologicalBasis_basic_opens.isOpen_iff.1
-    (z ⁻¹ᵁ Hom.opensRange _).2 ⟨_, M · |>.isPrime⟩ (U.covers _))
+    (z ⁻¹ᵁ Hom.opensRange _).is_open' ⟨_, M · |>.isPrime⟩ (U.covers _))
   choose e n h d using (exists_idempotent_dvd_of_notMem h (M _) <| n ·)
   let C x : Clopens (Spec O) := isIdempotentElemEquivClopens ⟨_, h x⟩
   have ⟨t, _⟩ := finite_cover_nhds (C · |>.isOpen.mem_nhds (by tauto))
   choose g l _ D using exists_disjointed_le (t.restrict C)
   have ⟨c⟩ := nonempty_isColimit_cofanMk_of (Opens.ι <| g · |>.toOpens)
     (by simp_all [Clopens.ext_iff, iUnion_subtype]) (D.mono (by simp [← Opens.coe_disjoint]))
-  use preimage (desc c (fun x ↦ lift _ (Opens.ι _ ≫ z) (range_subset_iff.2 (k _ <| l x ·.2 ∘
+  use preimage (desc c (fun x ↦ lift _ (Opens.ι _ ≫ z) (range_subset_iff.2 (k _ <| l x ·.property ∘
     mem_of_dvd _ (d x))) ≫ Sigma.ι ..) ≫ toSpecΓ _), hom_ext c _ _ (by simp [-cofan_mk_inj]; simp)⟩
 
 /-- If s: X → Spec R is a proper morphism of schemes, then the functor of points of X over R is
@@ -70,13 +70,13 @@ lemma isProperOver_pointsToBase [IsProper s] :
         · simp [diag]
         · simpa [diag] using h),
     (exists_finiteType_atlas s).imp fun _ ⟨a, _, H⟩ ↦
-    ⟨⟨a⟩, fun O z h ↦ ((IsProper.eq_valuativeCriterion.le _ _ s ‹_›).1.1.1 ⟨O, _, z.1,
+    ⟨⟨a⟩, fun O z h ↦ ((IsProper.eq_valuativeCriterion.le _ _ s ‹_›).1.1.1 ⟨O, _, z.down,
     map (ofHom (.codRestrict _ _ h)), ⟨homEquiv.injective (by aesop)⟩⟩).elim fun ⟨⟨l⟩, _⟩ ↦
-    (H _ isTest_of_preValuationRing.2 l.1).imp (by
+    (H _ isTest_of_preValuationRing.isComparableRing l.l).imp (by
       intros
       simp_all only [Functor.comp_obj, Functor.rightOp_obj, Spec_obj, uliftYoneda_obj_obj,
         Functor.comp_map, Functor.rightOp_map, op_comp, Spec_map, unop_comp, Quiver.Hom.unop_op,
         map_comp, uliftYoneda_obj_map, Category.assoc, TypeCat.ofHom_apply]
-      congrm ⟨$(l.2)⟩)⟩⟩
+      congrm ⟨$(l.fac_left)⟩)⟩⟩
 
 end GRH

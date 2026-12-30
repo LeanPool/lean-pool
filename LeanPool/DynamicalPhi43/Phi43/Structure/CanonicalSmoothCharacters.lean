@@ -58,7 +58,7 @@ private theorem multiply_coord (a b : T) (σ : Symbol) :
     Finsupp.sum_fintype _ _ (fun _ => by simp)
   rw [ha]
   simp_rw [hb]
-  simp only [Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul]
+  simp only [sum_apply, smul_apply, smul_eq_mul]
   simp only [Finset.mul_sum, mul_assoc]
 
 private theorem continuous_multiply_coord {X : Type*} [TopologicalSpace X]
@@ -79,8 +79,8 @@ theorem continuous_structureGroupMap_basis {X : Type*} [TopologicalSpace X]
     (hc : Continuous (fun z => (g z).cPsiCube)) (τ σ : Symbol) :
     Continuous (fun z => structureGroupMap (g z) (basis τ) σ) := by
   have hprim (υ σ : Symbol) : Continuous (fun z => primitiveAction (g z) υ σ) := by
-    cases υ <;> simp only [primitiveAction, Finsupp.add_apply, Finsupp.smul_apply,
-      Finsupp.finsetSum_apply, smul_eq_mul] <;> fun_prop
+    cases υ <;> simp only [primitiveAction, add_apply, smul_apply,
+      sum_apply, smul_eq_mul] <;> fun_prop
   simp only [structureGroupMap_basis]
   cases τ with
   | one => exact hprim .one σ
@@ -106,12 +106,12 @@ theorem continuous_structureGroupMap_basis {X : Type*} [TopologicalSpace X]
   | iPsiPsi =>
       change Continuous (fun z => (basis .iPsiPsi + (g z).cPsi • basis .psi +
         ∑ i, (g z).cPsiGrad i • basis (.psiX i)) σ)
-      simp only [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.finsetSum_apply, smul_eq_mul]
+      simp only [add_apply, smul_apply, sum_apply, smul_eq_mul]
       fun_prop
   | iPsiPsiSq =>
       change Continuous (fun z => (basis .iPsiPsiSq + (g z).cPsi • basis .psiSq +
         ∑ i, (g z).cPsiGrad i • basis (.psiSqX i)) σ)
-      simp only [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.finsetSum_apply, smul_eq_mul]
+      simp only [add_apply, smul_apply, sum_apply, smul_eq_mul]
       fun_prop
   | iPsiSqPsi => exact continuous_multiply_coord (hprim .iPsiSq) (hprim .psi) σ
   | iPsiSqPsiSq =>

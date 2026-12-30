@@ -39,7 +39,7 @@ structure PolyRep.MixedCartanEmbedding where
     matrix.map (↑) *ᵥ v Fin.val = (vecMulVec (v (·.rev)) (v Fin.val)).vec
   intertwines {R} [Field R] [CharZero R] (g : Φ → GL n R) v :
     matrix.map (↑) *ᵥ weylRep l (-∑ i ∈ Ico 1 (card n),
-    km · i) g *ᵥ v = schur kp (g ·) ⊗ₖ schur _ (fun τ ↦ (g τ)⁻¹.1ᵀ) *ᵥ matrix.map (↑) *ᵥ v
+    km · i) g *ᵥ v = schur kp (g ·) ⊗ₖ schur _ (fun τ ↦ (g τ)⁻¹.valᵀ) *ᵥ matrix.map (↑) *ᵥ v
 
 /-- Duality for Weyl lattices: for all column counts kp and km, a map `PolyRep.MixedCartanEmbedding`
 exists from the lattice with column counts kp_τ(i) + km_τ(|n| − i) to Δ_kp ⊗ Δ_km, that is, an

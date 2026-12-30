@@ -103,7 +103,7 @@ private theorem add_one_le_faceCount_sub_self_of_extra_pair (hF : PolytopeSet F)
       by_contra h
       exact hk (by rw [← (hA IJ h1 h2).2]; exact h)
     rw [hAF] at hsub
-    have := (coe_eq_setOf_facetNormal hF h0 (e k).2).subset (hsub (zero_mem_of_core h0))
+    have := (coe_eq_setOf_facetNormal hF h0 (e k).property).subset (hsub (zero_mem_of_core h0))
     simp at this
   obtain ⟨z0, hz0, hpos⟩ := exists_pos_mem_depBody e hF h0
   -- `A` is injective on pairs of nonempty index sets
@@ -213,7 +213,7 @@ theorem add_one_le_faceCount_sub_self_of_zeroSet_eq_inl (hF : PolytopeSet F)
     · simp [hj]
     · simp [hj]
   · rintro (⟨a, b⟩ | b | a) hx <;> simp only [productPairIndices, Prod.mk.injEq] at hx
-    · exact hSS (a.2.2.2.mono_left (hx.1.1 ▸ Finset.subset_union_left) |>.mono_right
+    · exact hSS (a.property.2.2.mono_left (hx.1.1 ▸ Finset.subset_union_left) |>.mono_right
         hx.2.1.ge)
     · exact hi₀ (by simpa using (Finset.ext_iff.1 hx.1.1 i₀).2 (by simp))
     · exact hj (by simpa using hx.1.2.symm.trans hx.2.2)
@@ -256,7 +256,7 @@ theorem add_one_le_faceCount_sub_self_of_zeroSet_eq_inr (hF : PolytopeSet F)
     · simp [hi]
     · simp [hi]
   · rintro (⟨a, b⟩ | b | a) hx <;> simp only [productPairIndices, Prod.mk.injEq] at hx
-    · exact hSS (b.2.2.2.mono_left (hx.1.2 ▸ Finset.subset_union_left) |>.mono_right
+    · exact hSS (b.property.2.2.mono_left (hx.1.2 ▸ Finset.subset_union_left) |>.mono_right
         hx.2.2.ge)
     · exact hi (by simpa using hx.1.1.symm.trans hx.2.1)
     · exact hj₀ (by simpa using (Finset.ext_iff.1 hx.1.2 j₀).2 (by simp))

@@ -47,7 +47,7 @@ theorem sgDiv_trans {S T U : Type u} [Mul S] [Mul T] [Mul U]
           ψ.map_mul ⟨a, ha⟩ ⟨b, hb⟩
         rw [this]
         exact V.mul_mem hav hbv }
-  refine ⟨W', ⟨fun u => φ ⟨ψ ⟨u.1, u.2.1⟩, u.2.2⟩, ?_⟩, ?_⟩
+  refine ⟨W', ⟨fun u => φ ⟨ψ ⟨u.val, u.property.1⟩, u.property.2⟩, ?_⟩, ?_⟩
   · -- multiplicativity
     rintro ⟨a, ha, hav⟩ ⟨b, hb, hbv⟩
     have hψm : ψ ⟨a * b, W.mul_mem ha hb⟩ = ψ ⟨a, ha⟩ * ψ ⟨b, hb⟩ :=
@@ -64,11 +64,11 @@ theorem sgDiv_trans {S T U : Type u} [Mul S] [Mul T] [Mul U]
     intro s
     obtain ⟨v, hv⟩ := hφ s
     obtain ⟨w, hw⟩ := hψ (v : T)
-    have hw' : ψ ⟨(w : U), w.2⟩ = (v : T) := hw
-    have hmem : ψ ⟨(w : U), w.2⟩ ∈ V := by rw [hw']; exact v.2
-    refine ⟨⟨(w : U), w.2, hmem⟩, ?_⟩
-    change φ ⟨ψ ⟨(w : U), w.2⟩, hmem⟩ = s
-    have : φ ⟨ψ ⟨(w : U), w.2⟩, hmem⟩ = φ v := by
+    have hw' : ψ ⟨(w : U), w.property⟩ = (v : T) := hw
+    have hmem : ψ ⟨(w : U), w.property⟩ ∈ V := by rw [hw']; exact v.property
+    refine ⟨⟨(w : U), w.property, hmem⟩, ?_⟩
+    change φ ⟨ψ ⟨(w : U), w.property⟩, hmem⟩ = s
+    have : φ ⟨ψ ⟨(w : U), w.property⟩, hmem⟩ = φ v := by
       congr 1
       exact Subtype.ext hw'
     rw [this, hv]
@@ -79,10 +79,10 @@ inverse (via `Function.invFun`) is a surjective `→ₙ*` onto `A`. -/
 theorem sgDiv_of_injective_monoidHom {A T : Type u} [Monoid A] [Monoid T]
     (f : A →* T) (hf : Function.Injective f) : SgDiv A T := by
   refine ⟨(MonoidHom.mrange f).toSubsemigroup, ?_, ?_⟩
-  · refine ⟨fun u => Function.invFun f u.1, ?_⟩
+  · refine ⟨fun u => Function.invFun f u.val, ?_⟩
     intro a b
-    obtain ⟨ma, ha⟩ := a.2
-    obtain ⟨mb, hb⟩ := b.2
+    obtain ⟨ma, ha⟩ := a.property
+    obtain ⟨mb, hb⟩ := b.property
     show Function.invFun f _ = Function.invFun f _ * Function.invFun f _
     have hab : ((a * b : (MonoidHom.mrange f).toSubsemigroup) : T)
         = f (ma * mb) := by

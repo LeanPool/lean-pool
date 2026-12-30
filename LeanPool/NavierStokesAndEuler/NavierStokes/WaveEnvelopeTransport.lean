@@ -374,7 +374,7 @@ theorem grouped_waveClass (s : StripData P) (g : ℕ → Geometry) (r L : ℕ �
     · have hn : ∀ k, z ∉ copyCell (g n) (r n) (L n) k := by simpa only [Prod.forall, Prod.exists,
         not_exists] using hk
       rw [jet_congr (grouped_eventually_zero (F n) (hFsupport n) hn) j,
-        iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+        iteratedFDeriv_fun_zero, norm_zero]
       exact majorant_nonneg _ _ _ hC _ _ _
         (mul_nonneg (Real.sqrt_nonneg _) (copyEnvelope_nonneg _ _ _ (hW n) _))
 

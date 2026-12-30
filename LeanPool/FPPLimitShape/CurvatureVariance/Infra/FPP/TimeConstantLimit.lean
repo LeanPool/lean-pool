@@ -140,7 +140,7 @@ theorem measure_passageTime_lt_le {a c : ℝ} (hcheap : CheapPaths P a c) (x : V
     have : (walkCost ω p : ℝ) < (passageTime ω 0 x : ℝ) + ε := by exact_mod_cast hp
     linarith only [this, hεc, hω]
   set q : (latticeGraph m).Walk 0 x := (p.toPath : (latticeGraph m).Walk 0 x) with hq
-  have hqp : q.IsPath := p.toPath.2
+  have hqp : q.IsPath := p.toPath.property
   have hqc : walkCost ω q ≤ walkCost ω p := walkCost_toPath_le ω p
   have hlen : k ≤ q.length := by
     have h1 := norm_point_sub_le_length q

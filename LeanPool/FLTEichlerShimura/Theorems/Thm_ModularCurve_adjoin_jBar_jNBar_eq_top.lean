@@ -137,7 +137,7 @@ private theorem adjoin_jBar_jNBar_eq_top :
           N))⟩ :
           laurentBaseChange L (modularFunctionFieldFull N))).mpr
         (IntermediateField.subset_adjoin _ _ (Set.mem_insert_of_mem _ rfl))
-  exact hle x.2
+  exact hle x.property
 
 end ModularCurve
 

@@ -39,12 +39,12 @@ private theorem count_marked_fibre
     (hpos : HasPositivePartMomentAbove μ 4) (g : DifferentiableShape)
     (Q : GeodesicBusemannProcess μ g hμ
       (has_absolute_moment_above_two_of_part_moments μ hneg hpos))
-    (hShape : IsShapeFunction μ g.1) (D : Set Direction)
+    (hShape : IsShapeFunction μ g.val) (D : Set Direction)
     (ζ₁ ζ₂ : Direction) (δ : ℚ) (ω : WeightEnvironment)
     (hω : ω ∈ signEqualityEvent Q.toDirectionIndexedBusemannProcess D)
     (n : ℕ) (marked : Finset Lattice) (hMarkedBox : marked ⊆ positiveBox n)
     (witness : ∀ p : {p // p ∈ marked},
-      MarkedBoxWitness μ hμ hneg hpos g Q hShape D ζ₁ ζ₂ δ ω hω p.1)
+      MarkedBoxWitness μ hμ hneg hpos g Q hShape D ζ₁ ζ₂ δ ω hω p.val)
     (selected : Finset {p // p ∈ marked}) (ξ : Direction)
     (hSameFace : ∀ p ∈ selected, gFace g (witness p).direction = gFace g ξ)
     (hBranchEq : ∀ p ∈ selected,
@@ -62,7 +62,7 @@ private theorem count_marked_fibre
   let witnesses : List (RecoveringCocycle ω × {p // p ∈ marked}) :=
     selected.toList.map (fun p => ((witness p).field, p))
   have hComparable : ∀ p ∈ witnesses, ∀ q ∈ witnesses,
-      cocycleSoutheastLE p.1.1 q.1.1 ∨ cocycleSoutheastLE q.1.1 p.1.1 := by
+      cocycleSoutheastLE p.1.val q.1.val ∨ cocycleSoutheastLE q.1.val p.1.val := by
     intro p hp q hq
     rcases List.mem_map.mp hp with ⟨p', hp', rfl⟩
     rcases List.mem_map.mp hq with ⟨q', hq', rfl⟩
@@ -72,9 +72,9 @@ private theorem count_marked_fibre
     have hqFace := hSameFace q' hqFibre
     have hpDir := (witness p').face_directed
     have hqDir := (witness q').face_directed
-    change GeodesicGeometry.IsDirectedInto (witness p').ray.1
+    change GeodesicGeometry.IsDirectedInto (witness p').ray.val
       (Subtype.val '' gFace g (witness p').direction) at hpDir
-    change GeodesicGeometry.IsDirectedInto (witness q').ray.1
+    change GeodesicGeometry.IsDirectedInto (witness q').ray.val
       (Subtype.val '' gFace g (witness q').direction) at hqDir
     rw [hpFace] at hpDir
     rw [hqFace] at hqDir
@@ -96,36 +96,36 @@ private theorem count_marked_fibre
         (has_absolute_moment_above_two_of_part_moments μ hneg hpos)
         env (witness q').ray).symm.trans (witness q').version_eq_field] using hOrder
   have hLowerWitness : ∀ p ∈ witnesses,
-      cocycleSoutheastLE faceLower.1 p.1.1 := by
+      cocycleSoutheastLE faceLower.val p.1.val := by
     intro p hp
     rcases List.mem_map.mp hp with ⟨p', hp', rfl⟩
     have hpFibre : p' ∈ selected := Finset.mem_toList.mp hp'
-    let πσ := ((witness p').ray).1
+    let πσ := ((witness p').ray).val
     let u := πσ 0
     have hDir : IsFaceDirected g ξ πσ := by
       simpa only [IsFaceDirected, ← hSameFace p' hpFibre] using
         (witness p').face_directed
     have hSandwich := Q.sandwich_on_event ω hω.1 ξ
       u πσ
-      ((witness p').ray).2.1 hDir
+      ((witness p').ray).property.1 hDir
     have hLowerSandwich : cocycleSoutheastLE
         (B⁻[P, ξ] ω) (geodesicBusemannVersion ω πσ) := by
       change cocycleSoutheastLE (Q.minus ξ ω) _
       exact hSandwich.1
     simpa only [faceLower, πσ, (witness p').version_eq_field] using hLowerSandwich
   have hUpperWitness : ∀ p ∈ witnesses,
-      cocycleSoutheastLE p.1.1 faceUpper.1 := by
+      cocycleSoutheastLE p.1.val faceUpper.val := by
     intro p hp
     rcases List.mem_map.mp hp with ⟨p', hp', rfl⟩
     have hpFibre : p' ∈ selected := Finset.mem_toList.mp hp'
-    let πσ := ((witness p').ray).1
+    let πσ := ((witness p').ray).val
     let u := πσ 0
     have hDir : IsFaceDirected g ξ πσ := by
       simpa only [IsFaceDirected, ← hSameFace p' hpFibre] using
         (witness p').face_directed
     have hSandwich := Q.sandwich_on_event ω hω.1 ξ
       u πσ
-      ((witness p').ray).2.1 hDir
+      ((witness p').ray).property.1 hDir
     have hUpperSandwich : cocycleSoutheastLE
         (geodesicBusemannVersion ω πσ) (B⁺[P, ξ] ω) := by
       change cocycleSoutheastLE _ (Q.plus ξ ω)
@@ -152,14 +152,14 @@ private theorem count_marked_fibre
     simp only [chainFields, List.length_map]
     exact hBound i hi
   have hBField (i : ℕ) (hi : i ≤ m) :
-      (B i).1 = chainFields.get ⟨i, hFinBound i hi⟩ := by
+      (B i).val = chainFields.get ⟨i, hFinBound i hi⟩ := by
     simp [B, hBound i hi, chainFields]
   have hBOrder : ∀ i j, i ≤ j → j ≤ m →
-      cocycleSoutheastLE (B i).1 (B j).1 := by
+      cocycleSoutheastLE (B i).val (B j).val := by
     intro i j hij hj
     by_cases hEq : i = j
     · subst j
-      exact cocycleSoutheastLE_refl (B i).1
+      exact cocycleSoutheastLE_refl (B i).val
     · have hlt : i < j := lt_of_le_of_ne hij hEq
       let a : Fin chainFields.length := ⟨i, hFinBound i (le_trans hij hj)⟩
       let b : Fin chainFields.length := ⟨j, hFinBound j hj⟩
@@ -184,7 +184,7 @@ private theorem count_marked_fibre
   -- Each finite face fiber maps injectively to its marked lattice sites.
   let selectedSites : Finset Lattice := (selected).image Subtype.val
   have hSiteMapInj : Function.Injective
-      (fun p : {p // p ∈ marked} => p.1) := by
+      (fun p : {p // p ∈ marked} => p.val) := by
     intro p q hpq
     exact Subtype.ext hpq
   have hSelectedCard : selectedSites.card = (selected).card := by
@@ -193,11 +193,11 @@ private theorem count_marked_fibre
   have hSelectedBox : selectedSites ⊆ positiveBox n := by
     intro z hz
     obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hz
-    exact hMarkedBox p.2
+    exact hMarkedBox p.property
   -- The sorted list retains the particular Jacobian witness at each selected site.
   have hJacobianWitness : ∀ z ∈ selectedSites,
       ∃ l, l ≤ m ∧
-        (δ : ℝ) < J[(B 0).1,(B l).1,(B m).1] z := by
+        (δ : ℝ) < J[(B 0).val,(B l).val,(B m).val] z := by
     intro z hz
     obtain ⟨p, hp, hsite⟩ := Finset.mem_image.mp hz
     let markedWitness := witness p
@@ -220,11 +220,11 @@ private theorem count_marked_fibre
         B⁺[P, markedWitness.direction] ω = B⁺[P, ξ] ω := hBranchEq p hp
     rw [hBranch.1, hBranch.2] at hJ
     change (δ : ℝ) <
-      J[faceLower.1,markedWitness.field.1,faceUpper.1] p.1 at hJ
+      J[faceLower.val,markedWitness.field.val,faceUpper.val] p.val at hJ
     rw [← hBZero, ← hBIndex, ← hBEnd, hsite] at hJ
     exact ⟨j.val + 1, hjBound, hJ⟩
   have hFaceCount : (δ : ℝ) * ((selected).card : ℝ) ≤
-      cocycleSpan faceLower.1 faceUpper.1 n ^ 2 := by
+      cocycleSpan faceLower.val faceUpper.val n ^ 2 := by
     have hCount := one_face_count m n δ B hBOrder selectedSites
       hSelectedBox hJacobianWitness
     rw [hSelectedCard] at hCount
@@ -239,7 +239,7 @@ theorem mul_card_marked_le_cocycleSpan_sq
     (hpos : HasPositivePartMomentAbove μ 4) (g : DifferentiableShape)
     (Q : GeodesicBusemannProcess μ g hμ
       (has_absolute_moment_above_two_of_part_moments μ hneg hpos))
-    (hShape : IsShapeFunction μ g.1) (D : Set Direction)
+    (hShape : IsShapeFunction μ g.val) (D : Set Direction)
     (ζ₁ ζ₂ : Direction)
     (hζ : TiltStrictlyBefore (directionTilt g ζ₁) (directionTilt g ζ₂))
     (δ : ℚ) (ω : WeightEnvironment)
@@ -266,20 +266,20 @@ theorem mul_card_marked_le_cocycleSpan_sq
   have hDirectionOrder := direction_coordinate_lt_of_tilt g left right hFace hTilt
   -- Choose one actual marked witness at each marked site, retaining its ray and A_π field.
   let witness : ∀ p : {p // p ∈ marked},
-      MarkedBoxWitness μ hμ hneg hpos g Q hShape D ζ₁ ζ₂ δ ω hω p.1 := fun p =>
+      MarkedBoxWitness μ hμ hneg hpos g Q hShape D ζ₁ ζ₂ δ ω hω p.val := fun p =>
     Classical.choice (markedBoxWitness_of_mem μ hμ hneg hpos g Q hShape D
-      ζ₁ ζ₂ δ ω hω p.1 (mem_markedSites_iff P D ζ₁ ζ₂ δ ω n p.1 |>.mp p.2).2)
+      ζ₁ ζ₂ δ ω hω p.val (mem_markedSites_iff P D ζ₁ ζ₂ δ ω n p.val |>.mp p.property).2)
   let key := fun p : {p // p ∈ marked} =>
-    (left (witness p).direction).1.1
+    (left (witness p).direction).val.1
   let keys := marked.attach.image key
   have hRepExists (s : {s // s ∈ keys}) :
-      ∃ p : {p // p ∈ marked}, key p = s.1 := by
-    obtain ⟨p, _, hkey⟩ := Finset.mem_image.mp s.2
+      ∃ p : {p // p ∈ marked}, key p = s.val := by
+    obtain ⟨p, _, hkey⟩ := Finset.mem_image.mp s.property
     exact ⟨p, hkey⟩
   let representative (s : {s // s ∈ keys}) : {p // p ∈ marked} :=
     Classical.choose (hRepExists s)
   have hRepresentative (s : {s // s ∈ keys}) :
-      key (representative s) = s.1 := Classical.choose_spec (hRepExists s)
+      key (representative s) = s.val := Classical.choose_spec (hRepExists s)
   let direction (s : {s // s ∈ keys}) : Direction :=
     (witness (representative s)).direction
   let faceLower (s : {s // s ∈ keys}) : RecoveringCocycle ω :=
@@ -289,11 +289,11 @@ theorem mul_card_marked_le_cocycleSpan_sq
   let faceUpper (s : {s // s ∈ keys}) : RecoveringCocycle ω :=
     ⟨B⁺[P, direction s] ω, (Q.cocycles_on_event ω hω.1 (direction s)).2.2⟩
   let fibre (s : {s // s ∈ keys}) : Finset {p // p ∈ marked} :=
-    marked.attach.filter (fun p => key p = s.1)
+    marked.attach.filter (fun p => key p = s.val)
   have hSameFace (s : {s // s ∈ keys})
       (p : {p // p ∈ marked}) (hp : p ∈ fibre s) :
       gFace g (witness p).direction = gFace g (direction s) := by
-    have hKeyp : key p = s.1 := (Finset.mem_filter.mp hp).2
+    have hKeyp : key p = s.val := (Finset.mem_filter.mp hp).2
     have hKeysEqual : key p = key (representative s) :=
       hKeyp.trans (hRepresentative s).symm
     exact gFace_left_eq_implies_eq g left right hFace hSeparate
@@ -310,14 +310,14 @@ theorem mul_card_marked_le_cocycleSpan_sq
       B⁺[P, (witness p).direction] ω = B⁺[P, direction s] ω := by
     exact Q.constant_on_face ω hω.1 (witness p).direction (direction s)
       (hDirectionInFace s p hp)
-  have hOrderAtEndpoints : cocycleSoutheastLE lower.1 upper.1 := by
+  have hOrderAtEndpoints : cocycleSoutheastLE lower.val upper.val := by
     have hζCoord := hDirectionOrder ζ₁ ζ₂ hζ
     have hFirst := (Q.ordered_on_event ω hω.1 ζ₁).1
     have hAcross := (Q.ordered_on_event ω hω.1 ζ₁).2 ζ₂ hζCoord
     have hLast := (Q.ordered_on_event ω hω.1 ζ₂).1
     exact cocycleSoutheastLE_trans (cocycleSoutheastLE_trans hFirst hAcross) hLast
   have hStartFaces : ∀ s ∈ keys.attach,
-      cocycleSoutheastLE lower.1 (faceLower s).1 := by
+      cocycleSoutheastLE lower.val (faceLower s).val := by
     intro s _
     have hBefore := (witness (representative s)).before
     have hCoord := hDirectionOrder ζ₁ (direction s) hBefore
@@ -325,37 +325,37 @@ theorem mul_card_marked_le_cocycleSpan_sq
     have hAcross := (Q.ordered_on_event ω hω.1 ζ₁).2 (direction s) hCoord
     exact cocycleSoutheastLE_trans hFirst hAcross
   have hWithinFaces : ∀ s ∈ keys.attach,
-      cocycleSoutheastLE (faceLower s).1 (faceUpper s).1 := by
+      cocycleSoutheastLE (faceLower s).val (faceUpper s).val := by
     intro s _
     exact (Q.ordered_on_event ω hω.1 (direction s)).1
   have hEndFaces : ∀ s ∈ keys.attach,
-      cocycleSoutheastLE (faceUpper s).1 upper.1 := by
+      cocycleSoutheastLE (faceUpper s).val upper.val := by
     intro s _
     have hAfter := (witness (representative s)).after
     have hCoord := hDirectionOrder (direction s) ζ₂ hAfter
     have hAcross := (Q.ordered_on_event ω hω.1 (direction s)).2 ζ₂ hCoord
     have hLast := (Q.ordered_on_event ω hω.1 ζ₂).1
     exact cocycleSoutheastLE_trans hAcross hLast
-  have hCrossFaces : ∀ s ∈ keys.attach, ∀ t ∈ keys.attach, s.1 < t.1 →
-      cocycleSoutheastLE (faceUpper s).1 (faceLower t).1 := by
+  have hCrossFaces : ∀ s ∈ keys.attach, ∀ t ∈ keys.attach, s.val < t.val →
+      cocycleSoutheastLE (faceUpper s).val (faceLower t).val := by
     intro s _ t _ hst
     have hLeftLt := gFace_right_lt_left_of_left_lt g left right hFace hSeparate
       (direction s) (direction t) (by
         have hKeys : key (representative s) < key (representative t) := by
           simpa only [hRepresentative s, hRepresentative t] using hst
         simpa only [key, direction] using hKeys)
-    have hCoord : (direction s).1.1 < (direction t).1.1 := by
+    have hCoord : (direction s).val.1 < (direction t).val.1 := by
       calc
-        (direction s).1.1 ≤ (right (direction s)).1.1 := (hFace (direction s)).2.2.2
-        _ < (left (direction t)).1.1 := hLeftLt
-        _ ≤ (direction t).1.1 := (hFace (direction t)).2.2.1
+        (direction s).val.1 ≤ (right (direction s)).val.1 := (hFace (direction s)).2.2.2
+        _ < (left (direction t)).val.1 := hLeftLt
+        _ ≤ (direction t).val.1 := (hFace (direction t)).2.2.1
     exact (Q.ordered_on_event ω hω.1 (direction s)).2 (direction t) hCoord
   have hMarkedBox : marked ⊆ positiveBox n := by
     intro p hp
     exact (mem_markedSites_iff P D ζ₁ ζ₂ δ ω n p).mp hp |>.1
   have hFibreBound (s : {s // s ∈ keys}) :
       (δ : ℝ) * ((fibre s).card : ℝ) ≤
-        cocycleSpan (faceLower s).1 (faceUpper s).1 n ^ 2 :=
+        cocycleSpan (faceLower s).val (faceUpper s).val n ^ 2 :=
     count_marked_fibre μ hμ hneg hpos g Q hShape D ζ₁ ζ₂ δ ω hω n marked hMarkedBox
       witness (fibre s) (direction s) (hSameFace s) (hBranchEq s)
   -- Distinct faces form an ordered chain, so their squared spans sum to at most the square of the
@@ -392,14 +392,14 @@ theorem mul_card_marked_le_cocycleSpan_sq
   have hSpanSum := sum_face_spans_le n keys.attach faceLower faceUpper lower upper
     hOrderAtEndpoints hStartFaces hWithinFaces hEndFaces hCrossFaces
   have hFaceNonneg (s : {s // s ∈ keys}) :
-      0 ≤ cocycleSpan (faceLower s).1 (faceUpper s).1 n :=
-    cocycleSpan_nonneg (faceLower s).1 (faceUpper s).1
-      (faceLower s).2.1 (faceUpper s).2.1
+      0 ≤ cocycleSpan (faceLower s).val (faceUpper s).val n :=
+    cocycleSpan_nonneg (faceLower s).val (faceUpper s).val
+      (faceLower s).property.1 (faceUpper s).property.1
       (hWithinFaces s (Finset.mem_attach keys s)) n
-  have hTotalNonneg : 0 ≤ cocycleSpan lower.1 upper.1 n :=
-    cocycleSpan_nonneg lower.1 upper.1 lower.2.1 upper.2.1 hOrderAtEndpoints n
+  have hTotalNonneg : 0 ≤ cocycleSpan lower.val upper.val n :=
+    cocycleSpan_nonneg lower.val upper.val lower.property.1 upper.property.1 hOrderAtEndpoints n
   have hSumNonneg : 0 ≤
-      ∑ s ∈ keys.attach, cocycleSpan (faceLower s).1 (faceUpper s).1 n :=
+      ∑ s ∈ keys.attach, cocycleSpan (faceLower s).val (faceUpper s).val n :=
     Finset.sum_nonneg fun s _ => hFaceNonneg s
   rw [hMarkedCardReal]
   calc
@@ -407,12 +407,12 @@ theorem mul_card_marked_le_cocycleSpan_sq
         ∑ s ∈ keys.attach, (δ : ℝ) * ((fibre s).card : ℝ) := by
           rw [hCardReal, Finset.mul_sum]
     _ ≤ ∑ s ∈ keys.attach,
-        cocycleSpan (faceLower s).1 (faceUpper s).1 n ^ 2 :=
+        cocycleSpan (faceLower s).val (faceUpper s).val n ^ 2 :=
           Finset.sum_le_sum fun s _ => hFibreBound s
     _ ≤ (∑ s ∈ keys.attach,
-        cocycleSpan (faceLower s).1 (faceUpper s).1 n) ^ 2 :=
+        cocycleSpan (faceLower s).val (faceUpper s).val n) ^ 2 :=
           Finset.sum_sq_le_sq_sum_of_nonneg (fun s _ => hFaceNonneg s)
-    _ ≤ cocycleSpan lower.1 upper.1 n ^ 2 := by nlinarith [hSpanSum, hSumNonneg, hTotalNonneg]
+    _ ≤ cocycleSpan lower.val upper.val n ^ 2 := by nlinarith [hSpanSum, hSumNonneg, hTotalNonneg]
     _ = cocycleSpan (B⁻[P, ζ₁] ω) (B⁺[P, ζ₂] ω) n ^ 2 := by
       simp [lower, upper]
 

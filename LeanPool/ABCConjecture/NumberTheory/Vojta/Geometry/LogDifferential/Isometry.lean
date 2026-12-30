@@ -45,7 +45,7 @@ lemma dual_test (O : ValuationSubring K) {Γ : Type} [LinearOrderedCommGroupWith
     · exact h ▸ S.zero_mem
     obtain ⟨f, hf⟩ := Module.Projective.exists_dual_ne_zero K h
     have hpos := v.pos_iff.mpr hf
-    have hs : s.Nonempty := Finset.nonempty_iff_ne_empty.mpr (by
+    have hs : s.Nonempty := Finset.ne_empty_iff_nonempty.mp (by
       rintro rfl
       exact hpos.not_ge (hm f _ (by simp)))
     obtain ⟨j, hj, hmax⟩ := s.exists_max_image (fun i => v (f (x i))) hs

@@ -79,7 +79,7 @@ theorem strip_region (hreg : ∀ r ∈ Γ.regions, IsOpen r) {L St : Set S} (hSt
     ∃ r ∈ Γ.regions, St \ L ⊆ r := by
   obtain ⟨φ⟩ := hSt.isOArc_discBd
   obtain ⟨x, hx⟩ : (discInt St).Nonempty :=
-    closure_nonempty_iff.mp ⟨_, hSt.subset_closure_discInt (discBd_subset St (φ 1).2)⟩
+    closure_nonempty_iff.mp ⟨_, hSt.subset_closure_discInt (discBd_subset St (φ 1).property)⟩
   have hxU : x ∉ Γ.U := fun h => hx.2 (hLb (hSU ⟨hx.1, h⟩))
   obtain ⟨r, hr, hxr⟩ := exists_region (Γ := Γ) hxU
   refine ⟨r, hr, subset_region hreg (isPreconnected_disc_diff hSt hLb) ?_ hr ⟨x, ⟨hx.1,

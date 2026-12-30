@@ -363,16 +363,12 @@ private theorem identity_flux_defect_dual_le_response_error
 /-- In the exact gauge frame the printed finite response recurrence closes
 directly against the identity dual regularity theorem.  No rounded reference,
 generation, or tolerance occurs in the statement. -/
-theorem exists_identityHarmonicComparisonConstant
-    (d : ℕ) [NeZero d] (g Cdual : ℝ)
+theorem exists_identityHarmonicComparisonConstant (d : ℕ) [NeZero d] (g Cdual : ℝ)
     (hg : g ∈ Set.Ico (0 : ℝ) 1)
     (hdual : PrintOrderIdentityCubeDualRegularityWithConstant d g Cdual) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (a : Book.Ch03.CoeffFamily d) (m : ℤ)
-        (u : H1Function
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (a : Book.Ch03.CoeffFamily d) (m : ℤ) (u : H1Function
           (Book.Ch02.cubeDomain (originCube d m) : Set (Vec d)))
-        (hu : IsWeakSolutionOn
-          (a.coeffOn (originCube d m)).toCoeffField
+        (hu : IsWeakSolutionOn (a.coeffOn (originCube d m)).toCoeffField
           (Book.Ch02.cubeDomain (originCube d m) : Set (Vec d)) u.grad),
         let W := identityHarmonicReplacementDatum a m u hu
         let E := scalarIdentityWeakError a (printCertificateOrder g) m
@@ -389,8 +385,7 @@ theorem exists_identityHarmonicComparisonConstant
             cubeLpNorm (originCube d (m - 1)) (2 : ℝ≥0∞)
               (fun x ↦ u.toFun x - W.v.toFun x) ≤ C * E * A := by
   let s : ℝ := printCertificateOrder g
-  let Kr : ℝ :=
-    Real.rpow (Book.Ch02.geometricDiscount s 2) (-1 / 2 : ℝ) *
+  let Kr : ℝ := Real.rpow (Book.Ch02.geometricDiscount s 2) (-1 / 2 : ℝ) *
       Real.sqrt ((4 : ℝ) * matNorm (1 : Mat d))
   let Kd : ℝ := (d : ℝ) * Real.rpow 3 ((d : ℝ) + s)
   let Kg : ℝ := besovExponentLossGap (2 * s) s
@@ -498,9 +493,7 @@ theorem exists_identityHarmonicComparisonConstant
       linarith only [hsHalf])
     wCube.toH1Function.grad_memVectorL2
   have hKp : 0 ≤ Kp := by
-    exact mul_nonneg
-      (add_nonneg
-        (mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg d)
+    exact mul_nonneg (add_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg d)
           (Legacy.cubeNeumannW22CalderonZygmundConstant_nonneg d))
           (Real.rpow_nonneg (by norm_num) _)) (Nat.cast_nonneg d))
         (mul_nonneg (by norm_num) (Real.rpow_nonneg (by norm_num) _)))

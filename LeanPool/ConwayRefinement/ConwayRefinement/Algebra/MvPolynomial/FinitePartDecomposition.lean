@@ -80,7 +80,7 @@ theorem exists_eq_sum_pderiv_mul_X_add_of_mem_span {δ : NatOrdinal}
   -- naming the index set keeps later rewrites from reaching inside it
   set T := varsOfFinitePart wt F δ with hT
   have hmemT : ∀ t : ↥T, (t : σ) ∈ F.vars ∧ (wt t).constantCoeff = δ.constantCoeff := fun t ↦
-    mem_varsOfFinitePart_iff.mp (hT ▸ t.2)
+    mem_varsOfFinitePart_iff.mp (hT ▸ t.property)
   obtain ⟨lam, hlam⟩ : ∃ lam : ↥T → NatOrdinal, ∀ t, lam t + wt t = δ :=
     ⟨_, fun t ↦ (exists_add_wt_eq_of_mem_vars hF (hmemT t).1).choose_spec⟩
   -- `F = ∑_t (∂F/∂X_t) U_t` with `U_t` homogeneous of degree `wt t`
@@ -119,7 +119,7 @@ theorem exists_eq_sum_pderiv_mul_X_add_of_mem_span {δ : NatOrdinal}
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun t _ ↦ ?_
     beta_reduce
-    rw [dite_eq_left t.2, mul_add, mul_comm (X (t : σ)), add_comm]
+    rw [dite_eq_left t.property, mul_add, mul_comm (X (t : σ)), add_comm]
 
 end MvPolynomial
 

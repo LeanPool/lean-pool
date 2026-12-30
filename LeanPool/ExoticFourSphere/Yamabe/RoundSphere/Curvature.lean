@@ -51,7 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 def T : E →L[ℝ] E →L[ℝ] E →L[ℝ] E :=
   let p : E →L[ℝ] E →L[ℝ] E →L[ℝ] E := InnerProductSpace.rankOne ℝ
   p - p.flip -
-    (ContinuousLinearMap.smulRightL ℝ E (E →L[ℝ] E)).flip
+    ContinuousLinearMap.flip (StrongDual.smulRightL ℝ E (E →L[ℝ] E))
       (ContinuousLinearMap.id ℝ E) ∘L innerSL ℝ
 
 theorem T_apply (x u v : E) :

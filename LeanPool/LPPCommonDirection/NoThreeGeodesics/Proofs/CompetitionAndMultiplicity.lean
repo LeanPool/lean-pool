@@ -39,11 +39,11 @@ theorem Proof.competition_interface_direction_properties
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     ∀ᵐ ω ∂weightLaw μ,
       (∀ y : Lattice,
         Tendsto (normalizedCompetitionInterface ω y) atTop
-          (𝓝 (quadrantInclusion (competitionDirection ω y).1)) ∧
+          (𝓝 (quadrantInclusion (competitionDirection ω y).val)) ∧
         𝒰[g, competitionDirection ω y] = {competitionDirection ω y} ∧
         ∀ ξ : Direction, HasInitialSplit ω g ξ y ↔ ξ = competitionDirection ω y) ∧
       (∀ u : Lattice,
@@ -62,7 +62,7 @@ theorem Proof.continuity_direction_multiplicity
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∀ᵐ ω ∂weightLaw μ, ∀ ξ : Direction,
       ξ ∉ jumpDirections (fun η => B⁻[P, η] ω) (fun η => B⁺[P, η] ω) →
@@ -78,7 +78,7 @@ theorem Proof.jump_directions_have_no_ties
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∀ᵐ ω ∂weightLaw μ,
       ∀ ξ ∈ jumpDirections (fun η => B⁻[P, η] ω) (fun η => B⁺[P, η] ω),

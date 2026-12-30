@@ -37,7 +37,10 @@ variable {d : ℕ}
 
 theorem tsum_tsum_eq_tsum_sum_antidiagonal {G : ℕ × ℕ → ℝ} (hG : Summable G) :
     ∑' a, ∑' b, G (a, b) = ∑' m, ∑ p ∈ antidiagonal m, G p := by
-  conv_rhs => congr; ext; rw [← Finset.sum_finset_coe, ← tsum_fintype (L := .unconditional _)]
+  conv_rhs =>
+    arg 1
+    ext m
+    rw [← Finset.sum_finset_coe, ← tsum_fintype (L := .unconditional _)]
   rw [← hG.tsum_prod' (fun a => hG.prod_factor a),
     ← Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.tsum_eq]
   have hs : Summable (fun c => G (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd c)) :=

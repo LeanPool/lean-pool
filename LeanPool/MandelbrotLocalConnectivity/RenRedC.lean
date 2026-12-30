@@ -165,7 +165,7 @@ lemma two_le_word {u : List T.P} (hu : u ≠ []) : 2 ≤ T.wordPeriod u := by
 /-- **Every root of a word has its pair of rays.** -/
 theorem Hyps.rootPair (H : Hyps Φ Y R) (W : Words T) {u : List T.P} (hu : u ≠ []) : ∃ t t',
     RootPair Φ R (T.wordPeriod u) t t' (T.root u) := by
-  have hrM : T.root u ∈ M := (T.comp u _).2
+  have hrM : T.root u ∈ M := (T.comp u _).property
   have hn2 := two_le_word hu
   obtain ⟨p, q, y, l, C, hq, hl, hn⟩ := W.par_of_word u
   set r := T.root u

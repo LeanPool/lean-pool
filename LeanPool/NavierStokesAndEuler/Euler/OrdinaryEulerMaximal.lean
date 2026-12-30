@@ -111,10 +111,10 @@ theorem continuous_of_shorter_restrictions {E : Type*} [TopologicalSpace E]
   have hML : M < L.duration := L.intermediateHorizon_lt t
   have hg : Continuous (fun s : L.Time =>
       f (L.shorterTime M hML (projIcc 0 M hM.le (s : ℝ)))) :=
-    (hf M hM hML).comp (continuous_projIcc.comp continuous_subtype_val)
+    (hf M hM hML).comp (continuous_projIcc.comp continuous_subtypeVal)
   apply hg.continuousAt.congr_of_eventuallyEq
   have hn : ∀ᶠ s : L.Time in 𝓝 t, (s : ℝ) < M :=
-    continuous_subtype_val.continuousAt (Iio_mem_nhds (L.time_lt_intermediateHorizon t))
+    continuous_subtypeVal.continuousAt (Iio_mem_nhds (L.time_lt_intermediateHorizon t))
   filter_upwards [hn] with s hs
   rw [projIcc_of_mem hM.le ⟨s.property.1,hs.le⟩]
   rfl

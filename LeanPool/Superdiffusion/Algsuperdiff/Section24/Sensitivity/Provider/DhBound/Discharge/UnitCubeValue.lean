@@ -93,7 +93,7 @@ theorem ae_frozen_carrier_iff_normalizedCubeMeasure {E : Type*}
 /-! ## The value half of the frozen `W^{1,∞}` norm -/
 
 theorem toReal_eLpNorm_matrixNorm_le_w1Infinity (h : UnitCubeSkewW2Infinity d) :
-    ENNReal.toReal (eLpNorm (fun x => matrixNorm (h.toLInfSkewMatrixFieldOn.1.1 x)) ∞
+    ENNReal.toReal (eLpNorm (fun x => matrixNorm (h.toLInfSkewMatrixFieldOn.val.val x)) ∞
         (volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)))) ≤
       h.w1Infinity := by
   simp only [UnitCubeSkewW2Infinity.w1Infinity]
@@ -102,23 +102,23 @@ theorem toReal_eLpNorm_matrixNorm_le_w1Infinity (h : UnitCubeSkewW2Infinity d) :
 /-- Every entry of the frozen matrix field is bounded a.e. by `w1Infinity`. -/
 theorem ae_abs_value_le_w1Infinity (h : UnitCubeSkewW2Infinity d) (i j : Fin d) :
     ∀ᵐ x ∂volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)),
-      |h.toLInfSkewMatrixFieldOn.1.1 x i j| ≤ h.w1Infinity := by
+      |h.toLInfSkewMatrixFieldOn.val.val x i j| ≤ h.w1Infinity := by
   classical
   set U : Set (Vec d) := ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)) with hU
   have hall : ∀ᵐ x ∂volumeMeasureOn U, ∀ i' j' : Fin d,
-      |h.toLInfSkewMatrixFieldOn.1.1 x i' j'| ≤
-        ENNReal.toReal (eLpNorm (fun y => h.toLInfSkewMatrixFieldOn.1.1 y i' j') ∞
+      |h.toLInfSkewMatrixFieldOn.val.val x i' j'| ≤
+        ENNReal.toReal (eLpNorm (fun y => h.toLInfSkewMatrixFieldOn.val.val y i' j') ∞
           (volumeMeasureOn U)) := by
     rw [MeasureTheory.ae_all_iff]
     intro i'
     rw [MeasureTheory.ae_all_iff]
     intro j'
     exact ae_abs_le_toReal_eLpNorm_top
-      (h.toLInfSkewMatrixFieldOn.1.2 i' j').eLpNorm_lt_top.ne
+      (h.toLInfSkewMatrixFieldOn.val.property i' j').eLpNorm_lt_top.ne
   have hbd : ∀ᵐ x ∂volumeMeasureOn U,
-      |matrixNorm (h.toLInfSkewMatrixFieldOn.1.1 x)| ≤
+      |matrixNorm (h.toLInfSkewMatrixFieldOn.val.val x)| ≤
         ∑ i' : Fin d, ∑ j' : Fin d,
-          ENNReal.toReal (eLpNorm (fun y => h.toLInfSkewMatrixFieldOn.1.1 y i' j') ∞
+          ENNReal.toReal (eLpNorm (fun y => h.toLInfSkewMatrixFieldOn.val.val y i' j') ∞
             (volumeMeasureOn U)) := by
     filter_upwards [hall] with x hx
     rw [matrixNorm_eq_matrixOperatorNorm,
@@ -128,15 +128,15 @@ theorem ae_abs_value_le_w1Infinity (h : UnitCubeSkewW2Infinity d) (i j : Fin d) 
     gcongr with i' _ j' _
     exact hx i' j'
   have hmeas : AEStronglyMeasurable
-      (fun x => matrixNorm (h.toLInfSkewMatrixFieldOn.1.1 x)) (volumeMeasureOn U) :=
+      (fun x => matrixNorm (h.toLInfSkewMatrixFieldOn.val.val x)) (volumeMeasureOn U) :=
     Algsuperdiff.Section24.UnitCubeSkewW2Infinity.continuous_matrixNorm.comp_aestronglyMeasurable
       (Algsuperdiff.Section24.UnitCubeSkewW2Infinity.aestronglyMeasurable_of_entries fun i' j' =>
-        (h.toLInfSkewMatrixFieldOn.1.2 i' j').aestronglyMeasurable)
+        (h.toLInfSkewMatrixFieldOn.val.property i' j').aestronglyMeasurable)
   filter_upwards [ae_abs_le_toReal_eLpNorm_top (eLpNorm_top_ne_top_of_ae_abs_le hmeas hbd)]
     with x hx
   refine le_trans ?_ (hx.trans (toReal_eLpNorm_matrixNorm_le_w1Infinity h))
   rw [matrixNorm_eq_matrixOperatorNorm]
-  exact (abs_entry_le_matrixOperatorNorm (h.toLInfSkewMatrixFieldOn.1.1 x) i j).trans
+  exact (abs_entry_le_matrixOperatorNorm (h.toLInfSkewMatrixFieldOn.val.val x) i j).trans
     (le_abs_self _)
 
 end

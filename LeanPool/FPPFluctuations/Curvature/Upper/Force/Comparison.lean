@@ -63,7 +63,7 @@ theorem force_measure_small_bump_gap (F : Measure ℝ≥0) [IsProbabilityMeasure
     (hμ : IsTimeConstant P μ) (hμp : IsTimeConstant (P.map (bumpConfig v)) μp)
     (c : ℝ) (hc : 0 < c)
     (hgap : ∀ x y : Vertex 1,
-      μ.1 (point y - point x) + c * ‖point y - point x‖ ≤ μp.1 (point y - point x))
+      μ.val (point y - point x) + c * ‖point y - point x‖ ≤ μp.val (point y - point x))
     (D : ℝ) (hD : 1 ≤ D) :
     ∃ N : ℕ, ∀ n : ℕ, 1 ≤ n → N ≤ n → ∀ V : Finset (Vertex 1),
       (V.card : ℝ) ≤ D * (n : ℝ) ^ 2 →
@@ -83,12 +83,12 @@ theorem force_measure_small_bump_gap (F : Measure ℝ≥0) [IsProbabilityMeasure
   have hnR : 1 ≤ (n : ℝ) := by exact_mod_cast hn
   let B (L : ℝ) (ν : PtNorm 1) : Set (Config 1) := {ω |
     ∃ x ∈ V, ∃ y ∈ V, L * (max (n : ℝ) ‖point y - point x‖) ^ (3 / 4 : ℝ) <
-      |(passageTime ω x y : ℝ) - ν.1 (point y - point x)|}
+      |(passageTime ω x y : ℝ) - ν.val (point y - point x)|}
   have hB (L : ℝ) (ν : PtNorm 1) : MeasurableSet (B L ν) := by
     classical
     have he : B L ν = ⋃ x ∈ V, ⋃ y ∈ V, {ω : Config 1 |
         L * (max (n : ℝ) ‖point y - point x‖) ^ (3 / 4 : ℝ) <
-          |(passageTime ω x y : ℝ) - ν.1 (point y - point x)|} := by
+          |(passageTime ω x y : ℝ) - ν.val (point y - point x)|} := by
       ext ω
       simp only [B, mem_ofPred_eq, mem_iUnion]
       exact ⟨fun ⟨x, hx, y, hy, h⟩ => ⟨x, hx, y, hy, h⟩,
@@ -127,10 +127,10 @@ theorem force_measure_small_bump_gap (F : Measure ℝ≥0) [IsProbabilityMeasure
         _ ≤ (K + Kp) * (D ^ (3 / 4 : ℝ) * (n : ℝ) ^ (3 / 4 : ℝ)) :=
           mul_le_mul_of_nonneg_left hpow (add_nonneg hK.le hKp.le)
         _ ≤ _ := by rw [← mul_assoc]; exact (hN n hNn).2
-    have hbase' : |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤
+    have hbase' : |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤
         K * r ^ (3 / 4 : ℝ) :=
       le_of_not_gt fun h => hω (Or.inl ⟨x, hx, y, hy, h⟩)
-    have hbump' : |(passageTime (bumpConfig v ω) x y : ℝ) - μp.1 (point y - point x)| ≤
+    have hbump' : |(passageTime (bumpConfig v ω) x y : ℝ) - μp.val (point y - point x)| ≤
         Kp * r ^ (3 / 4 : ℝ) :=
       le_of_not_gt fun h => hω (Or.inr ⟨x, hx, y, hy, h⟩)
     have hsep := mul_le_mul_of_nonneg_left hdist hc.le

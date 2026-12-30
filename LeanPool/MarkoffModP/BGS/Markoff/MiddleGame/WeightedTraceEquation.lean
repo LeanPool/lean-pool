@@ -85,13 +85,13 @@ theorem weightedTraceEquationLeftFiber_card_le_two
   have hf : f ≠ 0 := (twistedTracePolynomial_monic (beta / alpha) _).ne_zero
   let rootEmbedding : ↥(weightedTraceEquationLeftFiber alpha beta H₁ h₂) ↪
       ↥f.roots.toFinset :=
-    { toFun := fun h₁ ↦ ⟨((h₁.1 : Eˣ) : E), by
+    { toFun := fun h₁ ↦ ⟨((h₁.val : Eˣ) : E), by
         rw [Multiset.mem_toFinset, Polynomial.mem_roots hf]
-        apply (eval_twistedTracePolynomial_eq_zero_iff (beta / alpha) _ h₁.1).2
+        apply (eval_twistedTracePolynomial_eq_zero_iff (beta / alpha) _ h₁.val).2
         apply (weightedSplitTorusTrace_eq_iff_twistedUnitTrace_eq
-          alpha beta (splitTorusTrace h₂) h₁.1 halpha).mp
+          alpha beta (splitTorusTrace h₂) h₁.val halpha).mp
         simpa only [weightedTraceEquationLeftFiber, Finset.mem_filter,
-          Finset.mem_univ, true_and] using h₁.2⟩
+          Finset.mem_univ, true_and] using h₁.property⟩
       inj' := by
         intro x y hxy
         apply Subtype.ext

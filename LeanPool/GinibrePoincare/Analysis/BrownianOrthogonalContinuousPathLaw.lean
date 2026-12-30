@@ -117,7 +117,7 @@ theorem brownianFamily_shift_continuous_noise_law_eq {Ω : Type*} [MeasurableSpa
   have hYL : (fun ω => ginibreConfigurationBrownianNoise n B α ω) =ᵐ[P]
       (fun ω t => (Y ω).val t) :=
     (ginibreBrownianFullContinuousNoise_ae n _ P hB α).mono fun ω hω => (funext hω).symm
-  have hval : Continuous (fun f : GinibreContinuousNoise n => f.val) := continuous_subtype_val
+  have hval : Continuous (fun f : GinibreContinuousNoise n => f.val) := continuous_subtypeVal
   have hCM : P.map (fun ω => (X ω).val) = P.map (fun ω => (Y ω).val) := by
     apply continuousMap_law_eq_of_whole_path_law_eq P (fun ω => (X ω).val) (fun ω => (Y ω).val)
       (hval.measurable.comp hX) (hval.measurable.comp hY)

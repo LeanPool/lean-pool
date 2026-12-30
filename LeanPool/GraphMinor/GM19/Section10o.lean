@@ -44,40 +44,41 @@ theorem line_part {S : Type} [TopologicalSpace S] {L : Set S} {a b x u : S}
   (hl : IsLineWithEnds L a b) (hx : x ∈ L) (hne : x ≠ u) :
     ∃ C ⊆ L \ {u}, x ∈ C ∧ IsPreconnected C ∧ (a ∈ C ∨ b ∈ C) := by
   obtain ⟨f, rfl, rfl⟩ := hl
-  have hc : Continuous fun t ↦ (f t).1 := continuous_subtype_val.comp f.continuous
+  have hc : Continuous fun t ↦ (f t).val := continuous_subtypeVal.comp f.continuous
   let p := f.symm ⟨x, hx⟩
-  have hp : (f p).1 = x := by simp [p]
+  have hp : (f p).val = x := by simp [p]
   by_cases hu : u ∈ L
   · let q := f.symm ⟨u, hu⟩
-    have hq : (f q).1 = u := by simp [q]
-    have hinj : ∀ t, (f t).1 = u → t = q := fun t ht ↦ f.injective (Subtype.ext (ht.trans hq.symm))
+    have hq : (f q).val = u := by simp [q]
+    have hinj : ∀ t, (f t).val = u → t = q :=
+        fun t ht ↦ f.injective (Subtype.ext (ht.trans hq.symm))
     rcases le_total p q with hpq | hpq
-    · refine ⟨(fun t ↦ (f t).1) '' Iic p, ?_, ⟨p, le_rfl, hp⟩, isPreconnected_Iic.image _
+    · refine ⟨(fun t ↦ (f t).val) '' Iic p, ?_, ⟨p, le_rfl, hp⟩, isPreconnected_Iic.image _
         hc.continuousOn,
         Or.inl ⟨0, unitInterval.nonneg _, rfl⟩⟩
       rintro _ ⟨t, ht, rfl⟩
-      refine ⟨(f t).2, fun htu ↦ hne ?_⟩
+      refine ⟨(f t).property, fun htu ↦ hne ?_⟩
       have := hinj t htu
       subst this
       rw [← hp, le_antisymm hpq ht]
       exact hq
-    · refine ⟨(fun t ↦ (f t).1) '' Ici p, ?_, ⟨p, le_rfl, hp⟩, isPreconnected_Ici.image _
+    · refine ⟨(fun t ↦ (f t).val) '' Ici p, ?_, ⟨p, le_rfl, hp⟩, isPreconnected_Ici.image _
         hc.continuousOn,
         Or.inr ⟨1, unitInterval.le_one _, rfl⟩⟩
       rintro _ ⟨t, ht, rfl⟩
-      refine ⟨(f t).2, fun htu ↦ hne ?_⟩
+      refine ⟨(f t).property, fun htu ↦ hne ?_⟩
       have := hinj t htu
       subst this
       rw [← hp, le_antisymm (show p ≤ _ from ht) hpq]
       exact hq
-  · have hL : L = (fun t ↦ (f t).1) '' univ := by
+  · have hL : L = (fun t ↦ (f t).val) '' univ := by
       ext y
       constructor
       · intro hy
         exact ⟨f.symm ⟨y, hy⟩, trivial, by simp⟩
       · rintro ⟨t, -, rfl⟩
-        exact (f t).2
-    refine ⟨L, fun y hy ↦ ⟨hy, fun h ↦ hu (h ▸ hy)⟩, hx, ?_, Or.inl (f 0).2⟩
+        exact (f t).property
+    refine ⟨L, fun y hy ↦ ⟨hy, fun h ↦ hu (h ▸ hy)⟩, hx, ?_, Or.inl (f 0).property⟩
     rw [hL]
     exact isPreconnected_univ.image _ hc.continuousOn
 
@@ -157,7 +158,7 @@ theorem exit_mem (D : TangleDatum cap χ) {C : Drawing Shat} (hC : C.IsCircuitOf
   · exact mem_V_of_mem_U hC.1 (C.closure_subset_U heC hac) hl.2.1
   · have hdis : e ∩ D.ins C = ∅ := by
       by_contra hne
-      exact hy (D.edge_inside hC hlt hl.1 heC (nonempty_iff_ne_empty.2 hne) hyc)
+      exact hy (D.edge_inside hC hlt hl.1 heC (ne_empty_iff_nonempty.1 hne) hyc)
     have hsub : e ⊆ (D.ins C)ᶜ := fun x hx hxi =>
       eq_empty_iff_forall_notMem.mp hdis x ⟨hx, hxi⟩
     have hcl : a ∈ closure (D.ins C)ᶜ := closure_mono hsub hac

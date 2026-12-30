@@ -551,7 +551,7 @@ theorem exists_interval {J X : Set S} (hJX : J ⊆ X) {n : ℕ} {v : ℕ → S} 
         by_contra hn
         have : pathComponentIn J (v p) = ∅ := by
           by_contra hne'
-          exact hn (pathComponentIn_nonempty_iff.mp (nonempty_iff_ne_empty.mpr hne'))
+          exact hn (pathComponentIn_nonempty_iff.mp (ne_empty_iff_nonempty.mp hne'))
         rw [this] at hqc
         exact hqc
       obtain ⟨z, hz, hzD⟩ := hmeet p q hp hp' hq hout _ (isPathConnected_pathComponentIn hpJ)

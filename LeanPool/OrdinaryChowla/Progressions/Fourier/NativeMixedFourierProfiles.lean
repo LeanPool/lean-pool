@@ -221,7 +221,7 @@ theorem exists_fourier_of_stepOne_expansion :
     calc
       _ ≤ Real.exp (-(2 * t + 16)) * Real.exp 16 :=
         mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp (16 : ℝ)]) (Real.exp_nonneg _)
-      _ = _ := by rw [← Real.exp_add, ← Real.exp_nat_mul]; congr 1; norm_num
+      _ = _ := by rw [← Real.exp_add, ← Real.exp_natCast_mul]; congr 1; norm_num
   have hcost : 2 * t + 16 ≤ (p + C) ^ C := by
     simpa [X, t, Polynomial.eval₂_pow] using hbudget p hp
   exact ⟨χ, (Real.exp_le_exp.mpr (neg_le_neg hcost)).trans (hsmall.trans hχ)⟩
@@ -267,7 +267,7 @@ theorem exists_cubic_fixed_fourier_correlation :
       _ ≤ Real.exp (-(2 * q + 16)) * Real.exp 16 :=
         mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp (16 : ℝ)]) (Real.exp_nonneg _)
       _ = _ := by
-        rw [← Real.exp_add, ← Real.exp_nat_mul]
+        rw [← Real.exp_add, ← Real.exp_natCast_mul]
         congr 1
         norm_num
   have hcharacter (h : ZMod N) (hh : h ∈ H) : ∃ ψ : AddChar (ZMod N) ℂ,

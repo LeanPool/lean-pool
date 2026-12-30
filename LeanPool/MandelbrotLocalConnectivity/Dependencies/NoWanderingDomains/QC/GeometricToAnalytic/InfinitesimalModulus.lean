@@ -650,7 +650,7 @@ theorem deriv_entire_homeomorph_ne_zero {η : ℂ → ℂ} (hη : IsHomeomorph �
     set cr : ℂ := Complex.exp (Complex.log c / n) with hcr_def
     have hcr_ne : cr ≠ 0 := Complex.exp_ne_zero _
     have hcr_pow : cr ^ n = c := by
-      rw [hcr_def, ← Complex.exp_nat_mul, mul_div_cancel₀]
+      rw [hcr_def, ← Complex.exp_natCast_mul, mul_div_cancel₀]
       · exact Complex.exp_log hc_ne
       · exact_mod_cast (Nat.one_le_iff_ne_zero.mp hn)
     refine ⟨fun z => Complex.exp (Complex.log (c * G z) / n) / cr, ?_, ?_, ?_⟩
@@ -663,7 +663,7 @@ theorem deriv_entire_homeomorph_ne_zero {η : ℂ → ℂ} (hη : IsHomeomorph �
     · have hcont : ContinuousAt (fun z => c * G z) z₀ := hcG_an.continuousAt
       have hGne_ev : ∀ᶠ z in 𝓝 z₀, c * G z ≠ 0 := hcont.eventually_ne (mul_ne_zero hc_ne hGz)
       filter_upwards [hGne_ev] with z hz
-      rw [div_pow, ← Complex.exp_nat_mul,
+      rw [div_pow, ← Complex.exp_natCast_mul,
         mul_div_cancel₀ _ (by exact_mod_cast (Nat.one_le_iff_ne_zero.mp hn) : (n : ℂ) ≠ 0)]
       rw [Complex.exp_log hz, hcr_pow]; field_simp
   obtain ⟨n, hn2, hordern⟩ : ∃ n : ℕ, 2 ≤ n ∧ analyticOrderAt g z = (n : ℕ∞) := by

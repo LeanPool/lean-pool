@@ -214,12 +214,12 @@ theorem exterior_copies (fa : Machine.Ports N l b → Label n r)
     ((Equiv.refl _).prodCongr (Machine.address N l b))
   have he : multiplicity (fun s => fa (e s).2) g ≤ d * multiplicity fa g := by
     let f : {s // fa (e s).2 = g} → Fin d × {p // fa p = g} :=
-      fun s => ((e s.1).1, ⟨(e s.1).2, s.2⟩)
+      fun s => ((e s.val).1, ⟨(e s.val).2, s.property⟩)
     have hf : Function.Injective f := by
       intro x y h
       apply Subtype.ext
       apply e.injective
-      exact congrArg (fun p => (p.1, p.2.1)) h
+      exact congrArg (fun p => (p.1, p.2.val)) h
     simpa only [multiplicity, Fintype.card_prod, Fintype.card_fin] using
       Fintype.card_le_of_injective f hf
   calc
@@ -344,8 +344,8 @@ abbrev Cell := Unit ⊕ Fin (Nat.clog 2 n) ⊕ A.CountBit r d
 def fields : Option (A.Accepted (r := r) (d := d) hn (A.budget hn N)) → A.Cell r d → Bool
   | none, _ => false
   | some _, .inl _ => true
-  | some R, .inr (.inl i) => binary n R.1.1 i
-  | some R, .inr (.inr (z, i)) => binary (Count n r d) (R.1.2 z) i
+  | some R, .inr (.inl i) => binary n R.val.1 i
+  | some R, .inr (.inr (z, i)) => binary (Count n r d) (R.val.2 z) i
 
 theorem fields_injective : Function.Injective (A.fields hn N r d) := by
   intro x y he

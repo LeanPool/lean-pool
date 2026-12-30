@@ -84,7 +84,7 @@ theorem convexQuotientSplit_filter_eq_closed_class_restrict
   rw [HahnSeries.coeff_filter] at hz
   have htcoeff := congrArg
     (fun y : (R⟦P⟧)⟦G ⧸ P⟧ ↦ (y.coeff z).coeff p)
-    (boundedOuterCoefficientInclusion_split P t.1)
+    (boundedOuterCoefficientInclusion_split P t.val)
   rw [boundedOuterCoefficientInclusion_coeff] at htcoeff
   rw [coe_cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv]
   rw [htcoeff]
@@ -95,7 +95,7 @@ theorem convexQuotientSplit_filter_eq_closed_class_restrict
     change ((convexQuotientSplitRingEquiv P (t : R⟦G⟧)).coeff z).coeff p = _
     have hxcoeff := congrArg
       (fun y : (R⟦P⟧)⟦G ⧸ P⟧ ↦ (y.coeff z).coeff p)
-      (boundedOuterCoefficientInclusion_split P x.1)
+      (boundedOuterCoefficientInclusion_split P x.val)
     rw [boundedOuterCoefficientInclusion_coeff] at hxcoeff
     rw [CardSuppLTTruncationIntegerPart.coe_toNonpositiveRingHom]
     rw [coe_cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv]

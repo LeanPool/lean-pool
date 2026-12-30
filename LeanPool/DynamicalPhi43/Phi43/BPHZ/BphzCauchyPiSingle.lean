@@ -77,7 +77,7 @@ theorem exists_piSingleBound_of_canonical {i : Symbol}
   exact ⟨C, hC, fun hW hε hξ hgr t ht x =>
     h hW hε hξ rfl (Filter.Eventually.of_forall hgr) t ht x⟩
 
-private theorem kappa_half_le : κ.1 / 2 ≤ κ.1 := by linarith [κ.2.1]
+private theorem kappa_half_le : κ.val / 2 ≤ κ.val := by linarith [κ.property.1]
 
 private theorem canonical_of_noC {i : Symbol}
     (h : ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
@@ -95,7 +95,7 @@ private theorem canonical_of_noC {i : Symbol}
   exact ⟨C, hC, fun hW hε hξ hgr t ht x =>
     h hW hε hξ (Filter.Eventually.of_forall hgr) t ht x⟩
 
-variable (hρ : IsMollifier ρ) (hκb : κbar ≤ κ.1 / 2) (hq : 1 ≤ q)
+variable (hρ : IsMollifier ρ) (hκb : κbar ≤ κ.val / 2) (hq : 1 ≤ q)
 
 include hρ hκb hq
 

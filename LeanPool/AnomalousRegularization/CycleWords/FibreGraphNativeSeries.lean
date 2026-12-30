@@ -487,7 +487,7 @@ theorem wordChainFrom_capped_finite_polynomial_energy (hD : 2 ≤ D)
     (κ : Fin (N + 1) → ι → ℕ) (K : ℕ) (d : Fin N → ℕ)
     (hd : ∀ j, (letters j).order = d j) (hreserve : (K + ∑ j, d j) ≤ J)
     (hc : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2)
     (X0 : Vec 2) (δ : ℝ)
     (hm : ∀ j x u o (k : Fin ((letters j).edge x u o).length), ∀ wd X z,
       Measurable (fun t => (((letters j).edge x u o).get k).coeff wd t X z))
@@ -845,7 +845,8 @@ theorem fibreGraphCoefficient_memLp
   have hn : ENNReal.ofReal ‖fibreMonomial ξ p‖ ≠ 0 := by
     exact (ENNReal.ofReal_pos.mpr (norm_pos_iff.mpr hm)).ne'
   have he := ENNReal.lt_top_of_mul_ne_top_right hp.ne hn
-  exact (cellValue_cellL2Norm_le_energy (r p) s).trans_lt he
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    ((cellValue_cellL2Norm_le_energy (r p) s).trans_lt he)
 
 /-- The bounded time coefficient of the fibre graph in its Fourier representation. -/
 def fibreGraphCoefficientClass

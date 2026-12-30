@@ -204,7 +204,7 @@ private theorem lowerMcShaneEnvelope_range_bddBelow
   rcases hbound with ⟨M, hM⟩
   refine ⟨-M, ?_⟩
   rintro a ⟨y, rfl⟩
-  exact (hM y y.2).trans (le_add_of_nonneg_right (mul_nonneg K.coe_nonneg dist_nonneg))
+  exact (hM y y.property).trans (le_add_of_nonneg_right (mul_nonneg K.coe_nonneg dist_nonneg))
 
 /-- A bounded-below lower McShane envelope is globally Lipschitz with the same constant.
 
@@ -292,7 +292,7 @@ theorem lowerMcShaneEnvelope_eq_on_of_cross_bound
   · refine le_ciInf ?_
     intro y
     have hy_le : g x ≤ g y + (K : ℝ) * dist x y := by
-      have habs := hcross x hx y y.2
+      have habs := hcross x hx y y.property
       have hleft : g x - g y ≤ (K : ℝ) * dist x y := by
         have hraw : g x - g y ≤ (K : ℝ) * dist (y : SourceCubeSpace n) x := by
           calc
@@ -325,7 +325,7 @@ theorem upperMcShaneEnvelope_eq_on_of_cross_bound
       refine le_ciInf ?_
       intro y
       have hy_le : -g x ≤ -g y + (K : ℝ) * dist x y := by
-        have habs := hcross x hx y y.2
+        have habs := hcross x hx y y.property
         have hright : g y - g x ≤ (K : ℝ) * dist x y := by
           have hraw : g y - g x ≤ (K : ℝ) * dist (y : SourceCubeSpace n) x :=
             (le_abs_self (g y - g x)).trans habs

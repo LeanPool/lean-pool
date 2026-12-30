@@ -67,7 +67,7 @@ theorem false_of_twenty_twenty_shore [FiniteDimensional ℝ E] {X : Set E} (hX :
     obtain ⟨π, hπ1, hπ4⟩ := Set.nonempty_of_ncard_ne_zero (s := {π : AntipodalPairs X 5 |
       pairCharge π = 1 ∧ pairLift vertexSurplus vertexSurplus_neg π = 4}) (by omega)
     induction π using Quotient.inductionOn with
-    | h G => exact ncard_typeD_le_two_of_E2 hX hfull hc h5 h20 G.2 hπ4 hπ1
+    | h G => exact ncard_typeD_le_two_of_E2 hX hfull hc h5 h20 G.property hπ4 hπ1
   · -- stress gap (c)
     have := (hc.toricTau_polar_eq_ten_of_toricTau_eq_zero hX hfull h5 hτ).2
     rwa [← polygonDefect_eq_finsum] at this

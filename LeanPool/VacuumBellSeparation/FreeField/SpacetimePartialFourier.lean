@@ -31,18 +31,18 @@ noncomputable def spacetimePartialFourier (F : RealTestFunction) (t : ℝ)
 theorem continuous_spacetimePartialFourier (F : RealTestFunction) :
     Continuous (fun z : ℝ × EuclideanSpace ℝ (Fin 3) => spacetimePartialFourier F z.1 z.2) := by
   rw [← continuousOn_univ]
-  apply continuousOn_integral_of_compact_support (F.2.2.image continuous_snd)
+  apply continuousOn_integral_of_compact_support (F.property.2.image continuous_snd)
   · exact (by
       change ContinuousOn (fun z : (ℝ × EuclideanSpace ℝ (Fin 3)) ×
           EuclideanSpace ℝ (Fin 3) =>
-        Complex.exp (-(Complex.I * (⟪z.1.2, z.2⟫_ℝ : ℂ))) * (F.1 (z.1.1, z.2) : ℂ)) _
-      have hF := F.2.1.continuous
+        Complex.exp (-(Complex.I * (⟪z.1.2, z.2⟫_ℝ : ℂ))) * (F.val (z.1.1, z.2) : ℂ)) _
+      have hF := F.property.1.continuous
       fun_prop)
   · intro z x _ hx
-    have hz : F.1 (z.1, x) = 0 := by
+    have hz : F.val (z.1, x) = 0 := by
       apply image_eq_zero_of_notMem_tsupport
       exact fun h => hx ⟨(z.1, x), h, rfl⟩
-    change _ * (F.1 (z.1, x) : ℂ) = 0
+    change _ * (F.val (z.1, x) : ℂ) = 0
     rw [hz, Complex.ofReal_zero, mul_zero]
 
 theorem spacetimePartialFourier_eq_zero_of_slice_zero (F : RealTestFunction)

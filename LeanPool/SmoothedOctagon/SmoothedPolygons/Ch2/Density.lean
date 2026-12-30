@@ -205,12 +205,12 @@ private lemma dens_tsum_le_volume {𝒜 : Set (Set (Fin 2 → ℝ))} (hconv : �
           _ ≤ volume (interior (A : Set (Fin 2 → ℝ)) ∩ D) +
               volume (frontier (A : Set (Fin 2 → ℝ))) := measure_union_le _ _
           _ = volume (interior (A : Set (Fin 2 → ℝ)) ∩ D) := by
-              rw [Convex.addHaar_frontier volume (hconv A A.2), add_zero]
+              rw [Convex.addHaar_frontier volume (hconv A A.property), add_zero]
     _ ≤ volume (⋃ A : 𝒜, interior (A : Set (Fin 2 → ℝ)) ∩ D) :=
         tsum_meas_le_meas_iUnion_of_disjoint volume
           (fun _ ↦ isOpen_interior.measurableSet.inter hD)
-          (fun A B hAB ↦ (hdisj A.2 B.2 fun h ↦ hAB (Subtype.ext h)).mono inter_subset_left
-            inter_subset_left)
+          (fun A B hAB ↦ (hdisj A.property B.property fun h ↦ hAB (Subtype.ext h)).mono
+            inter_subset_left inter_subset_left)
     _ ≤ volume D := measure_mono (iUnion_subset fun _ ↦ inter_subset_right)
 
 /-- Every family of convex sets with pairwise disjoint interiors has upper density at most `1`. -/
@@ -233,7 +233,7 @@ private lemma dens_isPacking_translates_iff {K : Set (Fin 2 → ℝ)}
     exact hP (mem_range_self (⟨l, hl⟩ : L)) (mem_range_self (⟨l', hl'⟩ : L))
       fun h ↦ hll' (hinj h)
   · rintro hKL _ ⟨l, rfl⟩ _ ⟨l', rfl⟩ hne
-    exact hKL l l.2 l' l'.2 fun h ↦ hne (by simp only [h])
+    exact hKL l l.property l' l'.property fun h ↦ hne (by simp only [h])
 
 /-- The ratio of the packing `K + L` is the ratio of the lattice packing `K + L`. -/
 private lemma dens_packingRatio_translates {K : Set (Fin 2 → ℝ)}

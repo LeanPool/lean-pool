@@ -118,9 +118,9 @@ theorem hasSum_kernel_complex {s α : ℝ} (hs : 0 < s) (hα : 0 ≤ α) (hα1 :
       (kernelWeight s α p : ℂ) * Complex.exp (((p.1 : ℂ) - p.2) * t * Complex.I) := by
     intro p
     have e1 : w ^ p.1 = Complex.exp (p.1 * (t * Complex.I)) := by
-      rw [hw, ← Complex.exp_nat_mul]
+      rw [hw, ← Complex.exp_natCast_mul]
     have e2 : w' ^ p.2 = Complex.exp (-(p.2 * (t * Complex.I))) := by
-      rw [hw', ← Complex.exp_nat_mul]; congr 1; ring
+      rw [hw', ← Complex.exp_natCast_mul]; congr 1; ring
     have e3 : Complex.exp (((p.1 : ℂ) - p.2) * t * Complex.I) =
         Complex.exp (p.1 * (t * Complex.I)) * Complex.exp (-(p.2 * (t * Complex.I))) := by
       rw [← Complex.exp_add]; congr 1; ring

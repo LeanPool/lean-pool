@@ -34,7 +34,7 @@ private theorem upper {v : ℝ} (hp : 0 ≤ b + C * v) (hf : b + C * u ≤ (b + 
   calc
     _ ≤ exp (-u) * ((b + C * v) * exp ((u - v) / 2)) ^ 2 / 4 := by gcongr
     _ = _ := by
-      rw [mul_pow, ← exp_nat_mul, show (2 : ℕ) * ((u - v) / 2) = u - v by ring,
+      rw [mul_pow, ← exp_natCast_mul, show (2 : ℕ) * ((u - v) / 2) = u - v by ring,
         mul_left_comm, ← exp_add, show -u + (u - v) = -v by ring]
       ring
 
@@ -64,7 +64,7 @@ theorem square_optimum {a : ℝ} (ha : 0 < a) (he : a ≤ Real.sqrt (exp 1)) :
   have h := log_le_log ha he
   rw [log_sqrt (by positivity), log_exp] at h
   rw [optimum, ite_eq_left (by linarith), one_pow, one_mul, div_one]
-  rw [show 4 * log a - 2 = -2 + (4 : ℕ) * log a by ring, exp_add, exp_nat_mul, exp_log ha]
+  rw [show 4 * log a - 2 = -2 + (4 : ℕ) * log a by ring, exp_add, exp_natCast_mul, exp_log ha]
 
 end MatrixMultiplicationAllFields.MatrixExponent.Rectangle.Threshold
 end

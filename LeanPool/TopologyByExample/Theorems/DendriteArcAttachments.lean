@@ -44,10 +44,10 @@ def arm : C(I, Space p) :=
   ⟨fun t ↦ ⟨(p, t), Or.inr rfl⟩, (continuous_const.prodMk continuous_id).subtype_mk _⟩
 
 /-- Retract the attachment onto the original space by the first coordinate. -/
-def projection : C(Space p, X) := ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtype_val⟩
+def projection : C(Space p, X) := ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtypeVal⟩
 
 /-- The height coordinate of the attached interval. -/
-def height : C(Space p, I) := ⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtype_val⟩
+def height : C(Space p, I) := ⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtypeVal⟩
 
 /-- The original space is included injectively. -/
 theorem injective_base : Function.Injective (base p) :=

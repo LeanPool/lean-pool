@@ -24,7 +24,7 @@ variable {w : ℕ} {G : Garden w}
 
 /-- Property L of DH21 Prop 4.10: a descendant leaf pairs into a different original tree. -/
 def HasExternal (G : Garden w) (a : GNode G.tree) : Prop :=
-  ∃ ℓ ∈ a.leavesBelow, (G.pair ℓ).1.1 ≠ a.1.1
+  ∃ ℓ ∈ a.leavesBelow, (G.pair ℓ).val.1 ≠ a.val.1
 
 instance (G : Garden w) (a : GNode G.tree) : Decidable (HasExternal G a) := by
   unfold HasExternal
@@ -44,7 +44,7 @@ theorem subCouple_cross_witness {a b : GNode G.tree} (h : Comb.IsSubCouple G a b
 
 /-- Closed roots in different original trees provide property L. -/
 theorem hasExternal_of_subCouple {a b : GNode G.tree} (h : Comb.IsSubCouple G a b)
-    (hidx : b.1.1 ≠ a.1.1) : HasExternal G a := by
+    (hidx : b.val.1 ≠ a.val.1) : HasExternal G a := by
   obtain ⟨ℓ,hℓ,hb⟩ := subCouple_cross_witness h
   refine ⟨ℓ,hℓ,?_⟩
   have hj := (Finset.mem_filter.mp hb).2.1
@@ -52,7 +52,7 @@ theorem hasExternal_of_subCouple {a b : GNode G.tree} (h : Comb.IsSubCouple G a 
 
 /-- Side couples lying in one original tree have no external leaves. -/
 theorem not_hasExternal_of_subCouple {a b : GNode G.tree} (h : Comb.IsSubCouple G a b)
-    (hidx : b.1.1 = a.1.1) : ¬ HasExternal G a := by
+    (hidx : b.val.1 = a.val.1) : ¬ HasExternal G a := by
   rintro ⟨ℓ,hℓ,hne⟩
   have hp := (h ℓ (Finset.mem_union_left _ hℓ)).2
   rcases Finset.mem_union.mp hp with ha | hb

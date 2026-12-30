@@ -194,7 +194,9 @@ theorem closedForm_rank_drop_of_two_forms {F : Type*} [Field F]
   have hd : Module.finrank F (ClosedFormColumns d → F) = 2 * d ^ 2 := by
     simp [ClosedFormColumns, BivariateGrid, pow_two, two_mul]
   rw [hd] at he
-  change (closedFormCoefficientMatrix d f).rank + Module.finrank F V = _ at he
+  rw [Matrix.finrank_range_mulVecLin] at he
+  have he' : (closedFormCoefficientMatrix d f).rank + Module.finrank F V = 2 * d ^ 2 := by
+    simpa [V] using he
   omega
 
 end

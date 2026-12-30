@@ -99,7 +99,7 @@ theorem with_prod (hp : HasLocalSections p) :
   rintro ⟨y,b⟩
   obtain ⟨U,ho,hb,s,hs⟩ := hp b
   refine ⟨Prod.snd ⁻¹' U, ho.preimage continuous_snd, hb,
-    ⟨_, continuous_subtype_val.fst.prodMk
+    ⟨_, continuous_subtypeVal.fst.prodMk
       (s.continuous.comp continuous_snd.restrictPreimage)⟩, fun d => ?_⟩
   exact Prod.ext rfl (hs _)
 
@@ -114,7 +114,7 @@ theorem quotient (hp : HasLocalSections p) (hc : Continuous p) : IsQuotientMap p
   intro hw
   refine isOpen_iff_forall_mem_open.mpr fun b hb => ?_
   obtain ⟨U,ho,hb',s,hs⟩ := hp b
-  refine ⟨_, ?_, ho.isOpenMap_subtype_val _ (hw.preimage s.continuous), ?_⟩
+  refine ⟨_, ?_, ho.isOpenMap_subtypeVal _ (hw.preimage s.continuous), ?_⟩
   · rintro _ ⟨u,hu,rfl⟩
     exact hs u ▸ (show p (s u) ∈ W from hu)
   · exact ⟨⟨b,hb'⟩, show p (s _) ∈ W by rw [hs]; exact hb, rfl⟩
@@ -162,7 +162,7 @@ theorem frame {U : Set B} (s : C(U, X)) (hs : ∀ u, P.p (s u) = u.val) :
   choose g hg using fun x => (P.orbit _ (Subtype.val x)).mp (hs (q x))
   have cg : Continuous g :=
     P.track (s ∘ q) g (s.continuous.comp hq)
-      ((funext hg).symm ▸ continuous_subtype_val)
+      ((funext hg).symm ▸ continuous_subtypeVal)
   have hmem : ∀ z, P.p (f z) ∈ U := fun z => (hf z).symm ▸ z.1.property
   refine BundleChart.of_inverse
     (P.act_cont continuous_snd (s.continuous.comp continuous_fst))

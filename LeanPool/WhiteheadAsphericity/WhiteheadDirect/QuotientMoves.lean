@@ -164,7 +164,7 @@ theorem component_closed [CompactSpace X] [T2Space X]
   let : CompactSpace S := isCompact_iff_compactSpace.mp hs.isCompact
   let i : S × S → X × X := fun z => (z.1.val, z.2.val)
   have cont : Continuous i :=
-    (continuous_subtype_val.comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd)
+    (continuous_subtypeVal.comp continuous_fst).prodMk (continuous_subtypeVal.comp continuous_snd)
   have eq : {z : X × X | componentRelation S z.1 z.2} =
       diagonal X ∪ i '' {z : S × S | Joined z.1 z.2} := by
     ext ⟨x, y⟩

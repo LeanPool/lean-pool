@@ -53,7 +53,7 @@ def augmentationMap : (ordinary k X).M 0 →ₗ[k] ChainGroup k X 0 := (chain k 
 def augmentationHomology : homology k X 0 →ₗ[k] ChainGroup k X 0 :=
  ((ordinary k X).boundary 0).liftQ (augmentationMap.comp ((ordinary k X).Z 0).subtype) fun x hx
    => by
-   obtain ⟨y, e⟩ := (show (ordinary k X).IsBoundary x.1 from hx); change augmentationMap x.val
+   obtain ⟨y, e⟩ := (show (ordinary k X).IsBoundary x.val from hx); change augmentationMap x.val
      = 0; rw [← e]; exact (chain k X).sq y
 
 lemma hom0 : Nonempty (homology k X 0 ≃ₗ[k] k) := by

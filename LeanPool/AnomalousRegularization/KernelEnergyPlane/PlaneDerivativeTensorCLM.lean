@@ -356,7 +356,7 @@ theorem noLocalOrders (i j : ι) (d : admissibleOrders (fun _ : ι => k) 0 i j) 
 
 /-- The zero local differential coefficient in the kernel-only equation. -/
 def noLocalCoefficient (i j : ι) (d : admissibleOrders (fun _ : ι => k) 0 i j) :
-    ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+    ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i) :=
   (noLocalOrders (k := k) i j d).elim
 

@@ -282,9 +282,9 @@ lemma path_in_FL {𝕏 : Proof} {x y : 𝕏.X} (x_y : Relation.ReflTransGen (edg
 @[simp] def αPoint (𝕐 : Proof) (x : 𝕐.X) :
     {y : 𝕐.X // Relation.ReflTransGen (edge 𝕐.α) x y} →
       T.obj {y : 𝕐.X // Relation.ReflTransGen (edge 𝕐.α) x y} :=
-  fun y ↦ ⟨(𝕐.α y.1).1,
-    List.pmap (fun x y ↦ ⟨x, y⟩) (𝕐.α y.1).2
-      (fun _ z_in ↦ Relation.ReflTransGen.tail y.2 z_in)⟩
+  fun y ↦ ⟨(𝕐.α y.val).1,
+    List.pmap (fun x y ↦ ⟨x, y⟩) (𝕐.α y.val).2
+      (fun _ z_in ↦ Relation.ReflTransGen.tail y.property z_in)⟩
 
 /-- Point Generated Split Proof. -/
 def pointGeneratedProof (𝕐 : Proof) (x : 𝕐.X) : Proof where
@@ -302,7 +302,7 @@ lemma node_in_pg_sequent_in_FL (𝕏 : Proof) (x : 𝕏.X) :
     ∀ y : (pointGeneratedProof 𝕏 x).X,
       f (r (αPoint 𝕏 x) y) ⊆ SplitSequent.FL (f (r 𝕏.α x)) := by
   intro y
-  exact path_in_FL y.2
+  exact path_in_FL y.property
 
 /-! # Filtration of GL-Proofs -/
 
@@ -534,17 +534,17 @@ lemma finite_and_no_loop_implies_exists_leaf {𝕏 : Proof} [Finite 𝕏.X] (h :
   simp_all only [not_exists, not_and, not_forall, not_not, exists_prop]
   let chain : Nat → {x : 𝕏.X // h x} :=
     Nat.rec ⟨x, x_sat⟩
-      (fun n ih => ⟨(con ih.1 ih.2).choose, (con ih.1 ih.2).choose_spec.2⟩)
-  have chain_prop : ∀ n, (edgeRestr h) (chain n).1 (chain (n + 1)).1 := by
+      (fun n ih => ⟨(con ih.val ih.property).choose, (con ih.val ih.property).choose_spec.2⟩)
+  have chain_prop : ∀ n, (edgeRestr h) (chain n).val (chain (n + 1)).val := by
     intro n
     induction n <;> simp only [edgeRestr, chain, Nat.rec_zero]
     case zero =>
       exact ⟨(Exists.choose_spec (con x x_sat)).1,
         x_sat, (Exists.choose_spec (con x x_sat)).2⟩
     case succ n ih =>
-      exact ⟨(Exists.choose_spec (con (chain (n + 1)).1 (chain (n + 1)).2)).1,
+      exact ⟨(Exists.choose_spec (con (chain (n + 1)).val (chain (n + 1)).property)).1,
         ih.2.2, (Exists.choose_spec (con (chain (n + 1)) ih.2.2)).2⟩
-  have ci_cj : ∀ k n, Relation.TransGen (edgeRestr h) (chain k).1 (chain (k + n + 1)).1 := by
+  have ci_cj : ∀ k n, Relation.TransGen (edgeRestr h) (chain k).val (chain (k + n + 1)).val := by
     intro m n
     induction n
     case zero => exact Relation.TransGen.single (chain_prop _)
@@ -553,13 +553,13 @@ lemma finite_and_no_loop_implies_exists_leaf {𝕏 : Proof} [Finite 𝕏.X] (h :
     intro i j con
     rcases Nat.lt_trichotomy i j with lt | eq | gt
     · exfalso
-      apply mp (chain i).1
+      apply mp (chain i).val
       have ⟨k, diff⟩ := Nat.exists_eq_add_of_lt lt
       convert ci_cj i k
       simp [con, diff]
     · exact eq
     · exfalso
-      apply mp (chain i).1
+      apply mp (chain i).val
       have ⟨k, diff⟩ := Nat.exists_eq_add_of_lt gt
       convert ci_cj j k
       simp [diff]

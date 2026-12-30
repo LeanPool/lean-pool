@@ -203,7 +203,7 @@ theorem RR6_norm_le_grad [NeZero n] (Ω : TopologicalSpace.Opens (Fin n → ℝ)
 /-- The gradient norm of a Sobolev element is at most its graph norm. -/
 theorem RR6_norm_grad_le {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : ‖w.grad‖ ≤ ‖w‖ :=
-  WithLp.norm_snd_le (x := w.1)
+  WithLp.norm_snd_le (x := w.val)
 
 /-- Strict monotonicity of the Leray–Lions operator `A`: for `u ≠ v`, the defect
 `∫ (a(x, Du) - a(x, Dv))·(Du - Dv)` is positive, since it vanishes only when `Du = Dv` a.e.,
@@ -387,68 +387,53 @@ smooth `g j dx ⇀* μ` on `C₀(Ω)`, smooth `F j → 0` in `L^{p'}` and `v j �
 reals has `u` finite a.e. and admits smooth `f j` and `U j ∈ W^{1,p}_0(Ω)` with
 `-div a(x, DU j) = f j`, `f j dx ⇀* μ`, uniformly bounded `‖f j‖_{L¹}` and `U j → u` a.e.. -/
 theorem exists_zero_load_approximation {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (hn : 2 ≤ n)
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 1 < p) (hpn : p ≤ (n : ℝ))
-    (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ha : IsCaratheodory Ω a)
-    (haDMM : ∃ (c₀ c₁ : ℝ) (a₀ a₁ : (Fin n → ℝ) → ℝ), 0 < c₀ ∧ 0 < c₁ ∧
-      Integrable a₀ (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      MemLp a₁ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ a₀ x ∧ 0 ≤ a₁ x ∧ a x 0 = 0 ∧
-        (∀ ξ η : Fin n → ℝ, ξ ≠ η → 0 < dot (a x ξ - a x η) (ξ - η)) ∧
-        ∀ ξ : Fin n → ℝ, c₀ * len ξ ^ p - a₀ x ≤ dot (a x ξ) ξ ∧
-          len (a x ξ) ≤ c₁ * len ξ ^ (p - 1) + a₁ x)
+    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (hn : 2 ≤ n) (p : ℝ) [Fact (1 ≤ p)]
+    (hp : 1 < p) (hpn : p ≤ (n : ℝ)) (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (ha : IsCaratheodory Ω a) (haDMM : ∃ (c₀ c₁ : ℝ) (a₀ a₁ : (Fin n → ℝ) → ℝ), 0 < c₀ ∧ 0 < c₁ ∧
+    Integrable a₀ (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ MemLp a₁
+    (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ ∀ᵐ x
+    ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ a₀ x ∧ 0 ≤ a₁ x ∧ a x 0 = 0 ∧
+    (∀ ξ η : Fin n → ℝ, ξ ≠ η → 0 < dot (a x ξ - a x η) (ξ - η)) ∧ ∀ ξ : Fin n → ℝ, c₀ * len ξ ^ p
+    - a₀ x ≤ dot (a x ξ) ξ ∧ len (a x ξ) ≤ c₁ * len ξ ^ (p - 1) + a₁ x)
     (μ : SignedMeasure ↥(Problem.dirichlet.carrier Ω))
     (hμ : μ.toJordanDecomposition.posPart.Regular ∧ μ.toJordanDecomposition.negPart.Regular)
-    (u : (Fin n → ℝ) → EReal) (v : ℕ → zeroTraceSubspace Ω p)
-    (g : ℕ → (Fin n → ℝ) → ℝ) (hgt : ∀ j, Problem.dirichlet.IsSmoothTest Ω (g j))
-    (F : ℕ → (Fin n → ℝ) → (Fin n → ℝ))
-    (hFt : ∀ j, ContDiff ℝ ∞ (F j) ∧ HasCompactSupport (F j) ∧
-      tsupport (F j) ⊆ (Ω : Set (Fin n → ℝ)))
-    (hv : ∀ j, ∀ z : zeroTraceSubspace Ω p,
-      Integrable (fun x => dot (a x (WithLp.ofLp ((v j : SobolevSpace Ω p).grad x)))
-          (WithLp.ofLp ((z : SobolevSpace Ω p).grad x)))
-        (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      Integrable (fun x => g j x * (z : SobolevSpace Ω p).value x)
-        (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      Integrable (fun x => dot (F j x) (WithLp.ofLp ((z : SobolevSpace Ω p).grad x)))
-        (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      ∫ x in (Ω : Set (Fin n → ℝ)),
-          dot (a x (WithLp.ofLp ((v j : SobolevSpace Ω p).grad x)))
-            (WithLp.ofLp ((z : SobolevSpace Ω p).grad x)) =
-        (∫ x in (Ω : Set (Fin n → ℝ)), g j x * (z : SobolevSpace Ω p).value x) +
-          ∫ x in (Ω : Set (Fin n → ℝ)),
-            dot (F j x) (WithLp.ofLp ((z : SobolevSpace Ω p).grad x)))
-    (hg : (∀ j, Integrable (fun y : ↥(Problem.dirichlet.carrier Ω) => g j y)
-        (Measure.comap Subtype.val volume)) ∧
-      ∀ ψ : C₀(↥(Problem.dirichlet.carrier Ω), ℝ),
-        Tendsto (fun j => ∫ y, g j y * ψ y ∂(Measure.comap Subtype.val volume)) atTop
-          (𝓝 (∫ᵛ y, ψ y ∂<•μ)))
+    (u : (Fin n → ℝ) → EReal) (v : ℕ → zeroTraceSubspace Ω p) (g : ℕ → (Fin n → ℝ) → ℝ)
+    (hgt : ∀ j, Problem.dirichlet.IsSmoothTest Ω (g j)) (F : ℕ → (Fin n → ℝ) → (Fin n → ℝ)) (hFt :
+    ∀ j, ContDiff ℝ ∞ (F j) ∧ HasCompactSupport (F j) ∧ tsupport (F j) ⊆ (Ω : Set (Fin n → ℝ)))
+    (hv : ∀ j, ∀ z : zeroTraceSubspace Ω p, Integrable (fun x => dot
+    (a x (WithLp.ofLp ((v j : SobolevSpace Ω p).grad x)))
+    (WithLp.ofLp ((z : SobolevSpace Ω p).grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+    Integrable (fun x => g j x * (z : SobolevSpace Ω p).value x)
+    (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ Integrable
+    (fun x => dot (F j x) (WithLp.ofLp ((z : SobolevSpace Ω p).grad x)))
+    (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ ∫ x in (Ω : Set (Fin n → ℝ)), dot
+    (a x (WithLp.ofLp ((v j : SobolevSpace Ω p).grad x)))
+    (WithLp.ofLp ((z : SobolevSpace Ω p).grad x)) =
+    (∫ x in (Ω : Set (Fin n → ℝ)), g j x * (z : SobolevSpace Ω p).value x) + ∫ x in
+    (Ω : Set (Fin n → ℝ)), dot (F j x) (WithLp.ofLp ((z : SobolevSpace Ω p).grad x))) (hg : (∀ j,
+    Integrable (fun y : ↥(Problem.dirichlet.carrier Ω) => g j y)
+    (Measure.comap Subtype.val volume)) ∧ ∀ ψ : C₀(↥(Problem.dirichlet.carrier Ω), ℝ), Tendsto
+    (fun j => ∫ y, g j y * ψ y ∂(Measure.comap Subtype.val volume)) atTop (𝓝 (∫ᵛ y, ψ y ∂<•μ)))
     (hF : Tendsto (fun j => eLpNorm (fun x => len (F j x)) (ENNReal.ofReal (p / (p - 1)))
-      (volume.restrict (Ω : Set (Fin n → ℝ)))) atTop (𝓝 0))
-    (hlim : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      Tendsto (fun j => (((v j : SobolevSpace Ω p).value x : ℝ) : EReal)) atTop (𝓝 (u x))) :
-    (∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), u x ≠ ⊤ ∧ u x ≠ ⊥) ∧
-      ∃ (f : ℕ → (Fin n → ℝ) → ℝ) (U : ℕ → zeroTraceSubspace Ω p),
-        (∀ j, Problem.dirichlet.IsSmoothTest Ω (f j)) ∧
-        (∀ j, ∀ z : zeroTraceSubspace Ω p,
-          Integrable (fun x => dot (a x (WithLp.ofLp ((U j : SobolevSpace Ω p).grad x)))
-              (WithLp.ofLp ((z : SobolevSpace Ω p).grad x)))
-            (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-          Integrable (fun x => f j x * (z : SobolevSpace Ω p).value x)
-            (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-          ∫ x in (Ω : Set (Fin n → ℝ)),
-              dot (a x (WithLp.ofLp ((U j : SobolevSpace Ω p).grad x)))
-                (WithLp.ofLp ((z : SobolevSpace Ω p).grad x)) =
-            ∫ x in (Ω : Set (Fin n → ℝ)), f j x * (z : SobolevSpace Ω p).value x) ∧
-        ((∀ j, Integrable (fun y : ↥(Problem.dirichlet.carrier Ω) => f j y)
-            (Measure.comap Subtype.val volume)) ∧
-          ∀ ψ : C₀(↥(Problem.dirichlet.carrier Ω), ℝ),
-            Tendsto (fun j => ∫ y, f j y * ψ y ∂(Measure.comap Subtype.val volume)) atTop
-              (𝓝 (∫ᵛ y, ψ y ∂<•μ))) ∧
-        (∃ M : ℝ, 0 ≤ M ∧ ∀ j, ∫ x in (Ω : Set (Fin n → ℝ)), |f j x| ≤ M) ∧
-        ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-          Tendsto (fun j => (((U j : SobolevSpace Ω p).value x : ℝ) : EReal)) atTop
-            (𝓝 (u x)) := by
+    (volume.restrict (Ω : Set (Fin n → ℝ)))) atTop (𝓝 0)) (hlim : ∀ᵐ x
+    ∂(volume.restrict (Ω : Set (Fin n → ℝ))), Tendsto
+    (fun j => (((v j : SobolevSpace Ω p).value x : ℝ) : EReal)) atTop (𝓝 (u x))) :
+    (∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), u x ≠ ⊤ ∧ u x ≠ ⊥) ∧ ∃
+    (f : ℕ → (Fin n → ℝ) → ℝ) (U : ℕ → zeroTraceSubspace Ω p),
+    (∀ j, Problem.dirichlet.IsSmoothTest Ω (f j)) ∧ (∀ j, ∀ z : zeroTraceSubspace Ω p, Integrable
+    (fun x => dot (a x (WithLp.ofLp ((U j : SobolevSpace Ω p).grad x)))
+    (WithLp.ofLp ((z : SobolevSpace Ω p).grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+    Integrable (fun x => f j x * (z : SobolevSpace Ω p).value x)
+    (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ ∫ x in (Ω : Set (Fin n → ℝ)), dot
+    (a x (WithLp.ofLp ((U j : SobolevSpace Ω p).grad x)))
+    (WithLp.ofLp ((z : SobolevSpace Ω p).grad x)) = ∫ x in (Ω : Set (Fin n → ℝ)), f j x *
+    (z : SobolevSpace Ω p).value x) ∧ ((∀ j, Integrable
+    (fun y : ↥(Problem.dirichlet.carrier Ω) => f j y) (Measure.comap Subtype.val volume)) ∧ ∀ ψ :
+    C₀(↥(Problem.dirichlet.carrier Ω), ℝ), Tendsto
+    (fun j => ∫ y, f j y * ψ y ∂(Measure.comap Subtype.val volume)) atTop (𝓝 (∫ᵛ y, ψ y ∂<•μ))) ∧
+    (∃ M : ℝ, 0 ≤ M ∧ ∀ j, ∫ x in (Ω : Set (Fin n → ℝ)), |f j x| ≤ M) ∧ ∀ᵐ x
+    ∂(volume.restrict (Ω : Set (Fin n → ℝ))), Tendsto
+    (fun j => (((U j : SobolevSpace Ω p).value x : ℝ) : EReal)) atTop (𝓝 (u x)) := by
   -- step 1: almost-everywhere finiteness of the reaching limit
   have hfin := ae_finite_of_reaching Ω hΩ hn p hp hpn a ha haDMM μ hμ u v g hgt F hFt hv hg hF hlim
   refine ⟨hfin, ?_⟩
@@ -512,8 +497,7 @@ theorem exists_zero_load_approximation {n : ℕ} (Ω : TopologicalSpace.Opens (F
       exact (hMg j).trans (le_max_right _ _)
     · obtain ⟨φ, hφ, hφx⟩ := exists_smoothTest_of_mem_smoothTestSubmodule hΩ ψ hψ
       obtain ⟨zS, hzv, hzg⟩ := exists_sobolev_of_smooth_compactSupport (Ω := Ω) (r := p) hφ.1 hφ.2.1
-      have hzmem : zS ∈ zeroTraceSubspace Ω p :=
-        Submodule.le_topologicalClosure _
+      have hzmem : zS ∈ zeroTraceSubspace Ω p := Submodule.le_topologicalClosure _
           (Submodule.subset_span ⟨φ, hφ.1, hφ.2.1, hφ.2.2, hzv, hzg⟩)
       obtain ⟨z, hz⟩ : ∃ z : zeroTraceSubspace Ω p, (z : SobolevSpace Ω p) = zS :=
         ⟨⟨zS, hzmem⟩, rfl⟩

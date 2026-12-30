@@ -125,7 +125,7 @@ theorem UT2_weakLimit_value {n : ℕ} {W : TopologicalSpace.Opens (Fin n → ℝ
     _ = 0 := by rw [integral_sub i1 i2, heq, sub_self]
 
 /-- **The energy bound.** Supersolutions in `D` with values in `[m, M]` have gradients
-bounded in `Lᵖ(B(x0, 2r))` uniformly, when `B̄(x0, 4r) ⊆ D` (`UT2_energy_le_of_isSupersolution`
+bounded in `Lᵖ(B(x0, 2r))` uniformly, when `B‾(x0, 4r) ⊆ D` (`UT2_energy_le_of_isSupersolution`
 with a cutoff equal to `1` on `B(x0, 2r)`). -/
 theorem UT2_ball_energy (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
     (hκ : 1 ≤ κ) (D : TopologicalSpace.Opens (Fin n → ℝ))
@@ -247,7 +247,7 @@ theorem UT2_ball_energy (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
 
 /-- **The weak limit.** For a sequence of supersolutions in `D`, bounded between `m`
 and `M`, below `v` and converging pointwise to `v`, on the ball `W = B(x0, 2r)` (with
-`B̄(x0, 4r) ⊆ D`): the gradients are bounded in `Lᵖ(W)` (`UT2_ball_energy`), a subsequence
+`B‾(x0, 4r) ⊆ D`): the gradients are bounded in `Lᵖ(W)` (`UT2_ball_energy`), a subsequence
 converges weakly in `W^{1,p}(W)` by reflexivity, the limit is `v` with some weak gradient `G`, and
 the
 gradients of the subsequence converge to `G` weakly against `L^{p'}(W)` coordinatewise. -/
@@ -363,7 +363,7 @@ theorem UT2_ball_weakLimit (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
     calc ‖G x‖ ≤ len (G x) := PLaplace.norm_le_len _
       _ = ‖zl.grad x‖ := (PLaplace.norm_symm_eq_len (G x)).symm
   have hgradW : HasWeakGradient W v G := by
-    have h0 : HasWeakGradient W (⇑zl.value) (fun x i => zl.grad x i) := zl.2
+    have h0 : HasWeakGradient W (⇑zl.value) (fun x i => zl.grad x i) := zl.property
     exact PLaplace.hasWeakGradient_congr_ae_coord h0 hval (ae_of_all _ fun x i => rfl)
   refine ⟨G, k, C0, hk, hvW, hGW, hgradW, hHWn, fun i g hg => ?_⟩
   have hg' : MemLp g (ENNReal.ofReal (p / (p - 1))) (volume.restrict (W : Set (Fin n → ℝ))) := hg

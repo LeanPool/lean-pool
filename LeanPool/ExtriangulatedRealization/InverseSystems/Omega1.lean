@@ -32,7 +32,7 @@ namespace Omega1
 /-- The ordinal of an element of `Omega1`. -/
 noncomputable def ord (x : Omega1.{u}) : Ordinal.{u} := (ToType.mk.symm x : Set.Iio ω₁)
 
-lemma ord_lt (x : Omega1.{u}) : ord x < ω₁ := (ToType.mk.symm x).2
+lemma ord_lt (x : Omega1.{u}) : ord x < ω₁ := (ToType.mk.symm x).property
 
 lemma ord_strictMono : StrictMono ord.{u} := fun _ _ h => ToType.mk.symm.strictMono h
 
@@ -54,8 +54,8 @@ lemma countable_Iio (x : Omega1.{u}) : (Set.Iio x).Countable := by
 /-- Every countable subset is bounded above. -/
 lemma bddAbove_of_countable {S : Set Omega1.{u}} (hS : S.Countable) : BddAbove S := by
   have := hS.to_subtype
-  let f : S → Ordinal.{u} := fun s => ord s.1
-  have hsup : ⨆ s, f s < ω₁ := Ordinal.iSup_lt_omega_one fun s => ord_lt s.1
+  let f : S → Ordinal.{u} := fun s => ord s.val
+  have hsup : ⨆ s, f s < ω₁ := Ordinal.iSup_lt_omega_one fun s => ord_lt s.val
   refine ⟨ofOrd _ hsup, fun s hs => ?_⟩
   rw [← ord_le_ord, ord_ofOrd]
   exact Ordinal.le_iSup f ⟨s, hs⟩

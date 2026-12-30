@@ -29,9 +29,9 @@ theorem measurable_brownianBridgePath :
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
   change Measurable (fun w : C(ℝ≥0, ℝ) =>
-    w ⟨u.1 - s, sub_nonneg.mpr u.2.1⟩ -
-      (u.1 - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr h.le⟩ +
-      y + (u.1 - s) / (t - s) * (x - y))
+    w ⟨u.val - s, sub_nonneg.mpr u.property.1⟩ -
+      (u.val - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr h.le⟩ +
+      y + (u.val - s) / (t - s) * (x - y))
   fun_prop
 
 end PathLaws

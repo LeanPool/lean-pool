@@ -158,17 +158,18 @@ theorem norm_exp_I_mul_sub_one_sq (x : ℝ) :
 
 /-- The character `e_a` at the point `u ∈ ℝ` of the circle is `exp(2πi a u)`. -/
 theorem fourier_coe_eq_exp (a : ℤ) (u : ℝ) :
-    fourier a (u : UnitAddCircle) = Complex.exp (Complex.I * ((2 * π * a * u : ℝ) : ℂ)) := by
-  rw [fourier_coe_apply]; congr 1; push_cast; ring
+    AddCircle.fourier a (u : UnitAddCircle) =
+      Complex.exp (Complex.I * ((2 * π * a * u : ℝ) : ℂ)) := by
+  rw [AddCircle.fourier_coe_apply]; congr 1; push_cast; ring
 
 /-- `|e_a(u) - 1|² = 2 - 2 cos(2π a u)`. -/
 theorem norm_fourier_sub_one_sq (a : ℤ) (u : ℝ) :
-    ‖fourier a (u : UnitAddCircle) - 1‖ ^ 2 = 2 - 2 * Real.cos (2 * π * a * u) := by
+    ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ ^ 2 = 2 - 2 * Real.cos (2 * π * a * u) := by
   rw [fourier_coe_eq_exp, norm_exp_I_mul_sub_one_sq]
 
 /-- `∫_0^t |e^(2πiau) - 1|² du = 2t - sin(2πat)/(πa)` for `a ≠ 0`. -/
 theorem integral_norm_fourier_sub_one_sq (a : ℤ) (ha : a ≠ 0) (t : ℝ) :
-    ∫ u in (0 : ℝ)..t, ‖fourier a (u : UnitAddCircle) - 1‖ ^ 2 =
+    ∫ u in (0 : ℝ)..t, ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ ^ 2 =
       2 * t - Real.sin (2 * π * a * t) / (π * a) := by
   have ha' : (a : ℝ) ≠ 0 := by exact_mod_cast ha
   have hc : 2 * π * (a : ℝ) ≠ 0 := by positivity
@@ -183,7 +184,7 @@ theorem integral_norm_fourier_sub_one_sq (a : ℤ) (ha : a ≠ 0) (t : ℝ) :
 /-- **The averaged multiplier is large at high frequencies**: for `|a| t ≥ 1`,
 `t ≤ ∫_0^t |e^(2πiau) - 1|² du`. -/
 theorem le_integral_norm_fourier_sub_one_sq (a : ℤ) {t : ℝ} (hat : 1 ≤ |(a : ℝ)| * t) :
-    t ≤ ∫ u in (0 : ℝ)..t, ‖fourier a (u : UnitAddCircle) - 1‖ ^ 2 := by
+    t ≤ ∫ u in (0 : ℝ)..t, ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ ^ 2 := by
   have ha : a ≠ 0 := by rintro rfl; simp at hat; linarith
   have ha' : 0 < |(a : ℝ)| := abs_pos.2 (by exact_mod_cast ha)
   rw [integral_norm_fourier_sub_one_sq a ha t]
@@ -198,13 +199,15 @@ theorem le_integral_norm_fourier_sub_one_sq (a : ℤ) {t : ℝ} (hat : 1 ≤ |(a
 /-- The averaged multiplier in `ℝ≥0∞`, over `(0, t]`. -/
 theorem ofReal_le_lintegral_enorm_fourier_sub_one_sq (a : ℤ) {t : ℝ} (ht : 0 ≤ t)
     (hat : 1 ≤ |(a : ℝ)| * t) :
-    ENNReal.ofReal t ≤ ∫⁻ u in Ioc 0 t, ‖fourier a (u : UnitAddCircle) - 1‖ₑ ^ 2 := by
-  have hcont : Continuous fun u : ℝ => ‖fourier a (u : UnitAddCircle) - 1‖ ^ 2 :=
-    (((fourier a).continuous.comp continuous_quotient_mk').sub continuous_const).norm.pow 2
-  have hint : IntegrableOn (fun u : ℝ => ‖fourier a (u : UnitAddCircle) - 1‖ ^ 2) (Ioc 0 t) :=
+    ENNReal.ofReal t ≤ ∫⁻ u in Ioc 0 t, ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ₑ ^ 2 := by
+  have hcont : Continuous fun u : ℝ => ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ ^ 2 :=
+    (((AddCircle.fourier a).continuous.comp continuous_quotient_mk').sub
+      continuous_const).norm.pow 2
+  have hint : IntegrableOn (fun u : ℝ => ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ ^ 2)
+      (Ioc 0 t) :=
     (hcont.integrableOn_Icc).mono_set Ioc_subset_Icc_self
-  have heq : (fun u : ℝ => ‖fourier a (u : UnitAddCircle) - 1‖ₑ ^ 2) =
-      fun u : ℝ => ENNReal.ofReal (‖fourier a (u : UnitAddCircle) - 1‖ ^ 2) := by
+  have heq : (fun u : ℝ => ‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ₑ ^ 2) =
+      fun u : ℝ => ENNReal.ofReal (‖AddCircle.fourier a (u : UnitAddCircle) - 1‖ ^ 2) := by
     funext u; rw [← ofReal_norm, ENNReal.ofReal_pow (norm_nonneg _)]
   rw [heq, ← ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall fun _ => by
     positivity),
@@ -213,7 +216,7 @@ theorem ofReal_le_lintegral_enorm_fourier_sub_one_sq (a : ℤ) {t : ℝ} (ht : 0
 
 /-- On a coordinate axis, `e_k(u eᵢ) = e^(2πi kᵢ u)`. -/
 theorem mFourier_single [DecidableEq d] (k : d → ℤ) (i : d) (u : UnitAddCircle) :
-    mFourier k (Pi.single i u) = fourier (k i) u := by
+    mFourier k (Pi.single i u) = AddCircle.fourier (k i) u := by
   simp only [mFourier, ContinuousMap.coe_mk]
   rw [Finset.prod_eq_single i (fun j _ hj => by simp [Pi.single_eq_of_ne hj]) (by simp)]
   simp
@@ -250,17 +253,18 @@ theorem approxError_sq_le_card_mul_modulus_sq {n : ℕ} (hn : 1 ≤ n)
   set ω := modulus f t
   set c : (d → ℤ) → ℝ≥0∞ := fun k => ‖mFourierCoeff f k‖ₑ ^ 2
   set I : d → (d → ℤ) → ℝ≥0∞ := fun i k =>
-    ∫⁻ u in Ioc 0 t, ‖fourier (k i) (u : UnitAddCircle) - 1‖ₑ ^ 2
+    ∫⁻ u in Ioc 0 t, ‖AddCircle.fourier (k i) (u : UnitAddCircle) - 1‖ₑ ^ 2
   -- averaging in one coordinate direction
   have hdir : ∀ i, ∑' k, c k * I i k ≤ ω ^ 2 * ENNReal.ofReal t := by
     intro i
     have hmeas : ∀ k, AEMeasurable
-        (fun u : ℝ => ‖fourier (k i) (u : UnitAddCircle) - 1‖ₑ ^ 2 * c k)
+        (fun u : ℝ => ‖AddCircle.fourier (k i) (u : UnitAddCircle) - 1‖ₑ ^ 2 * c k)
         (volume.restrict (Ioc 0 t)) := fun k =>
-      (Measurable.mul_const ((((fourier (k i)).continuous.comp continuous_quotient_mk').sub
-        continuous_const).measurable.eNorm.pow_const 2) _).aemeasurable
+      (Measurable.mul_const
+        ((((AddCircle.fourier (k i)).continuous.comp continuous_quotient_mk').sub
+          continuous_const).measurable.eNorm.pow_const 2) _).aemeasurable
     calc ∑' k, c k * I i k
-        = ∫⁻ u in Ioc 0 t, ∑' k, ‖fourier (k i) (u : UnitAddCircle) - 1‖ₑ ^ 2 * c k := by
+        = ∫⁻ u in Ioc 0 t, ∑' k, ‖AddCircle.fourier (k i) (u : UnitAddCircle) - 1‖ₑ ^ 2 * c k := by
           rw [lintegral_tsum hmeas]
           congr 1; funext k
           rw [lintegral_mul_const' _ _ (ENNReal.pow_ne_top eNorm_ne_top), mul_comm]

@@ -433,7 +433,7 @@ theorem abs_hH200_le {t : ℝ} (ht : 0 ≤ t) : |hH 200 t| ≤ 3.15 := by
   have hπ : 3.1415 < π := Real.pi_gt_d4
   have he : Real.exp (1 / 2) < 1.64873 := by
     have h := Real.exp_one_lt_d9
-    have hsq : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+    have hsq : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_natCast_mul]; norm_num
     nlinarith [Real.exp_pos (1 / 2)]
   have h1 : 5 * 200 * (1 / 1000 : ℝ) ^ 2 / π ≤ 0.001 := by
     rw [div_le_iff₀ (by linarith)]; nlinarith

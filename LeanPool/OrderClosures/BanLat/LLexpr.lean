@@ -109,7 +109,7 @@ theorem exists_injective_reindex {ι : Type*} {n : ℕ} (a : Fin n → ι) :
   have hs : s.Finite := Set.finite_range a
   let : Fintype s := hs.fintype
   let e : s ≃ Fin (Fintype.card s) := Fintype.equivFin s
-  refine ⟨Fintype.card s, fun j => (e.symm j).1, ?_, fun i => e ⟨a i, ⟨i, rfl⟩⟩, ?_⟩
+  refine ⟨Fintype.card s, fun j => (e.symm j).val, ?_, fun i => e ⟨a i, ⟨i, rfl⟩⟩, ?_⟩
   · intro i j hij
     exact e.symm.injective (Subtype.ext hij)
   · intro i

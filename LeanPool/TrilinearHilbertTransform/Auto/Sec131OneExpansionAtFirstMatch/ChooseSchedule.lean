@@ -402,13 +402,13 @@ theorem chooseSchedule (Cj CA CT CK : ℕ) {δs : ℝ} (hδs : 0 < δs) (_hδs1 
   have he : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
   have hl6 : Real.log 6 ≤ 2 := by
     rw [Real.log_le_iff_le_exp (by norm_num)]
-    have h2e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h2e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h2e]
     calc (6 : ℝ) ≤ 2.7 ^ 2 := by norm_num
       _ ≤ Real.exp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) he 2
   have hl10 : Real.log 10 ≤ 3 := by
     rw [Real.log_le_iff_le_exp (by norm_num)]
-    have h3e : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+    have h3e : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h3e]
     calc (10 : ℝ) ≤ 2.7 ^ 3 := by norm_num
       _ ≤ Real.exp 1 ^ 3 := pow_le_pow_left₀ (by norm_num) he 3
@@ -1240,14 +1240,14 @@ theorem hasSum_box_truncate {ι T : Type*} [Fintype ι] {d : ℕ} (a : ι × (Fi
   rw [e1]
   refine box_tail_le a hB hshell K _ fun p hp => ?_
   obtain ⟨q, -, rfl⟩ := Finset.mem_map.mp hp
-  have hq := q.2
+  have hq := q.property
   simp only [Set.mem_compl_iff, Finset.mem_coe, S, Finset.mem_product, Finset.mem_univ,
     true_and] at hq
   exact hq
 
 theorem measurable_fourierChar_comp {f : ℝ → ℝ} (hf : Measurable f) :
     Measurable fun y => (Real.fourierChar (f y) : ℂ) :=
-  (continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp hf
+  (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp hf
 
 /-! ### Bounded expansions in a basis (blueprint line 1958: "Expressing a height-`D_*` vector in a
 basis of such vectors in dimension at most `d_max` costs coefficients and common denominator at
@@ -1567,7 +1567,7 @@ theorem norm_torusWL_le (Q0 : ℕ) (l' j : Fin 4) : ‖torusWL (d := d) Q0 l' j�
   have h2 : |x (Fin.natAdd d a)| ≤ ‖x‖ := by
     have := norm_le_pi_norm x (Fin.natAdd d a); rwa [Real.norm_eq_abs] at this
   have hj : |((j : ℕ) : ℝ) - ((l' : ℕ) : ℝ)| ≤ 3 := by
-    have := j.2; have := l'.2
+    have := j.isLt; have := l'.isLt
     rw [abs_le]; constructor <;>
     · have : ((j : ℕ) : ℝ) ≤ 3 := by exact_mod_cast (by omega : (j : ℕ) ≤ 3)
       have : ((l' : ℕ) : ℝ) ≤ 3 := by exact_mod_cast (by omega : (l' : ℕ) ≤ 3)
@@ -2363,7 +2363,7 @@ match). -/
 theorem mainLabel_chart (l : Fin 4) {Mc : ℕ} (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) {I : ℤ × ℤ} {r : ℕ}
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) {I : ℤ × ℤ} {r : ℕ}
     {v : bf.Lab ⊕ Fin Mc} (hv : v ∈ mainLabels A.G Mc (bf.origCols l) s I r) :
     ∃ B : QuadraticChartData (bf.vtag (labelTag (bf.origCols l) s I d v)).dim,
       QuadraticChartComplexity A.csrc A.Hsrc B ∧ IsBoundedQuadraticChart B ∧
@@ -2411,7 +2411,7 @@ theorem mainFirstMatch_attempt (κ : LocalKernelClass) (c₀ : ℕ) (R : ℝ) (h
       (l : Fin 4) (s : List (CatCol bf.Vtx))
       (_hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
         e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-      (_htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx)
+      (_htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx)
       {I : ℤ × ℤ} (_hI : I ∈ A.cells) {G : bf.Grp} {j : ℕ} {v : bf.Lab ⊕ Fin fp.Mc}
       (_hv : v ∈ fp.primaries l s G j d I)
       {ρ₀ : Fin fp.K.d0} {z : bf.Vtx} {g : ℤ} (_hG : G.2.1 = some (ρ₀, z, g))
@@ -2493,7 +2493,7 @@ theorem mainFirstMatch_finite (κ : LocalKernelClass) (c₀ : ℕ) :
       (l : Fin 4) (s : List (CatCol bf.Vtx))
       (_hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
         e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-      (_htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx)
+      (_htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx)
       {I : ℤ × ℤ} (_hI : I ∈ A.cells) {G : bf.Grp} {j : ℕ} {v : bf.Lab ⊕ Fin fp.Mc}
       (_hv : v ∈ fp.primaries l s G j d I)
       {ρ₀ : Fin fp.K.d0} {z : bf.Vtx} {g : ℤ} (_hG : G.2.1 = some (ρ₀, z, g))
@@ -2568,10 +2568,10 @@ theorem mainFirstMatch_finite (κ : LocalKernelClass) (c₀ : ℕ) :
     refine mul_le_mul hcard (pow_le_pow_left₀ (by positivity) ?_ _) (by positivity) hB0
     have : (2 : ℝ) * 2 ^ (K + 1) + 1 = 4 * 2 ^ K + 1 := by ring
     rw [this]; linarith
-  · have hq := q.2
+  · have hq := q.property
     simp only [S, Finset.mem_product] at hq
     have hlen := frequencyLength_le_of_mem_box hq.2
-    refine (hσ q.1 i).trans (mul_le_mul_of_nonneg_left ?_ hB0)
+    refine (hσ q.val i).trans (mul_le_mul_of_nonneg_left ?_ hB0)
     have hmax : (2 : ℝ) ^ K ≤ max 1 (4 * B / δc) := hKm
     push_cast at hlen ⊢
     have h2 : ((2 : ℝ) ^ (K + 1)) = 2 * 2 ^ K := by ring
@@ -2580,7 +2580,7 @@ theorem mainFirstMatch_finite (κ : LocalKernelClass) (c₀ : ℕ) :
         ((bf.vtag (labelTag (bf.origCols l) s I d v)).dim + (bf.vtag z).dim : ℕ) :=
       Nat.cast_nonneg _
     push_cast at hdθ0
-    nlinarith only [hmax, frequencyLength_nonneg q.1.2, le_max_left (1 : ℝ) (4 * B / δc), hlen]
+    nlinarith only [hmax, frequencyLength_nonneg q.val.2, le_max_left (1 : ℝ) (4 * B / δc), hlen]
   · refine le_trans ?_ htot
     rw [Finset.sum_coe_sort S (fun q => ‖a q‖)]
     exact hsumm.sum_le_tsum _ fun q _ => norm_nonneg _

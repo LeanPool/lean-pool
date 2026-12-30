@@ -234,9 +234,9 @@ theorem modularFunctionField_eq_restrictScalars :
 
 def relativeRingEquiv : ℚ⟮jq⟯⟮jqN N⟯ ≃+* modularFunctionField N where
   toFun x := ⟨(x : LaurentSeries ℚ),
-    (SetLike.ext_iff.mp (modularFunctionField_eq_restrictScalars N) _).mpr x.2⟩
+    (SetLike.ext_iff.mp (modularFunctionField_eq_restrictScalars N) _).mpr x.property⟩
   invFun y := ⟨(y : LaurentSeries ℚ),
-    (SetLike.ext_iff.mp (modularFunctionField_eq_restrictScalars N) _).mp y.2⟩
+    (SetLike.ext_iff.mp (modularFunctionField_eq_restrictScalars N) _).mp y.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl

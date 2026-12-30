@@ -51,13 +51,14 @@ theorem good_tot_Ioo (hν : ν ∈ goodSet d) {q t : ℝ} (hq : 0 ≤ q) (ht : 0
 theorem exists_const_right (t : ℝ) (ht : 0 ≤ t) :
     ∃ δ > 0, ∀ u ∈ Ico t (t + δ), walk d ν u = walk d ν t := by
   by_cases hν : ν ∈ goodSet d
-  · let s : {q : ℚ // t < q} → Set (Dir d × ℝ) := fun q => (univ : Set (Dir d)) ×ˢ Ioc t (q.1 : ℝ)
+  · let s : {q : ℚ // t < q} → Set (Dir d × ℝ) :=
+      fun q => (univ : Set (Dir d)) ×ˢ Ioc t (q.val : ℝ)
     have hnonempty : Nonempty {q : ℚ // t < q} := by
       obtain ⟨q, hq⟩ := exists_rat_gt t; exact ⟨⟨q, hq⟩⟩
     have hs : ∀ i, MeasurableSet (s i) := fun i => MeasurableSet.univ.prod measurableSet_Ioc
     have hd : Directed (· ⊇ ·) s := by
       intro i j
-      refine ⟨⟨min i.1 j.1, by rw [Rat.cast_min]; exact lt_min i.2 j.2⟩, ?_, ?_⟩
+      refine ⟨⟨min i.val j.val, by rw [Rat.cast_min]; exact lt_min i.property j.property⟩, ?_, ?_⟩
       · exact prod_mono subset_rfl (Ioc_subset_Ioc_right (by exact_mod_cast min_le_left _ _))
       · exact prod_mono subset_rfl (Ioc_subset_Ioc_right (by exact_mod_cast min_le_right _ _))
     have hn : ∀ i, ∃ n : ℕ, ν (s i) = n := fun i => good_tot_Ioc hν ht
@@ -72,8 +73,8 @@ theorem exists_const_right (t : ℝ) (ht : 0 ≤ t) :
       · obtain ⟨q, hq⟩ := exists_rat_gt t
         exact ⟨q, hq, fun h => hx h.1⟩
     rw [hI, measure_empty] at hi
-    refine ⟨(i.1 : ℝ) - t, sub_pos.2 i.2, fun u hu => ?_⟩
-    have hu2 : u < (i.1 : ℝ) := by linarith [hu.2]
+    refine ⟨(i.val : ℝ) - t, sub_pos.2 i.property, fun u hu => ?_⟩
+    have hu2 : u < (i.val : ℝ) := by linarith [hu.2]
     refine walk_eq_of_tot_eq_zero ht hu.1 ?_
     exact measure_mono_null (prod_mono subset_rfl (Ioc_subset_Ioc_right hu2.le)) hi
   · exact ⟨1, one_pos, fun u _ => by rw [walk_of_not_good hν, walk_of_not_good hν]⟩
@@ -84,19 +85,19 @@ theorem exists_const_left (t : ℝ) (ht : 0 < t) :
       (ν ∈ goodSet d → tot ν (Ioo (t - δ) t) = 0) := by
   by_cases hν : ν ∈ goodSet d
   · let s : {q : ℚ // 0 < q ∧ (q : ℝ) < t} → Set (Dir d × ℝ) :=
-      fun q => (univ : Set (Dir d)) ×ˢ Ioo (q.1 : ℝ) t
+      fun q => (univ : Set (Dir d)) ×ˢ Ioo (q.val : ℝ) t
     have hnonempty : Nonempty {q : ℚ // 0 < q ∧ (q : ℝ) < t} := by
       obtain ⟨q, hq0, hqt⟩ := exists_rat_btwn ht
       exact ⟨⟨q, by exact_mod_cast hq0, hqt⟩⟩
     have hs : ∀ i, MeasurableSet (s i) := fun i => MeasurableSet.univ.prod measurableSet_Ioo
     have hd : Directed (· ⊇ ·) s := by
       intro i j
-      refine ⟨⟨max i.1 j.1, lt_max_of_lt_left i.2.1,
-        by rw [Rat.cast_max]; exact max_lt i.2.2 j.2.2⟩, ?_, ?_⟩
+      refine ⟨⟨max i.val j.val, lt_max_of_lt_left i.property.1,
+        by rw [Rat.cast_max]; exact max_lt i.property.2 j.property.2⟩, ?_, ?_⟩
       · exact prod_mono subset_rfl (Ioo_subset_Ioo_left (by exact_mod_cast le_max_left _ _))
       · exact prod_mono subset_rfl (Ioo_subset_Ioo_left (by exact_mod_cast le_max_right _ _))
     have hn : ∀ i, ∃ n : ℕ, ν (s i) = n := fun i =>
-      good_tot_Ioo hν (by exact_mod_cast i.2.1.le) ht
+      good_tot_Ioo hν (by exact_mod_cast i.property.1.le) ht
     obtain ⟨i, hi⟩ := exists_measure_eq_iInter ν s hs hd hn
     have hI : (⋂ j, s j) = ∅ := by
       ext ⟨a, x⟩
@@ -109,8 +110,8 @@ theorem exists_const_left (t : ℝ) (ht : 0 < t) :
       · obtain ⟨q, hq0, hqt⟩ := exists_rat_btwn ht
         exact ⟨q, ⟨by exact_mod_cast hq0, hqt⟩, fun h => hx h.2⟩
     rw [hI, measure_empty] at hi
-    have hq0 : (0 : ℝ) < i.1 := by exact_mod_cast i.2.1
-    refine ⟨t - i.1, sub_pos.2 i.2.2, by linarith, fun u hu => ?_, fun _ => by
+    have hq0 : (0 : ℝ) < i.val := by exact_mod_cast i.property.1
+    refine ⟨t - i.val, sub_pos.2 i.property.2, by linarith, fun u hu => ?_, fun _ => by
       rw [sub_sub_cancel]; exact hi⟩
     rw [sub_sub_cancel] at hu ⊢
     refine walk_eq_of_tot_eq_zero hq0.le hu.1 ?_

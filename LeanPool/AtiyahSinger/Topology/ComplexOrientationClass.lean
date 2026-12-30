@@ -120,7 +120,7 @@ theorem complexOrientationRelativeChain_mem_cycles :
     let σA : (TopCat.toSSet.obj (TopCat.of A)).obj (op ⦋1⦌) :=
       (TopCat.toSSetObjEquiv (TopCat.of A) (op ⦋1⦌)).symm
         ⟨fun z ↦ ⟨f z, hface j z⟩, f.continuous.subtype_mk _⟩
-    let inc : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let inc : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hσ : (TopCat.toSSet.map (TopCat.ofHom inc)).app (op ⦋1⦌) σA = S.δ j σ := by
       apply (TopCat.toSSetObjEquiv (TopCat.of X) (op ⦋1⦌)).injective
       ext z

@@ -80,9 +80,9 @@ private theorem profileRoot_dyadic_decay {m : ℕ} (hm : 1 ≤ m) {c : ℝ} (hc 
     (x : Vertex 1) (ω : Config 1) : Prop :=
   ∀ u v : Vertex 1,
     let r := max (m : ℝ) (‖point u - point x‖ + ‖point v - point x‖)
-    |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤ B * r ^ (9 / 10 : ℝ) ∧
+    |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤ B * r ^ (9 / 10 : ℝ) ∧
       (InStrip 0 N u → InStrip 0 N v → 10 * (2 * r) ^ (9 / 10 : ℝ) ≤ N →
-        |(stripTime 0 N ω u v).toReal - μ.1 (point v - point u)| ≤ B * r ^ (9 / 10 : ℝ))
+        |(stripTime 0 N ω u v).toReal - μ.val (point v - point u)| ≤ B * r ^ (9 / 10 : ℝ))
 
 /-- The probability of failure decays in the initial radius, uniformly in the strip width. -/
 theorem exists_measure_profileRoot_radial_fail (F : Measure ℝ≥0) [IsProbabilityMeasure F]

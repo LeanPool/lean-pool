@@ -26,10 +26,10 @@ namespace AVRegularity
 def edgeFluxAdjoint {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
     [∀ i, InnerProductSpace ℝ (h i)] [∀ i, FiniteDimensional ℝ (h i)] (D H : ℕ)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (t : ℝ) (ψ : ∀ v, Vec 2 → PiLp 2 (fun _ : Fin 2 => h v)) (u : ι) : Vec 2 → h u :=
   fun x => ∑ r ∈ Finset.Icc 1 H, ∑ v : ι, ∑ d : Finset.Icc 2 D,
-    wordAdjoint (d.1 - 1) (fun y => ContinuousLinearMap.adjoint (CE r v u d t y) (ψ v y)) x
+    wordAdjoint (d.val - 1) (fun y => ContinuousLinearMap.adjoint (CE r v u d t y) (ψ v y)) x
 
 end AVRegularity

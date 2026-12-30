@@ -76,7 +76,7 @@ def ginibreLocalRegularityOpenSet (n j : ℕ) : Set (Configuration n) :=
 
 theorem ginibreLocalRegularityCompactSet_isCompact (n j : ℕ) :
     IsCompact (ginibreLocalRegularityCompactSet n j) :=
-  (ginibreLocalRegularityCFCompactExhaustion n).isCompact j |>.image continuous_subtype_val
+  (ginibreLocalRegularityCFCompactExhaustion n).isCompact j |>.image continuous_subtypeVal
 
 theorem ginibreLocalRegularityCompactSet_subset (n j : ℕ) :
     ginibreLocalRegularityCompactSet n j ⊆ {z | CollisionFree z} := by
@@ -91,7 +91,7 @@ theorem ginibreLocalRegularityCompactSet_monotone (n : ℕ) :
 theorem ginibreLocalRegularityCompactSet_subset_open_succ (n j : ℕ) :
     ginibreLocalRegularityCompactSet n j ⊆ ginibreLocalRegularityOpenSet n (j+1) := by
   rintro z ⟨x, hx, rfl⟩
-  exact (isOpen_collisionFree n).isOpenMap_subtype_val.image_interior_subset _
+  exact (isOpen_collisionFree n).isOpenMap_subtypeVal.image_interior_subset _
     ⟨x, (ginibreLocalRegularityCFCompactExhaustion n).subset_interior_succ j hx, rfl⟩
 
 theorem ginibreLocalRegularityOpenSet_isOpen (n j : ℕ) :

@@ -103,12 +103,12 @@ theorem quotientTopGradedMap_kernel :
   constructor
   · intro hx i hi
     have he := congrArg (fun y => (bQ).repr y ⟨i, hi⟩) (show F.quotientTopGradedMap x = 0 from hx)
-    simpa only [F.quotientTopGradedMap_coordinate, map_zero, Finsupp.zero_apply] using he
+    simpa only [F.quotientTopGradedMap_coordinate, map_zero, zero_apply] using he
   · intro hx
     change F.quotientTopGradedMap x = 0
     apply (bQ).repr.injective
     ext i
-    rw [F.quotientTopGradedMap_coordinate, map_zero, Finsupp.zero_apply]
+    rw [F.quotientTopGradedMap_coordinate, map_zero, zero_apply]
     exact hx i.val i.property
 
 theorem reducedSquareGradedSndMap_coordinate (x : F.squareFiltration.quotientTop.AssociatedGraded)

@@ -170,8 +170,8 @@ private theorem paste :
         rwa [hF k x hk]
     rw [heq]
     exact isClosed_iUnion_of_finite fun k =>
-      ((hclosed k).preimage continuous_subtype_val).inter
-        (hB.preimage ((A k).continuous.comp continuous_subtype_val))
+      ((hclosed k).preimage continuous_subtypeVal).inter
+        (hB.preimage ((A k).continuous.comp continuous_subtypeVal))
   have hfcont : Continuous f := by
     apply Continuous.subtype_mk
     exact continuous_glue X D a t.source_cover

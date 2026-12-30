@@ -69,7 +69,7 @@ theorem fixedPoint_of_compact_retract_fin
   let coeCube : cube → (Fin n → ℝ) := fun x i => x i
   have hcoeCube : Continuous coeCube := by
     refine continuous_pi fun i => ?_
-    exact continuous_subtype_val.comp (continuous_apply i)
+    exact continuous_subtypeVal.comp (continuous_apply i)
   have hK_cube : ∀ x ∈ K, ∀ i, x i ∈ Set.Icc (-R) R := by
     intro x hx i
     have hxR : ‖x‖ ≤ R := hR x hx

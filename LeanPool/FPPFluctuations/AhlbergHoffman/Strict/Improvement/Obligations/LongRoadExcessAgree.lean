@@ -67,10 +67,11 @@ theorem longRoad_excess_agree
         ∀ᵐ x ∂(worldLaw P π.U BlockLabel),
           ∀ e ∈ ({(pairEnds L m c).1, (pairEnds L m c).2} : Set ℤ),
             ∀ u : ℝ,
-              (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u →
-              (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ≤ (e : ℝ) + 2 →
+              (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u →
+              (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ≤ (e : ℝ) + 2 →
               ∀ u' : ℝ, u ≤ u' →
-                (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u' ≤ (e : ℝ) + 2 →
+                (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u' ≤ (e : ℝ) +
+                    2 →
                 forwardExcess f.h n (completionWorld π L (.offer m c) x).1 (copyWalk π (longRoad g
                   n) (completionWorld π L (.offer m c) x)) (u + longShift π L (.offer m c) e x) (u'
                   + longShift π L (.offer m c) e x) =

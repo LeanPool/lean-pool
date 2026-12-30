@@ -56,16 +56,16 @@ amplitude (F₅), when the parameters carry the open-line data of the levels pre
 theorem contractionAmplitude_eq_of_grading (P P' : Params) {F : Type} (Φ : Lepton.Flavors F)
     (D : Counterterms F) (C : Contraction nf nA κ) (ψ : Lepton.Flavoring Φ κ) (g : Grading κ)
     (he : P'.e = P.e) (hmγ : P'.mγ = P.mγ) (hΛ : P'.Λ = P.Λ) (hε : P'.ε = P.ε)
-    (hG : ∀ t : CtVertex κ, κ t.1 = .gaugeCt →
+    (hG : ∀ t : CtVertex κ, κ t.val = .gaugeCt →
       P'.δ₁ = P.e ^ (2 * (g t + 1)) * D.d₁ Φ.openLine (g t))
-    (hF : ∀ t : CtVertex κ, κ t.1 = .fermionCt →
+    (hF : ∀ t : CtVertex κ, κ t.val = .fermionCt →
       P'.δ₂ = P.e ^ (2 * (g t + 1)) * D.d₂ Φ.openLine (g t) ∧
       P'.δm = P.e ^ (2 * (g t + 1)) * D.dm Φ.openLine (g t) ∧ P'.m = Φ.mass Φ.openLine)
-    (hP : ∀ t : CtVertex κ, κ t.1 = .photonCt →
+    (hP : ∀ t : CtVertex κ, κ t.val = .photonCt →
       P'.δ₃ = P.e ^ (2 * (g t + 1)) * D.d₃ (g t))
     (pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (k : Line C → Fin 4 → ℝ)
     (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) :
-    contractionAmplitude P Φ D C ψ.1 g pIn kIn k αOut βIn μ =
+    contractionAmplitude P Φ D C ψ.val g pIn kIn k αOut βIn μ =
       Lepton.contractionAmplitude₂ P' Φ C ψ pIn kIn k αOut βIn μ := by
   unfold contractionAmplitude Lepton.contractionAmplitude₂
   rw [he, hmγ, hΛ, hε]
@@ -81,7 +81,7 @@ theorem contractionAmplitude_eq_of_grading (P P' : Params) {F : Type} (Φ : Lept
   · rw [dite_eq_left hp]
     exact vertexFactor_congr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ t (fun h => by simp_all)
       (fun h => by simp_all) fun _ => (hP ⟨t, hg⟩ hp).symm
-  · have hψ : ψ.1 ⟨t, hp⟩ = Φ.openLine := ψ.2 ⟨t, hp⟩ hg
+  · have hψ : ψ.val ⟨t, hp⟩ = Φ.openLine := ψ.property ⟨t, hp⟩ hg
     rw [dite_eq_right hp, hψ]
     refine vertexFactor_congr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ t
       (fun h => (hG ⟨t, hg⟩ h).symm) (fun h => ?_) fun h => absurd h hp
@@ -93,12 +93,12 @@ open scoped Classical in
 theorem regulatedAmplitude_eq_of_grading (P P' : Params) {F : Type} [Fintype F] [DecidableEq F]
     (Φ : Lepton.Flavors F) (D : Counterterms F) (C : Contraction nf nA κ) (hC : CtReaches C)
     (g : Grading κ) (he : P'.e = P.e) (hmγ : P'.mγ = P.mγ) (hΛ : P'.Λ = P.Λ) (hε : P'.ε = P.ε)
-    (hG : ∀ t : CtVertex κ, κ t.1 = .gaugeCt →
+    (hG : ∀ t : CtVertex κ, κ t.val = .gaugeCt →
       P'.δ₁ = P.e ^ (2 * (g t + 1)) * D.d₁ Φ.openLine (g t))
-    (hF : ∀ t : CtVertex κ, κ t.1 = .fermionCt →
+    (hF : ∀ t : CtVertex κ, κ t.val = .fermionCt →
       P'.δ₂ = P.e ^ (2 * (g t + 1)) * D.d₂ Φ.openLine (g t) ∧
       P'.δm = P.e ^ (2 * (g t + 1)) * D.dm Φ.openLine (g t) ∧ P'.m = Φ.mass Φ.openLine)
-    (hP : ∀ t : CtVertex κ, κ t.1 = .photonCt →
+    (hP : ∀ t : CtVertex κ, κ t.val = .photonCt →
       P'.δ₃ = P.e ^ (2 * (g t + 1)) * D.d₃ (g t))
     (pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (k : Line C → Fin 4 → ℝ)
     (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) :
@@ -106,7 +106,7 @@ theorem regulatedAmplitude_eq_of_grading (P P' : Params) {F : Type} [Fintype F] 
       Lepton.regulatedAmplitude₂ P' Φ C pIn kIn k αOut βIn μ := by
   unfold regulatedAmplitude Lepton.regulatedAmplitude₂
   symm
-  refine Finset.sum_bij (fun ψ _ => ψ.1) (fun ψ hψ => ?_) (fun ψ _ ψ' _ h => Subtype.ext h)
+  refine Finset.sum_bij (fun ψ _ => ψ.val) (fun ψ hψ => ?_) (fun ψ _ ψ' _ h => Subtype.ext h)
     (fun φ hφ => ?_) (fun ψ _ => ?_)
   · exact Finset.mem_filter.2 ⟨Finset.mem_univ _,
       (preserves_val_iff Φ C ψ).2 (Finset.mem_filter.1 hψ).2⟩
@@ -120,12 +120,12 @@ open scoped Classical in
 theorem contractionValue_eq_of_grading (P P' : Params) {F : Type} [Fintype F] [DecidableEq F]
     (Φ : Lepton.Flavors F) (D : Counterterms F) (C : Contraction nf nA κ) (hC : CtReaches C)
     (g : Grading κ) (he : P'.e = P.e) (hmγ : P'.mγ = P.mγ) (hΛ : P'.Λ = P.Λ) (hε : P'.ε = P.ε)
-    (hG : ∀ t : CtVertex κ, κ t.1 = .gaugeCt →
+    (hG : ∀ t : CtVertex κ, κ t.val = .gaugeCt →
       P'.δ₁ = P.e ^ (2 * (g t + 1)) * D.d₁ Φ.openLine (g t))
-    (hF : ∀ t : CtVertex κ, κ t.1 = .fermionCt →
+    (hF : ∀ t : CtVertex κ, κ t.val = .fermionCt →
       P'.δ₂ = P.e ^ (2 * (g t + 1)) * D.d₂ Φ.openLine (g t) ∧
       P'.δm = P.e ^ (2 * (g t + 1)) * D.dm Φ.openLine (g t) ∧ P'.m = Φ.mass Φ.openLine)
-    (hP : ∀ t : CtVertex κ, κ t.1 = .photonCt →
+    (hP : ∀ t : CtVertex κ, κ t.val = .photonCt →
       P'.δ₃ = P.e ^ (2 * (g t + 1)) * D.d₃ (g t))
     (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) :
@@ -183,13 +183,13 @@ theorem eq_one_of_level {g : Grading κ} (hg : g ≠ 0) (h5 : gradedOrder κ g =
   obtain ⟨t, -⟩ := exists_level_of_ne_zero hg
   have hN := QED.ChainProof.Quick.le_sum_order κ
   obtain _ | _ | _ | _ | N := N
-  · exact t.1.elim0
+  · exact t.val.elim0
   · rfl
   · obtain ⟨C₀, rfl⟩ := (QED.WickModel.contractionEquiv κ).surjective C
     exact absurd (QED.WickModel.isOnePI_contractionEquiv_iff.1 hC)
       (Wick.not_isOnePI_of_fin_two κ h3 C₀)
   · obtain rfl := Wick.eq_gauge3_of_sum_order_le h3
-    exact absurd rfl t.2
+    exact absurd rfl t.property
   · omega
 
 /-- Such a contraction with one vertex is the `gaugeCt` vertex. -/
@@ -198,8 +198,8 @@ theorem eq_gaugeCt_of_level {κ : Fin 1 → Wick.VertexKind} {g : Grading κ} (h
   obtain ⟨t, -⟩ := exists_level_of_ne_zero hg
   have hκ : κ = fun _ => κ 0 := funext fun s => by rw [Subsingleton.elim s 0]
   have hk : κ 0 ≠ .gauge := by
-    have := t.2
-    rwa [Subsingleton.elim t.1 0] at this
+    have := t.property
+    rwa [Subsingleton.elim t.val 0] at this
   unfold gradedOrder at h5
   rw [Fin.sum_univ_one, ← Finset.mul_sum] at h5
   suffices h0 : κ 0 = .gaugeCt by rw [hκ, h0]

@@ -115,7 +115,7 @@ theorem locallyConnectedSpace_base [Nontrivial H] [LocallyConnectedSpace (Cone C
   have hs : Function.Surjective (fun p : ↥(bottomFiber C H)ᶜ ↦ p.val.1) := by
     obtain ⟨h, hh⟩ := exists_ne (⊥ : H)
     exact fun c ↦ ⟨⟨(c, h), hh⟩, rfl⟩
-  exact (ho.isQuotientMap (continuous_fst.comp continuous_subtype_val)
+  exact (ho.isQuotientMap (continuous_fst.comp continuous_subtypeVal)
     hs).isCoinducing.locallyConnectedSpace
 
 /-- A path with nonzero height avoids the apex throughout. -/
@@ -153,7 +153,7 @@ instance [Nonempty C] [TotallyPathDisconnectedSpace C] [TotallyPathDisconnectedS
       have hpq := (OnePoint.isOpenEmbedding_coe.isEmbedding.isInducing.joinedIn_image
         (mem_univ p) (mem_univ q)).mp hji
       have hc := TotallyPathDisconnectedSpace.eq_of_joined _ _
-        (hpq.joined.map (continuous_fst.comp continuous_subtype_val))
+        (hpq.joined.map (continuous_fst.comp continuous_subtypeVal))
       exact congrArg ((↑) : ↥(bottomFiber C H)ᶜ → Cone C H) (Subtype.ext (Prod.ext hc hh))
 
 /-- A nontrivial locally connected height excludes biconnectedness. -/

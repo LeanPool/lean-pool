@@ -82,7 +82,7 @@ theorem ginibreCanonicalCompactPath_forall_iff_of_alive {Ω : Type*} (n : ℕ) (
       (∀ t≤T, ginibreDrivenMaximalValue n α (N ω) z t∈A) := by
   constructor
   · intro h t ht
-    have he := h (⟨t, ⟨t.property, by exact_mod_cast ht⟩⟩ : Icc (0 : ℝ) (T : ℝ))
+    have he := h (⟨t, ⟨t.val_nonneg, by exact_mod_cast ht⟩⟩ : Icc (0 : ℝ) (T : ℝ))
     simpa only [ginibreCanonicalCompactPath_apply_of_alive n α z T N ω hAlive,
       ginibreDrivenMaximalPath, Real.toNNReal_coe] using he
   · intro h t

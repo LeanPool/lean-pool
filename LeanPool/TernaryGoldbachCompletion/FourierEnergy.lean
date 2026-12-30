@@ -40,7 +40,7 @@ private theorem mass (N : ℝ) (hn : 0 < N) (k : ℕ) :
   apply le_trans (le_of_eq ?_) h
   apply sum_congr rfl; intro n _
   congr 1
-  rw [← exp_nat_mul]; congr 1; ring
+  rw [← exp_natCast_mul]; congr 1; ring
 
 theorem amp_summable (N : ℝ) (hn : 0 < N) : Summable (amp N) := by
   apply summable_of_sum_range_le (amp_nonneg N) (c := 1.6 * N + 1024)
@@ -66,7 +66,7 @@ theorem partial_energy_sharp_from_two_e19 (N : ℝ) (hn : (2 * 10 ^ 19) ≤ N) (
   apply sum_congr rfl; intro i _
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (mul_nonneg vonMangoldt_nonneg (exp_pos
     _).le), mul_pow,
-    ← Real.exp_nat_mul]
+    ← Real.exp_natCast_mul]
   congr 2
   push_cast; ring
 

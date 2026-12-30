@@ -123,16 +123,16 @@ theorem schwartzZippel_totalDegree {m d : ℕ} {K : Type*} [Field K] [Fintype K]
 `\polyfunc{m}{q}{d}`. -/
 theorem schwartzZippel_individualDegree {m d : ℕ} {K : Type*} [Field K] [Fintype K]
     [DecidableEq K] (g h : polyFunc m K d) (hneq : g ≠ h) :
-    polynomialAgreementProbability m K g.1 h.1 ≤ ((m * d : ℕ) : ℚ≥0) / Fintype.card K := by
-  have hval_ne : g.1 ≠ h.1 := by
+    polynomialAgreementProbability m K g.val h.val ≤ ((m * d : ℕ) : ℚ≥0) / Fintype.card K := by
+  have hval_ne : g.val ≠ h.val := by
     intro hgh
     apply hneq
     exact Subtype.ext hgh
-  have hg_degOf : ∀ i, g.1.degreeOf i ≤ d :=
+  have hg_degOf : ∀ i, g.val.degreeOf i ≤ d :=
     degreeOf_le_of_mem_polyFunc g.property
-  have hh_degOf : ∀ i, h.1.degreeOf i ≤ d :=
+  have hh_degOf : ∀ i, h.val.degreeOf i ≤ d :=
     degreeOf_le_of_mem_polyFunc h.property
-  exact schwartzZippel_totalDegree (g := g.1) (h := h.1) hval_ne
+  exact schwartzZippel_totalDegree (g := g.val) (h := h.val) hval_ne
     (totalDegree_le_mul_of_degreeOf_le hg_degOf)
     (totalDegree_le_mul_of_degreeOf_le hh_degOf)
 

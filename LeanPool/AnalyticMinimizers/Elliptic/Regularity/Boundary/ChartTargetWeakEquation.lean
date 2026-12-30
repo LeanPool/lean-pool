@@ -61,27 +61,27 @@ noncomputable def localizeUpperTestToChartTarget
         (n := n) (Ω := Omega) i).target := by
   let eta := Boundary.C1ExtensionAtlas.DerivedCutoffs.targetSupportCutoff
     (n := n) (Ω := Omega) i
-  let product := TestFunction.mul eta phi.1
+  let product := TestFunction.mul eta phi.val
   refine ⟨product, ?_⟩
   intro y hy
   have hproductToFun :
-      product.toFun = fun x ↦ eta.toFun x * phi.1.toFun x := by
+      product.toFun = fun x ↦ eta.toFun x * phi.val.toFun x := by
     funext x
     simp [product, TestFunction.mul_apply]
   have hyProduct :
-      y ∈ tsupport (fun x ↦ eta.toFun x * phi.1.toFun x) := by
+      y ∈ tsupport (fun x ↦ eta.toFun x * phi.val.toFun x) := by
     rw [← hproductToFun]
     exact hy
   have hyEta : y ∈ tsupport eta.toFun := by
     exact (tsupport_mul_subset_left
-      (f := eta.toFun) (g := phi.1.toFun)) hyProduct
-  have hyPhi : y ∈ tsupport phi.1.toFun := by
+      (f := eta.toFun) (g := phi.val.toFun)) hyProduct
+  have hyPhi : y ∈ tsupport phi.val.toFun := by
     exact (tsupport_mul_subset_right
-      (f := eta.toFun) (g := phi.1.toFun)) hyProduct
+      (f := eta.toFun) (g := phi.val.toFun)) hyProduct
   rw [Boundary.C1ExtensionAtlas.Charts.chartOnΩ_target_eq_target_inter_upper]
   exact ⟨Boundary.C1ExtensionAtlas.DerivedCutoffs.tsupport_targetSupportCutoff_subset_target
       (n := n) (Ω := Omega) i hyEta,
-    phi.2 hyPhi⟩
+    phi.property hyPhi⟩
 
 /-- On the compact support of the flattened solution, target localization
 does not change an upper-half-space test function. -/
@@ -92,10 +92,10 @@ theorem localizeUpperTestToChartTarget_eq_on_KTarget
     (phi : TestFunctionOn n (SobolevSpace.HalfSpace.upper n)) :
     ∀ y ∈ Boundary.C1ExtensionAtlas.DerivedCutoffs.boundarySupportInTarget
         (n := n) (Ω := Omega) i,
-      (localizeUpperTestToChartTarget hOmega i phi).1.toFun y = phi.1.toFun y := by
+      (localizeUpperTestToChartTarget hOmega i phi).val.toFun y = phi.val.toFun y := by
   intro y hy
   change (Boundary.C1ExtensionAtlas.DerivedCutoffs.targetSupportCutoff
-      (n := n) (Ω := Omega) i).toFun y * phi.1.toFun y = phi.1.toFun y
+      (n := n) (Ω := Omega) i).toFun y * phi.val.toFun y = phi.val.toFun y
   rw [Boundary.C1ExtensionAtlas.DerivedCutoffs.targetSupportCutoff_eq_one_on_boundarySupportInTarget
     (n := n) (Ω := Omega) i y hy]
   simp
@@ -112,11 +112,11 @@ theorem partialDeriv_localizeUpperTestToChartTarget_eq_on_KTarget
     ∀ y ∈ Boundary.C1ExtensionAtlas.DerivedCutoffs.boundarySupportInTarget
         (n := n) (Ω := Omega) i,
       (∂[k]
-          (localizeUpperTestToChartTarget hOmega i phi).1.toFun) y =
-        (∂[k] phi.1.toFun) y := by
+          (localizeUpperTestToChartTarget hOmega i phi).val.toFun) y =
+        (∂[k] phi.val.toFun) y := by
   intro y hy
   have h : (fun z ↦ (Boundary.C1ExtensionAtlas.DerivedCutoffs.targetSupportCutoff
-      (n := n) (Ω := Omega) i).toFun z * phi.1.toFun z) =ᶠ[𝓝 y] phi.1.toFun := by
+      (n := n) (Ω := Omega) i).toFun z * phi.val.toFun z) =ᶠ[𝓝 y] phi.val.toFun := by
     filter_upwards [targetSupportCutoff_eq_one_nhds_on_boundarySupportInTarget
       (n := n) (Ω := Omega) i y hy] with z hz
     simp [hz]
@@ -210,9 +210,9 @@ theorem weakSolution_chartPullback_source_identity
             (derivCoordCLM (n := n) (Ω := Omega) s u : ℝ^n → ℝ) x)
           (fun r ↦ ∑ k : Fin n,
             chartDerivativeMatrix (n := n) E x r k *
-              (∂[k] phi.1.toFun) (E x))
+              (∂[k] phi.val.toFun) (E x))
         ∂(volume : Measure (ℝ^n))) =
-      ∫ x in E.source, (f : ℝ^n → ℝ) x * phi.1.toFun (E x)
+      ∫ x in E.source, (f : ℝ^n → ℝ) x * phi.val.toFun (E x)
         ∂(volume : Measure (ℝ^n)) := by
   classical
   intro E
@@ -229,7 +229,7 @@ theorem weakSolution_chartPullback_source_identity
         principalPairing (fun r s ↦ (a r s : ℝ^n → ℝ) x)
           (fun s ↦ (derivCoordCLM (n := n) (Ω := Omega) s u : ℝ^n → ℝ) x)
           (fun r ↦ ∑ k : Fin n, chartDerivativeMatrix (n := n) E x r k *
-            (∂[k] phi.1.toFun) (E x)) := by
+            (∂[k] phi.val.toFun) (E x)) := by
     filter_upwards [ae_all_iff.2 hPhiDeriv] with x
       (hx : ∀ r, (derivCoordCLM (n := n) (Ω := Omega) r Phi : ℝ^n → ℝ) x = _)
     simp only [hx, PDE.Elliptic.Regularity.Boundary.TestFunctionPullback.pullbackDerivative]
@@ -239,7 +239,8 @@ theorem weakSolution_chartPullback_source_identity
         Finset.sum_const_zero]
   have hbase : (fun x ↦ (f : ℝ^n → ℝ) x *
       (baseCoordCLM (n := n) (Ω := Omega) Phi : ℝ^n → ℝ) x)
-      =ᵐ[domainMeasure n Omega] E.source.indicator fun x ↦ (f : ℝ^n → ℝ) x * phi.1.toFun (E x) := by
+      =ᵐ[domainMeasure n Omega] E.source.indicator fun x ↦
+        (f : ℝ^n → ℝ) x * phi.val.toFun (E x) := by
     filter_upwards [hPhiBase] with x hx
     rw [Set.indicator_mul_right]
     exact congrArg ((f : ℝ^n → ℝ) x * ·) hx
@@ -289,11 +290,11 @@ structure LocalizedChartEquationData
             principalPairing
               (flattenedPrincipalCoefficientAt (n := n) E a y)
               (fun k ↦ flattenedChartGradient hOmega i u k y)
-              (fun k ↦ (∂[k] phi.1.toFun) y)
+              (fun k ↦ (∂[k] phi.val.toFun) y)
             ∂(volume : Measure (ℝ^n))) =
           ∫ y in E.target,
             flattenedForcing (n := n) E (physicalForcing : ℝ^n → ℝ) y *
-              phi.1.toFun y
+              phi.val.toFun y
             ∂(volume : Measure (ℝ^n))
 
 /-- Transport an already-localized physical weak equation to one boundary chart. -/
@@ -360,8 +361,8 @@ theorem LocalizedChartEquationData.of_localized_weak_divergence_solution
   have haSource : ∀ᵐ x ∂domainMeasure n E.source, ∀ r s : Fin n,
       (aLp r s : ℝ^n → ℝ) x = a x r s :=
     ae_all_iff.2 fun r ↦ ae_all_iff.2 fun s ↦ (haRep r s).filter_mono hle
-  refine flattenCLM_weakEquation_on_chartTarget hOmega i u a g phi.1.toFun
-    (fun k ↦ ∂[k] phi.1.toFun) ((integral_congr_ae ?_).trans hsource)
+  refine flattenCLM_weakEquation_on_chartTarget hOmega i u a g phi.val.toFun
+    (fun k ↦ ∂[k] phi.val.toFun) ((integral_congr_ae ?_).trans hsource)
   filter_upwards [haSource] with x hx
   simp only [principalPairing, hx]
 

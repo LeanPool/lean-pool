@@ -61,8 +61,8 @@ lemma exchange_theorem σ (hs : negCount s = negCount t + negCount t') {e} (he :
   use c, by grind [norm_zero], by grind, fun Φ Ψ P ↦ ?_
   let π := ((evalPlaces 𝔠.S).restrict _ _ evalPlaces_mem_O).liftOfRightInverse
     (⟨_, by simpa [← k', *] using m <| ρ ·⟩) (Subtype.ext <| k ·) ⟨𝔪.reduction, fun x hx ↦
-    (𝔪.reduction_congr (y := 0) (congr($hx.1 ⟨·, o.ge ·⟩))).trans (map_zero _)⟩
-  have e i u : modulusResidue _ (o.le i.2) (π u) = residueAt i u :=
+    (𝔪.reduction_congr (y := 0) (congr($(hx).val ⟨·, o.ge ·⟩))).trans (map_zero _)⟩
+  have e i u : modulusResidue _ (o.le i.property) (π u) = residueAt i u :=
     (modulusResidue_reduction ..).trans congr(⟦⟨$(k u) i, _⟩⟧)
   have d {n n' : Type} [Fintype n] [Fintype n'] Φ : 𝔪.liftFn (Φ ∘ @vecToMat n n' _) =
     (liftIntegralFn π Φ <| vecToMat <| evalPlaces

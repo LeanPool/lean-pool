@@ -1725,7 +1725,7 @@ theorem missing_symbol_power_bound (H m : ℕ) (hH : 2 ≤ H)
           Real.exp (-(1 / (H : ℝ))) ^ (m + 1) :=
         pow_le_pow_left₀ hfrac_nonneg hfrac_exp _
       _ = Real.exp (-((m + 1 : ℕ) : ℝ) / (H : ℝ)) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         push_cast
         ring

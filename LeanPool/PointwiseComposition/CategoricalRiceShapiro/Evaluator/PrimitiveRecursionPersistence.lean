@@ -414,24 +414,14 @@ for every strictly smaller standard index.  This is the zero-argument
 induction subcase only; the successor argument is not treated here. -/
 theorem evalnCertificateFormula_natCode_persist_of_tag_six_zero [M↓[ℒₒᵣ] ⊧* 𝐏𝐀]
     [M↓[ℒₒᵣ] ⊧* 𝐈𝐎𝐩𝐞𝐧] (q : ℕ) (hq : partrecCodeTag q = 6)
-    (ih :
-      ∀ p : ℕ,
-        p < q →
-          ∀ s t u y : M,
-            s ≤ t →
-              Semiformula.Evalb ![s, ((p : ℕ) : M), u, y]
+    (ih : ∀ p : ℕ, p < q → ∀ s t u y : M, s ≤ t → Semiformula.Evalb ![s, ((p : ℕ) : M), u, y]
                   (evalnCertificateFormula : ArithmeticSemisentence 4) →
                 Semiformula.Evalb ![t, ((p : ℕ) : M), u, y]
                   (evalnCertificateFormula : ArithmeticSemisentence 4)) :
-    ∀ s t z y : M,
-      s ≤ t →
-        Semiformula.Evalb
-            ![s, ((q : ℕ) : M),
+    ∀ s t z y : M, s ≤ t → Semiformula.Evalb ![s, ((q : ℕ) : M),
               FFL.FirstOrder.Arithmetic.pair z 0, y]
             (evalnCertificateFormula : ArithmeticSemisentence 4) →
-          Semiformula.Evalb
-            ![t, ((q : ℕ) : M),
-              FFL.FirstOrder.Arithmetic.pair z 0, y]
+          Semiformula.Evalb ![t, ((q : ℕ) : M), FFL.FirstOrder.Arithmetic.pair z 0, y]
             (evalnCertificateFormula : ArithmeticSemisentence 4) := by
   let : M↓[ℒₒᵣ] ⊧* 𝐏𝐀⁻ := models_of_subtheory (show M↓[ℒₒᵣ] ⊧* 𝐏𝐀 from inferInstance)
   intro s t z y hst source_certificate
@@ -681,32 +671,19 @@ step-payload lookup has index `partrecCodePayload₂ q < q`, so it is governed b
 `certificate_persistence_of_stage_induction`. -/
 theorem evalnCertificateFormula_natCode_persist_of_tag_six_succ_step [M↓[ℒₒᵣ] ⊧* 𝐏𝐀]
     [M↓[ℒₒᵣ] ⊧* 𝐈𝐎𝐩𝐞𝐧] (q : ℕ) (hq : partrecCodeTag q = 6)
-    (ih :
-      ∀ p : ℕ,
-        p < q →
-          ∀ s t u y : M,
-            s ≤ t →
-              Semiformula.Evalb ![s, ((p : ℕ) : M), u, y]
+    (ih : ∀ p : ℕ, p < q → ∀ s t u y : M, s ≤ t → Semiformula.Evalb ![s, ((p : ℕ) : M), u, y]
                   (evalnCertificateFormula : ArithmeticSemisentence 4) →
                 Semiformula.Evalb ![t, ((p : ℕ) : M), u, y]
                   (evalnCertificateFormula : ArithmeticSemisentence 4))
     (k : M)
-    (hpred :
-      ∀ t u y : M,
-        k ≤ t →
-          Semiformula.Evalb ![k, ((q : ℕ) : M), u, y]
+    (hpred : ∀ t u y : M, k ≤ t → Semiformula.Evalb ![k, ((q : ℕ) : M), u, y]
               (evalnCertificateFormula : ArithmeticSemisentence 4) →
             Semiformula.Evalb ![t, ((q : ℕ) : M), u, y]
               (evalnCertificateFormula : ArithmeticSemisentence 4)) :
-    ∀ t z a y : M,
-      k + 1 ≤ t →
-        Semiformula.Evalb
-            ![k + 1, ((q : ℕ) : M),
+    ∀ t z a y : M, k + 1 ≤ t → Semiformula.Evalb ![k + 1, ((q : ℕ) : M),
               FFL.FirstOrder.Arithmetic.pair z (a + 1), y]
             (evalnCertificateFormula : ArithmeticSemisentence 4) →
-          Semiformula.Evalb
-            ![t, ((q : ℕ) : M),
-              FFL.FirstOrder.Arithmetic.pair z (a + 1), y]
+          Semiformula.Evalb ![t, ((q : ℕ) : M), FFL.FirstOrder.Arithmetic.pair z (a + 1), y]
             (evalnCertificateFormula : ArithmeticSemisentence 4) := by
   let : M↓[ℒₒᵣ] ⊧* 𝐏𝐀⁻ := models_of_subtheory (show M↓[ℒₒᵣ] ⊧* 𝐏𝐀 from inferInstance)
   intro t z a y hkt source_certificate
@@ -725,9 +702,7 @@ theorem evalnCertificateFormula_natCode_persist_of_tag_six_succ_step [M↓[ℒ�
     (evalnCertificateFormula_eval_history_iff (k + 1) ((q : ℕ) : M) u y).mp source_certificate
   obtain ⟨hus, source_cell⟩ :=
     (eval_codeHistoryEvaluator_succ_iff_cell (k + 1) ((q : ℕ) : M) u y).mp source_history
-  have hs : (0 : M) < k + 1 :=
-    lt_of_le_of_lt (FFL.FirstOrder.Arithmetic.zero_le k)
-      (lt_add_one k)
+  have hs : (0 : M) < k + 1 := lt_of_le_of_lt (FFL.FirstOrder.Arithmetic.zero_le k) (lt_add_one k)
   have ht : (0 : M) < t := lt_of_lt_of_le hs hkt
   have hpredt : t - 1 + 1 = t := tagSix_succ_pred ht
   have htpred_lt : t - 1 < t :=
@@ -746,9 +721,7 @@ theorem evalnCertificateFormula_natCode_persist_of_tag_six_succ_step [M↓[ℒ�
   have source_equivalence :
     Semiformula.Evalb ((y + 1) :> ![k + 1, ((q : ℕ) : M), u])
         (code (codePrecEvaluatorCell dtable dk' dq dcf dcg dn)) ↔
-      ∃ x : M,
-        Semiformula.Evalb ((x + 1) :> ![k + 1, ((q : ℕ) : M), u])
-            (code
+      ∃ x : M, Semiformula.Evalb ((x + 1) :> ![k + 1, ((q : ℕ) : M), u]) (code
               (codeTableLookup dtable dk' dq
                 (codePair (codeUnpair₁ dn) (codeSub (codeUnpair₂ dn) (codeConst 1))))) ∧
           Semiformula.Evalb ((y + 1) :> x :> ![k + 1, ((q : ℕ) : M), u])
@@ -767,9 +740,7 @@ theorem evalnCertificateFormula_natCode_persist_of_tag_six_succ_step [M↓[ℒ�
   have htag_t := tagSix_read_tag _ q hq _ hidx_t
   have hn_t : Semiformula.Evalb (u :> ![t, ((q : ℕ) : M), u]) (code dn) :=
     (eval_proj_iff _ _ _).mpr rfl
-  have hist_pred_src :
-    Semiformula.Evalb
-      ![x + 1, k, ((q : ℕ) : M),
+  have hist_pred_src : Semiformula.Evalb ![x + 1, k, ((q : ℕ) : M),
         FFL.FirstOrder.Arithmetic.pair z a]
       (code codeHistoryEvaluator) :=
     (eval_prec_predecessor_lookup_succ_iff_codeHistoryEvaluator k z a x q).mp source_pred_lookup
@@ -803,18 +774,12 @@ theorem evalnCertificateFormula_natCode_persist_of_tag_six_succ_step [M↓[ℒ�
           (eval_prec_predecessor_argument t ((q : ℕ) : M) z a)).mpr
       hist_pred_tgt
   have hpayload₂_lt : partrecCodePayload₂ q < q := (partrecCodePayloads_lt_of_tag_six q hq).2
-  have hrow_step :
-    ∀ s : M,
-      FFL.FirstOrder.Arithmetic.pair s
-          ((partrecCodePayload₂ q : ℕ) : M) <
+  have hrow_step : ∀ s : M, FFL.FirstOrder.Arithmetic.pair s ((partrecCodePayload₂ q : ℕ) : M) <
         FFL.FirstOrder.Arithmetic.pair s ((q : ℕ) : M) :=
     fun s =>
     FFL.FirstOrder.Arithmetic.pair_lt_pair_right s
       (by exact_mod_cast hpayload₂_lt)
-  have hstep_bridge :
-    ∀ s : M,
-      (0 : M) < s →
-        ∀ H : M,
+  have hstep_bridge : ∀ s : M, (0 : M) < s → ∀ H : M,
           Semiformula.Evalb (H :> ![s, ((q : ℕ) : M), u]) (code dtable) →
             Semiformula.Evalb
                 ![H,

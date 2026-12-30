@@ -29,7 +29,7 @@ theorem native_spring_force_square_Haar {H : ℝ≥0} :
   let _ : IsFiniteMeasure ν := vertex_time_finite H .force
   have h : MeasurePreserving (Subtype.val : Horizon (H : ℝ) → ℝ) ν
       ((volume : Measure ℝ).restrict (Icc 0 (H : ℝ))) :=
-    ⟨measurable_subtype_coe, _root_.map_comap_subtype_coe measurableSet_Icc volume⟩
+    ⟨measurable_subtypeVal, _root_.map_comap_subtypeVal measurableSet_Icc volume⟩
   change MeasurePreserving _ (ν.prod ν) _
   rw [physicalSpringTimeSquare, Measure.volume_eq_prod, ← Measure.prod_restrict]
   exact h.prod h
@@ -53,7 +53,7 @@ theorem native_spring_force_square_plain_kernel_readback
   let F (z : ℝ × ℝ) := (y (R z.1)) ^ 2 * (y (R z.2)) ^ 2*
     C173.SpringProfile.twoTimeKernel α |z.1-z.2| k
   have em : MeasurableEmbedding (Subtype.val : Horizon (H : ℝ) → ℝ) :=
-    MeasurableEmbedding.subtype_coe measurableSet_Icc
+    MeasurableEmbedding.subtypeVal measurableSet_Icc
   have hm := native_spring_force_square_Haar (H := H)
   have h : (∫ p : Horizon (H : ℝ) × Horizon (H : ℝ),
       F (p.1, p.2) ∂(ν.prod ν)) = ∫ z, F z ∂physicalSpringTimeSquare H :=
@@ -65,8 +65,8 @@ theorem native_spring_force_square_plain_kernel_readback
   rw [← h, ← integral_const_mul]
   apply integral_congr_ae
   filter_upwards with p
-  have e₁ : R p.1 = p.1 := projIcc_of_mem H.coe_nonneg p.1.2
-  have e₂ : R p.2 = p.2 := projIcc_of_mem H.coe_nonneg p.2.2
+  have e₁ : R p.1 = p.1 := projIcc_of_mem H.coe_nonneg p.1.property
+  have e₂ : R p.2 = p.2 := projIcc_of_mem H.coe_nonneg p.2.property
   simp only [F, e₁, e₂, m]
   ring
 

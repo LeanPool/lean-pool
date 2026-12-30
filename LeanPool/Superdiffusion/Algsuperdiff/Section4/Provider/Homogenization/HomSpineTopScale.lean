@@ -428,7 +428,7 @@ theorem topScaleEnergy_of_stepTwoA (d : ℕ) [NeZero d] :
     hindex hK hW hCd hKg hKh hKhInf
   obtain ⟨hdatag, hdatah⟩ := hdata
   obtain ⟨hind1, hind2⟩ := hindex
-  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hpow : (0 : ℝ) ≤ Real.rpow 3 ((m : ℝ) / 2) := Real.rpow_nonneg (by norm_num) _
   have hBg : (0 : ℝ) ≤
       scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d m) t (fun x => -g x) :=

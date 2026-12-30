@@ -52,7 +52,7 @@ private noncomputable def inside (B : Stage.{u}) (S : CWComplex.Subcomplex B.car
   letI := B.internal
   refine { carrier := Subtype.val ⁻¹' (S : Set B.ambient)
            «I» := S.I
-           closed' := S.closed.preimage continuous_subtype_val
+           closed' := S.closed.preimage continuous_subtypeVal
            union' := ?_ }
   rw [Set.empty_union, ← CWComplex.Subcomplex.union (E := S)]
   ext x
@@ -93,7 +93,7 @@ theorem DirectTheorem.sub_nullMaps (h : DirectTheorem.{u}) (hb : NullMaps B)
     ⟨fun x => ⟨l x,mem x⟩,l.continuous.subtype_mk _⟩
   let down : C(p ⁻¹' (T : Set B.carrier),(B.sub S).carrier) :=
     ⟨fun u => ⟨(p u.val).val,u.property⟩,
-      (continuous_subtype_val.comp (hp.continuous.comp continuous_subtype_val)).subtype_mk _⟩
+      (continuous_subtypeVal.comp (hp.continuous.comp continuous_subtypeVal)).subtype_mk _⟩
   have recover : down.comp up = f :=
     ContinuousMap.ext fun x => Subtype.ext
       (congrArg (fun y : B.carrier => y.val) (congrFun hl x))

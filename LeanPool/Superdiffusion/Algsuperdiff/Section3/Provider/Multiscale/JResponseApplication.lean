@@ -229,9 +229,9 @@ theorem sigmaBar_le_four_mul_rpow_mul_sigmaBar (M : ABKModel d) {m0 : ℤ}
         (Algsuperdiff.Section3.Annealed.sigmaBar M j : ℝ) := by
   have hj : j ≤ m0 := le_trans hji hi
   have hposi : (0 : ℝ) < (Algsuperdiff.Section3.Annealed.sigmaBar M i : ℝ) :=
-    (Algsuperdiff.Section3.Annealed.sigmaBar M i).2
+    (Algsuperdiff.Section3.Annealed.sigmaBar M i).property
   have hposj : (0 : ℝ) < (Algsuperdiff.Section3.Annealed.sigmaBar M j : ℝ) :=
-    (Algsuperdiff.Section3.Annealed.sigmaBar M j).2
+    (Algsuperdiff.Section3.Annealed.sigmaBar M j).property
   have hupper : (Algsuperdiff.Section3.Annealed.sigmaBar M i : ℝ) ^ 2 ≤
       4 * sigmaEnvelope M i := (hS.1 i hi).2
   have hlower : (1 / 4 : ℝ) * sigmaEnvelope M j ≤
@@ -273,9 +273,9 @@ theorem sigmaBar_le_four_mul_sigmaBar (M : ABKModel d) {m0 : ℤ}
   have hj : j ≤ m0 := le_trans hji hi
   have hgamma : 0 < M.gamma := M.shellPrefix.gamma_pos
   have hposi : (0 : ℝ) < (Algsuperdiff.Section3.Annealed.sigmaBar M i : ℝ) :=
-    (Algsuperdiff.Section3.Annealed.sigmaBar M i).2
+    (Algsuperdiff.Section3.Annealed.sigmaBar M i).property
   have hposj : (0 : ℝ) < (Algsuperdiff.Section3.Annealed.sigmaBar M j : ℝ) :=
-    (Algsuperdiff.Section3.Annealed.sigmaBar M j).2
+    (Algsuperdiff.Section3.Annealed.sigmaBar M j).property
   have hupper : (Algsuperdiff.Section3.Annealed.sigmaBar M j : ℝ) ^ 2 ≤
       4 * sigmaEnvelope M j := (hS.1 j hj).2
   have hlower : (1 / 4 : ℝ) * sigmaEnvelope M i ≤

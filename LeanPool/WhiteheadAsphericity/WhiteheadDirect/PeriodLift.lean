@@ -70,9 +70,9 @@ theorem shift_eq (e e' : Fiber x) (g : FundamentalGroup Circle x) :
   obtain ⟨⟨γ⟩⟩ := g
   have h (z : Fiber x) : γ 0 = proj z.val :=
     γ.source.trans (show proj z.val = x from z.property).symm
-  let L (z : Fiber x) := cover.liftPath γ z.val (h z)
+  let L (z : Fiber x) := cover.liftPath γ.toContinuousMap z.val (h z)
   have he (z : Fiber x) (t : I) : proj (L z t) = γ t :=
-    congrFun (cover.liftPath_lifts γ z.val (h z)) t
+    congrFun (cover.liftPath_lifts γ.toContinuousMap z.val (h z)) t
   have hd : L e 1 - L e 0 = L e' 1 - L e' 0 :=
     displacement (fun t => (he e t).trans (he e' t).symm)
   unfold L at hd
@@ -121,11 +121,11 @@ theorem lift {X : Type*} [TopologicalSpace X] [ConnectedSpace X] [LocallyPathCon
     obtain ⟨⟨γ⟩⟩ := g
     have h0 := γ.source.trans ht.symm
     let L : Path t t :=
-      ⟨cover.liftPath γ t h0,cover.liftPath_zero γ t h0,hlast⟩
+      ⟨cover.liftPath γ.toContinuousMap t h0,cover.liftPath_zero γ.toContinuousMap t h0,hlast⟩
     refine ⟨FundamentalGroup.fromPath (.mk L),?_⟩
     rw [FundamentalGroup.mapOfEq_apply]
     have he : (L.map p.continuous).cast ht.symm ht.symm = γ :=
-      Path.ext (cover.liftPath_lifts γ t h0)
+      Path.ext (cover.liftPath_lifts γ.toContinuousMap t h0)
     exact congrArg (fun q : Path (f x) (f x) => FundamentalGroup.fromPath (.mk q)) he
   obtain ⟨g,⟨_,hg⟩,_⟩ := cover.existsUnique_continuousMap_lifts_of_range_le (f := f) ht hr
   exact ⟨g,fun z => congrFun hg z⟩

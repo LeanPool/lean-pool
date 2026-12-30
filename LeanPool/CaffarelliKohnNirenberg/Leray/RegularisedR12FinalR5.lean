@@ -68,12 +68,13 @@ theorem regR12_R5 (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0 < ε)
     realVectorL2Representative_injective_ae
       ((realVectorL2OfCoordinateFunction_rep _ _).trans (hCurve s hs.1))
   have hCont : Continuous (fun s : Set.Icc (0 : ℝ) T =>
-      realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, s.1)) (hSlice s.1 s.2)) := by
+      realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, s.val))
+        (hSlice s.val s.property)) := by
     have hc := (regularizedGlobalMildCurve_continuous ρ ε hε b₀ hb).comp
-      (continuous_subtype_val : Continuous (fun s : Set.Icc (0 : ℝ) T => s.1))
+      (continuous_subtypeVal : Continuous (fun s : Set.Icc (0 : ℝ) T => s.val))
     convert hc using 1
     funext s
-    exact hRep s.1 s.2
+    exact hRep s.val s.property
   have hDiv : ∀ s : ℝ, s ∈ Set.Icc 0 T → CKN.IsWeakDivFreeL2 (fun x : Vec3 => u (x, s)) :=
     fun s hs => regR12_isWeakDivFreeL2_congr (hCurve s hs.1).symm
       (CKN.isInJ_weakDivFree (hJ s hs.1))
@@ -92,9 +93,9 @@ theorem regR12_R5 (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0 < ε)
       regularizedMildStokesIntegral
         (regularizedMildTensorTrajectory ρ ε hε
           (fun r => realVectorL2OfCoordinateFunction
-            (fun x : Vec3 => u (x, (regularizedMildTimeClamp T hT.le r : Set.Icc 0 T).1))
-            (hSlice (regularizedMildTimeClamp T hT.le r : Set.Icc 0 T).1
-              (regularizedMildTimeClamp T hT.le r : Set.Icc 0 T).2))) s := by
+            (fun x : Vec3 => u (x, (regularizedMildTimeClamp T hT.le r : Set.Icc 0 T).val))
+            (hSlice (regularizedMildTimeClamp T hT.le r : Set.Icc 0 T).val
+              (regularizedMildTimeClamp T hT.le r : Set.Icc 0 T).property))) s := by
     intro s hs
     rw [hRep s hs]
     refine (regularizedGlobalMildCurve_mild ρ ε hε b₀ hb s hs.1).trans ?_

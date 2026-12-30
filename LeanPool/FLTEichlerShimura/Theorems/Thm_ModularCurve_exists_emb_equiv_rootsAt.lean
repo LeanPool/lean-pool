@@ -134,11 +134,11 @@ theorem isRoot_apply_jNb' (data : ModularPolynomialData N) (j₀ : AlgebraicClos
   simpa using h
 
 theorem isRoot_apply_jNb (data : ModularPolynomialData N) (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀) :
-    (PhiAt N data j₀).IsRoot (ψ.1 (jNb N)) :=
-  isRoot_apply_jNb' N data j₀ ψ.1 ψ.2
+    (PhiAt N data j₀).IsRoot (ψ.val (jNb N)) :=
+  isRoot_apply_jNb' N data j₀ ψ.val ψ.property
 
 theorem ext_of_apply_jNb_eq (j₀ : AlgebraicClosure ℚ) (ψ ψ' : Emb N j₀)
-    (h : ψ.1 (jNb N) = ψ'.1 (jNb N)) : ψ = ψ' := by
+    (h : ψ.val (jNb N) = ψ'.val (jNb N)) : ψ = ψ' := by
   apply Subtype.ext
   apply AlgHom.ext
   intro z
@@ -147,7 +147,7 @@ theorem ext_of_apply_jNb_eq (j₀ : AlgebraicClosure ℚ) (ψ ψ' : Emb N j₀)
   induction hz using IntermediateField.adjoin_induction with
   | mem x hx =>
     rcases hx with rfl | rfl
-    · exact ψ.2.trans ψ'.2.symm
+    · exact ψ.property.trans ψ'.property.symm
     · exact h
   | algebraMap x => rw [AlgHom.commutes, AlgHom.commutes]
   | add x y _ _ hx hy => rw [map_add, map_add, hx, hy]
@@ -192,10 +192,10 @@ theorem transcendental_C_add_single (j₀ : AlgebraicClosure ℚ) : Transcendent
 
 theorem exists_equiv (data : ModularPolynomialData N) (j₀ : AlgebraicClosure ℚ) :
     ∃ e : Emb N j₀ ≃ ModularCurve.TatePoint.RootsAt data (ModularCurve.TatePoint.jNear j₀),
-      ∀ ψ : Emb N j₀, (e ψ).1 = ψ.1 (jNb N) := by
+      ∀ ψ : Emb N j₀, (e ψ).val = ψ.val (jNb N) := by
   classical
   let f : Emb N j₀ → ModularCurve.TatePoint.RootsAt data (ModularCurve.TatePoint.jNear j₀) :=
-    fun ψ => ⟨ψ.1 (jNb N), isRoot_apply_jNb N data j₀ ψ⟩
+    fun ψ => ⟨ψ.val (jNb N), isRoot_apply_jNb N data j₀ ψ⟩
   have hinj : Function.Injective f := fun ψ ψ' h =>
     ext_of_apply_jNb_eq N j₀ ψ ψ' (congrArg Subtype.val h)
   have hsurj : Function.Surjective f := by
@@ -214,7 +214,7 @@ theorem solution (N : ℕ) [NeZero N] (data : ModularCurve.ModularPolynomialData
     (j₀ : AlgebraicClosure ℚ) :
     ∃ e : ModularCurve.Emb N j₀ ≃ ModularCurve.TatePoint.RootsAt data (ModularCurve.TatePoint.jNear
       j₀),
-      ∀ ψ : ModularCurve.Emb N j₀, (e ψ).1 = ψ.1 ⟨ModularCurve.coeffEmb (AlgebraicClosure ℚ)
+      ∀ ψ : ModularCurve.Emb N j₀, (e ψ).val = ψ.val ⟨ModularCurve.coeffEmb (AlgebraicClosure ℚ)
         (ModularCurve.qExpand ℚ N ModularCurve.jq),
         ModularCurve.coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.jqd_mem_full
           N (dvd_refl N))⟩ := by
@@ -233,7 +233,7 @@ theorem ModularCurve.exists_emb_equiv_rootsAt (N : ℕ) [NeZero N]
     (j₀ : AlgebraicClosure ℚ) :
     ∃ e : ModularCurve.Emb N j₀ ≃ ModularCurve.TatePoint.RootsAt data (ModularCurve.TatePoint.jNear
       j₀),
-      ∀ ψ : ModularCurve.Emb N j₀, (e ψ).1 = ψ.1 ⟨ModularCurve.coeffEmb (AlgebraicClosure ℚ)
+      ∀ ψ : ModularCurve.Emb N j₀, (e ψ).val = ψ.val ⟨ModularCurve.coeffEmb (AlgebraicClosure ℚ)
         (ModularCurve.qExpand ℚ N ModularCurve.jq),
         ModularCurve.coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.jqd_mem_full
           N (dvd_refl N))⟩ :=

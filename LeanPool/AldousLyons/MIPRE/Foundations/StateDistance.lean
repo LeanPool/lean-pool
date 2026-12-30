@@ -295,7 +295,7 @@ theorem stateDist_eq_tensor [DecidableEq dA] (μ : X → ℝ) (ψ : dA × dB →
 
 section POVMs
 
-open scoped MatrixOrder
+open scoped ComplexOrder MatrixOrder
 
 variable {A : Type*} [Fintype A] [DecidableEq A] [DecidableEq dA]
 

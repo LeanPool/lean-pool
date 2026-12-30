@@ -85,7 +85,7 @@ theorem pauliCoord_spinReflection {n : ℕ} (p : PauliLabel n)
       (pauliBasis n).coord p := by
     apply (pauliBasis n).ext
     intro q
-    have he : spinReflectLabel q = spinReflectLabel p ↔ q = p := by
+    have he : spinReflectLabel p = spinReflectLabel q ↔ p = q := by
       constructor
       · intro h
         simpa using congrArg spinReflectLabel h

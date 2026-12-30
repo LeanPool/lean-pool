@@ -342,7 +342,7 @@ theorem gammaToGL_heckeConj_mul_alphaGL (h : heckeUpper N ℓ) :
       = ((alphaMat ℓ).map (algebraMap ℤ ℝ))
         * ((((h : Gamma0 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ))
   rw [← map_int_mul', ← map_int_mul',
-    heckeConjMat_mul_alphaMat ((mem_heckeUpper N ℓ).mp h.2)]
+    heckeConjMat_mul_alphaMat ((mem_heckeUpper N ℓ).mp h.property)]
 
 omit [NeZero ℓ] in
 theorem coe_transferAux_inv_smul (γ : Gamma0 N) (q : Gamma0 N ⧸ heckeUpper N ℓ) :
@@ -392,7 +392,7 @@ theorem heckeSlashSum_eq_heckeQuotSlashSum (hmatch : HeckeCosetMatch N ℓ) (k :
   refine Finset.sum_congr rfl fun i _ => ?_
   obtain ⟨δ, hδ⟩ := he i
   rw [hδ, SlashAction.slash_mul,
-    hf (gammaToGL N δ) (Subgroup.mem_map.mpr ⟨(δ : SL(2, ℤ)), δ.2, rfl⟩)]
+    hf (gammaToGL N δ) (Subgroup.mem_map.mpr ⟨(δ : SL(2, ℤ)), δ.property, rfl⟩)]
 
 end Bridge
 
@@ -590,7 +590,7 @@ theorem cosetOfRep_surjective (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) :
   intro q
   obtain ⟨γ, rfl⟩ : ∃ γ : Gamma0 N, (γ : Gamma0 N ⧸ heckeUpper N ℓ) = q :=
     ⟨Quotient.out q, QuotientGroup.out_eq' q⟩
-  obtain ⟨δ, -, m, hm⟩ := exists_cocycle hℓ hℓN (γ⁻¹ : Gamma0 N).2 (some ⟨0, hℓ.pos⟩)
+  obtain ⟨δ, -, m, hm⟩ := exists_cocycle hℓ hℓN (γ⁻¹ : Gamma0 N).property (some ⟨0, hℓ.pos⟩)
   refine ⟨m, ?_⟩
   rw [cosetOfRep_def, QuotientGroup.eq, ← (heckeUpper N ℓ).inv_mem_iff, _root_.mul_inv_rev,
     inv_inv, mem_heckeUpper]

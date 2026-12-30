@@ -62,6 +62,7 @@ def reindexStarAlgEquiv (e : d ≃ d') : Matrix d d ℂ ≃⋆ₐ[ℂ] Matrix d'
   StarAlgEquiv.ofAlgEquiv (Matrix.reindexAlgEquiv ℂ ℂ e) fun M => by
     simp [Matrix.star_eq_conjTranspose]
 
+omit [DecidableEq d] [DecidableEq d'] in
 @[simp] theorem reindexStarAlgEquiv_apply (e : d ≃ d') (M : Matrix d d ℂ) :
     reindexStarAlgEquiv e M = Matrix.reindex e e M := rfl
 

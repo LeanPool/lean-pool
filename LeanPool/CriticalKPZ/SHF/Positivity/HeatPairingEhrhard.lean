@@ -175,17 +175,16 @@ theorem isCriticalSHF_heat_pairing_pos_isEhrhardType (ϑ : ℝ) {Ω : Type*}
     filter_upwards [hPolymerEhrhard] with N hN
     simpa only [Y_N, K] using hN.2
   let νN : ℕ → ProbabilityMeasure ℝ := fun N =>
-    ⟨disorderLaw.map (fun ω => Real.log (Y_N N ω)), inferInstance⟩
-  let νLimit : ProbabilityMeasure ℝ := ⟨P.map (fun ω => Real.log (Y ω)), inferInstance⟩
-  have hweak : Tendsto νN atTop (𝓝 νLimit) := by
-    simpa only [νN, νLimit] using hLogDist.tendsto
+    (disorderLaw.map (fun ω => Real.log (Y_N N ω))).toProbabilityMeasure
+  let νLimit : ProbabilityMeasure ℝ := (P.map (fun ω => Real.log (Y ω))).toProbabilityMeasure
+  have hweak : Tendsto νN atTop (𝓝 νLimit) := hLogDist.tendsto
   obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.mp hEhrhardEventually
   let νShift : ℕ → ProbabilityMeasure ℝ := fun k => νN (k + N₀)
   have hweakShift : Tendsto νShift atTop (𝓝 νLimit) := by
     simpa only [νShift, Function.comp_def] using hweak.comp (tendsto_add_atTop_nat N₀)
   have hEhrhardShift (k : ℕ) : IsEhrhardType (νShift k : Measure ℝ) := by
     have h := hN₀ (k + N₀) (Nat.le_add_left N₀ k)
-    simpa only [νShift, νN, ProbabilityMeasure.coe_mk] using h
+    simpa only [νShift, νN, Measure.coe_toProbabilityMeasure] using h
   have hlimit := EhrhardGaussian.Provider.ehrhardType_weakClosure
     νShift νLimit hweakShift hEhrhardShift
   refine ⟨hYpos, hYlogMeas, ?_⟩
@@ -201,7 +200,7 @@ theorem isCriticalSHF_heat_pairing_pos_isEhrhardType (ϑ : ℝ) {Ω : Type*}
     filter_upwards [] with ω
     exact congrArg Real.log (htargetEq ω)
   rw [← hmap]
-  simpa only [νLimit, ProbabilityMeasure.coe_mk] using hlimit
+  simpa only [νLimit, Measure.coe_toProbabilityMeasure] using hlimit
 
 end Critical2DKPZ.SHF.Positivity
 

@@ -318,7 +318,7 @@ theorem itin_fiber (X : Cx T) (c : M) (l : ℕ → T.P) (h : T.Itin c l) (huniq 
   have hNW : ∀ k, RFiber Phi c ⊆ WP Phi (t k) (t' k) (T.root (w k)) := fun k => X.fiber_wake (L k)
       (L (k + 1)) (hpre (Nat.lt_succ_self k)).1 (hpre (Nat.lt_succ_self k)).2 (hcW k) (hcW (k + 1))
   have hNM : RFiber Phi c ⊆ M := fun _ h => h.1
-  have hcN : (c : ℂ) ∈ RFiber Phi c := ⟨c.2, fun ⟨_, _, _, _, _, _, _, _, h1, _, h2⟩
+  have hcN : (c : ℂ) ∈ RFiber Phi c := ⟨c.property, fun ⟨_, _, _, _, _, _, _, _, h1, _, h2⟩
       => h2 (mem_connectedComponentIn h1)⟩
   -- a level that does not contain `y₀`
   have miss : ∀ x : M, x ≠ c → ∃ k, x ∉ T.copy (w k) := fun x hx => by
@@ -338,7 +338,7 @@ theorem itin_fiber (X : Cx T) (c : M) (l : ℕ → T.P) (h : T.Itin c l) (huniq 
     exact this (Or.inr e)
   -- the special point
   obtain ⟨y, hyN, z, y', α, U', U, e, D, m, hm, hsec⟩ := special I Tn.hyps (Fib.rfiber_conn I.ext
-      hM c.2) hNM (L j).P (L j).pair (fun x hx => Tn.sector (L j).P (hNM hx) (hNW j hx))
+      hM c.property) hNM (L j).P (L j).pair (fun x hx => Tn.sector (L j).P (hNM hx) (hNW j hx))
       hcN (hcC j) ⟨y₀, hy₀, by
     by_contra! h1
     have h2 := (L j).not_zero (hNW j hy₀)
@@ -372,17 +372,18 @@ theorem itin_fiber (X : Cx T) (c : M) (l : ℕ → T.P) (h : T.Itin c l) (huniq 
     have hcV : (c : ℂ) ∈ WP Phi s s' ρ := by
       by_contra h1
       refine hyN.2 ⟨s, s', ρ, ⟨0, p, P.hn, by simpa using P.per⟩, ⟨0, p, P.hn, by simpa using
-          P.per'⟩, hρ, l1, l2, not_cut c.2 hcρ, not_cut hy hyρ, fun h2 => h1 ?_⟩
+          P.per'⟩, hρ, l1, l2, not_cut c.property hcρ, not_cut hy hyρ, fun h2 => h1 ?_⟩
       have h3 : connectedComponentIn (cut Phi s s' ρ)ᶜ y = WP Phi s s' ρ :=
           (connectedComponentIn_eq hyV).symm
-      rw [← h3, ← connectedComponentIn_eq h2]; exact mem_connectedComponentIn (not_cut c.2 hcρ)
+      rw [← h3, ← connectedComponentIn_eq h2]; exact mem_connectedComponentIn
+          (not_cut c.property hcρ)
     obtain ⟨k, hk⟩ := miss ⟨ρ, hρ⟩ fun e => hcρ (congrArg Subtype.val e).symm
     have h1 : Subtype.val '' T.copy (w k) ⊆ WP Phi s s' ρ := by
       rw [WP, connectedComponentIn_eq hcV]
       refine (T.isPreconnected_copy hM.isPreconnected (w k)).subset_connectedComponentIn ⟨c,
           hcw k, rfl⟩ ?_
       rintro _ ⟨x, hx, rfl⟩
-      exact not_cut x.2 fun e => hk (by rwa [show (⟨ρ, hρ⟩ : M) = x from Subtype.ext e.symm])
+      exact not_cut x.property fun e => hk (by rwa [show (⟨ρ, hρ⟩ : M) = x from Subtype.ext e.symm])
     have h2 : T.root (w k) ∈ WP Phi s s' ρ := h1 ⟨_, root_mem_copy (w k), rfl⟩
     have h3 : IsOpen (WP Phi s s' ρ) := (Crossing.isClosed_cut I.ext l1
         l2).isOpen_compl.connectedComponentIn
@@ -407,9 +408,9 @@ theorem itin_fiber (X : Cx T) (c : M) (l : ℕ → T.P) (h : T.Itin c l) (huniq 
       · exact (hnest h1).2.1.le
     linarith [min_le_right (δ / 2 ^ n) (a - t i)]
   obtain ⟨-, o1, o2, -⟩ := hnest hik
-  obtain ⟨v, C, -⟩ := Tn.sector (L i).P c.2 (hcW i)
-  obtain ⟨v', C', -⟩ := Tn.sector (L k).P c.2 (hcW k)
-  obtain ⟨κ, hκ⟩ := deep I Tn.hyps c.2 (simple_of hpar C.hn) C C' (hcC i) (hnm hik)
+  obtain ⟨v, C, -⟩ := Tn.sector (L i).P c.property (hcW i)
+  obtain ⟨v', C', -⟩ := Tn.sector (L k).P c.property (hcW k)
+  obtain ⟨κ, hκ⟩ := deep I Tn.hyps c.property (simple_of hpar C.hn) C C' (hcC i) (hnm hik)
       o1 o2 1 (Or.inl rfl)
   rw [mul_one, ← hn] at hκ
   obtain ⟨e1, e2⟩ := (⟨(L i).P.two_le, (L i).P.lt⟩ : Ar n (t i) (t' i)).eps

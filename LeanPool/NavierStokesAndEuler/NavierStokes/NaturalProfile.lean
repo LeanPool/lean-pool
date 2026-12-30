@@ -1137,7 +1137,7 @@ theorem UnitHolomorphic.coefficient_toAxisSpace {I : Window} {ε ρ : ℝ} {f : 
 theorem UnitHolomorphic.jet_toAxisSpace {I : Window} {ε ρ : ℝ} {f : ℂ → ℂ}
     (hf : UnitHolomorphic I ρ f) (hε : 0 < ε) (hερ : ε < ρ)
     (n m : ℕ) {x : ℝ} (hx : x ∈ I.interval) :
-    jet I (AxisWeightEstimates.weight ε) (hf.toAxisSpace hε hερ).1 n m x =
+    jet I (AxisWeightEstimates.weight ε) (hf.toAxisSpace hε hερ).val n m x =
       if n = 0 then iteratedDeriv m (fun t : ℝ => (f t).re) x else 0 := by
   unfold UnitHolomorphic.toAxisSpace
   rw [jet_ofJetFamily _ _ _ _ _ _ _ _ _ n m hx]
@@ -1786,7 +1786,7 @@ theorem unitHolomorphic_of_bound {I : Window} {ρ B : ℝ} {f : ℂ → ℂ}
 theorem coefficient_smul (I : Window) (ε c : ℝ) (a : AxisSpace I ε) (n : ℕ) (x : ℝ) :
     coefficient I (AxisWeightEstimates.weight ε) (c • a) n x =
       c * coefficient I (AxisWeightEstimates.weight ε) a n x := by
-  exact jet_smul I (AxisWeightEstimates.weight ε) c a.1 n 0 x
+  exact jet_smul I (AxisWeightEstimates.weight ε) c a.val n 0 x
 
 /-- An arbitrary finite complex bound is reduced to the unit-bound Cauchy constructor. -/
 def boundedAxisElement {I : Window} {ε ρ B : ℝ} {f : ℂ → ℂ}

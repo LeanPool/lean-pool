@@ -508,7 +508,7 @@ theorem NOT_COLLINEAR_AFF_DIM2 (a b c : V3) (h : ¬Collinear3 a b c) :
 theorem COPLANAR_INSERT {s : Set V3} (p : V3) (h : affDim s = 2)
     (hc : Coplanar (insert p s)) : p ∈ affineSpan ℝ s := by
   by_contra hcon
-  have hne : s.Nonempty := Set.nonempty_iff_ne_empty.2 fun h0 => by simp [h0, affDim_empty] at h
+  have hne : s.Nonempty := Set.ne_empty_iff_nonempty.1 fun h0 => by simp [h0, affDim_empty] at h
   have hle := COPLANAR_IMP_AFF_DIM hc
   rw [affDim_insert_of_notMem hne hcon, h] at hle
   norm_num at hle
@@ -518,8 +518,8 @@ theorem COPLANAR_UNION {P Q : Set V3} {a b : V3} (hP : P ≠ ∅) (hQ : Q ≠ �
     (h1 : ∀ p ∈ P, ¬Collinear3 p a b) (h2 : ∀ q ∈ Q, ¬Collinear3 q a b)
     (h3 : ∀ p ∈ P, ∀ q ∈ Q, Coplanar ({p, q, a, b} : Set V3)) :
     Coplanar (P ∪ Q ∪ {a, b} : Set V3) := by
-  obtain ⟨x, hxP⟩ := Set.nonempty_iff_ne_empty.2 hP
-  obtain ⟨y, hyQ⟩ := Set.nonempty_iff_ne_empty.2 hQ
+  obtain ⟨x, hxP⟩ := Set.ne_empty_iff_nonempty.1 hP
+  obtain ⟨y, hyQ⟩ := Set.ne_empty_iff_nonempty.1 hQ
   have hdim := NOT_COLLINEAR_AFF_DIM2 x a b (h1 x hxP)
   have hdim' := NOT_COLLINEAR_AFF_DIM2 y a b (h2 y hyQ)
   have hyMem : y ∈ (affineSpan ℝ ({x, a, b} : Set V3) : Set V3) :=
@@ -918,7 +918,7 @@ theorem NUNRRDS_0 {V : Set V3} {ul : List V3} (hp : Packing V)
     rcases ul with _ | ⟨x, _ | ⟨y, _ | ⟨z, _ | _⟩⟩⟩ <;> simp at h3 ⊢
   have hmem : (ccUh V ul).getD 2 0 ∈ ccA0 ul := by
     unfold ccA0; rw [hget.1, hget.2.1, hget.2.2, ← e0, ← e1, ← e2]; exact hA
-  exact Set.nonempty_iff_ne_empty.mp ⟨_, hmem, hC⟩
+  exact Set.ne_empty_iff_nonempty.mpr ⟨_, hmem, hC⟩
 
 theorem K4_CHI_MSB_EQVL {V : Set V3} {ul : List V3} (hp : Packing V)
     (hs : saturated V) (hl' : leaf V ul) (h4 : ccKe V ul = 4) :

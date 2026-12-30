@@ -35,7 +35,7 @@ theorem line_bound (hp : 0 ≤ p)
     (x : ℝ) (i : Fin d) :
     |(D.basis.baseChange ℝ).repr (line D.filtration U x).coord i| ≤ |x| * exp (p + 1) := by
   have h := (hu i).abs_real_le.trans (ceil_exp_le_exp_add_one hp)
-  rw [line_coord, map_smul, Finsupp.smul_apply, smul_eq_mul, abs_mul]
+  rw [line_coord, map_smul, smul_apply, smul_eq_mul, abs_mul]
   apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
   simpa [Basis.baseChange_repr_tmul, Rat.smul_def] using h
 

@@ -199,7 +199,7 @@ private theorem one_le_mul_gaussianPDFReal {n : ℝ} (hn : 13 ≤ n) :
   have h2 : √(2 * π) ≤ exp (3 * L / 4 - 1) := by
     rw [← pow_le_pow_iff_left₀ (sqrt_nonneg _) (exp_pos _).le four_ne_zero]
     have e4 : exp (3 * L / 4 - 1) ^ 4 = n ^ 3 / exp 1 ^ 4 := by
-      rw [← exp_nat_mul, hn', ← exp_nat_mul, ← exp_nat_mul, ← exp_sub]
+      rw [← exp_natCast_mul, hn', ← exp_natCast_mul, ← exp_natCast_mul, ← exp_sub]
       congr 1
       push_cast
       ring
@@ -227,7 +227,7 @@ private theorem one_le_mul_gaussianPDFReal {n : ℝ} (hn : 13 ≤ n) :
 private theorem measureReal_Iio_zero_pow_le {n : ℕ} (hn : 13 ≤ n) :
     (gaussianReal 0 1).real (Set.Iio 0) ^ (n - 1) ≤ 1 / 16 := by
   have he : exp (1 / 2) < 33 / 20 := by
-    rw [← pow_lt_pow_iff_left₀ (exp_pos _).le (by norm_num) two_ne_zero, ← exp_nat_mul]
+    rw [← pow_lt_pow_iff_left₀ (exp_pos _).le (by norm_num) two_ne_zero, ← exp_natCast_mul]
     norm_num
     linarith [exp_one_lt_d9]
   have hs : √(2 * π) < 251 / 100 := by
@@ -290,7 +290,7 @@ private theorem large_case [Nonempty κ] (hn : 13 ≤ Fintype.card κ) :
   have h3 : (1 - p) ^ n ≤ 3 / 8 := by
     have hp0 : 0 ≤ 1 - p := measureReal_nonneg.trans (measureReal_Iio_le hu)
     calc (1 - p) ^ n ≤ exp (-p) ^ n := pow_le_pow_left₀ hp0 (one_sub_le_exp_neg p) _
-      _ = exp (-(n * p)) := by rw [← exp_nat_mul, mul_neg]
+      _ = exp (-(n * p)) := by rw [← exp_natCast_mul, mul_neg]
       _ ≤ exp (-1) := exp_le_exp.2 (neg_le_neg (one_le_mul_gaussianPDFReal hn'))
       _ ≤ 3 / 8 := by
         rw [exp_neg, inv_le_comm₀ (exp_pos _) (by norm_num)]
@@ -325,8 +325,8 @@ theorem sqrt_log_card_div_four_le_integral_sup' {κ : Type*} [Fintype κ] [Nonem
         pow_le_pow_left₀ (by norm_num) exp_one_gt_d9.le 5
       have h5 : (Fintype.card κ : ℝ) ≤ exp (5 / 2) := by
         refine h12.trans ?_
-        rw [← pow_le_pow_iff_left₀ (by norm_num) (exp_pos _).le two_ne_zero, ← exp_nat_mul]
-        rw [← exp_nat_mul] at he
+        rw [← pow_le_pow_iff_left₀ (by norm_num) (exp_pos _).le two_ne_zero, ← exp_natCast_mul]
+        rw [← exp_natCast_mul] at he
         norm_num at he ⊢
         linarith
       refine ((Real.log_le_iff_le_exp (by positivity)).2 h5).trans ?_

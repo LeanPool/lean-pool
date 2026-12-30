@@ -75,8 +75,8 @@ noncomputable def slabFacetMap
     (m : Nat) (hm : 0 < m) (r : Fin m)
     (tau : Delta (p - 1) → Realization p × Set.Icc (0 : Real) 1)
     (x : Delta (p - 1)) :
-    (slabFacetMap m hm r tau x).2.1 =
-      ((r.1 : Real) + (tau x).2.1) / (m : Real) :=
+    (slabFacetMap m hm r tau x).2.val =
+      ((r.val : Real) + (tau x).2.val) / (m : Real) :=
   rfl
 
 /-- Slab rescaling commutes with simultaneous prime translation. -/
@@ -312,15 +312,15 @@ theorem facetIncidence_eq_sum_slabOccurrencePairing
 /-- The `k`-th time node of the uniform `m`-slab mesh. -/
 noncomputable def meshTime
     (m : Nat) (hm : 0 < m) (k : Fin (m + 1)) : Set.Icc (0 : Real) 1 := by
-  refine ⟨(k.1 : Real) / (m : Real), ?_, ?_⟩
+  refine ⟨(k.val : Real) / (m : Real), ?_, ?_⟩
   · positivity
   · have hmR : (0 : Real) < (m : Real) := by exact_mod_cast hm
     apply (div_le_one hmR).2
-    exact_mod_cast (Nat.le_of_lt_succ k.2)
+    exact_mod_cast (Nat.le_of_lt_succ k.isLt)
 
 @[simp] theorem meshTime_val
     (m : Nat) (hm : 0 < m) (k : Fin (m + 1)) :
-    (meshTime m hm k).1 = (k.1 : Real) / (m : Real) :=
+    (meshTime m hm k).val = (k.val : Real) / (m : Real) :=
   rfl
 
 /-- Place a spatial facet map on one node of the uniform time mesh. -/
@@ -511,7 +511,7 @@ theorem isLowerFacet_of_meshFirstIndicator_ne_zero
     intro i
     have hi := congrFun hg i
     have ht := congrArg
-      (fun z : EquivariantPrismVertexParameters.CylinderPoint p => z.time.1) hi
+      (fun z : EquivariantPrismVertexParameters.CylinderPoint p => z.time.val) hi
     simpa [EquivariantPrismNonhorizontalCancellation.mapVertexSignature,
       meshEndpointMap, meshTime,
       EquivariantPrismVertexParameters.CylinderPoint.ofProd] using ht.symm
@@ -534,7 +534,7 @@ theorem isUpperFacet_of_meshLastIndicator_ne_zero
     intro i
     have hi := congrFun hg i
     have ht := congrArg
-      (fun z : EquivariantPrismVertexParameters.CylinderPoint p => z.time.1) hi
+      (fun z : EquivariantPrismVertexParameters.CylinderPoint p => z.time.val) hi
     have hmR : (0 : Real) < (m : Real) := by exact_mod_cast hm
     simpa [EquivariantPrismNonhorizontalCancellation.mapVertexSignature,
       meshEndpointMap, meshTime,

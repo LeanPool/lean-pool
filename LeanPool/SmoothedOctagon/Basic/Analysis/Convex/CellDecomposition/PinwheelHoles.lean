@@ -579,7 +579,7 @@ theorem hasPinwheelHoles_of_isMaximalCells {m n : ℕ} (b : Fin m → Fin 2 → 
       obtain ⟨l, hl, hyl⟩ := mem_iUnion₂.1 (pin_frontier_halfPlanesInter_subset (a i) (c i) hi)
       exact mem_iUnion.2 ⟨⟨Sum.inr ⟨i, l⟩, hl⟩, hyl⟩
   exact ⟨pin_isConvexPolygon_of_frontier_subset hconv hcpt hHint
-    (fun l : {l : ι // A l ≠ 0} ↦ A l) (fun l : {l : ι // A l ≠ 0} ↦ B l) (fun l ↦ l.2) hfr,
+    (fun l : {l : ι // A l ≠ 0} ↦ A l) (fun l : {l : ι // A l ≠ 0} ↦ B l) (fun l ↦ l.property) hfr,
     hHQ, hext⟩
 
 end PlaneConvex

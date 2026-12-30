@@ -976,17 +976,17 @@ open Topology Metric
 private theorem IsLineWithEnds.isPreconnected_sdiff_left {L : Set EuclideanPlane}
     {a b : EuclideanPlane} (h : IsLineWithEnds L a b) : IsPreconnected (L \ {a}) := by
   obtain ⟨f, hf0, _⟩ := h
-  have hEq : L \ {a} = (fun t => (f t).1) '' Ioc (0 : unitInterval) 1 := by
+  have hEq : L \ {a} = (fun t => (f t).val) '' Ioc (0 : unitInterval) 1 := by
     ext x
     constructor
     · rintro ⟨hxL, hxa⟩
       obtain ⟨t, ht⟩ := f.surjective ⟨x, hxL⟩
-      have hx' : (f t).1 = x := congrArg Subtype.val ht
+      have hx' : (f t).val = x := congrArg Subtype.val ht
       refine ⟨t, ⟨lt_of_le_of_ne unitInterval.nonneg' ?_, unitInterval.le_one'⟩, hx'⟩
       rintro rfl
       exact hxa (hx'.symm.trans hf0)
     · rintro ⟨t, ⟨h0, _⟩, rfl⟩
-      refine ⟨(f t).2, ?_⟩
+      refine ⟨(f t).property, ?_⟩
       intro h'
       have := f.injective (Subtype.ext (h'.trans hf0.symm))
       exact h0.ne this.symm
@@ -1317,10 +1317,10 @@ theorem graphDrawingSubgraphU_subset_U {G : Graph α β}
     graphDrawingSubgraphU Γ P ⊆ Γ.drawing.U := by
   refine union_subset (iUnion₂_subset fun v _ x hx => ?_) (iUnion₂_subset fun e _ => ?_)
   · rcases hx with ⟨hvG, rfl⟩
-    exact Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, hvG⟩).2
+    exact Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, hvG⟩).property
   · by_cases heG : e ∈ E(G)
     · rw [graphDrawingEdgeSet_eq Γ heG]
-      exact Γ.drawing.closure_subset_U (Γ.iso.edgeEquiv ⟨e, heG⟩).2
+      exact Γ.drawing.closure_subset_U (Γ.iso.edgeEquiv ⟨e, heG⟩).property
     · have hemp : graphDrawingEdgeSet Γ e = ∅ := by
         ext x; simp [graphDrawingEdgeSet, heG]
       rw [hemp, closure_empty]
@@ -1349,13 +1349,14 @@ theorem graphDrawingSubgraphU_inter_V {G P : Graph α β}
     (hxP : x ∈ graphDrawingSubgraphU Γ P) (hxV : x ∈ Γ.drawing.V) :
     ∃ v ∈ V(P), x ∈ graphDrawingVertexSet Γ v := by
   let v₀ := Γ.iso.vertexEquiv.symm ⟨x, hxV⟩
-  have hv₀_eq : (Γ.iso.vertexEquiv v₀).1 = x :=
+  have hv₀_eq : (Γ.iso.vertexEquiv v₀).val = x :=
     congrArg Subtype.val (Γ.iso.vertexEquiv.apply_symm_apply ⟨x, hxV⟩)
-  have hx_mem : x ∈ graphDrawingVertexSet Γ v₀.1 := ⟨v₀.2, hv₀_eq⟩
-  have hsub : graphDrawingVertexSet Γ v₀.1 ⊆ graphDrawingSubgraphU Γ P := by
-    rw [graphDrawingVertexSet_eq_singleton Γ v₀.2, hv₀_eq, singleton_subset_iff]
+  have hx_mem : x ∈ graphDrawingVertexSet Γ v₀.val := ⟨v₀.property, hv₀_eq⟩
+  have hsub : graphDrawingVertexSet Γ v₀.val ⊆ graphDrawingSubgraphU Γ P := by
+    rw [graphDrawingVertexSet_eq_singleton Γ v₀.property, hv₀_eq, singleton_subset_iff]
     exact hxP
-  exact ⟨v₀.1, mem_vertexSet_of_graphDrawingVertexSet_subset_subgraphU Γ hPG v₀.2 hsub, hx_mem⟩
+  exact ⟨v₀.val, mem_vertexSet_of_graphDrawingVertexSet_subset_subgraphU Γ hPG v₀.property hsub,
+      hx_mem⟩
 
 theorem graphDrawingSubgraphU_inter_of_disjoint_edgeSet {G P₁ P₂ : Graph α β}
     (Γ : GraphDrawing G EuclideanPlane) (hP₁ : P₁ ≤ G) (hP₂ : P₂ ≤ G)
@@ -1373,7 +1374,7 @@ theorem graphDrawingSubgraphU_inter_of_disjoint_edgeSet {G P₁ P₂ : Graph α 
       have hnot_vert : ∀ {P : Graph α β}, x ∉ ⋃ v ∈ V(P), graphDrawingVertexSet Γ v := by
         rintro P hx
         obtain ⟨v, _, hvG, rfl⟩ := mem_iUnion₂.mp hx
-        exact hxV (Γ.iso.vertexEquiv ⟨v, hvG⟩).2
+        exact hxV (Γ.iso.vertexEquiv ⟨v, hvG⟩).property
       have hx₁E : x ∈ ⋃ e ∈ E(P₁), closure (graphDrawingEdgeSet Γ e) :=
         hx₁.resolve_left hnot_vert
       have hx₂E : x ∈ ⋃ e ∈ E(P₂), closure (graphDrawingEdgeSet Γ e) :=
@@ -1384,13 +1385,14 @@ theorem graphDrawingSubgraphU_inter_of_disjoint_edgeSet {G P₁ P₂ : Graph α 
       have he₂G : e₂ ∈ E(G) := hP₂.edgeSet_mono he₂
       rw [graphDrawingEdgeSet_eq Γ he₁G] at hxe₁
       rw [graphDrawingEdgeSet_eq Γ he₂G] at hxe₂
-      have hne : (Γ.iso.edgeEquiv ⟨e₁, he₁G⟩).1 ≠ (Γ.iso.edgeEquiv ⟨e₂, he₂G⟩).1 := by
+      have hne : (Γ.iso.edgeEquiv ⟨e₁, he₁G⟩).val ≠ (Γ.iso.edgeEquiv ⟨e₂, he₂G⟩).val := by
         intro h
         have heq : e₁ = e₂ :=
           congrArg Subtype.val (Γ.iso.edgeEquiv.injective (Subtype.ext h))
         exact disjoint_left.mp hdisjE he₁ (heq ▸ he₂)
       exact hxV (closure_inter_subset_V_drawing Γ.drawing
-        (Γ.iso.edgeEquiv ⟨e₁, he₁G⟩).2 (Γ.iso.edgeEquiv ⟨e₂, he₂G⟩).2 hne ⟨hxe₁, hxe₂⟩)
+        (Γ.iso.edgeEquiv ⟨e₁, he₁G⟩).property (Γ.iso.edgeEquiv ⟨e₂, he₂G⟩).property hne ⟨hxe₁,
+            hxe₂⟩)
   · refine iUnion₂_subset fun v ⟨hv₁, hv₂⟩ x hx =>
       ⟨graphDrawingVertexSet_subset_subgraphU_of_mem Γ hv₁ hx,
        graphDrawingVertexSet_subset_subgraphU_of_mem Γ hv₂ hx⟩
@@ -1408,7 +1410,7 @@ theorem nonempty_inter_vertexSet_of_nonempty_inter_subgraphU {G P₁ P₂ : Grap
   · have hnot_vert : ∀ {P : Graph α β}, x ∉ ⋃ v ∈ V(P), graphDrawingVertexSet Γ v := by
       rintro P hx
       obtain ⟨v, _, hvG, rfl⟩ := mem_iUnion₂.mp hx
-      exact hxV (Γ.iso.vertexEquiv ⟨v, hvG⟩).2
+      exact hxV (Γ.iso.vertexEquiv ⟨v, hvG⟩).property
     obtain ⟨e₁, he₁, hxe₁⟩ := mem_iUnion₂.mp (hx₁.resolve_left hnot_vert)
     obtain ⟨e₂, he₂, hxe₂⟩ := mem_iUnion₂.mp (hx₂.resolve_left hnot_vert)
     have he₁G : e₁ ∈ E(G) := hP₁.edgeSet_mono he₁
@@ -1422,10 +1424,11 @@ theorem nonempty_inter_vertexSet_of_nonempty_inter_subgraphU {G P₁ P₂ : Grap
       rcases G.eq_or_eq_of_isLink_of_isLink (hl₂.mono hP₂) (hl₁.mono hP₁) with rfl | rfl
       · exact ⟨u₂, hl₁.left_mem, hl₂.left_mem⟩
       · exact ⟨u₂, hl₁.right_mem, hl₂.left_mem⟩
-    · have hne_e : (Γ.iso.edgeEquiv ⟨e₁, he₁G⟩).1 ≠ (Γ.iso.edgeEquiv ⟨e₂, he₂G⟩).1 := fun h =>
+    · have hne_e : (Γ.iso.edgeEquiv ⟨e₁, he₁G⟩).val ≠ (Γ.iso.edgeEquiv ⟨e₂, he₂G⟩).val := fun h =>
         heq (congrArg Subtype.val (Γ.iso.edgeEquiv.injective (Subtype.ext h)))
       exact (hxV (closure_inter_subset_V_drawing Γ.drawing
-        (Γ.iso.edgeEquiv ⟨e₁, he₁G⟩).2 (Γ.iso.edgeEquiv ⟨e₂, he₂G⟩).2 hne_e ⟨hxe₁, hxe₂⟩)).elim
+        (Γ.iso.edgeEquiv ⟨e₁, he₁G⟩).property (Γ.iso.edgeEquiv ⟨e₂, he₂G⟩).property hne_e ⟨hxe₁,
+            hxe₂⟩)).elim
 
 theorem disjoint_subgraphU_of_disjoint_vertexSet {G P₁ P₂ : Graph α β}
     (Γ : GraphDrawing G EuclideanPlane) (hP₁ : P₁ ≤ G) (hP₂ : P₂ ≤ G)
@@ -1434,15 +1437,15 @@ theorem disjoint_subgraphU_of_disjoint_vertexSet {G P₁ P₂ : Graph α β}
   rw [disjoint_iff_inter_eq_empty]
   by_contra hne
   obtain ⟨v, hv₁, hv₂⟩ := nonempty_inter_vertexSet_of_nonempty_inter_subgraphU Γ hP₁ hP₂
-    (nonempty_iff_ne_empty.mpr hne)
+    (ne_empty_iff_nonempty.mp hne)
   exact disjoint_left.mp hdisj hv₁ hv₂
 
 private def mapWalkGraphDrawing {G : Graph α β} (Γ : GraphDrawing G EuclideanPlane) :
     ∀ {u v : α} (W : GraphWalk G u v),
       GraphWalk Γ.drawing.toGraph
-        (Γ.iso.vertexEquiv ⟨u, W.mem_vertexSet_of_mem_support W.start_mem_support⟩).1
-        (Γ.iso.vertexEquiv ⟨v, W.mem_vertexSet_of_mem_support W.end_mem_support⟩).1
-  | _, _, .nil hv => .nil (Γ.iso.vertexEquiv ⟨_, hv⟩).2
+        (Γ.iso.vertexEquiv ⟨u, W.mem_vertexSet_of_mem_support W.start_mem_support⟩).val
+        (Γ.iso.vertexEquiv ⟨v, W.mem_vertexSet_of_mem_support W.end_mem_support⟩).val
+  | _, _, .nil hv => .nil (Γ.iso.vertexEquiv ⟨_, hv⟩).property
   | _, _, .cons hlink r =>
     .cons ((Γ.iso.isLink_iff ⟨_, hlink.edge_mem⟩ ⟨_, hlink.left_mem⟩ ⟨_, hlink.right_mem⟩).mp hlink)
       (mapWalkGraphDrawing Γ r)
@@ -1504,11 +1507,11 @@ theorem isLineWithEnds_graphDrawingSubgraphU {G P : Graph α β}
     have huG : u ∈ V(G) := hP.le.vertexSet_mono hP.left_mem
     have hvG : v ∈ V(G) := hP.le.vertexSet_mono hP.right_mem
     IsLineWithEnds (graphDrawingSubgraphU Γ P)
-      (Γ.iso.vertexEquiv ⟨u, huG⟩).1 (Γ.iso.vertexEquiv ⟨v, hvG⟩).1 ∧
-    (Γ.iso.vertexEquiv ⟨u, huG⟩).1 ≠ (Γ.iso.vertexEquiv ⟨v, hvG⟩).1 := by
+      (Γ.iso.vertexEquiv ⟨u, huG⟩).val (Γ.iso.vertexEquiv ⟨v, hvG⟩).val ∧
+    (Γ.iso.vertexEquiv ⟨u, huG⟩).val ≠ (Γ.iso.vertexEquiv ⟨v, hvG⟩).val := by
   have huG : u ∈ V(G) := hP.le.vertexSet_mono hP.left_mem
   have hvG : v ∈ V(G) := hP.le.vertexSet_mono hP.right_mem
-  have hne : (Γ.iso.vertexEquiv ⟨u, huG⟩).1 ≠ (Γ.iso.vertexEquiv ⟨v, hvG⟩).1 := fun h =>
+  have hne : (Γ.iso.vertexEquiv ⟨u, huG⟩).val ≠ (Γ.iso.vertexEquiv ⟨v, hvG⟩).val := fun h =>
     huv (congrArg Subtype.val (Γ.iso.vertexEquiv.injective (Subtype.ext h)))
   rcases hP with ⟨hPG, W, hW, hVP, hEP⟩
   obtain ⟨W_G, hs_G, he_G⟩ := exists_walk_up_of_le hPG W
@@ -1548,7 +1551,7 @@ theorem isPreconnected_graphDrawingSubgraphU {G P : Graph α β}
         rw [hVP]; ext x; simp [GraphWalk.support]
       have hEP' : E(P) = ∅ := by
         rw [hEP]; ext e; simp [GraphWalk.edges]
-      have heq : graphDrawingSubgraphU Γ P = {(Γ.iso.vertexEquiv ⟨u, huG⟩).1} := by
+      have heq : graphDrawingSubgraphU Γ P = {(Γ.iso.vertexEquiv ⟨u, huG⟩).val} := by
         simp [graphDrawingSubgraphU, hVP', hEP', graphDrawingVertexSet_eq_singleton Γ huG]
       rw [heq]
       exact isPreconnected_singleton
@@ -1561,12 +1564,12 @@ theorem nonempty_inter_of_path_from_bar_to_disc {N : Neighborhood α β}
     (hCG : C ≤ N.G) (hD : IsClosedDisc D) (hD_sub : D ⊆ P_pres.Δ)
     (hD_bd : subBd D = graphDrawingSubgraphU P_pres.Γ C)
     (hR : IsGraphPathWithEnds N.G R x z) (hx : x ∈ N.Ω.bar)
-    (hz : (P_pres.Γ.iso.vertexEquiv ⟨z, hR.le.vertexSet_mono hR.right_mem⟩).1 ∈ D) :
+    (hz : (P_pres.Γ.iso.vertexEquiv ⟨z, hR.le.vertexSet_mono hR.right_mem⟩).val ∈ D) :
     (V(R) ∩ V(C)).Nonempty := by
   have hxG : x ∈ V(N.G) := hR.le.vertexSet_mono hR.left_mem
   have hzG : z ∈ V(N.G) := hR.le.vertexSet_mono hR.right_mem
-  set px := (P_pres.Γ.iso.vertexEquiv ⟨x, hxG⟩).1
-  set pz := (P_pres.Γ.iso.vertexEquiv ⟨z, hzG⟩).1
+  set px := (P_pres.Γ.iso.vertexEquiv ⟨x, hxG⟩).val
+  set pz := (P_pres.Γ.iso.vertexEquiv ⟨z, hzG⟩).val
   have hpx_bd : px ∈ subBd P_pres.Δ :=
     (P_pres.mem_bd_Δ_iff x hxG).mpr hx ⟨hxG, rfl⟩
   rw [GraphMinor.GM11.subBd_eq_frontier] at hpx_bd
@@ -1595,8 +1598,8 @@ private theorem detour_dichotomy {G C P_sub : Graph α β}
     (hVC : V(P_sub) ∩ V(C) = {v, v'}) (hEC : Disjoint E(P_sub) E(C)) :
     have hvG : v ∈ V(G) := hP_sub.le.vertexSet_mono hP_sub.left_mem
     have hv'G : v' ∈ V(G) := hP_sub.le.vertexSet_mono hP_sub.right_mem
-    let s_pt := (Γ.iso.vertexEquiv ⟨v, hvG⟩).1
-    let t_pt := (Γ.iso.vertexEquiv ⟨v', hv'G⟩).1
+    let s_pt := (Γ.iso.vertexEquiv ⟨v, hvG⟩).val
+    let t_pt := (Γ.iso.vertexEquiv ⟨v', hv'G⟩).val
     IsLineWithEnds (graphDrawingSubgraphU Γ P_sub) s_pt t_pt ∧
     s_pt ≠ t_pt ∧
     graphDrawingSubgraphU Γ P_sub ∩ discBd D = {s_pt, t_pt} ∧
@@ -1604,8 +1607,8 @@ private theorem detour_dichotomy {G C P_sub : Graph α β}
       graphDrawingSubgraphU Γ P_sub ⊆ D) := by
   have hvG : v ∈ V(G) := hP_sub.le.vertexSet_mono hP_sub.left_mem
   have hv'G : v' ∈ V(G) := hP_sub.le.vertexSet_mono hP_sub.right_mem
-  set s_pt := (Γ.iso.vertexEquiv ⟨v, hvG⟩).1
-  set t_pt := (Γ.iso.vertexEquiv ⟨v', hv'G⟩).1
+  set s_pt := (Γ.iso.vertexEquiv ⟨v, hvG⟩).val
+  set t_pt := (Γ.iso.vertexEquiv ⟨v', hv'G⟩).val
   obtain ⟨hline, hne⟩ := isLineWithEnds_graphDrawingSubgraphU Γ hP_sub hvv'
   have hbd_inter : graphDrawingSubgraphU Γ P_sub ∩ discBd D = {s_pt, t_pt} := by
     rw [← Surface.subBd_eq_discBd_euclideanPlane hD, hD_bd,
@@ -1648,8 +1651,8 @@ theorem circuit_two_arcs_drawing {G C : Graph α β}
     (hvC : v ∈ V(C)) (hv'C : v' ∈ V(C)) (hvv' : v ≠ v') :
     have hvG : v ∈ V(G) := hC.1.vertexSet_mono hvC
     have hv'G : v' ∈ V(G) := hC.1.vertexSet_mono hv'C
-    let s_pt := (Γ.iso.vertexEquiv ⟨v, hvG⟩).1
-    let t_pt := (Γ.iso.vertexEquiv ⟨v', hv'G⟩).1
+    let s_pt := (Γ.iso.vertexEquiv ⟨v, hvG⟩).val
+    let t_pt := (Γ.iso.vertexEquiv ⟨v', hv'G⟩).val
     ∃ Q₁ Q₂ : Graph α β,
       Q₁ ≤ C ∧ Q₂ ≤ C ∧
       IsGraphPathWithEnds G Q₁ v v' ∧ IsGraphPathWithEnds G Q₂ v v' ∧
@@ -1661,8 +1664,8 @@ theorem circuit_two_arcs_drawing {G C : Graph α β}
       graphDrawingSubgraphU Γ Q₁ ∪ graphDrawingSubgraphU Γ Q₂ = discBd D := by
   have hvG : v ∈ V(G) := hC.1.vertexSet_mono hvC
   have hv'G : v' ∈ V(G) := hC.1.vertexSet_mono hv'C
-  set s_pt := (Γ.iso.vertexEquiv ⟨v, hvG⟩).1
-  set t_pt := (Γ.iso.vertexEquiv ⟨v', hv'G⟩).1
+  set s_pt := (Γ.iso.vertexEquiv ⟨v, hvG⟩).val
+  set t_pt := (Γ.iso.vertexEquiv ⟨v', hv'G⟩).val
   obtain ⟨Q₁, Q₂, hQ₁C, hQ₂C, hQ₁, hQ₂, _, _, hV, hE, hunion⟩ :=
     hC.exists_two_paths hvC hv'C hvv'
   obtain ⟨hline₁, _⟩ := isLineWithEnds_graphDrawingSubgraphU Γ hQ₁ hvv'
@@ -1816,8 +1819,8 @@ private theorem move2_outer_detour {N : Neighborhood α β} (P_pres : Presentati
     (hP_sub : IsGraphPathWithEnds N.G P_sub v v') (hvv' : v ≠ v')
     (hVC : V(P_sub) ∩ V(C j) = {v, v'}) (hEC : Disjoint E(P_sub) E(C j))
     (houter : graphDrawingSubgraphU P_pres.Γ P_sub ∩ D j =
-      {(P_pres.Γ.iso.vertexEquiv ⟨v, hP_sub.le.vertexSet_mono hP_sub.left_mem⟩).1,
-       (P_pres.Γ.iso.vertexEquiv ⟨v', hP_sub.le.vertexSet_mono hP_sub.right_mem⟩).1}) :
+      {(P_pres.Γ.iso.vertexEquiv ⟨v, hP_sub.le.vertexSet_mono hP_sub.left_mem⟩).val,
+       (P_pres.Γ.iso.vertexEquiv ⟨v', hP_sub.le.vertexSet_mono hP_sub.right_mem⟩).val}) :
     ∃ C' : Fin s → Graph α β,
       N.IsNest P_pres C' ∧
       totalUnionEdges C' P < totalUnionEdges C P := by
@@ -1829,8 +1832,8 @@ private theorem move2_outer_detour {N : Neighborhood α β} (P_pres : Presentati
     exact this.2
   have hvG : v ∈ V(N.G) := hP_sub.le.vertexSet_mono hP_sub.left_mem
   have hv'G : v' ∈ V(N.G) := hP_sub.le.vertexSet_mono hP_sub.right_mem
-  set s_pt := (P_pres.Γ.iso.vertexEquiv ⟨v, hvG⟩).1
-  set t_pt := (P_pres.Γ.iso.vertexEquiv ⟨v', hv'G⟩).1
+  set s_pt := (P_pres.Γ.iso.vertexEquiv ⟨v, hvG⟩).val
+  set t_pt := (P_pres.Γ.iso.vertexEquiv ⟨v', hv'G⟩).val
   have hs_Dj : s_pt ∈ D j := by
     have : s_pt ∈ graphDrawingSubgraphU P_pres.Γ P_sub ∩ D j := by
       rw [houter]; exact mem_insert s_pt _
@@ -1844,7 +1847,7 @@ private theorem move2_outer_detour {N : Neighborhood α β} (P_pres : Presentati
     rcases lt_or_gt_of_ne hmj with hlt | hgt
     · refine disjoint_left.mpr fun w hwP hwCm => ?_
       have hwG : w ∈ V(N.G) := hP_sub.le.vertexSet_mono hwP
-      let pw := (P_pres.Γ.iso.vertexEquiv ⟨w, hwG⟩).1
+      let pw := (P_pres.Γ.iso.vertexEquiv ⟨w, hwG⟩).val
       have hpw_P : pw ∈ graphDrawingSubgraphU P_pres.Γ P_sub :=
         graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hwP ⟨hwG, rfl⟩
       have hpw_Cm : pw ∈ graphDrawingSubgraphU P_pres.Γ (C m) :=
@@ -1867,9 +1870,9 @@ private theorem move2_outer_detour {N : Neighborhood α β} (P_pres : Presentati
         exact this.2)
       obtain ⟨v₁, hv₁_eq, R₁, hR₁_le, hR₁, hR₁_inter⟩ :=
         exists_prefix_disjoint_subpath hPi'_ft hP_sub hP_sub_le
-      have hv₁_Dm : (P_pres.Γ.iso.vertexEquiv ⟨v₁, hR₁.le.vertexSet_mono hR₁.right_mem⟩).1 ∈ D m
+      have hv₁_Dm : (P_pres.Γ.iso.vertexEquiv ⟨v₁, hR₁.le.vertexSet_mono hR₁.right_mem⟩).val ∈ D m
         := by
-        have hv₁_Dj : (P_pres.Γ.iso.vertexEquiv ⟨v₁, hR₁.le.vertexSet_mono hR₁.right_mem⟩).1 ∈ D j
+        have hv₁_Dj : (P_pres.Γ.iso.vertexEquiv ⟨v₁, hR₁.le.vertexSet_mono hR₁.right_mem⟩).val ∈ D j
           := by
           rcases hv₁_eq with rfl | rfl
           · exact hs_Dj
@@ -1914,31 +1917,27 @@ theorem isClosedDisc_Δ₀_and_mem_of_mem_bar₀ {N : Neighborhood α β}
     (P_pres : Presentation N) {y : α} (hy : y ∈ N.Ω₀.bar) :
     have hyG : y ∈ V(N.G) := N.bar₀_subset hy
     IsClosedDisc P_pres.Δ₀ ∧
-    (P_pres.Γ.iso.vertexEquiv ⟨y, hyG⟩).1 ∈ P_pres.Δ₀ := by
+    (P_pres.Γ.iso.vertexEquiv ⟨y, hyG⟩).val ∈ P_pres.Δ₀ := by
   have hyG : y ∈ V(N.G) := N.bar₀_subset hy
   rcases P_pres.agrees_Δ₀ with ⟨_, hbar_emp⟩ | ⟨hΔ₀_disc, _⟩
   · exact (Set.notMem_empty y (hbar_emp ▸ hy)).elim
   · refine ⟨hΔ₀_disc, ?_⟩
-    have hpy_bd : (P_pres.Γ.iso.vertexEquiv ⟨y, hyG⟩).1 ∈ subBd P_pres.Δ₀ :=
+    have hpy_bd : (P_pres.Γ.iso.vertexEquiv ⟨y, hyG⟩).val ∈ subBd P_pres.Δ₀ :=
       (P_pres.mem_bd_Δ₀_iff y hyG).mpr hy ⟨hyG, rfl⟩
     rw [Surface.subBd_eq_discBd_euclideanPlane hΔ₀_disc] at hpy_bd
     exact Surface.discBd_subset P_pres.Δ₀ hpy_bd
 
 private theorem prop2_inner_walk {N : Neighborhood α β} (P_pres : Presentation N)
-    {C_j P_i' : Graph α β} {D_j : Set EuclideanPlane} {y : α}
-    (hC : IsGraphCircuit N.G C_j) (hD : IsClosedDisc D_j)
-    (hD_bd : subBd D_j = graphDrawingSubgraphU P_pres.Γ C_j)
-    (hΔ₀_sub : P_pres.Δ₀ ⊆ D_j) (hy : y ∈ N.Ω₀.bar)
-    (hdetour_in : ∀ {u u' : α} {P_sub : Graph α β},
-      P_sub ≤ P_i' → IsGraphPathWithEnds N.G P_sub u u' → u ≠ u' →
-      V(P_sub) ∩ V(C_j) = {u, u'} → Disjoint E(P_sub) E(C_j) →
-      graphDrawingSubgraphU P_pres.Γ P_sub ⊆ D_j) :
-    ∀ (n : ℕ) {v : α} (W : GraphWalk N.G v y),
-      W.length = n → W.IsSimple → v ∈ V(C_j) → walkSubgraph W ≤ P_i' →
-      graphDrawingSubgraphU P_pres.Γ (walkSubgraph W) ⊆ D_j := by
+    {C_j P_i' : Graph α β} {D_j : Set EuclideanPlane} {y : α} (hC : IsGraphCircuit N.G C_j) (hD :
+    IsClosedDisc D_j) (hD_bd : subBd D_j = graphDrawingSubgraphU P_pres.Γ C_j) (hΔ₀_sub :
+    P_pres.Δ₀ ⊆ D_j) (hy : y ∈ N.Ω₀.bar) (hdetour_in : ∀ {u u' : α} {P_sub : Graph α β}, P_sub ≤
+    P_i' → IsGraphPathWithEnds N.G P_sub u u' → u ≠ u' → V(P_sub) ∩ V(C_j) = {u, u'} → Disjoint
+    E(P_sub) E(C_j) → graphDrawingSubgraphU P_pres.Γ P_sub ⊆ D_j) : ∀ (n : ℕ) {v : α} (W :
+    GraphWalk N.G v y), W.length = n → W.IsSimple → v ∈ V(C_j) → walkSubgraph W ≤ P_i' →
+    graphDrawingSubgraphU P_pres.Γ (walkSubgraph W) ⊆ D_j := by
   have hyG : y ∈ V(N.G) := N.bar₀_subset hy
   obtain ⟨_, hpy_Δ₀⟩ := isClosedDisc_Δ₀_and_mem_of_mem_bar₀ P_pres hy
-  have hpy_Dj : (P_pres.Γ.iso.vertexEquiv ⟨y, hyG⟩).1 ∈ D_j := hΔ₀_sub hpy_Δ₀
+  have hpy_Dj : (P_pres.Γ.iso.vertexEquiv ⟨y, hyG⟩).val ∈ D_j := hΔ₀_sub hpy_Δ₀
   have hCj_Dj : graphDrawingSubgraphU P_pres.Γ C_j ⊆ D_j := by
     rw [← hD_bd, Surface.subBd_eq_discBd_euclideanPlane hD]
     exact Surface.discBd_subset D_j
@@ -1971,21 +1970,17 @@ private theorem prop2_inner_walk {N : Neighborhood α β} (P_pres : Presentation
           omega
         have hr_Dj := ih r.length hlt r rfl hr_s hwC (hr_le_cons.trans hW_le)
         refine union_subset (iUnion₂_subset fun u hu => ?_) (iUnion₂_subset fun f hf => ?_)
-        · rw [vertexSet_walkSubgraph, mem_ofPred_eq, GraphWalk.support_cons,
-            List.mem_cons] at hu
+        · rw [vertexSet_walkSubgraph, mem_ofPred_eq, GraphWalk.support_cons, List.mem_cons] at hu
           rcases hu with rfl | hur
           · exact (graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hvC).trans hCj_Dj
-          · have hu_W : u ∈ V(walkSubgraph r) := by
-              rw [vertexSet_walkSubgraph]; exact hur
+          · have hu_W : u ∈ V(walkSubgraph r) := by rw [vertexSet_walkSubgraph]; exact hur
             exact (graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hu_W).trans hr_Dj
-        · rw [edgeSet_walkSubgraph, mem_ofPred_eq, GraphWalk.edges_cons,
-            List.mem_cons] at hf
+        · rw [edgeSet_walkSubgraph, mem_ofPred_eq, GraphWalk.edges_cons, List.mem_cons] at hf
           rcases hf with rfl | hfr
           · intro x hx
             exact hCj_Dj (Or.inr (mem_iUnion₂.mpr ⟨f, heC, hx⟩))
           · intro x hx
-            have hf_W : f ∈ E(walkSubgraph r) := by
-              rw [edgeSet_walkSubgraph]; exact hfr
+            have hf_W : f ∈ E(walkSubgraph r) := by rw [edgeSet_walkSubgraph]; exact hfr
             exact hr_Dj (Or.inr (mem_iUnion₂.mpr ⟨f, hf_W, hx⟩))
       · by_cases hhit : ∃ x ∈ r.support, x ∈ V(C_j)
         · obtain ⟨v', hv'C, r₁, r₂, hsplit_r, hr₁_first⟩ := exists_first_hit_split r hhit
@@ -2065,23 +2060,20 @@ private theorem prop2_inner_walk {N : Neighborhood α β} (P_pres : Presentation
             · have hu_sub : u ∈ V(P_sub) := by
                 rw [vertexSet_walkSubgraph]; exact List.mem_cons_of_mem v hu₁
               exact (graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hu_sub).trans hP_sub_Dj
-            · have hu_r₂ : u ∈ V(walkSubgraph r₂) := by
-                rw [vertexSet_walkSubgraph]; exact hu₂
+            · have hu_r₂ : u ∈ V(walkSubgraph r₂) := by rw [vertexSet_walkSubgraph]; exact hu₂
               exact (graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hu_r₂).trans hr₂_Dj
           · rw [edgeSet_walkSubgraph, mem_ofPred_eq, GraphWalk.edges_cons, List.mem_cons,
               hsplit_r, GraphWalk.edges_append, List.mem_append] at hf
             rcases hf with rfl | hf₁ | hf₂
             · intro x hx
-              have hf_sub : f ∈ E(P_sub) := by
-                rw [edgeSet_walkSubgraph]; exact List.mem_cons_self
+              have hf_sub : f ∈ E(P_sub) := by rw [edgeSet_walkSubgraph]; exact List.mem_cons_self
               exact hP_sub_Dj (Or.inr (mem_iUnion₂.mpr ⟨f, hf_sub, hx⟩))
             · intro x hx
               have hf_sub : f ∈ E(P_sub) := by
                 rw [edgeSet_walkSubgraph]; exact List.mem_cons_of_mem e hf₁
               exact hP_sub_Dj (Or.inr (mem_iUnion₂.mpr ⟨f, hf_sub, hx⟩))
             · intro x hx
-              have hf_r₂ : f ∈ E(walkSubgraph r₂) := by
-                rw [edgeSet_walkSubgraph]; exact hf₂
+              have hf_r₂ : f ∈ E(walkSubgraph r₂) := by rw [edgeSet_walkSubgraph]; exact hf₂
               exact hr₂_Dj (Or.inr (mem_iUnion₂.mpr ⟨f, hf_r₂, hx⟩))
         · have hhit' : ∀ x ∈ r.support, x ∉ V(C_j) := fun x hx hxC => hhit ⟨x, hx, hxC⟩
           let R := walkSubgraph (GraphWalk.cons hl r)
@@ -2108,8 +2100,8 @@ private theorem prop2_inner_walk {N : Neighborhood α β} (P_pres : Presentation
               have hx_r : x ∈ r.support := r.left_mem_support_of_mem_edges hfr hxzG
               exact hhit' x hx_r hxzC.left_mem
           have hvG : v ∈ V(N.G) := hl.left_mem
-          set pv := (P_pres.Γ.iso.vertexEquiv ⟨v, hvG⟩).1
-          set py := (P_pres.Γ.iso.vertexEquiv ⟨y, hyG⟩).1
+          set pv := (P_pres.Γ.iso.vertexEquiv ⟨v, hvG⟩).val
+          set py := (P_pres.Γ.iso.vertexEquiv ⟨y, hyG⟩).val
           obtain ⟨hline_R, hpvy_ne⟩ := isLineWithEnds_graphDrawingSubgraphU P_pres.Γ hR_path hvy
           have hbd_inter : graphDrawingSubgraphU P_pres.Γ R ∩ discBd D_j = {pv} := by
             rw [← Surface.subBd_eq_discBd_euclideanPlane hD, hD_bd,
@@ -2210,7 +2202,7 @@ private theorem move3_reroute_with_arc {N : Neighborhood α β} (P_pres : Presen
     have hR_sdiff : graphDrawingSubgraphU P_pres.Γ R ⊆ D j \ graphDrawingSubgraphU P_pres.Γ P_sub :=
       subset_sdiff.mpr ⟨hR_Dj, hdisj_U⟩
     have huG : u ∈ V(N.G) := hR.le.vertexSet_mono hR.left_mem
-    let pu := (P_pres.Γ.iso.vertexEquiv ⟨u, huG⟩).1
+    let pu := (P_pres.Γ.iso.vertexEquiv ⟨u, huG⟩).val
     have hpu_R : pu ∈ graphDrawingSubgraphU P_pres.Γ R :=
       graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hR.left_mem ⟨huG, rfl⟩
     have hpu_Q : pu ∈ graphDrawingSubgraphU P_pres.Γ Q_k :=
@@ -2219,7 +2211,7 @@ private theorem move3_reroute_with_arc {N : Neighborhood α β} (P_pres : Presen
       (isPreconnected_graphDrawingSubgraphU P_pres.Γ hR) hR_sdiff ⟨pu, hpu_R, hpu_Q⟩
     obtain ⟨_, hpy'_Δ₀⟩ := isClosedDisc_Δ₀_and_mem_of_mem_bar₀ P_pres hy'
     have hy'G : y' ∈ V(N.G) := N.bar₀_subset hy'
-    have hpy'_R : (P_pres.Γ.iso.vertexEquiv ⟨y', hy'G⟩).1 ∈ graphDrawingSubgraphU P_pres.Γ R :=
+    have hpy'_R : (P_pres.Γ.iso.vertexEquiv ⟨y', hy'G⟩).val ∈ graphDrawingSubgraphU P_pres.Γ R :=
       graphDrawingVertexSet_subset_subgraphU_of_mem P_pres.Γ hR.right_mem ⟨hy'G, rfl⟩
     exact disjoint_left.mp hdisj_Δ₀ hpy'_R hpy'_Δ₀
   obtain ⟨x_i, y_i, hPi_ft, hx_i_eq, hy_i_eq⟩ := hP_path i
@@ -2283,8 +2275,8 @@ private theorem theorem_10_1_step {N : Neighborhood α β} (P_pres : Presentatio
       (hP_sub : IsGraphPathWithEnds N.G P_sub v v'),
       P_sub ≤ P i' ∧ v ≠ v' ∧ V(P_sub) ∩ V(C j) = {v, v'} ∧ Disjoint E(P_sub) E(C j) ∧
       graphDrawingSubgraphU P_pres.Γ P_sub ∩ D j =
-        {(P_pres.Γ.iso.vertexEquiv ⟨v, hP_sub.le.vertexSet_mono hP_sub.left_mem⟩).1,
-         (P_pres.Γ.iso.vertexEquiv ⟨v', hP_sub.le.vertexSet_mono hP_sub.right_mem⟩).1}
+        {(P_pres.Γ.iso.vertexEquiv ⟨v, hP_sub.le.vertexSet_mono hP_sub.left_mem⟩).val,
+         (P_pres.Γ.iso.vertexEquiv ⟨v', hP_sub.le.vertexSet_mono hP_sub.right_mem⟩).val}
   · obtain ⟨i', v, v', P_sub, hP_sub, hP_sub_le, hvv', hVC, hEC, houter⟩ := h_outer
     obtain ⟨C', hC'_nest, hlt⟩ :=
       move2_outer_detour P_pres hX_sub hC_circ hC_disj hD_disc hD_bounds hD_mono hP_path hP_disj
@@ -2309,7 +2301,7 @@ private theorem theorem_10_1_step {N : Neighborhood α β} (P_pres : Presentatio
       exact this.2
     obtain ⟨hΔ₀_disc, hpy_i_Δ₀⟩ := isClosedDisc_Δ₀_and_mem_of_mem_bar₀ P_pres hy_i
     have hpy_i_Dj :
-        (P_pres.Γ.iso.vertexEquiv ⟨y_i, hPi_ft.le.vertexSet_mono hPi_ft.right_mem⟩).1 ∈ D j :=
+        (P_pres.Γ.iso.vertexEquiv ⟨y_i, hPi_ft.le.vertexSet_mono hPi_ft.right_mem⟩).val ∈ D j :=
       (hD_bounds j).1 hpy_i_Δ₀
     have hne_inter : (V(C j) ∩ V(P i)).Nonempty := by
       rw [inter_comm]
@@ -2377,7 +2369,7 @@ theorem nest_uncrossing {s r : ℕ} (G : Graph α β)
   have hex_j : ∃ n : ℕ, ∃ (hn : n < s) (i : Fin r),
       ¬ IsGraphPath G (subgraphInter G (P i) (C ⟨n, hn⟩)) := by
     obtain ⟨i, j, hij⟩ := hnot_all
-    exact ⟨j.1, j.2, i, hij⟩
+    exact ⟨j.val, j.isLt, i, hij⟩
   let n₀ := Nat.find hex_j
   obtain ⟨hn₀, i₀, hi₀⟩ := Nat.find_spec hex_j
   let j₀ : Fin s := ⟨n₀, hn₀⟩
@@ -2385,7 +2377,7 @@ theorem nest_uncrossing {s r : ℕ} (G : Graph α β)
       IsGraphPath G (subgraphInter G (P i') (C j')) := by
     intro j' hj' i'
     by_contra hnot'
-    exact Nat.find_min hex_j hj' ⟨j'.2, i', hnot'⟩
+    exact Nat.find_min hex_j hj' ⟨j'.isLt, i', hnot'⟩
   obtain ⟨C', P', hC', hP', hlt⟩ := hstep C P hC hP j₀ i₀ hprev hi₀
   exact Nat.lt_irrefl _ (lt_of_lt_of_le hlt (hmin C' P' ⟨hC', hP'⟩))
 
@@ -2413,8 +2405,8 @@ theorem nest_uncrossing_of_gt {s r : ℕ} (G : Graph α β)
   have hex_k : ∃ k : ℕ, ∃ (hk : k < s) (i : Fin r),
       ¬ IsGraphPath G (subgraphInter G (P i) (C ⟨s - 1 - k, by omega⟩)) := by
     obtain ⟨i, j, hij⟩ := hnot_all
-    refine ⟨s - 1 - j.1, by omega, i, ?_⟩
-    have hj_eq : (⟨s - 1 - (s - 1 - j.1), by omega⟩ : Fin s) = j :=
+    refine ⟨s - 1 - j.val, by omega, i, ?_⟩
+    have hj_eq : (⟨s - 1 - (s - 1 - j.val), by omega⟩ : Fin s) = j :=
       Fin.ext (by dsimp; omega)
     rwa [hj_eq]
   let k₀ := Nat.find hex_k
@@ -2424,10 +2416,10 @@ theorem nest_uncrossing_of_gt {s r : ℕ} (G : Graph α β)
       IsGraphPath G (subgraphInter G (P i') (C j')) := by
     intro j' hj' i'
     by_contra hnot'
-    have hj'_lt : s - 1 - j'.1 < k₀ := by
-      change s - 1 - k₀ < j'.1 at hj'
+    have hj'_lt : s - 1 - j'.val < k₀ := by
+      change s - 1 - k₀ < j'.val at hj'
       omega
-    have hj'_eq : (⟨s - 1 - (s - 1 - j'.1), by omega⟩ : Fin s) = j' :=
+    have hj'_eq : (⟨s - 1 - (s - 1 - j'.val), by omega⟩ : Fin s) = j' :=
       Fin.ext (by dsimp; omega)
     exact Nat.find_min hex_k hj'_lt ⟨by omega, i', hj'_eq.symm ▸ hnot'⟩
   obtain ⟨C', P', hC', hP', hlt⟩ := hstep C P hC hP j₀ i₀ hafter hi₀

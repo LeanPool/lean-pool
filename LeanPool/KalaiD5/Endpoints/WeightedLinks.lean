@@ -77,8 +77,8 @@ corresponding property `p`. -/
 private def subtypeFaceEquivLE (F : Face X) (P : Face (F : Set E) → Prop) (p : Face X → Prop)
     (hP : ∀ K : Face (F : Set E), P K ↔ p (F.ofFace K)) :
     {K : Face (F : Set E) // P K} ≃ {C : Face X // p C ∧ C ≤ F} where
-  toFun K := ⟨F.ofFace K.1, (hP K.1).1 K.2, K.1.isFaceOf.isExtreme.subset⟩
-  invFun C := ⟨F.faceEquivLE.symm ⟨C.1, C.2.2⟩, (hP _).2 C.2.1⟩
+  toFun K := ⟨F.ofFace K.val, (hP K.val).1 K.property, K.val.isFaceOf.isExtreme.subset⟩
+  invFun C := ⟨F.faceEquivLE.symm ⟨C.val, C.property.2⟩, (hP _).2 C.property.1⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -88,16 +88,16 @@ above `C`. -/
 theorem finsum_squareCount_faces (hX : PolytopeSet X) (n : ℕ) :
     ∑ᶠ F : {F : Face X // F.rank = n}, squareCount (F : Set E) =
       ∑ᶠ C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4},
-        (Nat.card {F : Face X // C.1 ≤ F ∧ F.rank = n} : ℤ) := by
+        (Nat.card {F : Face X // C.val ≤ F ∧ F.rank = n} : ℤ) := by
   have h1 := hX.finsum_finsum_faces_le_eq
     (fun C ↦ C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4) (fun F ↦ F.rank = n)
     (fun _ _ ↦ (1 : ℤ))
   have := hX.finite_face
   calc _ = ∑ᶠ F : {F : Face X // F.rank = n},
-        ∑ᶠ C : {C : Face X // (C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4) ∧ C ≤ F.1},
+        ∑ᶠ C : {C : Face X // (C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4) ∧ C ≤ F.val},
           (1 : ℤ) := finsum_congr fun F ↦ by
         rw [finsum_one_eq_natCard, squareCount]
-        exact congrArg _ (Nat.card_congr (subtypeFaceEquivLE F.1 _ _ fun _ ↦ Iff.rfl))
+        exact congrArg _ (Nat.card_congr (subtypeFaceEquivLE F.val _ _ fun _ ↦ Iff.rfl))
     _ = _ := h1
     _ = _ := finsum_congr fun C ↦ by rw [finsum_one_eq_natCard]
 
@@ -108,36 +108,38 @@ theorem finsum_qqSquareCount_faces (hX : PolytopeSet X) (n : ℕ) :
     ∑ᶠ F : {F : Face X // F.rank = n}, qqSquareCount (F : Set E) =
       ∑ᶠ C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4},
         (Nat.card {F : Face X // F.rank = n ∧
-          ∃ C' : Face (F : Set E), (C' : Set E) = C.1 ∧ C'.IsQQSquare} : ℤ) := by
+          ∃ C' : Face (F : Set E), (C' : Set E) = C.val ∧ C'.IsQQSquare} : ℤ) := by
   classical
   have h1 := hX.finsum_finsum_faces_le_eq
     (fun C ↦ C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4) (fun F ↦ F.rank = n)
     (fun C F ↦ if ∃ C' : Face (F : Set E), (C' : Set E) = C ∧ C'.IsQQSquare then (1 : ℤ) else 0)
   have := hX.finite_face
   calc _ = ∑ᶠ F : {F : Face X // F.rank = n},
-        ∑ᶠ C : {C : Face X // (C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4) ∧ C ≤ F.1},
-          (if ∃ C' : Face (F.1 : Set E), (C' : Set E) = C.1 ∧ C'.IsQQSquare then (1 : ℤ) else 0) :=
+        ∑ᶠ C : {C : Face X // (C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4) ∧ C ≤ F.val},
+          (if ∃ C' : Face (F.val : Set E), (C' : Set E) = C.val ∧
+              C'.IsQQSquare then (1 : ℤ) else 0) :=
         finsum_congr fun F ↦ by
           rw [finsum_ite_eq_natCard, qqSquareCount]
           refine congrArg _ (Nat.card_congr
-            { toFun := fun K ↦ ⟨⟨F.1.ofFace K.1, ⟨K.2.1, K.2.2.1⟩,
-                K.1.isFaceOf.isExtreme.subset⟩, K.1, rfl, K.2⟩
-              invFun := fun C ↦ ⟨C.2.choose, C.2.choose_spec.2⟩
+            { toFun := fun K ↦ ⟨⟨F.val.ofFace K.val, ⟨K.property.1, K.property.2.1⟩,
+                K.val.isFaceOf.isExtreme.subset⟩, K.val, rfl, K.property⟩
+              invFun := fun C ↦ ⟨C.property.choose, C.property.choose_spec.2⟩
               left_inv := fun K ↦ by
                 refine Subtype.ext (SetLike.coe_injective ?_)
-                exact (Classical.choose_spec (⟨K.1, rfl, K.2⟩ : ∃ C' : Face (F.1 : Set E),
-                  (C' : Set E) = (F.1.ofFace K.1 : Set E) ∧ C'.IsQQSquare)).1
+                exact (Classical.choose_spec (⟨K.val, rfl,
+                    K.property⟩ : ∃ C' : Face (F.val : Set E),
+                  (C' : Set E) = (F.val.ofFace K.val : Set E) ∧ C'.IsQQSquare)).1
               right_inv := fun C ↦
-                Subtype.ext (Subtype.ext (SetLike.coe_injective C.2.choose_spec.1)) })
+                Subtype.ext (Subtype.ext (SetLike.coe_injective C.property.choose_spec.1)) })
     _ = _ := h1
     _ = _ := finsum_congr fun C ↦ by
         rw [finsum_ite_eq_natCard]
         refine congrArg _ (Nat.card_congr
-          { toFun := fun F ↦ ⟨F.1.1, F.1.2.2, F.2⟩
-            invFun := fun F ↦ ⟨⟨F.1, ?_, F.2.1⟩, F.2.2⟩
+          { toFun := fun F ↦ ⟨F.val.val, F.val.property.2, F.property⟩
+            invFun := fun F ↦ ⟨⟨F.val, ?_, F.property.1⟩, F.property.2⟩
             left_inv := fun _ ↦ rfl
             right_inv := fun _ ↦ rfl })
-        obtain ⟨C', hC', -⟩ := F.2.2
+        obtain ⟨C', hC', -⟩ := F.property.2
         intro x hx
         have hx' : x ∈ (C' : Set E) := by rw [hC']; exact hx
         exact C'.isFaceOf.isExtreme.subset hx'
@@ -186,32 +188,33 @@ over the squares `C` of `X` is at most the polygon defect `V(X)`, since every ot
 theorem finsum_squares_le_polygonDefect (hX : PolytopeSet X) (hfull : FullDim X)
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) :
     ∑ᶠ C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4},
-        ((Nat.card {H : Face X // C.1 ≤ H ∧ H.rank = 5} : ℤ) - 3) ≤ polygonDefect X := by
+        ((Nat.card {H : Face X // C.val ≤ H ∧ H.rank = 5} : ℤ) - 3) ≤ polygonDefect X := by
   have := hX.finite_face
   have := Fintype.ofFinite (Face X)
   classical
   have h0 := core_zero_add hX hfull hc
   let f : {C : Face X // C.rank = 3} → ℤ := fun C ↦
     (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) *
-      ((Nat.card {F : Face X // C.1 ≤ F ∧ F.rank = 5} : ℤ) - 3)
+      ((Nat.card {F : Face X // C.val ≤ F ∧ F.rank = 5} : ℤ) - 3)
   have hnn : ∀ C : {C : Face X // C.rank = 3},
-      (extremePoints ℝ (C.1 : Set E)).ncard ≠ 4 → 0 ≤ f C := fun C hC4 ↦ by
-    have h1 := hX.three_le_ncard_extremePoints_twoFace C.1 C.2
-    have h2 := hX.three_le_natCard_facets_ge_twoFace h5 h0 C.1 C.2
+      (extremePoints ℝ (C.val : Set E)).ncard ≠ 4 → 0 ≤ f C := fun C hC4 ↦ by
+    have h1 := hX.three_le_ncard_extremePoints_twoFace C.val C.property
+    have h2 := hX.three_le_natCard_facets_ge_twoFace h5 h0 C.val C.property
     refine mul_nonneg ?_ ?_ <;> omega
   let e : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4} ↪
       {C : Face X // C.rank = 3} :=
-    ⟨fun C ↦ ⟨C.1, C.2.1⟩, fun C D h ↦
-      Subtype.ext (congrArg (fun x : {C : Face X // C.rank = 3} ↦ x.1) h)⟩
+    ⟨fun C ↦ ⟨C.val, C.property.1⟩, fun C D h ↦
+      Subtype.ext (congrArg (fun x : {C : Face X // C.rank = 3} ↦ x.val) h)⟩
   rw [polygonDefect_eq_finsum, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype]
   calc _ = ∑ C, f (e C) := Finset.sum_congr rfl fun C _ ↦ by
-        change _ = (((extremePoints ℝ (C.1 : Set E)).ncard : ℤ) - 3) *
-          ((Nat.card {F : Face X // C.1 ≤ F ∧ F.rank = 5} : ℤ) - 3)
-        rw [C.2.2]
+        change _ = (((extremePoints ℝ (C.val : Set E)).ncard : ℤ) - 3) *
+          ((Nat.card {F : Face X // C.val ≤ F ∧ F.rank = 5} : ℤ) - 3)
+        rw [C.property.2]
         norm_num
     _ = ∑ x ∈ Finset.univ.map e, f x := (Finset.sum_map _ _ _).symm
     _ ≤ ∑ x, f x := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
-        fun x _ hx ↦ hnn x fun h4 ↦ hx (Finset.mem_map.2 ⟨⟨x.1, x.2, h4⟩, Finset.mem_univ _, rfl⟩)
+        fun x _ hx ↦ hnn x fun h4 ↦ hx (Finset.mem_map.2 ⟨⟨x.val, x.property, h4⟩,
+            Finset.mem_univ _, rfl⟩)
 
 /-- **Weighted square links** (weighted links (a), Step 4): on the sixteen-vertex shore, the
 sum of the square weights `ω = s - 3 b_QQ` over the antipodal facet pairs `X/±` is at most twice
@@ -228,20 +231,20 @@ theorem finsum_pairLift_squareWeight_le (hX : PolytopeSet X) (hfull : FullDim X)
   have h2 := hc.finsum_squares_le_polygonDefect hX hfull h5
   have h1 : ∑ᶠ F : {F : Face X // F.rank = 5}, squareWeight (F : Set E) ≤
       4 * ∑ᶠ C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4},
-        ((Nat.card {H : Face X // C.1 ≤ H ∧ H.rank = 5} : ℤ) - 3) := by
+        ((Nat.card {H : Face X // C.val ≤ H ∧ H.rank = 5} : ℤ) - 3) := by
     calc _ = ∑ᶠ F : {F : Face X // F.rank = 5}, squareCount (F : Set E) -
           3 * ∑ᶠ F : {F : Face X // F.rank = 5}, qqSquareCount (F : Set E) := by
           rw [mul_finsum, ← finsum_sub_distrib (Set.toFinite _) (Set.toFinite _)]
           rfl
       _ = ∑ᶠ C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4},
-          ((Nat.card {H : Face X // C.1 ≤ H ∧ H.rank = 5} : ℤ) -
+          ((Nat.card {H : Face X // C.val ≤ H ∧ H.rank = 5} : ℤ) -
             3 * (Nat.card {H : Face X // H.rank = 5 ∧
-              ∃ C' : Face (H : Set E), (C' : Set E) = C.1 ∧ C'.IsQQSquare} : ℤ)) := by
+              ∃ C' : Face (H : Set E), (C' : Set E) = C.val ∧ C'.IsQQSquare} : ℤ)) := by
           rw [hs, hq, mul_finsum, ← finsum_sub_distrib (Set.toFinite _) (Set.toFinite _)]
       _ ≤ ∑ᶠ C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4},
-          4 * ((Nat.card {H : Face X // C.1 ≤ H ∧ H.rank = 5} : ℤ) - 3) :=
+          4 * ((Nat.card {H : Face X // C.val ≤ H ∧ H.rank = 5} : ℤ) - 3) :=
           finsum_le_finsum (Set.toFinite _) (Set.toFinite _)
-            fun C ↦ hc.natCard_facets_sub_le_of_square hX hfull h5 h16 C.2.1 C.2.2
+            fun C ↦ hc.natCard_facets_sub_le_of_square hX hfull h5 h16 C.property.1 C.property.2
       _ = _ := (mul_finsum _ _).symm
   linarith
 

@@ -287,7 +287,7 @@ theorem sum_interpolationGap_le_eq_of_mem_interpolationLevels
   have hfilter :
       (Finset.range ((F.interpolationLevels u).card - 1)).filter
           (fun i => F.interpolationLayerThreshold u i ≤ x) =
-        Finset.range n.1 := by
+        Finset.range n.val := by
     ext i
     simp only [Finset.mem_filter, Finset.mem_range]
     constructor
@@ -304,7 +304,7 @@ theorem sum_interpolationGap_le_eq_of_mem_interpolationLevels
               F.interpolationLayerThreshold u i := hthr.symm
           _ ≤ x := hle
           _ = F.interpolationLevel u n := hxlevel.symm
-      have hnat : i + 1 ≤ n.1 := by
+      have hnat : i + 1 ≤ n.val := by
         have hfin : (⟨i + 1, by omega⟩ :
             Fin (F.interpolationLevels u).card) ≤ n := by
           exact ((F.interpolationLevels u).orderEmbOfFin rfl).le_iff_le.mp
@@ -313,10 +313,10 @@ theorem sum_interpolationGap_le_eq_of_mem_interpolationLevels
       omega
     · intro hi
       have hik : i < (F.interpolationLevels u).card - 1 := by
-        have hn : n.1 < (F.interpolationLevels u).card := n.2
+        have hn : n.val < (F.interpolationLevels u).card := n.isLt
         omega
       refine ⟨hik, ?_⟩
-      have hleNat : i + 1 ≤ n.1 := by omega
+      have hleNat : i + 1 ≤ n.val := by omega
       have hle' :
           F.interpolationLevel u ⟨i + 1, by omega⟩ ≤
             F.interpolationLevel u n := by
@@ -331,7 +331,7 @@ theorem sum_interpolationGap_le_eq_of_mem_interpolationLevels
         _ = x := hxlevel
   rw [← Finset.sum_filter]
   rw [hfilter]
-  rw [F.sum_interpolationGap_range_eq_interpolationLevel_of_zero u hu n.2]
+  rw [F.sum_interpolationGap_range_eq_interpolationLevel_of_zero u hu n.isLt]
   exact hxlevel
 
 theorem sum_interpolationGap_range_last_eq_one

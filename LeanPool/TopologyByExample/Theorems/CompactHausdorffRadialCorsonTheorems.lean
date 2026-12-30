@@ -2059,7 +2059,7 @@ private theorem exists_cbHeight [CompactSpace X] [ScatteredSpace X]
     intro hlim
     have hnonempty : ∀ γ : Iio α₀,
         (K ∩ iteratedDerivedSet (Set.univ : Set X) γ.val).Nonempty := fun γ ↦
-      Set.nonempty_iff_ne_empty.2 fun hemp ↦ wellFounded_lt.not_lt_min S hemp γ.property
+      Set.ne_empty_iff_nonempty.1 fun hemp ↦ wellFounded_lt.not_lt_min S hemp γ.property
     have h0lt : (0 : Ordinal.{u}) < α₀ := pos_iff_ne_zero.2 hα₀_ne
     have : Nonempty (Iio α₀) := ⟨⟨0, h0lt⟩⟩
     have hdir : Directed (· ⊇ ·) fun γ : Iio α₀ ↦
@@ -2092,7 +2092,7 @@ private theorem exists_cbHeight [CompactSpace X] [ScatteredSpace X]
     rw [hγeq, ← Order.succ_eq_add_one]
     exact Order.lt_succ γ
   have hγne : (K ∩ iteratedDerivedSet (Set.univ : Set X) γ).Nonempty :=
-    Set.nonempty_iff_ne_empty.2 fun hemp ↦ wellFounded_lt.not_lt_min S hemp hγlt
+    Set.ne_empty_iff_nonempty.1 fun hemp ↦ wellFounded_lt.not_lt_min S hemp hγlt
   exact ⟨γ, hγne, finite_inter_iteratedDerivedSet' hK hα₀_mem, hα₀_mem⟩
 
 /-- The Cantor–Bendixson height of a subset `K` of a compact Hausdorff scattered space (when `K`
@@ -2697,7 +2697,7 @@ theorem corsonCompact_scattered_eberleinCompact [hC : CorsonCompactSpace X]
     have : ScatteredSpace K := scatteredSpace_iff_exists_isolated.2 fun A hAne ↦ by
       obtain ⟨z, ⟨y, hyA, rfl⟩, U, hUnhds, hUsub⟩ :=
         (scatteredSpace_iff_exists_isolated.1 hS) (Subtype.val '' A) (hAne.image Subtype.val)
-      refine ⟨y, hyA, Subtype.val ⁻¹' U, continuous_subtype_val.continuousAt hUnhds,
+      refine ⟨y, hyA, Subtype.val ⁻¹' U, continuous_subtypeVal.continuousAt hUnhds,
         fun y' ⟨hy'U, hy'A⟩ ↦ ?_⟩
       exact mem_singleton_iff.2 (Subtype.ext (mem_singleton_iff.1
         (hUsub ⟨hy'U, mem_image_of_mem Subtype.val hy'A⟩)))
@@ -2707,7 +2707,7 @@ theorem corsonCompact_scattered_eberleinCompact [hC : CorsonCompactSpace X]
     let g : K → (Γ → ℝ) := fun y γ ↦ e y.val γ - e x₀ γ
     have hg_cont : Continuous g :=
       continuous_pi fun γ ↦ (((continuous_apply γ).comp he.continuous).comp
-        continuous_subtype_val).sub continuous_const
+        continuous_subtypeVal).sub continuous_const
     have hg_inj : Injective g := fun y₁ y₂ hEq ↦ Subtype.ext <| he.injective <| funext fun γ ↦ by
       have h0 := congrFun hEq γ
       dsimp only [g] at h0
@@ -2740,7 +2740,7 @@ theorem corsonCompact_scattered_eberleinCompact [hC : CorsonCompactSpace X]
           exact hCOγ y.property this
         obtain ⟨U, hUclop, hyU, hUEb⟩ := hKF y.val.val y.val.property hyne
         let U' : Set K := Subtype.val ⁻¹' U
-        have hU'clop : IsClopen U' := hUclop.preimage continuous_subtype_val
+        have hU'clop : IsClopen U' := hUclop.preimage continuous_subtypeVal
         obtain ⟨V, hVclop, hyV, hVsub⟩ := exists_isClopen_mem_of_isOpen (hOγo.inter hU'clop.isOpen)
           ⟨hCOγ y.property, hyU⟩
         have hVEb : EberleinCompactSpace V := by
@@ -2749,7 +2749,7 @@ theorem corsonCompact_scattered_eberleinCompact [hC : CorsonCompactSpace X]
           have hVc : IsCompact V := hVclop.isClosed.isCompact
           let incl : V → U := fun z ↦ ⟨z.val.val, (hVsub z.property).2⟩
           have hincl_cont : Continuous incl :=
-            (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+            (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
           have hincl_inj : Injective incl := fun z₁ z₂ h ↦
             Subtype.ext (Subtype.ext (congrArg (Subtype.val : U → X) h))
           have : CompactSpace V := isCompact_iff_compactSpace.1 hVc
@@ -2770,7 +2770,7 @@ theorem corsonCompact_scattered_eberleinCompact [hC : CorsonCompactSpace X]
         let 𝒱w : Set (Set W) := (fun y : C ↦ (Subtype.val : W → K) ⁻¹' V y) '' (t : Set C)
         refine eberleinCompact_of_pointFinite_clopen_cover (𝒱 := 𝒱w) ?_ ?_ ?_ ?_
         · rintro _ ⟨y, _, rfl⟩
-          exact (hVclop y).preimage continuous_subtype_val
+          exact (hVclop y).preimage continuous_subtypeVal
         · rintro ⟨_, y, hyt, rfl⟩
           have hsub : V y ⊆ W := subset_biUnion_of_mem hyt
           let eVW : ((Subtype.val : W → K) ⁻¹' V y) ≃ₜ V y :=
@@ -2778,8 +2778,8 @@ theorem corsonCompact_scattered_eberleinCompact [hC : CorsonCompactSpace X]
               invFun := fun z ↦ ⟨⟨z.val, hsub z.property⟩, z.property⟩
               left_inv := fun _ ↦ rfl
               right_inv := fun _ ↦ rfl
-              continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-              continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _ }
+              continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+              continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _ }
           exact (Homeomorph.eberleinCompactSpace_iff eVW).2 (hVEb y)
         · intro _
           exact (t.finite_toSet.image _).subset fun _ h ↦ h.1
@@ -2811,7 +2811,7 @@ theorem corsonCompact_scattered_eberleinCompact [hC : CorsonCompactSpace X]
         have hVcomp : CompactSpace V.val := isCompact_iff_compactSpace.1 hVclop.isClosed.isCompact
         let incl : V.val → W p := fun z ↦ ⟨z.val, hVW z.property⟩
         have hincl_cont : Continuous incl :=
-          continuous_subtype_val.subtype_mk fun z ↦ hVW z.property
+          continuous_subtypeVal.subtype_mk fun z ↦ hVW z.property
         have hincl_emb : IsEmbedding incl :=
           (hincl_cont.isClosedEmbedding fun z₁ z₂ h ↦
             Subtype.ext (congrArg (Subtype.val : W p → K) h)).isEmbedding
@@ -3073,7 +3073,7 @@ private theorem compact_t2_countablyTight_exists_countable_piBase
       by_cases hFBe : FB = ∅
       · subst hFBe
         refine ⟨p, mem_iInter₂.2 fun β _ ↦ (hAB_props β).2.2.1, by simp⟩
-      · have hFBne : FB.Nonempty := (Finset.nonempty_iff_ne_empty.symm).1 hFBe
+      · have hFBne : FB.Nonempty := (Finset.ne_empty_iff_nonempty).1 hFBe
         let γm : OmegaOne := FB.max' hFBne
         have hγm_mem : γm ∈ FB := Finset.max'_mem FB hFBne
         let FB' : Finset OmegaOne := FB.erase γm

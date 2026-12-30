@@ -50,7 +50,7 @@ theorem actual_transverse_tensor_at_bandwidth {a B : ℝ} (ha : 0 < a) (hB : 20 
   have hpow : (1/2:ℝ)^M ≤ Real.exp (-(Real.log 2/(20*a))*B) := by
     have he : (1/2:ℝ) = Real.exp (- Real.log 2) := by
       rw [Real.exp_neg, Real.exp_log (by norm_num)]; norm_num
-    rw [he,← Real.exp_nat_mul]
+    rw [he,← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     have hl : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
     calc

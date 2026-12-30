@@ -33,7 +33,7 @@ def binaryMapHomeomorph : C(Space, Bool) ≃ₜ C(Horizontal, Bool) :=
 /-- Binary maps on the seed with upper ports removed have the same reflection. -/
 def puncturedBinaryMapHomeomorph : C(Punctured, Bool) ≃ₜ C(Horizontal, Bool) :=
   binaryFunctionHomeomorph
-    ⟨fun x ↦ projection x.val, continuous_projection.comp continuous_subtype_val⟩
+    ⟨fun x ↦ projection x.val, continuous_projection.comp continuous_subtypeVal⟩
     ⟨puncturedSectionMap, continuous_puncturedSectionMap⟩ (fun _ ↦ rfl)
     (fun f ↦ punctured_binary_factor f f.continuous)
 

@@ -51,7 +51,7 @@ theorem continuous_base : Continuous (base p) :=
 
 /-- The collapse map is continuous. -/
 theorem continuous_retract : Continuous (retract p) :=
-  continuous_fst.comp continuous_subtype_val
+  continuous_fst.comp continuous_subtypeVal
 
 /-- The fibre inclusion is continuous. -/
 theorem continuous_fibre : Continuous (fibre p) :=
@@ -122,7 +122,7 @@ theorem isOpen_point : IsOpen ({point p} : Set (PointAttachment p)) := by
     · intro h
       exact Subtype.ext (Prod.ext (z.property (h.mpr trivial)) h)
   rw [he]
-  exact isOpen_singleton_true.preimage (continuous_snd.comp continuous_subtype_val)
+  exact isOpen_singleton_true.preimage (continuous_snd.comp continuous_subtypeVal)
 
 /-- A dispersion point remains a dispersion point after the attachment. -/
 theorem isTotallyDisconnected_compl_base [T1Space X]

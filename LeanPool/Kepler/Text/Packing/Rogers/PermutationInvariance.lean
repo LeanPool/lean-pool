@@ -376,7 +376,7 @@ theorem XYOFCGX_3_0 (V S : Set V3) (hV : Packing V) (hSV : S ⊆ V)
     (hr : radV S < Real.sqrt 2) (hcard : Nat.card S = 3) :
     ∀ u v, u ∈ S → v ∈ V \ S → dist v 0 > dist u 0 := by
   intro u v hu hv
-  have hfinite : Finite ↥S := (finiteDimensional_iff_finite ℝ (not_not.mp hind)).mp inferInstance
+  have hfinite : Finite ↥S := (finite_vectorSpan_iff_finite ℝ (not_not.mp hind)).mp inferInstance
   have hfin : S.Finite := Set.toFinite S
   have hrad : ∀ z ∈ S, dist z 0 = radV S := fun z hz => by
     have h := OAPVION2 S hind z hz; rw [hc, dist_comm] at h; exact h.symm
@@ -475,7 +475,7 @@ theorem XYOFCGX_4_0 (V S : Set V3) (hV : Packing V) (hSV : S ⊆ V)
     (hr : radV S < Real.sqrt 2) (hcard : Nat.card S = 4) :
     ∀ u v, u ∈ S → v ∈ V \ S → dist v 0 > dist u 0 := by
   intro u v hu hv
-  have hfinite : Finite ↥S := (finiteDimensional_iff_finite ℝ (not_not.mp hind)).mp inferInstance
+  have hfinite : Finite ↥S := (finite_vectorSpan_iff_finite ℝ (not_not.mp hind)).mp inferInstance
   have hfin : S.Finite := Set.toFinite S
   have hrad : ∀ z ∈ S, dist z 0 = radV S := fun z hz => by
     have h := OAPVION2 S hind z hz; rw [hc, dist_comm] at h; exact h.symm
@@ -524,8 +524,9 @@ theorem XYOFCGX_4_0 (V S : Set V3) (hV : Packing V) (hSV : S ⊆ V)
 private theorem not_affdep_translate (s : Set V3) (a : V3) (h2 : ¬ affineDependent s) :
     ¬ affineDependent ((fun x : V3 => a + x) '' s) := by
   let hidx : ↥s ≃ ↥((fun x : V3 => a + x) '' s) :=
-    { toFun := fun x => ⟨a + x, ⟨x, x.2, rfl⟩⟩
-      invFun := fun y => ⟨(y : V3) - a, by obtain ⟨z, hz, heq⟩ := y.2; simpa [← heq] using hz⟩
+    { toFun := fun x => ⟨a + x, ⟨x, x.property, rfl⟩⟩
+      invFun := fun y => ⟨(y : V3) - a, by obtain ⟨z, hz,
+                                             heq⟩ := y.property; simpa [← heq] using hz⟩
       left_inv := fun _ => Subtype.ext (by simp)
       right_inv := fun _ => Subtype.ext (by simp) }
   rw [affineDependent, not_not] at h2 ⊢
@@ -537,7 +538,7 @@ theorem XYOFCGX (V S : Set V3) (p : V3) (hV : Packing V) (hSV : S ⊆ V)
     (hr : radV S < Real.sqrt 2) :
     ∀ u v, u ∈ S → v ∈ V \ S → dist v p > dist u p := by
   intro u v hu hv
-  have hfinite : Finite ↥S := (finiteDimensional_iff_finite ℝ (not_not.mp hind)).mp inferInstance
+  have hfinite : Finite ↥S := (finite_vectorSpan_iff_finite ℝ (not_not.mp hind)).mp inferInstance
   have hfin : S.Finite := Set.toFinite S
   have : Fintype ↥S := hfin.fintype
   have hcardle : Nat.card S ≤ 4 := by
@@ -611,7 +612,7 @@ theorem BARV_IMP_LENGTH_EQ_CARD (V : Set V3) (ul : List V3) (k : ℕ)
   have hfin := ul.toFinset.finite_toSet
   have := hfin.fintype
   have hne : (ul.toFinset : Set V3) ≠ ∅ :=
-    Set.nonempty_iff_ne_empty.mp ⟨hdV ul, HD_IN_SET_OF_LIST ul (by omega)⟩
+    Set.ne_empty_iff_nonempty.mpr ⟨hdV ul, HD_IN_SET_OF_LIST ul (by omega)⟩
   have hpos : 0 < Nat.card ((ul.toFinset : Set V3)) :=
     Nat.card_pos_iff.mpr ⟨⟨hdV ul, HD_IN_SET_OF_LIST ul (by omega)⟩, hfin⟩
   have hle : Nat.card (ul.toFinset : Set V3) ≤ ul.length := by
@@ -629,7 +630,7 @@ theorem BARV_IMP_LENGTH_EQ_CARD (V : Set V3) (ul : List V3) (k : ℕ)
 theorem AFFINE_HULL_PROJECTION_EXISTS (S : Set V3) (p : V3) (hne : S ≠ ∅) :
     ∃ x n : V3, p = x + n ∧ x ∈ (affineSpan ℝ S : Set V3) ∧
       ∀ v ∈ S, ∀ w ∈ S, (v - w) ⬝ᵥ n = 0 := by
-  obtain ⟨z, hz⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  obtain ⟨z, hz⟩ := Set.ne_empty_iff_nonempty.mp hne
   have hzK : z ∈ (affineSpan ℝ S : Set V3) := mem_affineSpan ℝ hz
   obtain ⟨d, hdD, n, hnD, hdec⟩ :=
     Submodule.exists_add_mem_mem_orthogonal (K := (affineSpan ℝ S).direction) (p - z)
@@ -689,13 +690,13 @@ private theorem p7_hind_subset (s t : Set V3) (hind : ¬ affineDependent s)
     (hts : t ⊆ s) : ¬ affineDependent t := by
   rw [affineDependent, not_not]
   rcases Set.eq_empty_or_nonempty t with rfl | ⟨w₀, hw₀t⟩
-  · have : Subsingleton ↥(∅ : Set V3) := ⟨fun a _ => absurd a.2 (Set.notMem_empty _)⟩
+  · have : Subsingleton ↥(∅ : Set V3) := ⟨fun a _ => absurd a.property (Set.notMem_empty _)⟩
     exact affineIndependent_of_subsingleton ℝ _
   · have hlsi := (affineIndependent_iff_linearIndependent_vsub ℝ (Subtype.val : ↥s → V3)
       ⟨w₀, hts hw₀t⟩).mp (not_not.mp hind)
     refine (affineIndependent_iff_linearIndependent_vsub ℝ _ ⟨w₀, hw₀t⟩).mpr ?_
     exact hlsi.comp (f := fun i : {x : ↥t // x ≠ ⟨w₀, hw₀t⟩} =>
-      (⟨⟨(i : V3), hts i.1.2⟩, fun h => i.2 (Subtype.ext (Subtype.mk.inj h))⟩ :
+      (⟨⟨(i : V3), hts i.val.property⟩, fun h => i.property (Subtype.ext (Subtype.mk.inj h))⟩ :
         {y : ↥s // y ≠ ⟨w₀, hts hw₀t⟩}))
       fun _ _ hab => Subtype.ext (Subtype.ext (by simpa using hab))
 
@@ -710,7 +711,7 @@ theorem AFFINE_HULL_CIRCUMCENTER_PROJECTION (s t : Set V3)
       show circumcenter s - w = (x - w) + n by rw [hdec]; abel,
       norm_add_sq_real, inner_eq_dot, horth x hx w (mem_affineSpan ℝ hw)]
     ring
-  obtain ⟨w₀, hw₀⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  obtain ⟨w₀, hw₀⟩ := Set.ne_empty_iff_nonempty.mp hne
   have hxct : x = circumcenter t := OAPVION3 t (p7_hind_subset s t hind hts) x hx
     ⟨dist x w₀, fun w hw => by
       have := (hsq w hw).trans (hsq w₀ hw₀).symm
@@ -724,7 +725,7 @@ theorem AFFINE_HULL_RADV (s t : Set V3) (hind : ¬ affineDependent s)
   obtain ⟨n, hdec, hn⟩ := AFFINE_HULL_CIRCUMCENTER_PROJECTION s t hind hts hne
   have hind_t := p7_hind_subset s t hind hts
   have hct : circumcenter t ∈ (affineSpan ℝ t : Set V3) := OAPVION1 t hne hind_t
-  obtain ⟨w₀, hw₀⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  obtain ⟨w₀, hw₀⟩ := Set.ne_empty_iff_nonempty.mp hne
   have h1 : radV s = dist (circumcenter s) w₀ := OAPVION2 s hind w₀ (hts hw₀)
   have h2 : radV t = dist (circumcenter t) w₀ := OAPVION2 t hind_t w₀ hw₀
   have h3 : dist (circumcenter s) w₀ ^ 2 = dist (circumcenter t) w₀ ^ 2 + ‖n‖ ^ 2 := by
@@ -754,7 +755,7 @@ theorem BARV_CIRCUMCENTER_EXISTS (V : Set V3) (ul : List V3) (k : ℕ)
     (hV : Packing V) (hb : barV V k ul) :
     circumcenter ((ul.toFinset : Set V3)) ∈ (affineSpan ℝ ((ul.toFinset : Set V3)) : Set V3) :=
   OAPVION1_concl ((ul.toFinset : Set V3))
-    (Set.nonempty_iff_ne_empty.mp ⟨hdV ul, HD_IN_SET_OF_LIST ul (by rw [hb.1]; omega)⟩)
+    (Set.ne_empty_iff_nonempty.mpr ⟨hdV ul, HD_IN_SET_OF_LIST ul (by rw [hb.1]; omega)⟩)
     (BARV_AFFINE_INDEPENDENT V ul k hV hb)
 
 theorem HL_EQ_DIST0 (V : Set V3) (k : ℕ) (ul : List V3) (hV : Packing V)
@@ -773,7 +774,7 @@ theorem BARV_CIRCUMCENTER_PROJECTION (V : Set V3) (ul : List V3) (k i : ℕ)
     ul).toFinset : Set V3))
     (BARV_AFFINE_INDEPENDENT V ul k hV hb)
     (SET_OF_LIST_INITIAL_SUBLIST_SUBSET (p7_truncate_initial hlen))
-    (Set.nonempty_iff_ne_empty.mp ⟨hdV (truncateSimplex i ul),
+    (Set.ne_empty_iff_nonempty.mpr ⟨hdV (truncateSimplex i ul),
       HD_IN_SET_OF_LIST _ (by rw [LENGTH_TRUNCATE_SIMPLEX i ul hlen]; omega)⟩)
 
 theorem HL_DECREASE (V : Set V3) (ul : List V3) (k i : ℕ) (hV : Packing V)
@@ -782,7 +783,7 @@ theorem HL_DECREASE (V : Set V3) (ul : List V3) (k i : ℕ) (hV : Packing V)
   exact RADV_MONO ((ul.toFinset : Set V3)) (((truncateSimplex i ul).toFinset : Set V3))
     (BARV_AFFINE_INDEPENDENT V ul k hV hb)
     (SET_OF_LIST_INITIAL_SUBLIST_SUBSET (p7_truncate_initial hlen))
-    (Set.nonempty_iff_ne_empty.mp ⟨hdV (truncateSimplex i ul),
+    (Set.ne_empty_iff_nonempty.mpr ⟨hdV (truncateSimplex i ul),
       HD_IN_SET_OF_LIST _ (by rw [LENGTH_TRUNCATE_SIMPLEX i ul hlen]; omega)⟩)
 
 private theorem p7_closest_point_exists (K : Set V3) (x : V3)
@@ -802,10 +803,12 @@ private theorem p7_closest_point_unique (K : Set V3) (x p : V3)
   have : Nonempty {z // z ∈ K} := ⟨⟨p, hpK⟩⟩
   have hspec : ∀ y : V3, y ∈ K → (∀ z ∈ K, dist x y ≤ dist x z) → y = p := fun y hyK hy => by
     have hch1 := (norm_eq_iInf_iff_real_inner_le_zero hcv hyK).mp
-      (le_antisymm (le_ciInf fun w => by simpa [dist_eq_norm] using hy w w.2) (ciInf_le hbd ⟨y,
+      (le_antisymm (le_ciInf fun w => by simpa [dist_eq_norm] using hy w w.property) (ciInf_le hbd
+          ⟨y,
         hyK⟩))
     have hch2 := (norm_eq_iInf_iff_real_inner_le_zero hcv hpK).mp
-      (le_antisymm (le_ciInf fun w => by simpa [dist_eq_norm] using hp w w.2) (ciInf_le hbd ⟨p,
+      (le_antisymm (le_ciInf fun w => by simpa [dist_eq_norm] using hp w w.property) (ciInf_le hbd
+          ⟨p,
         hpK⟩))
     have h1 : inner ℝ (x - y) (p - y) ≤ 0 := hch1 p hpK
     have h2 : inner ℝ (x - p) (y - p) ≤ 0 := hch2 y hyK
@@ -852,7 +855,7 @@ theorem XNHPWAB1 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
       ((ul.toFinset : Set V3)) : Set V3) :=
       affineSpan_mono ℝ (SET_OF_LIST_TRUNCATE_SIMPLEX_SUBSET ul k (by omega))
         (BARV_CIRCUMCENTER_EXISTS V (truncateSimplex k ul) k hV hvb)
-    have hvne := Set.nonempty_iff_ne_empty.mpr (BARV_IMP_VORONOI_LIST_NOT_EMPTY V ul (k + 1) hb)
+    have hvne := Set.ne_empty_iff_nonempty.mp (BARV_IMP_VORONOI_LIST_NOT_EMPTY V ul (k + 1) hb)
     set A : Set V3 := (affineSpan ℝ (voronoiList V ul) : Set V3)
     obtain ⟨p, hpA, hpclose⟩ : ∃ q ∈ A, ∀ z ∈ A,
         dist (circumcenter (((truncateSimplex k ul).toFinset : Set V3))) q ≤
@@ -863,7 +866,7 @@ theorem XNHPWAB1 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
     have hpspan : p ∈ (affineSpan ℝ ((ul.toFinset : Set V3)) : Set V3) := by
       by_contra hcontra
       obtain ⟨x, n, hpxn, hx, horth⟩ := AFFINE_HULL_PROJECTION_EXISTS ((ul.toFinset : Set V3)) p
-        (Set.nonempty_iff_ne_empty.mp ⟨hdV ul, hhdmem⟩)
+        (Set.ne_empty_iff_nonempty.mpr ⟨hdV ul, hhdmem⟩)
       have hlt2 := p7_proj_dist_lt_affine ((ul.toFinset : Set V3)) p
         (circumcenter (((truncateSimplex k ul).toFinset : Set V3))) x n hp0 hcontra hpxn hx horth
       have hxA : x ∈ A := (MHFTTZN2 V ul (k + 1) hV hb x).mpr fun u hu =>
@@ -916,11 +919,11 @@ theorem AFFINE_HULL_PROJECTION_SEPARATES (S : Set V3) (p : V3) (hfin : S.Finite)
     (s.affineCombination_eq_linear_combination (Subtype.val : S → V3) w hwsum).symm.trans hpw.symm
   have hall : ∃ j ∈ s, w j < 0 := by
     by_contra hcon; push Not at hcon
-    have hcm := s.centerMass_mem_convexHull hcon (by rw [hwsum]; positivity) fun j _ => j.2
+    have hcm := s.centerMass_mem_convexHull hcon (by rw [hwsum]; positivity) fun j _ => j.property
     rw [s.centerMass_eq_of_sum_1 _ hwsum, hpc] at hcm
     exact hnc hcm
   obtain ⟨i, his, hwi⟩ := hall
-  refine ⟨(i : V3), i.2, fun x n hpxn hxspan horth => ?_⟩
+  refine ⟨(i : V3), i.property, fun x n hpxn hxspan horth => ?_⟩
   have hsubn : n = p - x := by rw [hpxn]; abel
   have hsum : ∑ j ∈ s, w j • ((j : V3) - x) = n := by
     simp_rw [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hpc, hwsum, one_smul, hsubn]
@@ -929,7 +932,7 @@ theorem AFFINE_HULL_PROJECTION_SEPARATES (S : Set V3) (p : V3) (hfin : S.Finite)
     exact Finset.sum_congr rfl fun j _ => smul_dotProduct (w j) _ _
   have hsingle : ∑ j ∈ s, w j * (((j : V3) - x) ⬝ᵥ n) = w i * (((i : V3) - x) ⬝ᵥ n) :=
     Finset.sum_eq_single_of_mem i his fun j _ hjne => by
-      have hjS : (j : V3) ∈ S \ {(i : V3)} := ⟨j.2, fun h => hjne (Subtype.ext h)⟩
+      have hjS : (j : V3) ∈ S \ {(i : V3)} := ⟨j.property, fun h => hjne (Subtype.ext h)⟩
       rw [(ORTHOGONAL_TO_AFFINE_HULL_EQ (S \ {(i : V3)}) n).mp horth (j : V3)
         (mem_affineSpan ℝ hjS) x hxspan, mul_zero]
   rw [hsingle] at hdot
@@ -962,7 +965,7 @@ theorem XNHPWAB2 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
         p7_hind_subset ((ul.toFinset : Set V3)) ((ul.toFinset : Set V3) \ {u}) hind Set.sdiff_subset
       obtain ⟨n0, hdec, hn0⟩ := AFFINE_HULL_CIRCUMCENTER_PROJECTION ((ul.toFinset : Set V3))
         ((ul.toFinset : Set V3) \ {u}) hind Set.sdiff_subset hdel
-      obtain ⟨v, hvdel⟩ := Set.nonempty_iff_ne_empty.mpr hdel
+      obtain ⟨v, hvdel⟩ := Set.ne_empty_iff_nonempty.mp hdel
       set p0 := circumcenter ((ul.toFinset : Set V3) \ {u})
       have hp0mem : p0 ∈ (affineSpan ℝ ((ul.toFinset : Set V3) \ {u}) : Set V3) :=
         OAPVION1 ((ul.toFinset : Set V3) \ {u}) hdel hind_t
@@ -1005,7 +1008,7 @@ theorem XNHPWAB4 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
     rw [← TRUNCATE_TRUNCATE_SIMPLEX ul i j hij.le (by omega)]
     exact SET_OF_LIST_TRUNCATE_SIMPLEX_SUBSET (truncateSimplex j ul) i (by rw [hbj.1]; omega)
   have hyne : ((truncateSimplex i ul).toFinset : Set V3) ≠ ∅ :=
-    Set.nonempty_iff_ne_empty.mp ⟨hdV _, HD_IN_SET_OF_LIST _ (by rw [hbi.1]; omega)⟩
+    Set.ne_empty_iff_nonempty.mpr ⟨hdV _, HD_IN_SET_OF_LIST _ (by rw [hbi.1]; omega)⟩
   have hinx := BARV_AFFINE_INDEPENDENT V (truncateSimplex j ul) j hV hbj
   have hiny := BARV_AFFINE_INDEPENDENT V (truncateSimplex i ul) i hV hbi
   obtain ⟨v, hvx, hvy⟩ : ∃ v ∈ ((truncateSimplex j ul).toFinset : Set V3),
@@ -1052,7 +1055,7 @@ theorem WAUFCHE1 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
   have hdVmem := HD_IN_SET_OF_LIST ul (by rw [hb.1]; omega)
   have hind := BARV_AFFINE_INDEPENDENT V ul k hV hb
   obtain ⟨x, n, hp, hx, hn⟩ := AFFINE_HULL_PROJECTION_EXISTS ((ul.toFinset : Set V3))
-    (omegaList V ul) (Set.nonempty_iff_ne_empty.mp ⟨hdV ul, hdVmem⟩)
+    (omegaList V ul) (Set.ne_empty_iff_nonempty.mpr ⟨hdV ul, hdVmem⟩)
   have homem := OMEGA_LIST_IN_VORONOI_LIST V ul k hb
   have hxc : x = circumcenter ((ul.toFinset : Set V3)) :=
     OAPVION3_concl ((ul.toFinset : Set V3)) hind x hx ⟨dist x (hdV ul), fun v hv =>
@@ -1090,8 +1093,8 @@ theorem NEIGHBORHOOD_lemma (V S : Set V3) (p : V3) (hV : Packing V)
   · exact ⟨1, one_pos, fun _ _ _ hu => absurd hu (hSE ▸ Set.notMem_empty _)⟩
   by_cases hVE : V \ S = ∅
   · exact ⟨1, one_pos, fun _ _ _ _ _ hv => absurd hv (hVE ▸ Set.notMem_empty _)⟩
-  obtain ⟨u0, hu0⟩ := Set.nonempty_iff_ne_empty.mpr hSE
-  obtain ⟨v0, hv0⟩ := Set.nonempty_iff_ne_empty.mpr hVE
+  obtain ⟨u0, hu0⟩ := Set.ne_empty_iff_nonempty.mp hSE
+  obtain ⟨v0, hv0⟩ := Set.ne_empty_iff_nonempty.mp hVE
   have hR : ∀ u ∈ S, dist u p < dist v0 p := fun u hu => hgap u hu v0 hv0
   set W : Set V3 := (V \ S) ∩ Metric.ball p (dist v0 p + 2)
   have hSfin : S.Finite := (KIUMVTC p (dist v0 p) V hV).subset fun u hu =>

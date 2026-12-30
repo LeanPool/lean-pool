@@ -301,7 +301,7 @@ private theorem rvJ_sum_filter_of_truncation_relation
         gradeClass (n : NatOrdinal) (translatedTruncation (b p.2 : K⟦ℝ⟧) p.1) := by
     rw [Finset.sum_product]
     refine Finset.sum_congr rfl fun γ' _ ↦ ?_
-    rw [hBtrunc γ' γ'.2, Finset.smul_sum]
+    rw [hBtrunc γ' γ'.property, Finset.smul_sum]
     exact Finset.sum_congr rfl fun i _ ↦ by rw [smul_smul]
   rw [hexpand, ← Finset.sum_filter_add_sum_filter_not (sΓ ×ˢ T) (fun p : Γ × ι ↦
     ordinalValue (translatedTruncation (b p.2 : K⟦ℝ⟧) p.1) = ω^ (n : NatOrdinal))] at hδmem
@@ -465,9 +465,9 @@ theorem independentModuloDecomposable_succ {n : ℕ} (hn : 1 ≤ n)
       π (gradeClass (n : NatOrdinal) (translatedTruncation (B : K⟦ℝ⟧) γ')) ∈
         Submodule.span K (Set.range gens) := by
     intro γ'
-    obtain ⟨hηγ, hγ0, -⟩ := hΓ γ' γ'.2
+    obtain ⟨hηγ, hγ0, -⟩ := hΓ γ' γ'.property
     obtain ⟨-, hE2, hE3, -⟩ := hη' γ' ((le_max_left η δQ).trans_lt hηγ) hγ0
-    rw [hBleib γ' γ'.2, map_sum]
+    rw [hBleib γ' γ'.property, map_sum]
     refine Submodule.sum_mem _ fun k _ ↦ ?_
     rw [map_smul, map_add]
     refine Submodule.smul_mem _ _ (Submodule.add_mem _ ?_ ?_)
@@ -490,39 +490,39 @@ theorem independentModuloDecomposable_succ {n : ℕ} (hn : 1 ≤ n)
   have hcutT : ∀ γ' ∈ sΓ, ∀ i ∈ T,
       ordinalValue (translatedTruncation (b i : K⟦ℝ⟧) γ') < ω^ ((n : NatOrdinal) + 1) := by
     intro γ' _ i hi
-    obtain ⟨hηγ, hγ0, -⟩ := hΓ γ' γ'.2
+    obtain ⟨hηγ, hγ0, -⟩ := hΓ γ' γ'.property
     exact (hη' γ' ((le_max_left η δQ).trans_lt hηγ) hγ0).2.2.2.2.2.2.2 i hi
   set S₁ := (sΓ ×ˢ T).filter (fun p : Γ × ι ↦
     ordinalValue (translatedTruncation (b p.2 : K⟦ℝ⟧) p.1) = ω^ (n : NatOrdinal)) with hS₁
   have hrelS₁ := rvJ_sum_filter_of_truncation_relation T b g B Γ sΓ δ hBtrunc hcutT hδmem
   -- Axiom 2 makes the surviving truncations hereditarily `rv_J`-independent at degree `n`.
   have hQS₁ : HereditarilyRVIndependent n
-      (fun p : S₁ ↦ translatedTruncation (b p.1.2 : K⟦ℝ⟧) (p.1.1 : ℝ)) := by
-    refine hQ2 S₁ (fun p ↦ p.1.2) (fun p ↦ (p.1.1 : ℝ)) ?_ ?_ ?_ ?_
+      (fun p : S₁ ↦ translatedTruncation (b p.val.2 : K⟦ℝ⟧) (p.val.1 : ℝ)) := by
+    refine hQ2 S₁ (fun p ↦ p.val.2) (fun p ↦ (p.val.1 : ℝ)) ?_ ?_ ?_ ?_
     · intro p q hpq
-      have h1 : p.1.2 = q.1.2 := congrArg Prod.fst hpq
-      have h2 : (p.1.1 : ℝ) = (q.1.1 : ℝ) := congrArg Prod.snd hpq
+      have h1 : p.val.2 = q.val.2 := congrArg Prod.fst hpq
+      have h2 : (p.val.1 : ℝ) = (q.val.1 : ℝ) := congrArg Prod.snd hpq
       exact Subtype.ext (Prod.ext (Subtype.ext h2) h1)
     · intro p
-      obtain ⟨hηγ, -, -⟩ := hΓ p.1.1 p.1.1.2
+      obtain ⟨hηγ, -, -⟩ := hΓ p.val.1 p.val.1.property
       exact ((le_max_right η δQ).trans_lt hηγ).le
     · intro p
-      exact (hΓ p.1.1 p.1.1.2).2.1.le
+      exact (hΓ p.val.1 p.val.1.property).2.1.le
     · intro p
-      exact (Finset.mem_filter.mp p.2).2
+      exact (Finset.mem_filter.mp p.property).2
   have hlin := hstar.linearIndependent hQS₁
   rw [Fintype.linearIndependent_iff] at hlin
-  have hcoeff : ∀ p : S₁, δ p.1.1 * g p.1.2 = 0 := by
-    refine hlin (fun p ↦ δ p.1.1 * g p.1.2) ?_
+  have hcoeff : ∀ p : S₁, δ p.val.1 * g p.val.2 = 0 := by
+    refine hlin (fun p ↦ δ p.val.1 * g p.val.2) ?_
     rw [← Submodule.Quotient.mk_eq_zero, ← Submodule.mkQ_apply, map_sum] at hrelS₁
     rw [← Finset.sum_coe_sort S₁] at hrelS₁
     simpa only [map_smul] using hrelS₁
   -- At the residual point `γ₀` some `b i^{|γ₀}` with `g i ≠ 0` has degree `n`.
   have hBγ₀ : gradeClass (n : NatOrdinal) (translatedTruncation (B : K⟦ℝ⟧) γ₀) ≠ 0 := by
-    have hres := (hΓ γ₀ γ₀.2).2.2
+    have hres := (hΓ γ₀ γ₀.property).2.2
     rw [← rvJ_eq_gradeClass hres]
     exact rvJ_ne_zero_of_eq hres
-  rw [hBtrunc γ₀ γ₀.2] at hBγ₀
+  rw [hBtrunc γ₀ γ₀.property] at hBγ₀
   obtain ⟨i, hi, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hBγ₀
   have hgc : gradeClass (n : NatOrdinal) (translatedTruncation (b i : K⟦ℝ⟧) γ₀) ≠ 0 :=
     fun h ↦ hne (by rw [h, smul_zero])

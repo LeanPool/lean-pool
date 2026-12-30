@@ -52,15 +52,15 @@ lemma HasDiskExtension.extend_in_complement {r d : ℕ}
      continuousOn_iff_continuous_domRestrict.mpr ((funext i : S.domRestrict a = g).symm ▸ c)
  have j : MapsTo (Subtype.val : unitEuclideanSphere n → _) univ S := fun x _ =>
    (sphereToDisk x).prop
- have m := v.comp continuous_subtype_val.continuousOn j
+ have m := v.comp continuous_subtypeVal.continuousOn j
  have y : a ∘ (Subtype.val : unitEuclideanSphere n → _) = Subtype.val ∘ f :=
     (funext fun x => i (sphereToDisk x)).trans e
- have rel := (compactOpenNhds_pull (f := a) _ continuous_subtype_val.continuousOn j).eventually
+ have rel := (compactOpenNhds_pull (f := a) _ continuous_subtypeVal.continuousOn j).eventually
     (compactOpenNhds_rel isCompact_univ m b.isOpen_compl (by rw [y]; exact fun x _ => (f x).prop))
  obtain ⟨l, u, q⟩ := ((frequently_smooth_avoiding (isCompact_closedBall ..) v k
     (height_euclidean n) h t).and_eventually rel).exists
  have z : ContinuousOn l S := fun x i => (u.1 x i).continuousAt.continuousWithinAt
- have eq := q (z.comp continuous_subtype_val.continuousOn j) ∅ (fun _ x => x.2.elim)
+ have eq := q (z.comp continuous_subtypeVal.continuousOn j) ∅ (fun _ x => x.2.elim)
  rw [y] at eq
  let l' (x : unitEuclideanDisk n) : ↥Uᶜ := ⟨l x.val, u.2 x.prop⟩
  exact (show HasDiskExtension (l' ∘ sphereToDisk) from
@@ -72,7 +72,7 @@ lemma SphereExtensionProperty.extend_in_complement {r d : ℕ}
     (b : IsClosed U)
     (h : HasDimension X d) (t : n + r < d)
     (q : SphereExtensionProperty X n) :
-    SphereExtensionProperty ↥Uᶜ n := fun _ u => (q _ (continuous_subtype_val.comp
+    SphereExtensionProperty ↥Uᶜ n := fun _ u => (q _ (continuous_subtypeVal.comp
       u)).extend_in_complement k b h t
 
 lemma FramedSurgery.sphereExtension_exterior [Nonempty X]

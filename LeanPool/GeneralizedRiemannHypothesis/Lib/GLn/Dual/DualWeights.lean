@@ -34,7 +34,7 @@ lemma exists_dual_pairing_of_isHCParam {E n : Type} [Field E] [CMType E] [Fintyp
         v' ⬝ᵥ A.map (↑) *ᵥ v) ∧
     (∀ (s : n → ℤˣ) (η : AlgForm n κ' e') (x : GInf E s) (g : Gf E n),
       ofAlgForm (-l) s η (x, g) =
-        (dotProductBilin ℂ ℂ).compl₂ (A.map (↑)).mulVecLin (η.1 g)
+        (dotProductBilin ℂ ℂ).compl₂ (A.map (↑)).mulVecLin (η.val g)
           (conjWeylRep κ e x (highestVector κ l))) ∧
     (∃ C : Matrix (WeylIndex n κ) (WeylIndex n κ') ℤ, ∀ v : WeylIndex n κ → ℂ,
       C.map (↑) *ᵥ A.map (↑) *ᵥ v = (hookNumber κ' (rankAt n) : ℂ) • v) ∧

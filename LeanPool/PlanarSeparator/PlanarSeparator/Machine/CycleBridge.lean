@@ -74,7 +74,7 @@ omit [Fintype D] [DecidableEq D] [Fintype P] [DecidableEq P] in
 theorem tri : Tri k A Tm where
   A_lt x hx := by
     have := hC.A_cd (cd.symm ⟨x, hx⟩); simp only [Equiv.apply_symm_apply] at this
-    rw [this]; exact (cd _).2
+    rw [this]; exact (cd _).isLt
   A_A x hx := by
     have h1 := hC.A_cd (cd.symm ⟨x, hx⟩); simp only [Equiv.apply_symm_apply] at h1
     rw [h1, hC.A_cd, M.α_α, Equiv.apply_symm_apply]
@@ -131,7 +131,7 @@ theorem fi_face (x : D) : fi cd (M.face x) = (cd x : ℕ) / 3 :=
 omit [Fintype D] [DecidableEq D] [Fintype P] [DecidableEq P] in
 theorem fi_lt (F : M.Face) : fi cd F < k := by
   obtain ⟨x, rfl⟩ := M.face_surjective F
-  rw [hC.fi_face]; have := (cd x).2; omega
+  rw [hC.fi_face]; have := (cd x).isLt; omega
 
 omit [Fintype D] [DecidableEq D] [Fintype P] [DecidableEq P] in
 theorem fi_inj {F G : M.Face} (h : fi cd F = fi cd G) : F = G := by
@@ -166,7 +166,7 @@ theorem search_all (hM : M.IsPlane) (hk : 0 < k) (hI : IS k A Tm Fw W o c₀)
       have hT0 : Tm (cd d) = 0 := (hC.T_cd d).2 hd
       have hm := hsc hT0
       rw [hC.A_cd] at hm
-      have hlt : (cd (M.α d) : ℕ) / 3 < k := by have := (cd (M.α d)).2; omega
+      have hlt : (cd (M.α d) : ℕ) / 3 < k := by have := (cd (M.α d)).isLt; omega
       obtain ⟨i', hi', hq'⟩ := (hI.mk_iff _ hlt).1 hm
       exact mem_filter.2 ⟨mem_univ _, i', hi', by rw [hq', hC.fi_face]⟩
   refine le_antisymm hI.tail_le ?_
@@ -193,7 +193,7 @@ theorem cd_dartN (hk : 0 < k) {x : ℕ} (hx : x < 3 * k) : (cd (dartN (cd := cd)
 
 omit [Fintype D] [DecidableEq D] hC in
 theorem dartN_cd (hk : 0 < k) (x : D) : dartN (cd := cd) hk (cd x) = x := by
-  simp [dartN, (cd x).2]
+  simp [dartN, (cd x).isLt]
 
 variable (hk : 0 < k) (hS : SB k A Tm Fw W o c₀) (hall : c₀.nreg 11 = k)
 include hk hS hall

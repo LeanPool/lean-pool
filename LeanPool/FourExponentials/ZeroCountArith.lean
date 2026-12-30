@@ -105,7 +105,7 @@ lemma zero_count_arith_core (n : ℕ) (hn : 2 ≤ n) (x : ℝ) (hx : 0 ≤ x) (u
   have hnn : (0 : ℝ) < (n : ℝ) ^ n := by positivity
   have hbound : (n.factorial : ℝ) * 2 ^ (n + 1) * R / (R - 1)
       < Real.exp (n * Real.log n + 2) := by
-    rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log hn0]
+    rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log hn0]
     calc (n.factorial : ℝ) * 2 ^ (n + 1) * R / (R - 1)
         = 2 * ((n.factorial : ℝ) * 2 ^ n) * (R / (R - 1)) := by rw [pow_succ]; ring
       _ ≤ 2 * (2 * (n : ℝ) ^ n) * (3 / 2) :=

@@ -289,7 +289,7 @@ theorem dualPairing_le_negOneNorm_of_h1NormSq_le {d : ℕ}
     le_iSup
       (f := fun p : {psi' : Vec d → Vec d //
         IsLocalVecTest V psi' ∧ h1NormSq V psi' ≤ 1} =>
-          dualPairing V F p.1)
+          dualPairing V F p.val)
       ⟨_, hscaledTest, hscaledNorm⟩
   have hrecover :
       (fun x => Real.sqrt K • (Real.sqrt K)⁻¹ • psi x) = psi := by

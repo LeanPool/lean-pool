@@ -302,7 +302,7 @@ theorem aeval_surjective (h0 : GradeZeroScalars 𝒜) :
   induction y using DirectSum.Decomposition.inductionOn 𝒜 with
   | zero => exact ⟨0, map_zero _⟩
   | homogeneous z =>
-    obtain ⟨F, -, hF⟩ := hx.exists_aeval_eq h0 _ z.1 z.2
+    obtain ⟨F, -, hF⟩ := hx.exists_aeval_eq h0 _ z.val z.property
     exact ⟨F, hF⟩
   | add y z hy hz =>
     obtain ⟨F, rfl⟩ := hy
@@ -324,7 +324,7 @@ theorem eq_C_of_isWeightedHomogeneous_zero (hwt : ∀ i, wt i ≠ 0) {p : MvPoly
   · rw [hm]
   · by_contra h
     have hw := hp h
-    obtain ⟨i, hi⟩ := Finsupp.support_nonempty_iff.mpr (fun h ↦ hm h.symm)
+    obtain ⟨i, hi⟩ := Finsupp.support_nonempty_iff.mpr hm
     have hi' : m i ≠ 0 := Finsupp.mem_support_iff.mp hi
     rw [Finsupp.weight_apply, Finsupp.sum,
       Finset.sum_eq_zero_iff_of_nonneg fun _ _ ↦ bot_le] at hw
@@ -427,7 +427,7 @@ theorem exists_linear_part (hwt : ∀ i, wt i ≠ 0) (hmem : ∀ i, x i ∈ 𝒜
     obtain ⟨c, hcw, hc, hcoeff⟩ := ihp
     obtain ⟨c', hcw', hc', hcoeff'⟩ := ihq
     refine ⟨c + c', fun i hi ↦ ?_, ?_, fun i ↦ by
-      rw [Finsupp.add_apply, hcoeff, hcoeff', AddMonoidAlgebra.coeff_add, Finsupp.add_apply]⟩
+      rw [add_apply, hcoeff, hcoeff', AddMonoidAlgebra.coeff_add, add_apply]⟩
     · rcases Finset.mem_union.mp (Finsupp.support_add hi) with h | h
       · exact hcw i h
       · exact hcw' i h
@@ -452,12 +452,12 @@ theorem exists_linear_part (hwt : ∀ i, wt i ≠ 0) (hmem : ∀ i, x i ∈ 𝒜
       · rw [Finsupp.single_apply, coeff_monomial]
         by_cases h : i = j
         · subst h; simp
-        · rw [ite_eq_right h, ite_eq_right]
+        · rw [ite_eq_right (Ne.symm h), ite_eq_right]
           intro h'
-          exact h (Finsupp.single_left_injective one_ne_zero h')
+          exact h (Finsupp.single_left_injective one_ne_zero h'.symm)
     · push Not at hd
-      refine ⟨0, by simp, ?_, fun j ↦ by rw [Finsupp.coe_zero, Pi.zero_apply, coeff_monomial,
-        ite_eq_right (hd j)]⟩
+      refine ⟨0, by simp, ?_, fun j ↦ by rw [FunLike.coe_zero, Pi.zero_apply, coeff_monomial,
+        ite_eq_right (Ne.symm (hd j))]⟩
       rw [map_zero, sub_zero]
       -- `d` has at least two factors: split off one variable
       have hd0 : d ≠ 0 := by
@@ -541,8 +541,8 @@ theorem coeff_single_eq_zero_of_aeval_eq_zero
     F.coeff (Finsupp.single i 1) = 0 := by
   obtain ⟨c, hcw, hc, hcoeff⟩ := exists_linear_part hx.ne_zero hx.mem hβ hF
   rw [h0, zero_sub, neg_mem_iff] at hc
-  have := hx.independent β c hcw hc
-  rw [← hcoeff, this, Finsupp.coe_zero, Pi.zero_apply]
+  have hc0 : c = 0 := hx.independent β c hcw hc
+  rw [← hcoeff, hc0, FunLike.coe_zero, Pi.zero_apply]
 
 /-- Every variable of a homogeneous relation `F(x) = 0` of degree `β ≠ 0` has degree below `β`. -/
 @[blueprint "lem:variables-of-homogeneous-relation-have-smaller-degree"

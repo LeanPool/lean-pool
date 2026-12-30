@@ -74,7 +74,7 @@ theorem native_spring_dark_force_clock_moments
       Call17.wickFuel (fun p : Fin 2 => α ^ ((![0, a] : Fin 2 → Fin 2) p).val*
         ((0 : Call34.BrightPath H) s/16))
         (fun p q : Fin 2 => darkCovEntry G α κ T s s (![0, a] p) (![0, a] q) i i) 2 [0, 1] at h
-    simp only [ContinuousMap.zero_apply, zero_div, mul_zero, Call29.occurrenceProduct,
+    simp only [zero_apply, zero_div, mul_zero, Call29.occurrenceProduct,
       Call17.wickFuel, Call17.chooseOne, List.map_nil, List.map_cons, List.sum_nil, List.sum_cons,
       add_zero, zero_add, mul_one] at h
     exact h

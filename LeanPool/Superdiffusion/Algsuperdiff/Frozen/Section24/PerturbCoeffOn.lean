@@ -31,23 +31,23 @@ noncomputable def Algsuperdiff.Frozen.Section24.perturbCoeffOn
   classical
   let lInfEntryBound : ℝ :=
     ∑ i : Fin d, ∑ j : Fin d,
-      (eLpNorm (fun x : Vec d => h.1.1 x i j) ∞
+      (eLpNorm (fun x : Vec d => h.val.val x i j) ∞
         (volumeMeasureOn (U : Set (Vec d)))).toReal
   have ae_abs_apply_le_lInfEntryBound (i j : Fin d) :
-      ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)), |h.1.1 x i j| ≤ lInfEntryBound := by
-    let E : ℝ≥0∞ := eLpNorm (fun x : Vec d => h.1.1 x i j) ∞
+      ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)), |h.val.val x i j| ≤ lInfEntryBound := by
+    let E : ℝ≥0∞ := eLpNorm (fun x : Vec d => h.val.val x i j) ∞
       (volumeMeasureOn (U : Set (Vec d)))
     have hE : E ≠ ∞ := by
-      rw [show E = eLpNorm (fun x : Vec d => h.1.1 x i j) ∞
+      rw [show E = eLpNorm (fun x : Vec d => h.val.val x i j) ∞
         (volumeMeasureOn (U : Set (Vec d))) from rfl]
-      exact (h.1.2 i j).eLpNorm_ne_top
-    have hae : ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)), ‖h.1.1 x i j‖ₑ ≤ E := by
-      simpa only [E, eLpNorm_exponent_top (h.1.2 i j).aestronglyMeasurable] using!
-        (ae_le_eLpNormEssSup (f := fun x : Vec d => h.1.1 x i j)
+      exact (h.val.property i j).eLpNorm_ne_top
+    have hae : ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)), ‖h.val.val x i j‖ₑ ≤ E := by
+      simpa only [E, eLpNorm_exponent_top (h.val.property i j).aestronglyMeasurable] using!
+        (ae_le_eLpNormEssSup (f := fun x : Vec d => h.val.val x i j)
           (μ := volumeMeasureOn (U : Set (Vec d))))
     filter_upwards [hae] with x hx
-    have hx' : |h.1.1 x i j| ≤ E.toReal := by
-      have hxE : (↑‖h.1.1 x i j‖₊ : ℝ≥0∞) ≤ E := by
+    have hx' : |h.val.val x i j| ≤ E.toReal := by
+      have hxE : (↑‖h.val.val x i j‖₊ : ℝ≥0∞) ≤ E := by
         simpa only [eNorm_eq_nnNorm] using hx
       have htoReal := (ENNReal.toReal_le_toReal ENNReal.coe_ne_top hE).2 hxE
       simpa only [ENNReal.coe_toReal, Real.norm_eq_abs] using! htoReal
@@ -55,20 +55,20 @@ noncomputable def Algsuperdiff.Frozen.Section24.perturbCoeffOn
       dsimp [lInfEntryBound]
       calc
         E.toReal ≤ ∑ j : Fin d,
-            (eLpNorm (fun x : Vec d => h.1.1 x i j) ∞
+            (eLpNorm (fun x : Vec d => h.val.val x i j) ∞
               (volumeMeasureOn (U : Set (Vec d)))).toReal := by
-                change (eLpNorm (fun x : Vec d => h.1.1 x i j) ∞
+                change (eLpNorm (fun x : Vec d => h.val.val x i j) ∞
                   (volumeMeasureOn (U : Set (Vec d)))).toReal ≤ _
                 exact Finset.single_le_sum (s := Finset.univ)
-                  (f := fun j : Fin d => (eLpNorm (fun x : Vec d => h.1.1 x i j) ∞
+                  (f := fun j : Fin d => (eLpNorm (fun x : Vec d => h.val.val x i j) ∞
                     (volumeMeasureOn (U : Set (Vec d)))).toReal)
                   (fun _ _ => ENNReal.toReal_nonneg) (Finset.mem_univ j)
         _ ≤ ∑ i : Fin d, ∑ j : Fin d,
-            (eLpNorm (fun x : Vec d => h.1.1 x i j) ∞
+            (eLpNorm (fun x : Vec d => h.val.val x i j) ∞
               (volumeMeasureOn (U : Set (Vec d)))).toReal :=
                 Finset.single_le_sum (s := Finset.univ)
                   (f := fun i : Fin d => ∑ j : Fin d,
-                    (eLpNorm (fun x : Vec d => h.1.1 x i j) ∞
+                    (eLpNorm (fun x : Vec d => h.val.val x i j) ∞
                       (volumeMeasureOn (U : Set (Vec d)))).toReal)
                   (fun _ _ => Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg)
                   (Finset.mem_univ i))
@@ -127,7 +127,7 @@ noncomputable def Algsuperdiff.Frozen.Section24.perturbCoeffOn
       _ = vecDot ξ η := by rw [hAη, vecDot_comm]
       _ = vecDot ξ (matVecMul A⁻¹ ξ) := by rw [hη]
   exact {
-    toCoeffField := fun x => a.toCoeffField x + t • h.1.1 x
+    toCoeffField := fun x => a.toCoeffField x + t • h.val.val x
     lam := a.lam
     Lam := (a.lam ^ 2 +
       (d : ℝ) * (d : ℝ) * (a.Lam + |t| * lInfEntryBound) ^ 2) / a.lam
@@ -139,28 +139,28 @@ noncomputable def Algsuperdiff.Frozen.Section24.perturbCoeffOn
           (sq_nonneg (a.Lam + |t| * lInfEntryBound))]
     aeStronglyMeasurable := by
       intro i j
-      have hh := (h.1.2 i j).aestronglyMeasurable
+      have hh := (h.val.property i j).aestronglyMeasurable
       have hsum := (a.aeStronglyMeasurable i j).add (hh.const_mul t)
       have hrep :
           (fun x : Vec d => restrictCoeffField (U : Set (Vec d))
-            (fun y => a.toCoeffField y + t • h.1.1 y) x i j)
+            (fun y => a.toCoeffField y + t • h.val.val y) x i j)
             =ᵐ[volumeMeasureOn (U : Set (Vec d))]
           fun x => restrictCoeffField (U : Set (Vec d)) a.toCoeffField x i j +
-            t * h.1.1 x i j := by
+            t * h.val.val x i j := by
         filter_upwards [ae_restrict_mem U.measurableSet] with x hx
         simp [restrictCoeffField, hx]
       exact hsum.congr hrep.symm
     aeElliptic := by
       have hentry : ∀ i j : Fin d, ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)),
-          |h.1.1 x i j| ≤ lInfEntryBound := fun i j => ae_abs_apply_le_lInfEntryBound i j
-      filter_upwards [a.aeElliptic, h.2,
+          |h.val.val x i j| ≤ lInfEntryBound := fun i j => ae_abs_apply_le_lInfEntryBound i j
+      filter_upwards [a.aeElliptic, h.property,
         ae_all_iff.2 fun i => ae_all_iff.2 fun j => hentry i j] with x hax hs hxentry
       apply isEllipticMatrix_of_coercive_of_bound a.lam_pos
       · nlinarith [sq_nonneg a.lam,
           mul_nonneg (mul_nonneg (Nat.cast_nonneg (α := ℝ) d) (Nat.cast_nonneg (α := ℝ) d))
             (sq_nonneg (a.Lam + |t| * lInfEntryBound))]
       · intro ξ
-        have hskew : vecDot ξ (matVecMul (h.1.1 x) ξ) = 0 := by
+        have hskew : vecDot ξ (matVecMul (h.val.val x) ξ) = 0 := by
           rw [← vecDot_matVecMul_symmPart, hs]
           rw [show matVecMul (0 : Mat d) ξ = 0 by
             funext i
@@ -169,36 +169,36 @@ noncomputable def Algsuperdiff.Frozen.Section24.perturbCoeffOn
           exact vecDot_zero_right ξ
         calc
           a.lam * vecNormSq ξ ≤ vecDot ξ (matVecMul (a.toCoeffField x) ξ) := hax.2.2.1 ξ
-          _ = vecDot ξ (matVecMul (a.toCoeffField x + t • h.1.1 x) ξ) := by
+          _ = vecDot ξ (matVecMul (a.toCoeffField x + t • h.val.val x) ξ) := by
             rw [add_matVecMul, smul_matVecMul, vecDot_add_right, vecDot_smul_right, hskew,
               mul_zero, add_zero]
       · intro η
         have hentrySum : ∀ i j : Fin d,
-            |(a.toCoeffField x + t • h.1.1 x) i j| ≤ a.Lam + |t| * lInfEntryBound := by
+            |(a.toCoeffField x + t • h.val.val x) i j| ≤ a.Lam + |t| * lInfEntryBound := by
           intro i j
           calc
-            |(a.toCoeffField x + t • h.1.1 x) i j|
-                ≤ |a.toCoeffField x i j| + |t * h.1.1 x i j| := by
-                  simpa using abs_add_le (a.toCoeffField x i j) (t * h.1.1 x i j)
-            _ = |a.toCoeffField x i j| + |t| * |h.1.1 x i j| := by rw [abs_mul]
+            |(a.toCoeffField x + t • h.val.val x) i j|
+                ≤ |a.toCoeffField x i j| + |t * h.val.val x i j| := by
+                  simpa using abs_add_le (a.toCoeffField x i j) (t * h.val.val x i j)
+            _ = |a.toCoeffField x i j| + |t| * |h.val.val x i j| := by rw [abs_mul]
             _ ≤ a.Lam + |t| * lInfEntryBound := by
               gcongr
               · exact abs_apply_le_of_isEllipticMatrix hax i j
               · exact hxentry i j
         calc
-          vecNormSq (matVecMul (a.toCoeffField x + t • h.1.1 x) η)
+          vecNormSq (matVecMul (a.toCoeffField x + t • h.val.val x) η)
               ≤ ((d : ℝ) * (d : ℝ) * (a.Lam + |t| * lInfEntryBound) ^ 2) *
                 vecNormSq η := by
                   refine (vecNormSq_matVecMul_le_frobenius _ η).trans ?_
                   refine mul_le_mul_of_nonneg_right ?_ (vecNormSq_nonneg η)
                   calc
                     (∑ i : Fin d, ∑ j : Fin d,
-                      ((a.toCoeffField x + t • h.1.1 x) i j) ^ 2)
+                      ((a.toCoeffField x + t • h.val.val x) i j) ^ 2)
                         ≤ ∑ _i : Fin d, ∑ _j : Fin d,
                           (a.Lam + |t| * lInfEntryBound) ^ 2 :=
                             Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => by
-                              nlinarith [abs_nonneg ((a.toCoeffField x + t • h.1.1 x) i j),
-                                sq_abs ((a.toCoeffField x + t • h.1.1 x) i j), hentrySum i j]
+                              nlinarith [abs_nonneg ((a.toCoeffField x + t • h.val.val x) i j),
+                                sq_abs ((a.toCoeffField x + t • h.val.val x) i j), hentrySum i j]
                     _ = (d : ℝ) * (d : ℝ) * (a.Lam + |t| * lInfEntryBound) ^ 2 := by
                       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
                         nsmul_eq_mul]

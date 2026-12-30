@@ -163,7 +163,7 @@ theorem equationConormalLocus_groundMap_subset_geometricReducedSupport
     ((reducedOrderBaseIdeal k W).map
       (scalarPolynomialMap (k := k) (K := K) (Fin n)))
     (fun f ↦ map_baseContraction_le_geometricBaseContraction
-      (reducedOrderSupportIdeal k W) f.2)
+      (reducedOrderSupportIdeal k W) f.property)
     xi hq.2
   have hsplit : Sum.elim y xi = q := by
     funext i

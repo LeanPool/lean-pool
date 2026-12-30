@@ -7,10 +7,16 @@ module
 
 
 public import LeanPool.OperatorTheory.Operator.Crouzeix.SmoothApprox
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Topology.Order.IntermediateValue
+
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Comp
 
 /-!
 # Supporting normals of smooth convex Jordan domains

@@ -115,7 +115,7 @@ private noncomputable def infinityIncrementResidueFieldAlgEquivOfIdealEq
 private noncomputable def infinityIncrementResidueFieldAlgEquiv
     (P : FiniteExtensionInfinityPlace K L) :
     (primeOverHeightOne (ratFuncInfinityPlace K) P).asIdeal.ResidueField
-      ≃ₐ[K] P.1.ResidueField :=
+      ≃ₐ[K] P.val.ResidueField :=
   infinityIncrementResidueFieldAlgEquivOfIdealEq K L
     (primeOverHeightOne_asIdeal (ratFuncInfinityPlace K) P)
 
@@ -207,12 +207,12 @@ theorem finiteExtensionRiemannSpace_infinityPlace_increment
     calc
       Module.finrank K
           (primeOverHeightOne (ratFuncInfinityPlace K) P).asIdeal.ResidueField =
-          Module.finrank K P.1.ResidueField :=
+          Module.finrank K P.val.ResidueField :=
         (infinityIncrementResidueFieldAlgEquiv K L P).toLinearEquiv.finrank_eq
       _ = finiteExtensionPlaceDegree K L (.inr P) :=
         (finiteExtensionInfinityPlace_degree_eq_finrank_residueField K L P).symm
   let : Finite (IsLocalRing.ResidueField R) := by
-    let : Finite P.1.ResidueField :=
+    let : Finite P.val.ResidueField :=
       finiteExtensionInfinityPlace_residueField_finite (K := K) (L := L) P
     change Finite
       (primeOverHeightOne (ratFuncInfinityPlace K) P).asIdeal.ResidueField

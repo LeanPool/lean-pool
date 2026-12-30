@@ -53,9 +53,9 @@ private lemma choose_at_states (hc : NegligibleFieldCost s.u s.H s.F) (hS : Admi
   have hspec : ∀ l, Specializes (z l) (g (f l)) (f l) := by
     rintro (j | j)
     · exact hg.1 j
-    · exact hg.2 j.1 j.2
+    · exact hg.2 j.val j.property
   choose p hp hcompare using fun l =>
-    precision_specializes hS (hspec l) (hne _ (f l).2)
+    precision_specializes hS (hspec l) (hne _ (f l).property)
   obtain ⟨q, hq, hpq⟩ := precision_upper hp
   obtain ⟨t, ⟨ht, hcompare⟩, hparam⟩ :=
     generic_parameter hc hS hw (fun i => σ ∘ sel i) hq hε

@@ -56,15 +56,15 @@ theorem renormalisedPi_basis_iPsiSq_eq (C : RenormalisationConstants) (z : E) :
   simp [M_basis, contraction_basis, L1BasisAction, L2BasisAction, localPiBasis, localIPsiSq]
 
 private theorem posTree_iPsi_gt_one : 1 < homogeneity κ .iPsi := by
-  have := κ.2.2
+  have := κ.property.2
   simp only [homogeneity]; linarith
 
 private theorem posTree_iPsiCube_pos : 0 < homogeneity κ .iPsiCube := by
-  have := κ.2.2
+  have := κ.property.2
   simp only [homogeneity]; linarith
 
 private theorem posTree_iPsiCube_not_gt_one : ¬ 1 < homogeneity κ .iPsiCube := by
-  have := κ.2.1
+  have := κ.property.1
   simp only [homogeneity]; linarith
 
 /-- `I(Ψ³) ↦ ⟦Ψ³⟧ - 3 C₁ ⟦Ψ⟧` (both at the order `r_{I(Ψ³)}`): the coaction correction

@@ -116,7 +116,8 @@ lemma sqrtPropagatorMap_sq_integrable (m : ℝ) [Fact (0 < m)] (f : OSforGFF.Tes
   set F := SchwartzMap.fourierTransformCLM ℂ (toComplex f)
   have hF_sq : Integrable (fun k => ‖F k‖ ^ 2) volume :=
     schwartz_L2_integrable F
-  have hF_meas : AEStronglyMeasurable F volume := (F.memLp 2 volume).aestronglyMeasurable
+  have hF_meas : AEStronglyMeasurable F volume :=
+    (F.memLp 2 two_ne_zero volume).aestronglyMeasurable
   have h_weight_meas : AEStronglyMeasurable (momentumWeightSqrtMathlib m) volume :=
     (momentumWeightSqrt_mathlib_measurable (m := m)).aestronglyMeasurable
   have h_map_meas : AEStronglyMeasurable (sqrtPropagatorMap m f) volume := by
@@ -168,7 +169,8 @@ lemma sqrtPropagatorMap_memLp (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunctio
     MemLp (sqrtPropagatorMap m f) 2 volume := by
   classical
   set F := SchwartzMap.fourierTransformCLM ℂ (toComplex f)
-  have hF_meas : AEStronglyMeasurable F volume := (F.memLp 2 volume).aestronglyMeasurable
+  have hF_meas : AEStronglyMeasurable F volume :=
+    (F.memLp 2 two_ne_zero volume).aestronglyMeasurable
   have h_weight_meas : AEStronglyMeasurable (momentumWeightSqrtMathlib m) volume :=
     (momentumWeightSqrt_mathlib_measurable (m := m)).aestronglyMeasurable
   have h_weight_C : AEStronglyMeasurable (fun k => (momentumWeightSqrtMathlib m k : ℂ)) volume :=
@@ -390,7 +392,7 @@ lemma embeddingMapCLM_apply (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction)
       fun k => (momentumWeightSqrtMathlib m k : ℂ) * A k := by
     simpa [h_eval]
   have h_A : (fun k => A k) =ᵐ[volume] fun k => g k := by
-    filter_upwards [g.coeFn_toLp 2 (volume : Measure SpaceTime)] with k hk
+    filter_upwards [g.coeFn_toLp (p := 2) two_ne_zero (volume : Measure SpaceTime)] with k hk
     simpa [A, g, hA, hg] using hk
   have h_weight : (fun k => (momentumWeightSqrtMathlib m k : ℂ) * A k)
       =ᵐ[volume] fun k => (momentumWeightSqrtMathlib m k : ℂ) * g k := by
@@ -589,15 +591,13 @@ lemma freeCovarianceFormR_reflection_invariant
   have h_comp_invol (h : TestFunctionℂ) :
       QFT.compTimeReflection (QFT.compTimeReflection h) = h := by
     ext x
-    simp only [QFT.compTimeReflection, SchwartzMap.compCLM_apply, Function.comp_apply]
-    congr 1
-    exact QFT.timeReflectionLE.right_inv x
+    simp only [QFT.compTimeReflection_apply]
+    exact congrArg h (QFT.timeReflectionLE.right_inv x)
   have h_toComplex_comp (h : OSforGFF.TestFunction) :
       toComplex (QFT.compTimeReflectionReal h)
         = QFT.compTimeReflection (toComplex h) := by
     ext x
-    simp [toComplex_apply, QFT.compTimeReflectionReal, QFT.compTimeReflection,
-      QFT.timeReflectionCLM]
+    simp only [toComplex_apply, QFT.compTimeReflectionReal_apply, QFT.compTimeReflection_apply]
   have h_integrable :
       Integrable
         (fun p : SpaceTime × SpaceTime =>
@@ -650,26 +650,16 @@ lemma freeCovarianceFormR_reflection_cross
     change
         (QFT.compTimeReflectionReal
             (QFT.compTimeReflectionReal f) : OSforGFF.TestFunction) x = f x
-    have h_time_aux := QFT.timeReflectionLE.right_inv x
-    have h_time :
-        QFT.timeReflectionLinear (QFT.timeReflectionLinear x) = x := by
-      convert h_time_aux using 1
-      rfl
-    simp [QFT.compTimeReflectionReal, QFT.timeReflectionCLM,
-      QFT.timeReflectionLinear, QFT.timeReflection]
+    simp only [QFT.compTimeReflectionReal_apply]
+    exact congrArg f (QFT.timeReflectionLE.right_inv x)
   have h_invol_g :
       QFT.compTimeReflectionReal (QFT.compTimeReflectionReal g) = g := by
     ext x
     change
         (QFT.compTimeReflectionReal
             (QFT.compTimeReflectionReal g) : OSforGFF.TestFunction) x = g x
-    have h_time_aux := QFT.timeReflectionLE.right_inv x
-    have h_time :
-        QFT.timeReflectionLinear (QFT.timeReflectionLinear x) = x := by
-      convert h_time_aux using 1
-      rfl
-    simp [QFT.compTimeReflectionReal, QFT.timeReflectionCLM,
-      QFT.timeReflectionLinear, QFT.timeReflection]
+    simp only [QFT.compTimeReflectionReal_apply]
+    exact congrArg g (QFT.timeReflectionLE.right_inv x)
   have h_step :
       freeCovarianceFormR m (QFT.compTimeReflectionReal f) g
         = freeCovarianceFormR m f (QFT.compTimeReflectionReal g) := by

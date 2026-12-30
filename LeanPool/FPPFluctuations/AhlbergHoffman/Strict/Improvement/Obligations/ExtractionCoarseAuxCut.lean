@@ -40,7 +40,7 @@ vertex on the wall lies in the longitudinal window (Part V, Section 7.3). -/
 theorem arc_core' (g : RoadGeometry f) (n : ℕ+) (t t' : Fin 2) (htt : t ≠ t') (p : ParametrizedWalk)
 (w : ℝ)
     (hs : ∀ u : ℝ, |abCoord g ((1 / (n : ℝ)) • walkPoint p u) t - w| ≤ 1 ∧
-      |abCoord g ((1 / (n : ℝ)) • walkPoint p u) t' - p.1.2 u| ≤ 1)
+      |abCoord g ((1 / (n : ℝ)) • walkPoint p u) t' - p.val.2 u| ≤ 1)
     {a b : ℤ × ℤ} (γ : grid.Walk a b) (e k₀ : ℕ) (he : e ≤ k₀)
     (ξ : ℕ → Fin 2 → ℝ) (hξ : ∀ k, ξ k = abCoord g ((1 / (n : ℝ)) • toPlane (γ.getVert k)))
     (m H j : ℕ) (hH : H = 4 * (m + 2)) (hj1 : 1 ≤ j) (hjm : j ≤ m)
@@ -48,8 +48,8 @@ theorem arc_core' (g : RoadGeometry f) (n : ℕ+) (t t' : Fin 2) (htt : t ≠ t'
     (hcell : cb ≤ ξ k₀ t ∧ ξ k₀ t < cb + 1) (hcell' : cb' ≤ ξ k₀ t' ∧ ξ k₀ t' < cb' + 1)
     (harc : ∀ k, e ≤ k → k ≤ k₀ → |ξ k t' - ξ k₀ t'| ≤ (H : ℝ) + 1)
     (hadv : (H : ℝ) ≤ sg * (ξ k₀ t - ξ e t)) :
-    ∃ k, e ≤ k ∧ k ≤ k₀ ∧ ∃ i : ℤ, p.1.1 i = γ.getVert k ∧
-      p.1.2 (i : ℝ) ∈ Set.Icc (cb' - (H : ℝ) - 6) (cb' + (H : ℝ) + 6) := by
+    ∃ k, e ≤ k ∧ k ≤ k₀ ∧ ∃ i : ℤ, p.val.1 i = γ.getVert k ∧
+      p.val.2 (i : ℝ) ∈ Set.Icc (cb' - (H : ℝ) - 6) (cb' + (H : ℝ) + 6) := by
   obtain ⟨σ, hσ⟩ := MarkCutExistsAux.exists_subwalk γ he
   have hHr : (H : ℝ) = 4 * ((m : ℝ) + 2) := by rw [hH]; push_cast; ring
   have hj1' : (1 : ℝ) ≤ j := by exact_mod_cast hj1
@@ -93,7 +93,7 @@ theorem main' (g : RoadGeometry f) (n : ℕ+)
     (htrack : ∀ (ℓ : Bool × ℤ) (u : ℝ),
       ‖g.frame ((1 / (n : ℝ)) • walkPoint (W ℓ) u - (1 / (n : ℝ)) • toPlane (gridRoad g n 0 ℓ).shift
       -
-        (W ℓ).1.2 u • copyDirection g (gridRoad g n 0 ℓ))‖ ≤ (g.s : ℝ) / 1000)
+        (W ℓ).val.2 u • copyDirection g (gridRoad g n 0 ℓ))‖ ≤ (g.s : ℝ) / 1000)
     (m H : ℕ) (hm : 4 < m) (hH : H = 4 * (m + 2))
     {a b : ℤ × ℤ} (γ : grid.Walk a b) (e k₀ : ℕ) (he : e ≤ k₀)
     (ξ : ℕ → Fin 2 → ℝ) (hξ : ∀ k, ξ k = abCoord g ((1 / (n : ℝ)) • toPlane (γ.getVert k)))
@@ -104,8 +104,8 @@ theorem main' (g : RoadGeometry f) (n : ℕ+)
     (harc : ∀ k, e ≤ k → k ≤ k₀ → ∀ i : Fin 2, |ξ k i - ξ k₀ i| ≤ (H : ℝ) + 1)
     (hadv : (H : ℝ) ≤ sg * (ξ k₀ t - ξ e t)) :
     ∀ j ∈ candidateIndices m, ∃ k, e ≤ k ∧ k ≤ k₀ ∧ ∃ i : ℤ,
-      (W (candidateWall c face j)).1.1 i = γ.getVert k ∧
-      (W (candidateWall c face j)).1.2 (i : ℝ) ∈ Set.Icc
+      (W (candidateWall c face j)).val.1 i = γ.getVert k ∧
+      (W (candidateWall c face j)).val.2 (i : ℝ) ∈ Set.Icc
         ((longitudinal (candidateWall c face j).1 c : ℝ) - (H : ℝ) - 6)
         ((longitudinal (candidateWall c face j).1 c : ℝ) + (H : ℝ) + 6) := by
   intro j hj
@@ -237,7 +237,7 @@ theorem wallOccurrences_finite {P : Measure Config} [IsProbabilityMeasure P] {g 
 : ℕ+}
     (π : RoadPair P g n) (ap : AccessParams) (b : ℤ × ℤ) (ℓ : Bool × ℤ) (x : World π.U (Bool × ℤ))
     (v : ℤ × ℤ) : (wallOccurrences π ap b ℓ x v).Finite := by
-  obtain ⟨-, hmono, -, -, hfin, -⟩ := (copyWalk π (gridRoad g n 0 ℓ) x).2
+  obtain ⟨-, hmono, -, -, hfin, -⟩ := (copyWalk π (gridRoad g n 0 ℓ) x).property
   refine (hfin ((longitudinal ℓ.1 b : ℝ) - (ap.H : ℝ) - 6) ((longitudinal ℓ.1 b : ℝ) + (ap.H : ℝ) +
   6)).subset ?_
   intro u hu
@@ -254,8 +254,8 @@ theorem cut_det {P : Measure Config} [IsProbabilityMeasure P] (g : RoadGeometry 
     (hx : ∀ (ℓ : Bool × ℤ) (u : ℝ),
       ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n 0 ℓ) x) u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n 0 ℓ).shift -
-        (copyWalk π (gridRoad g n 0 ℓ) x).1.2 u • copyDirection g (gridRoad g n 0 ℓ))‖ ≤ (g.s : ℝ) /
-        1000)
+        (copyWalk π (gridRoad g n 0 ℓ) x).val.2 u • copyDirection g (gridRoad g n 0 ℓ))‖ ≤
+          (g.s : ℝ) / 1000)
     {s₀ s₁ : ℤ × ℤ} (γ : grid.Walk s₀ s₁) (t e : ℕ)
     (harc : terminalArcStart g n (ap.H : ℝ) γ t = some e) (htl : t ≤ γ.length)
     (hstep : ∀ k, k < γ.length →

@@ -284,8 +284,8 @@ theorem autR0_pow_four {g : Perm (Fin N)} (hg : g ∈ AutR N G lev 0) : g ^ 4 = 
   apply Perm.ext
   intro x
   apply Fin.ext
-  have := kernel0_apply_apply hR hG hgg hE x.2
-  rw [act_of_lt _ x.2, act_of_lt _ (Fin.isLt _)] at this
+  have := kernel0_apply_apply hR hG hgg hE x.isLt
+  rw [act_of_lt _ x.isLt, act_of_lt _ (Fin.isLt _)] at this
   simpa [Perm.mul_apply] using this
 
 end Parity
@@ -310,17 +310,17 @@ theorem isPGroup_autR {a b c d : ℕ} (hZ : Layered N G roots lev)
     (hR : Roots4 N G lev a b c d) : ∀ r, IsPGroup 2 (AutR N G lev r)
   | 0 => fun x => ⟨2, Subtype.ext (by
       rw [Subgroup.coe_pow]
-      exact autR0_pow_four hR hZ.valid x.2)⟩
+      exact autR0_pow_four hR hZ.valid x.property)⟩
   | r + 1 => fun x => by
-    obtain ⟨k, hk⟩ := isPGroup_autR hZ hR r ⟨resPerm x.2, (resPerm_mem hZ x.2).1⟩
-    have hk' : resPerm x.2 ^ 2 ^ k = 1 := by
+    obtain ⟨k, hk⟩ := isPGroup_autR hZ hR r ⟨resPerm x.property, (resPerm_mem hZ x.property).1⟩
+    have hk' : resPerm x.property ^ 2 ^ k = 1 := by
       have := congrArg Subtype.val hk
       rwa [Subgroup.coe_pow] at this
     set q := (x : Perm (Fin N)) ^ 2 ^ k with hq
-    have hqA : q ∈ AutR N G lev (r + 1) := pow_mem x.2 _
+    have hqA : q ∈ AutR N G lev (r + 1) := pow_mem x.property _
     have hlow : ∀ v < N, get lev v ≤ r → act q v = v := by
       intro v _ hv
-      rw [hq, act_pow_res x.2 _ v hv, hk', act_one]
+      rw [hq, act_pow_res x.property _ v hv, hk', act_one]
     have hqq : q * q = 1 := Perm.ext fun y => by
       rw [Perm.mul_apply, kernel_apply_apply hZ le_rfl hqA hlow y]
       rfl
@@ -344,8 +344,8 @@ theorem act_swap_eq (x y : Fin N) (v : ℕ) :
         have e₂ : (⟨v, hv⟩ : Fin N) ≠ y := fun e => h₂ (congrArg Fin.val e)
         simp [e₁, e₂, h₁, h₂]
   · rw [act_of_ge _ (by omega)]
-    have h₁ : v ≠ x.val := by have := x.2; omega
-    have h₂ : v ≠ y.val := by have := y.2; omega
+    have h₁ : v ≠ x.val := by have := x.isLt; omega
+    have h₂ : v ≠ y.val := by have := y.isLt; omega
     simp [h₁, h₂]
 
 section Initial
@@ -440,9 +440,9 @@ theorem eq_one_of_fix {g : Perm (Fin N)} (hg : g ∈ AutR N G lev 0) (ha : act g
   intro x
   have key : act g x.val = x.val := by
     by_cases h0 : get lev x = 0
-    · rcases root_cases hR x.2 h0 with e | e | e | e <;> rw [e] <;> assumption
-    · exact hg.1 x x.2 (by omega)
-  rw [act_of_lt g x.2] at key
+    · rcases root_cases hR x.isLt h0 with e | e | e | e <;> rw [e] <;> assumption
+    · exact hg.1 x x.isLt (by omega)
+  rw [act_of_lt g x.isLt] at key
   exact Fin.ext key
 
 include hR hG in

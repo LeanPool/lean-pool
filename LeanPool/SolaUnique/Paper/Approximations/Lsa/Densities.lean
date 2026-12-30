@@ -117,8 +117,9 @@ private theorem density_holder_sobolev {n : ℕ} (Ω : TopologicalSpace.Opens (F
   let w : SobolevSpace Ω p := φ
   have hgrad := Lp.memLp w.grad
   have hwq : MemLp (⇑w.value) (ENNReal.ofReal q) m :=
-    (hSob w φ.property).trans_lt
-      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hgrad.eLpNorm_lt_top)
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))).2 <|
+      (hSob w φ.property).trans_lt
+        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hgrad.eLpNorm_lt_top)
   let : ENNReal.HolderConjugate (ENNReal.ofReal (q / (q - 1))) (ENNReal.ofReal q) :=
     (Real.HolderConjugate.conjExponent hq).symm.ennrealOfReal
   have hprod : Integrable (fun x => f x * w.value x) m := hf.integrable_mul hwq
@@ -233,7 +234,7 @@ theorem def_lsa.densities {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)
       exists_zeroTrace_of_smooth_compactSupport Ω p φ hφ.1 hφ.2.1 hφ.2.2
     obtain ⟨C, hC⟩ := hφ.1.continuous.bounded_above_of_compact_support hφ.2.1
     have hm : Measurable (fun x : ↥(Problem.dirichlet.carrier Ω) => φ x) :=
-      (hφ.1.continuous.comp continuous_subtype_val).measurable
+      (hφ.1.continuous.comp continuous_subtypeVal).measurable
     refine ⟨w, hwφ, Radon.R2_integrable_of_bound _ hm C
       (fun x => (Real.norm_eq_abs _).symm.trans_le (hC x)), ?_⟩
     rw [show (∫ᵛ x, φ x ∂<•(density f)) = ∫ x in (Ω : Set (Fin n → ℝ)), f x * φ x by
@@ -276,7 +277,7 @@ theorem def_lsa.densities {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)
     intro g hg
     obtain ⟨C, hC⟩ := hg.1.continuous.bounded_above_of_compact_support hg.2.1
     have hm : Measurable (fun x : ↥(Problem.dirichlet.carrier Ω) => g x) :=
-      (hg.1.continuous.comp continuous_subtype_val).measurable
+      (hg.1.continuous.comp continuous_subtypeVal).measurable
     refine (hconv g hg.1 hg.2.1 hg.2.2).congr fun j => ?_
     rw [integral_signed_density (hfi j) hm (fun x => hC x),
       hIntegral (fun x => f j x * g x)]

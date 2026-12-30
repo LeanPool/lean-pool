@@ -75,55 +75,55 @@ theorem lipschitzWith_jointBellCorrelation (A B : VonNeumannAlgebra H) :
     exact (φ - ψ).le_opNorm T
 
 theorem norm_vectorFunctional_le_of_unit (M : VonNeumannAlgebra H) (x : UnitSphere H)
-    (T : M.toStarSubalgebra) : ‖vectorFunctional M x.1 T‖ ≤ ‖T‖ := by
-  have h := (norm_inner_le_norm (𝕜 := ℂ) x.1 ((T : H →L[ℂ] H) x.1)).trans
-    (mul_le_mul_of_nonneg_left ((T : H →L[ℂ] H).le_opNorm x.1)
-      (norm_nonneg x.1))
-  change ‖inner ℂ x.1 ((T : H →L[ℂ] H) x.1)‖ ≤ ‖(T : H →L[ℂ] H)‖
-  simpa only [x.2, one_mul, mul_one] using h
+    (T : M.toStarSubalgebra) : ‖vectorFunctional M x.val T‖ ≤ ‖T‖ := by
+  have h := (norm_inner_le_norm (𝕜 := ℂ) x.val ((T : H →L[ℂ] H) x.val)).trans
+    (mul_le_mul_of_nonneg_left ((T : H →L[ℂ] H).le_opNorm x.val)
+      (norm_nonneg x.val))
+  change ‖inner ℂ x.val ((T : H →L[ℂ] H) x.val)‖ ≤ ‖(T : H →L[ℂ] H)‖
+  simpa only [x.property, one_mul, mul_one] using h
 
 /-- A direct estimate on actual full-H vector evaluations. Neither vectors
 nor operators are projected to a finite or cyclic subspace. -/
 theorem norm_vectorFunctional_sub_le_of_unit (M : VonNeumannAlgebra H)
     (x y : UnitSphere H) (T : M.toStarSubalgebra) :
-    ‖vectorFunctional M x.1 T - vectorFunctional M y.1 T‖ ≤
-      (2 * ‖x.1 - y.1‖) * ‖T‖ := by
+    ‖vectorFunctional M x.val T - vectorFunctional M y.val T‖ ≤
+      (2 * ‖x.val - y.val‖) * ‖T‖ := by
   let S : H →L[ℂ] H := T
-  have he : ⟪x.1, S x.1⟫_ℂ - ⟪y.1, S y.1⟫_ℂ =
-      ⟪x.1 - y.1, S x.1⟫_ℂ + ⟪y.1, S (x.1 - y.1)⟫_ℂ := by
+  have he : ⟪x.val, S x.val⟫_ℂ - ⟪y.val, S y.val⟫_ℂ =
+      ⟪x.val - y.val, S x.val⟫_ℂ + ⟪y.val, S (x.val - y.val)⟫_ℂ := by
     rw [map_sub, inner_sub_left, inner_sub_right]
     ring
-  have hx : ‖S x.1‖ ≤ ‖S‖ := by simpa only [x.2, mul_one] using S.le_opNorm x.1
-  have h₁ : ‖⟪x.1 - y.1, S x.1⟫_ℂ‖ ≤ ‖x.1 - y.1‖ * ‖S‖ :=
+  have hx : ‖S x.val‖ ≤ ‖S‖ := by simpa only [x.property, mul_one] using S.le_opNorm x.val
+  have h₁ : ‖⟪x.val - y.val, S x.val⟫_ℂ‖ ≤ ‖x.val - y.val‖ * ‖S‖ :=
     (norm_inner_le_norm (𝕜 := ℂ) _ _).trans
       (mul_le_mul_of_nonneg_left hx (norm_nonneg _))
-  have h₂ : ‖⟪y.1, S (x.1 - y.1)⟫_ℂ‖ ≤ ‖S‖ * ‖x.1 - y.1‖ := by
-    have h := (norm_inner_le_norm (𝕜 := ℂ) y.1 (S (x.1 - y.1))).trans
-      (mul_le_mul_of_nonneg_left (S.le_opNorm _) (norm_nonneg y.1))
-    simpa only [y.2, one_mul] using h
-  change ‖⟪x.1, S x.1⟫_ℂ - ⟪y.1, S y.1⟫_ℂ‖ ≤ (2 * ‖x.1 - y.1‖) * ‖S‖
+  have h₂ : ‖⟪y.val, S (x.val - y.val)⟫_ℂ‖ ≤ ‖S‖ * ‖x.val - y.val‖ := by
+    have h := (norm_inner_le_norm (𝕜 := ℂ) y.val (S (x.val - y.val))).trans
+      (mul_le_mul_of_nonneg_left (S.le_opNorm _) (norm_nonneg y.val))
+    simpa only [y.property, one_mul] using h
+  change ‖⟪x.val, S x.val⟫_ℂ - ⟪y.val, S y.val⟫_ℂ‖ ≤ (2 * ‖x.val - y.val‖) * ‖S‖
   rw [he]
   exact (norm_add_le _ _).trans ((add_le_add h₁ h₂).trans_eq (by ring))
 
 theorem lipschitzWith_vector_jointBellCorrelation (A B : VonNeumannAlgebra H) :
     LipschitzWith 4 (fun x : UnitSphere H =>
-      jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) x.1)) := by
+      jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) x.val)) := by
   apply LipschitzWith.of_dist_le_mul
   intro x y
   have hx := jointBellValues_bddAbove_of_bound A B
-    (vectorFunctional (jointAlgebra A B) x.1) 1 zero_le_one
+    (vectorFunctional (jointAlgebra A B) x.val) 1 zero_le_one
     (fun T => by simpa only [one_mul] using norm_vectorFunctional_le_of_unit _ x T)
   have hy := jointBellValues_bddAbove_of_bound A B
-    (vectorFunctional (jointAlgebra A B) y.1) 1 zero_le_one
+    (vectorFunctional (jointAlgebra A B) y.val) 1 zero_le_one
     (fun T => by simpa only [one_mul] using norm_vectorFunctional_le_of_unit _ y T)
   have h := abs_jointBellCorrelation_sub_le_of_bound A B
-    (vectorFunctional (jointAlgebra A B) x.1) (vectorFunctional (jointAlgebra A B) y.1)
-    (2 * ‖x.1 - y.1‖) (by positivity) hx hy
+    (vectorFunctional (jointAlgebra A B) x.val) (vectorFunctional (jointAlgebra A B) y.val)
+    (2 * ‖x.val - y.val‖) (by positivity) hx hy
     (norm_vectorFunctional_sub_le_of_unit (jointAlgebra A B) x y)
   simp only [Subtype.dist_eq, dist_eq_norm]
-  change |jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) x.1) -
-    jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) y.1)| ≤
-      4 * ‖x.1 - y.1‖
+  change |jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) x.val) -
+    jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) y.val)| ≤
+      4 * ‖x.val - y.val‖
   nlinarith
 
 /-- All-state norm continuity, the literal sharp bounds, and full unit-vector
@@ -132,7 +132,7 @@ theorem bellContinuityAndBounds_specification :
     BellContinuityAndBoundsSpecification (H := H) := by
   intro A B hcomm
   refine ⟨?_, jointBellCorrelation_bounds A B hcomm, ?_⟩
-  · exact (lipschitzWith_jointBellCorrelation A B).continuous.comp continuous_subtype_val
+  · exact (lipschitzWith_jointBellCorrelation A B).continuous.comp continuous_subtypeVal
   · exact (lipschitzWith_vector_jointBellCorrelation A B).continuous
 
 end VacuumBellSeparation.Bipartite.HC00

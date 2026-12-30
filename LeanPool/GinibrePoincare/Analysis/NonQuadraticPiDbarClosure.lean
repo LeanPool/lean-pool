@@ -54,12 +54,12 @@ open scoped ContDiff InnerProductSpace
 namespace GinibrePoincare
 noncomputable section
 
-/-- The graph space of the `∂̄` operator on `L²(ℂ^d)`: a value together with one `L²` component
+/-- The graph space of the `∂bar` operator on `L²(ℂ^d)`: a value together with one `L²` component
 for each coordinate derivative. -/
 abbrev PlanarPiDbarGraphSpace (d : ℕ) := PlanarPiLebesgueL2 d × (Fin d → PlanarPiLebesgueL2 d)
 
-/-- The weighted `∂̄`-graph of a pure tensor of tests: its weighted value and all its weighted
-coordinate `∂̄` derivatives. -/
+/-- The weighted `∂bar`-graph of a pure tensor of tests: its weighted value and all its weighted
+coordinate `∂bar` derivatives. -/
 def planarPiPureDbarGraph {m : ℕ} (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V)
     (f : Fin (m + 1) → PlanarComplexCompactTest) : PlanarPiDbarGraphSpace (m+1) :=
   (planarPiPureWeightedValue n V hV f, planarPiPureWeightedDbar n V hV f)
@@ -70,7 +70,7 @@ def planarPiDbarGraphMap {m : ℕ} (n : ℕ) (V : ℂ → ℝ) (hV : Continuous 
     ((Fin (m+1) → PlanarComplexCompactTest) →₀ ℂ) →ₗ[ℂ] PlanarPiDbarGraphSpace (m+1) :=
   Finsupp.linearCombination ℂ (planarPiPureDbarGraph n V hV)
 
-/-- The closed weighted `∂̄`-graph: the topological closure of the range of
+/-- The closed weighted `∂bar`-graph: the topological closure of the range of
 `planarPiDbarGraphMap`. -/
 def planarPiDbarClosedGraph {m : ℕ} (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V) :
     Submodule ℂ (PlanarPiDbarGraphSpace (m+1)) :=

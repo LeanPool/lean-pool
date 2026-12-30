@@ -430,7 +430,7 @@ theorem mem_of_ord_nonneg (v : Place K F) {f : F} (h : 0 ≤ v.ord f) : f ∈ v.
   rw [hu]
   obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le h
   rw [hn, zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem π.2 n)
+  exact mul_mem (u : v.toValuationSubring).property (pow_mem π.property n)
 
 variable [IsAlgClosed K] [IsCurveOver K F]
 
@@ -484,7 +484,7 @@ theorem sum_ord_sub_algebraMap_eq_finrank {x : F} (hx : Transcendental K x)
   set Dinf : Divisor K F := -(D.filter fun v => D v < 0) with hDinf
   have hDinf_apply : ∀ v, Dinf v = max 0 (-v.ord x) := by
     intro v
-    rw [hDinf, Finsupp.neg_apply, Finsupp.filter_apply]
+    rw [hDinf, neg_apply, Finsupp.filter_apply]
     split_ifs with h
     · rw [hD v] at h
       have hx' := ord_neg_of_ord_sub_algebraMap_neg v c h
@@ -498,7 +498,7 @@ theorem sum_ord_sub_algebraMap_eq_finrank {x : F} (hx : Transcendental K x)
     hDinf_apply
   have hsplit : (D.filter fun v => 0 < D v) + (D.filter fun v => D v < 0) = D := by
     ext v
-    rw [Finsupp.add_apply, Finsupp.filter_apply, Finsupp.filter_apply]
+    rw [add_apply, Finsupp.filter_apply, Finsupp.filter_apply]
     split_ifs with h1 h2 <;> omega
   have hdegpos : Divisor.degree (D.filter fun v => 0 < D v) = (Module.finrank K⟮x⟯ F : ℤ) := by
     have h := congrArg Divisor.degree hsplit
@@ -529,7 +529,7 @@ theorem sum_neg_ord_eq_finrank {x : F} (hx : Transcendental K x)
   set Dinf : Divisor K F := -(D.filter fun v => D v < 0) with hDinf
   have hDinf_apply : ∀ v, Dinf v = max 0 (-v.ord x) := by
     intro v
-    rw [hDinf, Finsupp.neg_apply, Finsupp.filter_apply, hD v]
+    rw [hDinf, neg_apply, Finsupp.filter_apply, hD v]
     split_ifs with h
     · rw [max_eq_right (by omega)]
     · rw [neg_zero, max_eq_left (by omega)]
@@ -594,7 +594,7 @@ theorem coeffMap_iota_mem {x : LaurentSeries ℚbar} (hx : x ∈ laurentBaseChan
   · intro x y _ _ hx hy; rw [map_mul]; exact mul_mem hx hy
 
 def psi : laurentBaseChange ℚbar F₀ →+* laurentBaseChange ℂ F₀ where
-  toFun x := ⟨coeffMap (iota : ℚbar →+* ℂ) x, coeffMap_iota_mem F₀ x.2⟩
+  toFun x := ⟨coeffMap (iota : ℚbar →+* ℂ) x, coeffMap_iota_mem F₀ x.property⟩
   map_one' := Subtype.ext (map_one _)
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
   map_zero' := Subtype.ext (map_zero _)
@@ -650,7 +650,7 @@ theorem exists_place_complex_ord_eq (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
       apply IntermediateField.subset_adjoin
       exact ⟨⟨coeffEmb ℚbar y, coeffEmb_mem_laurentBaseChange ℚbar hy⟩, psi_coeffEmb F₀ y hy⟩
     intro x _
-    obtain ⟨y, hy, hyx⟩ := h1 x.2
+    obtain ⟨y, hy, hyx⟩ := h1 x.property
     have : y = x := Subtype.ext hyx
     rwa [← this]
   obtain ⟨v', -, hord, -⟩ :=

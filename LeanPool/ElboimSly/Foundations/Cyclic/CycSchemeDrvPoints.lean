@@ -78,7 +78,7 @@ omit [Countable I] [MeasurableSingletonClass I] [Countable J] [MeasurableSinglet
 omit [Fact (0 < β)] in
 theorem drvPhi_gAt (h : GAt P (drl P jx Ñ) k r ρ) (q : DrvS d J) :
     drvPhi (β := β) jx P (ρ, false) q =
-      ((gdat P (drl P jx Ñ) k).copy, (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) q.1.1,
+      ((gdat P (drl P jx Ñ) k).copy, (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) q.1.1,
         (gdat P (drl P jx Ñ) k).clock β (q.2 - (ga P jx Ñ k : ℝ)).toNNReal)) := by
   unfold drvPhi
   rw [drvOff_of_gAt h, h.data, h.pos]
@@ -95,7 +95,7 @@ omit [Countable I] [MeasurableSingletonClass I] [Countable J] [MeasurableSinglet
 omit [Fact (0 < β)] in
 theorem phi_qpt (h : GAt P (drl P jx Ñ) k r ρ) (v : Dir d) (t : ℝ≥0) :
     drvPhi (β := β) jx P (ρ, false) (qpt P jx Ñ k r v t) =
-      CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) t := by
+      CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) t := by
   rw [drvPhi_gAt h, fp_eq' h]
   have : ((((ga P jx Ñ k + (r + t) : ℝ≥0) : ℝ)) - (ga P jx Ñ k : ℝ)).toNNReal = r + t := by
     have e : ((((ga P jx Ñ k + (r + t) : ℝ≥0) : ℝ)) - (ga P jx Ñ k : ℝ)) = ((r + t : ℝ≥0) : ℝ) := by
@@ -108,14 +108,14 @@ omit [Countable I] [MeasurableSingletonClass I] [Countable J] [MeasurableSinglet
 theorem probeR_qpt (h : GAt P (drl P jx Ñ) k r ρ) (v : Dir d) {t : ℝ≥0} (ht0 : 0 < t)
     (hth : t ≤ CycScheme.hOf P sc (ρ, false)) :
     drvProbeR (β := β) jx j0 P sc (ρ, false) (qpt P jx Ñ k r v t) =
-      if CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) t ∈ ρ.region β
+      if CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) t ∈ ρ.region β
         then ⊤ else (t : ℝ≥0∞) := by
   have hT := drvT_gAt h
   have hy : (qpt P jx Ñ k r v t).2 - drvT jx P (ρ, false) = (t : ℝ) := by
     rw [hT]; simp only [qpt]; push_cast; ring
   unfold drvProbeR
   rw [phi_qpt h, hy]
-  by_cases hm : CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) t ∈ ρ.region β
+  by_cases hm : CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) t ∈ ρ.region β
   · rw [ite_eq_left hm, ite_eq_right]
     rintro ⟨-, -, -, -, hn⟩
     exact hn hm
@@ -128,7 +128,7 @@ omit [Countable I] [MeasurableSingletonClass I] [Countable J] [MeasurableSinglet
 theorem exists_of_probeR_ne_top (h : GAt P (drl P jx Ñ) k r ρ) (q : DrvS d J)
     (hne : drvProbeR (β := β) jx j0 P sc (ρ, false) q ≠ ⊤) :
     ∃ (v : Dir d) (t : ℝ≥0), q = qpt P jx Ñ k r v t ∧ 0 < t ∧ t ≤ CycScheme.hOf P sc (ρ, false) ∧
-      CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) t ∉ ρ.region β := by
+      CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) t ∉ ρ.region β := by
   have hT := drvT_gAt h
   unfold drvProbeR at hne
   by_cases hc : (ρ, false).2 = false ∧ q.1.2 = drvIdx jx j0 (ρ, false) ∧
@@ -176,7 +176,7 @@ omit [Countable I] [MeasurableSingletonClass I] in
 theorem early_drv (h : GAt P (drl P jx Ñ) k r ρ) (hg : DrvGood jx j0 P sc Ñ (ρ, false) o')
     (v : Dir d) {t : ℝ≥0} (ht0 : 0 < t) (hto : (t : ℝ≥0∞) < o'.1)
     (hat : AtomAt P jx Ñ k r v t) :
-    CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) t ∈ ρ.region β := by
+    CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) t ∈ ρ.region β := by
   by_contra hfresh
   have hth : t ≤ CycScheme.hOf P sc (ρ, false) :=
     (ENNReal.coe_le_coe.1 (hto.le.trans hg.le_h))

@@ -41,7 +41,7 @@ theorem ScheideReplacementFamilyExists {V E : Type*}
   letI outsideDec : DecidablePred (fun f : E =>
       ∃ w, w ∉ X ∧ Incident G w f) :=
     fun _ => Classical.propDecidable _
-  let B := (BoundaryColorEdges G phi Z d.1).filter
+  let B := (BoundaryColorEdges G phi Z d.val).filter
     (fun f => ∃ w, w ∉ X ∧ Incident G w f)
   have hparity := ScheideReplacementBoundaryParity G k e0 phi T C D d
   have hupper := ScheideReplacementBoundaryAtMostThree G k e0 phi T C D d
@@ -77,7 +77,7 @@ theorem ScheideReplacementFamilyExists {V E : Type*}
     simpa [hErase] using (Finset.insert_erase hf0B).symm
   have orient (f : E) (hf : f ∈ B) :
       ∃ v ∈ Z, ∃ u ∉ X,
-        G.ends f = s(v, u) ∧ phi f = some d.1 := by
+        G.ends f = s(v, u) ∧ phi f = some d.val := by
     have hfFilter := Finset.mem_filter.mp hf
     rcases hfFilter.2 with ⟨w, hwX, hwf⟩
     have hfColor := (Finset.mem_filter.mp hfFilter.1).2
@@ -103,7 +103,7 @@ theorem ScheideReplacementFamilyExists {V E : Type*}
   have hf1Orient2 := Classical.choose_spec hf1Orient1.2
   have hu1X : u1 ∉ X := hf1Orient2.1
   have hf1Ends : G.ends f1 = s(v1, u1) := hf1Orient2.2.1
-  have hf1Color : phi f1 = some d.1 := hf1Orient2.2.2
+  have hf1Color : phi f1 = some d.val := hf1Orient2.2.2
   have hf2Orient := orient f2 hf2B
   let v2 : V := Classical.choose hf2Orient
   have hf2Orient1 := Classical.choose_spec hf2Orient
@@ -112,7 +112,7 @@ theorem ScheideReplacementFamilyExists {V E : Type*}
   have hf2Orient2 := Classical.choose_spec hf2Orient1.2
   have hu2X : u2 ∉ X := hf2Orient2.1
   have hf2Ends : G.ends f2 = s(v2, u2) := hf2Orient2.2.1
-  have hf2Color : phi f2 = some d.1 := hf2Orient2.2.2
+  have hf2Color : phi f2 = some d.val := hf2Orient2.2.2
   have hu1u2 : u1 ≠ u2 := by
     intro hu
     have hi1 : Incident G u1 f1 := by
@@ -124,11 +124,11 @@ theorem ScheideReplacementFamilyExists {V E : Type*}
       C.globally_maximum.1.2.2.2.1
     exact (hproper hf1f2 hadj hf1Color) hf2Color
   have hExactThree :
-    ∀ f : E, (f ∈ BoundaryColorEdges G phi Z d.1 ∧
+    ∀ f : E, (f ∈ BoundaryColorEdges G phi Z d.val ∧
     ∃ w, w ∉ X ∧ Incident G w f) ↔ f = D.f0 d ∨ f = f1 ∨ f = f2 := by
     intro f
     have hmem :
-        (f ∈ BoundaryColorEdges G phi Z d.1 ∧
+        (f ∈ BoundaryColorEdges G phi Z d.val ∧
           ∃ w, w ∉ X ∧ Incident G w f) ↔ f ∈ B := by
       simp [B]
     rw [hmem, hB]

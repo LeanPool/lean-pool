@@ -171,59 +171,59 @@ theorem isCompact_convexHull_of_isCompact {E : Type*} [NormedAddCommGroup E] [No
         omega
       let e : t ≃ Fin t.card := t.equivFin
       let w : Fin N → ℝ := fun i =>
-        if hi : i.1 < t.card then c (e.symm ⟨i.1, hi⟩).1 else 0
+        if hi : i.val < t.card then c (e.symm ⟨i.val, hi⟩).val else 0
       let x : Fin N → E := fun i =>
-        if hi : i.1 < t.card then (e.symm ⟨i.1, hi⟩).1 else x₀
+        if hi : i.val < t.card then (e.symm ⟨i.val, hi⟩).val else x₀
       have hw_nonneg : ∀ i, 0 ≤ w i := fun i => by
         dsimp only [w]; split_ifs with hi
-        · exact hc0 _ (e.symm ⟨i.1, hi⟩).2
+        · exact hc0 _ (e.symm ⟨i.val, hi⟩).property
         · exact le_rfl
       have hw_sum : ∑ i : Fin N, w i = 1 := by
-        have h1 : ∑ i : Fin N, w i = ∑ j : Fin t.card, c (e.symm j).1 := by
-          rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin N => i.1 < t.card)]
-          have hzero : ∑ i ∈ Finset.univ.filter (fun i : Fin N => ¬ i.1 < t.card), w i = 0 :=
+        have h1 : ∑ i : Fin N, w i = ∑ j : Fin t.card, c (e.symm j).val := by
+          rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin N => i.val < t.card)]
+          have hzero : ∑ i ∈ Finset.univ.filter (fun i : Fin N => ¬ i.val < t.card), w i = 0 :=
             Finset.sum_eq_zero fun i hi => by
               have hnot := (Finset.mem_filter.mp hi).2
               simp [w, hnot]
           rw [hzero, add_zero]
-          refine Finset.sum_bij (fun i hi => ⟨i.1, (Finset.mem_filter.mp hi).2⟩) ?_ ?_ ?_ ?_
+          refine Finset.sum_bij (fun i hi => ⟨i.val, (Finset.mem_filter.mp hi).2⟩) ?_ ?_ ?_ ?_
           · intro _ _; exact Finset.mem_univ _
           · intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
           · intro j _
-            refine ⟨⟨j.1, Nat.lt_of_lt_of_le j.2 hcard_le⟩,
-              Finset.mem_filter.mpr ⟨Finset.mem_univ _, j.2⟩, rfl⟩
+            refine ⟨⟨j.val, Nat.lt_of_lt_of_le j.isLt hcard_le⟩,
+              Finset.mem_filter.mpr ⟨Finset.mem_univ _, j.isLt⟩, rfl⟩
           · intro i hi
             have hlt := (Finset.mem_filter.mp hi).2
             simp [w, hlt]
-        rw [h1, Equiv.sum_comp e.symm (fun a : t => c a.1), Finset.univ_eq_attach,
+        rw [h1, Equiv.sum_comp e.symm (fun a : t => c a.val), Finset.univ_eq_attach,
           Finset.sum_attach t c, hc1]
       have hx_mem : x ∈ Set.univ.pi fun _ : Fin N => S := fun i _ => by
         dsimp only [x]; split_ifs with hi
-        · exact htS (e.symm ⟨i.1, hi⟩).2
+        · exact htS (e.symm ⟨i.val, hi⟩).property
         · exact hx₀
       let ws : Convexity.StdSimplex ℝ (Fin N) :=
         ⟨Finsupp.equivFunOnFinite.symm w, hw_nonneg, by simpa [Finsupp.sum_fintype] using hw_sum⟩
       refine ⟨(ws, x), ⟨Set.mem_univ _, hx_mem⟩, ?_⟩
       change ∑ i : Fin N, w i • x i = t.centerMass c id
       rw [t.centerMass_eq_of_sum_1 id hc1]
-      rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin N => i.1 < t.card)]
-      have hzero : ∑ i ∈ Finset.univ.filter (fun i : Fin N => ¬ i.1 < t.card), w i • x i = 0 :=
+      rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin N => i.val < t.card)]
+      have hzero : ∑ i ∈ Finset.univ.filter (fun i : Fin N => ¬ i.val < t.card), w i • x i = 0 :=
         Finset.sum_eq_zero fun i hi => by
           have hnot := (Finset.mem_filter.mp hi).2
           simp [w, hnot]
       rw [hzero, add_zero]
-      have hbij : ∑ i ∈ Finset.univ.filter (fun i : Fin N => i.1 < t.card), w i • x i =
-          ∑ j : Fin t.card, c (e.symm j).1 • (e.symm j).1 := by
-        refine Finset.sum_bij (fun i hi => ⟨i.1, (Finset.mem_filter.mp hi).2⟩) ?_ ?_ ?_ ?_
+      have hbij : ∑ i ∈ Finset.univ.filter (fun i : Fin N => i.val < t.card), w i • x i =
+          ∑ j : Fin t.card, c (e.symm j).val • (e.symm j).val := by
+        refine Finset.sum_bij (fun i hi => ⟨i.val, (Finset.mem_filter.mp hi).2⟩) ?_ ?_ ?_ ?_
         · intro _ _; exact Finset.mem_univ _
         · intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
         · intro j _
-          refine ⟨⟨j.1, Nat.lt_of_lt_of_le j.2 hcard_le⟩,
-            Finset.mem_filter.mpr ⟨Finset.mem_univ _, j.2⟩, rfl⟩
+          refine ⟨⟨j.val, Nat.lt_of_lt_of_le j.isLt hcard_le⟩,
+            Finset.mem_filter.mpr ⟨Finset.mem_univ _, j.isLt⟩, rfl⟩
         · intro i hi
           have hlt := (Finset.mem_filter.mp hi).2
           simp [w, x, hlt]
-      rw [hbij, Equiv.sum_comp e.symm (fun a : t => c a.1 • a.1), Finset.univ_eq_attach,
+      rw [hbij, Equiv.sum_comp e.symm (fun a : t => c a.val • a.val), Finset.univ_eq_attach,
         Finset.sum_attach t (fun a => c a • a)]
       rfl
   rw [← himg_eq]
@@ -243,7 +243,7 @@ private lemma exists_extreme_face_finrank_lt {E : Type*} [NormedAddCommGroup E]
   let KW : Set W := {w : W | y + (w : E) ∈ K}
   have hKW_comp : IsCompact KW := by
     have hcont : Continuous (fun w : W => y + (w : E)) :=
-      continuous_const.add continuous_subtype_val
+      continuous_const.add continuous_subtypeVal
     have hclosed : IsClosed KW := hKc.isClosed.preimage hcont
     obtain ⟨R, hR⟩ := hKc.isBounded.subset_closedBall y
     have hsub : KW ⊆ Metric.closedBall (0 : W) R := fun w hw => by
@@ -314,7 +314,7 @@ private lemma exists_extreme_face_finrank_lt {E : Type*} [NormedAddCommGroup E]
       le_antisymm (hyF.2 z₂ hz₂.1) (hz₂.2 y hyK)
     rw [vsub_eq_sub, inner_sub_right, h1, h2, sub_self]
   have hspan_lt : vectorSpan ℝ F < W := lt_of_le_of_ne hspan_le fun heq => by
-    have hu_orth : (u : E) ∈ (ℝ ∙ (u : E))ᗮ := hspan_orth (by rw [heq]; exact u.2)
+    have hu_orth : (u : E) ∈ (ℝ ∙ (u : E))ᗮ := hspan_orth (by rw [heq]; exact u.property)
     rw [Submodule.mem_orthogonal_singleton_iff_inner_right, real_inner_self_eq_norm_sq] at hu_orth
     exact hu_ne (norm_eq_zero.mp (sq_eq_zero_iff.mp hu_orth))
   exact ⟨F, hF_comp, hF_conv, hF_ext, hyF, Submodule.finrank_lt_finrank_of_lt hspan_lt⟩

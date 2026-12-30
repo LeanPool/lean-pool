@@ -174,16 +174,13 @@ theorem resolventTail_localized [NeZero d]
     (hr₀r : r₀ ≤ r / 2) (hball : euclideanBall x r ⊆ Om)
     (hksSize : ∀ y ∈ euclideanBall x r, ∀ v : Vec d,
       vecNormSq (matVecMul (ks y) v) ≤ Ks ^ 2 * vecNormSq v)
-    (hklDiv : ∀ y ∈ euclideanBall x r,
-      vecNormSq (skewFieldDiv kl y) ≤ Kl ^ 2)
+    (hklDiv : ∀ y ∈ euclideanBall x r, vecNormSq (skewFieldDiv kl y) ≤ Kl ^ 2)
     (hsmall : CoefficientIdentityDistanceLE (euclideanBall x r₀)
       (normalizedFrozenCoeff nu a x) delta)
     (hg : ∀ᵐ y ∂volume, y ∈ euclideanBall x r → g y = 0) :
-    ∃ v : Vec d → ℝ,
-      ContinuousOn v (euclideanBall x (r₀ / 2)) ∧
+    ∃ v : Vec d → ℝ, ContinuousOn v (euclideanBall x (r₀ / 2)) ∧
       v =ᵐ[volume.restrict (euclideanBall x r₀)] z.toH1Function.toFun ∧
-      mu * |v x| ≤ agmonTailFunctionFrozen d nu
-        (localizedAgmonUpper nu mu Ks Kl) nu alpha
+      mu * |v x| ≤ agmonTailFunctionFrozen d nu (localizedAgmonUpper nu mu Ks Kl) nu alpha
         (Real.sqrt mu * r) (Real.sqrt mu * r₀) := by
   classical
   set Lloc : ℝ := localizedAgmonUpper nu mu Ks Kl with hLloc_def
@@ -206,11 +203,9 @@ theorem resolventTail_localized [NeZero d]
     IsScalarForcedWeakSolution.restrictSubset hBopen hBOm hsol
   have hsymmx : symmPart (a x) = nu • (1 : Mat d) :=
     symmPart_eq_of_splitSkew (hsplit x) (hksSkew x) (hklSkew x)
-  have hk : matTranspose (a x - nu • (1 : Mat d)) =
-      -(a x - nu • (1 : Mat d)) :=
+  have hk : matTranspose (a x - nu • (1 : Mat d)) = -(a x - nu • (1 : Mat d)) :=
     sub_scalar_one_isSkew_of_symmPart_eq hsymmx
-  have hfrozen : IsScalarForcedWeakSolution
-      (fun y => a y - (a x - nu • (1 : Mat d))) B q zB :=
+  have hfrozen : IsScalarForcedWeakSolution (fun y => a y - (a x - nu • (1 : Mat d))) B q zB :=
     (isScalarForcedWeakSolution_sub_skew_const hk).2 hsolB
   have hnormalized : IsScalarForcedWeakSolution
       (normalizedFrozenCoeff nu a x) B (fun y => nu⁻¹ * q y) zB := by
@@ -218,8 +213,7 @@ theorem resolventTail_localized [NeZero d]
       (IsScalarForcedWeakSolution.const_smul_coefficient (c := nu⁻¹) hfrozen)
   have hnormalizedMeas : Measurable (normalizedFrozenCoeff nu a x) := by
     refine Measurable.of_eval fun i => Measurable.of_eval fun j => ?_
-    change Measurable fun y => nu⁻¹ *
-      (a y i j - (a x - nu • (1 : Mat d)) i j)
+    change Measurable fun y => nu⁻¹ * (a y i j - (a x - nu • (1 : Mat d)) i j)
     exact (((measurable_pi_apply j).comp
       ((measurable_pi_apply i).comp hameas)).sub measurable_const).const_mul _
   have hhalfGrad : vectorLpSizeOn (euclideanBall x (r / 2)) 2
@@ -234,8 +228,7 @@ theorem resolventTail_localized [NeZero d]
     exact lt_of_lt_of_le hy'
       (pow_le_pow_left₀ (by positivity : 0 ≤ r / 2) (by linarith only [hr]) 2)
   have hgradMem : MemVectorL2 (euclideanBall x (r / 2)) z.toH1Function.grad :=
-    z.toH1Function.grad_memVectorL2.mono_measure
-      (Measure.restrict_mono hhalfOm le_rfl)
+    z.toH1Function.grad_memVectorL2.mono_measure (Measure.restrict_mono hhalfOm le_rfl)
   have hgradB : vectorLpSizeOn B 2 zB.grad ≤
       agmonTailGradientSize d nu Lloc mu r := by
     change vectorLpSizeOn B 2 z.toH1Function.grad ≤ _
@@ -244,53 +237,41 @@ theorem resolventTail_localized [NeZero d]
     have hMB : ∀ᵐ y ∂volume.restrict B,
         |z.toH1Function.toFun y| ≤ 1 / mu :=
       hMbound.filter_mono (ae_mono (Measure.restrict_mono hBOm le_rfl))
-    have hmemB : ∀ᵐ y ∂volume.restrict B, y ∈ B :=
-      (ae_restrict_iff' hBopen.measurableSet).2
+    have hmemB : ∀ᵐ y ∂volume.restrict B, y ∈ B := (ae_restrict_iff' hBopen.measurableSet).2
         (Filter.Eventually.of_forall fun _ hy => hy)
     have hgB : ∀ᵐ y ∂volume.restrict B, g y = 0 := by
-      filter_upwards [ae_restrict_of_ae (μ := volume) (s := B) hg, hmemB]
-        with y hy hyB
+      filter_upwards [ae_restrict_of_ae (μ := volume) (s := B) hg, hmemB] with y hy hyB
       exact hy (hBr hyB)
     filter_upwards [hMB, hgB] with y hy hgy
     rw [show q y = g y - mu * z.toH1Function.toFun y from rfl, hgy]
-    simp only [zero_sub, abs_mul, abs_neg, abs_inv, abs_of_pos hnu,
-      abs_of_pos hmu]
+    simp only [zero_sub, abs_mul, abs_neg, abs_inv, abs_of_pos hnu, abs_of_pos hmu]
     calc
-      nu⁻¹ * (mu * |z.toH1Function.toFun y|) ≤
-          nu⁻¹ * (mu * (1 / mu)) := by
+      nu⁻¹ * (mu * |z.toH1Function.toFun y|) ≤ nu⁻¹ * (mu * (1 / mu)) := by
         exact mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left hy hmu.le) (inv_nonneg.2 hnu.le)
       _ = 1 / nu := by field_simp
   have hG : (0 : ℝ) ≤ 1 / nu := by positivity
   have hkappa0 : 0 ≤ agmonRate nu Lloc mu := agmonRate_nonneg hLlocPos
-  have hzero : ∀ᵐ y ∂volumeMeasureOn Om,
-      agmonTailCutoff x r y ≠ 0 → g y = 0 := by
-    filter_upwards [ae_restrict_of_ae (μ := volume) (s := Om) hg]
-      with y hy hne
+  have hzero : ∀ᵐ y ∂volumeMeasureOn Om, agmonTailCutoff x r y ≠ 0 → g y = 0 := by
+    filter_upwards [ae_restrict_of_ae (μ := volume) (s := Om) hg] with y hy hne
     exact hy (tsupport_agmonTailCutoff_subset x hr (subset_closure hne))
-  have hsign : ∀ᵐ y ∂volumeMeasureOn Om,
-      agmonTailCutoff x r y ≠ 0 →
-        q y * z.toH1Function.toFun y ≤
-          -(mu * z.toH1Function.toFun y ^ 2) := by
+  have hsign : ∀ᵐ y ∂volumeMeasureOn Om, agmonTailCutoff x r y ≠ 0 →
+        q y * z.toH1Function.toFun y ≤ -(mu * z.toH1Function.toFun y ^ 2) := by
     filter_upwards [hzero] with y hy hne
     rw [show q y = g y - mu * z.toH1Function.toFun y from rfl, hy hne]
     ring_nf
     exact le_rfl
   have heps : (0 : ℝ) < r / 8 := by linarith only [hr]
-  have hinner : ∀ y ∈ euclideanBall x (r₀ / 2),
-      agmonTailCutoff x r y = 1 := by
+  have hinner : ∀ y ∈ euclideanBall x (r₀ / 2), agmonTailCutoff x r y = 1 := by
     intro y hy
     apply agmonTailCutoff_eq_one x hr
     have hy' : euclideanSqDist y x < (r₀ / 2) ^ 2 := hy
     have hquarter : r₀ / 2 ≤ r / 4 := by
       calc
-        r₀ / 2 ≤ (r / 2) / 2 :=
-          (div_le_div_iff_of_pos_right (by norm_num)).2 hr₀r
+        r₀ / 2 ≤ (r / 2) / 2 := (div_le_div_iff_of_pos_right (by norm_num)).2 hr₀r
         _ = r / 4 := by ring
-    have hle : r₀ / 2 ≤ 3 * r / 4 :=
-      hquarter.trans (by linarith only [hr])
-    exact lt_of_lt_of_le hy'
-      (pow_le_pow_left₀ (by positivity : 0 ≤ r₀ / 2) hle 2)
+    have hle : r₀ / 2 ≤ 3 * r / 4 := hquarter.trans (by linarith only [hr])
+    exact lt_of_lt_of_le hy' (pow_le_pow_left₀ (by positivity : 0 ≤ r₀ / 2) hle 2)
   have hphase : ∀ y ∈ euclideanBall x (r₀ / 2),
       -(r / 4) ≤ inwardPhase x (r / 8) y := by
     intro y hy

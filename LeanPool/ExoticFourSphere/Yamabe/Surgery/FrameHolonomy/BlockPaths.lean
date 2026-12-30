@@ -151,11 +151,11 @@ private theorem radial_hex (b : Bool) (d e : Set Pants) (v : ℝ × ℝ)
   let f (z : I × Pants) := (1 - (z.1 : ℝ)) • z.2.coordinate + (z.1 : ℝ) • v
   have hc : Continuous f := by
     have h : Continuous (fun z : I × Pants => (z.1 : ℝ)) :=
-      continuous_subtype_val.comp continuous_fst
+      continuous_subtypeVal.comp continuous_fst
     exact ((continuous_const.sub h).smul (continuous_pt.comp continuous_snd)).add
       (h.smul continuous_const)
   have hf (z : I × Pants) (hz : z.2 ∈ d) : f z ∈ half :=
-    hex_subset_half (convex_hex (hd hz).1 hv (sub_nonneg.mpr z.1.2.2) z.1.2.1
+    hex_subset_half (convex_hex (hd hz).1 hv (sub_nonneg.mpr z.1.property.2) z.1.property.1
       (sub_add_cancel _ _))
   refine ⟨(panel b ∘ f), panel b v, ?_, ?_, ?_, ?_⟩
   · exact (continuousOn_panel b).comp hc.continuousOn fun z hz =>
@@ -163,19 +163,19 @@ private theorem radial_hex (b : Bool) (d e : Set Pants) (v : ℝ × ℝ)
   · intro x hx; simpa [f] using panel_pt (hd hx).2
   · intro x _; simp [f]
   intro t ht x hx
-  have tp : 0 < (t : ℝ) := lt_of_le_of_ne t.2.1 (unitInterval.coe_ne_zero.mpr ht).symm
+  have tp : 0 < (t : ℝ) := lt_of_le_of_ne t.property.1 (unitInterval.coe_ne_zero.mpr ht).symm
   have hh := hf (t, x) hx
   have hq (i : Fin 3) :
       q i (panel b (f (t, x))).coordinate = (1 - t)*q i x.coordinate + (t:ℝ)*q i v := by
     rw [pt_panel _ hh]
     dsimp [f]
     rw [q_add, q_smul, q_smul]
-  refine ha x hx t ⟨tp, t.2.2⟩ _ ⟨mem_interior_core.mpr fun i => ?_, panel_mem_side _ hh⟩ hq
+  refine ha x hx t ⟨tp, t.property.2⟩ _ ⟨mem_interior_core.mpr fun i => ?_, panel_mem_side _ hh⟩ hq
   rw [Function.comp_apply, hq]
   calc
     _ < (1-(t:ℝ))*1 + (t:ℝ)*1 :=
       add_lt_add_of_le_of_lt
-        (mul_le_mul_of_nonneg_left (mem_core_iff.mp (hd hx).1 i) (sub_nonneg.mpr t.2.2))
+        (mul_le_mul_of_nonneg_left (mem_core_iff.mp (hd hx).1 i) (sub_nonneg.mpr t.property.2))
         (mul_lt_mul_of_pos_left (hv' i) tp)
     _ = 1 := by ring
 

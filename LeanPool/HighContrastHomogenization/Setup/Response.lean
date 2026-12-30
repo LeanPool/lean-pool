@@ -49,7 +49,7 @@ variable {d : ℕ}
 variational coarse block matrix of the sample field. -/
 @[expose]
 def coarseBlock (U : Set (Vec d)) (a : CoeffSpace d) : BlockMat d :=
-  coarseBlockMatrix U ⇑a.1
+  coarseBlockMatrix U ⇑a.val
 
 /-- The deterministic annealed block `𝐀_bar(U) = E[𝐀(U; ·)]`, entrywise. -/
 @[expose]
@@ -87,7 +87,7 @@ def annealedContrast (P : Measure (CoeffSpace d)) (m : ℤ) : ℝ :=
 /-- The coarse response only sees the almost everywhere class of the field: its
 value at any representative of the sample is the same. -/
 theorem coarseBlock_eq_of_ae_eq {U : Set (Vec d)} (a : CoeffSpace d)
-    {f : CoeffField d} (hf : (⇑a.1 : Vec d → Mat d) =ᵐ[volume] f) :
+    {f : CoeffField d} (hf : (⇑a.val : Vec d → Mat d) =ᵐ[volume] f) :
     coarseBlock U a = coarseBlockMatrix U f :=
   coarseBlockMatrix_congr_of_ae_eq (ae_restrict_of_ae hf)
 
@@ -140,18 +140,18 @@ theorem isSymmetricBlockMat_coarseBlockMatrix (U : Set (Vec d)) (a : CoeffField 
 problem is nonnegative: every admissible competitor has nonnegative energy, so
 the infimum is nonnegative even where the Bochner integral is a junk value. -/
 theorem zero_le_Mu_coeffSpace (U : Set (Vec d)) (Q : BlockVec d) (a : CoeffSpace d) :
-    0 ≤ Mu U Q (⇑a.1) := by
+    0 ≤ Mu U Q (⇑a.val) := by
   refine le_Mu_of_forall_isBlockMuAdmissible ?_
   intro X _
-  have hell := a.2.ae_exists_isEllipticMatrix
-  have hnn : (0 : ℝ) ≤ ∫ x in U, blockEnergyDensity (⇑a.1) X x ∂volume := by
+  have hell := a.property.ae_exists_isEllipticMatrix
+  have hnn : (0 : ℝ) ≤ ∫ x in U, blockEnergyDensity (⇑a.val) X x ∂volume := by
     refine integral_nonneg_of_ae ?_
     filter_upwards [ae_restrict_of_ae hell] with x hx
     obtain ⟨lam, Lam, -, -, hx⟩ := hx
     have h := blockMatrixOfCoeff_quadratic_nonneg hx (X.eval x)
     have h2 : (0 : ℝ) ≤ (1 / 2 : ℝ) *
         blockVecDot (X.eval x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : Vec d → Mat d) x)) (X.eval x)) := by
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : Vec d → Mat d) x)) (X.eval x)) := by
       positivity
     simpa [blockEnergyDensity, blockCoeffField] using h2
   have hvol : (0 : ℝ) ≤ (volume U).toReal⁻¹ := inv_nonneg.2 ENNReal.toReal_nonneg

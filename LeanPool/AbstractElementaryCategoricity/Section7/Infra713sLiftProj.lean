@@ -107,7 +107,7 @@ theorem infra_713s_pi_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   have hfS : Finite (Σ s : Fin n, L.indexAt (ix s)) := inferInstance
   have hfJ0 : Finite joint0.idx := Finite.of_equiv (Σ s : Fin n, L.indexAt (ix s)) E0
   obtain ⟨joint0', eJ0, r0, hJ0ν, hr0, hR0⟩ := infra_713s_level_copy hW joint0
-    ((Cardinal.lt_aleph0_of_finite _).le.trans h0)
+    ((Cardinal.mk_lt_aleph0 _).le.trans h0)
   have hQ1 := infra_713s_sameGalois_pull hr0 hR0 hS0.symm
   have hlev0 := infra_713s_finite_to_level hW n (fun s => L.one (ix s)) hfin joint0 E0 hF0
     joint0' eJ0 r0 hr0 hR0
@@ -115,7 +115,7 @@ theorem infra_713s_pi_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     infra_713s_sg_congr (infra_612s_sameGalois_trans_equiv hQ1 E0.symm)
       (Equiv.ext fun t => rfl) (Equiv.ext fun t => E0.symm_apply_apply t)
   have hsub : #(L.subConcat n ix).idx < μ :=
-    (Cardinal.lt_aleph0_of_finite (Σ s : Fin n, L.indexAt (ix s))).trans_le h0
+    (Cardinal.mk_lt_aleph0 (Σ s : Fin n, L.indexAt (ix s))).trans_le h0
   have hTJ' := infra_713s_tiedFree_base_sameGalois f (L.subConcat n ix) joint0' hsub
     (eJ0.trans E0.symm) hQ2 _ _ hTJ
   have H := Hbc μ m2 hμ f hf n (fun s => L.one (ix s)) (fun s => ⟨rfl, hfin s⟩) joint0'

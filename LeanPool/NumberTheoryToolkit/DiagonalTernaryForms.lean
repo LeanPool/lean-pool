@@ -120,7 +120,7 @@ theorem forall_exists_ne_zero_sum_mul_sq_eq_zero_iff :
     (∀ a b c : F, a ≠ 0 → b ≠ 0 → c ≠ 0 →
       ∃ x y z : F, x ≠ 0 ∧ y ≠ 0 ∧ z ≠ 0 ∧ a * x ^ 2 + b * y ^ 2 + c * z ^ 2 = 0) ↔
     Fintype.card F ≠ 2 ∧ Fintype.card F ≠ 3 ∧ Fintype.card F ≠ 5 := by
-  have hcard := cast_card_eq_zero F
+  have hcard := Nat.cast_card_eq_zero F
   refine ⟨fun h ↦ ⟨fun hF ↦ ?_, fun hF ↦ ?_, fun hF ↦ ?_⟩, fun ⟨h2, h3, h5⟩ a b c ha hb hc ↦ ?_⟩
   · obtain ⟨x, y, z, hx, hy, hz, e⟩ := h 1 1 1 one_ne_zero one_ne_zero one_ne_zero
     have ex := pow_card_sub_one_eq_one x hx

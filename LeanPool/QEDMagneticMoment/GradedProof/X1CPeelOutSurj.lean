@@ -47,7 +47,7 @@ open Relation Finset
 variable {N N₁ N₂ nA : ℕ} {κ : Fin N → Wick.VertexKind} {e : Fin N₁ ⊕ Fin N₂ ≃ Fin N}
   (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inl 0) = .inr a) (hc : C₂.1.1 (.inr c) = .inl 0) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inl 0) = .inr a) (hc : C₂.val.1 (.inr c) = .inl 0) (he : IsShuffle e)
 
 include ha in
 theorem peelOut_attached_left (hA : ExternalsAttached (glueOut e C₁ C₂)) :
@@ -63,13 +63,13 @@ include hc in
 theorem peelOut_attached_right : ExternalsAttached C₂ := by
   refine ⟨fun i j h => ?_, fun i => i.elim0⟩
   rw [Subsingleton.elim i 0, Subsingleton.elim j 0] at h
-  exact Sum.inl_ne_inr (C₂.1.1.injective (h.trans hc.symm))
+  exact Sum.inl_ne_inr (C₂.val.1.injective (h.trans hc.symm))
 
 /-- The in-vertex of the glue is the in-vertex of the left piece. -/
 theorem peelOut_glueOut_in_eq {y₁ : Wick.FermionVertex (leftKinds κ e)}
-    (hy₁ : C₁.1.1 (.inr y₁) = .inl 0) {y : Wick.FermionVertex κ}
-    (hy : (glueOut e C₁ C₂).1.1 (.inr y) = .inl 0) : y = fvSplit κ e (.inl y₁) :=
-  Sum.inr_injective ((glueOut e C₁ C₂).1.1.injective
+    (hy₁ : C₁.val.1 (.inr y₁) = .inl 0) {y : Wick.FermionVertex κ}
+    (hy : (glueOut e C₁ C₂).val.1 (.inr y) = .inl 0) : y = fvSplit κ e (.inl y₁) :=
+  Sum.inr_injective ((glueOut e C₁ C₂).val.1.injective
     (hy.trans (peelOut_glueOut_in C₁ C₂ hy₁).symm))
 
 include ha hc he in
@@ -84,13 +84,13 @@ theorem peelOut_tadFree_left (hA₁ : ExternalsAttached C₁) (hT : PeelTadFree 
   have hends := L.ends_left (.inr p₁)
   rw [hg] at hends
   simp only [Line.ends, Prod.mk.injEq] at hends
-  have hwG : e (.inl w₁) = g.1.1 ∨ e (.inl w₁) = g.head.1 := by
+  have hwG : e (.inl w₁) = g.val.1 ∨ e (.inl w₁) = g.head.1 := by
     rcases hw₁ with rfl | rfl
     · exact .inl hends.1.symm
     · exact .inr hends.2.symm
   have hS : L.peelSet₁ {.inr g} = {.inr p₁} := by rw [← hg, L.peelSet₁_singleton]
   have hproj : ∀ v, tadComp (glueOut e C₁ C₂) g (e (.inl w₁)) v →
-      Sum.elim (fun s' => tadComp C₁ p₁ w₁ s') (fun _ => tadComp C₁ p₁ w₁ a.1) (e.symm v) := by
+      Sum.elim (fun s' => tadComp C₁ p₁ w₁ s') (fun _ => tadComp C₁ p₁ w₁ a.val) (e.symm v) := by
     intro v hv
     have := L.peel_proj_left (.inl ⟨rfl, rfl⟩) hv
     rw [hS] at this
@@ -136,12 +136,12 @@ theorem peelOut_notRedIn_left (hR : ¬ ∃ f, PeelInCut (glueOut e C₁ C₂) f)
 /-- Every external vertex of the out-leg glue is joined to the in-vertex without any line of
 `C₂`. -/
 theorem peelOut_ext_reach_in (hV₁ : VerticesConnected C₁)
-    {y₁ : Wick.FermionVertex (leftKinds κ e)} (hy₁ : C₁.1.1 (.inr y₁) = .inl 0)
+    {y₁ : Wick.FermionVertex (leftKinds κ e)} (hy₁ : C₁.val.1 (.inr y₁) = .inl 0)
     {S : Set (Line (glueOut e C₁ C₂))}
     (hS₁ : ∀ g, (lineSplitOut C₁ C₂ ha hc he).equiv (.inl g) ∉ S)
     (hSf : ∀ f : FermionLine (glueOut e C₁ C₂), (.inl f : Line _) ∉ S) {T : Fin N → Prop}
     (hext : PeelExtAt (glueOut e C₁ C₂) T) :
-    ∃ v, T v ∧ ReflTransGen (Joined (glueOut e C₁ C₂) S) v (e (.inl y₁.1)) := by
+    ∃ v, T v ∧ ReflTransGen (Joined (glueOut e C₁ C₂) S) v (e (.inl y₁.val)) := by
   have hy := peelOut_glueOut_in C₁ C₂ hy₁
   rcases hext with ⟨x, hx, hr⟩ | ⟨y, hy', hr⟩ | ⟨j, a', hj, hr⟩
   · exact ⟨_, hr, peel_reach_out_in hx hy hSf⟩
@@ -150,17 +150,17 @@ theorem peelOut_ext_reach_in (hV₁ : VerticesConnected C₁)
   · obtain ⟨a₁, -, ha'⟩ := peelOut_glueOut_photonExt C₁ C₂ hj
     refine ⟨_, hr, ?_⟩
     rw [ha']
-    exact (lineSplitOut C₁ C₂ ha hc he).peel_lift_left' hS₁ (hV₁ a₁.1 y₁.1)
+    exact (lineSplitOut C₁ C₂ ha hc he).peel_lift_left' hS₁ (hV₁ a₁.1 y₁.val)
 
 include ha hc he in
 /-- **The right piece of a minimally cut out-leg glue is 1PI.** -/
 theorem peelOut_onePI_right (hN : N₁ + N₂ = N) (hA : ExternalsAttached (glueOut e C₁ C₂))
     (hV : VerticesConnected (glueOut e C₁ C₂)) (hT : PeelTadFree (glueOut e C₁ C₂))
     (hmin : ∀ f', PeelOutCut (glueOut e C₁ C₂) f' →
-      N₂ ≤ (peelSide (glueOut e C₁ C₂) (.inl f') f'.1.1).card) : IsOnePI C₂ := by
+      N₂ ≤ (peelSide (glueOut e C₁ C₂) (.inl f') f'.val.val).card) : IsOnePI C₂ := by
   set L := lineSplitOut C₁ C₂ ha hc he with hL
-  have hb : (e (.inl a.1) = e (.inl a.1) ∧ e (.inr c.1) = e (.inr c.1)) ∨
-      (e (.inl a.1) = e (.inr c.1) ∧ e (.inr c.1) = e (.inl a.1)) := .inl ⟨rfl, rfl⟩
+  have hb : (e (.inl a.val) = e (.inl a.val) ∧ e (.inr c.val) = e (.inr c.val)) ∨
+      (e (.inl a.val) = e (.inr c.val) ∧ e (.inr c.val) = e (.inl a.val)) := .inl ⟨rfl, rfl⟩
   have hA₁ := peelOut_attached_left C₁ C₂ ha hA
   have hV₁ := L.peel_connected_left hb hV
   obtain ⟨y₁, hy₁⟩ := count_exists_in hA₁
@@ -173,14 +173,14 @@ theorem peelOut_onePI_right (hN : N₁ + N₂ = N) (hA : ExternalsAttached (glue
     have hends := L.ends_right (.inl f₂)
     rw [hF] at hends
     simp only [Line.ends, Prod.mk.injEq] at hends
-    have hright : ∀ v, ReflTransGen (Joined (glueOut e C₁ C₂) {.inl F}) F.1.1 v →
+    have hright : ∀ v, ReflTransGen (Joined (glueOut e C₁ C₂) {.inl F}) F.val.val v →
         ∃ r, e (.inr r) = v := by
       intro v hv
       obtain ⟨z, rfl⟩ := e.surjective v
       rcases z with s | r
       · refine absurd (peel_tail_reach_in F hbG hyG) fun h => ?_
         refine peel_sides_disjoint hbG h (hv.trans (L.peel_lift_left' (fun g hg => ?_)
-          (hV₁ s y₁.1)))
+          (hV₁ s y₁.val)))
         exact Sum.inl_ne_inr (L.equiv.injective ((Set.mem_singleton_iff.1 hg).trans hF.symm))
       · exact ⟨r, rfl⟩
     have hcut : PeelOutCut (glueOut e C₁ C₂) F := by
@@ -189,11 +189,11 @@ theorem peelOut_onePI_right (hN : N₁ + N₂ = N) (hA : ExternalsAttached (glue
       obtain ⟨a₁, -, ha'⟩ := peelOut_glueOut_photonExt C₁ C₂ hj
       rw [ha'] at hr'
       exact Sum.inr_ne_inl (e.injective hr')
-    have hsub : peelSide (glueOut e C₁ C₂) (.inl F) F.1.1 ⊂ (countLeftImage e)ᶜ := by
+    have hsub : peelSide (glueOut e C₁ C₂) (.inl F) F.val.val ⊂ (countLeftImage e)ᶜ := by
       refine ⟨fun v hv => peel_mem_compl_countLeftImage.2 (hright v (mem_peelSide.1 hv)),
         fun h => hbG ?_⟩
-      have ht : F.tail.1 ∈ (countLeftImage e)ᶜ := peel_mem_compl_countLeftImage.2
-        ⟨f₂.tail.1, hends.1.symm⟩
+      have ht : F.tail.val ∈ (countLeftImage e)ᶜ := peel_mem_compl_countLeftImage.2
+        ⟨f₂.tail.val, hends.1.symm⟩
       exact peel_reach_symm (mem_peelSide.1 (h ht))
     have hlt := card_lt_card hsub
     rw [card_compl_countLeftImage hN] at hlt
@@ -206,8 +206,8 @@ theorem peelOut_onePI_right (hN : N₁ + N₂ = N) (hA : ExternalsAttached (glue
     have hSf : ∀ f : FermionLine (glueOut e C₁ C₂),
         (.inl f : Line _) ∉ ({.inr g} : Set (Line (glueOut e C₁ C₂))) :=
       fun f hf => Sum.inl_ne_inr (Set.mem_singleton_iff.1 hf)
-    have key : ∀ w, (w = g.1.1 ∨ w = g.head.1) →
-        ReflTransGen (Joined (glueOut e C₁ C₂) {.inr g}) w (e (.inl y₁.1)) := by
+    have key : ∀ w, (w = g.val.1 ∨ w = g.head.1) →
+        ReflTransGen (Joined (glueOut e C₁ C₂) {.inr g}) w (e (.inl y₁.val)) := by
       intro w hw
       obtain ⟨v, hv, hr⟩ := peelOut_ext_reach_in C₁ C₂ ha hc he hV₁ hy₁ hS₁ hSf
         (hT g hbG w hw)
@@ -223,14 +223,14 @@ theorem peelOut_hsurj {M : ℕ} {κ' : Fin M → Wick.VertexKind} (g : Grading �
   obtain ⟨⟨hA, hV, hT⟩, hRI⟩ := hS
   obtain ⟨f, hf, hmin, -⟩ := peelOut_spec C hR
   obtain ⟨M₁, M₂, e', C₁', C₂', a', c', hN, he', hglue, ha', hc', hTe⟩ :=
-    peelOut_exists_glueOut C f (ReflTransGen (Joined C {(.inl f : Line C)}) f.1.1)
+    peelOut_exists_glueOut C f (ReflTransGen (Joined C {(.inl f : Line C)}) f.val.val)
       (fun l hl => ⟨fun h => h.tail (peel_joined_ends l hl),
         fun h => h.tail (peel_joined_symm (peel_joined_ends l hl))⟩) .refl
       (fun h => hf.1 (peel_reach_symm h)) (fun _ hx => peel_head_reach_out f hf.1 hx)
       (fun _ hy hT' => peel_sides_disjoint hf.1 (peel_tail_reach_in f hf.1 hy) hT') hf.2
       (fun i => hA.1 0 i)
   subst hglue
-  have hside : peelSide (glueOut e' C₁' C₂') (.inl f) f.1.1 = (countLeftImage e')ᶜ := by
+  have hside : peelSide (glueOut e' C₁' C₂') (.inl f) f.val.val = (countLeftImage e')ᶜ := by
     ext v
     rw [mem_peelSide, peel_mem_compl_countLeftImage, hTe]
   have hA₁ := peelOut_attached_left C₁' C₂' ha' hA

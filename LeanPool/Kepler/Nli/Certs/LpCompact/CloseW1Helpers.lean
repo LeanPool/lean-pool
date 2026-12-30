@@ -1412,15 +1412,13 @@ private theorem hasDerivAt_mPolyCore_simplex_four {y1 y2 y3 y6 t : ℝ}
     unfold mpPolyCore dM4_dx5 deltaX4; dsimp only [y4]; ring
 
 private theorem hasDerivAt_taum_simplex_second_deriv {y1 y2 y3 y6 t : ℝ}
-    (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3)
-    (hd : 0 < deltaY y1 y2 y3 (25 / 4 - y6 - t) t y6)
+    (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3) (hd : 0 < deltaY y1 y2 y3 (25 / 4 - y6 - t) t y6)
     (hu4 : 0 < upsX (y2 * y2) (y3 * y3) ((25 / 4 - y6 - t) * (25 / 4 - y6 - t)))
     (hu5 : 0 < upsX (y1 * y1) (y3 * y3) (t * t)) :
     let y4 := 25 / 4 - y6 - t
     HasDerivAt (fun s =>
         -(((25 / 4 - y6 - s) * mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 (25 / 4 - y6 - s) s y6)
-          /
-            (y2 * y3 * upsX (y2 * y2) (y3 * y3) ((25 / 4 - y6 - s) * (25 / 4 - y6 - s)) *
+          / (y2 * y3 * upsX (y2 * y2) (y3 * y3) ((25 / 4 - y6 - s) * (25 / 4 - y6 - s)) *
               Real.sqrt (deltaY y1 y2 y3 (25 / 4 - y6 - s) s y6))) +
         (s * mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 s y6 (25 / 4 - y6 - s)) /
             (y3 * y1 * upsX (y3 * y3) (y1 * y1) (s * s) *
@@ -1448,12 +1446,10 @@ private theorem hasDerivAt_taum_simplex_second_deriv {y1 y2 y3 y6 t : ℝ}
   have hsD_d : HasDerivAt (fun s => Real.sqrt (deltaY y1 y2 y3 (25 / 4 - y6 - s) s y6))
       (((-2 * y4) * d41 + (2 * t) * d42) / (2 * sD)) t := hD_d.sqrt (ne_of_gt hd)
   have hU4_d : HasDerivAt (fun s => upsX (y2 * y2) (y3 * y3) ((25 / 4 - y6 - s) * (25 / 4 - y6 -
-    s)))
-      (2 * (y2 * y2 + y3 * y3 - y4 * y4) * (-2 * y4)) t := by
-    have h : (fun s => upsX (y2 * y2) (y3 * y3) ((25 / 4 - y6 - s) * (25 / 4 - y6 - s))) =
-        fun s => 4 * (y2 * y2 * (y3 * y3)) -
-          (y2 * y2 + y3 * y3 - (25 / 4 - y6 - s) * (25 / 4 - y6 - s)) *
-          (y2 * y2 + y3 * y3 - (25 / 4 - y6 - s) * (25 / 4 - y6 - s)) := by
+    s))) (2 * (y2 * y2 + y3 * y3 - y4 * y4) * (-2 * y4)) t := by
+    have h : (fun s => upsX (y2 * y2) (y3 * y3) ((25 / 4 - y6 - s) * (25 / 4 - y6 - s))) = fun s
+        => 4 * (y2 * y2 * (y3 * y3)) - (y2 * y2 + y3 * y3 - (25 / 4 - y6 - s) * (25 / 4 - y6 - s))
+        * (y2 * y2 + y3 * y3 - (25 / 4 - y6 - s) * (25 / 4 - y6 - s)) := by
       funext s; unfold upsX; ring
     rw [h]
     have ha := (hc (y2 * y2 + y3 * y3)).sub hx4_d
@@ -1461,9 +1457,8 @@ private theorem hasDerivAt_taum_simplex_second_deriv {y1 y2 y3 y6 t : ℝ}
       (by simp only [Pi.sub_apply]; dsimp only [y4]; ring)
   have hU5_d : HasDerivAt (fun s => upsX (y3 * y3) (y1 * y1) (s * s))
       (2 * (y3 * y3 + y1 * y1 - t * t) * (2 * t)) t := by
-    have h : (fun s => upsX (y3 * y3) (y1 * y1) (s * s)) =
-        fun s => 4 * (y3 * y3 * (y1 * y1)) - (y3 * y3 + y1 * y1 - s * s) * (y3 * y3 + y1 * y1 - s *
-          s) := by
+    have h : (fun s => upsX (y3 * y3) (y1 * y1) (s * s)) = fun s => 4 * (y3 * y3 * (y1 * y1)) -
+        (y3 * y3 + y1 * y1 - s * s) * (y3 * y3 + y1 * y1 - s * s) := by
       funext s; unfold upsX; ring
     rw [h]
     have ha := (hc (y3 * y3 + y1 * y1)).sub hx5_d
@@ -1527,14 +1522,12 @@ private theorem hasDerivAt_taum_simplex_second_deriv {y1 y2 y3 y6 t : ℝ}
   rw [hU4_eq, hU5_eq, hU5_eq2]
   change -(((-1 * mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 +
         y4 * (-2 * y4 * mpPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 + 2 * t * dM4_dx5)) *
-      (y2 * y3 * U4 * sD) -
-      (y4 * mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6) *
+      (y2 * y3 * U4 * sD) - (y4 * mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6) *
         (y2 * y3 * (2 * (y2 * y2 + y3 * y3 - y4 * y4) * (-2 * y4)) * sD +
           y2 * y3 * U4 * ((-2 * y4 * d41 + 2 * t * d42) / (2 * sD)))) / (y2 * y3 * U4 * sD) ^ 2) +
     ((1 * mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4 +
         t * (2 * t * mpPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4 + -2 * y4 * dM5_dx4)) *
-      (y3 * y1 * U5 * sD) -
-      (t * mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4) *
+      (y3 * y1 * U5 * sD) - (t * mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4) *
         (y3 * y1 * (2 * (y3 * y3 + y1 * y1 - t * t) * (2 * t)) * sD +
           y3 * y1 * U5 * ((-2 * y4 * d41 + 2 * t * d42) / (2 * sD)))) / (y3 * y1 * U5 * sD) ^ 2 = _
   have hU4_ne : U4 ≠ 0 := ne_of_gt hu4
@@ -1584,14 +1577,12 @@ private theorem hasDerivAt_taum_simplex_second_deriv {y1 y2 y3 y6 t : ℝ}
     have hx3 : y3 * y3 = x3 := rfl
     rw [hM4_x, hM5_x, hdM4_x, hdM5_x]
     linear_combination (rho y1 * y2 * y3 * U4) * hr1 + (rho y2 * y1 * y3 * U5) * hr2 +
-      (rho y3 * y1 * y2) * hr3 +
-      (rho y1 * y2 * y3 * U4 * (-2 * U5 * d42)) * hx1 +
+      (rho y3 * y1 * y2) * hr3 + (rho y1 * y2 * y3 * U4 * (-2 * U5 * d42)) * hx1 +
       (rho y2 * y1 * y3 * U5 * (2 * U4 * d41)) * hx2 +
       (rho y3 * y1 * y2 * (8 * D * (U5 * x2 - U4 * x1))) * hx3
   have hpart4 : -(((-1 * mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 +
         y4 * (-2 * y4 * mpPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 + 2 * t * dM4_dx5)) *
-      (y2 * y3 * U4 * sD) -
-      (y4 * mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6) *
+      (y2 * y3 * U4 * sD) - (y4 * mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6) *
         (y2 * y3 * (2 * (y2 * y2 + y3 * y3 - y4 * y4) * (-2 * y4)) * sD +
           y2 * y3 * U4 * ((-2 * y4 * d41 + 2 * t * d42) / (2 * sD)))) / (y2 * y3 * U4 * sD) ^ 2) =
       -((mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 *
@@ -1604,8 +1595,7 @@ private theorem hasDerivAt_taum_simplex_second_deriv {y1 y2 y3 y6 t : ℝ}
     rw [hsD_sq]; ring
   have hpart5 : ((1 * mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4 +
         t * (2 * t * mpPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4 + -2 * y4 * dM5_dx4)) *
-      (y3 * y1 * U5 * sD) -
-      (t * mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4) *
+      (y3 * y1 * U5 * sD) - (t * mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4) *
         (y3 * y1 * (2 * (y3 * y3 + y1 * y1 - t * t) * (2 * t)) * sD +
           y3 * y1 * U5 * ((-2 * y4 * d41 + 2 * t * d42) / (2 * sD)))) / (y3 * y1 * U5 * sD) ^ 2 =
       -((mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4 *

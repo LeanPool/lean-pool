@@ -42,17 +42,17 @@ noncomputable def contractionAmplitude (e δ₁ δ₂ δm δ₃ m mγ Λ ε : �
     (C : Contraction κ) (p' p ℓ : Fin 4 → ℝ) (μ : Fin 4) : Matrix (Fin 4) (Fin 4) ℂ :=
   Matrix.of fun αe βe => ∑ α : FermionVertex κ → Fin 4, ∑ β : FermionVertex κ → Fin 4,
     ∑ lor : PhotonSlot κ → Fin 4,
-      (if (∀ j, C.1.1 none = some j → α j = αe) ∧ (∀ t, C.1.1 (some t) = none → β t = βe) ∧
-          (∀ a, C.1.2 none = some a → lor a = μ) then 1 else 0) *
+      (if (∀ j, C.val.1 none = some j → α j = αe) ∧ (∀ t, C.val.1 (some t) = none → β t = βe) ∧
+          (∀ a, C.val.2 none = some a → lor a = μ) then 1 else 0) *
         ((∏ t, vertexFactor e δ₁ δ₂ δm δ₃ m α β lor (psiMomentum C p' p ℓ)
             (photonMomentum C p' p ℓ) t) *
           (∏ f : FermionLine C, (1 / I) *
-            QED.OneLoop.electronPropagator m ε (lineMomentum C p' p ℓ (.inl f)) (β f.1)
-              (α ((C.1.1 (some f.1)).get (Option.ne_none_iff_isSome.mp f.2)))) *
+            QED.OneLoop.electronPropagator m ε (lineMomentum C p' p ℓ (.inl f)) (β f.val)
+              (α ((C.val.1 (some f.val)).get (Option.ne_none_iff_isSome.mp f.property)))) *
           ∏ g : PhotonLine C, (1 / I) *
-            QED.OneLoop.photonPropagator mγ Λ ε (lineMomentum C p' p ℓ (.inr g)) (lor g.1)
-              (lor ((C.1.2 (some g.1)).get
-                (Option.isSome_iff_exists.mpr (g.2.imp fun _ h => h.1)))))
+            QED.OneLoop.photonPropagator mγ Λ ε (lineMomentum C p' p ℓ (.inr g)) (lor g.val)
+              (lor ((C.val.2 (some g.val)).get
+                (Option.isSome_iff_exists.mpr (g.property.imp fun _ h => h.1)))))
 
 end QED.Wick
 

@@ -244,7 +244,7 @@ theorem affine_wall_concatenate_cell
       (LastPassage.AiryBridgeGraph.meshTime T m r.succ)) :
     LastPassage.AiryBridgeCellGluing.concatenate T hT m hm
       ⟨LastPassage.AiryBridgeCellGluing.physicalCells T hT m hm f, hf⟩
-      ((LastPassage.AiryBridgeCellGluing.cellHomeomorph T hT m hm r).symm x).1 =
+      ((LastPassage.AiryBridgeCellGluing.cellHomeomorph T hT m hm r).symm x).val =
         a * (x : ℝ) + b := by
   -- Evaluate the exact restriction on the physical cell, then use its affine formula.
   have h := congrArg (fun g => g x)

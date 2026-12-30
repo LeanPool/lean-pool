@@ -35,7 +35,7 @@ theorem lintegral_enorm_sub_natPow_le
       (2 : ℝ≥0∞) ^ p * (‖U ω‖ₑ ^ p + ‖V ω‖ₑ ^ p) := by
     have hnorm : ‖U ω - V ω‖ₑ ≤ ‖U ω‖ₑ + ‖V ω‖ₑ := by
       simpa only [sub_eq_add_neg, eNorm_neg] using eNorm_add_le (U ω) (-V ω)
-    apply (ENNReal.pow_le_pow_left hnorm).trans
+    apply (pow_le_pow_left hnorm p).trans
     simpa only [ENNReal.rpow_natCast] using
       ENNReal.add_rpow_le_two_rpow_mul_rpow_add_rpow ‖U ω‖ₑ ‖V ω‖ₑ (Nat.cast_nonneg p)
   calc
@@ -84,7 +84,7 @@ theorem continuous_process_sup_norm_moment_bound_scaled
   let d : ℝ≥0∞ := L ^ p * ((10 : ℝ≥0∞) * (4 : ℝ≥0∞) ^ q * S)
   have hL : L ≠ ∞ := ENNReal.mul_ne_top
     (ENNReal.add_ne_top.mpr ⟨by simp, ENNReal.mul_ne_top (by simp) (dyadicTailCoeff_lt_top hr).ne⟩)
-    (ENNReal.rpow_lt_top_of_nonneg (show 0 ≤ (r : ℝ) from r.2) (by simp)).ne
+    (ENNReal.rpow_lt_top_of_nonneg (show 0 ≤ (r : ℝ) from r.val_nonneg) (by simp)).ne
   have hS : S ≠ ∞ := dyadicBase_rpow_tsum_ne_top (by linarith only [hpr])
   have hpR : (1 : ℝ) ≤ p := by exact_mod_cast hp
   have ha : a ≠ ∞ := (ENNReal.rpow_lt_top_of_nonneg (sub_nonneg.mpr hpR) (by simp)).ne
@@ -100,7 +100,8 @@ theorem continuous_process_sup_norm_moment_bound_scaled
   have hD : ∀ᵐ ω ∂P, ∀ t : D, Z t ω = Y t ω := ae_all_iff.mpr fun t => hmatch t
   have hall : ∀ᵐ ω ∂P, (fun t => Z t ω) = (fun t => Y t ω) := by
     filter_upwards [hD, hholder] with ω hω hω'
-    exact hDdense.denseRange_val.equalizer (hcont ω) (hω'.continuous hr) (funext fun t => hω t)
+    exact hDdense.denseRange_subtypeVal.equalizer (hcont ω) (hω'.continuous hr)
+      (funext fun t => hω t)
   calc
     _ = ∫⁻ ω, (⨆ t, ‖Y t ω‖ₑ) ^ p ∂P := by
       apply lintegral_congr_ae

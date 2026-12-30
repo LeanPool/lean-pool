@@ -75,6 +75,44 @@ private theorem sum_ne_zero_of_sq (x y : ℂ) (h : y ^ 2 = x ^ 2 - 1) : x + y �
   rw [he, zero_mul] at hprod
   exact zero_ne_one hprod
 
+private theorem continuous_wcircle_of_height
+    (v : ℍ) (p : Fin 13 → ℍ) (z : ℝ → ℂ)
+    (Lc Wc : Fin 13 → ℝ → ℂ) (hZCont : Continuous z)
+    (hzNonzero : ∀ θ, z θ ≠ 0) (hLcCont : ∀ j, Continuous (Lc j))
+    (hLcExp : ∀ j θ, exp (Lc j θ) =
+      b1NativeHeightCosh v.re (p j) (z θ) + Wc j θ) :
+    ∀ j, Continuous (Wc j) := by
+  intro j
+  have hLc := hLcCont j
+  have hH : Continuous (fun θ => b1NativeHeightCosh v.re (p j) (z θ)) := by
+    have hpim : ((p j).im : ℂ) ≠ 0 := ofReal_ne_zero.mpr (p j).im_ne_zero
+    have hd : Continuous (fun θ => 2 * z θ * ((p j).im : ℂ)) :=
+      (continuous_const.mul hZCont).mul continuous_const
+    have hn : Continuous (fun θ =>
+        (((v.re - (p j).re : ℝ) : ℂ)^2 + (z θ)^2 + ((p j).im : ℂ)^2)) :=
+      (continuous_const.add (hZCont.pow 2)).add continuous_const
+    exact hn.div hd (fun θ => mul_ne_zero (mul_ne_zero (by norm_num) (hzNonzero θ)) hpim)
+  have hW : Wc j = fun θ => exp (Lc j θ) - b1NativeHeightCosh v.re (p j) (z θ) := by
+    funext θ
+    rw [hLcExp]
+    ring
+  rw [hW]
+  exact (continuous_exp.comp hLc).sub hH
+
+private theorem endpoint_log_difference
+    {t₀ : ℂ} {s ℓ D : Fin 13 → ℂ}
+    (J : Path (t₀, s, ℓ) (t₀, s, fun j => ℓ j + D j)) :
+    ∀ j, (J 0).2.1 j = s j ∧ (J 1).2.1 j = s j ∧
+      (J 0).2.2 j = ℓ j ∧ (J 1).2.2 j - (J 0).2.2 j = D j := by
+  intro j
+  have hW0 : (J 0).2.1 j = s j := congrArg (fun a => a.2.1 j) J.source
+  have hW1 : (J 1).2.1 j = s j := congrArg (fun a => a.2.1 j) J.target
+  have hL0 : (J 0).2.2 j = ℓ j := congrArg (fun a => a.2.2 j) J.source
+  have hL1 : (J 1).2.2 j = ℓ j + D j := congrArg (fun a => a.2.2 j) J.target
+  refine ⟨hW0, hW1, hL0, ?_⟩
+  rw [hL0, hL1]
+  ring
+
 /-- One actual based zero circle, with the signs of the two local
 logarithmic periods certified by the square roots at the stem endpoints. -/
 public theorem native_B1_fin13_based_zero_period
@@ -112,16 +150,9 @@ public theorem native_B1_fin13_based_zero_period
   intro p site center hi lo F H R Q t₀
   change (∀ j, s j ^ 2 = R j t₀) at hs
   change (∀ j, exp (ℓ j) = H j t₀ + s j) at hℓ
-  have hBundle := native_B1_fin13_forbidden_and_stem_lifts Γ u v k ha
-  change F.Finite ∧ (∀ z : ℂ, z ∉ F ↔ z ≠ 0 ∧ ∀ j, R j z ≠ 0) ∧
-    t₀ ∉ F ∧ (∀ w : ℂ, ∃ ρ : ℝ, 0 < ρ ∧ ∀ r : ℝ, 0 < r → r < ρ → circleMap w r 0 ∉ F) ∧
-    (∀ b : ℂ, b ∉ F → ∃ P : Path t₀ b, (∀ t : I, P t ∉ F) ∧
-      ∀ root : Fin 13 → ℂ, (∀ j, root j ^ 2 = R j t₀) →
-        ∃ W : Fin 13 → C(I, ℂ), (∀ j, W j 0 = root j) ∧
-          ∀ j (t : I), W j t ≠ 0 ∧ W j t ^ 2 = R j (P t)) at hBundle
-  have hF := hBundle.1
-  have hExact := hBundle.2.1
-  have hStems := hBundle.2.2.2.2
+  obtain ⟨hF, hExact, _, hStarts, hStems⟩ :=
+    native_B1_fin13_forbidden_and_stem_lifts Γ u v k ha
+  change (∀ z : ℂ, z ∉ F ↔ z ≠ 0 ∧ ∀ j, R j z ≠ 0) at hExact
   choose S hSA hS0 hSsq δ hδ hLocal using fun j : Fin 13 =>
     native_heightCosh_local_log_period_at_zero v.re (p j)
   have hQbind (j : Fin 13) (z : ℂ) (hn : z ≠ 0) : z * H j z = Q j z :=
@@ -184,18 +215,14 @@ public theorem native_B1_fin13_based_zero_period
   have hZE : z (2 * Real.pi) = z 0 := by
     simpa only [z, zero_add] using periodic_circleMap 0 r 0
   have hC1 (j : Fin 13) : Wc j (2 * Real.pi) = Wstem j 1 := by
-    unfold Wc U
-    rw [hZE]
-    exact hC0 j
+    unfold Wc U; rw [hZE]; exact hC0 j
   have hLcExp (j : Fin 13) (θ : ℝ) : exp (Lc j θ) = H j (z θ) + Wc j θ := by
     have he := hLocalExp j θ
     by_cases hb : sign j
     · simp only [Lc, Wc, ite_eq_left hb]; exact he.1
     · simp only [Lc, Wc, ite_eq_right hb]; exact he.2.trans (sub_eq_add_neg _ _)
   have hDexp (j : Fin 13) : exp (D j) = 1 := by
-    by_cases hb : sign j
-    · simp [D, hb, exp_neg, exp_two_pi_mul_I]
-    · simp [D, hb, exp_two_pi_mul_I]
+    by_cases hb : sign j <;> simp [D, hb, exp_neg, exp_two_pi_mul_I]
   have hDdiff (j : Fin 13) : Lc j (2 * Real.pi) - Lc j 0 = D j := by
     by_cases hb : sign j
     · simp only [Lc, D, ite_eq_left hb]; exact hPlusD j
@@ -208,8 +235,7 @@ public theorem native_B1_fin13_based_zero_period
     rw [exp_sub, hStem, ← hC0, ← hLcExp]
     exact div_self (exp_ne_zero _)
   have hFixExp (j : Fin 13) (θ : ℝ) : exp (Lfix j θ) = H j (z θ) + Wc j θ := by
-    unfold Lfix
-    rw [exp_add, hKexp, mul_one, hLcExp]
+    unfold Lfix; rw [exp_add, hKexp, mul_one, hLcExp]
   have hFix0 (j : Fin 13) : Lfix j 0 = Lstem j 1 := by unfold Lfix K; ring
   have hFix1 (j : Fin 13) : Lfix j (2 * Real.pi) = Lstem j 1 + D j := by
     rw [← hDdiff]; unfold Lfix K; ring
@@ -230,19 +256,8 @@ public theorem native_B1_fin13_based_zero_period
     by_cases hb : sign j
     · simp only [Lc, ite_eq_left hb]; exact hPlusC j
     · simp only [Lc, ite_eq_right hb]; exact hMinusC j
-  have hWcCont (j : Fin 13) : Continuous (Wc j) := by
-    have hj : Wc j = fun θ => exp (Lc j θ) - H j (z θ) := by
-      funext θ; rw [hLcExp]; ring
-    have hpim : ((p j).im : ℂ) ≠ 0 := ofReal_ne_zero.mpr (p j).im_ne_zero
-    have hd : Continuous (fun θ => 2 * z θ * ((p j).im : ℂ)) :=
-      (continuous_const.mul hZCont).mul continuous_const
-    have hn : Continuous (fun θ =>
-        (((v.re - (p j).re : ℝ) : ℂ)^2 + (z θ)^2 + ((p j).im : ℂ)^2)) :=
-      (continuous_const.add (hZCont.pow 2)).add continuous_const
-    have hH : Continuous (fun θ => H j (z θ)) :=
-      hn.div hd (fun θ => mul_ne_zero (mul_ne_zero (by norm_num) (hzNonzero θ)) hpim)
-    rw [hj]
-    exact (continuous_exp.comp (hLcCont j)).sub hH
+  have hWcCont : ∀ j, Continuous (Wc j) := continuous_wcircle_of_height v p z Lc Wc hZCont
+    hzNonzero hLcCont (fun j θ => by simpa [H] using hLcExp j θ)
   let cset : Set (ℂ × ((Fin 13 → ℂ) × (Fin 13 → ℂ))) :=
     {a | a.1 ∉ F ∧ ∀ j, a.2.1 j ≠ 0 ∧ a.2.1 j ^ 2 = R j a.1 ∧
       exp (a.2.2 j) = H j a.1 + a.2.1 j}
@@ -270,7 +285,7 @@ public theorem native_B1_fin13_based_zero_period
   have backward : JoinedIn cset (b, q, bend) (t₀, s, term) := (stems D hDexp).symm
   have arc : JoinedIn cset (b, q, fun j => Lstem j 1) (b, q, bend) := by
     let θ (t : I) := 2 * Real.pi * (t : ℝ)
-    have hθ : Continuous θ := continuous_const.mul continuous_subtype_val
+    have hθ : Continuous θ := continuous_const.mul continuous_subtypeVal
     have hθ₀ : θ 0 = 0 := by simp [θ]
     have hθ₁ : θ 1 = 2 * Real.pi := by simp [θ]
     let f (t : I) := (z (θ t), (fun j => Wc j (θ t)), fun j => Lfix j (θ t))
@@ -295,14 +310,7 @@ public theorem native_B1_fin13_based_zero_period
     (continuous_apply j).comp (continuous_snd.comp (continuous_snd.comp J.continuous))⟩
   have hEnd : ∀ j, W j 0 = s j ∧ W j 1 = s j ∧ L j 0 = ℓ j ∧
       L j 1 - L j 0 = D j := by
-    intro j
-    have hW0 : W j 0 = s j := congrArg (fun a => a.2.1 j) J.source
-    have hW1 : W j 1 = s j := congrArg (fun a => a.2.1 j) J.target
-    have hL0 : L j 0 = ℓ j := congrArg (fun a => a.2.2 j) J.source
-    have hL1 : L j 1 = ℓ j + D j := congrArg (fun a => a.2.2 j) J.target
-    refine ⟨hW0, hW1, hL0, ?_⟩
-    rw [hL0, hL1]
-    ring
+    simpa [W, L] using (endpoint_log_difference (J := J))
   refine ⟨sign, r, S, Pstem.toContinuousMap, Wstem, hr, Pstem.source, Pstem.target,
     hStemAvoid, ?_, hStemValues, P, fun t => (hJ t).1, W, L, hEnd, fun j t => (hJ t).2 j⟩
   intro j

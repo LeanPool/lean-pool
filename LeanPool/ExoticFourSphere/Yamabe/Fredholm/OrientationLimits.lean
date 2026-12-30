@@ -153,7 +153,7 @@ variable [FiniteDimensional ℝ V] {c : X → V →L[ℝ] F} {C : V →L[ℝ] F}
 theorem tendsto_clm_finiteDimensional (h : ∀ v, Tendsto (fun i => c i v) l (𝓝 (C v))) :
     Tendsto c l (𝓝 C) := by
   let b := Module.finBasis ℝ V
-  let a j := smulRightL ℝ V F (b.coord j).toContinuousLinearMap
+  let a j := smulRightL ℝ ℝ ℝ V F (b.coord j).toContinuousLinearMap
   have eq (D : V →L[ℝ] F) : ∑ j, a j (D (b j)) = D := by
     apply ContinuousLinearMap.ext
     intro v

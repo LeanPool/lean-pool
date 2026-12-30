@@ -32,10 +32,10 @@ def massFourier (z : ℂ) (hz : ‖z‖ = 1) : Mass →L[ℝ] ℂ :=
   LinearMap.mkContinuous
     { toFun := fun f ↦ ∑' k : ℤ, (f k : ℂ) * z ^ k
       map_add' f g := by
-        simp only [lp.coeFn_add, Pi.add_apply, Complex.ofReal_add, add_mul]
+        simp only [FunLike.coe_add, Pi.add_apply, Complex.ofReal_add, add_mul]
         exact (summable_fourier_term hz f).tsum_add (summable_fourier_term hz g)
       map_smul' r f := by
-        simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, Complex.ofReal_mul, mul_assoc,
+        simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, Complex.ofReal_mul, mul_assoc,
           Complex.real_smul, tsum_mul_left, RingHom.id_apply] }
     1 (fun f ↦ by
       change ‖∑' k : ℤ, (f k : ℂ) * z ^ k‖ ≤ 1 * ‖f‖

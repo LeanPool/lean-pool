@@ -36,8 +36,8 @@ theorem preconnected_image {α β : Type} {G : SimpleGraph α} {H : SimpleGraph 
   subst hs
   rintro ⟨_, a, ha, rfl⟩ ⟨_, b, hb, rfl⟩
   let ψ : G.induce X →g H.induce (φ '' X) :=
-    { toFun := fun x => ⟨φ x.1, x.1, x.2, rfl⟩
-      map_rel' := fun {x y} h => hadj _ x.2 _ y.2 h }
+    { toFun := fun x => ⟨φ x.val, x.val, x.property, rfl⟩
+      map_rel' := fun {x y} h => hadj _ x.property _ y.property h }
   exact (h ⟨a, ha⟩ ⟨b, hb⟩).map ψ
 
 variable {S Shat : Type} [TopologicalSpace S] [T2Space S] [TopologicalSpace Shat] [T2Space Shat]

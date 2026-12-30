@@ -98,8 +98,8 @@ of `U \ 𝒦` ([Jas26a, Section 3.2]).
 def LeafHom : Prop :=
   ∀ ℓ : X.B.Leaf,
     Hor X.B ℓ →
-      AlignM.OHomV X.U (⋃ i, KK X.K X.p i) (run X.Z ℓ.1 0 (X.Z.N ℓ.1 - 1))
-        (AlignM.leaf X.D ℓ.1.1)
+      AlignM.OHomV X.U (⋃ i, KK X.K X.p i) (run X.Z ℓ.val 0 (X.Z.N ℓ.val - 1))
+        (AlignM.leaf X.D ℓ.val.1)
 
 lemma V_sub : X.F^[8 * X.p] ⁻¹' X.U ⊆ X.U := iter_sub (subset_closure.trans X.pp.sub) _
 
@@ -108,21 +108,21 @@ theorem whole0_of (hDC : Pseudo.DiskChart) (hL : X.LeafHom) : X.Whole0 :=
   by
   classical
   intro ℓ hℓ
-  have hr := runs_zero X.Z ℓ.2
-  have hr0 : ((0 : ℕ), X.Z.N ℓ.1 - 1) ∈ runs X.Z (Ct X.R 0) ℓ.1 :=
+  have hr := runs_zero X.Z ℓ.property
+  have hr0 : ((0 : ℕ), X.Z.N ℓ.val - 1) ∈ runs X.Z (Ct X.R 0) ℓ.val :=
     by rw [hr]; exact List.mem_singleton_self _
-  obtain ⟨h1, h2⟩ := X.Z.run_path X.T X.H hDC ℓ.2 (X.hor_some hℓ) (Nat.zero_le _) hr0
+  obtain ⟨h1, h2⟩ := X.Z.run_path X.T X.H hDC ℓ.property (X.hor_some hℓ) (Nat.zero_le _) hr0
   have eT : Tn X.F (KK X.K X.p) 0 = ⋃ i, KK X.K X.p i := rfl
   set γ :=
-    run X.Z ℓ.1 0
-      (X.Z.N ℓ.1 - 1)
+    run X.Z ℓ.val 0
+      (X.Z.N ℓ.val - 1)
         -- the run is not trivial
   have hnt : ¬AlignM.OTriv (X.F^[8 * X.p] ⁻¹' X.U) (Tn X.F (KK X.K X.p) 0) γ := fun ht =>
-    (X.ess ℓ.1.1).2 fun O hO hK =>
+    (X.ess ℓ.val.1).2 fun O hO hK =>
       by
       obtain ⟨δ, hδ, hδO⟩ := ht O hO hK
       exact ⟨δ, (hL ℓ hℓ).symm.trans (hδ.mono X.V_sub), hδO⟩
-  have hnr : nruns X.Z 0 ℓ.1 = [((0 : ℕ), X.Z.N ℓ.1 - 1)] := by
+  have hnr : nruns X.Z 0 ℓ.val = [((0 : ℕ), X.Z.N ℓ.val - 1)] := by
     unfold nruns
     rw [hr]
     simp only [decide_not, List.filter_eq_self, List.mem_cons, List.not_mem_nil, or_false,
@@ -133,7 +133,7 @@ theorem whole0_of (hDC : Pseudo.DiskChart) (hL : X.LeafHom) : X.Whole0 :=
     rw [hnr]
     rfl
   refine ⟨htl, ?_⟩
-  have hnr0 : nrun X.Z 0 ℓ.1 0 = ((0 : ℕ), X.Z.N ℓ.1 - 1) := by
+  have hnr0 : nrun X.Z 0 ℓ.val 0 = ((0 : ℕ), X.Z.N ℓ.val - 1) := by
     unfold nrun
     rw [hnr]
     rfl
@@ -142,17 +142,17 @@ theorem whole0_of (hDC : Pseudo.DiskChart) (hL : X.LeafHom) : X.Whole0 :=
   have hx := rep_spec (AlignM.Rd.exists_ Y (X.lands 0) h1 h2)
   have e1 := X.hmk.near (8 * X.p) le_rfl γ h1 h2
   have e2 := X.hmk.base.dn_ohom (hL ℓ hℓ)
-  have e3 := (X.hx.read ℓ.1.1).hom
+  have e3 := (X.hx.read ℓ.val.1).hom
   have e4 :
     AlignM.OHom (AlignM.DT X.a X.p 0)
       (AlignM.op (rep (X.kk (8 * X.p) 0) (AlignM.DT X.a X.p 0) γ))
-      (AlignM.op (X.x ℓ.1.1)) :=
+      (AlignM.op (X.x ℓ.val.1)) :=
     hx.hom.symm.trans (e1.trans (e2.trans e3))
-  have e5 := (X.lands 0).uniq _ _ hx.proper (X.hx.read ℓ.1.1).proper e4
+  have e5 := (X.lands 0).uniq _ _ hx.proper (X.hx.read ℓ.val.1).proper e4
   have e6 := AlignM.hom_inc hS hBJ X.φ X.Mo e5
   have e7 : X.ts 0 ℓ 0 = AlignM.inc.comp (rep (X.kk (8 * X.p) 0) (AlignM.DT X.a X.p 0) γ) :=
     by unfold Act.ts tseg; rw [hnr0]
-  have e8 : X.mark (X.arc ℓ) = AlignM.inc.comp (X.x ℓ.1.1) := by
+  have e8 : X.mark (X.arc ℓ) = AlignM.inc.comp (X.x ℓ.val.1) := by
     simp [Act.mark, Act.arc, AlignM.mk]; rfl
   rw [e7, e8]; exact e6
 

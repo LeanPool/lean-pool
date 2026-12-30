@@ -98,7 +98,7 @@ abbrev WhitneyEquivalent (K : Type v) :
 
 theorem whitneyEquivalent_equivalence :
     Equivalence (WhitneyEquivalent.{u, v, w} K) :=
-  Relation.EqvGen.is_equivalence _
+  Relation.EqvGen.equivalence _
 
 /-- Every equivalence relation containing the elementary operations contains
     their generated closure. -/

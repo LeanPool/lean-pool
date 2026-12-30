@@ -117,7 +117,7 @@ private theorem s5_card_ff_v_eq {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 ×
 private theorem s5_localFan_not_empty_ff {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     (h : LocalFan V E FF) : FF ≠ ∅ := by
   obtain ⟨_, x, _, hFF, _, _⟩ := h
-  exact Set.nonempty_iff_ne_empty.mp ⟨x, hFF ▸ mem_orbitMap_self _ x⟩
+  exact Set.ne_empty_iff_nonempty.mpr ⟨x, hFF ▸ mem_orbitMap_self _ x⟩
 
 private theorem s5_orbit_map_explicit {V : Set V3} {E : Set (Set V3)}
     {FF : Set (V3 × V3)} (h : LocalFan V E FF) (hedge : ∀ v ∈ V, ∃ w, {v, w} ∈ E) (v w : V3)
@@ -190,7 +190,7 @@ theorem FAN_PERIMETER {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     (h : LocalFan V E FF) (hedge : ∀ v ∈ V, ∃ w, {v, w} ∈ E) :
     fanPerimeter V E FF = setSum V (fun v : V3 => arcV (0 : V3) v (rhoNode1 FF v)) := by
   have h2 := localFanP2.of_LocalFan_noIso h hedge
-  obtain ⟨d, hdFF⟩ : FF.Nonempty := Set.nonempty_iff_ne_empty.mpr (s5_localFan_not_empty_ff h)
+  obtain ⟨d, hdFF⟩ : FF.Nonempty := Set.ne_empty_iff_nonempty.mp (s5_localFan_not_empty_ff h)
   have hv : d.1 ∈ V := (WRGCVDR_BIJ h2).1 hdFF
   obtain ⟨p, hp0, -, hdis, hcover, hcard⟩ := s5_orbit_cycle (fun z hz => WRGCVDR_ORBIT h2 z hz) hv
   have hVfin : V.Finite := hcover ▸ (Set.finite_Iio p).image (fun n : ℕ => (rhoNode1P2 FF)^[n] d.1)
@@ -215,7 +215,7 @@ private theorem s5_fan_perimeter_le_2pi_of_card_le {V : Set V3} {E : Set (Set V3
     (hed : ∀ v ∈ V, ∃ w, {v, w} ∈ E) (hcard : V.ncard ≤ 2) :
     fanPerimeter V E FF ≤ 2 * Real.pi := by
   have h2 := localFanP2.of_LocalFan_noIso h.1 hed
-  obtain ⟨d0, hd0⟩ : FF.Nonempty := Set.nonempty_iff_ne_empty.mpr (s5_localFan_not_empty_ff h.1)
+  obtain ⟨d0, hd0⟩ : FF.Nonempty := Set.ne_empty_iff_nonempty.mp (s5_localFan_not_empty_ff h.1)
   rw [FAN_PERIMETER_INVARIANT h.1 hed d0.1 ((WRGCVDR_BIJ h2).1 hd0), s5_card_ff_v_eq h2]
   refine (Finset.sum_le_sum fun _ _ => Real.arccos_le_pi _).trans ?_
   refine (Finset.sum_le_sum_of_subset_of_nonneg (t := Finset.range 2)
@@ -1507,7 +1507,7 @@ theorem FAN_PERIMETER_LE_2PI_of_fully_surrounded {V : Set V3} {E : Set (Set V3)}
   have hk3 : 3 ≤ V.ncard := by omega
   have h2 : localFanP2 V E FF := localFanP2.of_LocalFan_noIso hcl.1 hedge
   have hfan := hcl.1.1; obtain ⟨-, -, -, -, -, hsubFF, -⟩ := localFan_data hcl.1
-  obtain ⟨d0, hd0⟩ : FF.Nonempty := Set.nonempty_iff_ne_empty.mpr (s5_localFan_not_empty_ff hcl.1)
+  obtain ⟨d0, hd0⟩ : FF.Nonempty := Set.ne_empty_iff_nonempty.mp (s5_localFan_not_empty_ff hcl.1)
   have hv0V : d0.1 ∈ V := (WRGCVDR_BIJ h2).1 hd0
   set k := V.ncard; have hk0 : 0 < k := by omega
   set v : ℕ → V3 := fun i => (rhoNode1 FF)^[i] d0.1
@@ -1522,8 +1522,8 @@ theorem FAN_PERIMETER_LE_2PI_of_fully_surrounded {V : Set V3} {E : Set (Set V3)}
   have hVfin : V.Finite := hfan.2.2.1.1
   have hv_ne0 : ∀ i, v i ≠ 0 := fun i h0 => hfan.2.2.2.1 (h0 ▸ hv_mem i)
   have hv_inj : ∀ a b, a % k ≠ b % k → v a ≠ v b := by
-    let f : Fin k → {x // x ∈ hVfin.toFinset} := fun i => ⟨v i.1, hVfin.mem_toFinset.mpr (hv_mem
-      i.1)⟩
+    let f : Fin k → {x // x ∈ hVfin.toFinset} := fun i => ⟨v i.val, hVfin.mem_toFinset.mpr (hv_mem
+      i.val)⟩
     have hf : Function.Surjective f := by
       rintro ⟨x, hx⟩
       obtain ⟨i, hik, hxi⟩ :=

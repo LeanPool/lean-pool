@@ -29,15 +29,15 @@ theorem TilingLatticeInclusion (C : BandCircle) :
 -- BODY
   have hmatrix :
       CircleMatrix C =
-        let c : ℝ := C.1.1.1
-        let x : ℝ := C.1.1.2.re
-        let y : ℝ := C.1.1.2.im
+        let c : ℝ := C.val.val.1
+        let x : ℝ := C.val.val.2.re
+        let y : ℝ := C.val.val.2.im
         (2 * c)⁻¹ • ![![1 + x, y], ![y, 1 - x]] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [CircleMatrix, BandCircleEuclideanData]
     all_goals field_simp
-  by_cases hc : C.1.1.1 = 1
+  by_cases hc : C.val.val.1 = 1
   · have parity : ∀ q : Fin 4 → CircleCoordinates, SemiProperQuadruple q →
         ∀ j : Fin 4, ∃ a b : ℤ,
           (q j).2.re = 1 + 2 * a ∧
@@ -76,10 +76,10 @@ theorem TilingLatticeInclusion (C : BandCircle) :
     · intro u hu
       unfold IntegralityLattice
       intro i
-      obtain ⟨q, hq, j, hj⟩ := C.1.2.2
+      obtain ⟨q, hq, j, hj⟩ := C.val.property.2
       obtain ⟨a, b, ha, hb⟩ := parity q hq j
-      have hxr : C.1.1.2.re = 1 + 2 * a := by simpa [hj] using ha
-      have hxi : C.1.1.2.im = 2 * b := by simpa [hj] using hb
+      have hxr : C.val.val.2.re = 1 + 2 * a := by simpa [hj] using ha
+      have hxi : C.val.val.2.im = 2 * b := by simpa [hj] using hb
       fin_cases i
       · refine ⟨u.re + a * u.re + b * u.im, ?_⟩
         simp [hmatrix, Matrix.mulVec, hc, hxr, hxi]

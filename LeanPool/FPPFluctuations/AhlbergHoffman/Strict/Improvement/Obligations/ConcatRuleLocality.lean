@@ -67,27 +67,27 @@ theorem concatRule_locality (n : ℕ+) (frame : Plane ≃L[ℝ] (Fin 2 → ℝ))
     (γ : Config → grid.Walk 0 z)
     (E₀ : Set Edge)
     (hγ : ∀ w : grid.Walk 0 z, MeasurableSet[MeasurableSpace.comap
-      (fun ω : Config => fun e : E₀ => ω e.1) inferInstance] {ω | γ ω = w})
-    (hball : ∀ e ∈ E₀, ∀ v ∈ e.1, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      (fun ω : Config => fun e : E₀ => ω e.val) inferInstance] {ω | γ ω = w})
+    (hball : ∀ e ∈ E₀, ∀ v ∈ e.val, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
       ‖frame ((1 / (n : ℝ)) • (toPlane v - θ • toPlane z))‖ ≤ 10)
     (rule : Config → ParametrizedWalk)
     (hrule : ∀ ω : Config, ∃ S : ℤ → ℤ, S 0 = 0 ∧
       (∀ k : ℤ, S (k + 1) = S k + ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℤ)) ∧
       (∀ (k : ℤ) (j : ℕ), j ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length →
-        (rule ω).1.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
+        (rule ω).val.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
       (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-        (rule ω).1.2 u =
+        (rule ω).val.2 u =
           ((k : ℝ) + (u - S k) / ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℝ)) / m)) :
     ∀ (a b : ℝ) (hab : a ≤ b),
       letI := U.sampleMeasurable
       let tube : Set Plane := {x | ∃ t ∈ Icc a b, ‖frame (x - t • d)‖ ≤ 10}
-      let E : Set Edge := {e | ∃ x y : ℤ × ℤ, e.1 = s(x, y) ∧
+      let E : Set Edge := {e | ∃ x y : ℤ × ℤ, e.val = s(x, y) ∧
         ∃ t : unitInterval,
           (1 / (n : ℝ)) • ((1 - (t : ℝ)) • toPlane x + (t : ℝ) • toPlane y) ∈ tube}
       let J : Set U.Index := {i | (1 / (n : ℝ)) • U.location i ∈ tube}
       Measurable[MeasurableSpace.comap
         (fun q : Config × (U.Index → U.Sample) =>
-          ((fun e : E => q.1 e.1), fun i : J => q.2 i.1)) inferInstance, borel _]
+          ((fun e : E => q.1 e.val), fun i : J => q.2 i.val)) inferInstance, borel _]
         (fun q : Config × (U.Index → U.Sample) => roadRecord (rule q.1) a b hab) := by
   intro a b hab
   exact ConcatRuleLocalityAux.locality_core n frame d U m hm z hzd γ E₀ hγ hball rule a b hab

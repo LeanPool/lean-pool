@@ -30,20 +30,20 @@ namespace LPP.GeodesicGeometry
 
 private def supportObjective (g : Quadrant → ℝ) (h : SupportTilt g)
     (z : ℝ × ℝ) : ℝ :=
-  quadrantExtension g z + (h.1.1 * z.1 + h.1.2 * z.2)
+  quadrantExtension g z + (h.val.1 * z.1 + h.val.2 * z.2)
 
 private theorem supportObjective_isMaxOn
     (g : Quadrant → ℝ) (ξ : InteriorDirection) (h : SupportTilt g)
-    (hξ : SupportsAt g ξ h.1) :
+    (hξ : SupportsAt g ξ h.val) :
     IsMaxOn (supportObjective g h) (quadrantInclusion '' closedUnitDirections)
-      (quadrantInclusion ξ.1) := by
+      (quadrantInclusion ξ.val) := by
   rw [isMaxOn_iff]
   intro z hz
   rcases hz with ⟨q, hq, rfl⟩
   -- The support inequality says the affine-adjusted shape is maximal at ξ.
   have hsupp := hξ q
-  change (-h.1.1) * ((ξ.1.1 : ℝ) - (q.1 : ℝ)) +
-      (-h.1.2) * ((ξ.1.2 : ℝ) - (q.2 : ℝ)) ≤ g ξ.1 - g q at hsupp
+  change (-h.val.1) * ((ξ.val.1 : ℝ) - (q.1 : ℝ)) +
+      (-h.val.2) * ((ξ.val.2 : ℝ) - (q.2 : ℝ)) ≤ g ξ.val - g q at hsupp
   simp only [supportObjective, quadrantExtension_quadrantInclusion]
   simp only [quadrantInclusion]
   nlinarith
@@ -53,35 +53,35 @@ private theorem supportFace_eq_singleton_of_strictConcavity
     (hstrict : StrictConcaveOn ℝ (quadrantInclusion '' closedUnitDirections)
       (quadrantExtension g))
     (ξ : InteriorDirection) (h : SupportTilt g)
-    (hξ : SupportsAt g ξ h.1) :
+    (hξ : SupportsAt g ξ h.val) :
     supportFace g h = {ξ} := by
   -- Adding a linear functional preserves strict concavity on the direction set.
   have hlinear : ConcaveOn ℝ (quadrantInclusion '' closedUnitDirections)
-      (fun z : ℝ × ℝ => h.1.1 * z.1 + h.1.2 * z.2) := by
+      (fun z : ℝ × ℝ => h.val.1 * z.1 + h.val.2 * z.2) := by
     refine ⟨hstrict.1, ?_⟩
     intro x hx y hy a b ha hb hab
-    change a * (h.1.1 * x.1 + h.1.2 * x.2) +
-        b * (h.1.1 * y.1 + h.1.2 * y.2) ≤
-      h.1.1 * (a * x.1 + b * y.1) + h.1.2 * (a * x.2 + b * y.2)
+    change a * (h.val.1 * x.1 + h.val.2 * x.2) +
+        b * (h.val.1 * y.1 + h.val.2 * y.2) ≤
+      h.val.1 * (a * x.1 + b * y.1) + h.val.2 * (a * x.2 + b * y.2)
     nlinarith
   have hFstrict : StrictConcaveOn ℝ (quadrantInclusion '' closedUnitDirections)
       (supportObjective g h) := by
     unfold supportObjective
     exact hstrict.add_concaveOn hlinear
-  have hξmem : quadrantInclusion ξ.1 ∈ quadrantInclusion '' closedUnitDirections := by
-    exact ⟨ξ.1, ξ.2.2.2, rfl⟩
+  have hξmem : quadrantInclusion ξ.val ∈ quadrantInclusion '' closedUnitDirections := by
+    exact ⟨ξ.val, ξ.property.2.2, rfl⟩
   -- Two contact directions would be two maxima of a strictly concave function.
   apply Set.ext
   intro η
   constructor
   · intro hη
-    have hηsupport : SupportsAt g η h.1 := hη
-    have hηmem : quadrantInclusion η.1 ∈ quadrantInclusion '' closedUnitDirections := by
-      exact ⟨η.1, η.2.2.2, rfl⟩
+    have hηsupport : SupportsAt g η h.val := hη
+    have hηmem : quadrantInclusion η.val ∈ quadrantInclusion '' closedUnitDirections := by
+      exact ⟨η.val, η.property.2.2, rfl⟩
     have hηmax := supportObjective_isMaxOn g η h hηsupport
     have hξmax := supportObjective_isMaxOn g ξ h hξ
     have hpoints := hFstrict.eq_of_isMaxOn hηmax hξmax hηmem hξmem
-    have hcoords : η.1 = ξ.1 := by
+    have hcoords : η.val = ξ.val := by
       have hcoords := congrArg toQuadrant hpoints
       simpa only [toQuadrant_quadrantInclusion] using hcoords
     apply Subtype.ext
@@ -100,10 +100,10 @@ theorem directionSupportFaces_eq_singleton_of_strictConcavity
     (hstrict : StrictConcaveOn ℝ (quadrantInclusion '' closedUnitDirections)
       (quadrantExtension g))
     (ζ : {q : Quadrant // q ∈ closedUnitDirections}) :
-    directionSupportFaces μ g hShape ζ = {ζ.1} := by
-  by_cases hInterior : 0 < ζ.1.1 ∧ 0 < ζ.1.2
-  · let ξ : InteriorDirection := ⟨ζ.1, ⟨hInterior.1, hInterior.2, by
-      exact ζ.2⟩⟩
+    directionSupportFaces μ g hShape ζ = {ζ.val} := by
+  by_cases hInterior : 0 < ζ.val.1 ∧ 0 < ζ.val.2
+  · let ξ : InteriorDirection := ⟨ζ.val, ⟨hInterior.1, hInterior.2, by
+      exact ζ.property⟩⟩
     -- Strict concavity pins each one-sided support face to the contact direction.
     have htilts := oneSidedSupportTilt_supports_and_extreme μ g hShape ξ
     have hfalse : supportFace g (oneSidedSupportTilt μ g hShape ξ false) = {ξ} := by
@@ -132,36 +132,36 @@ theorem normalizedRay_tendsto_of_strictConcavity_and_directedInto
     (hsteps : IsUpRightRay π)
     (hdirected : IsDirectedInto π (directionSupportFaces μ g hShape ζ)) :
     Tendsto (fun n : ℕ => (((π n).1 : ℝ) / (n : ℝ), ((π n).2 : ℝ) / (n : ℝ)))
-      atTop (𝓝 (quadrantInclusion ζ.1)) := by
+      atTop (𝓝 (quadrantInclusion ζ.val)) := by
   have hfaces := directionSupportFaces_eq_singleton_of_strictConcavity
     μ g hShape hstrict ζ
-  have hsum : (ζ.1.1 : ℝ) + (ζ.1.2 : ℝ) = 1 := by
-    exact ζ.2
+  have hsum : (ζ.val.1 : ℝ) + (ζ.val.2 : ℝ) = 1 := by
+    exact ζ.property
   -- Directedness and the singleton support set identify every normalized cluster point.
   have hcluster : ∀ η : ℝ × ℝ,
       MapClusterPt η atTop
         (fun n : ℕ => (((π n).1 : ℝ) / (n : ℝ), ((π n).2 : ℝ) / (n : ℝ))) →
-      η = ((ζ.1.1 : ℝ), 1 - (ζ.1.1 : ℝ)) := by
+      η = ((ζ.val.1 : ℝ), 1 - (ζ.val.1 : ℝ)) := by
     intro η hη
-    have himage : η ∈ quadrantInclusion '' ({ζ.1} : Set Quadrant) := by
+    have himage : η ∈ quadrantInclusion '' ({ζ.val} : Set Quadrant) := by
       simpa only [hfaces] using hdirected η hη
     rcases himage with ⟨q, hq, hcoords⟩
-    have hqeq : q = ζ.1 := Set.mem_singleton_iff.mp hq
+    have hqeq : q = ζ.val := Set.mem_singleton_iff.mp hq
     subst q
-    have hfirst : η.1 = (ζ.1.1 : ℝ) := (congrArg Prod.fst hcoords).symm
-    have hsecond : η.2 = (ζ.1.2 : ℝ) := (congrArg Prod.snd hcoords).symm
+    have hfirst : η.1 = (ζ.val.1 : ℝ) := (congrArg Prod.fst hcoords).symm
+    have hsecond : η.2 = (ζ.val.2 : ℝ) := (congrArg Prod.snd hcoords).symm
     apply Prod.ext
     · exact hfirst
     · rw [hsecond]
       linarith
   -- Boundedness and a unique cluster point give convergence of the rooted up-right ray.
   have hlimit := ordinary_ray_normalized_tendsto_of_unique_cluster
-    x π hstart hsteps (ζ.1.1 : ℝ) hcluster
-  have htarget : quadrantInclusion ζ.1 =
-      ((ζ.1.1 : ℝ), 1 - (ζ.1.1 : ℝ)) := by
+    x π hstart hsteps (ζ.val.1 : ℝ) hcluster
+  have htarget : quadrantInclusion ζ.val =
+      ((ζ.val.1 : ℝ), 1 - (ζ.val.1 : ℝ)) := by
     apply Prod.ext
     · rfl
-    · change (ζ.1.2 : ℝ) = 1 - (ζ.1.1 : ℝ)
+    · change (ζ.val.2 : ℝ) = 1 - (ζ.val.1 : ℝ)
       linarith
   rw [htarget]
   exact hlimit

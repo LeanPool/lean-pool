@@ -162,7 +162,7 @@ theorem X9_weak_whole {r : ℝ}
     (hUV : (⇑wExt.value : (Fin n → ℝ) → ℝ) =ᵐ[volume] V) (i : Fin n)
     (ψ : (Fin n → ℝ) → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) :
     ∫ x, V x * fderiv ℝ ψ x (Pi.single i 1) = -∫ x, wExt.grad x i * ψ x := by
-  have hw2 : HasWeakGradient ⊤ (⇑wExt.value) (fun x i => wExt.grad x i) := wExt.2
+  have hw2 : HasWeakGradient ⊤ (⇑wExt.value) (fun x i => wExt.grad x i) := wExt.property
   obtain ⟨-, -, h⟩ := hw2 i ψ hψ hψc (by simp)
   rw [X9_integral_top, X9_integral_top] at h
   rw [← h]
@@ -180,7 +180,7 @@ theorem X9_restrict_test {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     (hψΩ : tsupport ψ ⊆ (Ω : Set (Fin n → ℝ))) :
     ∫ x in (Ω : Set (Fin n → ℝ)), wExt.grad x i * ψ x =
       ∫ x in (Ω : Set (Fin n → ℝ)), w.grad x i * ψ x := by
-  have hw1 : HasWeakGradient Ω (⇑w.value) (fun x i => w.grad x i) := w.2
+  have hw1 : HasWeakGradient Ω (⇑w.value) (fun x i => w.grad x i) := w.property
   obtain ⟨-, -, h1⟩ := hw1 i ψ hψ hψc hψΩ
   have hψ0 : ∀ x, x ∉ (Ω : Set (Fin n → ℝ)) → ψ x = 0 := fun x hx =>
     image_eq_zero_of_notMem_tsupport fun h => hx (hψΩ h)

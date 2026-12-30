@@ -88,7 +88,7 @@ theorem tree_eq_plug (hX : X.DecodesTree G) : G.tree 0 = X.plug (G.sig 0) .leaf 
 /-- On a decoded tree carrier, every decoded pair is a pair of the carrier. -/
 theorem tree_pair_of_decoded (hX : X.DecodesTree G) {p : (Fin 1 × Path) × (Fin 1 × Path)}
     (hp : p ∈ X.pairsAt (G.sig 0) (0, [])) :
-    ∃ ℓ : GLeaf G.tree, ℓ.1 = p.1 ∧ (G.pair ℓ).1 = p.2 := by
+    ∃ ℓ : GLeaf G.tree, ℓ.val = p.1 ∧ (G.pair ℓ).val = p.2 := by
   obtain ⟨hnd, hlone⟩ := chain_pairs_flat_nodup X (G.sig 0) ((0 : Fin 1), ([] : Path))
   have hleaf : p.1 ∈ leafAddresses (X.plug (G.sig 0) .leaf) ((0 : Fin 1), ([] : Path)) := by
     rw [chain_leafAddresses]
@@ -124,7 +124,7 @@ theorem chainDec_of_decoration (hX : X.DecodesTree G) {κ : GNode G.tree → V}
   · exact nodeRel_extend hκ ⟨x, (tree_mem_pairEndpoints_links_iff hX x).1 hx⟩
   · obtain ⟨ℓ, h1, h2⟩ := tree_pair_of_decoded hX hp
     rw [← h1, ← h2]
-    change extend κ ℓ.toNode.1 = extend κ (G.pair ℓ).toNode.1
+    change extend κ ℓ.toNode.val = extend κ (G.pair ℓ).toNode.val
     rw [extend_node, extend_node]
     exact hκ.2 ℓ
 
@@ -144,9 +144,9 @@ theorem tree_links_flat_nodup (X : RegChain) (ζ : ℤˣ) : (flatPairs (X.treeLi
   omega
 
 theorem tree_exists_unique_link (hX : X.DecodesTree G) (b : GBranch G.tree) :
-    ∃! l, l ∈ X.treeLinks (G.sig 0) ∧ (b.1 = l.1 ∨ b.1 = l.2) := by
-  have hx : b.1 ∈ pairEndpoints (X.treeLinks (G.sig 0)) :=
-    (tree_mem_pairEndpoints_links_iff hX b.1).2 b.2
+    ∃! l, l ∈ X.treeLinks (G.sig 0) ∧ (b.val = l.1 ∨ b.val = l.2) := by
+  have hx : b.val ∈ pairEndpoints (X.treeLinks (G.sig 0)) :=
+    (tree_mem_pairEndpoints_links_iff hX b.val).2 b.property
   obtain ⟨l, hl, hxl⟩ := (mem_pairEndpoints_iff _ _).1 hx
   exact ⟨l, ⟨hl, hxl⟩, fun l' ⟨hl', hxl'⟩ =>
     (eq_of_flat_nodup (tree_links_flat_nodup X _) hl hl' hxl hxl').symm⟩
@@ -154,7 +154,7 @@ theorem tree_exists_unique_link (hX : X.DecodesTree G) (b : GBranch G.tree) :
 /-- **The `(x,y)` relation of a link of a regular tree.** -/
 theorem tree_xy_link (hX : X.DecodesTree G) {κ : GNode G.tree → V} (hκ : IsDecoration G κ)
     {l : (Fin 1 × Path) × (Fin 1 × Path)} (hl : l ∈ X.treeLinks (G.sig 0))
-    (b b' : GBranch G.tree) (hb : b.1 = l.1) (hb' : b'.1 = l.2) :
+    (b b' : GBranch G.tree) (hb : b.val = l.1) (hb' : b'.val = l.2) :
     ∃ s₁ s₂ : ℤˣ,
       ((xNode κ b' = (s₁ : ℤ) • xNode κ b ∧ yNode κ b' = (s₂ : ℤ) • yNode κ b) ∨
         (xNode κ b' = (s₁ : ℤ) • yNode κ b ∧ yNode κ b' = (s₂ : ℤ) • xNode κ b)) ∧
@@ -167,7 +167,8 @@ theorem tree_xy_link (hX : X.DecodesTree G) {κ : GNode G.tree → V} (hκ : IsD
 /-- **`ζ_{𝔫'} Ω_{𝔫'} = -ζ_𝔫 Ω_𝔫` for the links of a regular tree.** -/
 theorem tree_zeta_omega_link {d : ℕ} (hX : X.DecodesTree G) {κ : GNode G.tree → Mom d}
     (hκ : IsDecoration G κ) {l : (Fin 1 × Path) × (Fin 1 × Path)}
-    (hl : l ∈ X.treeLinks (G.sig 0)) (b b' : GBranch G.tree) (hb : b.1 = l.1) (hb' : b'.1 = l.2) :
+    (hl : l ∈ X.treeLinks (G.sig 0)) (b b' : GBranch G.tree) (hb : b.val = l.1) (hb' : b'.val =
+        l.2) :
     ((G.sign b'.toNode : ℤ) : ℝ) * omegaNode G κ b' =
       -(((G.sign b.toNode : ℤ) : ℝ) * omegaNode G κ b) := by
   obtain ⟨s₁, s₂, hxy, hs⟩ := tree_xy_link hX hκ hl b b' hb hb'

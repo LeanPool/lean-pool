@@ -48,18 +48,20 @@ theorem natCard_crossing_eq_faceCount_inter_hyperplane (hX : PolytopeSet X)
     Nat.card {K : Face X // (∃ x ∈ (K : Set E), g x < δ) ∧ ∃ y ∈ (K : Set E), δ < g y} =
       faceCount (X ∩ {x | g x = δ}) := by
   rw [faceCount]
-  refine Nat.card_eq_of_bijective (fun K ↦ ⟨⟨(K.1 : Set E) ∩ {x | g x = δ},
-    K.1.isFaceOf.inter_convex (convex_hyperplane g.isLinear δ)⟩,
-    inter_hyperplane_nonempty_of_convex K.1.isFaceOf.convex K.2⟩) ⟨fun K₁ K₂ h ↦ ?_, fun K' ↦ ?_⟩
-  · have h' : (K₁.1 : Set E) ∩ {x | g x = δ} = (K₂.1 : Set E) ∩ {x | g x = δ} :=
+  refine Nat.card_eq_of_bijective (fun K ↦ ⟨⟨(K.val : Set E) ∩ {x | g x = δ},
+    K.val.isFaceOf.inter_convex (convex_hyperplane g.isLinear δ)⟩,
+    inter_hyperplane_nonempty_of_convex K.val.isFaceOf.convex K.property⟩)
+        ⟨fun K₁ K₂ h ↦ ?_, fun K' ↦ ?_⟩
+  · have h' : (K₁.val : Set E) ∩ {x | g x = δ} = (K₂.val : Set E) ∩ {x | g x = δ} :=
       congrArg (fun K' : {K' : Face (X ∩ {x | g x = δ}) // (K' : Set E).Nonempty} ↦
-        (K'.1 : Set E)) h
+        (K'.val : Set E)) h
     exact Subtype.ext (SetLike.coe_injective (subset_antisymm
-      ((inter_hyperplane_subset_iff_of_forall_ne K₁.1.isFaceOf K₂.1.isFaceOf K₁.2).1 h'.subset)
-      ((inter_hyperplane_subset_iff_of_forall_ne K₂.1.isFaceOf K₁.1.isFaceOf K₂.2).1
+      ((inter_hyperplane_subset_iff_of_forall_ne K₁.val.isFaceOf K₂.val.isFaceOf K₁.property).1
+          h'.subset)
+      ((inter_hyperplane_subset_iff_of_forall_ne K₂.val.isFaceOf K₁.val.isFaceOf K₂.property).1
         h'.symm.subset)))
   · obtain ⟨K, hK, hKc, hKK'⟩ :=
-      hX.exists_isFaceOf_inter_hyperplane_eq_of_forall_ne hV K'.1.isFaceOf K'.2
+      hX.exists_isFaceOf_inter_hyperplane_eq_of_forall_ne hV K'.val.isFaceOf K'.property
     exact ⟨⟨⟨K, hK⟩, hKc⟩, Subtype.ext (SetLike.coe_injective hKK')⟩
 
 /-- If no vertex of the polytope `X` lies on the hyperplane
@@ -120,14 +122,14 @@ private def negFace (hc : CentralAt 0 X) (K : Face X) : Face X :=
 private def posEquivNeg (hc : CentralAt 0 X) :
     {K : Face X // (K : Set E).Nonempty ∧ ∀ x ∈ (K : Set E), 0 < g x} ≃
       {K : Face X // (K : Set E).Nonempty ∧ ∀ x ∈ (K : Set E), g x < 0} where
-  toFun K := ⟨negFace hc K.1, K.2.1.neg, fun x hx ↦ by
-    have := K.2.2 (-x) hx
+  toFun K := ⟨negFace hc K.val, K.property.1.neg, fun x hx ↦ by
+    have := K.property.2 (-x) hx
     rwa [map_neg, neg_pos] at this⟩
-  invFun K := ⟨negFace hc K.1, K.2.1.neg, fun x hx ↦ by
-    have := K.2.2 (-x) hx
+  invFun K := ⟨negFace hc K.val, K.property.1.neg, fun x hx ↦ by
+    have := K.property.2 (-x) hx
     rwa [map_neg, neg_lt_zero] at this⟩
-  left_inv K := Subtype.ext (SetLike.coe_injective (neg_neg (K.1 : Set E)))
-  right_inv K := Subtype.ext (SetLike.coe_injective (neg_neg (K.1 : Set E)))
+  left_inv K := Subtype.ext (SetLike.coe_injective (neg_neg (K.val : Set E)))
+  right_inv K := Subtype.ext (SetLike.coe_injective (neg_neg (K.val : Set E)))
 
 /-- If the polytope `X` is centred at `0` and no vertex lies
 on the hyperplane `ker g`, then `s(X) = 2 c₊ + s(X ∩ ker g)`, where `c₊` counts the nonempty faces

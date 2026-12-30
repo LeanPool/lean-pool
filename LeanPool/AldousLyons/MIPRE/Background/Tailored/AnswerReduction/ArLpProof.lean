@@ -108,13 +108,13 @@ theorem circValF_eq {m : ℕ} (C : Circuit) (hC : C.WellFormed) (hm : C.inputs +
     · rw [Fin.addCases_left, Function.comp_apply]
       have hi : (i : ℕ) < m := by omega
       rw [show x.getD i [] = pts.getD i [] by
-        simp only [x, List.getD_eq_getElem?_getD, List.getElem?_take, ite_eq_left i.2]]
+        simp only [x, List.getD_eq_getElem?_getD, List.getElem?_take, ite_eq_left i.isLt]]
       rw [hpts ⟨i, hi⟩, shoupRoot_eval_toBits]
       rfl
     · rw [Fin.addCases_right, Function.comp_apply]
       have hj : C.inputs + (j : ℕ) < m := by omega
       rw [show w.getD j [] = pts.getD (C.inputs + j) [] by
-        simp only [w, List.getD_eq_getElem?_getD, List.getElem?_take, ite_eq_left j.2,
+        simp only [w, List.getD_eq_getElem?_getD, List.getElem?_take, ite_eq_left j.isLt,
           List.getElem?_drop]]
       rw [hpts ⟨_, hj⟩, shoupRoot_eval_toBits]
       rfl

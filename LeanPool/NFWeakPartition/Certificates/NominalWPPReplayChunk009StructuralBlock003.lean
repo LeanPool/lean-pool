@@ -26,18 +26,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_sikexlem`. -/
+/-- Stage 1 of the certificate `gSikexlem`, deriving `fresh_z_ne_x` through `fresh_w_ne_t`. -/
 @[expose]
-noncomputable def gSikexlem (x : Var) (y : Var) (A : Class) (B : Class)
-    (dv_A_x : x ∉ A.fv) (dv_A_y : y ∉ A.fv) (dv_B_x : x ∉ B.fv) (dv_B_y : y ∉ B.fv)
-    (dv_x_y : x ≠ y)
-    (hyp_sikexlem_1 : Nominal.NPrf (synWss A (synCxpk (synC1c) (synC1c))))
-    (hyp_sikexlem_2 : Nominal.NPrf (synWss B (synCxpk (synC1c) (synC1c)))) :
-    Nominal.NPrf
-      (synWb (.classEq A B) (.all x (.all y
-            (synWb (.classMem (synCopk (synCsn (.cv x)) (synCsn (.cv y))) A)
-              (.classMem (synCopk (synCsn (.cv x)) (synCsn (.cv y))) B))))) :=
-  by
+noncomputable def gSikexlemStage1 (x y : Var) (A B : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var :=
     ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ A.fv ∪ B.fv
   let z : Var := freshVar proofSupport 0
@@ -47,76 +40,89 @@ noncomputable def gSikexlem (x : Var) (y : Var) (A : Class) (B : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_w : w ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
+  have fresh_t : t ∉ proofSupport :=
+    by
+    change freshVar proofSupport 2 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 2
   have fresh_z_ne_x : z ≠ x := by
     intro h
     exact
       fresh_z
         (Finset.mem_union_left _ (Finset.mem_union_left _
             (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))))
-  have fresh_x_ne_z : x ≠ z := Ne.symm fresh_z_ne_x
   have fresh_z_ne_y : z ≠ y := by
     intro h
     exact
       fresh_z
         (Finset.mem_union_left _ (Finset.mem_union_left _
             (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))))
-  have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
   have fresh_z_not_A : z ∉ A.fv := by
     intro h
     exact fresh_z (Finset.mem_union_left _ (Finset.mem_union_right _ (h)))
   have fresh_z_not_B : z ∉ B.fv := by
     intro h
     exact fresh_z (Finset.mem_union_right _ (h))
-  have fresh_w : w ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_w_ne_x : w ≠ x := by
     intro h
     exact
       fresh_w
         (Finset.mem_union_left _ (Finset.mem_union_left _
             (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))))
-  have fresh_x_ne_w : x ≠ w := Ne.symm fresh_w_ne_x
   have fresh_w_ne_y : w ≠ y := by
     intro h
     exact
       fresh_w
         (Finset.mem_union_left _ (Finset.mem_union_left _
             (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))))
-  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
-  have fresh_t : t ∉ proofSupport :=
-    by
-    change freshVar proofSupport 2 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 2
   have fresh_t_ne_x : t ≠ x := by
     intro h
     exact
       fresh_t
         (Finset.mem_union_left _ (Finset.mem_union_left _
             (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))))
-  have fresh_x_ne_t : x ≠ t := Ne.symm fresh_t_ne_x
   have fresh_t_ne_y : t ≠ y := by
     intro h
     exact
       fresh_t
         (Finset.mem_union_left _ (Finset.mem_union_left _
             (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))))
-  have fresh_y_ne_t : y ≠ t := Ne.symm fresh_t_ne_y
   have fresh_z_ne_w : z ≠ w :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_w_ne_z : w ≠ z := Ne.symm fresh_z_ne_w
   have fresh_z_ne_t : z ≠ t :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_t_ne_z : t ≠ z := Ne.symm fresh_z_ne_t
   have fresh_w_ne_t : w ≠ t :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
+  exact continuation fresh_z_ne_x fresh_z_ne_y fresh_z_not_A fresh_z_not_B fresh_w_ne_x fresh_w_ne_y
+      fresh_t_ne_x fresh_t_ne_y fresh_z_ne_w fresh_z_ne_t fresh_w_ne_t
+
+/-- Stage 2 of the certificate `gSikexlem`, deriving `fresh_x_ne_z` through `p0017`. -/
+@[expose]
+noncomputable def gSikexlemStage2 (x y : Var) (A B : Class) (dv_x_y : x ≠ y)
+    (hyp_sikexlem_1 : Nominal.NPrf (synWss A (synCxpk (synC1c) (synC1c))))
+    (hyp_sikexlem_2 : Nominal.NPrf (synWss B (synCxpk (synC1c) (synC1c)))) (z w t : Var)
+    (fresh_z_ne_x : z ≠ x) (fresh_z_ne_y : z ≠ y) (fresh_z_not_A : z ∉ A.fv)
+    (fresh_z_not_B : z ∉ B.fv) (fresh_w_ne_x : w ≠ x) (fresh_w_ne_y : w ≠ y) (fresh_t_ne_x : t ≠ x)
+    (fresh_t_ne_y : t ≠ y) (fresh_z_ne_w : z ≠ w) (fresh_z_ne_t : z ≠ t) (fresh_w_ne_t : w ≠ t)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_x_ne_z : x ≠ z := Ne.symm fresh_z_ne_x
+  have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
+  have fresh_x_ne_w : x ≠ w := Ne.symm fresh_w_ne_x
+  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
+  have fresh_x_ne_t : x ≠ t := Ne.symm fresh_t_ne_x
+  have fresh_y_ne_t : y ≠ t := Ne.symm fresh_t_ne_y
+  have fresh_w_ne_z : w ≠ z := Ne.symm fresh_z_ne_w
+  have fresh_t_ne_z : t ≠ z := Ne.symm fresh_z_ne_t
   have freeVariableCertificate0 : z ∉ ((synCxpk (synC1c) (synC1c))).fv := by
     simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxpk,
       NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c, Finset.mem_union,
@@ -278,6 +284,17 @@ noncomputable def gSikexlem (x : Var) (y : Var) (A : Class) (B : Class)
             (.classEq (.cv t) (synCsn (.cv y)))
             (.classEq (.cv z) (synCopk (.cv w) (.cv t))))))
       w t p0016
+  exact continuation fresh_x_ne_z fresh_y_ne_z fresh_w_ne_z fresh_t_ne_z p0001 p0002 p0003 p0017
+
+/-- Stage 3 of the certificate `gSikexlem`, deriving `p0018` through `p0039`. -/
+@[expose]
+noncomputable def gSikexlemStage3 (x y : Var) (A B : Class) (dv_A_x : x ∉ A.fv) (dv_A_y : y ∉ A.fv)
+    (dv_B_x : x ∉ B.fv) (dv_B_y : y ∉ B.fv) (z w t : Var) (fresh_z_ne_x : z ≠ x)
+    (fresh_x_ne_z : x ≠ z) (fresh_z_ne_y : z ≠ y) (fresh_y_ne_z : y ≠ z) (fresh_z_not_A : z ∉ A.fv)
+    (fresh_z_not_B : z ∉ B.fv) (fresh_w_ne_x : w ≠ x) (fresh_w_ne_y : w ≠ y) (fresh_t_ne_x : t ≠ x)
+    (fresh_t_ne_y : t ≠ y) (fresh_w_ne_z : w ≠ z) (fresh_t_ne_z : t ≠ z) (fresh_w_ne_t : w ≠ t)
+    (p0003 : _) (p0017 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0018 :=
     @gExrot4
       (synW3a (.classEq (.cv w) (synCsn (.cv x))) (.classEq (.cv t) (synCsn (.cv y)))
@@ -444,6 +461,13 @@ noncomputable def gSikexlem (x : Var) (y : Var) (A : Class) (B : Class)
         (.classMem (synCopk (synCsn (.cv x)) (synCsn (.cv y))) B))
       z (synCopk (synCsn (.cv x)) (synCsn (.cv y))) freeVariableCertificate17
       freeVariableCertificate18 p0035 p0038
+  exact continuation p0034 p0039
+
+/-- Stage 4 of the certificate `gSikexlem`, deriving `p0040` through `p0042`. -/
+@[expose]
+noncomputable def gSikexlemStage4 (x y : Var) (A B : Class) (z : Var) (p0001 : _) (p0002 : _)
+    (p0034 : _) (p0039 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0040 :=
     @gN2albii
       (.all z (.imp (.classEq (.cv z) (synCopk (synCsn (.cv x)) (synCsn (.cv y))))
@@ -470,6 +494,36 @@ noncomputable def gSikexlem (x : Var) (y : Var) (A : Class) (B : Class)
       (.all x (.all y (synWb (.classMem (synCopk (synCsn (.cv x)) (synCsn (.cv y))) A)
             (.classMem (synCopk (synCsn (.cv x)) (synCsn (.cv y))) B))))
       p0001 p0041
+  exact continuation p0042
+
+/-- Checked nominal proof certificate identified upstream as `g_sikexlem`. -/
+@[expose]
+noncomputable def gSikexlem (x : Var) (y : Var) (A : Class) (B : Class)
+    (dv_A_x : x ∉ A.fv) (dv_A_y : y ∉ A.fv) (dv_B_x : x ∉ B.fv) (dv_B_y : y ∉ B.fv)
+    (dv_x_y : x ≠ y)
+    (hyp_sikexlem_1 : Nominal.NPrf (synWss A (synCxpk (synC1c) (synC1c))))
+    (hyp_sikexlem_2 : Nominal.NPrf (synWss B (synCxpk (synC1c) (synC1c)))) :
+    Nominal.NPrf
+      (synWb (.classEq A B) (.all x (.all y
+            (synWb (.classMem (synCopk (synCsn (.cv x)) (synCsn (.cv y))) A)
+              (.classMem (synCopk (synCsn (.cv x)) (synCsn (.cv y))) B))))) :=
+  by
+  let proofSupport : Finset Var :=
+    ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ A.fv ∪ B.fv
+  let z : Var := freshVar proofSupport 0
+  let w : Var := freshVar proofSupport 1
+  let t : Var := freshVar proofSupport 2
+  refine gSikexlemStage1 x y A B fun fresh_z_ne_x fresh_z_ne_y fresh_z_not_A fresh_z_not_B
+      fresh_w_ne_x fresh_w_ne_y fresh_t_ne_x fresh_t_ne_y fresh_z_ne_w fresh_z_ne_t
+      fresh_w_ne_t ↦ ?_
+  refine gSikexlemStage2 x y A B dv_x_y hyp_sikexlem_1 hyp_sikexlem_2 z w t fresh_z_ne_x
+      fresh_z_ne_y fresh_z_not_A fresh_z_not_B fresh_w_ne_x fresh_w_ne_y fresh_t_ne_x fresh_t_ne_y
+      fresh_z_ne_w fresh_z_ne_t fresh_w_ne_t fun fresh_x_ne_z fresh_y_ne_z fresh_w_ne_z fresh_t_ne_z
+      p0001 p0002 p0003 p0017 ↦ ?_
+  refine gSikexlemStage3 x y A B dv_A_x dv_A_y dv_B_x dv_B_y z w t fresh_z_ne_x fresh_x_ne_z
+      fresh_z_ne_y fresh_y_ne_z fresh_z_not_A fresh_z_not_B fresh_w_ne_x fresh_w_ne_y fresh_t_ne_x
+      fresh_t_ne_y fresh_w_ne_z fresh_t_ne_z fresh_w_ne_t p0003 p0017 fun p0034 p0039 ↦ ?_
+  refine gSikexlemStage4 x y A B z p0001 p0002 p0034 p0039 fun p0042 ↦ ?_
   exact p0042
 
 /-- Checked nominal proof certificate identified upstream as `g_sikexg`. -/
@@ -670,14 +724,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_dfimak2`. -/
+/-- Stage 1 of the certificate `gDfimak2`, deriving `fresh_x_not_A` through `fresh_y_ne_z`. -/
 @[expose]
-noncomputable def gDfimak2 (A : Class) (B : Class) :
-    Nominal.NPrf
-      (.classEq (synCimak A B) (synCcompl (synCp6
-            (synCun (synCcompl (synCxpk (synC1c) (synCvv)))
-              (synCsik (synCcompl (synCin A (synCxpk B (synCvv))))))))) :=
-  by
+noncomputable def gDfimak2Stage1 (A B : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -686,26 +737,26 @@ noncomputable def gDfimak2 (A : Class) (B : Class) :
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
+  have fresh_z : z ∉ proofSupport :=
+    by
+    change freshVar proofSupport 2 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 2
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))
   have fresh_x_not_B : x ∉ B.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact fresh_y (Finset.mem_union_left _ (h))
   have fresh_y_not_B : y ∉ B.fv := by
     intro h
     exact fresh_y (Finset.mem_union_right _ (h))
-  have fresh_z : z ∉ proofSupport :=
-    by
-    change freshVar proofSupport 2 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 2
   have fresh_z_not_A : z ∉ A.fv := by
     intro h
     exact fresh_z (Finset.mem_union_left _ (h))
@@ -716,16 +767,26 @@ noncomputable def gDfimak2 (A : Class) (B : Class) :
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have fresh_x_ne_z : x ≠ z :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
   have fresh_y_ne_z : y ≠ z :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_y_not_A fresh_y_not_B fresh_z_not_A
+      fresh_z_not_B fresh_x_ne_y fresh_x_ne_z fresh_y_ne_z
+
+/-- Stage 2 of the certificate `gDfimak2`, deriving `fresh_y_ne_x` through `p0027`. -/
+@[expose]
+noncomputable def gDfimak2Stage2 (A B : Class) (x y z : Var) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_z_not_A : z ∉ A.fv) (fresh_z_not_B : z ∉ B.fv)
+    (fresh_x_ne_y : x ≠ y) (fresh_x_ne_z : x ≠ z) (fresh_y_ne_z : y ≠ z) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
+  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
   have fresh_z_ne_y : z ≠ y := Ne.symm fresh_y_ne_z
   have p0000 :=
     (Nominal.biimpRefl (synWrex y B (.classMem (synCopk (.cv y) (.cv x)) A)))
@@ -896,6 +957,18 @@ noncomputable def gDfimak2 (A : Class) (B : Class) :
       z y
   have p0026 := @gSnex (.cv y)
   have p0027 := @gOpkeq1 (.cv z) (synCsn (.cv y)) (synCsn (.cv x))
+  exact continuation fresh_y_ne_x fresh_z_ne_x fresh_z_ne_y p0000 p0001 p0002 p0004 p0023 p0024
+      p0025 p0026 p0027
+
+/-- Stage 3 of the certificate `gDfimak2`, deriving `p0028` through `freeVariableCertificate8`. -/
+@[expose]
+noncomputable def gDfimak2Stage3 (A B : Class) (x y z : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_B : y ∉ B.fv)
+    (fresh_z_not_A : z ∉ A.fv) (fresh_z_not_B : z ∉ B.fv) (fresh_y_ne_x : y ≠ x)
+    (fresh_z_ne_x : z ≠ x) (fresh_z_ne_y : z ≠ y) (p0000 : _) (p0001 : _) (p0002 : _) (p0004 : _)
+    (p0023 : _) (p0024 : _) (p0025 : _) (p0026 : _) (p0027 : _) {Result : Type}
+    (continuation : _ → _ → _ → Result) :=
+  show Result from by
   have p0028 :=
     @gEleq1d (.classEq (.cv z) (synCsn (.cv y))) (synCopk (.cv z) (synCsn (.cv x)))
       (synCopk (synCsn (.cv y)) (synCsn (.cv x)))
@@ -1065,11 +1138,42 @@ noncomputable def gDfimak2 (A : Class) (B : Class) :
       NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik,
       NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin, Finset.mem_union,
       Finset.notMem_empty, fresh_x_not_A, fresh_x_not_B, or_false, not_false_eq_true]
+  exact continuation p0052 freeVariableCertificate7 freeVariableCertificate8
+
+/-- Stage 4 of the certificate `gDfimak2`, deriving `p0053`. -/
+@[expose]
+noncomputable def gDfimak2Stage4 (A B : Class) (x : Var) (p0052 : _)
+    (freeVariableCertificate7 : x ∉ ((synCimak A B)).fv) (freeVariableCertificate8 : _)
+    {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0053 :=
     @gEqriv x (synCimak A B)
       (synCcompl (synCp6 (synCun (synCcompl (synCxpk (synC1c) (synCvv)))
             (synCsik (synCcompl (synCin A (synCxpk B (synCvv))))))))
       freeVariableCertificate7 freeVariableCertificate8 p0052
+  exact continuation p0053
+
+/-- Checked nominal proof certificate identified upstream as `g_dfimak2`. -/
+@[expose]
+noncomputable def gDfimak2 (A : Class) (B : Class) :
+    Nominal.NPrf
+      (.classEq (synCimak A B) (synCcompl (synCp6
+            (synCun (synCcompl (synCxpk (synC1c) (synCvv)))
+              (synCsik (synCcompl (synCin A (synCxpk B (synCvv))))))))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  let z : Var := freshVar proofSupport 2
+  refine gDfimak2Stage1 A B fun fresh_x_not_A fresh_x_not_B fresh_y_not_A fresh_y_not_B
+      fresh_z_not_A fresh_z_not_B fresh_x_ne_y fresh_x_ne_z fresh_y_ne_z ↦ ?_
+  refine gDfimak2Stage2 A B x y z fresh_y_not_A fresh_y_not_B fresh_z_not_A fresh_z_not_B
+      fresh_x_ne_y fresh_x_ne_z fresh_y_ne_z fun fresh_y_ne_x fresh_z_ne_x fresh_z_ne_y p0000 p0001
+      p0002 p0004 p0023 p0024 p0025 p0026 p0027 ↦ ?_
+  refine gDfimak2Stage3 A B x y z fresh_x_not_A fresh_x_not_B fresh_y_not_A fresh_y_not_B
+      fresh_z_not_A fresh_z_not_B fresh_y_ne_x fresh_z_ne_x fresh_z_ne_y p0000 p0001 p0002 p0004
+      p0023 p0024 p0025 p0026 p0027 fun p0052 freeVariableCertificate7 freeVariableCertificate8 ↦ ?_
+  refine gDfimak2Stage4 A B x p0052 freeVariableCertificate7 freeVariableCertificate8 fun p0053 ↦ ?_
   exact p0053
 
 /-- Checked nominal proof certificate identified upstream as `g_imakexg`. -/
@@ -1148,12 +1252,11 @@ noncomputable def gImakex (A : Class) (B : Class)
       (.classMem (synCimak A B) (synCvv)) hyp_imakex_1 hyp_imakex_2 p0000
   exact p0001
 
-/-- Checked nominal proof certificate identified upstream as `g_dfpw12`. -/
+/-- Stage 1 of the certificate `gDfpw12`, deriving `fresh_x_not_A` through `fresh_z_ne_w`. -/
 @[expose]
-noncomputable def gDfpw12 (A : Class) :
-    Nominal.NPrf
-      (.classEq (synCpw1 A) (synCimak (synCsik (synCxpk A A)) (synCvv))) :=
-  by
+noncomputable def gDfpw12Stage1 (A : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -1163,27 +1266,27 @@ noncomputable def gDfpw12 (A : Class) :
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
-  have fresh_x_not_A : x ∉ A.fv := by
-    intro h
-    exact fresh_x (h)
   have fresh_y : y ∉ proofSupport :=
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
-  have fresh_y_not_A : y ∉ A.fv := by
-    intro h
-    exact fresh_y (h)
   have fresh_z : z ∉ proofSupport :=
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
-  have fresh_z_not_A : z ∉ A.fv := by
-    intro h
-    exact fresh_z (h)
   have fresh_w : w ∉ proofSupport :=
     by
     change freshVar proofSupport 3 ∉ proofSupport
     exact freshVar_not_mem proofSupport 3
+  have fresh_x_not_A : x ∉ A.fv := by
+    intro h
+    exact fresh_x (h)
+  have fresh_y_not_A : y ∉ A.fv := by
+    intro h
+    exact fresh_y (h)
+  have fresh_z_not_A : z ∉ A.fv := by
+    intro h
+    exact fresh_z (h)
   have fresh_w_not_A : w ∉ A.fv := by
     intro h
     exact fresh_w (h)
@@ -1191,31 +1294,42 @@ noncomputable def gDfpw12 (A : Class) :
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have fresh_x_ne_z : x ≠ z :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
   have fresh_x_ne_w : x ≠ w :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 0) (j := 3) (by decide)
-  have fresh_w_ne_x : w ≠ x := Ne.symm fresh_x_ne_w
   have fresh_y_ne_z : y ≠ z :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
-  have fresh_z_ne_y : z ≠ y := Ne.symm fresh_y_ne_z
   have fresh_y_ne_w : y ≠ w :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 1) (j := 3) (by decide)
-  have fresh_w_ne_y : w ≠ y := Ne.symm fresh_y_ne_w
   have fresh_z_ne_w : z ≠ w :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 2) (j := 3) (by decide)
+  exact continuation fresh_x_not_A fresh_y_not_A fresh_z_not_A fresh_w_not_A fresh_x_ne_y
+      fresh_x_ne_z fresh_x_ne_w fresh_y_ne_z fresh_y_ne_w fresh_z_ne_w
+
+/-- Stage 2 of the certificate `gDfpw12`, deriving `fresh_y_ne_x` through `p0022_e00_recanon`. -/
+@[expose]
+noncomputable def gDfpw12Stage2 (A : Class) (x y z w : Var) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_z_not_A : z ∉ A.fv) (fresh_w_not_A : w ∉ A.fv) (fresh_x_ne_y : x ≠ y)
+    (fresh_x_ne_z : x ≠ z) (fresh_x_ne_w : x ≠ w) (fresh_y_ne_z : y ≠ z) (fresh_y_ne_w : y ≠ w)
+    (fresh_z_ne_w : z ≠ w) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
+  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
+  have fresh_w_ne_x : w ≠ x := Ne.symm fresh_x_ne_w
+  have fresh_z_ne_y : z ≠ y := Ne.symm fresh_y_ne_z
+  have fresh_w_ne_y : w ≠ y := Ne.symm fresh_y_ne_w
   have fresh_w_ne_z : w ≠ z := Ne.symm fresh_z_ne_w
   have freeVariableCertificate0 : y ∉ ((Class.cv x)).fv := by
     simp only [NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_singleton,
@@ -1381,6 +1495,22 @@ noncomputable def gDfpw12 (A : Class) :
         · exact Nominal.RecanonTransportDev.TRecanonWff.classEq_objEq _ _
         · exact Nominal.RecanonTransportDev.TRecanonWff.same _)
       p0021
+  exact continuation fresh_z_ne_y fresh_w_ne_y p0000 p0001 freeVariableCertificate2 p0002
+      freeVariableCertificate5 p0008 p0011 p0016 freeVariableCertificate8 freeVariableCertificate9
+      p0017 p0020 p0022_e00_recanon
+
+/-- Stage 3 of the certificate `gDfpw12`, deriving `p0022` through `p0034`. -/
+@[expose]
+noncomputable def gDfpw12Stage3 (A : Class) (x y z w : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_z_ne_y : z ≠ y) (fresh_w_ne_y : w ≠ y) (fresh_z_ne_w : z ≠ w) (p0000 : _) (p0001 : _)
+    (freeVariableCertificate2 : z ∉ ((Class.cv x)).fv) (p0002 : _)
+    (freeVariableCertificate5 : w ∉ ((Class.cv x)).fv) (p0008 : _) (p0011 : _) (p0016 : _)
+    (freeVariableCertificate8 : z ∉ ((synWa (.classEq (.cv x) (synCsn (.cv y))) (.classMem (.cv y)
+    A))).fv) (freeVariableCertificate9 : w ∉ ((synWa (.classEq (.cv x) (synCsn (.cv y))) (.classMem
+    (.cv y) A))).fv) (p0017 : _) (p0020 : _) (p0022_e00_recanon : Nominal.NPrf (.imp (.objEq w y)
+    (synWb (.classMem (.cv w) A) (.classMem (.cv y) A)))) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0022 :=
     @gAdantl (.objEq w y) (synWb (.classMem (.cv w) A) (.classMem (.cv y) A))
       (.objEq z x) p0022_e00_recanon
@@ -1483,6 +1613,28 @@ noncomputable def gDfpw12 (A : Class) :
               rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
               exact (show x ∉ (A).fv from (by exact fresh_x_not_A)))))
       freeVariableCertificate12 p0033
+  exact continuation p0034
+
+/-- Checked nominal proof certificate identified upstream as `g_dfpw12`. -/
+@[expose]
+noncomputable def gDfpw12 (A : Class) :
+    Nominal.NPrf
+      (.classEq (synCpw1 A) (synCimak (synCsik (synCxpk A A)) (synCvv))) :=
+  by
+  let proofSupport : Finset Var := A.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  let z : Var := freshVar proofSupport 2
+  let w : Var := freshVar proofSupport 3
+  refine gDfpw12Stage1 A fun fresh_x_not_A fresh_y_not_A fresh_z_not_A fresh_w_not_A fresh_x_ne_y
+      fresh_x_ne_z fresh_x_ne_w fresh_y_ne_z fresh_y_ne_w fresh_z_ne_w ↦ ?_
+  refine gDfpw12Stage2 A x y z w fresh_y_not_A fresh_z_not_A fresh_w_not_A fresh_x_ne_y fresh_x_ne_z
+      fresh_x_ne_w fresh_y_ne_z fresh_y_ne_w fresh_z_ne_w fun fresh_z_ne_y fresh_w_ne_y p0000 p0001
+      freeVariableCertificate2 p0002 freeVariableCertificate5 p0008 p0011 p0016
+      freeVariableCertificate8 freeVariableCertificate9 p0017 p0020 p0022_e00_recanon ↦ ?_
+  refine gDfpw12Stage3 A x y z w fresh_x_not_A fresh_z_ne_y fresh_w_ne_y fresh_z_ne_w p0000 p0001
+      freeVariableCertificate2 p0002 freeVariableCertificate5 p0008 p0011 p0016
+      freeVariableCertificate8 freeVariableCertificate9 p0017 p0020 p0022_e00_recanon fun p0034 ↦ ?_
   exact p0034
 
 /-- Checked nominal proof certificate identified upstream as `g_pw1exg`. -/
@@ -1537,22 +1689,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_insklem`. -/
+/-- Stage 1 of the certificate `gInsklem`, deriving `fresh_w_ne_x` through `fresh_t_ne_u`. -/
 @[expose]
-noncomputable def gInsklem (x : Var) (y : Var) (z : Var) (A : Class) (B : Class)
-    (dv_A_x : x ∉ A.fv) (dv_A_y : y ∉ A.fv) (dv_A_z : z ∉ A.fv) (dv_B_x : x ∉ B.fv)
-    (dv_B_y : y ∉ B.fv) (dv_B_z : z ∉ B.fv) (dv_x_y : x ≠ y) (dv_x_z : x ≠ z)
-    (dv_y_z : y ≠ z)
-    (hyp_insklem_1 : Nominal.NPrf
-        (synWss A (synCxpk (synCpw1 (synC1c)) (synCxpk (synCvv) (synCvv)))))
-    (hyp_insklem_2 : Nominal.NPrf
-        (synWss B (synCxpk (synCpw1 (synC1c)) (synCxpk (synCvv) (synCvv))))) :
-    Nominal.NPrf
-      (synWb (.classEq A B) (.all x (.all y (.all z (synWb (.classMem
-                  (synCopk (synCsn (synCsn (.cv x))) (synCopk (.cv y) (.cv z))) A)
-                (.classMem (synCopk (synCsn (synCsn (.cv x))) (synCopk (.cv y) (.cv z)))
-                  B)))))) :=
-  by
+noncomputable def gInsklemStage1 (x y z : Var) (A B : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var :=
     ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ ({ z } : Finset Var) ∪ A.fv ∪ B.fv
   let w : Var := freshVar proofSupport 0
@@ -1562,90 +1703,106 @@ noncomputable def gInsklem (x : Var) (y : Var) (z : Var) (A : Class) (B : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_t : t ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
+  have fresh_u : u ∉ proofSupport :=
+    by
+    change freshVar proofSupport 2 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 2
   have fresh_w_ne_x : w ≠ x := by
     intro h
     exact
       fresh_w
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
               (Finset.mem_union_left _ (Finset.mem_singleton.mpr h)))))
-  have fresh_x_ne_w : x ≠ w := Ne.symm fresh_w_ne_x
   have fresh_w_ne_y : w ≠ y := by
     intro h
     exact
       fresh_w
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
               (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))))
-  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
   have fresh_w_ne_z : w ≠ z := by
     intro h
     exact
       fresh_w
         (Finset.mem_union_left _ (Finset.mem_union_left _
             (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))))
-  have fresh_z_ne_w : z ≠ w := Ne.symm fresh_w_ne_z
   have fresh_w_not_A : w ∉ A.fv := by
     intro h
     exact fresh_w (Finset.mem_union_left _ (Finset.mem_union_right _ (h)))
   have fresh_w_not_B : w ∉ B.fv := by
     intro h
     exact fresh_w (Finset.mem_union_right _ (h))
-  have fresh_t : t ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_t_ne_x : t ≠ x := by
     intro h
     exact
       fresh_t
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
               (Finset.mem_union_left _ (Finset.mem_singleton.mpr h)))))
-  have fresh_x_ne_t : x ≠ t := Ne.symm fresh_t_ne_x
   have fresh_t_ne_y : t ≠ y := by
     intro h
     exact
       fresh_t
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
               (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))))
-  have fresh_y_ne_t : y ≠ t := Ne.symm fresh_t_ne_y
   have fresh_t_ne_z : t ≠ z := by
     intro h
     exact
       fresh_t
         (Finset.mem_union_left _ (Finset.mem_union_left _
             (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))))
-  have fresh_z_ne_t : z ≠ t := Ne.symm fresh_t_ne_z
-  have fresh_u : u ∉ proofSupport :=
-    by
-    change freshVar proofSupport 2 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 2
   have fresh_u_ne_y : u ≠ y := by
     intro h
     exact
       fresh_u
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
               (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))))
-  have fresh_y_ne_u : y ≠ u := Ne.symm fresh_u_ne_y
   have fresh_u_ne_z : u ≠ z := by
     intro h
     exact
       fresh_u
         (Finset.mem_union_left _ (Finset.mem_union_left _
             (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))))
-  have fresh_z_ne_u : z ≠ u := Ne.symm fresh_u_ne_z
   have fresh_w_ne_t : w ≠ t :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_t_ne_w : t ≠ w := Ne.symm fresh_w_ne_t
   have fresh_w_ne_u : w ≠ u :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_u_ne_w : u ≠ w := Ne.symm fresh_w_ne_u
   have fresh_t_ne_u : t ≠ u :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
+  exact continuation fresh_w_ne_x fresh_w_ne_y fresh_w_ne_z fresh_w_not_A fresh_w_not_B fresh_t_ne_x
+      fresh_t_ne_y fresh_t_ne_z fresh_u_ne_y fresh_u_ne_z fresh_w_ne_t fresh_w_ne_u fresh_t_ne_u
+
+/-- Stage 2 of the certificate `gInsklem`, deriving `fresh_x_ne_w` through
+`freeVariableCertificate12`. -/
+@[expose]
+noncomputable def gInsklemStage2 (x y z : Var) (A B : Class) (dv_A_x : x ∉ A.fv) (dv_A_y : y ∉ A.fv)
+    (dv_A_z : z ∉ A.fv) (dv_B_x : x ∉ B.fv) (dv_B_y : y ∉ B.fv) (dv_B_z : z ∉ B.fv) (dv_y_z : y ≠ z)
+    (hyp_insklem_1 : Nominal.NPrf (synWss A (synCxpk (synCpw1 (synC1c)) (synCxpk (synCvv)
+    (synCvv))))) (hyp_insklem_2 : Nominal.NPrf (synWss B (synCxpk (synCpw1 (synC1c)) (synCxpk
+    (synCvv) (synCvv))))) (w t u : Var) (fresh_w_ne_x : w ≠ x) (fresh_w_ne_y : w ≠ y)
+    (fresh_w_ne_z : w ≠ z) (fresh_w_not_A : w ∉ A.fv) (fresh_w_not_B : w ∉ B.fv)
+    (fresh_t_ne_x : t ≠ x) (fresh_t_ne_y : t ≠ y) (fresh_t_ne_z : t ≠ z) (fresh_u_ne_y : u ≠ y)
+    (fresh_u_ne_z : u ≠ z) (fresh_w_ne_t : w ≠ t) (fresh_w_ne_u : w ≠ u) (fresh_t_ne_u : t ≠ u)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_x_ne_w : x ≠ w := Ne.symm fresh_w_ne_x
+  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
+  have fresh_z_ne_w : z ≠ w := Ne.symm fresh_w_ne_z
+  have fresh_x_ne_t : x ≠ t := Ne.symm fresh_t_ne_x
+  have fresh_y_ne_t : y ≠ t := Ne.symm fresh_t_ne_y
+  have fresh_z_ne_t : z ≠ t := Ne.symm fresh_t_ne_z
+  have fresh_y_ne_u : y ≠ u := Ne.symm fresh_u_ne_y
+  have fresh_z_ne_u : z ≠ u := Ne.symm fresh_u_ne_z
+  have fresh_t_ne_w : t ≠ w := Ne.symm fresh_w_ne_t
+  have fresh_u_ne_w : u ≠ w := Ne.symm fresh_w_ne_u
   have fresh_u_ne_t : u ≠ t := Ne.symm fresh_t_ne_u
   have freeVariableCertificate0 :
     w ∉ ((synCxpk (synCpw1 (synC1c)) (synCxpk (synCvv) (synCvv)))).fv := by
@@ -1802,6 +1959,20 @@ noncomputable def gInsklem (x : Var) (y : Var) (z : Var) (A : Class) (B : Class)
     simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1,
       NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c, Finset.notMem_empty,
       not_false_eq_true]
+  exact continuation fresh_x_ne_w fresh_x_ne_t fresh_t_ne_w fresh_u_ne_w fresh_u_ne_t p0001 p0002
+      p0004 p0012 freeVariableCertificate10 freeVariableCertificate11 freeVariableCertificate12
+
+/-- Stage 3 of the certificate `gInsklem`, deriving `freeVariableCertificate13` through
+`freeVariableCertificate20`. -/
+@[expose]
+noncomputable def gInsklemStage3 (x y z : Var) (dv_x_y : x ≠ y) (dv_x_z : x ≠ z) (w t u : Var)
+    (fresh_x_ne_w : x ≠ w) (fresh_t_ne_x : t ≠ x) (fresh_x_ne_t : x ≠ t) (fresh_u_ne_y : u ≠ y)
+    (fresh_u_ne_z : u ≠ z) (fresh_u_ne_w : u ≠ w) (fresh_t_ne_u : t ≠ u) (fresh_u_ne_t : u ≠ t)
+    (freeVariableCertificate10 : t ∉ ((Class.cv w)).fv)
+    (freeVariableCertificate11 : u ∉ ((Class.cv w)).fv)
+    (freeVariableCertificate12 : t ∉ ((synCpw1 (synC1c))).fv) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have freeVariableCertificate13 : u ∉ ((synCpw1 (synC1c))).fv := by
     simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1,
       NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c, Finset.notMem_empty,
@@ -1970,6 +2141,18 @@ noncomputable def gInsklem (x : Var) (y : Var) (z : Var) (A : Class) (B : Class)
     simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn,
       NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_singleton, fresh_t_ne_x,
       not_false_eq_true]
+  exact continuation p0013 p0014 p0021 p0033 p0034 p0036 freeVariableCertificate20
+
+/-- Stage 4 of the certificate `gInsklem`, deriving `freeVariableCertificate21` through
+`freeVariableCertificate22`. -/
+@[expose]
+noncomputable def gInsklemStage4 (x y z : Var) (A B : Class) (w t u : Var) (fresh_w_ne_x : w ≠ x)
+    (fresh_w_ne_y : w ≠ y) (fresh_w_ne_z : w ≠ z) (fresh_t_ne_x : t ≠ x) (fresh_t_ne_y : t ≠ y)
+    (fresh_t_ne_z : t ≠ z) (fresh_t_ne_w : t ≠ w) (p0002 : _) (p0004 : _) (p0012 : _) (p0013 : _)
+    (p0014 : _) (p0021 : _) (p0033 : _) (p0034 : _) (p0036 : _)
+    (freeVariableCertificate20 : t ∉ ((synCsn (synCsn (.cv x)))).fv) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have freeVariableCertificate21 :
     t ∉
       ((Wff.classEq (.cv w)
@@ -2140,6 +2323,16 @@ noncomputable def gInsklem (x : Var) (y : Var) (z : Var) (A : Class) (B : Class)
       NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn,
       NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union, Finset.mem_singleton,
       fresh_w_ne_x, fresh_w_ne_y, fresh_w_ne_z, or_false, not_false_eq_true]
+  exact continuation p0049 p0050 p0051 p0053 p0054 p0057 freeVariableCertificate22
+
+/-- Stage 5 of the certificate `gInsklem`, deriving `freeVariableCertificate23` through `p0063`. -/
+@[expose]
+noncomputable def gInsklemStage5 (x y z : Var) (A B : Class) (w : Var) (fresh_w_ne_x : w ≠ x)
+    (fresh_w_ne_y : w ≠ y) (fresh_w_ne_z : w ≠ z) (fresh_w_not_A : w ∉ A.fv)
+    (fresh_w_not_B : w ∉ B.fv) (p0001 : _) (p0049 : _) (p0050 : _) (p0051 : _) (p0053 : _)
+    (p0054 : _) (p0057 : _) (freeVariableCertificate22 : w ∉ ((synCopk (synCsn (synCsn (.cv x)))
+    (synCopk (.cv y) (.cv z)))).fv) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have freeVariableCertificate23 :
     w ∉
       ((synWb (.classMem (synCopk (synCsn (synCsn (.cv x))) (synCopk (.cv y) (.cv z))) A)
@@ -2216,6 +2409,48 @@ noncomputable def gInsklem (x : Var) (y : Var) (z : Var) (A : Class) (B : Class)
               (.classMem (synCopk (synCsn (synCsn (.cv x))) (synCopk (.cv y) (.cv z)))
                 B)))))
       p0001 p0062
+  exact continuation p0063
+
+/-- Checked nominal proof certificate identified upstream as `g_insklem`. -/
+@[expose]
+noncomputable def gInsklem (x : Var) (y : Var) (z : Var) (A : Class) (B : Class)
+    (dv_A_x : x ∉ A.fv) (dv_A_y : y ∉ A.fv) (dv_A_z : z ∉ A.fv) (dv_B_x : x ∉ B.fv)
+    (dv_B_y : y ∉ B.fv) (dv_B_z : z ∉ B.fv) (dv_x_y : x ≠ y) (dv_x_z : x ≠ z)
+    (dv_y_z : y ≠ z)
+    (hyp_insklem_1 : Nominal.NPrf
+        (synWss A (synCxpk (synCpw1 (synC1c)) (synCxpk (synCvv) (synCvv)))))
+    (hyp_insklem_2 : Nominal.NPrf
+        (synWss B (synCxpk (synCpw1 (synC1c)) (synCxpk (synCvv) (synCvv))))) :
+    Nominal.NPrf
+      (synWb (.classEq A B) (.all x (.all y (.all z (synWb (.classMem
+                  (synCopk (synCsn (synCsn (.cv x))) (synCopk (.cv y) (.cv z))) A)
+                (.classMem (synCopk (synCsn (synCsn (.cv x))) (synCopk (.cv y) (.cv z)))
+                  B)))))) :=
+  by
+  let proofSupport : Finset Var :=
+    ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ ({ z } : Finset Var) ∪ A.fv ∪ B.fv
+  let w : Var := freshVar proofSupport 0
+  let t : Var := freshVar proofSupport 1
+  let u : Var := freshVar proofSupport 2
+  refine gInsklemStage1 x y z A B fun fresh_w_ne_x fresh_w_ne_y fresh_w_ne_z fresh_w_not_A
+      fresh_w_not_B fresh_t_ne_x fresh_t_ne_y fresh_t_ne_z fresh_u_ne_y fresh_u_ne_z fresh_w_ne_t
+      fresh_w_ne_u fresh_t_ne_u ↦ ?_
+  refine gInsklemStage2 x y z A B dv_A_x dv_A_y dv_A_z dv_B_x dv_B_y dv_B_z dv_y_z hyp_insklem_1
+      hyp_insklem_2 w t u fresh_w_ne_x fresh_w_ne_y fresh_w_ne_z fresh_w_not_A fresh_w_not_B
+      fresh_t_ne_x fresh_t_ne_y fresh_t_ne_z fresh_u_ne_y fresh_u_ne_z fresh_w_ne_t fresh_w_ne_u
+      fresh_t_ne_u fun fresh_x_ne_w fresh_x_ne_t fresh_t_ne_w fresh_u_ne_w fresh_u_ne_t p0001 p0002
+      p0004 p0012 freeVariableCertificate10 freeVariableCertificate11 freeVariableCertificate12 ↦ ?_
+  refine gInsklemStage3 x y z dv_x_y dv_x_z w t u fresh_x_ne_w fresh_t_ne_x fresh_x_ne_t
+      fresh_u_ne_y fresh_u_ne_z fresh_u_ne_w fresh_t_ne_u fresh_u_ne_t freeVariableCertificate10
+      freeVariableCertificate11 freeVariableCertificate12 fun p0013 p0014 p0021 p0033 p0034 p0036
+      freeVariableCertificate20 ↦ ?_
+  refine gInsklemStage4 x y z A B w t u fresh_w_ne_x fresh_w_ne_y fresh_w_ne_z fresh_t_ne_x
+      fresh_t_ne_y fresh_t_ne_z fresh_t_ne_w p0002 p0004 p0012 p0013 p0014 p0021 p0033 p0034 p0036
+      freeVariableCertificate20 fun p0049 p0050 p0051 p0053 p0054 p0057
+      freeVariableCertificate22 ↦ ?_
+  refine gInsklemStage5 x y z A B w fresh_w_ne_x fresh_w_ne_y fresh_w_ne_z fresh_w_not_A
+      fresh_w_not_B p0001 p0049 p0050 p0051 p0053 p0054 p0057 freeVariableCertificate22 fun
+      p0063 ↦ ?_
   exact p0063
 
 
@@ -2236,11 +2471,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_ins2kexg`. -/
+/-- Stage 1 of the certificate `gIns2kexg`, deriving `fresh_x_not_A` through `fresh_t_ne_y`. -/
 @[expose]
-noncomputable def gIns2kexg (A : Class) (V : Class) :
-    Nominal.NPrf (.imp (.classMem A V) (.classMem (synCins2k A) (synCvv))) :=
-  by
+noncomputable def gIns2kexgStage1 (A V : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ V.fv
   let x : Var := freshVar proofSupport 0
   let z : Var := freshVar proofSupport 1
@@ -2258,22 +2493,18 @@ noncomputable def gIns2kexg (A : Class) (V : Class) :
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
   have fresh_x_ne_w : x ≠ w :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_w_ne_x : w ≠ x := Ne.symm fresh_x_ne_w
   have fresh_x_ne_t : x ≠ t :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 0) (j := 3) (by decide)
-  have fresh_t_ne_x : t ≠ x := Ne.symm fresh_x_ne_t
   have fresh_x_ne_y : x ≠ y :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 0) (j := 4) (by decide)
-  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have fresh_z_ne_w : z ≠ w :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
@@ -2286,7 +2517,6 @@ noncomputable def gIns2kexg (A : Class) (V : Class) :
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 1) (j := 4) (by decide)
-  have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
   have fresh_w_ne_t : w ≠ t :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 3
@@ -2295,11 +2525,26 @@ noncomputable def gIns2kexg (A : Class) (V : Class) :
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 2) (j := 4) (by decide)
-  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
   have fresh_t_ne_y : t ≠ y :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 3) (j := 4) (by decide)
+  exact continuation fresh_x_not_A fresh_x_ne_z fresh_x_ne_w fresh_x_ne_t fresh_x_ne_y fresh_z_ne_w
+      fresh_z_ne_t fresh_z_ne_y fresh_w_ne_t fresh_w_ne_y fresh_t_ne_y
+
+/-- Stage 2 of the certificate `gIns2kexg`, deriving `fresh_z_ne_x` through `p0033`. -/
+@[expose]
+noncomputable def gIns2kexgStage2 (A : Class) (x z w t y : Var) (fresh_x_ne_z : x ≠ z)
+    (fresh_x_ne_w : x ≠ w) (fresh_x_ne_t : x ≠ t) (fresh_x_ne_y : x ≠ y) (fresh_z_ne_w : z ≠ w)
+    (fresh_z_ne_t : z ≠ t) (fresh_z_ne_y : z ≠ y) (fresh_w_ne_t : w ≠ t) (fresh_w_ne_y : w ≠ y)
+    (fresh_t_ne_y : t ≠ y) {Result : Type} (continuation : _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
+  have fresh_w_ne_x : w ≠ x := Ne.symm fresh_x_ne_w
+  have fresh_t_ne_x : t ≠ x := Ne.symm fresh_x_ne_t
+  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
+  have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
+  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
   have fresh_y_ne_t : y ≠ t := Ne.symm fresh_t_ne_y
   have p0000 := @gIns2keq (.cv x) A
   have p0001 :=
@@ -2463,6 +2708,14 @@ noncomputable def gIns2kexg (A : Class) (V : Class) :
   have p0033 :=
     @gInex (synCxpk (synCpw1 (synC1c)) (synCxpk (synCvv) (synCvv))) (.cv y) p0031
       p0032
+  exact continuation fresh_y_ne_x p0001 p0002 p0025 p0033
+
+/-- Stage 3 of the certificate `gIns2kexg`, deriving `p0034` through `p0037`. -/
+@[expose]
+noncomputable def gIns2kexgStage3 (A V : Class) (x z w t y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_y_ne_x : y ≠ x) (p0001 : _) (p0002 : _) (p0025 : _) (p0033 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0034 :=
     @gSyl6eqelr
       (.all z (.all w (.all t (synWb
@@ -2496,13 +2749,33 @@ noncomputable def gIns2kexg (A : Class) (V : Class) :
       (.classMem (synCins2k A) (synCvv)) x A V
       (by exact (show x ∉ (A).fv from (by exact fresh_x_not_A))) freeVariableCertificate7
       p0001 p0036
+  exact continuation p0037
+
+/-- Checked nominal proof certificate identified upstream as `g_ins2kexg`. -/
+@[expose]
+noncomputable def gIns2kexg (A : Class) (V : Class) :
+    Nominal.NPrf (.imp (.classMem A V) (.classMem (synCins2k A) (synCvv))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ V.fv
+  let x : Var := freshVar proofSupport 0
+  let z : Var := freshVar proofSupport 1
+  let w : Var := freshVar proofSupport 2
+  let t : Var := freshVar proofSupport 3
+  let y : Var := freshVar proofSupport 4
+  refine gIns2kexgStage1 A V fun fresh_x_not_A fresh_x_ne_z fresh_x_ne_w fresh_x_ne_t fresh_x_ne_y
+      fresh_z_ne_w fresh_z_ne_t fresh_z_ne_y fresh_w_ne_t fresh_w_ne_y fresh_t_ne_y ↦ ?_
+  refine gIns2kexgStage2 A x z w t y fresh_x_ne_z fresh_x_ne_w fresh_x_ne_t fresh_x_ne_y
+      fresh_z_ne_w fresh_z_ne_t fresh_z_ne_y fresh_w_ne_t fresh_w_ne_y fresh_t_ne_y fun fresh_y_ne_x
+      p0001 p0002 p0025 p0033 ↦ ?_
+  refine gIns2kexgStage3 A V x z w t y fresh_x_not_A fresh_y_ne_x p0001 p0002 p0025 p0033 fun
+      p0037 ↦ ?_
   exact p0037
 
-/-- Checked nominal proof certificate identified upstream as `g_ins3kexg`. -/
+/-- Stage 1 of the certificate `gIns3kexg`, deriving `fresh_x_not_A` through `fresh_t_ne_y`. -/
 @[expose]
-noncomputable def gIns3kexg (A : Class) (V : Class) :
-    Nominal.NPrf (.imp (.classMem A V) (.classMem (synCins3k A) (synCvv))) :=
-  by
+noncomputable def gIns3kexgStage1 (A V : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ V.fv
   let x : Var := freshVar proofSupport 0
   let z : Var := freshVar proofSupport 1
@@ -2520,22 +2793,18 @@ noncomputable def gIns3kexg (A : Class) (V : Class) :
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
   have fresh_x_ne_w : x ≠ w :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_w_ne_x : w ≠ x := Ne.symm fresh_x_ne_w
   have fresh_x_ne_t : x ≠ t :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 0) (j := 3) (by decide)
-  have fresh_t_ne_x : t ≠ x := Ne.symm fresh_x_ne_t
   have fresh_x_ne_y : x ≠ y :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 0) (j := 4) (by decide)
-  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have fresh_z_ne_w : z ≠ w :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
@@ -2548,7 +2817,6 @@ noncomputable def gIns3kexg (A : Class) (V : Class) :
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 1) (j := 4) (by decide)
-  have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
   have fresh_w_ne_t : w ≠ t :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 3
@@ -2557,11 +2825,26 @@ noncomputable def gIns3kexg (A : Class) (V : Class) :
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 2) (j := 4) (by decide)
-  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
   have fresh_t_ne_y : t ≠ y :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 3) (j := 4) (by decide)
+  exact continuation fresh_x_not_A fresh_x_ne_z fresh_x_ne_w fresh_x_ne_t fresh_x_ne_y fresh_z_ne_w
+      fresh_z_ne_t fresh_z_ne_y fresh_w_ne_t fresh_w_ne_y fresh_t_ne_y
+
+/-- Stage 2 of the certificate `gIns3kexg`, deriving `fresh_z_ne_x` through `p0033`. -/
+@[expose]
+noncomputable def gIns3kexgStage2 (A : Class) (x z w t y : Var) (fresh_x_ne_z : x ≠ z)
+    (fresh_x_ne_w : x ≠ w) (fresh_x_ne_t : x ≠ t) (fresh_x_ne_y : x ≠ y) (fresh_z_ne_w : z ≠ w)
+    (fresh_z_ne_t : z ≠ t) (fresh_z_ne_y : z ≠ y) (fresh_w_ne_t : w ≠ t) (fresh_w_ne_y : w ≠ y)
+    (fresh_t_ne_y : t ≠ y) {Result : Type} (continuation : _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
+  have fresh_w_ne_x : w ≠ x := Ne.symm fresh_x_ne_w
+  have fresh_t_ne_x : t ≠ x := Ne.symm fresh_x_ne_t
+  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
+  have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
+  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
   have fresh_y_ne_t : y ≠ t := Ne.symm fresh_t_ne_y
   have p0000 := @gIns3keq (.cv x) A
   have p0001 :=
@@ -2725,6 +3008,14 @@ noncomputable def gIns3kexg (A : Class) (V : Class) :
   have p0033 :=
     @gInex (synCxpk (synCpw1 (synC1c)) (synCxpk (synCvv) (synCvv))) (.cv y) p0031
       p0032
+  exact continuation fresh_y_ne_x p0001 p0002 p0025 p0033
+
+/-- Stage 3 of the certificate `gIns3kexg`, deriving `p0034` through `p0037`. -/
+@[expose]
+noncomputable def gIns3kexgStage3 (A V : Class) (x z w t y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_y_ne_x : y ≠ x) (p0001 : _) (p0002 : _) (p0025 : _) (p0033 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0034 :=
     @gSyl6eqelr
       (.all z (.all w (.all t (synWb
@@ -2758,6 +3049,26 @@ noncomputable def gIns3kexg (A : Class) (V : Class) :
       (.classMem (synCins3k A) (synCvv)) x A V
       (by exact (show x ∉ (A).fv from (by exact fresh_x_not_A))) freeVariableCertificate7
       p0001 p0036
+  exact continuation p0037
+
+/-- Checked nominal proof certificate identified upstream as `g_ins3kexg`. -/
+@[expose]
+noncomputable def gIns3kexg (A : Class) (V : Class) :
+    Nominal.NPrf (.imp (.classMem A V) (.classMem (synCins3k A) (synCvv))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ V.fv
+  let x : Var := freshVar proofSupport 0
+  let z : Var := freshVar proofSupport 1
+  let w : Var := freshVar proofSupport 2
+  let t : Var := freshVar proofSupport 3
+  let y : Var := freshVar proofSupport 4
+  refine gIns3kexgStage1 A V fun fresh_x_not_A fresh_x_ne_z fresh_x_ne_w fresh_x_ne_t fresh_x_ne_y
+      fresh_z_ne_w fresh_z_ne_t fresh_z_ne_y fresh_w_ne_t fresh_w_ne_y fresh_t_ne_y ↦ ?_
+  refine gIns3kexgStage2 A x z w t y fresh_x_ne_z fresh_x_ne_w fresh_x_ne_t fresh_x_ne_y
+      fresh_z_ne_w fresh_z_ne_t fresh_z_ne_y fresh_w_ne_t fresh_w_ne_y fresh_t_ne_y fun fresh_y_ne_x
+      p0001 p0002 p0025 p0033 ↦ ?_
+  refine gIns3kexgStage3 A V x z w t y fresh_x_not_A fresh_y_ne_x p0001 p0002 p0025 p0033 fun
+      p0037 ↦ ?_
   exact p0037
 
 /-- Checked nominal proof certificate identified upstream as `g_ins2kex`. -/
@@ -3620,16 +3931,11 @@ noncomputable def gSetswithex (x : Var) (A : Class) (dv_A_x : x ∉ A.fv) :
       (synCvv) p0000 p0005
   exact p0006
 
-/-- Checked nominal proof certificate identified upstream as `g_ndisjrelk`. -/
+/-- Stage 1 of the certificate `gNdisjrelk`, deriving `fresh_t_not_A` through `fresh_t_ne_x`. -/
 @[expose]
-noncomputable def gNdisjrelk (A : Class) (B : Class)
-    (hyp_ndisjrelk_1 : Nominal.NPrf (.classMem A (synCvv)))
-    (hyp_ndisjrelk_2 : Nominal.NPrf (.classMem B (synCvv))) :
-    Nominal.NPrf
-      (synWb (.classMem (synCopk A B)
-          (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
-            (synCpw1 (synCpw1 (synC1c))))) (synWne (synCin A B) (synC0))) :=
-  by
+noncomputable def gNdisjrelkStage1 (A B : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv
   let t : Var := freshVar proofSupport 0
   let x : Var := freshVar proofSupport 1
@@ -3637,16 +3943,16 @@ noncomputable def gNdisjrelk (A : Class) (B : Class)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x : x ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_t_not_A : t ∉ A.fv := by
     intro h
     exact fresh_t (Finset.mem_union_left _ (h))
   have fresh_t_not_B : t ∉ B.fv := by
     intro h
     exact fresh_t (Finset.mem_union_right _ (h))
-  have fresh_x : x ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (h))
@@ -3657,6 +3963,16 @@ noncomputable def gNdisjrelk (A : Class) (B : Class)
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_t_not_A fresh_t_not_B fresh_x_not_A fresh_x_not_B fresh_t_ne_x
+
+/-- Stage 2 of the certificate `gNdisjrelk`, deriving `fresh_x_ne_t` through `p0025`. -/
+@[expose]
+noncomputable def gNdisjrelkStage2 (A B : Class)
+    (hyp_ndisjrelk_1 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_ndisjrelk_2 : Nominal.NPrf (.classMem B (synCvv))) (t x : Var) (fresh_t_not_A : t ∉ A.fv)
+    (fresh_t_not_B : t ∉ B.fv) (fresh_x_not_A : x ∉ A.fv) (fresh_x_not_B : x ∉ B.fv)
+    (fresh_t_ne_x : t ≠ x) {Result : Type} (continuation : _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have fresh_x_ne_t : x ≠ t := Ne.symm fresh_t_ne_x
   have p0000 := @gSnex (synCsn (synCsn (.cv x)))
   have p0001 := @gOpkeq1 (.cv t) (synCsn (synCsn (synCsn (.cv x)))) (synCopk A B)
@@ -3825,6 +4141,14 @@ noncomputable def gNdisjrelk (A : Class) (B : Class)
         (.classMem (synCopk (.cv t) (synCopk A B))
           (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))))
       x t
+  exact continuation p0016 p0018 p0023 p0024 p0025
+
+/-- Stage 3 of the certificate `gNdisjrelk`, deriving `p0026` through `p0032`. -/
+@[expose]
+noncomputable def gNdisjrelkStage3 (A B : Class) (t x : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (p0016 : _) (p0018 : _) (p0023 : _) (p0024 : _) (p0025 : _)
+    {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0026 :=
     @gN3bitr4i
       (synWex t (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synC1c))))
@@ -3872,6 +4196,27 @@ noncomputable def gNdisjrelk (A : Class) (B : Class)
         (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
           (synCpw1 (synCpw1 (synC1c)))))
       (synWne (synCin A B) (synC0)) p0016 p0027 p0031
+  exact continuation p0032
+
+/-- Checked nominal proof certificate identified upstream as `g_ndisjrelk`. -/
+@[expose]
+noncomputable def gNdisjrelk (A : Class) (B : Class)
+    (hyp_ndisjrelk_1 : Nominal.NPrf (.classMem A (synCvv)))
+    (hyp_ndisjrelk_2 : Nominal.NPrf (.classMem B (synCvv))) :
+    Nominal.NPrf
+      (synWb (.classMem (synCopk A B)
+          (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+            (synCpw1 (synCpw1 (synC1c))))) (synWne (synCin A B) (synC0))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv
+  let t : Var := freshVar proofSupport 0
+  let x : Var := freshVar proofSupport 1
+  refine gNdisjrelkStage1 A B fun fresh_t_not_A fresh_t_not_B fresh_x_not_A fresh_x_not_B
+      fresh_t_ne_x ↦ ?_
+  refine gNdisjrelkStage2 A B hyp_ndisjrelk_1 hyp_ndisjrelk_2 t x fresh_t_not_A fresh_t_not_B
+      fresh_x_not_A fresh_x_not_B fresh_t_ne_x fun p0016 p0018 p0023 p0024 p0025 ↦ ?_
+  refine gNdisjrelkStage3 A B t x fresh_x_not_A fresh_x_not_B p0016 p0018 p0023 p0024 p0025 fun
+      p0032 ↦ ?_
   exact p0032
 
 /-- Checked nominal proof certificate identified upstream as `g_abexv`. -/
@@ -3896,11 +4241,11 @@ noncomputable def gAbexv (ph : Wff) (x : Var) (dv_ph_x : x ∉ ph.fv) :
   have p0008 := Nominal.mp p0000 p0007
   exact p0008
 
-/-- Checked nominal proof certificate identified upstream as `g_unipw1`. -/
+/-- Stage 1 of the certificate `gUnipw1`, deriving `fresh_x_not_A` through `fresh_y_ne_z`. -/
 @[expose]
-noncomputable def gUnipw1 (A : Class) :
-    Nominal.NPrf (.classEq (synCuni (synCpw1 A)) A) :=
-  by
+noncomputable def gUnipw1Stage1 (A : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -3909,20 +4254,20 @@ noncomputable def gUnipw1 (A : Class) :
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
-  have fresh_x_not_A : x ∉ A.fv := by
-    intro h
-    exact fresh_x (h)
   have fresh_y : y ∉ proofSupport :=
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
-  have fresh_y_not_A : y ∉ A.fv := by
-    intro h
-    exact fresh_y (h)
   have fresh_z : z ∉ proofSupport :=
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_x_not_A : x ∉ A.fv := by
+    intro h
+    exact fresh_x (h)
+  have fresh_y_not_A : y ∉ A.fv := by
+    intro h
+    exact fresh_y (h)
   have fresh_z_not_A : z ∉ A.fv := by
     intro h
     exact fresh_z (h)
@@ -3930,16 +4275,25 @@ noncomputable def gUnipw1 (A : Class) :
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have fresh_x_ne_z : x ≠ z :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
   have fresh_y_ne_z : y ≠ z :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
+  exact continuation fresh_x_not_A fresh_y_not_A fresh_z_not_A fresh_x_ne_y fresh_x_ne_z
+      fresh_y_ne_z
+
+/-- Stage 2 of the certificate `gUnipw1`, deriving `fresh_y_ne_x` through `p0018_e00_recanon`. -/
+@[expose]
+noncomputable def gUnipw1Stage2 (A : Class) (x y z : Var) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_z_not_A : z ∉ A.fv) (fresh_x_ne_y : x ≠ y) (fresh_x_ne_z : x ≠ z) (fresh_y_ne_z : y ≠ z)
+    {Result : Type} (continuation : _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
+  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
   have fresh_z_ne_y : z ≠ y := Ne.symm fresh_y_ne_z
   have freeVariableCertificate0 : y ∉ ((Class.cv x)).fv := by
     simp only [NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_singleton,
@@ -4113,6 +4467,13 @@ noncomputable def gUnipw1 (A : Class) :
             · exact Nominal.RecanonTransportDev.TRecanonWff.same _
           · exact Nominal.RecanonTransportDev.TRecanonWff.same _)
       p0000
+  exact continuation p0006 p0017 p0018_e00_recanon
+
+/-- Stage 3 of the certificate `gUnipw1`, deriving `p0018` through `p0019`. -/
+@[expose]
+noncomputable def gUnipw1Stage3 (A : Class) (x y z : Var) (fresh_x_not_A : x ∉ A.fv) (p0006 : _)
+    (p0017 : _) (p0018_e00_recanon : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0018 :=
     @gN3bitri (.classMem (.cv x) (synCuni (synCpw1 A)))
       (synWex y (synWa (.objMem x y) (.classMem (.cv y) (synCpw1 A))))
@@ -4125,6 +4486,22 @@ noncomputable def gUnipw1 (A : Class) :
   have p0019 :=
     @gEqriv x (synCuni (synCpw1 A)) A freeVariableCertificate7
       (by exact (show x ∉ (A).fv from (by exact fresh_x_not_A))) p0018
+  exact continuation p0019
+
+/-- Checked nominal proof certificate identified upstream as `g_unipw1`. -/
+@[expose]
+noncomputable def gUnipw1 (A : Class) :
+    Nominal.NPrf (.classEq (synCuni (synCpw1 A)) A) :=
+  by
+  let proofSupport : Finset Var := A.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  let z : Var := freshVar proofSupport 2
+  refine gUnipw1Stage1 A fun fresh_x_not_A fresh_y_not_A fresh_z_not_A fresh_x_ne_y fresh_x_ne_z
+      fresh_y_ne_z ↦ ?_
+  refine gUnipw1Stage2 A x y z fresh_y_not_A fresh_z_not_A fresh_x_ne_y fresh_x_ne_z fresh_y_ne_z
+      fun p0006 p0017 p0018_e00_recanon ↦ ?_
+  refine gUnipw1Stage3 A x y z fresh_x_not_A p0006 p0017 p0018_e00_recanon fun p0019 ↦ ?_
   exact p0019
 
 /-- Checked nominal proof certificate identified upstream as `g_pw1exb`. -/
@@ -4160,13 +4537,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_dfpw2`. -/
+/-- Stage 1 of the certificate `gDfpw2`, deriving `fresh_x_not_A` through `fresh_y_ne_t`. -/
 @[expose]
-noncomputable def gDfpw2 (A : Class) :
-    Nominal.NPrf
-      (.classEq (synCpw A) (synCcompl
-          (synCimak (synCdif (synCssetk) (synCxpk (synCpw1 A) (synCvv))) (synC1c)))) :=
-  by
+noncomputable def gDfpw2Stage1 (A : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -4175,20 +4550,20 @@ noncomputable def gDfpw2 (A : Class) :
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
-  have fresh_x_not_A : x ∉ A.fv := by
-    intro h
-    exact fresh_x (h)
   have fresh_y : y ∉ proofSupport :=
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
-  have fresh_y_not_A : y ∉ A.fv := by
-    intro h
-    exact fresh_y (h)
   have fresh_t : t ∉ proofSupport :=
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_x_not_A : x ∉ A.fv := by
+    intro h
+    exact fresh_x (h)
+  have fresh_y_not_A : y ∉ A.fv := by
+    intro h
+    exact fresh_y (h)
   have fresh_t_not_A : t ∉ A.fv := by
     intro h
     exact fresh_t (h)
@@ -4196,16 +4571,25 @@ noncomputable def gDfpw2 (A : Class) :
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have fresh_x_ne_t : x ≠ t :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_t_ne_x : t ≠ x := Ne.symm fresh_x_ne_t
   have fresh_y_ne_t : y ≠ t :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
+  exact continuation fresh_x_not_A fresh_y_not_A fresh_t_not_A fresh_x_ne_y fresh_x_ne_t
+      fresh_y_ne_t
+
+/-- Stage 2 of the certificate `gDfpw2`, deriving `fresh_y_ne_x` through `p0022`. -/
+@[expose]
+noncomputable def gDfpw2Stage2 (A : Class) (x y t : Var) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_t_not_A : t ∉ A.fv) (fresh_x_ne_y : x ≠ y) (fresh_x_ne_t : x ≠ t) (fresh_y_ne_t : y ≠ t)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
+  have fresh_t_ne_x : t ≠ x := Ne.symm fresh_x_ne_t
   have fresh_t_ne_y : t ≠ y := Ne.symm fresh_y_ne_t
   have p0000 := @gVex x
   have freeVariableCertificate0 :
@@ -4361,6 +4745,16 @@ noncomputable def gDfpw2 (A : Class) :
     @gNotbii
       (.classMem (synCopk (synCsn (.cv y)) (.cv x)) (synCxpk (synCpw1 A) (synCvv)))
       (.classMem (.cv y) A) p0021
+  exact continuation fresh_y_ne_x p0000 p0010 p0014 p0015 p0017 p0022
+
+/-- Stage 3 of the certificate `gDfpw2`, deriving `p0023_e00_recanon` through `p0036`. -/
+@[expose]
+noncomputable def gDfpw2Stage3 (A : Class) (x y t : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_y_not_A : y ∉ A.fv) (fresh_y_ne_x : y ≠ x) (p0000 : _) (p0010 : _) (p0014 : _)
+    (p0015 : _) (p0017 : Nominal.NPrf (synWb (.classMem (synCopk (synCsn (.cv y)) (.cv x))
+    (synCssetk)) (.classMem (.cv y) (.cv x)))) (p0022 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0023_e00_recanon :
     Nominal.NPrf
       (synWb (.classMem (synCopk (synCsn (.cv y)) (.cv x)) (synCssetk)) (.objMem y x)) :=
@@ -4493,6 +4887,25 @@ noncomputable def gDfpw2 (A : Class) :
               rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw];
               exact (show x ∉ (A).fv from (by exact fresh_x_not_A)))))
       freeVariableCertificate7 p0035
+  exact continuation p0036
+
+/-- Checked nominal proof certificate identified upstream as `g_dfpw2`. -/
+@[expose]
+noncomputable def gDfpw2 (A : Class) :
+    Nominal.NPrf
+      (.classEq (synCpw A) (synCcompl
+          (synCimak (synCdif (synCssetk) (synCxpk (synCpw1 A) (synCvv))) (synC1c)))) :=
+  by
+  let proofSupport : Finset Var := A.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  let t : Var := freshVar proofSupport 2
+  refine gDfpw2Stage1 A fun fresh_x_not_A fresh_y_not_A fresh_t_not_A fresh_x_ne_y fresh_x_ne_t
+      fresh_y_ne_t ↦ ?_
+  refine gDfpw2Stage2 A x y t fresh_y_not_A fresh_t_not_A fresh_x_ne_y fresh_x_ne_t fresh_y_ne_t fun
+      fresh_y_ne_x p0000 p0010 p0014 p0015 p0017 p0022 ↦ ?_
+  refine gDfpw2Stage3 A x y t fresh_x_not_A fresh_y_not_A fresh_y_ne_x p0000 p0010 p0014 p0015 p0017
+      p0022 fun p0036 ↦ ?_
   exact p0036
 
 /-- Checked nominal proof certificate identified upstream as `g_pwexg`. -/
@@ -4555,11 +4968,11 @@ noncomputable def gPwex (A : Class) (hyp_pwex_1 : Nominal.NPrf (.classMem A (syn
   have p0001 := Nominal.mp hyp_pwex_1 p0000
   exact p0001
 
-/-- Checked nominal proof certificate identified upstream as `g_eqpw1uni`. -/
+/-- Stage 1 of the certificate `gEqpw1uni`, deriving `fresh_x_not_A` through `fresh_y_ne_z`. -/
 @[expose]
-noncomputable def gEqpw1uni (A : Class) :
-    Nominal.NPrf (.imp (synWss A (synC1c)) (.classEq A (synCpw1 (synCuni A)))) :=
-  by
+noncomputable def gEqpw1uniStage1 (A : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -4568,20 +4981,20 @@ noncomputable def gEqpw1uni (A : Class) :
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
-  have fresh_x_not_A : x ∉ A.fv := by
-    intro h
-    exact fresh_x (h)
   have fresh_y : y ∉ proofSupport :=
     by
     change freshVar proofSupport 1 ∉ proofSupport
     exact freshVar_not_mem proofSupport 1
-  have fresh_y_not_A : y ∉ A.fv := by
-    intro h
-    exact fresh_y (h)
   have fresh_z : z ∉ proofSupport :=
     by
     change freshVar proofSupport 2 ∉ proofSupport
     exact freshVar_not_mem proofSupport 2
+  have fresh_x_not_A : x ∉ A.fv := by
+    intro h
+    exact fresh_x (h)
+  have fresh_y_not_A : y ∉ A.fv := by
+    intro h
+    exact fresh_y (h)
   have fresh_z_not_A : z ∉ A.fv := by
     intro h
     exact fresh_z (h)
@@ -4589,16 +5002,25 @@ noncomputable def gEqpw1uni (A : Class) :
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have fresh_x_ne_z : x ≠ z :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
   have fresh_y_ne_z : y ≠ z :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
+  exact continuation fresh_x_not_A fresh_y_not_A fresh_z_not_A fresh_x_ne_y fresh_x_ne_z
+      fresh_y_ne_z
+
+/-- Stage 2 of the certificate `gEqpw1uni`, deriving `fresh_y_ne_x` through `p0024`. -/
+@[expose]
+noncomputable def gEqpw1uniStage2 (A : Class) (x y z : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_z_not_A : z ∉ A.fv) (fresh_x_ne_y : x ≠ y) (fresh_x_ne_z : x ≠ z) (fresh_y_ne_z : y ≠ z)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
+  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
   have fresh_z_ne_y : z ≠ y := Ne.symm fresh_y_ne_z
   have p0000 := @gSsel A (synC1c) (.cv x)
   have p0001 := @gPw1ss1c (synCuni A)
@@ -4771,6 +5193,15 @@ noncomputable def gEqpw1uni (A : Class) :
   have p0024 :=
     @gRexlimdv (synWss A (synC1c)) (.objMem y x) (.classMem (synCsn (.cv y)) A) x A
       freeVariableCertificate6 freeVariableCertificate7 p0023
+  exact continuation fresh_y_ne_x p0000 p0003 p0004 p0009 freeVariableCertificate7 p0024
+
+/-- Stage 3 of the certificate `gEqpw1uni`, deriving `p0025` through `p0037`. -/
+@[expose]
+noncomputable def gEqpw1uniStage3 (A : Class) (x y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_y_not_A : y ∉ A.fv) (fresh_x_ne_y : x ≠ y) (fresh_y_ne_x : y ≠ x) (p0000 : _) (p0003 : _)
+    (p0004 : _) (p0009 : _) (freeVariableCertificate7 : x ∉ ((synWss A (synC1c))).fv) (p0024 : _)
+    {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0025 :=
     @gImpbid2 (synWss A (synC1c)) (.classMem (synCsn (.cv y)) A)
       (synWrex x A (.objMem y x)) p0009 p0024
@@ -4865,6 +5296,23 @@ noncomputable def gEqpw1uni (A : Class) :
     @gEqrdv (synWss A (synC1c)) x A (synCpw1 (synCuni A))
       (by exact (show x ∉ (A).fv from (by exact fresh_x_not_A))) freeVariableCertificate11
       freeVariableCertificate7 p0036
+  exact continuation p0037
+
+/-- Checked nominal proof certificate identified upstream as `g_eqpw1uni`. -/
+@[expose]
+noncomputable def gEqpw1uni (A : Class) :
+    Nominal.NPrf (.imp (synWss A (synC1c)) (.classEq A (synCpw1 (synCuni A)))) :=
+  by
+  let proofSupport : Finset Var := A.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  let z : Var := freshVar proofSupport 2
+  refine gEqpw1uniStage1 A fun fresh_x_not_A fresh_y_not_A fresh_z_not_A fresh_x_ne_y fresh_x_ne_z
+      fresh_y_ne_z ↦ ?_
+  refine gEqpw1uniStage2 A x y z fresh_x_not_A fresh_z_not_A fresh_x_ne_y fresh_x_ne_z fresh_y_ne_z
+      fun fresh_y_ne_x p0000 p0003 p0004 p0009 freeVariableCertificate7 p0024 ↦ ?_
+  refine gEqpw1uniStage3 A x y fresh_x_not_A fresh_y_not_A fresh_x_ne_y fresh_y_ne_x p0000 p0003
+      p0004 p0009 freeVariableCertificate7 p0024 fun p0037 ↦ ?_
   exact p0037
 
 /-- Checked nominal proof certificate identified upstream as `g_pw1equn`. -/

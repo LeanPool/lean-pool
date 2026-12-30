@@ -147,7 +147,7 @@ theorem ginibreOUTransition_two_steps (rate s t : ℝ≥0) (x : ℝ) :
   rw [hf, ginibreGaussian_affine_product_map]
   have hv : (NNReal.mk (ginibreOUDecay rate t ^ 2) (sq_nonneg _) : ℝ≥0) * ginibreOUVariance rate s +
       ginibreOUVariance rate t = ginibreOUVariance rate (s + t) := by
-    apply Subtype.ext
+    apply NNReal.eq
     exact (ginibreOUVariance_add rate s t).symm
   rw [hv]
   change gaussianReal _ _ = gaussianReal _ _

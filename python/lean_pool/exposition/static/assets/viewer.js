@@ -1,9 +1,9 @@
 /* All-declarations viewer for the Lean Pool exposition.
  *
- * Fetches ../data/decls.json (~55K rows, compact arrays) and renders a
- * virtual-scrolled table: one absolutely positioned window of recycled row
- * elements inside a fixed-height spacer. All heavy work happens once at
- * load (lowercased names, per-column sorted index arrays); interactions are
+ * Fetches ../data/decls-<part>.json.gz (millions of rows in all, as compact
+ * arrays) and renders a virtual-scrolled table: one absolutely positioned
+ * window of recycled row elements inside a fixed-height spacer. All heavy work
+ * happens once at load (lowercased names, per-column sorted index arrays); interactions are
  * a single O(N) pass over typed arrays, well under 50 ms at pool scale.
  */
 (function () {
@@ -12,6 +12,7 @@
   const ROW_HEIGHT = 34; // px; must match .vrow height in viewer.css
   const OVERSCAN = 12;   // extra rows rendered above/below the viewport
   const SEARCH_DEBOUNCE_MS = 150;
+  const PART_COUNT = 8;  // DECLARATION_PARTS in generate.py
   const CANONICAL_KINDS = [
     "theorem", "lemma", "def", "abbrev", "instance",
     "structure", "class", "inductive", "axiom", "opaque",
@@ -343,10 +344,28 @@
 
   // ---------- boot ----------
 
-  function init(data) {
-    kinds = data.kinds || [];
-    projects = data.projects || [];
-    const raw = data.decls || [];
+  // GitHub Pages sends a .gz file as it is, so the page decompresses it.
+  async function fetchPart(part) {
+    const path = `data/decls-${part}.json.gz`;
+    const response = await fetch(`../${path}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${path}`);
+    const json = response.body.pipeThrough(new DecompressionStream("gzip"));
+    return new Response(json).json();
+  }
+
+  // Rows refer to projects and kinds by position, and to a project's
+  // declarations by number. Both differ between deployments.
+  function requireOneCommit(parts) {
+    if (parts.some((part) => part.commit !== parts[0].commit)) {
+      throw new Error("the site is being updated, try again in a few minutes");
+    }
+    return parts;
+  }
+
+  function init(parts) {
+    kinds = parts[0].kinds;
+    projects = parts[0].projects;
+    const raw = parts.flatMap((part) => part.decls);
     total = raw.length;
 
     names = new Array(total);
@@ -392,17 +411,14 @@
     refresh(true);
   }
 
-  fetch("../data/decls.json")
-    .then((response) => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.json();
-    })
+  Promise.all(Array.from({ length: PART_COUNT }, (_, part) => fetchPart(part)))
+    .then(requireOneCommit)
     .then(init)
     .catch((error) => {
       countEl.textContent = "";
       errorEl.hidden = false;
       errorEl.textContent =
-        `Failed to load ../data/decls.json (${error.message}). `
+        `Failed to load the declarations (${error.message}). `
         + "If you opened this page from disk, serve it over HTTP instead.";
     });
 })();

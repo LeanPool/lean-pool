@@ -656,9 +656,7 @@ theorem common_finite_purification_pair_jensen
   have hH : ∀ a, (H a).PosSemidef := fun a => positive (choose a)
   have hM : M.PosSemidef := positive meanIndex
   have hmean : (∑ a : ι, weight a • H a) = M := mean
-  have hlocal := finite_purification_log_entropy_jensen
-    weight H M nonnegative normalized hmean hH
-  change
+  have hlocal :
     ((∑ a : ι, weight a •
         cfc (fun z : ℝ => z * Real.log z) (H a)) -
       cfc (fun z : ℝ => z * Real.log z) M -
@@ -666,7 +664,9 @@ theorem common_finite_purification_pair_jensen
         ((finitePurificationMatrix H M hH hM a -
             meanFinitePurificationMatrix H M hH hM).conjTranspose *
           (finitePurificationMatrix H M hH hM a -
-            meanFinitePurificationMatrix H M hH hM)))).PosSemidef at hlocal
+            meanFinitePurificationMatrix H M hH hM)))).PosSemidef :=
+    finite_purification_log_entropy_jensen
+      weight H M nonnegative normalized hmean hH
   have hpair (a : ι) :
       (finitePurificationMatrix F anchor positive hanchor (choose a) -
           finitePurificationMatrix F anchor positive hanchor meanIndex).conjTranspose *
@@ -3487,7 +3487,7 @@ theorem greedy_terminal_of_log_cost
   calc
     (1 - η) ^ T ≤ Real.exp (-η) ^ T := hpow
     _ = Real.exp (-η * (T : ℝ)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ac_rfl
     _ < θ := (Real.exp_lt_exp.mpr hlog).trans_eq
@@ -4596,7 +4596,7 @@ theorem sourceHistoryQuadraticExpectation_matrix_sum
         quadraticExpectation
           (Matrix.toEuclideanCLM (n := d) (𝕜 := ℂ) (M i)) z := by
   simp only [quadraticExpectation, map_sum (Matrix.toEuclideanCLM (n := d) (𝕜 := ℂ)),
-    _root_.sum_apply, CStarModule.inner_sum_right, re_sum]
+    _root_.sum_apply, _root_.inner_sum, re_sum]
 
 end
 
@@ -5890,8 +5890,8 @@ theorem exactLocallySampleableLaw_eq_zero_of_question_zero
         G.questionWeight (q.2.1 j) (q.2.2.1 j)) = 0 := by
     exact hproduct
   simp only [exactPostselectedJointLaw, repeatedConditionedOutcomeLaw,
-    conditionedEventDistribution, strategyEventLaw, Game.repeat_questionWeight, hprod, zero_mul,
-    zero_div, ite_self, mul_zero]
+    conditionedEventDistribution, strategyEventLaw_weight, Game.repeat_questionWeight, hprod,
+    zero_mul, zero_div, ite_self, mul_zero]
 
 /-- The total probability mass of exact alice local. -/
 def exactAliceLocalMass

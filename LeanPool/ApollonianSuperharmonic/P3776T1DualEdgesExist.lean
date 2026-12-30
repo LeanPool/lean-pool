@@ -562,7 +562,7 @@ private theorem hfirstpoint :
 
 private theorem hparameter :
     Continuous (fun t : Set.Icc (0 : Real) 1 =>
-      (⟨(t : Real) / 2, by constructor <;> linarith [t.2.1, t.2.2]⟩ :
+      (⟨(t : Real) / 2, by constructor <;> linarith [t.property.1, t.property.2]⟩ :
         Set.Icc (0 : Real) 1)) := by
   classical
   fun_prop
@@ -621,7 +621,7 @@ private theorem halfSpecification :
         let half (f : P.plane.Face) (a b : ι) (t : Set.Icc (0 : Real) 1) : Real × Real :=
           if hab : P.plane.adjacent a b then
             P3776T1WalkMap (P.facePath f (other f a b hab))
-              ⟨(t : Real) / 2, by constructor <;> linarith [t.2.1, t.2.2]⟩
+              ⟨(t : Real) / 2, by constructor <;> linarith [t.property.1, t.property.2]⟩
           else 0
         (∀ (a : ι), ∀ (b : ι), ∀ (hab : P.plane.adjacent a b), first a b hab ≠ second a b hab ∧
             (∃ i, P.plane.faceVertex (first a b hab) i = a) ∧ (∃ i, P.plane.faceVertex (first a b
@@ -645,7 +645,7 @@ private theorem halfSpecification :
           ∃ g, g ≠ f ∧ (∃ i, P.plane.faceVertex g i = a) ∧
             (∃ i, P.plane.faceVertex g i = b) ∧
             ∀ t, half f a b t = P3776T1WalkMap (P.facePath f g)
-              ⟨(t : Real) / 2, by constructor <;> linarith [t.2.1, t.2.2]⟩)))) := by
+              ⟨(t : Real) / 2, by constructor <;> linarith [t.property.1, t.property.2]⟩)))) := by
   classical
   intro ι P first second other port half pair_spec midpoint_reverse other_spec f a b hab hfa hfb
   have hpairs := pair_spec a b hab
@@ -663,7 +663,7 @@ private theorem halfSpecification :
   refine ⟨?_, ?_, ?_, ?_, ?_, other f a b hab,
     hother.1, hother.2.1, hother.2.2, ?_⟩
   · have hparameter : Continuous (fun t : Set.Icc (0 : Real) 1 =>
-        (⟨(t : Real) / 2, by constructor <;> linarith [t.2.1, t.2.2]⟩ :
+        (⟨(t : Real) / 2, by constructor <;> linarith [t.property.1, t.property.2]⟩ :
           Set.Icc (0 : Real) 1)) := DualEdgeDetails.hparameter
     simpa only [half, dite_eq_left hab, Function.comp_def] using hcontinuous.comp hparameter
   · rw [hfirstpoint] at hzero
@@ -740,7 +740,7 @@ theorem P3776T1DualEdgesExist {ι : Type} (P : PeriodicTileCore ι) :
   let half (f : P.plane.Face) (a b : ι) (t : Set.Icc (0 : Real) 1) : Real × Real :=
     if hab : P.plane.adjacent a b then
       P3776T1WalkMap (P.facePath f (other f a b hab))
-        ⟨(t : Real) / 2, by constructor <;> linarith [t.2.1, t.2.2]⟩
+        ⟨(t : Real) / 2, by constructor <;> linarith [t.property.1, t.property.2]⟩
     else 0
   have pair_spec (a b : ι) (hab : P.plane.adjacent a b) :
       first a b hab ≠ second a b hab ∧
@@ -912,7 +912,7 @@ theorem P3776T1DualEdgesExist {ι : Type} (P : PeriodicTileCore ι) :
     simp only [half, dite_eq_left hab', dite_eq_left hab]
     rw [hother_shift, P.facePath_periodic]
     exact walk_translate (P.facePath f g) hpne u
-      ⟨(t : Real) / 2, by constructor <;> linarith [t.2.1, t.2.2]⟩
+      ⟨(t : Real) / 2, by constructor <;> linarith [t.property.1, t.property.2]⟩
 
 end ApollonianSuperharmonic
 

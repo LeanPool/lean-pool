@@ -65,7 +65,7 @@ theorem locallyArcConnectedSpace_of_final {ι : Type*} {Y : ι → Type*}
     obtain ⟨B, hB, hzB, hBN, hAB⟩ := LocallyArcConnectedSpace.exists_open z
       (N ∩ f i ⁻¹' U) (hN.inter (hU.preimage (hc i))) ⟨hzN, hzU⟩
     let g : B → U := fun t ↦ ⟨f i t.val, (hBN t.property).2⟩
-    have hg : Continuous g := ((hc i).comp continuous_subtype_val).subtype_mk _
+    have hg : Continuous g := ((hc i).comp continuous_subtypeVal).subtype_mk _
     have hi : Function.Injective g := fun a b he ↦ Subtype.ext
       (hI (hBN a.property).1 (hBN b.property).1 (congrArg Subtype.val he))
     apply Filter.mem_of_superset (hB.mem_nhds hzB)
@@ -74,7 +74,7 @@ theorem locallyArcConnectedSpace_of_final {ι : Type*} {Y : ι → Type*}
     have he : w = g ⟨z, hzB⟩ := Subtype.ext hwz
     exact ⟨g ⟨t, ht⟩, ArcJoined.trans (he ▸ hw) (h.map hg hi), rfl⟩
   exact ⟨V, hV, ⟨c, fun h ↦ (h rfl).elim, rfl⟩, by rintro _ ⟨u, -, rfl⟩; exact u.property,
-    arcConnectedSpace_image_of_continuousOn continuous_subtype_val.continuousOn
+    arcConnectedSpace_image_of_continuousOn continuous_subtypeVal.continuousOn
       Subtype.val_injective.injOn (arcConnectedSpace_arcComponent c)⟩
 
 /-- Collapsing a closed discrete subset to a point preserves local arc connectedness if

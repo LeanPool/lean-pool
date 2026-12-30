@@ -31,10 +31,10 @@ noncomputable def zSd (B : Environment) (β : InverseTemperature) (mn : LevelInt
     (xy : OrderedEndpoints) :
     {z : ℝ //
       IntegrableOn
-        (simplexWeight B β mn.1.1 (mn.1.2 - mn.1.1).toNat xy.1.1 xy.1.2)
-        (simplex (mn.1.2 - mn.1.1).toNat xy.1.1 xy.1.2) volume ∧
-      z = ∫ w in simplex (mn.1.2 - mn.1.1).toNat xy.1.1 xy.1.2,
-        simplexWeight B β mn.1.1 (mn.1.2 - mn.1.1).toNat xy.1.1 xy.1.2 w} :=
+        (simplexWeight B β mn.val.1 (mn.val.2 - mn.val.1).toNat xy.val.1 xy.val.2)
+        (simplex (mn.val.2 - mn.val.1).toNat xy.val.1 xy.val.2) volume ∧
+      z = ∫ w in simplex (mn.val.2 - mn.val.1).toNat xy.val.1 xy.val.2,
+        simplexWeight B β mn.val.1 (mn.val.2 - mn.val.1).toNat xy.val.1 xy.val.2 w} :=
   ⟨_, integrableOn_simplexWeight B β _ _ _ _, rfl⟩
 
 end PathLaws.Polymer.SemiDiscrete

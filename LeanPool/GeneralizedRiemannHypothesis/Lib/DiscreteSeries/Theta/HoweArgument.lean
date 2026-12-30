@@ -94,20 +94,21 @@ lemma IsJointHarmonic.howe_argument {R C ι} [Fintype R] [Fintype C] {ε ε' l l
   have oneSign (a : R) (s : ℤˣ) (large : card C - card R < ↑s * T.centredParam l a)
       (c : C) (opposite : T.varSign (a, c) = -s) :
       pderiv (T.varEquiv (a, c)) Q = 0 :=
-    ((polarisation_eq_of_isCompactPrimitive hΦ.gap.1 rowPrimitive columnHarmonic a s).2
+    ((polarisation_eq_of_isCompactPrimitive hΦ.gap.injective rowPrimitive columnHarmonic a s).2
       (rowWeight a) (hΦ.sign_mul_lowestKType_sub_nonneg a s large)).2 c opposite
   have rowHarmonic : T.IsRowHarmonic Q := by
     refine fockLaplacian_eq_zero_of_isKHighest rowHighest fun a b differentSign highest ↦ ?_
     by_cases cone : l.lowestKType + Pi.single a 1 - Pi.single b 1 - l.lowestKType ∈ l.rootCone
     · have order : l b ≤ l a := by simpa [add_assoc] using cone (-l) (by simp)
       refine fockLaplacian_eq_zero_of_pderiv_eq_zero differentSign ?_
-      rcases centred_lt_or_lt hΦ.1 order with small | large
+      rcases centred_lt_or_lt hΦ.toIsMatch order with small | large
       · exact .inl fun c hc ↦ oneSign b (-1) (by simpa using small) c (by simpa using hc)
       · exact .inr (oneSign a 1 (by simpa using large))
     · exact fockLaplacian_eq_zero inductionHypothesis orthogonal differentSign rfl
         fun _ ↦ hc _ _ highest cone
   obtain ⟨c, rfl⟩ : ∃ c : ℂ, Q = c • y := hΦ.unique
-    ⟨nonzero, columnHighest, rowHarmonic, rowHighest, columnHarmonic⟩ hΦ.2.isPreJointHarmonic
+    ⟨nonzero, columnHighest, rowHarmonic, rowHighest,
+        columnHarmonic⟩ hΦ.isJointHighest.isPreJointHarmonic
   exact nonzero (eq_zero_of_mem_perpInDegree orthogonal (G.smul_mem c h0))
 
 end GRH

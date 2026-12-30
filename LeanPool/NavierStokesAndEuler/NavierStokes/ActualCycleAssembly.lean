@@ -256,10 +256,10 @@ theorem block_inputSupport_of_zero
   refine ⟨hh.velocity, hh.pressure, ?_, ?_⟩
   · intro n i j hj x hx hn
     simp only [Pi.zero_apply, HarmonicResidual.realCoefficients_apply, AddMonoidAlgebra.coeff_zero,
-        Finsupp.coe_zero, map_zero, add_zero, mul_zero]
+        FunLike.coe_zero, map_zero, add_zero, mul_zero]
   · intro n i j hj x hx hn
     simp only [Pi.zero_apply, HarmonicResidual.realCoefficients_apply, AddMonoidAlgebra.coeff_zero,
-        Finsupp.coe_zero, map_zero, add_zero, mul_zero]
+        FunLike.coe_zero, map_zero, add_zero, mul_zero]
 
 theorem tangent_inputSupport (l : Index B N0) (s : StripData Point)
     (request : ℕ → Point × ℝ → SignedWaveUpdate.Vec2) :
@@ -934,7 +934,7 @@ theorem particular_inputSupport_of_factorization (s : StripData Point) (N : ℕ)
   refine ⟨hout.velocity, hout.pressure, hout.gaussian, ?_⟩
   intro n i j hj z hz hn
   simp only [Pi.zero_apply, HarmonicResidual.realCoefficients_apply, AddMonoidAlgebra.coeff_zero,
-      Finsupp.coe_zero, map_zero, add_zero, mul_zero]
+      FunLike.coe_zero, map_zero, add_zero, mul_zero]
 
 end FactorizedCarrier
 

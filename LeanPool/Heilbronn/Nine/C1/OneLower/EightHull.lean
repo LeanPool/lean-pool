@@ -300,16 +300,12 @@ anchor pentagon, the cap restrictions leave the patterns `(n_R, n_T, n_L) = (1,1
 triangular hull with `C, D`; three top-cap points include an interior one), as does `(1, 2, 0)`
 with a triangular top hull. -/
 theorem exists_perm_oneEach_or_twoTop {h c d f : ℝ} {W X Y Z : Point} (hA : C1Anchors h c d f)
-    (hfd : f ≤ d)
-    (hW : W ∈ unitSquare) (hX : X ∈ unitSquare) (hY : Y ∈ unitSquare) (hZ : Z ∈ unitSquare)
-    (hn : lowerCount h c W X Y Z = 1)
-    (hmin : A₀ ≤ minTriangleArea (c1Config h c d f W X Y Z))
-    (h8 : hullVertexCount (c1Config h c d f W X Y Z) = 8) :
-    ∃ σ : Equiv.Perm (Fin 4),
-      OneEach h c d f (freePt W X Y Z (σ 0)) (freePt W X Y Z (σ 1)) (freePt W X Y Z (σ 2))
-          (freePt W X Y Z (σ 3)) ∨
-        TwoTop h c d f (freePt W X Y Z (σ 0)) (freePt W X Y Z (σ 1)) (freePt W X Y Z (σ 2))
-          (freePt W X Y Z (σ 3)) := by
+    (hfd : f ≤ d) (hW : W ∈ unitSquare) (hX : X ∈ unitSquare) (hY : Y ∈ unitSquare) (hZ : Z ∈
+    unitSquare) (hn : lowerCount h c W X Y Z = 1) (hmin : A₀ ≤ minTriangleArea (c1Config h c d f W
+    X Y Z)) (h8 : hullVertexCount (c1Config h c d f W X Y Z) = 8) : ∃ σ : Equiv.Perm (Fin 4),
+    OneEach h c d f (freePt W X Y Z (σ 0)) (freePt W X Y Z (σ 1)) (freePt W X Y Z (σ 2)) (freePt W
+    X Y Z (σ 3)) ∨ TwoTop h c d f (freePt W X Y Z (σ 0)) (freePt W X Y Z (σ 1)) (freePt W X Y Z (σ
+    2)) (freePt W X Y Z (σ 3)) := by
   classical
   set P : Fin 4 → Point := freePt W X Y Z with hPdef
   have H : C1ZeroLower.Comp h c d f P := ⟨hA, fun i => by fin_cases i <;> assumption, hmin⟩
@@ -348,8 +344,7 @@ theorem exists_perm_oneEach_or_twoTop {h c d f : ℝ} {W X Y Z : Point} (hA : C1
       b ≠ ⟨i.val + 5, by omega⟩ → e ≠ ⟨i.val + 5, by omega⟩ →
       P i ∈ convexHull ℝ ({Pc a, Pc b, Pc e} : Set Point) → False := by
     intro i hi a b e ha hb he hmem
-    exact not_hullVertex ha hb he (by rw [kfree]; exact hmem)
-      (vtx _ (fne l i (Ne.symm hi)))
+    exact not_hullVertex ha hb he (by rw [kfree]; exact hmem) (vtx _ (fne l i (Ne.symm hi)))
   -- the regions of the other points
   have reg : ∀ i, i ≠ l → InRightCap c d (P i) ∨ InTopCap d f (P i) ∨ InLeftCap f h (P i) := by
     intro i hi
@@ -469,8 +464,7 @@ theorem exists_perm_oneEach_or_twoTop {h c d f : ℝ} {W X Y Z : Point} (hA : C1
       ∃ σ : Equiv.Perm (Fin 4), OneEach h c d f (P (σ 0)) (P (σ 1)) (P (σ 2)) (P (σ 3)) ∨
         TwoTop h c d f (P (σ 0)) (P (σ 1)) (P (σ 2)) (P (σ 3)) := by
     intro x y z hxy hxz hyz hxl hyl hzl hx hy hz
-    refine rightAndTwoTop ⟨hd, hdh, hh, hf, hfc, hc⟩ H hlL
-      hxy hxz hyz hxl hyl hzl hx hy hz ?_ ?_
+    refine rightAndTwoTop ⟨hd, hdh, hh, hf, hfc, hc⟩ H hlL hxy hxz hyz hxl hyl hzl hx hy hz ?_ ?_
     · intro triangle
       have member := mem_hull_of_inTriangle triangle
       rw [← kfree z] at member

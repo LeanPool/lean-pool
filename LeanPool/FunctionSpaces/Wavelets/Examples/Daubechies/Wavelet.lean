@@ -618,7 +618,8 @@ theorem enorm_block_equiv (hN : 2 ≤ N) (hp : p ≠ ∞) :
         M * (dyadicWeight (1 / 2 - 1 / p.toReal) j *
           ENNReal.lqNorm p (fun k : ℤ => ‖coeffFun (wavelet m) j f k‖ₑ)) := by
   refine ⟨coeffConst (wavelet m) (1 - N) N p, expandConst (wavelet m) (1 - N) N p,
-    coeffConst_ne_top _ _ (memLp_wavelet m hN _), expandConst_ne_top _ _ (memLp_wavelet m hN p),
+    coeffConst_ne_top _ _ (memLp_wavelet m hN _),
+    expandConst_ne_top _ _ (memLp_wavelet m hN p).eLpNorm_lt_top,
     fun f j => ⟨?_, ?_⟩⟩
   · rw [enorm_proj_succ_sub_proj]
     exact lqNorm_le_eLpNorm_expand (continuous_wavelet m hN) (fun _ hx => wavelet_eq_zero m hN hx)
@@ -642,7 +643,7 @@ theorem enorm_proj_equiv (hN : 2 ≤ N) (hp : p ≠ ∞) :
           ENNReal.lqNorm p (fun k : ℤ => ‖coeffFun (scalingFun m) j f k‖ₑ)) := by
   refine ⟨coeffConst (scalingFun m) 0 (2 * N - 1) p, expandConst (scalingFun m) 0 (2 * N - 1) p,
     coeffConst_ne_top _ _ (memLp_scalingFun m hN _),
-    expandConst_ne_top _ _ (memLp_scalingFun m hN p), fun f j => ⟨?_, ?_⟩⟩
+    expandConst_ne_top _ _ (memLp_scalingFun m hN p).eLpNorm_lt_top, fun f j => ⟨?_, ?_⟩⟩
   · rw [enorm_proj_eq]
     exact lqNorm_le_eLpNorm_expand (continuous_scalingFun m hN)
       (fun _ hx => scalingFun_eq_zero m hN hx)

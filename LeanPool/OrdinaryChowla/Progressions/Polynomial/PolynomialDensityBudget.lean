@@ -113,7 +113,7 @@ theorem pow_mul_exp_le_exp_of_le_budget {q p D B : ℝ} {h m : ℕ}
   calc
     q ^ h * Real.exp D ≤ (Real.exp p) ^ h * Real.exp D :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hq0 hq h) (Real.exp_nonneg D)
-    _ = Real.exp ((h : ℝ) * p + D) := by rw [← Real.exp_nat_mul, Real.exp_add]
+    _ = Real.exp ((h : ℝ) * p + D) := by rw [← Real.exp_natCast_mul, Real.exp_add]
     _ ≤ Real.exp B := by
       apply Real.exp_le_exp.mpr
       have hmul : (h : ℝ) * p ≤ (m : ℝ) * p :=
@@ -129,7 +129,7 @@ theorem nat_pow_mul_le_exp_of_le_budget {q l d : ℕ} {p D B : ℝ}
     _ ≤ (Real.exp p) ^ d * Real.exp D :=
       mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg q) hq d) hl
         (Nat.cast_nonneg l) (pow_nonneg (Real.exp_nonneg p) d)
-    _ = Real.exp ((d : ℝ) * p + D) := by rw [← Real.exp_nat_mul, Real.exp_add]
+    _ = Real.exp ((d : ℝ) * p + D) := by rw [← Real.exp_natCast_mul, Real.exp_add]
     _ ≤ Real.exp B := Real.exp_le_exp.mpr hbudget
 
 end Erdos3

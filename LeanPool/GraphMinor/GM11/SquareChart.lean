@@ -125,24 +125,24 @@ theorem tri_disc : IsClosedDisc tri ∧ discBd tri = frontier tri :=
 variable {S : Type u} [TopologicalSpace S] [T2Space S]
 
 /-- The point of `tri` at height `t`, at the place `u` between its two sides. -/
-noncomputable def triPoint (u t : I) : ℂ := ⟨t.1 / 2 + (1 - t.1) * u.1, t.1⟩
+noncomputable def triPoint (u t : I) : ℂ := ⟨t.val / 2 + (1 - t.val) * u.val, t.val⟩
 
 theorem continuous_triPoint : Continuous fun p : I × I => triPoint p.1 p.2 := by
-  have h₁ : Continuous fun p : I × I => (p.1.1 : ℝ) := continuous_subtype_val.comp continuous_fst
-  have h₂ : Continuous fun p : I × I => (p.2.1 : ℝ) := continuous_subtype_val.comp continuous_snd
+  have h₁ : Continuous fun p : I × I => (p.1.val : ℝ) := continuous_subtypeVal.comp continuous_fst
+  have h₂ : Continuous fun p : I × I => (p.2.val : ℝ) := continuous_subtypeVal.comp continuous_snd
   have : (fun p : I × I => triPoint p.1 p.2) = fun p =>
-      Complex.equivRealProdCLM.symm (p.2.1 / 2 + (1 - p.2.1) * p.1.1, p.2.1) := by
+      Complex.equivRealProdCLM.symm (p.2.val / 2 + (1 - p.2.val) * p.1.val, p.2.val) := by
     funext p
     apply Complex.ext <;> simp [triPoint]
   rw [this]
   exact Complex.equivRealProdCLM.symm.continuous.comp ((by fun_prop : Continuous fun p : I × I =>
-    (p.2.1 / 2 + (1 - p.2.1) * p.1.1 : ℝ)).prodMk h₂)
+    (p.2.val / 2 + (1 - p.2.val) * p.1.val : ℝ)).prodMk h₂)
 
 theorem triPoint_mem (u t : I) : triPoint u t ∈ tri := by
-  have ha := u.2.1
-  have hb := u.2.2
-  have hc := t.2.1
-  have hd := t.2.2
+  have ha := u.property.1
+  have hb := u.property.2
+  have hc := t.property.1
+  have hd := t.property.2
   refine ⟨hc, hd, ?_, ?_⟩ <;> simp only [triPoint]
   · nlinarith
   · nlinarith
@@ -167,13 +167,14 @@ theorem exists_triPoint {z : ℂ} (hz : z ∈ tri) : ∃ u t, triPoint u t = z :
     field_simp
     ring
 
-theorem triPoint_inj {u t u' t' : I} (ht : t.1 < 1) (h : triPoint u t = triPoint u' t') :
+theorem triPoint_inj {u t u' t' : I} (ht : t.val < 1) (h : triPoint u t = triPoint u' t') :
     u = u' ∧ t = t' := by
-  have h₂ : t.1 = t'.1 := congrArg Complex.im h
-  have h₁ : t.1 / 2 + (1 - t.1) * u.1 = t'.1 / 2 + (1 - t'.1) * u'.1 := congrArg Complex.re h
+  have h₂ : t.val = t'.val := congrArg Complex.im h
+  have h₁ : t.val / 2 + (1 - t.val) * u.val = t'.val / 2 + (1 - t'.val) * u'.val :=
+      congrArg Complex.re h
   rw [← h₂] at h₁
-  have h₃ : (1 - t.1) * u.1 = (1 - t.1) * u'.1 := by linarith
-  have h₄ : u.1 = u'.1 := mul_left_cancel₀ (by linarith) h₃
+  have h₃ : (1 - t.val) * u.val = (1 - t.val) * u'.val := by linarith
+  have h₄ : u.val = u'.val := mul_left_cancel₀ (by linarith) h₃
   exact ⟨Subtype.ext h₄, Subtype.ext h₂⟩
 
 /-- A homeomorphism between the triangle and a closed disc with a given boundary map. -/
@@ -185,16 +186,16 @@ theorem exists_tri_map {D : Set S} (hD : IsClosedDisc D) {D' : Set S} (hD' : IsC
   classical
   obtain ⟨hT, hTb⟩ := tri_disc
   obtain ⟨p₁⟩ := hT.isOArc_discBd
-  have hmem : ∀ w, β (p₁ w).1 ∈ discBd D := fun w =>
-    hβs ▸ mem_image_of_mem β (hTb ▸ (p₁ w).2)
-  let f : Circle → discBd D := fun w => ⟨β (p₁ w).1, hmem w⟩
+  have hmem : ∀ w, β (p₁ w).val ∈ discBd D := fun w =>
+    hβs ▸ mem_image_of_mem β (hTb ▸ (p₁ w).property)
+  let f : Circle → discBd D := fun w => ⟨β (p₁ w).val, hmem w⟩
   have hfc : Continuous f := by
     refine Continuous.subtype_mk (hβc.comp_continuous ?_ ?_) _
-    · exact continuous_subtype_val.comp p₁.continuous
-    · exact fun w => hTb ▸ (p₁ w).2
+    · exact continuous_subtypeVal.comp p₁.continuous
+    · exact fun w => hTb ▸ (p₁ w).property
   have hfi : Function.Injective f := by
     intro a b h
-    have h₁ := hβi (hTb ▸ (p₁ a).2) (hTb ▸ (p₁ b).2) (congrArg Subtype.val h)
+    have h₁ := hβi (hTb ▸ (p₁ a).property) (hTb ▸ (p₁ b).property) (congrArg Subtype.val h)
     exact p₁.injective (Subtype.ext h₁)
   have hfs : Function.Surjective f := by
     rintro ⟨x, hx⟩
@@ -255,14 +256,14 @@ theorem exists_tri_map {D : Set S} (hD : IsClosedDisc D) {D' : Set S} (hD' : IsC
 /-- Clamp a real number to the unit interval. -/
 noncomputable def clamp (x : ℝ) : I := projIcc 0 1 zero_le_one x
 
-theorem clamp_coe (u : I) : clamp u.1 = u := by
+theorem clamp_coe (u : I) : clamp u.val = u := by
   simp [clamp]
 
 theorem continuous_clamp : Continuous clamp := by
   change Continuous (projIcc (0 : ℝ) 1 zero_le_one)
   exact continuous_projIcc
 
-theorem clamp_of_mem {x : ℝ} (h₀ : 0 ≤ x) (h₁ : x ≤ 1) : (clamp x).1 = x := by
+theorem clamp_of_mem {x : ℝ} (h₀ : 0 ≤ x) (h₁ : x ≤ 1) : (clamp x).val = x := by
   simp [clamp, projIcc_of_mem zero_le_one (show x ∈ Icc (0 : ℝ) 1 from ⟨h₀, h₁⟩)]
 
 /-- **Coordinates on a closed disc with three sides.** -/
@@ -384,16 +385,16 @@ theorem exists_square_chart {D : Set S} (hD : IsClosedDisc D) (hman : ∀ x : S,
     · rw [hrgt z a, hrgt w b] at h
       have i₃ := ceq hz.1 hz.2.1 hw.1 hw.2.1 (i₁ h)
       exact Complex.ext (by rw [a, b, i₃]) i₃
-  have hmemb : ∀ u : I, ((u.1 : ℂ)) ∈ tri := fun u => by
-    refine ⟨by simp, by simp, by simpa using u.2.1, by simpa using u.2.2⟩
+  have hmemb : ∀ u : I, ((u.val : ℂ)) ∈ tri := fun u => by
+    refine ⟨by simp, by simp, by simpa using u.property.1, by simpa using u.property.2⟩
   have hmeml : ∀ t : I, triPoint 0 t ∈ tri := fun t => triPoint_mem _ _
   have hmemr : ∀ t : I, triPoint 1 t ∈ tri := fun t => triPoint_mem _ _
   have lre : ∀ t : I, (triPoint 0 t).re = (triPoint 0 t).im / 2 := fun t => by simp [triPoint]
   have rre : ∀ t : I, (triPoint 1 t).re = 1 - (triPoint 1 t).im / 2 := fun t => by
     simp [triPoint]
     ring
-  have him : ∀ u t : I, (triPoint u t).im = t.1 := fun _ _ => rfl
-  have bim : ∀ t : I, triPoint t 0 = (t.1 : ℂ) := fun t => Complex.ext (by simp [triPoint])
+  have him : ∀ u t : I, (triPoint u t).im = t.val := fun _ _ => rfl
+  have bim : ∀ t : I, triPoint t 0 = (t.val : ℂ) := fun t => Complex.ext (by simp [triPoint])
     (by simp [triPoint])
   have hβs : β '' frontier tri = discBd D := by
     rw [hbd, hfr]
@@ -406,7 +407,7 @@ theorem exists_square_chart {D : Set S} (hD : IsClosedDisc D) (hman : ∀ x : S,
       · rw [hrgt z a]
         exact Or.inr ⟨_, rfl⟩
     · rintro x ((⟨t, rfl⟩ | ⟨t, rfl⟩) | ⟨t, rfl⟩)
-      · refine ⟨t.1, Or.inl (Or.inl ⟨hmemb t, by simp⟩), ?_⟩
+      · refine ⟨t.val, Or.inl (Or.inl ⟨hmemb t, by simp⟩), ?_⟩
         rw [hbot _ (by simp)]
         simp [clamp_coe]
       · refine ⟨triPoint 0 t, Or.inl (Or.inr ⟨hmeml t, lre t⟩), ?_⟩
@@ -418,7 +419,7 @@ theorem exists_square_chart {D : Set S} (hD : IsClosedDisc D) (hman : ∀ x : S,
   refine ⟨fun p => ψ (triPoint p.1 p.2), ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact hψc.comp_continuous continuous_triPoint fun p => triPoint_mem _ _
   · intro u
-    have hz : (u.1 : ℂ) ∈ Bot := ⟨hmemb u, by simp⟩
+    have hz : (u.val : ℂ) ∈ Bot := ⟨hmemb u, by simp⟩
     simp only
     rw [bim, hψb _ (hfrm (Or.inl (Or.inl hz))), hbot _ hz.2]
     simp [clamp_coe]
@@ -453,10 +454,10 @@ theorem exists_square_chart {D : Set S} (hD : IsClosedDisc D) (hman : ∀ x : S,
     have heq := hψi hzt (triPoint_mem _ _) hze
     have hmem' := mem_frontier_tri.mp hz
     rw [heq] at hmem'
-    have u₀ : (0 : ℝ) < u.1 := hu0
-    have u₁ : u.1 < 1 := hu1
-    have t₀ : (0 : ℝ) < t.1 := ht0
-    have t₁ : t.1 < 1 := ht1
+    have u₀ : (0 : ℝ) < u.val := hu0
+    have u₁ : u.val < 1 := hu1
+    have t₀ : (0 : ℝ) < t.val := ht0
+    have t₁ : t.val < 1 := ht1
     rcases hmem'.2 with h | h | h
     · simp only [triPoint] at h
       linarith

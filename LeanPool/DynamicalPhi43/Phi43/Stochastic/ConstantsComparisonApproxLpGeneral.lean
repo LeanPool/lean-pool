@@ -108,8 +108,7 @@ theorem constantsComparison_periodise_convolution_eLpNorm_tendsto_of_memLp
       exact ENNReal.div_pos ha4 hBenntop
     have hηne : η ≠ 0 := hηpos.ne'
     obtain ⟨g, hgSupport, hfg, hg, hgmem⟩ :=
-      @MemLp.exists_hasCompactSupport_eLpNorm_sub_le SpaceTime _ _ _ _ ℝ _
-        (volume : Measure SpaceTime) (ENNReal.ofReal p) _ _ _ hregular hpne f hfp η hηne
+      hfp.exists_hasCompactSupport_eLpNorm_sub_le hpne hηne
     have hηle : η ≤ a / 4 := by
       dsimp [η]
       apply (ENNReal.div_le_iff' hBennzero hBenntop).2

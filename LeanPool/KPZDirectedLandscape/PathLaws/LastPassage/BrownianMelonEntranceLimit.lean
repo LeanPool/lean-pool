@@ -100,7 +100,7 @@ theorem compactRow_dist_le_of_pointwise {n : ℕ} {T : ℝ≥0}
   intro i
   apply (ContinuousMap.norm_le _ hδ).2
   intro t
-  simpa only [Pi.sub_apply, ContinuousMap.sub_apply, Real.norm_eq_abs] using h i t
+  simpa only [Pi.sub_apply, sub_apply, Real.norm_eq_abs] using h i t
 
 /-- A bounded Lipschitz test transfers an almost-sure coupling bound, BBO §5.4. -/
 theorem dist_integral_comp_le_of_ae_dist {Ω X : Type*}

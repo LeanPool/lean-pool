@@ -138,14 +138,14 @@ theorem canonical_piDiffBoundOn_box_diff (hZ : Statements.IsRenormalisedCanonica
     (hZ' : Statements.IsRenormalisedCanonicalModel N κ noise' C' Z') (hδ : 0 ≤ δ)
     (h : Statements.phi43Dist κ η T Z Z' ψ ψ' ≤ ENNReal.ofReal δ) :
     (canonicalRenormalisedModel N κ noise Cg q hg C).PiDiffBoundOn
-      (canonicalRenormalisedModel N κ noise' Cg' q' hg' C') κ.1 δ (Statements.phi43Box (T + 1)) :=
+      (canonicalRenormalisedModel N κ noise' Cg' q' hg' C') κ.val δ (Statements.phi43Box (T + 1)) :=
         by
   intro τ hτ t ht x hx
   have hpin := isPinnedSymbol_of_homogeneity_lt (κ := κ) hτ
   have hZb := piDiffBoundOn_of_phi43Dist_le_diff hδ h τ (by
-    have : homogeneity κ τ < κ.1 := hτ
-    have hk0 : 0 < κ.1 := κ.2.1
-    have hk' : κ.1 < 1 / 16 := κ.2.2
+    have : homogeneity κ τ < κ.val := hτ
+    have hk0 : 0 < κ.val := κ.property.1
+    have hk' : κ.val < 1 / 16 := κ.property.2
     simp only [gamma]; linarith) t ht x hx
   rw [regPi_eq_of_isRenormalisedCanonicalModel hZ
       (canonicalRenormalisedModel_isRenormalisedCanonicalModel N κ noise Cg q hg C) hpin x ht.1 x,
@@ -179,7 +179,7 @@ theorem restart_canonical_piDiffBoundOn_window_diff
     (hs : s ∈ Icc (0 : ℝ) T) (h : Statements.phi43Dist κ η T Z Z' ψ ψ' ≤ ENNReal.ofReal δ) :
     ((canonicalRenormalisedModel N κ noise Cg q hg C).translate (restartPoint s)).PiDiffBoundOn
       ((canonicalRenormalisedModel N κ noise' Cg' q' hg' C').translate (restartPoint s))
-      κ.1 δ hairerTimeWindow := by
+      κ.val δ hairerTimeWindow := by
   rw [Model.piDiffBoundOn_translate_iff, hairerTimeWindow_eq_timeStrip,
     image_add_restartPoint_timeStrip]
   exact piBoundOn_timeStrip_of_periodic_diff
@@ -218,14 +218,14 @@ section Compat
 variable {M₁ M₂ : Model (phi43RegularityStructure κ) parabolicSemigroup}
   {M₁' M₂' : Model (phi43RegularityStructureF κ) parabolicSemigroup}
 
-private theorem not_lt_planted_diff {γ' : ℝ} (hγ : γ' ≤ 3 / 2 - 5 * κ.1) (p : Phi43PlantSource) :
+private theorem not_lt_planted_diff {γ' : ℝ} (hγ : γ' ≤ 3 / 2 - 5 * κ.val) (p : Phi43PlantSource) :
     ¬ phi43DegreeF κ (.planted p) < γ' := fun h =>
   absurd (lt_of_lt_of_le h hγ) (not_lt.2 (phi43DegreeF_planted_ge κ p))
 
 /-- Below the planted symbols the `Π`-differences of compatible enlarged models are those of the
 old models. -/
 theorem EnlargedCompat.piDiffBoundOn_diff (hC₁ : EnlargedCompat κ M₁ M₁')
-    (hC₂ : EnlargedCompat κ M₂ M₂') {γ' C : ℝ} (hγ : γ' ≤ 3 / 2 - 5 * κ.1)
+    (hC₂ : EnlargedCompat κ M₂ M₂') {γ' C : ℝ} (hγ : γ' ≤ 3 / 2 - 5 * κ.val)
     {S : Set ParabolicSpace} (h : M₁.PiDiffBoundOn M₂ γ' C S) :
     M₁'.PiDiffBoundOn M₂' γ' C S := by
   intro j hj t ht x hx
@@ -238,7 +238,7 @@ theorem EnlargedCompat.piDiffBoundOn_diff (hC₁ : EnlargedCompat κ M₁ M₁')
 /-- Below the planted symbols the near-pair `Γ`-differences of compatible enlarged models are
 those of the old models. -/
 theorem EnlargedCompat.gammaDiffBoundNearOn_diff (hC₁ : EnlargedCompat κ M₁ M₁')
-    (hC₂ : EnlargedCompat κ M₂ M₂') {γ' C R : ℝ} (hγ : γ' ≤ 3 / 2 - 5 * κ.1)
+    (hC₂ : EnlargedCompat κ M₂ M₂') {γ' C R : ℝ} (hγ : γ' ≤ 3 / 2 - 5 * κ.val)
     {S : Set ParabolicSpace} (h : M₁.GammaDiffBoundNearOn M₂ γ' C R S) :
     M₁'.GammaDiffBoundNearOn M₂' γ' C R S := by
   intro i j hi hji x hx y hy hxy

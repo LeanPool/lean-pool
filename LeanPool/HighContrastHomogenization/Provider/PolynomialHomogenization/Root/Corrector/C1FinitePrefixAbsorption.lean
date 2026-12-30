@@ -83,35 +83,26 @@ prefix.  The same slope is retained whenever the delayed range is nonempty;
 when the whole interval lies in the prefix, the zero slope is used. -/
 theorem exists_rangeCompletePhysicalC1_of_boundedStart
     (L : ℕ) (eta A : ℝ) (heta : 0 ≤ eta) (hA : 0 < A) :
-    ∃ K : ℝ, 0 < K ∧
-      ∀ (abar : Mat d), (symmPart abar).PosDef →
-        ∀ (a : CoeffSpace d) (x : ℝ), 1 ≤ x →
-          ∀ (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
-            (∀ (c : ℝ) (e e' : Vec d),
-              gradPhi (c • e + e') a =ᵐ[volume]
+    ∃ K : ℝ, 0 < K ∧ ∀ (abar : Mat d), (symmPart abar).PosDef →
+        ∀ (a : CoeffSpace d) (x : ℝ), 1 ≤ x → ∀ (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
+            (∀ (c : ℝ) (e e' : Vec d), gradPhi (c • e + e') a =ᵐ[volume]
                 fun y ↦ c • gradPhi e a y + gradPhi e' a y) →
             ∀ R : ℝ, x ≤ R →
               ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-                MemH1a (fun y ↦ a.1 y) (ellipsoid abar R) u Du →
-                IsWeakSolutionOn (fun y ↦ a.1 y) (ellipsoid abar R) Du →
-                (let rStart := (3 : ℝ) ^
-                    (Quenched.triadicCeilingIndex x + L);
-                  rStart ≤ R →
+                MemH1a (fun y ↦ a.val y) (ellipsoid abar R) u Du →
+                IsWeakSolutionOn (fun y ↦ a.val y) (ellipsoid abar R) Du →
+                (let rStart := (3 : ℝ) ^ (Quenched.triadicCeilingIndex x + L); rStart ≤ R →
                     ∃ e : Vec d, ∀ r : ℝ, r ∈ Icc rStart R →
-                      weightedGradNorm (fun y ↦ a.1 y)
+                      weightedGradNorm (fun y ↦ a.val y)
                           (ellipsoid abar r)
                           (fun y ↦ Du y - (e + gradPhi e a y)) ≤
-                        ENNReal.ofReal
-                            (A * (r / R) ^ eta) *
-                          weightedGradNorm (fun y ↦ a.1 y)
+                        ENNReal.ofReal (A * (r / R) ^ eta) * weightedGradNorm (fun y ↦ a.val y)
                             (ellipsoid abar R) Du) →
                   ∃ e : Vec d, ∀ r : ℝ, r ∈ Icc x R →
-                    weightedGradNorm (fun y ↦ a.1 y)
+                    weightedGradNorm (fun y ↦ a.val y)
                         (ellipsoid abar r)
                         (fun y ↦ Du y - (e + gradPhi e a y)) ≤
-                      ENNReal.ofReal
-                          (K * (r / R) ^ eta) *
-                        weightedGradNorm (fun y ↦ a.1 y)
+                      ENNReal.ofReal (K * (r / R) ^ eta) * weightedGradNorm (fun y ↦ a.val y)
                           (ellipsoid abar R) Du := by
   let q : ℝ := (3 : ℝ) ^ (L + 1)
   let P : ℝ≥0∞ := (ENNReal.ofReal (q ^ d)) ^ (1 / 2 : ℝ)
@@ -188,16 +179,14 @@ theorem exists_rangeCompletePhysicalC1_of_boundedStart
           mul_le_mul_left (hAB.trans hBK)
             (ENNReal.ofReal ((r / R) ^ eta))
       exact hrow.trans (by
-        simpa only [mul_comm] using
-          mul_le_mul_left hcoeff
-            (weightedGradNorm (fun y ↦ a.1 y)
+        simpa only [mul_comm] using mul_le_mul_left hcoeff (weightedGradNorm (fun y ↦ a.val y)
               (ellipsoid abar R) Du))
     · have hrStart : r ≤ rStart := le_of_not_ge hStartR'
       have hStartQr : rStart ≤ q * r :=
         hStartQx.trans
           (mul_le_mul_of_nonneg_left hrange.1 (zero_le_one.trans hq))
       have hpref := weightedGradNorm_ellipsoid_le_of_le_mul abar hS
-        hrpos hrStart hq hStartQr (fun y ↦ a.1 y)
+        hrpos hrStart hq hStartQr (fun y ↦ a.val y)
         (fun y ↦ Du y - (e + gradPhi e a y))
       have htop := he rStart ⟨le_rfl, hStartR⟩
       have hrateReal := rpow_div_le_rpow_mul_rpow_div hq hrpos hRpos
@@ -212,33 +201,33 @@ theorem exists_rangeCompletePhysicalC1_of_boundedStart
         exact (le_add_of_nonneg_left (show 0 ≤ Aen from bot_le)).trans
           (le_add_of_nonneg_right bot_le)
       calc
-        weightedGradNorm (fun y ↦ a.1 y) (ellipsoid abar r)
+        weightedGradNorm (fun y ↦ a.val y) (ellipsoid abar r)
             (fun y ↦ Du y - (e + gradPhi e a y)) ≤
-          P * weightedGradNorm (fun y ↦ a.1 y)
+          P * weightedGradNorm (fun y ↦ a.val y)
             (ellipsoid abar rStart)
             (fun y ↦ Du y - (e + gradPhi e a y)) := by
               simpa only [P, q] using hpref
         _ ≤ P * (ENNReal.ofReal (A * (rStart / R) ^ eta) *
-            weightedGradNorm (fun y ↦ a.1 y)
+            weightedGradNorm (fun y ↦ a.val y)
               (ellipsoid abar R) Du) := by
                 simpa only [mul_comm] using mul_le_mul_left htop P
         _ ≤ (P * Aen * D) * ENNReal.ofReal ((r / R) ^ eta) *
-            weightedGradNorm (fun y ↦ a.1 y)
+            weightedGradNorm (fun y ↦ a.val y)
               (ellipsoid abar R) Du := by
               rw [ENNReal.ofReal_mul hA.le]
               have h := mul_le_mul_left
                 (mul_le_mul_left hrate (P * Aen))
-                (weightedGradNorm (fun y ↦ a.1 y)
+                (weightedGradNorm (fun y ↦ a.val y)
                   (ellipsoid abar R) Du)
               simpa only [mul_assoc, mul_left_comm, mul_comm] using h
         _ ≤ ENNReal.ofReal (K * (r / R) ^ eta) *
-            weightedGradNorm (fun y ↦ a.1 y)
+            weightedGradNorm (fun y ↦ a.val y)
               (ellipsoid abar R) Du := by
               rw [ENNReal.ofReal_mul hK.le]
               have h := mul_le_mul_left
                 (mul_le_mul_left (hPAB.trans hBK)
                   (ENNReal.ofReal ((r / R) ^ eta)))
-                (weightedGradNorm (fun y ↦ a.1 y)
+                (weightedGradNorm (fun y ↦ a.val y)
                   (ellipsoid abar R) Du)
               simpa only [mul_assoc, mul_left_comm, mul_comm] using h
   · have hRStart : R ≤ rStart := le_of_not_ge hStartR
@@ -249,10 +238,10 @@ theorem exists_rangeCompletePhysicalC1_of_boundedStart
       (hStartQx.trans
         (mul_le_mul_of_nonneg_left hrange.1 (zero_le_one.trans hq)))
     have hpref := weightedGradNorm_ellipsoid_le_of_le_mul abar hS
-      hrpos hrange.2 hq hRq (fun y ↦ a.1 y) Du
-    have hresidual : weightedGradNorm (fun y ↦ a.1 y)
+      hrpos hrange.2 hq hRq (fun y ↦ a.val y) Du
+    have hresidual : weightedGradNorm (fun y ↦ a.val y)
         (ellipsoid abar r) (fun y ↦ Du y - (0 + gradPhi 0 a y)) =
-        weightedGradNorm (fun y ↦ a.1 y) (ellipsoid abar r) Du := by
+        weightedGradNorm (fun y ↦ a.val y) (ellipsoid abar r) Du := by
       apply weightedGradNorm_congr_ae
       filter_upwards [ae_restrict_of_ae hzero] with y hy
       rw [hy]
@@ -268,25 +257,23 @@ theorem exists_rangeCompletePhysicalC1_of_boundedStart
       exact le_add_of_nonneg_left (show 0 ≤ Aen + P * Aen * D from bot_le)
     rw [hresidual]
     calc
-      weightedGradNorm (fun y ↦ a.1 y) (ellipsoid abar r) Du ≤
-          P * weightedGradNorm (fun y ↦ a.1 y)
+      weightedGradNorm (fun y ↦ a.val y) (ellipsoid abar r) Du ≤
+          P * weightedGradNorm (fun y ↦ a.val y)
             (ellipsoid abar R) Du := by simpa only [P, q] using hpref
       _ ≤ (P * D * ENNReal.ofReal ((r / R) ^ eta)) *
-          weightedGradNorm (fun y ↦ a.1 y)
+          weightedGradNorm (fun y ↦ a.val y)
             (ellipsoid abar R) Du := by
-            have h := mul_le_mul_left
-              (mul_le_mul_left hrate P)
-              (weightedGradNorm (fun y ↦ a.1 y)
+            have h := mul_le_mul_left (mul_le_mul_left hrate P) (weightedGradNorm (fun y ↦ a.val y)
                 (ellipsoid abar R) Du)
             simpa only [one_mul, mul_assoc, mul_left_comm, mul_comm] using h
       _ ≤ ENNReal.ofReal (K * (r / R) ^ eta) *
-          weightedGradNorm (fun y ↦ a.1 y)
+          weightedGradNorm (fun y ↦ a.val y)
             (ellipsoid abar R) Du := by
             rw [ENNReal.ofReal_mul hK.le]
             have h := mul_le_mul_left
               (mul_le_mul_left (hPDB.trans hBK)
                 (ENNReal.ofReal ((r / R) ^ eta)))
-              (weightedGradNorm (fun y ↦ a.1 y)
+              (weightedGradNorm (fun y ↦ a.val y)
                 (ellipsoid abar R) Du)
             simpa only [mul_assoc, mul_left_comm, mul_comm] using h
 

@@ -31,7 +31,7 @@ open CurvatureVariance CurvatureVariance.Infra.Percolation
 private def powRareEdgeCondition (n m : ℕ) (x : Vertex 1) (e : Edge 1) : Prop :=
   e ∈ stripEdgeSet 0 n ∧
     ∃ u v : Vertex 1, |u.1 - x.1| ≤ 3 ∧ |u.2 0 - x.2 0| ≤ (m : ℤ) + 3 ∧
-      e.1 = Sym2.mk u v
+      e.val = Sym2.mk u v
 
 private def powRareDirectedEdge (u : Vertex 1) (d : Option (Fin 1) × Bool) : Edge 1 :=
   ⟨Sym2.mk u (u + unitStep d.1 d.2),
@@ -67,7 +67,7 @@ private theorem powRare_mem_weightEdges {n m : ℕ} {x : Vertex 1} {e : Edge 1} 
     exact ⟨⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩,
       Finset.mem_Icc.mpr ⟨by omega, by omega⟩⟩, Finset.mem_univ _⟩
   · apply Subtype.ext
-    change Sym2.mk (vtx u.1 (u.2 0)) (vtx u.1 (u.2 0) + unitStep k b) = e.1
+    change Sym2.mk (vtx u.1 (u.2 0)) (vtx u.1 (u.2 0) + unitStep k b) = e.val
     rw [heq, huv]
 
 private theorem powRare_weightEdges_card (n m : ℕ) (x : Vertex 1) :

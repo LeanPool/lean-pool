@@ -70,10 +70,10 @@ theorem isLeftCover_map {n : ℕ} {G K : Subgroup (Perm (Fin n))} (rs : List Per
     IsLeftCover G K fun i : Fin (rs.map (PermData.denote n)).length =>
       (rs.map (PermData.denote n)).get i := by
   refine ⟨fun i => ?_, fun g hg => ?_⟩
-  · have := h.mem ⟨i, lt_of_lt_of_eq i.2 (List.length_map _)⟩
+  · have := h.mem ⟨i, lt_of_lt_of_eq i.isLt (List.length_map _)⟩
     simpa using this
   · obtain ⟨j, hj⟩ := h.cover g hg
-    exact ⟨⟨j, lt_of_lt_of_eq j.2 (List.length_map _).symm⟩, by simpa using hj⟩
+    exact ⟨⟨j, lt_of_lt_of_eq j.isLt (List.length_map _).symm⟩, by simpa using hj⟩
 
 /-- The cost of one branch: processing the blocks. -/
 def blockBranchCost (n : ℕ) (Cw : List ℕ → ℕ) (bs : List (List ℕ)) : ℕ :=

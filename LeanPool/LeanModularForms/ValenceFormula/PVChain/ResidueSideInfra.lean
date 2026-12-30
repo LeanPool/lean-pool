@@ -12,6 +12,7 @@ import LeanPool.LeanModularForms.GeneralizedResidueTheory.Homotopy.Invariance
 import LeanPool.LeanModularForms.GeneralizedResidueTheory.Residue.MultipointPV
 import LeanPool.LeanModularForms.ValenceFormula.Boundary.Smooth
 import LeanPool.LeanModularForms.ValenceFormula.OrbitSum
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.CategoryTheory.Category.Init
@@ -167,14 +168,14 @@ theorem hasSimplePoleAt_logDeriv_of_zero_full (s : ℍ) (hs : f s = 0) :
         logDeriv (fun w => (w - (s : ℂ)) ^ n * g w) z =
           logDeriv (fun w => (w - (s : ℂ)) ^ n) z + logDeriv g z :=
       logDeriv_mul z h_pow_ne_zero hz_ne_zero
-        ((differentiableAt_id.sub (differentiableAt_const _)).pow _)
+        (by fun_prop)
         hz_analytic.differentiableAt
     have h_logDeriv_pow :
         logDeriv (fun w => (w - (s : ℂ)) ^ n) z = ↑↑n / (z - (s : ℂ)) := by
       have hzs : z - (s : ℂ) ≠ 0 := sub_ne_zero.mpr hz_ne_s
       have h_hd : HasDerivAt (fun w => (w - (s : ℂ)) ^ n) (↑n * (z - (s : ℂ)) ^ (n - 1)) z := by
-        refine (((hasDerivAt_id z).sub (hasDerivAt_const z (s : ℂ))).pow n).congr_deriv ?_
-        simp only [Pi.sub_apply, id_eq, sub_zero, mul_one]
+        refine (((hasDerivAt_id' z).sub_const (s : ℂ)).fun_pow n).congr_deriv ?_
+        simp only [mul_one]
       rw [logDeriv_apply, h_hd.deriv]
       rw [div_eq_div_iff (pow_ne_zero _ hzs) hzs]
       rw [mul_assoc, ← pow_succ, show n - 1 + 1 = n from by omega]

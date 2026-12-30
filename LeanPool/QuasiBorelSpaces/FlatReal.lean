@@ -96,7 +96,6 @@ instance : PolishSpace FlatReal :=
 instance : StandardBorelSpace FlatReal where
   polish := ⟨inferInstance, inferInstance, inferInstance⟩
 
-@[simp]
 lemma le_iff_eq {x y : FlatReal} : x ≤ y ↔ x = y := by rfl
 
 open OmegaCompletePartialOrder

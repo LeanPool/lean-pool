@@ -114,7 +114,7 @@ theorem annealedLimitBlock_sigmaBar_characterization (M : ABKModel d) (m : ℤ) 
   obtain ⟨-, hlim, huniq⟩ := Annealed.sigmaBar_characterization M m
   refine ⟨hlim, ?_⟩
   intro other hother
-  exact Subtype.ext (huniq (other : ℝ) other.2 hother)
+  exact Subtype.ext (huniq (other : ℝ) other.property hother)
 
 /-! ## Elementary block algebra of the scalar block diagonals -/
 

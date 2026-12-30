@@ -168,7 +168,7 @@ theorem dat5_zero_loc :
   simp [dat, plan5, plan5Start, regionData]
 
 theorem pth5_zero (hν : CycGood ν) :
-    (pth5 n tn u β' i hlog ν 0).1.len = ⊤ ∧ (pth5 n tn u β' i hlog ν 0).1.fn = piece0 ν := by
+    (pth5 n tn u β' i hlog ν 0).val.len = ⊤ ∧ (pth5 n tn u β' i hlog ν 0).val.fn = piece0 ν := by
   have h := envPath_len (δ := regionData (I := ℕ) (k + 2) 0) (ν := ν) (hν 0)
   have e : pth5 n tn u β' i hlog ν 0 = envPath ν (regionData (I := ℕ) (k + 2) 0) := by
     unfold pth5 pth; rw [dat5_zero_loc]
@@ -208,7 +208,8 @@ end entry0
 
 theorem escWalk_piece0 {ν : Measure (CycS ℕ (k + 2) β)} (hν : CycGood ν) {s : ℝ≥0}
     (hs : (s : ℝ≥0∞) ≤ cycTreg (cycSlice 0 ν)) : escWalk ν (s : ℝ) = piece0 ν s := by
-  exact escWalk_eq_first hν s.2 (by rw [ENNReal.ofReal_coe_nnreal, copyEnv_eq_cycSlice]; exact hs)
+  exact escWalk_eq_first hν s.val_nonneg
+    (by rw [ENNReal.ofReal_coe_nnreal, copyEnv_eq_cycSlice]; exact hs)
 
 theorem escWalk_piece0_real {ν : Measure (CycS ℕ (k + 2) β)} (hν : CycGood ν) {x : ℝ}
     (hx : 0 ≤ x) (hs : ENNReal.ofReal x ≤ cycTreg (cycSlice 0 ν)) :
@@ -365,7 +366,7 @@ theorem reg_trunc {ν : Measure (CycS ℕ (k + 2) β)} (hν : CycGood ν) {s : �
       rw [hlam0]; exact zero_le
   · exact CPath.cut_len _ _
   · intro r hr
-    change ((P.E (rule P ν) 0).2.1.cut s).fn r = _
+    change ((P.E (rule P ν) 0).2.val.cut s).fn r = _
     rw [CPath.cut_fn_of_le _ _ hr]
     have := hE.2 r (hr.trans hs.le)
     rw [hEn]
@@ -416,7 +417,7 @@ theorem plan5_trunc {ν : Measure (CycS ℕ (k + 2) β)} (_hν : CycGood ν) {S 
       · have : lam P ν j + (P.E (rule P ν) j).len ≤ lam P ν j + 0 := by
           rw [add_zero]; exact hh.trans h1
         exact le_antisymm ((ENNReal.add_le_add_iff_left hne).1 this) zero_le
-      · change ((P.E (rule P ν) j).2.1.cut _).len = 0
+      · change ((P.E (rule P ν) j).2.val.cut _).len = 0
         rw [CPath.cut_len]
         exact tsub_eq_zero_of_le h1
     · rw [ite_eq_right hc] at he

@@ -163,7 +163,8 @@ theorem SR3_tendsto_eLpNorm {α E : Type*} [MeasurableSpace α] [NormedAddCommGr
     rw [Ne, ENNReal.ofReal_eq_zero, not_le]
     exact hs
   have hfin : ∫⁻ x, ‖g x‖ₑ ^ s ∂μ ≠ ⊤ := by
-    have h := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hs' ENNReal.ofReal_ne_top hg
+    have h := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hs' ENNReal.ofReal_ne_top
+      hg.eLpNorm_lt_top
     rw [ENNReal.toReal_ofReal hs.le] at h
     exact h.ne
   have key : Tendsto (fun k => ∫⁻ x, ‖F k x‖ₑ ^ s ∂μ) atTop (𝓝 (∫⁻ _x, (0 : ℝ≥0∞) ∂μ)) := by
@@ -313,40 +314,35 @@ private theorem SR3_memLp_of_weighted_caps {n : ℕ} {B : Set (Fin n → ℝ)}
     rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hs' ENNReal.ofReal_ne_top hGmeas,
       ENNReal.toReal_ofReal hs0.le]
     exact hint.trans_lt hMfin
-  exact hfinal
+  exact (memLp_iff_eLpNorm_of_ne_zero hs').2 hfinal
 
 /-- Around each point of `Q` there is a ball on which `G ∈ Lˢ`, `1 ≤ s < n(p-1)/(n-1)`, when
 every integer cap is a supersolution with gradient `1_{u < k} G`. -/
 theorem SR3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ}
-    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
-    (hp : 2 < p ∧ p < (n : ℝ)) (hνΛ : 0 < ν ∧ ν ≤ Λ) (hb : StructureOn Q p ν Λ b)
-    {u : (Fin n → ℝ) → EReal} (hu : IsSuperharmonic Q p b u)
-    (hfin : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), u x ≠ ⊤)
-    (hmom : ∀ t : ℝ, 0 < t → t < (n : ℝ) * (p - 1) / ((n : ℝ) - p) →
-      ∀ V : TopologicalSpace.Opens (Fin n → ℝ), IsCompact (closure (V : Set (Fin n → ℝ))) →
-        closure (V : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)) →
-        MemLp (fun x => (u x).toReal) (ENNReal.ofReal t)
-          (volume.restrict (V : Set (Fin n → ℝ))))
-    {G : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hsup : ∀ k : ℕ, IsSupersolution Q p b (fun x => (min (u x) ((k : ℝ) : EReal)).toReal)
-      (fun x => if u x < ((k : ℝ) : EReal) then G x else 0))
-    {s : ℝ} (hs1 : 1 ≤ s) (hs : s < (n : ℝ) * (p - 1) / ((n : ℝ) - 1))
-    {x0 : Fin n → ℝ} (hx0 : x0 ∈ (Q : Set (Fin n → ℝ))) :
-    ∃ r : ℝ, 0 < r ∧ MemLp G (ENNReal.ofReal s) (volume.restrict (ball x0 r)) := by
+    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (hp : 2 < p ∧ p < (n : ℝ)) (hνΛ : 0 < ν ∧ ν ≤ Λ)
+    (hb : StructureOn Q p ν Λ b) {u : (Fin n → ℝ) → EReal} (hu : IsSuperharmonic Q p b u)
+    (hfin : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), u x ≠ ⊤) (hmom : ∀ t : ℝ, 0 < t → t <
+    (n : ℝ) * (p - 1) / ((n : ℝ) - p) → ∀ V : TopologicalSpace.Opens (Fin n → ℝ), IsCompact
+    (closure (V : Set (Fin n → ℝ))) → closure (V : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)) →
+    MemLp (fun x => (u x).toReal) (ENNReal.ofReal t) (volume.restrict (V : Set (Fin n → ℝ))))
+    {G : (Fin n → ℝ) → (Fin n → ℝ)} (hsup : ∀ k : ℕ, IsSupersolution Q p b
+    (fun x => (min (u x) ((k : ℝ) : EReal)).toReal)
+    (fun x => if u x < ((k : ℝ) : EReal) then G x else 0)) {s : ℝ} (hs1 : 1 ≤ s)
+    (hs : s < (n : ℝ) * (p - 1) / ((n : ℝ) - 1)) {x0 : Fin n → ℝ}
+    (hx0 : x0 ∈ (Q : Set (Fin n → ℝ))) : ∃ r : ℝ, 0 < r ∧ MemLp G (ENNReal.ofReal s)
+    (volume.restrict (ball x0 r)) := by
   -- exponents
   have hp1 : 1 < p := by linarith [hp.1]
   have hpn : 0 < (n : ℝ) - p := by linarith [hp.2]
   have hn1 : 0 < (n : ℝ) - 1 := by linarith [hp.1, hp.2]
   have hs0 : 0 < s := by linarith
-  have hsp : s < p :=
-    hs.trans ((div_lt_iff₀ hn1).2 (by nlinarith [hp.2]))
+  have hsp : s < p := hs.trans ((div_lt_iff₀ hn1).2 (by nlinarith [hp.2]))
   have hps : 0 < p - s := sub_pos.2 hsp
   have hq0 : s / (p - s) < (n : ℝ) * (p - 1) / ((n : ℝ) - p) := by
     rw [div_lt_div_iff₀ hps hpn]
     have h1 : s * ((n : ℝ) - 1) < (n : ℝ) * (p - 1) := (lt_div_iff₀ hn1).1 hs
     nlinarith [mul_lt_mul_of_pos_left h1 (by linarith : (0 : ℝ) < p)]
-  obtain ⟨a, ha0, hap, hqc, hq, he, hec⟩ :=
-    SR3_choose_exponent hp.1 hpn hps hs0 hq0
+  obtain ⟨a, ha0, hap, hqc, hq, he, hec⟩ := SR3_choose_exponent hp.1 hpn hps hs0 hq0
   -- the balls
   obtain ⟨ε, hε, hεQ⟩ := Metric.isOpen_iff.1 Q.isOpen x0 hx0
   obtain ⟨r, hr_def⟩ : ∃ r : ℝ, r = ε / 4 := ⟨_, rfl⟩
@@ -369,8 +365,7 @@ theorem SR3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
   let B : TopologicalSpace.Opens (Fin n → ℝ) := ⟨ball x0 r, isOpen_ball⟩
   have hBW : (B : Set (Fin n → ℝ)) ⊆ W := ball_subset_ball (by linarith)
   have hBc : IsCompact (closure (B : Set (Fin n → ℝ))) :=
-    (isCompact_closedBall x0 r).of_isClosed_subset isClosed_closure
-      closure_ball_subset_closedBall
+    (isCompact_closedBall x0 r).of_isClosed_subset isClosed_closure closure_ball_subset_closedBall
   have hBcQ : closure (B : Set (Fin n → ℝ)) ⊆ Q :=
     closure_ball_subset_closedBall.trans ((closedBall_subset_closedBall (by linarith)).trans hKQ)
   have hBfin : volume (B : Set (Fin n → ℝ)) ≠ ⊤ := measure_ball_lt_top.ne
@@ -529,13 +524,37 @@ theorem SR3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
 
 end SR3_helpers
 
+private theorem SR3_lt_of_toReal_lt {e : EReal} (h1 : e ≠ ⊥) (h2 : e ≠ ⊤) {k : ℝ}
+    (hk : e.toReal < k) : e < (k : EReal) := by
+  rw [← EReal.coe_toReal h2 h1]
+  exact EReal.coe_lt_coe_iff.2 hk
+
+/-- A function which is in `Lᵖ` near every point of a compact set is in `Lᵖ` of the set. -/
+private theorem SR3_memLp_of_locally {n : ℕ} {G : (Fin n → ℝ) → (Fin n → ℝ)} {p : ENNReal}
+    {K : Set (Fin n → ℝ)} (hK : IsCompact K)
+    (h : ∀ x ∈ K, ∃ r : ℝ, 0 < r ∧ MemLp G p (volume.restrict (Metric.ball x r))) :
+    MemLp G p (volume.restrict K) := by
+  refine IsCompact.induction_on hK ?_ ?_ ?_ ?_
+  · simp
+  · intro A A' hAA' hA'
+    exact hA'.mono_measure (Measure.restrict_mono hAA' le_rfl)
+  · intro A A' hA hA'
+    exact (hA.add_measure hA').mono_measure (Measure.restrict_union_le _ _)
+  · intro x hx
+    obtain ⟨r, hr, hLp⟩ := h x hx
+    exact ⟨Metric.ball x r, mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds x hr), hLp⟩
+
+section ExistsWeakGradientUpperCaps
+
+variable {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
+    {p ν Λ : ℝ} {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
+
 /-- Under the same hypotheses there is one `G` that is the weak gradient of the real version of
 `u` in `W^{1,s}_loc(Q)` for every `1 ≤ s < n(p - 1)/(n - 1)`, such that for every real `k` the cap
 `min(u, k)` lies in `W^{1,p}_loc(Q)` with gradient `1_{u < k} G`; these gradients tend to `G`
 a.e. on `Q` as `k → ∞`, and the caps and their gradients converge to `u`, `G` in `Lˢ` on every
 compactly contained open set. -/
-theorem exists_weakGradient_upperCaps {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p ν Λ : ℝ} {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
+theorem exists_weakGradient_upperCaps
     (hp : 2 < p ∧ p < (n : ℝ)) (hνΛ : 0 < ν ∧ ν ≤ Λ) (hb : StructureOn Q p ν Λ b)
     (hm : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
       0 < dot (b x ξ - b x η) (ξ - η))
@@ -611,9 +630,7 @@ theorem exists_weakGradient_upperCaps {n : ℕ} {Q : TopologicalSpace.Opens (Fin
     filter_upwards [hfinAE] with x hx
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_gt_atTop (u x).toReal] with k hk
-    rw [ite_eq_left]
-    rw [← EReal.coe_toReal hx.2 hx.1]
-    exact EReal.coe_lt_coe_iff.2 hk
+    rw [ite_eq_left (SR3_lt_of_toReal_lt hx.1 hx.2 hk)]
   have hn1 : (1 : ℝ) < n := by linarith [hp.1, hp.2]
   have hc_lt : ∀ s : ℝ, s < (n : ℝ) * (p - 1) / ((n : ℝ) - 1) →
       s < (n : ℝ) * (p - 1) / ((n : ℝ) - p) := fun s hs =>
@@ -622,17 +639,9 @@ theorem exists_weakGradient_upperCaps {n : ℕ} {Q : TopologicalSpace.Opens (Fin
   have hGloc : ∀ (s : ℝ) (hs1 : 1 ≤ s), s < (n : ℝ) * (p - 1) / ((n : ℝ) - 1) →
       MemLpLoc Q s hs1 G := by
     intro s hs1 hs V hVc hVQ
-    have key : MemLp G (ENNReal.ofReal s) (volume.restrict (closure (V : Set (Fin n → ℝ)))) := by
-      refine IsCompact.induction_on hVc ?_ ?_ ?_ ?_
-      · simp
-      · intro A A' hAA' hA'
-        exact hA'.mono_measure (Measure.restrict_mono hAA' le_rfl)
-      · intro A A' hA hA'
-        exact (hA.add_measure hA').mono_measure (Measure.restrict_union_le _ _)
-      · intro x hx
-        obtain ⟨r, hr, hLp⟩ := SR3_ball hp hνΛ hb hu (hfinAE.mono fun x h => h.2) hmom hsupk
-          hs1 hs (hVQ hx)
-        exact ⟨Metric.ball x r, mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds x hr), hLp⟩
+    have key : MemLp G (ENNReal.ofReal s) (volume.restrict (closure (V : Set (Fin n → ℝ)))) :=
+      SR3_memLp_of_locally hVc fun x hx => SR3_ball hp hνΛ hb hu (hfinAE.mono fun x h => h.2) hmom
+        hsupk hs1 hs (hVQ hx)
     exact key.mono_measure (Measure.restrict_mono subset_closure le_rfl)
   have hcl1 : ∀ (s : ℝ) (hs : 1 ≤ s), s < (n : ℝ) * (p - 1) / ((n : ℝ) - 1) →
       MemSobolevLoc Q s hs (fun x => (u x).toReal) G := by
@@ -681,8 +690,7 @@ theorem exists_weakGradient_upperCaps {n : ℕ} {Q : TopologicalSpace.Opens (Fin
       filter_upwards [hfinAE] with x hx
       filter_upwards [(tendsto_natCast_atTop_atTop (R := ℝ)).eventually_gt_atTop (u x).toReal]
         with k hk
-      rw [← EReal.coe_toReal hx.2 hx.1]
-      exact EReal.coe_lt_coe_iff.2 hk
+      exact SR3_lt_of_toReal_lt hx.1 hx.2 hk
     have hA : Tendsto (fun k : ℕ => ∫ x in (Q : Set (Fin n → ℝ)),
         (min (u x) ((k : ℝ) : EReal)).toReal * fderiv ℝ φ x (Pi.single i 1)) atTop
         (𝓝 (∫ x in (Q : Set (Fin n → ℝ)), (u x).toReal * fderiv ℝ φ x (Pi.single i 1))) := by
@@ -731,9 +739,7 @@ theorem exists_weakGradient_upperCaps {n : ℕ} {Q : TopologicalSpace.Opens (Fin
     · filter_upwards [ae_restrict_of_ae_restrict_of_subset hDQ' hfinAE] with x hx
       refine tendsto_const_nhds.congr' ?_
       filter_upwards [eventually_gt_atTop (u x).toReal] with k hk
-      have hle : u x ≤ (k : EReal) := by
-        rw [← EReal.coe_toReal hx.2 hx.1]
-        exact EReal.coe_le_coe_iff.2 hk.le
+      have hle : u x ≤ (k : EReal) := (SR3_lt_of_toReal_lt hx.1 hx.2 hk).le
       rw [min_eq_left hle, sub_self]
   · have hDQ' : (D : Set (Fin n → ℝ)) ⊆ Q := subset_closure.trans hDQ
     have hGD := hGloc s hs1 hs D hDc hDQ
@@ -748,6 +754,8 @@ theorem exists_weakGradient_upperCaps {n : ℕ} {Q : TopologicalSpace.Opens (Fin
       · rw [zero_sub, norm_neg]
     · filter_upwards [ae_restrict_of_ae_restrict_of_subset hDQ' hcl3] with x hx
       simpa using hx.sub_const (G x)
+
+end ExistsWeakGradientUpperCaps
 
 end PLaplace.Positive
 

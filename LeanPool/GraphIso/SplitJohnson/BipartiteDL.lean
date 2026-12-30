@@ -359,7 +359,7 @@ theorem contB_valid {t : ℕ} {V₁ V₁' : Finset α} {V₂ : Finset (Finset α
   have hC'sub : C' ⊆ V₂ := by
     intro s hs
     obtain ⟨w, -, rfl⟩ := mem_map.1 hs
-    exact w.2
+    exact w.property
   have hcC' : C'.card = C.card := card_map _
   obtain ⟨s₁, hs₁C₂, hs₁C'⟩ : ∃ s₁, s₁ ∈ C₂ ∧ s₁ ∈ C' := by
     by_contra hno
@@ -372,8 +372,8 @@ theorem contB_valid {t : ℕ} {V₁ V₁' : Finset α} {V₂ : Finset (Finset α
   have hC₂C : ∀ s (hs : s ∈ C₂), (⟨s, hC₂sub hs⟩ : V₂) ∈ C := by
     intro s hs
     have e : cQ (.inr s) (.inr s) = cQ (.inr w₁.val) (.inr w₁.val) :=
-      ((hmemC₂ s (hC₂sub hs)).1 hs).trans ((hmemC₂ _ w₁.2).1 hs₁C₂).symm
-    have := hY2 s (hC₂sub hs) s (hC₂sub hs) w₁.val w₁.2 w₁.val w₁.2 e
+      ((hmemC₂ s (hC₂sub hs)).1 hs).trans ((hmemC₂ _ w₁.property).1 hs₁C₂).symm
+    have := hY2 s (hC₂sub hs) s (hC₂sub hs) w₁.val w₁.property w₁.val w₁.property e
     exact (hCcls w₁ hw₁ _).2 this
   -- `X[C₂]` is not a clique
   have hnclQ : ¬ IsClique cQ (C₂.map ⟨Sum.inr, Sum.inr_injective⟩) := by
@@ -389,7 +389,7 @@ theorem contB_valid {t : ℕ} {V₁ V₁' : Finset α} {V₂ : Finset (Finset α
         hne' (Subtype.ext (Sum.inr_injective e))
       have e := hcl _ (mem_map_of_mem _ hw₁.2) _ (mem_map_of_mem _ hw₂.2) _
         (mem_map_of_mem _ hw₃.2) _ (mem_map_of_mem _ hw₄.2) hne₁ hne₂
-      exact hY2 _ w₁.2 _ w₂.2 _ w₃.2 _ w₄.2 e
+      exact hY2 _ w₁.property _ w₂.property _ w₃.property _ w₄.property e
     have hle : C₂.card ≤ C₂'.card := by
       have : C₂ ⊆ C₂'.map (Function.Embedding.subtype _) := by
         intro s hs
@@ -420,7 +420,7 @@ theorem contB_valid {t : ℕ} {V₁ V₁' : Finset α} {V₂ : Finset (Finset α
   rw [ite_eq_right hC₁e]
   set C₁ := V₁'.filter fun y => t <
     (V₁'.filter fun y' => cQ (.inl y') (.inl y') = cQ (.inl y) (.inl y)).card
-  obtain ⟨y₀, hy₀⟩ := nonempty_iff_ne_empty.2 hC₁e
+  obtain ⟨y₀, hy₀⟩ := ne_empty_iff_nonempty.1 hC₁e
   have hk₁ : V₁'.card < 2 * t + 2 := by omega
   have hy₀' := (mem_filter.1 hy₀)
   have hC₁eq :
@@ -466,13 +466,7 @@ theorem contB_valid {t : ℕ} {V₁ V₁' : Finset α} {V₂ : Finset (Finset α
     · have hs' := (hmr s').1 hq'
       refine mem_union_right _ (mem_map_of_mem _ ((hmemC₂ s' hs').2 ?_))
       exact e.symm.trans ((hmemC₂ z (hC₂sub hz)).1 hz)
-  have hdisj : Disjoint (C₁.map ⟨Sum.inl, Sum.inl_injective⟩)
-      (C₂.map ⟨Sum.inr, Sum.inr_injective⟩) := by
-    rw [Finset.disjoint_left]
-    intro q hq hq'
-    obtain ⟨z, -, rfl⟩ := mem_map.1 hq
-    obtain ⟨z', -, e⟩ := mem_map.1 hq'
-    simp at e
+  have hdisj := Finset.disjoint_map_inl_map_inr C₁ C₂
   obtain ⟨hlive, -, hall⟩ := coherent_split_or_johnson (hcoh.subset hU hclos) hdisj
     (fun q hq q' hq' => by
       obtain ⟨z, hz, rfl⟩ := mem_map.1 hq
@@ -526,7 +520,7 @@ theorem dlCont_valid {t : ℕ} {V₁ V₁' : Finset α} {V₂ : Finset (Finset �
     refine third_valid h hV₁' htV₁' htf hv ?_ ?_ ?_ hrec
     · intro s hs
       obtain ⟨w, -, rfl⟩ := mem_map.1 hs
-      exact w.2
+      exact w.property
     · rw [card_map]
       omega
     · rw [card_map]

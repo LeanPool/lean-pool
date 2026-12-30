@@ -668,10 +668,10 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
   [∀ i, NormedSpace ℝ (h i)] {D : ℕ} {P : Type*} {Ctx : P → Type*}
 
 theorem fiber_coefficient_identity (F : ChartedFamily ι h D P Ctx) (p : P) (c : Ctx p)
-    (v u : ι) (d : Finset.Icc 2 D) (γ : Constituent d.1 (h u) (h v))
+    (v u : ι) (d : Finset.Icc 2 D) (γ : Constituent d.val (h u) (h v))
     (hγ : γ ∈ F.fiber p c v u d) :
-    ∃ δ : F.Γ v u, d.1 ≤ (F.identity v u δ).maxOrder ∧
-      γ.coeff = F.flux p c v u δ d.1 := by
+    ∃ δ : F.Γ v u, d.val ≤ (F.identity v u δ).maxOrder ∧
+      γ.coeff = F.flux p c v u δ d.val := by
   classical
   obtain ⟨δ, _hδ, he⟩ := List.mem_filterMap.mp hγ
   split_ifs at he with hd

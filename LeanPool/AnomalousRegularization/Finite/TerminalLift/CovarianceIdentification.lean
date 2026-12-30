@@ -325,7 +325,7 @@ theorem terminal_covariance_uniform_matrix_bound {α s q : ℝ}
 theorem terminal_readout_value_of_rep {S S' : Finset Comp} {K : ℕ}
     (m : ℕ) (E η : ℝ) (π : CompIn S → ℝ) (π' : CompIn S' → ℝ)
     (hπ : ∀ v, 0 < π v)
-    (Z : ∀ c : CompIn S', TorusHk K (ScalarH c.1.root)) (F : Vec 2 → CompSpace S')
+    (Z : ∀ c : CompIn S', TorusHk K (ScalarH c.val.root)) (F : Vec 2 → CompSpace S')
     (hF : IsRepOf π' (fun c => truncateTorusHk (Nat.zero_le K) (Z c)) F)
     (v : CompIn S) :
     (succReadout (hr := ScalarH) m E η K Z v).toFunction.jet (valueIndex2 K) =ᵐ[
@@ -337,9 +337,9 @@ theorem terminal_readout_value_of_rep {S S' : Finset Comp} {K : ℕ}
     have htr := KernelEnergy.truncateTorusHk_toFunction_jet_ae (Nat.zero_le K) (Z c)
       (valueIndex2 0)
     exact htr.symm.trans (hF c)
-  let q (c : CompIn S') : ℝ := E ^ (η * ((compWord m c.1).length : ℝ))
+  let q (c : CompIn S') : ℝ := E ^ (η * ((compWord m c.val).length : ℝ))
   let T (c : CompIn S') : TorusHk K ℝ :=
-    if compParent m c.1 = v.1 then q c • Z c else 0
+    if compParent m c.val = v.val then q c • Z c else 0
   have hread : succReadout (hr := ScalarH) m E η K Z v = ∑ c, T c := by
     unfold succReadout
     apply Finset.sum_congr rfl
@@ -348,7 +348,8 @@ theorem terminal_readout_value_of_rep {S S' : Finset Comp} {K : ℕ}
     split_ifs <;> rfl
   have ht (c : CompIn S') : (T c).toFunction.jet (valueIndex2 K) =ᵐ[
       volume.restrict AVenhance.unitCube] fun x =>
-        if compParent m c.1 = v.1 then q c * (Real.sqrt (π' c) * WithLp.ofLp (F x) c) else 0 := by
+        if compParent m c.val = v.val then
+          q c * (Real.sqrt (π' c) * WithLp.ofLp (F x) c) else 0 := by
     dsimp only [T]
     split_ifs with hc
     · filter_upwards [KernelEnergy.torusJet_smul_ae (q c) (Z c) (valueIndex2 K), hz c]
@@ -362,7 +363,7 @@ theorem terminal_readout_value_of_rep {S S' : Finset Comp} {K : ℕ}
   rw [hread]
   filter_upwards [KernelEnergy.torusJet_sum_ae_of_eq T (valueIndex2 K) _ ht] with x hx
   rw [hx]
-  change (∑ c, if compParent m c.1 = v.1 then
+  change (∑ c, if compParent m c.val = v.val then
     q c * (Real.sqrt (π' c) * WithLp.ofLp (F x) c) else 0) =
     Real.sqrt (π v) * ∑ c, readoutMatrix m E η π π' v c * WithLp.ofLp (F x) c
   rw [Finset.mul_sum]
@@ -371,10 +372,10 @@ theorem terminal_readout_value_of_rep {S S' : Finset Comp} {K : ℕ}
   simp only [readoutMatrix]
   split_ifs
   · calc
-      _ = E ^ (η * ((compWord m c.1).length : ℝ)) *
+      _ = E ^ (η * ((compWord m c.val).length : ℝ)) *
           (Real.sqrt (π' c) * WithLp.ofLp (F x) c) := rfl
       _ = (Real.sqrt (π v) * (Real.sqrt (π v))⁻¹) *
-          (E ^ (η * ((compWord m c.1).length : ℝ)) *
+          (E ^ (η * ((compWord m c.val).length : ℝ)) *
             (Real.sqrt (π' c) * WithLp.ofLp (F x) c)) := by
         rw [mul_inv_cancel₀ (Real.sqrt_pos.mpr (hπ v)).ne', one_mul]
       _ = _ := by ring

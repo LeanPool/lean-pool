@@ -247,7 +247,7 @@ private theorem blowupLimit_closed_pairing_formula
         ∑ i : Fin 3, v t x i * ψ x i) -
       (∫ x in vec3Ball (0 : Vec3) (3 / 4 : ℝ),
         ∑ i : Fin 3, v s x i * ψ x i) =
-      ∫ τ in s.1..t.1, ∫ x in vec3Ball (0 : Vec3) 1,
+      ∫ τ in s.val..t.val, ∫ x in vec3Ball (0 : Vec3) 1,
         (∑ i : Fin 3, ∑ j : Fin 3,
           u (x,τ) i * u (x,τ) j * spatialDeriv (fun y => ψ y i) j x)
         - (∑ i : Fin 3, ∑ j : Fin 3,
@@ -314,8 +314,8 @@ private theorem blowupLimit_closed_pairing_formula
     (c := -(3 / 4 : ℝ) ^ 2)
     (by norm_num) (by norm_num) hellContinuous.continuousOn hgFullInt hellPrimitiveAE
   intro s t
-  have hst : s.1 ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0 := s.2
-  have htt : t.1 ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0 := t.2
+  have hst : s.val ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0 := s.property
+  have htt : t.val ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0 := t.property
   have hIntBetween (a b : ℝ)
       (ha : a ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0)
       (hb : b ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0) :
@@ -354,22 +354,22 @@ private theorem blowupLimit_closed_pairing_formula
     intro x hx
     simp [weakContL3MomentumFlux, hcut, parabolicHomeomorph_symm_apply]
   calc
-    _ = (C + ∫ r in (-1 / 2 : ℝ)..t.1, gFlux r) -
-        (C + ∫ r in (-1 / 2 : ℝ)..s.1, gFlux r) := by
-          rw [hformula t.1 htt, hformula s.1 hst]
-    _ = ∫ τ in s.1..t.1, gFlux τ := by
+    _ = (C + ∫ r in (-1 / 2 : ℝ)..t.val, gFlux r) -
+        (C + ∫ r in (-1 / 2 : ℝ)..s.val, gFlux r) := by
+          rw [hformula t.val htt, hformula s.val hst]
+    _ = ∫ τ in s.val..t.val, gFlux τ := by
           calc
-            _ = (∫ r in (-1 / 2 : ℝ)..t.1, gFull r) -
-                (∫ r in (-1 / 2 : ℝ)..s.1, gFull r) := by
-                  rw [hIntBetween (-1 / 2) t.1 (by norm_num) htt,
-                    hIntBetween (-1 / 2) s.1 (by norm_num) hst]
+            _ = (∫ r in (-1 / 2 : ℝ)..t.val, gFull r) -
+                (∫ r in (-1 / 2 : ℝ)..s.val, gFull r) := by
+                  rw [hIntBetween (-1 / 2) t.val (by norm_num) htt,
+                    hIntBetween (-1 / 2) s.val (by norm_num) hst]
                   ring
-            _ = ∫ τ in s.1..t.1, gFull τ :=
+            _ = ∫ τ in s.val..t.val, gFull τ :=
               intervalIntegral.integral_interval_sub_left
-                (hgFullInt.intervalIntegrable (a := (-1 / 2 : ℝ)) (b := t.1))
-                (hgFullInt.intervalIntegrable (a := (-1 / 2 : ℝ)) (b := s.1))
-            _ = ∫ τ in s.1..t.1, gFlux τ := hIntBetween s.1 t.1 hst htt
-    _ = ∫ τ in s.1..t.1, ∫ x in vec3Ball (0 : Vec3) 1,
+                (hgFullInt.intervalIntegrable (a := (-1 / 2 : ℝ)) (b := t.val))
+                (hgFullInt.intervalIntegrable (a := (-1 / 2 : ℝ)) (b := s.val))
+            _ = ∫ τ in s.val..t.val, gFlux τ := hIntBetween s.val t.val hst htt
+    _ = ∫ τ in s.val..t.val, ∫ x in vec3Ball (0 : Vec3) 1,
           (∑ i : Fin 3, ∑ j : Fin 3,
             u (x,τ) i * u (x,τ) j * spatialDeriv (fun y => ψ y i) j x)
           - (∑ i : Fin 3, ∑ j : Fin 3,
@@ -441,7 +441,7 @@ theorem blowup_limit_source_pairing_formulas_with_trace
           ∑ i : Fin 3, v t x i * ψ x i) -
         (∫ x in vec3Ball (0 : Vec3) (3 / 4 : ℝ),
           ∑ i : Fin 3, v s x i * ψ x i) =
-        ∫ τ in s.1..t.1, ∫ x in vec3Ball (0 : Vec3) 1,
+        ∫ τ in s.val..t.val, ∫ x in vec3Ball (0 : Vec3) 1,
           (∑ i : Fin 3, ∑ j : Fin 3,
             u (x,τ) i * u (x,τ) j * spatialDeriv (fun y => ψ y i) j x)
           - (∑ i : Fin 3, ∑ j : Fin 3,

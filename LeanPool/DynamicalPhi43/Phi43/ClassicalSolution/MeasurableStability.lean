@@ -62,6 +62,16 @@ private theorem contDiff_spatial_slice {u : ℝ × (Fin 3 → ℝ) → ℝ}
       ((isOpen_Ioi.prod isOpen_univ).mem_nhds ⟨hs, mem_univ y⟩)
   exact (hAt.comp y (contDiff_const.prodMk contDiff_id).contDiffAt).of_le (by norm_num)
 
+private theorem exists_torusProj_mem_cube (x : Torus3) :
+    ∃ y ∈ Set.univ.pi (fun _ : Fin 3 => Icc (0 : ℝ) 1), torusProj y = x := by
+  let y : Fin 3 → ℝ := fun i => (AddCircle.equivIoc (1 : ℝ) 0 (x i) : ℝ)
+  refine ⟨y, ?_, ?_⟩
+  · intro i _
+    have hi := (AddCircle.equivIoc (1 : ℝ) 0 (x i)).property
+    exact ⟨hi.1.le, by simpa using hi.2⟩
+  · funext i
+    exact AddCircle.coe_equivIoc
+
 theorem classicalSolution_sup_stability (c : ℝ) {f f' : SpaceTime → ℝ}
     {u₀ : C(Torus3, ℝ)} {u u' : ℝ → C(Torus3, ℝ)}
     (hu : IsClassicalSolution c f u₀ u) (hu' : IsClassicalSolution c f' u₀ u')
@@ -248,16 +258,7 @@ theorem classicalSolution_sup_stability (c : ℝ) {f f' : SpaceTime → ℝ}
     mul_nonneg (mul_nonneg hB ht.1) (Real.exp_nonneg _)
   apply (ContinuousMap.norm_le (u t - u' t) hbound0).2
   intro x
-  let y : Fin 3 → ℝ := fun i => (AddCircle.equivIoc (1 : ℝ) 0 (x i) : ℝ)
-  have hy : y ∈ D := by
-    intro i hi
-    change (AddCircle.equivIoc (1 : ℝ) 0 (x i) : ℝ) ∈ Icc 0 1
-    have hi' := (AddCircle.equivIoc (1 : ℝ) 0 (x i)).property
-    exact ⟨hi'.1.le, by simpa using hi'.2⟩
-  have hproj : torusProj y = x := by
-    funext i
-    dsimp [torusProj, y]
-    exact AddCircle.coe_equivIoc
+  obtain ⟨y, hy, hproj⟩ := exists_torusProj_mem_cube x
   have hup := hupper t ht y hy
   have hlow := hupperN t ht y hy
   have habs : |W (t, y)| ≤ B * t * Real.exp (|c| * t) := by

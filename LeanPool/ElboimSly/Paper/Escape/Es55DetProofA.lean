@@ -38,20 +38,21 @@ theorem dat5_zero :
   simp [dat, plan5, plan5Start, regionData]
 
 theorem pth5_zero_fn (hν : CycGood ν) (r : ℝ≥0) :
-    (pth5 n tn u β' i hlog ν 0).1.fn r = ElboimSly.cycWalk (copyEnv ν 0) 0 0 (r : ℝ) := by
+    (pth5 n tn u β' i hlog ν 0).val.fn r = ElboimSly.cycWalk (copyEnv ν 0) 0 0 (r : ℝ) := by
   unfold pth5 pth
   rw [dat5_zero, envPath_fn_regionData hν 0 r, copyEnv_eq_cycSlice]
 
 theorem cut_end_eq (δ : CycData ℕ (k + 2)) (p : CycPath (k + 2)) {σ : ℝ≥0∞} (hσ : σ < ⊤) :
-    entEnd ((δ, p.cut σ) : CycEntry ℕ (k + 2)) = p.1.fn σ.toNNReal := by
+    entEnd ((δ, p.cut σ) : CycEntry ℕ (k + 2)) = p.val.fn σ.toNNReal := by
   have := entEnd_cut δ p σ.toNNReal
   rwa [ENNReal.coe_toNNReal hσ.ne] at this
 
 omit [Fact (0 < β)] in
 theorem st0_iff (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (a : ℕ)
-    (hσ : p.1.jt a < ⊤) :
+    (hσ : p.val.jt a < ⊤) :
     (plan5 n β tn u β' i hlog).st 0 ((plan5 n β tn u β' i hlog).hatRec 0 ρ p a) = true ↔
-      closeSt β (p.cut (p.1.jt a)) = true ∨ p.1.fn (p.1.jt a).toNNReal ∈ escBlock (escJ n) u := by
+      closeSt β (p.cut (p.val.jt a)) = true ∨
+        p.val.fn (p.val.jt a).toNNReal ∈ escBlock (escJ n) u := by
   classical
   unfold CycPlan.hatRec
   simp only [plan5, ite_true]
@@ -62,26 +63,26 @@ theorem st0_iff (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (a : ℕ)
 open Classical in
 omit [Fact (0 < β)] in
 theorem dl0_eq (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (a : ℕ)
-    (hσ : p.1.jt a < ⊤) :
+    (hσ : p.val.jt a < ⊤) :
     (plan5 n β tn u β' i hlog).dl 0 ((plan5 n β tn u β' i hlog).hatRec 0 ρ p a) =
-      if p.1.fn (p.1.jt a).toNNReal ∈ escBlock (escJ n) u then 0
-      else min (closeDl β (p.cut (p.1.jt a))) (ENNReal.ofReal tn - p.1.jt a) := by
+      if p.val.fn (p.val.jt a).toNNReal ∈ escBlock (escJ n) u then 0
+      else min (closeDl β (p.cut (p.val.jt a))) (ENNReal.ofReal tn - p.val.jt a) := by
   classical
   unfold CycPlan.hatRec
   simp only [plan5, ite_true]
   unfold plan5Dl0
   simp only [snoc_last']
   rw [cut_end_eq _ p hσ]
-  have : ((p.cut (p.1.jt a)).1.len) = p.1.jt a := CPath.cut_len _ _
+  have : ((p.cut (p.val.jt a)).val.len) = p.val.jt a := CPath.cut_len _ _
   simp only [CycEntry.len, this]
 
 theorem pth5_zero_eq_escWalk (hν : CycGood ν) (r : ℝ≥0)
     (hr : (r : ℝ≥0∞) ≤ ElboimSly.cycTreg (copyEnv ν 0)) :
-    (pth5 n tn u β' i hlog ν 0).1.fn r = escWalk ν (r : ℝ) := by
+    (pth5 n tn u β' i hlog ν 0).val.fn r = escWalk ν (r : ℝ) := by
   have hg : ∀ j, Good (copyEnv ν j) := fun j => by
     rw [copyEnv_eq_cycSlice]; exact hν j
   have := regenWalk_piece (ν := fun k => copyEnv ν k) hg 0 (by simp [regenSigma_zero])
-    (u := (r : ℝ)) r.2 (by simpa using hr)
+    (u := (r : ℝ)) r.val_nonneg (by simpa using hr)
   rw [pth5_zero_fn n tn u β' i hlog ν hν]
   unfold escWalk
   simpa [regenSigma_zero] using this.symm
@@ -99,12 +100,12 @@ theorem ent5_zero_len (hν : CycGood ν)
   have hxR : (x : ℝ) = ξ.toReal := rfl
   set p := pth5 n tn u β' i hlog ν 0 with hp
   have hF1 : ∀ r : ℝ≥0, (r : ℝ≥0∞) ≤ ElboimSly.cycTreg (copyEnv ν 0) →
-      p.1.fn r = escWalk ν (r : ℝ) := fun r hr => pth5_zero_eq_escWalk n tn u β' i hlog ν hν r hr
+      p.val.fn r = escWalk ν (r : ℝ) := fun r hr => pth5_zero_eq_escWalk n tn u β' i hlog ν hν r hr
   have hF2 : ∀ s : ℝ≥0, (s : ℝ≥0∞) < ξ → escWalk ν (s : ℝ) ∉ escBlock (escJ n) u := by
     intro s hs hsB
     have : ξ ≤ (s : ℝ≥0∞) := iInf₂_le s hsB
     exact absurd hs (not_lt.2 this)
-  have hxB : p.1.fn x ∈ escBlock (escJ n) u := by
+  have hxB : p.val.fn x ∈ escBlock (escJ n) u := by
     rw [hF1 x (by rw [hxξ]; exact hlt.le), hxR]; exact hB
   -- upper bound
   have hup := stopLen_plan5_zero_le n tn u β' i hlog
@@ -114,12 +115,12 @@ theorem ent5_zero_len (hν : CycGood ν)
   rw [ent5_len n tn u β' i hlog ν 0, stopLen_eq_sInf_stopSet]
   refine le_sInf ?_
   -- every candidate is `≥ ξ`
-  have hpos : ∀ σ : ℝ≥0∞, σ < ξ → p.1.fn σ.toNNReal ∉ escBlock (escJ n) u := by
+  have hpos : ∀ σ : ℝ≥0∞, σ < ξ → p.val.fn σ.toNNReal ∉ escBlock (escJ n) u := by
     intro σ hσ hin
     have hσtop : σ < ⊤ := lt_trans hσ (lt_of_le_of_lt hle ENNReal.ofReal_lt_top)
     rw [hF1 _ (by rw [ENNReal.coe_toNNReal hσtop.ne]; exact (hσ.trans hlt).le)] at hin
     exact hF2 _ (by rw [ENNReal.coe_toNNReal hσtop.ne]; exact hσ) hin
-  have hzero : ∀ σ : ℝ≥0∞, σ < ⊤ → p.1.fn σ.toNNReal = 0 →
+  have hzero : ∀ σ : ℝ≥0∞, σ < ⊤ → p.val.fn σ.toNNReal = 0 →
       ∀ m : ℕ, 1 ≤ m → σ = ENNReal.ofReal (m * β) → ElboimSly.cycTreg (copyEnv ν 0) ≤ σ := by
     intro σ hσ h0 m hm hσm
     have hc : (σ.toNNReal : ℝ) = m * β := by
@@ -140,7 +141,7 @@ theorem ent5_zero_len (hν : CycGood ν)
     · obtain ⟨m, hm, hσm, h0⟩ := (closeSt_cut_iff p hσ).1 hc
       exact absurd (lt_of_lt_of_le (hcon.trans hlt) (hzero _ hσ h0 m hm hσm)) (lt_irrefl _)
     · exact hpos _ hσξ hbB
-  · set σ := p.1.jt a with hσdef
+  · set σ := p.val.jt a with hσdef
     have hσle : σ ≤ σ + (plan5 n β tn u β' i hlog).dl 0
         ((plan5 n β tn u β' i hlog).hatRec 0
           ((plan5 n β tn u β' i hlog).ideal (rule (plan5 n β tn u β' i hlog) ν) 0) p a) :=
@@ -153,7 +154,7 @@ theorem ent5_zero_len (hν : CycGood ν)
     · by_cases hd : closeDl β (p.cut σ) ≤ ENNReal.ofReal tn - σ
       · rw [min_eq_left hd] at hcon hlt2
         rw [closeDl_cut p hσ] at hcon hlt2
-        by_cases hf : p.1.fn σ.toNNReal = 0
+        by_cases hf : p.val.fn σ.toNNReal = 0
         · rw [ite_eq_left hf] at hcon hlt2
           obtain ⟨hn1, hn2, -⟩ := dl_facts (β := β) σ.toReal ENNReal.toReal_nonneg
           have hX : σ ≤ ENNReal.ofReal (β * (⌈max σ.toReal β / β⌉₊ : ℕ)) := by
@@ -163,12 +164,12 @@ theorem ent5_zero_len (hν : CycGood ν)
           rw [add_tsub_cancel_of_le hX] at hcon hlt2
           set T := ENNReal.ofReal (β * (⌈max σ.toReal β / β⌉₊ : ℕ)) with hT
           have hTtop : T < ⊤ := ENNReal.ofReal_lt_top
-          have hfT : p.1.fn T.toNNReal = 0 := by
-            have hle : p.1.jt a ≤ (T.toNNReal : ℝ≥0∞) := by
+          have hfT : p.val.fn T.toNNReal = 0 := by
+            have hle : p.val.jt a ≤ (T.toNNReal : ℝ≥0∞) := by
               rw [ENNReal.coe_toNNReal hTtop.ne]; exact hX
-            have hlt3 : (T.toNNReal : ℝ≥0∞) < p.1.jt (a + 1) := by
+            have hlt3 : (T.toNNReal : ℝ≥0∞) < p.val.jt (a + 1) := by
               rw [ENNReal.coe_toNNReal hTtop.ne]; exact hlt2
-            rw [fn_eq_of_jt p.1 hle hlt3, hf]
+            rw [fn_eq_of_jt p.val hle hlt3, hf]
           have hTm : T = ENNReal.ofReal (((⌈max σ.toReal β / β⌉₊ : ℕ) : ℝ) * β) := by
             rw [hT, mul_comm]
           exact absurd (lt_of_lt_of_le (hcon.trans hlt)

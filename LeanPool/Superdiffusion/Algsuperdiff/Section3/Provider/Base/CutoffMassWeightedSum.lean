@@ -77,7 +77,7 @@ theorem cutoffMassLinearWeightedSum_nonneg
   exact tsum_nonneg fun n =>
     mul_nonneg
       (HCPolySupport.geometricWeight_nonneg n
-        (mul_nonneg (Set.mem_Ioo.mp s.2).1.le (by norm_num)))
+        (mul_nonneg (Set.mem_Ioo.mp s.property).1.le (by norm_num)))
       (mul_nonneg (sq_nonneg _)
         (Stream.cutoffFrobeniusMassMaximum_nonneg Q m n omega))
 
@@ -98,7 +98,7 @@ theorem isBigOWith_gammaSigma_one_cutoffMassLinearWeightedSum
   let X : ℕ → CutoffSample d → ℝ := fun n omega =>
     w n * (M.nu⁻¹ ^ 2 * Stream.cutoffFrobeniusMassMaximum Q m n omega)
   let a : ℕ → ℝ := fun n => A0 * (w n * descendantMassFactor d n)
-  have hs_pos : (0 : ℝ) < (s : ℝ) := (Set.mem_Ioo.mp s.2).1
+  have hs_pos : (0 : ℝ) < (s : ℝ) := (Set.mem_Ioo.mp s.property).1
   have hw_nonneg : ∀ n, 0 ≤ w n := fun n => by
     exact HCPolySupport.geometricWeight_nonneg n
       (mul_nonneg hs_pos.le (by norm_num))

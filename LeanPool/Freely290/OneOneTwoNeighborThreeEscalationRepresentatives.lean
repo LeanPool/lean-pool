@@ -35,12 +35,10 @@ public import LeanPool.Freely290.GeneratedOneOneTwoNeighborThreeUpgrades18
 
 namespace Freely290
 
-/-- Look up the coefficient code by its representative index. -/
-def oneOneTwoNeighborThreeUpgradeRepresentativeCodes :
-    Fin 565 → OneOneTwoNeighborThreeUpgradeCode :=
+/-- Chunk 0 of the table `oneOneTwoNeighborThreeUpgradeRepresentativeCodes`. -/
+def oneOneTwoNeighborThreeUpgradeRepresentativeCodesChunk0 :
+    Fin 141 → OneOneTwoNeighborThreeUpgradeCode :=
   Fin.append
-    (Fin.append
-      (Fin.append
         (Fin.append
           (Fin.append
             (Fin.append
@@ -195,8 +193,12 @@ def oneOneTwoNeighborThreeUpgradeRepresentativeCodes :
                 oneOneTwoNeighborThreeUpgradeRepresentative137Code,
                 oneOneTwoNeighborThreeUpgradeRepresentative138Code,
                 oneOneTwoNeighborThreeUpgradeRepresentative139Code,
-                oneOneTwoNeighborThreeUpgradeRepresentative140Code])))))
-      (Fin.append
+                oneOneTwoNeighborThreeUpgradeRepresentative140Code]))))
+
+/-- Chunk 1 of the table `oneOneTwoNeighborThreeUpgradeRepresentativeCodes`. -/
+def oneOneTwoNeighborThreeUpgradeRepresentativeCodesChunk1 :
+    Fin 141 → OneOneTwoNeighborThreeUpgradeCode :=
+  Fin.append
         (Fin.append
           (Fin.append
             (Fin.append
@@ -351,9 +353,12 @@ def oneOneTwoNeighborThreeUpgradeRepresentativeCodes :
                 oneOneTwoNeighborThreeUpgradeRepresentative278Code,
                 oneOneTwoNeighborThreeUpgradeRepresentative279Code,
                 oneOneTwoNeighborThreeUpgradeRepresentative280Code,
-                oneOneTwoNeighborThreeUpgradeRepresentative281Code]))))))
-    (Fin.append
-      (Fin.append
+                oneOneTwoNeighborThreeUpgradeRepresentative281Code]))))
+
+/-- Chunk 2 of the table `oneOneTwoNeighborThreeUpgradeRepresentativeCodes`. -/
+def oneOneTwoNeighborThreeUpgradeRepresentativeCodesChunk2 :
+    Fin 141 → OneOneTwoNeighborThreeUpgradeCode :=
+  Fin.append
         (Fin.append
           (Fin.append
             (Fin.append
@@ -508,8 +513,12 @@ def oneOneTwoNeighborThreeUpgradeRepresentativeCodes :
                 oneOneTwoNeighborThreeUpgradeRepresentative419Code,
                 oneOneTwoNeighborThreeUpgradeRepresentative420Code,
                 oneOneTwoNeighborThreeUpgradeRepresentative421Code,
-                oneOneTwoNeighborThreeUpgradeRepresentative422Code])))))
-      (Fin.append
+                oneOneTwoNeighborThreeUpgradeRepresentative422Code]))))
+
+/-- Chunk 3 of the table `oneOneTwoNeighborThreeUpgradeRepresentativeCodes`. -/
+def oneOneTwoNeighborThreeUpgradeRepresentativeCodesChunk3 :
+    Fin 142 → OneOneTwoNeighborThreeUpgradeCode :=
+  Fin.append
         (Fin.append
           (Fin.append
             (Fin.append
@@ -665,7 +674,16 @@ def oneOneTwoNeighborThreeUpgradeRepresentativeCodes :
                 oneOneTwoNeighborThreeUpgradeRepresentative561Code,
                 oneOneTwoNeighborThreeUpgradeRepresentative562Code,
                 oneOneTwoNeighborThreeUpgradeRepresentative563Code,
-                oneOneTwoNeighborThreeUpgradeRepresentative564Code]))))))
+                oneOneTwoNeighborThreeUpgradeRepresentative564Code]))))
+
+/-- Look up the coefficient code by its representative index. -/
+def oneOneTwoNeighborThreeUpgradeRepresentativeCodes :
+    Fin 565 → OneOneTwoNeighborThreeUpgradeCode :=
+  Fin.append
+    (Fin.append oneOneTwoNeighborThreeUpgradeRepresentativeCodesChunk0
+      oneOneTwoNeighborThreeUpgradeRepresentativeCodesChunk1)
+    (Fin.append oneOneTwoNeighborThreeUpgradeRepresentativeCodesChunk2
+      oneOneTwoNeighborThreeUpgradeRepresentativeCodesChunk3)
 
 private theorem oneOneTwoNeighborThreeUpgradeRepresentativeCasesLeftLeftLeftLeft
     (i : Fin 35) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :

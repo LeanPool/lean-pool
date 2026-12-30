@@ -588,7 +588,7 @@ theorem extendH1WeakTestScalarL2Functional_apply_subtype
   have hdense :
       DenseRange ((h1WeakTestScalarL2Submodule (d := d) U).subtype) := by
     simpa [Submodule.subtype] using
-      (dense_h1WeakTestScalarL2Submodule (d := d) hUopen hUfinite).denseRange_val
+      (dense_h1WeakTestScalarL2Submodule (d := d) hUopen hUfinite).denseRange_subtypeVal
   change
     (LinearMap.extendOfNorm ℓ ((h1WeakTestScalarL2Submodule (d := d) U).subtype))
         ((h1WeakTestScalarL2Submodule (d := d) U).subtype x) =
@@ -610,7 +610,7 @@ theorem norm_extendH1WeakTestScalarL2Functional_apply_le
   have hdense :
       DenseRange ((h1WeakTestScalarL2Submodule (d := d) U).subtype) := by
     simpa [Submodule.subtype] using
-      (dense_h1WeakTestScalarL2Submodule (d := d) hUopen hUfinite).denseRange_val
+      (dense_h1WeakTestScalarL2Submodule (d := d) hUopen hUfinite).denseRange_subtypeVal
   change
     ‖(LinearMap.extendOfNorm ℓ ((h1WeakTestScalarL2Submodule (d := d) U).subtype))
         x‖ ≤

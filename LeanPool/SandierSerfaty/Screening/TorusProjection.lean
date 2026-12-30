@@ -143,11 +143,13 @@ include h
 
 omit [NeZero N] in
 theorem bump_hb : (projBump h.pos).rIn + (projBump h.pos).rOut ≤ √(N : ℝ) := by
-  simp only [projBump]; linarith [h.three_le]
+  change η + 2 * η ≤ √(N : ℝ)
+  linarith [h.three_le]
 
 omit [NeZero N] in
 theorem bump_hbN : (projBump h.pos).rOut < √(N : ℝ) := by
-  simp only [projBump]; linarith [h.three_le, h.pos]
+  change 2 * η < √(N : ℝ)
+  linarith [h.three_le, h.pos]
 
 omit [NeZero N] in
 theorem bump_hbQ : ∀ i, closedBall (a i) (projBump h.pos).rOut ⊆ interior (sq c √N) :=
@@ -351,10 +353,10 @@ theorem integral_puncture_le (ha : Function.Injective a) (haQ : ∀ i, a i ∈ i
     intro γ x
     rw [lattice_vadd_eq]
     have hiff : (γ : ℂ) + x ∈ U ↔ x ∈ U := ⟨fun hx => by
-      have := mem_punctures_add (a := a) (Γ.neg_mem γ.2) hx
-      rwa [neg_add_cancel_left] at this, fun hx => mem_punctures_add γ.2 hx⟩
+      have := mem_punctures_add (a := a) (Γ.neg_mem γ.property) hx
+      rwa [neg_add_cancel_left] at this, fun hx => mem_punctures_add γ.property hx⟩
     have hgg : g ((γ : ℂ) + x) = g x := by
-      simp only [hg]; rw [add_comm, Torus.gradient_add_periodic hHper γ.2 x]
+      simp only [hg]; rw [add_comm, Torus.gradient_add_periodic hHper γ.property x]
     by_cases hx : x ∈ U
     · rw [indicator_of_notMem (notMem_compl_iff.2 (hiff.2 hx)),
         indicator_of_notMem (notMem_compl_iff.2 hx)]

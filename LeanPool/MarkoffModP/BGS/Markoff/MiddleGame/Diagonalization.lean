@@ -103,12 +103,12 @@ theorem exists_diagonalizedFiberPoint_of_nonzero_nonparabolic
     have hsPoint : quadraticNormFiberPoint p x.u1 hnonparabolic hnonzero w s = x :=
       congrArg Subtype.val
         ((quadraticNormFiberEquiv p x.u1 hnonparabolic hnonzero w htrace hw).apply_symm_apply xp)
-    refine ⟨(w : (quadraticFiniteField p)ˣ), s.1, hw, ?_⟩
+    refine ⟨(w : (quadraticFiniteField p)ˣ), s.val, hw, ?_⟩
     calc
       algebraMapNormalizedPoint p x =
           algebraMapNormalizedPoint p
             (quadraticNormFiberPoint p x.u1 hnonparabolic hnonzero w s) := by rw [hsPoint]
-      _ = splitFiberPoint (w : (quadraticFiniteField p)ˣ) s.1 :=
+      _ = splitFiberPoint (w : (quadraticFiniteField p)ˣ) s.val :=
         algebraMap_quadraticNormFiberPoint p x.u1 hnonparabolic hnonzero w htrace s
 
 /-- Complete nonzero nonparabolic middle-game order escape.  All algebraic and combinatorial

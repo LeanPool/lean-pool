@@ -41,13 +41,13 @@ theorem normalizedRotate1Surface_injective
 
 theorem coe_iterate_normalizedRotate1Surface
     {R : Type u} [CommRing R] (x : NormalizedMarkoffSurface R) (n : ℕ) :
-    ((normalizedRotate1Surface^[n]) x).1 = (normalizedRotate1^[n]) x.1 := by
+    ((normalizedRotate1Surface^[n]) x).val = (normalizedRotate1^[n]) x.val := by
   induction n with
   | zero => rfl
   | succ n ih =>
       rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
-      change normalizedRotate1 ((normalizedRotate1Surface^[n]) x).1 =
-        normalizedRotate1 ((normalizedRotate1^[n]) x.1)
+      change normalizedRotate1 ((normalizedRotate1Surface^[n]) x).val =
+        normalizedRotate1 ((normalizedRotate1^[n]) x.val)
       rw [ih]
 
 theorem exists_positive_normalizedRotate1Surface_return_of_finite_component
@@ -73,28 +73,28 @@ theorem finite_component_coordinate1_has_torsion_trace
     {x y : NormalizedMarkoffSurface K}
     (hfinite : (normalizedGammaOrbit x).Finite)
     (hxy : SameNormalizedComponent x y) :
-    ∃ w : Kˣ, IsOfFinOrder w ∧ y.1.u1 = splitTorusTrace w := by
+    ∃ w : Kˣ, IsOfFinOrder w ∧ y.val.u1 = splitTorusTrace w := by
   obtain ⟨n, hn, hreturn⟩ :=
     exists_positive_normalizedRotate1Surface_return_of_finite_component hfinite hxy
-  have hpointReturn : (normalizedRotate1^[n]) y.1 = y.1 := by
+  have hpointReturn : (normalizedRotate1^[n]) y.val = y.val := by
     rw [← coe_iterate_normalizedRotate1Surface]
     exact congrArg Subtype.val hreturn
-  have hyFiber : y.1 ∈ normalizedFiber1 y.1.u1 := ⟨y.property, rfl⟩
-  by_cases hsemisimple : y.1.u1 ^ 2 ≠ 4
+  have hyFiber : y.val ∈ normalizedFiber1 y.val.u1 := ⟨y.property, rfl⟩
+  by_cases hsemisimple : y.val.u1 ^ 2 ≠ 4
   · exact periodic_nonparabolic_fiber_has_torsion_eigenvalue
       hsemisimple hyFiber hn hpointReturn
   · exfalso
     obtain ⟨i, hi⟩ := exists_root_neg_one (K := K)
-    have hsq : y.1.u1 ^ 2 = 4 := not_ne_iff.mp hsemisimple
-    have hfactor : (y.1.u1 - 2) * (y.1.u1 + 2) = 0 := by
+    have hsq : y.val.u1 ^ 2 = 4 := not_ne_iff.mp hsemisimple
+    have hfactor : (y.val.u1 - 2) * (y.val.u1 + 2) = 0 := by
       calc
-        (y.1.u1 - 2) * (y.1.u1 + 2) = y.1.u1 ^ 2 - 4 := by ring
+        (y.val.u1 - 2) * (y.val.u1 + 2) = y.val.u1 ^ 2 - 4 := by ring
         _ = 0 := sub_eq_zero.mpr hsq
     rcases mul_eq_zero.mp hfactor with htwo | hnegTwo
-    · have ht : y.1.u1 = 2 := sub_eq_zero.mp htwo
+    · have ht : y.val.u1 = 2 := sub_eq_zero.mp htwo
       exact (iterate_normalizedRotate1_ne_self_of_mem_fiber1_two i hi
         (by simpa [ht] using hyFiber) n hn) hpointReturn
-    · have ht : y.1.u1 = -2 := by linear_combination hnegTwo
+    · have ht : y.val.u1 = -2 := by linear_combination hnegTwo
       exact (iterate_normalizedRotate1_ne_self_of_mem_fiber1_neg_two i hi
         (by simpa [ht] using hyFiber) n hn) hpointReturn
 
@@ -103,8 +103,8 @@ theorem finite_normalizedGammaOrbit_has_torsion_traces
     (hfinite : (normalizedGammaOrbit x).Finite) :
     ∃ w₁ w₂ w₃ : Kˣ,
       IsOfFinOrder w₁ ∧ IsOfFinOrder w₂ ∧ IsOfFinOrder w₃ ∧
-      x.1.u1 = splitTorusTrace w₁ ∧ x.1.u2 = splitTorusTrace w₂ ∧
-      x.1.u3 = splitTorusTrace w₃ := by
+      x.val.u1 = splitTorusTrace w₁ ∧ x.val.u2 = splitTorusTrace w₂ ∧
+      x.val.u3 = splitTorusTrace w₃ := by
   obtain ⟨w₁, hw₁, htrace₁⟩ := finite_component_coordinate1_has_torsion_trace
     hfinite (sameNormalizedComponent_refl x)
   obtain ⟨w₂, hw₂, htrace₂⟩ := finite_component_coordinate1_has_torsion_trace
@@ -123,14 +123,14 @@ theorem finite_normalizedGammaOrbit_has_torsion_traces
 theorem complex_normalizedPoint_eq_origin_of_finite_normalizedGammaOrbit
     (x : NormalizedMarkoffSurface ℂ)
     (hfinite : (normalizedGammaOrbit x).Finite) :
-    x.1 = normalizedOrigin := by
+    x.val = normalizedOrigin := by
   obtain ⟨w₁, w₂, w₃, hw₁, hw₂, hw₃, h₁, h₂, h₃⟩ :=
     finite_normalizedGammaOrbit_has_torsion_traces x hfinite
-  exact complex_normalizedMarkoff_eq_origin_of_torsion_traces x.1 x.property
+  exact complex_normalizedMarkoff_eq_origin_of_torsion_traces x.val x.property
     ⟨w₁, hw₁, h₁⟩ ⟨w₂, hw₂, h₂⟩ ⟨w₃, hw₃, h₃⟩
 
 theorem complex_normalizedGammaOrbit_infinite_of_ne_origin
-    (x : NormalizedMarkoffSurface ℂ) (hx : x.1 ≠ normalizedOrigin) :
+    (x : NormalizedMarkoffSurface ℂ) (hx : x.val ≠ normalizedOrigin) :
     (normalizedGammaOrbit x).Infinite := by
   intro hfinite
   exact hx (complex_normalizedPoint_eq_origin_of_finite_normalizedGammaOrbit x hfinite)

@@ -306,9 +306,9 @@ theorem six_le_card_partPairs_of_mem_triangleHypergraph (G : SimpleGraph V) [Dec
   have hat : a ∈ ({a, b, c} : Finset V) := by simp
   have hbt : b ∈ ({a, b, c} : Finset V) := by simp
   have hct : c ∈ ({a, b, c} : Finset V) := by simp
-  have hAB : (G.regularityReduced P ep de).Adj a b := ht.1 hat hbt hab
-  have hAC : (G.regularityReduced P ep de).Adj a c := ht.1 hat hct hac
-  have hBC : (G.regularityReduced P ep de).Adj b c := ht.1 hbt hct hbc
+  have hAB : (G.regularityReduced P ep de).Adj a b := ht.isClique hat hbt hab
+  have hAC : (G.regularityReduced P ep de).Adj a c := ht.isClique hat hct hac
+  have hBC : (G.regularityReduced P ep de).Adj b c := ht.isClique hbt hct hbc
   obtain ⟨A, hAmem, haA⟩ := P.exists_mem (Finset.mem_univ a)
   obtain ⟨B, hBmem, hbB⟩ := P.exists_mem (Finset.mem_univ b)
   obtain ⟨C, hCmem, hcC⟩ := P.exists_mem (Finset.mem_univ c)

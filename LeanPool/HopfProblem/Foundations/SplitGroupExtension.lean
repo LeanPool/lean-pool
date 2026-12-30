@@ -124,8 +124,8 @@ theorem fundamentalGroup_map_surjective_at_of_pathConnected {X Y : Type*} [Topol
 private theorem covering_exists_restricted_loop_homotopic {E X : Type*} [TopologicalSpace E]
     [TopologicalSpace X] [SimplyConnectedSpace E] {p : E → X} (hp : IsCoveringMap p) (S : Set X)
     (hS : IsPathConnected (p ⁻¹' S)) (e : E) (he : p e ∈ S) (γ : Path (p e) (p e)) :
-    ∃ δ : Path (⟨p e, he⟩ : S) ⟨p e, he⟩, (δ.map continuous_subtype_val).Homotopic γ := by
-  obtain ⟨Γ, hΓ, hΓ₀⟩ := hp.exists_path_lifts γ e γ.source
+    ∃ δ : Path (⟨p e, he⟩ : S) ⟨p e, he⟩, (δ.map continuous_subtypeVal).Homotopic γ := by
+  obtain ⟨Γ, hΓ, hΓ₀⟩ := hp.exists_path_lifts γ.toContinuousMap e γ.source
   have hΓ₁ : p (Γ 1) = p e := (congr_fun hΓ 1).trans γ.target
   let Γ' : Path e (Γ 1) := ⟨Γ, hΓ₀, rfl⟩
   obtain ⟨Δ, hΔ⟩ :=
@@ -138,7 +138,7 @@ private theorem covering_exists_restricted_loop_homotopic {E X : Type*} [Topolog
       continuous_toFun := (hp.continuous.comp Δ.continuous).subtype_mk _
       source' := Subtype.ext (congrArg p Δ.source)
       target' := Subtype.ext ((congrArg p Δ.target).trans hΓ₁) }
-  have hδ : δ.map continuous_subtype_val = (Δ.map hp.continuous).cast rfl hΓ₁.symm := by
+  have hδ : δ.map continuous_subtypeVal = (Δ.map hp.continuous).cast rfl hΓ₁.symm := by
     ext t
     rfl
   have hγ : (Γ'.map hp.continuous).cast rfl hΓ₁.symm = γ := by
@@ -154,7 +154,7 @@ private theorem
     [TopologicalSpace X] [SimplyConnectedSpace E] {p : E → X} (hp : IsCoveringMap p) (S : Set X)
     (hS : IsPathConnected (p ⁻¹' S)) (e : E) (he : p e ∈ S) :
     Function.Surjective
-      (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(S, X)) ⟨p e, he⟩) := by
+      (FundamentalGroup.map (⟨Subtype.val, continuous_subtypeVal⟩ : C(S, X)) ⟨p e, he⟩) := by
   rintro ⟨⟨γ⟩⟩
   obtain ⟨δ, hδ⟩ := covering_exists_restricted_loop_homotopic hp S hS e he γ
   exact ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk δ),
@@ -165,7 +165,7 @@ private theorem
     [TopologicalSpace X] [SimplyConnectedSpace E] {p : E → X} (hp : IsCoveringMap p)
     (hps : Function.Surjective p) (S : Set X) (hS : IsPathConnected (p ⁻¹' S)) (x : S) :
     Function.Surjective
-      (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(S, X)) x) := by
+      (FundamentalGroup.map (⟨Subtype.val, continuous_subtypeVal⟩ : C(S, X)) x) := by
   rcases x with ⟨x, hx⟩
   obtain ⟨e, rfl⟩ := hps x
   exact covering_restriction_fundamentalGroup_map_surjective_at hp S hS e hx

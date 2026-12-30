@@ -161,21 +161,22 @@ namespace ModularCurve
 
 section LatticeQuotient
 
-variable {V : Type*} [AddCommGroup V] [DivisibleBy V ℤ] [NoZeroSMulDivisors ℤ V]
+variable {V : Type*} [AddCommGroup V] [IsDivisibleBy V ℤ] [NoZeroSMulDivisors ℤ V]
 
-def divNHom (n : ℤ) (hn : n ≠ 0) : V →+ V where
-  toFun v := DivisibleBy.div v n
+noncomputable def divNHom (n : ℤ) (hn : n ≠ 0) : V →+ V where
+  toFun v := (IsDivisibleBy.exists_div v hn).choose
   map_zero' := smul_right_injective V hn (by
-    change n • DivisibleBy.div (0 : V) n = n • 0
-    rw [DivisibleBy.div_cancel _ hn, smul_zero])
+    change n • (IsDivisibleBy.exists_div (0 : V) hn).choose = n • 0
+    rw [(IsDivisibleBy.exists_div (0 : V) hn).choose_spec, smul_zero])
   map_add' a b := smul_right_injective V hn (by
-    change n • DivisibleBy.div (a + b) n = n • (DivisibleBy.div a n + DivisibleBy.div b n)
-    rw [smul_add, DivisibleBy.div_cancel _ hn, DivisibleBy.div_cancel _ hn,
-      DivisibleBy.div_cancel _ hn])
+    change n • (IsDivisibleBy.exists_div (a + b) hn).choose =
+      n • ((IsDivisibleBy.exists_div a hn).choose + (IsDivisibleBy.exists_div b hn).choose)
+    rw [smul_add, (IsDivisibleBy.exists_div (a + b) hn).choose_spec,
+      (IsDivisibleBy.exists_div a hn).choose_spec, (IsDivisibleBy.exists_div b hn).choose_spec])
 
 @[scoped simp] theorem smul_divNHom (n : ℤ) (hn : n ≠ 0) (v : V) :
     n • divNHom n hn v = v :=
-  DivisibleBy.div_cancel v hn
+  (IsDivisibleBy.exists_div v hn).choose_spec
 
 theorem divNHom_smul (n : ℤ) (hn : n ≠ 0) (v : V) :
     divNHom n hn (n • v) = v :=
@@ -190,7 +191,7 @@ def latticeDivQuot (hn : (n : ℤ) ≠ 0) :
     rw [Submodule.mem_torsionBy_iff]
     change (n : ℤ) • (QuotientAddGroup.mk (divNHom (n : ℤ) hn (w : V)) : V ⧸ Λ) = 0
     rw [← QuotientAddGroup.mk_zsmul, smul_divNHom]
-    exact (QuotientAddGroup.eq_zero_iff _).mpr w.2⟩
+    exact (QuotientAddGroup.eq_zero_iff _).mpr w.property⟩
   map_zero' := by
     apply Subtype.ext
     change (QuotientAddGroup.mk (divNHom (n : ℤ) hn ((0 : ↥Λ) : V)) : V ⧸ Λ) = 0
@@ -242,7 +243,7 @@ theorem mem_ker_latticeDivQuot (hn : (n : ℤ) ≠ 0) (w : ↥Λ) :
     rw [coe_latticeDivQuot]
     change (QuotientAddGroup.mk (divNHom (n : ℤ) hn ((n : ℤ) • (μ : V))) : V ⧸ Λ) = 0
     rw [divNHom_smul, QuotientAddGroup.eq_zero_iff]
-    exact μ.2
+    exact μ.property
 
 theorem ker_latticeDivQuot (hn : (n : ℤ) ≠ 0) :
     (latticeDivQuot Λ hn).ker
@@ -394,11 +395,10 @@ namespace ModularCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-scoped instance (priority := low) kwRealModuleDivisibleByInt : DivisibleBy E ℤ where
-  div v n := ((n : ℝ)⁻¹) • v
-  div_zero v := by simp
-  div_cancel {n} v hn := by
+scoped instance (priority := low) kwRealModuleDivisibleByInt : IsDivisibleBy E ℤ where
+  exists_div v n hn := by
     have hn' : (n : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hn
+    refine ⟨((n : ℝ)⁻¹) • v, ?_⟩
     calc n • ((n : ℝ)⁻¹ • v) = (n : ℝ) • ((n : ℝ)⁻¹ • v) := (Int.cast_smul_eq_zsmul ℝ n _).symm
       _ = v := by rw [smul_smul, mul_inv_cancel₀ hn', one_smul]
 
@@ -415,8 +415,8 @@ variable [FiniteDimensional ℝ E] [ProperSpace E]
 variable (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
 
 def kwLatticeCoeAddEquiv : L ≃+ L.toAddSubgroup where
-  toFun x := ⟨(x : E), x.2⟩
-  invFun x := ⟨(x : E), x.2⟩
+  toFun x := ⟨(x : E), x.property⟩
+  invFun x := ⟨(x : E), x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -537,7 +537,7 @@ def kw_surgehgf4_hID_kerIndexHom : L'.lattice.toAddSubgroup →+ ψ.ker where
     rw [AddMonoidHom.mem_ker, ← hint ((α : ℂ)⁻¹ * (l' : ℂ)),
       mul_inv_cancel_left₀ α.ne_zero]
     have hl'0 : L'.kw_toPointHom (l' : ℂ) = 0 := by
-      rw [← AddMonoidHom.mem_ker, L'.kw_ker_toPointHom]; exact l'.2
+      rw [← AddMonoidHom.mem_ker, L'.kw_ker_toPointHom]; exact l'.property
     exact hl'0⟩
   map_zero' := Subtype.ext <| by simp
   map_add' l'₁ l'₂ := Subtype.ext <| by
@@ -675,7 +675,7 @@ def kw_surgehgf4_hID_scaleIndexHom (M : PeriodPair) {N : ℕ} (hN : 0 < N) :
     have hNne : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
     have : (N : ℤ) • ((N : ℂ)⁻¹ * (l : ℂ)) = (l : ℂ) := by
       rw [zsmul_eq_mul, Int.cast_natCast, mul_inv_cancel_left₀ hNne]
-    rw [this]; exact l.2⟩
+    rw [this]; exact l.property⟩
   map_zero' := Subtype.ext <| by simp
   map_add' l₁ l₂ := Subtype.ext <| by
     simp only [AddSubgroup.coe_add, mul_add]

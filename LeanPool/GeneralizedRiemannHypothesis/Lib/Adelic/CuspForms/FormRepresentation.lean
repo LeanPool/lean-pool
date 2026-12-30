@@ -48,7 +48,7 @@ lemma finite_formTranslation_levelSpace {K : Subgroup (Gf E n)} (hK : K.IsOpen)
   exact @finiteDimensional_of_le _ _ _ _ _ _ _
     (finite_levelSpace_smoothFormRep (K := H) (H := finiteType)
       (χ := χ.comp (inclusion inf_le_left)))
-    fun _ h k ↦ h ⟨k, k.2.1⟩
+    fun _ h k ↦ h ⟨k, k.property.1⟩
 
 end Space
 

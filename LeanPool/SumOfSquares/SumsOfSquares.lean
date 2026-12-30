@@ -65,8 +65,8 @@ theorem IsSumSq.pow {R : Type*} [CommSemiring R] {x : R} (hx : IsSumSq x) (n : â
   | succ n ih => rw [pow_succ]; exact ih.mul hx
 
 /-- Maps preserving multiplication and addition, such as ring homomorphisms, preserve sums of
-squares. -/
-theorem IsSumSq.map {R S F : Type*} [Mul R] [AddZeroClass R] [Mul S] [AddZeroClass S]
+squares. Tau Ceti's `IsSumSq.map` is the case of homomorphisms of non-unital semirings. -/
+theorem IsSumSq.map_of_mulHomClass {R S F : Type*} [Mul R] [AddZeroClass R] [Mul S] [AddZeroClass S]
     [FunLike F R S] [MulHomClass F R S] [AddMonoidHomClass F R S] {s : R} (hs : IsSumSq s)
     (f : F) : IsSumSq (f s) := by
   induction hs with

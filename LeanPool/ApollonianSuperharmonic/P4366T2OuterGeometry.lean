@@ -36,19 +36,20 @@ private theorem hcurv0 :
     (by
       classical
       exact
-        ∀ (q : Fin 4 -> CircleCoordinates), ∀ (C0 : BandCircle), (q (0 : Fin (4 : ℕ)) = C0.1.1) →
+        ∀ (q : Fin 4 -> CircleCoordinates), ∀ (C0 : BandCircle), (q (0 : Fin (4 :
+          ℕ)) = C0.val.val) →
             (0 < (q 0).1) ) := by
   classical
   intro q C0 hC0
   rw [hC0]
-  exact C0.2
+  exact C0.property
 
 private theorem hcurvi :
     (by
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), ∀ (Ci : BandCircle), ∀ (i : Fin 3), (q i.succ =
-            Ci.1.1) → (((1 : ℤ) < Ci.1.1.1) → (0 < (q i.succ).1)) ) := by
+            Ci.val.val) → (((1 : ℤ) < Ci.val.val.1) → (0 < (q i.succ).1)) ) := by
   classical
   intro q Ci i hCi hlarge
   rw [hCi]
@@ -88,15 +89,15 @@ private theorem hshift :
         ∀ (q : Fin 4 -> CircleCoordinates), ∀ (C0 : BandCircle), ∀ (i : Fin 3), ∀ (T0 :
             ProtoTile), ∀ (T0' : ProtoTile), (TileCentroid T0' - TileCentroid T0 =
             GaussianRealPoint (BandVectors.1 (q i.succ) (q (0 : Fin (4 : ℕ))))) → ((BandPrototile
-            C0.1.1 T0) → ((BandPrototile C0.1.1 T0') → ((TileCentroid (TileTranslation T0
+            C0.val.val T0) → ((BandPrototile C0.val.val T0') → ((TileCentroid (TileTranslation T0
             (BandVectors.1 (q i.succ) (q 0))) = TileCentroid T0 + GaussianRealPoint
             (BandVectors.1 (q i.succ) (q 0))) → (T0'.cells = (TileTranslation T0 (BandVectors.1
             (q i.succ) (q 0))).cells)))) ) := by
   classical
   intro q C0 i T0 T0' hcentroid hT0 hT0' hcentT
-  have htr : BandPrototile C0.1.1
+  have htr : BandPrototile C0.val.val
       (TileTranslation T0 (BandVectors.1 (q i.succ) (q 0))) :=
-    BandPrototileTranslation C0.1.1 T0 _ hT0
+    BandPrototileTranslation C0.val.val T0 _ hT0
   have hcentroidEq : TileCentroid T0' =
       TileCentroid (TileTranslation T0 (BandVectors.1 (q i.succ) (q 0))) := by
     have hh : TileCentroid T0' =
@@ -110,7 +111,7 @@ private theorem hshift :
         _ = TileCentroid T0 + GaussianRealPoint (BandVectors.1 (q i.succ) (q 0)) := by
               ext <;> simp <;> ring
     simpa [hcentT] using hh
-  exact (BandPrototileCentroidUnique C0.1.1 _ _ hT0' htr hcentroidEq).1
+  exact (BandPrototileCentroidUnique C0.val.val _ _ hT0' htr hcentroidEq).1
 
 private theorem hrealShift :
     (by
@@ -1101,9 +1102,10 @@ private theorem hNoTouch :
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), ∀ (Ci : BandCircle), ∀ (i : Fin 3), (q i.succ =
-            Ci.1.1) → (((1 : ℤ) < Ci.1.1.1) → (∀ (base : ProtoTile), ∀ (Rminus : ProtoTile), ∀
+            Ci.val.val) → (((1 : ℤ) < Ci.val.val.1) → (∀ (base : ProtoTile), ∀
+              (Rminus : ProtoTile), ∀
             (Rplus : ProtoTile), (ProperBandQuadruple q) → ((0 < (q 0).1) → ((0 < (q i.succ).1) →
-            ((BandPrototile Ci.1.1 base) → ((Rminus ∈ RegularTileFamily base (TilingLattice Ci))
+            ((BandPrototile Ci.val.val base) → ((Rminus ∈ RegularTileFamily base (TilingLattice Ci))
             → ((Rplus ∈ RegularTileFamily base (TilingLattice Ci)) → ((TileCentroid Rplus -
             TileCentroid Rminus = GaussianRealPoint (BandVectors.1 (q 0) (q i.succ))) → (¬
             TileTouching Rminus Rplus))))))))) ) := by
@@ -1111,7 +1113,7 @@ private theorem hNoTouch :
   intro q Ci i hCi hlarge base Rminus Rplus hproper hcurv0 hcurvi hBandBase hRminusFamily
       hRplusFamily hcentDiff htouch
   rcases BandGenealogy Ci with hunit | ⟨qb, hsemi, hqb0, hless, _⟩
-  · have : Ci.1.1.1 = 1 := hunit
+  · have : Ci.val.val.1 = 1 := hunit
     omega
   have hproperB : ProperBandQuadruple qb := ⟨hsemi, by
     intro j
@@ -1234,21 +1236,21 @@ end OuterGeometry
 theorem P4366T2OuterGeometry
     (q : Fin 4 -> CircleCoordinates) (cfg : BandOrderedGeneralConfiguration q)
     (C0 Ci : BandCircle) (i : Fin 3)
-    (hC0 : q 0 = C0.1.1) (hCi : q i.succ = Ci.1.1)
+    (hC0 : q 0 = C0.val.val) (hCi : q i.succ = Ci.val.val)
     (T0 T0' : ProtoTile) (h0 h0' : PartialOdometer)
     (cert : BandOrderedGeneralLayoutCertificate q cfg C0 T0)
     (hsym : QuarterTurnSymmetric T0)
-    (hO0 : TileOdometer C0.1.1 T0 h0)
-    (hO0' : TileOdometer C0.1.1 T0' h0')
-    (hlarge : 1 < Ci.1.1.1)
+    (hO0 : TileOdometer C0.val.val T0 h0)
+    (hO0' : TileOdometer C0.val.val T0' h0')
+    (hlarge : 1 < Ci.val.val.1)
     (hcentroid : TileCentroid T0' - TileCentroid T0 =
       GaussianRealPoint (BandVectors.1 (q i.succ) (q 0)))
     (orientation : Bool) (base Rminus Rplus : ProtoTile)
     (tiles : List ProtoTile) (centerShift : GaussianInt)
     (hf : BoundaryString C0 Ci i orientation T0 base Rminus Rplus tiles)
     (hminus hplus : PartialOdometer)
-    (hOm : TileOdometer Ci.1.1 Rminus hminus)
-    (hOp : TileOdometer Ci.1.1 Rplus hplus)
+    (hOm : TileOdometer Ci.val.val Rminus hminus)
+    (hOp : TileOdometer Ci.val.val Rplus hplus)
     (hmc : (TileTranslation (TileHalfTurn Rminus) centerShift).cells = Rplus.cells)
     (hpc : (TileTranslation (TileHalfTurn Rplus) centerShift).cells = Rminus.cells) :
     ∃ EM : ExactTileInterfaceTriple T0 T0' Rminus,
@@ -1275,10 +1277,10 @@ theorem P4366T2OuterGeometry
   have positive_nonempty : ∀ (D : CircleCoordinates) (U : ProtoTile),
       BandPrototile D U → 0 < D.1 → U.cells.Nonempty :=
         fun D V hV hD => BandPrototileNonempty.positive D V hD hV
-  have hT0 : BandPrototile C0.1.1 T0 := TileOdometerBandPrototile _ _ _ hO0
-  have hT0' : BandPrototile C0.1.1 T0' := TileOdometerBandPrototile _ _ _ hO0'
-  have hRm : BandPrototile Ci.1.1 Rminus := TileOdometerBandPrototile _ _ _ hOm
-  have hRp : BandPrototile Ci.1.1 Rplus := TileOdometerBandPrototile _ _ _ hOp
+  have hT0 : BandPrototile C0.val.val T0 := TileOdometerBandPrototile _ _ _ hO0
+  have hT0' : BandPrototile C0.val.val T0' := TileOdometerBandPrototile _ _ _ hO0'
+  have hRm : BandPrototile Ci.val.val Rminus := TileOdometerBandPrototile _ _ _ hOm
+  have hRp : BandPrototile Ci.val.val Rplus := TileOdometerBandPrototile _ _ _ hOp
   have hT0ne : T0.cells.Nonempty := positive_nonempty _ _ hT0 (by rw [← hC0]; exact hcurv0)
   have hT0'ne : T0'.cells.Nonempty := positive_nonempty _ _ hT0' (by rw [← hC0]; exact hcurv0)
   have hRmne : Rminus.cells.Nonempty := positive_nonempty _ _ hRm (by rw [← hCi]; exact hcurvi)
@@ -1294,9 +1296,7 @@ theorem P4366T2OuterGeometry
   have hRpq : BandPrototile (q i.succ) Rplus := hCi ▸ hRp
   have plusExists := hChild.2.1 i Rplus hRpq hpluscent
   rcases plusExists with ⟨Eplus0⟩
-  have hshift : T0'.cells =
-      (TileTranslation T0 (BandVectors.1 (q i.succ) (q 0))).cells := OuterGeometry.hshift q C0 i
-          T0 T0' hcentroid hT0 hT0' hcentT
+  have hshift := OuterGeometry.hshift q C0 i T0 T0' hcentroid hT0 hT0' hcentT
   have hretarget := ExactTileInterfaceTripleRetargetMiddle T0
     (TileTranslation T0 (BandVectors.1 (q i.succ) (q 0))) T0' Rplus hshift.symm
     (by
@@ -1332,30 +1332,28 @@ theorem P4366T2OuterGeometry
       (2 : Real) • TileCentroid T0 + GaussianRealPoint (BandVectors.1 (q i.succ) (q 0)) :=
     (OuterGeometry.huCent Rminus Rplus centerShift hcentFminus hcentHalfMinus).trans
         (OuterGeometry.hsumCent q i T0 Rminus Rplus qf hcentminus hvec0 hveci hcplus)
-  have hOhalf := (TileOdometerCentralSymmetry C0.1.1 T0 h0 hO0).1
-  have hOF := TileOdometerAffineTranslation C0.1.1 (TileHalfTurn T0)
+  have hOhalf := (TileOdometerCentralSymmetry C0.val.val T0 h0 hO0).1
+  have hOF := TileOdometerAffineTranslation C0.val.val (TileHalfTurn T0)
     (PartialOdometerHalfTurn h0) centerShift 0 0 hOhalf
-  have hFroot : BandPrototile C0.1.1 (TileTranslation (TileHalfTurn T0) centerShift) :=
+  have hFroot : BandPrototile C0.val.val (TileTranslation (TileHalfTurn T0) centerShift) :=
     TileOdometerBandPrototile _ _ _ hOF
   have hFrootCells :
       (TileTranslation (TileHalfTurn T0) centerShift).cells = T0'.cells :=
-    (BandPrototileCentroidUnique C0.1.1 _ _ hFroot hT0' (OuterGeometry.hFrootCent q i T0 T0'
+    (BandPrototileCentroidUnique C0.val.val _ _ hFroot hT0' (OuterGeometry.hFrootCent q i T0 T0'
         hcentroid centerShift huCenter)).1
-  have hOhalf' := (TileOdometerCentralSymmetry C0.1.1 T0' h0' hO0').1
-  have hOF' := TileOdometerAffineTranslation C0.1.1 (TileHalfTurn T0')
+  have hOhalf' := (TileOdometerCentralSymmetry C0.val.val T0' h0' hO0').1
+  have hOF' := TileOdometerAffineTranslation C0.val.val (TileHalfTurn T0')
     (PartialOdometerHalfTurn h0') centerShift 0 0 hOhalf'
-  have hFroot' : BandPrototile C0.1.1
+  have hFroot' : BandPrototile C0.val.val
       (TileTranslation (TileHalfTurn T0') centerShift) :=
     TileOdometerBandPrototile _ _ _ hOF'
   have hFroot'Cells :
       (TileTranslation (TileHalfTurn T0') centerShift).cells = T0.cells :=
-    (BandPrototileCentroidUnique C0.1.1 _ _ hFroot' hT0 (OuterGeometry.hFroot'Cent q i T0 T0'
+    (BandPrototileCentroidUnique C0.val.val _ _ hFroot' hT0 (OuterGeometry.hFroot'Cent q i T0 T0'
         hcentroid centerShift huCenter)).1
   let f : GaussianInt → GaussianInt := fun x => -x + centerShift
   have finj := OuterGeometry.finj centerShift
-  have hVertexCov (X : ProtoTile) :
-      FootprintVertices (TileTranslation (TileHalfTurn X) centerShift) =
-        f '' FootprintVertices X := OuterGeometry.hVertexCov centerShift X
+  have hVertexCov := OuterGeometry.hVertexCov centerShift
   have hEdgeCov := OuterGeometry.hEdgeCov centerShift (OuterGeometry.hHalfEdges)
   have pathMap {V : Set GaussianInt} {E : Set (Finset GaussianInt)}
       {V' : Set GaussianInt} {E' : Set (Finset GaussianInt)}
@@ -1364,15 +1362,9 @@ theorem P4366T2OuterGeometry
       (P : SimpleGridPathBetween V E x y) := OuterGeometry.pathMap centerShift finj
           (OuterGeometry.fstep centerShift) (V := V) (E := E) (V' := V') (E' := E') (x := x) (y
           := y) hV hE P
-  have hVrootEq : FootprintVertices T0' =
-      FootprintVertices (TileTranslation (TileHalfTurn T0) centerShift) := OuterGeometry.hVrootEq
-          T0 T0' centerShift hT0'ne hFrootCells
-  have hVroot'Eq : FootprintVertices T0 =
-      FootprintVertices (TileTranslation (TileHalfTurn T0') centerShift) :=
-          OuterGeometry.hVroot'Eq T0 T0' centerShift hT0ne hFroot'Cells
-  have hVplusEq : FootprintVertices Rminus =
-      FootprintVertices (TileTranslation (TileHalfTurn Rplus) centerShift) :=
-          OuterGeometry.hVplusEq Rminus Rplus centerShift hpc hRmne
+  have hVrootEq := OuterGeometry.hVrootEq T0 T0' centerShift hT0'ne hFrootCells
+  have hVroot'Eq := OuterGeometry.hVroot'Eq T0 T0' centerShift hT0ne hFroot'Cells
+  have hVplusEq := OuterGeometry.hVplusEq Rminus Rplus centerShift hpc hRmne
   have hvT0 : FootprintVertices T0' = f '' FootprintVertices T0 := by
     rw [hVrootEq, hVertexCov]
   have hvT0' : FootprintVertices T0 = f '' FootprintVertices T0' := by
@@ -1418,7 +1410,7 @@ theorem P4366T2OuterGeometry
       hdisjoint0'Plus hFroot'Cells hcellMap hdisjoint_image
   have hdisjoint0'Minus := OuterGeometry.hdisjoint0'Minus T0 T0' Rminus Rplus centerShift hpc
       hdisjoint0Plus hFrootCells hcellMap hdisjoint_image
-  have hBandBase : BandPrototile Ci.1.1 base := (by
+  have hBandBase : BandPrototile Ci.val.val base := (by
     rcases hstring with ⟨hbase, _, _, _, _, _, _⟩
     exact hbase)
   have hcentDiff := OuterGeometry.hcentDiff q i T0 Rminus Rplus qf hcentminus hvec0 hveci hcplus

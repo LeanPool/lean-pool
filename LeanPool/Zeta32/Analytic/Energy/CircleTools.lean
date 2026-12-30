@@ -32,8 +32,9 @@ namespace Zeta32.Analytic.EnergyI
 noncomputable section
 
 lemma circle_log_integrable (c a : ℂ) (R : ℝ) :
-    IntervalIntegrable (fun θ => Real.log ‖circleMap c R θ - a‖) volume 0 (2 * π) :=
-  circleIntegrable_log_norm_sub_const R
+    IntervalIntegrable (fun θ => Real.log ‖circleMap c R θ - a‖) volume 0 (2 * π) := by
+  have h : CircleIntegrable (fun z => Real.log ‖z - a‖) c R := by fun_prop
+  exact h
 
 lemma circle_log_integral (c a : ℂ) {R : ℝ} (hR : R ≠ 0) :
     (∫ θ in (0 : ℝ)..2 * π, Real.log ‖circleMap c R θ - a‖) =

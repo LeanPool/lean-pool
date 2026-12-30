@@ -38,7 +38,7 @@ theorem weightedSource_fullShell_evaluation
         (U : Set (EuclideanSpace ℝ (Fin 3))), U ⊆ Metric.ball 0 T →
         ∀ u v : SourceTestSpace hm U, ∀ E : ℝ, m ≤ E →
           ∀ z : ComplexSpacetime, z ∈ complexShell m → euclidSq z ≤ (2 * E) ^ 2 →
-            ‖complexSourceWave u.1 z + Complex.I * complexSourceWave v.1 z‖ ^ 2 ≤
+            ‖complexSourceWave u.val z + Complex.I * complexSourceWave v.val z‖ ^ 2 ≤
               C / E ^ 2 * Real.exp (2 * (2048 / Real.sin (2 * Real.pi * c)) * T * E) *
                 ‖sourceModularWeight hm U c
                   (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U) +
@@ -54,11 +54,11 @@ theorem weightedSource_fullShell_evaluation
   have hreg := hregular (m / E) E hE
   rw [heq] at hreg
   specialize hreg hm T hT U hU
-  apply complexSourceWave_bound_of_normalizedTarget hm hmE (by positivity) u.1 v.1 ?_ hz hsize
+  apply complexSourceWave_bound_of_normalizedTarget hm hmE (by positivity) u.val v.val ?_ hz hsize
   intro w hw
   have hb := hreg u v (scaleBy E w) hw
   simp only [scaledComplexTestWave, smul_scaleBy hE.ne'] at hb
-  have hdiv : ‖complexSourceWave u.1 w + Complex.I * complexSourceWave v.1 w‖ ^ 2 ≤
+  have hdiv : ‖complexSourceWave u.val w + Complex.I * complexSourceWave v.val w‖ ^ 2 ≤
       (C * Real.exp (2 * (2048 / Real.sin (2 * Real.pi * c)) * T * E) *
         ‖sourceModularWeight hm U c
           (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U) +

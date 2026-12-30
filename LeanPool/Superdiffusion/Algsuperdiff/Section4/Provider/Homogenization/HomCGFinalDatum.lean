@@ -93,8 +93,8 @@ theorem memLp_ofVec_of_holderSeminormBoundOn_originCube {m : ℤ} {alpha K : ℝ
 theorem memCubeEuclideanFullWsp_of_holder {m : ℤ} {s2 : FractionalOrder}
     {p : FiniteLpExponent} {alpha K : ℝ} {g : Vec d → Vec d}
     (hK : 0 ≤ K) (halpha : 0 < alpha)
-    (hlo : 0 < (alpha - s2.1) * p.exponent.toReal)
-    (hhi : (alpha - s2.1) * p.exponent.toReal < (d : ℝ))
+    (hlo : 0 < (alpha - s2.val) * p.exponent.toReal)
+    (hhi : (alpha - s2.val) * p.exponent.toReal < (d : ℝ))
     (hg : HolderSeminormBoundOn (openCubeSet (originCube d m)) alpha K g) :
     MemCubeEuclideanFullWsp (originCube d m) s2 p g := by
   have hLp := memLp_ofVec_of_holderSeminormBoundOn_originCube (p := p) hK halpha hg
@@ -119,7 +119,7 @@ theorem holderHalf_window {p : FiniteLpExponent} {s2 : ℝ}
 printed data hypothesis `𝐠 ∈ W^{s₂,p}(□_m)`.** -/
 theorem memCubeEuclideanFullWsp_of_holderHalf {m : ℤ} {s2 : FractionalOrder}
     {p : FiniteLpExponent} {K : ℝ} {g : Vec d → Vec d} (hK : 0 ≤ K)
-    (hlt : s2.1 < 1 / 2) (hgt : 1 / 2 - (d : ℝ) / p.exponent.toReal < s2.1)
+    (hlt : s2.val < 1 / 2) (hgt : 1 / 2 - (d : ℝ) / p.exponent.toReal < s2.val)
     (hg : HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) K g) :
     MemCubeEuclideanFullWsp (originCube d m) s2 p g := by
   obtain ⟨hlo, hhi⟩ := holderHalf_window (p := p) hlt hgt

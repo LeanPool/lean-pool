@@ -21,14 +21,14 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 In the paper: for a centered field `b` in an open set `Q`, a function
 `u : Q → (-∞, ∞]` is `b`-superharmonic in `Q` if it is lower semicontinuous, not identically `+∞`
 in any connected component of `Q`, and satisfies the comparison principle: whenever `D ⋐ Q` is
-open and `h ∈ C(D̄)` is a weak solution to `-div b(x, Dh) = 0` in `D` with `h ≤ u` on `∂D`, then
+open and `h ∈ C(D‾)` is a weak solution to `-div b(x, Dh) = 0` in `D` with `h ≤ u` on `∂D`, then
 `h ≤ u` in `D`. For a nonnegative Radon measure `μ` on `Q`, the Wolff potential is
 `W^μ(x, r) = ∫₀^r (μ(B_ϱ(x)) / ϱ^{n-p})^{1/(p-1)} dϱ/ϱ`.
 
 The function `u` is an ambient function with values in `EReal`; its values off `Q` play no part,
 and `u x ≠ ⊥` on `Q` records the target `(-∞, ∞]`. `D ⋐ Q` is read as in
 `SatisfiesLocalFluxAssumptions`:
-`D̄` is compact and contained in `Q`. A weak solution in `D` is `IsLocalWeakSolution D … .eq`, for
+`D‾` is compact and contained in `Q`. A weak solution in `D` is `IsLocalWeakSolution D … .eq`, for
 the restriction of the centered field to `D` (`IsCenteredField.mono`). The Wolff potential is a
 lower Lebesgue integral with values in `[0, ∞]`; the balls are open Euclidean balls (`euclidBall`)
 read in the subtype `↥Q`, and the radius `r > 0` has `B_r(x) ⊆ Q`.
@@ -52,7 +52,7 @@ theorem IsCenteredField.mono {n : ℕ} {Q D : TopologicalSpace.Opens (Fin n → 
 
 /-- `ssec:superharmonic`: `u : Q → (-∞, ∞]` is `b`-superharmonic in `Q`:
 it is lower semicontinuous, not identically `+∞` in any connected component of `Q`, and for every
-open `D ⋐ Q` and every `h ∈ C(D̄)` that is a weak solution to `-div b(x, Dh) = 0` in `D` with
+open `D ⋐ Q` and every `h ∈ C(D‾)` that is a weak solution to `-div b(x, Dh) = 0` in `D` with
 `h ≤ u` on `∂D`, it holds that `h ≤ u` in `D`. -/
 def IsSuperharmonic {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) (hp : 2 < p)
     (hpn : p < n) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))

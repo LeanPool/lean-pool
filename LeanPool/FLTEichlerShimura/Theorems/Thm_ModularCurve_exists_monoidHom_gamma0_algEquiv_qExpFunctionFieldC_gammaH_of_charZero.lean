@@ -576,7 +576,7 @@ theorem sum_coe_smul_tRed_eq_zero (s : Finset (IDatum M H w)) (e : IDatum M H w 
     (h : ∑ D ∈ s, ((e D : K)) • intSeriesC K D.p = 0) :
     ∑ D ∈ s, ((e D : K)) • tRed K D γ hγ = 0 := by
   classical
-  choose y z hz hyz using fun D : IDatum M H w => exists_intCast_div_of_mem_bot (e D).2
+  choose y z hz hyz using fun D : IDatum M H w => exists_intCast_div_of_mem_bot (e D).property
   let Z : K := ∏ D ∈ s, (z D : K)
   have hZ : Z ≠ 0 := Finset.prod_ne_zero_iff.mpr fun D _ => hz D
   let m : IDatum M H w → ℤ := fun D => y D * ∏ D' ∈ s.erase D, z D'
@@ -631,8 +631,8 @@ theorem sum_smul_tRed_eq_zero (s : Finset (IDatum M H w)) (c : IDatum M H w → 
       rw [bot_smul_eq_mul, hr, mul_comm]
     have h2 : ∑ D ∈ s, r D * b.repr (c D) i = 0 := by
       have := congrArg (fun x => b.repr x i) h1
-      simpa only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_smul,
-        Pi.smul_apply, smul_eq_mul, map_zero, Finsupp.coe_zero, Pi.zero_apply] using this
+      simpa only [map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul,
+        Pi.smul_apply, smul_eq_mul, map_zero, FunLike.coe_zero, Pi.zero_apply] using this
     have h3 := congrArg (F.subtype) h2
     rw [map_sum, map_zero] at h3
     rw [← h3]
@@ -1011,25 +1011,25 @@ theorem rhoVal_algebraMap (c : K) (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubg
 def rhoHom (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M) :
     qExpFunctionFieldC K (CohCarrier.GammaH M H) →ₐ[K]
       qExpFunctionFieldC K (CohCarrier.GammaH M H) where
-  toFun x := ⟨rhoVal γ hγ x x.2, rhoVal_mem x.2 γ hγ⟩
+  toFun x := ⟨rhoVal γ hγ x x.property, rhoVal_mem x.property γ hγ⟩
   map_one' := by
     apply Subtype.ext
     have h := rhoVal_algebraMap (M := M) (H := H) (1 : K) γ hγ
     simp only [map_one] at h
     exact h
-  map_mul' x y := Subtype.ext (rhoVal_mul x.2 y.2 γ hγ)
+  map_mul' x y := Subtype.ext (rhoVal_mul x.property y.property γ hγ)
   map_zero' := by
     apply Subtype.ext
     have h := rhoVal_algebraMap (M := M) (H := H) (0 : K) γ hγ
     simp only [map_zero] at h
     exact h
-  map_add' x y := Subtype.ext (rhoVal_add x.2 y.2 γ hγ)
+  map_add' x y := Subtype.ext (rhoVal_add x.property y.property γ hγ)
   commutes' c := Subtype.ext (rhoVal_algebraMap c γ hγ)
 
 @[scoped simp] theorem coe_rhoHom (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M)
     (x : qExpFunctionFieldC K (CohCarrier.GammaH M H)) :
     ((rhoHom γ hγ x : qExpFunctionFieldC K (CohCarrier.GammaH M H)) : LaurentSeries K) =
-      rhoVal γ hγ x x.2 :=
+      rhoVal γ hγ x x.property :=
   rfl
 
 theorem rhoVal_rhoVal {x : LaurentSeries K} (hx : x ∈ qExpFunctionFieldC K (CohCarrier.GammaH M H))
@@ -1057,7 +1057,7 @@ theorem commutator_mem_GammaH (γ δ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgr
     rw [mul_comm (CohCarrier.gamma0Units M ⟨γ, hγ⟩) (CohCarrier.gamma0Units M ⟨δ, hδ⟩)]
     group
   rw [← hc, CohCarrier.mem_GammaH_iff]
-  exact ⟨c.2, by rw [Subtype.coe_eta, hu]; exact one_mem H⟩
+  exact ⟨c.property, by rw [Subtype.coe_eta, hu]; exact one_mem H⟩
 
 theorem rhoVal_mul_comm {x : LaurentSeries K}
     (hx : x ∈ qExpFunctionFieldC K (CohCarrier.GammaH M H))
@@ -1082,34 +1082,35 @@ def rhoEquiv (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M) :
       refine AlgHom.ext fun x => Subtype.ext ?_
       simp only [AlgHom.coe_comp, Function.comp_apply, coe_rhoHom, AlgHom.coe_id, id_eq]
       rw [rhoVal_rhoVal]
-      exact rhoVal_of_mem_GammaH x.2 (γ⁻¹ * γ) (mul_mem (inv_mem hγ) hγ)
+      exact rhoVal_of_mem_GammaH x.property (γ⁻¹ * γ) (mul_mem (inv_mem hγ) hγ)
         (by rw [inv_mul_cancel]; exact one_mem _))
     (by
       refine AlgHom.ext fun x => Subtype.ext ?_
       simp only [AlgHom.coe_comp, Function.comp_apply, coe_rhoHom, AlgHom.coe_id, id_eq]
       rw [rhoVal_rhoVal]
-      exact rhoVal_of_mem_GammaH x.2 (γ * γ⁻¹) (mul_mem hγ (inv_mem hγ))
+      exact rhoVal_of_mem_GammaH x.property (γ * γ⁻¹) (mul_mem hγ (inv_mem hγ))
         (by rw [mul_inv_cancel]; exact one_mem _))
 
 @[scoped simp] theorem coe_rhoEquiv (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M)
     (x : qExpFunctionFieldC K (CohCarrier.GammaH M H)) :
     ((rhoEquiv γ hγ x : qExpFunctionFieldC K (CohCarrier.GammaH M H)) : LaurentSeries K) =
-      rhoVal γ hγ x x.2 := rfl
+      rhoVal γ hγ x x.property := rfl
 
 def rho : CongruenceSubgroup.Gamma0 M →*
     (qExpFunctionFieldC K (CohCarrier.GammaH M H) ≃ₐ[K]
       qExpFunctionFieldC K (CohCarrier.GammaH M H)) where
-  toFun γ := rhoEquiv γ.1 γ.2
+  toFun γ := rhoEquiv γ.val γ.property
   map_one' := by
     refine AlgEquiv.ext fun x => Subtype.ext ?_
     rw [coe_rhoEquiv, AlgEquiv.one_apply]
-    exact rhoVal_of_mem_GammaH x.2 (1 : SL(2, ℤ)) (one_mem _) (one_mem _)
+    exact rhoVal_of_mem_GammaH x.property (1 : SL(2, ℤ)) (one_mem _) (one_mem _)
   map_mul' γ δ := by
     refine AlgEquiv.ext fun x => Subtype.ext ?_
-    change rhoVal (γ.1 * δ.1) (mul_mem γ.2 δ.2) (x : LaurentSeries K) x.2 =
-      rhoVal γ.1 γ.2 (rhoVal δ.1 δ.2 (x : LaurentSeries K) x.2) (rhoVal_mem x.2 δ.1 δ.2)
-    rw [rhoVal_rhoVal x.2 δ.1 γ.1 δ.2 γ.2]
-    exact rhoVal_mul_comm x.2 γ.1 δ.1 γ.2 δ.2
+    change rhoVal (γ.val * δ.val) (mul_mem γ.property δ.property) (x : LaurentSeries K) x.property =
+      rhoVal γ.val γ.property (rhoVal δ.val δ.property (x : LaurentSeries K) x.property)
+        (rhoVal_mem x.property δ.val δ.property)
+    rw [rhoVal_rhoVal x.property δ.val γ.val δ.property γ.property]
+    exact rhoVal_mul_comm x.property γ.val δ.val γ.property δ.property
 
 end Field
 end DiamondActZero
@@ -1213,14 +1214,14 @@ theorem rho_apply_eq_self_of_mem_gamma0 (γ : CongruenceSubgroup.Gamma0 M)
       qExpFunctionFieldC_mono K (CohCarrier.GammaH_le_Gamma0 H)
         (div_mem_qExpFunctionFieldC f g hf hg hg0)
     have hfix : rho γ ⟨_, hmem⟩ = ⟨_, hmem⟩ :=
-      Subtype.ext (rhoVal_eq_self_of_gamma0 f g hf hg hg0 γ.1 γ.2 hmem)
+      Subtype.ext (rhoVal_eq_self_of_gamma0 f g hf hg hg0 γ.val γ.property hmem)
     have hstab : Subgroup.zpowers (rho γ) ≤
         MulAction.stabilizer (qExpFunctionFieldC K (CohCarrier.GammaH M H) ≃ₐ[K]
           qExpFunctionFieldC K (CohCarrier.GammaH M H))
             (⟨_, hmem⟩ : qExpFunctionFieldC K (CohCarrier.GammaH M H)) :=
       Subgroup.zpowers_le.mpr hfix
     exact (IntermediateField.mem_lift (⟨_, hmem⟩ :
-        qExpFunctionFieldC K (CohCarrier.GammaH M H))).mpr fun m => hstab m.2
+        qExpFunctionFieldC K (CohCarrier.GammaH M H))).mpr fun m => hstab m.property
   have hx' : x ∈ Fix := (IntermediateField.mem_lift x).mp (hgen hx)
   exact hx' ⟨_, Subgroup.mem_zpowers _⟩
 
@@ -1239,42 +1240,50 @@ theorem rho_apply_generator (γ : CongruenceSubgroup.Gamma0 M) {k : ℤ}
   have hrep : IsRep K (intSeriesC K pf / intSeriesC K pg) k (Finsupp.single Df 1)
       (Finsupp.single Dg 1) :=
     ⟨by simpa using hg0, by simp [Df, Dg]⟩
-  change rhoVal γ.1 γ.2 (intSeriesC K pf / intSeriesC K pg)
+  change rhoVal γ.val γ.property (intSeriesC K pf / intSeriesC K pg)
     (div_mem_qExpFunctionFieldC f g hf hg hg0) = _
-  rw [rhoVal_eq (div_mem_qExpFunctionFieldC f g hf hg hg0) hrep γ.1 γ.2, evT_single, evT_single,
+  rw [rhoVal_eq (div_mem_qExpFunctionFieldC f g hf hg hg0) hrep γ.val γ.property,
+    evT_single, evT_single,
     one_smul, one_smul]
-  have hfun : ((texp Df γ.1 γ.2 : ℤ) : ℂ) • (⇑(f₁.mul (trans Dg γ.1 γ.2).f) : ℍ → ℂ) =
-      ((texp Dg γ.1 γ.2 : ℤ) : ℂ) • (⇑(g₁.mul (trans Df γ.1 γ.2).f) : ℍ → ℂ) := by
+  have hfun : ((texp Df γ.val γ.property : ℤ) : ℂ) •
+      (⇑(f₁.mul (trans Dg γ.val γ.property).f) : ℍ → ℂ) =
+      ((texp Dg γ.val γ.property : ℤ) : ℂ) • (⇑(g₁.mul (trans Df γ.val γ.property).f) : ℍ → ℂ) := by
     rw [ModularForm.coe_mul, ModularForm.coe_mul, trans_f, trans_f, ef, eg]
     funext τ
     simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul, Df, Dg, ModularForm.SL_slash]
     ring
-  have hZ := smul_eq_smul_of_coe _ _ (isIntegralQExp_mul hf₁ (trans Dg γ.1 γ.2).hp)
-    (isIntegralQExp_mul hg₁ (trans Df γ.1 γ.2).hp) _ _ hfun
+  have hZ := smul_eq_smul_of_coe _ _ (isIntegralQExp_mul hf₁ (trans Dg γ.val γ.property).hp)
+    (isIntegralQExp_mul hg₁ (trans Df γ.val γ.property).hp) _ _ hfun
   have hK := congrArg (intSeriesC K) hZ
   rw [intSeriesC_zsmul, intSeriesC_zsmul, intSeriesC_mul, intSeriesC_mul] at hK
-  have htg : tRed K Dg γ.1 γ.2 ≠ 0 := by
-    have := evT_ne_zero (Finsupp.single Dg (1 : K)) γ.1 γ.2 (by simpa using hg0)
+  have htg : tRed K Dg γ.val γ.property ≠ 0 := by
+    have := evT_ne_zero (Finsupp.single Dg (1 : K)) γ.val γ.property (by simpa using hg0)
     simpa using this
   rw [div_eq_div_iff htg hg₁0, tRed, tRed]
-  have hMa : ((texp Df γ.1 γ.2 : ℤ) : K) ≠ 0 := Int.cast_ne_zero.mpr (texp_ne_zero Df γ.1 γ.2)
-  have hMb : ((texp Dg γ.1 γ.2 : ℤ) : K) ≠ 0 := Int.cast_ne_zero.mpr (texp_ne_zero Dg γ.1 γ.2)
+  have hMa : ((texp Df γ.val γ.property : ℤ) : K) ≠ 0 :=
+    Int.cast_ne_zero.mpr (texp_ne_zero Df γ.val γ.property)
+  have hMb : ((texp Dg γ.val γ.property : ℤ) : K) ≠ 0 :=
+    Int.cast_ne_zero.mpr (texp_ne_zero Dg γ.val γ.property)
   rw [← HahnSeries.C_mul_eq_smul, ← HahnSeries.C_mul_eq_smul] at hK
   rw [← HahnSeries.C_mul_eq_smul, ← HahnSeries.C_mul_eq_smul]
-  have ha : HahnSeries.C ((texp Df γ.1 γ.2 : ℤ) : K) * HahnSeries.C ((texp Df γ.1 γ.2 : K)⁻¹) =
+  have ha : HahnSeries.C ((texp Df γ.val γ.property : ℤ) : K) *
+      HahnSeries.C ((texp Df γ.val γ.property : K)⁻¹) =
       (1 : LaurentSeries K) := by rw [← map_mul, mul_inv_cancel₀ hMa, map_one]
-  have hb : HahnSeries.C ((texp Dg γ.1 γ.2 : ℤ) : K) * HahnSeries.C ((texp Dg γ.1 γ.2 : K)⁻¹) =
+  have hb : HahnSeries.C ((texp Dg γ.val γ.property : ℤ) : K) *
+      HahnSeries.C ((texp Dg γ.val γ.property : K)⁻¹) =
       (1 : LaurentSeries K) := by rw [← map_mul, mul_inv_cancel₀ hMb, map_one]
-  have hAB : HahnSeries.C ((texp Df γ.1 γ.2 : ℤ) : K) * HahnSeries.C (texp Dg γ.1 γ.2 : K) ≠
+  have hAB : HahnSeries.C ((texp Df γ.val γ.property : ℤ) : K) *
+      HahnSeries.C (texp Dg γ.val γ.property : K) ≠
       (0 : LaurentSeries K) := by
     rw [← map_mul]
     intro h
     exact (mul_ne_zero hMa hMb) (HahnSeries.C_injective (h.trans (map_zero _).symm))
   refine mul_left_cancel₀ hAB ?_
-  linear_combination (HahnSeries.C ((texp Dg γ.1 γ.2 : ℤ) : K) * intSeriesC K (trans Df γ.1 γ.2).p *
+  linear_combination (HahnSeries.C ((texp Dg γ.val γ.property : ℤ) : K) *
+      intSeriesC K (trans Df γ.val γ.property).p *
       intSeriesC K pg₁) * ha -
-    (HahnSeries.C ((texp Df γ.1 γ.2 : ℤ) : K) * intSeriesC K pf₁ * intSeriesC K
-      (trans Dg γ.1 γ.2).p) * hb - hK
+    (HahnSeries.C ((texp Df γ.val γ.property : ℤ) : K) * intSeriesC K pf₁ * intSeriesC K
+      (trans Dg γ.val γ.property).p) * hb - hK
 
 theorem main (K : Type*) [Field K] [CharZero K] (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
     ∃ ρ : CongruenceSubgroup.Gamma0 M →*
@@ -1301,15 +1310,15 @@ theorem main (K : Type*) [Field K] [CharZero K] (M : ℕ) [NeZero M] (H : Subgro
       exact rho_apply_generator γ f g f₁ g₁ c⟩
   · refine AlgEquiv.ext fun x => Subtype.ext ?_
     rw [AlgEquiv.one_apply]
-    exact rhoVal_of_mem_GammaH x.2 γ.1 γ.2 hγH
+    exact rhoVal_of_mem_GammaH x.property γ.val γ.property hγH
   · refine AlgEquiv.ext fun x => Subtype.ext ?_
     rw [AlgEquiv.one_apply]
-    change rhoVal γ.1 γ.2 (x : LaurentSeries K) x.2 = (x : LaurentSeries K)
+    change rhoVal γ.val γ.property (x : LaurentSeries K) x.property = (x : LaurentSeries K)
     have key : ∀ (δ : SL(2, ℤ)) (hδ : δ ∈ CongruenceSubgroup.Gamma0 M), δ = -1 →
-        rhoVal δ hδ (x : LaurentSeries K) x.2 = x := by
+        rhoVal δ hδ (x : LaurentSeries K) x.property = x := by
       rintro δ hδ rfl
-      exact rhoVal_neg_one x.2 hδ
-    exact key γ.1 γ.2 hγ1
+      exact rhoVal_neg_one x.property hδ
+    exact key γ.val γ.property hγ1
 
 end Spec
 end DiamondActZero

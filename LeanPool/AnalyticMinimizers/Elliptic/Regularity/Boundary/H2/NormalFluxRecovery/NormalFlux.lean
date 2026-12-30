@@ -158,12 +158,12 @@ theorem divergenceFluxL2.exists_normalDerivative_with_norm
   let normal := PDE.Common.lastIndex (n := n)
   have hexists (i : {i : Fin n // i ≠ normal}) :
       ∃ g : DerivLp n 2 (HalfSpace.upper n),
-        ‖g‖ ≤ divergenceFluxL2.tangentialDerivativeBound A C f u alpha i.1 ∧
-          HasWeakDerivativeOn (n := n) (HalfSpace.upper n) [i.1]
-          (divergenceFluxL2 A u i.1 : ℝ^n → ℝ) (g : ℝ^n → ℝ) := by
+        ‖g‖ ≤ divergenceFluxL2.tangentialDerivativeBound A C f u alpha i.val ∧
+          HasWeakDerivativeOn (n := n) (HalfSpace.upper n) [i.val]
+          (divergenceFluxL2 A u i.val : ℝ^n → ℝ) (g : ℝ^n → ℝ) := by
     exact divergenceFluxL2.exists_tangentialWeakDerivative_with_norm
-      A a C haLip haRep hA halpha f u hu i.1 i.1
-        (by simpa [normal] using i.2)
+      A a C haLip haRep hA halpha f u hu i.val i.val
+        (by simpa [normal] using i.property)
   choose d hdNorm hd using hexists
   let dq : Fin n → DerivLp n 2 (HalfSpace.upper n) := fun i ↦
     if hi : i ≠ normal then d ⟨i, hi⟩ else 0

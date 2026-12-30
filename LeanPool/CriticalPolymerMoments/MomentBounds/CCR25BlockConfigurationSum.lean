@@ -78,24 +78,24 @@ theorem sum_equalityConfigurations_prod_blocks {h : ℕ}
     (f : {r : Fin h // r ∈ replicaBlockRepresentatives I} → Site → ℝ) :
     let T : Fin h → Finset Site := fun i => Critical2DKPZ.Polymer.endpoints (z i) n
     (∑ x ∈ (Fintype.piFinset T).filter (fun x => IsEqualityConfiguration I x),
-      ∏ r : {r : Fin h // r ∈ replicaBlockRepresentatives I}, f r (x r.1)) =
+      ∏ r : {r : Fin h // r ∈ replicaBlockRepresentatives I}, f r (x r.val)) =
       ∏ r : {r : Fin h // r ∈ replicaBlockRepresentatives I},
-        ∑ v ∈ T r.1, f r v := by
+        ∑ v ∈ T r.val, f r v := by
   classical
   dsimp only
   let E := {r : Fin h // r ∈ replicaBlockRepresentatives I}
   let T : Fin h → Finset Site := fun i => Critical2DKPZ.Polymer.endpoints (z i) n
-  let D : Finset (E → Site) := Fintype.piFinset fun r : E => T r.1
+  let D : Finset (E → Site) := Fintype.piFinset fun r : E => T r.val
   let S : Finset (Fin h → Site) :=
     (Fintype.piFinset T).filter (fun x => IsEqualityConfiguration I x)
-  let drop : (Fin h → Site) → E → Site := fun x r => x r.1
+  let drop : (Fin h → Site) → E → Site := fun x r => x r.val
   let fill : (E → Site) → Fin h → Site := fun u i =>
     u ⟨canonicalReplicaBlockRepresentative I i,
       canonicalReplicaBlockRepresentative_mem I i⟩
   have hdrop_mem (x : Fin h → Site) (hx : x ∈ S) : drop x ∈ D := by
     apply Fintype.mem_piFinset.mpr
     intro r
-    exact Fintype.mem_piFinset.mp (Finset.mem_filter.mp hx).1 r.1
+    exact Fintype.mem_piFinset.mp (Finset.mem_filter.mp hx).1 r.val
   have hfill_mem (u : E → Site) (hu : u ∈ D) : fill u ∈ S := by
     apply Finset.mem_filter.mpr
     refine ⟨Fintype.mem_piFinset.mpr ?_, ?_⟩
@@ -126,11 +126,11 @@ theorem sum_equalityConfigurations_prod_blocks {h : ℕ}
     exact hxi
   have hdrop_fill (u : E → Site) : drop (fill u) = u := by
     funext r
-    have hsub : (⟨canonicalReplicaBlockRepresentative I r.1,
-        canonicalReplicaBlockRepresentative_mem I r.1⟩ : E) = r :=
-      Subtype.ext (canonicalReplicaBlockRepresentative_eq_self I r.2)
-    change u ⟨canonicalReplicaBlockRepresentative I r.1,
-      canonicalReplicaBlockRepresentative_mem I r.1⟩ = u r
+    have hsub : (⟨canonicalReplicaBlockRepresentative I r.val,
+        canonicalReplicaBlockRepresentative_mem I r.val⟩ : E) = r :=
+      Subtype.ext (canonicalReplicaBlockRepresentative_eq_self I r.property)
+    change u ⟨canonicalReplicaBlockRepresentative I r.val,
+      canonicalReplicaBlockRepresentative_mem I r.val⟩ = u r
     rw [hsub]
   have hsum_image :
       (∑ x ∈ S, ∏ r : E, f r (drop x r)) =
@@ -149,10 +149,10 @@ theorem sum_equalityConfigurations_prod_blocks {h : ℕ}
       rfl
   rw [show (∑ x ∈ (Fintype.piFinset T).filter
         (fun x => IsEqualityConfiguration I x),
-      ∏ r : E, f r (x r.1)) = ∑ x ∈ S, ∏ r : E, f r (drop x r) by rfl,
+      ∏ r : E, f r (x r.val)) = ∑ x ∈ S, ∏ r : E, f r (drop x r) by rfl,
     hsum_image]
   simpa [D, E] using
-    (Finset.prod_univ_sum (fun r : E => T r.1) (fun r v => f r v)).symm
+    (Finset.prod_univ_sum (fun r : E => T r.val) (fun r v => f r v)).symm
 
 end
 

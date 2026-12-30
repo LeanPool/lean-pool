@@ -56,9 +56,9 @@ def OneCtCheck {N : ℕ} {κ : Fin N → Wick.VertexKind}
 theorem oneCrit_of_check {N : ℕ} {κ : Fin N → Wick.VertexKind}
     {invs : List (Equiv.Perm (Fin 1 ⊕ Wick.PhotonSlot κ))} {hinv : ∀ τ ∈ invs, IsInvolK τ}
     (hcomp : ∀ τ, IsInvolK τ → τ ∈ invs) (hchk : OneCtCheck invs hinv) (C : Contraction 1 1 κ)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (hV : VerticesConnected C) :
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (hV : VerticesConnected C) :
     OneCrit (lineData C) κ :=
-  hchk C.1.1 hcyc C (mem_withSigmaK hinv hcomp C) ((verticesConnected_iff C).mp hV)
+  hchk C.val.1 hcyc C (mem_withSigmaK hinv hcomp C) ((verticesConnected_iff C).mp hV)
 
 theorem oneCtCheck_ggC : OneCtCheck involutionsGgC invs_ggC_invol := by
   unfold OneCtCheck
@@ -107,7 +107,7 @@ theorem oneCtCheck_pggg : OneCtCheck involutionsPggg invs_pggg_invol := by
 /-- **Every one-loop open-line contraction of order `5` passes `OneCrit`.** -/
 theorem oneCrit_of_order_five {N : ℕ} (κ : Fin N → Wick.VertexKind) (C : Contraction 1 1 κ)
     (h5 : ∑ t, (κ t).order = 5) (hA : ExternalsAttached C) (hV : VerticesConnected C)
-    (hL : loopCount C = 1) (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) :
+    (hL : loopCount C = 1) (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) :
     OneCrit (lineData C) κ := by
   have hN : 0 < N := by
     rcases Nat.eq_zero_or_pos N with rfl | h
@@ -166,7 +166,7 @@ theorem jointEnergyFirstIntegrable_openCt_five (P : Params) {F : Type} [Fintype 
     [DecidableEq F] (Φ : Lepton.Flavors F) (D : QED.Graded.Counterterms F) (hε : 0 < P.ε)
     {N : ℕ} (κ : Fin N → Wick.VertexKind) (C : Contraction 1 1 κ) (h5 : ∑ t, (κ t).order = 5)
     (hA : ExternalsAttached C) (hV : VerticesConnected C) (hL : loopCount C = 1)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ)
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ)
     (αOut βIn μ : Fin 1 → Fin 4) :
     QED.TwoLoop.jointEnergyFirstIntegrable (loopCount C)
       (integrand P Φ D C 0 pOut pIn kIn αOut βIn μ) :=

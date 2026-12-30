@@ -60,7 +60,7 @@ private theorem gammaDiffGood_deterministicMoment
     rw [Real.eNorm_eq_ofReal_abs]
     exact ENNReal.ofReal_le_ofReal (h ω)
   simpa only [lintegral_const, measure_univ, mul_one] using
-    lintegral_mono (μ := P) (fun ω => ENNReal.pow_le_pow_left (he ω) (n := p))
+    lintegral_mono (μ := P) (fun ω => pow_le_pow_left (he ω) p)
 
 open Classical in
 private theorem gammaDiffCoordinateMoment

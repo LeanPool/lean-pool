@@ -130,8 +130,8 @@ private theorem signed_band {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ
   let a := fun x => dot (b x (H x)) (dφ x)
   have ha : IntegrableOn a (Q : Set (Fin n → ℝ)) := (hc.2.1 φ hφLip hφc hφQ).1
   let h := fun (N : Ici (1 : ℝ)) (t : ℝ) =>
-    σ * ramp N N (zero_lt_one.trans_le N.2) (σ * t)
-  have hprops (N : Ici (1 : ℝ)) := signed_ramp_properties N (zero_lt_one.trans_le N.2) σ hσ
+    σ * ramp N N (zero_lt_one.trans_le N.property) (σ * t)
+  have hprops (N : Ici (1 : ℝ)) := signed_ramp_properties N (zero_lt_one.trans_le N.property) σ hσ
   let fluxTerm := fun (N : Ici (1 : ℝ)) x => deriv (h N) (v x) * φ x * dot (b x (H x)) (H x)
   let smoothTerm := fun (N : Ici (1 : ℝ)) x => h N (v x) * a x
   let measureTerm := fun (N : Ici (1 : ℝ)) (x : Q) => h N (vt x) * φ x
@@ -151,7 +151,7 @@ private theorem signed_band {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ
     have htop : Tendsto (fun N : Ici (1 : ℝ) => (N : ℝ)) atTop atTop :=
       tendsto_comp_val_Ici_atTop.mpr tendsto_id
     filter_upwards [htop.eventually (eventually_ge_atTop (σ * t))] with N hN
-    change 0 = σ * ramp N N (zero_lt_one.trans_le N.2) (σ * t)
+    change 0 = σ * ramp N N (zero_lt_one.trans_le N.property) (σ * t)
     rw [(ramp_spec _ _ _).1 _ hN, mul_zero]
   have hds : Tendsto (fun N => ∫ x in (Q : Set (Fin n → ℝ)), smoothTerm N x) atTop (𝓝 0) := by
     simpa only [integral_zero] using
@@ -167,7 +167,7 @@ private theorem signed_band {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ
           simpa [smoothTerm] using ((tendH (v x)).mul_const (a x))))
   have := m.pos_lf
   have hφInt : Integrable (fun x : Q => φ x) m.pos := by
-    apply Continuous.integrable_of_hasCompactSupport (hφ.continuous.comp continuous_subtype_val)
+    apply Continuous.integrable_of_hasCompactSupport (hφ.continuous.comp continuous_subtypeVal)
     apply HasCompactSupport.of_support_subset_isCompact
       (show IsCompact (Subtype.val ⁻¹' tsupport φ : Set Q) by
         rw [Subtype.isCompact_iff, image_preimage_eq_of_subset]
@@ -219,7 +219,7 @@ private theorem signed_band {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ
     have hμ : volume.restrict (band N) ≤ volume.restrict (Q : Set (Fin n → ℝ)) :=
       Measure.restrict_mono (hband N) le_rfl
     have hν := hb.2.1
-    have hNp : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+    have hNp : 0 < (N : ℝ) := zero_lt_one.trans_le N.property
     have hνN : 0 < ν * (1 / (N : ℝ)) := mul_pos hν (one_div_pos.mpr hNp)
     have hposf : ∀ᵐ x ∂volume.restrict (Q : Set (Fin n → ℝ)), 0 ≤ fluxTerm N x := by
       filter_upwards [hflux N, hb₀] with x hx hb
@@ -307,7 +307,7 @@ theorem localprop.stepb1 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
       K ∩ {x | (N : ℝ) < |v i x| ∧ |v i x| < 2 * N} = B 1 N ∪ B (-1) N := by
     ext x
     simp only [B, mem_inter_iff, mem_ofPred_eq, mem_union, one_mul, neg_one_mul]
-    have hNp : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+    have hNp : 0 < (N : ℝ) := zero_lt_one.trans_le N.property
     rcases le_total 0 (v i x) with h | h
     · rw [abs_of_nonneg h]
       have : ¬ (↑N : ℝ) < -v i x := by linarith
@@ -319,7 +319,7 @@ theorem localprop.stepb1 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     refine Set.disjoint_left.mpr fun x hx hy => ?_
     have hplus : (N : ℝ) < v i x := by simpa using hx.2.1
     have hminus : (N : ℝ) < -v i x := by simpa using hy.2.1
-    linarith [show 1 ≤ (N : ℝ) from N.2]
+    linarith [show 1 ≤ (N : ℝ) from N.property]
   have hbsub (σ : ℝ) (N : Ici (1 : ℝ)) : B σ N ⊆ (Q : Set (Fin n → ℝ)) :=
     fun _ hx => hKQ hx.1
   have hvm := (locallyIntegrableOn_of_memLpLoc

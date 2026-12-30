@@ -165,7 +165,7 @@ theorem CoefficientBound.add (b : Basis ι ℝ L) (T : σ → ℝ) {M N : ℝ}
     {P Q : VectorPolynomial σ ℚ L} (hP : CoefficientBound b T M P) (hQ : CoefficientBound b T N Q) :
     CoefficientBound b T (M + N) (P + Q) := by
   intro α i
-  simp only [map_add, Finsupp.add_apply]
+  simp only [map_add, add_apply]
   exact (abs_add_le _ _).trans ((add_le_add (hP α i) (hQ α i)).trans_eq (add_div _ _ _).symm)
 
 theorem CoefficientGrid.add (b : Basis ι ℝ L) (l : ℕ)
@@ -176,7 +176,7 @@ theorem CoefficientGrid.add (b : Basis ι ℝ L) (l : ℕ)
   obtain ⟨c, hc⟩ := hQ α
   refine ⟨a + c, ?_⟩
   funext i
-  simp only [Pi.add_apply, Int.cast_add, map_add, Finsupp.add_apply]
+  simp only [Pi.add_apply, Int.cast_add, map_add, add_apply]
   change (a i : ℝ) + (c i : ℝ) =
     (l : ℝ) * (b.repr (coefficients P α) i + b.repr (coefficients Q α) i)
   exact (congrArg₂ (· + ·) (congrFun ha i) (congrFun hc i)).trans (mul_add _ _ _).symm
@@ -496,12 +496,12 @@ theorem exists_native_common_dependent_factorization (s : ℕ) (hs : 1 ≤ s) :
         (fun _ : Unit => 1) 0 ε = 1 := by
       apply (NilpotentLieFiltration.polynomialOrbitEval_zero_iff_coefficient_zero _ _ ε).mpr
       change coefficients (E.val + E₀.val) 0 = 0
-      simp only [map_add, Finsupp.add_apply, hEzero, hE₀zero, add_zero]
+      simp only [map_add, add_apply, hEzero, hE₀zero, add_zero]
     have hγzero : W.family.rank.filtration.realification.associatedDegree.polynomialOrbitEval
         (fun _ : Unit => 1) 0 γ = 1 := by
       apply (NilpotentLieFiltration.polynomialOrbitEval_zero_iff_coefficient_zero _ _ γ).mpr
       change coefficients (Q.val + Q₀.val) 0 = 0
-      simp only [map_add, Finsupp.add_apply, hQzero, hQ₀zero, add_zero]
+      simp only [map_add, add_apply, hQzero, hQ₀zero, add_zero]
     have hg : W.family.rank.filtration.realification.associatedDegree.polynomialOrbitEval
         (fun _ : Unit => 1) 0 g = 1 := W.family.orbit_rank_normalized h
     refine ⟨ε, γ, v, hεzero, hγzero, ?_, ?_, ?_, ?_, ?_⟩
@@ -520,13 +520,13 @@ theorem exists_native_common_dependent_factorization (s : ℕ) (hs : 1 ≤ s) :
         apply (W.family.rank.filtration.nativeHorizontalCoefficientHom_eq_realHorizontalMap
           hs c τ hG (fun _ : Unit => 1) (α d) ε (e + e₀ d) ?_).trans (map_add π e (e₀ d))
         change e.val + (e₀ d).val = coefficients (E.val + E₀.val) (α d)
-        rw [map_add, Finsupp.add_apply, he, he₀]
+        rw [map_add, add_apply, he, he₀]
       have hγvalue : Multiplicative.toAdd (W.family.rank.filtration.nativeHorizontalCoefficientHom
           hs c τ hG (fun _ : Unit => 1) (α d) γ) = π u + π (u₀ d) := by
         apply (W.family.rank.filtration.nativeHorizontalCoefficientHom_eq_realHorizontalMap
           hs c τ hG (fun _ : Unit => 1) (α d) γ (u + u₀ d) ?_).trans (map_add π u (u₀ d))
         change u.val + (u₀ d).val = coefficients (Q.val + Q₀.val) (α d)
-        rw [map_add, Finsupp.add_apply, hu, hu₀]
+        rw [map_add, add_apply, hu, hu₀]
       have hv := toAdd_hom_corrected_factor
         (W.family.rank.filtration.nativeHorizontalCoefficientHom hs c τ hG (fun _ : Unit => 1)
           (α d)) ξ ε g γ

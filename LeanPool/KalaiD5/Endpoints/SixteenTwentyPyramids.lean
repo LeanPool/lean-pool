@@ -144,7 +144,7 @@ private theorem toricG2_eq_zero_of_finsum {F : Type*} [AddCommGroup F] [Module �
   rw [finsum_eq_sum_of_fintype] at hs
   exact (Finset.sum_eq_zero_iff_of_nonneg (fun π _ ↦ by
     induction π using Quotient.inductionOn with
-    | h G => exact h0 G.1 G.2)).1 hs (Quotient.mk _ ⟨G, hG⟩) (Finset.mem_univ _)
+    | h G => exact h0 G.val G.property)).1 hs (Quotient.mk _ ⟨G, hG⟩) (Finset.mem_univ _)
 
 /-! ### The facets next to a facet with `e = 3` -/
 
@@ -184,8 +184,8 @@ private theorem false_of_unit_neighbours {F : Face X} (hF : F.rank = 5)
         (Nat.card {K : Face (S : Set E) // K.rank = 3} = (extremePoints ℝ (S : Set E)).ncard →
           (extremePoints ℝ (S : Set E)).ncard ≤ 5) := by
     intro S
-    have hR : (F.ofFace S.1).rank = 4 := S.2
-    have hRF : F.ofFace S.1 ≤ F := S.1.isFaceOf.isExtreme.subset
+    have hR : (F.ofFace S.val).rank = 4 := S.property
+    have hRF : F.ofFace S.val ≤ F := S.val.isFaceOf.isExtreme.subset
     obtain ⟨N, ⟨hN, hRN, hNF⟩, -⟩ :=
       CentralAt.existsUnique_ridge_neighbour hX hfull hd hFE (by omega) hRF
     have hN5 : N.rank = 5 := hN.trans h5
@@ -196,7 +196,7 @@ private theorem false_of_unit_neighbours {F : Face X} (hF : F.rank = 5)
     have h4N : finrank ℝ (vectorSpan ℝ (N : Set E)) = 4 :=
       N.finrank_vectorSpan_of_rank_eq_add_one (k := 4) hN5
     exact hNp.natCard_twoFaces_le_ncard_of_charge_eq_one h4N huN hvN
-      (K := ⟨F.ofFace S.1, (F.ofFace S.1).isFaceOf.of_subset N.isFaceOf hRN⟩) hR
+      (K := ⟨F.ofFace S.val, (F.ofFace S.val).isFaceOf.of_subset N.isFaceOf hRN⟩) hR
   have hsum : ∑ S : {S : Face (F : Set E) // S.rank = 4},
       ((Nat.card {K : Face (S : Set E) // K.rank = 3} : ℤ) -
         (extremePoints ℝ (S : Set E)).ncard) = 0 := by
@@ -265,8 +265,8 @@ theorem CentralAt.sixteen_twenty_pyramids [FiniteDimensional ℝ E] {X : Set E}
       intro π
       induction π using Quotient.inductionOn with
       | h G =>
-        obtain ⟨hv0, hv3, -, he0, -, -, -, -, -, -, hvu, -, h1, -, -, h3⟩ := hfac G.2
-        have hue' := hue G.1 G.2
+        obtain ⟨hv0, hv3, -, he0, -, -, -, -, -, -, hvu, -, h1, -, -, h3⟩ := hfac G.property
+        have hue' := hue G.val G.property
         simp only [pairLift_mk, NodeClauses]
         refine ⟨hv0, hv3, he0, by omega, fun he ↦ ?_, fun hv ↦ (h3 hv).2⟩
         obtain ⟨-, -, -, h1v, h2v⟩ := h1 (by omega)
@@ -281,8 +281,8 @@ theorem CentralAt.sixteen_twenty_pyramids [FiniteDimensional ℝ E] {X : Set E}
       obtain ⟨he3, hoth⟩ := exists_eq_three _ _ hn' (by omega) hS hcl (i := π) (by omega)
       obtain ⟨F, rfl⟩ := Quotient.exists_rep π
       simp only [pairLift_mk] at he3
-      refine false_of_unit_neighbours hX hfull hc h5 h16 h64 hA hpyr F.2
-        ((hue F.1 F.2).trans he3) he3 (hgX F.1 F.2) fun N hN hNF hNneg ↦ ?_
+      refine false_of_unit_neighbours hX hfull hc h5 h16 h64 hA hpyr F.property
+        ((hue F.val F.property).trans he3) he3 (hgX F.val F.property) fun N hN hNF hNneg ↦ ?_
       have hne : (Quotient.mk (antipodalSetoid X 5) ⟨N, hN⟩ : AntipodalPairs X 5) ≠
           Quotient.mk _ F := fun h ↦ by
         rcases Quotient.exact h with h | h

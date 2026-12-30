@@ -45,7 +45,7 @@ theorem diagonalWeak_recent_difference_energy_nonneg
         (diagonalWeakChildState hq k w a p r x -
           diagonalWeakState hq t a p r x)
         (blockMatVecMul
-          (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+          (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
           (diagonalWeakChildState hq k w a p r x -
             diagonalWeakState hq t a p r x))) := by
   obtain ⟨u, _hu, henergy⟩ := diagonalWeak_child_difference_energy_eq
@@ -88,7 +88,7 @@ theorem diagonalWeak_recent_average_bound [NeZero d]
         (diagonalWeakChildState hq k w a p r x -
           diagonalWeakState hq t a p r x)
         (blockMatVecMul
-          (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+          (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
           (diagonalWeakChildState hq k w a p r x -
             diagonalWeakState hq t a p r x)))
   let V : (Fin d → ℤ) → BlockVec d := fun w =>

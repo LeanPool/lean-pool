@@ -141,8 +141,8 @@ private theorem blowupLimitClauses_gradient_memLp_on_window
     (hDf : Measurable Df) (hDfae : Df =ᵐ[volume] Dtrue)
     (hfin : (∫⁻ z in Q, ‖spatialGradientSq f Dtrue z‖ₑ) < ⊤) :
     MemLp Df 2 (volume.restrict Q) := by
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
-    hDf.aestronglyMeasurable]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hDf.aestronglyMeasurable]
   apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
   apply ne_of_lt
   calc
@@ -227,7 +227,7 @@ private theorem blowupLimitClauses_pressure_memLp_on_window
       MemLp P (3 / 2 : ℝ≥0∞) (volume.restrict Q) := by
   have hPQ : eLpNorm P (3 / 2 : ℝ≥0∞) (volume.restrict Q) ≤ ENNReal.ofReal B :=
     (eLpNorm_mono_measure _ hμle).trans hPbig
-  exact ⟨hPQ, memLp_iff.2 (hPQ.trans_lt ENNReal.ofReal_lt_top)⟩
+  exact ⟨hPQ, (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hPQ.trans_lt ENNReal.ofReal_lt_top)⟩
 
 private theorem blowupLimitClauses_compact_window_finite
     {K : Set Vec3} (hK : IsCompact K) (a : ℝ) :
@@ -239,91 +239,67 @@ private theorem blowupLimitClauses_compact_window_finite
 
 /-- The explicit pairing modulus of the blow-up sequence (`prop:blowup-limit`,
 clause (b)), for the trace representative of `lem:weak-cont-L3`. -/
-theorem blowupLimitClauses_pairing_modulus
-    {u : ParabolicPoint → Vec3}
-    {Du : ParabolicPoint → Fin 3 → Vec3}
-    {p : ParabolicPoint → ℝ}
-    (hu : AEStronglyMeasurable u
-      (volume.restrict
+theorem blowupLimitClauses_pairing_modulus {u : ParabolicPoint → Vec3}
+    {Du : ParabolicPoint → Fin 3 → Vec3} {p : ParabolicPoint → ℝ}
+    (hu : AEStronglyMeasurable u (volume.restrict
         (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
-    (hDu : AEStronglyMeasurable Du
-      (volume.restrict
+    (hDu : AEStronglyMeasurable Du (volume.restrict
         (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
-    (hp : AEStronglyMeasurable p
-      (volume.restrict
+    (hp : AEStronglyMeasurable p (volume.restrict
         (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
-    (hL2 : essSup
-      (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1, ‖u (x, t)‖ₑ ^ (2 : ℝ))
+    (hL2 : essSup (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1, ‖u (x, t)‖ₑ ^ (2 : ℝ))
       (volume.restrict (Ioo (-1) 0)) < ⊤)
     (henergy : (∫⁻ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
       ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤)
-    (hpLp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ))
-      (volume.restrict
+    (hpLp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict
         (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
-    (hL3 : essSup
-      (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1,
+    (hL3 : essSup (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1,
         ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
       (volume.restrict (Ioo (-1) 0)) < ⊤)
     (hgrad : ∀ᵐ t ∂(volume.restrict (Ioo (-1) 0)), ∀ i : Fin 3,
-      HasWeakGradientOn (vec3Ball (0 : Vec3) 1)
-        (fun x => u (x, t) i) (fun x => Du (x, t) i))
-    (hS2 : ∀ ψ : ParabolicPoint → ℝ,
-      ψ ∈ spaceTimeTestFunction (V := ℝ)
+      HasWeakGradientOn (vec3Ball (0 : Vec3) 1) (fun x => u (x, t) i) (fun x => Du (x, t) i))
+    (hS2 : ∀ ψ : ParabolicPoint → ℝ, ψ ∈ spaceTimeTestFunction (V := ℝ)
         (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
         ∑ i : Fin 3, u z i * spatialPartial ψ i z = 0)
-    (hS3 : ∀ φ : ParabolicPoint → Vec3,
-      φ ∈ spaceTimeTestFunction (V := Vec3)
+    (hS3 : ∀ φ : ParabolicPoint → Vec3, φ ∈ spaceTimeTestFunction (V := Vec3)
         (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
-        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
-          - ∑ i : Fin 3, ∑ j : Fin 3,
+        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z) - ∑ i : Fin 3, ∑ j : Fin 3,
               u z i * u z j * spatialPartial (fun y => φ y i) j z
-          + ∑ i : Fin 3, ∑ j : Fin 3,
-              Du z i j * spatialPartial (fun y => φ y i) j z
+          + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
           - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
           - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i) = 0)
-    (x₀ : Vec3) (t₀ : ℝ) (r : ℕ → ℝ)
-    (hx₀ : x₀ ∈ closure (vec3Ball 0 (1 / 2 : ℝ)))
+    (x₀ : Vec3) (t₀ : ℝ) (r : ℕ → ℝ) (hx₀ : x₀ ∈ closure (vec3Ball 0 (1 / 2 : ℝ)))
     (ht₀ : t₀ ∈ Icc (-(1 / 4 : ℝ)) 0)
     (hr : ∀ k, 0 < r k) (hr0 : Tendsto r atTop (𝓝 0))
     (v : Icc (-(3 / 4 : ℝ) ^ 2) 0 →
       Lp L2Vec3 3 (volume.restrict (vec3Ball (0 : Vec3) (3 / 4 : ℝ))))
     (W : Vec3 × Icc (-(3 / 4 : ℝ) ^ 2) 0 → Vec3) (hWm : Measurable W)
-    (hW : ∀ t, (fun x => W (x, t)) =ᵐ[
-      volume.restrict (vec3Ball (0 : Vec3) (3 / 4 : ℝ))]
+    (hW : ∀ t, (fun x => W (x, t)) =ᵐ[ volume.restrict (vec3Ball (0 : Vec3) (3 / 4 : ℝ))]
       (fun x => weakContL3OfLp (v t x)))
     (htrace : ∀ᵐ t ∂(volume.restrict (Ioo (-(3 / 4 : ℝ) ^ 2) 0)),
-      ∃ ht : t ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0,
-        (fun x => W (x,⟨t,ht⟩)) =ᵐ[volume.restrict
+      ∃ ht : t ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0, (fun x => W (x,⟨t,ht⟩)) =ᵐ[volume.restrict
           (vec3Ball (0 : Vec3) (3 / 4 : ℝ))] (fun x => u (x, t)))
-    (hsourceFormula : ∀ ψ : Vec3 → Vec3,
-      ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+    (hsourceFormula : ∀ ψ : Vec3 → Vec3, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
       tsupport ψ ⊆ vec3Ball (0 : Vec3) (3 / 4 : ℝ) →
-      ∀ s t : Icc (-(3 / 4 : ℝ) ^ 2) 0,
-        (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ),
+      ∀ s t : Icc (-(3 / 4 : ℝ) ^ 2) 0, (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ),
           ∑ i : Fin 3, v t y i * ψ y i) -
-        (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ),
-          ∑ i : Fin 3, v s y i * ψ y i) =
-        ∫ τ in s.1..t.1, ∫ y in vec3Ball (0 : Vec3) 1,
-          (∑ i : Fin 3, ∑ j : Fin 3,
+        (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ), ∑ i : Fin 3, v s y i * ψ y i) =
+        ∫ τ in s.val..t.val, ∫ y in vec3Ball (0 : Vec3) 1, (∑ i : Fin 3, ∑ j : Fin 3,
             u (y,τ) i * u (y,τ) j * spatialDeriv (fun z => ψ z i) j y)
-          - (∑ i : Fin 3, ∑ j : Fin 3,
-            Du (y,τ) i j * spatialDeriv (fun z => ψ z i) j y)
+          - (∑ i : Fin 3, ∑ j : Fin 3, Du (y,τ) i j * spatialDeriv (fun z => ψ z i) j y)
           + p (y,τ) * ∑ i : Fin 3, spatialDeriv (fun z => ψ z i) i y
           ∂volume)
     (Mt : ℝ)
-    (hsourceW : ∀ t,
-      MemLp ((vec3Ball (0 : Vec3) (3 / 4 : ℝ)).indicator
+    (hsourceW : ∀ t, MemLp ((vec3Ball (0 : Vec3) (3 / 4 : ℝ)).indicator
         (fun x => W (x, t))) 3 volume ∧
-      eLpNorm (fun x => vec3EuclideanNorm
-        ((vec3Ball (0 : Vec3) (3 / 4 : ℝ)).indicator
+      eLpNorm (fun x => vec3EuclideanNorm ((vec3Ball (0 : Vec3) (3 / 4 : ℝ)).indicator
           (fun y => W (y,t)) x)) 3 volume ≤ ENNReal.ofReal Mt)
     (Dm : ParabolicPoint → Fin 3 → Vec3) (hDm : Measurable Dm)
     (hDmEq : goodPointDomain.indicator Dm =ᵐ[volume] goodPointDomain.indicator Du)
     {um : ParabolicPoint → Vec3} (hum : Measurable um)
-    (hu_um : u =ᵐ[volume.restrict
-      (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))] um)
+    (hu_um : u =ᵐ[volume.restrict (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))] um)
     {K₀ : Set Vec3} (hK₀ : IsCompact K₀) {a : ℝ} (ha : a < 0) :
     ∃ Cc : ℝ, 0 ≤ Cc ∧ ∀ᶠ k in atTop,
       ∀ w : Vec3 → Vec3, ContDiff ℝ (⊤ : ℕ∞) w → HasCompactSupport w → tsupport w ⊆ K₀ →
@@ -334,10 +310,8 @@ theorem blowupLimitClauses_pairing_modulus
           ENNReal.ofReal Lw) →
       (∀ x, |∑ i : Fin 3, spatialDeriv (fun y => w y i) i x| ≤ Dw) →
       ∀ s t, s ∈ Icc a 0 → t ∈ Icc a 0 →
-        |(∫ x : Vec3, ∑ i : Fin 3,
-            blowupLimitTraceRescaling W x₀ t₀ (r k) (x, t) i * w x i) -
-          (∫ x : Vec3, ∑ i : Fin 3,
-            blowupLimitTraceRescaling W x₀ t₀ (r k) (x, s) i * w x i)| ≤
+        |(∫ x : Vec3, ∑ i : Fin 3, blowupLimitTraceRescaling W x₀ t₀ (r k) (x, t) i * w x i) -
+          (∫ x : Vec3, ∑ i : Fin 3, blowupLimitTraceRescaling W x₀ t₀ (r k) (x, s) i * w x i)| ≤
           Cc * (|t - s| * (Lw + Gw) + |t - s| ^ (1 / 3 : ℝ) * Dw) := by
   have hxnorm : vec3EuclideanNorm x₀ ≤ 1 / 2 := by
     have h := hx₀
@@ -434,15 +408,13 @@ theorem blowupLimitClauses_pairing_modulus
   -- the flux formula with the rescaled fields
   have hρR : ρ ≤ R := by simp only [hRdef]; linarith only [ha]
   obtain ⟨himage, htime⟩ := blowupLimitClauses_rescaled_support_and_time_window
-    x₀ t₀ (r k) ρ R a hK₀ρ hρR (hr k) hxnorm ht₀ (by linarith only [hrR])
-      (by linarith only [hra])
+    x₀ t₀ (r k) ρ R a hK₀ρ hρR (hr k) hxnorm ht₀ (by linarith only [hrR]) (by linarith only [hra])
   -- integrability of the flux on the box
   have hwi : ∀ i, ContDiff ℝ (⊤ : ℕ∞) (fun y => w y i) := fun i =>
     (contDiff_apply ℝ (fun _ : Fin 3 => ℝ) i).comp hw
   have hφm : ∀ i j, Measurable (fun z : ParabolicPoint =>
       spatialDeriv (fun y => w y i) j z.1) := fun i j =>
-    (blowupLimitClauses_spatialDeriv_contDiff (hwi i) j).continuous.measurable.comp
-      measurable_fst
+    (blowupLimitClauses_spatialDeriv_contDiff (hwi i) j).continuous.measurable.comp measurable_fst
   have hdm : Measurable (fun z : ParabolicPoint =>
       ∑ i : Fin 3, spatialDeriv (fun y => w y i) i z.1) :=
     Finset.measurable_sum _ fun i _ => hφm i i

@@ -25,7 +25,7 @@ theorem isOpenEmbedding_rows :
     IsOpenEmbedding (fun z : OnePoint OmegaOne × ℕ ↦ mkNat z.1 z.2) := by
   have hc : Continuous (fun z : OnePoint OmegaOne × ℕ ↦ mkNat z.1 z.2) :=
     (continuous_fst.prodMk (continuous_coe.comp continuous_snd)).subtype_mk _
-  refine ⟨IsEmbedding.of_comp hc continuous_subtype_val
+  refine ⟨IsEmbedding.of_comp hc continuous_subtypeVal
     (IsEmbedding.id.prodMap isOpenEmbedding_coe.isEmbedding), ?_⟩
   have he : range (fun z : OnePoint OmegaOne × ℕ ↦ mkNat z.1 z.2) =
       (fun z : DeletedTychonoffPlank ↦ z.val.2) ⁻¹' range ((↑) : ℕ → OnePoint ℕ) := by
@@ -38,7 +38,7 @@ theorem isOpenEmbedding_rows :
       subst y
       exact ⟨(x, n), rfl⟩
   rw [he]
-  exact isOpen_range_coe.preimage (continuous_snd.comp continuous_subtype_val)
+  exact isOpen_range_coe.preimage (continuous_snd.comp continuous_subtypeVal)
 
 /-- The complement of the finite-height rows is the top edge. -/
 theorem compl_range_rows :

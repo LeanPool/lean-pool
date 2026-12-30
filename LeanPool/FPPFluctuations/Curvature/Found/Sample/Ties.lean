@@ -113,12 +113,12 @@ private theorem found_sigma_walk_eq_of_edges {V : Type*} [DecidableEq V] {G : Si
     | nil => rfl
     | cons h q =>
       simp only [Walk.edges_nil, List.toFinset_nil, Walk.edges_cons, List.toFinset_cons] at he
-      exact (Finset.insert_ne_empty _ _ he.symm).elim
+      exact ((Finset.insert_nonempty _ _).ne_empty he.symm).elim
   | @cons u a v h p ih =>
     cases q with
     | nil =>
-      simp only [Walk.edges_nil, List.toFinset_nil, Walk.edges_cons, List.toFinset_cons,
-        Finset.insert_ne_empty] at he
+      simp only [Walk.edges_nil, List.toFinset_nil, Walk.edges_cons, List.toFinset_cons] at he
+      exact ((Finset.insert_nonempty _ _).ne_empty he).elim
     | @cons _ b v' k q =>
       have hm : s(u, a) ∈ (q.cons k).edges := by
         rw [← List.mem_toFinset, ← he, List.mem_toFinset, Walk.edges_cons]

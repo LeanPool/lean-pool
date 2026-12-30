@@ -152,7 +152,7 @@ theorem brownian_sup_moment_le_two_mul_terminal_moment_provider :
       ext w
       exact continuousPath_abs_max_ge_iff w T a
     have hneg := PathLaws.brownian_reflection_principle_provider Wneg hWneg T hT a ha
-    simp only [hnegmap, Set.preimage_ofPred_eq, ContinuousMap.neg_apply] at hneg
+    simp only [hnegmap, Set.preimage_ofPred_eq, neg_apply] at hneg
     have hdis : Disjoint {w : C(ℝ≥0, ℝ) | a ≤ w T} {w | a ≤ -w T} := by
       rw [Set.disjoint_left]
       intro w hw hw'

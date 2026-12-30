@@ -86,14 +86,18 @@ theorem not_locallyConnected_closure : ¬LocallyConnectedSpace ClosureSpace := b
     ((show IsOpenEmbedding (Sum.inl : FortSpaces.harmonicSet →
       FortSpaces.harmonicSet ⊕ remainder) from IsOpenEmbedding.inl).locallyConnectedSpace)
 
+/-- The interval `[5, 6]` lies in the closure. -/
+theorem add_five_mem_closure (t : unitInterval) : (t : ℝ) + 5 ∈ closure original :=
+  subset_closure (Or.inr (Or.inr
+    ⟨by linarith [t.property.1], by linarith [t.property.2]⟩))
+
 /-- A compact interval inside the closure. -/
 def closureInterval (t : unitInterval) : ClosureSpace :=
-  ⟨(t : ℝ) + 5, subset_closure (Or.inr (Or.inr
-    ⟨by linarith [t.property.1], by linarith [t.property.2]⟩))⟩
+  ⟨(t : ℝ) + 5, add_five_mem_closure t⟩
 
 /-- The interval parametrization is continuous. -/
 theorem continuous_closureInterval : Continuous closureInterval :=
-  (continuous_subtype_val.add_const 5).subtype_mk _
+  (continuous_subtypeVal.add_const 5).subtype_mk _
 
 /-- The compact closure is nonempty. -/
 theorem nonempty_closure : Nonempty ClosureSpace := ⟨closureInterval 0⟩

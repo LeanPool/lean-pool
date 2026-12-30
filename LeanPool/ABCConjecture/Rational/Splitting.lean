@@ -9,6 +9,7 @@ module
 
 public import LeanPool.ABCConjecture.Rational.ResidualCondition
 public import LeanPool.ABCConjecture.Certificate
+public import Mathlib.Algebra.Field.ZMod
 
 /-!
 # From residuals to polynomial certificates

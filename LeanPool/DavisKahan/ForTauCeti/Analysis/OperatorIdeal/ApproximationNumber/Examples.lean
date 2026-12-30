@@ -128,7 +128,7 @@ theorem approximationNumber_starProjection (V : Submodule 𝕜 E)
   · refine le_approximationNumber_of_finrank_lt _ n V hn ?_
     intro x hx
     have hxV : V.starProjection (x : E) = (x : E) :=
-      V.starProjection_eq_self_iff.mpr x.2
+      V.starProjection_eq_self_iff.mpr x.property
     rw [hxV, hx]
 
 /-- **Acceptance example: an orthogonal projection, past its rank.**  Beyond the

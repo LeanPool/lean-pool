@@ -221,8 +221,9 @@ theorem gap_le (Sy : Sys Y F P h) {m : ℕ} {A : Fin m → Arc P h}
           (by rw [sub_add_cancel]; exact h4)
       exact hij.elim (fun h => h rfl) fun h => h this
     · exact
-        ori_neq Sy hA i.1 j.1 (fun h => h5 (Subtype.ext h))
-          (Arc.eqv_of_meet Sy (i.2.trans j.2.symm) h4 (n := -n) (by push_cast; exact h3))
+        ori_neq Sy hA i.val j.val (fun h => h5 (Subtype.ext h))
+          (Arc.eqv_of_meet Sy (i.property.trans j.property.symm) h4 (n :=
+              -n) (by push_cast; exact h3))
   set N : Set ℂ := {z : ℂ | infDist z.re (Cm lo hi) ≤ h e} with hN
   have hTm : MeasurableSet {y : ℝ | infDist y (Cm lo hi) ≤ h e} :=
     (isClosed_le (continuous_infDist_pt _) continuous_const).measurableSet
@@ -262,8 +263,8 @@ theorem gap_le (Sy : Sys Y F P h) {m : ℕ} {A : Fin m → Arc P h}
           ?_
       filter_upwards [ev2] with r hr using b.L.l _ (g3 r hr)
     have hvC : v ∈ Cm lo hi := fun u n hn =>
-      h1 u.1
-        (Arc.eqv_of_meet Sy (a := ⟨b.e, b.f, b.T, b.T', b.L, Nb⟩) u.2.symm (x := v) (n :=
+      h1 u.val
+        (Arc.eqv_of_meet Sy (a := ⟨b.e, b.f, b.T, b.T', b.L, Nb⟩) u.property.symm (x := v) (n :=
           -n) hv (by rw [hJ]; push_cast; exact hn))
     have h9 :=
       near_len g (C := Cm lo hi) hh
@@ -310,8 +311,8 @@ theorem gap_le (Sy : Sys Y F P h) {m : ℕ} {A : Fin m → Arc P h}
       rw [Finset.sum_div, Finset.sum_filter, ← Finset.sum_filter,
         Finset.sum_subtype (p := fun u => (ori Sy.pos A u).e = e) _ (fun u => by simp)]
       refine Finset.sum_congr rfl fun u _ => ?_
-      rw [← ori_ell Sy A u.1, Arc.ell, hJ u, Real.volume_Ioo,
-        ENNReal.toReal_ofReal (by linarith [hlt u]), u.2]
+      rw [← ori_ell Sy A u.val, Arc.ell, hJ u, Real.volume_Ioo,
+        ENNReal.toReal_ofReal (by linarith [hlt u]), u.property]
     calc
       _ ≤
           ENNReal.ofReal (1 / h e) ^ 2 *

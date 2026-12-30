@@ -38,41 +38,41 @@ open PlaneGraphRealization
 /-- On the first piece, the complete replacement path is the affine first spoke. -/
 theorem CentralPolygonalArc.completePath_eq_left
     (A : G.CentralPolygonalArc e) (r : Set.Icc (0 : ℝ) 1)
-    (hr : r.1 ≤ (1 / 2 : ℝ)) :
+    (hr : r.val ≤ (1 / 2 : ℝ)) :
     A.completePath r =
-      AffineMap.lineMap (G.vertexImage (K.edgeFirst e)) A.leftEndpoint (2 * r.1) := by
+      AffineMap.lineMap (G.vertexImage (K.edgeFirst e)) A.leftEndpoint (2 * r.val) := by
   let first := Path.segment (G.vertexImage (K.edgeFirst e)) A.leftEndpoint
   let tail := A.middlePath.trans
     (Path.segment A.rightEndpoint (G.vertexImage (K.edgeSecond e)))
   rw [show A.completePath = first.trans tail by rfl,
-    ← Path.extend_apply (first.trans tail) r.2,
+    ← Path.extend_apply (first.trans tail) r.property,
     Path.extend_trans_of_le_half first tail hr]
-  have h2r : 2 * r.1 ∈ Set.Icc (0 : ℝ) 1 := by
-    constructor <;> linarith [r.2.1, r.2.2]
+  have h2r : 2 * r.val ∈ Set.Icc (0 : ℝ) 1 := by
+    constructor <;> linarith [r.property.1, r.property.2]
   rw [Path.extend_apply first h2r]
   rfl
 
 /-- On the middle piece, the complete replacement path uses its finite PL segment model. -/
 theorem CentralPolygonalArc.completePath_eq_middle
     (A : G.CentralPolygonalArc e) (r : Set.Icc (0 : ℝ) 1)
-    (hr0 : (1 / 2 : ℝ) ≤ r.1) (hr1 : r.1 ≤ (3 / 4 : ℝ)) :
+    (hr0 : (1 / 2 : ℝ) ≤ r.val) (hr1 : r.val ≤ (3 / 4 : ℝ)) :
     A.completePath r = A.parameterization.map
       (planePoint (A.parameterization.length *
         (A.exitData.left + (A.exitData.right - A.exitData.left) *
-          (4 * r.1 - 2))) 0) := by
+          (4 * r.val - 2))) 0) := by
   let first := Path.segment (G.vertexImage (K.edgeFirst e)) A.leftEndpoint
   let last := Path.segment A.rightEndpoint (G.vertexImage (K.edgeSecond e))
   rw [show A.completePath = first.trans (A.middlePath.trans last) by rfl,
-    ← Path.extend_apply (first.trans (A.middlePath.trans last)) r.2,
+    ← Path.extend_apply (first.trans (A.middlePath.trans last)) r.property,
     Path.extend_trans_of_half_le first (A.middlePath.trans last) hr0]
-  have hinner : 2 * r.1 - 1 ≤ (1 / 2 : ℝ) := by linarith
+  have hinner : 2 * r.val - 1 ≤ (1 / 2 : ℝ) := by linarith
   rw [Path.extend_trans_of_le_half A.middlePath last hinner]
-  have hu : 2 * (2 * r.1 - 1) ∈ Set.Icc (0 : ℝ) 1 := by
-    constructor <;> linarith [r.2.1, r.2.2]
+  have hu : 2 * (2 * r.val - 1) ∈ Set.Icc (0 : ℝ) 1 := by
+    constructor <;> linarith [r.property.1, r.property.2]
   rw [Path.extend_apply A.middlePath hu]
   change A.parameterization.curve
       (Path.segment A.exitData.left A.exitData.right
-        ⟨2 * (2 * r.1 - 1), hu⟩) = _
+        ⟨2 * (2 * r.val - 1), hu⟩) = _
   rw [A.parameterization.curve_eq]
   congr 1
   simp only [Path.segment_apply, AffineMap.lineMap_apply_module, smul_eq_mul]
@@ -81,20 +81,20 @@ theorem CentralPolygonalArc.completePath_eq_middle
 /-- On the final piece, the complete replacement path is the affine second spoke. -/
 theorem CentralPolygonalArc.completePath_eq_right
     (A : G.CentralPolygonalArc e) (r : Set.Icc (0 : ℝ) 1)
-    (hr : (3 / 4 : ℝ) ≤ r.1) :
+    (hr : (3 / 4 : ℝ) ≤ r.val) :
     A.completePath r =
       AffineMap.lineMap A.rightEndpoint (G.vertexImage (K.edgeSecond e))
-        (4 * r.1 - 3) := by
+        (4 * r.val - 3) := by
   let first := Path.segment (G.vertexImage (K.edgeFirst e)) A.leftEndpoint
   let last := Path.segment A.rightEndpoint (G.vertexImage (K.edgeSecond e))
-  have houter : (1 / 2 : ℝ) ≤ r.1 := by linarith
+  have houter : (1 / 2 : ℝ) ≤ r.val := by linarith
   rw [show A.completePath = first.trans (A.middlePath.trans last) by rfl,
-    ← Path.extend_apply (first.trans (A.middlePath.trans last)) r.2,
+    ← Path.extend_apply (first.trans (A.middlePath.trans last)) r.property,
     Path.extend_trans_of_half_le first (A.middlePath.trans last) houter]
-  have hinner : (1 / 2 : ℝ) ≤ 2 * r.1 - 1 := by linarith
+  have hinner : (1 / 2 : ℝ) ≤ 2 * r.val - 1 := by linarith
   rw [Path.extend_trans_of_half_le A.middlePath last hinner]
-  have hu : 2 * (2 * r.1 - 1) - 1 ∈ Set.Icc (0 : ℝ) 1 := by
-    constructor <;> linarith [r.2.1, r.2.2]
+  have hu : 2 * (2 * r.val - 1) - 1 ∈ Set.Icc (0 : ℝ) 1 := by
+    constructor <;> linarith [r.property.1, r.property.2]
   rw [Path.extend_apply last hu]
   exact congrArg (AffineMap.lineMap A.rightEndpoint
     (G.vertexImage (K.edgeSecond e))) (by ring)
@@ -433,9 +433,9 @@ theorem trimActive_support :
 
 theorem trimActive_vertex_mem_support (v : A.trimActive.Vertex) :
     A.trimActive.position v ∈ A.trimActive.support := by
-  change A.trimSource.position v.1 ∈ (PlaneComplex.active A.trimSource).support
+  change A.trimSource.position v.val ∈ (PlaneComplex.active A.trimSource).support
   rw [A.trimSource.active_support]
-  exact v.2
+  exact v.property
 
 theorem trimActive_card_le_two :
     ∀ s ∈ A.trimActive.simplexes, s.card ≤ 2 := by
@@ -789,7 +789,7 @@ theorem exists_completeTarget_face {x : Plane} (hx : x ∈ A.completeCarrier) :
         calc
           segment ℝ (A.trimTarget.edgeChain.vertex q.castSucc)
               (A.trimTarget.edgeChain.vertex q.succ) =
-              A.trimTarget.cellCarrier (A.trimTarget.edgeAt j).1 := by
+              A.trimTarget.cellCarrier (A.trimTarget.edgeAt j).val := by
                 simpa [q] using A.trimTarget.edgeChain_segment j
           _ = A.trimTarget.cellCarrier s := by rw [hj]
       obtain ⟨u, hu, hxu, huSegment⟩ :=

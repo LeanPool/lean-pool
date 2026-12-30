@@ -84,7 +84,7 @@ theorem gradientReflection_homogeneous (u : homogeneousSpace) :
     gradientReflection (u : GradientTensor) ∈ homogeneousSpace := by
   refine homogeneousGradient_dense.induction_on u ?_ ?_
   · exact EulerMeanGradientTest.testGradient.range.isClosed_topologicalClosure.preimage
-      (gradientReflection.continuous.comp continuous_subtype_val)
+      (gradientReflection.continuous.comp continuous_subtypeVal)
   · intro f
     change gradientReflection (EulerMeanGradientTest.testGradient f) ∈ homogeneousSpace
     rw [← testGradient_reflected]

@@ -243,8 +243,8 @@ lemma coeff_f_vanish (f g : MvPowerSeries (Fin 3) ℂ)
   rw [conjI, mem_span_singleton] at hmem
   obtain ⟨k, hk⟩ := hmem
   set e := d + Finsupp.single 2 1 with he_def
-  have he0 : e 0 = d 0 := by simp [he_def, Finsupp.add_apply]
-  have he1 : e 1 = 0 := by simp [he_def, Finsupp.add_apply, hd1]
+  have he0 : e 0 = d 0 := by simp [he_def, add_apply]
+  have he1 : e 1 = 0 := by simp [he_def, add_apply, hd1]
   have hle2 : Finsupp.single (2 : Fin 3) 1 ≤ e := by
     simp_all
   have hnle1 : ¬ Finsupp.single (1 : Fin 3) 1 ≤ e := by

@@ -88,7 +88,7 @@ theorem infra_11_12_fb_dominated (K : AbstractElementaryClass.{u}) (S : SystemSh
   refine ⟨k, ?_⟩
   let o := seqOcc K S W Gd hs a k
   have hinf : ℵ₀ ≤ μ := W.eligible_infinite μ (hEe.1 hμ)
-  have hbd : #ι < μ := (Cardinal.lt_aleph0_of_finite ι).trans_le hinf
+  have hbd : #ι < μ := (Cardinal.mk_lt_aleph0 ι).trans_le hinf
   have hone : #(selfTuple W U o).idx < μ := by
     change #(PUnit.{u + 1}) < μ
     exact (by simp : #(PUnit.{u + 1}) < ℵ₀).trans_le hinf

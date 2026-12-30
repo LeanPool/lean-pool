@@ -73,7 +73,7 @@ def append (x : CompleteErdosSpace) (n m : ℕ) (hx : x.val n = 0) : CompleteErd
   ⟨x.val + lp.single 2 n ((1 / 2 : ℝ) ^ m), fun k ↦ by
     by_cases hk : k = n
     · subst k
-      simp only [lp.coeFn_add, Pi.add_apply, lp.single_apply, Pi.single_eq_same, hx, zero_add]
+      simp only [FunLike.coe_add, Pi.add_apply, lp.single_apply, Pi.single_eq_same, hx, zero_add]
       exact Or.inr ⟨m, rfl⟩
     · simpa [lp.single_apply, hk] using x.property k⟩
 

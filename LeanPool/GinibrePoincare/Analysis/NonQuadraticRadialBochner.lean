@@ -131,7 +131,7 @@ theorem scalarConfinementWeight_radialEffectivePotential (n k : ℕ) (hk : 1 ≤
   rw [neg_sub]
   have he : (2 * (k : ℝ) - 1) * Real.log r - (n : ℝ) * V (r : ℂ) =
       ((2 * k - 1 : ℕ) : ℝ) * Real.log r + -(n : ℝ) * V (r : ℂ) := by rw [hc]; ring
-  rw [he, Real.exp_add, Real.exp_nat_mul, Real.exp_log hr]
+  rw [he, Real.exp_add, Real.exp_natCast_mul, Real.exp_log hr]
 
 /-- Actual weighted coercivity on the positive half-line for the arbitrary
 strongly convex radial confinement. The sharp curvature scale is nρ. -/

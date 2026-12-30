@@ -63,7 +63,7 @@ def OneLoopGoal (P : Params) {F : Type} [Fintype F] [DecidableEq F] (Φ : Lepton
 def TwoLoopClosedGoal (P : Params) {F : Type} [Fintype F] [DecidableEq F]
     (Φ : Lepton.Flavors F) (D : Counterterms F) : Prop :=
   ∀ C : Contraction 1 1 (gauges 5), ExternalsAttached C → VerticesConnected C →
-    ¬ (∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) →
+    ¬ (∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) →
     ∀ pOut pIn kIn : Fin 1 → Fin 4 → ℝ, pOut 0 = pIn 0 + kIn 0 → ∀ αOut βIn μ : Fin 1 → Fin 4,
       QED.TwoLoop.jointEnergyFirstIntegrable (loopCount C)
         (integrand P Φ D C 0 pOut pIn kIn αOut βIn μ)
@@ -118,7 +118,7 @@ theorem jointEnergyFirstIntegrable_five_of_goals (P : Params) {F : Type} [Fintyp
   · exact h1 κ C hg hC.1 hC.2 hLC pOut pIn kIn hmom αOut βIn μ
   · obtain ⟨rfl, hκ⟩ := eq_gauges_of_card κ hg (by omega)
     obtain rfl : κ = gauges 5 := funext hκ
-    by_cases hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)
+    by_cases hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)
     · exact jointEnergyFirstIntegrable_open P Φ D hε C hC.1 hC.2 hcyc pOut pIn kIn hmom αOut
         βIn μ
     · exact h2 C hC.1 hC.2 hcyc pOut pIn kIn hmom αOut βIn μ

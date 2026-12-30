@@ -296,7 +296,7 @@ private noncomputable def
     (q : ∀ x, (P x).range ≃L[ℝ] K) (hs : ContMDiff I 𝓘(ℝ, F →L[ℝ] F) ∞ P) (x₀ : M) :
     Bundle.Pretrivialization K (Bundle.TotalSpace.proj (F := K) (E := fun x ↦ (P x).range))
     where
-  toFun p := ⟨p.1, toCoordinates P q x₀ p.1 p.2⟩
+  toFun p := ⟨p.proj, toCoordinates P q x₀ p.proj p.snd⟩
   invFun p := ⟨p.1, fromCoordinates P q x₀ p.1 p.2⟩
   source := Bundle.TotalSpace.proj ⁻¹' NoExotic.projectionTransportDomain P x₀
   target := NoExotic.projectionTransportDomain P x₀ ×ˢ Set.univ
@@ -501,7 +501,7 @@ private def Smale.NativeEuclideanEmbedding.normalVector {E M : Type*} [NormedAdd
     [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     (e : Smale.NativeEuclideanEmbedding E M) (v : e.NormalBundle) :
     EuclideanSpace ℝ (Fin e.ambientDimension) :=
-  v.2
+  v.snd
 
 private theorem
     Smale.NativeEuclideanEmbedding.contMDiff_normalVector {E M : Type*} [NormedAddCommGroup E]
@@ -516,7 +516,8 @@ private theorem
   have hc :
     ContMDiffAt ((𝓘(ℝ, E)).prod 𝓘(ℝ, e.NormalModel)) 𝓘(ℝ, e.NormalModel) ∞
       (fun v : e.NormalBundle ↦
-        NoExotic.ProjectionBundle.toCoordinates e.normalProjection e.normalModelEquiv z.1 v.1 v.2)
+        NoExotic.ProjectionBundle.toCoordinates e.normalProjection e.normalModelEquiv z.proj v.proj
+            v.snd)
       z := by
     have h :=
       (Bundle.contMDiffAt_totalSpace_iff (IB := 𝓘(ℝ, E))
@@ -525,29 +526,31 @@ private theorem
     exact h.2
   have hf :=
     ((NoExotic.ProjectionBundle.contMDiff_ambientFromCoordinates e.normalProjection
-              e.normalModelEquiv e.contMDiff_normalProjection z.1).contMDiffAt.comp
+              e.normalModelEquiv e.contMDiff_normalProjection z.proj).contMDiffAt.comp
           z hp).clm_apply
       hc
   have heq :
     e.normalVector =ᶠ[𝓝 z]
       (fun v : e.NormalBundle ↦
-        NoExotic.ProjectionBundle.ambientFromCoordinates e.normalProjection e.normalModelEquiv z.1
-          v.1
-          (NoExotic.ProjectionBundle.toCoordinates e.normalProjection e.normalModelEquiv z.1 v.1
-            v.2)) := by
+        NoExotic.ProjectionBundle.ambientFromCoordinates e.normalProjection e.normalModelEquiv
+            z.proj
+          v.proj
+          (NoExotic.ProjectionBundle.toCoordinates e.normalProjection e.normalModelEquiv z.proj
+              v.proj
+            v.snd)) := by
     have ho :=
       NoExotic.isOpen_projectionTransportDomain e.normalProjection e.contMDiff_normalProjection
-        z.1
+        z.proj
     have hn :=
       hp.continuousAt
         (ho.mem_nhds
           (NoExotic.mem_projectionTransportDomain e.normalProjection e.normalProjection_idempotent
-            z.1))
+            z.proj))
     filter_upwards [hn] with v hv
     exact
       (congrArg Subtype.val
           (NoExotic.ProjectionBundle.fromCoordinates_toCoordinates e.normalProjection
-            e.normalProjection_idempotent e.normalModelEquiv z.1 v.1 hv v.2)).symm
+            e.normalProjection_idempotent e.normalModelEquiv z.proj v.proj hv v.snd)).symm
   exact heq.contMDiffAt_iff.mpr hf
 
 private def Smale.NativeEuclideanEmbedding.normalDisplacement {E M : Type*} [NormedAddCommGroup E]
@@ -717,14 +720,14 @@ private theorem Smale.NativeEuclideanEmbedding.localNormalDisplacement_chart_app
   have hbase : v.proj ∈ NoExotic.projectionTransportDomain e.normalProjection x := hv
   have hback :=
     NoExotic.ProjectionBundle.fromCoordinates_toCoordinates e.normalProjection
-      e.normalProjection_idempotent e.normalModelEquiv x v.proj hbase v.2
+      e.normalProjection_idempotent e.normalModelEquiv x v.proj hbase v.snd
   rw [e.localNormalDisplacement_eq]
   change
     e.normalDisplacement
         ⟨v.proj,
           NoExotic.ProjectionBundle.fromCoordinates e.normalProjection e.normalModelEquiv x v.proj
             (NoExotic.ProjectionBundle.toCoordinates e.normalProjection e.normalModelEquiv x
-              v.proj v.2)⟩ =
+              v.proj v.snd)⟩ =
       _
   rw [hback]
 
@@ -1466,12 +1469,12 @@ private theorem Smale.DiskFraming.isOpen_transportOnClass {E F T : Type*} [Norme
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     [TopologicalSpace T] {K : Set E} (hK : IsCompact K) (P : T → E → F →L[ℝ] F)
     (hP : ∀ t x, x ∈ K → IsIdempotentElem (P t x))
-    (hc : Continuous (fun q : T × K => P q.1 q.2.1))
+    (hc : Continuous (fun q : T × K => P q.1 q.2.val))
     (hs : ∀ t, ∃ U : Set E, IsOpen U ∧ K ⊆ U ∧ ContDiffOn ℝ ∞ (P t) U) (s : T) :
     IsOpen {t | Nonempty (SmoothRangeTransportOn K (P s) (P t))} := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  let R (t : T) (x : K) := P t x.1
-  have hR (t : T) (x : K) : IsIdempotentElem (R t x) := hP t x.1 x.property
+  let R (t : T) (x : K) := P t x.val
+  have hR (t : T) (x : K) : IsIdempotentElem (R t x) := hP t x.val x.property
   rw [isOpen_iff_mem_nhds]
   rintro t ⟨a⟩
   have hdom := NoExotic.isOpen_continuousHomotopyTransportDomain R hc t
@@ -1490,12 +1493,12 @@ private theorem
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     [TopologicalSpace T] {K : Set E} (hK : IsCompact K) (P : T → E → F →L[ℝ] F)
     (hP : ∀ t x, x ∈ K → IsIdempotentElem (P t x))
-    (hc : Continuous (fun q : T × K => P q.1 q.2.1))
+    (hc : Continuous (fun q : T × K => P q.1 q.2.val))
     (hs : ∀ t, ∃ U : Set E, IsOpen U ∧ K ⊆ U ∧ ContDiffOn ℝ ∞ (P t) U) (s : T) :
     IsOpen {t | ¬Nonempty (SmoothRangeTransportOn K (P s) (P t))} := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  let R (t : T) (x : K) := P t x.1
-  have hR (t : T) (x : K) : IsIdempotentElem (R t x) := hP t x.1 x.property
+  let R (t : T) (x : K) := P t x.val
+  have hR (t : T) (x : K) : IsIdempotentElem (R t x) := hP t x.val x.property
   rw [isOpen_iff_mem_nhds]
   intro t ht
   have hdom := NoExotic.isOpen_continuousHomotopyTransportDomain R hc t
@@ -1514,7 +1517,7 @@ private theorem Smale.DiskFraming.nonempty_smoothRangeTransportOn_of_homotopy {E
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] [TopologicalSpace T] {K : Set E} (hK : IsCompact K) (P : T → E → F →L[ℝ] F)
     (hP : ∀ t x, x ∈ K → IsIdempotentElem (P t x))
-    (hc : Continuous (fun q : T × K => P q.1 q.2.1))
+    (hc : Continuous (fun q : T × K => P q.1 q.2.val))
     (hs : ∀ t, ∃ U : Set E, IsOpen U ∧ K ⊆ U ∧ ContDiffOn ℝ ∞ (P t) U) [PreconnectedSpace T]
     (s t : T) : Nonempty (SmoothRangeTransportOn K (P s) (P t)) := by
   let C : Set T := {u | Nonempty (SmoothRangeTransportOn K (P s) (P u))}
@@ -1536,8 +1539,8 @@ private theorem
   have hQ : ∀ t x, x ∈ K → IsIdempotentElem (Q t x) := fun t x hx =>
     hP _ (hstar.smul_mem hx t.property.1 t.property.2)
   have hmul : Continuous (fun q : unitInterval × K => (q.1 : ℝ) • (q.2 : E)) :=
-    (continuous_subtype_val.comp continuous_fst).smul (continuous_subtype_val.comp continuous_snd)
-  have hc : Continuous (fun q : unitInterval × K => Q q.1 q.2.1) :=
+    (continuous_subtypeVal.comp continuous_fst).smul (continuous_subtypeVal.comp continuous_snd)
+  have hc : Continuous (fun q : unitInterval × K => Q q.1 q.2.val) :=
     hs.continuousOn.comp_continuous hmul
       (fun q => hKU (hstar.smul_mem q.2.property q.1.property.1 q.1.property.2))
   have hslice : ∀ t, ∃ V : Set E, IsOpen V ∧ K ⊆ V ∧ ContDiffOn ℝ ∞ (Q t) V := by
@@ -4594,12 +4597,12 @@ private theorem MorseCancel.splitCoordinates_signed_descent {ι : Type*} [Fintyp
       Smale.MorseHandle.descent (Smale.MorseHandle.splitCoordinates w z) := by
   apply Prod.ext
   · ext i
-    change -w i.1 * z i.1 = z i.1
-    rw [i.2]
+    change -w i.val * z i.val = z i.val
+    rw [i.property]
     ring
   · ext i
-    change -w i.1 * z i.1 = -z i.1
-    rw [(hw i.1).resolve_left i.2]
+    change -w i.val * z i.val = -z i.val
+    rw [(hw i.val).resolve_left i.property]
     ring
 
 attribute [local instance 100] Classical.propDecidable in
@@ -5021,12 +5024,12 @@ private theorem
     (γ : ℝ → X) {S : Set ℝ} (hS : IsPreconnected S)
     (hlocal : ∀ t ∈ S, ∀ᶠ s in 𝓝 t, γ s = F (s - t) (γ t)) {t₀ t : ℝ} (h₀ : t₀ ∈ S) (ht : t ∈ S) :
     γ t = F (t - t₀) (γ t₀) := by
-  let β : S → X := fun u => F (-u.1) (γ u.1)
+  let β : S → X := fun u => F (-u.val) (γ u.val)
   have hc : IsLocallyConstant β := by
     apply (IsLocallyConstant.iff_eventually_eq β).mpr
     intro u
-    filter_upwards [continuousAt_subtype_val.eventually (hlocal u.1 u.2)] with v hv
-    change F (-v.1) (γ v.1) = F (-u.1) (γ u.1)
+    filter_upwards [continuousAt_subtypeVal.eventually (hlocal u.val u.property)] with v hv
+    change F (-v.val) (γ v.val) = F (-u.val) (γ u.val)
     rw [hv, ← F.map_add]
     congr 1
     ring

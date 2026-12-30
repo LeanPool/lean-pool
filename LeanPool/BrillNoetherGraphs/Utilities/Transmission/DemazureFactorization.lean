@@ -119,10 +119,10 @@ noncomputable def invSetEraseSimpleEquiv (τ : AspPerm) (i : ℤ) :
         swapPair_ne_exceptional_of_lt i a b hab⟩
   left_inv p := by
     apply Subtype.ext
-    exact swapPair_involutive i p.1
+    exact swapPair_involutive i p.val
   right_inv p := by
     apply Subtype.ext
-    exact swapPair_involutive i p.1
+    exact swapPair_involutive i p.val
 
 /-- Right multiplication by an adjacent reflection preserves finiteness of the
 inversion set. -/

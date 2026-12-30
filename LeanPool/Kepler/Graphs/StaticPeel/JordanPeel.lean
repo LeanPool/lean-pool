@@ -686,47 +686,38 @@ private theorem jordan_subDarts_forward
     exact jordan_unseal_contradict hhc_nd hi1 hi2 (hC_len ▸ hi3) hj1 hj2 hj3
       hFrot_0 hmatch2 hnoJ hcs_fst_iff hunseal hf2.symm
 
-private theorem jordan_subDarts_iff
-    {P : PeelState} {L : fgraph ℕ} {hL : GoodList L} {φ φ' : ℕ → ℕ}
-    {C0 C hc F F_rot : List ℕ} {holeIdx endJ endCi pClose nv' : ℕ}
-    {cs : List (ℕ × ℕ)} {Bs : List (List (ℕ × ℕ))} {q : ℕ → ℕ × ℕ}
-    {recs : List SubHoleRec} {d₀ : ℕ × ℕ}
-    (hemb : Embeds P L hL φ) (hhc_def : hc = C.map φ)
-    (hm3 : 3 ≤ hc.length) (hhc_nd : hc.Nodup)
-    (hhc_bdry : ∀ d ∈ listPairs hc, d ∈ holeDarts P φ)
-    (hC_len : C.length = hc.length) (hBs_len : Bs.length = hc.length)
-    (hFL : F ∈ L) (hF_rem : ∀ d ∈ listPairs F, d ∉ placedDarts P φ)
-    (hFrot_nd : F_rot.Nodup) (hk3 : 3 ≤ F_rot.length)
-    (hd₀_def : d₀ = (hc[0]'(by omega), hc[1]'(by omega)))
-    (hd₀_F : d₀ ∈ listPairs F) (hd₀_bdry : d₀ ∈ listOfDarts L ∧ d₀ ∉ placedDarts P φ ∧ (d₀.2, d₀.1)
-      ∈ placedDarts P φ)
+private theorem jordan_subDarts_iff {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
+    {φ φ' : ℕ → ℕ} {C0 C hc F F_rot : List ℕ} {holeIdx endJ endCi pClose nv' : ℕ}
+    {cs : List (ℕ × ℕ)} {Bs : List (List (ℕ × ℕ))} {q : ℕ → ℕ × ℕ} {recs : List SubHoleRec}
+    {d₀ : ℕ × ℕ} (hemb : Embeds P L hL φ) (hhc_def : hc = C.map φ) (hm3 : 3 ≤ hc.length)
+    (hhc_nd : hc.Nodup) (hhc_bdry : ∀ d ∈ listPairs hc, d ∈ holeDarts P φ)
+    (hC_len : C.length = hc.length) (hBs_len : Bs.length = hc.length) (hFL : F ∈ L)
+    (hF_rem : ∀ d ∈ listPairs F, d ∉ placedDarts P φ) (hFrot_nd : F_rot.Nodup)
+    (hk3 : 3 ≤ F_rot.length) (hd₀_def : d₀ = (hc[0]'(by omega), hc[1]'(by omega)))
+    (hd₀_F : d₀ ∈ listPairs F)
+    (hd₀_bdry : d₀ ∈ listOfDarts L ∧ d₀ ∉ placedDarts P φ ∧ (d₀.2, d₀.1) ∈ placedDarts P φ)
     (hFrot_0 : F_rot[0]'(by omega) = hc[0]'(by omega))
     (hFrot_1 : F_rot[1]'(by omega) = hc[1]'(by omega))
-    (hFrot_lp : ∀ d, d ∈ listPairs F_rot ↔ d ∈ listPairs F)
-    (hcs_mem : ∀ p, p ∈ cs ↔ ∃ (_ : 2 ≤ p.1) (hj3 : p.1 < F_rot.length),
-      F_rot[p.1]'hj3 ∈ hc ∧ p.2 = hc.idxOf (F_rot[p.1]'hj3))
-    (hcs_fst_iff : ∀ j (hj : j < F_rot.length), 2 ≤ j → (j ∈ cs.map Prod.fst ↔ F_rot[j]'hj ∈ hc))
-    (hcs_match : ∀ p ∈ cs, ∃ (h1 : p.1 < F_rot.length) (h2 : p.2 < C.length),
-      2 ≤ p.1 ∧ 2 ≤ p.2 ∧ φ (C[p.2]'h2) = F_rot[p.1]'h1 ∧ q p.1 ∈ Bs[p.2]'(by omega))
-    (hpwJ : List.Pairwise (· < ·) (1 :: cs.map Prod.fst))
+    (hFrot_lp : ∀ d, d ∈ listPairs F_rot ↔ d ∈ listPairs F) (hcs_mem : ∀ p, p ∈ cs ↔ ∃
+    (_ : 2 ≤ p.1) (hj3 : p.1 < F_rot.length), F_rot[p.1]'hj3 ∈ hc ∧ p.2 = hc.idxOf
+    (F_rot[p.1]'hj3)) (hcs_fst_iff : ∀ j (hj : j < F_rot.length), 2 ≤ j →
+    (j ∈ cs.map Prod.fst ↔ F_rot[j]'hj ∈ hc)) (hcs_match : ∀ p ∈ cs, ∃ (h1 : p.1 < F_rot.length)
+    (h2 : p.2 < C.length), 2 ≤ p.1 ∧ 2 ≤ p.2 ∧ φ (C[p.2]'h2) = F_rot[p.1]'h1 ∧ q p.1 ∈
+    Bs[p.2]'(by omega)) (hpwJ : List.Pairwise (· < ·) (1 :: cs.map Prod.fst))
     (hpwCi : List.Pairwise (· < ·) (1 :: cs.map Prod.snd))
     (hendJ_def : endJ = if h : cs = [] then 1 else (cs.getLast h).1)
     (hendCi_def : endCi = if h : cs = [] then 1 else (cs.getLast h).2)
     (hpClose_def : pClose = F_rot.length - endJ - 1)
-    (hrecs_def : recs = allIntervals C F_rot.length P.nv cs)
-    (hendJ_lt : endJ < F_rot.length) (hendCi_lt : endCi < C.length)
-    (hendJ_ge1 : 1 ≤ endJ) (hendCi_ge1 : 1 ≤ endCi)
-    (hrecs_spec : ∀ r ∈ recs, JordanRecSpec P C F_rot cs r)
-    (hrec_map : ∀ (r : SubHoleRec) (hr : r ∈ recs),
-      JordanRecMap φ' hc F_rot nv' C cs P hm3 hC_len hk3 (hrecs_def ▸ hrecs_spec) r (hrecs_def ▸
-        hr))
-    (hother_holes_split : P.holes.Perm (C0 :: (P.holes.take holeIdx ++ P.holes.drop (holeIdx + 1))))
-    (hcong_hc : cong (C0.map φ) hc)
-    (hother_disj_F : JordanOtherDisjF P L hL φ F_rot holeIdx) :
-    ∀ d : ℕ × ℕ,
-      d ∈ (recs.map fun r => listPairs (r.hole.map φ')).flatten ↔
-        (d ∈ listPairs hc ∧ d ∉ listPairs F_rot) ∨
-        ((d.2, d.1) ∈ listPairs F_rot ∧ d ∉ placedDarts P φ) := by
+    (hrecs_def : recs = allIntervals C F_rot.length P.nv cs) (hendJ_lt : endJ < F_rot.length)
+    (hendCi_lt : endCi < C.length) (hendJ_ge1 : 1 ≤ endJ) (hendCi_ge1 : 1 ≤ endCi)
+    (hrecs_spec : ∀ r ∈ recs, JordanRecSpec P C F_rot cs r) (hrec_map : ∀ (r : SubHoleRec)
+    (hr : r ∈ recs), JordanRecMap φ' hc F_rot nv' C cs P hm3 hC_len hk3 (hrecs_def ▸ hrecs_spec) r
+    (hrecs_def ▸ hr)) (hother_holes_split : P.holes.Perm
+    (C0 :: (P.holes.take holeIdx ++ P.holes.drop (holeIdx + 1)))) (hcong_hc : cong (C0.map φ) hc)
+    (hother_disj_F : JordanOtherDisjF P L hL φ F_rot holeIdx) : ∀ d : ℕ × ℕ, d ∈
+    (recs.map fun r => listPairs (r.hole.map φ')).flatten ↔
+    (d ∈ listPairs hc ∧ d ∉ listPairs F_rot) ∨
+    ((d.2, d.1) ∈ listPairs F_rot ∧ d ∉ placedDarts P φ) := by
   have hforward := jordan_subDarts_forward hemb hm3 hhc_nd hC_len hFL hF_rem hFrot_nd hk3
     hFrot_0 hFrot_1 hFrot_lp hcs_mem hcs_fst_iff hrecs_def hrecs_spec hrec_map
     hother_holes_split hcong_hc hother_disj_F
@@ -2470,17 +2461,13 @@ and bounds `∀ F ∈ L, F.length ≤ maxFace` and `L.flatten.dedup.length ≤ m
 `P' ∈ staticPeelSuccs maxFace maxVerts P holeIdx rot` and an extended embedding `φ'` such that
 `Embeds P' L hL φ'` and `P'.finals.length = P.finals.length + 1` (and `(placedDarts P φ).length <
 (placedDarts P' φ').length`)! -/
-theorem staticPeel_step
-    {maxFace maxVerts : ℕ} {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
+theorem staticPeel_step {maxFace maxVerts : ℕ} {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    {φ : ℕ → ℕ} (hemb : Embeds P L hL φ)
-    (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
-    (hmaxV : ∀ (vs : List ℕ), vs.Nodup → (∀ v ∈ vs, ∃ d ∈ listOfDarts L, d.1 = v) → vs.length ≤
-      maxVerts)
-    {holeIdx : ℕ} (hholeIdx : holeIdx < P.holes.length) (rot : ℕ) :
-    ∃ P' ∈ staticPeelSuccs maxFace maxVerts P holeIdx rot,
-      ∃ φ', (∀ v < P.nv, φ' v = φ v) ∧ Embeds P' L hL φ' ∧ (placedDarts P φ).length < (placedDarts
-        P' φ').length := by
+    {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace) (hmaxV : ∀
+    (vs : List ℕ), vs.Nodup → (∀ v ∈ vs, ∃ d ∈ listOfDarts L, d.1 = v) → vs.length ≤ maxVerts)
+    {holeIdx : ℕ} (hholeIdx : holeIdx < P.holes.length) (rot : ℕ) : ∃ P' ∈ staticPeelSuccs maxFace
+    maxVerts P holeIdx rot, ∃ φ', (∀ v < P.nv, φ' v = φ v) ∧ Embeds P' L hL φ' ∧
+    (placedDarts P φ).length < (placedDarts P' φ').length := by
   -- 1. Extract the chosen hole `C0 = P.holes[holeIdx]`, rotate to `C = rotateList C0 rot`, `hc =
   -- C.map φ`.
   set C0 := P.holes[holeIdx]'hholeIdx
@@ -2526,9 +2513,8 @@ theorem staticPeel_step
   change ∀ v < P.nv, φ' v = φ v at hφ'_old
   change ∀ (j : ℕ) (_ : 2 ≤ j) (hj : j < F_rot.length), j ∉ cs.map Prod.fst →
     φ' (P.nv + (freshIndices cs j).length) = F_rot[j]'hj at hφ'_fresh
-  change ∀ (v : ℕ) (_ : ¬(v < P.nv)) (hsub : v - P.nv < freshI.length),
-    φ' v = F_rot[freshI[v - P.nv]'hsub]'(mem_freshIndices.mp
-      (List.getElem_mem hsub)).1 at hφ'_fresh_at
+  change ∀ (v : ℕ) (_ : ¬(v < P.nv)) (hsub : v - P.nv < freshI.length), φ' v =
+    F_rot[freshI[v - P.nv]'hsub]'(mem_freshIndices.mp (List.getElem_mem hsub)).1 at hφ'_fresh_at
   have hmaster := jordan_initial_contact_traversal rfl hm3 hC_len hk3 hC_lt hφ'_old hφ'_fresh
     hFrot_0 hFrot_1 hpwJ hpwCi
     (fun p hp => ⟨(hcs_match p hp).1, (hcs_match p hp).2.1, (hcs_match p hp).2.2.2.2.1⟩)
@@ -2536,8 +2522,7 @@ theorem staticPeel_step
   set endCi := if h : cs = [] then 1 else (cs.getLast h).2
   obtain ⟨hendJ_lt, hendCi_lt, hendJ_ge1, hendCi_ge1, hno_after⟩ :=
     jordan_contact_end_bounds (cs := cs) (by omega : 3 ≤ C.length) hk3 hpwJ fun p hp =>
-      ⟨(hcs_match p hp).1, (hcs_match p hp).2.1,
-        (hcs_match p hp).2.2.1, (hcs_match p hp).2.2.2.1⟩
+      ⟨(hcs_match p hp).1, (hcs_match p hp).2.1, (hcs_match p hp).2.2.1, (hcs_match p hp).2.2.2.1⟩
   change endJ < F_rot.length at hendJ_lt
   change endCi < C.length at hendCi_lt
   change 1 ≤ endJ at hendJ_ge1
@@ -2556,9 +2541,8 @@ theorem staticPeel_step
       have hm_b := hmaster.2.2.1
       omega
     omega
-  have htot_len : 2 + cs.length + freshI.length = F_rot.length :=
-    jordan_fresh_indices_length hk3 (fun p hp => ⟨(hcs_match p hp).2.2.1, (hcs_match p hp).1⟩)
-      hpwJ
+  have htot_len : 2 + cs.length + freshI.length = F_rot.length := jordan_fresh_indices_length hk3
+    (fun p hp => ⟨(hcs_match p hp).2.2.1, (hcs_match p hp).1⟩) hpwJ
   -- Prove `sp ∈ validPeelSpecs maxFace maxVerts P C` using `mem_validPeelSpecsAux` + **Goal 3
   -- (`no_duplicate_chord`)**!
   have hsp_valid : sp ∈ validPeelSpecs maxFace maxVerts P C :=
@@ -2624,10 +2608,9 @@ theorem staticPeel_step
   have hplaced_comm : ∀ x, x ∈ placedDarts P φ ++ listPairs F_rot ↔ x ∈ listPairs F_rot ++
     placedDarts P φ :=
     fun x => by simp [List.mem_append, or_comm]
-  have hrecs_spec : ∀ r ∈ recs, JordanRecSpec P C F_rot cs r :=
-    jordan_subhole_spec (by omega) hk3 hpwJ hpwCi (fun p hp => ⟨(hcs_match p hp).1, (hcs_match p
-      hp).2.1⟩)
-      hendJ_ge1 hendJ_lt hendCi_ge1 hendCi_lt hno_after (hmaster.2.2.1.symm.trans hmaster.2.1)
+  have hrecs_spec : ∀ r ∈ recs, JordanRecSpec P C F_rot cs r := jordan_subhole_spec (by omega) hk3
+    hpwJ hpwCi (fun p hp => ⟨(hcs_match p hp).1, (hcs_match p hp).2.1⟩) hendJ_ge1 hendJ_lt
+    hendCi_ge1 hendCi_lt hno_after (hmaster.2.2.1.symm.trans hmaster.2.1)
   have hrec_map : ∀ (r : SubHoleRec) (hr : r ∈ recs),
       JordanRecMap φ' hc F_rot P'.nv C cs P hm3 hC_len hk3 hrecs_spec r hr :=
     jordan_map_subholes rfl hm3 hC_len hk3 hC_lt hφ'_old hφ'_fresh hFrot_0 hFrot_1
@@ -2646,8 +2629,7 @@ theorem staticPeel_step
     jordan_unselected_holes_disjoint (q := q) hUniq hemb hm3 hBs_len hBs_bv hhc_bdry hcong_hc
       hother_holes_split (fun j hj => dite_eq_left hj) hq_fst hq_contact_blk
   -- Helper: `d ∈ (subHoles.map (fun h => listPairs (h.map φ'))).flatten` exact characterization!
-  have hsub_darts_iff : ∀ d : ℕ × ℕ,
-      d ∈ (subHoles.map fun h => listPairs (h.map φ')).flatten ↔
+  have hsub_darts_iff : ∀ d : ℕ × ℕ, d ∈ (subHoles.map fun h => listPairs (h.map φ')).flatten ↔
         (d ∈ listPairs hc ∧ d ∉ listPairs F_rot) ∨
         ((d.2, d.1) ∈ listPairs F_rot ∧ d ∉ placedDarts P φ) := by
     rw [hsubHoles_eq, List.map_map]
@@ -2679,11 +2661,10 @@ theorem staticPeel_step
     · rw [hP'_nv]
       exact hinj_fresh
     · intro r hr
-      exact jordan_holes_valid_sub (q := q) hGN hRest hm3 hhc_nd hC_len hBs_len hBs_bv
-        hFL hFnd hFrot_nd hk3 hcong_F_sym hFrot_0 hFrot_1
-        (fun i hi => dite_eq_left hi) hq_inF hq_fst hq_step
-        hq0_in_B0 hq1_in_B1 hcs_fst_iff hcs_fresh hcs_match hplaced_comm rfl hrecs_spec hrec_map
-        hrec_nodup hcs_mem hr
+      exact jordan_holes_valid_sub (q := q) hGN hRest hm3 hhc_nd hC_len hBs_len hBs_bv hFL hFnd
+        hFrot_nd hk3 hcong_F_sym hFrot_0 hFrot_1 (fun i hi => dite_eq_left hi) hq_inF hq_fst
+        hq_step hq0_in_B0 hq1_in_B1 hcs_fst_iff hcs_fresh hcs_match hplaced_comm rfl hrecs_spec
+        hrec_map hrec_nodup hcs_mem hr
     · rw [hplaced_eq]
       exact jordan_isContour_bridge hUniq hemb hFL hFnd hFrot_lp hd₀_bdry hd₀_F
   · -- Strictly more placed darts!

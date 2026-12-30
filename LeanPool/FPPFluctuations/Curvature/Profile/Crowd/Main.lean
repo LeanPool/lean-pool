@@ -101,7 +101,7 @@ private theorem crowd_final_exponent {b C θ D u c : ℝ} {k m : ℕ}
   have hpos : (0 : ℝ) < k + 1 := by positivity
   have hexp : ((k : ℝ) + 1) * Real.exp (C / u) =
       Real.exp (Real.log ((k : ℝ) + 1) + C / u) := by rw [Real.exp_add, Real.exp_log hpos]
-  rw [hexp, ← Real.exp_nat_mul, ← Real.exp_add]
+  rw [hexp, ← Real.exp_natCast_mul, ← Real.exp_add]
   apply Real.exp_le_exp.mpr
   rw [huθ]
   push_cast

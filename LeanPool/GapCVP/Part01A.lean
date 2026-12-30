@@ -2015,15 +2015,15 @@ abbrev Window (T : ℕ) :=
 
 /-- GapCVP reduction support. -/
 def nextTime {T : ℕ} (w : Window T) : Time T :=
-  ⟨w.1.1.val + 1, w.2⟩
+  ⟨w.val.1.val + 1, w.property⟩
 
 /-- GapCVP reduction support. -/
 def leftPosition {T : ℕ} (w : Window T) : Position T :=
-  ⟨w.1.2.val - 1, Nat.lt_of_le_of_lt (Nat.sub_le _ _) w.1.2.isLt⟩
+  ⟨w.val.2.val - 1, Nat.lt_of_le_of_lt (Nat.sub_le _ _) w.val.2.isLt⟩
 
 /-- GapCVP reduction support. -/
 def rightPosition {T : ℕ} (w : Window T) : Position T :=
-  ⟨min (w.1.2.val + 1) T,
+  ⟨min (w.val.2.val + 1) T,
     Nat.lt_succ_of_le (Nat.min_le_right _ _)⟩
 
 /-- GapCVP reduction support. -/
@@ -2038,10 +2038,10 @@ abbrev WindowSymbols (S : ℕ) :=
 /-- GapCVP reduction support. -/
 def transitionClause {T S : ℕ}
     (w : Window T) (symbols : WindowSymbols S) : Clause T S :=
-  { negative (w.1.1, leftPosition w, symbols.1),
-    negative (w.1.1, w.1.2, symbols.2.1),
-    negative (w.1.1, rightPosition w, symbols.2.2.1),
-    negative (nextTime w, w.1.2, symbols.2.2.2) }
+  { negative (w.val.1, leftPosition w, symbols.1),
+    negative (w.val.1, w.val.2, symbols.2.1),
+    negative (w.val.1, rightPosition w, symbols.2.2.1),
+    negative (nextTime w, w.val.2, symbols.2.2.2) }
 
 /-- GapCVP reduction support. -/
 structure Specification (T S : ℕ) where
@@ -2084,10 +2084,10 @@ noncomputable def ValidTrace {T S : ℕ} (spec : Specification T S)
     (∃ i, trace (Fin.last T) i = spec.accept) ∧
     ∀ w : Window T,
       spec.allowed
-        (trace w.1.1 (leftPosition w),
-         trace w.1.1 w.1.2,
-         trace w.1.1 (rightPosition w),
-         trace (nextTime w) w.1.2) = true
+        (trace w.val.1 (leftPosition w),
+         trace w.val.1 w.val.2,
+         trace w.val.1 (rightPosition w),
+         trace (nextTime w) w.val.2) = true
   ) (Classical.propDecidable _)
 private def assignmentOfTrace {T S : ℕ}
     (trace : Time T → Position T → Symbol S) : Variable T S → Bool :=
@@ -2145,34 +2145,34 @@ private theorem transitionClause_satisfied {T S : ℕ}
     (trace : Time T → Position T → Symbol S)
     (htransition : ∀ w : Window T,
       spec.allowed
-        (trace w.1.1 (leftPosition w),
-         trace w.1.1 w.1.2,
-         trace w.1.1 (rightPosition w),
-         trace (nextTime w) w.1.2) = true)
+        (trace w.val.1 (leftPosition w),
+         trace w.val.1 w.val.2,
+         trace w.val.1 (rightPosition w),
+         trace (nextTime w) w.val.2) = true)
     (w : Window T) (symbols : WindowSymbols S)
     (hforbidden : spec.allowed symbols = false) :
     satisfiesClause (assignmentOfTrace trace) (transitionClause w symbols) := by
   simp only [GapCVP.CL.satisfiesClause, decide_eq_true_eq]
-  by_cases h₁ : trace w.1.1 (leftPosition w) = symbols.1
-  · by_cases h₂ : trace w.1.1 w.1.2 = symbols.2.1
-    · by_cases h₃ : trace w.1.1 (rightPosition w) = symbols.2.2.1
-      · have h₄ : trace (nextTime w) w.1.2 ≠ symbols.2.2.2 := by
+  by_cases h₁ : trace w.val.1 (leftPosition w) = symbols.1
+  · by_cases h₂ : trace w.val.1 w.val.2 = symbols.2.1
+    · by_cases h₃ : trace w.val.1 (rightPosition w) = symbols.2.2.1
+      · have h₄ : trace (nextTime w) w.val.2 ≠ symbols.2.2.2 := by
           intro h₄
           have hgood := htransition w
           rw [h₁, h₂, h₃, h₄, hforbidden] at hgood
           contradiction
-        refine ⟨negative (nextTime w, w.1.2, symbols.2.2.2),
+        refine ⟨negative (nextTime w, w.val.2, symbols.2.2.2),
           by simp only [transitionClause, Finset.mem_insert, Finset.mem_singleton, or_true], ?_⟩
         simp only [assignmentOfTrace, negative, h₄, decide_false]
-      · refine ⟨negative (w.1.1, rightPosition w, symbols.2.2.1),
+      · refine ⟨negative (w.val.1, rightPosition w, symbols.2.2.1),
           by simp only [transitionClause, Finset.mem_insert, Finset.mem_singleton, true_or,
               or_true], ?_⟩
         simp only [assignmentOfTrace, negative, h₃, decide_false]
-    · refine ⟨negative (w.1.1, w.1.2, symbols.2.1),
+    · refine ⟨negative (w.val.1, w.val.2, symbols.2.1),
         by simp only [transitionClause, Finset.mem_insert, Finset.mem_singleton, true_or, or_true],
             ?_⟩
       simp only [assignmentOfTrace, negative, h₂, decide_false]
-  · refine ⟨negative (w.1.1, leftPosition w, symbols.1),
+  · refine ⟨negative (w.val.1, leftPosition w, symbols.1),
       by simp only [transitionClause, Finset.mem_insert, Finset.mem_singleton, true_or], ?_⟩
     simp only [assignmentOfTrace, negative, h₁, decide_false]
 
@@ -2367,17 +2367,17 @@ private theorem traceOfAssignment_transition {T S : ℕ}
     (hsat : satisfiesFormula assignment (tableauFormula spec))
     (w : Window T) :
     spec.allowed
-      (traceOfAssignment spec assignment hsat w.1.1 (leftPosition w),
-       traceOfAssignment spec assignment hsat w.1.1 w.1.2,
-       traceOfAssignment spec assignment hsat w.1.1 (rightPosition w),
-       traceOfAssignment spec assignment hsat (nextTime w) w.1.2) = true := by
+      (traceOfAssignment spec assignment hsat w.val.1 (leftPosition w),
+       traceOfAssignment spec assignment hsat w.val.1 w.val.2,
+       traceOfAssignment spec assignment hsat w.val.1 (rightPosition w),
+       traceOfAssignment spec assignment hsat (nextTime w) w.val.2) = true := by
   have hsat' := hsat
   simp only [GapCVP.CL.satisfiesFormula, GapCVP.CL.satisfiesClause, decide_eq_true_eq] at hsat'
   let symbols : WindowSymbols S :=
-    (traceOfAssignment spec assignment hsat w.1.1 (leftPosition w),
-     traceOfAssignment spec assignment hsat w.1.1 w.1.2,
-     traceOfAssignment spec assignment hsat w.1.1 (rightPosition w),
-     traceOfAssignment spec assignment hsat (nextTime w) w.1.2)
+    (traceOfAssignment spec assignment hsat w.val.1 (leftPosition w),
+     traceOfAssignment spec assignment hsat w.val.1 w.val.2,
+     traceOfAssignment spec assignment hsat w.val.1 (rightPosition w),
+     traceOfAssignment spec assignment hsat (nextTime w) w.val.2)
   change spec.allowed symbols = true
   cases hallowed : spec.allowed symbols with
   | true => rfl
@@ -2391,45 +2391,45 @@ private theorem traceOfAssignment_transition {T S : ℕ}
     rcases hliteral with h₁ | h₂ | h₃ | h₄
     · subst literal
       have hfalse : assignment
-          (w.1.1, leftPosition w, symbols.1) = false := by
+          (w.val.1, leftPosition w, symbols.1) = false := by
         exact hvalue
       have htrue := traceOfAssignment_selected spec assignment hsat
-        w.1.1 (leftPosition w)
+        w.val.1 (leftPosition w)
       change assignment
-        (w.1.1, leftPosition w,
-          traceOfAssignment spec assignment hsat w.1.1 (leftPosition w))
+        (w.val.1, leftPosition w,
+          traceOfAssignment spec assignment hsat w.val.1 (leftPosition w))
           = false at hfalse
       simp only [htrue, Bool.true_eq_false] at hfalse
     · subst literal
-      have hfalse : assignment (w.1.1, w.1.2, symbols.2.1) = false := by
+      have hfalse : assignment (w.val.1, w.val.2, symbols.2.1) = false := by
         exact hvalue
       have htrue := traceOfAssignment_selected spec assignment hsat
-        w.1.1 w.1.2
+        w.val.1 w.val.2
       change assignment
-        (w.1.1, w.1.2,
-          traceOfAssignment spec assignment hsat w.1.1 w.1.2)
-          = false at hfalse
-      simp only [htrue, Bool.true_eq_false] at hfalse
-    · subst literal
-      have hfalse : assignment
-          (w.1.1, rightPosition w, symbols.2.2.1) = false := by
-        exact hvalue
-      have htrue := traceOfAssignment_selected spec assignment hsat
-        w.1.1 (rightPosition w)
-      change assignment
-        (w.1.1, rightPosition w,
-          traceOfAssignment spec assignment hsat w.1.1 (rightPosition w))
+        (w.val.1, w.val.2,
+          traceOfAssignment spec assignment hsat w.val.1 w.val.2)
           = false at hfalse
       simp only [htrue, Bool.true_eq_false] at hfalse
     · subst literal
       have hfalse : assignment
-          (nextTime w, w.1.2, symbols.2.2.2) = false := by
+          (w.val.1, rightPosition w, symbols.2.2.1) = false := by
         exact hvalue
       have htrue := traceOfAssignment_selected spec assignment hsat
-        (nextTime w) w.1.2
+        w.val.1 (rightPosition w)
       change assignment
-        (nextTime w, w.1.2,
-          traceOfAssignment spec assignment hsat (nextTime w) w.1.2)
+        (w.val.1, rightPosition w,
+          traceOfAssignment spec assignment hsat w.val.1 (rightPosition w))
+          = false at hfalse
+      simp only [htrue, Bool.true_eq_false] at hfalse
+    · subst literal
+      have hfalse : assignment
+          (nextTime w, w.val.2, symbols.2.2.2) = false := by
+        exact hvalue
+      have htrue := traceOfAssignment_selected spec assignment hsat
+        (nextTime w) w.val.2
+      change assignment
+        (nextTime w, w.val.2,
+          traceOfAssignment spec assignment hsat (nextTime w) w.val.2)
           = false at hfalse
       simp only [htrue, Bool.true_eq_false] at hfalse
 

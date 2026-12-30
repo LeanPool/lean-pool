@@ -307,7 +307,7 @@ theorem DE1_exists_carrier {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] {Ω : Topologica
     exact ENNReal.ofReal_pos.2 hη
   obtain ⟨U', hU'K, hU'o, hU'lt⟩ := Set.exists_isOpen_lt_of_lt K' _ hK'M
   obtain ⟨U, hUo, hUeq⟩ := isOpen_induced_iff.1 hU'o
-  refine ⟨Subtype.val '' K', hK'c.image continuous_subtype_val, Subtype.coe_image_subset _ _,
+  refine ⟨Subtype.val '' K', hK'c.image continuous_subtypeVal, Subtype.coe_image_subset _ _,
     isPolar_mono (Set.image_mono (hK'A.trans Set.inter_subset_left)) hEpol, ?_,
     U ∩ (Ω : Set (Fin n → ℝ)), hUo.inter Ω.isOpen, ?_, ?_⟩
   · rw [hpre]
@@ -325,7 +325,7 @@ theorem DE1_exists_carrier {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] {Ω : Topologica
   · rintro _ ⟨x, hx, rfl⟩
     have hxU : x ∈ U' := hU'K hx
     rw [← hUeq] at hxU
-    exact ⟨hxU, x.2⟩
+    exact ⟨hxU, x.property⟩
   · refine (measure_mono fun x hx => ?_).trans hU'lt.le
     rw [← hUeq]
     exact hx.1

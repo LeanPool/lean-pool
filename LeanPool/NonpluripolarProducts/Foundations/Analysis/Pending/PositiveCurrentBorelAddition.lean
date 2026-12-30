@@ -89,7 +89,7 @@ theorem mulBorel_add_currents
     {f : ComplexModel n → ℝ} (hf : Measurable f) (hfb : IsLocallyBoundedOn f U) :
     mulBorel (D + R) f = mulBorel D f + mulBorel R f := by
   ext γ φ
-  obtain ⟨C, _, hm, hp⟩ := exists_orderUnit γ.2
+  obtain ⟨C, _, hm, hp⟩ := exists_orderUnit γ.property
   let δ : formSpan n q := C • kahlerPower n q
   have hm' : δ - γ ∈ posCone n q := by
     change C • formPower (standardHermitianTwoForm n) q - (γ : RealForm n (2 * q)) ∈ spCone q

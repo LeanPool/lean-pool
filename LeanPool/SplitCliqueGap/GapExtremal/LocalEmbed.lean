@@ -56,16 +56,16 @@ theorem e_le_e_image {W : Type*} [Fintype W] [DecidableEq W] (H : SimpleGraph W)
   refine Finset.card_le_card_of_injOn (Sym2.map g) ?_ ?_
   · intro s hs
     induction s using Sym2.ind with
-    | h u v =>
+    | mk u v =>
       rw [Finset.mem_coe, SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at hs
       rw [Sym2.map_mk, Finset.mem_coe, SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]
       exact ⟨hadj u hs.2.1 v hs.2.2 hs.1, Finset.mem_image_of_mem g hs.2.1,
         Finset.mem_image_of_mem g hs.2.2⟩
   · intro s hs t ht hst
     induction s using Sym2.ind with
-    | h a b =>
+    | mk a b =>
     induction t using Sym2.ind with
-    | h c d =>
+    | mk c d =>
       rw [Finset.mem_coe, SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at hs ht
       simp only [Sym2.map_mk, Sym2.eq_iff] at hst
       rw [Sym2.eq_iff]
@@ -98,7 +98,7 @@ theorem block_local {F : Type*} (f : V → F) (σ : Fin 6 ↪ F) {ℓ : Finset V
       unfold e
       refine Finset.card_le_card fun s hs => ?_
       induction s using Sym2.ind with
-      | h u v =>
+      | mk u v =>
         rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at hs ⊢
         obtain ⟨i, j, hi, hj, -⟩ := hadj u (hQ hs.2.1) v (hQ hs.2.2) hs.1
         exact ⟨hs.1, Finset.mem_filter.mpr ⟨hs.2.1, i, hi⟩, Finset.mem_filter.mpr ⟨hs.2.2, j, hj⟩⟩

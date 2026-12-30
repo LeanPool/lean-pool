@@ -92,7 +92,7 @@ def ofTerms {J : Type u} [LinearOrder J] {α : Type u} (z : α → SupportTerm l
   supportOrder := inferInstance
   arg a k := ⟨(z a).pos k, a, k, rfl⟩
   arg_mono a := fun _ _ h => (z a).increasing h
-  compare x s := Ord.compare x.1 (e s)
+  compare x s := Ord.compare x.val (e s)
 
 /-- **The same profile**, along an identification `φ` of the index types: the labels agree,
 the formal support positions have the same order pattern, and they are compared with the old

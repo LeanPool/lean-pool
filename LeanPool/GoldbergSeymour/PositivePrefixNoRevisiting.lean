@@ -44,17 +44,12 @@ private abbrev positivePrefixContradictionStatement.{u_1, u_2} : Prop :=
    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
    (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
    (ett : ExtendedTashkinovTree G k e0 input T generating) (hroundLarge : (1 : ℕ) < ett.rounds),
-  (
-  ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
+  ( ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
    {generating' : PartialEdgeColoring E k}
    (lower : ExtendedTashkinovTree G k e0 input' T' generating'),
-  (0 : ℕ) < lower.rounds →
-  lower.rounds < ett.rounds →
-  MaximumProperty lower →
-  (
+  (0 : ℕ) < lower.rounds → lower.rounds < ett.rounds → MaximumProperty lower → (
   let n : Fin (lower.rounds + (1 : ℕ)) := Fin.last lower.rounds;
-  let Tnext : TreeSequence G e0 :=
-   lower.series.data.tree (Fin.last (lower.rounds + (1 : ℕ)));
+  let Tnext : TreeSequence G e0 := lower.series.data.tree (Fin.last (lower.rounds + (1 : ℕ)));
   ∀ (sigma : PartialEdgeColoring E k),
   IsProperEdgeColoring G sigma →
   IsOneEdgeUncolored sigma e0 →
@@ -80,104 +75,61 @@ private abbrev positivePrefixContradictionStatement.{u_1, u_2} : Prop :=
   ∀ (sigmaPrev : PartialEdgeColoring E k),
   IsProperEdgeColoring G sigmaPrev →
   IsOneEdgeUncolored sigmaPrev e0 →
-  IsProperEdgeColoring G
-    (ett.series.data.coloring
-     (⟨ett.rounds - (1 : ℕ),
+  IsProperEdgeColoring G (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ),
         positivePrefixPredecessorBound ett.rounds hroundLarge⟩ :
        Fin ett.rounds).castSucc) →
-  IsOneEdgeUncolored
-    (ett.series.data.coloring
-     (⟨ett.rounds - (1 : ℕ),
+  IsOneEdgeUncolored (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ),
         positivePrefixPredecessorBound ett.rounds hroundLarge⟩ :
        Fin ett.rounds).castSucc)
     e0 →
-  StableColoring
-    (ett.series.data.tree
-     (⟨ett.rounds - (1 : ℕ),
-        positivePrefixPredecessorBound ett.rounds hroundLarge⟩ :
-       Fin ett.rounds).succ.castSucc)
-    (TashkinovStoredColors ett.series.data
-     (⟨ett.rounds - (1 : ℕ),
-        positivePrefixPredecessorBound ett.rounds hroundLarge⟩ :
-       Fin ett.rounds).castSucc)
-    (ett.series.data.coloring
-     (⟨ett.rounds - (1 : ℕ),
-        positivePrefixPredecessorBound ett.rounds hroundLarge⟩ :
-       Fin ett.rounds).castSucc)
-    sigmaPrev →
-  ∀
-   (originalPrefix :
+  StableColoring (ett.series.data.tree (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound
+    ett.rounds hroundLarge⟩ : Fin ett.rounds).succ.castSucc) (TashkinovStoredColors
+    ett.series.data (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩
+    : Fin ett.rounds).castSucc) (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ),
+    positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin ett.rounds).castSucc) sigmaPrev →
+  ∀ (originalPrefix :
     ExtendedTashkinovTree G k e0 input (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-     (ett.series.data.coloring
-      (⟨ett.rounds - (1 : ℕ),
+     (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ),
          positivePrefixPredecessorBound ett.rounds hroundLarge⟩ :
         Fin ett.rounds).castSucc))
    (hr : originalPrefix.rounds = ett.rounds - (1 : ℕ)),
   MaximumProperty originalPrefix →
   (
   ∀ (i : Fin (originalPrefix.rounds + (2 : ℕ))),
-  originalPrefix.series.data.tree i =
-   ett.series.data.tree
-    (Fin.castLE
-     (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 2 hr)
-     i)) →
+  originalPrefix.series.data.tree i = ett.series.data.tree (Fin.castLE
+     (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 2 hr) i)) →
   (
   ∀ (i : Fin (originalPrefix.rounds + (1 : ℕ))),
-  originalPrefix.series.data.coloring i =
-    ett.series.data.coloring
-     (Fin.castLE
-      (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr)
-      i) ∧
-   originalPrefix.series.data.stored i =
-     ett.series.data.stored
-      (Fin.castLE
-       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr)
-       i) ∧
-    originalPrefix.series.data.connectingEdges i =
-      ett.series.data.connectingEdges
-       (Fin.castLE
-        (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr)
-        i) ∧
-     originalPrefix.series.data.kind i =
-       ett.series.data.kind
-        (Fin.castLE
-         (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr)
-         i) ∧
-      TashkinovStoredColors originalPrefix.series.data i =
-       TashkinovStoredColors ett.series.data
-        (Fin.castLE
-         (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr)
-         i)) →
-  ∀
-   (corr :
-    CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
+  originalPrefix.series.data.coloring i = ett.series.data.coloring (Fin.castLE
+      (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr) i) ∧
+   originalPrefix.series.data.stored i = ett.series.data.stored (Fin.castLE
+       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr) i) ∧
+    originalPrefix.series.data.connectingEdges i = ett.series.data.connectingEdges (Fin.castLE
+        (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr) i) ∧
+     originalPrefix.series.data.kind i = ett.series.data.kind (Fin.castLE
+         (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr) i) ∧
+      TashkinovStoredColors originalPrefix.series.data i = TashkinovStoredColors ett.series.data
+        (Fin.castLE (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr) i)) →
+  ∀ (corr : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
      (ett.series.data.tree (Fin.last ett.rounds).castSucc)),
   corr.replacementSeries.data.coloring (Fin.last originalPrefix.rounds) = sigmaPrev →
   MaximumProperty corr.replacementETT →
-  ¬Nonempty
-     (RevisitingExtensionCertificate ett.series.data
-      (⟨ett.rounds - (1 : ℕ),
+  ¬Nonempty (RevisitingExtensionCertificate ett.series.data (⟨ett.rounds - (1 : ℕ),
          positivePrefixPredecessorBound ett.rounds hroundLarge⟩ :
         Fin ett.rounds).castSucc) →
   ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin ett.rounds)
       : Fin ett.rounds).succ =
     Fin.last ett.rounds →
   (0 : ℕ) < originalPrefix.rounds →
-  Fin.castLE
-     (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr)
+  Fin.castLE (positivePrefixPrefixBound ett.rounds originalPrefix.rounds 1 hr)
      (Fin.last originalPrefix.rounds : Fin (originalPrefix.rounds + (1 : ℕ))) =
     ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
         ett.rounds) :
       Fin ett.rounds).castSucc →
-  corr.replacementSeries.data.tree
-     (Fin.last originalPrefix.rounds :
-       Fin (originalPrefix.rounds + (1 : ℕ))).succ =
-    ett.series.data.tree
-     ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
-         ett.rounds) :
-       Fin ett.rounds).succ.castSucc →
-  originalPrefix.series.data.tree
-     (Fin.last originalPrefix.rounds :
+  corr.replacementSeries.data.tree (Fin.last originalPrefix.rounds : Fin (originalPrefix.rounds +
+    (1 : ℕ))).succ = ett.series.data.tree ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound
+    ett.rounds hroundLarge⟩ : Fin ett.rounds) : Fin ett.rounds).succ.castSucc →
+  originalPrefix.series.data.tree (Fin.last originalPrefix.rounds :
        Fin (originalPrefix.rounds + (1 : ℕ))).castSucc =
     ett.series.data.tree
      ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
@@ -201,23 +153,15 @@ private abbrev positivePrefixContradictionStatement.{u_1, u_2} : Prop :=
   series.data.delta a = some delta →
   IsProperEdgeColoring G (series.data.coloring a) →
   IsOneEdgeUncolored (series.data.coloring a) e0 →
-  ∀ w ∈ TreeSequenceVertexSet (series.data.tree a.castSucc),
-   Sum.inl w ∈
-     TwoColorComponent G (series.data.coloring a) gamma delta
-      (Sum.inl v) ↔
+  ∀ w ∈ TreeSequenceVertexSet (series.data.tree a.castSucc), Sum.inl w ∈
+     TwoColorComponent G (series.data.coloring a) gamma delta (Sum.inl v) ↔
     w = v) →
-  ∀
-   (available :
-    RevisitingExtensionCertificate corr.replacementSeries.data
+  ∀ (available : RevisitingExtensionCertificate corr.replacementSeries.data
      (Fin.last originalPrefix.rounds)),
-  (0 : ℕ) <
-    (↑(available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))) : ℕ) →
-  originalPrefix.series.data.kind
-     (available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))) =
+  (0 : ℕ) < (↑(available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))) : ℕ) →
+  originalPrefix.series.data.kind (available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))) =
     some TashkinovExtensionKind.PE →
-  ∀ (oldi : Fin originalPrefix.rounds)
-   (oldChoice :
-    MaximumDefectiveChoice G e0
+  ∀ (oldi : Fin originalPrefix.rounds) (oldChoice : MaximumDefectiveChoice G e0
      (originalPrefix.series.data.tree oldi.succ.castSucc)
      (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
      (originalPrefix.series.data.coloring oldi.castSucc))
@@ -226,812 +170,300 @@ private abbrev positivePrefixContradictionStatement.{u_1, u_2} : Prop :=
     oldChoice.selected oldChoice.vertex oldGamma →
   ∀ (oldSecond : PartialEdgeColoring E k),
   IsProperEdgeColoring G oldSecond →
-  StableColoring (originalPrefix.series.data.tree oldi.succ.castSucc)
-    (insert oldChoice.color
+  StableColoring (originalPrefix.series.data.tree oldi.succ.castSucc) (insert oldChoice.color
      (TashkinovStoredColors originalPrefix.series.data oldi.castSucc))
     oldChoice.selected oldSecond →
   originalPrefix.series.data.coloring oldi.succ =
-    TwoColorComponentSwap G oldSecond oldGamma oldChoice.color
-     (Sum.inl oldChoice.vertex) →
-  IsProperEdgeColoring G
-    (originalPrefix.series.data.coloring oldi.succ) →
-  IsOneEdgeUncolored (originalPrefix.series.data.coloring oldi.succ)
-    e0 →
-  originalPrefix.series.data.stored oldi.succ =
-    { oldChoice.color, oldGamma } →
-  originalPrefix.series.data.connectingEdges oldi.succ =
-    { oldChoice.edge } →
-  originalPrefix.series.data.kind oldi.succ =
-    some TashkinovExtensionKind.PE →
-  originalPrefix.series.data.chosenVertex oldi.succ =
-    some oldChoice.vertex →
-  originalPrefix.series.data.delta oldi.succ =
-    some oldChoice.color →
+    TwoColorComponentSwap G oldSecond oldGamma oldChoice.color (Sum.inl oldChoice.vertex) →
+  IsProperEdgeColoring G (originalPrefix.series.data.coloring oldi.succ) →
+  IsOneEdgeUncolored (originalPrefix.series.data.coloring oldi.succ) e0 →
+  originalPrefix.series.data.stored oldi.succ = { oldChoice.color, oldGamma } →
+  originalPrefix.series.data.connectingEdges oldi.succ = { oldChoice.edge } →
+  originalPrefix.series.data.kind oldi.succ = some TashkinovExtensionKind.PE →
+  originalPrefix.series.data.chosenVertex oldi.succ = some oldChoice.vertex →
+  originalPrefix.series.data.delta oldi.succ = some oldChoice.color →
   originalPrefix.series.data.gamma oldi.succ = some oldGamma →
-  (available.earlier :
-     Fin (originalPrefix.rounds + (1 : ℕ))) =
-    oldi.succ →
-  oldi.succ =
-    (available.earlier :
-     Fin (originalPrefix.rounds + (1 : ℕ))) →
+  (available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))) = oldi.succ →
+  oldi.succ = (available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))) →
   ∀ (newi : Fin originalPrefix.rounds),
-  IsProperEdgeColoring G
-    (corr.replacementSeries.data.coloring newi.castSucc) →
-  IsOneEdgeUncolored
-    (corr.replacementSeries.data.coloring newi.castSucc)
-    e0 →
-  ColoredVertexSetClosed G
-    (corr.replacementSeries.data.coloring newi.castSucc)
-    (TreeSequenceVertexSet
-     (corr.replacementSeries.data.tree
-      newi.succ.castSucc)) →
-  ¬ColoredVertexSetStronglyClosed G
-     (corr.replacementSeries.data.coloring
-      newi.castSucc)
-     (TreeSequenceVertexSet
-      (corr.replacementSeries.data.tree
-       newi.succ.castSucc)) →
-  ¬Nonempty
-     (RevisitingExtensionCertificate
-      corr.replacementSeries.data newi.castSucc) →
-  ∀
-   (newChoicePE :
-    MaximumDefectiveChoice G e0
-     (corr.replacementSeries.data.tree
+  IsProperEdgeColoring G (corr.replacementSeries.data.coloring newi.castSucc) →
+  IsOneEdgeUncolored (corr.replacementSeries.data.coloring newi.castSucc) e0 →
+  ColoredVertexSetClosed G (corr.replacementSeries.data.coloring newi.castSucc)
+    (TreeSequenceVertexSet (corr.replacementSeries.data.tree newi.succ.castSucc)) →
+  ¬ColoredVertexSetStronglyClosed G (corr.replacementSeries.data.coloring newi.castSucc)
+     (TreeSequenceVertexSet (corr.replacementSeries.data.tree newi.succ.castSucc)) →
+  ¬Nonempty (RevisitingExtensionCertificate corr.replacementSeries.data newi.castSucc) →
+  ∀ (newChoicePE : MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree
       newi.succ.castSucc)
-     (TashkinovStoredColors
-      corr.replacementSeries.data newi.castSucc)
-     (corr.replacementSeries.data.coloring
-      newi.castSucc)),
-  (∃ (rho : PartialEdgeColoring E k),
-    IsProperEdgeColoring G rho ∧
-     IsOneEdgeUncolored rho e0 ∧
-      StableColoring
-        (corr.replacementSeries.data.tree
-         newi.succ.castSucc)
-        (insert newChoicePE.color
-         (TashkinovStoredColors
-          corr.replacementSeries.data
+     (TashkinovStoredColors corr.replacementSeries.data newi.castSucc)
+     (corr.replacementSeries.data.coloring newi.castSucc)),
+  (∃ (rho : PartialEdgeColoring E k), IsProperEdgeColoring G rho ∧ IsOneEdgeUncolored rho e0 ∧
+      StableColoring (corr.replacementSeries.data.tree newi.succ.castSucc)
+        (insert newChoicePE.color (TashkinovStoredColors corr.replacementSeries.data
           newi.castSucc))
         newChoicePE.selected rho ∧
-       ¬Disjoint
-         (MissingColors G rho
-          newChoicePE.otherEndpoint)
-         (TreeMissingColors rho
-          (corr.replacementSeries.data.tree
-           newi.succ.castSucc))) →
+       ¬Disjoint (MissingColors G rho newChoicePE.otherEndpoint) (TreeMissingColors rho
+          (corr.replacementSeries.data.tree newi.succ.castSucc))) →
   ∀ (newGamma : Fin k),
-  ParallelExtensionColor
-    corr.replacementSeries.data newi.castSucc
-    newChoicePE.selected newChoicePE.vertex
-    newGamma →
+  ParallelExtensionColor corr.replacementSeries.data newi.castSucc
+    newChoicePE.selected newChoicePE.vertex newGamma →
   ∀ (newSecond : PartialEdgeColoring E k),
   IsProperEdgeColoring G newSecond →
-  StableColoring
-    (corr.replacementSeries.data.tree
-     newi.succ.castSucc)
-    (insert newChoicePE.color
-     (TashkinovStoredColors
-      corr.replacementSeries.data
-      newi.castSucc))
+  StableColoring (corr.replacementSeries.data.tree newi.succ.castSucc) (insert newChoicePE.color
+     (TashkinovStoredColors corr.replacementSeries.data newi.castSucc))
     newChoicePE.selected newSecond →
-  TreeExit
-    (corr.replacementSeries.data.tree
-     newi.succ.castSucc)
-    newSecond newGamma newChoicePE.color
-    newChoicePE.vertex →
-  corr.replacementSeries.data.coloring
-     newi.succ =
-    TwoColorComponentSwap G newSecond
-     newGamma newChoicePE.color
-     (Sum.inl newChoicePE.vertex) →
-  IsProperEdgeColoring G
-    (corr.replacementSeries.data.coloring
-     newi.succ) →
-  IsOneEdgeUncolored
-    (corr.replacementSeries.data.coloring
-     newi.succ)
-    e0 →
-  corr.replacementSeries.data.stored
-     newi.succ =
-    { newChoicePE.color, newGamma } →
-  corr.replacementSeries.data.connectingEdges
-     newi.succ =
-    { newChoicePE.edge } →
-  corr.replacementSeries.data.kind
-     newi.succ =
-    some TashkinovExtensionKind.PE →
-  corr.replacementSeries.data.chosenVertex
-     newi.succ =
-    some newChoicePE.vertex →
-  corr.replacementSeries.data.outsideVertex
-     newi.succ =
-    some newChoicePE.otherEndpoint →
-  corr.replacementSeries.data.delta
-     newi.succ =
-    some newChoicePE.color →
-  corr.replacementSeries.data.gamma
-     newi.succ =
-    some newGamma →
-  TashkinovClosure
-    (corr.replacementSeries.data.coloring
-     newi.succ)
-    (corr.replacementSeries.data.tree
-     newi.succ.castSucc)
-    (corr.replacementSeries.data.tree
-     newi.succ.succ) →
-  TreeSequenceInitialSegment
-    (corr.replacementSeries.data.tree
-     newi.succ.castSucc)
-    (corr.replacementSeries.data.tree
-     newi.succ.succ) →
-  (corr.replacementSeries.data.tree
-      newi.succ.castSucc).length <
-    (corr.replacementSeries.data.tree
+  TreeExit (corr.replacementSeries.data.tree newi.succ.castSucc)
+    newSecond newGamma newChoicePE.color newChoicePE.vertex →
+  corr.replacementSeries.data.coloring newi.succ = TwoColorComponentSwap G newSecond
+     newGamma newChoicePE.color (Sum.inl newChoicePE.vertex) →
+  IsProperEdgeColoring G (corr.replacementSeries.data.coloring newi.succ) →
+  IsOneEdgeUncolored (corr.replacementSeries.data.coloring newi.succ) e0 →
+  corr.replacementSeries.data.stored newi.succ = { newChoicePE.color, newGamma } →
+  corr.replacementSeries.data.connectingEdges newi.succ = { newChoicePE.edge } →
+  corr.replacementSeries.data.kind newi.succ = some TashkinovExtensionKind.PE →
+  corr.replacementSeries.data.chosenVertex newi.succ = some newChoicePE.vertex →
+  corr.replacementSeries.data.outsideVertex newi.succ = some newChoicePE.otherEndpoint →
+  corr.replacementSeries.data.delta newi.succ = some newChoicePE.color →
+  corr.replacementSeries.data.gamma newi.succ = some newGamma →
+  TashkinovClosure (corr.replacementSeries.data.coloring newi.succ)
+    (corr.replacementSeries.data.tree newi.succ.castSucc)
+    (corr.replacementSeries.data.tree newi.succ.succ) →
+  TreeSequenceInitialSegment (corr.replacementSeries.data.tree newi.succ.castSucc)
+    (corr.replacementSeries.data.tree newi.succ.succ) →
+  (corr.replacementSeries.data.tree newi.succ.castSucc).length < (corr.replacementSeries.data.tree
       newi.succ.succ).length →
-  (available.earlier :
-     Fin
-      (originalPrefix.rounds +
-       (1 : ℕ))) =
-    newi.succ →
+  (available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))) = newi.succ →
   False
 
 private abbrev positivePrefixColorIdentificationStatement.{u_1, u_2} : Prop :=
- open scoped Classical Sym2 in
-  ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq E]
-   (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
-   (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
-   (ett : ExtendedTashkinovTree G k e0 input T generating) (hroundLarge : 1 < ett.rounds),
-  (
-  ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
-   {generating' : PartialEdgeColoring E k}
-   (lower : ExtendedTashkinovTree G k e0 input' T' generating'),
-  0 < lower.rounds →
-  lower.rounds < ett.rounds →
-  MaximumProperty lower →
-  (
-  let n : Fin (lower.rounds + 1) := Fin.last lower.rounds;
-  let Tnext : TreeSequence G e0 := lower.series.data.tree (Fin.last (lower.rounds + 1));
-  ∀ (sigma : PartialEdgeColoring E k),
-  IsProperEdgeColoring G sigma →
-  IsOneEdgeUncolored sigma e0 →
-  StableColoring Tnext (TashkinovStoredColors lower.series.data n)
-    (lower.series.data.coloring n) sigma →
-  ∀ (alpha beta : Fin k),
-  alpha ∈ TreeMissingColors sigma Tnext ∨ beta ∈ TreeMissingColors sigma Tnext →
-  TreeInterchangeable G Tnext sigma alpha beta) ∧
-  let n : Fin (lower.rounds + 1) := Fin.last lower.rounds;
-  let Tn : TreeSequence G e0 := lower.series.data.tree n.castSucc;
-  ∀ (v : V) (gamma delta : Fin k),
-  lower.series.data.kind n = some TashkinovExtensionKind.PE →
-  lower.series.data.chosenVertex n = some v →
-  lower.series.data.gamma n = some gamma →
-  lower.series.data.delta n = some delta →
-  ∀ (sigma : PartialEdgeColoring E k),
-  IsProperEdgeColoring G sigma →
-  IsOneEdgeUncolored sigma e0 →
-  StableColoring Tn (TashkinovStoredColors lower.series.data n)
-    (lower.series.data.coloring n) sigma →
-  ∀ w ∈ TreeSequenceVertexSet Tn,
-   Sum.inl w ∈ TwoColorComponent G sigma gamma delta (Sum.inl v) ↔ w = v) →
-  let q : Fin ett.rounds :=
-   (⟨ett.rounds - 1,
-     Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-    Fin ett.rounds);
+  open scoped Classical Sym2 in
+  ∀ {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq E]
+    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
+    (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
+    (ett : ExtendedTashkinovTree G k e0 input T generating) (hroundLarge : 1 < ett.rounds),
+  (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0} {generating' :
+    PartialEdgeColoring E k} (lower : ExtendedTashkinovTree G k e0 input' T' generating'), 0 <
+    lower.rounds → lower.rounds < ett.rounds → MaximumProperty lower →
+    (let n : Fin (lower.rounds + 1) := Fin.last lower.rounds;
+    let Tnext : TreeSequence G e0 := lower.series.data.tree (Fin.last (lower.rounds + 1)); ∀
+      (sigma : PartialEdgeColoring E k), IsProperEdgeColoring G sigma → IsOneEdgeUncolored sigma
+      e0 → StableColoring Tnext (TashkinovStoredColors lower.series.data n)
+      (lower.series.data.coloring n) sigma → ∀ (alpha beta : Fin k), alpha ∈ TreeMissingColors
+      sigma Tnext ∨ beta ∈ TreeMissingColors sigma Tnext → TreeInterchangeable G Tnext sigma alpha
+      beta) ∧
+    let n : Fin (lower.rounds + 1) := Fin.last lower.rounds;
+    let Tn : TreeSequence G e0 := lower.series.data.tree n.castSucc; ∀ (v : V) (gamma delta : Fin
+      k), lower.series.data.kind n = some TashkinovExtensionKind.PE →
+      lower.series.data.chosenVertex n = some v → lower.series.data.gamma n = some gamma →
+      lower.series.data.delta n = some delta → ∀ (sigma : PartialEdgeColoring E k),
+      IsProperEdgeColoring G sigma → IsOneEdgeUncolored sigma e0 → StableColoring Tn
+      (TashkinovStoredColors lower.series.data n) (lower.series.data.coloring n) sigma → ∀ w ∈
+      TreeSequenceVertexSet Tn, Sum.inl w ∈ TwoColorComponent G sigma gamma delta (Sum.inl v) ↔ w
+      = v) →
+  let q : Fin ett.rounds := (⟨ett.rounds - 1, by omega⟩ : Fin ett.rounds);
   ∀ (sigmaPrev : PartialEdgeColoring E k),
   IsProperEdgeColoring G sigmaPrev →
   IsOneEdgeUncolored sigmaPrev e0 →
-  IsProperEdgeColoring G
-    (ett.series.data.coloring
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-       Fin ett.rounds).castSucc) →
-  IsOneEdgeUncolored
-    (ett.series.data.coloring
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-       Fin ett.rounds).castSucc)
-    e0 →
-  StableColoring
-    (ett.series.data.tree
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-       Fin ett.rounds).succ.castSucc)
-    (TashkinovStoredColors ett.series.data
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-       Fin ett.rounds).castSucc)
-    (ett.series.data.coloring
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-       Fin ett.rounds).castSucc)
-    sigmaPrev →
-  ∀
-   (originalPrefix :
-    ExtendedTashkinovTree G k e0 input (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-     (ett.series.data.coloring
-      (⟨ett.rounds - 1,
-         Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-        Fin ett.rounds).castSucc))
-   (hr : originalPrefix.rounds = ett.rounds - 1),
+  IsProperEdgeColoring G (ett.series.data.coloring (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).castSucc) →
+  IsOneEdgeUncolored (ett.series.data.coloring (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).castSucc) e0 →
+  StableColoring (ett.series.data.tree (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).succ.castSucc) (TashkinovStoredColors ett.series.data (⟨ett.rounds - 1, by omega⟩
+    : Fin ett.rounds).castSucc) (ett.series.data.coloring (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).castSucc) sigmaPrev →
+  ∀ (originalPrefix : ExtendedTashkinovTree G k e0 input (ett.series.data.tree (Fin.last
+      ett.rounds).castSucc) (ett.series.data.coloring (⟨ett.rounds - 1, by omega⟩ : Fin
+      ett.rounds).castSucc)) (hr : originalPrefix.rounds = ett.rounds - 1),
   MaximumProperty originalPrefix →
-  (
-  ∀ (i : Fin (originalPrefix.rounds + 2)),
-  originalPrefix.series.data.tree i =
-   ett.series.data.tree
-    (Fin.castLE
-     (Decidable.byContradiction fun (a : ¬originalPrefix.rounds + 2 ≤ ett.rounds + 2) ↦
-      (by omega))
-     i)) →
-  (
-  ∀ (i : Fin (originalPrefix.rounds + 1)),
-  originalPrefix.series.data.coloring i =
-    ett.series.data.coloring
-     (Fin.castLE
-      (Decidable.byContradiction
-       fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-      i) ∧
-   originalPrefix.series.data.stored i =
-     ett.series.data.stored
-      (Fin.castLE
-       (Decidable.byContradiction
-        fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-       i) ∧
-    originalPrefix.series.data.connectingEdges i =
-      ett.series.data.connectingEdges
-       (Fin.castLE
-        (Decidable.byContradiction
-         fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-        i) ∧
-     originalPrefix.series.data.kind i =
-       ett.series.data.kind
-        (Fin.castLE
-         (Decidable.byContradiction
-          fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-         i) ∧
-      TashkinovStoredColors originalPrefix.series.data i =
-       TashkinovStoredColors ett.series.data
-        (Fin.castLE
-         (Decidable.byContradiction
-          fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-         i)) →
-  ∀
-   (corr :
-    CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
-     (ett.series.data.tree (Fin.last ett.rounds).castSucc)),
+  (∀ (i : Fin (originalPrefix.rounds + 2)), originalPrefix.series.data.tree i =
+    ett.series.data.tree (Fin.castLE (by omega) i)) →
+  (∀ (i : Fin (originalPrefix.rounds + 1)), originalPrefix.series.data.coloring i =
+    ett.series.data.coloring (Fin.castLE (by omega) i) ∧ originalPrefix.series.data.stored i =
+    ett.series.data.stored (Fin.castLE (by omega) i) ∧ originalPrefix.series.data.connectingEdges
+    i = ett.series.data.connectingEdges (Fin.castLE (by omega) i) ∧
+    originalPrefix.series.data.kind i = ett.series.data.kind (Fin.castLE (by omega) i) ∧
+    TashkinovStoredColors originalPrefix.series.data i = TashkinovStoredColors ett.series.data
+    (Fin.castLE (by omega) i)) →
+  ∀ (corr : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
+      (ett.series.data.tree (Fin.last ett.rounds).castSucc)),
   MaximumProperty corr.replacementETT →
-  ¬Nonempty
-     (RevisitingExtensionCertificate ett.series.data
-      (⟨ett.rounds - 1,
-         Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦
-          (by omega)⟩ :
-        Fin ett.rounds).castSucc) →
-  (⟨ett.rounds - 1,
-       Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦
-        (by omega)⟩ :
-      Fin ett.rounds).succ =
-    Fin.last ett.rounds →
-  let replacementLast : Fin (originalPrefix.rounds + 1) :=
-   Fin.last originalPrefix.rounds;
+  ¬Nonempty (RevisitingExtensionCertificate ett.series.data (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).castSucc) →
+  (⟨ett.rounds - 1, by omega⟩ : Fin ett.rounds).succ = Fin.last ett.rounds →
+  let replacementLast : Fin (originalPrefix.rounds + 1) := Fin.last originalPrefix.rounds;
   corr.replacementSeries.data.coloring replacementLast = sigmaPrev →
   0 < originalPrefix.rounds →
-  Fin.castLE
-     (Decidable.byContradiction
-      fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-     replacementLast =
-    (⟨ett.rounds - 1,
-       Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦
-        (by omega)⟩ :
-      Fin ett.rounds).castSucc →
-  corr.replacementSeries.data.tree replacementLast.succ =
-    ett.series.data.tree
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦
-         (by omega)⟩ :
-       Fin ett.rounds).succ.castSucc →
-  originalPrefix.series.data.tree replacementLast.castSucc =
-    ett.series.data.tree
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦
-         (by omega)⟩ :
-       Fin ett.rounds).castSucc.castSucc →
-  (
-  ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
-   {generating' : PartialEdgeColoring E k}
-   (base : ExtendedTashkinovTree G k e0 input' T' generating'),
-  0 < base.rounds →
-  base.rounds < ett.rounds →
-  MaximumProperty base →
-  ∀ (r : ℕ) (series : TashkinovSeries G k r e0 input'),
-  base.rounds = r →
-  base.series ≍ series →
-  ∀ (a : Fin (r + 1)) (v : V) (gamma delta : Fin k),
-  0 < (↑a : ℕ) →
-  series.data.kind a = some TashkinovExtensionKind.PE →
-  series.data.chosenVertex a = some v →
-  series.data.gamma a = some gamma →
-  series.data.delta a = some delta →
-  IsProperEdgeColoring G (series.data.coloring a) →
-  IsOneEdgeUncolored (series.data.coloring a) e0 →
-  ∀ w ∈ TreeSequenceVertexSet (series.data.tree a.castSucc),
-   Sum.inl w ∈
-     TwoColorComponent G (series.data.coloring a) gamma delta
-      (Sum.inl v) ↔
-    w = v) →
-  ∀
-   (available :
-    RevisitingExtensionCertificate corr.replacementSeries.data
-     replacementLast),
+  Fin.castLE (by omega) replacementLast = (⟨ett.rounds - 1, by omega⟩ : Fin ett.rounds).castSucc →
+  corr.replacementSeries.data.tree replacementLast.succ = ett.series.data.tree (⟨ett.rounds - 1,
+    by omega⟩ : Fin ett.rounds).succ.castSucc →
+  originalPrefix.series.data.tree replacementLast.castSucc = ett.series.data.tree (⟨ett.rounds -
+    1, by omega⟩ : Fin ett.rounds).castSucc.castSucc →
+  (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0} {generating' :
+    PartialEdgeColoring E k} (base : ExtendedTashkinovTree G k e0 input' T' generating'), 0 <
+    base.rounds → base.rounds < ett.rounds → MaximumProperty base → ∀ (r : ℕ) (series :
+    TashkinovSeries G k r e0 input'), base.rounds = r → base.series ≍ series → ∀ (a : Fin (r + 1))
+    (v : V) (gamma delta : Fin k), 0 < (↑a : ℕ) → series.data.kind a = some
+    TashkinovExtensionKind.PE → series.data.chosenVertex a = some v → series.data.gamma a = some
+    gamma → series.data.delta a = some delta → IsProperEdgeColoring G (series.data.coloring a) →
+    IsOneEdgeUncolored (series.data.coloring a) e0 → ∀ w ∈ TreeSequenceVertexSet (series.data.tree
+    a.castSucc), Sum.inl w ∈ TwoColorComponent G (series.data.coloring a) gamma delta (Sum.inl v)
+    ↔ w = v) →
+  ∀ (available : RevisitingExtensionCertificate corr.replacementSeries.data replacementLast),
   let earlierPrefix : Fin (originalPrefix.rounds + 1) := available.earlier;
   0 < (↑earlierPrefix : ℕ) →
-  originalPrefix.series.data.kind earlierPrefix =
-    some TashkinovExtensionKind.PE →
+  originalPrefix.series.data.kind earlierPrefix = some TashkinovExtensionKind.PE →
   ∀ (oldi : Fin originalPrefix.rounds)
-   (oldChoice :
-    MaximumDefectiveChoice G e0
-     (originalPrefix.series.data.tree oldi.succ.castSucc)
-     (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
-     (originalPrefix.series.data.coloring oldi.castSucc))
-   (oldGamma : Fin k),
-  ParallelExtensionColor originalPrefix.series.data oldi.castSucc
-    oldChoice.selected oldChoice.vertex oldGamma →
+    (oldChoice : MaximumDefectiveChoice G e0 (originalPrefix.series.data.tree oldi.succ.castSucc)
+      (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
+      (originalPrefix.series.data.coloring oldi.castSucc)) (oldGamma : Fin k),
+  ParallelExtensionColor originalPrefix.series.data oldi.castSucc oldChoice.selected
+    oldChoice.vertex oldGamma →
   ∀ (oldSecond : PartialEdgeColoring E k),
   IsProperEdgeColoring G oldSecond →
-  StableColoring (originalPrefix.series.data.tree oldi.succ.castSucc)
-    (insert oldChoice.color
-     (TashkinovStoredColors originalPrefix.series.data oldi.castSucc))
-    oldChoice.selected oldSecond →
-  originalPrefix.series.data.coloring oldi.succ =
-    TwoColorComponentSwap G oldSecond oldGamma oldChoice.color
-     (Sum.inl oldChoice.vertex) →
-  IsProperEdgeColoring G
-    (originalPrefix.series.data.coloring oldi.succ) →
-  IsOneEdgeUncolored (originalPrefix.series.data.coloring oldi.succ)
-    e0 →
-  originalPrefix.series.data.stored oldi.succ =
-    { oldChoice.color, oldGamma } →
-  originalPrefix.series.data.connectingEdges oldi.succ =
-    { oldChoice.edge } →
-  originalPrefix.series.data.kind oldi.succ =
-    some TashkinovExtensionKind.PE →
-  originalPrefix.series.data.chosenVertex oldi.succ =
-    some oldChoice.vertex →
-  originalPrefix.series.data.delta oldi.succ =
-    some oldChoice.color →
+  StableColoring (originalPrefix.series.data.tree oldi.succ.castSucc) (insert oldChoice.color
+    (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)) oldChoice.selected oldSecond
+    →
+  originalPrefix.series.data.coloring oldi.succ = TwoColorComponentSwap G oldSecond oldGamma
+    oldChoice.color (Sum.inl oldChoice.vertex) →
+  IsProperEdgeColoring G (originalPrefix.series.data.coloring oldi.succ) →
+  IsOneEdgeUncolored (originalPrefix.series.data.coloring oldi.succ) e0 →
+  originalPrefix.series.data.stored oldi.succ = { oldChoice.color, oldGamma } →
+  originalPrefix.series.data.connectingEdges oldi.succ = { oldChoice.edge } →
+  originalPrefix.series.data.kind oldi.succ = some TashkinovExtensionKind.PE →
+  originalPrefix.series.data.chosenVertex oldi.succ = some oldChoice.vertex →
+  originalPrefix.series.data.delta oldi.succ = some oldChoice.color →
   originalPrefix.series.data.gamma oldi.succ = some oldGamma →
   earlierPrefix = oldi.succ →
   oldi.succ = earlierPrefix →
-  ∀ (newGamma : Fin k)
-   (newSecond : PartialEdgeColoring E k),
+  ∀ (newGamma : Fin k) (newSecond : PartialEdgeColoring E k),
   IsProperEdgeColoring G newSecond →
-  IsProperEdgeColoring G
-    (corr.replacementSeries.data.coloring
-     oldi.castSucc) →
-  IsOneEdgeUncolored
-    (corr.replacementSeries.data.coloring oldi.castSucc)
-    e0 →
-  ColoredVertexSetClosed G
-    (corr.replacementSeries.data.coloring
-     oldi.castSucc)
-    (TreeSequenceVertexSet
-     (corr.replacementSeries.data.tree
-      oldi.succ.castSucc)) →
-  ¬ColoredVertexSetStronglyClosed G
-     (corr.replacementSeries.data.coloring
-      oldi.castSucc)
-     (TreeSequenceVertexSet
-      (corr.replacementSeries.data.tree
-       oldi.succ.castSucc)) →
-  ¬Nonempty
-     (RevisitingExtensionCertificate
-      corr.replacementSeries.data oldi.castSucc) →
-  ∀
-   (newChoicePE :
-    MaximumDefectiveChoice G e0
-     (corr.replacementSeries.data.tree
-      oldi.succ.castSucc)
-     (TashkinovStoredColors
-      corr.replacementSeries.data oldi.castSucc)
-     (corr.replacementSeries.data.coloring
-      oldi.castSucc)),
-  (∃ (rho : PartialEdgeColoring E k),
-    IsProperEdgeColoring G rho ∧
-     IsOneEdgeUncolored rho e0 ∧
-      StableColoring
-        (corr.replacementSeries.data.tree
-         oldi.succ.castSucc)
-        (insert newChoicePE.color
-         (TashkinovStoredColors
-          corr.replacementSeries.data
-          oldi.castSucc))
-        newChoicePE.selected rho ∧
-       ¬Disjoint
-         (MissingColors G rho
-          newChoicePE.otherEndpoint)
-         (TreeMissingColors rho
-          (corr.replacementSeries.data.tree
-           oldi.succ.castSucc))) →
-  ParallelExtensionColor
-    corr.replacementSeries.data oldi.castSucc
-    newChoicePE.selected newChoicePE.vertex
-    newGamma →
-  StableColoring
-    (corr.replacementSeries.data.tree
-     oldi.succ.castSucc)
-    (insert newChoicePE.color
-     (TashkinovStoredColors
-      corr.replacementSeries.data oldi.castSucc))
-    newChoicePE.selected newSecond →
-  TreeExit
-    (corr.replacementSeries.data.tree
-     oldi.succ.castSucc)
-    newSecond newGamma newChoicePE.color
-    newChoicePE.vertex →
-  corr.replacementSeries.data.coloring
-     oldi.succ =
-    TwoColorComponentSwap G newSecond newGamma
-     newChoicePE.color
-     (Sum.inl newChoicePE.vertex) →
-  IsProperEdgeColoring G
-    (corr.replacementSeries.data.coloring
-     oldi.succ) →
-  IsOneEdgeUncolored
-    (corr.replacementSeries.data.coloring
-     oldi.succ)
-    e0 →
-  corr.replacementSeries.data.stored
-     oldi.succ =
-    { newChoicePE.color, newGamma } →
-  corr.replacementSeries.data.connectingEdges
-     oldi.succ =
-    { newChoicePE.edge } →
-  corr.replacementSeries.data.kind
-     oldi.succ =
-    some TashkinovExtensionKind.PE →
-  corr.replacementSeries.data.chosenVertex
-     oldi.succ =
-    some newChoicePE.vertex →
-  corr.replacementSeries.data.outsideVertex
-     oldi.succ =
-    some newChoicePE.otherEndpoint →
-  corr.replacementSeries.data.delta
-     oldi.succ =
-    some newChoicePE.color →
-  corr.replacementSeries.data.gamma
-     oldi.succ =
-    some newGamma →
-  TashkinovClosure
-    (corr.replacementSeries.data.coloring
-     oldi.succ)
-    (corr.replacementSeries.data.tree
-     oldi.succ.castSucc)
-    (corr.replacementSeries.data.tree
-     oldi.succ.succ) →
-  TreeSequenceInitialSegment
-    (corr.replacementSeries.data.tree
-     oldi.succ.castSucc)
-    (corr.replacementSeries.data.tree
-     oldi.succ.succ) →
-  (corr.replacementSeries.data.tree
-      oldi.succ.castSucc).length <
-    (corr.replacementSeries.data.tree
-      oldi.succ.succ).length →
+  IsProperEdgeColoring G (corr.replacementSeries.data.coloring oldi.castSucc) →
+  IsOneEdgeUncolored (corr.replacementSeries.data.coloring oldi.castSucc) e0 →
+  ColoredVertexSetClosed G (corr.replacementSeries.data.coloring oldi.castSucc)
+    (TreeSequenceVertexSet (corr.replacementSeries.data.tree oldi.succ.castSucc)) →
+  ¬ColoredVertexSetStronglyClosed G (corr.replacementSeries.data.coloring oldi.castSucc)
+    (TreeSequenceVertexSet (corr.replacementSeries.data.tree oldi.succ.castSucc)) →
+  ¬Nonempty (RevisitingExtensionCertificate corr.replacementSeries.data oldi.castSucc) →
+  ∀ (newChoicePE : MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree
+      oldi.succ.castSucc) (TashkinovStoredColors corr.replacementSeries.data oldi.castSucc)
+      (corr.replacementSeries.data.coloring oldi.castSucc)),
+  (∃ (rho : PartialEdgeColoring E k), IsProperEdgeColoring G rho ∧ IsOneEdgeUncolored rho e0 ∧
+    StableColoring (corr.replacementSeries.data.tree oldi.succ.castSucc) (insert newChoicePE.color
+    (TashkinovStoredColors corr.replacementSeries.data oldi.castSucc)) newChoicePE.selected rho ∧
+    ¬Disjoint (MissingColors G rho newChoicePE.otherEndpoint) (TreeMissingColors rho
+    (corr.replacementSeries.data.tree oldi.succ.castSucc))) →
+  ParallelExtensionColor corr.replacementSeries.data oldi.castSucc newChoicePE.selected
+    newChoicePE.vertex newGamma →
+  StableColoring (corr.replacementSeries.data.tree oldi.succ.castSucc) (insert newChoicePE.color
+    (TashkinovStoredColors corr.replacementSeries.data oldi.castSucc)) newChoicePE.selected
+    newSecond →
+  TreeExit (corr.replacementSeries.data.tree oldi.succ.castSucc) newSecond newGamma
+    newChoicePE.color newChoicePE.vertex →
+  corr.replacementSeries.data.coloring oldi.succ = TwoColorComponentSwap G newSecond newGamma
+    newChoicePE.color (Sum.inl newChoicePE.vertex) →
+  IsProperEdgeColoring G (corr.replacementSeries.data.coloring oldi.succ) →
+  IsOneEdgeUncolored (corr.replacementSeries.data.coloring oldi.succ) e0 →
+  corr.replacementSeries.data.stored oldi.succ = { newChoicePE.color, newGamma } →
+  corr.replacementSeries.data.connectingEdges oldi.succ = { newChoicePE.edge } →
+  corr.replacementSeries.data.kind oldi.succ = some TashkinovExtensionKind.PE →
+  corr.replacementSeries.data.chosenVertex oldi.succ = some newChoicePE.vertex →
+  corr.replacementSeries.data.outsideVertex oldi.succ = some newChoicePE.otherEndpoint →
+  corr.replacementSeries.data.delta oldi.succ = some newChoicePE.color →
+  corr.replacementSeries.data.gamma oldi.succ = some newGamma →
+  TashkinovClosure (corr.replacementSeries.data.coloring oldi.succ)
+    (corr.replacementSeries.data.tree oldi.succ.castSucc) (corr.replacementSeries.data.tree
+    oldi.succ.succ) →
+  TreeSequenceInitialSegment (corr.replacementSeries.data.tree oldi.succ.castSucc)
+    (corr.replacementSeries.data.tree oldi.succ.succ) →
+  (corr.replacementSeries.data.tree oldi.succ.castSucc).length < (corr.replacementSeries.data.tree
+    oldi.succ.succ).length →
   earlierPrefix = oldi.succ →
   oldi.succ = earlierPrefix →
-  ∀
-   (hbaseTree :
-    corr.replacementSeries.data.tree
-      oldi.succ.castSucc =
-     originalPrefix.series.data.tree
-      oldi.succ.castSucc),
-  let oldChoiceOnNew :
-   MaximumDefectiveChoice G e0
-    (corr.replacementSeries.data.tree
-     oldi.succ.castSucc)
-    (TashkinovStoredColors
-     originalPrefix.series.data
-     oldi.castSucc)
-    (originalPrefix.series.data.coloring
-     oldi.castSucc) :=
-   Eq.symm hbaseTree ▸
-    oldChoice;
-  (
-  ∀ {A B : TreeSequence G e0}
-   (hAB : A = B)
-   (C : Finset (Fin k))
-   (phi :
-    PartialEdgeColoring E k)
-   (ch :
-    MaximumDefectiveChoice G
-     e0 A C phi),
-  (hAB ▸ ch).edge = ch.edge ∧
-   (hAB ▸ ch).vertex =
-     ch.vertex ∧
-    (hAB ▸
-        ch).otherEndpoint =
-      ch.otherEndpoint ∧
-     (hAB ▸ ch).color =
-      ch.color) →
-  (Eq.symm hbaseTree ▸
-       oldChoice).edge =
-     oldChoice.edge ∧
-    (Eq.symm hbaseTree ▸
-        oldChoice).vertex =
-      oldChoice.vertex ∧
-     (Eq.symm hbaseTree ▸
-         oldChoice).otherEndpoint =
-       oldChoice.otherEndpoint ∧
-      (Eq.symm hbaseTree ▸
-         oldChoice).color =
-       oldChoice.color →
-  oldChoiceOnNew.edge =
-    oldChoice.edge →
-  oldChoiceOnNew.vertex =
+  ∀ (hbaseTree : corr.replacementSeries.data.tree oldi.succ.castSucc =
+      originalPrefix.series.data.tree oldi.succ.castSucc),
+  let oldChoiceOnNew : MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree
+    oldi.succ.castSucc) (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
+    (originalPrefix.series.data.coloring oldi.castSucc) := Eq.symm hbaseTree ▸ oldChoice;
+  (∀ {A B : TreeSequence G e0} (hAB : A = B) (C : Finset (Fin k)) (phi : PartialEdgeColoring E k)
+    (ch : MaximumDefectiveChoice G e0 A C phi), (hAB ▸ ch).edge = ch.edge ∧ (hAB ▸ ch).vertex =
+    ch.vertex ∧ (hAB ▸ ch).otherEndpoint = ch.otherEndpoint ∧ (hAB ▸ ch).color = ch.color) →
+  (Eq.symm hbaseTree ▸ oldChoice).edge = oldChoice.edge ∧
+  (Eq.symm hbaseTree ▸ oldChoice).vertex = oldChoice.vertex ∧
+  (Eq.symm hbaseTree ▸ oldChoice).otherEndpoint = oldChoice.otherEndpoint ∧
+  (Eq.symm hbaseTree ▸ oldChoice).color = oldChoice.color →
+  oldChoiceOnNew.edge = oldChoice.edge →
+  oldChoiceOnNew.vertex = oldChoice.vertex →
+  oldChoiceOnNew.otherEndpoint = oldChoice.otherEndpoint →
+  oldChoiceOnNew.color = oldChoice.color →
+  ({oldChoiceOnNew.edge} : Finset E) = { newChoicePE.edge } →
+  ({oldChoiceOnNew.color, oldGamma} : Finset (Fin k)) = { newChoicePE.color, newGamma } →
+  newChoicePE.edge = oldChoiceOnNew.edge →
+  s(oldChoiceOnNew.vertex, oldChoiceOnNew.otherEndpoint) = s(newChoicePE.vertex,
+    newChoicePE.otherEndpoint) →
+  newChoicePE.vertex = oldChoiceOnNew.vertex →
+  newChoicePE.otherEndpoint = oldChoiceOnNew.otherEndpoint →
+  (∀ (X : TreeSequence G e0) (C : Finset (Fin k)) (phi : PartialEdgeColoring E k) (ch :
+    MaximumDefectiveChoice G e0 X C phi) (g : Fin k) (second : PartialEdgeColoring E k),
+    IsProperEdgeColoring G second → StableColoring X (insert ch.color C) ch.selected second → g ∈
+    MissingColors G ch.selected ch.vertex →
+    have post : PartialEdgeColoring E k := TwoColorComponentSwap G second g ch.color (Sum.inl
+      ch.vertex); ch.color ∈ MissingColors G post ch.vertex ∧ g ∉ MissingColors G post ch.vertex ∧
+      g ≠ ch.color) →
+  oldChoice.color ∈ MissingColors G (originalPrefix.series.data.coloring oldi.succ)
     oldChoice.vertex →
-  oldChoiceOnNew.otherEndpoint =
-    oldChoice.otherEndpoint →
-  oldChoiceOnNew.color =
-    oldChoice.color →
-  ({oldChoiceOnNew.edge} : Finset E) =
-    {
-     newChoicePE.edge } →
-  ({oldChoiceOnNew.color, oldGamma} : Finset (Fin k)) =
-    { newChoicePE.color,
-     newGamma } →
-  newChoicePE.edge =
-    oldChoiceOnNew.edge →
-  s(oldChoiceOnNew.vertex,
-     oldChoiceOnNew.otherEndpoint) =
-    s(newChoicePE.vertex,
-     newChoicePE.otherEndpoint) →
-  newChoicePE.vertex =
-    oldChoiceOnNew.vertex →
-  newChoicePE.otherEndpoint =
-    oldChoiceOnNew.otherEndpoint →
-  (
-  ∀
-   (X :
-    TreeSequence G
-     e0)
-   (C :
-    Finset
-     (Fin k))
-   (phi :
-    PartialEdgeColoring
-     E k)
-   (ch :
-    MaximumDefectiveChoice
-     G e0 X C phi)
-   (g : Fin k)
-   (second :
-    PartialEdgeColoring
-     E k),
-  IsProperEdgeColoring
-    G second →
-  StableColoring
-    X
-    (insert
-     ch.color C)
-    ch.selected
-    second →
-  g ∈
-    MissingColors
-     G
-     ch.selected
-     ch.vertex →
-  have post :
-   PartialEdgeColoring
-    E k :=
-   TwoColorComponentSwap
-    G second g
-    ch.color
-    (Sum.inl
-     ch.vertex);
-  ch.color ∈
-    MissingColors
-     G post
-     ch.vertex ∧
-   g ∉
-     MissingColors
-      G post
-      ch.vertex ∧
-    g ≠
-     ch.color) →
-  oldChoice.color ∈
-    MissingColors
-     G
-     (originalPrefix.series.data.coloring
-      oldi.succ)
-     oldChoice.vertex →
-  oldGamma ∉
-    MissingColors
-     G
-     (originalPrefix.series.data.coloring
-      oldi.succ)
-     oldChoice.vertex →
-  oldGamma ≠
-    oldChoice.color →
-  newChoicePE.color ∈
-    MissingColors
-     G
-     (corr.replacementSeries.data.coloring
-      oldi.succ)
-     newChoicePE.vertex →
-  newGamma ∉
-    MissingColors
-     G
-     (corr.replacementSeries.data.coloring
-      oldi.succ)
-     newChoicePE.vertex →
-  newGamma ≠
-    newChoicePE.color →
+  oldGamma ∉ MissingColors G (originalPrefix.series.data.coloring oldi.succ) oldChoice.vertex →
+  oldGamma ≠ oldChoice.color →
+  newChoicePE.color ∈ MissingColors G (corr.replacementSeries.data.coloring oldi.succ)
+    newChoicePE.vertex →
+  newGamma ∉ MissingColors G (corr.replacementSeries.data.coloring oldi.succ) newChoicePE.vertex →
+  newGamma ≠ newChoicePE.color →
   False
 
-private abbrev positivePrefixReturnTransportStatement.{u_1, u_2} : Prop :=
- open scoped Classical Sym2 in
-  ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq E]
-   (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
-   (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
-   (ett : ExtendedTashkinovTree G k e0 input T generating) (hroundLarge : 1 < ett.rounds),
-  (
+/-- Interchangeability of colors missing at the last tree, and uniqueness of the chosen vertex of a
+final parallel extension, for every maximum extended tree with fewer than `rounds` rounds. -/
+private abbrev PositivePrefixLowerRoundPackage.{u_1, u_2}
+    {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq E]
+    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (rounds : ℕ) : Prop :=
+  open scoped Classical Sym2 in
   ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
-   {generating' : PartialEdgeColoring E k}
-   (lower : ExtendedTashkinovTree G k e0 input' T' generating'),
+    {generating' : PartialEdgeColoring E k}
+    (lower : ExtendedTashkinovTree G k e0 input' T' generating'),
   0 < lower.rounds →
-  lower.rounds < ett.rounds →
+  lower.rounds < rounds →
   MaximumProperty lower →
-  (
-  let n : Fin (lower.rounds + 1) := Fin.last lower.rounds;
-  let Tnext : TreeSequence G e0 := lower.series.data.tree (Fin.last (lower.rounds + 1));
-  ∀ (sigma : PartialEdgeColoring E k),
-  IsProperEdgeColoring G sigma →
-  IsOneEdgeUncolored sigma e0 →
-  StableColoring Tnext (TashkinovStoredColors lower.series.data n)
-    (lower.series.data.coloring n) sigma →
-  ∀ (alpha beta : Fin k),
-  alpha ∈ TreeMissingColors sigma Tnext ∨ beta ∈ TreeMissingColors sigma Tnext →
-  TreeInterchangeable G Tnext sigma alpha beta) ∧
-  let n : Fin (lower.rounds + 1) := Fin.last lower.rounds;
-  let Tn : TreeSequence G e0 := lower.series.data.tree n.castSucc;
-  ∀ (v : V) (gamma delta : Fin k),
-  lower.series.data.kind n = some TashkinovExtensionKind.PE →
+  (let n : Fin (lower.rounds + 1) := Fin.last lower.rounds;
+    let Tnext : TreeSequence G e0 := lower.series.data.tree (Fin.last (lower.rounds + 1)); ∀
+      (sigma : PartialEdgeColoring E k), IsProperEdgeColoring G sigma → IsOneEdgeUncolored sigma
+      e0 → StableColoring Tnext (TashkinovStoredColors lower.series.data n)
+      (lower.series.data.coloring n) sigma → ∀ (alpha beta : Fin k), alpha ∈ TreeMissingColors
+      sigma Tnext ∨ beta ∈ TreeMissingColors sigma Tnext → TreeInterchangeable G Tnext sigma alpha
+      beta) ∧
+    let n : Fin (lower.rounds + 1) := Fin.last lower.rounds;
+    let Tn : TreeSequence G e0 := lower.series.data.tree n.castSucc; ∀ (v : V) (gamma delta : Fin
+      k), lower.series.data.kind n = some TashkinovExtensionKind.PE →
   lower.series.data.chosenVertex n = some v →
   lower.series.data.gamma n = some gamma →
   lower.series.data.delta n = some delta →
   ∀ (sigma : PartialEdgeColoring E k),
   IsProperEdgeColoring G sigma →
   IsOneEdgeUncolored sigma e0 →
-  StableColoring Tn (TashkinovStoredColors lower.series.data n)
-    (lower.series.data.coloring n) sigma →
+  StableColoring Tn (TashkinovStoredColors lower.series.data n) (lower.series.data.coloring n)
+    sigma →
   ∀ w ∈ TreeSequenceVertexSet Tn,
-   Sum.inl w ∈ TwoColorComponent G sigma gamma delta (Sum.inl v) ↔ w = v) →
-  let q : Fin ett.rounds :=
-   (⟨ett.rounds - 1,
-     Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-    Fin ett.rounds);
-  ∀ (sigmaPrev : PartialEdgeColoring E k),
-  IsProperEdgeColoring G sigmaPrev →
-  IsOneEdgeUncolored sigmaPrev e0 →
-  IsProperEdgeColoring G
-    (ett.series.data.coloring
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-       Fin ett.rounds).castSucc) →
-  IsOneEdgeUncolored
-    (ett.series.data.coloring
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-       Fin ett.rounds).castSucc)
-    e0 →
-  StableColoring
-    (ett.series.data.tree
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-       Fin ett.rounds).succ.castSucc)
-    (TashkinovStoredColors ett.series.data
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-       Fin ett.rounds).castSucc)
-    (ett.series.data.coloring
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-       Fin ett.rounds).castSucc)
-    sigmaPrev →
-  ∀
-   (originalPrefix :
-    ExtendedTashkinovTree G k e0 input (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-     (ett.series.data.coloring
-      (⟨ett.rounds - 1,
-         Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦ (by omega)⟩ :
-        Fin ett.rounds).castSucc))
-   (hr : originalPrefix.rounds = ett.rounds - 1),
-  MaximumProperty originalPrefix →
-  (
-  ∀ (i : Fin (originalPrefix.rounds + 2)),
-  originalPrefix.series.data.tree i =
-   ett.series.data.tree
-    (Fin.castLE
-     (Decidable.byContradiction fun (a : ¬originalPrefix.rounds + 2 ≤ ett.rounds + 2) ↦
-      (by omega))
-     i)) →
-  (
-  ∀ (i : Fin (originalPrefix.rounds + 1)),
-  originalPrefix.series.data.coloring i =
-    ett.series.data.coloring
-     (Fin.castLE
-      (Decidable.byContradiction
-       fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-      i) ∧
-   originalPrefix.series.data.stored i =
-     ett.series.data.stored
-      (Fin.castLE
-       (Decidable.byContradiction
-        fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-       i) ∧
-    originalPrefix.series.data.connectingEdges i =
-      ett.series.data.connectingEdges
-       (Fin.castLE
-        (Decidable.byContradiction
-         fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-        i) ∧
-     originalPrefix.series.data.kind i =
-       ett.series.data.kind
-        (Fin.castLE
-         (Decidable.byContradiction
-          fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-         i) ∧
-      TashkinovStoredColors originalPrefix.series.data i =
-       TashkinovStoredColors ett.series.data
-        (Fin.castLE
-         (Decidable.byContradiction
-          fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-         i)) →
-  ∀
-   (corr :
-    CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
-     (ett.series.data.tree (Fin.last ett.rounds).castSucc)),
-  MaximumProperty corr.replacementETT →
-  ¬Nonempty
-     (RevisitingExtensionCertificate ett.series.data
-      (⟨ett.rounds - 1,
-         Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦
-          (by omega)⟩ :
-        Fin ett.rounds).castSucc) →
-  (⟨ett.rounds - 1,
-       Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦
-        (by omega)⟩ :
-      Fin ett.rounds).succ =
-    Fin.last ett.rounds →
-  let replacementLast : Fin (originalPrefix.rounds + 1) :=
-   Fin.last originalPrefix.rounds;
-  corr.replacementSeries.data.coloring replacementLast = sigmaPrev →
-  0 < originalPrefix.rounds →
-  Fin.castLE
-     (Decidable.byContradiction
-      fun (a : ¬originalPrefix.rounds + 1 ≤ ett.rounds + 1) ↦ (by omega))
-     replacementLast =
-    (⟨ett.rounds - 1,
-       Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦
-        (by omega)⟩ :
-      Fin ett.rounds).castSucc →
-  corr.replacementSeries.data.tree replacementLast.succ =
-    ett.series.data.tree
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦
-         (by omega)⟩ :
-       Fin ett.rounds).succ.castSucc →
-  originalPrefix.series.data.tree replacementLast.castSucc =
-    ett.series.data.tree
-     (⟨ett.rounds - 1,
-        Decidable.byContradiction fun (a : ¬ett.rounds - 1 < ett.rounds) ↦
-         (by omega)⟩ :
-       Fin ett.rounds).castSucc.castSucc →
-  (
+  Sum.inl w ∈ TwoColorComponent G sigma gamma delta (Sum.inl v) ↔ w = v
+
+/-- The chosen vertex of every parallel extension of a maximum extended tree with fewer than
+`rounds` rounds is the only vertex of its tree in its two-coloured component. -/
+private abbrev PositivePrefixParallelVertexUnique.{u_1, u_2}
+    {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq E]
+    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (rounds : ℕ) : Prop :=
+  open scoped Classical Sym2 in
   ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
-   {generating' : PartialEdgeColoring E k}
-   (base : ExtendedTashkinovTree G k e0 input' T' generating'),
+    {generating' : PartialEdgeColoring E k}
+    (base : ExtendedTashkinovTree G k e0 input' T' generating'),
   0 < base.rounds →
-  base.rounds < ett.rounds →
+  base.rounds < rounds →
   MaximumProperty base →
   ∀ (r : ℕ) (series : TashkinovSeries G k r e0 input'),
   base.rounds = r →
@@ -1045,572 +477,220 @@ private abbrev positivePrefixReturnTransportStatement.{u_1, u_2} : Prop :=
   IsProperEdgeColoring G (series.data.coloring a) →
   IsOneEdgeUncolored (series.data.coloring a) e0 →
   ∀ w ∈ TreeSequenceVertexSet (series.data.tree a.castSucc),
-   Sum.inl w ∈
-     TwoColorComponent G (series.data.coloring a) gamma delta
-      (Sum.inl v) ↔
-    w = v) →
-  ∀
-   (available :
-    RevisitingExtensionCertificate corr.replacementSeries.data
-     replacementLast),
+  Sum.inl w ∈ TwoColorComponent G (series.data.coloring a) gamma delta (Sum.inl v) ↔ w = v
+
+/-- Swapping the component of a chosen defective vertex exchanges its missing colors. -/
+private abbrev PositivePrefixSwapMissingColors.{u_1, u_2}
+    {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
+    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) : Prop :=
+  open scoped Classical Sym2 in
+  ∀ (X : TreeSequence G e0) (C : Finset (Fin k)) (phi : PartialEdgeColoring E k)
+    (ch : MaximumDefectiveChoice G e0 X C phi) (g : Fin k) (second : PartialEdgeColoring E k),
+  IsProperEdgeColoring G second →
+  StableColoring X (insert ch.color C) ch.selected second →
+  g ∈ MissingColors G ch.selected ch.vertex →
+  have post : PartialEdgeColoring E k := TwoColorComponentSwap G second g ch.color (Sum.inl
+    ch.vertex);
+  ch.color ∈ MissingColors G post ch.vertex ∧ g ∉ MissingColors G post ch.vertex ∧ g ≠ ch.color
+
+private abbrev positivePrefixReturnTransportStatement.{u_1, u_2} : Prop :=
+  open scoped Classical Sym2 in
+  ∀ {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq E]
+    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
+    (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
+    (ett : ExtendedTashkinovTree G k e0 input T generating) (hroundLarge : 1 < ett.rounds),
+  PositivePrefixLowerRoundPackage G k e0 ett.rounds →
+  let q : Fin ett.rounds := (⟨ett.rounds - 1, by omega⟩ : Fin ett.rounds);
+  ∀ (sigmaPrev : PartialEdgeColoring E k),
+  IsProperEdgeColoring G sigmaPrev →
+  IsOneEdgeUncolored sigmaPrev e0 →
+  IsProperEdgeColoring G (ett.series.data.coloring (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).castSucc) →
+  IsOneEdgeUncolored (ett.series.data.coloring (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).castSucc) e0 →
+  StableColoring (ett.series.data.tree (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).succ.castSucc) (TashkinovStoredColors ett.series.data (⟨ett.rounds - 1, by omega⟩
+    : Fin ett.rounds).castSucc) (ett.series.data.coloring (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).castSucc) sigmaPrev →
+  ∀ (originalPrefix : ExtendedTashkinovTree G k e0 input (ett.series.data.tree (Fin.last
+      ett.rounds).castSucc) (ett.series.data.coloring (⟨ett.rounds - 1, by omega⟩ : Fin
+      ett.rounds).castSucc)) (hr : originalPrefix.rounds = ett.rounds - 1),
+  MaximumProperty originalPrefix →
+  (∀ (i : Fin (originalPrefix.rounds + 2)), originalPrefix.series.data.tree i =
+    ett.series.data.tree (Fin.castLE (by omega) i)) →
+  (∀ (i : Fin (originalPrefix.rounds + 1)), originalPrefix.series.data.coloring i =
+    ett.series.data.coloring (Fin.castLE (by omega) i) ∧ originalPrefix.series.data.stored i =
+    ett.series.data.stored (Fin.castLE (by omega) i) ∧ originalPrefix.series.data.connectingEdges
+    i = ett.series.data.connectingEdges (Fin.castLE (by omega) i) ∧
+    originalPrefix.series.data.kind i = ett.series.data.kind (Fin.castLE (by omega) i) ∧
+    TashkinovStoredColors originalPrefix.series.data i = TashkinovStoredColors ett.series.data
+    (Fin.castLE (by omega) i)) →
+  ∀ (corr : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
+      (ett.series.data.tree (Fin.last ett.rounds).castSucc)),
+  MaximumProperty corr.replacementETT →
+  ¬Nonempty (RevisitingExtensionCertificate ett.series.data (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).castSucc) →
+  (⟨ett.rounds - 1, by omega⟩ : Fin ett.rounds).succ = Fin.last ett.rounds →
+  let replacementLast : Fin (originalPrefix.rounds + 1) := Fin.last originalPrefix.rounds;
+  corr.replacementSeries.data.coloring replacementLast = sigmaPrev →
+  0 < originalPrefix.rounds →
+  Fin.castLE (by omega) replacementLast = (⟨ett.rounds - 1, by omega⟩ : Fin ett.rounds).castSucc →
+  corr.replacementSeries.data.tree replacementLast.succ = ett.series.data.tree (⟨ett.rounds - 1,
+    by omega⟩ : Fin ett.rounds).succ.castSucc →
+  originalPrefix.series.data.tree replacementLast.castSucc = ett.series.data.tree (⟨ett.rounds -
+    1, by omega⟩ : Fin ett.rounds).castSucc.castSucc →
+  PositivePrefixParallelVertexUnique G k e0 ett.rounds →
+  ∀ (available : RevisitingExtensionCertificate corr.replacementSeries.data replacementLast),
   let earlierPrefix : Fin (originalPrefix.rounds + 1) := available.earlier;
   0 < (↑earlierPrefix : ℕ) →
-  originalPrefix.series.data.kind earlierPrefix =
-    some TashkinovExtensionKind.PE →
+  originalPrefix.series.data.kind earlierPrefix = some TashkinovExtensionKind.PE →
   ∀ (oldi : Fin originalPrefix.rounds)
-   (oldChoice :
-    MaximumDefectiveChoice G e0
-     (originalPrefix.series.data.tree oldi.succ.castSucc)
-     (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
-     (originalPrefix.series.data.coloring oldi.castSucc))
-   (oldGamma : Fin k),
-  ParallelExtensionColor originalPrefix.series.data oldi.castSucc
-    oldChoice.selected oldChoice.vertex oldGamma →
+    (oldChoice : MaximumDefectiveChoice G e0 (originalPrefix.series.data.tree oldi.succ.castSucc)
+      (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
+      (originalPrefix.series.data.coloring oldi.castSucc)) (oldGamma : Fin k),
+  ParallelExtensionColor originalPrefix.series.data oldi.castSucc oldChoice.selected
+    oldChoice.vertex oldGamma →
   ∀ (oldSecond : PartialEdgeColoring E k),
   IsProperEdgeColoring G oldSecond →
-  StableColoring (originalPrefix.series.data.tree oldi.succ.castSucc)
-    (insert oldChoice.color
-     (TashkinovStoredColors originalPrefix.series.data oldi.castSucc))
-    oldChoice.selected oldSecond →
-  originalPrefix.series.data.coloring oldi.succ =
-    TwoColorComponentSwap G oldSecond oldGamma oldChoice.color
-     (Sum.inl oldChoice.vertex) →
-  IsProperEdgeColoring G
-    (originalPrefix.series.data.coloring oldi.succ) →
-  IsOneEdgeUncolored (originalPrefix.series.data.coloring oldi.succ)
-    e0 →
-  originalPrefix.series.data.stored oldi.succ =
-    { oldChoice.color, oldGamma } →
-  originalPrefix.series.data.connectingEdges oldi.succ =
-    { oldChoice.edge } →
-  originalPrefix.series.data.kind oldi.succ =
-    some TashkinovExtensionKind.PE →
-  originalPrefix.series.data.chosenVertex oldi.succ =
-    some oldChoice.vertex →
-  originalPrefix.series.data.delta oldi.succ =
-    some oldChoice.color →
+  StableColoring (originalPrefix.series.data.tree oldi.succ.castSucc) (insert oldChoice.color
+    (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)) oldChoice.selected oldSecond
+    →
+  originalPrefix.series.data.coloring oldi.succ = TwoColorComponentSwap G oldSecond oldGamma
+    oldChoice.color (Sum.inl oldChoice.vertex) →
+  IsProperEdgeColoring G (originalPrefix.series.data.coloring oldi.succ) →
+  IsOneEdgeUncolored (originalPrefix.series.data.coloring oldi.succ) e0 →
+  originalPrefix.series.data.stored oldi.succ = { oldChoice.color, oldGamma } →
+  originalPrefix.series.data.connectingEdges oldi.succ = { oldChoice.edge } →
+  originalPrefix.series.data.kind oldi.succ = some TashkinovExtensionKind.PE →
+  originalPrefix.series.data.chosenVertex oldi.succ = some oldChoice.vertex →
+  originalPrefix.series.data.delta oldi.succ = some oldChoice.color →
   originalPrefix.series.data.gamma oldi.succ = some oldGamma →
   earlierPrefix = oldi.succ →
   oldi.succ = earlierPrefix →
-  ∀ (newGamma : Fin k)
-   (newSecond : PartialEdgeColoring E k),
+  ∀ (newGamma : Fin k) (newSecond : PartialEdgeColoring E k),
   IsProperEdgeColoring G newSecond →
-  IsProperEdgeColoring G
-    (corr.replacementSeries.data.coloring
-     oldi.castSucc) →
-  IsOneEdgeUncolored
-    (corr.replacementSeries.data.coloring oldi.castSucc)
-    e0 →
-  ColoredVertexSetClosed G
-    (corr.replacementSeries.data.coloring
-     oldi.castSucc)
-    (TreeSequenceVertexSet
-     (corr.replacementSeries.data.tree
-      oldi.succ.castSucc)) →
-  ¬ColoredVertexSetStronglyClosed G
-     (corr.replacementSeries.data.coloring
-      oldi.castSucc)
-     (TreeSequenceVertexSet
-      (corr.replacementSeries.data.tree
-       oldi.succ.castSucc)) →
-  ¬Nonempty
-     (RevisitingExtensionCertificate
-      corr.replacementSeries.data oldi.castSucc) →
-  ∀
-   (newChoicePE :
-    MaximumDefectiveChoice G e0
-     (corr.replacementSeries.data.tree
-      oldi.succ.castSucc)
-     (TashkinovStoredColors
-      corr.replacementSeries.data oldi.castSucc)
-     (corr.replacementSeries.data.coloring
-      oldi.castSucc)),
-  (∃ (rho : PartialEdgeColoring E k),
-    IsProperEdgeColoring G rho ∧
-     IsOneEdgeUncolored rho e0 ∧
-      StableColoring
-        (corr.replacementSeries.data.tree
-         oldi.succ.castSucc)
-        (insert newChoicePE.color
-         (TashkinovStoredColors
-          corr.replacementSeries.data
-          oldi.castSucc))
-        newChoicePE.selected rho ∧
-       ¬Disjoint
-         (MissingColors G rho
-          newChoicePE.otherEndpoint)
-         (TreeMissingColors rho
-          (corr.replacementSeries.data.tree
-           oldi.succ.castSucc))) →
-  ParallelExtensionColor
-    corr.replacementSeries.data oldi.castSucc
-    newChoicePE.selected newChoicePE.vertex
-    newGamma →
-  StableColoring
-    (corr.replacementSeries.data.tree
-     oldi.succ.castSucc)
-    (insert newChoicePE.color
-     (TashkinovStoredColors
-      corr.replacementSeries.data oldi.castSucc))
-    newChoicePE.selected newSecond →
-  TreeExit
-    (corr.replacementSeries.data.tree
-     oldi.succ.castSucc)
-    newSecond newGamma newChoicePE.color
-    newChoicePE.vertex →
-  corr.replacementSeries.data.coloring
-     oldi.succ =
-    TwoColorComponentSwap G newSecond newGamma
-     newChoicePE.color
-     (Sum.inl newChoicePE.vertex) →
-  IsProperEdgeColoring G
-    (corr.replacementSeries.data.coloring
-     oldi.succ) →
-  IsOneEdgeUncolored
-    (corr.replacementSeries.data.coloring
-     oldi.succ)
-    e0 →
-  corr.replacementSeries.data.stored
-     oldi.succ =
-    { newChoicePE.color, newGamma } →
-  corr.replacementSeries.data.connectingEdges
-     oldi.succ =
-    { newChoicePE.edge } →
-  corr.replacementSeries.data.kind
-     oldi.succ =
-    some TashkinovExtensionKind.PE →
-  corr.replacementSeries.data.chosenVertex
-     oldi.succ =
-    some newChoicePE.vertex →
-  corr.replacementSeries.data.outsideVertex
-     oldi.succ =
-    some newChoicePE.otherEndpoint →
-  corr.replacementSeries.data.delta
-     oldi.succ =
-    some newChoicePE.color →
-  corr.replacementSeries.data.gamma
-     oldi.succ =
-    some newGamma →
-  TashkinovClosure
-    (corr.replacementSeries.data.coloring
-     oldi.succ)
-    (corr.replacementSeries.data.tree
-     oldi.succ.castSucc)
-    (corr.replacementSeries.data.tree
-     oldi.succ.succ) →
-  TreeSequenceInitialSegment
-    (corr.replacementSeries.data.tree
-     oldi.succ.castSucc)
-    (corr.replacementSeries.data.tree
-     oldi.succ.succ) →
-  (corr.replacementSeries.data.tree
-      oldi.succ.castSucc).length <
-    (corr.replacementSeries.data.tree
-      oldi.succ.succ).length →
+  IsProperEdgeColoring G (corr.replacementSeries.data.coloring oldi.castSucc) →
+  IsOneEdgeUncolored (corr.replacementSeries.data.coloring oldi.castSucc) e0 →
+  ColoredVertexSetClosed G (corr.replacementSeries.data.coloring oldi.castSucc)
+    (TreeSequenceVertexSet (corr.replacementSeries.data.tree oldi.succ.castSucc)) →
+  ¬ColoredVertexSetStronglyClosed G (corr.replacementSeries.data.coloring oldi.castSucc)
+    (TreeSequenceVertexSet (corr.replacementSeries.data.tree oldi.succ.castSucc)) →
+  ¬Nonempty (RevisitingExtensionCertificate corr.replacementSeries.data oldi.castSucc) →
+  ∀ (newChoicePE : MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree
+      oldi.succ.castSucc) (TashkinovStoredColors corr.replacementSeries.data oldi.castSucc)
+      (corr.replacementSeries.data.coloring oldi.castSucc)),
+  (∃ (rho : PartialEdgeColoring E k), IsProperEdgeColoring G rho ∧ IsOneEdgeUncolored rho e0 ∧
+    StableColoring (corr.replacementSeries.data.tree oldi.succ.castSucc) (insert newChoicePE.color
+    (TashkinovStoredColors corr.replacementSeries.data oldi.castSucc)) newChoicePE.selected rho ∧
+    ¬Disjoint (MissingColors G rho newChoicePE.otherEndpoint) (TreeMissingColors rho
+    (corr.replacementSeries.data.tree oldi.succ.castSucc))) →
+  ParallelExtensionColor corr.replacementSeries.data oldi.castSucc newChoicePE.selected
+    newChoicePE.vertex newGamma →
+  StableColoring (corr.replacementSeries.data.tree oldi.succ.castSucc) (insert newChoicePE.color
+    (TashkinovStoredColors corr.replacementSeries.data oldi.castSucc)) newChoicePE.selected
+    newSecond →
+  TreeExit (corr.replacementSeries.data.tree oldi.succ.castSucc) newSecond newGamma
+    newChoicePE.color newChoicePE.vertex →
+  corr.replacementSeries.data.coloring oldi.succ = TwoColorComponentSwap G newSecond newGamma
+    newChoicePE.color (Sum.inl newChoicePE.vertex) →
+  IsProperEdgeColoring G (corr.replacementSeries.data.coloring oldi.succ) →
+  IsOneEdgeUncolored (corr.replacementSeries.data.coloring oldi.succ) e0 →
+  corr.replacementSeries.data.stored oldi.succ = { newChoicePE.color, newGamma } →
+  corr.replacementSeries.data.connectingEdges oldi.succ = { newChoicePE.edge } →
+  corr.replacementSeries.data.kind oldi.succ = some TashkinovExtensionKind.PE →
+  corr.replacementSeries.data.chosenVertex oldi.succ = some newChoicePE.vertex →
+  corr.replacementSeries.data.outsideVertex oldi.succ = some newChoicePE.otherEndpoint →
+  corr.replacementSeries.data.delta oldi.succ = some newChoicePE.color →
+  corr.replacementSeries.data.gamma oldi.succ = some newGamma →
+  TashkinovClosure (corr.replacementSeries.data.coloring oldi.succ)
+    (corr.replacementSeries.data.tree oldi.succ.castSucc) (corr.replacementSeries.data.tree
+    oldi.succ.succ) →
+  TreeSequenceInitialSegment (corr.replacementSeries.data.tree oldi.succ.castSucc)
+    (corr.replacementSeries.data.tree oldi.succ.succ) →
+  (corr.replacementSeries.data.tree oldi.succ.castSucc).length < (corr.replacementSeries.data.tree
+    oldi.succ.succ).length →
   earlierPrefix = oldi.succ →
   oldi.succ = earlierPrefix →
-  ∀
-   (hbaseTree :
-    corr.replacementSeries.data.tree
-      oldi.succ.castSucc =
-     originalPrefix.series.data.tree
-      oldi.succ.castSucc),
-  let oldChoiceOnNew :
-   MaximumDefectiveChoice G e0
-    (corr.replacementSeries.data.tree
-     oldi.succ.castSucc)
-    (TashkinovStoredColors
-     originalPrefix.series.data
-     oldi.castSucc)
-    (originalPrefix.series.data.coloring
-     oldi.castSucc) :=
-   Eq.symm hbaseTree ▸
-    oldChoice;
-  (
-  ∀ {A B : TreeSequence G e0}
-   (hAB : A = B)
-   (C : Finset (Fin k))
-   (phi :
-    PartialEdgeColoring E k)
-   (ch :
-    MaximumDefectiveChoice G
-     e0 A C phi),
-  (hAB ▸ ch).edge = ch.edge ∧
-   (hAB ▸ ch).vertex =
-     ch.vertex ∧
-    (hAB ▸
-        ch).otherEndpoint =
-      ch.otherEndpoint ∧
-     (hAB ▸ ch).color =
-      ch.color) →
-  (Eq.symm hbaseTree ▸
-       oldChoice).edge =
-     oldChoice.edge ∧
-    (Eq.symm hbaseTree ▸
-        oldChoice).vertex =
-      oldChoice.vertex ∧
-     (Eq.symm hbaseTree ▸
-         oldChoice).otherEndpoint =
-       oldChoice.otherEndpoint ∧
-      (Eq.symm hbaseTree ▸
-         oldChoice).color =
-       oldChoice.color →
-  oldChoiceOnNew.edge =
-    oldChoice.edge →
-  oldChoiceOnNew.vertex =
+  ∀ (hbaseTree : corr.replacementSeries.data.tree oldi.succ.castSucc =
+      originalPrefix.series.data.tree oldi.succ.castSucc),
+  let oldChoiceOnNew : MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree
+    oldi.succ.castSucc) (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
+    (originalPrefix.series.data.coloring oldi.castSucc) := Eq.symm hbaseTree ▸ oldChoice;
+  (∀ {A B : TreeSequence G e0} (hAB : A = B) (C : Finset (Fin k)) (phi : PartialEdgeColoring E k)
+    (ch : MaximumDefectiveChoice G e0 A C phi), (hAB ▸ ch).edge = ch.edge ∧ (hAB ▸ ch).vertex =
+    ch.vertex ∧ (hAB ▸ ch).otherEndpoint = ch.otherEndpoint ∧ (hAB ▸ ch).color = ch.color) →
+  (Eq.symm hbaseTree ▸ oldChoice).edge = oldChoice.edge ∧
+  (Eq.symm hbaseTree ▸ oldChoice).vertex = oldChoice.vertex ∧
+  (Eq.symm hbaseTree ▸ oldChoice).otherEndpoint = oldChoice.otherEndpoint ∧
+  (Eq.symm hbaseTree ▸ oldChoice).color = oldChoice.color →
+  oldChoiceOnNew.edge = oldChoice.edge →
+  oldChoiceOnNew.vertex = oldChoice.vertex →
+  oldChoiceOnNew.otherEndpoint = oldChoice.otherEndpoint →
+  oldChoiceOnNew.color = oldChoice.color →
+  ({oldChoiceOnNew.edge} : Finset E) = { newChoicePE.edge } →
+  ({oldChoiceOnNew.color, oldGamma} : Finset (Fin k)) = { newChoicePE.color, newGamma } →
+  newChoicePE.edge = oldChoiceOnNew.edge →
+  s(oldChoiceOnNew.vertex, oldChoiceOnNew.otherEndpoint) = s(newChoicePE.vertex,
+    newChoicePE.otherEndpoint) →
+  newChoicePE.vertex = oldChoiceOnNew.vertex →
+  newChoicePE.otherEndpoint = oldChoiceOnNew.otherEndpoint →
+  PositivePrefixSwapMissingColors G k e0 →
+  oldChoice.color ∈ MissingColors G (originalPrefix.series.data.coloring oldi.succ)
     oldChoice.vertex →
-  oldChoiceOnNew.otherEndpoint =
-    oldChoice.otherEndpoint →
-  oldChoiceOnNew.color =
-    oldChoice.color →
-  ({oldChoiceOnNew.edge} : Finset E) =
-    {
-     newChoicePE.edge } →
-  ({oldChoiceOnNew.color, oldGamma} : Finset (Fin k)) =
-    { newChoicePE.color,
-     newGamma } →
-  newChoicePE.edge =
-    oldChoiceOnNew.edge →
-  s(oldChoiceOnNew.vertex,
-     oldChoiceOnNew.otherEndpoint) =
-    s(newChoicePE.vertex,
-     newChoicePE.otherEndpoint) →
-  newChoicePE.vertex =
+  oldGamma ∉ MissingColors G (originalPrefix.series.data.coloring oldi.succ) oldChoice.vertex →
+  oldGamma ≠ oldChoice.color →
+  newChoicePE.color ∈ MissingColors G (corr.replacementSeries.data.coloring oldi.succ)
+    newChoicePE.vertex →
+  newGamma ∉ MissingColors G (corr.replacementSeries.data.coloring oldi.succ) newChoicePE.vertex →
+  newGamma ≠ newChoicePE.color →
+  MissingColors G (originalPrefix.series.data.coloring oldi.succ) oldChoice.vertex = MissingColors
+    G (corr.replacementSeries.data.coloring oldi.succ) oldChoice.vertex →
+  MissingColors G (originalPrefix.series.data.coloring oldi.succ) (Eq.symm hbaseTree ▸
+    oldChoice).vertex = MissingColors G (corr.replacementSeries.data.coloring oldi.succ)
+    newChoicePE.vertex →
+  oldChoiceOnNew.color ∈ MissingColors G (originalPrefix.series.data.coloring oldi.succ)
     oldChoiceOnNew.vertex →
-  newChoicePE.otherEndpoint =
-    oldChoiceOnNew.otherEndpoint →
-  (
-  ∀
-   (X :
-    TreeSequence G
-     e0)
-   (C :
-    Finset
-     (Fin k))
-   (phi :
-    PartialEdgeColoring
-     E k)
-   (ch :
-    MaximumDefectiveChoice
-     G e0 X C phi)
-   (g : Fin k)
-   (second :
-    PartialEdgeColoring
-     E k),
-  IsProperEdgeColoring
-    G second →
-  StableColoring
-    X
-    (insert
-     ch.color C)
-    ch.selected
-    second →
-  g ∈
-    MissingColors
-     G
-     ch.selected
-     ch.vertex →
-  have post :
-   PartialEdgeColoring
-    E k :=
-   TwoColorComponentSwap
-    G second g
-    ch.color
-    (Sum.inl
-     ch.vertex);
-  ch.color ∈
-    MissingColors
-     G post
-     ch.vertex ∧
-   g ∉
-     MissingColors
-      G post
-      ch.vertex ∧
-    g ≠
-     ch.color) →
-  oldChoice.color ∈
-    MissingColors
-     G
-     (originalPrefix.series.data.coloring
-      oldi.succ)
-     oldChoice.vertex →
-  oldGamma ∉
-    MissingColors
-     G
-     (originalPrefix.series.data.coloring
-      oldi.succ)
-     oldChoice.vertex →
-  oldGamma ≠
-    oldChoice.color →
-  newChoicePE.color ∈
-    MissingColors
-     G
-     (corr.replacementSeries.data.coloring
-      oldi.succ)
-     newChoicePE.vertex →
-  newGamma ∉
-    MissingColors
-     G
-     (corr.replacementSeries.data.coloring
-      oldi.succ)
-     newChoicePE.vertex →
-  newGamma ≠
-    newChoicePE.color →
-  MissingColors
-     G
-     (originalPrefix.series.data.coloring
-      oldi.succ)
-     oldChoice.vertex =
-    MissingColors
-     G
-     (corr.replacementSeries.data.coloring
-      oldi.succ)
-     oldChoice.vertex →
-  MissingColors
-     G
-     (originalPrefix.series.data.coloring
-      oldi.succ)
-     (Eq.symm
-        hbaseTree ▸
-       oldChoice).vertex =
-    MissingColors
-     G
-     (corr.replacementSeries.data.coloring
-      oldi.succ)
-     newChoicePE.vertex →
-  oldChoiceOnNew.color ∈
-    MissingColors
-     G
-     (originalPrefix.series.data.coloring
-      oldi.succ)
-     oldChoiceOnNew.vertex →
-  oldGamma ∉
-    MissingColors
-     G
-     (originalPrefix.series.data.coloring
-      oldi.succ)
-     oldChoiceOnNew.vertex →
-  newChoicePE.edge =
-    oldChoiceOnNew.edge →
-  newChoicePE.vertex =
-    oldChoiceOnNew.vertex →
-  newChoicePE.otherEndpoint =
-    oldChoiceOnNew.otherEndpoint →
-  newChoicePE.color =
-    oldChoiceOnNew.color →
-  newGamma =
-    oldGamma →
-  newChoicePE.color =
-    available.delta →
-  newGamma =
-    available.gamma →
-  oldChoice.color =
-    available.delta →
-  oldGamma =
-    available.gamma →
-  newChoicePE.vertex =
-    oldChoice.vertex →
-  newChoicePE.otherEndpoint =
-    oldChoice.otherEndpoint →
-  (
-  ∀
-   {rounds' :
-    ℕ}
-   {input' :
-    PartialEdgeColoring
-     E
-     k}
-   (series :
-    TashkinovSeries
-     G
-     k
-     rounds'
-     e0
-     input')
-   (j :
-    Fin
-     rounds'),
-  series.data.kind
-     j.succ =
-    some
-     TashkinovExtensionKind.RE →
-  series.data.coloring
-    j.succ =
-   series.data.coloring
-    j.castSucc) →
-  (
-  ∀
-   {rounds' :
-    ℕ}
-   {input' :
-    PartialEdgeColoring
-     E
-     k}
-   (series :
-    TashkinovSeries
-     G
-     k
-     rounds'
-     e0
-     input')
-   (a
-    b :
-    Fin
-     (rounds' +
-      1)),
-  (↑a :
-     ℕ) ≤
-    (↑b :
-     ℕ) →
-  (
-  ∀
-   (j :
-    Fin
-     (rounds' +
-      1)),
-  (↑a :
-     ℕ) <
-    (↑j :
-     ℕ) →
-  (↑j :
-     ℕ) ≤
-    (↑b :
-     ℕ) →
-  series.data.kind
-    j =
-   some
-    TashkinovExtensionKind.RE) →
-  series.data.coloring
-    b =
-   series.data.coloring
-    a) →
-  corr.replacementSeries.data.coloring
-     (Fin.last
-      originalPrefix.rounds) =
-    corr.replacementSeries.data.coloring
-     oldi.succ →
-  originalPrefix.series.data.coloring
-     (Fin.last
-      originalPrefix.rounds) =
-    originalPrefix.series.data.coloring
-     oldi.succ →
-  corr.replacementSeries.data.coloring
-     oldi.succ =
-    sigmaPrev →
-  originalPrefix.series.data.coloring
-     replacementLast =
-    ett.series.data.coloring
-     q.castSucc →
-  originalPrefix.series.data.coloring
-     oldi.succ =
-    ett.series.data.coloring
-     q.castSucc →
-  available.delta ∈
-    MissingColors
-     G
-     sigmaPrev
-     newChoicePE.vertex →
-  available.gamma ∉
-    MissingColors
-     G
-     sigmaPrev
-     newChoicePE.vertex →
-  available.delta ∈
-    MissingColors
-     G
-     (ett.series.data.coloring
-      (⟨ett.rounds -
-          1,
-  have
-   this :
-   1 ≤
-    T.length :=
-   T.positive;
-  Decidable.byContradiction
-   fun
-    (a :
-     ¬ett.rounds -
-        1 <
-       ett.rounds) ↦
-   (by
-    omega)⟩ :
-        Fin
-         ett.rounds).castSucc)
-     oldChoice.vertex →
-  available.gamma ∉
-    MissingColors
-     G
-     (ett.series.data.coloring
-      (⟨ett.rounds -
-          1,
-  have
-   this :
-   1 ≤
-    T.length :=
-   T.positive;
-  Decidable.byContradiction
-   fun
-    (a :
-     ¬ett.rounds -
-        1 <
-       ett.rounds) ↦
-   (by
-    omega)⟩ :
-        Fin
-         ett.rounds).castSucc)
-     oldChoice.vertex →
-  available.gamma ≠
-    available.delta →
-  (
-  ∀
-   (r :
-    Fin
-     originalPrefix.rounds),
-  TreeSequenceInitialSegment
-   (originalPrefix.series.data.tree
-    r.succ.castSucc)
-   (originalPrefix.series.data.tree
-    r.succ.succ)) →
-  (
-  ∀
-   (A
-    B
-    C :
-    TreeSequence
-     G
-     e0),
-  TreeSequenceInitialSegment
-    A
-    B →
-  TreeSequenceInitialSegment
-    B
-    C →
-  TreeSequenceInitialSegment
-   A
-   C) →
-  (
-  ∀
-   (d :
-    ℕ)
-   (idx :
-    Fin
-     (originalPrefix.rounds +
-      2)),
-  (↑idx :
-      ℕ) +
-     d =
-    originalPrefix.rounds +
-     1 →
-  1 ≤
-    (↑idx :
-     ℕ) →
-  TreeSequenceInitialSegment
-   (originalPrefix.series.data.tree
-    idx)
-   (originalPrefix.series.data.tree
-    (Fin.last
-     (originalPrefix.rounds +
-      1)))) →
+  oldGamma ∉ MissingColors G (originalPrefix.series.data.coloring oldi.succ) oldChoiceOnNew.vertex
+    →
+  newChoicePE.edge = oldChoiceOnNew.edge →
+  newChoicePE.vertex = oldChoiceOnNew.vertex →
+  newChoicePE.otherEndpoint = oldChoiceOnNew.otherEndpoint →
+  newChoicePE.color = oldChoiceOnNew.color →
+  newGamma = oldGamma →
+  newChoicePE.color = available.delta →
+  newGamma = available.gamma →
+  oldChoice.color = available.delta →
+  oldGamma = available.gamma →
+  newChoicePE.vertex = oldChoice.vertex →
+  newChoicePE.otherEndpoint = oldChoice.otherEndpoint →
+  (∀ {rounds' : ℕ} {input' : PartialEdgeColoring E k} (series : TashkinovSeries G k rounds' e0
+    input') (j : Fin rounds'), series.data.kind j.succ = some TashkinovExtensionKind.RE →
+    series.data.coloring j.succ = series.data.coloring j.castSucc) →
+  (∀ {rounds' : ℕ} {input' : PartialEdgeColoring E k} (series : TashkinovSeries G k rounds' e0
+    input') (a b : Fin (rounds' + 1)), (↑a : ℕ) ≤ (↑b : ℕ) → (∀ (j : Fin (rounds' + 1)), (↑a : ℕ)
+    < (↑j : ℕ) → (↑j : ℕ) ≤ (↑b : ℕ) → series.data.kind j = some TashkinovExtensionKind.RE) →
+    series.data.coloring b = series.data.coloring a) →
+  corr.replacementSeries.data.coloring (Fin.last originalPrefix.rounds) =
+    corr.replacementSeries.data.coloring oldi.succ →
+  originalPrefix.series.data.coloring (Fin.last originalPrefix.rounds) =
+    originalPrefix.series.data.coloring oldi.succ →
+  corr.replacementSeries.data.coloring oldi.succ = sigmaPrev →
+  originalPrefix.series.data.coloring replacementLast = ett.series.data.coloring q.castSucc →
+  originalPrefix.series.data.coloring oldi.succ = ett.series.data.coloring q.castSucc →
+  available.delta ∈ MissingColors G sigmaPrev newChoicePE.vertex →
+  available.gamma ∉ MissingColors G sigmaPrev newChoicePE.vertex →
+  available.delta ∈ MissingColors G (ett.series.data.coloring (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).castSucc) oldChoice.vertex →
+  available.gamma ∉ MissingColors G (ett.series.data.coloring (⟨ett.rounds - 1, by omega⟩ : Fin
+    ett.rounds).castSucc) oldChoice.vertex →
+  available.gamma ≠ available.delta →
+  (∀ (r : Fin originalPrefix.rounds), TreeSequenceInitialSegment (originalPrefix.series.data.tree
+    r.succ.castSucc) (originalPrefix.series.data.tree r.succ.succ)) →
+  (∀ (A B C : TreeSequence G e0), TreeSequenceInitialSegment A B → TreeSequenceInitialSegment B C
+    → TreeSequenceInitialSegment A C) →
+  (∀ (d : ℕ) (idx : Fin (originalPrefix.rounds + 2)), (↑idx : ℕ) + d = originalPrefix.rounds + 1 →
+    1 ≤ (↑idx : ℕ) → TreeSequenceInitialSegment (originalPrefix.series.data.tree idx)
+    (originalPrefix.series.data.tree (Fin.last (originalPrefix.rounds + 1)))) →
   False
 
 private abbrev helperBranch280Conditions.{u_1, u_2} : Prop :=
@@ -2009,8 +1089,7 @@ private abbrev helperBranch1721Conditions.{u_1, u_2} : Prop :=
    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
    (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
    (ett : ExtendedTashkinovTree G k e0 input T generating) (hroundLarge : (1 : ℕ) < ett.rounds),
-  ∀ (sigmaPrev : PartialEdgeColoring E k)
-   (originalPrefix :
+  ∀ (sigmaPrev : PartialEdgeColoring E k) (originalPrefix :
     ExtendedTashkinovTree G k e0 input (ett.series.data.tree (Fin.last ett.rounds).castSucc)
      (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds
          hroundLarge⟩ : Fin ett.rounds).castSucc))
@@ -2025,24 +1104,19 @@ private abbrev helperBranch1721Conditions.{u_1, u_2} : Prop :=
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
    originalPrefix.series.data.stored i = ett.series.data.stored (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
-    originalPrefix.series.data.connectingEdges i =
-      ett.series.data.connectingEdges (Fin.castLE
+    originalPrefix.series.data.connectingEdges i = ett.series.data.connectingEdges (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
      originalPrefix.series.data.kind i = ett.series.data.kind (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
       TashkinovStoredColors originalPrefix.series.data i =
        TashkinovStoredColors ett.series.data (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i)) →
-  ∀
-   (corr :
-    CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
+  ∀ (corr : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
      (ett.series.data.tree (Fin.last ett.rounds).castSucc)),
-  ¬Nonempty
-     (RevisitingExtensionCertificate ett.series.data
+  ¬Nonempty (RevisitingExtensionCertificate ett.series.data
       (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
           ett.rounds).castSucc) →
-  Fin.castLE
-      (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr)
+  Fin.castLE (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr)
      (Fin.last originalPrefix.rounds : Fin (originalPrefix.rounds + (1 : ℕ))) =
     ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
         ett.rounds) : Fin ett.rounds).castSucc →
@@ -2051,29 +1125,23 @@ private abbrev helperBranch1721Conditions.{u_1, u_2} : Prop :=
     ett.series.data.tree
      ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
          ett.rounds) : Fin ett.rounds).succ.castSucc →
-  ∀
-   (available :
-    RevisitingExtensionCertificate corr.replacementSeries.data
+  ∀ (available : RevisitingExtensionCertificate corr.replacementSeries.data
      (Fin.last originalPrefix.rounds)),
-  ∀ (oldi : Fin originalPrefix.rounds)
-   (oldChoice :
+  ∀ (oldi : Fin originalPrefix.rounds) (oldChoice :
     MaximumDefectiveChoice G e0 (originalPrefix.series.data.tree oldi.succ.castSucc)
      (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
      (originalPrefix.series.data.coloring oldi.castSucc))
    (oldGamma : Fin k),
   originalPrefix.series.data.stored oldi.succ =
     (insert oldChoice.color ({ oldGamma } : Finset (Fin k)) : Finset (Fin k)) →
-  originalPrefix.series.data.connectingEdges oldi.succ =
-    ({ oldChoice.edge } : Finset E) →
+  originalPrefix.series.data.connectingEdges oldi.succ = ({ oldChoice.edge } : Finset E) →
   (available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))) = oldi.succ →
   oldi.succ = (available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))) →
-  ∀ (_ : Fin k)
-   (_ :
+  ∀ (_ : Fin k) (_ :
     MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree oldi.succ.castSucc)
      (TashkinovStoredColors corr.replacementSeries.data oldi.castSucc)
      (corr.replacementSeries.data.coloring oldi.castSucc))
-   (_ :
-    corr.replacementSeries.data.tree oldi.succ.castSucc =
+   (_ : corr.replacementSeries.data.tree oldi.succ.castSucc =
      originalPrefix.series.data.tree oldi.succ.castSucc),
   (
   ∀ {A B : TreeSequence G e0} (hAB : A = B) (C : Finset (Fin k))
@@ -2107,42 +1175,29 @@ private abbrev helperBranch1721Conditions.{u_1, u_2} : Prop :=
   g ∈ MissingColors G ch.selected ch.vertex →
   let post : PartialEdgeColoring E k :=
    TwoColorComponentSwap G second g ch.color (Sum.inl ch.vertex);
-  ch.color ∈ MissingColors G post ch.vertex ∧
-   g ∉ MissingColors G post ch.vertex ∧ g ≠ ch.color) →
-  oldChoice.color ∈
-    MissingColors G (originalPrefix.series.data.coloring oldi.succ)
+  ch.color ∈ MissingColors G post ch.vertex ∧ g ∉ MissingColors G post ch.vertex ∧ g ≠ ch.color) →
+  oldChoice.color ∈ MissingColors G (originalPrefix.series.data.coloring oldi.succ)
      oldChoice.vertex →
-  oldGamma ∉
-    MissingColors G (originalPrefix.series.data.coloring oldi.succ)
-     oldChoice.vertex →
+  oldGamma ∉ MissingColors G (originalPrefix.series.data.coloring oldi.succ) oldChoice.vertex →
   oldChoice.color = available.delta →
   oldGamma = available.gamma →
-  available.returnVertex ∈
-    TreeSequenceVertexSet
-     (originalPrefix.series.data.tree
+  available.returnVertex ∈ TreeSequenceVertexSet (originalPrefix.series.data.tree
       (available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))).castSucc) →
-  ∀
-   (returnEdgeTransfer :
-    ∀ edge ∈ available.returnPath.edges,
-     edge ∈
-      (TwoColorIncidenceGraph G
+  ∀ (returnEdgeTransfer : ∀ edge ∈ available.returnPath.edges, edge ∈ (TwoColorIncidenceGraph G
          (ett.series.data.coloring
           ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
               ett.rounds) :
             Fin ett.rounds).castSucc)
          available.gamma available.delta :
         SimpleGraph (V ⊕ E)).edgeSet),
-  (available.returnPath.transfer
-      (TwoColorIncidenceGraph G
-        (ett.series.data.coloring
+  (available.returnPath.transfer (TwoColorIncidenceGraph G (ett.series.data.coloring
          ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
              ett.rounds) :
            Fin ett.rounds).castSucc)
         available.gamma available.delta :
        SimpleGraph (V ⊕ E))
       returnEdgeTransfer :
-     (TwoColorIncidenceGraph G
-         (ett.series.data.coloring
+     (TwoColorIncidenceGraph G (ett.series.data.coloring
           ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
               ett.rounds) :
             Fin ett.rounds).castSucc)
@@ -2151,18 +1206,14 @@ private abbrev helperBranch1721Conditions.{u_1, u_2} : Prop :=
       (Sum.inr available.edge) (Sum.inl available.returnVertex)).IsPath →
   (
   ∀ (z : V ⊕ E),
-  z ∈
-    (available.returnPath.transfer
-       (TwoColorIncidenceGraph G
-         (ett.series.data.coloring
+  z ∈ (available.returnPath.transfer (TwoColorIncidenceGraph G (ett.series.data.coloring
           ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
               ett.rounds) :
             Fin ett.rounds).castSucc)
          available.gamma available.delta :
         SimpleGraph (V ⊕ E))
        returnEdgeTransfer :
-      (TwoColorIncidenceGraph G
-          (ett.series.data.coloring
+      (TwoColorIncidenceGraph G (ett.series.data.coloring
            ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
                ett.rounds) :
              Fin ett.rounds).castSucc)
@@ -2171,23 +1222,17 @@ private abbrev helperBranch1721Conditions.{u_1, u_2} : Prop :=
        (Sum.inr available.edge)
        (Sum.inl available.returnVertex)).support ↔
    z ∈ available.returnPath.support) →
-  Sum.inl available.returnVertex ∈
-    TwoColorComponent G
-     (ett.series.data.coloring
+  Sum.inl available.returnVertex ∈ TwoColorComponent G (ett.series.data.coloring
       ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
           ett.rounds) :
         Fin ett.rounds).castSucc)
      available.gamma available.delta (Sum.inr available.edge) →
-  Sum.inl available.outsideEndpoint ∈
-    TwoColorComponent G
-     (ett.series.data.coloring
+  Sum.inl available.outsideEndpoint ∈ TwoColorComponent G (ett.series.data.coloring
       ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
           ett.rounds) :
         Fin ett.rounds).castSucc)
      available.gamma available.delta (Sum.inr available.edge) →
-  ∀ (_ : originalPrefix.rounds < ett.rounds)
-   (originalCycle :
-    TwoColorCycle G
+  ∀ (_ : originalPrefix.rounds < ett.rounds) (originalCycle : TwoColorCycle G
      (ett.series.data.coloring
       ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
           ett.rounds) :
@@ -2195,23 +1240,17 @@ private abbrev helperBranch1721Conditions.{u_1, u_2} : Prop :=
      available.gamma available.delta),
   (
   ∀ (x : V ⊕ E),
-  x ∈ originalCycle.walk.support ↔
-   x ∈
-    TwoColorComponent G
-     (ett.series.data.coloring
+  x ∈ originalCycle.walk.support ↔ x ∈ TwoColorComponent G (ett.series.data.coloring
       ((⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
           ett.rounds) :
         Fin ett.rounds).castSucc)
      available.gamma available.delta (Sum.inr available.edge)) →
-  ett.series.data.kind
-     (Fin.castLE
+  ett.series.data.kind (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr)
        (available.earlier : Fin (originalPrefix.rounds + (1 : ℕ))) :
       Fin (ett.rounds + (1 : ℕ))) =
     some TashkinovExtensionKind.PE →
-  ∀ (fulli : Fin ett.rounds)
-   (fullChoice :
-    MaximumDefectiveChoice G e0
+  ∀ (fulli : Fin ett.rounds) (fullChoice : MaximumDefectiveChoice G e0
      (ett.series.data.tree fulli.succ.castSucc)
      (TashkinovStoredColors ett.series.data fulli.castSucc)
      (ett.series.data.coloring fulli.castSucc))
@@ -2220,14 +1259,12 @@ private abbrev helperBranch1721Conditions.{u_1, u_2} : Prop :=
     fullChoice.selected fullChoice.vertex fullGamma →
   ∀ (fullSecond : PartialEdgeColoring E k),
   IsProperEdgeColoring G fullSecond →
-  StableColoring (ett.series.data.tree fulli.succ.castSucc)
-    (insert fullChoice.color
+  StableColoring (ett.series.data.tree fulli.succ.castSucc) (insert fullChoice.color
       (TashkinovStoredColors ett.series.data fulli.castSucc) :
      Finset (Fin k))
     fullChoice.selected fullSecond →
   ett.series.data.coloring fulli.succ =
-    TwoColorComponentSwap G fullSecond fullGamma fullChoice.color
-     (Sum.inl fullChoice.vertex) →
+    TwoColorComponentSwap G fullSecond fullGamma fullChoice.color (Sum.inl fullChoice.vertex) →
   ett.series.data.stored fulli.succ =
     (insert fullChoice.color ({ fullGamma } : Finset (Fin k)) :
      Finset (Fin k)) →
@@ -2265,13 +1302,9 @@ private abbrev helperContinuation4070Conditions.{u_1, u_2} : Prop :=
   ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
    {generating' : PartialEdgeColoring E k}
    (lower : ExtendedTashkinovTree G k e0 input' T' generating'),
-  (0 : ℕ) < lower.rounds →
-  lower.rounds < ett.rounds →
-  MaximumProperty lower →
-  (
+  (0 : ℕ) < lower.rounds → lower.rounds < ett.rounds → MaximumProperty lower → (
   let n : Fin (lower.rounds + (1 : ℕ)) := Fin.last lower.rounds;
-  let Tnext : TreeSequence G e0 :=
-   lower.series.data.tree (Fin.last (lower.rounds + (1 : ℕ)));
+  let Tnext : TreeSequence G e0 := lower.series.data.tree (Fin.last (lower.rounds + (1 : ℕ)));
   ∀ (sigma : PartialEdgeColoring E k),
   IsProperEdgeColoring G sigma →
   IsOneEdgeUncolored sigma e0 →
@@ -2296,21 +1329,17 @@ private abbrev helperContinuation4070Conditions.{u_1, u_2} : Prop :=
    Sum.inl w ∈ TwoColorComponent G sigma gamma delta (Sum.inl v) ↔ w = v),
   let q : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds
       hroundLarge⟩ : Fin ett.rounds);
-  ∀ (sigmaPrev : PartialEdgeColoring E k)
-   (_ :
-    IsProperEdgeColoring G
+  ∀ (sigmaPrev : PartialEdgeColoring E k) (_ : IsProperEdgeColoring G
      (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds
          hroundLarge⟩ : Fin ett.rounds).castSucc))
-   (_ :
-    IsOneEdgeUncolored
+   (_ : IsOneEdgeUncolored
      (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds
          hroundLarge⟩ : Fin ett.rounds).castSucc) e0)
    (originalPrefix :
     ExtendedTashkinovTree G k e0 input (ett.series.data.tree (Fin.last ett.rounds).castSucc)
      (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds
          hroundLarge⟩ : Fin ett.rounds).castSucc))
-   (hr : originalPrefix.rounds = ett.rounds - (1 : ℕ)) (_ : MaximumProperty originalPrefix)
-   (_ :
+   (hr : originalPrefix.rounds = ett.rounds - (1 : ℕ)) (_ : MaximumProperty originalPrefix) (_ :
   ∀ (i : Fin (originalPrefix.rounds + (2 : ℕ))),
   originalPrefix.series.data.tree i = ett.series.data.tree (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i))
@@ -2320,32 +1349,25 @@ private abbrev helperContinuation4070Conditions.{u_1, u_2} : Prop :=
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
    originalPrefix.series.data.stored i = ett.series.data.stored (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
-    originalPrefix.series.data.connectingEdges i =
-      ett.series.data.connectingEdges (Fin.castLE
+    originalPrefix.series.data.connectingEdges i = ett.series.data.connectingEdges (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
      originalPrefix.series.data.kind i = ett.series.data.kind (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
       TashkinovStoredColors originalPrefix.series.data i =
        TashkinovStoredColors ett.series.data (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i))
-   (corr :
-    CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
+   (corr : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
      (ett.series.data.tree (Fin.last ett.rounds).castSucc))
    (_ : MaximumProperty corr.replacementETT)
-   (_ :
-    ¬Nonempty
-      (RevisitingExtensionCertificate ett.series.data
+   (_ : ¬Nonempty (RevisitingExtensionCertificate ett.series.data
        (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
            ett.rounds).castSucc)),
   let replacementLast : Fin (originalPrefix.rounds + (1 : ℕ)) := Fin.last originalPrefix.rounds;
-  ∀ (_ : (0 : ℕ) < originalPrefix.rounds)
-   (_ :
-    Fin.castLE
+  ∀ (_ : (0 : ℕ) < originalPrefix.rounds) (_ : Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) replacementLast =
      (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
          ett.rounds).castSucc)
-   (_ :
-    corr.replacementSeries.data.tree replacementLast.succ =
+   (_ : corr.replacementSeries.data.tree replacementLast.succ =
      ett.series.data.tree (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds
          hroundLarge⟩ : Fin ett.rounds).succ.castSucc)
    (_ :
@@ -2366,34 +1388,26 @@ private abbrev helperContinuation4070Conditions.{u_1, u_2} : Prop :=
   series.data.delta a = some delta →
   IsProperEdgeColoring G (series.data.coloring a) →
   IsOneEdgeUncolored (series.data.coloring a) e0 →
-  ∀ w ∈ TreeSequenceVertexSet (series.data.tree a.castSucc),
-   Sum.inl w ∈
+  ∀ w ∈ TreeSequenceVertexSet (series.data.tree a.castSucc), Sum.inl w ∈
      TwoColorComponent G (series.data.coloring a) gamma delta (Sum.inl v) ↔
     w = v)
    (available : RevisitingExtensionCertificate corr.replacementSeries.data replacementLast),
   let earlierPrefix : Fin (originalPrefix.rounds + (1 : ℕ)) := available.earlier;
-  ∀
-   (_ :
-    originalPrefix.series.data.kind earlierPrefix = some TashkinovExtensionKind.PE)
+  ∀ (_ : originalPrefix.series.data.kind earlierPrefix = some TashkinovExtensionKind.PE)
    (oldi : Fin originalPrefix.rounds)
-   (oldChoice :
-    MaximumDefectiveChoice G e0 (originalPrefix.series.data.tree oldi.succ.castSucc)
+   (oldChoice : MaximumDefectiveChoice G e0 (originalPrefix.series.data.tree oldi.succ.castSucc)
      (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
      (originalPrefix.series.data.coloring oldi.castSucc))
-   (oldGamma : Fin k)
-   (_ : IsProperEdgeColoring G (originalPrefix.series.data.coloring oldi.succ))
+   (oldGamma : Fin k) (_ : IsProperEdgeColoring G (originalPrefix.series.data.coloring oldi.succ))
    (_ : IsOneEdgeUncolored (originalPrefix.series.data.coloring oldi.succ) e0)
-   (_ :
-    originalPrefix.series.data.stored oldi.succ =
+   (_ : originalPrefix.series.data.stored oldi.succ =
      (insert oldChoice.color ({ oldGamma } : Finset (Fin k)) : Finset (Fin k)))
-   (_ :
-    originalPrefix.series.data.connectingEdges oldi.succ = ({ oldChoice.edge } : Finset E))
+   (_ : originalPrefix.series.data.connectingEdges oldi.succ = ({ oldChoice.edge } : Finset E))
    (_ : originalPrefix.series.data.kind oldi.succ = some TashkinovExtensionKind.PE)
    (_ : originalPrefix.series.data.chosenVertex oldi.succ = some oldChoice.vertex)
    (_ : originalPrefix.series.data.delta oldi.succ = some oldChoice.color)
    (_ : originalPrefix.series.data.gamma oldi.succ = some oldGamma)
-   (_ : earlierPrefix = oldi.succ) (_ : oldi.succ = earlierPrefix)
-   (newGamma : Fin k)
+   (_ : earlierPrefix = oldi.succ) (_ : oldi.succ = earlierPrefix) (newGamma : Fin k)
    (newChoicePE :
     MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree oldi.succ.castSucc)
      (TashkinovStoredColors corr.replacementSeries.data oldi.castSucc)
@@ -2401,27 +1415,22 @@ private abbrev helperContinuation4070Conditions.{u_1, u_2} : Prop :=
    (_ : IsProperEdgeColoring G (corr.replacementSeries.data.coloring oldi.succ))
    (_ : IsOneEdgeUncolored (corr.replacementSeries.data.coloring oldi.succ) e0)
    (_ : corr.replacementSeries.data.kind oldi.succ = some TashkinovExtensionKind.PE)
-   (_ :
-    corr.replacementSeries.data.chosenVertex oldi.succ = some newChoicePE.vertex)
+   (_ : corr.replacementSeries.data.chosenVertex oldi.succ = some newChoicePE.vertex)
    (_ : corr.replacementSeries.data.delta oldi.succ = some newChoicePE.color)
    (_ : corr.replacementSeries.data.gamma oldi.succ = some newGamma)
-   (hbaseTree :
-    corr.replacementSeries.data.tree oldi.succ.castSucc =
+   (hbaseTree : corr.replacementSeries.data.tree oldi.succ.castSucc =
      originalPrefix.series.data.tree oldi.succ.castSucc),
   let oldChoiceOnNew :
    MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree oldi.succ.castSucc)
     (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
     (originalPrefix.series.data.coloring oldi.castSucc) :=
    (Eq.symm hbaseTree ▸ oldChoice);
-  ∀
-   (_ :
+  ∀ (_ :
   ∀ {A B : TreeSequence G e0} (hAB : A = B) (C : Finset (Fin k))
    (phi : PartialEdgeColoring E k) (ch : MaximumDefectiveChoice G e0 A C phi),
-  (hAB ▸ ch).edge = ch.edge ∧
-   (hAB ▸ ch).vertex = ch.vertex ∧
+  (hAB ▸ ch).edge = ch.edge ∧ (hAB ▸ ch).vertex = ch.vertex ∧
     (hAB ▸ ch).otherEndpoint = ch.otherEndpoint ∧ (hAB ▸ ch).color = ch.color)
-   (_ : oldChoiceOnNew.color = oldChoice.color)
-   (_ :
+   (_ : oldChoiceOnNew.color = oldChoice.color) (_ :
   ∀ (X : TreeSequence G e0) (C : Finset (Fin k)) (phi : PartialEdgeColoring E k)
    (ch : MaximumDefectiveChoice G e0 X C phi) (g : Fin k) (second : PartialEdgeColoring E k),
   IsProperEdgeColoring G second →
@@ -2429,10 +1438,8 @@ private abbrev helperContinuation4070Conditions.{u_1, u_2} : Prop :=
   g ∈ MissingColors G ch.selected ch.vertex →
   let post : PartialEdgeColoring E k :=
    TwoColorComponentSwap G second g ch.color (Sum.inl ch.vertex);
-  ch.color ∈ MissingColors G post ch.vertex ∧
-   g ∉ MissingColors G post ch.vertex ∧ g ≠ ch.color)
-   (_ :
-    oldChoice.color ∈
+  ch.color ∈ MissingColors G post ch.vertex ∧ g ∉ MissingColors G post ch.vertex ∧ g ≠ ch.color)
+   (_ : oldChoice.color ∈
      MissingColors G (originalPrefix.series.data.coloring oldi.succ) oldChoice.vertex)
    (_ :
     oldGamma ∉ MissingColors G (originalPrefix.series.data.coloring oldi.succ) oldChoice.vertex)
@@ -2445,58 +1452,39 @@ private abbrev helperContinuation4070Conditions.{u_1, u_2} : Prop :=
    (_ : oldGamma = available.gamma)
    (_ : newChoicePE.vertex = oldChoice.vertex)
    (_ : corr.replacementSeries.data.coloring oldi.succ = sigmaPrev)
-   (_ :
-    originalPrefix.series.data.coloring replacementLast = ett.series.data.coloring q.castSucc)
-   (_ :
-    originalPrefix.series.data.coloring oldi.succ = ett.series.data.coloring q.castSucc)
-   (_ :
-    available.delta ∈ MissingColors G (ett.series.data.coloring q.castSucc) oldChoice.vertex)
+   (_ : originalPrefix.series.data.coloring replacementLast = ett.series.data.coloring q.castSucc)
+   (_ : originalPrefix.series.data.coloring oldi.succ = ett.series.data.coloring q.castSucc)
+   (_ : available.delta ∈ MissingColors G (ett.series.data.coloring q.castSucc) oldChoice.vertex)
    (_ : available.gamma ≠ available.delta)
-   (_ :
-    oldChoice.vertex ∈
-     TreeSequenceVertexSet
+   (_ : oldChoice.vertex ∈ TreeSequenceVertexSet
       (originalPrefix.series.data.tree (Fin.last (originalPrefix.rounds + (1 : ℕ)))))
-   (_ :
-    available.returnVertex ∈
+   (_ : available.returnVertex ∈
      TreeSequenceVertexSet (originalPrefix.series.data.tree earlierPrefix.castSucc))
-   (_ :
-    available.returnVertex ∈
-     TreeSequenceVertexSet
+   (_ : available.returnVertex ∈ TreeSequenceVertexSet
       (originalPrefix.series.data.tree (Fin.last (originalPrefix.rounds + (1 : ℕ))))),
   let originalReturnGraph : SimpleGraph (V ⊕ E) :=
-   TwoColorIncidenceGraph G (ett.series.data.coloring q.castSucc) available.gamma
-    available.delta;
-  ∀
-   (returnEdgeTransfer :
+   TwoColorIncidenceGraph G (ett.series.data.coloring q.castSucc) available.gamma available.delta;
+  ∀ (returnEdgeTransfer :
     ∀ edge ∈ available.returnPath.edges, edge ∈ originalReturnGraph.edgeSet),
   let originalReturnPath :
    originalReturnGraph.Walk (Sum.inr available.edge) (Sum.inl available.returnVertex) :=
    available.returnPath.transfer originalReturnGraph returnEdgeTransfer;
-  ∀ (_ : originalReturnPath.IsPath)
-   (_ :
+  ∀ (_ : originalReturnPath.IsPath) (_ :
   ∀ (z : V ⊕ E),
-  z ∈ originalReturnPath.support ↔ z ∈ available.returnPath.support)
-   (_ :
+  z ∈ originalReturnPath.support ↔ z ∈ available.returnPath.support) (_ :
     Sum.inl available.returnVertex ∈
      TwoColorComponent G (ett.series.data.coloring q.castSucc) available.gamma available.delta
       (Sum.inr available.edge))
-   (_ :
-    Sum.inl available.outsideEndpoint ∈
+   (_ : Sum.inl available.outsideEndpoint ∈
      TwoColorComponent G (ett.series.data.coloring q.castSucc) available.gamma available.delta
       (Sum.inr available.edge))
-   (_ :
-    TwoColorNontrivialPathComponent G (ett.series.data.coloring q.castSucc) available.gamma
+   (_ : TwoColorNontrivialPathComponent G (ett.series.data.coloring q.castSucc) available.gamma
      available.delta (Sum.inl oldChoice.vertex))
-   (_ :
-    ∃
-     v ∈
-      TreeSequenceVertexSet
+   (_ : ∃ v ∈ TreeSequenceVertexSet
        (originalPrefix.series.data.tree (Fin.last (originalPrefix.rounds + (1 : ℕ)))),
-     Sum.inl v ∈
-      TwoColorComponent G (ett.series.data.coloring q.castSucc) available.gamma
+     Sum.inl v ∈ TwoColorComponent G (ett.series.data.coloring q.castSucc) available.gamma
        available.delta (Sum.inl oldChoice.vertex))
-   (_ :
-    ((TwoColorIncidenceGraph G (corr.replacementSeries.data.coloring replacementLast)
+   (_ : ((TwoColorIncidenceGraph G (corr.replacementSeries.data.coloring replacementLast)
         available.gamma available.delta).neighborSet
       (Sum.inl newChoicePE.vertex)).Subsingleton),
   False
@@ -2516,8 +1504,7 @@ private abbrev helperContinuation4611Conditions.{u_1, u_2} : Prop :=
   MaximumProperty lower →
   (
   let n : Fin (lower.rounds + (1 : ℕ)) := Fin.last lower.rounds;
-  let Tnext : TreeSequence G e0 :=
-   lower.series.data.tree (Fin.last (lower.rounds + (1 : ℕ)));
+  let Tnext : TreeSequence G e0 := lower.series.data.tree (Fin.last (lower.rounds + (1 : ℕ)));
   ∀ (sigma : PartialEdgeColoring E k),
   IsProperEdgeColoring G sigma →
   IsOneEdgeUncolored sigma e0 →
@@ -2542,13 +1529,11 @@ private abbrev helperContinuation4611Conditions.{u_1, u_2} : Prop :=
    Sum.inl w ∈ TwoColorComponent G sigma gamma delta (Sum.inl v) ↔ w = v),
   let q : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds
       hroundLarge⟩ : Fin ett.rounds);
-  ∀ (sigmaPrev : PartialEdgeColoring E k) (_ : IsProperEdgeColoring G sigmaPrev)
-   (_ :
+  ∀ (sigmaPrev : PartialEdgeColoring E k) (_ : IsProperEdgeColoring G sigmaPrev) (_ :
     IsProperEdgeColoring G
      (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds
          hroundLarge⟩ : Fin ett.rounds).castSucc))
-   (_ :
-    IsOneEdgeUncolored
+   (_ : IsOneEdgeUncolored
      (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds
          hroundLarge⟩ : Fin ett.rounds).castSucc) e0)
    (originalPrefix :
@@ -2566,33 +1551,27 @@ private abbrev helperContinuation4611Conditions.{u_1, u_2} : Prop :=
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
    originalPrefix.series.data.stored i = ett.series.data.stored (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
-    originalPrefix.series.data.connectingEdges i =
-      ett.series.data.connectingEdges (Fin.castLE
+    originalPrefix.series.data.connectingEdges i = ett.series.data.connectingEdges (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
      originalPrefix.series.data.kind i = ett.series.data.kind (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i) ∧
       TashkinovStoredColors originalPrefix.series.data i =
        TashkinovStoredColors ett.series.data (Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) i))
-   (corr :
-    CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
+   (corr : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
      (ett.series.data.tree (Fin.last ett.rounds).castSucc))
    (_ : MaximumProperty corr.replacementETT)
-   (_ :
-    ¬Nonempty
-      (RevisitingExtensionCertificate ett.series.data
+   (_ : ¬Nonempty (RevisitingExtensionCertificate ett.series.data
        (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
            ett.rounds).castSucc)),
   let replacementLast : Fin (originalPrefix.rounds + (1 : ℕ)) := Fin.last originalPrefix.rounds;
   ∀ (_ : corr.replacementSeries.data.coloring replacementLast = sigmaPrev)
    (_ : (0 : ℕ) < originalPrefix.rounds)
-   (_ :
-    Fin.castLE
+   (_ : Fin.castLE
       (positivePrefixPrefixBound ett.rounds originalPrefix.rounds _ hr) replacementLast =
      (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds hroundLarge⟩ : Fin
          ett.rounds).castSucc)
-   (_ :
-    corr.replacementSeries.data.tree replacementLast.succ =
+   (_ : corr.replacementSeries.data.tree replacementLast.succ =
      ett.series.data.tree (⟨ett.rounds - (1 : ℕ), positivePrefixPredecessorBound ett.rounds
          hroundLarge⟩ : Fin ett.rounds).succ.castSucc)
    (_ :
@@ -2613,28 +1592,22 @@ private abbrev helperContinuation4611Conditions.{u_1, u_2} : Prop :=
   series.data.delta a = some delta →
   IsProperEdgeColoring G (series.data.coloring a) →
   IsOneEdgeUncolored (series.data.coloring a) e0 →
-  ∀ w ∈ TreeSequenceVertexSet (series.data.tree a.castSucc),
-   Sum.inl w ∈
+  ∀ w ∈ TreeSequenceVertexSet (series.data.tree a.castSucc), Sum.inl w ∈
      TwoColorComponent G (series.data.coloring a) gamma delta (Sum.inl v) ↔
     w = v)
    (available : RevisitingExtensionCertificate corr.replacementSeries.data replacementLast),
   let earlierPrefix : Fin (originalPrefix.rounds + (1 : ℕ)) := available.earlier;
-  ∀
-   (_ :
-    originalPrefix.series.data.kind earlierPrefix = some TashkinovExtensionKind.PE)
+  ∀ (_ : originalPrefix.series.data.kind earlierPrefix = some TashkinovExtensionKind.PE)
    (oldi : Fin originalPrefix.rounds)
-   (oldChoice :
-    MaximumDefectiveChoice G e0 (originalPrefix.series.data.tree oldi.succ.castSucc)
+   (oldChoice : MaximumDefectiveChoice G e0 (originalPrefix.series.data.tree oldi.succ.castSucc)
      (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
      (originalPrefix.series.data.coloring oldi.castSucc))
    (oldGamma : Fin k)
    (_ : IsProperEdgeColoring G (originalPrefix.series.data.coloring oldi.succ))
    (_ : IsOneEdgeUncolored (originalPrefix.series.data.coloring oldi.succ) e0)
-   (_ :
-    originalPrefix.series.data.stored oldi.succ =
+   (_ : originalPrefix.series.data.stored oldi.succ =
      (insert oldChoice.color ({ oldGamma } : Finset (Fin k)) : Finset (Fin k)))
-   (_ :
-    originalPrefix.series.data.connectingEdges oldi.succ = ({ oldChoice.edge } : Finset E))
+   (_ : originalPrefix.series.data.connectingEdges oldi.succ = ({ oldChoice.edge } : Finset E))
    (_ : originalPrefix.series.data.kind oldi.succ = some TashkinovExtensionKind.PE)
    (_ : originalPrefix.series.data.chosenVertex oldi.succ = some oldChoice.vertex)
    (_ : originalPrefix.series.data.delta oldi.succ = some oldChoice.color)
@@ -2648,24 +1621,20 @@ private abbrev helperContinuation4611Conditions.{u_1, u_2} : Prop :=
    (_ : IsProperEdgeColoring G (corr.replacementSeries.data.coloring oldi.succ))
    (_ : IsOneEdgeUncolored (corr.replacementSeries.data.coloring oldi.succ) e0)
    (_ : corr.replacementSeries.data.kind oldi.succ = some TashkinovExtensionKind.PE)
-   (_ :
-    corr.replacementSeries.data.chosenVertex oldi.succ = some newChoicePE.vertex)
+   (_ : corr.replacementSeries.data.chosenVertex oldi.succ = some newChoicePE.vertex)
    (_ : corr.replacementSeries.data.delta oldi.succ = some newChoicePE.color)
    (_ : corr.replacementSeries.data.gamma oldi.succ = some newGamma)
-   (hbaseTree :
-    corr.replacementSeries.data.tree oldi.succ.castSucc =
+   (hbaseTree : corr.replacementSeries.data.tree oldi.succ.castSucc =
      originalPrefix.series.data.tree oldi.succ.castSucc),
   let oldChoiceOnNew :
    MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree oldi.succ.castSucc)
     (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
     (originalPrefix.series.data.coloring oldi.castSucc) :=
    (Eq.symm hbaseTree ▸ oldChoice);
-  ∀
-   (_ :
+  ∀ (_ :
   ∀ {A B : TreeSequence G e0} (hAB : A = B) (C : Finset (Fin k))
    (phi : PartialEdgeColoring E k) (ch : MaximumDefectiveChoice G e0 A C phi),
-  (hAB ▸ ch).edge = ch.edge ∧
-   (hAB ▸ ch).vertex = ch.vertex ∧
+  (hAB ▸ ch).edge = ch.edge ∧ (hAB ▸ ch).vertex = ch.vertex ∧
     (hAB ▸ ch).otherEndpoint = ch.otherEndpoint ∧ (hAB ▸ ch).color = ch.color)
    (_ : oldChoiceOnNew.color = oldChoice.color)
    (_ :
@@ -2676,8 +1645,7 @@ private abbrev helperContinuation4611Conditions.{u_1, u_2} : Prop :=
   g ∈ MissingColors G ch.selected ch.vertex →
   let post : PartialEdgeColoring E k :=
    TwoColorComponentSwap G second g ch.color (Sum.inl ch.vertex);
-  ch.color ∈ MissingColors G post ch.vertex ∧
-   g ∉ MissingColors G post ch.vertex ∧ g ≠ ch.color)
+  ch.color ∈ MissingColors G post ch.vertex ∧ g ∉ MissingColors G post ch.vertex ∧ g ≠ ch.color)
    (_ :
     oldChoice.color ∈
      MissingColors G (originalPrefix.series.data.coloring oldi.succ) oldChoice.vertex)
@@ -2702,16 +1670,12 @@ private abbrev helperContinuation4611Conditions.{u_1, u_2} : Prop :=
    (_ :
     available.gamma ∉ MissingColors G (ett.series.data.coloring q.castSucc) oldChoice.vertex)
    (_ : available.gamma ≠ available.delta)
-   (_ :
-    oldChoice.vertex ∈
-     TreeSequenceVertexSet
+   (_ : oldChoice.vertex ∈ TreeSequenceVertexSet
       (originalPrefix.series.data.tree (Fin.last (originalPrefix.rounds + (1 : ℕ)))))
    (_ :
     available.returnVertex ∈
      TreeSequenceVertexSet (originalPrefix.series.data.tree earlierPrefix.castSucc))
-   (_ :
-    available.returnVertex ∈
-     TreeSequenceVertexSet
+   (_ : available.returnVertex ∈ TreeSequenceVertexSet
       (originalPrefix.series.data.tree (Fin.last (originalPrefix.rounds + (1 : ℕ)))))
    (_ :
   ∀ (f : E) (_ : Sum.inr f ∈ available.returnPath.support),
@@ -2724,261 +1688,76 @@ private abbrev helperContinuation4611Conditions.{u_1, u_2} : Prop :=
 
 private noncomputable abbrev helperOriginalCertificate1229.{u_1, u_2} :
     open scoped Classical in
-  {V : Type u_1} →
-  {E : Type u_2} →
-  [ Fintype V] →
-  [ Fintype E] →
-  [ DecidableEq E] →
-  (G : LooplessMultigraph V E) →
-  (k : ℕ) →
-  (e0 : E) →
-  (input : PartialEdgeColoring E k) →
-  (T : TreeSequence G e0) →
-  (generating : PartialEdgeColoring E k) →
-  (ett : ExtendedTashkinovTree G k e0 input T generating) →
-  (hroundLarge : (1 : ℕ) < ett.rounds) →
-  let q : Fin ett.rounds :=
-    (⟨ett.rounds - (1 : ℕ),
-        by
-        have := GoldbergSeymour.TreeSequence.positive T
-        omega⟩ :
-      Fin ett.rounds);
-  (sigmaPrev : PartialEdgeColoring E k) →
-  (originalPrefix :
-      ExtendedTashkinovTree G k e0 input
-        (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-        (ett.series.data.coloring
-          (⟨ett.rounds - (1 : ℕ),
-                by
-                have := GoldbergSeymour.TreeSequence.positive T
-                omega⟩ :
-              Fin ett.rounds).castSucc)) →
-  (hr : originalPrefix.rounds = ett.rounds - (1 : ℕ)) →
-  (
-  ∀ (i : Fin (originalPrefix.rounds + (1 : ℕ))),
-  originalPrefix.series.data.coloring i =
-      ett.series.data.coloring
-        (Fin.castLE
-          (by
-            have := GoldbergSeymour.TreeSequence.positive T
-            omega)
-          i) ∧
-    originalPrefix.series.data.stored i =
-        ett.series.data.stored
-          (Fin.castLE
-            (by
-              have :=
-                GoldbergSeymour.TreeSequence.positive T
-              omega)
-            i) ∧
-      originalPrefix.series.data.connectingEdges i =
-          ett.series.data.connectingEdges
-            (Fin.castLE
-              (by
-                have :=
-                  GoldbergSeymour.TreeSequence.positive T
-                omega)
-              i) ∧
-        originalPrefix.series.data.kind i =
-            ett.series.data.kind
-              (Fin.castLE
-                (by
-                  have :=
-                    GoldbergSeymour.TreeSequence.positive T
-                  omega)
-                i) ∧
-          TashkinovStoredColors originalPrefix.series.data
-              i =
-            TashkinovStoredColors ett.series.data
-              (Fin.castLE
-                (by
-                  have :=
-                    GoldbergSeymour.TreeSequence.positive T
-                  omega)
-                i)) →
-  (corr :
-      CorrespondingExtendedTashkinovTree G k e0 originalPrefix
-        sigmaPrev
-        (ett.series.data.tree
-          (Fin.last ett.rounds).castSucc)) →
-  let replacementLast :
-    Fin (originalPrefix.rounds + (1 : ℕ)) :=
-    Fin.last originalPrefix.rounds;
-  Fin.castLE
-        (by
-          have := GoldbergSeymour.TreeSequence.positive T
-          omega)
-        replacementLast =
-      (⟨ett.rounds - (1 : ℕ),
-            by
-            have := GoldbergSeymour.TreeSequence.positive T
-            omega⟩ :
-          Fin ett.rounds).castSucc →
-  (available :
-      RevisitingExtensionCertificate
-        corr.replacementSeries.data replacementLast) →
-  let earlierPrefix :
-    Fin (originalPrefix.rounds + (1 : ℕ)) :=
-    available.earlier;
-  (oldi : Fin originalPrefix.rounds) →
-  (oldChoice :
-      MaximumDefectiveChoice G e0
-        (originalPrefix.series.data.tree
-          oldi.succ.castSucc)
-        (TashkinovStoredColors
-          originalPrefix.series.data oldi.castSucc)
-        (originalPrefix.series.data.coloring
-          oldi.castSucc)) →
-  (oldGamma : Fin k) →
-  available.returnVertex ∈
-      TreeSequenceVertexSet
-        (originalPrefix.series.data.tree
-          earlierPrefix.castSucc) →
-  let originalReturnGraph :
-    SimpleGraph (V ⊕ E) :=
-    TwoColorIncidenceGraph G
-      (ett.series.data.coloring q.castSucc)
-      available.gamma available.delta;
-  (returnEdgeTransfer :
-      ∀ edge ∈ available.returnPath.edges,
-        edge ∈ originalReturnGraph.edgeSet) →
-  let originalReturnPath :
-    originalReturnGraph.Walk
-      (Sum.inr available.edge)
-      (Sum.inl available.returnVertex) :=
-    available.returnPath.transfer
-      originalReturnGraph returnEdgeTransfer;
-  originalReturnPath.IsPath →
-  (
-  ∀ (z : V ⊕ E),
-  z ∈ originalReturnPath.support ↔
-    z ∈ available.returnPath.support) →
-  Sum.inl available.returnVertex ∈
-      TwoColorComponent G
-        (ett.series.data.coloring
-          (⟨ett.rounds - (1 : ℕ),
-                by
-                have :=
-                  GoldbergSeymour.TreeSequence.positive
-                    T
-                omega⟩ :
-              Fin ett.rounds).castSucc)
-        available.gamma available.delta
-        (Sum.inr available.edge) →
-  Sum.inl available.outsideEndpoint ∈
-      TwoColorComponent G
-        (ett.series.data.coloring
-          (⟨ett.rounds - (1 : ℕ),
-                by
-                have :=
-                  GoldbergSeymour.TreeSequence.positive
-                    T
-                omega⟩ :
-              Fin ett.rounds).castSucc)
-        available.gamma available.delta
-        (Sum.inr available.edge) →
-  (horiginalRoundsLess :
-      originalPrefix.rounds <
-        ett.rounds) →
-  (originalCycle :
-      TwoColorCycle G
-        (ett.series.data.coloring
-          (⟨ett.rounds - (1 : ℕ),
-                by
-                have :=
-                  GoldbergSeymour.TreeSequence.positive
-                    T
-                omega⟩ :
-              Fin
-                ett.rounds).castSucc)
-        available.gamma
-        available.delta) →
-  (
-  ∀ (x : V ⊕ E),
-  x ∈
-      originalCycle.walk.support ↔
-    x ∈
-      TwoColorComponent G
-        (ett.series.data.coloring
-          (⟨ett.rounds -
-                  (1 : ℕ),
-                by
-                have :=
-                  GoldbergSeymour.TreeSequence.positive
-                    T
-                omega⟩ :
-              Fin
-                ett.rounds).castSucc)
-        available.gamma
-        available.delta
-        (Sum.inr
-          available.edge)) →
-  let oldEarlier :
-    Fin
-      (ett.rounds + (1 : ℕ)) :=
-    Fin.castLE
-      (by
-        have :=
-          GoldbergSeymour.TreeSequence.positive
-            T
-        omega)
-      earlierPrefix;
-  ett.series.data.kind
-        oldEarlier =
-      some
-        TashkinovExtensionKind.PE →
-  (fulli : Fin ett.rounds) →
-  (fullChoice :
-      MaximumDefectiveChoice
-        G e0
-        (ett.series.data.tree
-          fulli.succ.castSucc)
-        (TashkinovStoredColors
-          ett.series.data
-          fulli.castSucc)
-        (ett.series.data.coloring
-          fulli.castSucc)) →
-  (fullGamma : Fin k) →
-  ett.series.data.delta
-        fulli.succ =
-      some
-        fullChoice.color →
-  ett.series.data.gamma
-        fulli.succ =
-      some fullGamma →
-  fulli.succ =
-      oldEarlier →
-  originalPrefix.series.data.tree
-        oldi.succ.castSucc =
-      ett.series.data.tree
-        fulli.succ.castSucc →
-  fullChoice.color =
-      available.delta →
-  fullGamma =
-      available.gamma →
-  ett.series.data.tree
-        q.castSucc.succ =
-      corr.replacementSeries.data.tree
-        replacementLast.succ →
-  originalPrefix.series.data.tree
-        earlierPrefix.castSucc =
-      ett.series.data.tree
-        oldEarlier.castSucc →
-  (∀
-      z ∈
-        originalReturnPath.support,
-      z ∈
-        TwoColorComponent
-          G
-          (ett.series.data.coloring
-            q.castSucc)
-          available.gamma
-          available.delta
-          (Sum.inr
-            available.edge)) →
-  RevisitingExtensionCertificate
-    ett.series.data
-    q.castSucc := by
+    {V : Type u_1} → {E : Type u_2} → [Fintype V] → [Fintype E] → [DecidableEq E] →
+    (G : LooplessMultigraph V E) → (k : ℕ) → (e0 : E) → (input : PartialEdgeColoring E k) →
+    (T : TreeSequence G e0) → (generating : PartialEdgeColoring E k) →
+    (ett : ExtendedTashkinovTree G k e0 input T generating) →
+    (hroundLarge : (1 : ℕ) < ett.rounds) →
+    let q : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin ett.rounds);
+    (sigmaPrev : PartialEdgeColoring E k) →
+    (originalPrefix : ExtendedTashkinovTree G k e0 input (ett.series.data.tree (Fin.last
+      ett.rounds).castSucc) (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin
+      ett.rounds).castSucc)) → (hr : originalPrefix.rounds = ett.rounds - (1 : ℕ)) →
+    (∀ (i : Fin (originalPrefix.rounds + (1 : ℕ))), originalPrefix.series.data.coloring i =
+      ett.series.data.coloring (Fin.castLE (by omega) i) ∧ originalPrefix.series.data.stored i =
+      ett.series.data.stored (Fin.castLE (by omega) i) ∧
+      originalPrefix.series.data.connectingEdges i = ett.series.data.connectingEdges (Fin.castLE
+      (by omega) i) ∧ originalPrefix.series.data.kind i = ett.series.data.kind (Fin.castLE
+      (by omega) i) ∧ TashkinovStoredColors originalPrefix.series.data i = TashkinovStoredColors
+      ett.series.data (Fin.castLE (by omega) i)) →
+    (corr : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigmaPrev
+        (ett.series.data.tree (Fin.last ett.rounds).castSucc)) →
+    let replacementLast : Fin (originalPrefix.rounds + (1 : ℕ)) := Fin.last originalPrefix.rounds;
+    Fin.castLE (by omega) replacementLast = (⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin
+      ett.rounds).castSucc →
+    (available : RevisitingExtensionCertificate corr.replacementSeries.data replacementLast) →
+    let earlierPrefix : Fin (originalPrefix.rounds + (1 : ℕ)) := available.earlier;
+    (oldi : Fin originalPrefix.rounds) →
+    (oldChoice : MaximumDefectiveChoice G e0 (originalPrefix.series.data.tree oldi.succ.castSucc)
+      (TashkinovStoredColors originalPrefix.series.data oldi.castSucc)
+      (originalPrefix.series.data.coloring oldi.castSucc)) → (oldGamma : Fin k) →
+    available.returnVertex ∈ TreeSequenceVertexSet (originalPrefix.series.data.tree
+      earlierPrefix.castSucc) →
+    let originalReturnGraph : SimpleGraph (V ⊕ E) := TwoColorIncidenceGraph G
+      (ett.series.data.coloring q.castSucc) available.gamma available.delta;
+    (returnEdgeTransfer : ∀ edge ∈ available.returnPath.edges, edge ∈ originalReturnGraph.edgeSet)
+        →
+    let originalReturnPath : originalReturnGraph.Walk (Sum.inr available.edge) (Sum.inl
+      available.returnVertex) := available.returnPath.transfer originalReturnGraph
+      returnEdgeTransfer;
+    originalReturnPath.IsPath →
+    (∀ (z : V ⊕ E), z ∈ originalReturnPath.support ↔ z ∈ available.returnPath.support) →
+    Sum.inl available.returnVertex ∈ TwoColorComponent G (ett.series.data.coloring (⟨ett.rounds -
+      (1 : ℕ), by omega⟩ : Fin ett.rounds).castSucc) available.gamma available.delta (Sum.inr
+      available.edge) →
+    Sum.inl available.outsideEndpoint ∈ TwoColorComponent G (ett.series.data.coloring (⟨ett.rounds
+      - (1 : ℕ), by omega⟩ : Fin ett.rounds).castSucc) available.gamma available.delta (Sum.inr
+      available.edge) →
+    (horiginalRoundsLess : originalPrefix.rounds < ett.rounds) →
+    (originalCycle : TwoColorCycle G (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ), by omega⟩ :
+      Fin ett.rounds).castSucc) available.gamma available.delta) →
+    (∀ (x : V ⊕ E), x ∈ originalCycle.walk.support ↔ x ∈ TwoColorComponent G
+      (ett.series.data.coloring (⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin ett.rounds).castSucc)
+      available.gamma available.delta (Sum.inr available.edge)) →
+    let oldEarlier : Fin (ett.rounds + (1 : ℕ)) := Fin.castLE (by omega) earlierPrefix;
+    ett.series.data.kind oldEarlier = some TashkinovExtensionKind.PE →
+    (fulli : Fin ett.rounds) →
+    (fullChoice : MaximumDefectiveChoice G e0 (ett.series.data.tree fulli.succ.castSucc)
+      (TashkinovStoredColors ett.series.data fulli.castSucc) (ett.series.data.coloring
+      fulli.castSucc)) → (fullGamma : Fin k) →
+    ett.series.data.delta fulli.succ = some fullChoice.color →
+    ett.series.data.gamma fulli.succ = some fullGamma →
+    fulli.succ = oldEarlier →
+    originalPrefix.series.data.tree oldi.succ.castSucc = ett.series.data.tree fulli.succ.castSucc
+      →
+    fullChoice.color = available.delta →
+    fullGamma = available.gamma →
+    ett.series.data.tree q.castSucc.succ = corr.replacementSeries.data.tree replacementLast.succ →
+    originalPrefix.series.data.tree earlierPrefix.castSucc = ett.series.data.tree
+      oldEarlier.castSucc →
+    (∀ z ∈ originalReturnPath.support, z ∈ TwoColorComponent G (ett.series.data.coloring
+      q.castSucc) available.gamma available.delta (Sum.inr available.edge)) →
+    RevisitingExtensionCertificate ett.series.data q.castSucc := by
   classical
   intro V E _ _ _ G k e0 input T generating ett hroundLarge q sigmaPrev originalPrefix hr
       hprefixData corr replacementLast hlastMap available earlierPrefix oldi oldChoice oldGamma
@@ -2989,25 +1768,17 @@ private noncomputable abbrev helperOriginalCertificate1229.{u_1, u_2} :
       hfullGammaAvailable hcertificateCurrentTree hprefixEarlierTree horiginalPathInQ
   exact {
     earlier := oldEarlier
-    earlierPositive := by
-      simpa [oldEarlier, earlierPrefix] using
-        available.earlierPositive
+    earlierPositive := by simpa [oldEarlier, earlierPrefix] using available.earlierPositive
     earlierAtMost := by
       have hle := available.earlierAtMost
       have hlastVals := congrArg Fin.val hlastMap
-      simpa [oldEarlier, earlierPrefix] using
-        hle.trans_eq hlastVals
+      simpa [oldEarlier, earlierPrefix] using hle.trans_eq hlastVals
     earlierPE := hfullEarlierKind
-    interveningRevisiting := by
-      apply revisitingExtensionKindsInPrefix <;> assumption
+    interveningRevisiting := by apply revisitingExtensionKindsInPrefix <;> assumption
     gamma := available.gamma
     delta := available.delta
-    earlierGamma := by
-      rw [← hfullIndex, fullCurrentGamma,
-        hfullGammaAvailable]
-    earlierDelta := by
-      rw [← hfullIndex, fullCurrentDelta,
-        hfullDeltaAvailable]
+    earlierGamma := by rw [← hfullIndex, fullCurrentGamma, hfullGammaAvailable]
+    earlierDelta := by rw [← hfullIndex, fullCurrentDelta, hfullDeltaAvailable]
     cycle := originalCycle
     meetsEarlier := by
       refine ⟨available.returnVertex, ?_, ?_⟩

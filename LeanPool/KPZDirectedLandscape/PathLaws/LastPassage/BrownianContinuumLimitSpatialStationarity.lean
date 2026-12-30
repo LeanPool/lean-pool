@@ -206,14 +206,15 @@ theorem measurable_finiteContinuumEvaluation_rows {m : ℕ} (z : Fin m → X) (n
       exact_mod_cast Nat.add_sub_of_le hn
   -- Recover the common mesh index from the local offset and its guards.
     have hg := sequence_point_guards (R₀ r) (a₀ r) (b₀ r) (c₀ r) (d₀ r)
-      (hR₀ r) (hab₀ r) (hbc₀ r) (hcd₀ r) k ⟨(z j).1, mem_finiteEvaluationRectangle (z j)⟩
+      (hR₀ r) (hab₀ r) (hbc₀ r) (hcd₀ r) k ⟨(z j).val, mem_finiteEvaluationRectangle (z j)⟩
     have hscale := (brownianSequence_guards (R₀ r) (a₀ r) (b₀ r) (c₀ r) (d₀ r)
       (hR₀ r) (hab₀ r) (hbc₀ r) (hcd₀ r) k).1
     rw [hi] at hg hscale
     have he : (fun v : ℤ → C(ℝ, ℝ) =>
         brownianFiniteContinuumEvaluation (fun j (v : ℤ → C(ℝ, ℝ)) => v j) z n v j) =
         fun v => brownianPublicContinuumReadout (fun j (_ : Unit) => v j) n
-          ((z j).1 0) ((z j).1 1) ((z j).1 2) ((z j).1 3) hscale (z j).2 hg.2.2.2.1 hg.2.2.2.2 ()
+          ((z j).val 0) ((z j).val 1) ((z j).val 2) ((z j).val 3) hscale
+              (z j).property hg.2.2.2.1 hg.2.2.2.2 ()
             := by
       funext v
       exact brownianFiniteContinuumEvaluation_eq_readout (fun j (v : ℤ → C(ℝ, ℝ)) => v j)
@@ -264,7 +265,7 @@ theorem finiteContinuumEvaluation_reanchor_law {Ω : Type*} [MeasurableSpace Ω]
 
 /-- Shift both spatial coordinates while preserving the two times (DOV §11). -/
 def spatialShiftPoint (c : ℝ) (z : X) : X :=
-  ⟨![z.1 0 + c, z.1 1 + c, z.1 2, z.1 3], by simpa using z.2⟩
+  ⟨![z.val 0 + c, z.val 1 + c, z.val 2, z.val 3], by simpa using z.property⟩
 
 /-- The literal guards and padding thresholds hold eventually for every point
 in a finite family, by `sequence_point_guards` (DOV §11). -/
@@ -274,9 +275,9 @@ theorem finiteContinuumEvaluation_eventually_guards {m : ℕ} (z : Fin m → X) 
         (a₀ (finiteEvaluationRectangle (z j))) (b₀ (finiteEvaluationRectangle (z j)))
         (c₀ (finiteEvaluationRectangle (z j))) (d₀ (finiteEvaluationRectangle (z j)))
         (hR₀ _) (hab₀ _) (hbc₀ _) (hcd₀ _) ≤ n ∧
-      -⌊(z j).1 3 * (n : ℝ)⌋ ≤ -⌊(z j).1 2 * (n : ℝ)⌋ ∧
-      (z j).1 2 + 2 * (z j).1 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
-        (z j).1 3 + 2 * (z j).1 1 * (n : ℝ) ^ (-(1 : ℝ) / 3) := by
+      -⌊(z j).val 3 * (n : ℝ)⌋ ≤ -⌊(z j).val 2 * (n : ℝ)⌋ ∧
+      (z j).val 2 + 2 * (z j).val 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+        (z j).val 3 + 2 * (z j).val 1 * (n : ℝ) ^ (-(1 : ℝ) / 3) := by
   -- A finite collection of rectangle thresholds has a common upper bound.
   let start := fun j =>
     let r := finiteEvaluationRectangle (z j)
@@ -290,7 +291,7 @@ theorem finiteContinuumEvaluation_eventually_guards {m : ℕ} (z : Fin m → X) 
   -- Recover the common mesh index from the local offset and its guards.
   have hg := sequence_point_guards (R₀ r) (a₀ r) (b₀ r) (c₀ r) (d₀ r)
     (hR₀ r) (hab₀ r) (hbc₀ r) (hcd₀ r) (n - start j)
-    ⟨(z j).1, mem_finiteEvaluationRectangle (z j)⟩
+    ⟨(z j).val, mem_finiteEvaluationRectangle (z j)⟩
   have hi : brownianSequenceIndex (R₀ r) (a₀ r) (b₀ r) (c₀ r) (d₀ r)
       (hR₀ r) (hab₀ r) (hbc₀ r) (hcd₀ r) (n - start j) = n := by
     rw [brownianSequenceIndex_eq]
@@ -324,8 +325,8 @@ theorem finiteContinuumEvaluation_eventually_spatial_law {Ω : Type*} [Measurabl
       (fun j ω => reanchorPath h (W j ω)) z n j (hn.2 j).1 hn.1
       (hn.2 j).2.1 (hn.2 j).2.2 ω
     rw [ha, hb]
-    exact brownianPublicContinuumReadout_spatialTranslate W n ((z j).1 0) ((z j).1 1)
-      ((z j).1 2) ((z j).1 3) c hn.1 (z j).2 (hn.2 j).2.1 (hn.2 j).2.2
+    exact brownianPublicContinuumReadout_spatialTranslate W n ((z j).val 0) ((z j).val 1)
+      ((z j).val 2) ((z j).val 3) c hn.1 (z j).property (hn.2 j).2.1 (hn.2 j).2.2
       (by simpa [zz, spatialShiftPoint] using (hs.2 j).2.2) ω
   rw [he]
   exact finiteContinuumEvaluation_reanchor_law μ W hW hind z n h
@@ -379,18 +380,18 @@ theorem continuous_spatialShiftPoint (c : ℝ) : Continuous (spatialShiftPoint c
   apply continuous_pi
   intro i
   fin_cases i
-  · change Continuous (fun z : X => z.1 0 + c)
-    have hc : Continuous (fun z : X => z.1 0) := (continuous_apply (0 : Fin 4)).comp
-      continuous_subtype_val
+  · change Continuous (fun z : X => z.val 0 + c)
+    have hc : Continuous (fun z : X => z.val 0) := (continuous_apply (0 : Fin 4)).comp
+      continuous_subtypeVal
     exact hc.add_const c
-  · change Continuous (fun z : X => z.1 1 + c)
-    have hc : Continuous (fun z : X => z.1 1) := (continuous_apply (1 : Fin 4)).comp
-      continuous_subtype_val
+  · change Continuous (fun z : X => z.val 1 + c)
+    have hc : Continuous (fun z : X => z.val 1) := (continuous_apply (1 : Fin 4)).comp
+      continuous_subtypeVal
     exact hc.add_const c
-  · change Continuous (fun z : X => z.1 2)
-    exact (continuous_apply (2 : Fin 4)).comp continuous_subtype_val
-  · change Continuous (fun z : X => z.1 3)
-    exact (continuous_apply (3 : Fin 4)).comp continuous_subtype_val
+  · change Continuous (fun z : X => z.val 2)
+    exact (continuous_apply (2 : Fin 4)).comp continuous_subtypeVal
+  · change Continuous (fun z : X => z.val 3)
+    exact (continuous_apply (3 : Fin 4)).comp continuous_subtypeVal
 
 /-- Finite evaluation determination upgrades the spatial law to the entire
 global continuous field, by `identDistrib_continuous_of_fin_eval` (DOV §11). -/

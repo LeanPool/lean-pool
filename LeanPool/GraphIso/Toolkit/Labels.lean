@@ -219,9 +219,9 @@ theorem mem_subLab_iff_interLab {m : ℕ} {pts : List ℕ} {pos : Array ℕ} {ma
     (hmask : ∀ j, getB mask j = true ↔ j ∈ pts) {L : List ℕ} {T : Finset (Fin m)}
     (hT : ∀ x : Fin m, x ∈ T ↔ x.val ∈ L)
     (x : ↥(Finset.univ.filter fun y : Fin m => y.val ∈ pts)) :
-    x ∈ subLab _ T ↔ get pos x.1.val ∈ interLab pos mask L := by
+    x ∈ subLab _ T ↔ get pos x.val.val ∈ interLab pos mask L := by
   rw [mem_subLab, hT, mem_interLab hpos hmask]
-  have hx : x.1.val ∈ pts := (Finset.mem_filter.1 x.2).2
+  have hx : x.val.val ∈ pts := (Finset.mem_filter.1 x.property).2
   obtain ⟨i, hi, he⟩ := List.getElem_of_mem hx
   rw [← he, hpos i hi]
   exact ⟨fun h => ⟨hi, h⟩, fun ⟨_, h⟩ => h⟩
@@ -602,7 +602,7 @@ theorem mem_jUnionData_iff {nc : ℕ} {v0 : Array Bool} {fcell : Array (List ℕ
 theorem mem_complLab_iff {L : List ℕ} {T : Finset (Fin m)} (hT : ∀ x : Fin m, x ∈ T ↔ x.val ∈ L)
     (x : Fin m) : x.val ∈ complLab m L ↔ x ∉ T := by
   rw [mem_complLab, hT]
-  exact ⟨fun h => h.2, fun h => ⟨x.2, h⟩⟩
+  exact ⟨fun h => h.2, fun h => ⟨x.isLt, h⟩⟩
 
 theorem lt_of_mem_complLab {L : List ℕ} {j : ℕ} (h : j ∈ complLab m L) : j < m :=
   ((mem_complLab m L j).1 h).1
@@ -617,7 +617,7 @@ theorem mem_labOf_iff {n N : ℕ} {L : LabelData} {u : Fin N} (x : Fin (N - n)) 
     · cases he
       exact hj
   · intro h
-    exact ⟨x.val, h, by simp [x.2]⟩
+    exact ⟨x.val, h, by simp [x.isLt]⟩
 
 /-! ### The outputs are labels again -/
 

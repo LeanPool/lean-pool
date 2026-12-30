@@ -82,7 +82,7 @@ theorem corCoarse_time_bounds {μ : PtNorm 1} {k N : ℤ} {ε C : ℝ} {K : ℕ}
     (h : corCoarse μ k N ε C K ω p r)
     {x y : Vertex 1} (hx : x ∈ corBox k p r) (hy : y ∈ corBox k p r)
     (hxs : corInStrip k 0 N x) (hys : corInStrip k 0 N y) :
-    ((μ.1 (point (y - x)) - ε * r : ℝ) : EReal) ≤ (corTime k 0 N ω x y : EReal) ∧
+    ((μ.val (point (y - x)) - ε * r : ℝ) : EReal) ≤ (corTime k 0 N ω x y : EReal) ∧
     corTime k 0 N ω x y ≤ ENNReal.ofReal (C * r) := by
   let A := corStripEdges k 0 N
   let B := A ∩ corInternalEdges (corBox k p (K * r))

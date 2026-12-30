@@ -56,11 +56,11 @@ theorem exists_nonzero_dominated_subcorner_of_mass_lt (M : VonNeumannAlgebra H)
       · rcases hchain ht hu htu with htu | hut
         · exact (hc hu).2 (htu hpt) hqu hpq
         · exact (hc ht).2 hpt (hut hqu) hpq
-  let P : s → M.toStarSubalgebra := fun i => i.1
-  have hp (i : s) : IsStarProjection (P i) := (hs.prop.1 i.1 i.2).1
+  let P : s → M.toStarSubalgebra := fun i => i.val
+  have hp (i : s) : IsStarProjection (P i) := (hs.prop.1 i.val i.property).1
   have ho : Pairwise (fun i j : s => P i * P j = 0) := by
     intro i j hij
-    exact hs.prop.2 i.2 j.2 (fun h => hij (Subtype.ext h))
+    exact hs.prop.2 i.property j.property (fun h => hij (Subtype.ext h))
   obtain ⟨Q, hQ, hsup, hPQ, _⟩ := exists_orthogonal_projection_supremum M P hp ho
   have hQr : Q ≤ r := by
     apply hsup.2
@@ -69,12 +69,12 @@ theorem exists_nonzero_dominated_subcorner_of_mass_lt (M : VonNeumannAlgebra H)
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi
-    exact (hp i).le_iff_mul_eq_right hr |>.mp (hs.prop.1 i.1 i.2).2.2.1
+    exact (hp i).le_iff_mul_eq_right hr |>.mp (hs.prop.1 i.val i.property).2.2.1
   have hcompare : (ψ Q).re ≤ (φ Q).re :=
     normalFunctional_comparison_orthogonal_supremum M φ ψ hn
-      (vectorFunctional_isNormal M η) P hp (fun i => (hs.prop.1 i.1 i.2).2.2.2) Q hsup
+      (vectorFunctional_isNormal M η) P hp (fun i => (hs.prop.1 i.val i.property).2.2.2) Q hsup
   let p := r - Q
-  have hpstar : IsStarProjection p := (hQ.le_iff_sub hr).mp hQr
+  have hpstar : IsStarProjection p := (hQ.le_iff_isStarProjection_sub hr).mp hQr
   have hpr : p ≤ r := sub_le_self _ hQ.nonneg
   have hpne : p ≠ 0 := by
     intro hz
@@ -137,7 +137,7 @@ theorem exists_large_vector_in_projection (M : VonNeumannAlgebra H)
   let : Nontrivial K := ⟨⟨z, 0, fun h => hx (congrArg Subtype.val h)⟩⟩
   obtain ⟨η, hη⟩ := NormedSpace.exists_lt_norm ℂ K c
   refine ⟨η, ?_, hη⟩
-  obtain ⟨y, hy⟩ := η.2
+  obtain ⟨y, hy⟩ := η.property
   rw [← hy]
   exact congrArg (fun T : M.toStarSubalgebra => (T : H →L[ℂ] H) y) hr.isIdempotentElem.eq
 

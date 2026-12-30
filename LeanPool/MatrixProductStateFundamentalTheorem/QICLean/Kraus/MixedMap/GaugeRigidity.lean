@@ -74,8 +74,7 @@ private lemma gaugeMixedEigenvector_ne_zero
 
 This is the finite-family form of `Kraus.gauged_intertwining_core`. Its mixed-map
 intertwining step adapts the proof of Lemma A.2 of arXiv:1606.00608v4. -/
-theorem gauged_intertwining_of_mixedMapLM_eigenvector
-    (A : ι → Matrix (Fin D₁) (Fin D₁) ℂ)
+theorem gauged_intertwining_of_mixedMapLM_eigenvector (A : ι → Matrix (Fin D₁) (Fin D₁) ℂ)
     (B : ι → Matrix (Fin D₂) (Fin D₂) ℂ)
     (SA : Matrix (Fin D₁) (Fin D₁) ℂ) (SB : Matrix (Fin D₂) (Fin D₂) ℂ)
     (ρA : Matrix (Fin D₁) (Fin D₁) ℂ) (ρB : Matrix (Fin D₂) (Fin D₂) ℂ)
@@ -88,14 +87,11 @@ theorem gauged_intertwining_of_mixedMapLM_eigenvector
     (X : Matrix (Fin D₁) (Fin D₂) ℂ) (μ : ℂ)
     (hFX : mixedMapLM A B X = μ • X)
     (hμ : ‖μ‖ = 1) (hX : X ≠ 0) :
-    IsUnital (gaugeFamily SA A) ∧
-      IsUnital (gaugeFamily SB B) ∧
+    IsUnital (gaugeFamily SA A) ∧ IsUnital (gaugeFamily SB B) ∧
       gaugeMixedEigenvector SA SB X ≠ 0 ∧
-      (∀ i : ι,
-        gaugeMixedEigenvector SA SB X * (gaugeFamily SB B i)ᴴ =
+      (∀ i : ι, gaugeMixedEigenvector SA SB X * (gaugeFamily SB B i)ᴴ =
           μ • ((gaugeFamily SA A i)ᴴ * gaugeMixedEigenvector SA SB X)) ∧
-      (∀ i : ι,
-        gaugeFamily SA A i * gaugeMixedEigenvector SA SB X =
+      (∀ i : ι, gaugeFamily SA A i * gaugeMixedEigenvector SA SB X =
           μ • gaugeMixedEigenvector SA SB X * gaugeFamily SB B i) := by
   classical
   change (∑ i : ι, (A i)ᴴ * A i) = 1 at hA_tp
@@ -117,17 +113,13 @@ theorem gauged_intertwining_of_mixedMapLM_eigenvector
   have hFXsum := hFX
   rw [mixedMapLM_apply] at hFXsum
   have hFX' : ∑ i : ι, A' i * X' * (B' i)ᴴ = μ • X' := by
-    have hterm :
-        ∀ i : ι,
-          A' i * X' * (B' i)ᴴ = SA⁻¹ * (A i * X * (B i)ᴴ) * (SBᴴ)⁻¹ := by
+    have hterm : ∀ i : ι, A' i * X' * (B' i)ᴴ = SA⁻¹ * (A i * X * (B i)ᴴ) * (SBᴴ)⁻¹ := by
       intro i
       have hBstar : (B' i)ᴴ = SBᴴ * (B i)ᴴ * (SBᴴ)⁻¹ := by
         change (SB⁻¹ * B i * SB)ᴴ = SBᴴ * (B i)ᴴ * (SBᴴ)⁻¹
-        simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_nonsing_inv,
-          Matrix.mul_assoc]
+        simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_nonsing_inv, Matrix.mul_assoc]
       calc
-        A' i * X' * (B' i)ᴴ
-            = (SA⁻¹ * A i * SA) * (SA⁻¹ * X * (SBᴴ)⁻¹) *
+        A' i * X' * (B' i)ᴴ = (SA⁻¹ * A i * SA) * (SA⁻¹ * X * (SBᴴ)⁻¹) *
                 (SBᴴ * (B i)ᴴ * (SBᴴ)⁻¹) := by
                 simp only [A', gaugeFamily, X', gaugeMixedEigenvector, hBstar]
         _ = SA⁻¹ * (A i * X * (B i)ᴴ) * (SBᴴ)⁻¹ := by
@@ -149,36 +141,30 @@ theorem gauged_intertwining_of_mixedMapLM_eigenvector
     simp only [X', gaugeMixedEigenvector]
   let K : ι → Matrix (Fin D₁ ⊕ Fin D₂) (Fin D₁ ⊕ Fin D₂) ℂ :=
     fun i => Matrix.fromBlocks (A' i) 0 0 (B' i)
-  let M : Matrix (Fin D₁ ⊕ Fin D₂) (Fin D₁ ⊕ Fin D₂) ℂ :=
-    Matrix.fromBlocks 0 X' 0 0
+  let M : Matrix (Fin D₁ ⊕ Fin D₂) (Fin D₁ ⊕ Fin D₂) ℂ := Matrix.fromBlocks 0 X' 0 0
   have hK_unital : IsUnital K := by
     change (∑ i, K i * (K i)ᴴ) = 1
     have hsum : ∑ i : ι, K i * (K i)ᴴ =
         Matrix.fromBlocks (∑ i, A' i * (A' i)ᴴ) 0 0 (∑ i, B' i * (B' i)ᴴ) := by
       ext a b
       rcases a with (a | a) <;> rcases b with (b | b) <;>
-        simp [K, Matrix.sum_apply, Matrix.fromBlocks_multiply,
-          Matrix.fromBlocks_conjTranspose]
+        simp [K, Matrix.sum_apply, Matrix.fromBlocks_multiply, Matrix.fromBlocks_conjTranspose]
     simp [hsum, hA'unital, hB'unital]
   have hEigM : map K M = μ • M := by
-    have hmap : map K M =
-        Matrix.fromBlocks 0 (∑ i : ι, A' i * X' * (B' i)ᴴ) 0 0 := by
+    have hmap : map K M = Matrix.fromBlocks 0 (∑ i : ι, A' i * X' * (B' i)ᴴ) 0 0 := by
       ext a b
       rcases a with (a | a) <;> rcases b with (b | b) <;>
         simp [Kraus.map, K, M, Matrix.sum_apply, Matrix.fromBlocks_multiply,
           Matrix.fromBlocks_conjTranspose]
     rw [hmap, hFX']
     change Matrix.fromBlocks 0 (μ • X') 0 0 = μ • Matrix.fromBlocks 0 X' 0 0
-    simpa [zero_smul] using
-      (Matrix.fromBlocks_smul μ
-        (0 : Matrix (Fin D₁) (Fin D₁) ℂ) X'
+    simpa [zero_smul] using (Matrix.fromBlocks_smul μ (0 : Matrix (Fin D₁) (Fin D₁) ℂ) X'
         (0 : Matrix (Fin D₂) (Fin D₁) ℂ)
         (0 : Matrix (Fin D₂) (Fin D₂) ℂ)).symm
   let rhoT : Matrix (Fin D₁ ⊕ Fin D₂) (Fin D₁ ⊕ Fin D₂) ℂ :=
     Matrix.fromBlocks (SAᴴ * SA) 0 0 (SBᴴ * SB)
   have hrhoT_pd : rhoT.PosDef := by
-    let Sblock : Matrix (Fin D₁ ⊕ Fin D₂) (Fin D₁ ⊕ Fin D₂) ℂ :=
-      Matrix.fromBlocks SA 0 0 SB
+    let Sblock : Matrix (Fin D₁ ⊕ Fin D₂) (Fin D₁ ⊕ Fin D₂) ℂ := Matrix.fromBlocks SA 0 0 SB
     have hSblock_unit : IsUnit Sblock := by
       refine (isUnit_iff_exists_inv).2 ?_
       refine ⟨Matrix.fromBlocks SA⁻¹ 0 0 SB⁻¹, ?_⟩
@@ -192,15 +178,12 @@ theorem gauged_intertwining_of_mixedMapLM_eigenvector
     exact Matrix.isStrictlyPositive_iff_posDef.mp hrhoT_strict
   have hrhoT_fix : adjointMap K rhoT = rhoT := by
     have hAblock : ∑ i : ι, (A' i)ᴴ * (SAᴴ * SA) * (A' i) = SAᴴ * SA := by
-      have hterm :
-          ∀ i : ι,
-            (A' i)ᴴ * (SAᴴ * SA) * (A' i) = SAᴴ * ((A i)ᴴ * A i) * SA := by
+      have hterm : ∀ i : ι, (A' i)ᴴ * (SAᴴ * SA) * (A' i) = SAᴴ * ((A i)ᴴ * A i) * SA := by
         intro i
         calc
           (A' i)ᴴ * (SAᴴ * SA) * (A' i)
               = (SAᴴ * (A i)ᴴ * (SAᴴ)⁻¹) * (SAᴴ * SA) * (SA⁻¹ * A i * SA) := by
-                  change
-                    (SA⁻¹ * A i * SA)ᴴ * (SAᴴ * SA) * (SA⁻¹ * A i * SA) =
+                  change (SA⁻¹ * A i * SA)ᴴ * (SAᴴ * SA) * (SA⁻¹ * A i * SA) =
                       (SAᴴ * (A i)ᴴ * (SAᴴ)⁻¹) * (SAᴴ * SA) * (SA⁻¹ * A i * SA)
                   simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_nonsing_inv,
                     Matrix.mul_assoc]
@@ -210,15 +193,12 @@ theorem gauged_intertwining_of_mixedMapLM_eigenvector
                 Matrix.mul_nonsing_inv_cancel_left _ _ hSA_u]
       simp_rw [hterm, ← Finset.sum_mul, ← Finset.mul_sum, hA_tp, Matrix.mul_one]
     have hBblock : ∑ i : ι, (B' i)ᴴ * (SBᴴ * SB) * (B' i) = SBᴴ * SB := by
-      have hterm :
-          ∀ i : ι,
-            (B' i)ᴴ * (SBᴴ * SB) * (B' i) = SBᴴ * ((B i)ᴴ * B i) * SB := by
+      have hterm : ∀ i : ι, (B' i)ᴴ * (SBᴴ * SB) * (B' i) = SBᴴ * ((B i)ᴴ * B i) * SB := by
         intro i
         calc
           (B' i)ᴴ * (SBᴴ * SB) * (B' i)
               = (SBᴴ * (B i)ᴴ * (SBᴴ)⁻¹) * (SBᴴ * SB) * (SB⁻¹ * B i * SB) := by
-                  change
-                    (SB⁻¹ * B i * SB)ᴴ * (SBᴴ * SB) * (SB⁻¹ * B i * SB) =
+                  change (SB⁻¹ * B i * SB)ᴴ * (SBᴴ * SB) * (SB⁻¹ * B i * SB) =
                       (SBᴴ * (B i)ᴴ * (SBᴴ)⁻¹) * (SBᴴ * SB) * (SB⁻¹ * B i * SB)
                   simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_nonsing_inv,
                     Matrix.mul_assoc]
@@ -227,8 +207,7 @@ theorem gauged_intertwining_of_mixedMapLM_eigenvector
               rw [Matrix.nonsing_inv_mul_cancel_left _ _ hSBh_u,
                 Matrix.mul_nonsing_inv_cancel_left _ _ hSB_u]
       simp_rw [hterm, ← Finset.sum_mul, ← Finset.mul_sum, hB_tp, Matrix.mul_one]
-    have hAdj : adjointMap K rhoT =
-        Matrix.fromBlocks (∑ i, (A' i)ᴴ * (SAᴴ * SA) * (A' i)) 0 0
+    have hAdj : adjointMap K rhoT = Matrix.fromBlocks (∑ i, (A' i)ᴴ * (SAᴴ * SA) * (A' i)) 0 0
           (∑ i, (B' i)ᴴ * (SBᴴ * SB) * (B' i)) := by
       ext a b
       rcases a with (a | a) <;> rcases b with (b | b) <;>
@@ -265,15 +244,13 @@ theorem gauged_intertwining_of_mixedMapLM_eigenvector
       K hK_unital hrhoT_pd hrhoT_fix Mᴴ (starRingEnd ℂ μ) hEigMstar hμ_conj
   have hComm_Ms : ∀ i : ι, Mᴴ * (K i)ᴴ = (K i)ᴴ * map K Mᴴ :=
     kraus_commute_of_ks_equality K hK_unital Mᴴ hKS_Ms
-  have hInter2h :
-      ∀ k : ι, X'ᴴ * (A' k)ᴴ = (starRingEnd ℂ μ) • ((B' k)ᴴ * X'ᴴ) := by
+  have hInter2h : ∀ k : ι, X'ᴴ * (A' k)ᴴ = (starRingEnd ℂ μ) • ((B' k)ᴴ * X'ᴴ) := by
     intro k
     have h' : Mᴴ * (K k)ᴴ = (K k)ᴴ * ((starRingEnd ℂ μ) • Mᴴ) := by
       rw [hComm_Ms k, hEigMstar]
     have hL : Mᴴ * (K k)ᴴ = Matrix.fromBlocks 0 0 (X'ᴴ * (A' k)ᴴ) 0 := by
       simp [M, K, Matrix.fromBlocks_multiply, Matrix.fromBlocks_conjTranspose]
-    have hR :
-        (K k)ᴴ * ((starRingEnd ℂ μ) • Mᴴ) =
+    have hR : (K k)ᴴ * ((starRingEnd ℂ μ) • Mᴴ) =
           Matrix.fromBlocks 0 0 ((starRingEnd ℂ μ) • ((B' k)ᴴ * X'ᴴ)) 0 := by
       simp [M, K, Matrix.fromBlocks_multiply, Matrix.fromBlocks_conjTranspose,
         Matrix.fromBlocks_smul]

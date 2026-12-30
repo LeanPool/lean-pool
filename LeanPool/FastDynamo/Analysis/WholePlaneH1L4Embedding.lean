@@ -305,7 +305,7 @@ private theorem eLpNorm_fderiv_cutoffNormSq_le
       (f := (f : WholePlane → F)) (g := fderiv ℝ (f : WholePlane → F))
       (fun z L => (2 : ℝ) * ‖z‖ * ‖L‖) (2 : ℝ≥0)
       ((continuous_const.mul continuous_fst.norm).mul continuous_snd.norm)
-      (f.memLp 2 volume).aestronglyMeasurable
+      (f.memLp 2 (by norm_num) volume).aestronglyMeasurable
       ((f.smooth ⊤).continuous_fderiv (by simp)).aestronglyMeasurable
       (by
         filter_upwards with x
@@ -407,8 +407,10 @@ private theorem eLpNorm_fderiv_le_lineDerivs
         eLpNorm ((∂_{wholePlaneBasis 1} f : SchwartzMap WholePlane F) :
           WholePlane → F) 2 volume := by
       simp only [d₀, d₁,
-        eLpNorm_norm _ ((∂_{wholePlaneBasis 0} f).memLp 2 volume).aestronglyMeasurable,
-        eLpNorm_norm _ ((∂_{wholePlaneBasis 1} f).memLp 2 volume).aestronglyMeasurable]
+        eLpNorm_norm _
+          ((∂_{wholePlaneBasis 0} f).memLp 2 (by norm_num) volume).aestronglyMeasurable,
+        eLpNorm_norm _
+          ((∂_{wholePlaneBasis 1} f).memLp 2 (by norm_num) volume).aestronglyMeasurable]
 
 /-- The `L²` seminorm of a Schwartz map is the `ENNReal` coercion of the norm of its `L²`
 class; this transfers the Schwartz-level estimates to the completed spaces. -/
@@ -417,7 +419,7 @@ private theorem eLpNorm_schwartz_eq_ofReal_norm_toLp
     (f : SchwartzMap WholePlane F) :
     eLpNorm f 2 volume = ENNReal.ofReal ‖f.toLp 2 volume‖ := by
   rw [SchwartzMap.norm_toLp,
-    ENNReal.ofReal_toReal (f.memLp 2 volume).eLpNorm_ne_top]
+    ENNReal.ofReal_toReal (f.memLp 2 (by norm_num) volume).eLpNorm_ne_top]
 
 /-- In `ℝ≥0∞` one has `x ≤ x² + 1`, used to turn the squared Ladyzhenskaya bound into a bound
 on the `L⁴` seminorm itself. -/
@@ -496,7 +498,7 @@ private theorem eLpNorm_four_wholePlaneScalarH1_le_unitBound
         _ = 4 := by norm_num
     have hsq := schwartz_ladyzhenskaya_sq (useq n)
     have hpow : eLpNorm (useq n) 2 volume ^ 2 ≤ 4 := by
-      exact (pow_le_pow_left' hf₂ 2).trans_eq (by norm_num)
+      exact (pow_le_pow_left hf₂ 2).trans_eq (by norm_num)
     have hprod : 2 * eLpNorm (useq n) 2 volume *
         eLpNorm (fderiv ℝ (useq n : WholePlane → ℂ)) 2 volume ≤ 16 := by
       calc
@@ -528,7 +530,7 @@ private theorem eLpNorm_four_wholePlaneScalarH1_le_unitBound
     (u := atTop)
     (f := fun i => ((useq (ns i)).toLp 2 volume : WholePlane → ℂ))
   · filter_upwards [hns.tendsto_atTop.eventually hcore] with i hi
-    rw [eLpNorm_congr_ae ((useq (ns i)).coeFn_toLp 2 volume)]
+    rw [eLpNorm_congr_ae ((useq (ns i)).coeFn_toLp (p := 2) (by norm_num) volume)]
     exact hi
   · intro i
     exact Lp.aestronglyMeasurable _
@@ -592,7 +594,7 @@ theorem eLpNorm_four_wholePlaneScalarH1_le (u : WholePlaneScalarH1) :
 /-- Every weak scalar whole-plane `H¹` field has an `L⁴` representative. -/
 theorem wholePlaneScalarH1_memLp_four (u : WholePlaneScalarH1) :
     MemLp (wholePlaneH1Embedding ℂ u : WholePlane → ℂ) 4 volume := by
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact (eLpNorm_four_wholePlaneScalarH1_le u).trans_lt <| by
     exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
       (lt_top_iff_ne_top.mpr wholePlaneScalarH1L4UnitBound_ne_top)

@@ -38,7 +38,7 @@ lemma exists_path_avoiding {n m : ℕ} {R : Set X} {p : timeParameter → X}
        (eventually_interpolateMaps isCompact_Icc (I := timeInterval) isCompact_Icc c v w)).exists
   have m : ContinuousOn u timeInterval := fun _ p => (r _ p).continuousAt.continuousWithinAt
   let q := fun y : timeParameter => u y.val
-  refine ⟨q, ⟨m.comp_continuous continuous_subtype_val (fun y => y.prop), fun y => z y.prop⟩,
+  refine ⟨q, ⟨m.comp_continuous continuous_subtypeVal (fun y => y.prop), fun y => z y.prop⟩,
     a.trans (congr_arg p (x 0)), t.trans (congr_arg p (x 1)),?_⟩
   intro G _ F h
   have k := h.squareLaw (ContinuousInto.comp (show ContinuousInto (fun y

@@ -476,10 +476,10 @@ noncomputable def rootPairing (n : ℕ) [NeZero n] :
 instance finite (n : ℕ) : Fintype (SignedInterval n) := by
   exact Fintype.ofEquiv {x : (Fin n × Fin n) × Bool // x.1.1 ≤ x.1.2}
     { toFun := fun x =>
-        { i := x.1.1.1
-          j := x.1.1.2
-          hij := x.2
-          ε := x.1.2 }
+        { i := x.val.1.1
+          j := x.val.1.2
+          hij := x.property
+          ε := x.val.2 }
       invFun := fun J => ⟨((J.i, J.j), J.ε), J.hij⟩
       left_inv := by
         intro x

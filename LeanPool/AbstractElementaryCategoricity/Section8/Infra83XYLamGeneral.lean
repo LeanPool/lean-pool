@@ -42,7 +42,7 @@ theorem infra_83_XY_lam_general (Hc : Hulls83G SL) (ι : XYιT Hc) (lam : XYlamT
   obtain ⟨y, hy⟩ := tot I v x
   rw [hι I v x y hy]
   obtain ⟨u, ρ, ρ', hR, rfl, rfl⟩ := relJZ_to Hc I v x y hy
-  obtain ⟨θ0, θ1, h0, h1, hc⟩ := level_emb2 Hc u.1.card.pred
+  obtain ⟨θ0, θ1, h0, h1, hc⟩ := level_emb2 Hc u.val.card.pred
   obtain rfl := (h0.2.2.1 v ρ ρ' hR).symm
   rw [hlam I v _ _ (relZL_of Hc I v u _ _ (h1.2.1 v (θ0 v ρ))), hc, ← W.template.onOrder_comp,
     ← W.template.onOrder_comp]

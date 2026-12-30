@@ -379,7 +379,7 @@ theorem closedExtension_compactOpenHomeoGroup_iff {X : Type u} [TopologicalSpace
             {g : C(ClosedExtension X, ClosedExtension X) | MapsTo g ∅ ∅} = univ := by
           ext f; simp [MapsTo]
         rw [huniv]; exact isOpen_univ
-      · obtain ⟨z, hz⟩ := Set.nonempty_iff_ne_empty.2 hK
+      · obtain ⟨z, hz⟩ := Set.ne_empty_iff_nonempty.1 hK
         have hemp : (fun f : X ≃ₜ X ↦ (e.symm f).asContinuousMap) ⁻¹'
             {g : C(ClosedExtension X, ClosedExtension X) | MapsTo g K ∅} = ∅ := by
           ext f
@@ -387,7 +387,7 @@ theorem closedExtension_compactOpenHomeoGroup_iff {X : Type u} [TopologicalSpace
             not_forall]
           exact ⟨z, hz, fun h ↦ h⟩
         rw [hemp]; exact isOpen_empty
-    · have hU_ne : U.Nonempty := Set.nonempty_iff_ne_empty.2 hU
+    · have hU_ne : U.Nonempty := Set.ne_empty_iff_nonempty.1 hU
       obtain ⟨hU₀o, hptU⟩ := ClosedExtension.isOpen_iff.1 hUo
       have hpt : ClosedExtension.point ∈ U := hptU hU_ne
       have hK₀c : IsCompact (ClosedExtension.some ⁻¹' K) :=

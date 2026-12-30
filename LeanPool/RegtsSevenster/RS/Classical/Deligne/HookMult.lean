@@ -70,17 +70,17 @@ theorem indMult_eq_zero_of_cells {a b : ℕ} (lam : Shape (a + b))
   -- Every outer summand is a natural number.
   have houter : ∀ ab ∈ (Finset.antidiagonal lam.val.card).attach,
       ∃ m : ℕ,
-      (∑ μ' : Shape ab.1.1, ∑ ν' : Shape ab.1.2,
+      (∑ μ' : Shape ab.val.1, ∑ ν' : Shape ab.val.2,
         indMult ⟨lam.val,
-            (Finset.mem_antidiagonal.mp ab.2).symm⟩ μ' ν' *
+            (Finset.mem_antidiagonal.mp ab.property).symm⟩ μ' ν' *
           diagramSchur μ'.val (superPS p q) *
           diagramSchur ν'.val (superPS r s)) = m := by
     intro ab _
     refine exists_nat_sum _ _ fun μ' _ => ?_
     refine exists_nat_sum _ _ fun ν' _ => ?_
     obtain ⟨m₁, h₁⟩ := indMult_exists_nat
-      (⟨lam.val, (Finset.mem_antidiagonal.mp ab.2).symm⟩ :
-        Shape (ab.1.1 + ab.1.2)) μ' ν'
+      (⟨lam.val, (Finset.mem_antidiagonal.mp ab.property).symm⟩ :
+        Shape (ab.val.1 + ab.val.2)) μ' ν'
     obtain ⟨m₂, h₂⟩ := diagramSchur_superPS_exists_nat p q μ'.val
     obtain ⟨m₃, h₃⟩ := diagramSchur_superPS_exists_nat r s ν'.val
     exact ⟨m₁ * m₂ * m₃, by

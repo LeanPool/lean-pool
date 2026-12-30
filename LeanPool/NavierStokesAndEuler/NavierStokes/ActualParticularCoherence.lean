@@ -98,7 +98,7 @@ theorem anchoredSolve_timeData (d : LinearData P V E) (g : Geometry)
       time_interval_mono shift hrate t.property.2⟩
   have hc : Continuous clock := by
     apply Continuous.subtype_mk
-    exact continuous_const.add (continuous_const.mul continuous_subtype_val)
+    exact continuous_const.add (continuous_const.mul continuous_subtypeVal)
   have hAc : Continuous (fun t : Icc a b =>
       (timeData d shift rate).coefficientAlong (timeGeometry g shift rate hrate.ne') copy ((p, Y),
           t)) := by
@@ -1205,7 +1205,7 @@ theorem transported_slices (t : TangentData P Space) (φ : Q → P)
     ⟨rate * s, mul_nonneg hrate.le s.property.1,
       by simpa only [mul_comm] using (le_div_iff₀ hrate).mp s.property.2⟩
   have hc : Continuous clock :=
-    Continuous.subtype_mk (continuous_const.mul continuous_subtype_val) _
+    Continuous.subtype_mk (continuous_const.mul continuous_subtypeVal) _
   constructor
   · apply ((hA.comp hc).fun_const_smul rate).congr
     intro s
@@ -2228,7 +2228,7 @@ theorem SourceInputs.pathRegular {x : CorrectionStep.CycleState (Label B N0)} {l
   let G : Geometry := (ActualParticularStageControls.parameters x l).geometry n
   let L : ℝ := (ActualParticularStageControls.parameters x l).length n
   have ht : Continuous (fun s : Icc (0 : ℝ) L => (Y,(s : ℝ))) :=
-    continuous_const.prodMk continuous_subtype_val
+    continuous_const.prodMk continuous_subtypeVal
   have hpath := (G.path_contDiff copy).continuous.comp ht
   have hf := (I.continuous j n p hp).comp hpath
   dsimp only [Function.comp_def] at hf

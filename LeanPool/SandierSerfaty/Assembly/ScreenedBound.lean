@@ -102,18 +102,18 @@ theorem screened_bound {C : Set ℂ} {E : ℂ → ℂ} (hE : E ∈ elec C) (hR1 
     ext z
     constructor
     · rintro ⟨i, rfl⟩
-      exact (e.symm i).2
+      exact (e.symm i).property
     · intro hz
       exact ⟨e ⟨z, hz⟩, by simp [ha]⟩
   have himage : Finset.univ.image a = Y := by
     apply Finset.coe_injective
     rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, hrange]
-  have haQ : ∀ i, a i ∈ interior (sq 0 √(N : ℝ)) := fun i => hYmem _ (e.symm i).2
-  have hρ0 : ∀ i, 0 < ρ (a i) := fun i => (hρ _ (e.symm i).2).1
+  have haQ : ∀ i, a i ∈ interior (sq 0 √(N : ℝ)) := fun i => hYmem _ (e.symm i).property
+  have hρ0 : ∀ i, 0 < ρ (a i) := fun i => (hρ _ (e.symm i).property).1
   have hρQ : ∀ i, closedBall (a i) (ρ (a i)) ⊆ interior (sq 0 √(N : ℝ)) :=
-    fun i => (hρ _ (e.symm i).2).2.2
+    fun i => (hρ _ (e.symm i).property).2.2
   have hdisj' : ∀ i j, i ≠ j → ρ (a i) + ρ (a j) ≤ ‖a i - a j‖ := fun i j hij =>
-    hdisj _ (e.symm i).2 _ (e.symm j).2 (hainj.ne hij)
+    hdisj _ (e.symm i).property _ (e.symm j).property (hainj.ne hij)
   have hE'' : IsNeumannChargeField (sq 0 √(N : ℝ)) 1 (Finset.univ.image a) E' := by
     rw [himage]; exact hE'
   have hproj := torusEnergy_le_locEnergy (by omega : 1 ≤ N) 0 a hainj haQ ρ hρ0 hρQ hdisj' hE''

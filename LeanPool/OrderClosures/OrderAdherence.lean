@@ -83,7 +83,7 @@ structure OrderAdherenceTower (A : Set X) where
   stage_zero : stage 0 = A
   stage_succ : ∀ ξ, stage (Order.succ ξ) = orderAdherence (stage ξ)
   stage_limit : ∀ ξ, Order.IsSuccLimit ξ →
-    stage ξ = ⋃ η : Set.Iio ξ, stage η.1
+    stage ξ = ⋃ η : Set.Iio ξ, stage η.val
 
 /-- At least `ξ` stages are needed when every earlier adherence step is proper. -/
 def NeedsOrderAdherenceIterations (A : Set X) (ξ : Ordinal.{u}) : Prop :=
@@ -148,7 +148,7 @@ theorem orderAdherence_eq_solidOrderAdherence {A : Set X}
     have hxz' : |x| ≤ z := by simpa [abs_of_nonneg hz] using hxz
     let : Nonempty B := hBne.to_subtype
     let : IsDirectedOrder B := hBdir.isDirectedOrder
-    let b : B → X := fun w ↦ w.1
+    let b : B → X := fun w ↦ w.val
     have hb_mono : Monotone b := by
       intro p q hpq
       exact hpq
@@ -160,7 +160,7 @@ theorem orderAdherence_eq_solidOrderAdherence {A : Set X}
     let g : B → X := fun w ↦ (x ⊓ b w) ⊔ (-b w)
     have hg_mem : ∀ w, g w ∈ A := by
       intro w
-      have hw := hBA w.2
+      have hw := hBA w.property
       have hg_upper : g w ≤ b w := by
         exact sup_le inf_le_right ((neg_nonpos.mpr hw.2).trans hw.2)
       have hg_lower : -g w ≤ b w := by

@@ -31,7 +31,7 @@ row on the outer window, as in `chamberBlockObserve`. -/
 def rescaledMelonSubwindowObserve {N : ℕ} (I : Finset (Fin (N + 1)))
     (A B L R : ℝ) (X : Fin (N + 1) → C(Set.Icc A B, ℝ)) :
     RescaledMelonSubwindowObservation I A B L R :=
-  (fun i => ⟨fun y => X i ⟨y.1, y.2.2⟩, by fun_prop⟩, fun i => X i)
+  (fun i => ⟨fun y => X i ⟨y.val, y.property.2⟩, by fun_prop⟩, fun i => X i)
 
 /-- The full spatial exterior observation is measurable, by coordinate
 and path evaluation as in `measurable_chamberBlockObserve`. -/
@@ -47,9 +47,9 @@ theorem measurable_rescaledMelonSubwindowObserve {N : ℕ}
     intro i
     apply ContinuousMap.measurable_iff_eval.mpr
     intro y
-    change Measurable (fun X : Fin (N + 1) → C(Set.Icc A B, ℝ) => X i.1 ⟨y.1, y.2.2⟩)
-    exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.1)
-  · exact Measurable.of_eval fun i => measurable_pi_apply i.1
+    change Measurable (fun X : Fin (N + 1) → C(Set.Icc A B, ℝ) => X i.val ⟨y.val, y.property.2⟩)
+    exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.val)
+  · exact Measurable.of_eval fun i => measurable_pi_apply i.val
 
 /-- Positive affine relative time identifies the entire spatial exterior with
 `InteriorBlockExterior`, including either outer endpoint boundary case. -/
@@ -63,43 +63,43 @@ noncomputable def rescaledMelonSubwindowExteriorTime (A B L R c : ℝ)
   intro T a b
   -- The increasing clock carries both exterior components to their counterparts.
   refine {
-    toFun := fun y => ⟨⟨c * (y.1 - A), mul_nonneg hc.le (sub_nonneg.mpr y.2.2.1)⟩, ?_, ?_⟩
-    invFun := fun t => ⟨A + (t.1 : ℝ) / c, ?_, ?_⟩
+    toFun := fun y => ⟨⟨c * (y.val - A), mul_nonneg hc.le (sub_nonneg.mpr y.property.2.1)⟩, ?_, ?_⟩
+    invFun := fun t => ⟨A + (t.val : ℝ) / c, ?_, ?_⟩
     left_inv := ?_
     right_inv := ?_
     continuous_toFun := ?_
     continuous_invFun := ?_ }
-  · rcases y.2.1 with hy | hy
+  · rcases y.property.1 with hy | hy
     · left
       exact NNReal.coe_le_coe.mp (mul_le_mul_of_nonneg_left (sub_le_sub_right hy A) hc.le)
     · right
       exact NNReal.coe_le_coe.mp (mul_le_mul_of_nonneg_left (sub_le_sub_right hy A) hc.le)
-  · exact NNReal.coe_le_coe.mp (mul_le_mul_of_nonneg_left (sub_le_sub_right y.2.2.2 A) hc.le)
-  · rcases t.2.1 with ht | ht
+  · exact NNReal.coe_le_coe.mp (mul_le_mul_of_nonneg_left (sub_le_sub_right y.property.2.2 A) hc.le)
+  · rcases t.property.1 with ht | ht
     · left
-      have ht' : (t.1 : ℝ) ≤ c * (L - A) := by exact_mod_cast ht
-      have hh : (t.1 : ℝ) / c ≤ L - A := (div_le_iff₀ hc).2 (by nlinarith)
-      change A + (t.1 : ℝ) / c ≤ L
+      have ht' : (t.val : ℝ) ≤ c * (L - A) := by exact_mod_cast ht
+      have hh : (t.val : ℝ) / c ≤ L - A := (div_le_iff₀ hc).2 (by nlinarith)
+      change A + (t.val : ℝ) / c ≤ L
       linarith
     · right
-      have ht' : c * (R - A) ≤ (t.1 : ℝ) := by exact_mod_cast ht
-      have hh : R - A ≤ (t.1 : ℝ) / c := (le_div_iff₀ hc).2 (by nlinarith)
-      change R ≤ A + (t.1 : ℝ) / c
+      have ht' : c * (R - A) ≤ (t.val : ℝ) := by exact_mod_cast ht
+      have hh : R - A ≤ (t.val : ℝ) / c := (le_div_iff₀ hc).2 (by nlinarith)
+      change R ≤ A + (t.val : ℝ) / c
       linarith
   · constructor
-    · exact le_add_of_nonneg_right (div_nonneg t.1.2 hc.le)
-    · have ht' : (t.1 : ℝ) ≤ c * (B - A) := by exact_mod_cast t.2.2
-      have hh : (t.1 : ℝ) / c ≤ B - A := (div_le_iff₀ hc).2 (by nlinarith)
+    · exact le_add_of_nonneg_right (div_nonneg t.val.val_nonneg hc.le)
+    · have ht' : (t.val : ℝ) ≤ c * (B - A) := by exact_mod_cast t.property.2
+      have hh : (t.val : ℝ) / c ≤ B - A := (div_le_iff₀ hc).2 (by nlinarith)
       linarith
   · intro y
     apply Subtype.ext
-    change A + (c * (y.1 - A)) / c = y.1
+    change A + (c * (y.val - A)) / c = y.val
     field_simp
     ring
   · intro t
     apply Subtype.ext
-    apply Subtype.ext
-    dsimp
+    apply NNReal.eq
+    change c * (A + (t.val : ℝ) / c - A) = (t.val : ℝ)
     field_simp
     ring
   · fun_prop
@@ -133,10 +133,10 @@ noncomputable def rescaledMelonSubwindowObservationEquiv (N : ℕ)
     positivity
   let e : S ≃ₜ V := rescaledMelonSubwindowExteriorTime A B L R c hAL hLR hRB hc
   let f : U ≃ₜ W := rescaledMelonWindowTime A B c hc
-  let g : C(S, ℝ) := ⟨fun y => u + v * y.1,
-    continuous_const.add (continuous_const.mul continuous_subtype_val)⟩
-  let h : C(U, ℝ) := ⟨fun y => u + v * y.1,
-    continuous_const.add (continuous_const.mul continuous_subtype_val)⟩
+  let g : C(S, ℝ) := ⟨fun y => u + v * y.val,
+    continuous_const.add (continuous_const.mul continuous_subtypeVal)⟩
+  let h : C(U, ℝ) := ⟨fun y => u + v * y.val,
+    continuous_const.add (continuous_const.mul continuous_subtypeVal)⟩
   exact rescaledMelonObservationEquiv S V U W e f
     (rescaledMelonScale n / Real.sqrt 2) hk g h
 
@@ -170,13 +170,13 @@ using the same outer origin as `rescaledMelonSubwindowExteriorTime`. -/
 noncomputable def rescaledMelonSubwindowTime (A L R c : ℝ)
     (hc : 0 < c) :
     Set.Icc L R ≃ₜ Set.Icc (c * (L - A)) (c * (R - A)) where
-  toFun y := ⟨c * (y.1 - A),
-    mul_le_mul_of_nonneg_left (sub_le_sub_right y.2.1 A) hc.le,
-    mul_le_mul_of_nonneg_left (sub_le_sub_right y.2.2 A) hc.le⟩
-  invFun t := ⟨A + t.1 / c, by
-    have hh : L - A ≤ t.1 / c := (le_div_iff₀ hc).2 (by nlinarith [t.2.1])
+  toFun y := ⟨c * (y.val - A),
+    mul_le_mul_of_nonneg_left (sub_le_sub_right y.property.1 A) hc.le,
+    mul_le_mul_of_nonneg_left (sub_le_sub_right y.property.2 A) hc.le⟩
+  invFun t := ⟨A + t.val / c, by
+    have hh : L - A ≤ t.val / c := (le_div_iff₀ hc).2 (by nlinarith [t.property.1])
     linarith, by
-    have hh : t.1 / c ≤ R - A := (div_le_iff₀ hc).2 (by nlinarith [t.2.2])
+    have hh : t.val / c ≤ R - A := (div_le_iff₀ hc).2 (by nlinarith [t.property.2])
     linarith⟩
   left_inv y := by
     apply Subtype.ext
@@ -196,7 +196,7 @@ noncomputable def rescaledMelonSubwindowTime (A L R c : ℝ)
 def rescaledMelonSubwindowSegment {N : ℕ} (I : Finset (Fin (N + 1)))
     {A B L R : ℝ} (hAL : A ≤ L) (hRB : R ≤ B)
     (X : Fin (N + 1) → C(Set.Icc A B, ℝ)) : {i // i ∈ I} → C(Set.Icc L R, ℝ) :=
-  fun i => ⟨fun y => X i ⟨y.1, hAL.trans y.2.1, y.2.2.trans hRB⟩, by fun_prop⟩
+  fun i => ⟨fun y => X i ⟨y.val, hAL.trans y.property.1, y.property.2.trans hRB⟩, by fun_prop⟩
 
 /-- Restriction of selected spatial rows is measurable, by the coordinate
 argument of `measurable_chamberBlockSegment`. -/
@@ -208,9 +208,10 @@ theorem measurable_rescaledMelonSubwindowSegment {N : ℕ} (I : Finset (Fin (N +
   intro i
   apply ContinuousMap.measurable_iff_eval.mpr
   intro y
-  change Measurable (fun X : Fin (N + 1) → C(Set.Icc A B, ℝ) => X i.1 ⟨y.1, hAL.trans y.2.1,
-    y.2.2.trans hRB⟩)
-  exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.1)
+  change Measurable (fun X : Fin (N + 1) → C(Set.Icc A B, ℝ) => X i.val ⟨y.val,
+      hAL.trans y.property.1,
+    y.property.2.trans hRB⟩)
+  exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.val)
 
 /-- The common affine height and relative-clock map on the selected interior,
 using `rescaledMelonPathEquiv` and the clock in DOV `T:airy-line`. -/
@@ -228,7 +229,7 @@ noncomputable def rescaledMelonSubwindowSelectedEquiv (N : ℕ)
     rw [rescaledMelon_normalized_scale n]
     positivity
   exact rescaledMelonSelectedEquiv _ _ (rescaledMelonSubwindowTime A L R c hc)
-    (rescaledMelonScale n / Real.sqrt 2) hk ⟨fun y => u + v * y.1, by fun_prop⟩
+    (rescaledMelonScale n / Real.sqrt 2) hk ⟨fun y => u + v * y.val, by fun_prop⟩
 
 /-- The interior affine map commutes with restriction of selected rows, by
 `chamberBlockSegment` and `rescaledMelonSubwindowSegment`. -/
@@ -261,7 +262,7 @@ def rescaledMelonSubwindowOrder {N : ℕ} {I : Finset (Fin (N + 1))}
     (z : {i // i ∈ I} → C(Set.Icc L R, ℝ)) : Prop :=
   ∀ y : Set.Icc L R, StrictAnti fun i : Fin (N + 1) =>
     if hi : i ∈ I then z ⟨i, hi⟩ y
-    else o.2 ⟨i, hi⟩ ⟨y.1, hAL.trans y.2.1, y.2.2.trans hRB⟩
+    else o.2 ⟨i, hi⟩ ⟨y.val, hAL.trans y.property.1, y.property.2.trans hRB⟩
 
 /-- Adjacent comparisons involving a selected row, as in Corwin–Hammond
 Definition 2.2. Complementary rows enter only at the selected boundary. -/
@@ -272,9 +273,9 @@ def rescaledMelonSubwindowBoundaryOrder {N : ℕ} {I : Finset (Fin (N + 1))}
   ∀ y : Set.Icc L R, ∀ i : Fin N,
     i.castSucc ∈ I ∨ i.succ ∈ I →
     (if hi : i.succ ∈ I then z ⟨i.succ, hi⟩ y
-      else o.2 ⟨i.succ, hi⟩ ⟨y.1, hAL.trans y.2.1, y.2.2.trans hRB⟩) <
+      else o.2 ⟨i.succ, hi⟩ ⟨y.val, hAL.trans y.property.1, y.property.2.trans hRB⟩) <
     (if hi : i.castSucc ∈ I then z ⟨i.castSucc, hi⟩ y
-      else o.2 ⟨i.castSucc, hi⟩ ⟨y.1, hAL.trans y.2.1, y.2.2.trans hRB⟩)
+      else o.2 ⟨i.castSucc, hi⟩ ⟨y.val, hAL.trans y.property.1, y.property.2.trans hRB⟩)
 
 /-- Once one assembled ensemble is ordered, complementary comparisons are
 fixed by the observation; `Fin.strictAnti_iff_succ_lt` gives the local test. -/
@@ -327,8 +328,8 @@ theorem rescaledMelonSubwindowOrder_iff (N : ℕ) (I : Finset (Fin (N + 1)))
   have hrow (i : Fin (N + 1)) (y : Set.Icc L R) :
       (if hi : i ∈ I then rescaledMelonSubwindowSelectedEquiv N I n hAL hLR u v z ⟨i, hi⟩ y
        else (rescaledMelonSubwindowObservationEquiv N I n hAL hLR hRB u v o).2 ⟨i, hi⟩
-         ⟨y.1, hAL.trans y.2.1, y.2.2.trans hRB⟩) =
-      k * Polymer.OCY.interiorBlockWindowPaths hbt o z i (e y) + (u + v * y.1) := by
+         ⟨y.val, hAL.trans y.property.1, y.property.2.trans hRB⟩) =
+      k * Polymer.OCY.interiorBlockWindowPaths hbt o z i (e y) + (u + v * y.val) := by
     by_cases hi : i ∈ I
     · unfold Polymer.OCY.interiorBlockWindowPaths
       rw [dite_eq_left hi]

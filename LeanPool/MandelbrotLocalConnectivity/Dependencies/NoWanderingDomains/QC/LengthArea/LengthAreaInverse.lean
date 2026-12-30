@@ -668,7 +668,8 @@ theorem memLpLocOn_inverse_partial_of_dilatation {g : ℂ → ℂ} {K : ℝ} (hK
   -- We bound the lintegral of `‖F w‖ₑ²` over `K`.
   have hp2 : ((2 : ℝ≥0∞)).toReal = 2 := by norm_num
   -- Reduce `MemLp` to: a.e.-strongly-measurable + finite eLpNorm.
-  rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
     hFmeas.aestronglyMeasurable, hp2]
   -- Now bound `∫⁻ w in K, ‖F w‖ₑ ^ 2`.
   -- Step 1: `‖F w‖ₑ² ≤ ‖v‖ₑ² · ‖Dg w‖ₑ²` pointwise.

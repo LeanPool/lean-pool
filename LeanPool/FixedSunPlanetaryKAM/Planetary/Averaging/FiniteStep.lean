@@ -152,11 +152,11 @@ theorem step_conc (hS : IterSetup Dc c K α₁ α₂ h f ε m) {i : ℕ} (hi : i
   have hσ : 0 < c.σ i ∧ 2 * c.σ i < c.S i := ⟨hS.σ_pos i hi, hS.σ_lt i hi⟩
   have hsmall := hS.small i hi
   have hRi : ∀ j : Fin i, c.R i ≤ c.R j := fun j =>
-    c.R_anti (i := (j : ℕ)) (j := i) (fun l _ => (hS.ρ_pos l (by omega)).le) (le_of_lt j.2)
+    c.R_anti (i := (j : ℕ)) (j := i) (fun l _ => (hS.ρ_pos l (by omega)).le) (le_of_lt j.isLt)
   have hSi : ∀ j : Fin i, c.S i ≤ c.S j := fun j =>
-    c.S_anti (i := (j : ℕ)) (j := i) (fun l _ => (hS.σ_pos l (by omega)).le) (le_of_lt j.2)
+    c.S_anti (i := (j : ℕ)) (j := i) (fun l _ => (hS.σ_pos l (by omega)).le) (le_of_lt j.isLt)
   have hHj : ∀ j : Fin i, DirectHyp Dc (c.R j) (c.S j) K α₂ 1 (ε j) {0} h (c.F Dc K h f j) :=
-    fun j => directHyp_stage hS (by have := j.2; omega) (inv j (le_of_lt j.2))
+    fun j => directHyp_stage hS (by have := j.isLt; omega) (inv j (le_of_lt j.isLt))
   have hg : ∀ j : Fin i, InClass Dc (c.R j) (c.S j) (homRes K {0} (c.F Dc K h f j)) ∧
       WBound Dc (c.R j) (c.S j) (homRes K {0} (c.F Dc K h f j)) (ε j) ∧
       c.R i ≤ c.R j ∧ c.S i ≤ c.S j := fun j =>
@@ -175,8 +175,8 @@ theorem step_conc (hS : IterSetup Dc c K α₁ α₂ h f ε m) {i : ℕ} (hi : i
   have hgr : ∀ j : Fin i, RealOn (Dom (a + b) Dc (c.R j) (c.S j))
       (homRes K {0} (c.F Dc K h f j)) := fun j =>
     (homRes_stage (hHj j)).2.2
-      (fun x hx => hS.real_h x (Dom_mono (R_le_start hS (by have := j.2; omega))
-        (S_le_start hS (by have := j.2; omega)) hx)) (inv j (le_of_lt j.2)).2.2
+      (fun x hx => hS.real_h x (Dom_mono (R_le_start hS (by have := j.isLt; omega))
+        (S_le_start hS (by have := j.isLt; omega)) hx)) (inv j (le_of_lt j.isLt)).2.2
   obtain ⟨d1, d2, d3, d4, d5, d6, -, d8⟩ := hdirect
   obtain ⟨rG, rF, rΦ⟩ := d8 (fun k hk => by rw [Set.mem_singleton_iff] at hk ⊢; rw [hk]; simp)
     hhr (inv i le_rfl).2.2 hgr

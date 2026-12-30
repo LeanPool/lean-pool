@@ -42,7 +42,7 @@ omit [T2Space X] [MeasurableSpace X] [BorelSpace X] in
 private lemma compactSet_isCompact (U : Set X) (hU : IsOpen U) (n : ℕ) :
     IsCompact (compactSet U hU n) := by
   let := hU.locallyCompactSpace
-  exact (CompactExhaustion.choice U).isCompact n |>.image continuous_subtype_val
+  exact (CompactExhaustion.choice U).isCompact n |>.image continuous_subtypeVal
 
 omit [T2Space X] [MeasurableSpace X] [BorelSpace X] in
 private lemma compactSet_subset (U : Set X) (hU : IsOpen U) (n : ℕ) :

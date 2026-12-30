@@ -470,9 +470,7 @@ theorem mem_of_closed_adj (hT : IsClosedSurface S) (G : Drawing S) (hl : LoopFre
   have hLU : L ∩ G.U ⊆ {a, b} := fun y hy => by
     by_contra hn
     exact hrU' (hLr ⟨hy.1, hn⟩) hy.2
-  have hLc : L ⊆ closure r := by
-    exact crosscut_subset_region_closure (S := S) (r := r) (L := L) (a := a) (b := b) hLr c hc hcr
-      c0 c1
+  have hLc : L ⊆ closure r := crosscut_subset_region_closure hLr c hc hcr c0 c1
   let half : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
   have h0h : (0 : unitInterval) < half := by
     change (0 : ℝ) < 1 / 2
@@ -520,10 +518,8 @@ theorem mem_of_closed_adj (hT : IsClosedSurface S) (G : Drawing S) (hl : LoopFre
     (isClosed_edgesIn _ _ _)
   have hSbc : IsClosed Sb := (hfin.subset sdiff_subset).isClosed.union (isClosed_edgesIn _ _ _)
   have hcle : ∀ {e : Set S}, e ⊆ A₀ → closure e ⊆ A₀ := fun h => closure_minimal h hA₀
-  have hSasub : Sa ⊆ A₀ ∩ G.U := by
-    exact selected_edges_in_region_drawing (S := S) G (Y := Y) A₀ hcle
-  have hSbsub : Sb ⊆ A₀ ∩ G.U := by
-    exact remaining_edges_in_region_drawing (S := S) G (Y := Y) A₀ hcle
+  have hSasub : Sa ⊆ A₀ ∩ G.U := selected_edges_in_region_drawing G A₀ hcle
+  have hSbsub : Sb ⊆ A₀ ∩ G.U := remaining_edges_in_region_drawing G A₀ hcle
   have hclV : ∀ {e : Set S}, e ∈ G.E → ∀ {y}, y ∈ closure e → y ∈ G.V → y ∈ tilde e
     := fun he _ hy hyV => GM19.tilde_eq_inter_V G he ▸ ⟨hy, hyV⟩
   have hSaV : ∀ y ∈ Sa, y ∈ G.V → y ∈ Y := by
@@ -650,14 +646,10 @@ theorem mem_of_closed_adj (hT : IsClosedSurface S) (G : Drawing S) (hl : LoopFre
     rintro (h' | h')
     · exact hpK _ hK₁ h'
     · exact hpK _ hK₂ h'
-  have hmeet : IsPreconnected (h '' K₁ ∩ h '' K₂) := by
-    rw [hinter]
-    exact isPreconnected_singleton
+  have hmeet : IsPreconnected (h '' K₁ ∩ h '' K₂) := hinter ▸ isPreconnected_singleton
   have hjan := janiszewski (hcompK (hSac.union hclL₁) hK₁) (hcompK (hSbc.union hclL₂) hK₂)
     hmeet hq₁ hp₁ hJ₂ hJ₁
-  have hregion_exterior : False := by
-    exact exterior_component_cannot_cross_region (S := S) G (r := r) (Δ := Δ) (L := L) hbU hro hrF
-      L₁ L₂ Sa Sb hL12 hcover h g cc Sd hSdI hSdr hSdΔ x₀ hx₀ hsep hx₀S hJ₂ hJ₁ hq₁ hjan
-  exact hregion_exterior
+  exact exterior_component_cannot_cross_region (S := S) G (r := r) (Δ := Δ) (L := L) hbU hro hrF
+    L₁ L₂ Sa Sb hL12 hcover h g cc Sd hSdI hSdr hSdΔ x₀ hx₀ hsep hx₀S hJ₂ hJ₁ hq₁ hjan
 
 end GraphMinor.GM19

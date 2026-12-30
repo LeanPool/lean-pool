@@ -196,9 +196,10 @@ variable {α : Type*} [Fintype α] [DecidableEq α] {H : Finset (α × α)} {A B
 
 omit [Fintype α] in
 lemma oneOfPair_aux (hH : H ⊆ X ×ˢ X) : #{yz ∈ H | yz.1 = x} = #{c ∈ X | (x, c) ∈ H} := by
+  have hright (b : α) (hab : (x, b) ∈ H) : b ∈ X := (mem_product.1 (hH hab)).2
   refine card_nbij' Prod.snd (fun c ↦ (x, c)) ?_ (by simp [Set.MapsTo])
     (by grind [Set.LeftInvOn]) (by simp [Set.LeftInvOn])
-  simpa +contextual [Set.MapsTo, eq_comm] using fun a b hab _ ↦ (mem_product.1 (hH hab)).2
+  simpa +contextual [Set.MapsTo, eq_comm] using hright
 
 /-- Points having at least three quarters of the possible neighbors within `X`. -/
 noncomputable def oneOfPair (H : Finset (α × α)) (X : Finset α) : Finset α :=
@@ -405,8 +406,8 @@ lemma lemma_one {c K : ℝ} (hc : 0 < c) (hK : 0 < K) (hE : K⁻¹ * (A.dens ^ 2
     norm_num
   rw [one_sub_mul, sub_le_comm]
   refine ((le_add_of_nonneg_left (by positivity)).trans hx).trans' ?_
-  rw [sq, ← NNRat.cast_mul, ← dens_product, ← cast_dens_sdiff (filter_subset _ _), ← filter_not,
-    ← filter_mem_eq_inter]
+  rw [sq, ← NNRat.cast_mul, ← _root_.Finset.dens_product, ← cast_dens_sdiff (filter_subset _ _),
+    ← filter_not, ← filter_mem_eq_inter]
   gcongr ↑(dens ?_)
   rintro ⟨a, b⟩
   simp +contextual only [not_le, mem_product, mem_inter, and_imp, mem_filter, choiceH, and_self,

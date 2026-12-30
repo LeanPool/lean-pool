@@ -42,7 +42,7 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 
 theorem le_cycTreg (ν : Measure (RingSpace d β)) : ENNReal.ofReal β ≤ cycTreg ν := by
   refine le_iInf fun k => ENNReal.ofReal_le_ofReal ?_
-  have hk : (1 : ℝ) ≤ k.1 := by exact_mod_cast k.2.1
+  have hk : (1 : ℝ) ≤ k.val := by exact_mod_cast k.property.1
   have hβ : 0 < β := Fact.out
   nlinarith
 

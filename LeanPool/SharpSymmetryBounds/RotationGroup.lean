@@ -74,7 +74,7 @@ lemma rotation_value_root {P : BPoly} (hP : Irreducible P)
       simpa [rotationValue] using he
     · right
       have he := congrArg (fun Q : BPoly => Q.coeff (exponent a b)) h
-      rw [coeff_rotate, coeff_neg] at he
+      rw [coeff_rotate, AddMonoidAlgebra.coeff_neg, neg_apply] at he
       apply mul_left_cancel₀ hc
       simpa [rotationValue] using he
   have hs : ((rotationValue P u) ^ a * (rotationValue P u)⁻¹ ^ b) ^ 2 = 1 := by

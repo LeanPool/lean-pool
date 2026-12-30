@@ -60,7 +60,7 @@ theorem denote_comp {n : ℕ} {σ : PermData} (hσ : σ.Valid n) (y : StrData) :
     (y.comp σ).denote n = fun u => y.denote n (σ.denote n u) := by
   funext u
   simp only [denote, comp]
-  rw [get_amap (by rw [hσ.size_fwd]; exact u.2), PermData.val_denote_apply hσ]
+  rw [get_amap (by rw [hσ.size_fwd]; exact u.isLt), PermData.val_denote_apply hσ]
 
 theorem Valid.comp {n q : ℕ} {y : StrData} {σ : PermData} (hy : Valid n q y) (hσ : σ.Valid n) :
     Valid n q (y.comp σ) := by

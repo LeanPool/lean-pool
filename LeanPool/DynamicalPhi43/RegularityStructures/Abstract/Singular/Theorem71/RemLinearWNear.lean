@@ -86,7 +86,7 @@ theorem remVecG_add_win_near (S₁ : LayerSettingWNear M f₁ γ η α C₁ CPi 
   refine Finset.sum_congr rfl fun kk _ => ?_
   by_cases hk : polyDeg N' kk < γ + 2
   · simp only [hk, ite_true]
-    rw [remPairing_add_win_near S₁ S₂ hr kk.1 hx, add_div, add_smul]
+    rw [remPairing_add_win_near S₁ S₂ hr kk.val hx, add_div, add_smul]
   · simp [hk]
 
 theorem remVecG_smul_win_near (S : LayerSettingWNear M f γ η α C₁ CPi CGam T)
@@ -98,7 +98,7 @@ theorem remVecG_smul_win_near (S : LayerSettingWNear M f γ η α C₁ CPi CGam 
   refine Finset.sum_congr rfl fun kk _ => ?_
   by_cases hk : polyDeg N' kk < γ + 2
   · simp only [hk, ite_true]
-    rw [remPairing_smul_win_near S hr c kk.1 hx, smul_smul, mul_div_assoc]
+    rw [remPairing_smul_win_near S hr c kk.val hx, smul_smul, mul_div_assoc]
   · simp [hk]
 
 end Model

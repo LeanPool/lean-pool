@@ -113,8 +113,8 @@ theorem theta3_sub_one_minus_2q_norm_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.
     -- Goal: exp(-π (n+2)² τ.im) ≤ r⁴ · (r⁴)^n.
     have h_bound_eq : r^4 * (r^4)^n = Real.exp ((1 + (n : ℝ)) * (-4 * Real.pi * τ.im)) := by
       have h_r4_eq : r^4 = Real.exp (-4 * Real.pi * τ.im) := by
-        rw [hr_def, ← Real.exp_nat_mul]; congr 1; ring
-      rw [h_r4_eq, ← Real.exp_nat_mul, ← Real.exp_add]
+        rw [hr_def, ← Real.exp_natCast_mul]; congr 1; ring
+      rw [h_r4_eq, ← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1; ring
     rw [h_bound_eq]
     apply Real.exp_le_exp.mpr
@@ -146,7 +146,7 @@ theorem theta3_sub_one_minus_2q_norm_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.
   -- Now ‖2 · tsum‖ = 2 · ‖tsum‖. With ‖tsum‖ ≤ 2 r⁴, get 4 r⁴.
   -- r⁴ = exp(-4π τ.im).
   have hr4_eq : r^4 = Real.exp (-4 * Real.pi * τ.im) := by
-    rw [hr_def, ← Real.exp_nat_mul]
+    rw [hr_def, ← Real.exp_natCast_mul]
     congr 1; ring
   calc (2 : ℝ) * ‖∑' n : ℕ,
         Complex.exp (Real.pi * Complex.I * (((n + 1 : ℕ) : ℂ) + 1)^2 * τ)‖
@@ -252,9 +252,9 @@ theorem theta3_sub_one_minus_2q_minus_2q4_norm_le_of_im_ge_one {τ : ℂ} (hτ :
     -- r^9 · (r^5)^n = exp(-π τ.im · (9 + 5n)).
     have h_bound_eq : r^9 * (r^5)^n = Real.exp ((9 + 5 * (n : ℝ)) * (-Real.pi * τ.im)) := by
       have h_r9_eq : r^9 = Real.exp (9 * (-Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul]; push_cast; ring_nf
+        rw [hr_def, ← Real.exp_natCast_mul]; push_cast; ring_nf
       have h_r5_pow_eq : (r^5)^n = Real.exp ((5 * (n : ℝ)) * (-Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+        rw [hr_def, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
         congr 1; push_cast; ring
       rw [h_r9_eq, h_r5_pow_eq, ← Real.exp_add]
       congr 1; ring
@@ -287,7 +287,7 @@ theorem theta3_sub_one_minus_2q_minus_2q4_norm_le_of_im_ge_one {τ : ℂ} (hτ :
       mul_le_mul_of_nonneg_left h_inv_le_2 hr9_pos.le
     linarith
   have hr9_eq : r^9 = Real.exp (-9 * Real.pi * τ.im) := by
-    rw [hr_def, ← Real.exp_nat_mul]; congr 1; ring
+    rw [hr_def, ← Real.exp_natCast_mul]; congr 1; ring
   calc (2 : ℝ) * ‖∑' n : ℕ,
         Complex.exp (Real.pi * Complex.I * (((n + 2 : ℕ) : ℂ) + 1)^2 * τ)‖
       ≤ 2 * (r^9 * (1 - r^5)⁻¹) := by
@@ -364,7 +364,7 @@ theorem jacobiTheta₂_half_sub_two_minus_two_q2_norm_le_of_im_ge_one
     simp [Complex.ofReal_re, Complex.ofReal_im, Complex.mul_re, Complex.mul_im,
       Complex.I_re, Complex.I_im]
   have h_norm_exp_6 : ‖Complex.exp (6 * Real.pi * Complex.I * τ)‖ = r^3 := by
-    rw [Complex.norm_exp, hr_def, ← Real.exp_nat_mul]
+    rw [Complex.norm_exp, hr_def, ← Real.exp_natCast_mul]
     congr 1
     have h_eq : (6 * Real.pi * Complex.I * τ : ℂ) =
         ((6 * Real.pi : ℝ) : ℂ) * (Complex.I * τ) := by push_cast; ring
@@ -432,9 +432,9 @@ theorem jacobiTheta₂_half_sub_two_minus_two_q2_norm_le_of_im_ge_one
     -- Compute r³ · (r²)^n = exp(-2π τ.im · (3 + 2n)).
     have h_bound_eq : r^3 * (r^2)^n = Real.exp ((3 + 2 * (n : ℝ)) * (-2 * Real.pi * τ.im)) := by
       have h_r3_eq : r^3 = Real.exp (3 * (-2 * Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul]; push_cast; ring_nf
+        rw [hr_def, ← Real.exp_natCast_mul]; push_cast; ring_nf
       have h_r2_pow_eq : (r^2)^n = Real.exp ((2 * (n : ℝ)) * (-2 * Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+        rw [hr_def, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
         congr 1; push_cast; ring
       rw [h_r3_eq, h_r2_pow_eq, ← Real.exp_add]
       congr 1; ring
@@ -503,7 +503,7 @@ theorem jacobiTheta₂_half_sub_two_minus_two_q2_norm_le_of_im_ge_one
     linarith
   -- r³ = exp(-6π τ.im).
   have hr3_eq : r^3 = Real.exp (-6 * Real.pi * τ.im) := by
-    rw [hr_def, ← Real.exp_nat_mul]
+    rw [hr_def, ← Real.exp_natCast_mul]
     congr 1; push_cast; ring
   calc r^3 + ‖∑' n : ℕ, (jacobiTheta₂_term (((n + 3) : ℕ) : ℤ) (τ/2) τ +
         jacobiTheta₂_term (-(((n + 3) : ℕ) : ℤ)) (τ/2) τ)‖
@@ -634,7 +634,7 @@ theorem jacobiTheta₂_half_sub_three_term_norm_le_of_im_ge_one
   refine (norm_add_le _ _).trans ?_
   -- ‖exp(12πi τ)‖ = r⁶.
   have h_norm_exp_12 : ‖Complex.exp (12 * Real.pi * Complex.I * τ)‖ = r^6 := by
-    rw [Complex.norm_exp, hr_def, ← Real.exp_nat_mul]
+    rw [Complex.norm_exp, hr_def, ← Real.exp_natCast_mul]
     congr 1
     have h_eq : (12 * Real.pi * Complex.I * τ : ℂ) =
         ((12 * Real.pi : ℝ) : ℂ) * (Complex.I * τ) := by push_cast; ring
@@ -656,9 +656,9 @@ theorem jacobiTheta₂_half_sub_three_term_norm_le_of_im_ge_one
     refine (norm_add_le _ _).trans ?_
     have h_bound_eq : r^6 * (r^4)^n = Real.exp ((6 + 4 * (n : ℝ)) * (-2 * Real.pi * τ.im)) := by
       have h_r6_eq : r^6 = Real.exp (6 * (-2 * Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul]; push_cast; ring_nf
+        rw [hr_def, ← Real.exp_natCast_mul]; push_cast; ring_nf
       have h_r4_pow_eq : (r^4)^n = Real.exp ((4 * (n : ℝ)) * (-2 * Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+        rw [hr_def, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
         congr 1; push_cast; ring
       rw [h_r6_eq, h_r4_pow_eq, ← Real.exp_add]
       congr 1; ring
@@ -725,7 +725,7 @@ theorem jacobiTheta₂_half_sub_three_term_norm_le_of_im_ge_one
       positivity
     linarith
   have hr6_eq : r^6 = Real.exp (-12 * Real.pi * τ.im) := by
-    rw [hr_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hr_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   calc r^6 + ‖∑' n : ℕ, (jacobiTheta₂_term (((n + 4) : ℕ) : ℤ) (τ/2) τ +
         jacobiTheta₂_term (-(((n + 4) : ℕ) : ℤ)) (τ/2) τ)‖
       ≤ r^6 + 2 * r^6 * (1 - r^4)⁻¹ := by linarith [h_step]
@@ -1200,7 +1200,7 @@ theorem modularLambdaH_norm_sub_two_term_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤
     simp [Complex.ofReal_re, Complex.ofReal_im, Complex.mul_re, Complex.mul_im,
       Complex.I_re, Complex.I_im]
   have hQ2_eq_q_sq : Q2 = q^2 := by
-    rw [hQ2_def, hq_def, ← Complex.exp_nat_mul]
+    rw [hQ2_def, hq_def, ← Complex.exp_natCast_mul]
     congr 1; push_cast; ring
   have hQ2_norm : ‖Q2‖ = rq^2 := by rw [hQ2_eq_q_sq, norm_pow, hq_norm]
   -- exp(π) > 16, so rq < 1/16.
@@ -1219,14 +1219,14 @@ theorem modularLambdaH_norm_sub_two_term_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤
     exact h_exp_pi_gt_16
   have hrq_lt : rq < 1/16 := lt_of_le_of_lt hrq_le h_exp_neg_pi_lt
   have hrq3_eq : rq^3 = Real.exp (-3 * Real.pi * τ.im) := by
-    rw [hrq_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hrq_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   -- A := 2 exp(πi τ/4); A⁴ = 16 q; ‖A⁴‖ = 16 rq.
   set A : ℂ := 2 * Complex.exp (Real.pi * Complex.I * τ / 4) with hA_def
   have hA_pow : A^4 = 16 * q := by
     rw [hA_def, hq_def, mul_pow]
     rw [show (Complex.exp (Real.pi * Complex.I * τ / 4))^4 =
         Complex.exp (4 * (Real.pi * Complex.I * τ / 4)) from by
-      rw [← Complex.exp_nat_mul]; norm_cast]
+      rw [← Complex.exp_natCast_mul]; norm_cast]
     rw [show (4 : ℂ) * (Real.pi * Complex.I * τ / 4) = Real.pi * Complex.I * τ from by ring]
     norm_num
   have hA_norm : ‖A‖ = 2 * Real.exp (-(Real.pi * τ.im / 4)) := by
@@ -1256,7 +1256,7 @@ theorem modularLambdaH_norm_sub_two_term_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤
     have h_denom_pos : 0 < 2 * Real.exp (-(Real.pi * τ.im / 4)) := by positivity
     rw [div_le_iff₀ h_denom_pos]
     have hrq6_eq : rq^6 = Real.exp (-(6 * Real.pi * τ.im)) := by
-      rw [hrq_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [hrq_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have h_target_eq : 4 * rq^6 * (2 * Real.exp (-(Real.pi * τ.im / 4))) =
         8 * Real.exp (-(25 * Real.pi * τ.im / 4)) := by
       rw [hrq6_eq]
@@ -1270,7 +1270,7 @@ theorem modularLambdaH_norm_sub_two_term_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤
   have hr3_bound : ‖r₃'‖ ≤ 4 * rq^4 := by
     rw [hr3_def, hq_def]
     have hrq4_eq : rq^4 = Real.exp (-4 * Real.pi * τ.im) := by
-      rw [hrq_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [hrq_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
     rw [hrq4_eq]
     exact theta3_sub_one_minus_2q_norm_le_of_im_ge_one hτ
   -- Loose bounds: ‖r₂'‖ ≤ rq², ‖r₃'‖ ≤ rq (using rq < 1/16).
@@ -1808,13 +1808,13 @@ theorem modularLambdaH_norm_sub_three_term_le_of_im_ge_one {τ : ℂ} (hτ : 1 �
     simp [Complex.ofReal_re, Complex.ofReal_im, Complex.mul_re, Complex.mul_im,
       Complex.I_re, Complex.I_im]
   have hQ2_eq : Q2 = q^2 := by
-    rw [hQ2_def, hq_def, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hQ2_def, hq_def, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hQ3_eq : Q3 = q^3 := by
-    rw [hQ3_def, hq_def, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hQ3_def, hq_def, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hQ4_eq : Q4 = q^4 := by
-    rw [hQ4_def, hq_def, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hQ4_def, hq_def, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hQ6_eq : Q6 = q^6 := by
-    rw [hQ6_def, hq_def, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hQ6_def, hq_def, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   -- exp(π) > 16, so rq < 1/16.
   have h_e_gt : (2.7182818283 : ℝ) < Real.exp 1 := Real.exp_one_gt_d9
   have h_exp3_gt_16 : (16 : ℝ) < Real.exp 3 := by
@@ -1837,14 +1837,14 @@ theorem modularLambdaH_norm_sub_three_term_le_of_im_ge_one {τ : ℂ} (hτ : 1 �
   have hrq3_nn : 0 ≤ rq^3 := hrq3_pos.le
   have hrq4_pos : 0 < rq^4 := by positivity
   have hrq4_eq : rq^4 = Real.exp (-4 * Real.pi * τ.im) := by
-    rw [hrq_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hrq_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   -- A := 2 exp(πi τ/4); A⁴ = 16q.
   set A : ℂ := 2 * Complex.exp (Real.pi * Complex.I * τ / 4) with hA_def
   have hA_pow : A^4 = 16 * q := by
     rw [hA_def, hq_def, mul_pow]
     rw [show (Complex.exp (Real.pi * Complex.I * τ / 4))^4 =
         Complex.exp (4 * (Real.pi * Complex.I * τ / 4)) from by
-      rw [← Complex.exp_nat_mul]; norm_cast]
+      rw [← Complex.exp_natCast_mul]; norm_cast]
     rw [show (4 : ℂ) * (Real.pi * Complex.I * τ / 4) = Real.pi * Complex.I * τ from by ring]
     norm_num
   have hA_norm : ‖A‖ = 2 * Real.exp (-(Real.pi * τ.im / 4)) := by
@@ -1869,7 +1869,7 @@ theorem modularLambdaH_norm_sub_three_term_le_of_im_ge_one {τ : ℂ} (hτ : 1 �
     have h_denom_pos : 0 < 2 * Real.exp (-(Real.pi * τ.im / 4)) := by positivity
     rw [div_le_iff₀ h_denom_pos]
     have hrq12_eq : rq^12 = Real.exp (-(12 * Real.pi * τ.im)) := by
-      rw [hrq_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [hrq_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have h_target_eq : 4 * rq^12 * (2 * Real.exp (-(Real.pi * τ.im / 4))) =
         8 * Real.exp (-(49 * Real.pi * τ.im / 4)) := by
       rw [hrq12_eq]
@@ -1890,7 +1890,7 @@ theorem modularLambdaH_norm_sub_three_term_le_of_im_ge_one {τ : ℂ} (hτ : 1 �
   have hr3_bound : ‖r₃'‖ ≤ 4 * rq^9 := by
     rw [hr3_def, hq_def, hQ4_def]
     have hrq9_eq : rq^9 = Real.exp (-9 * Real.pi * τ.im) := by
-      rw [hrq_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [hrq_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
     rw [hrq9_eq]
     exact theta3_sub_one_minus_2q_minus_2q4_norm_le_of_im_ge_one hτ
   have hr2_loose : ‖r₂'‖ ≤ rq^3 := by

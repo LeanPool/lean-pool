@@ -48,7 +48,7 @@ theorem measurable_windowAbsMax (s m : ℝ) (T : ℝ≥0) :
   let g (f : C(ℝ, ℝ)) (t : I) := |f (s + t.val) - f s - m * t.val|
   have hsup (f : C(ℝ, ℝ)) : windowAbsMax s m T f = ⨆ n, g f (e n) := by
     have hg : Continuous (g f) :=
-      (continuous_windowAbsIncrement s m f).comp continuous_subtype_val
+      (continuous_windowAbsIncrement s m f).comp continuous_subtypeVal
     have hmax := isGreatest_windowAbsMax s m T f
     have hbound (n : ℕ) : g f (e n) ≤ windowAbsMax s m T f :=
       hmax.2 ⟨(e n).val, (e n).property, rfl⟩

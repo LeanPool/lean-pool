@@ -145,7 +145,38 @@ private theorem test_norm_le (hp : 1 < p)
   rw [hn, ← one_div]
   exact (Testing.RR4_holder hp hAm hA w.grad).2
 
-private theorem comparison_limsup (P : Problem)
+/-- Fluxes with a common dominating function which converge almost everywhere converge in norm. -/
+private theorem tendsto_eLpNorm_len_sub {n : ℕ} {μ : Measure (Fin n → ℝ)} {r : ℝ} (hr : 0 < r)
+    {Fs : ℕ → (Fin n → ℝ) → (Fin n → ℝ)} {F : (Fin n → ℝ) → (Fin n → ℝ)} {b : (Fin n → ℝ) → ℝ}
+    (hb : MemLp b (ENNReal.ofReal r) μ) (hFsm : ∀ j, AEStronglyMeasurable (Fs j) μ)
+    (hFm : AEStronglyMeasurable F μ) (hFs : ∀ j, ∀ᵐ x ∂μ, len (Fs j x) ≤ b x)
+    (hF : ∀ᵐ x ∂μ, len (F x) ≤ b x)
+    (hlim : ∀ᵐ x ∂μ, Tendsto (fun j => Fs j x) atTop (𝓝 (F x))) :
+    Tendsto (fun j => eLpNorm (fun x => len (Fs j x - F x)) (ENNReal.ofReal r) μ)
+      atTop (𝓝 0) := by
+  let B : ℕ → (Fin n → ℝ) → EuclideanSpace ℝ (Fin n) :=
+    fun j x => WithLp.toLp 2 (Fs j x - F x)
+  have hBm (j : ℕ) : AEStronglyMeasurable (B j) μ :=
+    (PiLp.continuous_toLp 2 _).comp_aestronglyMeasurable ((hFsm j).sub hFm)
+  have hmain := DMOP.DF4_tendsto_eLpNorm_of_dominated hr B hBm
+    (fun x => 2 * b x) (hb.const_mul 2) (fun j => ?_) ?_
+  · refine hmain.congr fun j => ?_
+    rw [← eLpNorm_norm _ (hBm j)]
+    simp only [B, norm_toLp_eq_len]
+  · filter_upwards [hF, hFs j] with x hx hx'
+    rw [show ‖B j x‖ = len (Fs j x - F x) from norm_toLp_eq_len _, two_mul]
+    exact (V2_len_sub_le _ _).trans (add_le_add hx' hx)
+  · filter_upwards [hlim] with x hx
+    have hh := hx.sub (tendsto_const_nhds (x := F x))
+    rw [sub_self] at hh
+    have hto : Tendsto (WithLp.toLp 2 : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n))
+        (𝓝 0) (𝓝 0) := by simpa only [WithLp.toLp_zero] using
+      (PiLp.continuous_toLp 2 fun _ : Fin n => ℝ).tendsto (0 : Fin n → ℝ)
+    exact hto.comp hh
+
+section ComparisonLimsup
+
+variable (P : Problem)
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -160,6 +191,10 @@ private theorem comparison_limsup (P : Problem)
       ∀ (zs : ℕ → Fin n → ℝ) (z : Fin n → ℝ), Tendsto zs atTop (𝓝 z) →
         Tendsto (fun j => as j x (zs j)) atTop (𝓝 (a x z)))
     (σs : ℕ → SignedMeasure ↥(P.carrier Ω))
+
+include P hΩb hΩc hΩL hp hpn ν Λ hν hνΛ as has hsg a ha hg ha0 hzl σs
+
+private theorem comparison_limsup
     (hσs : ∀ j, IsEnergyMeasure P Ω hΩb p (σs j))
     (M₀ : NNReal) (hM₀ : ∀ j, (σs j).totalVariation Set.univ ≤ (M₀ : ENNReal))
     (Ws : ℕ → SobolevSpace Ω p)
@@ -194,7 +229,8 @@ private theorem comparison_limsup (P : Problem)
   have hΛ : 0 < Λ := hν.trans hνΛ
   have hb₀ (x : Fin n → ℝ) : 0 ≤ b x := by dsimp [b]; positivity
   have hb : MemLp b (ENNReal.ofReal r) μ := by
-    have h := (Lp.memLp Z.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (Lp.memLp Z.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal (by linarith : 0 ≤ p - 1),
       ← ENNReal.ofReal_div_of_pos (by linarith : 0 < p - 1)] at h
     exact ((memLp_const (1 : ℝ)).add h).const_mul Λ
@@ -215,27 +251,9 @@ private theorem comparison_limsup (P : Problem)
     hb.of_le (continuous_len.comp_aestronglyMeasurable (hFjm j))
       ((hFjle j).mono fun x hx => by rwa [norm_len, Real.norm_of_nonneg (hb₀ x)])
   have hFC : Tendsto (fun j => eLpNorm (fun x => len (Fjs j x - F x))
-      (ENNReal.ofReal r) μ) atTop (𝓝 0) := by
-    let B : ℕ → (Fin n → ℝ) → EuclideanSpace ℝ (Fin n) :=
-      fun j x => WithLp.toLp 2 (Fjs j x - F x)
-    have hBm (j : ℕ) : AEStronglyMeasurable (B j) μ :=
-      (PiLp.continuous_toLp 2 _).comp_aestronglyMeasurable ((hFjm j).sub hFm)
-    have hmain := DMOP.DF4_tendsto_eLpNorm_of_dominated hr B hBm
-      (fun x => 2 * b x) (hb.const_mul 2) (fun j => ?_) ?_
-    · refine hmain.congr fun j => ?_
-      rw [← eLpNorm_norm _ (hBm j)]
-      simp only [B, norm_toLp_eq_len]
-    · filter_upwards [hFle, hFjle j] with x hx hx'
-      rw [show ‖B j x‖ = len (Fjs j x - F x) from norm_toLp_eq_len _, two_mul]
-      exact (V2_len_sub_le _ _).trans (add_le_add hx' hx)
-    · filter_upwards [hzl] with x hx
-      have hh := (hx (fun _ => D x) (D x) tendsto_const_nhds).sub
-        (tendsto_const_nhds (x := F x))
-      rw [sub_self] at hh
-      have hto : Tendsto (WithLp.toLp 2 : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n))
-          (𝓝 0) (𝓝 0) := by simpa only [WithLp.toLp_zero] using
-        (PiLp.continuous_toLp 2 fun _ : Fin n => ℝ).tendsto (0 : Fin n → ℝ)
-      exact hto.comp hh
+      (ENNReal.ofReal r) μ) atTop (𝓝 0) :=
+    tendsto_eLpNorm_len_sub hr hb hFjm hFm hFjle hFle
+      (hzl.mono fun x hx => hx (fun _ => D x) (D x) tendsto_const_nhds)
   have hψex (j : ℕ) : ∃ w : ↥(P.testSubmodule Ω p),
       IsTruncationOf t ht (Ws j - Z) (w : SobolevSpace Ω p) := by
     obtain ⟨v, hv, -⟩ := exists_truncation t ht (Ws j - Z)
@@ -284,7 +302,7 @@ private theorem comparison_limsup (P : Problem)
     filter_upwards [hFjle j] with x hx
     rwa [norm_len, Real.norm_of_nonneg (hb₀ x)]
   obtain ⟨R, hR, hRlarge⟩ := exists_coercive_radius (E := ℝ) hp1 zero_lt_one hν
-    (mul_nonneg ht.le M₀.2)
+    (mul_nonneg ht.le M₀.val_nonneg)
     (fun q => ν * ‖q‖ ^ p - t * M₀) norm (fun q => by simp) (fun _ => le_rfl) (B + 1)
   have hRg (j : ℕ) : ‖(v j).grad‖ ≤ R := by
     by_contra! h
@@ -374,6 +392,8 @@ private theorem comparison_limsup (P : Problem)
   filter_upwards [hup.eventually (gt_mem_nhds (lt_add_of_pos_right _ hε))] with j hj
   exact ((le_div_iff₀ hν).2 (by simpa only [mul_comm] using hE j)).trans hj.le
 
+end ComparisonLimsup
+
 private theorem comparison_in_measure
     (P : Problem) (ν : ℝ) (hν : 0 < ν) (M₀ : NNReal)
     [IsFiniteMeasure (volume.restrict (Ω : Set (Fin n → ℝ)))]
@@ -422,7 +442,7 @@ private theorem comparison_in_measure
     rw [e]
     exact mul_lt_of_lt_one_right (by positivity)
       ((div_lt_one (by positivity)).2 (by
-        have hM : (0 : ℝ) ≤ (M₀ : ℝ) := M₀.2
+        have hM : (0 : ℝ) ≤ (M₀ : ℝ) := M₀.val_nonneg
         linarith))
   obtain ⟨uH, huH⟩ := hT H hH
   obtain ⟨ψ, hψ, ⟨K, hK⟩, hlimsup⟩ := hcomp t H ht hH uH huH

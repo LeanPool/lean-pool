@@ -299,7 +299,7 @@ theorem replicatedFrequencyDenominator_le_exp (t N d l : ℕ) {p : ℝ} (hp : 0 
     (l : ℝ) ≤ (replicatedFrequencyHeight d ⌈Real.exp p⌉₊ : ℝ) ^ N := by exact_mod_cast hl
     _ ≤ (Real.exp ((p + 3) ^ 4)) ^ N :=
       pow_le_pow_left₀ (Nat.cast_nonneg _) (replicatedFrequencyHeight_ceil_exp d hp hd) N
-    _ = Real.exp ((N : ℝ) * (p + 3) ^ 4) := (Real.exp_nat_mul _ _).symm
+    _ = Real.exp ((N : ℝ) * (p + 3) ^ 4) := (Real.exp_natCast_mul _ _).symm
     _ ≤ Real.exp (((2 : ℝ) ^ t * (p + 3)) * (p + 3) ^ 4) :=
       Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hNr (by positivity))
     _ = _ := by congr 1; unfold replicatedFrequencyDenominatorBudget; ring

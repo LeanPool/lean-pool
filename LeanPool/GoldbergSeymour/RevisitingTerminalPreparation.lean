@@ -2545,14 +2545,10 @@ theorem helper_hcrossingEdgesNe_4255.{u_1, u_2} :
   have hreturnAtMost : firstReturn.val ≤ rootedCycle.length := by
     exact Nat.lt_succ_iff.mp firstReturn.isLt
   have hp2AtMost : firstReturn.val - 1 ≤ rootedCycle.length := (Nat.sub_le _ _).trans hreturnAtMost
-  have hindices :=
-    rootedIsCycle.getVert_injOn
-      (by
-        simp only [Set.mem_ofPred_eq]
-        exact ⟨hp1Positive, hp1AtMost⟩)
-      (by
-        simp only [Set.mem_ofPred_eq]
-        exact ⟨hp2Positive, hp2AtMost⟩)
+  have hindices := rootedIsCycle.getVert_injOn
+    (x₁ := firstOutside.val - 1) (x₂ := firstReturn.val - 1)
+    (Set.mem_Ioc.mpr ⟨hp1Positive, hp1AtMost⟩)
+    (Set.mem_Ioc.mpr ⟨hp2Positive, hp2AtMost⟩)
   have hvertices :
     rootedCycle.getVert (firstOutside.val - 1) = rootedCycle.getVert (firstReturn.val - 1) := by
     rw [hfirstEdgeAt, hsecondEdgeAt, heq]

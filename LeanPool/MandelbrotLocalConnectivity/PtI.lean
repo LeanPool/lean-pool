@@ -230,8 +230,7 @@ lemma cap_ne {j : ZMod q} (hj : j ≠ k) :
 /-- **degree two**: the cap for `j = k`, for a given lift `l` of the ring -/
 lemma cap_eq {pr : ℂ → ℂ} (h1 : Self pr) (h3 : ∀ u, ‖u‖ < 1 → gg v (pr u) = p u) {l : ℂ → ℂ}
     (hl : l ∈ Lfs p (P (k + 1)) (h (k + 1))) :
-    ∃ (s A : ℂ → ℂ) (K₀ : Set ℂ) (x₀ : ℂ),
-      Cap Y h P v ι k (3 * h (k + 1) / 16) s A K₀ x₀ ∧
+    ∃ (s A : ℂ → ℂ) (K₀ : Set ℂ) (x₀ : ℂ), Cap Y h P v ι k (3 * h (k + 1) / 16) s A K₀ x₀ ∧
         ∀ z ∈ S (3 * h (k + 1) / 16), s (A z) = pr (l (2 * z)) :=
   by
   have F := H.bd.af_in hER (k + 1)
@@ -240,15 +239,13 @@ lemma cap_eq {pr : ℂ → ℂ} (h1 : Self pr) (h3 : ∀ u, ‖u‖ < 1 → gg v
   set V := D (Y (k + 1)) (P (k + 1)) (3 * h (k + 1) / 8) with hV
   have YV : Y (k + 1) ⊆ V := subset_union_left
   have vV : v ∈ V := YV H.crit
-  obtain ⟨β, χ, b1, b2, b3, b4, b5, b6, b7⟩ :=
-    riem_disk hd (Metric.isBounded_ball.subset hb) vV
+  obtain ⟨β, χ, b1, b2, b3, b4, b5, b6, b7⟩ := riem_disk hd (Metric.isBounded_ball.subset hb) vV
   have χv : χ v = 0 := by rw [← b7]; exact b5 0 (mem_ball_self one_pos)
   have βi : InjOn β (ball 0 1) := fun x hx y hy e => by rw [← b5 x hx, e, b5 y hy]
   have bl : ∀ {ξ : ℂ}, ξ ∈ ball (0 : ℂ) 1 → ξ ^ 2 ∈ ball (0 : ℂ) 1 := fun hξ =>
     mem_ball1.2 (sq_lt (mem_ball1.1 hξ))
   have βl : ∀ ζ ∈ ball (0 : ℂ) 1, ‖β ζ‖ < 1 := fun ζ hζ =>
-    mem_ball1.1
-      (hb (b2 hζ))
+    mem_ball1.1 (hb (b2 hζ))
         -- the odd root
   set f : ℂ → ℂ := fun ζ => mob (-v) (β ζ) with hf
   have f1 : DifferentiableOn ℂ f (ball 0 1) :=
@@ -301,9 +298,7 @@ lemma cap_eq {pr : ℂ → ℂ} (h1 : Self pr) (h3 : ∀ u, ‖u‖ < 1 → gg v
   have sv : ∀ x, ‖x‖ < 1 → gg v x ∈ V → x ∈ s '' ball 0 1 := fun x hx hxV =>
     by
     obtain ⟨ξ, hξ⟩ : ∃ ξ : ℂ, ξ ^ 2 = χ (gg v x) := IsAlgClosed.exists_pow_nat_eq _ two_pos
-    have hξb : ξ ∈ ball (0 : ℂ) 1 :=
-      mem_ball1.2
-        (by
+    have hξb : ξ ∈ ball (0 : ℂ) 1 := mem_ball1.2 (by
           have := mem_ball1.1 (b4 hxV); rw [← hξ, norm_pow] at this
           by_contra! h1; linarith [one_le_pow₀ (n := 2) h1])
     rcases H.gg_eq hx (sl ξ hξb) (by rw [s3 ξ hξb, hξ, b6 _ hxV]) with k1 | k1
@@ -356,9 +351,7 @@ lemma cap_eq {pr : ℂ → ℂ} (h1 : Self pr) (h3 : ∀ u, ‖u‖ < 1 → gg v
   have hy : 3 * h (k + 1) / 16 / 2 ∈ Ioo 0 (3 * h (k + 1) / 16) :=
     ⟨by linarith, by linarith⟩
   have ho : 2 * (3 * h (k + 1) / 16 / 2) ∈ Ioo 0 (h (k + 1)) := ⟨by linarith, by linarith⟩
-  have eq2 :
-    ∀ t : ℝ,
-      2 * ((t : ℂ) + (3 * h (k + 1) / 16 / 2 : ℝ) * I) =
+  have eq2 : ∀ t : ℝ, 2 * ((t : ℂ) + (3 * h (k + 1) / 16 / 2 : ℝ) * I) =
         ((2 * t : ℝ) : ℂ) + (2 * (3 * h (k + 1) / 16 / 2) : ℝ) * I :=
     fun t => by push_cast; ring
   have Pv : ∀ z ∈ S (h (k + 1)), P (k + 1) z ≠ v := fun z hz e =>
@@ -405,9 +398,7 @@ lemma cap_eq {pr : ℂ → ℂ} (h1 : Self pr) (h3 : ∀ u, ‖u‖ < 1 → gg v
             cv_loop (fun z hz => by simp only [Bp z hz]) hy
           rw [this])
     obtain ⟨M, m1, m2, m3⟩ := H.hole_log H.crit
-    have k3 :
-      wind
-          (fun t =>
+    have k3 : wind (fun t =>
             β
               (cv (fun z => σ (B z)) (3 * h (k + 1) / 16 / 2) t *
                 cv (fun z => σ (B z)) (3 * h (k + 1) / 16 / 2) t))

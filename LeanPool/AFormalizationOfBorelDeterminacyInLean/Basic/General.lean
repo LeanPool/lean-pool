@@ -78,7 +78,7 @@ lemma Cardinal.choose_injection {α β : Type u} (f : α → Set β) (h : ∀ a,
     ∃ g : α → β, g.Injective ∧ ∀ a, g a ∈ f a := by
   let ⟨wo, hwo, hwol⟩ := Cardinal.exists_ord_eq α
   let recg (a : α) (recg : (b : α) → wo b a → β) : β :=
-    (Set.nonempty_iff_ne_empty.mpr fun hf ↦
+    (Set.ne_empty_iff_nonempty.mp fun hf ↦
       not_le_of_gt (lt_of_lt_of_le (lt_of_le_of_lt
       (Cardinal.mk_le_of_surjective Set.rangeFactorization_surjective :
         #(Set.range (uncurryProp recg)) ≤ _)

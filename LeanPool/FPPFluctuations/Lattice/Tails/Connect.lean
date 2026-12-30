@@ -45,7 +45,8 @@ theorem measure_apertureQ_lt_abs_residual_translate (F : Measure ℝ≥0) [IsPro
     (x y : Vertex 1) {n : ℕ} {j : ℤ} (hxy : y - x = vtx n j) (hn : 1 ≤ n)
     (hj : |(j : ℝ)| ≤ 2 * n) {v : ℝ} (hv : 1 ≤ v) :
     P {ω | A * apertureQ t₀ n ((j : ℝ) / n) v <
-        |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|} ≤ ENNReal.ofReal (Real.exp (-v)) := by
+        |(passageTime ω x y : ℝ) - μ.val (point y - point x)|} ≤ ENNReal.ofReal (Real.exp
+            (-v)) := by
   have hd := identDistrib_passageTime_add (IsIIDWeights.measurePreserving_translate hP x) 0 (vtx n
     j)
   have he : vtx n j + x = y := by rw [← hxy, sub_add_cancel]
@@ -125,17 +126,17 @@ private theorem apBlock_pt2_add (a b c d : ℝ) :
 
 private theorem apBlock_norm_le (μ : PtNorm 1) {L t a b : ℝ} (hL : 0 ≤ L)
     (ha : |a - L| ≤ 1) (hb : |b - L * t| ≤ 1) :
-    μ.1 (pt2 a b) ≤ L * slopeCost μ t + (μ.1 (pt2 1 0) + μ.1 (pt2 0 1)) := by
+    μ.val (pt2 a b) ≤ L * slopeCost μ t + (μ.val (pt2 1 0) + μ.val (pt2 0 1)) := by
   have he : pt2 a b = L • pt2 1 t + (a - L) • pt2 1 0 + (b - L * t) • pt2 0 1 := by
     simp only [apGeom_pt2_smul, apBlock_pt2_add, mul_one, mul_zero, add_zero, add_sub_cancel]
   rw [he]
   refine (map_add_le_add _ _ _).trans ?_
-  have h := add_le_add_left (map_add_le_add μ.1 (L • pt2 1 t) ((a - L) • pt2 1 0))
-    (μ.1 ((b - L * t) • pt2 0 1))
+  have h := add_le_add_left (map_add_le_add μ.val (L • pt2 1 t) ((a - L) • pt2 1 0))
+    (μ.val ((b - L * t) • pt2 0 1))
   refine h.trans ?_
   simp only [map_smul_eq_mul, Real.norm_eq_abs, abs_of_nonneg hL, slopeCost]
-  linarith only [mul_le_of_le_one_left (apply_nonneg μ.1 (pt2 1 0)) ha,
-    mul_le_of_le_one_left (apply_nonneg μ.1 (pt2 0 1)) hb]
+  linarith only [mul_le_of_le_one_left (apply_nonneg μ.val (pt2 1 0)) ha,
+    mul_le_of_le_one_left (apply_nonneg μ.val (pt2 0 1)) hb]
 
 private theorem apBlock_passage_sum (ω : Config 1) {k : ℕ} (z : Fin (k + 1) → Vertex 1) :
     (passageTime ω (z 0) (z (Fin.last k)) : ℝ) ≤
@@ -351,8 +352,8 @@ private theorem apBlock_piece_data (μ : PtNorm 1) {n k : ℕ} (y : ℤ)
     1 ≤ N ∧ z - x = vtx N j ∧ |(j : ℝ)| ≤ 2 * N ∧
       (N : ℝ) ≤ 2 * L ∧ |(j : ℝ) / N - (y : ℝ) / n| ≤ 6 / L ∧
       (l1Dist x z : ℝ) ≤ 6 * L ∧
-      μ.1 (point z - point x) ≤ L * slopeCost μ ((y : ℝ) / n) +
-        (μ.1 (pt2 1 0) + μ.1 (pt2 0 1)) := by
+      μ.val (point z - point x) ≤ L * slopeCost μ ((y : ℝ) / n) +
+        (μ.val (pt2 1 0) + μ.val (pt2 0 1)) := by
   dsimp only
   let L : ℝ := (n : ℝ) / k
   let t : ℝ := (y : ℝ) / n
@@ -435,7 +436,7 @@ private theorem apBlock_piece_free_tail (F : Measure ℝ≥0) [IsProbabilityMeas
     let x := apBlockVertex n y k i.castSucc
     let z := apBlockVertex n y k i.succ
     P {ω | (A * (2 ^ ((1 : ℝ) / 3) + 2 ^ ((8 : ℝ) / 15) * 8 ^ ((3 : ℝ) / 5))) *
-        L ^ ((1 : ℝ) / 3) * v < (passageTime ω x z : ℝ) - μ.1 (point z - point x)} ≤
+        L ^ ((1 : ℝ) / 3) * v < (passageTime ω x z : ℝ) - μ.val (point z - point x)} ≤
       ENNReal.ofReal (Real.exp (-v)) := by
   dsimp only
   let L : ℝ := (n : ℝ) / k
@@ -497,7 +498,7 @@ private theorem apBlock_discrete_joint {Ω : Type*} [MeasurableSpace Ω] (P : Me
   have hs : ∑ i ∈ I, v i = (J : ℝ) * (∑ i, (q i : ℝ)) - I.card * Real.log K := by
     simp only [v, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, hq]
   change Real.exp (-(∑ i ∈ I, v i) / J) ≤ _
-  rw [← Real.exp_log hK₀, ← Real.exp_nat_mul, ← Real.exp_add, hs]
+  rw [← Real.exp_log hK₀, ← Real.exp_natCast_mul, ← Real.exp_add, hs]
   apply Real.exp_le_exp.mpr
   rw [div_le_iff₀ hJ']
   have hJ₁ : 1 ≤ (J : ℝ) := by exact_mod_cast hJ
@@ -533,7 +534,7 @@ theorem exists_measure_aperture_upper_equal_pieces_le
   let a := (J : ℝ) / c + 1
   let G := H * a
   let M := (|Real.log (D₂ * K)| + 1) / d
-  let E := μ.1 (pt2 1 0) + μ.1 (pt2 0 1)
+  let E := μ.val (pt2 1 0) + μ.val (pt2 0 1)
   have ha : 1 ≤ a := by
     dsimp [a]
     linarith only [div_nonneg hJ'.le hc.le]
@@ -549,7 +550,7 @@ theorem exists_measure_aperture_upper_equal_pieces_le
   have hQ : 1 ≤ Q := Real.one_le_rpow hL₁ (by norm_num)
   let z := apBlockVertex n y k
   let T (i : Fin k) (ω : Config 1) := apertureBallTime (z i.castSucc) (B * L) ω (z i.succ)
-  let N (i : Fin k) := μ.1 (point (z i.succ) - point (z i.castSucc))
+  let N (i : Fin k) := μ.val (point (z i.succ) - point (z i.castSucc))
   let X (i : Fin k) (ω : Config 1) := max 0 (((T i ω).toReal - N i) / (G * Q))
   let color (i : Fin k) : Fin J := ⟨i.val % J, Nat.mod_lt _ hJ⟩
   have hb (i : Fin k) := apBlock_piece_data μ y hL ht i
@@ -624,7 +625,7 @@ theorem exists_measure_aperture_upper_equal_pieces_le
     apply (lt_of_mul_lt_mul_left ?_ (mul_nonneg hG.le (zero_le_one.trans hQ)))
     nlinarith only [hpass, hnorm, hsum', hround, hω]
   · have hDK : 0 < D₂ * K := by positivity
-    rw [← Real.exp_log hDK, ← Real.exp_nat_mul, mul_assoc, ← Real.exp_add, div_one, one_mul]
+    rw [← Real.exp_log hDK, ← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add, div_one, one_mul]
     apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hD₁.le
     have hm : d * M = |Real.log (D₂ * K)| + 1 := by dsimp [M]; field_simp
     rw [← mul_assoc, hm]

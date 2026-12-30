@@ -950,7 +950,7 @@ private lemma neg_ofReal_sq_div_two_re (t : ℝ) :
 
 private lemma real_exp_neg_sq_eq_sq (t : ℝ) :
     Real.exp (-(t ^ (2 : ℕ))) = Real.exp (-(t ^ (2 : ℕ)) / 2) ^ (2 : ℕ) := by
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   ring
 

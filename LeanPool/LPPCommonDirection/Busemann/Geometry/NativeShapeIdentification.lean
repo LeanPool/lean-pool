@@ -29,13 +29,13 @@ theorem extreme_support_selectors_eq
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (left₁ right₁ left₂ right₂ : InteriorDirection → SupportTilt g)
     (h₁ : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (left₁ ξ).1 ∧ SupportsAt g ξ (right₁ ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (left₁ ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (right₁ ξ).1.1)
+      SupportsAt g ξ (left₁ ξ).val ∧ SupportsAt g ξ (right₁ ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (left₁ ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (right₁ ξ).val.1)
     (h₂ : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (left₂ ξ).1 ∧ SupportsAt g ξ (right₂ ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (left₂ ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (right₂ ξ).1.1) :
+      SupportsAt g ξ (left₂ ξ).val ∧ SupportsAt g ξ (right₂ ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (left₂ ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (right₂ ξ).val.1) :
     left₁ = left₂ ∧ right₁ = right₂ := by
   constructor
   · funext ξ

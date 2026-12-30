@@ -9,6 +9,7 @@ Authors: Lukas Niebel
 module
 
 public import LeanPool.FastDynamo.Analysis.LiteralTorusRepresentative
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # Fourier coefficients of the partial derivatives of a test function on `T³`
@@ -177,14 +178,16 @@ theorem mFourier_add_point (m : Fin 3 → ℤ) (x y : Torus 3) :
       UnitAddTorus.mFourier m x * UnitAddTorus.mFourier m y := by
   simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun j _ ↦ ?_
-  simp only [Pi.add_apply, fourier_apply, smul_add, AddCircle.toCircle_add, Circle.coe_mul]
+  simp only [Pi.add_apply, AddCircle.fourier_apply, smul_add, AddCircle.toCircle_add,
+    Circle.coe_mul]
 
 /-- The value of a character at the class of a point of `ℝ³` is the exponential of the
 corresponding linear form. -/
 theorem mFourier_literalTorusPoint (m : Fin 3 → ℤ) (a : R3) :
     UnitAddTorus.mFourier m (literalTorusPoint a) =
       Complex.exp (2 * Real.pi * Complex.I * ∑ j, (m j : ℂ) * (a j : ℂ)) := by
-  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, literalTorusPoint, fourier_coe_apply]
+  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, literalTorusPoint,
+    AddCircle.fourier_coe_apply]
   rw [← Complex.exp_sum]
   congr 1
   rw [Finset.mul_sum]

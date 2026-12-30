@@ -44,7 +44,7 @@ lemma irreducible_criteria_of_isClassFunction (h : IsClassFunction f) : (∀ I, 
   u * groupAlgElem f * a := by
   have ⟨n, d, _, ⟨e⟩⟩ := IsSemisimpleRing.exists_algEquiv_pi_matrix_of_isAlgClosed ℂ ℂ[G]
   let ρ i := (lift ..).symm (toLinAlgEquiv'.toAlgHom.comp ((Pi.evalAlgHom ℂ _ i).comp e.toAlgHom))
-  choose χ c v using fun i ↦ (⟨_, ⟨.of (dual (ρ i)), rfl⟩, by simp [← trace_toLin'_eq]; tauto⟩ :
+  choose χ c v using fun i ↦ (⟨_, ⟨.of (dual (ρ i)), rfl⟩, by simp [← trace_mulVecLin_eq]; tauto⟩ :
     ∃ χ, IsChar χ ∧ χ 1 = d i ∧ ∀ y, (e (single y 1) i).trace = χ y⁻¹)
   choose a t using fun {f} (h : IsClassFunction (groupAlgElem f).coeff) i ↦
     (IsCentral.mem_center_iff ℂ).1

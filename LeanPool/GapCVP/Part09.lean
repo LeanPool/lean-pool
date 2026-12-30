@@ -2548,19 +2548,19 @@ private theorem universalElementaryVariable_esymm_identity
   classical
   by_cases hzero : k = 0
   · subst k
-    simp only [MvPolynomial.aeval_eq_bind₁, universalElementaryVariable, ↓reduceDIte, map_one,
+    simp only [universalElementaryVariable, ↓reduceDIte, map_one,
         MvPolynomial.esymm_zero]
   · by_cases hbound : k ≤ h
     · have hpositive : 0 < k := Nat.pos_of_ne_zero hzero
-      simp only [MvPolynomial.aeval_eq_bind₁, universalElementaryVariable, hzero, ↓reduceDIte,
+      simp only [universalElementaryVariable, hzero, ↓reduceDIte,
           hbound,
-          MvPolynomial.bind₁_X_right, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hzero)]
+          MvPolynomial.aeval_X, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hzero)]
     · have hempty :
           (Finset.univ : Finset (Fin h)).powersetCard k = ∅ := by
         apply Finset.powersetCard_eq_empty.mpr
         simp only [card_univ, Fintype.card_fin]
         omega
-      simp only [MvPolynomial.esymm, MvPolynomial.aeval_eq_bind₁, universalElementaryVariable,
+      simp only [MvPolynomial.esymm, universalElementaryVariable,
           hzero, ↓reduceDIte,
           hbound, map_zero, hempty, sum_empty]
 
@@ -2585,8 +2585,7 @@ private theorem universalElementaryPowerSum_zero
     MvPolynomial.esymmAlgHom_apply]
   rw [universalElementaryPowerSum_esymm_identity]
   simp only [MvPolynomial.psum, pow_zero, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul,
-      mul_one,
-      MvPolynomial.aeval_eq_bind₁, map_natCast]
+      mul_one, map_natCast]
 
 private theorem universalElementaryPowerSum_newton_recurrence
     (R : Type*) [Field R] (h j : ℕ) (hj : 0 < j) :
@@ -4282,7 +4281,7 @@ private theorem valuation_root_le_of_monic_coefficient_bound
           mul_le_mul_of_nonneg_right (hcoefficients i) zero_le
         _ ≤ bound * valuation root ^ (h - 1) := by
           apply mul_le_mul_of_nonneg_left _ zero_le
-          apply pow_le_pow_right' (le_of_lt hrootOne)
+          apply pow_le_pow_right (le_of_lt hrootOne)
           have hi := i.isLt
           omega
     have hleading :
@@ -4902,7 +4901,7 @@ private theorem valuation_highPower_separation_of_place_inverse_le
     (valuation place ^ exponent)⁻¹ =
         ((valuation place)⁻¹) ^ exponent := by rw [inv_pow]
     _ ≤ (valuation root ^ rank) ^ exponent :=
-      pow_le_pow_left' hseparation exponent
+      pow_le_pow_left hseparation exponent
     _ < (valuation root ^ rank) ^ exponent * valuation root := by
       have hpow : 0 < (valuation root ^ rank) ^ exponent :=
         pow_pos (pow_pos hpositive _) _
@@ -5318,9 +5317,9 @@ theorem valuation_inverseTransposeVandermonde_le_place_inv_pow
       v (roots c ^ r.val) = v (roots c) ^ r.val :=
         v.map_pow (roots c) r.val
       _ ≤ ((p ^ A)⁻¹) ^ r.val :=
-        pow_le_pow_left' (hroots c) r.val
+        pow_le_pow_left (hroots c) r.val
       _ ≤ ((p ^ A)⁻¹) ^ h :=
-        pow_le_pow_right' hbase (Nat.le_of_lt r.isLt)
+        pow_le_pow_right hbase (Nat.le_of_lt r.isLt)
       _ = (p ^ (A * h))⁻¹ := by
         rw [inv_pow, ← pow_mul]
   calc

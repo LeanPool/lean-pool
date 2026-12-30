@@ -39,17 +39,17 @@ variable {d : ℕ}
 theorem memVectorL2_matVecMul_of_lInfMatrixFieldOn
     (U : Domain d) (h : Algsuperdiff.Frozen.Section24.LInfMatrixFieldOn U)
     {f : Vec d → Vec d} (hf : MemVectorL2 (U : Set (Vec d)) f) :
-    MemVectorL2 (U : Set (Vec d)) (fun x => matVecMul (h.1 x) (f x)) := by
+    MemVectorL2 (U : Set (Vec d)) (fun x => matVecMul (h.val x) (f x)) := by
   rw [MemVectorL2] at hf ⊢
   refine (memLp_pi_iff).2 ?_
   intro i
   have hsum :
-      MemLp (fun x : Vec d => ∑ j : Fin d, h.1 x i j * f x j) 2
+      MemLp (fun x : Vec d => ∑ j : Fin d, h.val x i j * f x j) 2
         (volumeMeasureOn (U : Set (Vec d))) := by
     refine memLp_finsetSum (s := Finset.univ)
-      (f := fun j => fun x : Vec d => h.1 x i j * f x j) ?_
+      (f := fun j => fun x : Vec d => h.val x i j * f x j) ?_
     intro j _
-    exact (h.2 i j).fun_mul (r := 2) ((memLp_pi_iff.mp hf) j)
+    exact (h.property i j).fun_mul (r := 2) ((memLp_pi_iff.mp hf) j)
   simpa [matVecMul] using hsum
 
 end

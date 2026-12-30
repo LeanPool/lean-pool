@@ -138,7 +138,8 @@ private theorem remainder_flux_convergence {n : ℕ} (P : Problem)
   let M := fun x => C_P * H x ^ (p - 1)
   have hr : 0 < (p - 1) := by linarith
   have hM : MemLp M (ENNReal.ofReal (p / (p - 1))) μ := by
-    have hpow := hH.norm_rpow_div (ENNReal.ofReal (p - 1))
+    have hpow := hH.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hr.le, ← ENNReal.ofReal_div_of_pos hr] at hpow
     have hmajor : MemLp (C_P • fun x => ‖H x‖ ^ (p - 1))
         (ENNReal.ofReal (p / (p - 1))) μ := hpow.const_smul C_P

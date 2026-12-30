@@ -29,26 +29,28 @@ open PrimeSpectrum ULift CommRingCat Ideal Quotient CategoryTheory Functor Concr
 
 lemma IsTest.isRadical_span_idempotent {A} [CommRing A] (h : IsTest A) {e : A} (he :
   IsIdempotentElem e) : (span {e}).IsRadical := he.ker_toSpanSingleton_one_sub_eq_span ▸ fun x ⟨n,
-  _⟩ ↦ h.3.1 _ ⟨n + 1, by simp_all [mul_pow]; grind⟩
+  _⟩ ↦ h.isReduced.eq_zero _ ⟨n + 1, by simp_all [mul_pow]; grind⟩
 
 /-- For any abelian group Λ, the coefficient functor on test rings sending A to the locally
 constant functions Spec A → Λ is additive for partitions along idempotents, in the sense of
 `HasPartitions`. -/
 lemma hasPartitions_locConstCoeff {Λ} : HasPartitions testIncl (locConstCoeff Λ) :=
-  ⟨fun A e h _ ↦ ⟨⟨_, A.2.quotient (A.2.isRadical_span_idempotent h)⟩,
+  ⟨fun A e h _ ↦ ⟨⟨_, A.property.quotient (A.property.isRadical_span_idempotent h)⟩,
   ⟨CommRingCat.ofHom _⟩, mk_singleton_self _, fun _ f _ ↦ ⟨⟨CommRingCat.ofHom
-  (lift _ f.1.hom (by simp_all [mem_span_singleton']))⟩, by aesop⟩, exists_rep, mk_ker.le⟩, fun _ _
-  h ↦ Eq.subst (by ext x <;> use congr(x.1 $(by ext; erw [mem_prod]; simp))) (Equiv.ulift.trans
+  (lift _ f.hom.hom (by simp_all [mem_span_singleton']))⟩, by aesop⟩, exists_rep, mk_ker.le⟩,
+  fun _ _
+  h ↦ Eq.subst (by ext x <;> use congr(x.down $(by ext; erw [mem_prod]; simp))) (Equiv.ulift.trans
   ((LocallyConstant.congrLeft ((homeomorphOfRingEquiv (.ofBijective (RingHom.prod ..) h)).trans
   primeSpectrumProdHomeo)).trans (.mk (fun x ↦ (up (x.comap (.mk .inl)), up (x.comap (.mk .inr))))
-  (fun (⟨x⟩, ⟨y⟩) ↦ ⟨Sum.elim x y, (⟨x.2 ·, y.2 _⟩)⟩) (by cat_disch)))).bijective⟩
+  (fun (⟨x⟩, ⟨y⟩) ↦ ⟨Sum.elim x y, (⟨x.isLocallyConstant ·,
+      y.isLocallyConstant _⟩)⟩) (by cat_disch)))).bijective⟩
 
 /-- For φ: C' → C, α: N' → N∘φ, Ψ: C → D, G from D to S-modules and G∘Ψ ≅ M: restriction
 Ext^n(N, G∘Ψ) → Ext^n(N', G∘Ψ∘φ) is bijective for all n iff Ext^n(N, M) → Ext^n(N', M∘φ) is. -/
 lemma Comparison.coeffCompBij_id_iff_restrict {C C' D S} [Category C] [Category C'] [Category D]
   [CommRing S] {φ N} {N' : AbFunctor C'} {α : N' ⟶ φ ⋙ N} {Ψ : C ⥤ D} {G M} (θ : Ψ ⋙ G ≅ M) :
   CoeffCompBij (S := S) (𝟙 (φ ⋙ Ψ)) α G ↔ (restrict φ (moduleCoeff M)).IsBijective α :=
-  let γ := whiskerRight θ.1
+  let γ := whiskerRight θ.hom
     (moduleCoeff (𝟭 _)); by apply isBijective_iff_of_coeff_iso γ (φ.whiskerLeft γ); aesop
 
 variable {C k S} [Category C] [CommRing k] [CommRing S] [Algebra k S]
@@ -73,7 +75,7 @@ variable {p} [ThePrime p] (c : PadicTest)
 /-- For ring maps y_i from an O_C-algebra B to a non-empty family of cells W_i, the p-adic test
 ∏ W_i, over O_C through B, with the point (y_i): B → ∏ W_i. -/
 noncomputable def cellPoint (B : CommAlg OC) {I : Type} [n : Nonempty I] {W : I → Type}
-    [∀ i, CommRing (W i)] [∀ i, IsCell p (W i)] (y : ∀ i, B.1 →+* W i) :
+    [∀ i, CommRing (W i)] [∀ i, IsCell p (W i)] (y : ∀ i, B.carrier →+* W i) :
     Sigma (@PadicTest.algFunctor p _ ⋙ reprBy B) := by
   let test : @PadicTest p _ :=
     { Index := I
@@ -82,14 +84,15 @@ noncomputable def cellPoint (B : CommAlg OC) {I : Type} [n : Nonempty I] {W : I 
   refine ⟨test, ?_⟩
   change ULift (B ⟶ PadicTest.algFunctor.obj test)
   let : Algebra OC test.ProdRing := test.structureMap.toAlgebra
-  let hom : B.1 →ₐ[OC] test.ProdRing := { toRingHom := RingHom.pi y, commutes' := fun _ ↦ rfl }
+  let hom : B.carrier →ₐ[OC] test.ProdRing := { toRingHom := RingHom.pi y, commutes' := fun _ ↦
+      rfl }
   exact ⟨CommAlgCat.ofHom hom⟩
 
 /-- The product ring of a p-adic test c is a test ring: reduced, absolutely integrally closed,
 and any a, b admit an idempotent e with a ∣ eb and b ∣ (1 − e)a. -/
 lemma PadicTest.isTest : IsTest c.ProdRing := .pi
 
-instance PadicTest.instIsAICR : IsAIC c.ProdRing := c.isTest.1
+instance PadicTest.instIsAICR : IsAIC c.ProdRing := c.isTest.toIsAIC
 
 lemma PadicTest.isLeftRegular_p :
   IsLeftRegular (p : c.ProdRing) := by
@@ -101,7 +104,7 @@ of the tilts W_i^♭ induced by the projections. -/
 noncomputable def PadicTest.tiltPiEquiv := RingEquiv.ofBijective
   (RingHom.pi (tiltMap (p := p) <| Pi.evalRingHom c.Cell ·)) (((quotientMulEquiv ..).bijective_comp
   _).1 ((((Equiv.piComm fun _ ↦ c.Cell).subtypeEquiv (by simp [funext_iff]; tauto)).trans
-  .subtypePiEquivPi).trans (.piCongrRight fun _ ↦ (quotientMulEquiv ..).1)).bijective)
+  .subtypePiEquivPi).trans (.piCongrRight fun _ ↦ (quotientMulEquiv ..).toEquiv)).bijective)
 
 lemma PadicTest.dvd_of_untilt_dvd {x y : c.TiltRing} (h : x.untilt ∣ y.untilt) : x ∣ y :=
   (map_dvd_iff c.tiltPiEquiv).1 <|
@@ -135,7 +138,7 @@ lemma PadicTest.exists_isIdemQuotient (e : c.ProdRing) (he : IsIdempotentElem e)
   have surjective : Surjective f := Subtype.surjective_restrict fun i ↦ e i ≠ 1
   have vanishes : f e = 0 :=
     funext fun i ↦ eq_zero_of_mul_eq_self_left i.property (congrFun he i.val)
-  have kerLe : ker f ≤ span {e} := by
+  have kerLe : ker f.toRingHom ≤ span {e} := by
     intro x hx
     have vanishesOnUnselected (i : c.Index) (hi : e i ≠ 1) : x i = 0 := congrFun hx ⟨i, hi⟩
     exact mem_span_singleton'.mpr ⟨x, by
@@ -151,14 +154,17 @@ by Fontaine's map θ.
 
 Known result: Tilting and untilting for products of perfectoid valuation rings over O_C. -/
 noncomputable def PadicTest.thetaIso : tilt ⋙ wittFunctor ⋙ algBaseChange _ ≅ algFunctor :=
-  isoOfAppBijective ((baseChangeTranspose (_ ⋙ wittFunctor) _).2 ⟨(ConcreteCategory.ofHom ⟨_,
-  fontaineTheta_map_tiltMap ·.structureMap⟩), fun _ _ f ↦ ext_apply (fontaineTheta_map_tiltMap
-  f.1)⟩) fun c ↦ ⟨.of_ker _ ((TensorProduct.mk_surjective _ _ _ theta_surjective).forall.2 fun _ ↦
-  (c.ker_theta.trans_le ((ker Algebra.TensorProduct.includeRight).span_singleton_le_iff_mem.2
+  isoOfAppBijective ((baseChangeTranspose (_ ⋙ wittFunctor) _).invFun ⟨(ConcreteCategory.ofHom
+  { toRingHom := _, commutes' := fontaineTheta_map_tiltMap ·.structureMap }),
+  fun _ _ f ↦ ext_apply (fontaineTheta_map_tiltMap
+  f.toRingHom)⟩) fun c ↦
+  ⟨.of_ker _ ((TensorProduct.mk_surjective _ _ _ theta_surjective).forall.2 fun _ ↦
+  (c.ker_theta.trans_le ((ker
+  (Algebra.TensorProduct.includeRight).toRingHom).span_singleton_le_iff_mem.2
   ((AlgHom.commutes ..).trans (by simp [algebraMap]))) <| (one_smul OC _).symm.trans ·)), by
     exact fontaineTheta_surjective_of_isAIC (R := c.ProdRing).forall.2 (⟨1 ⊗ₜ ·, one_smul OC _⟩)⟩
 
-lemma PadicTest.thetaIso_hom_one_tmul x : thetaIso.1 c (1 ⊗ₜ x) = x.fontaineTheta _ p :=
+lemma PadicTest.thetaIso_hom_one_tmul x : thetaIso.hom c (1 ⊗ₜ x) = x.fontaineTheta _ p :=
   one_smul OC _
 
 variable {Λ R} [CommRing.{0} R] {X Y : PointFunctor} {U V W : Subfunctor Y} (l : U ≤ W) (l' : V ≤ W)
@@ -212,14 +218,14 @@ lemma HV.mayer_vietoris_injective (d : IsCohomDense (locConstCoeff Λ) (((U ⊔ 
       have acyclic m
           (x : H (freeAb.obj (U.whisker testIncl ⊓ V.whisker testIncl).toFunctor)
             (locConstCoeff Λ) m) : x = 0 :=
-        hasPartitions_locConstCoeff.eq_zero_of_zero_ring (zeroRing ·.1) m x
+        hasPartitions_locConstCoeff.eq_zero_of_zero_ring (zeroRing ·.obj) m x
       exact biprodAddEquiv.bijective.comp
         ((isCohomEquiv_quotient_of_acyclic exactSequence acyclic n).comp restriction)
 
 lemma zorn_injective_and_surjective {α} [PartialOrder α] {G K : α ⥤ Ab} {π : ∀ _, _ →+ _} (w :
   ∀ {a b} h x, @K.map a b h (π a x) = π b (G.map h x)) (hc :
   ∀ {c : Set α} [IsDirectedOrder c] [Nonempty c], ∃ m, IsFilteredColimit (G.mapCocone m) ∧
-  IsFilteredColimit (K.mapCocone (F := .mk (·.1 : c → α) _root_.id) m)) : ((∀ a x, π a x = 0 →
+  IsFilteredColimit (K.mapCocone (F := .mk (·.val : c → α) _root_.id) m)) : ((∀ a x, π a x = 0 →
   (∀ b (h : a < b), G.map h.le.hom x = 0) → x = 0) → ∀ a, Injective (π a)) ∧ ((∀ a y, (∀ b
   (h : a < b), ∃ x, π b x = K.map h.le.hom y) → ∃ x, π a x = y) → ∀ a, Surjective (π a)) := by
   refine ⟨fun hs _ ↦ .of_ker _ (hs _ · · ?_), (· · · ?_)⟩ <;>
@@ -228,9 +234,10 @@ lemma zorn_injective_and_surjective {α} [PartialOrder α] {G K : α ⥤ Ab} {π
     fun e ↦ ?_⟩, (m.ι ⟨·, ·⟩ |>.le)⟩) |>.elim fun _ ⟨m, _, M⟩ ↦ M.1.2 (by apply_assumption <;>
     simp [← Functor.map_comp_apply] <;> grind [M.not_gt, M.1.1]))
   · use (k.1 ⟨z, hz⟩ _ (G.map_comp_apply (h hz).1.le.hom .. ▸ e)).elim fun b ⟨_, s⟩ ↦
-      (h b.2).2 (G.map_comp_apply .. ▸ s)
+      (h b.property).2 (G.map_comp_apply .. ▸ s)
   cases e; obtain ⟨b, x, rfl⟩ := k.2 ‹_›
-  refine (l b (π b x - K.map (h b.2).1.le.hom ‹_›) ?_).elim fun d ⟨q, s⟩ ↦ (h d.2).2 ⟨G.map q x, ?_⟩
+  refine (l b (π b x - K.map (h b.property).1.le.hom ‹_›) ?_).elim fun d ⟨q, s⟩ ↦
+      (h d.property).2 ⟨G.map q x, ?_⟩
     <;> erw [_root_.map_sub, w, ← K.map_comp_apply, sub_eq_zero] at * <;> tauto
 
 /-- Let X, Y have continuous Λ-cohomology and U_a ⊂ Y (a ideals of R) be affine, behave like
@@ -246,13 +253,15 @@ lemma Components.isCohomEquiv_of_connected (hX : IsCohomContinuous Λ X) (hY : I
   have g {X} (p : X ⟶ Y) : Antitone (U · |>.preimage p) := by tauto
   have J {X} p {a e} i := let o e := @g X p _ (a ⊔ span {e}) le_sup_left;
       (HV.mayer_vietoris_injective (o e) (o (1 - e)) ((d e i).of_preimage_le (mapOnTests (_ ≫ p))
-      fun _ x ↦ by apply Or.imp <;> erw [m, m, a.sup_toAddSubmonoid] <;> use (sup_le (m.1 x.2))) n
+      fun _ x ↦ by apply Or.imp <;> erw [m, m, a.sup_toAddSubmonoid] <;>
+      use (sup_le (m.1 x.property))) n
       rfl).2 fun _ ⟨_, x, y⟩ ↦ (t (by
-    convert add_mem (m.1 x (?_ : e ∈ _)) (m.1 y (?_ : 1 - e ∈ _)) <;> simp [mem_sup_right])).1 ..
+    convert add_mem (m.1 x (?_ : e ∈ _)) (m.1 y (?_ : 1 - e ∈ _)) <;> simp [mem_sup_right])).allEq
+        ..
   have S {a} := by simpa using or_not.imp_left fun g ↦ by_cases (· ▸ by
     apply @Unique.bijective .. <;> use ⟨0⟩, hasPartitions_locConstCoeff.eq_zero_of_zero_ring (by
-    exact fun _ x ↦ (t (m.1 x.2 ⟨⟩)).1 ..) n) (h a · g n)
-  refine (zorn_injective_and_surjective ?w ⟨⟨_, .mk (⟨⟨le_sSup ·.2⟩⟩)⟩,
+    exact fun _ x ↦ (t (m.1 x.property ⟨⟩)).allEq ..) n) (h a · g n)
+  refine (zorn_injective_and_surjective ?w ⟨⟨_, .mk (⟨⟨le_sSup ·.property⟩⟩)⟩,
     hY.isFilteredColimit_antitoneFamily hU r ?_,
     hX.isFilteredColimit_antitoneFamily (g u) (r · |>.preimage
     u) ?_⟩).imp (· (fun a x e G ↦ S.elim (·.1 ?_) fun ⟨_, j, _⟩ ↦ (_root_.map_eq_zero_iff _ (J (𝟙 _)

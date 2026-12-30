@@ -46,10 +46,12 @@ theorem infra_11_5_union_pieces (K : AbstractElementaryClass.{u})
     fun j s hs S => if h : ∃ B, S ⊆ B ∧ (X j).IsRelBasis s B then h.choose else S
   let Fn : ∀ j : I, (∀ i, i < j → ∀ s, s ∈ L → Set ((X i).vertex s).carrier) →
       ∀ s, s ∈ L → Set ((X j).vertex s).carrier :=
-    fun j rec s hs => ext j s hs (⋃ p : {i // i < j}, (f p.2.le).onVertex s '' rec p.1 p.2 s hs)
+    fun j rec s hs =>
+      ext j s hs (⋃ p : {i // i < j}, (f p.property.le).onVertex s '' rec p.val p.property s hs)
   let R : ∀ i s, s ∈ L → Set ((X i).vertex s).carrier := (wellFounded_lt (α := I)).fix Fn
   have hReq : ∀ j s (hs : s ∈ L), R j s hs =
-      ext j s hs (⋃ p : {i // i < j}, (f p.2.le).onVertex s '' R p.1 s hs) := fun j s hs => by
+      ext j s hs (⋃ p : {i // i < j}, (f p.property.le).onVertex s '' R p.val s hs) :=
+    fun j s hs => by
     have := (wellFounded_lt (α := I)).fix_eq Fn j
     exact congrFun (congrFun this s) hs
   -- `f` at `i ≤ i` is the identity
@@ -63,29 +65,32 @@ theorem infra_11_5_union_pieces (K : AbstractElementaryClass.{u})
     induction j using WellFoundedLT.induction with
     | _ j ih =>
     have hS : ∀ s (hs : s ∈ L), (X j).IndepOver s
-        (⋃ p : {i // i < j}, (f p.2.le).onVertex s '' R p.1 s hs) := by
+        (⋃ p : {i // i < j}, (f p.property.le).onVertex s '' R p.val s hs) := by
       intro s hs
       refine GeometricSystem.IndepOver.iUnion ?_ fun p => ?_
       · intro p q
-        rcases le_total p.1 q.1 with hpq | hqp
+        rcases le_total p.val q.val with hpq | hqp
         · refine ⟨q, ?_, subset_rfl⟩
           rcases hpq.lt_or_eq with hlt | heq
           · rintro _ ⟨x, hx, rfl⟩
-            refine ⟨(f hlt.le).onVertex s x, (ih q.1 q.2).2 p.1 hlt s hs ⟨x, hx, rfl⟩, ?_⟩
-            exact (DFunLike.congr_fun (hf hlt.le q.2.le s) x).symm
+            refine ⟨(f hlt.le).onVertex s x,
+              (ih q.val q.property).2 p.val hlt s hs ⟨x, hx, rfl⟩, ?_⟩
+            exact (DFunLike.congr_fun (hf hlt.le q.property.le s) x).symm
           · have : p = q := Subtype.ext heq
             subst this; exact subset_rfl
         · refine ⟨p, subset_rfl, ?_⟩
           rcases hqp.lt_or_eq with hlt | heq
           · rintro _ ⟨x, hx, rfl⟩
-            refine ⟨(f hlt.le).onVertex s x, (ih p.1 p.2).2 q.1 hlt s hs ⟨x, hx, rfl⟩, ?_⟩
-            exact (DFunLike.congr_fun (hf hlt.le p.2.le s) x).symm
+            refine ⟨(f hlt.le).onVertex s x,
+              (ih p.val p.property).2 q.val hlt s hs ⟨x, hx, rfl⟩, ?_⟩
+            exact (DFunLike.congr_fun (hf hlt.le p.property.le s) x).symm
           · have : q = p := Subtype.ext heq
             subst this; exact subset_rfl
-      · exact (PointedSystemMap.preservesRelIndep K D hD hls0 (hLV _) (hLV _) (f p.2.le)).image
-          ((ih p.1 p.2).1 s hs).1
+      · exact (PointedSystemMap.preservesRelIndep K D hD hls0 (hLV _) (hLV _)
+          (f p.property.le)).image
+          ((ih p.val p.property).1 s hs).1
     have hext : ∀ s (hs : s ∈ L),
-        (⋃ p : {i // i < j}, (f p.2.le).onVertex s '' R p.1 s hs) ⊆ R j s hs ∧
+        (⋃ p : {i // i < j}, (f p.property.le).onVertex s '' R p.val s hs) ⊆ R j s hs ∧
           (X j).IsRelBasis s (R j s hs) := by
       intro s hs
       have hex := infra_11_4_extend_relbasis K D hD hls0 (X j) (P j) (hLV j) s _ (hS s hs)
@@ -93,7 +98,7 @@ theorem infra_11_5_union_pieces (K : AbstractElementaryClass.{u})
       simp only [ext, hex, ↓reduceDIte]
       exact hex.choose_spec
     refine ⟨fun s hs => (hext s hs).2, fun i hij s hs => ?_⟩
-    exact (Set.subset_iUnion (fun p : {i // i < j} => (f p.2.le).onVertex s '' R p.1 s hs)
+    exact (Set.subset_iUnion (fun p : {i // i < j} => (f p.property.le).onVertex s '' R p.val s hs)
       ⟨i, hij⟩).trans (hext s hs).1
   refine ⟨R, fun i => infra_11_4_assemble K D hD hls0 (X i) (P i) (hLV i) (R i)
     (key i).1, fun {i j} hij s hs => ?_⟩

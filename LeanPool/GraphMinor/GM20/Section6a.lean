@@ -79,15 +79,15 @@ theorem eq_of_weight_eq (hv : IsIndependentWeight G v) {X Y : Set (α ⊕ β)} (
     (hY : Y ⊆ zSet G) (h : weight G v X = weight G v Y) : X = Y := by
   classical
   have : Fintype (zSet G) := (finite_zSet G).fintype
-  let g : zSet G → ℚ := fun x ↦ (if x.1 ∈ X then 1 else 0) - (if x.1 ∈ Y then 1 else 0)
-  have hsum : ∑ x : zSet G, g x • v x.1 = 0 := by
+  let g : zSet G → ℚ := fun x ↦ (if x.val ∈ X then 1 else 0) - (if x.val ∈ Y then 1 else 0)
+  have hsum : ∑ x : zSet G, g x • v x.val = 0 := by
     rw [weight_eq_sum, weight_eq_sum, ← sub_eq_zero, ← Finset.sum_sub_distrib,
       Finset.sum_subtype (finite_zSet G).toFinset (p := (· ∈ zSet G))
         (fun x ↦ (finite_zSet G).mem_toFinset)] at h
     focus rw [← h]
     refine Finset.sum_congr rfl fun x _ ↦ ?_
     simp only [g, Rat.smul_def]
-    by_cases h₁ : x.1 ∈ X <;> by_cases h₂ : x.1 ∈ Y <;> simp [h₁, h₂]
+    by_cases h₁ : x.val ∈ X <;> by_cases h₂ : x.val ∈ Y <;> simp [h₁, h₂]
   have hg := linearIndependent_iff'.mp hv.2 Finset.univ g hsum
   have hiff : ∀ x (hx : x ∈ zSet G), x ∈ X ↔ x ∈ Y := by
     intro x hx

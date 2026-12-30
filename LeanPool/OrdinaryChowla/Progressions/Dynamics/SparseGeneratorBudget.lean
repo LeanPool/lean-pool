@@ -39,7 +39,7 @@ theorem sparseGeneratorHeight_bound {p : ℝ} (hp : 0 ≤ p) (r n H : ℕ)
     exact mul_le_mul (rationalKernelHeight_le_budget r H hp hr hH) hH
       (Nat.cast_nonneg _) (Real.exp_pos _).le
   have hpower := pow_le_pow_left₀ (by positivity : 0 ≤ (rationalKernelHeight r H : ℝ) * H) hbase n
-  rw [← Real.exp_nat_mul] at hpower
+  rw [← Real.exp_natCast_mul] at hpower
   push_cast
   calc
     ((n : ℝ) + 1) * ((rationalKernelHeight r H : ℝ) * H) ^ n ≤

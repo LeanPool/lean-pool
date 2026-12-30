@@ -126,7 +126,8 @@ public theorem Orthogonal.interpolate [Finite X] [u.NeBot]
     rw [Finset.sum_apply]
     have hm : (fun j => T (i j) z) = M *ᵥ (fun k => (P z).coeff k.val) := by
       funext j
-      rw [mulVec, ← hr j]
+      change T (i j) z = M j ⬝ᵥ fun k => (P z).coeff k.val
+      rw [← hr j]
       exact expand (hD z) (RingHom.id _) _
     change (P z).coeff d = (M⁻¹ *ᵥ (fun j => T (i j) z)) d'
     rw [hm,mulVec_mulVec,nonsing_inv_mul _ hdet,one_mulVec]

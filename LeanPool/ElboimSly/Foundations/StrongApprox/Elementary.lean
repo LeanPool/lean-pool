@@ -150,7 +150,7 @@ theorem lintegral_exp_le_layerCakeBound {Ω : Type*} [MeasurableSpace Ω] {P : M
         by_cases hk0 : k = 0
         · subst hk0; simp
         · simp only [hk0, ite_false, hr]
-          rw [← Real.exp_nat_mul, mul_comm (Real.exp c)]
+          rw [← Real.exp_natCast_mul, mul_comm (Real.exp c)]
           calc Real.exp (c * (k + 1)) * (2 * Real.exp (-(κ * k)))
               = 2 * (Real.exp (c * (k + 1)) * Real.exp (-(κ * k))) := by ring
             _ = 2 * Real.exp (c * (k + 1) + -(κ * k)) := by rw [Real.exp_add]
@@ -199,7 +199,7 @@ theorem layerCakeBound_one_half_le : layerCakeBound 1 (1 / 2) ≤ 7 := by
     linarith
   have hx2 : Real.exp (1 / 2) ≤ 2 := by
     have h := Real.exp_one_lt_d9
-    have h2 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+    have h2 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_natCast_mul]; norm_num
     nlinarith [Real.exp_pos (1 / 2)]
   have e : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
   rw [e]

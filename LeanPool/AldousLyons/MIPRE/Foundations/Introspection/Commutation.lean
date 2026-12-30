@@ -62,9 +62,9 @@ theorem linear_measurements_commute
   apply Commute.sum_right
   intro u _
   apply commute_matrix_smul
-  have hp : trDot u.1 v.1 = 0 := by
-    rw [trDot, (CL.mem_perp.mp v.2) u.1 (hLR u.2), map_zero]
-  exact (wX_mul_wZ_of_eq u.1 v.1 hp).symm
+  have hp : trDot u.val v.val = 0 := by
+    rw [trDot, (CL.mem_perp.mp v.property) u.val (hLR u.property), map_zero]
+  exact (wX_mul_wZ_of_eq u.val v.val hp).symm
 
 end MIPRE.Introspection
 

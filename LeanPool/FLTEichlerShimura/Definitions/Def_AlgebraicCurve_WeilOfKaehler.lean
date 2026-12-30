@@ -100,7 +100,7 @@ theorem kaehlerResidueTerm_support_subset
     {D : Divisor K F} {α : Place K F → F} (hα : α ∈ adeleBdd D) :
     Function.support (kaehlerResidueTerm ω α) ⊆ ↑(D - canonicalDivisorOf hω).support := by
   intro v hv
-  rw [Finset.mem_coe, Finsupp.mem_support_iff, Finsupp.sub_apply, ne_eq, sub_eq_zero]
+  rw [Finset.mem_coe, Finsupp.mem_support_iff, sub_apply, ne_eq, sub_eq_zero]
   intro hDω
   apply hv
   refine kaehlerResidueTerm_eq_zero_of_ord_nonneg ?_
@@ -140,8 +140,8 @@ nonzero Kähler differential. -/
 def weilOfKaehler {ω : Ω[F⁄K]} (hω : ω ≠ 0) : Module.Dual K (adeleSpace K F) where
   toFun α := ∑ᶠ v, kaehlerResidueTerm ω (α : Place K F → F) v
   map_add' α β := by
-    have hsupα := kaehlerResidueTerm_support_finite_of_adeleSpace hω α.2
-    have hsupβ := kaehlerResidueTerm_support_finite_of_adeleSpace hω β.2
+    have hsupα := kaehlerResidueTerm_support_finite_of_adeleSpace hω α.property
+    have hsupβ := kaehlerResidueTerm_support_finite_of_adeleSpace hω β.property
     rw [← finsum_add_distrib hsupα hsupβ]
     refine finsum_congr fun v => ?_
     unfold kaehlerResidueTerm

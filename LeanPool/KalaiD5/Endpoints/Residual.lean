@@ -135,7 +135,7 @@ theorem ResidualSide.noFullPyramid {X : Set E} (h : ResidualSide X)
   have hr := F.rank_eq_finrank_vectorSpan_add_one hFne
   rw [hF.1, h5] at hr
   have hR : R.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [hF12, union_empty, convexHull_singleton, vectorSpan_singleton, finrank_bot] at hr
     omega
@@ -270,7 +270,7 @@ theorem CentralAt.residualSide_of_faceCount_le {X : Set E} (hX : PolytopeSet X)
   · -- R5: `81 + 2 s(F) ≤ s(X)`
     intro F hF
     have hFne : (F : Set E).Nonempty := by
-      rw [nonempty_iff_ne_empty, Ne, ← F.rank_eq_zero_iff]
+      rw [← ne_empty_iff_nonempty, Ne, ← F.rank_eq_zero_iff]
       omega
     have hFX : (F : Set E) ≠ X := fun hFX ↦ by
       have hr := F.rank_eq_finrank_vectorSpan_add_one hFne

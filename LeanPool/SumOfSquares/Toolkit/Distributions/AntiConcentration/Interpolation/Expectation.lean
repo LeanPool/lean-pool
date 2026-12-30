@@ -72,7 +72,7 @@ variable (φ : R →ₗ[ℝ] R')
   classical
   rw [coeffMap, coeff_sum]
   simp only [coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.1 h, map_zero]

@@ -187,6 +187,175 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
+namespace RankPreparedProductHypotheses.bounded_or_short_free_terminal_middle
+
+variable {m n s : ℕ} (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n)
+    {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
+      FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
+        FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m)}
+    {A B p₀ q₀ X C L Q R U V : FreeGroup (Fin m)}
+    (h : RankPreparedProductHypotheses m n s ((n : ℚ) / 2 + 46) A B p₀ q₀ X C L Q R U V)
+
+include hm hn hbound h in
+private theorem bound_the_prepared_middle
+    (hN : 0 < n) (hS : 0 < s) :
+    let κ : ℚ := (↑(n / 2) : ℚ) + 46
+    let Free : ℕ → List (Fin m × Bool) → Prop := fun q W => ∀ (b : FreeGroup (Fin m)), b ^ n ∈
+      relators n s → ¬(List.replicate q b.toWord).flatten <:+: W
+    ∀ (_ : ∀ i ≤ s - 1, RankCoreHypotheses m n i triangles),
+    ∀ (_ : ¬HasLargeRankPower n s κ L),
+    ∀ (_ : ¬HasLargeRankPower n s κ R),
+    ∀ (_ : ∀ (D : FreeGroup (Fin m)), IsPowerFreeModulo n (s - 1) 15 D → Free 15 D.toWord),
+    ∀ (_ : ∀ (q : ℕ), 15 ≤ q → Free q []),
+    ∀ (H : FreeGroup (Fin m)),
+    ∀ (P : FreeGroup (Fin m)),
+    ∀ (M : FreeGroup (Fin m)),
+    ∀ (S : FreeGroup (Fin m)),
+    ∀ (_ : RankProductPreparationStepHypotheses m n s ((↑n : ℚ) / 2 + 46 + 46) H C P M S L Q
+      R),
+    ∀ (L₀ : List (Fin m × Bool)),
+    ∀ (u : List (Fin m × Bool)),
+    ∀ (R₀ : List (Fin m × Bool)),
+    ∀ (a : FreeGroup (Fin m)),
+    ∀ (K : ℕ),
+    ∀ (_ : IsMaximalRankOccurrence n s H L₀ u R₀),
+    ∀ (_ : a ^ n ∈ relators n s),
+    ∀ (_ : u <+: (List.replicate K a.toWord).flatten),
+    ∀ (_ : u = (List.replicate n a.toWord).flatten ++ ((a ^ n)⁻¹ * FreeGroup.mk u).toWord ∧
+        L.toWord = L₀ ∧ R.toWord = R₀ ∧ Q.toWord = ((a ^ n)⁻¹ * FreeGroup.mk u).toWord ∨
+      (((a ^ n)⁻¹ * FreeGroup.mk u).toWord.length < 30 * a.toWord.length ∧
+          ∃ D E,
+            Q.toWord = D.toWord ++ E.toWord ∧
+              IsPowerFreeModulo n (s - 1) 15 D ∧
+                IsPowerFreeModulo n (s - 1) 15 E ∧
+                  ((∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n s → ¬(List.replicate 15
+      b.toWord).flatten <:+: Q.toWord) ∨
+                    (∃ d, IsPowerFreeModulo n (s - 1) 15 d ∧ L₀ = L.toWord ++ d.toWord) ∨
+                      ∃ e, IsPowerFreeModulo n (s - 1) 15 e ∧ R₀ = e.toWord ++ R.toWord)) ∨
+        ∃ d₁ d₂ d₃ e₁ e₂ e₃ middle,
+          IsCanonicalTriangle n (s - 1) d₁ d₂ d₃ ∧
+            IsCanonicalTriangle n (s - 1) e₁ e₂ e₃ ∧
+              middle ≠ [] ∧
+                L₀ = L.toWord ++ d₁.toWord ∧
+                  R₀ = e₂.toWord ++ R.toWord ∧
+                    ((a ^ n)⁻¹ * FreeGroup.mk u).toWord = d₂.toWord ++ middle ++ e₁.toWord ∧
+                      Q.toWord = d₃.toWord ++ middle ++ e₃.toWord),
+    ∀ (_ : (κ + 46) * (↑a.toWord.length : ℚ) < (↑u.length : ℚ)),
+    let v : FreeGroup (Fin m) := (a ^ n)⁻¹ * FreeGroup.mk u
+    ∀ (_ : IsPrimitive a ∧ FreeGroup.IsCyclicallyReduced a.toWord),
+    ∀ (_ : a.toWord ≠ []),
+    ∀ (_ : 0 ≤ κ),
+    ∀ (_ : 15 * a.toWord.length ≤ u.length),
+    ∀ (_ : n * a.toWord.length ≤ u.length → 16 * a.toWord.length ≤ v.toWord.length →
+      ¬HasLargeRankPower n s (κ + 31) C),
+    ∀ (_ : ∀ (d e : FreeGroup (Fin m)) (z : List (Fin m × Bool)),
+      Q.toWord = d.toWord ++ z ++ e.toWord →
+        IsPowerFreeModulo n (s - 1) 15 d →
+          IsPowerFreeModulo n (s - 1) 15 e →
+            Free 16 z → ∃ D Z E, C.toWord = L.toWord ++ D ++ Z ++ (E ++ R.toWord) ∧ Free 15 D
+      ∧ Free 16 Z ∧ Free 15 E),
+    ¬HasLargeRankPower n s ((↑(n / 2) : ℚ) + 46 + 31) C ∨
+      ∃ D Z E,
+        C.toWord = L.toWord ++ D ++ Z ++ (E ++ R.toWord) ∧
+          (∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n s → ¬(List.replicate 15
+      b.toWord).flatten <:+: D) ∧
+            (∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n s → ¬(List.replicate 16
+      b.toWord).flatten <:+: Z) ∧
+              ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n s → ¬(List.replicate 15
+      b.toWord).flatten <:+: E := by
+  classical
+  intro κ Free hCore hBoundL hBoundR hOldFree hNil H P M S hStep L₀ u R₀ a K hmax ha hu
+    hGeometry hlarge v hroot hane hκ hULong hLongPositive hShortTwo
+  rcases hGeometry with hPositive | hShort | hTwo
+  · obtain ⟨hdelete, _, _, hQ⟩ := hPositive
+    have hvPos : n * a.toWord.length ≤ u.length := by
+      have huLen := congrArg List.length hdelete
+      simp only [List.length_append, PowerRemainder.length_flatten_replicate] at huLen
+      rw [huLen]
+      exact Nat.le_add_right _ _
+    by_cases hVLong : 16 * a.toWord.length ≤ v.toWord.length
+    · exact Or.inl (hLongPositive hvPos hVLong)
+    · obtain ⟨J, hvpre, _, _⟩ := positive_complement_word_prefix_and_deletion a hroot.2 hane n K u
+        hu hvPos v rfl
+      have hFreeV : Free 16 v.toWord := fun b hb => not_rank_power_sixteen_in_short_fractional
+        m n hm hn hbound s hS hCore a ha v.toWord J hvpre.isInfix (lt_of_not_ge hVLong) b hb
+      right
+      refine ⟨[], v.toWord, [], ?_, hNil 15 le_rfl, hFreeV, hNil 15 le_rfl⟩
+      simpa only [List.nil_append, List.append_nil, List.append_assoc, hQ, v] using h.word
+  · obtain ⟨_, d, e, hQ, hd, he, _⟩ := hShort
+    right
+    exact ⟨d.toWord, [], e.toWord,
+      by simpa only [List.append_nil, List.append_assoc, hQ] using h.word,
+      hOldFree d hd, hNil 16 (Nat.le_succ 15), hOldFree e he⟩
+  · obtain ⟨d₁, d₂, d₃, e₁, e₂, e₃, z, hD, hE, _, hLeft, hRight, hRaw, hQ⟩ := hTwo
+    have hZV : z <:+: v.toWord := ⟨d₂.toWord, e₁.toWord, hRaw.symm⟩
+    by_cases hVNegative : u.length ≤ n * a.toWord.length
+    · obtain ⟨hVPrefix, _⟩ := complement_prefix_and_length a hroot.2 n u K hu hVNegative v rfl
+      have hZPeriod := hZV.trans hVPrefix.isInfix
+      have hInv : a⁻¹ ^ n ∈ relators n s := by
+        simpa only [inv_pow] using relators_inv_of_core n s hN hS hCore (a ^ n) ha
+      by_cases hZLong : 16 * a.toWord.length ≤ z.length
+      · have huN := prefix_replicate_of_prefix_length_le a.toWord u K n hu hVNegative
+        have hWordH : H.toWord = L.toWord ++ d₁.toWord ++ u ++ e₂.toWord ++ R.toWord := by
+          simpa only [hLeft, hRight, List.append_assoc] using
+            ((isMaximalRankOccurrence_iff n s H L₀ u R₀).mp hmax).2.1
+        have hWordC : C.toWord = L.toWord ++ d₃.toWord ++ z ++ e₃.toWord ++ R.toWord := by
+          simpa only [hQ, List.append_assoc] using h.word
+        obtain ⟨F, v₁, v₂, G, c, J, hmaxC, hc, hfrac, hclen, hF, _hG, _, _, _, htotal⟩ :=
+          exists_bounded_maximal_complement_prolongation m n hm hn hbound s hS hCore
+            H C a v L R d₁ d₂ d₃ e₁ e₂ e₃ hStep.canonical ha hD hE u z
+            hWordH hWordC huN rfl hRaw hULong hZLong
+        have htotalQ : (u.length : ℚ) + (v₁ ++ z ++ v₂).length < ((n : ℚ) + 30) *
+            a.toWord.length := by
+          simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
+            (Nat.cast_lt (α := ℚ)).mpr htotal
+        have hRest : (n : ℚ) + 30 ≤ (κ + 46) + κ :=
+          prepared_natural_half_pair_budget n
+        have hRestMul :=
+          mul_le_mul_of_nonneg_right hRest (Nat.cast_nonneg (α := ℚ) a.toWord.length)
+        have hCentral : ((v₁ ++ z ++ v₂).length : ℚ) ≤ κ * c.toWord.length := by
+          rw [hclen]
+          have hsum := htotalQ.trans_le hRestMul
+          rw [add_mul] at hsum
+          exact (lt_of_add_lt_add_left ((add_lt_add_left hlarge _).trans hsum)).le
+        obtain ⟨d, I, hd, hdlen, hseed⟩ := exists_aligned_rank_period m n hm hn hbound s hS
+          hCore a⁻¹ hInv z n hZPeriod
+        have hdlen' : d.toWord.length = a.toWord.length := by
+          simpa only [FreeGroup.toWord_inv, FreeGroup.invRev_length] using hdlen
+        have hFL := congrArg List.length hF
+        simp only [List.length_append] at hFL
+        have hStart : F.length ≤ L.toWord.length + d₃.toWord.length := by
+          rw [hFL]
+          exact Nat.le_add_right _ _
+        have hEnd : L.toWord.length + d₃.toWord.length + z.length ≤
+            F.length + (v₁ ++ z ++ v₂).length := by
+          rw [hFL]
+          simpa only [List.length_append, Nat.add_assoc] using
+            (Nat.le_add_right (F.length + v₁.length + z.length) v₂.length)
+        exact Or.inl (not_hasLargeRankPower_of_bounded_retained_middle
+          m n hm hn hbound s hS hCore κ hκ C L R d c d₃.toWord z e₃.toWord F (v₁ ++ z ++ v₂) G
+          hWordC hBoundL hBoundR hd hc I J hseed hfrac (by simpa only [hdlen'] using hZLong) hmaxC
+          hStart hEnd hCentral
+          (hOldFree d₃ hD.free.2.2) (hOldFree e₃ hE.free.2.2))
+      · have hZLength : z.length < 16 * a⁻¹.toWord.length := by
+          simpa only [FreeGroup.toWord_inv, FreeGroup.invRev_length] using lt_of_not_ge hZLong
+        have hZFree : Free 16 z := fun b hb => not_rank_power_sixteen_in_short_fractional
+          m n hm hn hbound s hS hCore a⁻¹ hInv z n hZPeriod hZLength b hb
+        exact Or.inr (hShortTwo d₃ e₃ z hQ hD.free.2.2 hE.free.2.2 hZFree)
+    · have hVPositive : n * a.toWord.length ≤ u.length := (lt_of_not_ge hVNegative).le
+      obtain ⟨J, hvpre, _, _⟩ := positive_complement_word_prefix_and_deletion a hroot.2 hane n K u
+          hu hVPositive v rfl
+      have hZPeriod := hZV.trans hvpre.isInfix
+      by_cases hZLong : 16 * a.toWord.length ≤ z.length
+      · exact Or.inl (hLongPositive hVPositive (hZLong.trans hZV.length_le))
+      · have hZFree : Free 16 z := fun b hb => not_rank_power_sixteen_in_short_fractional
+          m n hm hn hbound s hS hCore a ha z J hZPeriod (lt_of_not_ge hZLong) b hb
+        exact Or.inr (hShortTwo d₃ e₃ z hQ hD.free.2.2 hE.free.2.2 hZFree)
+
+end RankPreparedProductHypotheses.bounded_or_short_free_terminal_middle
+
+open RankPreparedProductHypotheses.bounded_or_short_free_terminal_middle
+
 /-- A terminal prepared middle is bounded, or consists of a sixteen-free
 middle between two fifteen-free fragments. -/
 theorem RankPreparedProductHypotheses.bounded_or_short_free_terminal_middle
@@ -322,163 +491,10 @@ theorem RankPreparedProductHypotheses.bounded_or_short_free_terminal_middle
         Free 15 D ∧ Free 16 Z ∧ Free 15 E := by
     refine ⟨d.toWord, z, e.toWord, ?_, hOldFree d hD, hZ, hOldFree e hE⟩
     simpa only [hMiddle, List.append_assoc] using h.word
-  exact bound_the_prepared_middle hN hS hCore hBoundL hBoundR hOldFree hNil H P M S hStep L₀ u
-    R₀ a K hmax ha hu hGeometry hlarge hroot hane hκ hULong hLongPositive hShortTwo
-where
-  bound_the_prepared_middle
-      (hN : 0 < n) (hS : 0 < s) :
-      let κ : ℚ := (↑(n / 2) : ℚ) + 46
-      let Free : ℕ → List (Fin m × Bool) → Prop := fun q W => ∀ (b : FreeGroup (Fin m)), b ^ n ∈
-        relators n s → ¬(List.replicate q b.toWord).flatten <:+: W
-      ∀ (_ : ∀ i ≤ s - 1, RankCoreHypotheses m n i triangles),
-      ∀ (_ : ¬HasLargeRankPower n s κ L),
-      ∀ (_ : ¬HasLargeRankPower n s κ R),
-      ∀ (_ : ∀ (D : FreeGroup (Fin m)), IsPowerFreeModulo n (s - 1) 15 D → Free 15 D.toWord),
-      ∀ (_ : ∀ (q : ℕ), 15 ≤ q → Free q []),
-      ∀ (H : FreeGroup (Fin m)),
-      ∀ (P : FreeGroup (Fin m)),
-      ∀ (M : FreeGroup (Fin m)),
-      ∀ (S : FreeGroup (Fin m)),
-      ∀ (_ : RankProductPreparationStepHypotheses m n s ((↑n : ℚ) / 2 + 46 + 46) H C P M S L Q
-        R),
-      ∀ (L₀ : List (Fin m × Bool)),
-      ∀ (u : List (Fin m × Bool)),
-      ∀ (R₀ : List (Fin m × Bool)),
-      ∀ (a : FreeGroup (Fin m)),
-      ∀ (K : ℕ),
-      ∀ (_ : IsMaximalRankOccurrence n s H L₀ u R₀),
-      ∀ (_ : a ^ n ∈ relators n s),
-      ∀ (_ : u <+: (List.replicate K a.toWord).flatten),
-      ∀ (_ : u = (List.replicate n a.toWord).flatten ++ ((a ^ n)⁻¹ * FreeGroup.mk u).toWord ∧
-          L.toWord = L₀ ∧ R.toWord = R₀ ∧ Q.toWord = ((a ^ n)⁻¹ * FreeGroup.mk u).toWord ∨
-        (((a ^ n)⁻¹ * FreeGroup.mk u).toWord.length < 30 * a.toWord.length ∧
-            ∃ D E,
-              Q.toWord = D.toWord ++ E.toWord ∧
-                IsPowerFreeModulo n (s - 1) 15 D ∧
-                  IsPowerFreeModulo n (s - 1) 15 E ∧
-                    ((∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n s → ¬(List.replicate 15
-        b.toWord).flatten <:+: Q.toWord) ∨
-                      (∃ d, IsPowerFreeModulo n (s - 1) 15 d ∧ L₀ = L.toWord ++ d.toWord) ∨
-                        ∃ e, IsPowerFreeModulo n (s - 1) 15 e ∧ R₀ = e.toWord ++ R.toWord)) ∨
-          ∃ d₁ d₂ d₃ e₁ e₂ e₃ middle,
-            IsCanonicalTriangle n (s - 1) d₁ d₂ d₃ ∧
-              IsCanonicalTriangle n (s - 1) e₁ e₂ e₃ ∧
-                middle ≠ [] ∧
-                  L₀ = L.toWord ++ d₁.toWord ∧
-                    R₀ = e₂.toWord ++ R.toWord ∧
-                      ((a ^ n)⁻¹ * FreeGroup.mk u).toWord = d₂.toWord ++ middle ++ e₁.toWord ∧
-                        Q.toWord = d₃.toWord ++ middle ++ e₃.toWord),
-      ∀ (_ : (κ + 46) * (↑a.toWord.length : ℚ) < (↑u.length : ℚ)),
-      let v : FreeGroup (Fin m) := (a ^ n)⁻¹ * FreeGroup.mk u
-      ∀ (_ : IsPrimitive a ∧ FreeGroup.IsCyclicallyReduced a.toWord),
-      ∀ (_ : a.toWord ≠ []),
-      ∀ (_ : 0 ≤ κ),
-      ∀ (_ : 15 * a.toWord.length ≤ u.length),
-      ∀ (_ : n * a.toWord.length ≤ u.length → 16 * a.toWord.length ≤ v.toWord.length →
-        ¬HasLargeRankPower n s (κ + 31) C),
-      ∀ (_ : ∀ (d e : FreeGroup (Fin m)) (z : List (Fin m × Bool)),
-        Q.toWord = d.toWord ++ z ++ e.toWord →
-          IsPowerFreeModulo n (s - 1) 15 d →
-            IsPowerFreeModulo n (s - 1) 15 e →
-              Free 16 z → ∃ D Z E, C.toWord = L.toWord ++ D ++ Z ++ (E ++ R.toWord) ∧ Free 15 D
-        ∧ Free 16 Z ∧ Free 15 E),
-      ¬HasLargeRankPower n s ((↑(n / 2) : ℚ) + 46 + 31) C ∨
-        ∃ D Z E,
-          C.toWord = L.toWord ++ D ++ Z ++ (E ++ R.toWord) ∧
-            (∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n s → ¬(List.replicate 15
-        b.toWord).flatten <:+: D) ∧
-              (∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n s → ¬(List.replicate 16
-        b.toWord).flatten <:+: Z) ∧
-                ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n s → ¬(List.replicate 15
-        b.toWord).flatten <:+: E := by
-    classical
-    intro κ Free hCore hBoundL hBoundR hOldFree hNil H P M S hStep L₀ u R₀ a K hmax ha hu
-      hGeometry hlarge v hroot hane hκ hULong hLongPositive hShortTwo
-    rcases hGeometry with hPositive | hShort | hTwo
-    · obtain ⟨hdelete, _, _, hQ⟩ := hPositive
-      have hvPos : n * a.toWord.length ≤ u.length := by
-        have huLen := congrArg List.length hdelete
-        simp only [List.length_append, PowerRemainder.length_flatten_replicate] at huLen
-        rw [huLen]
-        exact Nat.le_add_right _ _
-      by_cases hVLong : 16 * a.toWord.length ≤ v.toWord.length
-      · exact Or.inl (hLongPositive hvPos hVLong)
-      · obtain ⟨J, hvpre, _, _⟩ := positive_complement_word_prefix_and_deletion a hroot.2 hane n K u
-          hu hvPos v rfl
-        have hFreeV : Free 16 v.toWord := fun b hb => not_rank_power_sixteen_in_short_fractional
-          m n hm hn hbound s hS hCore a ha v.toWord J hvpre.isInfix (lt_of_not_ge hVLong) b hb
-        right
-        refine ⟨[], v.toWord, [], ?_, hNil 15 le_rfl, hFreeV, hNil 15 le_rfl⟩
-        simpa only [List.nil_append, List.append_nil, List.append_assoc, hQ, v] using h.word
-    · obtain ⟨_, d, e, hQ, hd, he, _⟩ := hShort
-      right
-      exact ⟨d.toWord, [], e.toWord,
-        by simpa only [List.append_nil, List.append_assoc, hQ] using h.word,
-        hOldFree d hd, hNil 16 (Nat.le_succ 15), hOldFree e he⟩
-    · obtain ⟨d₁, d₂, d₃, e₁, e₂, e₃, z, hD, hE, _, hLeft, hRight, hRaw, hQ⟩ := hTwo
-      have hZV : z <:+: v.toWord := ⟨d₂.toWord, e₁.toWord, hRaw.symm⟩
-      by_cases hVNegative : u.length ≤ n * a.toWord.length
-      · obtain ⟨hVPrefix, _⟩ := complement_prefix_and_length a hroot.2 n u K hu hVNegative v rfl
-        have hZPeriod := hZV.trans hVPrefix.isInfix
-        have hInv : a⁻¹ ^ n ∈ relators n s := by
-          simpa only [inv_pow] using relators_inv_of_core n s hN hS hCore (a ^ n) ha
-        by_cases hZLong : 16 * a.toWord.length ≤ z.length
-        · have huN := prefix_replicate_of_prefix_length_le a.toWord u K n hu hVNegative
-          have hWordH : H.toWord = L.toWord ++ d₁.toWord ++ u ++ e₂.toWord ++ R.toWord := by
-            simpa only [hLeft, hRight, List.append_assoc] using
-              ((isMaximalRankOccurrence_iff n s H L₀ u R₀).mp hmax).2.1
-          have hWordC : C.toWord = L.toWord ++ d₃.toWord ++ z ++ e₃.toWord ++ R.toWord := by
-            simpa only [hQ, List.append_assoc] using h.word
-          obtain ⟨F, v₁, v₂, G, c, J, hmaxC, hc, hfrac, hclen, hF, _hG, _, _, _, htotal⟩ :=
-            exists_bounded_maximal_complement_prolongation m n hm hn hbound s hS hCore
-              H C a v L R d₁ d₂ d₃ e₁ e₂ e₃ hStep.canonical ha hD hE u z
-              hWordH hWordC huN rfl hRaw hULong hZLong
-          have htotalQ : (u.length : ℚ) + (v₁ ++ z ++ v₂).length < ((n : ℚ) + 30) *
-              a.toWord.length := by
-            simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
-              (Nat.cast_lt (α := ℚ)).mpr htotal
-          have hRest : (n : ℚ) + 30 ≤ (κ + 46) + κ :=
-            prepared_natural_half_pair_budget n
-          have hRestMul :=
-            mul_le_mul_of_nonneg_right hRest (Nat.cast_nonneg (α := ℚ) a.toWord.length)
-          have hCentral : ((v₁ ++ z ++ v₂).length : ℚ) ≤ κ * c.toWord.length := by
-            rw [hclen]
-            have hsum := htotalQ.trans_le hRestMul
-            rw [add_mul] at hsum
-            exact (lt_of_add_lt_add_left ((add_lt_add_left hlarge _).trans hsum)).le
-          obtain ⟨d, I, hd, hdlen, hseed⟩ := exists_aligned_rank_period m n hm hn hbound s hS
-            hCore a⁻¹ hInv z n hZPeriod
-          have hdlen' : d.toWord.length = a.toWord.length := by
-            simpa only [FreeGroup.toWord_inv, FreeGroup.invRev_length] using hdlen
-          have hFL := congrArg List.length hF
-          simp only [List.length_append] at hFL
-          have hStart : F.length ≤ L.toWord.length + d₃.toWord.length := by
-            rw [hFL]
-            exact Nat.le_add_right _ _
-          have hEnd : L.toWord.length + d₃.toWord.length + z.length ≤
-              F.length + (v₁ ++ z ++ v₂).length := by
-            rw [hFL]
-            simpa only [List.length_append, Nat.add_assoc] using
-              (Nat.le_add_right (F.length + v₁.length + z.length) v₂.length)
-          exact Or.inl (not_hasLargeRankPower_of_bounded_retained_middle
-            m n hm hn hbound s hS hCore κ hκ C L R d c d₃.toWord z e₃.toWord F (v₁ ++ z ++ v₂) G
-            hWordC hBoundL hBoundR hd hc I J hseed hfrac (by simpa only [hdlen'] using hZLong) hmaxC
-            hStart hEnd hCentral
-            (hOldFree d₃ hD.free.2.2) (hOldFree e₃ hE.free.2.2))
-        · have hZLength : z.length < 16 * a⁻¹.toWord.length := by
-            simpa only [FreeGroup.toWord_inv, FreeGroup.invRev_length] using lt_of_not_ge hZLong
-          have hZFree : Free 16 z := fun b hb => not_rank_power_sixteen_in_short_fractional
-            m n hm hn hbound s hS hCore a⁻¹ hInv z n hZPeriod hZLength b hb
-          exact Or.inr (hShortTwo d₃ e₃ z hQ hD.free.2.2 hE.free.2.2 hZFree)
-      · have hVPositive : n * a.toWord.length ≤ u.length := (lt_of_not_ge hVNegative).le
-        obtain ⟨J, hvpre, _, _⟩ := positive_complement_word_prefix_and_deletion a hroot.2 hane n K u
-            hu hVPositive v rfl
-        have hZPeriod := hZV.trans hvpre.isInfix
-        by_cases hZLong : 16 * a.toWord.length ≤ z.length
-        · exact Or.inl (hLongPositive hVPositive (hZLong.trans hZV.length_le))
-        · have hZFree : Free 16 z := fun b hb => not_rank_power_sixteen_in_short_fractional
-            m n hm hn hbound s hS hCore a ha z J hZPeriod (lt_of_not_ge hZLong) b hb
-          exact Or.inr (hShortTwo d₃ e₃ z hQ hD.free.2.2 hE.free.2.2 hZFree)
+  exact bound_the_prepared_middle hm hn hbound h hN hS hCore hBoundL hBoundR hOldFree hNil
+    H P M S hStep L₀ u R₀ a K hmax ha hu hGeometry hlarge hroot hane hκ hULong
+    hLongPositive hShortTwo
+
 end BurnsideX.Proof
 
 namespace BurnsideX.Proof

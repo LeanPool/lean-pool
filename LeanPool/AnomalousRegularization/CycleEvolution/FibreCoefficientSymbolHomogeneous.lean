@@ -774,7 +774,7 @@ theorem fibreCoefficientFamily_weighted_symbol_le (η Cw : ℝ) (hη0 : 0 ≤ η
       (by simpa only [mul_add] using hd)
   have hm : 8 * ENNReal.ofReal |η| * ρ ^ 2 ≤ 8 := by
     simpa only [mul_one, one_pow] using
-      mul_le_mul' (mul_le_mul' (le_rfl : (8 : ℝ≥0∞) ≤ 8) hη') (pow_le_pow_left' hρ 2)
+      mul_le_mul' (mul_le_mul' (le_rfl : (8 : ℝ≥0∞) ≤ 8) hη') (pow_le_pow_left hρ 2)
   have hd : (2 * ρ) * (3 * B + 8) ≤ 2 * (3 * B + 8) := by
     simpa only [mul_one] using
       mul_le_mul' (mul_le_mul' (le_rfl : (2 : ℝ≥0∞) ≤ 2) hρ) (le_rfl : 3 * B + 8 ≤ 3 * B + 8)
@@ -851,7 +851,7 @@ theorem fibreCoefficientFamily_finite_gradient_energy (η Cw : ℝ) (hη : η �
       le_add_left le_rfl).trans henergy
   have hi := cellUl_finite_interval_squared_le Set.univ (fun t => cellGradient (D t)) hab
   simp only [Set.inter_univ] at hi
-  exact hi.trans (mul_le_mul' le_rfl (pow_le_pow_left' hgrad 2))
+  exact hi.trans (mul_le_mul' le_rfl (pow_le_pow_left hgrad 2))
 
 end AVRegularity.CycleEvolution
 end

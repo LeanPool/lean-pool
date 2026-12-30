@@ -46,7 +46,7 @@ def IsPrimitiveLabel r (c : k[X]) := IsLabel r c ∧ Irreducible c ∧
 /-- Let a ∈ k^× with a^M = 1, M ≥ 1 and M² dividing |k| − 1. If c is primitive for r
 (irreducible, with a root of order |k|^r − 1), so is the polynomial whose roots are a times
 those of c. -/
-lemma IsPrimitiveLabel.scaleRoots {M} (ha : a.1 ^ M = 1) (hM : M ^ 2 ∣ .card k - 1) :
+lemma IsPrimitiveLabel.scaleRoots {M} (ha : a.val ^ M = 1) (hM : M ^ 2 ∣ .card k - 1) :
   IsPrimitiveLabel r c → IsPrimitiveLabel r (c.scaleRoots a) := fun ⟨L@⟨_, _, rfl, z⟩, I, ξ, w, h⟩ ↦
   ⟨L.scaleRoots a, I.map
   (scaleRootsEquiv a), _, scaleRoots_aeval_eq_zero w, h.eq_orderOf ▸ .iff_orderOf.2 ((Commute.all
@@ -78,13 +78,13 @@ Good types and cubic twists of cuspidal characters. -/
 lemma exists_labelIdem_eq_off_irreducible {k n a} [Field k] [Finite k] [Fintype n] (hr :
   Fintype.card n = 3 ^ (a + 1)) (hq : 9 ∣ .card k - 1) c {S T : Set k[X]} (hS : S.Subsingleton)
   (hT : T.Subsingleton) : ∃ P, (IsPrimitiveLabel (Fintype.card n) c →
-  IsPrimitiveLabel (Fintype.card n) P ∧ P ∉ S ∪ T) ∧ ∀ g, ¬Irreducible g.1.charpoly →
+  IsPrimitiveLabel (Fintype.card n) P ∧ P ∉ S ∪ T) ∧ ∀ g, ¬Irreducible g.val.charpoly →
   (labelIdem n c).coeff g = (labelIdem n P).coeff g := by_cases (fun ⟨hc, hi, ξ, hξ,
   h⟩ ↦ have ⟨χ, m, hx⟩ := (reindex_equiv (charName (faithfulChar k))).2.1.1 (by_contra fun _ ↦
-    (@Nat.card_le_card_of_injective (rootsOfUnity 3 k) _ _ (c.scaleRoots ·.1 ∈ S) fun x y _ ↦ by
+    (@Nat.card_le_card_of_injective (rootsOfUnity 3 k) _ _ (c.scaleRoots ·.val ∈ S) fun x y _ ↦ by
     choose l hl e using exists_pow_card_pow_eq_of_root (hi.map (scaleRootsEquiv _))
       (scaleRoots_aeval_eq_zero hξ) ((by grind
-      [Set.Subsingleton] : c.scaleRoots x.1 = c.scaleRoots y.1) ▸ scaleRoots_aeval_eq_zero hξ)
+      [Set.Subsingleton] : c.scaleRoots x.val = c.scaleRoots y.val) ▸ scaleRoots_aeval_eq_zero hξ)
     cases frobenius_conj_pow_injOn 1 hq (hr ▸ h) prime_three (by simpa [scaleRootsEquiv, hc.2,
       hr] using hl) Fin.pos'
       (by simpa [mul_pow, ← map_pow, (mem_rootsOfUnity' ..).1] using (e ▸ pow_right_comm _ 3 _ :))

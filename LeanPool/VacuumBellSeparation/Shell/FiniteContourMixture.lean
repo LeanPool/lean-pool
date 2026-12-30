@@ -131,8 +131,8 @@ theorem contourMixture_uniform_integral_bound [NeZero N]
     (D : Fin N → ControlledContourPatch θ) :
     ∃ k : ℝ≥0∞, 0 < k ∧ k < ∞ ∧
       ∀ t : ℝ, ∀ F : ComplexSpacetime → ℝ≥0∞, Measurable F →
-        k * (∫⁻ z in {z : complexShell t | (t, z.1) ∈ contourMixtureNeighborhood D},
-          F z.1 ∂inducedRegularShellVolume t) ≤
+        k * (∫⁻ z in {z : complexShell t | (t, z.val) ∈ contourMixtureNeighborhood D},
+          F z.val ∂inducedRegularShellVolume t) ≤
           ∫⁻ y, contourMixtureCutoffWeight t D F y
             ∂(contourMixtureProbability D).prod (oneParticleMeasure t) := by
   classical
@@ -148,13 +148,13 @@ theorem contourMixture_uniform_integral_bound [NeZero N]
     lt_top_iff_ne_top.mpr (ENNReal.mul_ne_top hat hct.ne), ?_⟩
   intro t F hF
   rw [contourMixture_integral_formula t D hF]
-  have hfiber : {z : complexShell t | (t, z.1) ∈ contourMixtureNeighborhood D} =
-      ⋃ i, {z : complexShell t | (t, z.1) ∈ (D i).neighborhood} := by
+  have hfiber : {z : complexShell t | (t, z.val) ∈ contourMixtureNeighborhood D} =
+      ⋃ i, {z : complexShell t | (t, z.val) ∈ (D i).neighborhood} := by
     ext z
     simp only [contourMixtureNeighborhood, mem_ofPred_eq, mem_iUnion]
   rw [hfiber]
   exact finite_union_lintegral_domination (inducedRegularShellVolume t)
-    (fun i => {z : complexShell t | (t, z.1) ∈ (D i).neighborhood}) (fun z => F z.1)
+    (fun i => {z : complexShell t | (t, z.val) ∈ (D i).neighborhood}) (fun z => F z.val)
     (fun i => (D i).coefficient) _ (N : ℝ≥0∞)⁻¹ c hcle
     (fun i => (D i).integral_bound t F hF)
 

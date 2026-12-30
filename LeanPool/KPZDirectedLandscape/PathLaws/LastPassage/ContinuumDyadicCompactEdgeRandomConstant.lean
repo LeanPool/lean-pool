@@ -69,14 +69,14 @@ origin and mesh of its target grid (DOV `L:levy-est`). -/
 noncomputable def compactEdgeLowerVertex (B : CompactModulusDyadicBox) (K : ℤ)
     (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n) : Fin 4 → ℝ :=
   fun j => compactModulusBoxOrigin B j +
-    (e.1.2 j : ℕ) * compactEdgeMesh B K i j n
+    (e.val.2 j : ℕ) * compactEdgeMesh B K i j n
 
 /-- The physical upper endpoint increases the actual edge coordinate by one
 mesh step, as in `anisotropicPositiveEdgeFamily` (DOV `L:levy-est`). -/
 noncomputable def compactEdgeUpperVertex (B : CompactModulusDyadicBox) (K : ℤ)
     (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n) : Fin 4 → ℝ :=
   fun j => compactEdgeLowerVertex B K i n e j +
-    if j = e.1.1 then compactEdgeMesh B K i j n else 0
+    if j = e.val.1 then compactEdgeMesh B K i j n else 0
 
 /-- Each clipped physical edge has positive length, by the integer-power
 construction `clippedPhysicalMesh` (DOV `L:levy-est`). -/
@@ -135,10 +135,10 @@ theorem compactEdgeVertices_mem (B : CompactModulusDyadicBox) (K : ℤ)
     · exact hh
     · exact hh
   have hstep (j : Fin 4) := compactEdgeMesh_eq_subdivision B K i j n (hK j)
-  have hbound (j : Fin 4) : (e.1.2 j : ℕ) ≤ compactEdgeGridWidth B K i n j := by
-    exact Nat.lt_succ_iff.mp (e.1.2 j).isLt
-  have hedge : (e.1.2 e.1.1 : ℕ) < compactEdgeGridWidth B K i n e.1.1 := by
-    have he := e.2
+  have hbound (j : Fin 4) : (e.val.2 j : ℕ) ≤ compactEdgeGridWidth B K i n j := by
+    exact Nat.lt_succ_iff.mp (e.val.2 j).isLt
+  have hedge : (e.val.2 e.val.1 : ℕ) < compactEdgeGridWidth B K i n e.val.1 := by
+    have he := e.property
     simpa [compactEdgeFamily, anisotropicPositiveEdgeFamily] using he
   have hcoord (j : Fin 4) (q : ℕ) (hq : q ≤ compactEdgeGridWidth B K i n j) :
       compactModulusBoxOrigin B j ≤ compactModulusBoxOrigin B j + q * compactEdgeMesh B K i j n ∧
@@ -165,9 +165,9 @@ theorem compactEdgeVertices_mem (B : CompactModulusDyadicBox) (K : ℤ)
   · intro j
     exact hcoord j _ (hbound j)
   · intro j
-    by_cases hj : j = e.1.1
+    by_cases hj : j = e.val.1
     · subst j
-      have hc := hcoord e.1.1 ((e.1.2 e.1.1 : ℕ) + 1) (Nat.succ_le_iff.mpr hedge)
+      have hc := hcoord e.val.1 ((e.val.2 e.val.1 : ℕ) + 1) (Nat.succ_le_iff.mpr hedge)
       simpa [compactEdgeUpperVertex, compactEdgeLowerVertex, Nat.cast_add, add_mul, add_assoc] using
         hc
     · simpa [compactEdgeUpperVertex, compactEdgeLowerVertex, hj] using hcoord j _ (hbound j)
@@ -249,7 +249,7 @@ private theorem compactEdge_dyadic_add {x y : ℝ}
     (hx : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * x = z)
     (hy : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * y = z) :
     ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * (x + y) = z :=
-  (dyadicClockAdd ⟨x, hx⟩ ⟨y, hy⟩).2
+  (dyadicClockAdd ⟨x, hx⟩ ⟨y, hy⟩).property
 
 private theorem compactEdge_dyadic_nat_mul (q : ℕ) {x : ℝ}
     (hx : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * x = z) :
@@ -263,7 +263,7 @@ private theorem compactEdge_dyadic_nat_mul (q : ℕ) {x : ℝ}
 private theorem compactEdge_dyadic_neg {x : ℝ}
     (hx : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * x = z) :
     ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * (-x) = z :=
-  (dyadicClockNeg ⟨x, hx⟩).2
+  (dyadicClockNeg ⟨x, hx⟩).property
 
 /-- Every coordinate of both physical clipped-edge vertices is dyadic. The
 signed origins use `compactModulusBox_origin_mesh_dyadic`; affine vertices
@@ -289,7 +289,7 @@ theorem compactEdgeVertices_dyadic (B : CompactModulusDyadicBox) (K : ℤ)
   have hl : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactEdgeLowerVertex B K i n e j = z :=
     compactEdge_dyadic_add ho (compactEdge_dyadic_nat_mul _ hm)
   refine ⟨hl, ?_⟩
-  by_cases hj : j = e.1.1
+  by_cases hj : j = e.val.1
   · simpa [compactEdgeUpperVertex, hj] using compactEdge_dyadic_add hl hm
   · simpa [compactEdgeUpperVertex, hj] using hl
 
@@ -311,7 +311,8 @@ noncomputable def compactEdgeSlab (B : CompactModulusDyadicBox) (K : ℤ)
     have h := (compactModulusBox_spatial_duration_bounds B hp).2.2
     have hd₀ : 0 < B.d₀ := lt_of_lt_of_le (by linarith [B.hε₀]) B.hd₀.1
     exact hd₀.trans_le h
-  exact ⟨(⟨p 2, hdy 2⟩, ⟨p 2 + p 3, (dyadicClockAdd ⟨p 2, hdy 2⟩ ⟨p 3, hdy 3⟩).2⟩), by linarith⟩
+  exact ⟨(⟨p 2, hdy 2⟩, ⟨p 2 + p 3, (dyadicClockAdd ⟨p 2, hdy 2⟩ ⟨p 3, hdy 3⟩).property⟩),
+      by linarith⟩
 
 /-- The absolute stationary-field difference across an actual clipped edge,
 with `compactEdgeSlab` providing its dyadic time intervals (DOV `P:mod-land`). -/
@@ -341,7 +342,7 @@ mesh, directly from `compactEdgeUpperVertex` (DOV `L:levy-est`). -/
 theorem compactEdgeVertices_step (B : CompactModulusDyadicBox) (K : ℤ)
     (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n) (j : Fin 4) :
     compactEdgeUpperVertex B K i n e j - compactEdgeLowerVertex B K i n e j =
-      if j = e.1.1 then compactEdgeMesh B K i j n else 0 := by
+      if j = e.val.1 then compactEdgeMesh B K i j n else 0 := by
   simp [compactEdgeUpperVertex]
 
 /-- A time or duration edge has endpoint displacement equal to its mesh,
@@ -350,18 +351,18 @@ and the mesh satisfies the compact cutoff, by `duration_chart_time_edge`,
 (DOV `P:mod-land`). -/
 theorem compactEdge_time_parameters (B : CompactModulusDyadicBox) (K : ℤ)
     (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n)
-    (ht : 2 ≤ e.1.1.val) :
+    (ht : 2 ≤ e.val.1.val) :
     compactModulusChartTau (compactEdgeLowerVertex B K i n e)
-      (compactEdgeUpperVertex B K i n e) = compactEdgeMesh B K i e.1.1 n ∧
-    compactEdgeMesh B K i e.1.1 n ≤ (B.d₀ / (2 * B.H)) ^ 3 := by
-  have hm : compactEdgeMesh B K i e.1.1 n ≤ B.h := by
-    have h := clippedPhysicalMesh_le_base (compactEdgeBaseExponent B e.1.1)
-      ((compactEdgePower e.1.1 : ℤ) * K) (compactEdgeRate i e.1.1) n
-    have hj : e.1.1 = 2 ∨ e.1.1 = 3 := by
+      (compactEdgeUpperVertex B K i n e) = compactEdgeMesh B K i e.val.1 n ∧
+    compactEdgeMesh B K i e.val.1 n ≤ (B.d₀ / (2 * B.H)) ^ 3 := by
+  have hm : compactEdgeMesh B K i e.val.1 n ≤ B.h := by
+    have h := clippedPhysicalMesh_le_base (compactEdgeBaseExponent B e.val.1)
+      ((compactEdgePower e.val.1 : ℤ) * K) (compactEdgeRate i e.val.1) n
+    have hj : e.val.1 = 2 ∨ e.val.1 = 3 := by
       omega
     rcases hj with hj | hj <;> simpa [compactEdgeMesh, compactEdgeBaseExponent, hj, B.hhpow] using h
   refine ⟨?_, hm.trans B.hh.2⟩
-  have hj : e.1.1 = 2 ∨ e.1.1 = 3 := by
+  have hj : e.val.1 = 2 ∨ e.val.1 = 3 := by
     omega
   rcases hj with hj | hj
   · have ht₂ := compactEdgeVertices_step B K i n e 2
@@ -386,12 +387,12 @@ compact box used in DOV `P:mod-land`. -/
 theorem compactEdge_spatial_parameters (B : CompactModulusDyadicBox) (K : ℤ)
     (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K)
     (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n)
-    (hs : e.1.1.val < 2) :
+    (hs : e.val.1.val < 2) :
     compactEdgeSlab B K hK i n e false = compactEdgeSlab B K hK i n e true ∧
     max |compactEdgeLowerVertex B K i n e 0 - compactEdgeUpperVertex B K i n e 0|
       |compactEdgeLowerVertex B K i n e 1 - compactEdgeUpperVertex B K i n e 1| =
-        compactEdgeMesh B K i e.1.1 n := by
-  have hj : e.1.1 = 0 ∨ e.1.1 = 1 := by omega
+        compactEdgeMesh B K i e.val.1 n := by
+  have hj : e.val.1 = 0 ∨ e.val.1 = 1 := by omega
   have h2 := compactEdgeVertices_step B K i n e 2
   have h3 := compactEdgeVertices_step B K i n e 3
   have h2eq : compactEdgeLowerVertex B K i n e 2 = compactEdgeUpperVertex B K i n e 2 := by
@@ -456,9 +457,9 @@ theorem compactEdge_normalized_tails
         (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K)
         (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n) (u : ℝ), 0 < u →
         P.toMeasure.real {f | u < compactEdgeIncrement B K hK i n e f /
-          (compactEdgeMesh B K i e.1.1 n) ^
-            (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3)} ≤
-          C * Real.exp (-D * u ^ (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)) := by
+          (compactEdgeMesh B K i e.val.1 n) ^
+            (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3)} ≤
+          C * Real.exp (-D * u ^ (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)) := by
   obtain ⟨C, D, hC, hD, hspace, htime⟩ :=
     dyadic_compact_coordinate_tails L σ hσ hc hdiag hterm hreflect hGaussian hunit hexcess P hP
   refine ⟨C, D, hC, hD, ?_⟩
@@ -467,9 +468,9 @@ theorem compactEdge_normalized_tails
   let q := compactEdgeUpperVertex B K i n e
   let I := compactEdgeSlab B K hK i n e false
   let J := compactEdgeSlab B K hK i n e true
-  let ℓ := compactEdgeMesh B K i e.1.1 n
-  have hℓ : 0 < ℓ := compactEdgeMesh_pos B K i e.1.1 n
-  by_cases hs : e.1.1.val < 2
+  let ℓ := compactEdgeMesh B K i e.val.1 n
+  have hℓ : 0 < ℓ := compactEdgeMesh_pos B K i e.val.1 n
+  by_cases hs : e.val.1.val < 2
   · -- The spatial edge has one slab and displacement exactly ℓ.
     have hgeom := compactEdge_spatial_parameters B K hK i n e hs
     have hIJ : I = J := hgeom.1
@@ -487,7 +488,7 @@ theorem compactEdge_normalized_tails
     rw [lt_div_iff₀ hpositive]
     simp [compactEdgeIncrement, p, q, I, J, ← hIJ]
   · -- A time or duration edge retains x,y and its slab displacement is ℓ.
-    have ht : 2 ≤ e.1.1.val := by omega
+    have ht : 2 ≤ e.val.1.val := by omega
     have hgeom := compactEdge_time_parameters B K i n e ht
     have hmem := compactEdgeVertices_mem B K hK i n e
     have hp := compactModulusBox_spatial_duration_bounds B hmem.1
@@ -497,20 +498,20 @@ theorem compactEdge_normalized_tails
     have hxstep := compactEdgeVertices_step B K i n e 0
     have hystep := compactEdgeVertices_step B K i n e 1
     have hx : p 0 = q 0 := by
-      have hj : (0 : Fin 4) ≠ e.1.1 := by intro h; simp [← h] at ht
+      have hj : (0 : Fin 4) ≠ e.val.1 := by intro h; simp [← h] at ht
       simp [hj] at hxstep
       dsimp [p, q]; linarith
     have hy : p 1 = q 1 := by
-      have hj : (1 : Fin 4) ≠ e.1.1 := by intro h; simp [← h] at ht
+      have hj : (1 : Fin 4) ≠ e.val.1 := by intro h; simp [← h] at ht
       simp [hj] at hystep
       dsimp [p, q]; linarith
-    have hI : B.d₀ ≤ I.1.2.1 - I.1.1.1 := by
+    have hI : B.d₀ ≤ I.val.2.val - I.val.1.val := by
       change B.d₀ ≤ (p 2 + p 3) - p 2
       linarith [hp.2.2]
-    have hJ : B.d₀ ≤ J.1.2.1 - J.1.1.1 := by
+    have hJ : B.d₀ ≤ J.val.2.val - J.val.1.val := by
       change B.d₀ ≤ (q 2 + q 3) - q 2
       linarith [hq.2.2]
-    have hτ : max |I.1.1.1 - J.1.1.1| |I.1.2.1 - J.1.2.1| = ℓ := hgeom.1
+    have hτ : max |I.val.1.val - J.val.1.val| |I.val.2.val - J.val.2.val| = ℓ := hgeom.1
     have htail := htime I J (p 0) (p 1) B.H B.d₀ u hH hd hu hp.1 hp.2.1 hI hJ
     rw [hτ] at htail
     have htail := htail hgeom.2
@@ -559,9 +560,9 @@ theorem compactEdge_random_constant
         ∃ A : DyadicLandscape → ℝ, Measurable A ∧ (∀ f, 0 ≤ A f) ∧
           (∀ᵐ f ∂P.toMeasure, ∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n),
             compactEdgeIncrement B K hK i n e f ≤
-              A f * (compactEdgeMesh B K i e.1.1 n) ^
-                (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
-                ((n : ℝ) + 1) ^ (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) ∧
+              A f * (compactEdgeMesh B K i e.val.1 n) ^
+                (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+                ((n : ℝ) + 1) ^ (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) ∧
           ∀ m : ℝ, 0 < m → P.toMeasure.real {f | m < A f} ≤
             C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)) := by
   obtain ⟨c, d, hc₀, hd₀, htail⟩ :=
@@ -585,9 +586,9 @@ theorem compactEdge_random_constant
       exact compactEdgeFamily_card B K i n)
   have hW₁ : 1 ≤ (4 : ℝ) * W := by exact_mod_cast (show 1 ≤ 4 * W by omega)
   obtain ⟨A, hA, hA₀, hbound, hAtail⟩ :=
-    hshared P.toMeasure E (fun _ _ e => decide (e.1.1.val < 2))
-      (fun i n e => compactEdgeMesh B K i e.1.1 n) (compactEdgeIncrement B K hK)
-      (4 * W) hW₁ hcount (fun i n e => compactEdgeMesh_pos B K i e.1.1 n)
+    hshared P.toMeasure E (fun _ _ e => decide (e.val.1.val < 2))
+      (fun i n e => compactEdgeMesh B K i e.val.1 n) (compactEdgeIncrement B K hK)
+      (4 * W) hW₁ hcount (fun i n e => compactEdgeMesh_pos B K i e.val.1 n)
       (compactEdgeIncrement_measurable B K hK) (fun _ _ _ _ => abs_nonneg _)
       (by simpa only [decide_eq_true_eq] using htail B K hK)
   refine ⟨K, hK, hlow, hupp, A, hA, hA₀, ?_, ?_⟩
@@ -596,8 +597,8 @@ theorem compactEdge_random_constant
     intro i n e
     have hnormalized := hf i n e
     simp only [decide_eq_true_eq] at hnormalized
-    have hmesh := Real.rpow_pos_of_pos (compactEdgeMesh_pos B K i e.1.1 n)
-      (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3)
+    have hmesh := Real.rpow_pos_of_pos (compactEdgeMesh_pos B K i e.val.1 n)
+      (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3)
     simpa only [mul_right_comm] using (div_le_iff₀ hmesh).mp hnormalized
   · -- Apply the exact box cover and enlarge b⁸ to the stated b¹⁰ factor.
     intro m hm

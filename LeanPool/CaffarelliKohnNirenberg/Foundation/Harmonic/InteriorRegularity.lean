@@ -33,7 +33,7 @@ lemma mollify_memLp_of_memLp
     {g : Vec3 → ℝ} {p : ENNReal} (hp : 1 ≤ p) (hp_top : p ≠ ∞)
     (hg : MemLp g p volume) {ε : ℝ} (hε : 0 < ε) :
     MemLp (mollify g ε hε) p volume := by
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by positivity)]
   have hyoung := young_convolution_nonneg_integral_one_of_aemeasurable
     (p := p) hp hp_top (mollifier_nonneg hε)
     (integrable_of_integral_eq_one (mollifier_integral_one hε))

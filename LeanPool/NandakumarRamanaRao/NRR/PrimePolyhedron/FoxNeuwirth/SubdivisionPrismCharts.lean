@@ -34,25 +34,25 @@ variable {p : Nat}
 
 /-- The interval coordinate attached to a staircase vertex. -/
 def staircaseTime (k : Fin p) (j : Fin (p + 1)) : Fin 2 :=
-  if j.1 ≤ k.1 then 0 else 1
+  if j.val ≤ k.val then 0 else 1
 
 /-- Spatial vertex attached to a staircase vertex.  Vertices `k` and `k+1` project to the same
 spatial vertex and lie at the two interval endpoints. -/
 def staircaseSpatial (p : Nat) (k : Fin p) (j : Fin (p + 1)) : Fin p :=
-  if h : j.1 ≤ k.1 then
-    ⟨j.1, lt_of_le_of_lt h k.2⟩
+  if h : j.val ≤ k.val then
+    ⟨j.val, lt_of_le_of_lt h k.isLt⟩
   else
-    ⟨j.1 - 1, by
-      have hj := j.2
-      have hk : k.1 < j.1 := Nat.lt_of_not_ge h
+    ⟨j.val - 1, by
+      have hj := j.isLt
+      have hk : k.val < j.val := Nat.lt_of_not_ge h
       omega⟩
 
 @[simp] theorem staircaseTime_lower
-    (k : Fin p) (j : Fin (p + 1)) (h : j.1 ≤ k.1) :
+    (k : Fin p) (j : Fin (p + 1)) (h : j.val ≤ k.val) :
     staircaseTime k j = 0 := by simp [staircaseTime, h]
 
 @[simp] theorem staircaseTime_upper
-    (k : Fin p) (j : Fin (p + 1)) (h : k.1 < j.1) :
+    (k : Fin p) (j : Fin (p + 1)) (h : k.val < j.val) :
     staircaseTime k j = 1 := by simp [staircaseTime, Nat.not_le.mpr h]
 
 /-- Spatial barycentric coordinate induced by one staircase simplex. -/
@@ -150,7 +150,7 @@ noncomputable def chart
       split_ifs
       · change Continuous fun w : Delta p => ((affineCompMap p L q.2) w : Fin (p + 1) → Real) j
         exact (continuous_apply j).comp
-          (continuous_subtype_val.comp (affineCompMap p L q.2).continuous)
+          (continuous_subtypeVal.comp (affineCompMap p L q.2).continuous)
       · fun_prop
     have hinterval : Continuous fun w : Delta p =>
         intervalPoint q.1.2
@@ -164,7 +164,7 @@ noncomputable def chart
       split_ifs
       · change Continuous fun w : Delta p => ((affineCompMap p L q.2) w : Fin (p + 1) → Real) j
         exact (continuous_apply j).comp
-          (continuous_subtype_val.comp (affineCompMap p L q.2).continuous)
+          (continuous_subtypeVal.comp (affineCompMap p L q.2).continuous)
       · fun_prop
     apply Continuous.prodMk
     · exact (RefinedAffineMap.chart hp N q.1.1).continuous.comp hspatial
@@ -177,7 +177,7 @@ noncomputable def vertex
   chart hp N L q (SphereOddDegree.FiniteSimplex.vertex (S := Real) i)
 
 /-- Orientation sign of a staircase simplex. -/
-noncomputable def staircaseSign (k : Fin p) : Int := (-1 : Int) ^ k.1
+noncomputable def staircaseSign (k : Fin p) : Int := (-1 : Int) ^ k.val
 
 /-- Orientation sign of a fully refined prism simplex. -/
 noncomputable def prismSign {hp : Nat.Prime p} (q : PrismCell hp N L) : Int :=

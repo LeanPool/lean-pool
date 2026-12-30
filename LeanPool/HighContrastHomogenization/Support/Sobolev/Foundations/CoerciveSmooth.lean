@@ -261,7 +261,7 @@ theorem valueL2Norm_le_sobolevConst_mul_gradientCoordL2NormSum_ofContDiff
           exact mul_le_mul_of_nonneg_left
             (fderivL2Norm_le_gradientCoordL2NormSum_ofContDiff
               (U := U) hU hf hf_supp hf_sub)
-            (show 0 ≤ (C : ℝ) by exact_mod_cast C.2)
+            (show 0 ≤ (C : ℝ) by exact_mod_cast C.val_nonneg)
 
 end H1Function
 

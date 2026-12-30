@@ -104,7 +104,7 @@ theorem iIndepFun_maximum_resampling_pairs (μ : Measure ℝ) [IsProbabilityMeas
   intro S
   simp only [Finset.restrict_def]
   apply (iIndepFun_iff_map_fun_eq_pi_map (fun _ => (by fun_prop))).mpr
-  rw [maximum_resampling_map_finite_pairs μ hδ (fun i : S => i.1)
+  rw [maximum_resampling_map_finite_pairs μ hδ (fun i : S => i.val)
     Subtype.val_injective]
   simp only [maximum_resampling_map_pair μ hδ]
 

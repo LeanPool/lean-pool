@@ -245,12 +245,12 @@ private theorem isBigOWith_gammaSigma_lowPower_descendantAverage
           (hmap R hR)
       _ = 0 := by simpa [P, K, X] using hX_mean
   have h_indep : ∀ c ∈ S.image color,
-      iIndepFun (fun R : {R // R ∈ S.filter (fun T => color T = c)} => X R.1) P := by
+      iIndepFun (fun R : {R // R ∈ S.filter (fun T => color T = c)} => X R.val) P := by
     intro c hc
     exact Book.Ch04.iIndepFun_descendantsAtScaleScaleColorClass_of_restrictionUnitRangeDependentLaw
       (Q := originCube d j) (k := 0) (c := c) (P := P)
       (partitionStreamIncrementLaw_unitRangeDependent M n m)
-      (fun R => local_normalizedLowPowerLpMassRep P K R.1)
+      (fun R => local_normalizedLowPowerLpMassRep P K R.val)
   have hmu0 : mu0 ≤ K := by
     have hmu0_eq : mu0 =
         ∫ omega, streamIncrementLpMass 2

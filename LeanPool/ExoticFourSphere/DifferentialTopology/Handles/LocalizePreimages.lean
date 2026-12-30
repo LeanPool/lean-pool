@@ -41,7 +41,7 @@ lemma degree_eq_zero_of_omitted_point {f : twoSphere → twoSphere} (c : Continu
  have v : HomotopicOn f (fun _ : twoSphere => q.reflect.stereographic 0) univ univ := by
    apply homotopicOn_of_unitInterval ((continuous_iff_continuousAt.mpr fun u =>
      (q.reflect.smoothAt_stereographic u).continuousAt).comp
-       (((continuous_const (y := (1 : ℝ))).sub (continuous_subtype_val.comp continuous_fst)).smul
+       (((continuous_const (y := (1 : ℝ))).sub (continuous_subtypeVal.comp continuous_fst)).smul
           (m.comp continuous_snd)))
    · intro x
      change q.reflect.stereographic (((1 : ℝ) - 0) • (q.reflect.projection (f x))) = _

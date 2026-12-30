@@ -250,11 +250,12 @@ theorem card_signedTriples_le_natCard_twoFaces [Fintype ι] [DecidableEq ι]
     obtain ⟨hd, -, hA, hB⟩ := mem_signedTriples.1 hAB
     exact h.isFaceOf_convexHull_signed_of_weights hQ hsum hreal hd hA hB
   let f : signedTriples c → {K : Face Q // K.rank = 3} := fun AB ↦
-    ⟨⟨_, hface AB.1 AB.2⟩, h.rank_eq_three_of_coe_eq_signed (mem_signedTriples.1 AB.2).2.1 _ rfl⟩
+    ⟨⟨_, hface AB.val AB.property⟩,
+        h.rank_eq_three_of_coe_eq_signed (mem_signedTriples.1 AB.property).2.1 _ rfl⟩
   have hinj : Function.Injective f := by
     rintro ⟨⟨A, B⟩, hAB⟩ ⟨⟨A', B'⟩, hAB'⟩ hf
     have hcoe : convexHull ℝ (v '' ↑A ∪ -(v '' ↑B)) = convexHull ℝ (v '' ↑A' ∪ -(v '' ↑B')) :=
-      congrArg (fun K : {K : Face Q // K.rank = 3} ↦ (K.1 : Set E)) hf
+      congrArg (fun K : {K : Face Q // K.rank = 3} ↦ (K.val : Set E)) hf
     have hS := congrArg (Set.extremePoints ℝ) hcoe
     rw [h.extremePoints_convexHull_signed hQ.convex,
       h.extremePoints_convexHull_signed hQ.convex] at hS

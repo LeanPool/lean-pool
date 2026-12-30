@@ -289,7 +289,7 @@ theorem occupation_le [IsProbabilityMeasure P] (hB : IsStandardBrownianMotion d 
     have e1 : ((1 / 2 : ℝ)) ^ m = Real.exp (-(Real.log 2) * m) := by
       have : (1 / 2 : ℝ) = Real.exp (-(Real.log 2)) := by
         rw [Real.exp_neg, Real.exp_log (by norm_num)]; norm_num
-      rw [this, ← Real.exp_nat_mul]; congr 1; ring
+      rw [this, ← Real.exp_natCast_mul]; congr 1; ring
     have e2 : 2 * Real.exp (-(cocc d) * X) = Real.exp (Real.log 2 + -(cocc d) * X) := by
       rw [Real.exp_add, Real.exp_log (by norm_num)]
     rw [e1, e2]

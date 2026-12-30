@@ -68,7 +68,7 @@ def complexCharacter (d : D) : C(CharacterSpace, ℂ) where
         PontryaginDual (Multiplicative D)) := by
       change Continuous (id : CharacterSpace → CharacterSpace)
       exact continuous_id
-    exact continuous_subtype_val.comp
+    exact continuous_subtypeVal.comp
       ((continuous_eval_const (Multiplicative.ofAdd d)).comp hto)
 
 @[simp] theorem complexCharacter_apply (d : D) (χ : CharacterSpace) :

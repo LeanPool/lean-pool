@@ -42,7 +42,7 @@ theorem finiteExtensionPositiveDegree_pow
       (m • finiteExtensionPrincipalDivisor K L x).support =
         (finiteExtensionPrincipalDivisor K L x).support := by
     ext w
-    simp only [Finsupp.mem_support_iff, Finsupp.smul_apply, nsmul_eq_mul]
+    simp only [Finsupp.mem_support_iff, smul_apply, nsmul_eq_mul]
     constructor
     · exact fun h hzero ↦ h (by rw [hzero, mul_zero])
     · exact fun h hzero ↦ h (mul_eq_zero.mp hzero |>.resolve_left
@@ -55,7 +55,7 @@ theorem finiteExtensionPositiveDegree_pow
           (fun w ↦ 0 < finiteExtensionPrincipalDivisor K L x w) := by
     apply Finset.filter_congr
     intro w hw
-    simp only [Finsupp.smul_apply, nsmul_eq_mul]
+    simp only [smul_apply, nsmul_eq_mul]
     have hmposInt : (0 : ℤ) < m := by exact_mod_cast hmpos
     constructor
     · intro h
@@ -67,7 +67,7 @@ theorem finiteExtensionPositiveDegree_pow
   intro w hw
   have hwpos : 0 < finiteExtensionPrincipalDivisor K L x w :=
     (Finset.mem_filter.mp hw).2
-  simp only [Finsupp.smul_apply, nsmul_eq_mul]
+  simp only [smul_apply, nsmul_eq_mul]
   rw [Int.toNat_mul (by positivity) hwpos.le]
   simp [Nat.mul_assoc]
 

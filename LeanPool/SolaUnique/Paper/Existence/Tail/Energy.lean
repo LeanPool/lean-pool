@@ -87,34 +87,25 @@ private theorem lintegral_dyadic {X : Type*} [MeasurableSpace X] {m : Measure X}
 /-- `lem:tail#energy`: the uniform band and sublevel
 energy bounds, and the structural bound on the negative part of the band energy. -/
 theorem lem_tail.energy (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
-    (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
+    (hpn : p < n) (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
     (B : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (hB : IsCaratheodory Ω B)
-    (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ B)
-    (μ : SignedMeasure ↥(P.carrier Ω)) (ℒ : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
-    (u : (Fin n → ℝ) → ℝ)
-    (hu : match P, μ, ℒ with
+    (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ B) (μ : SignedMeasure ↥(P.carrier Ω))
+    (ℒ : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ) (u : (Fin n → ℝ) → ℝ) (hu : match P, μ, ℒ with
       | .dirichlet, μ, ℒ => ∃ g : TraceSpace Ω hΩb hΩL p,
           IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn B μ ℒ g u
       | .neumann, μ, ℒ => IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn B μ ℒ u) :
-    (∃ Cu : ℝ, ∀ G : (Fin n → ℝ) → (Fin n → ℝ), MemSobolev Ω 1 le_rfl u G →
-      (∀ N : ℝ, 1 ≤ N →
+    (∃ Cu : ℝ, ∀ G : (Fin n → ℝ) → (Fin n → ℝ), MemSobolev Ω 1 le_rfl u G → (∀ N : ℝ, 1 ≤ N →
         ∫⁻ x in {x | N < |u x| ∧ |u x| < 2 * N}, ENNReal.ofReal (len (G x) ^ p)
           ∂(volume.restrict (Ω : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (Cu * N)) ∧
-      ∀ t : ℝ, 0 < t →
-        ∫⁻ x in {x | |u x| < t}, ENNReal.ofReal (len (G x) ^ p)
+      ∀ t : ℝ, 0 < t → ∫⁻ x in {x | |u x| < t}, ENNReal.ofReal (len (G x) ^ p)
           ∂(volume.restrict (Ω : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (Cu * (1 + t))) ∧
-    (∀ G : (Fin n → ℝ) → (Fin n → ℝ), MemSobolev Ω 1 le_rfl u G →
-      ∀ C₀ : ℝ, (∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ,
-          ν / 2 * len z ^ p - C₀ ≤ dot (B x z) z) →
-      ∀ N : ℝ, 0 < N →
-        ENNReal.ofReal N⁻¹ *
-            ∫⁻ x in {x | N < |u x| ∧ |u x| < 2 * N}, ENNReal.ofReal (-dot (B x (G x)) (G x))
-              ∂(volume.restrict (Ω : Set (Fin n → ℝ))) ≤
-          ENNReal.ofReal (C₀ * (volume (Ω : Set (Fin n → ℝ))).toReal / N)) := by
+    (∀ G : (Fin n → ℝ) → (Fin n → ℝ), MemSobolev Ω 1 le_rfl u G → ∀ C₀ : ℝ, (∀ᵐ x
+      ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ, ν / 2 * len z ^ p - C₀ ≤ dot
+      (B x z) z) → ∀ N : ℝ, 0 < N → ENNReal.ofReal N⁻¹ * ∫⁻ x in {x | N < |u x| ∧ |u x| < 2 * N},
+      ENNReal.ofReal (-dot (B x (G x)) (G x)) ∂(volume.restrict (Ω : Set (Fin n → ℝ))) ≤
+      ENNReal.ofReal (C₀ * (volume (Ω : Set (Fin n → ℝ))).toReal / N)) := by
   classical
   have hsolution : SatisfiesAbsoluteRenormalizedConditions P Ω hΩb hΩL p hp hpn B μ ℒ u := by
     cases P
@@ -141,10 +132,9 @@ theorem lem_tail.energy (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       obtain ⟨w, hw⟩ := hk t ht
       have hwloc := memSobolevLoc_of_sobolevSpace Fact.out w
       have hwtrunc : MemSobolevLoc Ω p Fact.out (fun x => trunc t ht (u x))
-          (fun x => WithLp.ofLp (w.grad x)) :=
-        ⟨fun V hV hVΩ => (hwloc.1 V hV hVΩ).ae_eq
-          (ae_restrict_of_ae_restrict_of_subset (subset_closure.trans hVΩ) hw),
-          hwloc.2.1, hasWeakGradient_congr_ae hwloc.2.2 hw (EventuallyEq.refl _ _)⟩
+        (fun x => WithLp.ofLp (w.grad x)) := ⟨fun V hV hVΩ => (hwloc.1 V hV hVΩ).ae_eq
+        (ae_restrict_of_ae_restrict_of_subset (subset_closure.trans hVΩ) hw), hwloc.2.1,
+        hasWeakGradient_congr_ae hwloc.2.2 hw (EventuallyEq.refl _ _)⟩
       have hd := weakGradient_ae_eq_of_memLpLoc hwtrunc
         (((lem_chain Ω p hp hpn).2.1 u G hGloc).2 t ht)
       refine (integrable_norm_rpow w.grad).restrict.congr ?_
@@ -185,8 +175,7 @@ theorem lem_tail.energy (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     obtain ⟨C₀, hC₀, hCoercive⟩ := lem_coercive.lower_bound p hp ν Λ hν hνΛ
     have hco := hCoercive hpn Ω B hB hgrowth
     let M := max N₀ 1
-    have hlarge (N : ℝ) (hN : M ≤ N) :
-        ∫⁻ x in A N, ENNReal.ofReal (f x) ∂m ≤ ENNReal.ofReal
+    have hlarge (N : ℝ) (hN : M ≤ N) : ∫⁻ x in A N, ENNReal.ofReal (f x) ∂m ≤ ENNReal.ofReal
           ((max K 0 + C₀ * (m univ).toReal) / (ν / 2) * N) := by
       have hN₁ : 1 ≤ N := (le_max_right _ _).trans hN
       have hNpos : 0 < N := zero_lt_one.trans_le hN₁
@@ -202,8 +191,7 @@ theorem lem_tail.energy (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
         exact (integrable_indicator_iff₀ (ham N)).mp hi
       have hfv : IntegrableOn f (A N) m :=
         (hsub (2 * N) (by positivity)).mono_set (fun _ hx => hx.2)
-      have hineq : ν / 2 * (∫ x in A N, f x ∂m) - C₀ * (m (A N)).toReal
-          ≤ ∫ x in A N, e x ∂m := by
+      have hineq : ν / 2 * (∫ x in A N, f x ∂m) - C₀ * (m (A N)).toReal ≤ ∫ x in A N, e x ∂m := by
         have hco' : ∀ᵐ x ∂m.restrict (A N), ∀ z : Fin n → ℝ,
             ν / 2 * len z ^ p - C₀ ≤ dot (B x z) z :=
           ae_mono Measure.restrict_le_self hco
@@ -281,8 +269,7 @@ theorem lem_tail.energy (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       ENNReal.ofReal_toReal hmfin, mul_comm (m univ) (ENNReal.ofReal C₀)]
     apply mul_le_mul_right
     calc
-      ∫⁻ x in {x | N < |u x| ∧ |u x| < 2 * N},
-          ENNReal.ofReal (-dot (B x (G x)) (G x)) ∂m
+      ∫⁻ x in {x | N < |u x| ∧ |u x| < 2 * N}, ENNReal.ofReal (-dot (B x (G x)) (G x)) ∂m
         ≤ ∫⁻ _ in {x | N < |u x| ∧ |u x| < 2 * N}, ENNReal.ofReal C₀ ∂m := by
           have hco' : ∀ᵐ x ∂m.restrict {x | N < |u x| ∧ |u x| < 2 * N},
               ∀ z : Fin n → ℝ, ν / 2 * len z ^ p - C₀ ≤ dot (B x z) z :=

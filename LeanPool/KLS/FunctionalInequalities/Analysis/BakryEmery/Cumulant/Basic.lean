@@ -538,7 +538,7 @@ private lemma third_memLp_poly {g : E → ℝ} (hg : Continuous g)
     (hg.pow 2).aestronglyMeasurable ?_
   filter_upwards [] with x
   have he : (1 + ‖x‖) ^ k ≤ Real.exp ((k : ℝ) * ‖x‖) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by positivity)
       (by simpa [add_comm] using Real.add_one_le_exp ‖x‖) k
   calc
@@ -546,7 +546,7 @@ private lemma third_memLp_poly {g : E → ℝ} (hg : Continuous g)
     _ ≤ (C * Real.exp ((k : ℝ) * ‖x‖)) ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) ((hb x).trans (mul_le_mul_of_nonneg_left he hC)) 2
     _ = C ^ 2 * Real.exp (2 * (k : ℝ) * ‖x‖) := by
-      rw [mul_pow, ← Real.exp_nat_mul]
+      rw [mul_pow, ← Real.exp_natCast_mul]
       congr 2
       ring
 

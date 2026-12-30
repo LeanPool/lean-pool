@@ -34,9 +34,8 @@ public import LeanPool.BinaryThreeWeight.RowKernel
 
 @[expose] public section
 namespace LeanPool.BinaryThreeWeight.Unrestricted.Joint.Check
-/-- The lookup tree of possible row tails indexed by the mask and row head. -/
-def bank : Index :=
-(.node 18401828 [⟨-4,0,0,0⟩]
+/-- The left subtree of `bank`: all indices below its root. -/
+def bankLeft : Index :=
 (.node 9231044 [⟨-2,-2,2,-2⟩]
 (.node 5451040 [⟨-2,2,2,-2⟩]
 (.node 4630600 [⟨0,0,0,0⟩]
@@ -212,7 +211,11 @@ def bank : Index :=
 (.node 18400608 [⟨0,0,0,0⟩]
 (.node 18392544 [⟨-2,-2,2,2⟩]
 .empty .empty) .empty) (.node 18401760 [⟨0,-4,0,4⟩,⟨0,4,0,-4⟩]
-.empty .empty))))))) (.node 22990608 [⟨0,-4,0,-4⟩,⟨0,4,0,4⟩]
+.empty .empty)))))))
+
+/-- The right subtree of `bank`: all indices above its root. -/
+def bankRight : Index :=
+(.node 22990608 [⟨0,-4,0,-4⟩,⟨0,4,0,4⟩]
 (.node 22972180 [⟨0,4,0,0⟩]
 (.node 22952456 [⟨0,0,0,0⟩]
 (.node 21632548 [⟨-2,-2,-2,2⟩]
@@ -387,7 +390,11 @@ def bank : Index :=
 (.node 23021848 [⟨-2,2,2,-2⟩]
 (.node 23021784 [⟨-2,2,-2,2⟩]
 .empty .empty) .empty) (.node 23031064 [⟨0,0,0,0⟩]
-.empty .empty))))))))
+.empty .empty)))))))
+
+/-- The lookup tree of possible row tails indexed by the mask and row head. -/
+def bank : Index :=
+(.node 18401828 [⟨-4,0,0,0⟩] bankLeft bankRight)
 
 theorem bank_ok : complete bank = true := by decide +kernel
 

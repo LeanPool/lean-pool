@@ -384,7 +384,8 @@ private theorem p7_slice_source_data
       (5 / 2 : ℝ) volume < ⊤ := hnorm.trans_lt hright
   have hmem : MemLp (fun y : Vec3 => η y * f (y, s) j)
       (ENNReal.ofReal (5 / 2 : ℝ)) volume := by
-    rw [memLp_iff, eLpNorm_eq_eLpNorm' (by norm_num) ENNReal.ofReal_ne_top]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+      eLpNorm_eq_eLpNorm' (by norm_num) ENNReal.ofReal_ne_top]
     · rw [ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 5 / 2)]
       exact hnormtop
     · exact hsource j

@@ -35,11 +35,11 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 /-! ### Periods versus Mathlib's cycle factors -/
 
 /-- The period of a moved point is the size of its cycle. -/
-theorem per_eq_card_cycleOf (σ : Perm α) {x : α} (hx : x ∈ σ.support) :
-    per σ x = #(σ.cycleOf x).support := by
-  have hcyc := σ.isCycleOn_support_cycleOf x
-  have hmem : x ∈ (σ.cycleOf x).support :=
-    Perm.mem_support_cycleOf_iff.mpr ⟨Perm.SameCycle.refl σ x, hx⟩
+theorem per_eq_card_cycleOf (σ : Perm α) {x : α} (hx : x ∈ σ.supportFinset) :
+    per σ x = #(σ.cycleOf x).supportFinset := by
+  have hcyc := σ.isCycleOn_supportFinset_cycleOf x
+  have hmem : x ∈ (σ.cycleOf x).supportFinset :=
+    Perm.mem_supportFinset_cycleOf_iff.mpr ⟨Perm.SameCycle.refl σ x, hx⟩
   apply Nat.dvd_antisymm
   · exact (pow_apply_eq_self_iff σ x _).mp ((hcyc.pow_apply_eq hmem).mpr dvd_rfl)
   · exact (hcyc.pow_apply_eq hmem).mp ((pow_apply_eq_self_iff σ x _).mpr dvd_rfl)
@@ -52,7 +52,7 @@ theorem per_eq_one_iff (σ : Perm α) (x : α) : per σ x = 1 ↔ σ x = x := by
 /-- For `k ≥ 2`, the points on `k`-cycles number `k` times the count of `k` in the cycle type. -/
 theorem ptsOn_eq_mul_count (σ : Perm α) {k : ℕ} (hk : 2 ≤ k) :
     ptsOn σ k = k * σ.cycleType.count k := by
-  set T := σ.cycleFactorsFinset.filter (fun c => #c.support = k) with hT
+  set T := σ.cycleFactorsFinset.filter (fun c => #c.supportFinset = k) with hT
   have hcount : σ.cycleType.count k = #T := by
     rw [Perm.cycleType_def, Multiset.count_map, Finset.card_def, hT, Finset.filter_val]
     congr 1
@@ -60,8 +60,8 @@ theorem ptsOn_eq_mul_count (σ : Perm α) {k : ℕ} (hk : 2 ≤ k) :
   have H : ∀ x ∈ univ.filter (fun u => per σ u = k), σ.cycleOf x ∈ T := by
     intro x hx
     rw [mem_filter] at hx
-    have hxs : x ∈ σ.support := by
-      rw [Perm.mem_support]
+    have hxs : x ∈ σ.supportFinset := by
+      rw [Perm.mem_supportFinset_iff]
       intro h
       have := (per_eq_one_iff σ x).mpr h
       omega
@@ -72,16 +72,16 @@ theorem ptsOn_eq_mul_count (σ : Perm α) {k : ℕ} (hk : 2 ≤ k) :
   refine sum_congr rfl fun c hc => ?_
   rw [hT, mem_filter] at hc
   have hfib : (univ.filter (fun u => per σ u = k)).filter (fun x => σ.cycleOf x = c) =
-      c.support := by
+      c.supportFinset := by
     ext x
     simp only [mem_filter, mem_univ, true_and]
     constructor
     · rintro ⟨-, rfl⟩
-      have hxs : x ∈ σ.support := Perm.cycleOf_mem_cycleFactorsFinset_iff.mp hc.1
-      exact Perm.mem_support_cycleOf_iff.mpr ⟨Perm.SameCycle.refl σ x, hxs⟩
+      have hxs : x ∈ σ.supportFinset := Perm.cycleOf_mem_cycleFactorsFinset_iff.mp hc.1
+      exact Perm.mem_supportFinset_cycleOf_iff.mpr ⟨Perm.SameCycle.refl σ x, hxs⟩
     · intro hx
       have hcx := Perm.cycle_is_cycleOf hx hc.1
-      have hxs : x ∈ σ.support := by
+      have hxs : x ∈ σ.supportFinset := by
         rw [← Perm.cycleOf_mem_cycleFactorsFinset_iff, ← hcx]
         exact hc.1
       refine ⟨?_, hcx.symm⟩
@@ -90,10 +90,10 @@ theorem ptsOn_eq_mul_count (σ : Perm α) {k : ℕ} (hk : 2 ≤ k) :
   rw [hfib, hc.2]
 
 /-- Points of period `1` are the fixed points. -/
-theorem ptsOn_one (σ : Perm α) : ptsOn σ 1 = Fintype.card α - #σ.support := by
-  have h : univ.filter (fun u => per σ u = 1) = (σ.support)ᶜ := by
+theorem ptsOn_one (σ : Perm α) : ptsOn σ 1 = Fintype.card α - #σ.supportFinset := by
+  have h : univ.filter (fun u => per σ u = 1) = (σ.supportFinset)ᶜ := by
     ext x
-    simp [per_eq_one_iff, Perm.mem_support]
+    simp [per_eq_one_iff, Perm.mem_supportFinset_iff]
   rw [ptsOn, h, card_compl]
 
 /-- `cycleMult σ k` is the number of parts equal to `k` in Mathlib's `σ.partition`. -/

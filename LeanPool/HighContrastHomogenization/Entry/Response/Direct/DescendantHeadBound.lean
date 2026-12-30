@@ -116,33 +116,21 @@ private theorem integral_avsum_sq_head_descendant_le_aux {d : ℕ}
           (fun i => 3 ^ n * w i + z i)) b).lowerRight
         = (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
             b).lowerRight) :
-    (∫ a, (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ * ∑ W ∈ triadicIndexBox d (H + n),
-        (Real.sqrt (vecDot Y.1 (matVecMul
-              (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                (b a)).upperLeft Y.1))
-          + Real.sqrt (vecDot Y.2 (matVecMul
-              (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                (b a)).lowerRight Y.2))) ^ 2 ∂P)
-      ≤ (((triadicIndexBox d n).card : ℝ))⁻¹ * ∑ z ∈ triadicIndexBox d n,
-          (Real.sqrt (vecDot Y.1 (matVecMul
-                (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
-                  b).upperLeft Y.1))
-            + Real.sqrt (vecDot Y.2 (matVecMul
-                (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
-                  b).lowerRight Y.2))) ^ 2 := by
-  have hterm : ∀ W : Fin d → ℤ,
-      (∫ a, (Real.sqrt (vecDot Y.1 (matVecMul
-            (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-              (b a)).upperLeft Y.1))
-          + Real.sqrt (vecDot Y.2 (matVecMul
-            (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-              (b a)).lowerRight Y.2))) ^ 2 ∂P)
-        ≤ (Real.sqrt (vecDot Y.1 (matVecMul
-              (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                b).upperLeft Y.1))
-            + Real.sqrt (vecDot Y.2 (matVecMul
-              (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                b).lowerRight Y.2))) ^ 2 := by
+    (∫ a, (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ * ∑ W ∈ triadicIndexBox d (H + n), (Real.sqrt
+      (vecDot Y.1 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n :
+      ℤ)) W) (b a)).upperLeft Y.1)) + Real.sqrt (vecDot Y.2 (matVecMul (coarseBlockMatrix
+      (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W) (b a)).lowerRight Y.2))) ^ 2 ∂P) ≤
+      (((triadicIndexBox d n).card : ℝ))⁻¹ * ∑ z ∈ triadicIndexBox d n, (Real.sqrt (vecDot Y.1
+      (matVecMul (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
+      b).upperLeft Y.1)) + Real.sqrt (vecDot Y.2 (matVecMul (annealedBlockOf P
+      (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z) b).lowerRight Y.2))) ^ 2 := by
+  have hterm : ∀ W : Fin d → ℤ, (∫ a, (Real.sqrt (vecDot Y.1 (matVecMul (coarseBlockMatrix
+      (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W) (b a)).upperLeft Y.1)) + Real.sqrt
+      (vecDot Y.2 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n :
+      ℤ)) W) (b a)).lowerRight Y.2))) ^ 2 ∂P) ≤ (Real.sqrt (vecDot Y.1 (matVecMul (annealedBlockOf
+      P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W) b).upperLeft Y.1)) + Real.sqrt
+      (vecDot Y.2 (matVecMul (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n :
+      ℤ)) W) b).lowerRight Y.2))) ^ 2 := by
     intro W
     have hhead := integral_sq_sqrt_add_sqrt_le P (hUL W) (hLR W) (hUL0 W) (hLR0 W)
       (hcross W) (hsq W)
@@ -152,78 +140,48 @@ private theorem integral_avsum_sq_head_descendant_le_aux {d : ℕ}
       (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W) b Y.2 (hLRe W)
     rw [hfbar, hgbar] at hhead
     exact hhead
-  have hsum_bound :
-      (∑ W ∈ triadicIndexBox d (H + n),
-          ∫ a, (Real.sqrt (vecDot Y.1 (matVecMul
-                (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                  (b a)).upperLeft Y.1))
-              + Real.sqrt (vecDot Y.2 (matVecMul
-                (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                  (b a)).lowerRight Y.2))) ^ 2 ∂P)
-        ≤ ∑ W ∈ triadicIndexBox d (H + n),
-            (Real.sqrt (vecDot Y.1 (matVecMul
-                  (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                    b).upperLeft Y.1))
-                + Real.sqrt (vecDot Y.2 (matVecMul
-                  (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                    b).lowerRight Y.2))) ^ 2 :=
+  have hsum_bound : (∑ W ∈ triadicIndexBox d (H + n), ∫ a, (Real.sqrt (vecDot Y.1 (matVecMul
+    (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W) (b a)).upperLeft
+    Y.1)) + Real.sqrt (vecDot Y.2 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter (respGrid
+    jStar F) (s - (n : ℤ)) W) (b a)).lowerRight Y.2))) ^ 2 ∂P) ≤ ∑ W ∈ triadicIndexBox d (H + n),
+    (Real.sqrt (vecDot Y.1 (matVecMul (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F)
+    (s - (n : ℤ)) W) b).upperLeft Y.1)) + Real.sqrt (vecDot Y.2 (matVecMul (annealedBlockOf P
+    (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W) b).lowerRight Y.2))) ^ 2 :=
     Finset.sum_le_sum (fun W _ => hterm W)
-  have hLHS :
-      (∫ a, (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ *
-          ∑ W ∈ triadicIndexBox d (H + n),
-            (Real.sqrt (vecDot Y.1 (matVecMul
-                  (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                    (b a)).upperLeft Y.1))
-                + Real.sqrt (vecDot Y.2 (matVecMul
-                  (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                    (b a)).lowerRight Y.2))) ^ 2 ∂P)
-        = (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ *
-          ∑ W ∈ triadicIndexBox d (H + n),
-            ∫ a, (Real.sqrt (vecDot Y.1 (matVecMul
-                  (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                    (b a)).upperLeft Y.1))
-                + Real.sqrt (vecDot Y.2 (matVecMul
-                  (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                    (b a)).lowerRight Y.2))) ^ 2 ∂P := by
-    rw [integral_const_mul,
-      integral_finsetSum (triadicIndexBox d (H + n)) (fun W _ => hsq W)]
+  have hLHS : (∫ a, (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ * ∑ W ∈ triadicIndexBox d (H + n),
+      (Real.sqrt (vecDot Y.1 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F)
+      (s - (n : ℤ)) W) (b a)).upperLeft Y.1)) + Real.sqrt (vecDot Y.2 (matVecMul
+      (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W) (b
+      a)).lowerRight Y.2))) ^ 2 ∂P) = (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ * ∑ W ∈
+      triadicIndexBox d (H + n), ∫ a, (Real.sqrt (vecDot Y.1 (matVecMul (coarseBlockMatrix
+      (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W) (b a)).upperLeft Y.1)) + Real.sqrt
+      (vecDot Y.2 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n :
+      ℤ)) W) (b a)).lowerRight Y.2))) ^ 2 ∂P := by
+    rw [integral_const_mul, integral_finsetSum (triadicIndexBox d (H + n)) (fun W _ => hsq W)]
   have hcHn_inv_nonneg : 0 ≤ (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ := by
     have hpos : (0 : ℝ) < ((triadicIndexBox d (H + n)).card : ℝ) := by
       rw [card_triadicIndexBox (H + n)]
       positivity
     exact inv_nonneg.mpr (le_of_lt hpos)
-  have hreindex :
-      (∑ W ∈ triadicIndexBox d (H + n),
-          (Real.sqrt (vecDot Y.1 (matVecMul
-                (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                  b).upperLeft Y.1))
-              + Real.sqrt (vecDot Y.2 (matVecMul
-                (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-                  b).lowerRight Y.2))) ^ 2)
-        = ∑ w ∈ triadicIndexBox d H, ∑ z ∈ triadicIndexBox d n,
-            (Real.sqrt (vecDot Y.1 (matVecMul
-                  (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ))
-                      (fun i => 3 ^ n * w i + z i)) b).upperLeft Y.1))
-                + Real.sqrt (vecDot Y.2 (matVecMul
-                  (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ))
-                      (fun i => 3 ^ n * w i + z i)) b).lowerRight Y.2))) ^ 2 :=
-    sum_triadicIndexBox_add (d := d) H n
-      (fun W => (Real.sqrt (vecDot Y.1 (matVecMul
-            (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-              b).upperLeft Y.1))
-          + Real.sqrt (vecDot Y.2 (matVecMul
-            (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
-              b).lowerRight Y.2))) ^ 2)
-  have hdesc_sum :
-      (∑ w ∈ triadicIndexBox d H, ∑ z ∈ triadicIndexBox d n,
+  have hreindex : (∑ W ∈ triadicIndexBox d (H + n), (Real.sqrt (vecDot Y.1 (matVecMul
+    (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W) b).upperLeft Y.1))
+    + Real.sqrt (vecDot Y.2 (matVecMul (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F)
+    (s - (n : ℤ)) W) b).lowerRight Y.2))) ^ 2) = ∑ w ∈ triadicIndexBox d H, ∑ z ∈ triadicIndexBox
+    d n, (Real.sqrt (vecDot Y.1 (matVecMul (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar
+    F) (s - (n : ℤ)) (fun i => 3 ^ n * w i + z i)) b).upperLeft Y.1)) + Real.sqrt (vecDot Y.2
+    (matVecMul (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) (fun i =>
+    3 ^ n * w i + z i)) b).lowerRight Y.2))) ^ 2 := sum_triadicIndexBox_add (d := d) H n (fun W =>
+    (Real.sqrt (vecDot Y.1 (matVecMul (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F)
+    (s - (n : ℤ)) W) b).upperLeft Y.1)) + Real.sqrt (vecDot Y.2 (matVecMul (annealedBlockOf P
+    (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W) b).lowerRight Y.2))) ^ 2)
+  have hdesc_sum : (∑ w ∈ triadicIndexBox d H, ∑ z ∈ triadicIndexBox d n,
           (Real.sqrt (vecDot Y.1 (matVecMul
                 (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ))
                     (fun i => 3 ^ n * w i + z i)) b).upperLeft Y.1))
               + Real.sqrt (vecDot Y.2 (matVecMul
                 (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ))
                     (fun i => 3 ^ n * w i + z i)) b).lowerRight Y.2))) ^ 2)
-        = ∑ w ∈ triadicIndexBox d H, ∑ z ∈ triadicIndexBox d n,
-            (Real.sqrt (vecDot Y.1 (matVecMul
+        = ∑ w ∈ triadicIndexBox d H, ∑ z ∈ triadicIndexBox d n, (Real.sqrt (vecDot Y.1 (matVecMul
                   (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
                     b).upperLeft Y.1))
                 + Real.sqrt (vecDot Y.2 (matVecMul
@@ -232,22 +190,14 @@ private theorem integral_avsum_sq_head_descendant_le_aux {d : ℕ}
     refine Finset.sum_congr rfl (fun w _ => ?_)
     refine Finset.sum_congr rfl (fun z _ => ?_)
     rw [(hdesc w z).1, (hdesc w z).2]
-  have hcollapse :
-      (∑ w ∈ triadicIndexBox d H, ∑ z ∈ triadicIndexBox d n,
-          (Real.sqrt (vecDot Y.1 (matVecMul
-                (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
-                  b).upperLeft Y.1))
-              + Real.sqrt (vecDot Y.2 (matVecMul
-                (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
-                  b).lowerRight Y.2))) ^ 2)
-        = ((triadicIndexBox d H).card : ℝ) *
-            ∑ z ∈ triadicIndexBox d n,
-              (Real.sqrt (vecDot Y.1 (matVecMul
-                    (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
-                      b).upperLeft Y.1))
-                  + Real.sqrt (vecDot Y.2 (matVecMul
-                    (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
-                      b).lowerRight Y.2))) ^ 2 := by
+  have hcollapse : (∑ w ∈ triadicIndexBox d H, ∑ z ∈ triadicIndexBox d n, (Real.sqrt (vecDot Y.1
+      (matVecMul (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
+      b).upperLeft Y.1)) + Real.sqrt (vecDot Y.2 (matVecMul (annealedBlockOf P
+      (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z) b).lowerRight Y.2))) ^ 2) =
+      ((triadicIndexBox d H).card : ℝ) * ∑ z ∈ triadicIndexBox d n, (Real.sqrt (vecDot Y.1
+      (matVecMul (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
+      b).upperLeft Y.1)) + Real.sqrt (vecDot Y.2 (matVecMul (annealedBlockOf P
+      (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z) b).lowerRight Y.2))) ^ 2 := by
     rw [Finset.sum_const, nsmul_eq_mul]
   have hcard : (((triadicIndexBox d (H + n)).card : ℝ))
       = (((triadicIndexBox d H).card : ℝ)) * (((triadicIndexBox d n).card : ℝ)) := by
@@ -258,24 +208,21 @@ private theorem integral_avsum_sq_head_descendant_le_aux {d : ℕ}
     positivity
   have hcH_ne : ((triadicIndexBox d H).card : ℝ) ≠ 0 := ne_of_gt hcH_pos
   calc
-    (∫ a, (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ *
-        ∑ W ∈ triadicIndexBox d (H + n),
+    (∫ a, (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ * ∑ W ∈ triadicIndexBox d (H + n),
           (Real.sqrt (vecDot Y.1 (matVecMul
                 (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
                   (b a)).upperLeft Y.1))
               + Real.sqrt (vecDot Y.2 (matVecMul
                 (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
                   (b a)).lowerRight Y.2))) ^ 2 ∂P)
-        = (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ *
-            ∑ W ∈ triadicIndexBox d (H + n),
+        = (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ * ∑ W ∈ triadicIndexBox d (H + n),
               ∫ a, (Real.sqrt (vecDot Y.1 (matVecMul
                     (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
                       (b a)).upperLeft Y.1))
                   + Real.sqrt (vecDot Y.2 (matVecMul
                     (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
                       (b a)).lowerRight Y.2))) ^ 2 ∂P := hLHS
-    _ ≤ (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ *
-            ∑ W ∈ triadicIndexBox d (H + n),
+    _ ≤ (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ * ∑ W ∈ triadicIndexBox d (H + n),
               (Real.sqrt (vecDot Y.1 (matVecMul
                     (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) W)
                       b).upperLeft Y.1))
@@ -301,18 +248,15 @@ private theorem integral_avsum_sq_head_descendant_le_aux {d : ℕ}
                     (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
                       b).lowerRight Y.2))) ^ 2) := by
           rw [hdesc_sum]
-    _ = (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ *
-            (((triadicIndexBox d H).card : ℝ) *
-              ∑ z ∈ triadicIndexBox d n,
-                (Real.sqrt (vecDot Y.1 (matVecMul
+    _ = (((triadicIndexBox d (H + n)).card : ℝ))⁻¹ * (((triadicIndexBox d H).card : ℝ) *
+              ∑ z ∈ triadicIndexBox d n, (Real.sqrt (vecDot Y.1 (matVecMul
                       (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
                         b).upperLeft Y.1))
                     + Real.sqrt (vecDot Y.2 (matVecMul
                       (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
                         b).lowerRight Y.2))) ^ 2) := by
           rw [hcollapse]
-    _ = (((triadicIndexBox d n).card : ℝ))⁻¹ *
-            ∑ z ∈ triadicIndexBox d n,
+    _ = (((triadicIndexBox d n).card : ℝ))⁻¹ * ∑ z ∈ triadicIndexBox d n,
               (Real.sqrt (vecDot Y.1 (matVecMul
                     (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
                       b).upperLeft Y.1))

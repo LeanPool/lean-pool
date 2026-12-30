@@ -127,7 +127,7 @@ theorem jFactor_pow_mul_eval_binaryFormRepSL (n : ℕ) (g : SL(2, ℤ)) (τ : �
       = (jFactor g τ)⁻¹ • ![(1 : ℂ), -(τ : ℂ)] := by
     funext j
     rw [Pi.smul_apply, smul_eq_mul, ← hrow j, ← mul_assoc, inv_mul_cancel₀ hj, one_mul]
-  rw [hpt, eval_smul_of_isHomogeneous ((mem_homogeneousSubmodule n _).mp P.2), ← mul_assoc, ←
+  rw [hpt, eval_smul_of_isHomogeneous ((mem_homogeneousSubmodule n _).mp P.property), ← mul_assoc, ←
     mul_pow,
     mul_inv_cancel₀ hj, one_pow, one_mul]
 

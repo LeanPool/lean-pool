@@ -175,7 +175,7 @@ theorem blowupLimitClauses_terminal_tendsto_zero
     (hC0.eventually (gt_mem_nhds (by norm_num : (0 : ℝ≥0∞) < 1))).exists_forall_of_atTop
   have hmem : ∀ k, K ≤ k → MemLp (fun x => blowupLimitTraceRescaling W x₀ t₀ (r k) (x, 0)) 2
       (volume.restrict C) := fun k hk =>
-    memLp_iff.2 ((hK k hk).trans ENNReal.one_lt_top)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr ((hK k hk).trans ENNReal.one_lt_top)
   have hshift := blowupLimitClauses_pairing_tendsto_zero
     (fun k x => blowupLimitTraceRescaling W x₀ t₀ (r (k + K)) (x, 0))
     (fun k => hmem (k + K) (Nat.le_add_left K k))

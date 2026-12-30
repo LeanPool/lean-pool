@@ -84,31 +84,12 @@ private lemma piece_heights {θ start middle finish : ℝ} {early l : ℕ} (hord
   dsimp [h]
   split_ifs <;> assumption
 
-theorem pieces (A : Rz.Acc n t t' pr τ e x a) {θ C C₀ : ℝ} (hθ : 0 < θ) :
-    ∃ y₁ : ℝ,
-      0 < y₁ ∧
-        ∀ ya yO yI ye : ℝ,
-          0 < ya →
-            ya < yO →
-              0 < yI →
-                yI < ye →
-                  yO ≤ y₁ →
-                    ye ≤ y₁ →
-                      ∃ l₁ : ℕ,
-                        ∀ l ≥ l₁,
-                          ∃ (h : ℕ → ℝ) (Lb : ℝ),
-                            0 ≤ Lb ∧
-                              (∀ m, h m ∈ Ioo 0 θ) ∧
-                                h 0 = ya ∧
-                                  h l = ye ∧
-                                    ∀ φ Θ : ℕ → ℕ → ℂ → ℂ,
-                                      Exs c n φ Θ →
+theorem pieces (A : Rz.Acc n t t' pr τ e x a) {θ C C₀ : ℝ} (hθ : 0 < θ) : ∃ y₁ : ℝ, 0 < y₁ ∧
+        ∀ ya yO yI ye : ℝ, 0 < ya → ya < yO → 0 < yI → yI < ye → yO ≤ y₁ → ye ≤ y₁ → ∃ l₁ : ℕ,
+                        ∀ l ≥ l₁, ∃ (h : ℕ → ℝ) (Lb : ℝ), 0 ≤ Lb ∧ (∀ m, h m ∈ Ioo 0 θ) ∧
+                                h 0 = ya ∧ h l = ye ∧ ∀ φ Θ : ℕ → ℕ → ℂ → ℂ, Exs c n φ Θ →
                                         ∀ (W : Tw K θ C c n y pr a φ) (B₀ : ℕ → ℂ → ℂ),
-                                          W.Zr B₀ C₀ →
-                                            W.Good →
-                                              W.ZOn B₀ →
-                                                ∀ N m,
-                                                  m < l →
+                                          W.Zr B₀ C₀ → W.Good → W.ZOn B₀ → ∀ N m, m < l →
                                                     ∀ lam ∈ Icc 1 (n (N + m + 2)),
                                                       ∀ O,
                                                         Ot c n φ N lam l yO yI ⊆ O →
@@ -124,9 +105,7 @@ theorem pieces (A : Rz.Acc n t t' pr τ e x a) {θ C C₀ : ℝ} (hθ : 0 < θ) 
   have s00 : 0 < s₀ := by positivity
   have s01 : s₀ < 1 / (2 * K) := one_div_lt_one_div_of_lt (by positivity) (by linarith)
   obtain ⟨at', at0, hat⟩ := dt_of_dn F (s := s₀ / 2) (by positivity) (by linarith)
-  have hat' :
-    ∀ φ Θ : ℕ → ℕ → ℂ → ℂ,
-      Exs c n φ Θ →
+  have hat' : ∀ φ Θ : ℕ → ℕ → ℂ → ℂ, Exs c n φ Θ →
         ∀ N i PX, IsRing c n N i PX → DN c n φ N i at' ⊆ D (Bs c n N i) PX (1 / (4 * K)) :=
     fun φ Θ X N i PX R => (hat φ Θ X N i PX R).trans (D_mono (by linarith))
   obtain ⟨yM, M0, hyM⟩ := dn_of_dt' F s00 s01
@@ -145,9 +124,7 @@ theorem pieces (A : Rz.Acc n t t' pr τ e x a) {θ C C₀ : ℝ} (hθ : 0 < θ) 
   have Os : yO ≤ hs := hO.trans (min_le_left _ _)
   have es : ye ≤ hs := he.trans (min_le_left _ _)
   have e5 : ye ≤ a₅ := he.trans (min_le_right _ _)
-  obtain ⟨l₂, hl₂⟩ :=
-    dn_deep F M0
-      (a0.trans aO)
+  obtain ⟨l₂, hl₂⟩ := dn_deep F M0 (a0.trans aO)
         -- the thin collar
   obtain ⟨st, st0, hst⟩ := dn_of_dt F (a0.trans aO)
   set s := min st s₀ with hsd
@@ -184,9 +161,7 @@ theorem pieces (A : Rz.Acc n t t' pr τ e x a) {θ C C₀ : ℝ} (hθ : 0 < θ) 
     have := W.bk_on F gd zo (N + m) _ q1 ζ hζ
     rwa [Tw.OnR, ptl_congr q1.1 hlam.1 q2] at this
   have P1 := (W.pj_maps F (N + m) (κ := lam)).1
-  have bm :
-    ∀ ζ ∈ S θ,
-      ∀ r : ℝ,
+  have bm : ∀ ζ ∈ S θ, ∀ r : ℝ,
         W.pj (N + m) lam (W.bk B₀ (N + m) (pr (N + m) lam) ζ) ∈ DN c n φ (N + m) lam r ↔
           ζ.im < r :=
     fun ζ hζ r =>
@@ -196,10 +171,7 @@ theorem pieces (A : Rz.Acc n t t' pr τ e x a) {θ C C₀ : ℝ} (hθ : 0 < θ) 
         (show Rz.ptl (n (N + m)) (pr (N + m) lam) % n (N + m) = lam % n (N + m) from
           (Rz.ptl_mod q1.1).trans q2)]
     exact px_mem (X.ext _ _) hζ.1
-  have dm :
-    ∀ ζ ∈ S θ,
-      ∀ r : ℝ,
-        W.pj (N + m) lam (W.T (N + m) (Rz.ptl (n (N + m + 1)) lam) ζ) ∈
+  have dm : ∀ ζ ∈ S θ, ∀ r : ℝ, W.pj (N + m) lam (W.T (N + m) (Rz.ptl (n (N + m + 1)) lam) ζ) ∈
             DN c n φ (N + m + 1) lam r ↔
           ζ.im < r :=
     fun ζ hζ r =>
@@ -234,9 +206,7 @@ theorem pieces (A : Rz.Acc n t t' pr τ e x a) {θ C C₀ : ℝ} (hθ : 0 < θ) 
   have reh : ∀ r r' : ℝ, |((r : ℂ) * I).re - ((r' : ℂ) * I).re| ≤ 0 := fun r r' => by
     simp
   -- The push at the fixed height.
-  have late :
-    l₂ ≤ m →
-      Br (W.pj (N + m) lam) O L₁ (W.bk B₀ (N + m) (pr (N + m) lam) (hs * I))
+  have late : l₂ ≤ m → Br (W.pj (N + m) lam) O L₁ (W.bk B₀ (N + m) (pr (N + m) lam) (hs * I))
         (W.T (N + m) (Rz.ptl (n (N + m + 1)) lam) (hs * I)) :=
     fun hm2 => by
     have mh := im_mem (θ := θ) ⟨hs0, by linarith⟩
@@ -255,9 +225,7 @@ theorem pieces (A : Rz.Acc n t t' pr τ e x a) {θ C C₀ : ℝ} (hθ : 0 < θ) 
   · -- The first pieces.
     rw [h01 m hm2.le, h01 (m + 1) hm2]
     have mh := im_mem (θ := θ) ⟨hl0, by linarith⟩
-    have p1 :=
-      hL₂ (W.pj (N + m) lam) _ O P1 b1 b2
-        (fun ζ hζ z1 z2 =>
+    have p1 := hL₂ (W.pj (N + m) lam) _ O P1 b1 b2 (fun ζ hζ z1 z2 =>
           by
           refine
             mem_at m hm.le _ (up₁ _ yO le_rfl ((bm ζ hζ _).2 z2))
@@ -265,9 +233,7 @@ theorem pieces (A : Rz.Acc n t t' pr τ e x a) {θ C C₀ : ℝ} (hθ : 0 < θ) 
           have := (bm ζ hζ _).1 h5; linarith)
         (ya * I) (hl * I) (by rw [imh]; exact ⟨hly.le, le_rfl⟩)
         (by rw [imh]; exact ⟨le_rfl, hly.le⟩) (reh _ _)
-    have p3 :=
-      hL₂ (W.pj (N + m) lam) _ O P1 d1 d2
-        (fun ζ hζ z1 z2 =>
+    have p3 := hL₂ (W.pj (N + m) lam) _ O P1 d1 d2 (fun ζ hζ z1 z2 =>
           by
           refine
             mem_at (m + 1) hm _ (up₁ _ yO le_rfl (dn_sub F X (N + m) 1 rfl _ ((dm ζ hζ _).2 z2)))
@@ -276,9 +242,7 @@ theorem pieces (A : Rz.Acc n t t' pr τ e x a) {θ C C₀ : ℝ} (hθ : 0 < θ) 
           have := (dm ζ hζ _).1 h5; linarith)
         (hl * I) (ya * I) (by rw [imh]; exact ⟨le_rfl, hly.le⟩)
         (by rw [imh]; exact ⟨hly.le, le_rfl⟩) (reh _ _)
-    have p2 :=
-      hP₂ φ Θ X W (N + m) lam hlam.1 O
-        (fun z hz h4 =>
+    have p2 := hP₂ φ Θ X W (N + m) lam hlam.1 O (fun z hz h4 =>
           by
           refine
             mem_at m hm.le z (up₁ z yO le_rfl (hst φ Θ X _ _ _ R₁ (D_mono (min_le_left _ _) hz)))

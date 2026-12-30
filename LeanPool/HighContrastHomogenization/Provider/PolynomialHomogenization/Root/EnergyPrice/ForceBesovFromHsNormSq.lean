@@ -90,8 +90,8 @@ theorem forceSobolevRegularity_of_hsNormSq_lt_top'
     (F : Vec d → Vec d)
     (hmem : MemLp F (2 : ℝ≥0∞) (normalizedCubeMeasure Q))
     (hFcube : MemVectorL2 (openCubeSet Q) F)
-    (hHs : hsNormSq (openCubeSet Q) sF.1 F < ⊤) :
-    Legacy.ForceSobolevRegularity Q sF.1 F := by
+    (hHs : hsNormSq (openCubeSet Q) sF.val F < ⊤) :
+    Legacy.ForceSobolevRegularity Q sF.val F := by
   intro i
   have hmemi : MemLp (fun x => F x i) (2 : ℝ≥0∞)
       (normalizedCubeMeasure Q) := by
@@ -103,16 +103,16 @@ theorem forceSobolevRegularity_of_hsNormSq_lt_top'
   refine ⟨hmemi, ?_⟩
   rw [Gagliardo.memWsp_iff]
   constructor
-  · exact scalarGagliardoKernel_aestronglyMeasurable' Q sF.1 F
+  · exact scalarGagliardoKernel_aestronglyMeasurable' Q sF.val F
       hmem.aestronglyMeasurable hFcubeMeas i
   · have hcoord :
-        (Gagliardo.cubeGagliardoESeminorm Q sF.1 (2 : ℝ≥0∞)
+        (Gagliardo.cubeGagliardoESeminorm Q sF.val (2 : ℝ≥0∞)
           (fun x => F x i)) ^ (2 : ℝ) ≤
           cubeCoordinateGagliardoPowerEnergy Q sF FiniteLpExponent.two F := by
       unfold cubeCoordinateGagliardoPowerEnergy
       exact Finset.single_le_sum (s := Finset.univ)
         (f := fun j : Fin d =>
-          (Gagliardo.cubeGagliardoESeminorm Q sF.1 (2 : ℝ≥0∞)
+          (Gagliardo.cubeGagliardoESeminorm Q sF.val (2 : ℝ≥0∞)
             (fun x => F x j)) ^ (2 : ℝ))
         (fun _j _ => zero_le)
         (Finset.mem_univ i)
@@ -134,21 +134,21 @@ theorem forceSobolevRegularity_of_hsNormSq_lt_top'
       Q sF FiniteLpExponent.two F hK
     have hfrac := cubeEuclideanWspESeminorm_two_sq_eq_fracSeminormSq
       Q sF F hFcube.aestronglyMeasurable
-    have hfrac_le : fracSeminormSq (openCubeSet Q) sF.1 F ≤
-        hsNormSq (openCubeSet Q) sF.1 F := by
+    have hfrac_le : fracSeminormSq (openCubeSet Q) sF.val F ≤
+        hsNormSq (openCubeSet Q) sF.val F := by
       unfold hsNormSq
       exact le_add_left le_rfl
     have hright :
         (d : ℝ≥0∞) * cubeEuclideanWspMetricComparisonConstant d
             FiniteLpExponent.two *
-          fracSeminormSq (openCubeSet Q) sF.1 F < ⊤ := by
+          fracSeminormSq (openCubeSet Q) sF.val F < ⊤ := by
       exact ENNReal.mul_lt_top
         (ENNReal.mul_lt_top (by simp)
           (cubeEuclideanWspMetricComparisonConstant_lt_top d
             FiniteLpExponent.two))
         (lt_of_le_of_lt hfrac_le hHs)
     have hpow :
-        (Gagliardo.cubeGagliardoESeminorm Q sF.1 (2 : ℝ≥0∞)
+        (Gagliardo.cubeGagliardoESeminorm Q sF.val (2 : ℝ≥0∞)
           (fun x => F x i)) ^ (2 : ℝ) < ⊤ := by
       refine lt_of_le_of_lt (hcoord.trans (hamb.trans ?_)) hright
       calc
@@ -162,7 +162,7 @@ theorem forceSobolevRegularity_of_hsNormSq_lt_top'
           mul_le_mul_right heuc _
         _ = (d : ℝ≥0∞) *
             cubeEuclideanWspMetricComparisonConstant d FiniteLpExponent.two *
-              fracSeminormSq (openCubeSet Q) sF.1 F := by
+              fracSeminormSq (openCubeSet Q) sF.val F := by
           norm_num only [FiniteLpExponent.two_exponent, ENNReal.toReal_ofNat]
           rw [ENNReal.rpow_two, hfrac]
           ring_nf

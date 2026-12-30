@@ -71,7 +71,7 @@ theorem actualTopBoundary_summand
       else 0 := by
   by_cases hfacet : a.IsFacet (c : BarredPermutation p)
   · simpa [hfacet] using
-      signedIncidence_mul_orientedTopCoefficient hp hfacet c.2
+      signedIncidence_mul_orientedTopCoefficient hp hfacet c.property
   · simp [hfacet, signedIncidence_of_not_facet]
 
 /-- The genuine boundary coefficient is the extension multiplicity times one common orientation
@@ -150,7 +150,7 @@ theorem bars_eq_singleton_facetBar
 noncomputable def facetLeftSize
     (hp : Nat.Prime p) (a : BarredPermutation p)
     (ha : a.dualDimension = p - 2) : Nat :=
-  (facetBar hp a ha).1 + 1
+  (facetBar hp a ha).val + 1
 
 @[simp] theorem facetLeftSize_pos
     (hp : Nat.Prime p) (a : BarredPermutation p)
@@ -163,14 +163,14 @@ noncomputable def facetLeftSize
     (ha : a.dualDimension = p - 2) :
     facetLeftSize hp a ha < p := by
   unfold facetLeftSize
-  have hbar := (facetBar hp a ha).2
+  have hbar := (facetBar hp a ha).isLt
   omega
 
 /-- Labels in the first ordered block, expressed directly by their rank before the unique bar. -/
 def FirstBlockLabel
     (hp : Nat.Prime p) (a : BarredPermutation p)
     (ha : a.dualDimension = p - 2) :=
-  {i : Fin p // (a.rank i).1 < facetLeftSize hp a ha}
+  {i : Fin p // (a.rank i).val < facetLeftSize hp a ha}
 
 noncomputable instance (hp : Nat.Prime p) (a : BarredPermutation p)
     (ha : a.dualDimension = p - 2) : Fintype (FirstBlockLabel hp a ha) := by
@@ -183,9 +183,9 @@ noncomputable def firstBlockEquivFin
     (hp : Nat.Prime p) (a : BarredPermutation p)
     (ha : a.dualDimension = p - 2) :
     FirstBlockLabel hp a ha ≃ Fin (facetLeftSize hp a ha) where
-  toFun i := ⟨(a.rank i.1).1, i.2⟩
+  toFun i := ⟨(a.rank i.val).val, i.property⟩
   invFun j :=
-    ⟨a.rank.symm ⟨j.1, lt_trans j.2 (facetLeftSize_lt hp a ha)⟩, by
+    ⟨a.rank.symm ⟨j.val, lt_trans j.isLt (facetLeftSize_lt hp a ha)⟩, by
       simp⟩
   left_inv i := by
     apply Subtype.ext
@@ -215,8 +215,8 @@ noncomputable instance (a : BarredPermutation p) : DecidableEq (TopExtension a) 
     Fintype.card (TopExtension a) = topExtensionMultiplicity a := by
   classical
   let e : TopExtension a ≃ {c // c ∈ topExtensions a} :=
-    { toFun := fun c => ⟨c.1, (mem_topExtensions_iff a c.1).2 c.2⟩
-      invFun := fun c => ⟨c.1, (mem_topExtensions_iff a c.1).1 c.2⟩
+    { toFun := fun c => ⟨c.val, (mem_topExtensions_iff a c.val).2 c.property⟩
+      invFun := fun c => ⟨c.val, (mem_topExtensions_iff a c.val).1 c.property⟩
       left_inv := fun c => by cases c; rfl
       right_inv := fun c => by cases c; rfl }
   rw [topExtensionMultiplicity, Fintype.card_congr e, Fintype.card_coe]
@@ -227,7 +227,7 @@ noncomputable def firstBlockPositions
     (ha : a.dualDimension = p - 2)
     (c : BarredPermutation.TopCell p) : Finset (Fin p) :=
   Finset.univ.image fun i : FirstBlockLabel hp a ha =>
-    (c : BarredPermutation p).rank i.1
+    (c : BarredPermutation p).rank i.val
 
 @[simp] theorem card_firstBlockPositions
     (hp : Nat.Prime p) (a : BarredPermutation p)
@@ -247,8 +247,8 @@ noncomputable def topExtensionToShuffle
     (hp : Nat.Prime p) (a : BarredPermutation p)
     (ha : a.dualDimension = p - 2) :
     TopExtension a → ShuffleIndex p (facetLeftSize hp a ha) :=
-  fun c => ⟨firstBlockPositions hp a ha c.1,
-    card_firstBlockPositions hp a ha c.1⟩
+  fun c => ⟨firstBlockPositions hp a ha c.val,
+    card_firstBlockPositions hp a ha c.val⟩
 
 /-- Exact finite combinatorial statement needed to identify every genuine facet boundary with a
 proper shuffle coefficient. -/

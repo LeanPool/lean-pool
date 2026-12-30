@@ -178,9 +178,9 @@ lemma of_local_inverse (c : Continuous p) (hs : Function.Surjective p)
   apply discreteTopology_of_isOpen_singleton_one
   rw [isOpen_iff_mem_nhds]
   rintro _ rfl
-  have t : Tendsto (fun x : p.ker => (x : G)) (𝓝 1) (𝓝 1) := continuous_subtype_val.continuousAt
+  have t : Tendsto (fun x : p.ker => (x : G)) (𝓝 1) (𝓝 1) := continuous_subtypeVal.continuousAt
   refine (t.eventually gl).mono (fun x hx => ?_)
-  have hx' : p x = 1 := x.2
+  have hx' : p x = 1 := x.property
   rw [hx', g1] at hx
   exact Subtype.ext hx.symm
 

@@ -135,7 +135,7 @@ theorem isBigO_main_aux
         simpa [Function.comp_def, hf₀.self_of_nhdsWithin (ψ.mapsTo hx)] using this
       _ =O[𝓝 x.2] (fun y ↦ ‖y - x.2‖ ^ (α : ℝ)) := by
         have := ψ.differentiableAt one_ne_zero hx |>.isBigO_sub |>.norm_norm
-          |>.rpow α.2.1 (by simp [EventuallyLE])
+          |>.rpow α.property.1 (by simp [EventuallyLE])
           |>.comp_tendsto (k := (x.1, ·)) (continuousAt_const.prodMk continuousAt_id)
         simpa [Function.comp_def, Prod.sub_def] using this
       _ = _ := by simp
@@ -186,7 +186,7 @@ theorem isBigO_main_aux
       exact hfk.self_of_nhdsWithin hmems |>.contDiffAt |>.eventually (by simp)
         |>.mono fun y hy ↦ hy.differentiableAt (by simp)
     apply isBigO_norm_rpow_add_one_of_fderiv_of_apply_eq_zero
-    · exact add_nonneg k.cast_nonneg α.2.1
+    · exact add_nonneg k.cast_nonneg α.property.1
     · filter_upwards [hφdiff, hψdiff, hfdiff] with y hφy hψy hfy
       exact .comp _ hfy <| .comp _ hψy <| .comp _ hφy (by fun_prop)
     · refine (φ.step_aux (f := (f <| ψ ·)) (k := k + 1) hx ?_ (by simp)).trans hkey
@@ -227,7 +227,7 @@ theorem _root_.Moreira2001.Atlas.isBigO_main_sub_of_fderiv_zero_right
     (fun y ↦ f (ψ (x.1, y)) - f (ψ x)) =O[𝓝 x.2] (fun y ↦ ‖y - x.2‖ ^ (k + 1 + α : ℝ)) := by
   rw [add_right_comm]
   apply sub_isBigO_norm_rpow_add_one_of_fderiv (f := fun y ↦ f (ψ (x.1, y)))
-  · exact add_nonneg k.cast_nonneg α.2.1
+  · exact add_nonneg k.cast_nonneg α.property.1
   · exact ψ.eventually_differentiableAt_comp hx hfk (by simp)
   · have hcontDiff := (hfk.self_of_nhdsWithin (ψ.mapsTo hx)).contDiffAt
     refine .trans ?_ (isBigO_main_inr hψ hx (hfk.mono fun y hy ↦ ?_) hf₀)
@@ -249,7 +249,7 @@ theorem _root_.Moreira2001.Atlas.isLittleO_main_sub_of_fderiv_zero_right
   have hcontDiff := (hfk.self_of_nhdsWithin (ψ.mapsTo hx)).contDiffAt
   apply sub_isLittleO_norm_rpow_add_one_of_fderiv_of_density_point
     (f := fun y ↦ f (ψ (x.1, y))) (μ := μH[dim ψ.Dom]) (s := {y | (x.1, y) ∈ closure ψ.set})
-  · exact add_nonneg k.cast_nonneg α.2.1
+  · exact add_nonneg k.cast_nonneg α.property.1
   · exact ψ.eventually_differentiableAt_comp hx hfk (by simp)
   · refine .trans ?_ (isBigO_main_inr hψ hx (hfk.mono fun y hy ↦ ?_) hf₀)
     · apply ψ.step_aux hx hcontDiff (by simp)

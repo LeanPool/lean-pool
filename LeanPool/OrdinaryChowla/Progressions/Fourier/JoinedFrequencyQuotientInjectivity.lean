@@ -57,7 +57,8 @@ theorem exists_bounded_frequency_direction {ι V : Type*} [AddCommGroup V] [Modu
   let v := c • b i
   have hc : RationalHeightLE c H := (hheight i).inv hi
   have hcoord (j : ι) : b.repr v j = if i = j then c else 0 := by
-    simp only [v, map_smul, Finsupp.smul_apply, Basis.repr_self, Finsupp.single_apply, smul_eq_mul]
+    simp only [v, map_smul, smul_apply, Basis.repr_self, Finsupp.single_apply, smul_eq_mul,
+      eq_comm (a := j) (b := i)]
     split_ifs <;> simp
   refine ⟨v, c.den, c.den_pos, hc.2, ?_, ?_, ?_⟩
   · change η (c • b i) = 1
@@ -159,7 +160,7 @@ theorem frequencyKernel_spanning_height (b : Basis ι ℚ V) (η : V →ₗ[ℚ]
     ∀ i j, RationalHeightLE (b.repr (b i - η (b i) • v) j) (2 * H ^ 2) := by
   classical
   intro i j
-  rw [map_sub, Finsupp.sub_apply, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [map_sub, sub_apply, map_smul, smul_apply, smul_eq_mul]
   have hbase : RationalHeightLE (b.repr (b i) j) 1 := by
     rw [Basis.repr_self, Finsupp.single_apply]
     split_ifs

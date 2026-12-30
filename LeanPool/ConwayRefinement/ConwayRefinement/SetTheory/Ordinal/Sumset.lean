@@ -49,7 +49,7 @@ private theorem orderType_le_of_forall_inter_Iio_lt (hs : s.IsPWO) {o : Ordinal}
   let x : s := Ordinal.enum (· < ·) ⟨c, hc'⟩
   have hxRank : Ordinal.typein (· < · : s → s → Prop) x = c :=
     Ordinal.typein_enum _ hc'
-  simpa only [orderType_inter_Iio_eq_typein hs x.2, hxRank] using h x.1 x.2
+  simpa only [orderType_inter_Iio_eq_typein hs x.property, hxRank] using h x.val x.property
 
 private theorem exists_naturalAdd_split (hs : s.IsPWO) (hzero : hs.orderType ≠ 0)
     (hnot : ¬Ordinal.IsPrincipal (· + ·) hs.orderType) :
@@ -72,15 +72,15 @@ private theorem exists_naturalAdd_split (hs : s.IsPWO) (hzero : hs.orderType ≠
     (orderType_eq_typeLT_of_orderIso hs (OrderIso.refl s)).symm
   have hp_type : p < typeLT s := hp_lt.trans_eq hType.symm
   let x : s := Ordinal.enum (· < ·) ⟨p, hp_type⟩
-  let s₀ : Set α := s ∩ Set.Iio x.1
-  let s₁ : Set α := s ∩ Set.Ici x.1
+  let s₀ : Set α := s ∩ Set.Iio x.val
+  let s₁ : Set α := s ∩ Set.Ici x.val
   let hs₀ : s₀.IsPWO := hs.mono Set.inter_subset_left
   let hs₁ : s₁.IsPWO := hs.mono Set.inter_subset_left
   have hs₀_orderType : hs₀.orderType = p := by
-    rw [orderType_inter_Iio_eq_typein hs x.2]
+    rw [orderType_inter_Iio_eq_typein hs x.property]
     exact Ordinal.typein_enum _ hp_type
   have hsplit : hs₀.orderType + hs₁.orderType = hs.orderType :=
-    orderType_inter_Iio_add_inter_Ici hs x.2
+    orderType_inter_Iio_add_inter_Ici hs x.property
   have hs₁_orderType : hs₁.orderType = hs.orderType - p := by
     rw [hs₀_orderType] at hsplit
     exact (Ordinal.sub_eq_of_add_eq hsplit).symm
@@ -109,7 +109,7 @@ private theorem exists_naturalAdd_split (hs : s.IsPWO) (hzero : hs.orderType ≠
   constructor
   · rintro (⟨hz, -⟩ | ⟨hz, -⟩) <;> exact hz
   · intro hz
-    exact (lt_or_ge z x.1).imp (And.intro hz) (And.intro hz)
+    exact (lt_or_ge z x.val).imp (And.intro hz) (And.intro hz)
 
 /-- Covering a proper initial segment of a sumset: every element of `s + t` below `x + y` lies in
 `(s ∩ Iio x) + t` or in `s + (t ∩ Iio y)`. -/

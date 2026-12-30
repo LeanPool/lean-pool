@@ -132,7 +132,7 @@ theorem diagMap_apply (a : Fin d → ℝ) (z : Fin d → ℝ) : diagMap a z = fu
 
 /-- The determinant of the diagonal map is `∏_i a_i`. -/
 theorem det_diagMap (a : Fin d → ℝ) : LinearMap.det (diagMap a) = ∏ i, a i := by
-  rw [diagMap, LinearMap.det_toLin', Matrix.det_diagonal]
+  rw [diagMap, Matrix.toLin'_apply', Matrix.det_mulVecLin, Matrix.det_diagonal]
 
 /-- For nonzero `a_i` the diagonal map is a measurable equivalence. -/
 noncomputable def diagEquiv {a : Fin d → ℝ} (ha : ∀ i, a i ≠ 0) : (Fin d → ℝ) ≃ᵐ (Fin d → ℝ) :=

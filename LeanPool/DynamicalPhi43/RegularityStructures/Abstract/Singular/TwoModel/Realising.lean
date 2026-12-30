@@ -50,12 +50,13 @@ theorem intSum_pairVec (I : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)) (a : NonPoly 
 theorem regPi_modelSum_intSum_inl (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.IsPolyCompatible P)
     (x : ParabolicSpace) (j : NonPoly P) (t : ℝ) (z : ParabolicSpace) :
     (modelSum (lam := lam) h₁ h₂).regPi x (intSum P I (Pi.single (Sum.inl j) 1)) t z =
-      lam⁻¹ * (M₁.regPi x (I (Pi.single j.1 1)) t z - M₂.regPi x (I (Pi.single j.1 1)) t z) := by
-  have e1 : M₁.regPi x (extendNP P (restrictNP P (I (Pi.single j.1 1)))) t z -
-      M₂.regPi x (extendNP P (restrictNP P (I (Pi.single j.1 1)))) t z =
-      M₁.regPi x (I (Pi.single j.1 1)) t z - M₂.regPi x (I (Pi.single j.1 1)) t z := by
+      lam⁻¹ *
+        (M₁.regPi x (I (Pi.single j.val 1)) t z - M₂.regPi x (I (Pi.single j.val 1)) t z) := by
+  have e1 : M₁.regPi x (extendNP P (restrictNP P (I (Pi.single j.val 1)))) t z -
+      M₂.regPi x (extendNP P (restrictNP P (I (Pi.single j.val 1)))) t z =
+      M₁.regPi x (I (Pi.single j.val 1)) t z - M₂.regPi x (I (Pi.single j.val 1)) t z := by
     have := congrArg (fun F : parabolicSemigroup.distributions => (F : ℝ → ParabolicSpace → ℝ) t z)
-      (pi_sub_extendNP_restrictNP h₁ h₂ x (I (Pi.single j.1 1)))
+      (pi_sub_extendNP_restrictNP h₁ h₂ x (I (Pi.single j.val 1)))
     simpa [Model.regPi] using this
   rw [single_inl, intSum_pairVec, extendNP_single, regPi_modelSum_pairVec, e1]
   simp [Model.regPi]

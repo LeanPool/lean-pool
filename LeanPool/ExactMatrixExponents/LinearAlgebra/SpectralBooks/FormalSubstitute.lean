@@ -29,7 +29,7 @@ private theorem registerPolynomial_substitute_all {r s : ℕ} (p : Program F I r
       ((p.substitute q inputs).oldOutput i) = registerPolynomial p i) ∧
     (∀ i, registerPolynomial (p.substitute q inputs).program
       ((p.substitute q inputs).output i) =
-      bind₁ (fun j => registerPolynomial p (inputs j)) (registerPolynomial q i)) := by
+      aeval (fun j => registerPolynomial p (inputs j)) (registerPolynomial q i)) := by
   induction q with
   | nil => exact ⟨fun _ => rfl, fun i => i.elim0⟩
   | step q g ih =>
@@ -40,10 +40,10 @@ private theorem registerPolynomial_substitute_all {r s : ℕ} (p : Program F I r
     · intro i
       cases g <;> refine Fin.cases ?_ (fun j => hnew j) i
       case literal value =>
-        change C value = bind₁ _ (C value)
-        rw [bind₁_C_right]
+        change C value = aeval _ (C value)
+        rw [aeval_C, algebraMap_eq]
       case input index =>
-        rw [registerPolynomial_zero, gatePolynomial, bind₁_X_right]
+        rw [registerPolynomial_zero, gatePolynomial, aeval_X]
         exact hold (inputs index)
       case add left right =>
         rw [registerPolynomial_zero, gatePolynomial, map_add]
@@ -59,7 +59,7 @@ private theorem registerPolynomial_substitute_all {r s : ℕ} (p : Program F I r
 theorem registerPolynomial_substitute {r s : ℕ} (p : Program F I r)
     (q : Program F J s) (inputs : J → Fin r) (j : Fin s) :
     registerPolynomial (p.substitute q inputs).program ((p.substitute q inputs).output j) =
-      bind₁ (fun i => registerPolynomial p (inputs i)) (registerPolynomial q j) :=
+      aeval (fun i => registerPolynomial p (inputs i)) (registerPolynomial q j) :=
   (registerPolynomial_substitute_all p q inputs).2 j
 
 end SpectralBooks

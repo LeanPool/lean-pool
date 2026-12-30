@@ -158,20 +158,20 @@ theorem orderType_eq_add_iff (hs : s.IsPWO) (a b : Ordinal.{u}) :
       OrderIso.ofRelIsoLT (Classical.choice (Ordinal.type_eq.mp htypes))
     let left : a.ToType ↪o α :=
       OrderEmbedding.ofStrictMono
-        (fun x ↦ (e.symm (Sum.inlₗ x)).1)
+        (fun x ↦ (e.symm (Sum.inlₗ x)).val)
         (fun _ _ hxy ↦ e.symm.strictMono (Sum.Lex.inl_strictMono hxy))
     let right : b.ToType ↪o α :=
       OrderEmbedding.ofStrictMono
-        (fun x ↦ (e.symm (Sum.inrₗ x)).1)
+        (fun x ↦ (e.symm (Sum.inrₗ x)).val)
         (fun _ _ hxy ↦ e.symm.strictMono (Sum.Lex.inr_strictMono hxy))
     let s₀ : Set α := Set.range left
     let s₁ : Set α := Set.range right
     have hs₀s : s₀ ⊆ s := by
       rintro x ⟨y, rfl⟩
-      exact (e.symm (Sum.inlₗ y)).2
+      exact (e.symm (Sum.inlₗ y)).property
     have hs₁s : s₁ ⊆ s := by
       rintro x ⟨y, rfl⟩
-      exact (e.symm (Sum.inrₗ y)).2
+      exact (e.symm (Sum.inrₗ y)).property
     let hs₀ : s₀.IsPWO := hs.mono hs₀s
     let hs₁ : s₁.IsPWO := hs.mono hs₁s
     have hs₀type : hs₀.orderType = a := by
@@ -189,13 +189,13 @@ theorem orderType_eq_add_iff (hs : s.IsPWO) (a b : Ordinal.{u}) :
         rcases heq : e ⟨x, hx⟩ with y | y
         · left
           refine ⟨y, ?_⟩
-          change (e.symm (Sum.inlₗ y)).1 = x
+          change (e.symm (Sum.inlₗ y)).val = x
           have h := e.symm_apply_apply ⟨x, hx⟩
           rw [heq] at h
           exact congrArg Subtype.val h
         · right
           refine ⟨y, ?_⟩
-          change (e.symm (Sum.inrₗ y)).1 = x
+          change (e.symm (Sum.inrₗ y)).val = x
           have h := e.symm_apply_apply ⟨x, hx⟩
           rw [heq] at h
           exact congrArg Subtype.val h
@@ -203,15 +203,15 @@ theorem orderType_eq_add_iff (hs : s.IsPWO) (a b : Ordinal.{u}) :
     exact ⟨s₀, s₁, hs₀, hs₁, hs₀s, hs₁s, hbefore, hs₀type, hs₁type, hunion⟩
   · rintro ⟨s₀, s₁, hs₀, hs₁, hs₀s, hs₁s, hbefore, hs₀type, hs₁type, hunion⟩
     let f : s₀ ⊕ₗ s₁ → s
-      | Sum.inlₗ x => ⟨x, hs₀s x.2⟩
-      | Sum.inrₗ x => ⟨x, hs₁s x.2⟩
+      | Sum.inlₗ x => ⟨x, hs₀s x.property⟩
+      | Sum.inrₗ x => ⟨x, hs₁s x.property⟩
     have hf : StrictMono f := by
       intro x y hxy
       rcases x with x | x <;> rcases y with y | y
       · have hxy' : x < y :=
           (Sum.Lex.inl_lt_inl_iff (α := s₀) (β := s₁)).mp hxy
         exact hxy'
-      · exact hbefore x x.2 y y.2
+      · exact hbefore x x.property y y.property
       · exact (Sum.Lex.not_inr_lt_inl hxy).elim
       · have hxy' : x < y :=
           (Sum.Lex.inr_lt_inr_iff (α := s₀) (β := s₁)).mp hxy
@@ -284,24 +284,24 @@ private def belowRelIso {x : α} (hx : x ∈ s) :
     Subrel (· < ·) (· ∈ s ∩ Set.Iio x) ≃r
       Subrel (Subrel (· < ·) (· ∈ s))
         (Subrel (· < ·) (· ∈ s) · ⟨x, hx⟩) where
-  toFun a := ⟨⟨a.1, a.2.1⟩, a.2.2⟩
-  invFun a := ⟨a.1.1, a.1.2, a.2⟩
+  toFun a := ⟨⟨a.val, a.property.1⟩, a.property.2⟩
+  invFun a := ⟨a.val.val, a.val.property, a.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_rel_iff' := Iff.rfl
 
 private def interIioOrderIso {x : α} (hx : x ∈ s) :
     ↥(s ∩ Set.Iio x) ≃o Set.Iio (⟨x, hx⟩ : s) where
-  toFun z := ⟨⟨z.1, z.2.1⟩, z.2.2⟩
-  invFun z := ⟨z.1.1, z.1.2, z.2⟩
+  toFun z := ⟨⟨z.val, z.property.1⟩, z.property.2⟩
+  invFun z := ⟨z.val.val, z.val.property, z.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_rel_iff' := Iff.rfl
 
 private def interIciOrderIso {x : α} (hx : x ∈ s) :
     ↥(s ∩ Set.Ici x) ≃o Set.Ici (⟨x, hx⟩ : s) where
-  toFun z := ⟨⟨z.1, z.2.1⟩, z.2.2⟩
-  invFun z := ⟨z.1.1, z.1.2, z.2⟩
+  toFun z := ⟨⟨z.val, z.property.1⟩, z.property.2⟩
+  invFun z := ⟨z.val.val, z.val.property, z.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_rel_iff' := Iff.rfl
@@ -342,7 +342,7 @@ theorem exists_orderType_inter_Iio_eq (hs : s.IsPWO) {k : Ordinal.{u}}
   have htype : k < Ordinal.type (· < · : s → s → Prop) := by
     rwa [← hs.orderType_eq_typeLT_of_orderIso (OrderIso.refl s)]
   obtain ⟨y, hy⟩ := Ordinal.typein_surj (· < · : s → s → Prop) htype
-  exact ⟨y.1, y.2, (orderType_inter_Iio_eq_typein hs y.2).trans (by simpa using hy)⟩
+  exact ⟨y.val, y.property, (orderType_inter_Iio_eq_typein hs y.property).trans (by simpa using hy)⟩
 
 /-- The part of a partially well-ordered set strictly below one of its elements has strictly smaller
 order type. -/
@@ -371,25 +371,25 @@ theorem orderType_le_of_forall_inter_Iic_lt (hs : s.IsPWO) {o : Ordinal}
   let := isWellOrder hs
   obtain ⟨x, hx⟩ :=
     Ordinal.typein_surj (Subrel (· < ·) (· ∈ s)) ho
-  let hbelow := hs.mono (s := s ∩ Set.Iio x.1) Set.inter_subset_left
+  let hbelow := hs.mono (s := s ∩ Set.Iio x.val) Set.inter_subset_left
   let := isWellOrder hbelow
   have hiio :
-      (hs.mono (s := s ∩ Set.Iio x.1) Set.inter_subset_left).orderType = o := by
+      (hs.mono (s := s ∩ Set.Iio x.val) Set.inter_subset_left).orderType = o := by
     calc
       hbelow.orderType = Ordinal.type
           (Subrel (Subrel (· < ·) (· ∈ s))
             (Subrel (· < ·) (· ∈ s) · x)) :=
-        (belowRelIso x.2).ordinalType_congr
+        (belowRelIso x.property).ordinalType_congr
       _ = Ordinal.typein (Subrel (· < ·) (· ∈ s)) x :=
         Ordinal.type_subrel _ _
       _ = o := hx
-  have hsubset : s ∩ Set.Iio x.1 ⊆ s ∩ Set.Iic x.1 := by
+  have hsubset : s ∩ Set.Iio x.val ⊆ s ∩ Set.Iic x.val := by
     intro y hy
     exact ⟨hy.1, hy.2.le⟩
   have hmono :=
-    (hs.mono (s := s ∩ Set.Iio x.1) Set.inter_subset_left).orderType_mono
-      (hs.mono (s := s ∩ Set.Iic x.1) Set.inter_subset_left) hsubset
-  exact (not_lt_of_ge (hiio ▸ hmono)) (h x.1 x.2)
+    (hs.mono (s := s ∩ Set.Iio x.val) Set.inter_subset_left).orderType_mono
+      (hs.mono (s := s ∩ Set.Iic x.val) Set.inter_subset_left) hsubset
+  exact (not_lt_of_ge (hiio ▸ hmono)) (h x.val x.property)
 
 /-- If the ordinary order type is a limit ordinal, every member has a strictly larger member. -/
 theorem exists_gt_of_isSuccLimit_orderType
@@ -405,7 +405,7 @@ theorem exists_gt_of_isSuccLimit_orderType
     Ordinal.isSuccPrelimit_type_lt_iff.mp hprelimit
   obtain ⟨y, hxy⟩ : ∃ y : s, (⟨x, hx⟩ : s) < y :=
     exists_gt (⟨x, hx⟩ : s)
-  exact ⟨y.1, y.2, hxy⟩
+  exact ⟨y.val, y.property, hxy⟩
 
 /-- A nonempty partially well-ordered set with no maximum has successor-limit order type. This is
 the converse of `Set.IsPWO.exists_gt_of_isSuccLimit_orderType`. -/
@@ -586,15 +586,15 @@ theorem orderType_union_le_naturalAdd (hs : s.IsPWO) (ht : t.IsPWO) :
     · exact add_lt_add_of_le_of_lt hsle
         (NatOrdinal.of.strictMono (orderType_inter_Iio_lt ht hxt))
   let rank (x : ↥(s ∪ t)) : total.val.ToType :=
-    Ordinal.ToType.mk ⟨(rankS x.1 + rankT x.1).val,
-      NatOrdinal.val.lt_iff_lt.mpr (rank_lt_total x.1 x.2)⟩
+    Ordinal.ToType.mk ⟨(rankS x.val + rankT x.val).val,
+      NatOrdinal.val.lt_iff_lt.mpr (rank_lt_total x.val x.property)⟩
   have rank_strict {x y : ↥(s ∪ t)} (hxy : x < y) : rank x < rank y := by
-    have hsle : rankS x.1 ≤ rankS y.1 :=
+    have hsle : rankS x.val ≤ rankS y.val :=
       NatOrdinal.of.monotone (orderType_inter_Iio_mono hs hxy.le)
-    have htle : rankT x.1 ≤ rankT y.1 :=
+    have htle : rankT x.val ≤ rankT y.val :=
       NatOrdinal.of.monotone (orderType_inter_Iio_mono ht hxy.le)
-    have hsum : rankS x.1 + rankT x.1 < rankS y.1 + rankT y.1 := by
-      rcases x.2 with hxs | hxt
+    have hsum : rankS x.val + rankT x.val < rankS y.val + rankT y.val := by
+      rcases x.property with hxs | hxt
       · exact add_lt_add_of_lt_of_le
           (NatOrdinal.of.strictMono
             (orderType_inter_Iio_lt_inter_Iio hs hxs hxy)) htle

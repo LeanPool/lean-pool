@@ -28,10 +28,10 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem P4120T1DiamondGeometry
-    (K : DiamondParameter) (hK : 1 < K.1)
+    (K : DiamondParameter) (hK : 1 < K.val)
     (T : ProtoTile) (S : Fin 3 → Bool → ProtoTile) (u : GaussianInt)
-    (hcells : T.cells = (TileTranslation (DiamondTile K.1) u).cells)
-    (hanchor : T.cells = ∅ → T.anchor = (TileTranslation (DiamondTile K.1) u).anchor)
+    (hcells : T.cells = (TileTranslation (DiamondTile K.val) u).cells)
+    (hanchor : T.cells = ∅ → T.anchor = (TileTranslation (DiamondTile K.val) u).anchor)
     (hS : ∀ i s, BandSubtileOccurrence (DiamondRecursiveQuadruple K) T i s (S i s))
     (x : GaussianInt) (hx : x ∈ FootprintVertices T)
     (hxb : x ∉ BoundaryFootprintVertices T) :
@@ -39,7 +39,7 @@ theorem P4120T1DiamondGeometry
     let k := Nat.card {a : Fin 3 × Bool // x ∈ BoundaryFootprintVertices (S a.1 a.2)}
     (k = 2 → y ∈ DiamondVertexDomains K true ∧ Even (y.re + y.im) ∧
       (y.re = 0 ↔ GaussianRealPoint x = TileCentroid T) ∧
-      (GaussianRealPoint x = TileCentroid T ↔ K.1 = 2)) ∧
+      (GaussianRealPoint x = TileCentroid T ↔ K.val = 2)) ∧
     k ≠ 3 ∧
     (k = 4 → y ∈ DiamondVertexDomains K true ∧ ¬ Even (y.re + y.im) ∧
       y.re ≠ 0 ∧ GaussianRealPoint x ≠ TileCentroid T) ∧
@@ -60,19 +60,19 @@ theorem P4120T1DiamondGeometry
     · intro hy
       exact ⟨y, hy, sub_add_cancel x u⟩
   have rootObs := ProtoTileObservableExtensionality T
-    (TileTranslation (DiamondTile K.1) u) hcells hanchor
-  have hyFoot : y ∈ FootprintVertices (DiamondTile K.1) := by
+    (TileTranslation (DiamondTile K.val) u) hcells hanchor
+  have hyFoot : y ∈ FootprintVertices (DiamondTile K.val) := by
     apply (translated_mem _).mp
-    rw [← (TileTranslationFormulas (DiamondTile K.1) u).2.2.2.2.2.1,
+    rw [← (TileTranslationFormulas (DiamondTile K.val) u).2.2.2.2.2.1,
       ← rootObs.1]
     exact hx
-  have hyNo : y ∉ BoundaryFootprintVertices (DiamondTile K.1) := by
+  have hyNo : y ∉ BoundaryFootprintVertices (DiamondTile K.val) := by
     intro hy
     apply hxb
-    rw [rootObs.2.1, (TileTranslationFormulas (DiamondTile K.1) u).2.2.2.2.2.2.2.1]
+    rw [rootObs.2.1, (TileTranslationFormulas (DiamondTile K.val) u).2.2.2.2.2.2.2.1]
     exact (translated_mem _).mpr hy
-  have incidence := P4194T1DiamondVertexIncidence K.1 K.2 y
-  have rootCells : ∀ j : Fin 4, LatticeVertexIncidentCell y j ∈ DiamondCellDomain K.1 := by
+  have incidence := P4194T1DiamondVertexIncidence K.val K.property y
+  have rootCells : ∀ j : Fin 4, LatticeVertexIncidentCell y j ∈ DiamondCellDomain K.val := by
     intro j
     by_contra hj
     exact hyNo (incidence.2.mpr ⟨incidence.1.mp hyFoot, j, hj⟩)
@@ -85,15 +85,15 @@ theorem P4120T1DiamondGeometry
     intro i s
     have hs := hS i s
     have hc := (BandSubtileOccurrenceTranslation
-      (DiamondRecursiveQuadruple K) (DiamondTile K.1) (C i s) i s u).mp (hCocc i s)
+      (DiamondRecursiveQuadruple K) (DiamondTile K.val) (C i s) i s u).mp (hCocc i s)
     have hcent : TileCentroid (S i s) = TileCentroid (TileTranslation (C i s) u) := by
       have hoff := hs.2.2.trans hc.2.2.symm
       calc
         TileCentroid (S i s) =
             (TileCentroid (S i s) - TileCentroid T) + TileCentroid T := by abel
         _ = (TileCentroid (TileTranslation (C i s) u) -
-              TileCentroid (TileTranslation (DiamondTile K.1) u)) +
-              TileCentroid (TileTranslation (DiamondTile K.1) u) := by
+              TileCentroid (TileTranslation (DiamondTile K.val) u)) +
+              TileCentroid (TileTranslation (DiamondTile K.val) u) := by
           rw [hoff, rootObs.2.2.2.2]
         _ = TileCentroid (TileTranslation (C i s) u) := by abel
     obtain ⟨heq, ha⟩ := BandPrototileCentroidUnique
@@ -113,8 +113,8 @@ theorem P4120T1DiamondGeometry
       y ∈ BoundaryFootprintVertices (C a.1 a.2)} := by
     apply Nat.card_congr
     refine {
-      toFun := fun a => ⟨a.1, (childBd a.1.1 a.1.2).mp a.2⟩
-      invFun := fun a => ⟨a.1, (childBd a.1.1 a.1.2).mpr a.2⟩
+      toFun := fun a => ⟨a.val, (childBd a.val.1 a.val.2).mp a.property⟩
+      invFun := fun a => ⟨a.val, (childBd a.val.1 a.val.2).mpr a.property⟩
       left_inv := ?_
       right_inv := ?_ }
     · intro a
@@ -122,34 +122,34 @@ theorem P4120T1DiamondGeometry
     · intro a
       rfl
   obtain ⟨htwo, hthree, hfour, _, _, hdes⟩ :=
-    P4194T1DiamondBoundaryLedger K.1 hK C h00 h01 h10 h11 h2f h2t y rootCells
+    P4194T1DiamondBoundaryLedger K.val hK C h00 h01 h10 h11 h2f h2t y rootCells
   rw [← hcount] at htwo hthree hfour hdes
-  have hcent : TileCentroid T = ((u.re : Real), (K.1 : Real) + (u.im : Real)) := by
-    rw [rootObs.2.2.2.2, (TileTranslationFormulas (DiamondTile K.1) u).2.2.2.2.1,
-      P4194T1DiamondCentroid K.1 K.2]
+  have hcent : TileCentroid T = ((u.re : Real), (K.val : Real) + (u.im : Real)) := by
+    rw [rootObs.2.2.2.2, (TileTranslationFormulas (DiamondTile K.val) u).2.2.2.2.1,
+      P4194T1DiamondCentroid K.val K.property]
     simp only [zero_add]
   have hxr : x.re = y.re + u.re := by dsimp [y]; simp
   have hxi : x.im = y.im + u.im := by dsimp [y]; simp
   have pointCent : GaussianRealPoint x = TileCentroid T ↔
-      y.re = 0 ∧ y.im = (K.1 : Int) := by
+      y.re = 0 ∧ y.im = (K.val : Int) := by
     rw [hcent]
     simp only [GaussianRealPoint, Prod.mk.injEq]
     constructor
     · rintro ⟨hr, hi⟩
       have hr' : x.re = u.re := by exact_mod_cast hr
-      have hi' : x.im = (K.1 : Int) + u.im := by exact_mod_cast hi
+      have hi' : x.im = (K.val : Int) + u.im := by exact_mod_cast hi
       constructor <;> omega
     · rintro ⟨hr, hi⟩
       have hr' : x.re = u.re := by omega
-      have hi' : x.im = (K.1 : Int) + u.im := by omega
+      have hi' : x.im = (K.val : Int) + u.im := by omega
       constructor
       · exact_mod_cast hr'
       · exact_mod_cast hi'
-  have inner (hb : y.im = (K.1 : Int))
-      (ha : y.re = (K.1 : Int) - 2 ∨ y.re = -((K.1 : Int) - 2) ∨
-        y.re = (K.1 : Int) - 1 ∨ y.re = -((K.1 : Int) - 1)) :
+  have inner (hb : y.im = (K.val : Int))
+      (ha : y.re = (K.val : Int) - 2 ∨ y.re = -((K.val : Int) - 2) ∨
+        y.re = (K.val : Int) - 1 ∨ y.re = -((K.val : Int) - 1)) :
       y ∈ DiamondVertexDomains K true := by
-    change Int.natAbs y.re + Int.natAbs (y.im - (K.1 : Int)) ≤ K.1 - 1
+    change Int.natAbs y.re + Int.natAbs (y.im - (K.val : Int)) ≤ K.val - 1
     rw [hb, sub_self, Int.natAbs_zero, Nat.add_zero]
     rcases ha with ha | ha | ha | ha <;> rw [ha] <;> omega
   refine ⟨?_, hthree, ?_, ?_⟩
@@ -157,9 +157,9 @@ theorem P4120T1DiamondGeometry
     obtain ⟨hb, ha⟩ := htwo.mp hk
     have heven : Even (y.re + y.im) := by
       rcases ha with ha | ha
-      · exact ⟨(K.1 : Int) - 1, by rw [ha, hb]; omega⟩
+      · exact ⟨(K.val : Int) - 1, by rw [ha, hb]; omega⟩
       · exact ⟨1, by rw [ha, hb]; omega⟩
-    have hz : y.re = 0 ↔ K.1 = 2 := by
+    have hz : y.re = 0 ↔ K.val = 2 := by
       rcases ha with ha | ha <;> rw [ha] <;> omega
     have hc : GaussianRealPoint x = TileCentroid T ↔ y.re = 0 := by
       rw [pointCent]
@@ -205,10 +205,10 @@ theorem P4120T1DiamondGeometry
                 add_assoc, add_comm, add_left_comm] using hall 2)
             · exact ho (by simpa [LatticeVertexIncidentCell, hy] using hall 3)
       have hpos : 0 < ((DiamondRecursiveQuadruple K) (Fin.succ 2)).1 := by
-        change (0 : Int) < ((2 * (K.1 - 1) * K.1 : Nat) : Int)
-        have hKm : 0 < K.1 - 1 := by omega
-        have hNat : 0 < 2 * (K.1 - 1) * K.1 :=
-          Nat.mul_pos (Nat.mul_pos (by decide) hKm) K.2
+        change (0 : Int) < ((2 * (K.val - 1) * K.val : Nat) : Int)
+        have hKm : 0 < K.val - 1 := by omega
+        have hNat : 0 < 2 * (K.val - 1) * K.val :=
+          Nat.mul_pos (Nat.mul_pos (by decide) hKm) K.property
         exact_mod_cast hNat
       exact Or.inr ⟨2, s, hpos, (childFoot 2 s).mpr hf,
         fun hb => hn ((childBd 2 s).mp hb)⟩

@@ -49,7 +49,7 @@ def lowerStaircaseIndex (hp : Nat.Prime p) : Fin p :=
     omega⟩
 
 @[simp] theorem lowerStaircaseIndex_val (hp : Nat.Prime p) :
-    (lowerStaircaseIndex hp).1 = p - 1 := rfl
+    (lowerStaircaseIndex hp).val = p - 1 := rfl
 
 /-- In an unrefined staircase simplex, a facet is entirely at time zero only when it is the
 final facet of the final staircase simplex. -/
@@ -64,22 +64,22 @@ theorem lowerStaircaseFacet_indices
         by_contra hne
         have hlast := h (Fin.last n)
         rw [Fin.succAbove_ne_last_last hne] at hlast
-        have hlt : k.1 < (Fin.last (n + 1)).1 := by simpa using k.2
+        have hlt : k.val < (Fin.last (n + 1)).val := by simpa using k.isLt
         rw [staircaseTime_upper k (Fin.last (n + 1)) hlt] at hlast
         exact (by decide : (1 : Fin 2) ≠ 0) hlast
       subst j
       have hlast := h (lowerStaircaseIndex hp)
-      have hle : (lowerStaircaseIndex hp).1 ≤ k.1 := by
+      have hle : (lowerStaircaseIndex hp).val ≤ k.val := by
         by_contra hnot
-        have hlt : k.1 <
-            ((Fin.last (n + 1)).succAbove (lowerStaircaseIndex hp)).1 := by
+        have hlt : k.val <
+            ((Fin.last (n + 1)).succAbove (lowerStaircaseIndex hp)).val := by
           simpa using Nat.lt_of_not_ge hnot
         rw [staircaseTime_upper k _ hlt] at hlast
         exact (by decide : (1 : Fin 2) ≠ 0) hlast
       have hk : k = lowerStaircaseIndex hp := by
         apply Fin.ext
         simpa [lowerStaircaseIndex] using
-          Nat.le_antisymm (Nat.le_of_lt_succ k.2) hle
+          Nat.le_antisymm (Nat.le_of_lt_succ k.isLt) hle
       exact ⟨hk, rfl⟩
 
 /-- In an unrefined staircase simplex, a facet is entirely at time one only when it is the initial
@@ -100,9 +100,9 @@ theorem upperStaircaseFacet_indices
       subst j
       let i : Fin (n + 1) := ⟨0, Nat.succ_pos n⟩
       have hone := h i
-      have hklt : k.1 < 1 := by
+      have hklt : k.val < 1 := by
         by_contra hnot
-        have hle : ((0 : Fin (n + 2)).succAbove i).1 ≤ k.1 := by
+        have hle : ((0 : Fin (n + 2)).succAbove i).val ≤ k.val := by
           simpa [i] using Nat.le_of_not_gt hnot
         rw [staircaseTime_lower k _ hle] at hone
         exact (by decide : (0 : Fin 2) ≠ 1) hone
@@ -208,11 +208,11 @@ theorem lowerOccurrence_isLower
   have ht := congrArg
     (fun z : Realization p × Set.Icc (0 : Real) 1 => z.2) h
   change (SubdivisionPrismCharts.vertex hp N L (lowerOccurrence hp N L q eta).1
-    ((lowerOccurrence hp N L q eta).2.succAbove i)).2.1 = 0
+    ((lowerOccurrence hp N L q eta).2.succAbove i)).2.val = 0
   calc
     _ = (lowerEndpointMap (endpointSpatialMap hp N L q eta)
         (SphereOddDegree.FiniteSimplex.vertex
-          (AffinePositiveRayBoundary.VertexMap.facetCoordinateIndex i))).2.1 :=
+          (AffinePositiveRayBoundary.VertexMap.facetCoordinateIndex i))).2.val :=
       congrArg Subtype.val ht
     _ = 0 := rfl
 
@@ -230,11 +230,11 @@ theorem upperOccurrence_isUpper
   have ht := congrArg
     (fun z : Realization p × Set.Icc (0 : Real) 1 => z.2) h
   change (SubdivisionPrismCharts.vertex hp N L (upperOccurrence hp N L q eta).1
-    ((upperOccurrence hp N L q eta).2.succAbove i)).2.1 = 1
+    ((upperOccurrence hp N L q eta).2.succAbove i)).2.val = 1
   calc
     _ = (upperEndpointMap (endpointSpatialMap hp N L q eta)
         (SphereOddDegree.FiniteSimplex.vertex
-          (AffinePositiveRayBoundary.VertexMap.facetCoordinateIndex i))).2.1 :=
+          (AffinePositiveRayBoundary.VertexMap.facetCoordinateIndex i))).2.val :=
       congrArg Subtype.val ht
     _ = 1 := rfl
 

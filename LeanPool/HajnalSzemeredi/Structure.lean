@@ -285,7 +285,7 @@ theorem exists_TU (h : Ctx G S P c r s lo hi) :
       · exact hWnot hp'
     have hTW : T G S P c lo W = ∅ := by
       by_contra hne
-      have hWNT : W ∈ NT := mem_filter.mpr ⟨hWacc, nonempty_iff_ne_empty.mpr hne⟩
+      have hWNT : W ∈ NT := mem_filter.mpr ⟨hWacc, Finset.nonempty_of_ne_empty hne⟩
       exact absurd (hmin W hWNT)
         (not_le.mpr (lt_of_le_of_lt (card_le_card hsub) (card_erase_lt_of_mem hW)))
     by_contra hnot

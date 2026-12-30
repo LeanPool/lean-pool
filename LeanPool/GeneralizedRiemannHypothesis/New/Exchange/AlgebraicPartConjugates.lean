@@ -27,13 +27,15 @@ seal Finset.univ Finset.sum Finset.prod
 `multiplierRatio` σ. -/
 lemma LValueData.map_trivialLift {P s} n [Fintype n] (S : LevelPlaces (E P s)) (hψ :
   IsEmpty S.TwistIndex) (σ : Gal(ℂ/K P)) : ∃ t l u, ‖t‖ = (√(P.bigOmega s))⁻¹ ∧ l ≠ 0 ∧ ∀ {X :
-  LValueData _ n} {e μ ψ m} is unr, X.1 = S → let Y := (mk X.1 (X.jetDeg <|
-    e.symm ·) μ ψ is X.one_lt_card unr); Fintype.card n = 2 * m → placePerm s σ = e → (∀ u, u.1.1 =
-    1 → μ.1 u = σ (X.μ.1 u)) → ∀ h i, σ ((P.jetScale s ^ (∑ τ, X.jetDeg τ) • X.trivialLift) h i) =
-    (t ^ ∑ τ, X.jetDeg τ) * (l * Y.auxPair.b.1 u) * multiplierRatio σ (onHom (s :=
+  LValueData _ n} {e μ ψ m} is unr, X.toLevelPlaces = S → let Y := (mk X.toLevelPlaces (X.jetDeg <|
+    e.symm ·) μ ψ is X.one_lt_card unr); Fintype.card n = 2 * m → placePerm s σ = e →
+    (∀ u, u.val.1 =
+    1 → μ.val u = σ (X.μ.val u)) → ∀ h i,
+    σ ((P.jetScale s ^ (∑ τ, X.jetDeg τ) • X.trivialLift) h i) =
+    (t ^ ∑ τ, X.jetDeg τ) * (l * Y.auxPair.b.val u) * multiplierRatio σ (onHom (s :=
     X.auxPair.signs) (s' := 1) (1, 1, h)).2 * Y.trivialLift h (i <| e.symm ·) := by
   choose t l z L T hl h1 _ using exists_semilinear_isJetConjugate ((stdSpace _ Unit).hom
-    (stdSpace _ n)) (R := S.places) (by grind [S.7.2]) σ
+    (stdSpace _ n)) (R := S.places) (by grind [S.apart.star_ne]) σ
   refine ⟨t, l, detFin 1 (scalarFin Unit z⁻¹), by simpa using congr(√$T), hl, ?_⟩
   as_aux_lemma =>
     introv a Y hm he hb
@@ -45,7 +47,8 @@ lemma LValueData.map_trivialLift {P s} n [Fintype n] (S : LevelPlaces (E P s)) (
       ↓Y.trivialLift_eq_stdClassSum_translate (scalarFin _ z⁻¹)]
     congr! 2 with g
     have := congr((schurJet
-      _ $((he ▸ h1) _ (pairWeilFinite _ _ 1 X.auxPair.b (g.out, h) X.auxPair.auxDatum).2) *ᵥ 1) i)
+      _ $((he ▸ h1) _ (pairWeilFinite _ _ 1 X.auxPair.b (g.out, h) X.auxPair.auxDatum).property) *ᵥ
+      1) i)
     rw [(_ : L _ = (_ : ℂ) • _), (_ : ∀ F, schurJet _ (.rename _ F) =
       (schurJet Y.auxPair.κ F).submatrix (e.piCongrLeft' _) (e.piCongrLeft' _)),
       submatrix_mulVec_equiv, schurJet_jetSeries_eq_smul Y.isLiftWeight] at this
@@ -63,7 +66,7 @@ lemma LValueData.map_trivialLift {P s} n [Fintype n] (S : LevelPlaces (E P s)) (
     simp only [map_smulₛₗ, snd_mul, ← one_mk_mul_one_mk, mul_apply_eq_comp, *, omega_mem_finitePart,
       smul_smul,
       AuxPair.auxDatum, places_levelModulus, liftFn_eq_residueDatum, isSchwartzBruhat_residueDatum _
-      X.apart.2, name_mem_finitePart _ _ vacElem_mem_finitePart, pairChar_apply, map_mul]
+      X.apart.star_ne, name_mem_finitePart _ _ vacElem_mem_finitePart, pairChar_apply, map_mul]
     congr 1
     · erw [multiplierRatio, finMultiplier_onHom_left, map_pow, ← div_pow, hm, pow_mul,
         multiplierRatio_sq, detFin, map_inv _ (1, _)]
@@ -82,7 +85,8 @@ lemma Data.Pair.log_norm_map_norm_sq_trivialLift {P} (D : Data P) n [Fintype n] 
     intro p H
     let X := lValueData H .one
     choose ν hν hb using X.hasWeight.exists_conj (σ := σ) placePerm_spec
-    let Y := LValueData.mk X.1 _ ν _ hν X.6 (by clear * -; simp_all [X.7])
+    let Y := LValueData.mk X.toLevelPlaces _ ν _ hν X.one_lt_card (by
+        clear * -; simp_all [X.unramified])
     obtain ⟨C, h⟩ := Y.inner_trivialLift_self_eq_L H.1.symm H.2
     set ℓ := ν⁻¹.L ..
     have : ℓ ≠ 0 ∧ _ :=
@@ -100,9 +104,9 @@ lemma Data.Pair.log_norm_map_norm_sq_trivialLift {P} (D : Data P) n [Fintype n] 
     erw [trivialLift, mul_pow, ← mul_assoc, mul_smul, norm_smul, norm_mul, norm_pow (star _),
       Complex.ofReal_mul, mul_pow, ← inner_self_eq_norm_sq_to_K (_ • X.trivialLift),
       ← Complex.ofReal_pow, mul_pow, pow_right_comm, D.norm_map_star_piG_sq 1, map_mul,
-      LevelPlaces.map_inner_self_eq σ _ (J σ hν Y.7 rfl H.1 rfl hb)
-      (J {(starRingAut * σ.toRingEquiv * starRingAut :) with
-        commutes' x := by simpa using congr(star $(σ.4 (star x)))}
+      LevelPlaces.map_inner_self_eq σ _ (J σ hν Y.unramified rfl H.1 rfl hb)
+      (J (.ofCommutes (starRingAut * σ.toRingEquiv * starRingAut :) fun x ↦ by
+        simpa using congr(star $(σ.commutes (star x))))
       hν _ rfl
       H.1 congr(.mulLeft (.mk $(by ext; simp [← map_star_complex, placePerm_spec])))
       (by simp [← Circle.coe_inv_eq_conj, ← hb · ·])) (by simp [multiplierRatio, div_mul_div_comm,

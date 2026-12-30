@@ -46,13 +46,13 @@ q))`. -/
 abbrev Here := {q : Position n r (B * P.count) h × Bool // incident s (.inr (.inl q))}
 
 theorem seen (q : Here s) :
-    focus hn i (workerAt s) (SlotKey.key q.1) = Layout.symbol (workerAt s) := by
-  have hq : A.src hn N s.report.1 (.inl q.val) = workerAt s ∨
-      A.dst hn N s.report.1 (.inl q.val) = workerAt s :=
-    q.2.imp (Worker.index r).eq_symm_apply.mpr (Worker.index r).eq_symm_apply.mpr
+    focus hn i (workerAt s) (SlotKey.key q.val) = Layout.symbol (workerAt s) := by
+  have hq : A.src hn N s.report.val (.inl q.val) = workerAt s ∨
+      A.dst hn N s.report.val (.inl q.val) = workerAt s :=
+    q.property.imp (Worker.index r).eq_symm_apply.mpr (Worker.index r).eq_symm_apply.mpr
   rcases hq with hq | hq
-  · simpa only [s.cut, hq] using visible_src hn A N s.report.1 q.val
-  · simpa only [s.cut, hq] using visible_dst hn A N s.report.1 q.val
+  · simpa only [s.cut, hq] using visible_src hn A N s.report.val q.val
+  · simpa only [s.cut, hq] using visible_dst hn A N s.report.val q.val
 
 /-- The value specified by `((enumerate hn i (workerAt s)).symm ⟨SlotKey.key q.val, seen s q⟩,
 q.val.1.1.2, q.val.1.2.2)`. -/

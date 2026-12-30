@@ -334,16 +334,22 @@ theorem localEnergy_integral_tendsto_of_L1
   apply tendsto_integral_of_L1' f
     (Filter.Eventually.of_forall fun n => memLp_one_iff_integrable.mp (hfn n)) hconv
 
-/-- A finite double sum of `Lᵖ` functions belongs to `Lᵖ`. -/
+/-- A finite double sum preserves a.e. strong measurability and finite homogeneous `eLpNorm`. -/
 theorem localEnergy_memLp_double_sum
     {α ι κ : Type*} [MeasurableSpace α] {μ : Measure α} {p : ℝ≥0∞}
     [Fintype ι] [Fintype κ] {f : ι → κ → α → ℝ}
-    (hf : ∀ i j, MemLp (f i j) p μ) :
-    MemLp (fun x => ∑ i, ∑ j, f i j x) p μ := by
-  have hinner (i : ι) : MemLp (fun x => ∑ j ∈ Finset.univ, f i j x) p μ :=
-    memLp_finsetSum Finset.univ (by intro j hj; exact hf i j)
-  have houter : MemLp (fun x => ∑ i ∈ Finset.univ, ∑ j ∈ Finset.univ, f i j x)
-      p μ := memLp_finsetSum Finset.univ (by intro i hi; exact hinner i)
-  simpa using houter
+    (hf : ∀ i j, AEStronglyMeasurable (f i j) μ ∧ eLpNorm (f i j) p μ < ∞) :
+    AEStronglyMeasurable (fun x => ∑ i, ∑ j, f i j x) μ ∧
+      eLpNorm (fun x => ∑ i, ∑ j, f i j x) p μ < ∞ := by
+  rcases eq_or_ne p 0 with rfl | hp
+  · have hmeasurable : AEStronglyMeasurable (fun x => ∑ i, ∑ j, f i j x) μ :=
+      Finset.univ.aestronglyMeasurable_fun_sum fun i _ =>
+        Finset.univ.aestronglyMeasurable_fun_sum fun j _ => (hf i j).1
+    exact ⟨hmeasurable, (eLpNorm_exponent_zero hmeasurable).trans_lt ENNReal.zero_lt_top⟩
+  · have hinner (i : ι) : MemLp (fun x => ∑ j, f i j x) p μ :=
+      memLp_finsetSum Finset.univ fun j _ => (memLp_iff_eLpNorm_of_ne_zero hp).2 (hf i j).2
+    have houter : MemLp (fun x => ∑ i, ∑ j, f i j x) p μ :=
+      memLp_finsetSum Finset.univ fun i _ => hinner i
+    exact ⟨houter.aestronglyMeasurable, houter.eLpNorm_lt_top⟩
 
 end ESS

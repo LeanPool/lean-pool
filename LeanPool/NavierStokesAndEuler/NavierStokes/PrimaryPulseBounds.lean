@@ -206,8 +206,8 @@ theorem homogeneous_joint_jet_bound
     JointODE.rescale_contDiffOn A hA hmap
   have hfr : ContDiffOn ℝ ∞ (JointODE.rescale 0 (fun _ : Q × ℝ => (0 : H))) (O ×ˢ T) :=
     JointODE.rescale_contDiffOn _ contDiffOn_const hmap
-  have hinside (σ : Icc (0 : ℝ) 1) : σ.1 * t ∈ Icc 0 L := by
-    simpa only [JointODE.affineTime, sub_zero, zero_add] using JointODE.affineTime_mem ht σ.2
+  have hinside (σ : Icc (0 : ℝ) 1) : σ.val * t ∈ Icc 0 L := by
+    simpa only [JointODE.affineTime, sub_zero, zero_add] using JointODE.affineTime_mem ht σ.property
   have hweight : ∀ σ, HasDerivAt (fun r => P (r * t))
       ((t * rate (σ * t)) * P (σ * t)) σ := by
     intro σ
@@ -225,7 +225,7 @@ theorem homogeneous_joint_jet_bound
   have hAjet : ∀ k ≤ N, ∀ σ : Icc (0 : ℝ) 1,
       ‖iteratedFDeriv ℝ k (fun q => JointODE.rescale 0 A (q, σ)) (p, t)‖ ≤ K' * S ^ (m + 1) := by
     intro k hk σ
-    have hσ : |(σ : ℝ)| ≤ 1 := by rw [abs_of_nonneg σ.2.1]; exact σ.2.2
+    have hσ : |(σ : ℝ)| ≤ 1 := by rw [abs_of_nonneg σ.property.1]; exact σ.property.2
     have hh := rescale_jet_bound (hU.prod hV) hA hσ
       (show timeLinear (σ : ℝ) (p, t) ∈ U ×ˢ V from ⟨hp, hI (hinside σ)⟩)
       (show 0 ≤ K * S ^ m by positivity) hKS
@@ -260,7 +260,7 @@ theorem homogeneous_joint_jet_bound
       ‖iteratedFDeriv ℝ k (fun q => JointODE.rescale 0 (fun _ : Q × ℝ => (0 : H)) (q, σ)) (p, t)‖ ≤
         1 * K' * S ^ (m + 1) * P ((σ : ℝ) * t) := by
     intro k _ σ
-    simp only [JointODE.rescale, smul_zero, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero,
+    simp only [JointODE.rescale, smul_zero, iteratedFDeriv_fun_zero, norm_zero,
         one_mul]
     have hp0 := hP ((σ : ℝ) * t)
     exact mul_nonneg (mul_nonneg (zero_le_one.trans hK')
@@ -535,7 +535,7 @@ theorem pathFamily_polynomial (D : PhaseJetBounds.Domain ι Q)
   have hprod : (∏ j, ‖v j‖) ≤ 1 := Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     (fun j _ => hv j)
   exact ((iteratedFDeriv ℝ k (fun q => F i (q, t)) p).le_opNorm v).trans
-    ((mul_le_mul (hm i p t ⟨hp, hI i t.2⟩ k hk) hprod
+    ((mul_le_mul (hm i p t ⟨hp, hI i t.property⟩ k hk) hprod
       (Finset.prod_nonneg (fun _ _ => norm_nonneg _)) hC0).trans_eq (mul_one _))
 
 variable [CompleteSpace H]

@@ -127,10 +127,10 @@ private theorem exists_facet_charge_eq_one_of_sevenPyramids [FiniteDimensional �
   have hdX := finrank_vectorSpan_eq_five hfull h5
   have hCne : (C : Set E).Nonempty := C.nonempty_of_rank_eq_add_one (k := 2) hC
   let f : {F : Face X // C ≤ F ∧ F.rank = 5} → {π : AntipodalPairs X 5 // 2 ≤ pairCharge π} :=
-    fun F ↦ ⟨Quotient.mk _ ⟨F.1, F.2.2⟩, by
-      change 2 ≤ charge ((F.1 : Face X) : Set E)
-      rcases (hN F.1 F.2.2).2.2 with h | h
-      · exact absurd h (hno F.1 F.2.2 F.2.1)
+    fun F ↦ ⟨Quotient.mk _ ⟨F.val, F.property.2⟩, by
+      change 2 ≤ charge ((F.val : Face X) : Set E)
+      rcases (hN F.val F.property.2).2.2 with h | h
+      · exact absurd h (hno F.val F.property.2 F.property.1)
       · omega⟩
   have hf : Function.Injective f := by
     rintro ⟨F, hCF, hF⟩ ⟨G, hCG, hG⟩ hfg
@@ -230,7 +230,8 @@ private theorem natCard_bases_le_facet [FiniteDimensional ℝ E]
   obtain ⟨B, hBN, hB, hB6, hpyr, huniq⟩ := hc.exists_base_of_sevenPyramids hX hfull h5 hN hH hN5
   refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun x y ↦ Subtype.ext ?_⟩,
     ⟨⟨B, ⟨hp B hBN hB hB6 hpyr, hB, hB6⟩, hBN⟩⟩⟩
-  rw [huniq x.1 x.2.2 x.2.1.2.1 x.2.1.2.2, huniq y.1 y.2.2 y.2.1.2.1 y.2.1.2.2]
+  rw [huniq x.val x.property.2 x.property.1.2.1 x.property.1.2.2,
+      huniq y.val y.property.2 y.property.1.2.1 y.property.1.2.2]
 
 /-- **Sixteen twenty bases (b)**, the number of bases: under (P1) and (P2), if `X` has twenty
 facets, it has exactly ten ridges with six vertices. Each facet contains exactly one base, and each

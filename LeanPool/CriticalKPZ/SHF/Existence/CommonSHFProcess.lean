@@ -46,7 +46,7 @@ theorem measurable_projectiveSHFCommonProcess (s t : ℝ) (hs : 0 ≤ s) (hst : 
   simp only [dite_eq_left hcond]
   change Measurable (fun (ω : SHFTimePair → SHFPairRadonMeasure) =>
     (ω i : Measure (Plane × Plane)))
-  exact measurable_subtype_coe.comp (measurable_pi_apply i)
+  exact measurable_subtypeVal.comp (measurable_pi_apply i)
 
 /-- Every coordinate of the common process is a locally finite measure. -/
 theorem projectiveSHFCommonProcess_pair_locallyFinite (s t : ℝ) (hs : 0 ≤ s) (hst : s < t)
@@ -65,7 +65,7 @@ private theorem measurableSet_isLocallyFiniteMeasure_map_fst :
     MeasurableSet {μ : SHFPairRadonMeasure | IsLocallyFiniteMeasure
       (Measure.map Prod.fst (μ : Measure (Plane × Plane)))} := by
   have hcoe : Measurable (fun μ : SHFPairRadonMeasure => (μ : Measure (Plane × Plane))) :=
-    measurable_subtype_coe
+    measurable_subtypeVal
   have hflat := (Measure.measurable_map Prod.fst measurable_fst).comp hcoe
   exact (Critical2DKPZ.RandomMeasure.measurableSet_isLocallyFiniteMeasure
       (Critical2DKPZ.RandomMeasure.vagueCompactExhaustion Plane)

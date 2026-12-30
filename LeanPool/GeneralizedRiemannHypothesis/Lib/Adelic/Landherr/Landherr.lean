@@ -32,11 +32,16 @@ same norm as b = 1 + σa: āa = bBarb. -/
 lemma exists_norm_eq_norm_one_add_mul (σ : Matrix Unit Unit (𝔸 E)) : ∃ a b, 1 + σ * a = b ∧ aᴴ * a =
   bᴴ * b := by
   let x := (σ () ()).2
-  obtain ⟨⟨t, _⟩, e, _, ⟨p, _⟩, _, q, _⟩ := (@isUnit_natCast_finAdele E _
+  obtain ⟨⟨t, half⟩, e, _, ⟨p, _, hp⟩, _, q, _, hq⟩ := (@isUnit_natCast_finAdele E _
     _ 2 nofun).exists_left_inv, by simpa using isValuationPair_Ohat (1 + x) (x * (1 - x))
   let f c d := scalar Unit (update (1 - id)⁻¹ 1 c ∘ (σ () ()).1, t * ((2 - x) * p - q) * d)
   use f (-2⁻¹) (x * e + star e - 1), f 2⁻¹ (x * star e + 1 - e)
-  simp [f, update, ← ext_iff, Prod.ext_iff]; grind [star_mul]
+  have identity : 1 + (σ () ()).2 * (t * ((2 - x) * p - q) * (x * e + star e - 1)) =
+      t * ((2 - x) * p - q) * (x * star e + 1 - e) := by
+    change 1 + x * _ = _
+    linear_combination -half + t * (2 - x) * hp - t * hq
+  have units {q : Unit → Prop} : (∀ i, q i) ↔ q () := ⟨(· ()), fun h _ ↦ h⟩
+  simp [f, update, ← ext_iff, Prod.ext_iff, units]; grind [star_mul]
 
 omit [StablyUnram E] in
 private lemma exists_form_positive_and_unit {K : Matrix n n E} (z : Matrix n Unit (𝔸 E))
@@ -76,7 +81,7 @@ lemma exists_form_eq_one (K : Matrix n n E) (j : Kᴴ = K) (z : Matrix n Unit (�
   let N (u : Matrix n _ E) :=
     Subtype.mk ((uᴴ * (K * u)) () ()) (mem_maximalRealSubfield_iff_star_eq.2 (star_form j ..))
   obtain ⟨u, positive, -⟩ := exists_form_positive_and_unit z k finite_empty
-  have nonzero : (N u).1 ≠ 0 := fun h ↦ by
+  have nonzero : (N u).val ≠ 0 := fun h ↦ by
     simpa [show (uᴴ * (K * u)) () () = 0 from h] using positive Classical.ofNonempty
   let S : Set (FinPlace E) := {w | w.valuation E (N u : E) ≠ 1}
   have finite : S.Finite := by
@@ -123,19 +128,21 @@ signs have isometric hermitian matrices: aᴴ J_V a = J_W for some a in GL_n(E).
 
 Known result: Landherr's Hasse principle for hermitian forms; weak approximation for unitary
 groups. -/
-lemma Space.landherr : ∃ a : GL n E, a.1ᴴ * V.J * a = W.J := by
+lemma Space.landherr : ∃ a : GL n E, a.valᴴ * V.J * a = W.J := by
   choose a H using fun V : Space E n s ↦ exists_rat_frame_of_adelic (s := s) .univ ⟨V.isHermitian_J,
-    (gram_mul_of_gram_eq V.3 (gram_inv_of_gram_eq (signedSpace ..).3)).trans (by simp)⟩
+    (gram_mul_of_gram_eq V.gram_point (gram_inv_of_gram_eq (signedSpace ..).gram_point)).trans (by
+    simp)⟩
   have u V := isUnit_of_mul_isUnit_right ((H V).substr (by simp))
   use (u V).unit / (u W).unit, gram_mul_of_gram_eq (H V) (gram_inv_of_gram_eq (H W))
 
 /-- Landherr's theorem for spaces with a point: over stably unramified E (`StablyUnram`), any two
 spaces V, W with the same signs differ by a rational change of coordinates a and moving the
 point by some g in G. -/
-lemma Space.exists_eq_move : ∃ (a : GL n E) (g : G E s) (h : a.1ᴴ * V.J * a = W.J), W.x =
+lemma Space.exists_eq_move : ∃ (a : GL n E) (g : G E s) (h : a.valᴴ * V.J * a = W.J), W.x =
   (a.map toAdele)⁻¹ * V.x * g.toUnitary ∧ ∀ γ, V.ratEmbed (U.conj a h γ) = g * W.ratEmbed γ * g⁻¹ :=
-  (V.landherr W).imp fun a h ↦ ⟨G.toUnitary.symm ⟨_, gram_mul_of_gram_eq (gram_inv_of_gram_eq V.3)
-  (gram_mul_of_gram_eq (x := a.map toAdele) (by simp [← h]) W.3)⟩,
+  (V.landherr W).imp fun a h ↦
+      ⟨G.toUnitary.symm ⟨_, gram_mul_of_gram_eq (gram_inv_of_gram_eq V.gram_point)
+  (gram_mul_of_gram_eq (x := a.map toAdele) (by simp [← h]) W.gram_point)⟩,
   h, by simp [ratEmbed, toRatCoords, U.map, MulEquiv.symm_apply_eq, mul_assoc]⟩
 
 end GRH

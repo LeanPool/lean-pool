@@ -33,7 +33,7 @@ theorem isManifoldPoint_of_complex_halfPlane_chart {X : Type*} [TopologicalSpace
     {U : Set X} {x : X} (hU : IsOpen U) (hxU : x ∈ U) {O : Set ℂ} (hO : IsOpen O)
     (e : U ≃ₜ (O ∩ halfPlane : Set ℂ)) : IsManifoldPoint x := by
   let V : Set (EuclideanHalfSpace 2) := {v | complexPlane.symm v.val ∈ O}
-  have hV : IsOpen V := hO.preimage (complexPlane.symm.continuous.comp continuous_subtype_val)
+  have hV : IsOpen V := hO.preimage (complexPlane.symm.continuous.comp continuous_subtypeVal)
   let E : (O ∩ halfPlane : Set ℂ) ≃ₜ V := {
     toFun := fun z => ⟨⟨complexPlane z.val, by
       rw [complexPlane_zero]
@@ -50,10 +50,10 @@ theorem isManifoldPoint_of_complex_halfPlane_chart {X : Type*} [TopologicalSpace
     continuous_toFun := by
       apply Continuous.subtype_mk
       apply Continuous.subtype_mk
-      exact complexPlane.continuous.comp continuous_subtype_val
+      exact complexPlane.continuous.comp continuous_subtypeVal
     continuous_invFun := by
       apply Continuous.subtype_mk
-      exact complexPlane.symm.continuous.comp (continuous_subtype_val.comp continuous_subtype_val) }
+      exact complexPlane.symm.continuous.comp (continuous_subtypeVal.comp continuous_subtypeVal) }
   exact ⟨U, V, hU, hV, hxU, ⟨e.trans E⟩⟩
 
 end GraphMinor.GM12

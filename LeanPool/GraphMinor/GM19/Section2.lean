@@ -97,7 +97,7 @@ end QuasiOrder
 /-! ### Order on a cuff -/
 
 theorem continuous_cuffPoint {Θ : Set S} (f : Circle ≃ₜ Θ) : Continuous (cuffPoint f) :=
-  continuous_subtype_val.comp (f.continuous.comp Circle.exp.continuous)
+  continuous_subtypeVal.comp (f.continuous.comp Circle.exp.continuous)
 
 /-- The other orientation of `Θ`. -/
 noncomputable def revParam {Θ : Set S} (f : Circle ≃ₜ Θ) : Circle ≃ₜ Θ :=
@@ -165,7 +165,7 @@ theorem null_mem {α : S ≃ₜ S} (hα : HasNullSignature α) {Θ : Set S} (hΘ
   have := hg (f.symm ⟨a, ha⟩)
   simp only [Homeomorph.apply_symm_apply] at this
   rw [this]
-  exact (f _).2
+  exact (f _).property
 
 /-! ### Paintings -/
 
@@ -576,6 +576,45 @@ private theorem homeomorph_preserves_cuff_meets {Θ E : Set S} {α : S ≃ₜ S}
     have h := null_mem hα' hΘ hΘO hxΘ
     exact ⟨x, hx, by simpa only [Homeomorph.symm_apply_apply] using h⟩
 
+private theorem exists_pull_aux (T₁ : IsThinning Φ Γ₁ h₁ Γ₁' s₁) (σv' : S → Set S)
+    (σe' : Set S → Set S) [T2Space S] (hlin : IsLinearInflation Γ₁' Γ₂' σv' σe')
+    (σe : Set S → Set S) (e : Set S) (he : e ∈ Γ₁.E) (Θ : Set S) (hΘ : Θ ∈ cuffs S)
+    (f : Circle ≃ₜ ↑Θ) (n n' : S) (hn : (Γ₁.γ e).head? = some n)
+    (hn' : (Γ₂.γ (σe e)).head? = some n') (hip : ImmediatelyPrecedes f n e)
+    (h2 : (tilde e).ncard = 2) (hf : σe e ∈ Γ₂.E) (hz : σe' (⇑h₁ '' e) = ⇑h₂ '' σe e)
+    (hf2 : (tilde (σe e)).ncard = 2) (hyΘ : (⇑h₁ '' e ∩ Θ).Nonempty)
+    (hback : ∀ {g : Circle ≃ₜ ↑Θ} {m : S}, ImmediatelyPrecedes g (h₂ m) (⇑h₂ '' σe e) →
+      ImmediatelyPrecedes g m (σe e)) (h₁' : Γ₁'.γ (⇑h₁ '' e) = (List.map (⇑h₁) (Γ₁.γ e)).reverse)
+    (h₂' : Γ₂'.γ (⇑h₂ '' σe e) = (List.map (⇑h₂) (Γ₂.γ (σe e))).reverse) :
+    ImmediatelyPrecedes f n' (σe e) := by
+  classical
+  have hlen₁ : (Γ₁.γ e).length = 2 := by rw [Γ₁.length_γ he, h2]
+  have hlen₂ : (Γ₂.γ (σe e)).length = 2 := by rw [Γ₂.length_γ hf, hf2]
+  obtain ⟨a, m, hl₁⟩ := List.length_eq_two.1 hlen₁
+  obtain ⟨a', m', hl₂⟩ := List.length_eq_two.1 hlen₂
+  rw [hl₁] at hn h₁'
+  rw [hl₂] at hn' h₂'
+  simp only [List.head?_cons, Option.some.injEq] at hn hn'
+  subst hn hn'
+  have hnd₁ := Γ₁.γ_nodup e he
+  have hnd₂ := Γ₂.γ_nodup _ hf
+  rw [hl₁] at hnd₁
+  rw [hl₂] at hnd₂
+  have hmt : m ∈ tilde e := by
+    rw [← Γ₁.γ_set e he, hl₁]
+    simp
+  have hat : a' ∈ tilde (σe e) := by
+    rw [← Γ₂.γ_set _ hf, hl₂]
+    simp
+  have hne₁ : m ≠ a := fun h ↦ by simp [h] at hnd₁
+  have hne₂ : a' ≠ m' := fun h ↦ by simp [h] at hnd₂
+  have step₁ := ImmediatelyPrecedes.null T₁.null hΘ (hip.reverse hmt hne₁)
+  have step₂ := hlin.orientation _ (T₁.two e he h2) Θ hΘ hyΘ (revParam f) (h₁ m) (h₂ m')
+    (by rw [h₁']; simp) (by rw [hz, h₂']; simp) step₁
+  rw [hz] at step₂
+  have step₃ := (hback step₂).reverse hat hne₂
+  rwa [revParam_revParam] at step₃
+
 /-- The inflation `σ` of the paper. -/
 theorem exists_pull (hS : IsSurface S) (hc : ConnectedSpace S)
     (T₁ : IsThinning Φ Γ₁ h₁ Γ₁' s₁) (T₂ : IsThinning Φ Γ₂ h₂ Γ₂' s₂)
@@ -647,7 +686,7 @@ theorem exists_pull (hS : IsSurface S) (hc : ConnectedSpace S)
       vertex_connected := fun v hv ↦ by
         have hpre := hinf.vertex_connected _ (hV₁ hv)
         let ψ : (Γ₂'.skAdj.induce (σv' (h₁ v))) →g (Γ₂.skAdj.induce (σv v)) :=
-          { toFun := fun a ↦ ⟨h₂.symm a.1, mem_image_of_mem _ a.2⟩
+          { toFun := fun a ↦ ⟨h₂.symm a.val, mem_image_of_mem _ a.property⟩
             map_rel' := fun {a b} hab ↦ T₂.skAdj_symm hab }
         have hsurj : Surjective ψ := by
           rintro ⟨_, a, ha, rfl⟩
@@ -759,32 +798,8 @@ theorem exists_pull (hS : IsSurface S) (hc : ConnectedSpace S)
         rfl
       · rw [hz, h₂', List.head?_map, hn']
         rfl
-    · have hlen₁ : (Γ₁.γ e).length = 2 := by rw [Γ₁.length_γ he, h2]
-      have hlen₂ : (Γ₂.γ (σe e)).length = 2 := by rw [Γ₂.length_γ hf, hf2]
-      obtain ⟨a, m, hl₁⟩ := List.length_eq_two.1 hlen₁
-      obtain ⟨a', m', hl₂⟩ := List.length_eq_two.1 hlen₂
-      rw [hl₁] at hn h₁'
-      rw [hl₂] at hn' h₂'
-      simp only [List.head?_cons, Option.some.injEq] at hn hn'
-      subst hn hn'
-      have hnd₁ := Γ₁.γ_nodup e he
-      have hnd₂ := Γ₂.γ_nodup _ hf
-      rw [hl₁] at hnd₁
-      rw [hl₂] at hnd₂
-      have hmt : m ∈ tilde e := by
-        rw [← Γ₁.γ_set e he, hl₁]
-        simp
-      have hat : a' ∈ tilde (σe e) := by
-        rw [← Γ₂.γ_set _ hf, hl₂]
-        simp
-      have hne₁ : m ≠ a := fun h ↦ by simp [h] at hnd₁
-      have hne₂ : a' ≠ m' := fun h ↦ by simp [h] at hnd₂
-      have step₁ := ImmediatelyPrecedes.null T₁.null hΘ (hip.reverse hmt hne₁)
-      have step₂ := hlin.orientation _ (T₁.two e he h2) Θ hΘ hyΘ (revParam f) (h₁ m) (h₂ m')
-        (by rw [h₁']; simp) (by rw [hz, h₂']; simp) step₁
-      rw [hz] at step₂
-      have step₃ := (hback step₂).reverse hat hne₂
-      rwa [revParam_revParam] at step₃
+    · exact exists_pull_aux T₁ σv' σe' hlin σe e he Θ hΘ f n n' hn hn' hip h2 hf hz hf2 hyΘ hback
+        h₁' h₂'
 
 end Pull
 

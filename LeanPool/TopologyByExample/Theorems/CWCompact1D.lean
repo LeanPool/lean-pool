@@ -84,15 +84,15 @@ lemma path_homotopy_of_map_homotopy {X : Type u} {Y : Type v}
     else if t.val ≤ 3 / 4 then 4 * t.val - 2
     else 1
   have hs₀_cont : Continuous s₀ := by
-    refine Continuous.if_le (by fun_prop) ?_ continuous_subtype_val continuous_const fun t ht ↦ ?_
-    · refine Continuous.if_le continuous_const (by fun_prop) continuous_subtype_val continuous_const
+    refine Continuous.if_le (by fun_prop) ?_ continuous_subtypeVal continuous_const fun t ht ↦ ?_
+    · refine Continuous.if_le continuous_const (by fun_prop) continuous_subtypeVal continuous_const
         fun t ht ↦ by linarith
     · have hle : t.val ≤ 3 / 4 := by linarith
       simp [hle]; linarith
   have hr₀_cont : Continuous r₀ := by
-    refine Continuous.if_le continuous_const ?_ continuous_subtype_val continuous_const
+    refine Continuous.if_le continuous_const ?_ continuous_subtypeVal continuous_const
       fun t ht ↦ ?_
-    · refine Continuous.if_le (by fun_prop) continuous_const continuous_subtype_val continuous_const
+    · refine Continuous.if_le (by fun_prop) continuous_const continuous_subtypeVal continuous_const
         fun t ht ↦ by linarith
     · have hle : t.val ≤ 3 / 4 := by linarith
       simp [hle]; linarith
@@ -110,14 +110,14 @@ lemma path_homotopy_of_map_homotopy {X : Type u} {Y : Type v}
        by nlinarith [p.1.property.1, p.1.property.2, (hr₀_mem p.2).2, p.2.property.2]⟩⟩
   have hsMap_cont : Continuous sMap :=
     Continuous.subtype_mk
-      (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-        (hs₀_cont.comp continuous_snd)).add (continuous_subtype_val.comp continuous_fst)) _
+      (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
+        (hs₀_cont.comp continuous_snd)).add (continuous_subtypeVal.comp continuous_fst)) _
   have hrMap_cont : Continuous rMap :=
     Continuous.subtype_mk
-      (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+      (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
         (hr₀_cont.comp continuous_snd)).add
-        ((continuous_subtype_val.comp continuous_fst).mul
-          (continuous_subtype_val.comp continuous_snd))) _
+        ((continuous_subtypeVal.comp continuous_fst).mul
+          (continuous_subtypeVal.comp continuous_snd))) _
   refine ⟨{
     toContinuousMap := ⟨fun p ↦ H (sMap p, γ (rMap p)),
       H.continuous.comp (hsMap_cont.prodMk (γ.continuous.comp hrMap_cont))⟩
@@ -330,11 +330,11 @@ private lemma continuous_cubeDist {n : ℕ} (hn : 1 ≤ n) : Continuous (cubeDis
     | insert a t ha ih =>
       intro _
       rcases t.eq_empty_or_nonempty with rfl | ht
-      · simpa using (continuous_subtype_val.comp (continuous_apply a)).min
-          (continuous_const.sub (continuous_subtype_val.comp (continuous_apply a)))
+      · simpa using (continuous_subtypeVal.comp (continuous_apply a)).min
+          (continuous_const.sub (continuous_subtypeVal.comp (continuous_apply a)))
       · simp only [Finset.inf'_insert ht]
-        exact ((continuous_subtype_val.comp (continuous_apply a)).min
-          (continuous_const.sub (continuous_subtype_val.comp (continuous_apply a)))).min (ih ht)
+        exact ((continuous_subtypeVal.comp (continuous_apply a)).min
+          (continuous_const.sub (continuous_subtypeVal.comp (continuous_apply a)))).min (ih ht)
   exact hgen Finset.univ ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
 
 private lemma cubeDist_nonneg {n : ℕ} (hn : 1 ≤ n) (u : Fin n → I) : 0 ≤ cubeDist hn u :=
@@ -450,7 +450,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
             ⟨le_min zero_le_one (by linarith [hd_nonneg p.2]), min_le_left _ _⟩⟩ := by
           have hopen : IsOpen {p : I × (Fin n → I) | 2 * d p.2 < (p.1 : ℝ)} :=
             isOpen_lt (continuous_const.mul (hd_cont.comp continuous_snd))
-              (continuous_subtype_val.comp continuous_fst)
+              (continuous_subtypeVal.comp continuous_fst)
           filter_upwards [hopen.mem_nhds (by simpa [ht1] using hd1)] with p hp
           simp only [K, ite_eq_right_iff]
           exact fun hle ↦ absurd hle (not_le.mpr hp)
@@ -493,7 +493,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
     · have htlt : (t₀ : ℝ) < 1 := lt_of_le_of_ne t₀.property.2 ht1
       let O : Set (I × (Fin n → I)) := {p | (p.1 : ℝ) < 1}
       have hOo : IsOpen O :=
-        isOpen_lt (continuous_subtype_val.comp continuous_fst) continuous_const
+        isOpen_lt (continuous_subtypeVal.comp continuous_fst) continuous_const
       have h1_cont : ContinuousOn (fun p ↦ G (p.1, cubeShrink n p)) O :=
         hG_cont.comp_continuousOn (continuousOn_fst.prodMk (continuousOn_cubeShrink n))
       have h2_cont : ContinuousOn (fun p ↦ γ ⟨min 1 (2 * d p.2),
@@ -508,7 +508,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
           have h1 : (p.1 : ℝ) ≤ 2 * d p.2 := by
             have hcl : p ∈ closure {q : I × (Fin n → I) | (q.1 : ℝ) ≤ 2 * d q.2} := hfront.1
             have hclosed : IsClosed {q : I × (Fin n → I) | (q.1 : ℝ) ≤ 2 * d q.2} :=
-              isClosed_le (continuous_subtype_val.comp continuous_fst)
+              isClosed_le (continuous_subtypeVal.comp continuous_fst)
                 (continuous_const.mul (hd_cont.comp continuous_snd))
             rwa [hclosed.closure_eq] at hcl
           have h2 : 2 * d p.2 ≤ (p.1 : ℝ) := by
@@ -521,7 +521,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
               exact le_of_lt (not_le.mp hq)
             have hclosed : IsClosed {q : I × (Fin n → I) | 2 * d q.2 ≤ (q.1 : ℝ)} :=
               isClosed_le (continuous_const.mul (hd_cont.comp continuous_snd))
-                (continuous_subtype_val.comp continuous_fst)
+                (continuous_subtypeVal.comp continuous_fst)
             exact hclosed.closure_subset_iff.mpr hsub hcl
           exact le_antisymm h1 h2
         have hbd : cubeShrink n p ∈ Cube.boundary (Fin n) := cubeShrink_mem_boundary hn1 hpO heq
@@ -572,11 +572,11 @@ theorem asphericalSpace_of_homotopyEquiv {X : Type u} {Y : Type v}
     if s.val ≤ 1 / 2 then H (Set.projIcc (0 : ℝ) 1 zero_le_one (1 - 2 * s.val), x)
     else e.invFun (e x)
   have hγ_cont : Continuous γ := by
-    refine Continuous.if_le ?_ continuous_const continuous_subtype_val continuous_const
+    refine Continuous.if_le ?_ continuous_const continuous_subtypeVal continuous_const
       fun s hs ↦ ?_
     · exact H.continuous.comp
         ((continuous_projIcc.comp (continuous_const.sub
-          (continuous_const.mul continuous_subtype_val))).prodMk continuous_const)
+          (continuous_const.mul continuous_subtypeVal))).prodMk continuous_const)
     · have h0 : Set.projIcc (0 : ℝ) 1 zero_le_one (1 - 2 * s.val) = 0 := by
         apply Subtype.ext
         change (Set.projIcc (0 : ℝ) 1 zero_le_one (1 - 2 * s.val) : ℝ) = 0
@@ -606,15 +606,15 @@ theorem asphericalSpace_of_homotopyEquiv {X : Type u} {Y : Type v}
       else
         e.invFun (KY (Set.projIcc (0 : ℝ) 1 zero_le_one (2 * p.1.val - 1), p.2))
     have hG_cont : Continuous G := by
-      refine Continuous.if_le ?_ ?_ (continuous_subtype_val.comp continuous_fst) continuous_const
+      refine Continuous.if_le ?_ ?_ (continuous_subtypeVal.comp continuous_fst) continuous_const
         fun p hp ↦ ?_
       · exact H.continuous.comp
           ((continuous_projIcc.comp (continuous_const.sub
-            (continuous_const.mul (continuous_subtype_val.comp continuous_fst)))).prodMk
+            (continuous_const.mul (continuous_subtypeVal.comp continuous_fst)))).prodMk
             (α.val.continuous.comp continuous_snd))
       · exact e.invFun.continuous.comp (KY.continuous.comp
           ((continuous_projIcc.comp ((continuous_const.mul
-            (continuous_subtype_val.comp continuous_fst)).sub continuous_const)).prodMk
+            (continuous_subtypeVal.comp continuous_fst)).sub continuous_const)).prodMk
             continuous_snd))
       · have h0 : Set.projIcc (0 : ℝ) 1 zero_le_one (1 - 2 * p.1.val) = 0 := by
           apply Subtype.ext
@@ -935,8 +935,8 @@ lemma isOpen_openEdge (e : G.E) : IsOpen (G.openEdge e) := by
       · rw [edge_of_mem_Ioo e' h0 h1]
         exact ⟨fun _ ↦ ⟨h0, h1⟩, fun _ ↦ ⟨⟨t.val, h0, h1⟩, rfl⟩⟩
     rw [heq]
-    exact (isOpen_Ioi.preimage continuous_subtype_val).inter
-      (isOpen_Iio.preimage continuous_subtype_val)
+    exact (isOpen_Ioi.preimage continuous_subtypeVal).inter
+      (isOpen_Iio.preimage continuous_subtypeVal)
   · have heq : G.edge e' ⁻¹' G.openEdge e = ∅ := by
       ext t
       simp only [mem_preimage, openEdge, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_exists]
@@ -973,10 +973,10 @@ lemma isOpen_openEdgeInterval (e : G.E) (a b : ℝ) :
         · rintro ⟨_, ha, hb⟩
           exact ⟨⟨t.val, h0, h1⟩, ha, hb, rfl⟩
     rw [heq]
-    exact ((isOpen_Ioi.preimage continuous_subtype_val).inter
-      (isOpen_Iio.preimage continuous_subtype_val)).inter
-      ((isOpen_Ioi.preimage continuous_subtype_val).inter
-        (isOpen_Iio.preimage continuous_subtype_val))
+    exact ((isOpen_Ioi.preimage continuous_subtypeVal).inter
+      (isOpen_Iio.preimage continuous_subtypeVal)).inter
+      ((isOpen_Ioi.preimage continuous_subtypeVal).inter
+        (isOpen_Iio.preimage continuous_subtypeVal))
   · have heq : G.edge e' ⁻¹' G.openEdgeInterval e a b = ∅ := by
       ext t
       simp only [mem_preimage, openEdgeInterval, mem_ofPred_eq, mem_empty_iff_false, iff_false]
@@ -1039,10 +1039,10 @@ lemma isOpen_starNbhd (v : G.V) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) :
   rw [heq]
   refine IsOpen.union ?_ ?_
   · split_ifs
-    · exact isOpen_Iio.preimage continuous_subtype_val
+    · exact isOpen_Iio.preimage continuous_subtypeVal
     · exact isOpen_empty
   · split_ifs
-    · exact isOpen_Ioi.preimage continuous_subtype_val
+    · exact isOpen_Ioi.preimage continuous_subtypeVal
     · exact isOpen_empty
 
 /-- `G.Space` is compact (finite union of vertices and compact edge images). -/
@@ -1460,7 +1460,7 @@ theorem cw_compact_dimAtMostOne_exists_finGraph_homeomorph {X : Type u} [Topolog
       funext (hΦ_edge j)
     rw [hfun]
     exact (hCW.continuousOn 1 (e1.symm j)).comp_continuous
-      (continuous_pi fun _ ↦ (continuous_const.mul continuous_subtype_val).sub continuous_const)
+      (continuous_pi fun _ ↦ (continuous_const.mul continuous_subtypeVal).sub continuous_const)
       htoBall_cb
   have hΦ_inj : Injective Φ := by
     intro a b hab
@@ -1595,12 +1595,12 @@ private def unitIntervalStretch (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1) : I ≃ₜ
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
     unfold stretchVal
-    exact Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtype_val continuous_const
+    exact Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtypeVal continuous_const
       fun t ht ↦ by rw [ht]; ring
   continuous_invFun := by
     refine Continuous.subtype_mk ?_ _
     unfold stretchInvVal
-    exact Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtype_val continuous_const
+    exact Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtypeVal continuous_const
       fun s hs ↦ by have hrne : r ≠ 0 := hr0.ne'; rw [hs]; field_simp; ring
 
 /-- Autohomeomorphism of `G.Space` supported on a single open edge `e₀`, reparametrizing it by an
@@ -1789,7 +1789,7 @@ def clampThird (t : I) : I :=
   Set.projIcc (0 : ℝ) 1 zero_le_one (3 * t.val - 1)
 
 lemma continuous_clampThird : Continuous clampThird :=
-  continuous_projIcc.comp ((continuous_const.mul continuous_subtype_val).sub continuous_const)
+  continuous_projIcc.comp ((continuous_const.mul continuous_subtypeVal).sub continuous_const)
 
 lemma clampThird_of_le {t : I} (ht : t.val ≤ 1 / 3) : clampThird t = 0 := by
   apply Subtype.ext
@@ -1820,12 +1820,12 @@ private lemma projIcc_zero_one_one : Set.projIcc (0 : ℝ) 1 zero_le_one 1 = 1 :
 lemma FinGraph.continuous_deformEdge (G : FinGraph) (e₀ e : G.E) :
     Continuous (fun p : I × I ↦ G.deformEdge e₀ e p.1 p.2) := by
   unfold FinGraph.deformEdge
-  refine Continuous.if_le ?_ ?_ (continuous_subtype_val.comp continuous_snd) continuous_const
+  refine Continuous.if_le ?_ ?_ (continuous_subtypeVal.comp continuous_snd) continuous_const
     fun p hp ↦ ?_
   · split_ifs
     · exact (FinGraph.continuous_edge e₀).comp (continuous_projIcc.comp (by fun_prop))
     · exact continuous_const
-  · refine Continuous.if_le ?_ ?_ (continuous_subtype_val.comp continuous_snd) continuous_const
+  · refine Continuous.if_le ?_ ?_ (continuous_subtypeVal.comp continuous_snd) continuous_const
       fun p hp ↦ ?_
     · exact (FinGraph.continuous_edge e).comp (continuous_clampThird.comp continuous_snd)
     · split_ifs
@@ -1896,10 +1896,10 @@ def linClamp (s t : I) : I :=
 
 lemma continuous_linClamp : Continuous (fun p : I × I ↦ linClamp p.1 p.2) :=
   Continuous.subtype_mk
-    (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-      (continuous_subtype_val.comp (continuous_clampThird.comp continuous_snd))).add
-      ((continuous_subtype_val.comp continuous_fst).mul
-        (continuous_subtype_val.comp continuous_snd))) _
+    (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
+      (continuous_subtypeVal.comp (continuous_clampThird.comp continuous_snd))).add
+      ((continuous_subtypeVal.comp continuous_fst).mul
+        (continuous_subtypeVal.comp continuous_snd))) _
 
 lemma linClamp_zero_t (s : I) : linClamp s 0 = 0 := by
   ext; simp [linClamp, clampThird_of_le (show ((0 : I) : ℝ) ≤ 1 / 3 by norm_num)]
@@ -2068,8 +2068,8 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
         rw [hfun]
         split_ifs
         · exact (FinGraph.continuous_edge e₀).comp
-            (Continuous.subtype_mk ((continuous_subtype_val.comp continuous_fst).mul
-              (continuous_subtype_val.comp continuous_snd)) _)
+            (Continuous.subtype_mk ((continuous_subtypeVal.comp continuous_fst).mul
+              (continuous_subtypeVal.comp continuous_snd)) _)
         · exact G.continuous_deformEdge e₀ e
   let Hleft2Fun : I × G.Space → G.Space := fun p ↦
     match p.2 with
@@ -2533,9 +2533,9 @@ theorem FinGraph.not_fixedPointProperty_of_card_le (G : FinGraph)
     Subtype.ext (congrArg Subtype.val (Set.projIcc_left zero_le_one))
   have hψ₀_cont : Continuous ψ₀ := by
     unfold ψ₀
-    refine Continuous.if_le ?_ ?_ continuous_subtype_val continuous_const fun t ht ↦ ?_
+    refine Continuous.if_le ?_ ?_ continuous_subtypeVal continuous_const fun t ht ↦ ?_
     · exact (FinGraph.continuous_edge e₀).comp (continuous_projIcc.comp (by fun_prop))
-    · refine Continuous.if_le ?_ ?_ continuous_subtype_val continuous_const fun t ht ↦ ?_
+    · refine Continuous.if_le ?_ ?_ continuous_subtypeVal continuous_const fun t ht ↦ ?_
       · exact γ.continuous.comp (continuous_projIcc.comp (by fun_prop))
       · exact (FinGraph.continuous_edge e₀).comp (continuous_projIcc.comp (by fun_prop))
       · have h1 : 2 * t.val - 1 / 2 = 1 := by linarith
@@ -2919,7 +2919,7 @@ lemma FinGraph.fixedPointProperty_of_leaf_prune (G : FinGraph) {u : G.V} {e₀ :
     let g : I → I := fun t ↦ π (f (α t))
     have hg_cont : Continuous g := hπ_cont.comp (hf.comp hα_cont)
     have hdiff_cont : Continuous (fun t : I ↦ (g t : ℝ) - (t : ℝ)) :=
-      (continuous_subtype_val.comp hg_cont).sub continuous_subtype_val
+      (continuous_subtypeVal.comp hg_cont).sub continuous_subtypeVal
     have h0le : (0 : ℝ) ≤ (g 0 : ℝ) - ((0 : I) : ℝ) := by
       simp only [Set.Icc.coe_zero, sub_zero, g]; exact hpos.le
     have h1le : (g 1 : ℝ) - ((1 : I) : ℝ) ≤ 0 := by

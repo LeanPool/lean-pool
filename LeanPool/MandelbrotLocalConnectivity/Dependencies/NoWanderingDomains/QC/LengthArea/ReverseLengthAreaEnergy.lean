@@ -641,7 +641,8 @@ theorem AxisRectModulusBound.forward_sliceDeriv_memLp {f : ℂ → ℂ} {K : ℝ
       rw [abs_le] at hre him
       exact ⟨⟨hre.1, hre.2⟩, ⟨him.1, him.2⟩⟩
     -- `MemLp` from measurability + finite squared-`L²` integral over `Kc`.
-    rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+      eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
         hHmeas.aestronglyMeasurable,
       show ((2 : ℝ≥0∞)).toReal = 2 by norm_num]
     refine lt_of_le_of_lt ?_ (lt_top_iff_ne_top.mpr (hHbox (-n) n (-n) n))

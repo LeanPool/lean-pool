@@ -67,7 +67,7 @@ theorem natCard_rank_eq (F : Face P) (n : ℕ) :
     Nat.card {K : Face (F : Set E) // K.rank = n} =
       Nat.card {K : Face P // (K : Set E) ⊆ F ∧ K.rank = n} := by
   refine Nat.card_congr (Equiv.ofBijective
-    (fun K ↦ ⟨F.ofFace K.1, K.1.isFaceOf.isExtreme.subset, by simpa using K.2⟩) ⟨?_, ?_⟩)
+    (fun K ↦ ⟨F.ofFace K.val, K.val.isFaceOf.isExtreme.subset, by simpa using K.property⟩) ⟨?_, ?_⟩)
   · exact fun K L h ↦ Subtype.ext (ofFace_injective F (congrArg Subtype.val h))
   · rintro ⟨K, hK, hn⟩
     obtain ⟨K', hK'⟩ := exists_ofFace_eq F K hK
@@ -119,17 +119,17 @@ theorem exists_dual_injOn_of_finite {A : Set E} (hA : A.Finite) :
     ∃ μ : Module.Dual ℝ E, Set.InjOn μ A := by
   classical
   have h : ∀ p : {q : E × E // q.1 ∈ A ∧ q.2 ∈ A ∧ q.1 ≠ q.2}, ∃ μ : Module.Dual ℝ E,
-      Module.Dual.eval ℝ E (p.1.1 - p.1.2) μ ≠ 0 := fun p ↦ by
+      Module.Dual.eval ℝ E (p.val.1 - p.val.2) μ ≠ 0 := fun p ↦ by
     by_contra! hc
     simp only [Module.Dual.eval_apply] at hc
-    exact sub_ne_zero.2 p.2.2.2 ((Module.forall_dual_apply_eq_zero_iff ℝ _).1 hc)
+    exact sub_ne_zero.2 p.property.2.2 ((Module.forall_dual_apply_eq_zero_iff ℝ _).1 hc)
   have pairSetFinite : Set.Finite {q : E × E | q.1 ∈ A ∧ q.2 ∈ A ∧ q.1 ≠ q.2} :=
     (hA.prod hA).subset fun _ hq ↦ ⟨hq.1, hq.2.1⟩
   have : Finite {q : E × E // q.1 ∈ A ∧ q.2 ∈ A ∧ q.1 ≠ q.2} :=
     pairSetFinite.to_subtype
   obtain ⟨μ, hμ⟩ := Module.Dual.exists_forall_ne_zero_of_forall_exists
     (fun p : {q : E × E // q.1 ∈ A ∧ q.2 ∈ A ∧ q.1 ≠ q.2} ↦
-      Module.Dual.eval ℝ E (p.1.1 - p.1.2)) h
+      Module.Dual.eval ℝ E (p.val.1 - p.val.2)) h
   refine ⟨μ, fun a ha b hb hab ↦ ?_⟩
   by_contra hne
   have := hμ ⟨(a, b), ha, hb, hne⟩

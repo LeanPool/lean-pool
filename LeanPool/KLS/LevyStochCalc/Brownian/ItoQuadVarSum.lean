@@ -109,12 +109,12 @@ theorem condExp_quadVarIncrement {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
   have h1 : P[fun ω => (stochasticIntegralBrownian W ℱ hℱ H hm hp hq b ω) ^ 2
         - ∫ u in Set.Icc (0 : ℝ) b, (H ω u) ^ 2 ∂volume | ℱ.rightCont a]
       =ᵐ[P] fun ω => (stochasticIntegralBrownian W ℱ hℱ H hm hp hq a ω) ^ 2
-        - ∫ u in Set.Icc (0 : ℝ) a, (H ω u) ^ 2 ∂volume := hQmart.2 a b hab
+        - ∫ u in Set.Icc (0 : ℝ) a, (H ω u) ^ 2 ∂volume := hQmart.condExp_ae_eq hab
   have h2 : P[fun ω => stochasticIntegralBrownian W ℱ hℱ H hm hp hq a ω
         * stochasticIntegralBrownian W ℱ hℱ H hm hp hq b ω | ℱ.rightCont a]
       =ᵐ[P] fun ω => (stochasticIntegralBrownian W ℱ hℱ H hm hp hq a ω) ^ 2 := by
     have hMa : @MeasureTheory.StronglyMeasurable Ω ℝ _ (ℱ.rightCont a)
-        (stochasticIntegralBrownian W ℱ hℱ H hm hp hq a) := hMmart.1 a
+        (stochasticIntegralBrownian W ℱ hℱ H hm hp hq a) := hMmart.stronglyAdapted a
     have hkey := MeasureTheory.condExp_mul_of_stronglyMeasurable_left (m := ℱ.rightCont a)
       hMa hi2 (hMint b)
     have hfun : (fun ω => stochasticIntegralBrownian W ℱ hℱ H hm hp hq a ω
@@ -122,7 +122,7 @@ theorem condExp_quadVarIncrement {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
         = stochasticIntegralBrownian W ℱ hℱ H hm hp hq a
           * stochasticIntegralBrownian W ℱ hℱ H hm hp hq b := rfl
     rw [hfun]
-    filter_upwards [hkey, hMmart.2 a b hab] with ω hω hω'
+    filter_upwards [hkey, hMmart.condExp_ae_eq hab] with ω hω hω'
     rw [hω, Pi.mul_apply, hω', pow_two]
   have h3 : P[fun ω => (stochasticIntegralBrownian W ℱ hℱ H hm hp hq a ω) ^ 2
         + ∫ u in Set.Icc (0 : ℝ) a, (H ω u) ^ 2 ∂volume | ℱ.rightCont a]
@@ -131,7 +131,7 @@ theorem condExp_quadVarIncrement {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
     refine Filter.EventuallyEq.of_eq (MeasureTheory.condExp_of_stronglyMeasurable
       (ℱ.rightCont.le a) ?_ hi3)
     have hMa : @MeasureTheory.StronglyMeasurable Ω ℝ _ (ℱ.rightCont a)
-        (stochasticIntegralBrownian W ℱ hℱ H hm hp hq a) := hMmart.1 a
+        (stochasticIntegralBrownian W ℱ hℱ H hm hp hq a) := hMmart.stronglyAdapted a
     have hAa : @MeasureTheory.StronglyMeasurable Ω ℝ _ (ℱ.rightCont a)
         (fun ω => ∫ u in Set.Icc (0 : ℝ) a, (H ω u) ^ 2 ∂volume) :=
       (compensatorH_adapted ℱ H hp a).mono (ℱ.le_rightCont a)
@@ -155,7 +155,7 @@ end QuadVarIncrement
 theorem memLp_two_of_lintegral_sq_lt_top {P' : Measure Ω} {f : Ω → ℝ}
     (hf : MeasureTheory.AEStronglyMeasurable f P')
     (h : ∫⁻ ω, (‖f ω‖₊ : ℝ≥0∞) ^ 2 ∂P' < ⊤) : MemLp f 2 P' := by
-  rw [MeasureTheory.memLp_iff]
+  rw [MeasureTheory.memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   by_contra hcon
   have htop : MeasureTheory.eLpNorm f 2 P' = ⊤ := top_le_iff.mp (not_lt.mp hcon)
   rw [← eLpNorm_two_rpow_eq_lintegral_sq f hf, htop,
@@ -403,10 +403,10 @@ theorem stronglyMeasurable_quadVarIncrement {a b : ℝ} (hab : a ≤ b) :
       (quadVarIncrement W ℱ hℱ H hm hp hq a b) := by
   have hMmart := martingale_rightCont_stochasticIntegralBrownian W ℱ hℱ H hm hp hq
   have hMb : @MeasureTheory.StronglyMeasurable Ω ℝ _ (ℱ.rightCont b)
-      (stochasticIntegralBrownian W ℱ hℱ H hm hp hq b) := hMmart.1 b
+      (stochasticIntegralBrownian W ℱ hℱ H hm hp hq b) := hMmart.stronglyAdapted b
   have hMa : @MeasureTheory.StronglyMeasurable Ω ℝ _ (ℱ.rightCont b)
       (stochasticIntegralBrownian W ℱ hℱ H hm hp hq a) :=
-    (hMmart.1 a).mono (ℱ.rightCont.mono hab)
+    (hMmart.stronglyAdapted a).mono (ℱ.rightCont.mono hab)
   have hAb : @MeasureTheory.StronglyMeasurable Ω ℝ _ (ℱ.rightCont b)
       (fun ω => ∫ u in Set.Icc (0 : ℝ) b, (H ω u) ^ 2 ∂volume) :=
     (compensatorH_adapted ℱ H hp b).mono (ℱ.le_rightCont b)

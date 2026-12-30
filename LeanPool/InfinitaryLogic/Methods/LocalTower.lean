@@ -87,7 +87,7 @@ substitute the local Skolem term for the witnessed last variable of `φ`, yieldi
 formula `φ[skolemTerm]` over `L.sum (localSkolem L Γ)`. Local analogue of `skolemWitnessFormula`. -/
 def localSkolemWitnessFormula {Γ : Set (Σ n, L.BoundedFormulaω Empty n)} {n : ℕ}
     (sym : (localSkolem L Γ).Functions n) : (L.sum (localSkolem L Γ)).BoundedFormulaω Empty n :=
-  ((sym.1.openBounds.mapLanguage (LHom.sumInl : L →ᴸ L.sum (localSkolem L Γ))).subst
+  ((sym.val.openBounds.mapLanguage (LHom.sumInl : L →ᴸ L.sum (localSkolem L Γ))).subst
     (Fin.snoc (fun i => Term.var i) (localSkolemTerm sym (fun i => Term.var i)))).relabel Sum.inr
 
 /-! ### The Skolem-need family: `Γ` plus the negated bodies of its universals

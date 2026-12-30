@@ -125,7 +125,7 @@ theorem adaptedSquareBasis_projection_height (e : Basis ι ℚ L) (b : Basis κ 
   | inr i =>
     constructor
     · simpa only [squareFst_apply, adaptedSquareBasis_inr] using hb k i
-    · simp only [squareSnd_apply, adaptedSquareBasis_inr, map_zero, Finsupp.zero_apply]
+    · simp only [squareSnd_apply, adaptedSquareBasis_inr, map_zero, zero_apply]
       exact rationalHeightLE_zero hH
 
 variable [Fintype κ]

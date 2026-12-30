@@ -97,29 +97,30 @@ def forcedMildMap (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0 < ε) (b : Real
   have hC : 0 ≤ C :=
     mul_nonneg (ENNReal.toReal_nonneg : 0 ≤ regularizedMildMollifierConstant ρ ε) (sq_nonneg R)
   let nonnegativeTime : RegularizedMildTimeInterval T → {s : ℝ // 0 ≤ s} :=
-    fun t => ⟨t, t.2.1⟩
+    fun t => ⟨t, t.property.1⟩
   have hnonnegativeTime : Continuous nonnegativeTime :=
-    continuous_subtype_val.subtype_mk fun t => t.2.1
+    continuous_subtypeVal.subtype_mk fun t => t.property.1
   have hheat : Continuous
-      (fun t : RegularizedMildTimeInterval T => realHeatOperator t.1 t.2.1 b) := by
+      (fun t : RegularizedMildTimeInterval T => realHeatOperator t.val t.property.1 b) := by
     rw [continuous_iff_continuousAt]
     intro t
-    have hAt := (realHeatOperator_continuousAt t.2.1 b).comp hnonnegativeTime.continuousAt
+    have hAt := (realHeatOperator_continuousAt t.property.1 b).comp hnonnegativeTime.continuousAt
     change ContinuousAt
-      (fun q => realHeatOperator (nonnegativeTime q).1 (nonnegativeTime q).2 b) t
+      (fun q => realHeatOperator (nonnegativeTime q).val (nonnegativeTime q).property b) t
     exact hAt
   have hstokes : Continuous (fun t : RegularizedMildTimeInterval T =>
-      regularizedMildStokesIntegral F t.1) := by
-    have heq : (fun t : RegularizedMildTimeInterval T => regularizedMildStokesIntegral F t.1) =
-        fun t => ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.1 τ := by
+      regularizedMildStokesIntegral F t.val) := by
+    have heq : (fun t : RegularizedMildTimeInterval T => regularizedMildStokesIntegral F t.val) =
+        fun t => ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.val τ := by
       funext t
-      exact regularizedMildStokesIntegral_eq_shifted T t.1 hT t.2.1 t.2.2 hFcont C hFC hC
+      exact regularizedMildStokesIntegral_eq_shifted T t.val hT t.property.1 t.property.2
+        hFcont C hFC hC
     rw [heq]
     exact (mildShiftedStokesIntegral_continuous F hFcont C hFC hC T hT).comp
-      continuous_subtype_val
-  have hforce : Continuous (fun t : RegularizedMildTimeInterval T => forcedForceDuhamel h t.1) :=
-    (continuous_forcedForceDuhamel hh hH).comp continuous_subtype_val
-  exact ⟨fun t => forcedMildRHS b h F t.1 t.2.1, (hheat.sub hstokes).add hforce⟩
+      continuous_subtypeVal
+  have hforce : Continuous (fun t : RegularizedMildTimeInterval T => forcedForceDuhamel h t.val) :=
+    (continuous_forcedForceDuhamel hh hH).comp continuous_subtypeVal
+  exact ⟨fun t => forcedMildRHS b h F t.val t.property.1, (hheat.sub hstokes).add hforce⟩
 
 theorem forcedMildMap_apply (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0 < ε) (b : RealVectorL2)
     {h : ℝ → RealVectorL2} (hh : StronglyMeasurable h)
@@ -127,7 +128,7 @@ theorem forcedMildMap_apply (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0 < ε)
     (T : ℝ) (hT : 0 ≤ T) (u : C(RegularizedMildTimeInterval T, RealVectorL2))
     (t : RegularizedMildTimeInterval T) :
     forcedMildMap ρ ε hε b hh hH hR T hT u t =
-      forcedMildRHS b h (forcedTensorCurve ρ ε hε R T hT u) t.1 t.2.1 := rfl
+      forcedMildRHS b h (forcedTensorCurve ρ ε hε R T hT u) t.val t.property.1 := rfl
 
 /-- The Stokes Duhamel integrand of a bounded tensor curve is integrable. -/
 theorem integrableOn_regularizedMildStokesIntegrand {F : ℝ → RealTensorL2}
@@ -181,12 +182,12 @@ theorem norm_regularizedMildStokesIntegral_sub_le {F₁ F₂ : ℝ → RealTenso
 @[expose]
 def forcedExpWeight (lam T : ℝ) (v : C(RegularizedMildTimeInterval T, RealVectorL2)) :
     C(RegularizedMildTimeInterval T, RealVectorL2) :=
-  ⟨fun t => Real.exp (lam * t.1) • v t,
-    (Real.continuous_exp.comp (continuous_const.mul continuous_subtype_val)).smul v.continuous⟩
+  ⟨fun t => Real.exp (lam * t.val) • v t,
+    (Real.continuous_exp.comp (continuous_const.mul continuous_subtypeVal)).smul v.continuous⟩
 
 theorem forcedExpWeight_apply (lam T : ℝ) (v : C(RegularizedMildTimeInterval T, RealVectorL2))
     (t : RegularizedMildTimeInterval T) :
-    forcedExpWeight lam T v t = Real.exp (lam * t.1) • v t := rfl
+    forcedExpWeight lam T v t = Real.exp (lam * t.val) • v t := rfl
 
 theorem forcedExpWeight_neg_cancel (lam T : ℝ)
     (v : C(RegularizedMildTimeInterval T, RealVectorL2)) :
@@ -219,9 +220,9 @@ theorem norm_forcedMildMap_weighted_sub_le (ρ : RegMollifierProfile) (ε : ℝ)
   set F₁ := forcedTensorCurve ρ ε hε R T hT (forcedExpWeight lam T v₁) with hF₁
   set F₂ := forcedTensorCurve ρ ε hε R T hT (forcedExpWeight lam T v₂) with hF₂
   set M := 4 * K * R * ‖v₁ - v₂‖ with hM
-  have hdiff : ∀ s ∈ Ioc 0 t.1, ‖F₁ s - F₂ s‖ ≤ M * Real.exp (lam * s) := by
+  have hdiff : ∀ s ∈ Ioc 0 t.val, ‖F₁ s - F₂ s‖ ≤ M * Real.exp (lam * s) := by
     intro s hs
-    have hsT : s ∈ RegularizedMildTimeInterval T := ⟨hs.1.le, hs.2.trans t.2.2⟩
+    have hsT : s ∈ RegularizedMildTimeInterval T := ⟨hs.1.le, hs.2.trans t.property.2⟩
     have hclamp := regularizedMildTimeClamp_eq_of_mem T hT hsT
     refine (norm_forcedTruncTensor_sub_le ρ ε hε hR _ _).trans ?_
     rw [hclamp, forcedExpWeight_apply, forcedExpWeight_apply, ← smul_sub, norm_smul,
@@ -237,33 +238,33 @@ theorem norm_forcedMildMap_weighted_sub_le (ρ : RegMollifierProfile) (ε : ℝ)
     norm_forcedTensorCurve_le ρ ε hε hR T hT u s
   have hstokes := norm_regularizedMildStokesIntegral_sub_le
     (continuous_forcedTensorCurve ρ ε hε hR T hT _).stronglyMeasurable
-    (continuous_forcedTensorCurve ρ ε hε hR T hT _).stronglyMeasurable t.2.1
+    (continuous_forcedTensorCurve ρ ε hε hR T hT _).stronglyMeasurable t.property.1
     (fun s _ => hC _ s) (fun s _ => hC _ s) hdiff
   rw [forcedExpWeight_apply, forcedExpWeight_apply, ← smul_sub, forcedMildMap_apply,
     forcedMildMap_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-  have hsub : forcedMildRHS b h F₁ t.1 t.2.1 - forcedMildRHS b h F₂ t.1 t.2.1 =
-      -(regularizedMildStokesIntegral F₁ t.1 - regularizedMildStokesIntegral F₂ t.1) := by
+  have hsub : forcedMildRHS b h F₁ t.val t.property.1 - forcedMildRHS b h F₂ t.val t.property.1 =
+      -(regularizedMildStokesIntegral F₁ t.val - regularizedMildStokesIntegral F₂ t.val) := by
     unfold forcedMildRHS
     abel
   rw [← hF₁, ← hF₂, hsub, norm_neg]
-  have hexp : Real.exp (-lam * t.1) *
-      ∫ s in Ioc 0 t.1, (t.1 - s) ^ (-(1 / 2 : ℝ)) * Real.exp (lam * s) =
-      ∫ s in Ioc 0 t.1, (t.1 - s) ^ (-(1 / 2 : ℝ)) * Real.exp (-lam * (t.1 - s)) := by
+  have hexp : Real.exp (-lam * t.val) *
+      ∫ s in Ioc 0 t.val, (t.val - s) ^ (-(1 / 2 : ℝ)) * Real.exp (lam * s) =
+      ∫ s in Ioc 0 t.val, (t.val - s) ^ (-(1 / 2 : ℝ)) * Real.exp (-lam * (t.val - s)) := by
     rw [← integral_const_mul]
     refine integral_congr_ae (Eventually.of_forall fun s => ?_)
     simp only
-    rw [show -lam * (t.1 - s) = -lam * t.1 + lam * s by ring, Real.exp_add]
+    rw [show -lam * (t.val - s) = -lam * t.val + lam * s by ring, Real.exp_add]
     ring
-  have hgamma := integral_abelKernel_exp_le hlam t.2.1
+  have hgamma := integral_abelKernel_exp_le hlam t.property.1
   have hM0 : 0 ≤ M := by rw [hM]; positivity
   have hsq : 0 ≤ M / Real.sqrt (2 * Real.exp 1) := by positivity
-  calc Real.exp (-lam * t.1) *
-        ‖regularizedMildStokesIntegral F₁ t.1 - regularizedMildStokesIntegral F₂ t.1‖
-      ≤ Real.exp (-lam * t.1) * (M / Real.sqrt (2 * Real.exp 1) *
-          ∫ s in Ioc 0 t.1, (t.1 - s) ^ (-(1 / 2 : ℝ)) * Real.exp (lam * s)) :=
+  calc Real.exp (-lam * t.val) *
+        ‖regularizedMildStokesIntegral F₁ t.val - regularizedMildStokesIntegral F₂ t.val‖
+      ≤ Real.exp (-lam * t.val) * (M / Real.sqrt (2 * Real.exp 1) *
+          ∫ s in Ioc 0 t.val, (t.val - s) ^ (-(1 / 2 : ℝ)) * Real.exp (lam * s)) :=
         mul_le_mul_of_nonneg_left hstokes (Real.exp_pos _).le
-    _ = M / Real.sqrt (2 * Real.exp 1) * (Real.exp (-lam * t.1) *
-          ∫ s in Ioc 0 t.1, (t.1 - s) ^ (-(1 / 2 : ℝ)) * Real.exp (lam * s)) := by ring
+    _ = M / Real.sqrt (2 * Real.exp 1) * (Real.exp (-lam * t.val) *
+          ∫ s in Ioc 0 t.val, (t.val - s) ^ (-(1 / 2 : ℝ)) * Real.exp (lam * s)) := by ring
     _ ≤ M / Real.sqrt (2 * Real.exp 1) * (lam ^ (-(1 / 2 : ℝ)) * Real.Gamma (1 / 2)) := by
         rw [hexp]
         exact mul_le_mul_of_nonneg_left hgamma hsq
@@ -309,7 +310,7 @@ theorem forcedMildMap_existsUnique_fixedPoint (ρ : RegMollifierProfile) (ε : �
     refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun v₁ v₂ => ?_⟩
     rw [dist_eq_norm, dist_eq_norm]
     refine (ContinuousMap.norm_le _ (by positivity)).2 fun t => ?_
-    rw [ContinuousMap.sub_apply]
+    rw [sub_apply]
     refine (norm_forcedMildMap_weighted_sub_le ρ ε hε b hh hH hR T hT hlam v₁ v₂ t).trans ?_
     have hcoef : 4 * regularizedMildMollifierConstant ρ ε * R / Real.sqrt (2 * Real.exp 1) *
         (lam ^ (-(1 / 2 : ℝ)) * Real.Gamma (1 / 2)) = A * lam ^ (-(1 / 2 : ℝ)) := by

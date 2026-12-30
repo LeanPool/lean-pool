@@ -42,7 +42,7 @@ theorem IncidentCoreColoringTransport {V E : Type*} [Finite V] [Finite E]
     unfold AdjacentEdges
     constructor
     · rintro ⟨x, hxe, hxf⟩
-      exact ⟨x.1, (IncidentCoreIncidence G x e).1 hxe,
+      exact ⟨x.val, (IncidentCoreIncidence G x e).1 hxe,
         (IncidentCoreIncidence G x f).1 hxf⟩
     · rintro ⟨v, hve, hvf⟩
       let x : IncidentVertex G := ⟨v, e, hve⟩
@@ -64,21 +64,21 @@ theorem IncidentCoreColoringTransport {V E : Type*} [Finite V] [Finite E]
     unfold AdjacentEdges
     constructor
     · rintro ⟨x, hxe, hxf⟩
-      refine ⟨x.1, ?_, ?_⟩
-      · change Incident G x.1 e.1
-        exact (IncidentCoreIncidence G x e.1).1 hxe
-      · change Incident G x.1 f.1
-        exact (IncidentCoreIncidence G x f.1).1 hxf
+      refine ⟨x.val, ?_, ?_⟩
+      · change Incident G x.val e.val
+        exact (IncidentCoreIncidence G x e.val).1 hxe
+      · change Incident G x.val f.val
+        exact (IncidentCoreIncidence G x f.val).1 hxf
     · rintro ⟨v, hve, hvf⟩
-      let x : IncidentVertex G := ⟨v, e.1, by
-        change Incident G v e.1 at hve
+      let x : IncidentVertex G := ⟨v, e.val, by
+        change Incident G v e.val at hve
         exact hve⟩
       refine ⟨x, ?_, ?_⟩
-      · change Incident (IncidentCore G) x e.1
-        apply (IncidentCoreIncidence G x e.1).2
+      · change Incident (IncidentCore G) x e.val
+        apply (IncidentCoreIncidence G x e.val).2
         exact hve
-      · change Incident (IncidentCore G) x f.1
-        apply (IncidentCoreIncidence G x f.1).2
+      · change Incident (IncidentCore G) x f.val
+        apply (IncidentCoreIncidence G x f.val).2
         exact hvf
   have hproperF :
     ∀ (F : Finset E) (k : ℕ) (phi : PartialEdgeColoring {e // e ∈ F} k), IsProperEdgeColoring

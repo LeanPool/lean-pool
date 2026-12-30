@@ -132,8 +132,8 @@ theorem contDiffOn_fiberwiseMeanDerivative (f : E × F → G) {s W : Set (E × F
   -- The interval subtype measure is exactly the restricted Lebesgue measure.
   convert hint using 1
   funext z
-  have he := unitInterval.measurePreserving_coe.integral_comp
-    (MeasurableEmbedding.subtype_coe measurableSet_Icc)
+  have he := unitInterval.measurePreserving_subtypeVal.integral_comp
+    (MeasurableEmbedding.subtypeVal measurableSet_Icc)
     (fun t : ℝ ↦ (fderiv ℝ f (z.1, t • z.2)).comp (ContinuousLinearMap.inr ℝ E F))
   rw [integral_Icc_eq_integral_Ioc] at he
   rw [fiberwiseMeanDerivative, intervalIntegral.integral_of_le zero_le_one]

@@ -44,7 +44,7 @@ lemma isCMField_of_forall_exists_conj E {L} [Field E] [IsTotallyComplex E] [Fiel
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {P : E[X]} [h : Fact (Irreducible P)]
 
-instance : NumberField (AdjoinRoot P) := have := (powerBasis h.1.ne_zero).finite
+instance : NumberField (AdjoinRoot P) := have := (powerBasis h.out.ne_zero).finite
   of_module_finite E _
 
 /-- Let P be monic irreducible over the CM field E, with r rBar = ν ∈ ℚ for every complex root.
@@ -63,8 +63,9 @@ lemma adjoinRoot_cm_presentation (hm : P.Monic) (ν : ℚ) (hν : ∀ σ, ∀ r 
     congr! 3; apply map_star_complex (.comp ..); grind [starRingEnd_apply]⟩))
   have f q := by simp [*, ← aeval_eq, aeval_eq_sum_range, smul_def, algebraMap_eq_finAdeleIncl]
   let A := IsAdjoinRootMonic.mkOfAdjoinEqTop' (PowerBasis.adjoin_gen_eq_top ⟨_, _, adeleBasis
-    (powerBasis' hm).3, by simp [adeleBasis]⟩)
-  ⟨this, canonicalEmbedding_injective _ (by aesop), A.1.2, (eq_of_monic_of_dvd_of_natDegree_le A.2
+    (powerBasis' hm).basis, by simp [adeleBasis]⟩)
+  ⟨this, canonicalEmbedding_injective _ (by aesop), A.toIsAdjoinRoot.map_surjective,
+      (eq_of_monic_of_dvd_of_natDegree_le A.monic
     (hm.map j) (A.mem_ker_map.1 (by aesop)) (by simp [↓PowerBasis.natDegree_minpoly])).substr
     @A.mem_ker_map, f, fun _ ↦ (·.induction_on' (by aesop)
     (by simp_all [algebraMap_eq_finAdeleIncl, ← adeleMap_star]; tauto))⟩
@@ -106,7 +107,7 @@ omit [NumberField E] [NumberField E'] [NumberField.IsCMField E'] in
 
 omit [NumberField.IsCMField E'] in
 lemma bijective_pow_gal [IsGalois E E'] [h : Fact (Module.finrank E E').Prime] {σ} :
-    σ ≠ 1 → Function.Bijective (σ ^ ·.1 : Fin (Module.finrank E E') → Gal(E'/E)) := by
+    σ ≠ 1 → Function.Bijective (σ ^ ·.val : Fin (Module.finrank E E') → Gal(E'/E)) := by
   grind [Nat.bijective_iff_injective_and_card, IsGalois.card_aut_eq_finrank, Nat.card_fin,
     orderOf_eq_prime, pow_card_eq_one', Function.Injective, pow_inj_mod, Nat.mod_eq_of_lt]
 
@@ -142,7 +143,7 @@ lemma continuous_baseChangeGf : Continuous (baseChangeGf : Gf E n → Gf E' n) :
 lemma atPlace_baseChangeGf : (baseChangeGf g).atPlace u =
   .map (locMap _ rfl) (g.atPlace (u.below E)) := rfl
 
-lemma atPlace_sub_one_apply i j : ((g.atPlace w).1 - 1) i j = (g.1.1 - 1) i j w := by aesop
+lemma atPlace_sub_one_apply i j : ((g.atPlace w).val - 1) i j = (g.val.val - 1) i j w := by aesop
 
 variable {σ μ S g}
 
@@ -159,7 +160,7 @@ lemma baseChangeGf_mem_Kf : baseChangeGf g ∈ Kf E' n ↔
 lemma baseChangeGf_mem_supportedOn : g ∈ supportedOn n S → baseChangeGf g ∈ supportedOn n
   (placesAbove E' S) := by simp_all [atPlace_baseChangeGf, placesAbove]
 
-lemma idem_smul_eq_iff_mem_trivialOn : idem S • g.1.1 = idem S • 1 ↔
+lemma idem_smul_eq_iff_mem_trivialOn : idem S • g.val.val = idem S • 1 ↔
   g ∈ trivialOn n S := by simp +contextual [Units.ext_iff,
   atPlace, ← Matrix.ext_iff, DFunLike.ext_iff, idem_apply, apply_ite, ite_prop_iff_and]; grind
 
@@ -170,7 +171,7 @@ lemma adeleMap_idem_placesAbove : adeleMap σ (idem (placesAbove E' S)) =
 
 omit [CMType E'] in
 lemma IsStep.isClopen_normKer (hμ : IsStep E' μ) : IsClopen (normKer E' μ).carrier :=
-  let kernel : OpenSubgroup (𝔸f E')ˣ := ⟨normKer E' μ, hμ.6.preimage_of_continuous⟩
+  let kernel : OpenSubgroup (𝔸f E')ˣ := ⟨normKer E' μ, hμ.isOpen_ker.preimage_of_continuous⟩
   kernel.isClopen
 
 omit [CMType E'] in

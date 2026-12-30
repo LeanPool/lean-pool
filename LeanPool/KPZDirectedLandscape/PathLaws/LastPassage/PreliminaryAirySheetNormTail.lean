@@ -50,8 +50,8 @@ theorem preliminaryAirySheet_compact_square_norm_tail (R : ℝ) (hR : 0 < R) :
     let _ : CompactSpace W := isCompact_iff_compactSpace.mp (isCompact_Icc : IsCompact (Icc (-R) R))
     let e : C(W × W, ℝ × ℝ) :=
       ⟨fun uv => (uv.1.val, uv.2.val),
-        (continuous_subtype_val.comp continuous_fst).prodMk
-          (continuous_subtype_val.comp continuous_snd)⟩
+        (continuous_subtypeVal.comp continuous_fst).prodMk
+          (continuous_subtypeVal.comp continuous_snd)⟩
     ∃ K b : ℝ, 0 < K ∧ 0 < b ∧ ∀ᶠ n : ℕ in atTop,
       ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
         (B : ℤ → Ω → C(ℝ, ℝ)),

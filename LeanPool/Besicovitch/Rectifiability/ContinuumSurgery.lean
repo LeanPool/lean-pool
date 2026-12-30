@@ -139,7 +139,7 @@ private theorem isCompact_connectedComponentIn_of_isCompact {F : Set (EuclideanS
     IsCompact (connectedComponentIn F x) := by
   let : CompactSpace F := isCompact_iff_compactSpace.mp hF
   rw [connectedComponentIn_eq_image hx]
-  exact isClosed_connectedComponent.isCompact.image continuous_subtype_val
+  exact isClosed_connectedComponent.isCompact.image continuous_subtypeVal
 
 private theorem connectedComponentIn_inter_closure_inter_of_not_mem
     {K U : Set (EuclideanSpace ℝ (Fin 2))} (hKcompact : IsCompact K) (hKconnected : IsConnected K)
@@ -177,16 +177,16 @@ private theorem connectedComponentIn_inter_closure_inter_of_not_mem
   let : CompactSpace S := isCompact_iff_compactSpace.mp hScompact
   obtain ⟨H, hHclopen, hcomponent_H, hH_O⟩ :=
     exists_isClopen_between_connectedComponent
-      (hOopen.preimage continuous_subtype_val) hcomponent_O
+      (hOopen.preimage continuous_subtypeVal) hcomponent_O
   let Hplane : Set (EuclideanSpace ℝ (Fin 2)) := Subtype.val '' H
   have hHplane_compact : IsCompact Hplane :=
-    hHclopen.isClosed.isCompact.image continuous_subtype_val
+    hHclopen.isClosed.isCompact.image continuous_subtypeVal
   have hHplane_O : Hplane ⊆ O := by
     rintro z ⟨w, hwH, rfl⟩
     exact hH_O hwH
   have hHplane_clopen_in_K : IsClopen ((↑) ⁻¹' Hplane : Set K) := by
     constructor
-    · exact hHplane_compact.isClosed.preimage continuous_subtype_val
+    · exact hHplane_compact.isClosed.preimage continuous_subtypeVal
     · rcases isOpen_induced_iff.mp hHclopen.isOpen with ⟨V, hVopen, hpreimage⟩
       apply isOpen_induced_iff.mpr
       refine ⟨V ∩ O, hVopen.inter hOopen, ?_⟩
@@ -546,7 +546,7 @@ private theorem isCompact_convexHull_plane
     apply continuous_finsetSum Finset.univ
     intro i _
     exact ((Convexity.StdSimplex.continuous_weights_apply ℝ i).comp continuous_fst).smul
-      (continuous_subtype_val.comp ((continuous_apply i).comp continuous_snd))
+      (continuous_subtypeVal.comp ((continuous_apply i).comp continuous_snd))
   · rw [not_nonempty_iff_eq_empty.mp hCne, convexHull_empty]
     exact isCompact_empty
 
@@ -567,7 +567,7 @@ private theorem holesBefore_succ (U : ℕ → Set (EuclideanSpace ℝ (Fin 2))) 
   · rintro ⟨i, hi⟩
     by_cases hin : (i : ℕ) = n
     · exact Or.inr (hin ▸ hi)
-    · exact Or.inl ⟨⟨i, Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.2) hin⟩, hi⟩
+    · exact Or.inl ⟨⟨i, Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) hin⟩, hi⟩
   · rintro (⟨i, hi⟩ | hn)
     · exact ⟨i.castSucc, hi⟩
     · exact ⟨Fin.last n, hn⟩
@@ -926,7 +926,7 @@ private noncomputable def compactStage {C : Set (EuclideanSpace ℝ (Fin 2))}
   exact {
     carrier := {q | (q : (EuclideanSpace ℝ (Fin 2))) ∈ (P.stages n).carrier}
     isCompact' :=
-      ((P.stages n).isCompact_carrier.isClosed.preimage continuous_subtype_val).isCompact
+      ((P.stages n).isCompact_carrier.isClosed.preimage continuous_subtypeVal).isCompact
     nonempty' :=
       ⟨⟨x, (P.stages n).subset_convexHull (P.stages n).left_mem⟩,
         (P.stages n).left_mem⟩ }
@@ -1006,9 +1006,9 @@ private theorem exists_limit {C : Set (EuclideanSpace ℝ (Fin 2))}
   have hLconnected : IsConnected (L : Set (convexHull ℝ C)) :=
     isConnected_nonemptyCompacts_limit (fun n ↦ P.compactStage (phi n)) L
       (fun n ↦ P.isConnected_compactStage (phi n)) hlimit
-  have hDcompact : IsCompact D := L.isCompact.image continuous_subtype_val
+  have hDcompact : IsCompact D := L.isCompact.image continuous_subtypeVal
   have hDconnected : IsConnected D :=
-    hLconnected.image Subtype.val continuous_subtype_val.continuousOn
+    hLconnected.image Subtype.val continuous_subtypeVal.continuousOn
   let xHull : convexHull ℝ C := ⟨x, subset_convexHull ℝ C P.left_mem_core⟩
   let yHull : convexHull ℝ C := ⟨y, subset_convexHull ℝ C P.right_mem_core⟩
   have hxL : xHull ∈ L := by
@@ -1028,7 +1028,7 @@ private theorem exists_limit {C : Set (EuclideanSpace ℝ (Fin 2))}
   have hDclosure : D ⊆ closure (C ∪ ⋃ i, P.bridge i) := by
     let F : Set (convexHull ℝ C) :=
       Subtype.val ⁻¹' closure (C ∪ ⋃ i, P.bridge i)
-    have hFclosed : IsClosed F := isClosed_closure.preimage continuous_subtype_val
+    have hFclosed : IsClosed F := isClosed_closure.preimage continuous_subtypeVal
     have hLsubset : (L : Set (convexHull ℝ C)) ⊆ F :=
       (TopologicalSpace.NonemptyCompacts.isClosed_subsets_of_isClosed
         hFclosed).mem_of_tendsto hlimit <| Filter.Eventually.of_forall fun n q hq ↦ by
@@ -1046,7 +1046,7 @@ private theorem exists_limit {C : Set (EuclideanSpace ℝ (Fin 2))}
     let V : Set (convexHull ℝ C) := Subtype.val ⁻¹' (U i \ P.bridge i)
     have hVopen : IsOpen V :=
       ((P.isOpen_hole i).sdiff (P.isCompact_bridge i).isClosed).preimage
-        continuous_subtype_val
+        continuous_subtypeVal
     have hLmeet : ((L : Set (convexHull ℝ C)) ∩ V).Nonempty :=
       ⟨q, hqL, hz.2, hqbridge⟩
     have hmeet : ∀ᶠ n in Filter.atTop,

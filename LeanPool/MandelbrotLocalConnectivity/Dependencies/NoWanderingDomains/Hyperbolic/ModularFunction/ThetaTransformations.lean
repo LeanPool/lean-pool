@@ -233,7 +233,7 @@ theorem modularLambdaH_T_smul (τ : ℂ) :
       ring
     calc Complex.exp ((Real.pi : ℂ) * Complex.I / 4) ^ 4
         = Complex.exp (((4 : ℕ) : ℂ) * ((Real.pi : ℂ) * Complex.I / 4)) := by
-          rw [← Complex.exp_nat_mul]
+          rw [← Complex.exp_natCast_mul]
       _ = Complex.exp ((Real.pi : ℂ) * Complex.I) := by rw [h4]
       _ = -1 := Complex.exp_pi_mul_I]
   ring
@@ -449,7 +449,7 @@ theorem jacobi_diff_T_smul (τ : ℂ) :
       ring
     calc Complex.exp ((Real.pi : ℂ) * Complex.I / 4) ^ 4
         = Complex.exp (((4 : ℕ) : ℂ) * ((Real.pi : ℂ) * Complex.I / 4)) := by
-          rw [← Complex.exp_nat_mul]
+          rw [← Complex.exp_natCast_mul]
       _ = Complex.exp ((Real.pi : ℂ) * Complex.I) := by rw [h4]
       _ = -1 := Complex.exp_pi_mul_I]
   ring
@@ -572,7 +572,7 @@ theorem theta2_norm_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.im) :
     cases n with
     | ofNat m =>
       change Real.exp _ ≤ R ^ m
-      rw [hR_def, ← Real.exp_nat_mul]
+      rw [hR_def, ← Real.exp_natCast_mul]
       apply Real.exp_le_exp.mpr
       have h_cast : ((Int.ofNat m : ℤ) : ℝ) = (m : ℝ) := by simp
       rw [h_cast]
@@ -580,7 +580,7 @@ theorem theta2_norm_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.im) :
       nlinarith
     | negSucc m =>
       change Real.exp _ ≤ R ^ m
-      rw [hR_def, ← Real.exp_nat_mul]
+      rw [hR_def, ← Real.exp_natCast_mul]
       apply Real.exp_le_exp.mpr
       have h_cast : ((Int.negSucc m : ℤ) : ℝ) = -((m : ℝ) + 1) := by
         rw [Int.cast_negSucc]; push_cast; ring
@@ -754,7 +754,7 @@ theorem modularLambdaH_norm_le_exp_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.im) :
         10000 * Real.exp (-Real.pi * τ.im) := by
       rw [mul_pow]
       ring_nf
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       ring_nf
     linarith [h_pow_le, h_simp.symm.le]
   have h3_pow4 : (1 : ℝ)/16 ≤ ‖theta3 τ‖^4 := by
@@ -933,7 +933,7 @@ theorem jacobiTheta₂_half_sub_two_norm_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤
     refine (norm_add_le _ _).trans ?_
     -- Compute r^(n+1) = exp(-2π·(n+1)·τ.im).
     have hr_pow : r^(n + 1) = Real.exp (((n : ℝ) + 1) * (-2 * Real.pi * τ.im)) := by
-      rw [hr_def, ← Real.exp_nat_mul]
+      rw [hr_def, ← Real.exp_natCast_mul]
       congr 1; push_cast; ring
     have hN_pos : ((((n + 2) : ℕ) : ℤ) : ℝ) = (n : ℝ) + 2 := by push_cast; ring
     have hN_neg : (((-(((n + 2) : ℕ) : ℤ)) : ℤ) : ℝ) = -((n : ℝ) + 2) := by push_cast; ring
@@ -1083,7 +1083,7 @@ theorem modularLambdaH_norm_sub_lead_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.
     rw [hA_def, mul_pow]
     rw [show (Complex.exp (Real.pi * Complex.I * τ / 4))^4 =
         Complex.exp (4 * (Real.pi * Complex.I * τ / 4)) from by
-      rw [← Complex.exp_nat_mul]; norm_cast]
+      rw [← Complex.exp_natCast_mul]; norm_cast]
     rw [show (4 : ℂ) * (Real.pi * Complex.I * τ / 4) = Real.pi * Complex.I * τ from by ring]
     norm_num
   rw [← hA_pow]
@@ -1106,7 +1106,7 @@ theorem modularLambdaH_norm_sub_lead_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.
     rw [norm_pow, hA_norm, mul_pow]
     have h_2_pow : (2 : ℝ)^4 = 16 := by norm_num
     have h_exp_pow : Real.exp (-(Real.pi * τ.im / 4)) ^ 4 = Real.exp (-(Real.pi * τ.im)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1; ring
     rw [h_2_pow, h_exp_pow]
   -- r₂ := (θ₂ - A)/A; |r₂| ≤ 4·exp(-2π τ.im).

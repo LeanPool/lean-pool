@@ -57,7 +57,7 @@ theorem couplingRank_le_cdf (q : ℝ≥0 × unitInterval) :
     couplingRank F q ≤ (F (Iic q.1)).toNNReal := by
   rw [← rank_mass_add_nnreal F]
   exact add_le_add_right (mul_le_of_le_one_left (by positivity)
-    (show uniformValue q.2 ≤ 1 from q.2.2.2)) _
+    (show uniformValue q.2 ≤ 1 from q.2.property.2)) _
 
 private theorem quantile_le_iff_rank_mass {t x : ℝ≥0} (ht : t < 1) :
     quantile F t ≤ x ↔ t ≤ (F (Iic x)).toNNReal := by
@@ -178,7 +178,7 @@ theorem map_couplingRank :
     (Measure.isProbabilityMeasure_map_iff (measurable_couplingRank F).aemeasurable).2 inferInstance
   have hu (t : ℝ≥0) (ht : t < 1) : uniformLaw (Iio t) = (t : ℝ≥0∞) := by
     rw [uniformLaw, Measure.map_apply measurable_uniformValue measurableSet_Iio]
-    change volume (Iio (⟨t, t.2, ht.le⟩ : unitInterval)) = _
+    change volume (Iio (⟨t, t.val_nonneg, ht.le⟩ : unitInterval)) = _
     rw [unitInterval.volume_Iio, ENNReal.ofReal_coe_nnreal]
   apply Measure.ext_of_Ici
   intro t

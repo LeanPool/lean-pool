@@ -32,7 +32,7 @@ theorem countablyMetacompactSpace_of_open_of_countablyCompact_compl
   obtain ⟨V, hVo, hV, hVf, hVU⟩ := CountablyMetacompactSpace.pointFinite_refinement
     (preimage e '' U) (hUc.image _) (by
       rintro _ ⟨u, hu, rfl⟩
-      exact (hUo u hu).preimage continuous_subtype_val) (by
+      exact (hUo u hu).preimage continuous_subtypeVal) (by
       apply eq_univ_of_forall
       intro x
       obtain ⟨u, hu, hxu⟩ := mem_sUnion.mp (hU ▸ mem_univ (e x))

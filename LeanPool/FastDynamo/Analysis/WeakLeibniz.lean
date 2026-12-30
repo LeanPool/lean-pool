@@ -599,7 +599,7 @@ theorem productFlatTrigPolynomialDeriv_fourierPartial
   ext q
   by_cases hqm : q = m
   · subst q
-    rw [Finsupp.smul_apply, Finsupp.smul_apply,
+    rw [smul_apply, smul_apply,
       Finsupp.single_eq_same, Finsupp.single_eq_same]
     simp only [smul_eq_mul]
     ring

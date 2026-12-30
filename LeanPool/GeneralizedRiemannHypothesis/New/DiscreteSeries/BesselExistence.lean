@@ -23,12 +23,14 @@ function explicitly large at a point where phases cancel. -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Matrix
 
 /-- A fixed unitary matrix p with pᴴJ₁p the diagonal matrix of the signs ε, where J₁ =
 `Shape.J₁`. -/
 class Frame (𝔰 : Shape) (ε :
-  outParam _) extends SignFrame 𝔰.J₁ ε where mem_unitary : p.1 ∈ unitary _
+  outParam _) extends SignFrame 𝔰.J₁ ε where mem_unitary : p.val ∈ unitary _
 
 /-- B has type (l, kw): degree given by Weyl's dimension formula for l, full function transforming
 under U(κ) by weight kw and fixed by right integration against `dsKernel` ε l. -/
@@ -59,15 +61,16 @@ attribute [simp] ofDiv
 
 /-- The homeomorphism 𝐔 × U(κ) → S (S = `Shape.besselGraph`) sending (u, h) to the pair (hu, h). -/
 @[simps!] noncomputable def Shape.besselGraphChart :=
-  (.mk ⟨fun q ↦ ⟨(embedH q.2 * q.1.1, q.2), by simp [besselGraph]⟩,
-  fun s ↦ (⟨_, s.2⟩, s.1.2), by simp_intro _, by simp_intro _⟩ : besselU × _ ≃ₜ 𝔰.besselGraph)
+  (.mk ⟨fun q ↦ ⟨(embedH q.2 * q.1.val, q.2), by simp [besselGraph]⟩,
+  fun s ↦ (⟨_, s.property⟩, s.val.2), by simp_intro _, by
+  simp_intro _⟩ : besselU × _ ≃ₜ 𝔰.besselGraph)
 
 /-- The measure on S = `Shape.besselGraph` that is the image, under (u, h) ↦ (hu, h), of the
 product of `Shape.besselHaar` on 𝐔 and the compact dual measure on U(κ). -/
 noncomputable def Shape.besselGraphMeasure := (𝔰.besselHaar.prod volume).map 𝔰.besselGraphChart
 
 instance : 𝔰.besselGraphMeasure.IsOpenPosMeasure :=
-  𝔰.besselGraphChart.2.isOpenPosMeasure_map 𝔰.besselGraphChart.surjective
+  𝔰.besselGraphChart.continuous_toFun.isOpenPosMeasure_map 𝔰.besselGraphChart.surjective
 
 instance Shape.besselGraphMeasure_finiteOnCompacts :
   IsFiniteMeasureOnCompacts 𝔰.besselGraphMeasure := Measure.IsFiniteMeasureOnCompacts.map ..
@@ -81,18 +84,19 @@ lemma Shape.measurePreserving_besselGraph_mul_right : ∀ t : 𝔰.besselGraph,
         (measurePreserving_mul_right _ t.2)) (by intro; ext1; simp; group) (by fun_prop)
 
 instance Shape.besselGraphMeasure_isMulRightInvariant : 𝔰.besselGraphMeasure.IsMulRightInvariant :=
-  ⟨fun t ↦ (𝔰.measurePreserving_besselGraph_mul_right t).2⟩
+  ⟨fun t ↦ (𝔰.measurePreserving_besselGraph_mul_right t).map_eq⟩
 
 variable {𝔰} (s : 𝔰.besselGraph) {x : 𝔰.G₁} {ε} [p : Frame 𝔰 ε]
 
-@[simp] lemma besselGraph_fst_mem_besselS : s.1.1 ∈ besselS := mem_besselS.2 ⟨_, inv_mem s⁻¹.2,
-  embedH s.1.2, by simp⟩
+@[simp] lemma besselGraph_fst_mem_besselS : s.val.1 ∈ besselS := mem_besselS.2 ⟨_,
+    inv_mem s⁻¹.property,
+  embedH s.val.2, by simp⟩
 
 /-- Unfolding: for x in G₁ and measurable f ≥ 0 on G₁, ∫f(g)dg = ∫∫f(xsy) dν_S(s) dν(y), with s
 in S = `Shape.besselGraph` read in G₁, ν_S = `Shape.besselGraphMeasure`, and ν = `besselQuotMeasure`
 the measure for integrating over G₁ modulo 𝐔. -/
 lemma lintegral_unfold_besselGraphMeasure f (m : Measurable f) : ∫⁻ g, f g = ∫⁻ y, ∫⁻ s,
-  f (x * (s.1.1 * y)) ∂𝔰.besselGraphMeasure ∂besselQuotMeasure := by
+  f (x * (s.val.1 * y)) ∂𝔰.besselGraphMeasure ∂besselQuotMeasure := by
   simp (disch := fun_prop) only [Shape.besselGraphMeasure, lintegral_map,
     Shape.besselGraphChart_apply_coe, mul_assoc, lintegral_prod]
   erw [lintegral_orbitMeasure_lintegral (f := fun g ↦ ∫⁻ k, f (x * (embedH k * g))),
@@ -104,10 +108,10 @@ attribute [local simp] FI.level forall_fin_succ' BlockTriangular inclMatrix val_
 /-- Let s = (g, h) lie in `Shape.besselGraph`, that is g ∈ h𝐔 with h in U(κ) embedded in G₁. Then
 tr(Mg) = tr(Mh) for every M that is block upper triangular for the levels `FI.level`. -/
 lemma besselGraph_trace_mul_sub_eq_zero {M : Matrix _ _ ℂ} (h : M.BlockTriangular FI.level) :
-    trace (M * (s.1.1.1.1 - (embedH s.1.2).1.1)) = 0 := by
-  erw [← mul_inv_cancel_left _ s.1.1, ← mul_sub_one, ← mul_assoc]
+    trace (M * (s.val.1.val.val - (embedH s.val.2).val.val)) = 0 := by
+  erw [← mul_inv_cancel_left _ s.val.1, ← mul_sub_one, ← mul_assoc]
   exact sum_eq_zero fun i _ ↦ sum_eq_zero fun j _ ↦ mul_eq_zero.2 ((lt_or_ge ..).imp (h.mul (by
-    simp; lia) ·) (sub_eq_zero.2 ∘ mem_besselU.1 s.2 j i))
+    simp; lia) ·) (sub_eq_zero.2 ∘ mem_besselU.1 s.property j i))
 
 /-- For x in `Shape.G₁`, the homomorphism (g, k) ↦ (p⁻¹x⁻¹gxp, k) from `Shape.besselGraph` to U(diag
 ε) × U(κ), where p is a basis with Gram matrix diag ε. -/
@@ -121,8 +125,8 @@ noncomputable def besselPairHom (x : 𝔰.G₁) : 𝔰.besselGraph →* USign ε
 structure HasPeakAt {I} [Fintype I] (l : HCParam ε) rep W x P extends IsBesselFunction (I :=
   I) rep W where
   (convolve_eq : convolve W (l.formalDegree * l.psiInFrame ·) = W) (apply_ne_zero : W x ≠ 0)
-  enorm_le y : ‖W y‖ₑ ≤ ∫⁻ s, ‖l.psiInFrame (x⁻¹ * (s.1.1 * y))‖ₑ ∂𝔰.besselGraphMeasure
-  lintegral_le y : ∫⁻ s, .ofReal ((2 / ‖(frameEquiv (x⁻¹ * (s.1.1 * y))).1.1‖) ^
+  enorm_le y : ‖W y‖ₑ ≤ ∫⁻ s, ‖l.psiInFrame (x⁻¹ * (s.val.1 * y))‖ₑ ∂𝔰.besselGraphMeasure
+  lintegral_le y : ∫⁻ s, .ofReal ((2 / ‖(frameEquiv (x⁻¹ * (s.val.1 * y))).val.val‖) ^
     (8 * 𝔰.r ^ 2 + 1)) ∂𝔰.besselGraphMeasure ≤ .ofReal P * ‖W x‖ₑ
 
 /-- Match the interpolation frame to the Bessel frame by Witt extension. -/
@@ -130,14 +134,14 @@ private lemma exists_bessel_frame_transport {X : Type} [Finite X] (τ : X ⊕ Un
     (C : Matrix 𝔰.BesselIndex (X ⊕ ℕ) ℂ)
     (hC : ∀ {a b : X ⊕ ℕ},
       a.elim (fun _ : X ↦ (0 : ℕ)) Nat.pred + b.elim (fun _ : X ↦ (0 : ℕ)) Nat.pred ≤ 2 * 𝔰.ϱ →
-      ((p.p.1 * C)ᴴ * 𝔰.J₁ * (p.p.1 * C)) a b =
+      ((p.p.val * C)ᴴ * 𝔰.J₁ * (p.p.val * C)) a b =
         fromBlocks 1 0 0 (of fun j k ↦
           if j + k = 0 then 1 else if j + k = 2 * 𝔰.ϱ + 2 then -1 else 0) a b) :
     let f := @Sum.map X _ Unit ℕ id 0 ⊕ᵥ .inr ∘ .succ ∘ @val 𝔰.n
     let Y := inclMatrix ℂ (.inr ∘ .inl ∘ .inl ∘ τ ⊕ᵥ 𝔰.besselFrame)
-    ∃ g : 𝔰.G₁, (g.1 * p.p).1 * C.submatrix id f = Y := by
+    ∃ g : 𝔰.G₁, (g.val * p.p).val * C.submatrix id f = Y := by
   let _ := Fintype.ofFinite X
-  let V := p.p.1 * C
+  let V := p.p.val * C
   let f := @Sum.map X _ Unit ℕ id 0 ⊕ᵥ .inr ∘ .succ ∘ @val 𝔰.n
   let Y := inclMatrix ℂ (.inr ∘ .inl ∘ .inl ∘ τ ⊕ᵥ 𝔰.besselFrame)
   have frameGram (a b : (X ⊕ Unit) ⊕ Fin 𝔰.n) :
@@ -184,11 +188,11 @@ private lemma exists_bessel_frame_transport {X : Type} [Finite X] (τ : X ⊕ Un
     rw [conjTranspose_submatrix, Matrix.mul_assoc, right,
       ← Matrix.submatrix_mul Vᴴ (𝔰.J₁ * V) f id f Function.bijective_id, ← Matrix.mul_assoc]
     exact pr
-  have hp : p.p.1 * C.submatrix id f = V.submatrix id f :=
-    (Matrix.submatrix_mul p.p.1 C id id f Function.bijective_id).symm
-  have hZ : (p.p.1 * C.submatrix id f)ᴴ * 𝔰.J₁ * (p.p.1 * C.submatrix id f) =
+  have hp : p.p.val * C.submatrix id f = V.submatrix id f :=
+    (Matrix.submatrix_mul p.p.val C id id f Function.bijective_id).symm
+  have hZ : (p.p.val * C.submatrix id f)ᴴ * 𝔰.J₁ * (p.p.val * C.submatrix id f) =
       Yᴴ * 𝔰.J₁ * Y := hp ▸ Matrix.ext submatrixGram
-  have transport : ∃ g : 𝔰.G₁, (g.1 * p.p).1 * C.submatrix id f = Y := by
+  have transport : ∃ g : 𝔰.G₁, (g.val * p.p).val * C.submatrix id f = Y := by
     simp only [Units.val_mul, Matrix.mul_assoc]
     refine witt ⟨I, by simp⟩ isHermitian isUnit ⟨_,
       (Matrix.mul_assoc ..).trans (nonsing_inv_mul _
@@ -234,7 +238,8 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
   X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} (H : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ) {u : HCParam 1}
   {a : ℕ} (ha : ∀ i, u.lowestKType i = ite (i = τ (.inr ())) a 0) {b} (hB : 1 ≤ B) (hb : 3 * B + a ≤
   b ^ 2 * 2) (b1 : 8 * (𝔰.ϱ + 1) ≤ b) : ∃ x, besselSize x ≤ b ^ (5 * 𝔰.n) ∧ IsTwoFactor l u
-  (besselPairHom x) (τ ∘ .inl) B e fun s ↦ simpleRootSum s.1.1 - conj (simpleRootSum s.1.1) := by
+  (besselPairHom x) (τ ∘ .inl) B e fun s ↦
+      simpleRootSum s.val.1 - conj (simpleRootSum s.val.1) := by
   let t i := l.lowestKType (e (.inr i)) - a
   have : 1 ≤ b := by bound
   have tb i : t i ^ 2 ≤ b ^ 5 := by simp [t]; nlinarith [(H.weight_mem i).symm, sq_nonneg (b ^ 2)]
@@ -242,7 +247,7 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
     t) (H.weight_strictAnti.add_const _) (sub_neg.2 (by rify; linarith [(H.weight_mem 0).2])))
   let C := (fromBlocks (l := X) 1 0 0
     (of fun i n ↦ (c 0 ^ 0 ^ n * t i ^ n / c i.succ : ℂ))).submatrix e.symm id
-  let V := p.p.1 * C
+  let V := p.p.val * C
   have hC : ∀ {a b}, a.elim 0 .pred + b.elim 0 .pred ≤ 2 * 𝔰.ϱ → (Vᴴ * 𝔰.J₁ * V) a b = fromBlocks
       1 0 0 (of fun j k ↦ ite (j + k = 0) 1 (ite (j + k = 2 * 𝔰.ϱ + 2) (-1) 0)) a b := by
     simp only [↓gram_mul, ↓Matrix.mul_apply (N := C), conjTranspose_submatrix,
@@ -261,12 +266,14 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
     simp [mul_add, mul_sum, pow_succ, zero_pow_eq]; grind [ofReal_eq_zero, ofReal_one]
   let f := @Sum.map X _ Unit ℕ id 0 ⊕ᵥ .inr ∘ .succ ∘ @val 𝔰.n
   let Y := inclMatrix ℂ (.inr ∘ .inl ∘ .inl ∘ τ ⊕ᵥ 𝔰.besselFrame)
-  obtain ⟨g, z⟩ : ∃ g : 𝔰.G₁, (g.1 * p.p).1 * C.submatrix id f = Y :=
+  obtain ⟨g, z⟩ : ∃ g : 𝔰.G₁, (g.val * p.p).val * C.submatrix id f = Y :=
     exists_bessel_frame_transport τ C hC
   use g, pow_succ' b _ ▸ ge_trans (by gcongr) (besselSize_le_of_dual g (by bound) (.toLp 2 <| Vᵀ <|
-    .inr ·.succ) (fun k ↦ by ext; simpa [frameVector, Y, ↓mul_inclMatrix] using! (congr((g⁻¹.1.1 *
-    $z) _ (.inr k)).symm)) (fun k h ↦ (l2_opNorm_mulVec _ (.toLp 2 _)).trans (le_of_sq_le_sq (by
-    simp only [CStarRing.norm_of_mem_unitary p.2, id_eq, Nat.succ_eq_add_one, of_apply, one_mul,
+    .inr ·.succ) (fun k ↦ by
+    ext; simpa [frameVector, Y, ↓mul_inclMatrix] using! (congr((g⁻¹.val.val *
+    $z) _ (.inr k)).symm)) (fun k h ↦ (l2_opNorm_mulVec _ _).trans (le_of_sq_le_sq (by
+    simp only [C, submatrix_apply, CStarRing.norm_of_mem_unitary p.mem_unitary, id_eq,
+      Nat.succ_eq_add_one, of_apply, one_mul,
       PiLp.norm_sq_eq_of_L2, reindex_equiv e, Equiv.symm_apply_apply, Fintype.sum_sum_type,
       fromBlocks_apply₁₂, Matrix.zero_apply, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, sum_const_zero, fromBlocks_apply₂₂, Nat.add_eq_zero_iff,
@@ -277,9 +284,9 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
       Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, ← pow_mul]
     grw [(by bound : _ + 2 ≤ b), ← pow_succ']; gcongr; lia) (by bound))) fun a b h ↦ .trans
     (dotProduct_comm ..) (by simpa +arith using! @hC (.inr a.succ) (.inr b.succ) h))
-  have hq := gram_mul_of_gram_eq g.2 p.gram_eq; set q := _ * p.p
-  have J s : subOnePair (besselPairHom g) s = (q⁻¹.1 * (s.1.1 - 1) * q,
-    s.1.2.1.1 - 1) := by simp [q, besselPairHom, frameEquiv, U.conj]
+  have hq := gram_mul_of_gram_eq g.property p.gram_eq; set q := _ * p.p
+  have J s : subOnePair (besselPairHom g) s = (q⁻¹.val * (s.val.1 - 1) * q,
+    s.val.2.val.val - 1) := by simp [q, besselPairHom, frameEquiv, U.conj]
   refine ⟨H, fun s ↦ ?_, fun s ↦ ?_, by
     simp only [Subgroup.coe_mul, Prod.fst_mul, besselGraph_fst_mem_besselS, simpleRootSum_mul,
       map_add, Subtype.forall, Prod.forall]
@@ -289,7 +296,7 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
     (exists_unitary_sub_one_eq_inclMatrix τ (by simp) hw.1).rec fun (⟨k, _⟩ : USign 1) hk ↦
     ⟨𝔰.besselGraphChart (1, ⟨k, by rwa [← signMatrix_one]⟩), (J _).trans (Prod.ext ?_ hk)⟩⟩
   · rw [HCParam.phase, J, trace_mul_comm, mul_assoc, trace_mul_cycle]
-    set D := _ * q⁻¹.1
+    set D := _ * q⁻¹.val
     have d i := by
       have entries : ∀ j, let m := Sum.map id castSucc j
           (D * Y) i m =
@@ -298,7 +305,7 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
         simp only [Matrix.mul_assoc, intDiagonal, coe_units_inv, Int.cast_sub, Int.cast_natCast,
           submatrix_submatrix, CompTriple.comp_eq, isUnit_iff_ne_zero, ne_eq,
           GeneralLinearGroup.det_ne_zero, not_false_eq_true, nonsing_inv_mul_cancel_left,
-          q.1.mul_apply, diagonal_mul, submatrix_apply, reindex_equiv e, Equiv.symm_apply_apply,
+          q.val.mul_apply, diagonal_mul, submatrix_apply, reindex_equiv e, Equiv.symm_apply_apply,
           Fintype.sum_sum_type, H.weight_eq_zero, Int.cast_zero, zero_mul, mul_zero,
           sum_const_zero, zero_add, Sum.elim_inr, Function.comp_apply, Nat.succ_eq_add_one,
           fromBlocks_apply₁₂, Matrix.zero_apply, fromBlocks_apply₂₂, of_apply, Nat.add_eq_zero_iff,
@@ -336,7 +343,7 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
       simpleRootSum_eq_zero_of_mem_besselH, -val_toBesselH_apply_coe]
     simp [trace, Matrix.mul_apply, diagonal, reindex_equiv τ, *]
     ring
-  · have trace_graph : trace s.1.1.1.1 = trace (embedH s.1.2).1.1 := by
+  · have trace_graph : trace s.val.1.val.val = trace (embedH s.val.2).val.val := by
       apply sub_eq_zero.mp
       simpa only [Matrix.one_mul, Matrix.trace_sub] using
         besselGraph_trace_mul_sub_eq_zero s (M := (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ))
@@ -353,13 +360,13 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
       dsimp only [right, mid, outer]
       rw [mul_inclMatrix]
       rfl
-    have columns : q.1 * left = right := by
+    have columns : q.val * left = right := by
       have submatrix_eq : left = (C.submatrix id f).submatrix id (.inl ∘ .inl) := by
         ext i x
         obtain ⟨j, rfl⟩ := e.surjective i
         cases j <;> simp [left, C, f, inclMatrix, Matrix.one_apply, eq_comm]
       rw [submatrix_eq, right_eq]
-      have cols := Matrix.submatrix_mul q.1 (C.submatrix id f) id id (.inl ∘ .inl)
+      have cols := Matrix.submatrix_mul q.val (C.submatrix id f) id id (.inl ∘ .inl)
         Function.bijective_id
       rw [Matrix.submatrix_id_id, z] at cols
       exact cols.symm
@@ -373,33 +380,33 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
       rw [conjTranspose_inclMatrix_mul]
       ext i j
       simp [signMatrix, diagonal, inclMatrix, Matrix.one_apply, H.sign_inl, eq_comm]
-    have rows : rightᴴ * q.1 = leftᴴ := calc
-      _ = rightᴴ * 𝔰.J₁ * q.1 := by rw [pos_right]
-      _ = leftᴴ * (q.1ᴴ * 𝔰.J₁ * q.1) := by
+    have rows : rightᴴ * q.val = leftᴴ := calc
+      _ = rightᴴ * 𝔰.J₁ * q.val := by rw [pos_right]
+      _ = leftᴴ * (q.valᴴ * 𝔰.J₁ * q.val) := by
         rw [← columns, Matrix.conjTranspose_mul]
         simp only [Matrix.mul_assoc]
       _ = _ := by rw [hq, pos_left]
     let point : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) := ⟨k, by rwa [← signMatrix_one]⟩
     simp only [Shape.besselGraphChart_apply_coe, Subgroup.coe_one, mul_one]
-    change q⁻¹.1 * (((embedH point).1.1 : Matrix 𝔰.BesselIndex _ ℂ) - 1) * q.1 =
+    change q⁻¹.val * (((embedH point).val.val : Matrix 𝔰.BesselIndex _ ℂ) - 1) * q.val =
       left * (v - 1) * leftᴴ
     have embedding :
-        (embedH point).1.1 - 1 = outer * (point.1.1 - 1) * outerᴴ := by
+        (embedH point).val.val - 1 = outer * (point.val.val - 1) * outerᴴ := by
       rw [coe_embedH, actOnCols]
-      change 1 - outer * outerᴴ + outer * point.1.1 * outerᴴ - 1 =
-        outer * (point.1.1 - 1) * outerᴴ
+      change 1 - outer * outerᴴ + outer * point.val.val * outerᴴ - 1 =
+        outer * (point.val.val - 1) * outerᴴ
       rw [Matrix.mul_sub, Matrix.mul_one, Matrix.sub_mul]
       abel
-    have inverse_columns : q⁻¹.1 * right = left := by
+    have inverse_columns : q⁻¹.val * right = left := by
       rw [← columns, ← Matrix.mul_assoc, Units.inv_mul, Matrix.one_mul]
-    change point.1.1 - 1 = mid * (v - 1) * midᴴ at hk
+    change point.val.val - 1 = mid * (v - 1) * midᴴ at hk
     rw [embedding, hk]
     have embedDiff : outer * (mid * (v - 1) * midᴴ) * outerᴴ =
         right * (v - 1) * rightᴴ := by
       simp only [right, Matrix.conjTranspose_mul, Matrix.mul_assoc]
     rw [embedDiff]
     calc
-      _ = (q⁻¹.1 * right) * (v - 1) * (rightᴴ * q.1) := by
+      _ = (q⁻¹.val * right) * (v - 1) * (rightᴴ * q.val) := by
         simp only [Matrix.mul_assoc]
       _ = _ := by rw [inverse_columns, rows]
 
@@ -415,14 +422,16 @@ and phase σ − σBar at x,
 has W(x) ≠ 0, ‖W(y)‖ ≤ ∫|ψ(x⁻¹sy)|dν, ∫(2/‖p⁻¹x⁻¹syp‖)^N dν ≤ b^{N+n}‖W(x)‖ for all y, N =
 8·rank²+1; θ = `HCParam.laplaceIntegrand`, σ = `simpleRootSum`. -/
 lemma exists_isBesselFunction {𝔰 I ε} [Fintype I] [Frame 𝔰 ε] {x v A b l u n} {rep :
-  _ →* unitaryGroup I ℂ} (c : Continuous rep) (hc : ∀ k, ⟪v, (besselValueRep rep k).1 v⟫_ℂ =
+  _ →* unitaryGroup I ℂ} (c : Continuous rep) (hc : ∀ k, ⟪v, (besselValueRep rep k).val v⟫_ℂ =
   u.dsCoeff k) (hG : l.HasLargeGap A) (b0 : 16 ≤ b)
   (La : 𝔰.besselGraphMeasure.real {s | ‖(subOnePair (besselPairHom x) s).1‖ ≤ 1} ≤ b ^ n * ‖∫ s,
-  l.laplaceIntegrand u (besselPairHom x) (fun s ↦ simpleRootSum s.1.1 - conj (simpleRootSum s.1.1))
+  l.laplaceIntegrand u (besselPairHom x) (fun s ↦
+  simpleRootSum s.val.1 - conj (simpleRootSum s.val.1))
   s ∂𝔰.besselGraphMeasure‖) : ∃ W, HasPeakAt l rep W x (b ^ (8 * 𝔰.r ^ 2 + 1 + n)) := by
   have hj := isProperMap_fst_besselPairHom x
-  let f y (s : 𝔰.besselGraph) := l.psiInFrame (x⁻¹ * (s.1.1 * y)) • wave (-simpleRootSum s.1.1) •
-    (besselValueRep rep s.1.2⁻¹).1 v
+  let f y (s : 𝔰.besselGraph) := l.psiInFrame (x⁻¹ * (s.val.1 * y)) • wave (-simpleRootSum s.val.1)
+      •
+    (besselValueRep rep s.val.2⁻¹).val v
   obtain ⟨C0, mf : Continuous f.uncurry, v1 : ‖v‖ = 1⟩ :=
     measure_ball_ne_top_of_isProperMap 𝔰.besselGraphMeasure hj 1, show Continuous fun _ ↦ _ • _ •
     WithLp.toLp 2 (_ *ᵥ _) by fun_prop [simpleRootSum, wave], by simpa using congr(√‖$(hc 1)‖)
@@ -433,7 +442,7 @@ lemma exists_isBesselFunction {𝔰 I ε} [Fintype I] [Frame 𝔰 ε] {x v A b l
   have hb y := (hd y).trans' (lintegral_mono fun _ ↦ by grw [← norm_dsCoeff_le_pow hG
     (by simp [gapThreshold]; norm_cast; lia), ofReal_norm, ← psiInFrame, ← nf])
   have iF y : Integrable _ _ := ⟨by fun_prop, (hb y).trans_lt (by finiteness)⟩
-  have E s y := (integral_mul_right_eq_self (f (s.1.1 * y)) s⁻¹).symm.trans (.trans
+  have E s y := (integral_mul_right_eq_self (f (s.val.1 * y)) s⁻¹).symm.trans (.trans
     (by
       simp only [wave, map_neg, sub_neg_eq_add, map_inv, smul_smul, Subgroup.coe_mul,
         InvMemClass.coe_inv, Prod.fst_mul, Prod.fst_inv, mul_assoc, inv_mul_cancel_left,
@@ -441,7 +450,7 @@ lemma exists_isBesselFunction {𝔰 I ε} [Fintype I] [Frame 𝔰 ε] {x v A b l
         neg_add_rev, neg_neg, map_add, Prod.snd_mul, Prod.snd_inv, map_mul, _root_.mul_inv_rev,
         inv_inv, Submonoid.coe_mul, mul_apply_eq_comp, map_smul, smul_apply, ← exp_add, f]
       congr! 5
-      ring) ((wave _ • (besselValueRep rep s.1.2).1).integral_comp_comm (iF y)))
+      ring) ((wave _ • (besselValueRep rep s.val.2).val).integral_comp_comm (iF y)))
   erw [← le_ofReal_iff_toReal_le C0 (by bound), (congrArg _ (by simp [← hc, besselPairHom,
     laplaceIntegrand, f, wave, inner_smul_right, ← Unitary.star_eq_inv, star, adjoint_inner_right,
     neg_add_eq_sub, mul_assoc, mul_comm (cexp _), psiInFrame])).trans (integral_inner (iF x) v),
@@ -459,9 +468,9 @@ lemma exists_isBesselFunction {𝔰 I ε} [Fintype I] [Frame 𝔰 ε] {x v A b l
     · simp only [Function.uncurry_apply_pair]
       simp_rw [eNorm_smul, lintegral_const_mul' _ _ eNorm_ne_top]
       grw [hb, lintegral_mul_const'] <;>
-        finiteness [(isIdempotentKernel_psiInFrame hG).2.comp_inv.2],
+        finiteness [(isIdempotentKernel_psiInFrame hG).integrable.comp_inv.2],
     measure_sublevel_ne_zero _ ∘
-    _root_.le_zero_iff.1 ∘ (La.trans_eq <| by simp [·]), by simp [eNorm_integral_le_lintegral_eNorm,
+    nonpos_iff_eq_zero.1 ∘ (La.trans_eq <| by simp [·]), by simp [eNorm_integral_le_lintegral_eNorm,
     ← nf], fun y ↦ by grw [hd, La, pow_add, ENNReal.ofReal_mul (by bound), b0, mul_assoc]⟩
 
 end GRH

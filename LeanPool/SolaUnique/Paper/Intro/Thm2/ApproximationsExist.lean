@@ -28,12 +28,12 @@ namespace PLaplace.Paper
 private theorem smoothMeasureDiscretization_smooth {n : ℕ}
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (h : ℝ) (hh : 0 < h) (μ : SignedMeasure ↥(Problem.neumann.carrier Ω)) :
-    let f := (smoothMeasureDiscretization Ω hΩb h hh).1 Problem.neumann μ
+    let f := (smoothMeasureDiscretization Ω hΩb h hh).val Problem.neumann μ
     ContDiff ℝ ∞ f ∧ HasCompactSupport f ∧ tsupport f ⊆ (Ω : Set (Fin n → ℝ)) := by
-  obtain ⟨I, E, _, ρ, _, _, hρ, hsum⟩ := (smoothMeasureDiscretization Ω hΩb h hh).2
+  obtain ⟨I, E, _, ρ, _, _, hρ, hsum⟩ := (smoothMeasureDiscretization Ω hΩb h hh).property
   let g (i : Fin I) (x : Fin n → ℝ) := (μ.map Subtype.val) (E i) * ρ i x
   have hρ' (i : Fin I) : IsUnitBump Ω (ρ i) := (hρ i).2.2.2.2.1
-  have hsum' : (smoothMeasureDiscretization Ω hΩb h hh).1 Problem.neumann μ =
+  have hsum' : (smoothMeasureDiscretization Ω hΩb h hh).val Problem.neumann μ =
       fun x => ∑ i, g i x :=
     funext (hsum Problem.neumann μ)
   have hgs (i : Fin I) : tsupport (g i) ⊆ tsupport (ρ i) :=
@@ -100,7 +100,7 @@ theorem thm2.approximations_exist {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
   have hh0 : Tendsto h atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop (tendsto_const_nhds.add_atTop tendsto_natCast_atTop_atTop)
   obtain ⟨⟨U, hU⟩, hstrict⟩ := happrox h hh hh0
-  let f (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).1 Problem.neumann μ
+  let f (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).val Problem.neumann μ
   exact ⟨f, U, fun j => smoothMeasureDiscretization_smooth Ω hΩb (h j) (hh j) μ, hstrict U hU⟩
 
 end PLaplace.Paper

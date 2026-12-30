@@ -836,8 +836,8 @@ def threeSquaresUpgradeIsometry618 : ThreeSquaresUpgradeIsometryCertificate
   change := threeSquaresUpgradeIsometry618Change
   checked := threeSquaresUpgradeIsometry618_checked
 
-/-- The three squares upgrade isometries data used in the quadratic-form certificates. -/
-def threeSquaresUpgradeIsometries : List ThreeSquaresUpgradeIsometryCertificate :=
+/-- Chunk 0 of the table `threeSquaresUpgradeIsometries`. -/
+def threeSquaresUpgradeIsometriesChunk0 : List ThreeSquaresUpgradeIsometryCertificate :=
   [threeSquaresUpgradeIsometry000, threeSquaresUpgradeIsometry001,
     threeSquaresUpgradeIsometry002, threeSquaresUpgradeIsometry003,
     threeSquaresUpgradeIsometry004, threeSquaresUpgradeIsometry005,
@@ -992,8 +992,11 @@ def threeSquaresUpgradeIsometries : List ThreeSquaresUpgradeIsometryCertificate 
     threeSquaresUpgradeIsometry302, threeSquaresUpgradeIsometry303,
     threeSquaresUpgradeIsometry304, threeSquaresUpgradeIsometry305,
     threeSquaresUpgradeIsometry306, threeSquaresUpgradeIsometry307,
-    threeSquaresUpgradeIsometry308, threeSquaresUpgradeIsometry309,
-    threeSquaresUpgradeIsometry310, threeSquaresUpgradeIsometry311,
+    threeSquaresUpgradeIsometry308, threeSquaresUpgradeIsometry309]
+
+/-- Chunk 1 of the table `threeSquaresUpgradeIsometries`. -/
+def threeSquaresUpgradeIsometriesChunk1 : List ThreeSquaresUpgradeIsometryCertificate :=
+  [threeSquaresUpgradeIsometry310, threeSquaresUpgradeIsometry311,
     threeSquaresUpgradeIsometry312, threeSquaresUpgradeIsometry313,
     threeSquaresUpgradeIsometry314, threeSquaresUpgradeIsometry315,
     threeSquaresUpgradeIsometry316, threeSquaresUpgradeIsometry317,
@@ -1148,6 +1151,10 @@ def threeSquaresUpgradeIsometries : List ThreeSquaresUpgradeIsometryCertificate 
     threeSquaresUpgradeIsometry614, threeSquaresUpgradeIsometry615,
     threeSquaresUpgradeIsometry616, threeSquaresUpgradeIsometry617,
     threeSquaresUpgradeIsometry618]
+
+/-- The three squares upgrade isometries data used in the quadratic-form certificates. -/
+def threeSquaresUpgradeIsometries : List ThreeSquaresUpgradeIsometryCertificate :=
+  threeSquaresUpgradeIsometriesChunk0 ++ threeSquaresUpgradeIsometriesChunk1
 
 /-- The signed-permutation certificates cover every positive code in the coefficient box.
 -/

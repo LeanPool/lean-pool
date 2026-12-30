@@ -311,8 +311,8 @@ eigenvalue, because the scalar Cauchy kernel has winding number one there. -/
 theorem projection_apply_eigenvector (iso : HorizontalIsolation N w lam)
     (u : HorizontalFormDomain N w)
     (heig : (horizontalFormOperator N w).IsEigenpair lam u) :
-    iso.projection (wholePlaneH1Embedding C2 u.1.1) =
-      wholePlaneH1Embedding C2 u.1.1 :=
+    iso.projection (wholePlaneH1Embedding C2 u.val.1) =
+      wholePlaneH1Embedding C2 u.val.1 :=
   iso.contourResolvent.rieszProjection_apply_of_isEigenpair_mem_ball heig
     (Metric.mem_ball_self iso.radius_pos)
 
@@ -382,7 +382,7 @@ the growth floor obeys `g_* ≥ (3/4) re λ_* > 0`. -/
 theorem modeIsolation_spec {N Omega : ℝ} {kappa : ℂ}
     (hd : CertifiedInterfaceData N Omega kappa) (hweak : HorizontalModeWeakIdentity hd) :
     ∃ u : HorizontalFormDomain N (horizontalModeVelocity N Omega),
-      u.1.1 = horizontalMode hd ∧
+      u.val.1 = horizontalMode hd ∧
         (modeIsolation hd).projection
             (wholePlaneH1Embedding C2 (horizontalMode hd)) =
           wholePlaneH1Embedding C2 (horizontalMode hd) ∧

@@ -128,7 +128,7 @@ theorem lps_slice_trilinear_bound_infinite
     CKN.Foundation.Parabolic.continuous_vec3EuclideanNorm.comp_aestronglyMeasurable
       hvMeas
   have hVtop : MemLp V ⊤ volume := by
-    simpa only [memLp_iff] using hvInf
+    exact (memLp_iff_eLpNorm_of_ne_zero (p := ⊤) (by simp)).2 hvInf
   have hVbound : ∀ᵐ x ∂volume, V x ≤ M := by
     have hEss := eNorm_ae_le_eLpNormEssSup V volume
     rw [← eLpNorm_exponent_top hVmeas] at hEss

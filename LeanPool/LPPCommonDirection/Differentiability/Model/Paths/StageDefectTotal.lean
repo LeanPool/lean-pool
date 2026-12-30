@@ -180,11 +180,10 @@ theorem Path.stage_defect_four_witnesses {d : ℕ × ℕ} (p : Path 0 d) (ω : E
 /-- Equation (B.18) of the differentiability preprint: for the actual first cuts of a path from the
 origin, one family of witnesses of the stage events with pairwise disjoint collected sites, and
 `Hdef(x_{0:n}) ≥ (N - 1)ηs - 4ηs|F|` minus the total excess of the path. -/
-theorem Path.total_defect_disjoint_witnesses {d : ℕ × ℕ} (p : Path 0 d) (ω : Environment)
-    (a : ℝ) (ha : 0 < a) (ha1 : a < 1) (m : ℕ) (hm : 1 ≤ m) (s : ℝ) (hs : 2 ≤ s)
-    (η G0 dl dr K M0 : ℝ) (hη : 0 < η) (hc : 2 * η ≤ (dl - dr) / 2)
-    (hstep : |G0| + |(dl + dr) / 2| + M0 ≤ η * s / 2)
-    (hK : 3 * η * s + |(dl + dr) / 2| * (2 * s + 2) < K * s) :
+theorem Path.total_defect_disjoint_witnesses {d : ℕ × ℕ} (p : Path 0 d) (ω : Environment) (a : ℝ)
+    (ha : 0 < a) (ha1 : a < 1) (m : ℕ) (hm : 1 ≤ m) (s : ℝ) (hs : 2 ≤ s) (η G0 dl dr K M0 : ℝ) (hη
+    : 0 < η) (hc : 2 * η ≤ (dl - dr) / 2) (hstep : |G0| + |(dl + dr) / 2| + M0 ≤ η * s / 2) (hK :
+    3 * η * s + |(dl + dr) / 2| * (2 * s + 2) < K * s) :
     let rho (t : Fin (d.1 + d.2 + 1)) : ℝ := latticeTransverseCoordinate a (p.vertex t)
     let pi (t : Fin (d.1 + d.2 + 1)) : ℤ := ⌊(t.val : ℝ) / (m : ℝ)⌋
     let eta (t : Fin (d.1 + d.2 + 1)) : ℤ := ⌊rho t / s⌋
@@ -192,34 +191,28 @@ theorem Path.total_defect_disjoint_witnesses {d : ℕ × ℕ} (p : Path 0 d) (ω
       let j : ℤ := ⌊(b.2 : ℝ) * s + a * ((b.1 * m : ℤ) : ℝ)⌋
       (j, b.1 * m - j)
     let segment : ℕ → (u : Lattice) → (e : ℕ × ℕ) → Path u e → Prop := fun k0 _ e q =>
-      k0 + (e.1 + e.2) ≤ d.1 + d.2 ∧
-        ∀ (i : Fin (e.1 + e.2 + 1)) (t : Fin (d.1 + d.2 + 1)), t.val = k0 + i.val → q.vertex i =
-          p.vertex t
+      k0 + (e.1 + e.2) ≤ d.1 + d.2 ∧ ∀ (i : Fin (e.1 + e.2 + 1)) (t : Fin (d.1 + d.2 + 1)), t.val
+        = k0 + i.val → q.vertex i = p.vertex t
     let block : Lattice → Lattice → Prop := fun b z =>
       (b.1 : ℝ) * (m : ℝ) ≤ (z.1 : ℝ) + (z.2 : ℝ) ∧ (z.1 : ℝ) + (z.2 : ℝ) ≤ (b.1 : ℝ) *
         (m : ℝ) + 3 * (m : ℝ) ∧
         |latticeTransverseCoordinate a z - (b.2 : ℝ) * s| ≤ 4 * s
     let defectWitness : Lattice → (u : Lattice) → (e : ℕ × ℕ) → Path u e → Prop := fun b _ e q =>
-      (∀ i, block b (q.vertex i)) ∧
-        Path.minimumSupportDefect a G0 dl dr ω (d := e) q < -(η * s)
+      (∀ i, block b (q.vertex i)) ∧ Path.minimumSupportDefect a G0 dl dr ω (d := e) q < -(η * s)
     let crossingWitness : Lattice → (u : Lattice) → (e : ℕ × ℕ) → Path u e → Prop :=
       fun b u e q =>
-        u.1 + u.2 = (b.1 + 1) * m ∧ e.1 + e.2 = m ∧
-          (∀ i, |latticeTransverseCoordinate a (q.vertex i) -
-            latticeTransverseCoordinate a (v (b.1 + 1, b.2))| ≤ 8 * s) ∧
-          G0 * (m : ℝ) - K * s < pathWeight ω q
-    ∃ N : ℕ, ∃ cuts : Fin (N + 2) → Fin (d.1 + d.2 + 1),
-      (cuts 0 = 0 ∧ cuts (Fin.last (N + 1)) = Fin.last (d.1 + d.2) ∧
-      Monotone cuts ∧ N ≤ d.1 + d.2 ∧
-      (∀ i : Fin N,
+        u.1 + u.2 = (b.1 + 1) * m ∧ e.1 + e.2 = m ∧ (∀ i, |latticeTransverseCoordinate a (q.vertex
+          i) - latticeTransverseCoordinate a (v (b.1 + 1, b.2))| ≤ 8 * s) ∧ G0 * (m : ℝ) - K * s <
+          pathWeight ω q
+    ∃ N : ℕ, ∃ cuts : Fin (N + 2) → Fin (d.1 + d.2 + 1), (cuts 0 = 0 ∧ cuts (Fin.last (N + 1)) =
+      Fin.last (d.1 + d.2) ∧ Monotone cuts ∧ N ≤ d.1 + d.2 ∧ (∀ i : Fin N,
         let k := cuts ⟨i.val, by omega⟩
         let l := cuts ⟨i.val + 1, by omega⟩
         k < l ∧ (2 * m ≤ l.val - k.val ∨ s ≤ |rho l - rho k|) ∧
         ∀ t, k < t → t < l → t.val - k.val < 2 * m ∧ |rho t - rho k| < s) ∧
       (∀ t, cuts ⟨N, by omega⟩ < t →
         t.val - (cuts ⟨N, by omega⟩).val < 2 * m ∧ |rho t - rho (cuts ⟨N, by omega⟩)| < s) ∧
-      (∀ i : Fin (N + 1),
-        (cuts i.succ).val - (cuts i.castSucc).val ≤ 2 * m ∧
+      (∀ i : Fin (N + 1), (cuts i.succ).val - (cuts i.castSucc).val ≤ 2 * m ∧
         ∀ t, cuts i.castSucc ≤ t → t ≤ cuts i.succ →
           |rho t - rho (cuts i.castSucc)| ≤ s + 1) ∧
       (∀ i : Fin N, |rho (cuts ⟨i.val + 1, by omega⟩) - rho (cuts ⟨i.val, by omega⟩)| < s →
@@ -233,8 +226,7 @@ theorem Path.total_defect_disjoint_witnesses {d : ℕ × ℕ} (p : Path 0 d) (ω
         (pi (cuts i.castSucc) : ℝ) * (m : ℝ) ≤ (p.vertex t).1 + (p.vertex t).2 ∧
         (p.vertex t).1 + (p.vertex t).2 ≤ (pi (cuts i.castSucc) : ℝ) * (m : ℝ) + 3 * (m : ℝ) ∧
         |rho t - (eta (cuts i.castSucc) : ℝ) * s| ≤ 4 * s) ∧
-      (∀ i : Fin N,
-        (pi (cuts ⟨i.val + 1, by omega⟩) - pi (cuts ⟨i.val, by omega⟩) = 0 ∨
+      (∀ i : Fin N, (pi (cuts ⟨i.val + 1, by omega⟩) - pi (cuts ⟨i.val, by omega⟩) = 0 ∨
           pi (cuts ⟨i.val + 1, by omega⟩) - pi (cuts ⟨i.val, by omega⟩) = 1 ∨
           pi (cuts ⟨i.val + 1, by omega⟩) - pi (cuts ⟨i.val, by omega⟩) = 2) ∧
         |eta (cuts ⟨i.val + 1, by omega⟩) - eta (cuts ⟨i.val, by omega⟩)| ≤ 2) ∧
@@ -244,13 +236,11 @@ theorem Path.total_defect_disjoint_witnesses {d : ℕ × ℕ} (p : Path 0 d) (ω
       ∃ start : (Σ i : Fin (N + 1), Fin (capacity i)) → Lattice,
       ∃ displacement : (Σ i : Fin (N + 1), Fin (capacity i)) → ℕ × ℕ,
       ∃ paths : (j : Σ i : Fin (N + 1), Fin (capacity i)) → Path (start j) (displacement j),
-      (∀ j, (cuts j.1.castSucc).val ≤ time j ∧
-        time j + ((displacement j).1 + (displacement j).2) ≤ (cuts j.1.succ).val ∧
-        segment (time j) (start j) (displacement j) (paths j) ∧
-        (defectWitness (pi (cuts j.1.castSucc), eta (cuts j.1.castSucc))
-            (start j) (displacement j) (paths j) ∨
-          crossingWitness (pi (cuts j.1.castSucc), eta (cuts j.1.castSucc))
-            (start j) (displacement j) (paths j))) ∧
+      (∀ j, (cuts j.1.castSucc).val ≤ time j ∧ time j + ((displacement j).1 + (displacement j).2)
+        ≤ (cuts j.1.succ).val ∧ segment (time j) (start j) (displacement j) (paths j) ∧
+        (defectWitness (pi (cuts j.1.castSucc), eta (cuts j.1.castSucc)) (start j) (displacement
+        j) (paths j) ∨ crossingWitness (pi (cuts j.1.castSucc), eta (cuts j.1.castSucc)) (start j)
+        (displacement j) (paths j))) ∧
       (∀ j j', j ≠ j' → Disjoint (paths j).collectedSites (paths j').collectedSites) ∧
       ((N : ℝ) - 1) * η * s - 4 * η * s * ((∑ i, capacity i : ℕ) : ℝ)-
           ∑ z ∈ p.collectedSites, max (ω z - M0) 0 ≤
@@ -262,20 +252,17 @@ theorem Path.total_defect_disjoint_witnesses {d : ℕ × ℕ} (p : Path 0 d) (ω
   have hs0 : (0 : ℝ) ≤ s := by linarith
   have hηs : 0 ≤ η * s := mul_nonneg hη.le hs0
   -- Per-stage families: Lemma 6.8 for full stages, its remainder clause for the last.
-  have hstage : ∀ i : Fin (N + 1), ∃ M : ℕ, ∃ time : Fin M → ℕ, ∃ start : Fin M → Lattice,
-      ∃ disp : Fin M → ℕ × ℕ, ∃ paths : (j : Fin M) → Path (start j) (disp j),
-      (∀ j, (cuts i.castSucc).val ≤ time j ∧ time j + ((disp j).1 + (disp j).2) ≤
-        (cuts i.succ).val ∧
-        segment (time j) (start j) (disp j) (paths j) ∧
-        (defectWitness (pi (cuts i.castSucc), eta (cuts i.castSucc)) (start j) (disp j) (paths j) ∨
-          crossingWitness (pi (cuts i.castSucc), eta (cuts i.castSucc)) (start j) (disp j)
-            (paths j))) ∧
-      (∀ j j', j ≠ j' → Disjoint (paths j).collectedSites (paths j').collectedSites) ∧
-      ∀ (u : Lattice) (e : ℕ × ℕ) (y : Path u e), segment (cuts i.castSucc).val u e y →
-        (cuts i.castSucc).val + (e.1 + e.2) = (cuts i.succ).val →
-        (i.val < N → η * s - 4 * η * s * (M : ℝ)-∑ z ∈ y.collectedSites, max (ω z - M0) 0 ≤
-          Path.averageSupportDefect a G0 dl dr ω y) ∧
-        -(η * s) - 4 * η * s * (M : ℝ)-∑ z ∈ y.collectedSites, max (ω z - M0) 0 ≤
+  have hstage : ∀ i : Fin (N + 1), ∃ M : ℕ, ∃ time : Fin M → ℕ, ∃ start : Fin M → Lattice, ∃ disp
+      : Fin M → ℕ × ℕ, ∃ paths : (j : Fin M) → Path (start j) (disp j), (∀ j, (cuts
+      i.castSucc).val ≤ time j ∧ time j + ((disp j).1 + (disp j).2) ≤ (cuts i.succ).val ∧ segment
+      (time j) (start j) (disp j) (paths j) ∧ (defectWitness (pi (cuts i.castSucc), eta (cuts
+      i.castSucc)) (start j) (disp j) (paths j) ∨ crossingWitness (pi (cuts i.castSucc), eta (cuts
+      i.castSucc)) (start j) (disp j) (paths j))) ∧ (∀ j j', j ≠ j' → Disjoint (paths
+      j).collectedSites (paths j').collectedSites) ∧ ∀ (u : Lattice) (e : ℕ × ℕ) (y : Path u e),
+      segment (cuts i.castSucc).val u e y → (cuts i.castSucc).val + (e.1 + e.2) = (cuts
+      i.succ).val → (i.val < N → η * s - 4 * η * s * (M : ℝ)-∑ z ∈ y.collectedSites, max (ω z -
+      M0) 0 ≤ Path.averageSupportDefect a G0 dl dr ω y) ∧ -(η * s) - 4 * η * s * (M : ℝ)-∑ z ∈
+      y.collectedSites, max (ω z - M0) 0 ≤
           Path.averageSupportDefect a G0 dl dr ω y := by
     intro i
     have hi' := i.isLt

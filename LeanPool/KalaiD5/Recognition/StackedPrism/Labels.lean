@@ -165,7 +165,7 @@ private theorem exists_prism_labels_of_combEquiv {Y : Set E} {p h : ℕ} (hp : 1
     (hK : K.rank = 4) (hK4 : (extremePoints ℝ (K : Set E)).ncard = 4) :
     ∃ (ev : Fin 4 ⊕ Fin (p + 1) ≃ extremePoints ℝ Y)
       (ef : Option (Option (Fin 4)) ≃ {K' : Face Y // K'.rank = 4}),
-      (ef none).1 = K ∧ ∀ u k, (ev u : E) ∈ ((ef k).1 : Set E) ↔ prismInc p u k := by
+      (ef none).val = K ∧ ∀ u k, (ev u : E) ∈ ((ef k).val : Set E) ↔ prismInc p u k := by
   obtain ⟨e⟩ := hM
   have hMp := polytopeSet_pyrModel
     ((polytopeSet_simplexModel p).prod (polytopeSet_simplexModel 1)) h
@@ -175,12 +175,12 @@ private theorem exists_prism_labels_of_combEquiv {Y : Set E} {p h : ℕ} (hp : 1
     rw [OrderIso.coe_toEquiv, Face.rank_orderIso_apply hMp hY]
   refine ⟨(ev.trans (e.symm.toEquiv.subtypeEquiv (hr 1))).trans hY.extremePointsEquivRankOne.symm,
     ef.trans (e.symm.toEquiv.subtypeEquiv (hr 4)), ?_, fun u k ↦ ?_⟩
-  · change e.symm (ef none).1 = K
+  · change e.symm (ef none).val = K
     rw [hG, e.symm_apply_apply]
   · rw [← Face.ofExtremePoint_le_iff (Subtype.prop _),
       ← PolytopeSet.extremePointsEquivRankOne_apply_coe hY, Equiv.trans_apply,
       Equiv.apply_symm_apply]
-    change e.symm (ev u).1 ≤ e.symm (ef k).1 ↔ _
+    change e.symm (ev u).val ≤ e.symm (ef k).val ↔ _
     rw [e.symm.le_iff_le, hinc]
 
 /-- The ridges of a simplex `|s|` of rank `4` with vertices `g_1, …, g_4`: for each `t` a face
@@ -255,7 +255,7 @@ theorem IsStacking.exists_stackedPrism_labels {X Y G : Set E} {w : E} {p h : ℕ
       ∃ (ev : Option (Fin 4 ⊕ Fin (p + 1)) ≃ extremePoints ℝ X)
         (ef : Option (Bool × Fin 4) ≃ {K : Face X // K.rank = 4}),
         (ev none : E) = w ∧ (∀ s, (ev (some (Sum.inl s)) : E) ∈ G) ∧
-        ∀ u k, (ev u : E) ∈ ((ef k).1 : Set E) ↔ stackedPrismInc p u k := by
+        ∀ u k, (ev u : E) ∈ ((ef k).val : Set E) ↔ stackedPrismInc p u k := by
   have hY := hs.polytopeSet
   have hd : finrank ℝ (vectorSpan ℝ Y) = 4 := by
     rw [finrank_vectorSpan_of_combEquiv hY (hs.nonempty_facet.mono hs.facet_subset) hM]
@@ -271,11 +271,11 @@ theorem IsStacking.exists_stackedPrism_labels {X Y G : Set E} {w : E} {p h : ℕ
   have hgG : ∀ a, g a ∈ G := fun a ↦ (hGmem (Sum.inl a)).2 trivial
   have hbG : ∀ b, (evY (Sum.inr b) : E) ∉ G := fun b hb ↦ (hGmem (Sum.inr b)).1 hb
   have hgi : Injective g := fun a b hab ↦ Sum.inl_injective (evY.injective (Subtype.ext hab))
-  have hGY' : ((efY none).1 : Set E) = G := by rw [hGY, hKG]
+  have hGY' : ((efY none).val : Set E) = G := by rw [hGY, hKG]
   -- The ridges `H t` of the simplex `G`, and the joins `S_{t+1} = conv (H t ∪ {w})`.
   obtain ⟨m, sG, rfl⟩ := hs.isSimplex
   obtain ⟨H, hH3, hHg, hHs⟩ := exists_ridges sG KG hKG (hKGr.trans hd) g hgi fun t ↦
-    inter_extremePoints_subset_extremePoints_of_subset hs.facet_subset ⟨hgG t, (evY _).2⟩
+    inter_extremePoints_subset_extremePoints_of_subset hs.facet_subset ⟨hgG t, (evY _).property⟩
   have hHG : ∀ t, (H t : Set E) ≠ sG.closedInterior := fun t hHt ↦
     (hHg t t).1 (by rw [hHt]; exact hgG t) rfl
   have hmemS : ∀ t, ∀ v ∈ Y, v ∈ convexHull ℝ (insert w (H t : Set E)) ↔ v ∈ (H t : Set E) :=
@@ -283,9 +283,10 @@ theorem IsStacking.exists_stackedPrism_labels {X Y G : Set E} {w : E} {p h : ℕ
       fun hH ↦ subset_convexHull ℝ _ (mem_insert_of_mem w hH)⟩
   -- The vertices of `X`: `w` and those of `Y`.
   have hV := hs.extremePoints_eq (by omega)
-  have hwY : ∀ u, (evY u : E) ≠ w := fun u hu ↦ hs.notMem (hu ▸ extremePoints_subset (evY u).2)
+  have hwY : ∀ u, (evY u : E) ≠ w :=
+      fun u hu ↦ hs.notMem (hu ▸ extremePoints_subset (evY u).property)
   let fv : Option (Fin 4 ⊕ Fin (p + 1)) → extremePoints ℝ X := fun u ↦
-    u.elim ⟨w, hs.mem_extremePoints⟩ fun u ↦ ⟨evY u, hV ▸ mem_insert_of_mem w (evY u).2⟩
+    u.elim ⟨w, hs.mem_extremePoints⟩ fun u ↦ ⟨evY u, hV ▸ mem_insert_of_mem w (evY u).property⟩
   have hfv : Bijective fv := by
     refine ⟨?_, ?_⟩
     · rintro (_ | u) (_ | u') huu'
@@ -302,21 +303,22 @@ theorem IsStacking.exists_stackedPrism_labels {X Y G : Set E} {w : E} {p h : ℕ
         have h1 : (evY u : E) = v := congrArg Subtype.val hu
         exact ⟨some u, Subtype.ext h1⟩
   -- The facets of `X`: `T`, `R_t` from `Y` and the joins `S_t`.
-  let C := stackedFacetSet (fun k ↦ ((efY k).1 : Set E))
+  let C := stackedFacetSet (fun k ↦ ((efY k).val : Set E))
     fun t ↦ convexHull ℝ (insert w (H t : Set E))
   have hYfacet : ∀ k : Option (Fin 4), ∃ F : {K : Face X // K.rank = 4},
-      (F.1 : Set E) = (efY (some k)).1 := fun k ↦ by
-    have hne : ((efY (some k)).1 : Set E) ≠ sG.closedInterior := fun he ↦
+      (F.val : Set E) = (efY (some k)).val := fun k ↦ by
+    have hne : ((efY (some k)).val : Set E) ≠ sG.closedInterior := fun he ↦
       Option.some_ne_none k
         (efY.injective (Subtype.ext (SetLike.coe_injective (he.trans hGY'.symm))))
-    let F : Face X := ⟨_, hs.isFaceOf_of_rank_eq _ ((efY (some k)).2.trans hd.symm) hne⟩
-    have hF : F.rank = 4 := (Face.rank_eq_of_coe_eq (L := (efY (some k)).1) rfl).trans (efY _).2
+    let F : Face X := ⟨_, hs.isFaceOf_of_rank_eq _ ((efY (some k)).property.trans hd.symm) hne⟩
+    have hF : F.rank = 4 := (Face.rank_eq_of_coe_eq (L := (efY (some k)).val) rfl).trans
+        (efY _).property
     exact ⟨⟨F, hF⟩, rfl⟩
   have hSfacet : ∀ t, ∃ F : {K : Face X // K.rank = 4},
-      (F.1 : Set E) = convexHull ℝ (insert w (H t : Set E)) := fun t ↦ by
+      (F.val : Set E) = convexHull ℝ (insert w (H t : Set E)) := fun t ↦ by
     let F : Face X := ⟨_, hs.isFaceOf_convexHull_insert (H t).isFaceOf (hHG t)⟩
     exact ⟨⟨F, ((hs.rank_eq_finrank_iff F).2 (Or.inr ⟨H t, by rw [hH3, hd], rfl⟩)).trans hd⟩, rfl⟩
-  have hCf : ∀ k, ∃ F : {K : Face X // K.rank = 4}, (F.1 : Set E) = C k := by
+  have hCf : ∀ k, ∃ F : {K : Face X // K.rank = 4}, (F.val : Set E) = C k := by
     rintro (_ | ⟨_ | _, t⟩)
     · exact hYfacet none
     · exact hYfacet (some t)
@@ -325,23 +327,23 @@ theorem IsStacking.exists_stackedPrism_labels {X Y G : Set E} {w : E} {p h : ℕ
   -- The incidences.
   have hinc : ∀ u k, (fv u : E) ∈ C k ↔ stackedPrismInc p u k := by
     rintro (_ | u) (_ | ⟨_ | _, t⟩)
-    · exact iff_of_false (fun hw ↦ hs.notMem ((efY _).1.isFaceOf.isExtreme.subset hw)) id
-    · exact iff_of_false (fun hw ↦ hs.notMem ((efY _).1.isFaceOf.isExtreme.subset hw)) id
+    · exact iff_of_false (fun hw ↦ hs.notMem ((efY _).val.isFaceOf.isExtreme.subset hw)) id
+    · exact iff_of_false (fun hw ↦ hs.notMem ((efY _).val.isFaceOf.isExtreme.subset hw)) id
     · exact iff_of_true (subset_convexHull ℝ _ (mem_insert w _)) trivial
     · exact (hincY u (some none)).trans (stackedPrismInc_some_none p u).symm
     · exact (hincY u (some (some t))).trans (stackedPrismInc_some_false p u t).symm
     · change (evY u : E) ∈ convexHull ℝ (insert w (H t : Set E)) ↔ _
-      rw [hmemS t _ (extremePoints_subset (evY u).2)]
+      rw [hmemS t _ (extremePoints_subset (evY u).property)]
       rcases u with a | b
       · exact hHg a t
       · exact iff_of_false (fun hb ↦ hbG b ((H t).isFaceOf.isExtreme.subset hb)) id
   have hfFb : Bijective fF := by
     refine ⟨fun k k' hkk' ↦ stackedPrismInc_column_injective hp (by omega) fun u ↦ ?_, fun F ↦ ?_⟩
     · rw [← hinc u k, ← hinc u k', ← hfF k, ← hfF k', hkk']
-    rcases (hs.rank_eq_finrank_iff F.1).1 (F.2.trans hd.symm) with
+    rcases (hs.rank_eq_finrank_iff F.val).1 (F.property.trans hd.symm) with
       ⟨K, hK, hKG', hFK⟩ | ⟨R, hR, hFR⟩
     · obtain ⟨k, hk⟩ := efY.surjective ⟨K, hK.trans hd⟩
-      have hkK : ((efY k).1 : Set E) = F.1 := by rw [hk, hFK]
+      have hkK : ((efY k).val : Set E) = F.val := by rw [hk, hFK]
       rcases k with _ | _ | t
       · exact absurd (hFK.symm.trans (hkK.symm.trans hGY')) hKG'
       · exact ⟨none, Subtype.ext (SetLike.coe_injective ((hfF none).trans hkK))⟩
@@ -349,7 +351,7 @@ theorem IsStacking.exists_stackedPrism_labels {X Y G : Set E} {w : E} {p h : ℕ
     · obtain ⟨t, rfl⟩ := hHs R (by omega)
       exact ⟨some (true, t), Subtype.ext (SetLike.coe_injective ((hfF _).trans hFR.symm))⟩
   refine ⟨Equiv.ofBijective fv hfv, Equiv.ofBijective fF hfFb, rfl, hgG, fun u k ↦ ?_⟩
-  change (fv u : E) ∈ ((fF k).1 : Set E) ↔ _
+  change (fv u : E) ∈ ((fF k).val : Set E) ↔ _
   rw [hfF k]
   exact hinc u k
 
@@ -376,8 +378,8 @@ theorem combEquiv_of_stackedPrism {E' : Type*} [AddCommGroup E'] [Module ℝ E']
     (ι.trans (ef.symm.trans (ef'.trans ι'))) fun v K ↦ ?_
   obtain ⟨u, rfl⟩ := ev.surjective v
   obtain ⟨k, hk⟩ := ef.surjective (ι K)
-  have hK : (K.1 : Set E) = (ef k).1 := by rw [hk]; rfl
-  have hK' : ((ι.trans (ef.symm.trans (ef'.trans ι'))) K).1 = (ef' k).1 := by
+  have hK : (K.val : Set E) = (ef k).val := by rw [hk]; rfl
+  have hK' : ((ι.trans (ef.symm.trans (ef'.trans ι'))) K).val = (ef' k).val := by
     simp only [Equiv.trans_apply, ← hk, Equiv.symm_apply_apply]
     rfl
   rw [hK, hK', Equiv.trans_apply, Equiv.symm_apply_apply, hinc, hinc']

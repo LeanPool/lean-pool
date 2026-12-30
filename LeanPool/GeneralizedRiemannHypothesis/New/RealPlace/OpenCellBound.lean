@@ -82,14 +82,14 @@ private lemma isL2Contraction_of_gramSection {𝔰 B f γ Z} (X : BesselSystem �
     (radius_large : 8 * 𝔰.r ≤ radius) (radius_schur : B ^ 5 ≤ radius)
     (chartBounds : ∀ {y : 𝔰.FrameMat}, y ∈ ball Z (radius ^ 6)⁻¹ →
       c ≤ gramDiscReal y ∧ IsBoundedInCell y radius)
-    (hs : ∀ y ∈ A, ‖y.1.1‖ ≤ radius ^ 20)
+    (hs : ∀ y ∈ A, ‖y.val.val‖ ≤ radius ^ 20)
     {Ω : Set (𝔰.middleGram (1 : ℂ)).besselU0}
     (domain_bound : Set.univ ×ˢ Ω ⊆
-      {x : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0 | ‖x.2.1.1.1‖ ≤ radius ^ 20})
+      {x : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0 | ‖x.2.val.val.val‖ ≤ radius ^ 20})
     (transform : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0 → 𝔰.G₁)
     (h_transform : ∀ x, transform x ∈ besselS)
     {g : 𝔰.G₁} (h_left : g ∈ besselS)
-    (decomposition : ∀ x, γ * transform x = g * (gramSection Z * (x.2.1 * embedH x.1)⁻¹)) :
+    (decomposition : ∀ x, γ * transform x = g * (gramSection Z * (x.2.val * embedH x.1)⁻¹)) :
     let μ : Measure (GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0) := volume.prod 𝔰.besselHaar₀
     let domain := Set.univ ×ˢ Ω
     let volumeScale : ENNReal := .ofReal (𝔰.openCellConst * c ^ (𝔰.k - 1))
@@ -130,7 +130,7 @@ private lemma isL2Contraction_of_gramSection {𝔰 B f γ Z} (X : BesselSystem �
   let input (j : X.I) (y : 𝔰.G₁) := A.indicator φ y * conj ((X.W .full y) j)
   have inputIntegrable (j : X.I) : Integrable (input j) := b j
   let representative (x : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0) :=
-    gramSection Z * (x.2.1 * embedH x.1)⁻¹
+    gramSection Z * (x.2.val * embedH x.1)⁻¹
   have split_sum (x : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0) :
       target x = ∑ j : X.I,
         ‖∫ y, input j y • X.W .full (representative x * y)‖ₑ ^ 2 := by
@@ -155,7 +155,7 @@ private lemma isL2Contraction_of_gramSection {𝔰 B f γ Z} (X : BesselSystem �
         dsimp only [input]
         fun_prop
       have supported (j : X.I) (y : 𝔰.G₁) (hy : input j y ≠ 0) :
-          ‖y.1.1‖ ≤ radius ^ 20 := by
+          ‖y.val.val‖ ≤ radius ^ 20 := by
         apply hs
         by_contra outside
         exact hy (by simp [input, outside])
@@ -203,13 +203,13 @@ private lemma norm_le_of_frameBox_and_besselSize {𝔰 : Shape} {M : ℝ}
     (h1 : 1 ≤ M) (h8 : 8 * (𝔰.ϱ + 1) ≤ M) {Z : 𝔰.FrameMat}
     (hγ' : M⁻¹ ≤ gramDiscReal Z) (hO : Z ∈ 𝔰.openCell) (z' : ‖Z⁻¹‖ ≤ M ^ (9 * 𝔰.n))
     (z : 𝔰.G₁) (h : ∀ a, ‖frameVector z a‖ ≤ M)
-    (hy : besselSize (gramSection Z * z) ≤ M) : ‖z.1.1‖ ≤ (M ^ (9 * 𝔰.n)) ^ 5 := by
+    (hy : besselSize (gramSection Z * z) ≤ M) : ‖z.val.val‖ ≤ (M ^ (9 * 𝔰.n)) ^ 5 := by
   have l Y a b :=
     mem_openCell_and_bounds_of_near (Z := Y) a h8 b le_rfl (mem_ball_self (by bound))
   have q : M ≤ M ^ (9 * 𝔰.n) := le_self_pow₀ h1 (by simp [Shape.n])
   choose w hw f using exists_norm_le_of_besselSize_le hy
   obtain ⟨b, K, this⟩ := (norm_frameVector_le · |>.trans f), congr($(submatrix_mul_besselFrame hw
-    (w * (gramSection Z * z))⁻¹.1.1 id) * $(realFrameGram_eq_frameMatrix_mul (gramSection Z)
+    (w * (gramSection Z * z))⁻¹.val.val id) * $(realFrameGram_eq_frameMatrix_mul (gramSection Z)
     hw)ᴴ⁻¹), congr((gramSection Z * z)⁻¹ * $((coe_gramSection hO).trans (sectionMatrix.eq_1 ..)))
   choose _ _ N _ using l (realFrameGram (w * gramSection Z)) (by
     simpa [← Filling.frameDisc_frameGram_besselU_mul hw (one_mem _), realFrameGram_gramSection hO,
@@ -239,9 +239,9 @@ private lemma norm_le_of_frameBox_and_besselSize {𝔰 : Shape} {M : ℝ}
     rw [K] at dual
     simp only [Matrix.add_mul, Matrix.mul_assoc, hF, hD, Matrix.mul_zero, Matrix.mul_one,
       add_zero] at dual
-    let Az : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ := (z.1.1)⁻¹
+    let Az : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ := (z.val.val)⁻¹
     let Aw : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ :=
-      Az * ((gramSection Z).1.1)⁻¹ * (w.1.1)⁻¹
+      Az * ((gramSection Z).val.val)⁻¹ * (w.val.val)⁻¹
     let G : 𝔰.FrameMat := (realFrameGram (w * gramSection Z))ᴴ⁻¹
     let E := Aw * 𝔰.frameCols * G
     let F := Az * 𝔰.frameCols * sectionCoeff Zᴴ Z
@@ -249,7 +249,7 @@ private lemma norm_le_of_frameBox_and_besselSize {𝔰 : Shape} {M : ℝ}
       ext i
       simpa [Az, Aw, G, E, F, mul_inclMatrix, diagLast, mul_diagonal,
         Matrix.mul_assoc] using congrFun₂ dual i a.castSucc
-    rw [show z⁻¹.1.1 = Az by simp only [Az, Subgroup.coe_inv, Matrix.coe_units_inv]]
+    rw [show z⁻¹.val.val = Az by simp only [Az, Subgroup.coe_inv, Matrix.coe_units_inv]]
     rw [cols]
     have columns_z (j : Fin (𝔰.ϱ + 1)) :
         ‖toLp 2 ((Az * 𝔰.frameCols) · j)‖ ≤ Q := by
@@ -335,7 +335,8 @@ lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ
     ..).trans (norm_mul_le_of_le (hs _ g) ((U.norm_inv _).trans_le (hs _ h))))) (by bound)
   grw [X.tail.lintegral_sq_full_eq, (by bound : 2 ≤ M)] at V
   have T (x : _ × besselU0) := mul_mem
-    (mul_mem_sup (unipotentOf_mem_besselU0 v) (toBesselH_mem (j * x.1⁻¹))) (mem_sup_left x.2⁻¹.2)
+    (mul_mem_sup (unipotentOf_mem_besselU0 v) (toBesselH_mem (j * x.1⁻¹)))
+        (mem_sup_left x.2⁻¹.property)
   let μ : Measure (GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0) :=
     volume.prod 𝔰.besselHaar₀
   let domain : Set (GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0) := Set.univ ×ˢ Ω
@@ -360,24 +361,24 @@ lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ
   let _ : IsFiniteMeasure (volume.withDensity density) :=
     isFiniteMeasure_withDensity (V.trans_lt (by finiteness)).ne
   let transform (x : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0) : 𝔰.G₁ :=
-    unipotentOf v * toBesselH 𝔰 (1 : ℂ) (j * x.1⁻¹) * x.2⁻¹.1
+    unipotentOf v * toBesselH 𝔰 (1 : ℂ) (j * x.1⁻¹) * x.2⁻¹.val
   let representative (x : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0) :=
-    gramSection Z * (x.2.1 * embedH x.1)⁻¹
+    gramSection Z * (x.2.val * embedH x.1)⁻¹
   have decomposition (x : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0) :
       γ * transform x = (unipotentOf u * embedH k) * representative x := by
     dsimp only [transform, representative]
     rw [e, map_mul, map_inv]
     change (unipotentOf u * embedH k * gramSection Z * (unipotentOf v * embedH j)⁻¹) *
-      (unipotentOf v * (embedH j * (embedH x.1)⁻¹) * (x.2.1)⁻¹) =
-      unipotentOf u * embedH k * (gramSection Z * (x.2.1 * embedH x.1)⁻¹)
+      (unipotentOf v * (embedH j * (embedH x.1)⁻¹) * (x.2.val)⁻¹) =
+      unipotentOf u * embedH k * (gramSection Z * (x.2.val * embedH x.1)⁻¹)
     group
   refine ⟨A, factor • volume.withDensity density, μ[|domain], transform, hA, by fun_prop, ?_,
     cond_isProbabilityMeasure_of_finite (domainVolume ▸ h0) (domainVolume ▸ hv),
     Measure.smul_finite (volume.withDensity density) factor_ne_top, ?_,
     ae_cond_of_forall_mem (.prod .univ hΩ) fun x hx ↦ ⟨T x,
     (mul_left_surjective (x.2 * embedH x.1)).forall.2 fun z ↦ ?_⟩⟩
-  · have h_subset : domain ⊆ {x | ‖x.2.1.1.1‖ ≤ radius ^ 20} := fun x hx ↦ by
-      have normIdentity : ‖(1 : 𝔰.G₁).1.1‖ ≤ (M ^ (9 * 𝔰.n)) ^ 5 := by
+  · have h_subset : domain ⊆ {x | ‖x.2.val.val.val‖ ≤ radius ^ 20} := fun x hx ↦ by
+      have normIdentity : ‖(1 : 𝔰.G₁).val.val‖ ≤ (M ^ (9 * 𝔰.n)) ^ 5 := by
         simp only [OneMemClass.coe_one, Units.val_one, one_classical, norm_one]
         exact (h1.trans q).trans s
       exact hs _ (by simpa using hβ3 _ hx.2 1 normIdentity)
@@ -399,13 +400,13 @@ lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ
         (ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top ofReal_ne_top hv)
           ofReal_ne_top) (ENNReal.natCast_ne_top _))
   intro hBox hSize
-  have fixer : x.2.1 * embedH x.1 ∈ besselU0 ⊔ besselH :=
-    mul_mem (mem_sup_left x.2.2) (mem_sup_right (toBesselH_mem x.1))
+  have fixer : x.2.val * embedH x.1 ∈ besselU0 ⊔ besselH :=
+    mul_mem (mem_sup_left x.2.property) (mem_sup_right (toBesselH_mem x.1))
   have box : ∀ a, ‖frameVector z a‖ ≤ M := fun a ↦ by
     have h := hBox a
     rw [frameVector_mul fixer] at h
     exact h.trans r
-  have eq_size : γ * transform x * (x.2.1 * embedH x.1 * z) =
+  have eq_size : γ * transform x * (x.2.val * embedH x.1 * z) =
       (unipotentOf u * embedH k) * (gramSection Z * z) := by
     rw [decomposition]
     dsimp only [representative]

@@ -37,12 +37,13 @@ variable {G Γ W : Type*} [Group G] [Group Γ] {K : Subgroup G} [AddCommGroup W]
 
 /-- Smooth forms: functions φ : G → W with φ(e(γ)g) = ρ(γ)φ(g) whose stabiliser under right
 translation is open. -/
-def SmoothForm (e : Γ →* G) (ρ : Representation ℂ Γ W) := (smoothFunctions ℂ).1 ⊓ ρ.coindV e
+def SmoothForm (e : Γ →* G) (ρ : Representation ℂ Γ W) :=
+    (smoothFunctions ℂ).toSubmodule ⊓ ρ.coindV e
 
 /-- The representation of G on smooth forms by right translation. -/
 @[simps! -fullyApplied apply_apply_coe] def smoothFormRep (e : Γ →* G) (ρ : Representation ℂ Γ W) :=
   (rightRegular ..).subrepresentation (SmoothForm e ρ) fun a _ ↦
-  .imp ((smoothFunctions ℂ).2 a ·) (by simp [mul_assoc, · _])
+  .imp ((smoothFunctions ℂ).apply_mem_toSubmodule a ·) (by simp [mul_assoc, · _])
 
 /-- If the sizes fit κ (`FitsRanks`), then for complex n'_τ×n_τ matrices w_τ, z_τ: S_κ(w)* G'
 S_κ(z) = ∏_τ det(w_τ* z_τ)^{d_τ} · G S_κ(w*z), with G', G the Gram matrices for n', n and
@@ -63,7 +64,7 @@ lemma weylNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ, Matrix (n' τ) (
   (∏ τ, ∏ i ∈ range (rankAt n τ), ρ τ i ^ diagramWeight (rankAt n') κ (τ, i)) * weylNormSq ξ := by
   let := Prop.linearOrder
   have hA τ := (z τ).posSemidef_conjTranspose_mul_self
-  choose d h2 using (NNReal.canLift.1 _ <| hA · |>.eigenvalues_nonneg ·)
+  choose d h2 using (NNReal.canLift.prf _ <| hA · |>.eigenvalues_nonneg ·)
   choose ρ hρ P using fun τ ↦ univ.induction_on_max_value (d τ) (motive := fun S ↦ ∃ ρ, (range
     #S).sum ρ = S.sum (d τ) ∧ ∀ A ⊆ S, A.prod (d τ) ≤ (range #A).prod ρ) (by simp) fun a s h _ ⟨ρ,
     _⟩ ↦ ⟨(·.casesOn (d τ a) ρ), by simp_all [sum_range_succ', add_comm], (·.induction_on_max_value
@@ -73,7 +74,7 @@ lemma weylNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ, Matrix (n' τ) (
   have k (M : ℝ) (c : ℂ) h ξ := (Commute.mul_nonneg weylGram_posDef.posSemidef.nonneg (b :=
     M • 1 - c • schur κ fun τ ↦ diagonal (ofReal ∘ (hA τ).1.eigenvalues)) h (by
     simp [commute_iff_eq, mul_sub, sub_mul, weylGram_mul_schur]; simp [schur_diagonal_eq_prod])
-    ).posSemidef.re_dotProduct_nonneg (schur κ (star (hA · |>.1.eigenvectorUnitary.1)) *ᵥ ξ)
+    ).posSemidef.re_dotProduct_nonneg (schur κ (star (hA · |>.1.eigenvectorUnitary.val)) *ᵥ ξ)
   simp only [sub_nonneg, mul_sub, Algebra.mul_smul_comm, mul_one, mulVec_mulVec, sub_mul,
     Algebra.smul_mul_assoc, mul_assoc, FitsRanks.refl, ← schur_mul_left, Pi.star_apply, sub_mulVec,
     smul_mulVec, dotProduct_sub, dotProduct_smul, star_mulVec_dotProduct,
@@ -98,7 +99,7 @@ attribute [-simp] MonoidHom.coe_range mem_classAut
 attribute [local simp] DFunLike.dite_apply classSum mul_assoc
 
 lemma levelSpace_smoothFormRep_apply {φ} (h : φ ∈ levelSpace (smoothFormRep e ρ) K χ) γ g (k : K) :
-    φ.1 (e γ * g * k) = χ k • ρ γ (φ.1 g) := φ.2.2 .. ▸ congr($(h k).1 _)
+    φ.val (e γ * g * k) = χ k • ρ γ (φ.val g) := φ.property.2 .. ▸ congr($(h k).val _)
 
 /-- Two algebraic forms G → W for (Γ, ρ) of level (K, χ) that agree on a system of
 representatives r of the double cosets e(Γ)\G/K are equal. -/
@@ -112,18 +113,19 @@ instance : Fact ((1 : K →* ℂ) =ᶠ[nhds 1] 1) := ⟨.rfl⟩
 /-- Let K be an open subgroup of G and χ : K → ℂ multiplicative and equal to 1 near the
 identity. A function f : G → W with f(xk) = χ(k)f(x) for k in K is smooth. -/
 lemma mem_smoothFunctions_of_eigen (χ : K →* ℂ) [o : Fact (χ =ᶠ[nhds 1] 1)] (hK : @IsOpen G _ K) {f}
-    (h : ∀ k : K, rightRegular ℂ G W k f = χ k • f) : f ∈ (smoothFunctions ℂ).1 := (rightStab
-  _).isOpen_of_mem_nhds (hK.isOpenMap_subtype_val.nhds_le 1 (o.1.mono (by simp_all [funext_iff])))
+    (h : ∀ k : K, rightRegular ℂ G W k f = χ k • f) : f ∈ (smoothFunctions ℂ).toSubmodule :=
+        (rightStab
+  _).isOpen_of_mem_nhds (hK.isOpenMap_subtypeVal.nhds_le 1 (o.out.mono (by simp_all [funext_iff])))
 
 variable (e ρ χ) [o : Fact (χ =ᶠ[nhds 1] 1)] [H : HasFiniteType e.range K] [i : Fact (Injective e)]
 
 /-- The linear map sending v to the form y ↦ ∑ χ(x⁻¹e(γ)⁻¹y) ρ(γ)v of level (K, χ), summed over
 γ with x⁻¹e(γ)⁻¹y in K; it vanishes off e(Γ)xK. -/
 @[local simp] noncomputable def deltaForm (x : G) : W →ₗ[ℂ] levelSpace (smoothFormRep e ρ) K χ := by
-  choose s h using exists_transporter e.range i.1 .rfl K x
+  choose s h using exists_transporter e.range i.out .rfl K x
   refine have t v k := ?_; .codRestrict _ (.codRestrict _ (.pi fun y ↦ ∑ γ ∈ s y,
     dite _ (χ ⟨x⁻¹ * e γ * y, ·⟩ • ρ γ⁻¹) fun _ ↦ 0) fun v ↦
-    ⟨mem_smoothFunctions_of_eigen χ H.3 (t v), by
+    ⟨mem_smoothFunctions_of_eigen χ H.isOpen (t v), by
     simp_intro γ _; apply sum_equiv (.mulRight γ) <;> simp_all⟩) (Subtype.ext <| t · ·)
   ext
   simp only [mul_assoc, rightRegular_apply_apply, LinearMap.pi_apply, LinearMap.coe_sum,
@@ -155,7 +157,7 @@ variable {e ρ χ}
 L(e(γ)xk)(χ(k)ρ(γ)v) = L(x)(v) for all γ, k, the class sum of g ↦ L(g)(δ(g)) is L(x)(v),
 where δ is `deltaForm` at x, v. -/
 lemma classSum_deltaForm (L : G → W →+ ℂ) {x v} (hL : ∀ γ (k : K), L (e γ * x * k) (χ k • ρ γ v) =
-  L x v) : classSum e.range K (fun g ↦ L g ((deltaForm e ρ χ x v).1.1 g)) = L x v := by
+  L x v) : classSum e.range K (fun g ↦ L g ((deltaForm e ρ χ x v).val.val g)) = L x v := by
   have t y γ := (hL γ⁻¹ ⟨x⁻¹ * e γ * y, ·⟩)
   simp_all only [mul_assoc, Subtype.forall, map_inv, mul_inv_cancel_left, inv_mul_cancel_left,
     classSum, ↓finsum_eq_sum_of_fintype, deltaForm, MonoidHom.mem_range, exists_apply_eq_apply,

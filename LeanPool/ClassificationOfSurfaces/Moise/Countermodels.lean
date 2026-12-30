@@ -66,7 +66,7 @@ noncomputable def stdSimplexTriangulation :
 /-- The empty-face strategy cannot triangulate a nonempty target. -/
 example {S : Type*} [TopologicalSpace S] [Nonempty S] (T : GeometricTriangulation S) :
     T.faces ≠ ∅ :=
-  Finset.nonempty_iff_ne_empty.mp T.faces_nonempty
+  T.faces_nonempty.ne_empty
 
 /-- The `PUnit`/one-vertex junk strategy cannot supply a three-vertex geometric face for a
 nonempty target. -/
@@ -75,7 +75,7 @@ example {S : Type*} [TopologicalSpace S] [Nonempty S] :
       (∀ t ∈ F, t.card = 3) ∧ Nonempty (GeometricRealization (Fin 1) F ≃ₜ S) := by
   rintro ⟨F, hF, ⟨h⟩⟩
   let s : S := Classical.choice inferInstance
-  rcases (h.symm s).2.2 with ⟨t, ht, _⟩
+  rcases (h.symm s).property.2 with ⟨t, ht, _⟩
   have hle : t.card ≤ Finset.univ.card :=
     Finset.card_le_card (Finset.subset_univ t)
   rw [hF t ht] at hle

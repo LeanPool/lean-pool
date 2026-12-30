@@ -39,7 +39,7 @@ theorem Network.edgeColumnSpan_finrank (G : Network V E)
     Module.finrank K (G.edgeColumnSpan K S) = ((G.restrictEdges S).incidence K).rank := by
   change Module.finrank K (Submodule.span K
     (Set.range ((G.restrictEdges S).incidence K).col)) = _
-  exact (Matrix.rank_eq_finrank_span_cols ((G.restrictEdges S).incidence K)).symm
+  exact (Matrix.finrank_span_range_col ((G.restrictEdges S).incidence K)).symm
 
 theorem Network.edgeColumnSpan_mono (G : Network V E)
     (K : Type*) [Field K] {S T : Finset E} (h : S ⊆ T) :
@@ -93,7 +93,7 @@ theorem Network.edgeRank_univ [Fintype E] (G : Network V E) :
     · rintro ⟨e,rfl⟩
       exact ⟨⟨e,Finset.mem_univ _⟩,rfl⟩
   rw [h]
-  exact (Matrix.rank_eq_finrank_span_cols (G.incidence ℚ)).symm
+  exact (Matrix.finrank_span_range_col (G.incidence ℚ)).symm
 
 variable [Fintype V]
 

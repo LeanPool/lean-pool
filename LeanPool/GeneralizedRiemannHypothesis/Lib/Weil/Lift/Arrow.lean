@@ -19,6 +19,8 @@ This file: Theta lift on forms: equivariance, adjoint, matched real data lift ty
 
 namespace GRH
 
+open scoped WithCStarModule
+
 noncomputable section
 
 
@@ -30,7 +32,8 @@ variable {E n n'} [Field E] [CMType E] [Fintype n] [Fintype n'] {s t X} [NormedA
 /-- A chosen bilinear map (φ, y) ↦ L_φ y to forms of type e' on T, equal to `Space.lift`
 when y is rapid and its lift is such a form. -/
 def formLift : X →ₗ[ℂ] S.Form e →ₗ[ℂ] T.Form e' := (K.liftBilin.compl₂
-  (S.rapidFunctions.1.subtype.leftInverse ∘ₗ Submodule.subtype _)).compr₂ (Submodule.subtype
+  (S.rapidFunctions.toSubmodule.subtype.leftInverse ∘ₗ Submodule.subtype _)).compr₂
+  (Submodule.subtype
   _).leftInverse
 
 /-- For the kernel K, the datum φ is an arrow e → e': forms of type e on S are rapid, and their
@@ -42,7 +45,7 @@ variable {K e e'}
 /-- Complex conjugation F ↦ conj(F), as a conjugate-linear map from forms of type e to forms of
 type e', when e' is the conjugate of e. -/
 def conjForm (h : e' = star e) : S.Form e →ₗ⋆[ℂ] S.Form e' :=
-  (starLinearEquiv _).1.restrict fun _ ↦ h ▸ .conj
+  (starLinearEquiv _).toLinearMap.restrict fun _ ↦ h ▸ .conj
 
 @[simp] lemma coe_conjForm h (y : S.Form e) : (conjForm h y : S.Form e') = (conj <| y ·) := rfl
 
@@ -55,9 +58,10 @@ lemma IsEdge.isArrow [WeilData E] {γ γ' Φ ψ ψ' f} (h : IsEdge (realPairWeil
   AutChar E) [a.HasWeight γ ψ] [b.HasWeight γ' ψ'] (hf : f ∈ (S.hom T).finitePart) :
   IsArrow (pairThetaKer S T a b) e e' (integrated _ Φ f) ∧ IsArrow (pairThetaKer S T a b).swap
   (star e') (star e) (integrated _ Φ f) := (exists_level_pairWeil a b hf).elim fun K ⟨L,
-  _⟩ ↦ by use fun y ↦ ⟨y.2.mem_rapidFunctions h.isCuspKernel_source,
-  ((h.lift_isForm_and_eq_realConv _ ⟨0, rfl⟩).choose_spec _ ?_ y.2).1 L ?_⟩, fun y ↦
-  ⟨y.2.mem_rapidFunctions h.2.1, ((h.2.3 _ ⟨0, rfl⟩).choose_spec _ ?_ y.2).1 K ?_⟩ <;>
+  _⟩ ↦ by use fun y ↦ ⟨y.property.mem_rapidFunctions h.isCuspKernel_source,
+  ((h.lift_isForm_and_eq_realConv _ ⟨0, rfl⟩).choose_spec _ ?_ y.property).1 L ?_⟩, fun y ↦
+  ⟨y.property.mem_rapidFunctions h.swapped.isCuspKernel_source,
+      ((h.swapped.lift_isForm_and_eq_realConv _ ⟨0, rfl⟩).choose_spec _ ?_ y.property).1 K ?_⟩ <;>
   simp_all [lift_mul_right, ← Prod.mk_one_one, pairWeil_integrated]
 
 namespace IsArrow
@@ -65,7 +69,7 @@ namespace IsArrow
 variable (h : IsArrow K e e' φ) {ε ε'} (h' : IsArrow K.swap ε' ε φ)
 include h
 
-lemma eq_formLift_of_coe_eq {y} z (a : z.1 = lift K φ' y.1) : z = formLift K e e' φ' y :=
+lemma eq_formLift_of_coe_eq {y} z (a : z.val = lift K φ' y.val) : z = formLift K e e' φ' y :=
   have l := @leftInverse_apply_of_inj; l (ker_subtype _) z ▸
   congrArg _ (a.trans congr(K.liftBilin φ' $(l (by simp) ⟨_, (h y).1⟩)).symm)
 
@@ -80,7 +84,8 @@ lemma coe_formLift y : formLift K e e' φ y = lift K φ y :=
 the right translate by k' of L_φ y equals L_{ω(k,k')φ} applied to the translate of y by k. -/
 lemma formRep_formLift k k' y : T.formRep _ k' (formLift K e _ φ y) =
   formLift K e e' (K.ω ((1, k), 1, k') φ) (S.formRep e k y) :=
-  h.eq_formLift_of_coe_eq _ (h.coe_formLift y ▸ funext (K.lift_equivariant y.2.1 _ _ _) :)
+  h.eq_formLift_of_coe_eq _ (h.coe_formLift y ▸
+      funext (K.lift_equivariant y.property.toIsAutomorphic _ _ _) :)
 
 lemma formRep_formLift_of_eq_smul {k k'} {c : ℂ} (H : K.ω ((1, k), 1, k') φ = c • φ') y :
   T.formRep _ k' (formLift K e _ φ y) =

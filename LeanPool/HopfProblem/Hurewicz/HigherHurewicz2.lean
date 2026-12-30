@@ -898,7 +898,8 @@ private theorem HigherHurewicz.CubeTriangulation.valuePreservingPermutation_indu
     (r : Equiv.Perm ι) (hr : ∀ i, v (r i) = v i) : P r := by
   classical
   let _ := Fintype.ofFinite ι
-  suffices h : ∀ k : ℕ, ∀ q : Equiv.Perm ι, q.support.card = k → (∀ i, v (q i) = v i) → P q from
+  suffices h : ∀ k : ℕ, ∀ q : Equiv.Perm ι, q.supportFinset.card = k → (∀ i, v (q i) = v i) →
+      P q from
     h _ r rfl hr
   intro k
   induction k using Nat.strong_induction_on with
@@ -911,15 +912,15 @@ private theorem HigherHurewicz.CubeTriangulation.valuePreservingPermutation_indu
       exact hqone (Equiv.ext hn)
     obtain ⟨a, ha⟩ := hmoved
     let q' := Equiv.swap a (q a) * q
-    have hlt : q'.support.card < k := by
+    have hlt : q'.supportFinset.card < k := by
       rw [← hq]
-      exact Equiv.Perm.card_support_swap_mul ha
+      exact Equiv.Perm.card_supportFinset_swap_mul ha
     have hvalues' : ∀ i, v (q' i) = v i := by
       intro i
       change v (Equiv.swap a (q a) (q i)) = v i
       exact (label_swap_apply_mo1973_8330 v (hvalues a).symm (q i)).trans (hvalues i)
     have hstep :=
-      hswap q' a (q a) (hvalues a).symm hvalues' (ih q'.support.card hlt q' rfl hvalues')
+      hswap q' a (q a) (hvalues a).symm hvalues' (ih q'.supportFinset.card hlt q' rfl hvalues')
     simpa only [q', Equiv.swap_mul_self_mul] using hstep
 
 private theorem HigherHurewicz.CubeTriangulation.eq_of_value_preserving_swaps {ι β : Type*}
@@ -2399,8 +2400,8 @@ private theorem HigherHurewicz.NativeSubdivision.continuous_prefixProduct (n k :
   | @insert i s hi ih =>
     simp only [Finset.prod_insert hi]
     exact
-      ((continuous_subtype_val.comp (continuous_apply i)).mul
-            (continuous_subtype_val.comp ih)).subtype_mk
+      ((continuous_subtypeVal.comp (continuous_apply i)).mul
+            (continuous_subtypeVal.comp ih)).subtype_mk
         _
 
 private def HigherHurewicz.NativeSubdivision.nativeDuffyCubeCanonical (n : ℕ) :
@@ -3586,7 +3587,7 @@ private def FifthHurewicz.pathCubeCycle {X : Type} [TopologicalSpace X] (x : X)
 @[simp]
 private theorem FifthHurewicz.pathCubeCycle_val {X : Type} [TopologicalSpace X] (x : X)
     (p : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const) :
-    (pathCubeCycle x p).1 = suspensionOne x (FirstHurewicz.pathChain p) :=
+    (pathCubeCycle x p).val = suspensionOne x (FirstHurewicz.pathChain p) :=
   rfl
 
 private def FifthHurewicz.pathCubeClass {X : Type} [TopologicalSpace X] (x : X)
@@ -3599,7 +3600,7 @@ private theorem FifthHurewicz.pathCube_homotopy_boundary {X : Type} [Topological
     {p q : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const} (H : p.Homotopy q) :
     ((FirstHurewicz.singularComplex X).d 6 5).hom
         (suspensionTwo x (FirstHurewicz.homotopyChain H)) =
-      (pathCubeCycle x p).1 - (pathCubeCycle x q).1 := by
+      (pathCubeCycle x p).val - (pathCubeCycle x q).val := by
   rw [boundarySix_suspensionTwo, FirstHurewicz.boundaryTwo_loopHomotopy, map_sub]
   rfl
 
@@ -3631,7 +3632,7 @@ private theorem FifthHurewicz.pathCube_concat_boundary {X : Type} [TopologicalSp
     (p q : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const) :
     ((FirstHurewicz.singularComplex X).d 6 5).hom
         (-suspensionTwo x (FirstHurewicz.concatChain p q)) =
-      (pathCubeCycle x (p.trans q)).1 - ((pathCubeCycle x p).1 + (pathCubeCycle x q).1) := by
+      (pathCubeCycle x (p.trans q)).val - ((pathCubeCycle x p).val + (pathCubeCycle x q).val) := by
   rw [map_neg, boundarySix_suspensionTwo, FirstHurewicz.boundaryTwo_concatChain, map_add, map_sub]
   simp only [pathCubeCycle_val]
   abel

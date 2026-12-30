@@ -139,7 +139,7 @@ theorem conditional_rightmost_path_law_and_thresholds
         (fun q : LPPDifferentiability.Environment ×
             ((ℕ → Lattice) × {s : ℝ // s ∈ Set.Icc (0 : ℝ) 1}) =>
           ENNReal.ofReal (q.2.2 : ℝ)) :=
-      ENNReal.measurable_ofReal.comp (measurable_subtype_coe.comp measurable_snd.snd)
+      ENNReal.measurable_ofReal.comp (measurable_subtypeVal.comp measurable_snd.snd)
     have hMass : Measurable
         (fun q : LPPDifferentiability.Environment ×
             ((ℕ → Lattice) × {s : ℝ // s ∈ Set.Icc (0 : ℝ) 1}) =>

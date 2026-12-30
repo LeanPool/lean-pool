@@ -228,7 +228,7 @@ lemma tendsto_sum_expFin_sq (x : ι → Σ _ : Fin d, ℝ≥0) (lam : ι → ℝ
   refine Tendsto.const_mul _ ?_
   by_cases h : (x j).1 = (x k).1
   · simp only [h, ite_true]
-    exact tendsto_sum_kernelPartial (x j).2.2 (x k).2.2
+    exact tendsto_sum_kernelPartial (x j).2.val_nonneg (x k).2.val_nonneg
   · simp [h]
 
 lemma tendsto_sum_expFin {ξ : Idx d → Ω → ℝ} {ω : Ω} (hω : ω ∈ goodSet ξ)

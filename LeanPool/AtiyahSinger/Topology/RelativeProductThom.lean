@@ -41,7 +41,7 @@ private theorem isIso_productProjection (X : Type u) [TopologicalSpace X]
               continuous_toFun := ?_
               map_zero_left := ?_
               map_one_left := ?_ }⟩
-    · exact continuous_snd.fst.prodMk (continuous_fst.subtype_val.smul continuous_snd.snd)
+    · exact continuous_snd.fst.prodMk (continuous_fst.subtypeVal.smul continuous_snd.snd)
     · intro z
       exact Prod.ext rfl (zero_smul ℝ z.2)
     · intro z
@@ -191,11 +191,11 @@ theorem relativeSingularCohomologyUnionCup_prod_bijective
   -- The original restricted product is identified with S × V by its literal two coordinates.
   let f : C(S × V, B) :=
     ⟨fun z ↦ ⟨(z.1.val, z.2), z.1.property⟩,
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).subtype_mk _⟩
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).subtype_mk _⟩
   let g : C(B, S × V) :=
     ⟨fun z ↦ (⟨z.val.1, z.property⟩, z.val.2),
-      ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
-        (continuous_snd.comp continuous_subtype_val)⟩
+      ((continuous_fst.comp continuous_subtypeVal).subtype_mk _).prodMk
+        (continuous_snd.comp continuous_subtypeVal)⟩
   have hgf : g.comp f = ContinuousMap.id _ := by ext z <;> rfl
   have hfg : f.comp g = ContinuousMap.id _ := by ext z <;> rfl
   have hf : Set.MapsTo f {z : S × V | z.2 ≠ 0} ((Subtype.val : B → X × V) ⁻¹' A) :=
@@ -231,17 +231,17 @@ theorem relativeSingularCohomologyUnionCup_prod_bijective
       (singularCohomologyPullback R (ContinuousMap.fst : C(X × V, X)) k) :=
     isIso_productProjection R X V k
   let prB : C(B, S) := ⟨fun z ↦ ⟨z.val.1, z.property⟩,
-    (continuous_fst.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_fst.comp continuous_subtypeVal).subtype_mk _⟩
   let zeroB : C(S, B) := ⟨fun x ↦ ⟨(x.val, 0), x.property⟩,
-    (continuous_subtype_val.prodMk continuous_const).subtype_mk _⟩
+    (continuous_subtypeVal.prodMk continuous_const).subtype_mk _⟩
   have hscale : (zeroB.comp prB).Homotopic (ContinuousMap.id B) := by
     refine ⟨{ toFun := fun z ↦ ⟨(z.2.val.1, (z.1 : ℝ) • z.2.val.2), z.2.property⟩
               continuous_toFun := ?_
               map_zero_left := ?_
               map_one_left := ?_ }⟩
-    · exact ((continuous_fst.comp (continuous_subtype_val.comp continuous_snd)).prodMk
-        (continuous_fst.subtype_val.smul
-          (continuous_snd.comp (continuous_subtype_val.comp continuous_snd)))).subtype_mk _
+    · exact ((continuous_fst.comp (continuous_subtypeVal.comp continuous_snd)).prodMk
+        (continuous_fst.subtypeVal.smul
+          (continuous_snd.comp (continuous_subtypeVal.comp continuous_snd)))).subtype_mk _
     · intro z
       exact Subtype.ext (Prod.ext rfl (zero_smul ℝ z.val.2))
     · intro z

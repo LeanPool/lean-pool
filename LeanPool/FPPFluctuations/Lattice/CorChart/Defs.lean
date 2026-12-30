@@ -66,7 +66,7 @@ def corInternalEdges (B : Set (Vertex 1)) : Set (Edge 1) :=
 
 /-- Norm cost of a unit transverse displacement along a fixed sheared column. -/
 noncomputable def corVertical (μ : PtNorm 1) (k : ℤ) : ℝ :=
-  μ.1 (point (corVtx k 0 1))
+  μ.val (point (corVtx k 0 1))
 
 /-- Sheared maximum norm of a point with real coordinates. -/
 noncomputable def corPointRadius (k : ℤ) (x : Pt 1) : ℝ :=
@@ -85,12 +85,12 @@ def corCheapPath (A : Set (Edge 1)) (u v : Vertex 1) (s : ℝ) : Set (Config 1) 
 bounds. -/
 def corCheapPair (μ : PtNorm 1) (A : Set (Edge 1)) (B : Set (Vertex 1))
     (saving : ℝ) : Set (Config 1) :=
-  {ω | ∃ (u v u' v' : B) (γ : (latticeGraph 1).Walk u.1 v.1)
-      (γ' : (latticeGraph 1).Walk u'.1 v'.1),
+  {ω | ∃ (u v u' v' : B) (γ : (latticeGraph 1).Walk u.val v.val)
+      (γ' : (latticeGraph 1).Walk u'.val v'.val),
       γ.IsPath ∧ γ'.IsPath ∧ corWalkIn A γ ∧ corWalkIn A γ' ∧
       List.Disjoint γ.edges γ'.edges ∧
-      (walkCost ω γ : ℝ) ≤ μ.1 (point (v.1 - u.1)) - saving ∧
-      (walkCost ω γ' : ℝ) ≤ μ.1 (point (v'.1 - u'.1)) - saving}
+      (walkCost ω γ : ℝ) ≤ μ.val (point (v.val - u.val)) - saving ∧
+      (walkCost ω γ' : ℝ) ≤ μ.val (point (v'.val - u'.val)) - saving}
 
 /-- Replace the edge weights on `A` by the corresponding entries of the refill field `ξ`. -/
 noncomputable def corRefill (A : Set (Edge 1)) (ω ξ : Config 1) : Config 1 := by

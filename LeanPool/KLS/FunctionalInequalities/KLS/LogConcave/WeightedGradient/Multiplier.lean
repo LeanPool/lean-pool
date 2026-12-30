@@ -87,14 +87,14 @@ theorem exists_seq_smooth_tendsto_graph (x : (hν.closedWeightedOperator m B hi)
   have hmem : ∀ n, ∃ (g : V → ℝ) (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g),
       (f n : Lp ℝ 2 (ν : Measure V))
         = (memLp_of_contDiff_hasCompactSupport ν hg hgc).toLp g :=
-    fun n => (Submodule.mem_inf.mp (f n).2).1
+    fun n => (Submodule.mem_inf.mp (f n).property).1
   choose g hg hgc hgeq using hmem
   have hval : ∀ n, (hν.weightedOperator m B hi).domRestrict (smoothCore ν) (f n) =
       (IsTest.of_contDiff_hasCompactSupport ν B (hg n) (hgc n)).memLp_apply.toLp
         (apply B (g n)) := by
     intro n
     have hdom : (f n : Lp ℝ 2 (ν : Measure V)) ∈ (hν.weightedOperator m B hi).domain :=
-      (Submodule.mem_inf.mp (f n).2).2
+      (Submodule.mem_inf.mp (f n).property).2
     erw [LinearPMap.domRestrict_apply (x := f n) (y := ⟨_, hdom⟩) rfl]
     exact operator_apply ν B hac (hν.frontier_support_eq_zero hi)
       (IsTest.of_contDiff_hasCompactSupport ν B (hg n) (hgc n)) hdom (hgeq n)

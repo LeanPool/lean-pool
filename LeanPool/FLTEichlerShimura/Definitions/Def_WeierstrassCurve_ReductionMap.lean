@@ -94,7 +94,7 @@ theorem exists_liesOverPrime [CharZero L] {q : ℕ} (hq : q.Prime) :
     have hy' : (q : L) * (y : L) = 1 := by
       have := congrArg (R.subtype) hy
       simpa using this
-    obtain ⟨n, hn⟩ := Subring.mem_bot.mp y.2
+    obtain ⟨n, hn⟩ := Subring.mem_bot.mp y.property
     rw [← hn] at hy'
     have hqn : (q : ℤ) * n = 1 := by
       have : (((q : ℤ) * n : ℤ) : L) = ((1 : ℤ) : L) := by push_cast; linear_combination hy'

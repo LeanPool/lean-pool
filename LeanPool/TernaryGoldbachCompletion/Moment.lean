@@ -21,7 +21,7 @@ namespace GoldbachEnergy
 
 private theorem decay (t : ℝ) (n : ℕ) :
     exp (-t) ^ n = exp (-(n : ℝ) * t) := by
-  rw [← exp_nat_mul]; congr 1; ring
+  rw [← exp_natCast_mul]; congr 1; ring
 
 private theorem point (N : ℝ) (hN : 0 < N) (n : ℕ) (hn : 0 < n) :
     Λ n ^ 2 * exp (-2 * n / N) ≤
@@ -51,7 +51,7 @@ theorem energy_range (N : ℝ) (hN : 10 ^ 20 ≤ N) (M : ℕ) :
   have hN0 : 0 < N := lt_of_lt_of_le (by norm_num) hN
   have hL : 45 ≤ Real.log N := by
     apply Real.le_log_iff_exp_le hN0 |>.mpr
-    calc exp 45 = exp 1 ^ 45 := by rw [← exp_nat_mul]; norm_num
+    calc exp 45 = exp 1 ^ 45 := by rw [← exp_natCast_mul]; norm_num
          _ ≤ (2.7182818286 : ℝ) ^ 45 := pow_le_pow_left₀ (exp_pos 1).le exp_one_lt_d9.le 45
          _ ≤ 10 ^ 20 := by norm_num
          _ ≤ N := hN

@@ -48,19 +48,19 @@ theorem regularisedBesselHeat_continuousAt
     (s : ℝ) {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
     (v : BesselPotentialSpace L2Vec3 ComplexVec3 s 2) :
     ContinuousAt
-      (fun t : {t : ℝ // 0 ≤ t} => regularisedBesselHeat s t.1 t.2 v)
+      (fun t : {t : ℝ // 0 ≤ t} => regularisedBesselHeat s t.val t.property v)
       ⟨t₀, ht₀⟩ := by
   have h := heatSemigroup_continuousAt ht₀ v.toLp
-  have hfun : (fun t : {t : ℝ // 0 ≤ t} => regularisedBesselHeat s t.1 t.2 v) =
+  have hfun : (fun t : {t : ℝ // 0 ≤ t} => regularisedBesselHeat s t.val t.property v) =
       fun t : {t : ℝ // 0 ≤ t} =>
         (BesselPotentialSpace.toLpₗᵢ L2Vec3 ComplexVec3 s 2).symm
-          (heatSemigroup t.1 t.2 v.toLp) := by
+          (heatSemigroup t.val t.property v.toLp) := by
     funext t
     apply BesselPotentialSpace.injective_toLp L2Vec3 ComplexVec3 s 2
     rw [regularisedBesselHeat, BesselPotentialSpace.toLp_ofLp,
       ← BesselPotentialSpace.toLpₗᵢ_apply
         (f := (BesselPotentialSpace.toLpₗᵢ L2Vec3 ComplexVec3 s 2).symm
-        (heatSemigroup t.1 t.2 v.toLp)),
+        (heatSemigroup t.val t.property v.toLp)),
       LinearIsometryEquiv.apply_symm_apply]
   rw [hfun]
   exact (BesselPotentialSpace.toLpₗᵢ L2Vec3 ComplexVec3 s 2).symm.continuous.continuousAt.comp h

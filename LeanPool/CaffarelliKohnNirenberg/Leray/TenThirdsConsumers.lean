@@ -345,7 +345,7 @@ theorem lerayHopf_memLp_three_with_energy_bound
         rw [(ENNReal.ofReal_rpow_of_nonneg (vec3EuclideanNorm_nonneg _)
           (by norm_num)).symm]
   have hMemThree : MemLp u (ENNReal.ofReal 3) μ := by
-    rw [memLp_iff,
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
       eLpNorm_eq_lintegral_rpow_eNorm_toReal
         (by norm_num : ENNReal.ofReal 3 ≠ 0) ENNReal.ofReal_ne_top hQmeas,
       ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 3)]

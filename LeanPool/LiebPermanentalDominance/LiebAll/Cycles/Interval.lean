@@ -169,7 +169,7 @@ theorem egf_tail (S : ℕ) (p : List ℕ) {u x b d : ℝ} (hu : 0 < u)
     have hle : x / u ≤ exp (x / u - 1) := by
       simpa only [sub_add_cancel] using add_one_le_exp (x/u-1)
     have hpow := pow_le_pow_left₀ (zero_le_one.trans hc) hle p.length
-    rw [← exp_nat_mul] at hpow
+    rw [← Real.exp_natCast_mul] at hpow
     apply hpow.trans
     apply exp_le_exp.mpr
     apply (mul_le_mul_of_nonneg_right hn (sub_nonneg.mpr hc)).trans_eq

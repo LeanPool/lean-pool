@@ -30,37 +30,37 @@ private theorem two_ne_zero_zmod_of_prime_ne_two
 
 private theorem four_le_normalizedGammaOrbit_ncard_of_firstCoordinate_zero
     (p : ℕ) [Fact p.Prime] [Invertible (3 : ZMod p)] (hpTwo : p ≠ 2)
-    (x : NormalizedMarkoffSurface (ZMod p)) (hxzero : x.1.u1 = 0)
-    (hxne : x.1 ≠ normalizedOrigin) :
+    (x : NormalizedMarkoffSurface (ZMod p)) (hxzero : x.val.u1 = 0)
+    (hxne : x.val ≠ normalizedOrigin) :
     4 ≤ (normalizedGammaOrbit x).ncard := by
   classical
-  have hsurface : x.1.u2 ^ 2 + x.1.u3 ^ 2 = 0 := by
+  have hsurface : x.val.u2 ^ 2 + x.val.u3 ^ 2 = 0 := by
     have := x.property
-    change normalizedPolynomial x.1 = 0 at this
+    change normalizedPolynomial x.val = 0 at this
     rw [normalizedPolynomial, hxzero] at this
     simpa using this
-  have h₂ : x.1.u2 ≠ 0 := by
+  have h₂ : x.val.u2 ≠ 0 := by
     intro hzero
     rw [hzero] at hsurface
-    have h₃sq : x.1.u3 ^ 2 = 0 := by simpa using hsurface
-    have h₃ : x.1.u3 = 0 := sq_eq_zero_iff.mp h₃sq
+    have h₃sq : x.val.u3 ^ 2 = 0 := by simpa using hsurface
+    have h₃ : x.val.u3 = 0 := sq_eq_zero_iff.mp h₃sq
     apply hxne
     ext
     · simpa [normalizedOrigin] using hxzero
     · simpa [normalizedOrigin] using hzero
     · simpa [normalizedOrigin] using h₃
-  have h₃ : x.1.u3 ≠ 0 := by
+  have h₃ : x.val.u3 ≠ 0 := by
     intro hzero
     rw [hzero] at hsurface
-    have h₂sq : x.1.u2 ^ 2 = 0 := by simpa using hsurface
+    have h₂sq : x.val.u2 ^ 2 = 0 := by simpa using hsurface
     exact h₂ (sq_eq_zero_iff.mp h₂sq)
-  have h₂₃ : x.1.u2 ≠ x.1.u3 := by
+  have h₂₃ : x.val.u2 ≠ x.val.u3 := by
     intro heq
     have htwo : (2 : ZMod p) ≠ 0 := two_ne_zero_zmod_of_prime_ne_two p hpTwo
-    have hsq : 2 * x.1.u2 ^ 2 = 0 := by
+    have hsq : 2 * x.val.u2 ^ 2 = 0 := by
       rw [← heq] at hsurface
       linear_combination hsurface
-    have : x.1.u2 ^ 2 = 0 := (mul_eq_zero.mp hsq).resolve_left htwo
+    have : x.val.u2 ^ 2 = 0 := (mul_eq_zero.mp hsq).resolve_left htwo
     exact h₂ (sq_eq_zero_iff.mp this)
   let x₁₂ := normalizedSwap12Surface x
   let x₂₃ := normalizedSwap23Surface x
@@ -115,7 +115,7 @@ private theorem four_le_normalizedGammaOrbit_ncard_of_firstCoordinate_zero
 
 private theorem two_le_normalizedGammaOrbit_ncard_of_parabolic_firstCoordinate
     (p : ℕ) [Fact p.Prime] [Invertible (3 : ZMod p)] (hpTwo : p ≠ 2)
-    (x : NormalizedMarkoffSurface (ZMod p)) (hxparabolic : x.1.u1 ^ 2 = 4) :
+    (x : NormalizedMarkoffSurface (ZMod p)) (hxparabolic : x.val.u1 ^ 2 = 4) :
     2 ≤ (normalizedGammaOrbit x).ncard := by
   classical
   have hrotateNe : normalizedRotate1Surface x ≠ x := by
@@ -123,30 +123,30 @@ private theorem two_le_normalizedGammaOrbit_ncard_of_parabolic_firstCoordinate
     have hval := congrArg Subtype.val hfix
     have h₂ := congrArg NormalizedPoint.u2 hval
     have h₃ := congrArg NormalizedPoint.u3 hval
-    change x.1.u3 = x.1.u2 at h₂
-    change x.1.u1 * x.1.u3 - x.1.u2 = x.1.u3 at h₃
-    have hcases : x.1.u1 = 2 ∨ x.1.u1 = -2 := by
-      have hfactor : (x.1.u1 - 2) * (x.1.u1 + 2) = 0 := by
+    change x.val.u3 = x.val.u2 at h₂
+    change x.val.u1 * x.val.u3 - x.val.u2 = x.val.u3 at h₃
+    have hcases : x.val.u1 = 2 ∨ x.val.u1 = -2 := by
+      have hfactor : (x.val.u1 - 2) * (x.val.u1 + 2) = 0 := by
         calc
-          (x.1.u1 - 2) * (x.1.u1 + 2) = x.1.u1 ^ 2 - 4 := by ring
+          (x.val.u1 - 2) * (x.val.u1 + 2) = x.val.u1 ^ 2 - 4 := by ring
           _ = 0 := sub_eq_zero.mpr hxparabolic
       rcases mul_eq_zero.mp hfactor with h | h
       · exact Or.inl (sub_eq_zero.mp h)
       · exact Or.inr (eq_neg_of_add_eq_zero_left h)
     have htwo : (2 : ZMod p) ≠ 0 := two_ne_zero_zmod_of_prime_ne_two p hpTwo
     rcases hcases with ht | ht
-    · have hsurface : normalizedPolynomial x.1 = 0 := x.property
+    · have hsurface : normalizedPolynomial x.val = 0 := x.property
       rw [normalizedPolynomial, ht, h₂] at hsurface
       have hfourZero : (4 : ZMod p) = 0 := by linear_combination hsurface
       have hfour : (4 : ZMod p) ≠ 0 := by
         (convert pow_ne_zero 2 htwo using 1; norm_num [pow_two])
       exact hfour hfourZero
-    · have hy : x.1.u2 = 0 := by
+    · have hy : x.val.u2 = 0 := by
         rw [ht, h₂] at h₃
         have hfour : (4 : ZMod p) ≠ 0 := by
           (convert pow_ne_zero 2 htwo using 1; norm_num [pow_two])
         exact (mul_eq_zero.mp (by linear_combination -h₃)).resolve_left hfour
-      have hsurface : normalizedPolynomial x.1 = 0 := x.property
+      have hsurface : normalizedPolynomial x.val = 0 := x.property
       rw [normalizedPolynomial, ht, h₂, hy] at hsurface
       have hfourZero : (4 : ZMod p) = 0 := by linear_combination hsurface
       have hfour : (4 : ZMod p) ≠ 0 := by
@@ -175,11 +175,11 @@ the full normalized Gamma orbit.  Nonzero semisimple traces use the conic rotati
 zero and parabolic traces use the explicit exceptional lower bounds above. -/
 theorem eigenvalueOrder_le_normalizedGammaOrbit_ncard
     (p : ℕ) [Fact p.Prime] [Invertible (3 : ZMod p)] (hpTwo : p ≠ 2)
-    (x : NormalizedMarkoffSurface (ZMod p)) (hxne : x.1 ≠ normalizedOrigin)
+    (x : NormalizedMarkoffSurface (ZMod p)) (hxne : x.val ≠ normalizedOrigin)
     (W : (OpeningResidueClosure p)ˣ)
-    (htrace : algebraMap (ZMod p) (OpeningResidueClosure p) x.1.u1 = splitTorusTrace W) :
+    (htrace : algebraMap (ZMod p) (OpeningResidueClosure p) x.val.u1 = splitTorusTrace W) :
     orderOf W ≤ (normalizedGammaOrbit x).ncard := by
-  by_cases hparabolic : x.1.u1 ^ 2 = 4
+  by_cases hparabolic : x.val.u1 ^ 2 = 4
   · have htraceSq : (splitTorusTrace W) ^ 2 = 4 := by
       rw [← htrace, ← map_pow, hparabolic, map_ofNat]
     have hdiffSq :
@@ -202,7 +202,7 @@ theorem eigenvalueOrder_le_normalizedGammaOrbit_ncard
       Nat.le_of_dvd (by norm_num) (orderOf_dvd_iff_pow_eq_one.mpr hWsq)
     exact horder.trans
       (two_le_normalizedGammaOrbit_ncard_of_parabolic_firstCoordinate p hpTwo x hparabolic)
-  · by_cases hzero : x.1.u1 = 0
+  · by_cases hzero : x.val.u1 = 0
     · have hsum : splitTorusTrace W = 0 := by rw [← htrace, hzero, map_zero]
       have hWsq : ((W : OpeningResidueClosure p) ^ 2) = -1 := by
         have hmul : (W : OpeningResidueClosure p) *
@@ -236,15 +236,15 @@ theorem eigenvalueOrder_le_normalizedGammaOrbit_ncard
         calc
           ((W : OpeningResidueClosure p) + W) ^ 2 = 4 * (W : OpeningResidueClosure p) ^ 2 := by ring
           _ = 4 := by rw [hW, mul_one]
-      have hrotation : rotationOrder x.1.u1 = orderOf W :=
-        rotationOrder_eq_orderOf_extensionEigenvalue x.1.u1 W hWnonparabolic htrace
-      let xf : ↑(normalizedFiber1 x.1.u1) := ⟨x.1, x.property, rfl⟩
-      have hcycle : (normalizedRotationCycle x.1.u1 x.1).card = rotationOrder x.1.u1 := by
+      have hrotation : rotationOrder x.val.u1 = orderOf W :=
+        rotationOrder_eq_orderOf_extensionEigenvalue x.val.u1 W hWnonparabolic htrace
+      let xf : ↑(normalizedFiber1 x.val.u1) := ⟨x.val, x.property, rfl⟩
+      have hcycle : (normalizedRotationCycle x.val.u1 x.val).card = rotationOrder x.val.u1 := by
         simpa [xf] using normalizedRotationCycle_card_of_nonzero_nonparabolic
-          p hpTwo x.1.u1 hparabolic hzero xf
+          p hpTwo x.val.u1 hparabolic hzero xf
       calc
-        orderOf W = rotationOrder x.1.u1 := hrotation.symm
-        _ = (normalizedRotationCycle x.1.u1 x.1).card := hcycle.symm
+        orderOf W = rotationOrder x.val.u1 := hrotation.symm
+        _ = (normalizedRotationCycle x.val.u1 x.val).card := hcycle.symm
         _ ≤ (normalizedGammaOrbit x).ncard :=
           normalizedRotationCycle_card_le_normalizedGammaOrbit_ncard x
 
@@ -265,7 +265,7 @@ orbit.  The exclusions `p ≠ 2, 3` are explicit: oddness is used by the trace c
 `3` must be invertible for the transported normalized action. -/
 theorem prime_le_twenty_pow_normalizedGammaOrbit_ncard_cube
     (p : ℕ) [Fact p.Prime] (hpTwo : p ≠ 2) (hpThree : p ≠ 3)
-    (x : NormalizedMarkoffSurface (ZMod p)) (hxne : x.1 ≠ normalizedOrigin) :
+    (x : NormalizedMarkoffSurface (ZMod p)) (hxne : x.val ≠ normalizedOrigin) :
     p ≤ 20 ^ (letI : Invertible (3 : ZMod p) :=
       invertibleOfNonzero (by exact three_ne_zero_zmod_of_prime_ne_three p hpThree)
       normalizedGammaOrbit x).ncard ^ 3 := by
@@ -273,12 +273,12 @@ theorem prime_le_twenty_pow_normalizedGammaOrbit_ncard_cube
     invertibleOfNonzero (by exact three_ne_zero_zmod_of_prime_ne_three p hpThree)
   obtain ⟨W₁, W₂, W₃, htrace₁, htrace₂, htrace₃, _hfin₁, _hfin₂, _hfin₃,
       _hcoprime₁, _hcoprime₂, _hcoprime₃, hpBound⟩ :=
-    exists_exact_eigenvalue_orders_with_cyclotomic_bound p hpTwo x.1 x.property hxne
+    exists_exact_eigenvalue_orders_with_cyclotomic_bound p hpTwo x.val x.property hxne
   let m := (normalizedGammaOrbit x).ncard
   have horder₁ : orderOf W₁ ≤ m :=
     eigenvalueOrder_le_normalizedGammaOrbit_ncard p hpTwo x hxne W₁ htrace₁
   let x₂ := normalizedSwap12Surface x
-  have hx₂ne : x₂.1 ≠ normalizedOrigin := by
+  have hx₂ne : x₂.val ≠ normalizedOrigin := by
     intro hzero
     simp only [normalizedSwap12Surface, normalizedSwap12, normalizedOrigin,
       NormalizedPoint.mk.injEq, x₂] at hzero
@@ -296,7 +296,7 @@ theorem prime_le_twenty_pow_normalizedGammaOrbit_ncard_cube
       simpa [x₂, normalizedSwap12Surface, normalizedSwap12] using htrace₂)
     simpa [m, horbit₂] using h
   let x₃ := normalizedSwap12Surface (normalizedSwap23Surface x)
-  have hx₃ne : x₃.1 ≠ normalizedOrigin := by
+  have hx₃ne : x₃.val ≠ normalizedOrigin := by
     intro hzero
     simp only [normalizedSwap12Surface, normalizedSwap12, normalizedSwap23Surface,
       normalizedSwap23, normalizedOrigin, NormalizedPoint.mk.injEq, x₃] at hzero
@@ -350,19 +350,19 @@ theorem normalizedGammaOrbit_normalization_ncard
 /-- Original-coordinate form of the orbit-card opening bound. -/
 theorem prime_le_twenty_pow_gammaOrbit_ncard_cube
     (p : ℕ) [Fact p.Prime] (hpTwo : p ≠ 2) (hpThree : p ≠ 3)
-    (x : MarkoffSurface (ZMod p)) (hxne : x.1 ≠ origin) :
+    (x : MarkoffSurface (ZMod p)) (hxne : x.val ≠ origin) :
     p ≤ 20 ^ (gammaOrbit x).ncard ^ 3 := by
   let : Invertible (3 : ZMod p) :=
     invertibleOfNonzero (by exact three_ne_zero_zmod_of_prime_ne_three p hpThree)
   let xn := normalizationSurfaceEquiv (ZMod p) x
-  have hxnNe : xn.1 ≠ normalizedOrigin := by
+  have hxnNe : xn.val ≠ normalizedOrigin := by
     intro hzero
     apply hxne
-    change toNormalized x.1 = normalizedOrigin at hzero
+    change toNormalized x.val = normalizedOrigin at hzero
     have hsurfaceOriginal : x = ⟨origin, markoffPolynomial_origin⟩ := by
       apply (normalizationSurfaceEquiv (ZMod p)).injective
       apply Subtype.ext
-      change toNormalized x.1 = toNormalized origin
+      change toNormalized x.val = toNormalized origin
       simpa using hzero
     exact congrArg Subtype.val hsurfaceOriginal
   have hbound := prime_le_twenty_pow_normalizedGammaOrbit_ncard_cube

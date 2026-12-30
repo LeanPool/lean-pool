@@ -70,105 +70,78 @@ annealed CELL part — the flat average over the depth-`H` subcells of `(⨍ φ 
 mean of the coordinate — plus the annealed OSCILLATION part — the flat average over the subcells
 of the subcell mean of `(φ - ⨍ φ)` times the coordinate.  The two parts are kept as separate
 functions added with `+`, as the row assembly consumes them separately. -/
-theorem integral_cutoffStateMeanAux_sub_respYMinus_eq_cell_add_osc {d : ℕ}
-    (P : Measure (CoeffSpace d)) (jStar : ℕ) (F : BlockMat d)
-    (H : ℕ) (s t : ℤ) (ht : t = s + (H : ℤ)) (e : Vec d) (φ : Vec d → ℝ)
-    (uM : (a : CoeffSpace d) → AHarmonicFunction (respCoeffMinus F a) (respCell jStar F t))
-    (hY : respYMinus P jStar F t e
-      = ((fun i => ∫ a, (cellAverage (respCell jStar F t)
-            (optimizerField (respCoeffMinus F a) (uM a))).1 i ∂P),
-         (fun i => ∫ a, (cellAverage (respCell jStar F t)
-            (optimizerField (respCoeffMinus F a) (uM a))).2 i ∂P)))
-    (hgrid : IsUnit (respGrid jStar F))
-    (hφG1 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => φ x * (optimizerField (respCoeffMinus F a) (uM a) x).1 i)
-      (respCell jStar F t))
-    (hG1 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).1 i) (respCell jStar F t))
-    (hint1 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => (φ x - 1) * (optimizerField (respCoeffMinus F a) (uM a) x).1 i)
-      (respCell jStar F t))
-    (h1_1 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn
-      (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ) *
-        (optimizerField (respCoeffMinus F a) (uM a) x).1 i)
-      (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
-    (h2_1 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn
-      (fun x => (volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ - 1) *
-        (optimizerField (respCoeffMinus F a) (uM a) x).1 i)
-      (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
-    (hφG2 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => φ x * (optimizerField (respCoeffMinus F a) (uM a) x).2 i)
-      (respCell jStar F t))
-    (hG2 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).2 i) (respCell jStar F t))
-    (hint2 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => (φ x - 1) * (optimizerField (respCoeffMinus F a) (uM a) x).2 i)
-      (respCell jStar F t))
-    (h1_2 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn
-      (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ) *
-        (optimizerField (respCoeffMinus F a) (uM a) x).2 i)
-      (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
-    (h2_2 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn
-      (fun x => (volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ - 1) *
-        (optimizerField (respCoeffMinus F a) (uM a) x).2 i)
-      (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
-    (hIntM1 : ∀ i : Fin d, Integrable (fun a => (cutoffStateMeanAux (respCell jStar F t) φ
-      (respCoeffMinus F a) (uM a)).1 i) P)
-    (hIntC1 : ∀ i : Fin d, Integrable (fun a => (cellAverage (respCell jStar F t)
-      (optimizerField (respCoeffMinus F a) (uM a))).1 i) P)
-    (hIntOsc1 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H, volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-        (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
-          (optimizerField (respCoeffMinus F a) (uM a) x).1 i)) P)
-    (hIntCell1 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H,
-        (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) *
-          volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-            (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).1 i)) P)
+theorem integral_cutoffStateMeanAux_sub_respYMinus_eq_cell_add_osc {d : ℕ} (P : Measure
+    (CoeffSpace d)) (jStar : ℕ) (F : BlockMat d) (H : ℕ) (s t : ℤ) (ht : t = s + (H : ℤ)) (e : Vec
+    d) (φ : Vec d → ℝ) (uM : (a : CoeffSpace d) → AHarmonicFunction (respCoeffMinus F a) (respCell
+    jStar F t)) (hY : respYMinus P jStar F t e = ((fun i => ∫ a, (cellAverage (respCell jStar F t)
+    (optimizerField (respCoeffMinus F a) (uM a))).1 i ∂P), (fun i => ∫ a, (cellAverage (respCell
+    jStar F t) (optimizerField (respCoeffMinus F a) (uM a))).2 i ∂P))) (hgrid : IsUnit (respGrid
+    jStar F)) (hφG1 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn (fun x => φ x *
+    (optimizerField (respCoeffMinus F a) (uM a) x).1 i) (respCell jStar F t)) (hG1 : ∀ (a :
+    CoeffSpace d) (i : Fin d), IntegrableOn (fun x => (optimizerField (respCoeffMinus F a) (uM a)
+    x).1 i) (respCell jStar F t)) (hint1 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn (fun x
+    => (φ x - 1) * (optimizerField (respCoeffMinus F a) (uM a) x).1 i) (respCell jStar F t)) (h1_1
+    : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn (fun x => (φ x -
+    volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ) * (optimizerField
+    (respCoeffMinus F a) (uM a) x).1 i) (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
+    (h2_1 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn (fun x =>
+    (volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ - 1) *
+    (optimizerField (respCoeffMinus F a) (uM a) x).1 i) (adaptedCellAtCenter (respGrid jStar F) (t
+    - (H : ℤ)) w)) (hφG2 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn (fun x => φ x *
+    (optimizerField (respCoeffMinus F a) (uM a) x).2 i) (respCell jStar F t)) (hG2 : ∀ (a :
+    CoeffSpace d) (i : Fin d), IntegrableOn (fun x => (optimizerField (respCoeffMinus F a) (uM a)
+    x).2 i) (respCell jStar F t)) (hint2 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn (fun x
+    => (φ x - 1) * (optimizerField (respCoeffMinus F a) (uM a) x).2 i) (respCell jStar F t)) (h1_2
+    : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn (fun x => (φ x -
+    volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ) * (optimizerField
+    (respCoeffMinus F a) (uM a) x).2 i) (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
+    (h2_2 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn (fun x =>
+    (volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ - 1) *
+    (optimizerField (respCoeffMinus F a) (uM a) x).2 i) (adaptedCellAtCenter (respGrid jStar F) (t
+    - (H : ℤ)) w)) (hIntM1 : ∀ i : Fin d, Integrable (fun a => (cutoffStateMeanAux (respCell jStar
+    F t) φ (respCoeffMinus F a) (uM a)).1 i) P) (hIntC1 : ∀ i : Fin d, Integrable (fun a =>
+    (cellAverage (respCell jStar F t) (optimizerField (respCoeffMinus F a) (uM a))).1 i) P)
+    (hIntOsc1 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈
+    triadicIndexBox d H, volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (φ x
+    - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) * (optimizerField
+    (respCoeffMinus F a) (uM a) x).1 i)) P) (hIntCell1 : ∀ i : Fin d, Integrable (fun a =>
+    ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, (volumeAverage
+    (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) * volumeAverage (adaptedCellAtCenter
+    (respGrid jStar F) s w) (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).1 i)) P)
     (hIntM2 : ∀ i : Fin d, Integrable (fun a => (cutoffStateMeanAux (respCell jStar F t) φ
-      (respCoeffMinus F a) (uM a)).2 i) P)
-    (hIntC2 : ∀ i : Fin d, Integrable (fun a => (cellAverage (respCell jStar F t)
-      (optimizerField (respCoeffMinus F a) (uM a))).2 i) P)
-    (hIntOsc2 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H, volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-        (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
-          (optimizerField (respCoeffMinus F a) (uM a) x).2 i)) P)
-    (hIntCell2 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H,
-        (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) *
-          volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-            (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).2 i)) P) :
-    ((fun i => ∫ a, (cutoffStateMeanAux (respCell jStar F t) φ
-          (respCoeffMinus F a) (uM a)).1 i ∂P) - (respYMinus P jStar F t e).1
-        = (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
-              (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) *
-                volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                  (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).1 i) ∂P)
-          + (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
-              volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
-                  (optimizerField (respCoeffMinus F a) (uM a) x).1 i) ∂P))
-      ∧ ((fun i => ∫ a, (cutoffStateMeanAux (respCell jStar F t) φ
-            (respCoeffMinus F a) (uM a)).2 i ∂P) - (respYMinus P jStar F t e).2
-        = (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
-              (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) *
-                volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                  (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).2 i) ∂P)
-          + (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
-              volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
-                  (optimizerField (respCoeffMinus F a) (uM a) x).2 i) ∂P)) := by
+    (respCoeffMinus F a) (uM a)).2 i) P) (hIntC2 : ∀ i : Fin d, Integrable (fun a => (cellAverage
+    (respCell jStar F t) (optimizerField (respCoeffMinus F a) (uM a))).2 i) P) (hIntOsc2 : ∀ i :
+    Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
+    volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (φ x - volumeAverage
+    (adaptedCellAtCenter (respGrid jStar F) s w) φ) * (optimizerField (respCoeffMinus F a) (uM a)
+    x).2 i)) P) (hIntCell2 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹
+    * ∑ w ∈ triadicIndexBox d H, (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ -
+    1) * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (optimizerField
+    (respCoeffMinus F a) (uM a) x).2 i)) P) : ((fun i => ∫ a, (cutoffStateMeanAux (respCell jStar
+    F t) φ (respCoeffMinus F a) (uM a)).1 i ∂P) - (respYMinus P jStar F t e).1 = (fun i => ∫ a,
+    ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, (volumeAverage
+    (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) * volumeAverage (adaptedCellAtCenter
+    (respGrid jStar F) s w) (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).1 i) ∂P) +
+    (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, volumeAverage
+    (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (φ x - volumeAverage
+    (adaptedCellAtCenter (respGrid jStar F) s w) φ) * (optimizerField (respCoeffMinus F a) (uM a)
+    x).1 i) ∂P)) ∧ ((fun i => ∫ a, (cutoffStateMeanAux (respCell jStar F t) φ (respCoeffMinus F a)
+    (uM a)).2 i ∂P) - (respYMinus P jStar F t e).2 = (fun i => ∫ a, ((triadicIndexBox d H).card :
+    ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
+    φ - 1) * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (optimizerField
+    (respCoeffMinus F a) (uM a) x).2 i) ∂P) + (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
+    ∑ w ∈ triadicIndexBox d H, volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x
+    => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) * (optimizerField
+    (respCoeffMinus F a) (uM a) x).2 i) ∂P)) := by
   have hst : t - (H : ℤ) = s := by omega
   constructor
   · funext i
-    have hY1 : (respYMinus P jStar F t e).1
-        = fun i => ∫ a, (cellAverage (respCell jStar F t)
+    have hY1 : (respYMinus P jStar F t e).1 = fun i => ∫ a, (cellAverage (respCell jStar F t)
             (optimizerField (respCoeffMinus F a) (uM a))).1 i ∂P := by
       rw [hY]
     have hpath : ∀ a : CoeffSpace d,
         (cutoffStateMeanAux (respCell jStar F t) φ (respCoeffMinus F a) (uM a)).1 i
-          - (cellAverage (respCell jStar F t)
-            (optimizerField (respCoeffMinus F a) (uM a))).1 i
+          - (cellAverage (respCell jStar F t) (optimizerField (respCoeffMinus F a) (uM a))).1 i
         = ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
               volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
                 (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
@@ -182,12 +155,10 @@ theorem integral_cutoffStateMeanAux_sub_respYMinus_eq_cell_add_osc {d : ℕ}
         (uM a) i (hφG1 a i) (hG1 a i) (hint1 a i) (h1_1 a i) (h2_1 a i)
       rwa [hst] at hsplit
     simp only [Pi.sub_apply, Pi.add_apply, hY1]
-    calc (∫ a, (cutoffStateMeanAux (respCell jStar F t) φ
-          (respCoeffMinus F a) (uM a)).1 i ∂P)
+    calc (∫ a, (cutoffStateMeanAux (respCell jStar F t) φ (respCoeffMinus F a) (uM a)).1 i ∂P)
         - (∫ a, (cellAverage (respCell jStar F t)
           (optimizerField (respCoeffMinus F a) (uM a))).1 i ∂P)
-        = ∫ a, ((cutoffStateMeanAux (respCell jStar F t) φ
-              (respCoeffMinus F a) (uM a)).1 i
+        = ∫ a, ((cutoffStateMeanAux (respCell jStar F t) φ (respCoeffMinus F a) (uM a)).1 i
             - (cellAverage (respCell jStar F t)
               (optimizerField (respCoeffMinus F a) (uM a))).1 i) ∂P :=
           (integral_sub (hIntM1 i) (hIntC1 i)).symm
@@ -221,14 +192,12 @@ theorem integral_cutoffStateMeanAux_sub_respYMinus_eq_cell_add_osc {d : ℕ}
                   (optimizerField (respCoeffMinus F a) (uM a) x).1 i) ∂P) :=
           add_comm _ _
   · funext i
-    have hY2 : (respYMinus P jStar F t e).2
-        = fun i => ∫ a, (cellAverage (respCell jStar F t)
+    have hY2 : (respYMinus P jStar F t e).2 = fun i => ∫ a, (cellAverage (respCell jStar F t)
             (optimizerField (respCoeffMinus F a) (uM a))).2 i ∂P := by
       rw [hY]
     have hpath : ∀ a : CoeffSpace d,
         (cutoffStateMeanAux (respCell jStar F t) φ (respCoeffMinus F a) (uM a)).2 i
-          - (cellAverage (respCell jStar F t)
-            (optimizerField (respCoeffMinus F a) (uM a))).2 i
+          - (cellAverage (respCell jStar F t) (optimizerField (respCoeffMinus F a) (uM a))).2 i
         = ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
               volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
                 (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
@@ -242,12 +211,10 @@ theorem integral_cutoffStateMeanAux_sub_respYMinus_eq_cell_add_osc {d : ℕ}
         (uM a) i (hφG2 a i) (hG2 a i) (hint2 a i) (h1_2 a i) (h2_2 a i)
       rwa [hst] at hsplit
     simp only [Pi.sub_apply, Pi.add_apply, hY2]
-    calc (∫ a, (cutoffStateMeanAux (respCell jStar F t) φ
-          (respCoeffMinus F a) (uM a)).2 i ∂P)
+    calc (∫ a, (cutoffStateMeanAux (respCell jStar F t) φ (respCoeffMinus F a) (uM a)).2 i ∂P)
         - (∫ a, (cellAverage (respCell jStar F t)
           (optimizerField (respCoeffMinus F a) (uM a))).2 i ∂P)
-        = ∫ a, ((cutoffStateMeanAux (respCell jStar F t) φ
-              (respCoeffMinus F a) (uM a)).2 i
+        = ∫ a, ((cutoffStateMeanAux (respCell jStar F t) φ (respCoeffMinus F a) (uM a)).2 i
             - (cellAverage (respCell jStar F t)
               (optimizerField (respCoeffMinus F a) (uM a))).2 i) ∂P :=
           (integral_sub (hIntM2 i) (hIntC2 i)).symm
@@ -288,105 +255,78 @@ of the terminal optimizer state for the adjoint recentred coefficient `respCoeff
 annealed cutoff-mean defect splits, in each coordinate, into the annealed CELL part — the flat
 average over the depth-`H` subcells of `(⨍ φ - 1)` times the subcell mean of the coordinate — plus
 the annealed OSCILLATION part, the two kept as separate functions. -/
-theorem integral_cutoffStateMeanAux_sub_respYPlus_eq_cell_add_osc {d : ℕ}
-    (P : Measure (CoeffSpace d)) (jStar : ℕ) (F : BlockMat d)
-    (H : ℕ) (s t : ℤ) (ht : t = s + (H : ℤ)) (e : Vec d) (φ : Vec d → ℝ)
-    (uP : (a : CoeffSpace d) → AHarmonicFunction (respCoeffPlus F a) (respCell jStar F t))
-    (hY : respYPlus P jStar F t e
-      = ((fun i => ∫ a, (cellAverage (respCell jStar F t)
-            (optimizerField (respCoeffPlus F a) (uP a))).1 i ∂P),
-         (fun i => ∫ a, (cellAverage (respCell jStar F t)
-            (optimizerField (respCoeffPlus F a) (uP a))).2 i ∂P)))
-    (hgrid : IsUnit (respGrid jStar F))
-    (hφG1 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => φ x * (optimizerField (respCoeffPlus F a) (uP a) x).1 i)
-      (respCell jStar F t))
-    (hG1 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).1 i) (respCell jStar F t))
-    (hint1 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => (φ x - 1) * (optimizerField (respCoeffPlus F a) (uP a) x).1 i)
-      (respCell jStar F t))
-    (h1_1 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn
-      (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ) *
-        (optimizerField (respCoeffPlus F a) (uP a) x).1 i)
-      (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
-    (h2_1 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn
-      (fun x => (volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ - 1) *
-        (optimizerField (respCoeffPlus F a) (uP a) x).1 i)
-      (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
-    (hφG2 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => φ x * (optimizerField (respCoeffPlus F a) (uP a) x).2 i)
-      (respCell jStar F t))
-    (hG2 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).2 i) (respCell jStar F t))
-    (hint2 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn
-      (fun x => (φ x - 1) * (optimizerField (respCoeffPlus F a) (uP a) x).2 i)
-      (respCell jStar F t))
-    (h1_2 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn
-      (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ) *
-        (optimizerField (respCoeffPlus F a) (uP a) x).2 i)
-      (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
-    (h2_2 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn
-      (fun x => (volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ - 1) *
-        (optimizerField (respCoeffPlus F a) (uP a) x).2 i)
-      (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
-    (hIntM1 : ∀ i : Fin d, Integrable (fun a => (cutoffStateMeanAux (respCell jStar F t) φ
-      (respCoeffPlus F a) (uP a)).1 i) P)
-    (hIntC1 : ∀ i : Fin d, Integrable (fun a => (cellAverage (respCell jStar F t)
-      (optimizerField (respCoeffPlus F a) (uP a))).1 i) P)
-    (hIntOsc1 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H, volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-        (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
-          (optimizerField (respCoeffPlus F a) (uP a) x).1 i)) P)
-    (hIntCell1 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H,
-        (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) *
-          volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-            (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).1 i)) P)
+theorem integral_cutoffStateMeanAux_sub_respYPlus_eq_cell_add_osc {d : ℕ} (P : Measure (CoeffSpace
+    d)) (jStar : ℕ) (F : BlockMat d) (H : ℕ) (s t : ℤ) (ht : t = s + (H : ℤ)) (e : Vec d) (φ : Vec
+    d → ℝ) (uP : (a : CoeffSpace d) → AHarmonicFunction (respCoeffPlus F a) (respCell jStar F t))
+    (hY : respYPlus P jStar F t e = ((fun i => ∫ a, (cellAverage (respCell jStar F t)
+    (optimizerField (respCoeffPlus F a) (uP a))).1 i ∂P), (fun i => ∫ a, (cellAverage (respCell
+    jStar F t) (optimizerField (respCoeffPlus F a) (uP a))).2 i ∂P))) (hgrid : IsUnit (respGrid
+    jStar F)) (hφG1 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn (fun x => φ x *
+    (optimizerField (respCoeffPlus F a) (uP a) x).1 i) (respCell jStar F t)) (hG1 : ∀ (a :
+    CoeffSpace d) (i : Fin d), IntegrableOn (fun x => (optimizerField (respCoeffPlus F a) (uP a)
+    x).1 i) (respCell jStar F t)) (hint1 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn (fun x
+    => (φ x - 1) * (optimizerField (respCoeffPlus F a) (uP a) x).1 i) (respCell jStar F t)) (h1_1
+    : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn (fun x => (φ x -
+    volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ) * (optimizerField
+    (respCoeffPlus F a) (uP a) x).1 i) (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
+    (h2_1 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn (fun x =>
+    (volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ - 1) *
+    (optimizerField (respCoeffPlus F a) (uP a) x).1 i) (adaptedCellAtCenter (respGrid jStar F) (t
+    - (H : ℤ)) w)) (hφG2 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn (fun x => φ x *
+    (optimizerField (respCoeffPlus F a) (uP a) x).2 i) (respCell jStar F t)) (hG2 : ∀ (a :
+    CoeffSpace d) (i : Fin d), IntegrableOn (fun x => (optimizerField (respCoeffPlus F a) (uP a)
+    x).2 i) (respCell jStar F t)) (hint2 : ∀ (a : CoeffSpace d) (i : Fin d), IntegrableOn (fun x
+    => (φ x - 1) * (optimizerField (respCoeffPlus F a) (uP a) x).2 i) (respCell jStar F t)) (h1_2
+    : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn (fun x => (φ x -
+    volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ) * (optimizerField
+    (respCoeffPlus F a) (uP a) x).2 i) (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w))
+    (h2_2 : ∀ (a : CoeffSpace d) (i : Fin d), ∀ w ∈ triadicIndexBox d H, IntegrableOn (fun x =>
+    (volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (H : ℤ)) w) φ - 1) *
+    (optimizerField (respCoeffPlus F a) (uP a) x).2 i) (adaptedCellAtCenter (respGrid jStar F) (t
+    - (H : ℤ)) w)) (hIntM1 : ∀ i : Fin d, Integrable (fun a => (cutoffStateMeanAux (respCell jStar
+    F t) φ (respCoeffPlus F a) (uP a)).1 i) P) (hIntC1 : ∀ i : Fin d, Integrable (fun a =>
+    (cellAverage (respCell jStar F t) (optimizerField (respCoeffPlus F a) (uP a))).1 i) P)
+    (hIntOsc1 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈
+    triadicIndexBox d H, volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (φ x
+    - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) * (optimizerField
+    (respCoeffPlus F a) (uP a) x).1 i)) P) (hIntCell1 : ∀ i : Fin d, Integrable (fun a =>
+    ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, (volumeAverage
+    (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) * volumeAverage (adaptedCellAtCenter
+    (respGrid jStar F) s w) (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).1 i)) P)
     (hIntM2 : ∀ i : Fin d, Integrable (fun a => (cutoffStateMeanAux (respCell jStar F t) φ
-      (respCoeffPlus F a) (uP a)).2 i) P)
-    (hIntC2 : ∀ i : Fin d, Integrable (fun a => (cellAverage (respCell jStar F t)
-      (optimizerField (respCoeffPlus F a) (uP a))).2 i) P)
-    (hIntOsc2 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H, volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-        (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
-          (optimizerField (respCoeffPlus F a) (uP a) x).2 i)) P)
-    (hIntCell2 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H,
-        (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) *
-          volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-            (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).2 i)) P) :
-    ((fun i => ∫ a, (cutoffStateMeanAux (respCell jStar F t) φ
-          (respCoeffPlus F a) (uP a)).1 i ∂P) - (respYPlus P jStar F t e).1
-        = (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
-              (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) *
-                volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                  (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).1 i) ∂P)
-          + (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
-              volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
-                  (optimizerField (respCoeffPlus F a) (uP a) x).1 i) ∂P))
-      ∧ ((fun i => ∫ a, (cutoffStateMeanAux (respCell jStar F t) φ
-            (respCoeffPlus F a) (uP a)).2 i ∂P) - (respYPlus P jStar F t e).2
-        = (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
-              (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) *
-                volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                  (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).2 i) ∂P)
-          + (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
-              volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
-                  (optimizerField (respCoeffPlus F a) (uP a) x).2 i) ∂P)) := by
+    (respCoeffPlus F a) (uP a)).2 i) P) (hIntC2 : ∀ i : Fin d, Integrable (fun a => (cellAverage
+    (respCell jStar F t) (optimizerField (respCoeffPlus F a) (uP a))).2 i) P) (hIntOsc2 : ∀ i :
+    Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
+    volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (φ x - volumeAverage
+    (adaptedCellAtCenter (respGrid jStar F) s w) φ) * (optimizerField (respCoeffPlus F a) (uP a)
+    x).2 i)) P) (hIntCell2 : ∀ i : Fin d, Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹
+    * ∑ w ∈ triadicIndexBox d H, (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ -
+    1) * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (optimizerField
+    (respCoeffPlus F a) (uP a) x).2 i)) P) : ((fun i => ∫ a, (cutoffStateMeanAux (respCell jStar F
+    t) φ (respCoeffPlus F a) (uP a)).1 i ∂P) - (respYPlus P jStar F t e).1 = (fun i => ∫ a,
+    ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, (volumeAverage
+    (adaptedCellAtCenter (respGrid jStar F) s w) φ - 1) * volumeAverage (adaptedCellAtCenter
+    (respGrid jStar F) s w) (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).1 i) ∂P) +
+    (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, volumeAverage
+    (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (φ x - volumeAverage
+    (adaptedCellAtCenter (respGrid jStar F) s w) φ) * (optimizerField (respCoeffPlus F a) (uP a)
+    x).1 i) ∂P)) ∧ ((fun i => ∫ a, (cutoffStateMeanAux (respCell jStar F t) φ (respCoeffPlus F a)
+    (uP a)).2 i ∂P) - (respYPlus P jStar F t e).2 = (fun i => ∫ a, ((triadicIndexBox d H).card :
+    ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
+    φ - 1) * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (optimizerField
+    (respCoeffPlus F a) (uP a) x).2 i) ∂P) + (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑
+    w ∈ triadicIndexBox d H, volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x =>
+    (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) * (optimizerField
+    (respCoeffPlus F a) (uP a) x).2 i) ∂P)) := by
   have hst : t - (H : ℤ) = s := by omega
   constructor
   · funext i
-    have hY1 : (respYPlus P jStar F t e).1
-        = fun i => ∫ a, (cellAverage (respCell jStar F t)
+    have hY1 : (respYPlus P jStar F t e).1 = fun i => ∫ a, (cellAverage (respCell jStar F t)
             (optimizerField (respCoeffPlus F a) (uP a))).1 i ∂P := by
       rw [hY]
     have hpath : ∀ a : CoeffSpace d,
         (cutoffStateMeanAux (respCell jStar F t) φ (respCoeffPlus F a) (uP a)).1 i
-          - (cellAverage (respCell jStar F t)
-            (optimizerField (respCoeffPlus F a) (uP a))).1 i
+          - (cellAverage (respCell jStar F t) (optimizerField (respCoeffPlus F a) (uP a))).1 i
         = ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
               volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
                 (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
@@ -400,12 +340,10 @@ theorem integral_cutoffStateMeanAux_sub_respYPlus_eq_cell_add_osc {d : ℕ}
         (uP a) i (hφG1 a i) (hG1 a i) (hint1 a i) (h1_1 a i) (h2_1 a i)
       rwa [hst] at hsplit
     simp only [Pi.sub_apply, Pi.add_apply, hY1]
-    calc (∫ a, (cutoffStateMeanAux (respCell jStar F t) φ
-          (respCoeffPlus F a) (uP a)).1 i ∂P)
+    calc (∫ a, (cutoffStateMeanAux (respCell jStar F t) φ (respCoeffPlus F a) (uP a)).1 i ∂P)
         - (∫ a, (cellAverage (respCell jStar F t)
           (optimizerField (respCoeffPlus F a) (uP a))).1 i ∂P)
-        = ∫ a, ((cutoffStateMeanAux (respCell jStar F t) φ
-              (respCoeffPlus F a) (uP a)).1 i
+        = ∫ a, ((cutoffStateMeanAux (respCell jStar F t) φ (respCoeffPlus F a) (uP a)).1 i
             - (cellAverage (respCell jStar F t)
               (optimizerField (respCoeffPlus F a) (uP a))).1 i) ∂P :=
           (integral_sub (hIntM1 i) (hIntC1 i)).symm
@@ -439,14 +377,12 @@ theorem integral_cutoffStateMeanAux_sub_respYPlus_eq_cell_add_osc {d : ℕ}
                   (optimizerField (respCoeffPlus F a) (uP a) x).1 i) ∂P) :=
           add_comm _ _
   · funext i
-    have hY2 : (respYPlus P jStar F t e).2
-        = fun i => ∫ a, (cellAverage (respCell jStar F t)
+    have hY2 : (respYPlus P jStar F t e).2 = fun i => ∫ a, (cellAverage (respCell jStar F t)
             (optimizerField (respCoeffPlus F a) (uP a))).2 i ∂P := by
       rw [hY]
     have hpath : ∀ a : CoeffSpace d,
         (cutoffStateMeanAux (respCell jStar F t) φ (respCoeffPlus F a) (uP a)).2 i
-          - (cellAverage (respCell jStar F t)
-            (optimizerField (respCoeffPlus F a) (uP a))).2 i
+          - (cellAverage (respCell jStar F t) (optimizerField (respCoeffPlus F a) (uP a))).2 i
         = ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
               volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
                 (fun x => (φ x - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) φ) *
@@ -460,12 +396,10 @@ theorem integral_cutoffStateMeanAux_sub_respYPlus_eq_cell_add_osc {d : ℕ}
         (uP a) i (hφG2 a i) (hG2 a i) (hint2 a i) (h1_2 a i) (h2_2 a i)
       rwa [hst] at hsplit
     simp only [Pi.sub_apply, Pi.add_apply, hY2]
-    calc (∫ a, (cutoffStateMeanAux (respCell jStar F t) φ
-          (respCoeffPlus F a) (uP a)).2 i ∂P)
+    calc (∫ a, (cutoffStateMeanAux (respCell jStar F t) φ (respCoeffPlus F a) (uP a)).2 i ∂P)
         - (∫ a, (cellAverage (respCell jStar F t)
           (optimizerField (respCoeffPlus F a) (uP a))).2 i ∂P)
-        = ∫ a, ((cutoffStateMeanAux (respCell jStar F t) φ
-              (respCoeffPlus F a) (uP a)).2 i
+        = ∫ a, ((cutoffStateMeanAux (respCell jStar F t) φ (respCoeffPlus F a) (uP a)).2 i
             - (cellAverage (respCell jStar F t)
               (optimizerField (respCoeffPlus F a) (uP a))).2 i) ∂P :=
           (integral_sub (hIntM2 i) (hIntC2 i)).symm

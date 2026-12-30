@@ -88,24 +88,24 @@ theorem scalarTorusRepresentative_memL2On (f : ScalarTorusL2) :
     change MeasurePreserving Subtype.val
       ((volume : Measure (Vec 2)).comap (Subtype.val : cellSubtype → Vec 2))
       ((volume : Measure (Vec 2)).restrict cell)
-    exact ⟨measurable_subtype_coe, map_comap_subtype_coe hcellMeas volume⟩
+    exact ⟨measurable_subtypeVal, map_comap_subtypeVal hcellMeas volume⟩
   have hmeasureTorus : MeasurePreserving equiv (volume : Measure Torus) cellMeasure := by
     change MeasurePreserving equiv (volume : Measure Torus)
       ((volume : Measure (Vec 2)).comap (Subtype.val : cellSubtype → Vec 2))
     simpa [equiv, cell, AVenhance.Infra.Torus.unitCell, AVenhance.Infra.Torus.unitCellAt] using
       UnitAddTorus.measurePreserving_equivPiIoc (a := fun _ : Fin 2 => (0 : ℝ))
   have hsub : MemLp
-      (fun x : cellSubtype => (fun y : Vec 2 => scalarTorusRepresentative f y) x.1)
+      (fun x : cellSubtype => (fun y : Vec 2 => scalarTorusRepresentative f y) x.val)
       2 cellMeasure := by
     have htorus : MemLp (fun x : Torus => f x) 2 (volume : Measure Torus) := Lp.memLp f
     have hcomp := htorus.comp_measurePreserving hmeasureTorus.symm
     have hequiv (x : cellSubtype) : equiv.symm x =
-        AVenhance.Infra.Torus.toUnitTorus 2 x.1 := by
+        AVenhance.Infra.Torus.toUnitTorus 2 x.val := by
       apply equiv.injective
       apply Subtype.ext
       funext i
       rfl
-    have heq : (fun x : cellSubtype => (fun y : Vec 2 => scalarTorusRepresentative f y) x.1) =
+    have heq : (fun x : cellSubtype => (fun y : Vec 2 => scalarTorusRepresentative f y) x.val) =
         (fun x : cellSubtype => (fun z : Torus => f z) (equiv.symm x)) := by
       funext x
       simp [scalarTorusRepresentative, AVenhance.Infra.Torus.fromUnitTorus, hequiv]
@@ -114,7 +114,7 @@ theorem scalarTorusRepresentative_memL2On (f : ScalarTorusL2) :
   have hbase : MemLp (scalarTorusRepresentative f) 2
       ((volume : Measure (Vec 2)).restrict cell) := by
     rw [← hmeasureCell.map_eq]
-    exact (MeasurableEmbedding.subtype_coe hcellMeas).memLp_map_measure_iff.mpr hsub
+    exact (MeasurableEmbedding.subtypeVal hcellMeas).memLp_map_measure_iff.mpr hsub
   have hcellLe : (volume : Measure (Vec 2)).restrict cell ≤
       (volume : Measure (Vec 2)).restrict AVenhance.unitCube :=
     Measure.restrict_mono_ae AVenhance.Infra.Torus.unitCell_ae_eq_unitCube.subset

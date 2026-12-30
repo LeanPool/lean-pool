@@ -145,7 +145,7 @@ private theorem charFun_attemptCount (h : ℝ≥0) (n : Fin N) (t : ℝ) :
   · congr 1
     funext L
     rw [Finset.prod_eq_single n (fun m _ hm => by simp [hm]) (by simp)]
-    simp only [ite_true, ← Complex.exp_nat_mul, Real.inner_apply]
+    simp only [ite_true, ← Complex.exp_natCast_mul, Real.inner_apply]
     push_cast
     ring_nf
   · rw [Finset.prod_eq_single n (fun m _ hm => by simp [hm]) (by simp)]
@@ -174,7 +174,7 @@ theorem iIndepFun_attemptCount (h : ℝ≥0) :
     integral_map Measurable.of_discrete.aemeasurable (by fun_prop)]
   congr 1
   funext L
-  simp only [← Complex.exp_nat_mul, ← Complex.exp_sum, PiLp.inner_apply, Real.inner_apply]
+  simp only [← Complex.exp_natCast_mul, ← Complex.exp_sum, PiLp.inner_apply, Real.inner_apply]
   congr 1
   push_cast
   rw [Finset.sum_mul]

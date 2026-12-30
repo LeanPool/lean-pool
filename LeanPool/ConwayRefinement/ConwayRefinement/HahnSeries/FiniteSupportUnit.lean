@@ -78,7 +78,8 @@ theorem isUnit_finiteSupport_iff_exists_scalar
       simpa using hcast
     have hsub : ∀ r : (finiteSupportSubring : Subring (Nonpositive G K)),
         ((r : Nonpositive G K) : K⟦G⟧).support ⊆ Set.Iic 0 :=
-      fun r ↦ (HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mp (r : Nonpositive G K).2
+      fun r ↦ (HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mp
+        (r : Nonpositive G K).property
     have horder := order_eq_zero_of_mul_eq_one (hsub _) (hsub q) hmul
     refine ⟨(((u : (finiteSupportSubring : Subring (Nonpositive G K))) :
       Nonpositive G K) : K⟦G⟧).coeff 0, ?_, ?_⟩

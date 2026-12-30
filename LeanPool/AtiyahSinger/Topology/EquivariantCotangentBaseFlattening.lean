@@ -35,7 +35,7 @@ open scoped Manifold ContDiff
 private def cutoffCylinderScalar {X : Type*} [TopologicalSpace X] (ψ : C(X, ℝ)) :
     C(unitInterval × X, ℝ) :=
   ⟨fun z ↦ 1 - (z.1 : ℝ) * ψ z.2,
-    continuous_const.sub ((continuous_subtype_val.comp continuous_fst).mul
+    continuous_const.sub ((continuous_subtypeVal.comp continuous_fst).mul
       (ψ.continuous.comp continuous_snd))⟩
 
 private theorem cutoffCylinderScalar_zero {X : Type*} [TopologicalSpace X]
@@ -131,7 +131,7 @@ private theorem exists_equivariantHomotopy_of_boundaryEndpoints
     (a : CompactSupportTriple E F) (ha : a.IsEquivariant ρE ρF)
     (d : RelativeTriple E F (a.controlᶜ : Set X)) :
     let X₀ := (a.controlᶜ : Set X)
-    let inc : C(X₀, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let inc : C(X₀, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     let pr : C(unitInterval × X₀, X₀) := ⟨Prod.snd, continuous_snd⟩
     ∀ j : Iso (pr *ᵖ (inc *ᵖ E)) (pr *ᵖ (inc *ᵖ F)),
       (∀ (x : X₀) (v : E x), j.linearEquiv (0, x) v = a.boundary.linearEquiv x v) →
@@ -209,7 +209,7 @@ private theorem exists_equivariant_cotangent_flattening_homotopy
   let (z : Z) : AddCommGroup (PF z) := F.addCommGroup (πV z)
   let (z : Z) : Module ℂ (PF z) := F.module (πV z)
   let : RealBundle.IsFiniteRank C W := RealBundle.isFiniteRank_of_vectorBundle C W
-  let p₀ : C((a.controlᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtype_val⟩
+  let p₀ : C((a.controlᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hsame (x : M) (v w : W x) (hv : (⟨x, v⟩ : Z) ∈ a.controlᶜ)
       (hw : (⟨x, w⟩ : Z) ∈ a.controlᶜ) (h : v = w) (u : E.Fiber x) :
       a.boundary.linearEquiv ⟨⟨x, v⟩, hv⟩ u = a.boundary.linearEquiv ⟨⟨x, w⟩, hw⟩ u := by
@@ -327,10 +327,10 @@ theorem exists_equivariant_cotangent_base_flattening
         a.boundary.linearEquiv ⟨⟨x, w⟩, hw⟩ u := by
     subst w
     rfl
-  let p₀ : C((a.controlᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtype_val⟩
+  let p₀ : C((a.controlᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtypeVal⟩
   let s (z : (a.controlᶜ : Set Z)) : ℝ := 1 - ψ z.val.proj
   have hs : Continuous s := continuous_const.sub
-    (ψ.continuous.comp (πV.continuous.comp continuous_subtype_val))
+    (ψ.continuous.comp (πV.continuous.comp continuous_subtypeVal))
   have hsafety (z : (a.controlᶜ : Set Z)) :
       (⟨z.val.proj, s z • z.val.snd⟩ : Z) ∈ a.controlᶜ := by
     simpa only [one_mul] using hsafe z.val z.property 1

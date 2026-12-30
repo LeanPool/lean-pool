@@ -253,7 +253,8 @@ private theorem p23_bisector_unbounded (u0 u1 : V3) (hne : u0 ≠ u1) :
   have hwne : (w : V3) ≠ 0 := fun h => hw0 (Subtype.ext h)
   have hwpos : 0 < ‖(w : V3)‖ := norm_pos_iff.mpr hwne
   have hwdot : inner ℝ (w : V3) (u1 - u0) = 0 :=
-    (Submodule.mem_orthogonal' N (w : V3)).mp w.2 (u1 - u0) (Submodule.mem_span_singleton_self _)
+    (Submodule.mem_orthogonal' N (w : V3)).mp w.property (u1 - u0)
+      (Submodule.mem_span_singleton_self _)
   set p : V3 := u0 + (1 / 2 : ℝ) • (u1 - u0)
   have hpm : p ∈ p23Bis u0 u1 :=
     (p23_dist_eq_bis u0 u1 p).mp ((p23_midpoint_dists u0 u1).1.trans (p23_midpoint_dists u0
@@ -879,7 +880,7 @@ private theorem p23_hull4_fam_bounds {u0 u1 : V3} {C : Set V3}
   constructor
   · by_cases hemp : fam = ∅
     · exact ⟨c, hc1, fun _ h => absurd h (hemp ▸ Set.notMem_empty _)⟩
-    · obtain ⟨ul0, hul0, hmax⟩ := Set.exists_max_image fam f hfam (Set.nonempty_iff_ne_empty.mpr
+    · obtain ⟨ul0, hul0, hmax⟩ := Set.exists_max_image fam f hfam (Set.ne_empty_iff_nonempty.mp
       hemp)
       exact ⟨f ul0, p23_hull4_f_lt_one hne (hspan ul0 hul0) (hnn ul0 hul0), hmax⟩
   · by_cases hemp : fam = ∅
@@ -891,7 +892,7 @@ private theorem p23_hull4_fam_bounds {u0 u1 : V3} {C : Set V3}
           exact ⟨ε, fun _ => ⟨hε0, hεle⟩⟩
         · exact ⟨1 / 2, fun h' => absurd h' h⟩
       choose ε hε using hex
-      obtain ⟨ul1, hul1, hmin⟩ := Set.exists_min_image fam ε hfam (Set.nonempty_iff_ne_empty.mpr
+      obtain ⟨ul1, hul1, hmin⟩ := Set.exists_min_image fam ε hfam (Set.ne_empty_iff_nonempty.mp
         hemp)
       exact ⟨ε ul1, (hε ul1 hul1).1, fun ul hul z hz => (hmin ul hul).trans ((hε ul hul).2 z hz)⟩
 

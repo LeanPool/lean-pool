@@ -92,9 +92,9 @@ negation iff it does not contain the sentence itself (forward: a two-element fra
 would be a consistent set containing a sentence and its negation; backward: completeness). -/
 theorem schemaCompletionTheory_not_mem_iff
     (τ : FSentence (L'' := localColim s₀) (J := ℕ)) (hτ : τ ∈ schemaFSentenceUniverse s₀) :
-    τ.1.not ∈ schemaCompletionTheory (schemaEnumeration s₀) hM ↔
-      τ.1 ∉ schemaCompletionTheory (schemaEnumeration s₀) hM :=
-  schemaCompletionTheory_not_mem_iff_of_universe hM (τ := τ.1) (support := τ.2) hτ
+    τ.val.not ∈ schemaCompletionTheory (schemaEnumeration s₀) hM ↔
+      τ.val ∉ schemaCompletionTheory (schemaEnumeration s₀) hM :=
+  schemaCompletionTheory_not_mem_iff_of_universe hM (τ := τ.val) (support := τ.property) hτ
 
 /-- Completeness on formula sentences, with the finite-support coercion already reduced. -/
 private theorem schemaFormulaSentence_complete {n : ℕ}

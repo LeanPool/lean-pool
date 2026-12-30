@@ -471,7 +471,7 @@ lemma ir_dyn (i : ℤ) (ψ σ : ℝ) :
     rw [hs, hs, Real.exp_add, Real.exp_log two_pos]; ring
   have h2 : ee (pt (2 * ψ) (hs (σ + Real.log 2))) = ee (pt ψ (hs σ)) ^ 2 :=
     by
-    rw [ee, ee, ← exp_nat_mul, h1, pt_coe (by have := hs_pos σ; positivity),
+    rw [ee, ee, ← exp_natCast_mul, h1, pt_coe (by have := hs_pos σ; positivity),
       pt_coe (hs_pos σ)]
     congr 1; apply Complex.ext <;> simp <;> ring
   rw [ir, Y.B_iter _ _ (ee_ball _), Dyn.cr_n, pow_one, ir, h2, Y.B_congr ⟨1, by ring⟩]
@@ -575,7 +575,7 @@ theorem land_ne_vertex {i : ℤ} {φ : ℝ} (lo : -(1 / 2) < φ) (hi : φ < 1 / 
   -- the rays of the angles `2^j φ`
   have hstep : ∀ (j : ℕ) (a : {a // IsLog (Y.p i o) (ir Y i (2 ^ j * φ)) a}), ∃ b : {b // IsLog
       (Y.p i o) (ir Y i (2 ^ (j + 1) * φ)) b},
-      ∀ᶠ s in atBot, H (a.1 s) = b.1 (s + Real.log 2) := by
+      ∀ᶠ s in atBot, H (a.val s) = b.val (s + Real.log 2) := by
     rintro j ⟨a, ha⟩
     have e : (2 : ℝ) ^ (j + 1) * φ = 2 * (2 ^ j * φ) := by ring
     have h1 : Tendsto (ir Y i (2 * (2 ^ j * φ))) atBot (𝓝 (Y.p i o)) := by
@@ -598,38 +598,39 @@ theorem land_ne_vertex {i : ℤ} {φ : ℝ} (lo : -(1 / 2) < φ) (hi : φ < 1 / 
   obtain ⟨a₀, ha₀⟩ := hlog φ hland
   let A : (j : ℕ) → {a // IsLog (Y.p i o) (ir Y i (2 ^ j * φ)) a} := fun j => Nat.rec ⟨a₀,
       by simpa using ha₀⟩ (fun j a => nxt j a) j
-  have hA : ∀ j, ∀ᶠ s in atBot, H ((A j).1 s) = (A (j + 1)).1 (s + Real.log 2) :=
+  have hA : ∀ j, ∀ᶠ s in atBot, H ((A j).val s) = (A (j + 1)).val (s + Real.log 2) :=
       fun j => hnxt j (A j)
-  have hd0 : ∀ j (m : ℤ), Dis (fun s => κ s + (2 * π * m : ℝ) * I) (A j).1 := fun j m => by
+  have hd0 : ∀ j (m : ℤ), Dis (fun s => κ s + (2 * π * m : ℝ) * I) (A j).val := fun j m => by
     by_contra h
-    obtain ⟨-, q, hq⟩ := ir_dis Y (hκ.add m) (A j).2 h
+    obtain ⟨-, q, hq⟩ := ir_dis Y (hκ.add m) (A j).property h
     exact hint j (-q) (by push_cast; linarith)
-  have hdj : ∀ j, Dis (A j).1 (A (j + 1)).1 := fun j => by
+  have hdj : ∀ j, Dis (A j).val (A (j + 1)).val := fun j => by
     by_contra h
-    obtain ⟨-, q, hq⟩ := ir_dis Y (A j).2 (A (j + 1)).2 h
+    obtain ⟨-, q, hq⟩ := ir_dis Y (A j).property (A (j + 1)).property h
     exact hint' j (-q) (by push_cast; rw [pow_succ] at hq; linarith)
   -- the strip
-  obtain ⟨N, hN1, hN2⟩ := exists_strip hκ.arc (A 0).2.arc (hd0 0)
+  obtain ⟨N, hN1, hN2⟩ := exists_strip hκ.arc (A 0).property.arc (hd0 0)
   have hκm : ∀ m : ℤ, ∀ᶠ s in atBot, H (κ s + (2 * π * m : ℝ) * I) = κ (s + Real.log 2)
       + (2 * π * m : ℝ) * I := fun m =>
     hHκ.mono fun s hs => by rw [hHa, hs]
-  have hS1 : ∀ j, Below (fun s => κ s + (2 * π * N : ℝ) * I) (A j).1 := fun j => by
+  have hS1 : ∀ j, Below (fun s => κ s + (2 * π * N : ℝ) * I) (A j).val := fun j => by
     induction j with
     | zero => exact hN1
-    | succ j ih => exact hmap (hκ.add N).arc (A j).2.arc (hκ.add N).arc (A (j
-        + 1)).2.arc (hd0 j N) (hκm N) (hA j) ih
-  have hS2 : ∀ j, Below (A j).1 (fun s => κ s + (2 * π * (N + 1 : ℤ) : ℝ) * I) := fun j => by
+    | succ j ih => exact hmap (hκ.add N).arc (A j).property.arc (hκ.add N).arc (A (j
+        + 1)).property.arc (hd0 j N) (hκm N) (hA j) ih
+  have hS2 : ∀ j, Below (A j).val (fun s => κ s + (2 * π * (N + 1 : ℤ) : ℝ) * I) := fun j => by
     induction j with
     | zero => exact hN2
-    | succ j ih => exact hmap (A j).2.arc (hκ.add _).arc (A (j
-        + 1)).2.arc (hκ.add _).arc (hd0 j _).symm (hA j) (hκm _) ih
+    | succ j ih => exact hmap (A j).property.arc (hκ.add _).arc (A (j
+        + 1)).property.arc (hκ.add _).arc (hd0 j _).symm (hA j) (hκm _) ih
   -- the ray returns to itself
-  have hret : (A M).1 = (A 0).1 := by
+  have hret : (A M).val = (A 0).val := by
     have h0 : ∀ b, IsLog (Y.p i o) (ir Y i (2 ^ M * φ)) b → IsLog (Y.p i o) (ir Y i φ) b :=
         fun b hb => by
       rwa [show 2 ^ M * φ = φ + l by linarith, ir_add] at hb
-    have h1 := h0 _ (A M).2
-    obtain ⟨m, hm⟩ := (show IsLog (Y.p i o) (ir Y i φ) (A 0).1 by simpa using (A 0).2).unique h1
+    have h1 := h0 _ (A M).property
+    obtain ⟨m, hm⟩ := (show IsLog (Y.p i o) (ir Y i φ) (A 0).val by simpa using
+                                                                      (A 0).property).unique h1
     have e : ∀ m' : ℤ, (fun s => (fun s => κ s + (2 * π * m' : ℝ) * I) s + (2 * π * m : ℝ) * I) =
         fun s => κ s + (2 * π * (m' + m : ℤ) : ℝ) * I :=
       fun m' => funext fun s => by push_cast; ring
@@ -637,40 +638,45 @@ theorem land_ne_vertex {i : ℤ} {φ : ℝ} (lo : -(1 / 2) < φ) (hi : φ < 1 / 
     have h3 := (hN2.add (2 * π * m))
     rw [e, ← hm] at h2
     rw [e, ← hm] at h3
-    have h4 := below_self (h2.trans (hκ.add _).arc (A M).2.arc (hκ.add _).arc (hd0 M _)
+    have h4 := below_self (h2.trans (hκ.add _).arc (A M).property.arc (hκ.add _).arc (hd0 M _)
         (hd0 M _).symm (hS2 M))
-    have h5 := below_self ((hS1 M).trans (hκ.add _).arc (A M).2.arc (hκ.add _).arc (hd0 M _)
+    have h5 := below_self ((hS1 M).trans (hκ.add _).arc (A M).property.arc (hκ.add _).arc (hd0 M _)
         (hd0 M _).symm h3)
     rw [hm, show m = 0 by omega]; simp
-  have hdis : ∀ j, Below (A 0).1 (A j).1 ∨ Below (A j).1 (A 0).1 → Dis (A 0).1 (A j).1 :=
+  have hdis : ∀ j, Below (A 0).val (A j).val ∨ Below (A j).val (A 0).val →
+      Dis (A 0).val (A j).val :=
       fun j h => by
     by_contra h1
-    rw [← (ir_dis Y (A 0).2 (A j).2 h1).1] at h
+    rw [← (ir_dis Y (A 0).property (A j).property h1).1] at h
     exact below_irrefl (h.elim id id)
-  rcases below_or (A 0).2.arc (A 1).2.arc (hdj 0) with h | h
-  · have h1 : ∀ j, Below (A j).1 (A (j + 1)).1 := fun j => by
+  rcases below_or (A 0).property.arc (A 1).property.arc (hdj 0) with h | h
+  · have h1 : ∀ j, Below (A j).val (A (j + 1)).val := fun j => by
       induction j with
       | zero => exact h
-      | succ j ih => exact hmap (A j).2.arc (A (j + 1)).2.arc (A (j + 1)).2.arc (A (j +
-          1 + 1)).2.arc (hdj j) (hA j) (hA (j + 1)) ih
-    have h2 : ∀ j, Below (A 0).1 (A (j + 1)).1 := fun j => by
+      | succ j ih =>
+        exact hmap (A j).property.arc (A (j + 1)).property.arc (A (j + 1)).property.arc
+          (A (j + 1 + 1)).property.arc (hdj j) (hA j) (hA (j + 1)) ih
+    have h2 : ∀ j, Below (A 0).val (A (j + 1)).val := fun j => by
       induction j with
       | zero => exact h
-      | succ j ih => exact ih.trans (A 0).2.arc (A (j + 1)).2.arc (A (j + 1 + 1)).2.arc (hdis (j +
+      | succ j ih => exact ih.trans (A 0).property.arc (A (j + 1)).property.arc (A (j + 1 +
+          1)).property.arc (hdis (j +
           1) (Or.inl ih)) (hdj (j + 1)) (h1 (j + 1))
     have h3 := h2 (M - 1)
     rw [Nat.sub_add_cancel hM, hret] at h3
     exact below_irrefl h3
-  · have h1 : ∀ j, Below (A (j + 1)).1 (A j).1 := fun j => by
+  · have h1 : ∀ j, Below (A (j + 1)).val (A j).val := fun j => by
       induction j with
       | zero => exact h
-      | succ j ih => exact hmap (A (j + 1)).2.arc (A j).2.arc (A (j + 1 + 1)).2.arc (A
-          (j + 1)).2.arc (hdj j).symm (hA (j + 1)) (hA j) ih
-    have h2 : ∀ j, Below (A (j + 1)).1 (A 0).1 := fun j => by
+      | succ j ih => exact hmap (A (j + 1)).property.arc (A j).property.arc (A (j + 1 +
+          1)).property.arc (A
+          (j + 1)).property.arc (hdj j).symm (hA (j + 1)) (hA j) ih
+    have h2 : ∀ j, Below (A (j + 1)).val (A 0).val := fun j => by
       induction j with
       | zero => exact h
-      | succ j ih => exact (h1 (j + 1)).trans (A (j + 1 + 1)).2.arc (A
-        (j + 1)).2.arc (A 0).2.arc (hdj (j + 1)).symm (hdis (j + 1) (Or.inr ih)).symm ih
+      | succ j ih => exact (h1 (j + 1)).trans (A (j + 1 + 1)).property.arc (A
+        (j + 1)).property.arc (A 0).property.arc (hdj (j + 1)).symm (hdis (j +
+            1) (Or.inr ih)).symm ih
     have h3 := h2 (M - 1)
     rw [Nat.sub_add_cancel hM, hret] at h3
     exact below_irrefl h3

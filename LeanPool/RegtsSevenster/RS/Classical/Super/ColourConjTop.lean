@@ -639,10 +639,7 @@ private theorem superPow_two_even_induction
               ((0, a₂) : (superPow (stdSuperPair k ℓ) 1).even)
               from by rw [Prod.mk_add_mk, add_zero,
                 zero_add]))
-            (TensorProduct.add_tmul
-              (((a₁, 0) :
-                (superPow (stdSuperPair k ℓ) 1).even))
-              (((0, a₂) :
+            (TensorProduct.add_tmul (((a₁, 0) : (superPow (stdSuperPair k ℓ) 1).even)) (((0, a₂) :
                 (superPow (stdSuperPair k ℓ) 1).even)) y))) ?_
         exact Prod.ext_iff.mpr ⟨rfl, (add_zero 0).symm⟩
       refine Eq.mpr (congrArg P helem) (hPadd _ _ ?_ ?_)
@@ -727,10 +724,7 @@ private theorem superPow_two_even_induction
               ((0, b₂) : (superPow (stdSuperPair k ℓ) 1).odd)
               from by rw [Prod.mk_add_mk, add_zero,
                 zero_add]))
-            (TensorProduct.add_tmul
-              (((b₁, 0) :
-                (superPow (stdSuperPair k ℓ) 1).odd))
-              (((0, b₂) :
+            (TensorProduct.add_tmul (((b₁, 0) : (superPow (stdSuperPair k ℓ) 1).odd)) (((0, b₂) :
                 (superPow (stdSuperPair k ℓ) 1).odd)) z))) ?_
         exact Prod.ext_iff.mpr ⟨(add_zero 0).symm, rfl⟩
       refine Eq.mpr (congrArg P helem) (hPadd _ _ ?_ ?_)
@@ -1431,10 +1425,7 @@ private theorem superPow_two_odd_induction
               ((0, a₂) : (superPow (stdSuperPair k ℓ) 1).even)
               from by rw [Prod.mk_add_mk, add_zero,
                 zero_add]))
-            (TensorProduct.add_tmul
-              (((a₁, 0) :
-                (superPow (stdSuperPair k ℓ) 1).even))
-              (((0, a₂) :
+            (TensorProduct.add_tmul (((a₁, 0) : (superPow (stdSuperPair k ℓ) 1).even)) (((0, a₂) :
                 (superPow (stdSuperPair k ℓ) 1).even)) w))) ?_
         exact Prod.ext_iff.mpr ⟨rfl, (add_zero 0).symm⟩
       refine Eq.mpr (congrArg P helem) (hPadd _ _ ?_ ?_)
@@ -1519,10 +1510,7 @@ private theorem superPow_two_odd_induction
               ((0, b₂) : (superPow (stdSuperPair k ℓ) 1).odd)
               from by rw [Prod.mk_add_mk, add_zero,
                 zero_add]))
-            (TensorProduct.add_tmul
-              (((b₁, 0) :
-                (superPow (stdSuperPair k ℓ) 1).odd))
-              (((0, b₂) :
+            (TensorProduct.add_tmul (((b₁, 0) : (superPow (stdSuperPair k ℓ) 1).odd)) (((0, b₂) :
                 (superPow (stdSuperPair k ℓ) 1).odd)) y))) ?_
         exact Prod.ext_iff.mpr ⟨(add_zero 0).symm, rfl⟩
       refine Eq.mpr (congrArg P helem) (hPadd _ _ ?_ ?_)
@@ -1873,9 +1861,7 @@ private theorem braidN_coord_even (n : ℕ)
     · rw [dite_eq_left hfh]
       rw [dite_eq_left (show MixedColouring.IsEven
           (MixedColouring.firstHalf (a := n) (b := 2)
-            (c ∘ _root_.Equiv.swap
-              (⟨n, by omega⟩ : Fin (n + 2))
-              ⟨n + 1, by omega⟩)) from
+            (c ∘ _root_.Equiv.swap (⟨n, by omega⟩ : Fin (n + 2)) ⟨n + 1, by omega⟩)) from
         (firstHalf_swapTop n c).symm ▸ hfh)]
       refine Eq.trans (congrArg
         (fun t => (colourPowerEquiv k ℓ n).evenEquiv p
@@ -1905,9 +1891,7 @@ private theorem braidN_coord_even (n : ℕ)
     · rw [dite_eq_right hfh]
       rw [dite_eq_right (show ¬ MixedColouring.IsEven
           (MixedColouring.firstHalf (a := n) (b := 2)
-            (c ∘ _root_.Equiv.swap
-              (⟨n, by omega⟩ : Fin (n + 2))
-              ⟨n + 1, by omega⟩)) from
+            (c ∘ _root_.Equiv.swap (⟨n, by omega⟩ : Fin (n + 2)) ⟨n + 1, by omega⟩)) from
         fun h' => hfh ((firstHalf_swapTop n c) ▸ h'))]
       rw [mul_zero]
   -- ═══════ THE ODD LEADING BLOCK ═══════
@@ -1937,9 +1921,7 @@ private theorem braidN_coord_even (n : ℕ)
     · rw [dite_eq_left hfh]
       rw [dite_eq_left (show MixedColouring.IsEven
           (MixedColouring.firstHalf (a := n) (b := 2)
-            (c ∘ _root_.Equiv.swap
-              (⟨n, by omega⟩ : Fin (n + 2))
-              ⟨n + 1, by omega⟩)) from
+            (c ∘ _root_.Equiv.swap (⟨n, by omega⟩ : Fin (n + 2)) ⟨n + 1, by omega⟩)) from
         (firstHalf_swapTop n c).symm ▸ hfh)]
       rw [mul_zero]
     · rw [dite_eq_right hfh]
@@ -2039,8 +2021,7 @@ private theorem secondHalf_even_of_odd_odd {a b : ℕ}
     fun hB => absurd hB hsh⟩
 
 -- As for the even component, on the odd half.
-private theorem braidN_coord_odd (n : ℕ)
-    (c : MixedColouring k ℓ (n + 2)) (hc : ¬ c.IsEven)
+private theorem braidN_coord_odd (n : ℕ) (c : MixedColouring k ℓ (n + 2)) (hc : ¬ c.IsEven)
     (v : (superPow (stdSuperPair k ℓ) (n + 2)).odd) :
     (colourPowerEquiv k ℓ (n + 2)).oddEquiv
       (((topBraid (stdSuperPair k ℓ) n) :
@@ -2058,9 +2039,7 @@ private theorem braidN_coord_odd (n : ℕ)
         superPow (stdSuperPair k ℓ) (n + 2)) =>
     (z : SuperVect.Hom _ _).oddMap w)
     (powMerge_topBraid (stdSuperPair k ℓ) n)).symm
-  refine Eq.trans (congrArg
-    (fun t => (colourPowerEquiv k ℓ (n + 2)).oddEquiv t
-      ⟨c, hc⟩) hcomm) ?_
+  refine Eq.trans (congrArg (fun t => (colourPowerEquiv k ℓ (n + 2)).oddEquiv t ⟨c, hc⟩) hcomm) ?_
   clear hcomm
   -- ═══════ THE PREDICATE, PROVED ADDITIVELY ═══════
   set P : (SuperVect.tensorObj (superPow (stdSuperPair k ℓ) n)
@@ -2121,9 +2100,7 @@ private theorem braidN_coord_odd (n : ℕ)
     · rw [dite_eq_left hfh]
       rw [dite_eq_left (show MixedColouring.IsEven
           (MixedColouring.firstHalf (a := n) (b := 2)
-            (c ∘ _root_.Equiv.swap
-              (⟨n, by omega⟩ : Fin (n + 2))
-              ⟨n + 1, by omega⟩)) from
+            (c ∘ _root_.Equiv.swap (⟨n, by omega⟩ : Fin (n + 2)) ⟨n + 1, by omega⟩)) from
         (firstHalf_swapTop n c).symm ▸ hfh)]
       refine Eq.trans (congrArg
         (fun t => (colourPowerEquiv k ℓ n).evenEquiv p
@@ -2154,9 +2131,7 @@ private theorem braidN_coord_odd (n : ℕ)
     · rw [dite_eq_right hfh]
       rw [dite_eq_right (show ¬ MixedColouring.IsEven
           (MixedColouring.firstHalf (a := n) (b := 2)
-            (c ∘ _root_.Equiv.swap
-              (⟨n, by omega⟩ : Fin (n + 2))
-              ⟨n + 1, by omega⟩)) from
+            (c ∘ _root_.Equiv.swap (⟨n, by omega⟩ : Fin (n + 2)) ⟨n + 1, by omega⟩)) from
         fun h' => hfh ((firstHalf_swapTop n c) ▸ h'))]
       rw [mul_zero]
   -- ═══════ THE ODD LEADING BLOCK ═══════
@@ -2187,17 +2162,13 @@ private theorem braidN_coord_odd (n : ℕ)
     · rw [dite_eq_left hfh]
       rw [dite_eq_left (show MixedColouring.IsEven
           (MixedColouring.firstHalf (a := n) (b := 2)
-            (c ∘ _root_.Equiv.swap
-              (⟨n, by omega⟩ : Fin (n + 2))
-              ⟨n + 1, by omega⟩)) from
+            (c ∘ _root_.Equiv.swap (⟨n, by omega⟩ : Fin (n + 2)) ⟨n + 1, by omega⟩)) from
         (firstHalf_swapTop n c).symm ▸ hfh)]
       rw [mul_zero]
     · rw [dite_eq_right hfh]
       rw [dite_eq_right (show ¬ MixedColouring.IsEven
           (MixedColouring.firstHalf (a := n) (b := 2)
-            (c ∘ _root_.Equiv.swap
-              (⟨n, by omega⟩ : Fin (n + 2))
-              ⟨n + 1, by omega⟩)) from
+            (c ∘ _root_.Equiv.swap (⟨n, by omega⟩ : Fin (n + 2)) ⟨n + 1, by omega⟩)) from
         fun h' => hfh ((firstHalf_swapTop n c) ▸ h'))]
       refine Eq.trans (congrArg
         (fun t => (colourPowerEquiv k ℓ n).oddEquiv p

@@ -98,12 +98,12 @@ theorem hl_sourceFlux_sum {Dm : ℕ} (edge : ConstituentEdges Dm hs) (η ε t : 
     sourceFlux edge η ε t (fun X z => ∑ s ∈ S, Φ s X z) κ X z =
       ∑ s ∈ S, sourceFlux edge η ε t (Φ s) κ X z := by
   funext v
-  have hd : ∀ (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)),
+  have hd : ∀ (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)),
       dEpsWord η ε α (fun X z => ∑ s ∈ S, Φ s X z) =
         fun X z => ∑ s ∈ S, dEpsWord η ε α (Φ s) X z := by
     intro d α
     have h := dEpsWord_clm_sum S (fun _ => ContinuousLinearMap.id ℝ (∀ i, hs i)) α (Φ := Φ)
-      (fun s hs' => (hΦ s hs').mono (by have := (Finset.mem_Icc.mp d.2).2; omega)) η ε
+      (fun s hs' => (hΦ s hs').mono (by have := (Finset.mem_Icc.mp d.property).2; omega)) η ε
     simp only [ContinuousLinearMap.id_apply] at h
     exact h
   simp only [sourceFlux, hd, Finset.sum_apply, map_sum, Finset.smul_sum]
@@ -735,9 +735,9 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 `X + y/ε_{m-1}`, at the times of the pulse window (whether or not the recentrings are
 admissible). -/
 def FluxRecenterShift (G : GenStage D hr Dm b j₀) : Prop :=
-  ∀ (p : OddSlot) (A : RealChain) (hA : IsAdmissibleChain D b j₀ G.level p.1 A) (y : Vec 2)
-    (hAy : IsAdmissibleChain D b j₀ G.level p.1 (A.recenter D y)) (t : ℝ),
-    t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+  ∀ (p : OddSlot) (A : RealChain) (hA : IsAdmissibleChain D b j₀ G.level p.val A) (y : Vec 2)
+    (hAy : IsAdmissibleChain D b j₀ G.level p.val (A.recenter D y)) (t : ℝ),
+    t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
     ∀ (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1))
       (X z : Vec 2),
       G.fam.flux p ⟨A.recenter D y, hAy⟩ v u γ d I t X z =
@@ -808,9 +808,9 @@ theorem ccov_mul_mem_window {m : ℕ} {k : ℤ} (hc : 0 < D.cellScaleSq m) {τ :
 /-- The lifted edges of the scalar path family on `A^{[y]}` are those on `A`, translated. -/
 theorem ccov_pathEdges_shift (hΛ : 1 ≤ D.Λ) {G : GenStage D hr Dm b j₀}
     (hcov : FluxRecenterShift G) {h : ℕ} (π : StagePath G h) (p : OddSlot) {A : RealChain}
-    (hA : IsAdmissibleChain D b j₀ G.level p.1 A) (y : Vec 2)
-    (hAy : IsAdmissibleChain D b j₀ G.level p.1 (A.recenter D y)) {ρ : ℝ} (hρ : ρ ≠ 0) {τ : ℝ}
-    (hτ : D.cellScaleSq G.level * τ ∈ ocPulseWindow D.α D.q D.Λ G.level p.1) :
+    (hA : IsAdmissibleChain D b j₀ G.level p.val A) (y : Vec 2)
+    (hAy : IsAdmissibleChain D b j₀ G.level p.val (A.recenter D y)) {ρ : ℝ} (hρ : ρ ≠ 0) {τ : ℝ}
+    (hτ : D.cellScaleSq G.level * τ ∈ ocPulseWindow D.α D.q D.Λ G.level p.val) :
     EdgesShiftAt (ρ⁻¹ • y) τ
       (liftEdges (D.cellScaleSq G.level) (ρ / D.eps (G.level - 1))
         (pathEdges G π p ⟨A.recenter D y, hAy⟩))
@@ -829,7 +829,7 @@ theorem ccov_pathEdges_shift (hΛ : 1 ≤ D.Λ) {G : GenStage D hr Dm b j₀}
       congr 2
       field_simp
     rw [e]
-    exact hcov p A hA y hAy _ hτ _ _ _ d.1 α _ z
+    exact hcov p A hA y hAy _ hτ _ _ _ d.val α _ z
   · exact List.Forall₂.nil
   · exact List.Forall₂.nil
 
@@ -969,9 +969,9 @@ theorem ccov_pathMeanFlux_recenter (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
 /-- **Recentring covariance of the direct transport**, at every label and every time of the pulse
 window. -/
 theorem ccov_directFlux_recenter {G : GenStage D hr Dm b j₀} (hcov : FluxRecenterShift G)
-    (p : OddSlot) {A : RealChain} (hA : IsAdmissibleChain D b j₀ G.level p.1 A) (y : Vec 2)
-    (hAy : IsAdmissibleChain D b j₀ G.level p.1 (A.recenter D y)) {t : ℝ}
-    (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1) {v u : CompIn G.comps} (γ : G.fam.Γ v u)
+    (p : OddSlot) {A : RealChain} (hA : IsAdmissibleChain D b j₀ G.level p.val A) (y : Vec 2)
+    (hAy : IsAdmissibleChain D b j₀ G.level p.val (A.recenter D y)) {t : ℝ}
+    (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val) {v u : CompIn G.comps} (γ : G.fam.Γ v u)
     (ords : Finset ℕ) (f : Vec 2 → ℝ) (w : Vec 2) :
     directFlux G p ⟨A.recenter D y, hAy⟩ γ ords t (fun h' => f (y + h')) w =
       directFlux G p ⟨A, hA⟩ γ ords t f (y + w) := by

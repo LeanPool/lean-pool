@@ -372,10 +372,10 @@ private theorem separated_moment_extraction_stage_1 : SeparatedMomentExtractionS
   set! F : ι' → ℝ → ℂ := fun ν y => (Real.fourierChar (α ν * y) : ℂ) * Ga y with hF
   set! G : ι' → ℝ → ℂ := fun ν y => (Real.fourierChar (β ν * y) : ℂ) * Gb y with hG
   have hFm : ∀ ν, Measurable (F ν) := fun ν =>
-    ((continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp
+    ((continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp
       (measurable_const.mul measurable_id)).mul hGam
   have hGm : ∀ ν, Measurable (G ν) := fun ν =>
-    ((continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp
+    ((continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp
       (measurable_const.mul measurable_id)).mul hGbm
   have hFn : ∀ ν y, ‖F ν y‖ = ‖Ga y‖ := fun ν y => by simp [hF]
   have hGn : ∀ ν y, ‖G ν y‖ = ‖Gb y‖ := fun ν y => by simp [hG]

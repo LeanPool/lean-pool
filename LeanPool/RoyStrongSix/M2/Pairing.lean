@@ -274,7 +274,7 @@ theorem lemma814 (V : Submodule K (Fin d0 → K)) (Λ : AddSubgroup (Fin d1 → 
       Submodule.finrank_mono (inf_le_inf_left _ (ker_pairing_le V Λ))
     omega
   obtain ⟨w, c, hwW, hwc⟩ := exists_biorth (pairing V Λ) W _ hle
-  exact ⟨w, fun j => c j, hwW, fun j => (c j).2, hwc⟩
+  exact ⟨w, fun j => c j, hwW, fun j => (c j).property, hwc⟩
 
 /-! ### Finite unions of cosets (Roy Lemma 8.15) -/
 

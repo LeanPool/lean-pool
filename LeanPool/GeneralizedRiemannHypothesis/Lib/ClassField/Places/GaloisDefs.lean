@@ -134,7 +134,7 @@ lemma IsFrob.conj g : IsFrob (g • A) q (g * σ * g⁻¹) := by rw [smul_eq_com
 is a Frobenius for q'. -/
 lemma IsFrob.mul_iff : IsFrob A (q * q') (σ * τ) ↔ IsFrob A q' τ := (mul_mem_cancel_left h.1).and
   (forall₂_congr fun x _ ↦ .trans (by simp [pow_mul']; rfl) ((add_mem_cancel_right
-  (H := A.nonunits) (h.2 (x ^ q') (by grind [pow_le_one']))).trans (h.1 ▸ val_smul_lt_one σ)))
+  (H := A.nonunits) (h.2 (x ^ q') (by grind [pow_le_one]))).trans (h.1 ▸ val_smul_lt_one σ)))
 
 lemma IsFrob.pow n : IsFrob A (q ^ n) (σ ^ n) := n.rec (by simp) (by grind [mul_iff, pow_succ])
 
@@ -154,7 +154,7 @@ def cycChar : Γ →* ℤ_[l]ˣ := (cyclotomicCharacter Ω l).comp (toRingAut ..
 
 /-- The ℓ-adic cyclotomic character of Γ composed with ℤ_ℓ^× → O^×, for a commutative
 ℤ_ℓ-algebra O. -/
-abbrev cycCharIn := (map (algebraMap _ O).1).comp (cycChar (Γ := Γ) Ω l)
+abbrev cycCharIn := (map (algebraMap _ O).toMonoidHom).comp (cycChar (Γ := Γ) Ω l)
 
 end
 

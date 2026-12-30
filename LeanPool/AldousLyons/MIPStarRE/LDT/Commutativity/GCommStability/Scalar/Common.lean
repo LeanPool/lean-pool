@@ -117,6 +117,14 @@ private lemma lifted_sqrt_mul_adjoint {Outcome : Type*} [Fintype Outcome]
     _ = leftTensor (ι₂ := ι) (R.outcome g) := by
             rw [sqrt_subMeas_outcome_mul_self R g]
 
+private lemma sum_ev_lifted_sandwich {Outcome : Type*} [Fintype Outcome]
+    (ψ : QuantumState (ι × ι)) (R : SubMeas Outcome ι) (C B : MIPStarRE.Quantum.Op ι) :
+    (∑ g, ev ψ (leftTensor (ι₂ := ι) (C * R.outcome g * C) * rightTensor (ι₁ := ι) B)) =
+      ev ψ (leftTensor (ι₂ := ι) (C * R.total * C) * rightTensor (ι₁ := ι) B) := by
+  rw [← ev_sum ψ, ← Finset.sum_mul,
+    leftTensor_finset_sum (ι₂ := ι) Finset.univ (fun g => C * R.outcome g * C),
+    ← Finset.sum_mul, ← Matrix.mul_sum, R.sum_eq_total]
+
 /-- Common pointwise Cauchy--Schwarz estimate for the scalar `G`-commutativity
 stability bounds.
 
@@ -195,55 +203,6 @@ lemma scalar_pointwise_cauchy_schwarz_bound
   have hsecond :
       ∑ g : Polynomial params, ev strategy.state ((Y g)ᴴ * Y g) ≤
         hbound.storedResidual G x := by
-    have hsum_eq :
-        ∑ g : Polynomial params,
-            ev strategy.state
-              (leftTensor (ι₂ := ι) (((1 - T) * R.outcome g * (1 - T))) *
-                rightTensor (ι₁ := ι) (family.witness x))
-          = ev strategy.state
-              (leftTensor (ι₂ := ι) (((1 - T) * R.total * (1 - T))) *
-                rightTensor (ι₁ := ι) (family.witness x)) := by
-      have hsum_inner :
-          ∑ g : Polynomial params, ((1 - T) * R.outcome g * (1 - T)) =
-            (1 - T) * R.total * (1 - T) := by
-        calc
-          ∑ g : Polynomial params, ((1 - T) * R.outcome g * (1 - T))
-            = (∑ g : Polynomial params, (1 - T) * R.outcome g) * (1 - T) := by
-                rw [Finset.sum_mul]
-          _ = ((1 - T) * ∑ g : Polynomial params, R.outcome g) * (1 - T) := by
-                rw [Matrix.mul_sum]
-          _ = (1 - T) * R.total * (1 - T) := by
-                rw [R.sum_eq_total]
-      calc
-        ∑ g : Polynomial params,
-            ev strategy.state
-              (leftTensor (ι₂ := ι) (((1 - T) * R.outcome g * (1 - T))) *
-                rightTensor (ι₁ := ι) (family.witness x))
-          = ev strategy.state
-              (∑ g : Polynomial params,
-                leftTensor (ι₂ := ι) (((1 - T) * R.outcome g * (1 - T))) *
-                  rightTensor (ι₁ := ι) (family.witness x)) := by
-                    rw [← ev_sum strategy.state]
-        _ = ev strategy.state
-              (leftTensor (ι₂ := ι) (((1 - T) * R.total * (1 - T))) *
-                rightTensor (ι₁ := ι) (family.witness x)) := by
-              congr 1
-              calc
-                ∑ g : Polynomial params,
-                    leftTensor (ι₂ := ι) (((1 - T) * R.outcome g * (1 - T))) *
-                      rightTensor (ι₁ := ι) (family.witness x)
-                  = (∑ g : Polynomial params,
-                      leftTensor (ι₂ := ι) (((1 - T) * R.outcome g * (1 - T)))) *
-                      rightTensor (ι₁ := ι) (family.witness x) := by
-                        rw [Finset.sum_mul]
-                _ = leftTensor (ι₂ := ι)
-                      (∑ g : Polynomial params, ((1 - T) * R.outcome g * (1 - T))) *
-                        rightTensor (ι₁ := ι) (family.witness x) := by
-                        rw [leftTensor_finset_sum (ι₂ := ι) Finset.univ
-                          (fun g : Polynomial params => ((1 - T) * R.outcome g * (1 - T)))]
-                _ = leftTensor (ι₂ := ι) (((1 - T) * R.total * (1 - T))) *
-                      rightTensor (ι₁ := ι) (family.witness x) := by
-                        rw [hsum_inner]
     calc
       ∑ g : Polynomial params, ev strategy.state ((Y g)ᴴ * Y g)
         = ∑ g : Polynomial params,
@@ -279,7 +238,8 @@ lemma scalar_pointwise_cauchy_schwarz_bound
                   (hbound.averagedPoint_le_witness x g)
       _ = ev strategy.state
             (leftTensor (ι₂ := ι) (((1 - T) * R.total * (1 - T))) *
-              rightTensor (ι₁ := ι) (family.witness x)) := hsum_eq
+              rightTensor (ι₁ := ι) (family.witness x)) :=
+              sum_ev_lifted_sandwich strategy.state R (1 - T) (family.witness x)
       _ ≤ ev strategy.state
             (leftTensor (ι₂ := ι) (1 - T) *
               rightTensor (ι₁ := ι) (family.witness x)) := by

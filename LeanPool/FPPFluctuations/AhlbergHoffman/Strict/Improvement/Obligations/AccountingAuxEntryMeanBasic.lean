@@ -271,10 +271,11 @@ clocks are within
 `6 r` of the nominal parameters (`r = s / 1000`). -/
 def GridSpec (π : RoadPair P g n) (i j : ℤ) (w : World π.U (Bool × ℤ)) : Prop :=
   ∃ a b : ℤ, gridCrossing π i j w = some (a, b) ∧
-    (copyWalk π (gridRoad g n 0 (true, i)) w).1.1 b = (copyWalk π (gridRoad g n 0 (false, j)) w).1.1
+    (copyWalk π (gridRoad g n 0 (true, i)) w).val.1 b =
+        (copyWalk π (gridRoad g n 0 (false, j)) w).val.1
     a ∧
-    |(copyWalk π (gridRoad g n 0 (false, j)) w).1.2 a - (i : ℝ)| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-    |(copyWalk π (gridRoad g n 0 (true, i)) w).1.2 b - (j : ℝ)| ≤ 6 * ((g.s : ℝ) / 1000)
+    |(copyWalk π (gridRoad g n 0 (false, j)) w).val.2 a - (i : ℝ)| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+    |(copyWalk π (gridRoad g n 0 (true, i)) w).val.2 b - (j : ℝ)| ≤ 6 * ((g.s : ℝ) / 1000)
 
 /-- Almost surely every grid crossing satisfies `GridSpec` (`crossingVertex_spec`). -/
 theorem ae_gridSpec (π : RoadPair P g n) {a b : ℤ × ℤ}
@@ -284,9 +285,9 @@ theorem ae_gridSpec (π : RoadPair P g n) {a b : ℤ × ℤ}
       letI := worldMeasurableSpace π.U (Bool × ℤ)
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∃ kA kB : ℤ,
         crossingVertex π cA cB o x = some (kA, kB) ∧
-        (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-        |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-        |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000))
+        (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+        |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+        |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000))
     (i j : ℤ) :
     letI := worldMeasurableSpace π.U (Bool × ℤ)
     ∀ᵐ w ∂(worldLaw P π.U (Bool × ℤ)), GridSpec π i j w := by

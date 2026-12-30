@@ -631,7 +631,7 @@ theorem realAdaptedCoefficientBound_inv {σ ι L : Type*}
     (w : σ → ℕ) (T : σ → ℝ) (M : ℝ) (g : F.RealAdaptedPolynomialGroup w)
     (hg : F.RealAdaptedCoefficientBound e ω hF w T M g.coord) :
     F.RealAdaptedCoefficientBound e ω hF w T M (g⁻¹).coord := by
-  simpa only [RealAdaptedCoefficientBound, coord_inv, map_neg, Finsupp.neg_apply, abs_neg] using hg
+  simpa only [RealAdaptedCoefficientBound, coord_inv, map_neg, neg_apply, abs_neg] using hg
 
 theorem realFastCoefficientAction_symm {σ L : Type*} [LieRing L] [LieAlgebra ℚ L] {s : ℕ}
     (F : NilpotentLieFiltration L (s + 1)) (w : σ → ℕ) (hw : ∀ i, 0 < w i)

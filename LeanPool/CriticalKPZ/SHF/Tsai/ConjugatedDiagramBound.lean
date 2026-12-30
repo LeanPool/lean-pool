@@ -30,7 +30,7 @@ theorem weightedFormBound_diagramKernel_conj_le (n : ℕ) (θ T : ℝ) {p a : �
       ∀ t : ℝ, 0 < t → t ≤ T →
       WeightedFormBound volume volume (fun x => -(a * configurationOneNorm x)) (fun y =>
         a * configurationOneNorm y)
-        p (p / (p - 1)) (diagramKernel θ (List.ofFn w.1) t)
+        p (p / (p - 1)) (diagramKernel θ (List.ofFn w.val) t)
         (ENNReal.ofReal (c ^ (m + 1) * ((m : ℝ) + 1) ^ 3 * (c / Real.log (rate - c - 1)) ^ m *
           Real.exp (rate * t))) := by
   let g : ℝ := 2 * n * a ^ 2
@@ -61,7 +61,7 @@ theorem weightedFormBound_diagramKernel_conj_le (n : ℕ) (θ T : ℝ) {p a : �
   have hE : 0 < Real.exp (2 * max θ 0 + 1) := Real.exp_pos _
   have hGrowth : g < lam := by linarith only [hgc, hrate, hlam, hE]
   have hTheta : θ < Real.log (lam - g) := by linarith only [hlog.2.1]
-  let l : List (CollisionPair n) := List.ofFn w.1
+  let l : List (CollisionPair n) := List.ofFn w.val
   have hlen : l.length = m + 1 := List.length_ofFn
   have hlChain : collisionListNoAdjacentRepeat l := collisionListNoAdjacentRepeat_of_collisionWord w
   change WeightedFormBound volume volume (fun x : Configuration n => -(a * configurationOneNorm x))

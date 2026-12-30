@@ -79,8 +79,8 @@ theorem theorem_7_2_divert (hS : IsClosedSurface S)
   have hA : IsLineWithEnds A v a := Surface.IsLineWithEnds.symm hA'
   have hAL : A ⊆ L := subset_union_left.trans hAB.subset
   have hAb : A ⊆ discBd Δ := hAL.trans hLb
-  have hvA : v ∈ A := by obtain ⟨e, h0, _⟩ := hA; exact h0 ▸ (e 0).2
-  have haA : a ∈ A := by obtain ⟨e, _, h1⟩ := hA; exact h1 ▸ (e 1).2
+  have hvA : v ∈ A := by obtain ⟨e, h0, _⟩ := hA; exact h0 ▸ (e 0).property
+  have haA : a ∈ A := by obtain ⟨e, _, h1⟩ := hA; exact h1 ▸ (e 1).property
   have hGA : (Γ.U ∪ {a}) ∩ Δ ⊆ A := by
     rintro x ⟨hxG | hxa, hxΔ⟩
     · exact (mem_singleton_iff.mp (hGD ⟨hxG, hxΔ⟩)).symm ▸ hvA

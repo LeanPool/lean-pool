@@ -625,8 +625,7 @@ private theorem encodeLT_iff_ne_of_le
       fun equal => unequal (Encodable.encode_injective equal)
     omega
 
-theorem fiveFamilyForbiddenRawDistinctPayloadWord_valid
-    {α : Type} [Encodable α] [DecidableEq α]
+theorem fiveFamilyForbiddenRawDistinctPayloadWord_valid {α : Type} [Encodable α] [DecidableEq α]
     (first second third fourth payload : List Bool → List Bool)
     (input : List Bool)
     (firstAtom secondAtom thirdAtom fourthAtom : α)
@@ -639,12 +638,8 @@ theorem fiveFamilyForbiddenRawDistinctPayloadWord_valid
       List.replicate (Encodable.encode thirdAtom) true)
     (hfourth : fourth input =
       List.replicate (Encodable.encode fourthAtom) true)
-    (hpayload : ∀ atom : α,
-      payload (List.replicate (Encodable.encode atom) true) =
-        output atom)
-    (hordered :
-      [firstAtom, secondAtom, thirdAtom, fourthAtom].Pairwise
-        (fun left right =>
+    (hpayload : ∀ atom : α, payload (List.replicate (Encodable.encode atom) true) = output atom)
+    (hordered : [firstAtom, secondAtom, thirdAtom, fourthAtom].Pairwise (fun left right =>
           Encodable.encode left ≤ Encodable.encode right)) :
     fiveForbiddenRawDistinctPayloadWord
       first second third fourth payload input =
@@ -685,23 +680,15 @@ theorem fiveFamilyForbiddenRawDistinctPayloadWord_valid
       thirdAtom (by simp only [List.mem_cons, List.not_mem_nil, or_false, true_or])
   have hthirdFourthLE :
       Encodable.encode thirdAtom ≤ Encodable.encode fourthAtom :=
-    (List.pairwise_cons.mp
-      (List.pairwise_cons.mp
-        (List.pairwise_cons.mp hordered).2).2).1
+    (List.pairwise_cons.mp (List.pairwise_cons.mp (List.pairwise_cons.mp hordered).2).2).1
       fourthAtom (by simp only [List.mem_cons, List.not_mem_nil, or_false])
-  have hfirstSecondLT :
-      (Encodable.encode firstAtom <
-        Encodable.encode secondAtom) ↔
+  have hfirstSecondLT : (Encodable.encode firstAtom < Encodable.encode secondAtom) ↔
         firstAtom ≠ secondAtom :=
     encodeLT_iff_ne_of_le hfirstSecondLE
-  have hsecondThirdLT :
-      (Encodable.encode secondAtom <
-        Encodable.encode thirdAtom) ↔
+  have hsecondThirdLT : (Encodable.encode secondAtom < Encodable.encode thirdAtom) ↔
         secondAtom ≠ thirdAtom :=
     encodeLT_iff_ne_of_le hsecondThirdLE
-  have hthirdFourthLT :
-      (Encodable.encode thirdAtom <
-        Encodable.encode fourthAtom) ↔
+  have hthirdFourthLT : (Encodable.encode thirdAtom < Encodable.encode fourthAtom) ↔
         thirdAtom ≠ fourthAtom :=
     encodeLT_iff_ne_of_le hthirdFourthLE
   have hfirstThirdEq : firstAtom = thirdAtom ↔

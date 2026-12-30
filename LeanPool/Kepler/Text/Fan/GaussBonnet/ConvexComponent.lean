@@ -734,7 +734,7 @@ theorem not_neg_mem_of_two_segments {V : Set V3} {E : Set (Set V3)}
         have hupper : θ2 ≤ θstar + δ / 2 := min_le_left _ _
         linarith only [hφ.2, hupper, hδ]) t ht⟩
     linarith [le_csSup hΘ_bdd hθ2_Θ]
-  obtain ⟨v, hv⟩ := Set.nonempty_iff_ne_empty.mpr hfan.2.2.1.2
+  obtain ⟨v, hv⟩ := Set.ne_empty_iff_nonempty.mp hfan.2.2.1.2
   have hv0 : v ≠ 0 := fun h => hfan.2.2.2.1 (h ▸ hv)
   have hfin_v : (setOfEdge v V E).Finite := remark_finite_fan1 v V E hfan.2.2.1.1
   obtain ⟨w, hw⟩ := (Set.ncard_pos hfin_v).mp (by have := hcard v hv; omega)

@@ -129,7 +129,7 @@ theorem ae_stepSevenClampLambdaSlot_atCentre (d : ℕ) [NeZero d] :
     exact mul_pos h2 h1
   intro M hregime delta hdelta hfloor hsmall L m n z
   have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) :=
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   have hslot :
       ((⟨stepOneSEighth, stepOneSEighth_pos⟩ : {t : ℝ // 0 < t}) : ℝ) ∈
         Set.Icc (8 * M.gamma) (1 / 4 : ℝ) := by

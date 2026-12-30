@@ -91,7 +91,7 @@ theorem kraw_real {F : (Fin 4 → ℝ) → Fin 4 → ℝ} {zc : Fin 4 → ℝ} {
     rw [Subtype.dist_eq, Subtype.dist_eq]
     simp only [MapsTo.val_restrict_apply]
     exact (dist_pi_le_iff (mul_nonneg hq0 dist_nonneg)).mpr fun i => by
-      rw [Real.dist_eq]; exact key x x.2 y y.2 i
+      rw [Real.dist_eq]; exact key x x.property y y.property i
   have hcon : ContractingWith ⟨q, hq0⟩ (hmaps.restrict Φ B B) :=
     ⟨by exact_mod_cast hq, LipschitzWith.of_dist_le_mul fun x y => hlip x y⟩
   obtain ⟨y, hy, hfix, -⟩ := ContractingWith.exists_fixedPoint' (isClosed_closedBall.isComplete)

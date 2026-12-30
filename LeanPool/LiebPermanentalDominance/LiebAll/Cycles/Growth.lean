@@ -88,7 +88,7 @@ theorem growth_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 220 ≤ l)
       (add_nonneg (sub_nonneg.mpr hU) (by positivity)) (by positivity)
       ((div_lt_one (Nat.cast_pos.mpr hN)).mpr (by exact_mod_cast (hk j hj).2)))
   apply (pow_le_pow_left₀ hgn hg' _).trans
-  rw [← exp_nat_mul, exp_le_exp]
+  rw [← exp_natCast_mul, exp_le_exp]
   linarith only [mul_le_mul_of_nonneg_right hc (by positivity : 0 ≤ g*r)]
 
 theorem hook_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 0 < l)
@@ -99,7 +99,7 @@ theorem hook_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 0 < l)
       exp (Z/p*l*r) := by
   apply (normalized_support μ hl hl' le_rfl hl hr hq hq' hs (by simp)).trans
   apply (pow_le_pow_left₀ (moment_nonneg ..) hz _).trans
-  rw [← exp_nat_mul, exp_le_exp]
+  rw [← exp_natCast_mul, exp_le_exp]
   field_simp
   linarith only [mul_le_mul_of_nonneg_right hpl (by positivity : 0 ≤ Z)]
 
@@ -110,7 +110,7 @@ theorem final_interval (μ : Nat.Partition n) (hl : l ≤ n) (hl' : 0 < l)
   rw [one_pow, mul_one]
   apply (pow_le_pow_left₀ (mul_nonneg (support_nonneg μ hl) (by positivity))
     (normalized_support_hook μ hl hl' hz) _).trans
-  rw [← exp_nat_mul, exp_le_exp]
+  rw [← exp_natCast_mul, exp_le_exp]
   field_simp
   linarith only [mul_le_mul_of_nonneg_right hpl (by positivity : 0 ≤ (r:ℝ))]
 

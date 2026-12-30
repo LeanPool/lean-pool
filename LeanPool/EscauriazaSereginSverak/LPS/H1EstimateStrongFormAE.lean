@@ -63,11 +63,11 @@ theorem lps_strong_form_orthogonal_test_ae
   set ν : Measure (Vec3 × ℝ) :=
     (volume : Measure Vec3).prod (volume.restrict (Ioo t₀ t₁)) with hν
   have hMU : MemLp (fun q : Vec3 × ℝ => u (parabolicHomeomorph.symm q)) 2 ν :=
-    lps_memLp_slab_to_prod hMu
+    lps_memLp_slab_to_prod_of_memLp hMu
   have hMD2U : MemLp (fun q : Vec3 × ℝ => D2u (parabolicHomeomorph.symm q)) 2 ν :=
-    lps_memLp_slab_to_prod hMD2
+    lps_memLp_slab_to_prod_of_memLp hMD2
   have hMDtU : MemLp (fun q : Vec3 × ℝ => Dtu (parabolicHomeomorph.symm q)) 2 ν :=
-    lps_memLp_slab_to_prod hMDt
+    lps_memLp_slab_to_prod_of_memLp hMDt
   have hψ2 (i : Fin 3) : MemLp (fun x => ψ x i) 2 (volume : Measure Vec3) :=
     (hψsi i).continuous.memLp_of_hasCompactSupport (hψci i)
   have hψ1b (i j : Fin 3) : ∃ C, ∀ x, ‖spatialDeriv (fun y => ψ y i) j x‖ ≤ C :=

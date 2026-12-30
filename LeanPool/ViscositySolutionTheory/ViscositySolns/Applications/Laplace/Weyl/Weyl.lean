@@ -56,7 +56,7 @@ theorem laplacian_eq_sum_fderiv_fderiv {ι : Type*} [Fintype ι] (b : Orthonorma
     (hf.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num) x
   rw [fderiv_clm_apply hd (differentiableAt_const _)]
   simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-    fderiv_fun_const, Pi.zero_apply, comp_zero, zero_add, flip_apply]
+    fderiv_fun_const, comp_zero, zero_add, flip_apply]
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 

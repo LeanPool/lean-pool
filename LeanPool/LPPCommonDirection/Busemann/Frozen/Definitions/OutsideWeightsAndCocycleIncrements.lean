@@ -27,7 +27,7 @@ def outsideWeightsAndCocycleIncrements {Ω : Type*} (weights : Ω → Environmen
     (B : Lattice → Lattice → Ω → ℝ) (V : Finset Lattice) :
     Ω → (OutsideIndex V → ℝ) :=
   fun ω j => match j with
-    | .inl x => weights ω x.1
-    | .inr (y, i) => B y.1 (y.1 + finiteEdgeStep i) ω
+    | .inl x => weights ω x.val
+    | .inr (y, i) => B y.val (y.val + finiteEdgeStep i) ω
 
 end LPP.Busemann

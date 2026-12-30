@@ -37,17 +37,17 @@ variable {q : ℕ} [NeZero q] {k : ℕ}
 /-- The natural-number index `k i + a` of the coordinate `(i, a)`. -/
 def idx (p : Coord 7 k) : ℕ := (finProdFinEquiv p : ℕ)
 
-lemma idx_eq (p : Coord 7 k) : idx p = p.2.1 + k * p.1.1 := by
+lemma idx_eq (p : Coord 7 k) : idx p = p.2.val + k * p.1.val := by
   simp [idx, finProdFinEquiv_apply_val]
 
-lemma idx_lt (p : Coord 7 k) : idx p < 7 * k := (finProdFinEquiv p).2
+lemma idx_lt (p : Coord 7 k) : idx p < 7 * k := (finProdFinEquiv p).isLt
 
 lemma idx_injective : Function.Injective (idx (k := k)) := fun _ _ h ↦
   finProdFinEquiv.injective (Fin.ext h)
 
-lemma idx_div (p : Coord 7 k) : idx p / k = p.1.1 := by
-  have hk : 0 < k := Nat.pos_of_ne_zero fun h ↦ by have := p.2.2; omega
-  rw [idx_eq, Nat.add_mul_div_left _ _ hk, Nat.div_eq_of_lt p.2.2, zero_add]
+lemma idx_div (p : Coord 7 k) : idx p / k = p.1.val := by
+  have hk : 0 < k := Nat.pos_of_ne_zero fun h ↦ by have := p.2.isLt; omega
+  rw [idx_eq, Nat.add_mul_div_left _ _ hk, Nat.div_eq_of_lt p.2.isLt, zero_add]
 
 /-- Whether coordinate `c` lies in the cut with mask `m`. -/
 def inCut (k m c : ℕ) : Bool := m.testBit (c / k)
@@ -153,7 +153,7 @@ lemma certOK_sum {p : ℕ} (hp : ((p : ℤ) : ZMod q) = 0) {T : ℕ → ℕ → 
 def maskOf (A : Finset (Fin 7)) : ℕ := ∑ i ∈ A.map Fin.valEmbedding, 2 ^ i
 
 lemma testBit_maskOf (A : Finset (Fin 7)) (i : Fin 7) :
-    (maskOf A).testBit i.1 = true ↔ i ∈ A := by
+    (maskOf A).testBit i.val = true ↔ i ∈ A := by
   rw [← Nat.mem_bitIndices, ← List.mem_toFinset, maskOf, Finset.toFinset_bitIndices_sum_two_pow]
   simp [Fin.val_inj]
 
@@ -161,7 +161,7 @@ lemma maskOf_lt (A : Finset (Fin 7)) : maskOf A < 128 := by
   calc maskOf A ≤ ∑ i ∈ Finset.range 7, 2 ^ i := by
         refine Finset.sum_le_sum_of_subset fun x hx ↦ ?_
         obtain ⟨a, _, rfl⟩ := Finset.mem_map.mp hx
-        simp [a.2]
+        simp [a.isLt]
     _ < 128 := by decide
 
 lemma popcount7_maskOf (A : Finset (Fin 7)) : popcount7 (maskOf A) = A.card := by
@@ -176,7 +176,7 @@ lemma popcount7_maskOf (A : Finset (Fin 7)) : popcount7 (maskOf A) = A.card := b
   · rintro ⟨hx, hb⟩
     exact ⟨⟨x, hx⟩, (testBit_maskOf A ⟨x, hx⟩).mp hb, rfl⟩
   · rintro ⟨a, ha, rfl⟩
-    exact ⟨a.2, (testBit_maskOf A a).mpr ha⟩
+    exact ⟨a.isLt, (testBit_maskOf A a).mpr ha⟩
 
 lemma inCut_maskOf (A : Finset (Fin 7)) (p : Coord 7 k) :
     inCut k (maskOf A) (idx p) = true ↔ p.1 ∈ A := by

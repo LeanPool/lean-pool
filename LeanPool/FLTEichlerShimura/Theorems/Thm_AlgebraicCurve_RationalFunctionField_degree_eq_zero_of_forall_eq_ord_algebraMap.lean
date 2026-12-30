@@ -112,7 +112,7 @@ theorem single_add_single_apply_eq_ord {vinf : Place K (RatFunc K)}
         + Finsupp.single vinf (-(p.natDegree : ℤ))) v
       = v.ord (algebraMap K[X] (RatFunc K) p) := by
   have hp0 : p ≠ 0 := hp.ne_zero
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   by_cases hfin : ∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum w
   · obtain ⟨w, rfl⟩ := hfin
     rw [Finsupp.single_eq_of_ne (hvinf w).symm, add_zero]
@@ -196,7 +196,7 @@ theorem solution {K : Type*} [Field K] (q : Polynomial K) :
     have hDa : ∀ v : Place K (RatFunc K),
         (D - Dp) v = v.ord (algebraMap K[X] (RatFunc K) a) := by
       intro v
-      rw [Finsupp.sub_apply, hD v, hDp v, map_mul, v.ord_mul hp' ha']
+      rw [sub_apply, hD v, hDp v, map_mul, v.ord_mul hp' ha']
       ring
     have hdeg_p : Divisor.degree Dp = 0 :=
       AlgebraicCurve.RationalFunctionField.WFj.degree_single_add_single hvinf hp.irreducible

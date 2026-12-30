@@ -34,21 +34,21 @@ variable {R : Type} [TopologicalSpace R]
 
 /-- A subset of a space that contains an open set around a point has the same local structure there.
 -/
-theorem sub_open_iff {A W : Set R} (hW : IsOpen W) (hs : W ⊆ A) {y : A} (hy : y.1 ∈ W) :
-    (IsInteriorPoint y ↔ IsInteriorPoint y.1) ∧ (IsManifoldPoint y.1 → IsManifoldPoint y) := by
-  have hW' : IsOpen (Subtype.val ⁻¹' W : Set A) := hW.preimage continuous_subtype_val
+theorem sub_open_iff {A W : Set R} (hW : IsOpen W) (hs : W ⊆ A) {y : A} (hy : y.val ∈ W) :
+    (IsInteriorPoint y ↔ IsInteriorPoint y.val) ∧ (IsManifoldPoint y.val → IsManifoldPoint y) := by
+  have hW' : IsOpen (Subtype.val ⁻¹' W : Set A) := hW.preimage continuous_subtypeVal
   let e : (Subtype.val ⁻¹' W : Set A) ≃ₜ W :=
-    { toFun := fun z => ⟨z.1.1, z.2⟩
-      invFun := fun w => ⟨⟨w.1, hs w.2⟩, w.2⟩
+    { toFun := fun z => ⟨z.val.val, z.property⟩
+      invFun := fun w => ⟨⟨w.val, hs w.property⟩, w.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       continuous_toFun := by fun_prop
       continuous_invFun := by fun_prop }
   have h1 := isInteriorPoint_sub hW' (x := ⟨y, hy⟩)
-  have h2 := isInteriorPoint_sub hW (x := ⟨y.1, hy⟩)
+  have h2 := isInteriorPoint_sub hW (x := ⟨y.val, hy⟩)
   have h3 := isInteriorPoint_homeomorph_iff e ⟨y, hy⟩
   refine ⟨h1.symm.trans (h3.symm.trans h2), fun hm => ?_⟩
-  have h4 : IsManifoldPoint (⟨y.1, hy⟩ : W) := isManifoldPoint_sub hW hm
+  have h4 : IsManifoldPoint (⟨y.val, hy⟩ : W) := isManifoldPoint_sub hW hm
   have h5 : IsManifoldPoint (⟨y, hy⟩ : (Subtype.val ⁻¹' W : Set A)) :=
     (isManifoldPoint_iff_of_isOpenEmbedding e.isOpenEmbedding).mp h4
   exact isManifoldPoint_of_isOpenEmbedding hW'.isOpenEmbedding_subtypeVal h5
@@ -151,7 +151,7 @@ theorem exists_outer_disc (hR : IsSurface R) {E : Set R} (hE : IsClosedDisc E)
     rwa [h2] at this
   have hbdc : ∀ z : ℂ, ‖z‖ = 1 → c z ∈ discBd E := fun z hz => by
     have h1 : c ((⟨z, by simpa [Submonoid.unitSphere] using hz⟩ : Circle) : ℂ) = _ := hcp _
-    exact h1 ▸ (p _).2
+    exact h1 ▸ (p _).property
   refine ⟨_, hG, ?_, ?_, ?_⟩
   · rw [hGb]
     refine ⟨0, hQ0, ?_⟩
@@ -204,10 +204,10 @@ theorem remove_disc (hR : IsSurface R) {E : Set R} (hE : IsClosedDisc E)
   have hEc : IsClosed E := hE.isClosed
   have hne : Nonempty ↥(discInt E)ᶜ := by
     obtain ⟨φ⟩ := id hE.isOArc_discBd
-    exact ⟨⟨_, fun h => h.2 (φ 1).2⟩⟩
+    exact ⟨⟨_, fun h => h.2 (φ 1).property⟩⟩
   have hEsub : Eᶜ ⊆ (discInt E)ᶜ := fun x hx h => hx h.1
   have hjc : IsClosedEmbedding (Subtype.val : ↥(discInt E)ᶜ → R) := hcl.isClosedEmbedding_subtypeVal
-  have hlocal : ∀ {x : ↥(discInt E)ᶜ}, x.1 ∈ discBd E → IsManifoldPoint x ∧ x ∈ bd ↥(discInt E)ᶜ
+  have hlocal : ∀ {x : ↥(discInt E)ᶜ}, x.val ∈ discBd E → IsManifoldPoint x ∧ x ∈ bd ↥(discInt E)ᶜ
     := by
     intro x hx
     obtain ⟨G, hG, hxG, hd, hev⟩ := exists_outer_disc hR hE hint hx
@@ -219,17 +219,18 @@ theorem remove_disc (hR : IsSurface R) {E : Set R} (hE : IsClosedDisc E)
     have hnb : (Subtype.val ⁻¹' G : Set ↥(discInt E)ᶜ) ∈ 𝓝 x := by
       rw [nhds_subtype_eq_comap]
       refine mem_comap.mpr ⟨_, hev, fun y hy => ?_⟩
-      exact hy y.2
+      exact hy y.property
     exact ⟨isManifoldPoint_of_disc hG' hnb, mem_bd_of_disc hnb (hGb ▸ hxG)⟩
-  have hoff : ∀ {x : ↥(discInt E)ᶜ}, x.1 ∉ discBd E → x.1 ∈ Eᶜ := fun {x} hx hxE => x.2 ⟨hxE, hx⟩
+  have hoff : ∀ {x : ↥(discInt E)ᶜ}, x.val ∉ discBd E → x.val ∈ Eᶜ :=
+      fun {x} hx hxE => x.property ⟨hxE, hx⟩
   have hsurf : IsSurface ↥(discInt E)ᶜ := by
     refine ⟨isCompact_iff_compactSpace.mp hcl.isCompact, inferInstance, fun x => ?_⟩
-    by_cases hx : x.1 ∈ discBd E
+    by_cases hx : x.val ∈ discBd E
     · exact (hlocal hx).1
     · exact (sub_open_iff hEc.isOpen_compl hEsub (hoff hx)).2 (hman _)
   refine ⟨hcl, hsurf, ?_⟩
   ext x
-  by_cases hx : x.1 ∈ discBd E
+  by_cases hx : x.val ∈ discBd E
   · exact ⟨fun _ => .inr hx, fun _ => (hlocal hx).2⟩
   · have h1 := (sub_open_iff hEc.isOpen_compl hEsub (hoff hx)).1
     constructor

@@ -144,7 +144,7 @@ theorem lemma_7_12_of_marks (P : SingleModelData K) (hm : infra712uMarksStatemen
     have h0 : μ ∈ recursionClosedLevels P ℵ₀ :=
       infra_712_recursionClosed_of_615 hμ.2.1 le_rfl (le_self_add.trans_lt hμ.2.2)
     have hb : ∀ i, #(L.indexAt i) < μ := fun i => haveI := L.finite_each i
-      (Cardinal.lt_aleph0_of_finite _).trans_le ((le_self_add : ℵ₀ ≤ infra75Wide P ℵ₀).trans
+      (Cardinal.mk_lt_aleph0 _).trans_le ((le_self_add : ℵ₀ ≤ infra75Wide P ℵ₀).trans
         hμ.2.2.le)
     have hM := hm _ hμ A L L' e ei hb hs hs' C C' hm1
     have hA := infra_612_sameGalois_trans_equiv C.marksWhole_sameGalois.symm

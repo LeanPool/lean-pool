@@ -32,8 +32,9 @@ variable {X : Type} [TopologicalSpace X] [T2Space X] (hX : IsSurface X) {N N' : 
 include hX
 
 /-- An arc for `N'` with its ends in `N` is an arc for `N`. -/
-theorem arc_mem_of_ends (hN : N.Finite) (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q)
-  (hN' : N'.Finite) (h2' : ∀ C : cuffs X, ∃ p ∈ N' ∩ C.1, ∃ q ∈ N' ∩ C.1, p ≠ q)
+theorem arc_mem_of_ends (hN : N.Finite) (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠
+    q)
+  (hN' : N'.Finite) (h2' : ∀ C : cuffs X, ∃ p ∈ N' ∩ C.val, ∃ q ∈ N' ∩ C.val, p ≠ q)
     (hsub : N ⊆ N') {c : Set X} (hc : c ∈ arcComponentsIn (bd X \ N'))
       (ht : tilde c ⊆ N) : c ∈ arcComponentsIn (bd X \ N) := by
   have hcs : c ⊆ bd X \ N := fun y hy ↦ ⟨(hc.2.1 hy).1, fun h ↦ (hc.2.1 hy).2 (hsub h)⟩
@@ -66,7 +67,8 @@ theorem arc_mem_of_ends (hN : N.Finite) (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩ C
   exact this ▸ hs
 
 /-- At most two arcs end at a point. -/
-theorem three_arcs (hN : N.Finite) (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q) {c₁ c₂
+theorem three_arcs (hN : N.Finite) (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q)
+    {c₁ c₂
   c₃ : Set X} (h₁ : c₁ ∈ arcComponentsIn (bd X \ N)) (h₂ : c₂ ∈ arcComponentsIn (bd X \ N))
     (h₃ : c₃ ∈ arcComponentsIn (bd X \ N)) {v : X} (hv₁ : v ∈ tilde c₁) (hv₂ : v ∈ tilde c₂)
       (hv₃ : v ∈ tilde c₃) (h₁₂ : c₁ ≠ c₂) (h₁₃ : c₁ ≠ c₃) (h₂₃ : c₂ ≠ c₃) : False := by
@@ -98,8 +100,9 @@ theorem three_arcs (hN : N.Finite) (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩ C.1, �
   · exact h₁₂ (arc_tail_eq hab₁ hab₂ h₁ h₂ (e₁.symm.trans e₂))
 
 /-- An arc inside a side, read in the same sense as the side, has the direction of the side. -/
-theorem dirAgrees_arcs (ε : Bool) (hN : N.Finite) (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩
-  C.1, p ≠ q) (hN' : N'.Finite) (h2' : ∀ C : cuffs X, ∃ p ∈ N' ∩ C.1, ∃ q ∈ N' ∩ C.1, p ≠ q) {e s :
+theorem dirAgrees_arcs (ε : Bool) (hN : N.Finite) (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩
+  C.val, p ≠ q) (hN' : N'.Finite) (h2' : ∀ C : cuffs X, ∃ p ∈ N' ∩ C.val, ∃ q ∈ N' ∩ C.val, p ≠ q)
+      {e s :
     Set X}
     (he : e ∈ arcComponentsIn (bd X \ N')) (hs : s ∈ arcComponentsIn (bd X \ N)) (hes : e ⊆ s) :
     DirAgrees s (arcMarch hX ε s) e (arcMarch hX ε e) := by
@@ -111,8 +114,8 @@ theorem dirAgrees_arcs (ε : Bool) (hN : N.Finite) (h2 : ∀ C : cuffs X, ∃ p 
   have hC : C₂ = C₁ := by
     by_contra hne
     obtain ⟨x, hx⟩ := he.1
-    have h₁ : x ∈ C₁.1 := arcOf_subset _ _ _ (hs₁ ▸ hes hx)
-    have h₂ : x ∈ C₂.1 := arcOf_subset _ _ _ (he₂ ▸ hx)
+    have h₁ : x ∈ C₁.val := arcOf_subset _ _ _ (hs₁ ▸ hes hx)
+    have h₂ : x ∈ C₂.val := arcOf_subset _ _ _ (he₂ ▸ hx)
     exact disjoint_left.mp (cuffs_disjoint' hne) h₂ h₁
   subst hC
   obtain ⟨m, h₁, h₂⟩ := exists_shift (cuffPar hX C₂) hab₁ hab₂ hub₁ (by
@@ -204,13 +207,13 @@ theorem vx_succ_last (W : ↥s.𝒲) : s.vx W ((s.fr W).R.k - 1 + 1) = s.vx W 0 
   rw [show (s.fr W).R.k - 1 + 1 = 0 + (s.fr W).R.k by omega]
   exact s.vx_add_k W 0
 
-theorem exists_wheel (C : cuffs ↥Tᶜ) : ∃ W : ↥s.𝒲, C.1 = s.cf W := by
+theorem exists_wheel (C : cuffs ↥Tᶜ) : ∃ W : ↥s.𝒲, C.val = s.cf W := by
   obtain ⟨C, hC⟩ := C
   rw [s.cuffs_eq] at hC
   obtain ⟨W, hW, rfl⟩ := hC
   exact ⟨⟨W, hW⟩, rfl⟩
 
-theorem two_marks (C : cuffs ↥Tᶜ) : ∃ p ∈ s.markN ∩ C.1, ∃ q ∈ s.markN ∩ C.1, p ≠ q := by
+theorem two_marks (C : cuffs ↥Tᶜ) : ∃ p ∈ s.markN ∩ C.val, ∃ q ∈ s.markN ∩ C.val, p ≠ q := by
   obtain ⟨W, hW⟩ := s.exists_wheel C
   rw [hW]
   have hl := s.last_sing W
@@ -263,8 +266,8 @@ theorem long_disjoint : ∀ s₁ ∈ arcComponentsIn (bd ↥Tᶜ \ s.markN), ∀
 /-- Wheels with a common point on their rims are the same. -/
 theorem wheel_eq {W W' : ↥s.𝒲} {x : ↥Tᶜ} (h : x ∈ s.cf W) (h' : x ∈ s.cf W') : W = W' := by
   by_contra hne
-  have hne' : W.1 ≠ W'.1 := fun e ↦ hne (Subtype.ext e)
-  exact disjoint_left.mp (s.cut.disj W.2 W'.2 hne') (Surface.discBd_subset _ h)
+  have hne' : W.val ≠ W'.val := fun e ↦ hne (Subtype.ext e)
+  exact disjoint_left.mp (s.cut.disj W.property W'.property hne') (Surface.discBd_subset _ h)
     (Surface.discBd_subset _ h')
 
 /-- An arc lies on the rim of one wheel only. -/
@@ -296,7 +299,7 @@ end Slice
 /-- The frame `Φ'`. -/
 noncomputable def cutFrame {X : Type} [TopologicalSpace X] [T2Space X] (hX : IsSurface X)
   (N Z : Set X) (ε : Set X → Bool) (hf : N.Finite) (hsub : N ⊆ bd X) (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩
-    C.1, ∃ q ∈ N ∩ C.1, p ≠ q)
+    C.val, ∃ q ∈ N ∩ C.val, p ≠ q)
     (hl : ∀ s₁ ∈ arcComponentsIn (bd X \ N), ∀ s₂ ∈ arcComponentsIn (bd X \ N), s₁ ≠ s₂
       → Disjoint s₁ Z → Disjoint s₂ Z → Disjoint (tilde s₁) (tilde s₂)) : Frame X where
   V := N

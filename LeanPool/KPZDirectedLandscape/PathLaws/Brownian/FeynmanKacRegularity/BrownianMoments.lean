@@ -85,8 +85,8 @@ theorem brownian_comp {Ω Ω' ι : Type*} {mΩ : MeasurableSpace Ω} {mΩ' : Mea
     exact (hB.hasLaw_sub s t hst).comp hf.hasLaw
   · intro s t hst
     have hm : Measurable (fun ω => B t ω - B s ω) :=
-      ((hB.adapted t).mono (F.le t.1) le_rfl).sub ((hB.adapted s).mono (F.le s.1) le_rfl)
-    have hi := OccupationExponential.indep_comap_measurePreserving hm.comap_le (F.le s.1) hf
+      ((hB.adapted t).mono (F.le t.val) le_rfl).sub ((hB.adapted s).mono (F.le s.val) le_rfl)
+    have hi := OccupationExponential.indep_comap_measurePreserving hm.comap_le (F.le s.val) hf
       (hB.indep_past s t hst)
     rw [MeasurableSpace.comap_comp] at hi
     exact hi
@@ -97,8 +97,8 @@ theorem prefix_law {ι : Type*} [Fintype ι] [DecidableEq ι]
     {P Q : Measure (ι → C(ℝ≥0, ℝ))}
     {F G : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0}
-    (hX : IsBrownianVectorOn F 1 T (fun u w => brownianVectorEval u.1 w) P)
-    (hY : IsBrownianVectorOn G 1 T (fun u w => brownianVectorEval u.1 w) Q) :
+    (hX : IsBrownianVectorOn F 1 T (fun u w => brownianVectorEval u.val w) P)
+    (hY : IsBrownianVectorOn G 1 T (fun u w => brownianVectorEval u.val w) Q) :
     IdentDistrib (FeynmanKacRegularityAux.vectorPathOn (ι := ι) T)
       (FeynmanKacRegularityAux.vectorPathOn T) P Q := by
   let := hX.probability
@@ -109,16 +109,16 @@ theorem prefix_law {ι : Type*} [Fintype ι] [DecidableEq ι]
   have hy := brownian_comp hY (measurePreserving_snd (μ := P) (ν := Q))
   let FX : Filtration (Iic T) (inferInstance : MeasurableSpace ((ι → C(ℝ≥0, ℝ)) × (ι → C(ℝ≥0, ℝ))))
     :=
-    ⟨fun u => pullFiltration F Prod.fst measurable_fst u.1,
+    ⟨fun u => pullFiltration F Prod.fst measurable_fst u.val,
       fun _ _ h => (pullFiltration F Prod.fst measurable_fst).mono h,
-      fun u => (pullFiltration F Prod.fst measurable_fst).le u.1⟩
+      fun u => (pullFiltration F Prod.fst measurable_fst).le u.val⟩
   let GY : Filtration (Iic T) (inferInstance : MeasurableSpace ((ι → C(ℝ≥0, ℝ)) × (ι → C(ℝ≥0, ℝ))))
     :=
-    ⟨fun u => pullFiltration G Prod.snd measurable_snd u.1,
+    ⟨fun u => pullFiltration G Prod.snd measurable_snd u.val,
       fun _ _ h => (pullFiltration G Prod.snd measurable_snd).mono h,
-      fun u => (pullFiltration G Prod.snd measurable_snd).le u.1⟩
-  have hraw : IdentDistrib (fun ω (u : Iic T) => brownianVectorEval u.1 ω.1)
-      (fun ω (u : Iic T) => brownianVectorEval u.1 ω.2) R R := by
+      fun u => (pullFiltration G Prod.snd measurable_snd).le u.val⟩
+  have hraw : IdentDistrib (fun ω (u : Iic T) => brownianVectorEval u.val ω.1)
+      (fun ω (u : Iic T) => brownianVectorEval u.val ω.2) R R := by
     apply (identDistrib_iff_forall_finset_identDistrib
       (Measurable.of_eval fun u => (hx.adapted u).mono ((pullFiltration F Prod.fst
         measurable_fst).le _) le_rfl).aemeasurable
@@ -149,7 +149,7 @@ the accepted maximum estimate; [BI-4.5]. -/
 theorem exp_prefix_norm_integrable {ι : Type*} [Fintype ι] [DecidableEq ι]
     {P : Measure (ι → C(ℝ≥0, ℝ))}
     {F : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
-    {T : ℝ≥0} (hB : IsBrownianVectorOn F 1 T (fun u w => brownianVectorEval u.1 w) P)
+    {T : ℝ≥0} (hB : IsBrownianVectorOn F 1 T (fun u w => brownianVectorEval u.val w) P)
     (b : ℝ) (hb : 0 ≤ b) :
     Integrable (fun w : ι → C(ℝ≥0, ℝ) => Real.exp (b * ‖FeynmanKacRegularityAux.vectorPathOn (ι
       := ι) T w‖)) P := by
@@ -167,20 +167,20 @@ theorem exp_prefix_norm_integrable {ι : Type*} [Fintype ι] [DecidableEq ι]
     have h0 : 0 ≤ pathL1Max T (fun _ => 0) w :=
       (Finset.sum_nonneg (fun i _ => abs_nonneg (w i 0))).trans (by
         simpa only [zero_add] using
-          (pathL1Max_le_iff_provider T (fun _ => 0) w _).1 le_rfl 0 T.2)
+          (pathL1Max_le_iff_provider T (fun _ => 0) w _).1 le_rfl 0 T.val_nonneg)
     apply (ContinuousMap.norm_le _ h0).mpr
     intro u
-    have he : brownianVectorEval u.1 w = ∑ i, EuclideanSpace.single i (w i u.1) := by
+    have he : brownianVectorEval u.val w = ∑ i, EuclideanSpace.single i (w i u.val) := by
       ext i
       simp [brownianVectorEval, EuclideanSpace.single]
     calc
-      _ = ‖brownianVectorEval u.1 w‖ := rfl
-      _ ≤ ∑ i, |w i u.1| := by
+      _ = ‖brownianVectorEval u.val w‖ := rfl
+      _ ≤ ∑ i, |w i u.val| := by
         rw [he]
         exact (norm_sum_le _ _).trans_eq (by simp only [PiLp.norm_single, Real.norm_eq_abs])
       _ ≤ _ := by
         simpa only [zero_add] using
-          (pathL1Max_le_iff_provider T (fun _ => 0) w _).1 le_rfl u.1 u.2
+          (pathL1Max_le_iff_provider T (fun _ => 0) w _).1 le_rfl u.val u.property
   -- The accepted maximum estimate dominates the continuous-prefix norm.
   have hm : Measurable (fun w : ι → C(ℝ≥0, ℝ) =>
       Real.exp (b * ‖FeynmanKacRegularityAux.vectorPathOn T w‖)) :=

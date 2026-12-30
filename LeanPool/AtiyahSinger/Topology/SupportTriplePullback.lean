@@ -207,7 +207,7 @@ theorem supportTripleKZeroPullback_id :
       (QuotientAddGroup.mk' (supportTripleKZeroRelations X)) =
       (AddMonoidHom.id (SupportTripleKZero X)).comp
         (QuotientAddGroup.mk' (supportTripleKZeroRelations X)) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     change supportTripleKZeroPullback (ContinuousMap.id X) isProperMap_id a.kZeroClass =
       a.kZeroClass
@@ -231,7 +231,7 @@ theorem supportTripleKZeroPullback_comp (f : C(Y, X)) (g : C(Z, Y))
       (QuotientAddGroup.mk' (supportTripleKZeroRelations X)) =
       ((supportTripleKZeroPullback g hg).comp (supportTripleKZeroPullback f hf)).comp
         (QuotientAddGroup.mk' (supportTripleKZeroRelations X)) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     change supportTripleKZeroPullback (f.comp g) (hf.comp hg) a.kZeroClass =
       supportTripleKZeroPullback g hg (supportTripleKZeroPullback f hf a.kZeroClass)

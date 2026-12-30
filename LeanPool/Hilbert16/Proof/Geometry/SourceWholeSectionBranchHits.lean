@@ -47,6 +47,14 @@ open Set Filter HostSourceFamily
 open Hilbert16Target (Plane)
 open scoped Topology ContDiff
 
+private theorem ray_eq (w v : Plane) (a : ℝ) (ha : 0 < a) (hw : ‖w‖ = 1)
+    (heq : w = a • v) : w = ‖v‖⁻¹ • v := by
+  have hn : a * ‖v‖ = 1 := by
+    simpa only [heq, norm_smul, Real.norm_eq_abs, abs_of_pos ha] using hw
+  have hv : ‖v‖ ≠ 0 := by intro hz; simp [hz] at hn
+  have hscalar : a = ‖v‖⁻¹ := (mul_eq_one_iff_eq_inv₀ hv).mp hn
+  simpa only [hscalar] using heq
+
 /-- Construct smooth hit coordinates and physical half-orbits on the original source section.
 
 Source: §§2.1–2.3, lines 166–250, and lines 269–274 of the source TeX;
@@ -191,13 +199,6 @@ theorem source_whole_section_branch_hits {s : ℕ} (d : HostSourceFamily.Data s)
     regularArcNormalizedOrbit c speed (X 0) O hO hOc hc hinj hreg ha ha0 ha1 hpos htan'
       (H.sectionPosition e) (H.sectionPosition_mem e)
   have hcenter : S.parametrization 0 = γ 0 := (H.section_origin e).trans hγ0.symm
-  have ray_eq (w v : Plane) (a : ℝ) (ha : 0 < a) (hw : ‖w‖ = 1)
-      (heq : w = a • v) : w = ‖v‖⁻¹ • v := by
-    have hn : a * ‖v‖ = 1 := by
-      simpa only [heq, norm_smul, Real.norm_eq_abs, abs_of_pos ha] using hw
-    have hv : ‖v‖ ≠ 0 := by intro hz; simp [hz] at hn
-    have hscalar : a = ‖v‖⁻¹ := (mul_eq_one_iff_eq_inv₀ hv).mp hn
-    simpa only [hscalar] using heq
   have hout (q : Q) (hq : q ∈ U) :
       (H.localData e).outgoing.ray (q, 0) = ‖deriv c 0‖⁻¹ • deriv c 0 := by
     obtain ⟨a, ha, heq⟩ := H.outgoing_direction e (q, 0) hq

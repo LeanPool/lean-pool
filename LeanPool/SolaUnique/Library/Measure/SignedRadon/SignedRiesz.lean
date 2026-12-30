@@ -285,7 +285,7 @@ lemma R3_posVal_smul (c : ℝ≥0) (f : C_c(X, ℝ≥0)) :
         exact this
       have : g = c • (c⁻¹ • g) := by rw [smul_smul, mul_inv_cancel₀ hc, one_smul]
       rw [this, R3_ell_smul]
-      exact mul_le_mul_of_nonneg_left (R3_le_posVal L hg') c.2
+      exact mul_le_mul_of_nonneg_left (R3_le_posVal L hg') c.val_nonneg
     · rw [← le_div_iff₀' hcpos]
       refine R3_posVal_le L fun g hg => ?_
       rw [le_div_iff₀' hcpos, ← R3_ell_smul]

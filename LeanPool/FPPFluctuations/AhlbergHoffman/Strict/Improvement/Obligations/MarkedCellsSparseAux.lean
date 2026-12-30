@@ -43,7 +43,7 @@ theorem measure_isMarkedCell_le (P : Measure Config) (g : RoadGeometry f) (n : �
       ⨆ a : Plane, P {ω : Config | ∃ x y : ℤ × ℤ,
           (∀ i : Fin 2, |toPlane x i - a i| ≤ boxRadius g CK * ((n : ℕ) : ℝ)) ∧
           (∀ i : Fin 2, |toPlane y i - a i| ≤ boxRadius g CK * ((n : ℕ) : ℝ)) ∧
-          (passageTime ω x y : ℝ) < μ.1 (toPlane y - toPlane x) - ((n : ℕ) : ℝ) ^ (9 / 10 : ℝ)} :=
+          (passageTime ω x y : ℝ) < μ.val (toPlane y - toPlane x) - ((n : ℕ) : ℝ) ^ (9 / 10 : ℝ)} :=
             by
   refine le_iSup_of_le (boxCenter g n z) (measure_mono ?_)
   rintro ω ⟨x, y, hx, hy, hlt⟩

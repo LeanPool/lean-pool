@@ -56,7 +56,7 @@ theorem smoothDc_smul {h : ComplexModel n → ℝ} {z : ComplexModel n}
     smoothDc (fun y => c • h y) z = c • smoothDc h z := by
   ext v
   rw [smoothDc_apply, fderiv_fun_const_smul hh c]
-  simp only [smul_apply, ContinuousAlternatingMap.smul_apply,
+  simp only [smul_apply, smul_apply,
     smoothDc_apply, smul_eq_mul]
   ring
 

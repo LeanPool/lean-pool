@@ -63,14 +63,14 @@ applying XVI (3.1). The controlled minor of the subdivision then gives a control
 theorem theorem_13_1_proof : Theorem131Statement.{u, v} := by
   classical
   intro α' β' H hH
-  have hex : ∀ e : ↥H.edgeSet, ∃ x y, H.ends e.1 = {x, y} := fun e => exists_ends hH e.2
+  have hex : ∀ e : ↥H.edgeSet, ∃ x y, H.ends e.val = {x, y} := fun e => exists_ends hH e.property
   choose a b hab using hex
-  have ha : ∀ e, a e ∈ H.vertexSet := fun e => H.vertex_mem_of_inc (e := e.1) (by
-    change a e ∈ H.ends e.1
+  have ha : ∀ e, a e ∈ H.vertexSet := fun e => H.vertex_mem_of_inc (e := e.val) (by
+    change a e ∈ H.ends e.val
     rw [hab]
     exact Or.inl rfl)
-  have hb : ∀ e, b e ∈ H.vertexSet := fun e => H.vertex_mem_of_inc (e := e.1) (by
-    change b e ∈ H.ends e.1
+  have hb : ∀ e, b e ∈ H.vertexSet := fun e => H.vertex_mem_of_inc (e := e.val) (by
+    change b e ∈ H.ends e.val
     rw [hab]
     exact Or.inr rfl)
   have : Finite ↥H.edgeSet := H.edgeSet_finite.to_subtype

@@ -44,8 +44,8 @@ structure Algsuperdiff.Frozen.Assumptions.ShellLawJ4
           P
           (zeroShellRegLaw_stationary_of_zeroShellLaw_stationary
               P hJ1.stationary)
-          e.1
+          e.val
           (Algsuperdiff.Frozen.Assumptions.ShellField.memLp_originForcing_of_j2_tail
-            P hJ2.gaussian_tail e.1 e.2)‖ ^ 2 =
+            P hJ2.gaussian_tail e.val e.property)‖ ^ 2 =
         cstar * Real.log 3
 -- FROZEN-STATEMENT-END

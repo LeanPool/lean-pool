@@ -55,7 +55,7 @@ theorem PolytopeSet.finite_twoSkeleton {P : Set E} (hP : PolytopeSet P) (a : Ape
   have hV := hP.extremePoints_finite
   refine ((hV.prod hV).image fun p : E × E => s(p.1, p.2)).subset fun e he => ?_
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     exact ⟨(x, y), ⟨mem_extremePoints_of_mem_twoSkeleton he (Sym2.mem_mk_left _ _),
       mem_extremePoints_of_mem_twoSkeleton he (Sym2.mem_mk_right _ _)⟩, rfl⟩
 
@@ -126,8 +126,7 @@ omit [Module ℝ E] in
 private theorem barRow_apply (a b p : E) :
     barRow s(a, b) p = (if p = a then a - b else 0) + (if p = b then b - a else 0) := by
   classical
-  rw [barRow_mk, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
-  simp only [eq_comm]
+  rw [barRow_mk, add_apply, Finsupp.single_apply, Finsupp.single_apply]
 
 /-- Evaluating a combination of the rows of the polygon bars at the vertex `v (m + 1)`. -/
 private theorem eval_polyBar {n : ℕ} {v : ℕ → E}
@@ -137,15 +136,15 @@ private theorem eval_polyBar {n : ℕ} {v : ℕ → E}
       coefA n g m • (v (m + 1) - v 0) + coefB n g m • (v (m + 1) - v (m + 2)) +
         (if m = 0 then 0 else coefB n g (m - 1)) • (v (m + 1) - v m) := by
   classical
-  rw [Finsupp.finsetSum_apply, Fintype.sum_sum_type]
+  rw [sum_apply, Fintype.sum_sum_type]
   have hfan : ∀ k : Fin (n + 2), (g (.inl k) • barRow (polyBar n v (.inl k))) (v (m + 1)) =
       if (k : ℕ) = m then coefA n g m • (v (m + 1) - v 0) else 0 := by
     intro k
     have h0 : v (m + 1) ≠ v 0 := fun h => by
       have := hv _ _ (by omega) (by omega) h
       omega
-    have hk : g (.inl k) = coefA n g k := by simp [coefA, k.2]
-    simp only [polyBar, Finsupp.smul_apply, barRow_apply, h0, ite_false, zero_add, hk]
+    have hk : g (.inl k) = coefA n g k := by simp [coefA, k.isLt]
+    simp only [polyBar, smul_apply, barRow_apply, h0, ite_false, zero_add, hk]
     by_cases hkm : (k : ℕ) = m
     · subst hkm
       simp
@@ -157,8 +156,8 @@ private theorem eval_polyBar {n : ℕ} {v : ℕ → E}
       (if (k : ℕ) = m then coefB n g m • (v (m + 1) - v (m + 2)) else 0) +
         (if (k : ℕ) + 1 = m then coefB n g k • (v (m + 1) - v m) else 0) := by
     intro k
-    have hk : g (.inr k) = coefB n g k := by simp [coefB, k.2]
-    simp only [polyBar, Finsupp.smul_apply, barRow_apply, hk, smul_add, smul_ite, smul_zero]
+    have hk : g (.inr k) = coefB n g k := by simp [coefB, k.isLt]
+    simp only [polyBar, smul_apply, barRow_apply, hk, smul_add, smul_ite, smul_zero]
     have e1 : v (m + 1) = v (k + 1) ↔ (k : ℕ) = m := by
       constructor
       · intro h
@@ -256,8 +255,8 @@ private theorem linearIndependent_barRow_polyBar {C : Set E} {n : ℕ} {v : ℕ 
     · exact h
     · exact absurd (sub_eq_zero.1 h) (hne _ _ (by omega) (by omega) (by omega))
   rintro (k | k)
-  · simpa [coefA, k.2] using hA k (by omega)
-  · simpa [coefB, k.2] using hBall k (by omega)
+  · simpa [coefA, k.isLt] using hA k (by omega)
+  · simpa [coefB, k.isLt] using hBall k (by omega)
 
 /-! ### The two-skeleton of a polygon is the fan and rim -/
 
@@ -286,7 +285,7 @@ private theorem exists_polyBar {C : Set E} (hC : PolytopeSet C)
       (Set.extremePoints ℝ C).ncard = n + 3 ∧ twoSkeleton C a = range (polyBar n v) := by
   classical
   have hne : C.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at h2
     omega

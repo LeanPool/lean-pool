@@ -40,10 +40,10 @@ theorem measure_iUnion_finset_null
     (bad : ι → Set E)
     (indices : Finset ι)
     (hnull : ∀ i ∈ indices, μ (bad i) = 0) :
-    μ (⋃ i : {i // i ∈ indices}, bad i.1) = 0 := by
+    μ (⋃ i : {i // i ∈ indices}, bad i.val) = 0 := by
   apply measure_iUnion_null
   intro i
-  exact hnull i.1 i.2
+  exact hnull i.val i.property
 
 omit [PseudoMetricSpace E] in
 /-- Every set of positive measure contains a point outside a finite family of
@@ -63,7 +63,7 @@ theorem exists_mem_avoiding_finset_of_null
     (hnull : ∀ i ∈ indices, μ (bad i) = 0) :
     ∃ x ∈ goodRegion, ∀ i ∈ indices, x ∉ bad i := by
   classical
-  let badUnion : Set E := ⋃ i : {i // i ∈ indices}, bad i.1
+  let badUnion : Set E := ⋃ i : {i // i ∈ indices}, bad i.val
   have hbadUnion : μ badUnion = 0 := by
     dsimp [badUnion]
     exact measure_iUnion_finset_null μ bad indices hnull

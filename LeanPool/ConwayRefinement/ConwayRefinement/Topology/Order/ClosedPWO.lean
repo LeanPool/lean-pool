@@ -33,20 +33,20 @@ variable {s : Set ℝ} (hs : s.IsPWO)
 
 private def enumReal (s : Set ℝ) [WellFoundedLT s] :
     Iio (Ordinal.type (· < · : s → s → Prop)) → ℝ :=
-  fun i ↦ (Ordinal.enum (· < · : s → s → Prop) i).1
+  fun i ↦ (Ordinal.enum (· < · : s → s → Prop) i).val
 
 private theorem enumReal_strictMono (s : Set ℝ) [WellFoundedLT s] : StrictMono (enumReal s) := by
   intro i j hij
   exact (Ordinal.enum_lt_enum (r := (· < · : s → s → Prop))).mpr hij
 
 private theorem exists_enumReal_ge_of_isSuccLimit [WellFoundedLT s] (hc : IsClosed s)
-    {i : Iio (Ordinal.type (· < · : s → s → Prop))} (hi : IsSuccLimit i.1)
+    {i : Iio (Ordinal.type (· < · : s → s → Prop))} (hi : IsSuccLimit i.val)
     {b : ℝ} (hb : b < enumReal s i) :
     ∃ j < i, b ≤ enumReal s j := by
   let A : Set ℝ := enumReal s '' Iio i
   have hAne : A.Nonempty := by
     let j : Iio (Ordinal.type (· < · : s → s → Prop)) :=
-      ⟨0, hi.bot_lt.trans i.2⟩
+      ⟨0, hi.bot_lt.trans i.property⟩
     exact ⟨enumReal s j, ⟨j, hi.bot_lt, rfl⟩⟩
   have hAbdd : BddAbove A := by
     refine ⟨enumReal s i, ?_⟩
@@ -54,7 +54,7 @@ private theorem exists_enumReal_ge_of_isSuccLimit [WellFoundedLT s] (hc : IsClos
     exact (enumReal_strictMono s hji).le
   have hAs : A ⊆ s := by
     rintro _ ⟨j, _, rfl⟩
-    exact (Ordinal.enum (· < · : s → s → Prop) j).2
+    exact (Ordinal.enum (· < · : s → s → Prop) j).property
   have hsupmem : sSup A ∈ s := hc.closure_subset
     (closure_mono hAs (csSup_mem_closure hAne hAbdd))
   have hsup_le : sSup A ≤ enumReal s i := csSup_le hAne fun _ hx ↦ by
@@ -73,11 +73,11 @@ private theorem exists_enumReal_ge_of_isSuccLimit [WellFoundedLT s] (hc : IsClos
         simp [k]
       rw [hk]
       exact hlt
-    have hsucc : k.1 + 1 < i.1 := hi.succ_lt hki
+    have hsucc : k.val + 1 < i.val := hi.succ_lt hki
     let j : Iio (Ordinal.type (· < · : s → s → Prop)) :=
-      ⟨k.1 + 1, hsucc.trans i.2⟩
+      ⟨k.val + 1, hsucc.trans i.property⟩
     have hjA : enumReal s j ∈ A := ⟨j, hsucc, rfl⟩
-    have hkj : k < j := Order.lt_succ k.1
+    have hkj : k < j := Order.lt_succ k.val
     have hsup_lt : sSup A < enumReal s j := by
       have := enumReal_strictMono s hkj
       simpa [k, enumReal] using this
@@ -95,10 +95,10 @@ private theorem nhdsWithin_Ici_eq_pure
     {T : Ordinal} (i : Iio T) : 𝓝[Set.Ici i] i = pure i := by
   apply le_antisymm
   · rw [le_pure_iff]
-    have hopen : IsOpen {j : Iio T | j.1 < i.1 + 1} :=
-      isOpen_Iio.preimage continuous_subtype_val
-    have hmem : {j : Iio T | j.1 < i.1 + 1} ∈ 𝓝 i :=
-      hopen.mem_nhds (Order.lt_succ i.1)
+    have hopen : IsOpen {j : Iio T | j.val < i.val + 1} :=
+      isOpen_Iio.preimage continuous_subtypeVal
+    have hmem : {j : Iio T | j.val < i.val + 1} ∈ 𝓝 i :=
+      hopen.mem_nhds (Order.lt_succ i.val)
     rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
     refine ⟨_, hmem, ?_⟩
     intro j hj
@@ -108,16 +108,16 @@ private theorem nhdsWithin_Ici_eq_pure
   · exact pure_le_nhdsWithin (mem_Ici.mpr le_rfl)
 
 private theorem continuousAt_enumReal_of_not_isSuccLimit [WellFoundedLT s]
-    {i : Iio (Ordinal.type (· < · : s → s → Prop))} (hi : ¬IsSuccLimit i.1) :
+    {i : Iio (Ordinal.type (· < · : s → s → Prop))} (hi : ¬IsSuccLimit i.val) :
     ContinuousAt (enumReal s) i := by
-  have hopenOrdinal : IsOpen ({i.1} : Set Ordinal) :=
+  have hopenOrdinal : IsOpen ({i.val} : Set Ordinal) :=
     SuccOrder.isOpen_singleton_iff.mpr hi
   have hopen : IsOpen ({i} : Set (Iio (Ordinal.type (· < · : s → s → Prop)))) := by
     rw [show ({i} : Set (Iio (Ordinal.type (· < · : s → s → Prop)))) =
-        (fun j : Iio (Ordinal.type (· < · : s → s → Prop)) ↦ j.1) ⁻¹' {i.1} by
+        (fun j : Iio (Ordinal.type (· < · : s → s → Prop)) ↦ j.val) ⁻¹' {i.val} by
       ext j
       exact Subtype.ext_iff]
-    exact hopenOrdinal.preimage continuous_subtype_val
+    exact hopenOrdinal.preimage continuous_subtypeVal
   change Tendsto (enumReal s) (𝓝 i) (𝓝 (enumReal s i))
   rw [(isOpen_singleton_iff_nhds_eq_pure i).mp hopen]
   exact pure_le_nhds _
@@ -126,7 +126,7 @@ private theorem continuous_enumReal [WellFoundedLT s] (hc : IsClosed s) :
     Continuous (enumReal s) := by
   rw [continuous_iff_continuousAt]
   intro i
-  by_cases hi : IsSuccLimit i.1
+  by_cases hi : IsSuccLimit i.val
   · apply continuousAt_iff_continuous_left_right.mpr
     constructor
     · apply StrictMonoOn.continuousWithinAt_left_of_exists_between
@@ -153,7 +153,7 @@ private theorem continuous_typeinReal [WellFoundedLT s] :
   rw [ht, continuous_generateFrom_iff]
   rintro u ⟨a, rfl | rfl⟩
   · rw [show (enumRealOrderIso s).symm ⁻¹' Ioi a =
-        Subtype.val ⁻¹' Ioi ((enumRealOrderIso s) a).1 by
+        Subtype.val ⁻¹' Ioi ((enumRealOrderIso s) a).val by
       ext x
       change a < (enumRealOrderIso s).symm x ↔ (enumRealOrderIso s) a < x
       constructor
@@ -165,9 +165,9 @@ private theorem continuous_typeinReal [WellFoundedLT s] :
         have h' := (enumRealOrderIso s).symm.strictMono h
         rw [(enumRealOrderIso s).symm_apply_apply] at h'
         exact h']
-    exact isOpen_Ioi.preimage continuous_subtype_val
+    exact isOpen_Ioi.preimage continuous_subtypeVal
   · rw [show (enumRealOrderIso s).symm ⁻¹' Iio a =
-        Subtype.val ⁻¹' Iio ((enumRealOrderIso s) a).1 by
+        Subtype.val ⁻¹' Iio ((enumRealOrderIso s) a).val by
       ext x
       change (enumRealOrderIso s).symm x < a ↔ x < (enumRealOrderIso s) a
       constructor
@@ -179,7 +179,7 @@ private theorem continuous_typeinReal [WellFoundedLT s] :
         have h' := (enumRealOrderIso s).symm.strictMono h
         rw [(enumRealOrderIso s).symm_apply_apply] at h'
         exact h']
-    exact isOpen_Iio.preimage continuous_subtype_val
+    exact isOpen_Iio.preimage continuous_subtypeVal
 
 /-- The canonical enumeration of a closed real well-order is a homeomorphism from its ordinal
 index space. -/
@@ -217,11 +217,11 @@ private def strictClosure : Set ℝ := closure s ∩ Iio z
 
 private theorem exists_support_above (hz : IsLUB s z)
     (x : strictClosure (s := s) (z := z)) :
-    ∃ y ∈ s, x.1 < y := by
-  obtain ⟨y, hy, hxy, -⟩ := hz.exists_between x.2.2
+    ∃ y ∈ s, x.val < y := by
+  obtain ⟨y, hy, hxy, -⟩ := hz.exists_between x.property.2
   exact ⟨y, hy, hxy⟩
 
-private def upperSupport (x : strictClosure (s := s) (z := z)) : Set ℝ := s ∩ Ici x.1
+private def upperSupport (x : strictClosure (s := s) (z := z)) : Set ℝ := s ∩ Ici x.val
 
 private theorem upperSupport_nonempty (hz : IsLUB s z)
     (x : strictClosure (s := s) (z := z)) :
@@ -236,21 +236,21 @@ private noncomputable def ceiling (hs : s.IsPWO) (hz : IsLUB s z)
 
 private theorem ceiling_mem (hs : s.IsPWO) (hz : IsLUB s z)
     (x : strictClosure (s := s) (z := z)) :
-    ceiling hs hz x ∈ s ∩ Ici x.1 :=
+    ceiling hs hz x ∈ s ∩ Ici x.val :=
   (hs.isWF.mono (s := upperSupport (s := s) (z := z) x) inter_subset_left).min_mem
     (upperSupport_nonempty hz x)
 
 private theorem ceiling_le_of_mem (hs : s.IsPWO) (hz : IsLUB s z)
     (x : strictClosure (s := s) (z := z)) {y : ℝ}
-    (hy : y ∈ s) (hxy : x.1 ≤ y) :
+    (hy : y ∈ s) (hxy : x.val ≤ y) :
     ceiling hs hz x ≤ y :=
   (hs.isWF.mono (s := upperSupport (s := s) (z := z) x) inter_subset_left).min_le
     (upperSupport_nonempty hz x) ⟨hy, hxy⟩
 
 private theorem ceiling_eq_self_of_mem (hs : s.IsPWO) (hz : IsLUB s z)
     (x : strictClosure (s := s) (z := z))
-    (hx : x.1 ∈ s) :
-    ceiling hs hz x = x.1 :=
+    (hx : x.val ∈ s) :
+    ceiling hs hz x = x.val :=
   le_antisymm (ceiling_le_of_mem hs hz x hx le_rfl) (ceiling_mem hs hz x).2
 
 private noncomputable def closureEmbedding (hs : s.IsPWO) (hz : IsLUB s z) :
@@ -258,33 +258,33 @@ private noncomputable def closureEmbedding (hs : s.IsPWO) (hz : IsLUB s z) :
   classical
   exact fun x ↦
     ⟨⟨ceiling hs hz x, (ceiling_mem hs hz x).1⟩,
-      if x.1 ∈ s then (1 : Fin 2) else 0⟩
+      if x.val ∈ s then (1 : Fin 2) else 0⟩
 
 private theorem closureEmbedding_strictMono (hs : s.IsPWO) (hz : IsLUB s z) :
     StrictMono (closureEmbedding hs hz) := by
   intro x y hxy
   have hceil : ceiling hs hz x ≤ ceiling hs hz y :=
     ceiling_le_of_mem hs hz x (ceiling_mem hs hz y).1
-      ((show x.1 ≤ y.1 from hxy.le).trans (ceiling_mem hs hz y).2)
+      ((show x.val ≤ y.val from hxy.le).trans (ceiling_mem hs hz y).2)
   by_cases hlt : ceiling hs hz x < ceiling hs hz y
   · rw [Prod.Lex.lt_iff]
     exact Or.inl hlt
   · have heq : ceiling hs hz x = ceiling hs hz y := le_antisymm hceil (not_lt.mp hlt)
-    have hxnot : x.1 ∉ s := by
+    have hxnot : x.val ∉ s := by
       intro hxs
       have hxceil := ceiling_eq_self_of_mem hs hz x hxs
-      have hy_le : y.1 ≤ ceiling hs hz y := (ceiling_mem hs hz y).2
-      have hyx : y.1 ≤ x.1 := by
+      have hy_le : y.val ≤ ceiling hs hz y := (ceiling_mem hs hz y).2
+      have hyx : y.val ≤ x.val := by
         rw [← hxceil, heq]
         exact hy_le
       exact (not_le_of_gt hxy) hyx
-    have hys : y.1 ∈ s := by
+    have hys : y.val ∈ s := by
       by_contra hynot
       obtain ⟨b, hbs, hxb, hby⟩ :=
-        exists_mem_Ioc_of_mem_closure' hs y.2.1 hxy
-      have hb_lt : b < y.1 := lt_of_le_of_ne hby fun h ↦ hynot (h ▸ hbs)
+        exists_mem_Ioc_of_mem_closure' hs y.property.1 hxy
+      have hb_lt : b < y.val := lt_of_le_of_ne hby fun h ↦ hynot (h ▸ hbs)
       have hceilb : ceiling hs hz x ≤ b := ceiling_le_of_mem hs hz x hbs hxb.le
-      have hyceil : y.1 ≤ ceiling hs hz y := (ceiling_mem hs hz y).2
+      have hyceil : y.val ≤ ceiling hs hz y := (ceiling_mem hs hz y).2
       have : ceiling hs hz y < ceiling hs hz y :=
         heq.symm.le.trans_lt (hceilb.trans_lt (hb_lt.trans_le hyceil))
       exact (lt_irrefl _ this)
@@ -343,7 +343,7 @@ private theorem strictClosure_orderType_eq_opow (hs : s.IsPWO) (hz : IsLUB s z)
 private theorem mem_cantorBendixson_top_Iio_iff {T : Ordinal.{0}} (i : Iio T)
     (a : Ordinal.{0}) :
     i ∈ ((⊤ : TopologicalSpace.Closeds (Iio T)).cantorBendixson a : Set (Iio T)) ↔
-      i.1 ∈ ((⊤ : TopologicalSpace.Closeds Ordinal).cantorBendixson a : Set Ordinal) := by
+      i.val ∈ ((⊤ : TopologicalSpace.Closeds Ordinal).cantorBendixson a : Set Ordinal) := by
   let f : Iio T → Ordinal := Subtype.val
   have hf : Topology.IsOpenEmbedding f := isOpen_Iio.isOpenEmbedding_subtypeVal
   have himage := hf.image_cantorBendixson_top_eq a
@@ -397,7 +397,7 @@ theorem IsPWO.cantorBendixsonRank_closure_eq_of_orderType_eq_opow
   let i : Iio T :=
     ⟨Ordinal.typein (· < · : C → C → Prop) ⟨z, hzc⟩,
       Ordinal.typein_lt_type _ _⟩
-  have hi : i.1 = omega0 ^ a := by
+  have hi : i.val = omega0 ^ a := by
     rw [← strictClosure_orderType_eq_opow hs hz hzn ha htype]
     exact (hc.orderType_inter_Iio_eq_typein hzc).symm
   let e := Set.IsPWO.homeomorphIioType (s := C) isClosed_closure
@@ -455,7 +455,7 @@ theorem IsPWO.cantorBendixsonRank_closure_eq_of_orderType_eq_opow
       rwa [hJS]
     rw [← hstage] at hzJ
     obtain ⟨x, hx, hxz⟩ := hzJ
-    change x.1 = z at hxz
+    change x.val = z at hxz
     have hxeq : x = ⟨z, hzc⟩ := Subtype.ext hxz
     exact hsubSucc (hxeq ▸ hx)
   exact (S.cantorBendixsonRank_eq_iff (Set.IsPWO.closure hs) hzc a).mpr

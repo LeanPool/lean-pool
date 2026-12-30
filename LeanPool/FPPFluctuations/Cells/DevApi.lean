@@ -128,7 +128,7 @@ theorem aemeasurable_cellDev (X : Setting.{u} 1) {m M : ℝ} (hm : 0 < m)
     funext ω
     have hM : 0 ≤ M := hm.le.trans ((hX ω 0).1.trans (hX ω 0).2)
     have hIncl : LipschitzWith 1 (fun p : I × J => ((p.1 : Pt 1), (p.2 : Pt 1))) :=
-      ((isometry_subtype_coe (s := I)).prodMap (isometry_subtype_coe (s := J))).lipschitzWith
+      ((isometry_subtypeVal (s := I)).prodMap (isometry_subtypeVal (s := J))).lipschitzWith
     have hLip := (cellDev_lipschitz_endpoints X hM ω (fun x => (hX ω x).2)).comp hIncl
     have hf : LipschitzWith ((2 * Real.toNNReal M + 2) * 1) (f ω) := hLip
     exact (cellDev_ciSup_prod hf).trans (hDense.ciSup' hf.continuous).symm

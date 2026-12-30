@@ -176,11 +176,11 @@ theorem sum_mul_pderiv_monomial_add_single (d : ι →₀ ℕ) (i : ι) (T : ι 
       (∑ j ∈ d.support, T j * pderiv j (monomial d (1 : K))) * X i + T i * monomial d 1 := by
   classical
   have hmem : i ∈ (d + Finsupp.single i 1).support := by
-    rw [Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_eq_same]
+    rw [Finsupp.mem_support_iff, add_apply, Finsupp.single_eq_same]
     omega
   have hsub : d.support ⊆ (d + Finsupp.single i 1).support := fun j hj ↦ by
     rw [Finsupp.mem_support_iff] at hj ⊢
-    rw [Finsupp.add_apply]
+    rw [add_apply]
     omega
   simp only [monomial_add_single_one, pderiv_mul, mul_add, Finset.sum_add_distrib]
   congr 1
@@ -459,13 +459,13 @@ theorem exists_forall_pol_translatedTruncation_aeval (H : MvPolynomial ι K)
     exact ordinalValue_sum_lt _ _ (NatOrdinal.wpow_pos α) hval
   -- the expansions of the monomials
   choose E hE hexp using fun d (hd : d ∈ H.support) ↦ (hmono γ hγε hγ0 d hd).2
-  refine ⟨∑ d ∈ H.support.attach, C (H.coeff d.1) * E d.1 d.2, fun d' hd' ↦ ?_, ?_⟩
+  refine ⟨∑ d ∈ H.support.attach, C (H.coeff d.val) * E d.val d.property, fun d' hd' ↦ ?_, ?_⟩
   · obtain ⟨d, _, hd'd⟩ := Finset.mem_biUnion.mp (support_sum hd')
-    have hd'E : d' ∈ (E d.1 d.2).support := by
+    have hd'E : d' ∈ (E d.val d.property).support := by
       rw [C_mul'] at hd'd
       exact support_smul hd'd
-    obtain ⟨k, hk, hT⟩ := hE d.1 d.2 d' hd'E
-    exact ⟨d.1, d.2, k, hk, hT⟩
+    obtain ⟨k, hk, hT⟩ := hE d.val d.property d' hd'E
+    exact ⟨d.val, d.property, k, hk, hT⟩
   -- abbreviations
   set T : ι → MvPolynomial ι K := fun j ↦ σ.pol hx α (translatedTruncation (σ.lift j : K⟦ℝ⟧) γ)
     with hTdef
@@ -476,16 +476,18 @@ theorem exists_forall_pol_translatedTruncation_aeval (H : MvPolynomial ι K)
     (mem_vars_iff_mem_support j).mpr ⟨d, hd, hj⟩
   -- the left-hand side
   have hlhs : σ.pol hx α (translatedTruncation ((aeval σ.lift H : Series K) : K⟦ℝ⟧) γ) =
-      ∑ d ∈ H.support.attach, (C (H.coeff d.1) * ∑ j ∈ H.vars, T j * pderiv j (monomial d.1 1) +
-        C (H.coeff d.1) * E d.1 d.2) := by
+      ∑ d ∈ H.support.attach,
+        (C (H.coeff d.val) * ∑ j ∈ H.vars, T j * pderiv j (monomial d.val 1) +
+          C (H.coeff d.val) * E d.val d.property) := by
     rw [hsplit, σ.pol_sum hx hinj _ _ hval, ← Finset.sum_attach H.support]
     refine Finset.sum_congr rfl fun d _ ↦ ?_
-    rw [σ.pol_C_mul hx hinj _ (hmono γ hγε hγ0 _ d.2).1, hexp d.1 d.2, mul_add]
+    rw [σ.pol_C_mul hx hinj _ (hmono γ hγε hγ0 _ d.property).1, hexp d.val d.property, mul_add]
     congr 2
-    exact Finset.sum_subset (hsub d.1 d.2) fun j _ hj ↦ by rw [hsupp d.1 j hj, mul_zero]
+    exact Finset.sum_subset (hsub d.val d.property) fun j _ hj ↦ by
+      rw [hsupp d.val j hj, mul_zero]
   -- the right-hand side
   have hpd : ∀ j, pderiv j H =
-      ∑ d ∈ H.support.attach, C (H.coeff d.1) * pderiv j (monomial d.1 1) := fun j ↦ by
+      ∑ d ∈ H.support.attach, C (H.coeff d.val) * pderiv j (monomial d.val 1) := fun j ↦ by
       conv_lhs => rw [H.as_sum, map_sum, ← Finset.sum_attach H.support]
       exact Finset.sum_congr rfl fun d _ ↦ by rw [hmon, pderiv_C_mul]
   rw [hlhs, Finset.sum_add_distrib]

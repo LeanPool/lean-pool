@@ -82,7 +82,7 @@ private theorem memLp_two_exp_abs_dual (L : StrongDual ℝ E) :
   rw [Real.norm_eq_abs, abs_of_pos (sq_pos_of_pos (Real.exp_pos _))]
   calc
     Real.exp |L x| ^ 2 = Real.exp |2 * L x| := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 2
       simp [abs_mul]
     _ ≤ Real.exp (2 * L x) + Real.exp (-(2 * L x)) := Real.exp_abs_le _

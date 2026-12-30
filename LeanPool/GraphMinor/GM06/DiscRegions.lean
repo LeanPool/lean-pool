@@ -45,8 +45,8 @@ theorem isClosed_bd_of_isClosedDiscSpace (hS : IsClosedDiscSpace S) :
   have hbd := image_bd_homeomorph φ
   rw [bd_closedUnitDisc] at hbd
   rw [← hbd]
-  have hcl : IsClosed {x : ClosedUnitDisc | x.1 ∈ UnitCircle} :=
-    isClosed_sphere.preimage continuous_subtype_val
+  have hcl : IsClosed {x : ClosedUnitDisc | x.val ∈ UnitCircle} :=
+    isClosed_sphere.preimage continuous_subtypeVal
   exact hcl.isCompact.image φ.continuous |>.isClosed
 
 /-- Small closed disc neighborhoods around an interior point `p ∈ O \ bd S` of a closed disc
@@ -64,7 +64,7 @@ theorem disc_exists_closedDisc_nbhd (hS : IsClosedDiscSpace S) {O : Set S} (hO :
   rw [bd_closedUnitDisc] at hbd_img
   let c : ClosedUnitDisc := φ.symm p
   have hc_open : (c : EuclideanPlane) ∈ OpenUnitDisc := by
-    have hle : ‖(c : EuclideanPlane)‖ ≤ 1 := mem_closedBall_zero_iff.mp c.2
+    have hle : ‖(c : EuclideanPlane)‖ ≤ 1 := mem_closedBall_zero_iff.mp c.property
     have hne : ‖(c : EuclideanPlane)‖ ≠ 1 := by
       intro h1
       apply hpbd
@@ -83,7 +83,7 @@ theorem disc_exists_closedDisc_nbhd (hS : IsClosedDiscSpace S) {O : Set S} (hO :
       exact ⟨hpO, hpbd⟩
     rw [← hW_eq] at hcP
     exact hcP
-  obtain ⟨ρ', hρ', hball⟩ := Metric.isOpen_iff.mp (hW_open.inter Metric.isOpen_ball) c.1 hcW
+  obtain ⟨ρ', hρ', hball⟩ := Metric.isOpen_iff.mp (hW_open.inter Metric.isOpen_ball) c.val hcW
   let ρ : ℝ := ρ' / 2
   have hρ : 0 < ρ := half_pos hρ'
   have hclosed : Metric.closedBall (c : EuclideanPlane) ρ ⊆ W ∩ OpenUnitDisc :=
@@ -104,38 +104,38 @@ theorem disc_exists_closedDisc_nbhd (hS : IsClosedDiscSpace S) {O : Set S} (hO :
     simp only [g, Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, OpenUnitDisc,
       sub_zero, norm_smul, Real.norm_eq_abs, abs_of_pos hρ]
     exact ⟨fun h' => lt_of_mul_lt_mul_left (by simpa using h') hρ.le, fun h' => by nlinarith⟩
-  let k : ClosedUnitDisc → S := fun x => φ ⟨g x.1, hto ((hgin x.1).mpr x.2)⟩
+  let k : ClosedUnitDisc → S := fun x => φ ⟨g x.val, hto ((hgin x.val).mpr x.property)⟩
   have hk : Continuous k := φ.continuous.comp (Continuous.subtype_mk (hg.comp
-    continuous_subtype_val) _)
+    continuous_subtypeVal) _)
   have hkinj : Function.Injective k := by
     intro x y hxy
-    have h₁ : g x.1 = g y.1 := congrArg Subtype.val (φ.injective hxy)
-    have h₂ : ρ • x.1 = ρ • y.1 := add_left_cancel h₁
+    have h₁ : g x.val = g y.val := congrArg Subtype.val (φ.injective hxy)
+    have h₂ : ρ • x.val = ρ • y.val := add_left_cancel h₁
     exact Subtype.ext (smul_right_injective _ hρ.ne' h₂)
   let D : Set S := range k
   let E : ClosedUnitDisc ≃ₜ D :=
     Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofInjective k hkinj) hk.rangeFactorization
-  have hE_val : ∀ x : ClosedUnitDisc, (E x).1 = k x := fun _ => rfl
+  have hE_val : ∀ x : ClosedUnitDisc, (E x).val = k x := fun _ => rfl
   let B_sub : Set ClosedUnitDisc := Subtype.val ⁻¹' Metric.ball (c : EuclideanPlane) ρ
-  have hB_open : IsOpen B_sub := Metric.isOpen_ball.preimage continuous_subtype_val
+  have hB_open : IsOpen B_sub := Metric.isOpen_ball.preimage continuous_subtypeVal
   let D' : Set S := φ '' B_sub
   have hD'open : IsOpen D' := φ.isOpenMap _ hB_open
-  have hkD' : ∀ x : ClosedUnitDisc, k x ∈ D' ↔ x.1 ∈ OpenUnitDisc := by
+  have hkD' : ∀ x : ClosedUnitDisc, k x ∈ D' ↔ x.val ∈ OpenUnitDisc := by
     intro x
     constructor
     · rintro ⟨y, hy, hyk⟩
-      have heq : ⟨g x.1, hto ((hgin x.1).mpr x.2)⟩ = y := φ.injective hyk.symm
-      have hgy : g x.1 = y.1 := congrArg Subtype.val heq
+      have heq : ⟨g x.val, hto ((hgin x.val).mpr x.property)⟩ = y := φ.injective hyk.symm
+      have hgy : g x.val = y.val := congrArg Subtype.val heq
       rw [← hgball, hgy]
       exact hy
     · intro hx
-      refine ⟨⟨g x.1, hto ((hgin x.1).mpr x.2)⟩, ?_, rfl⟩
-      exact (hgball x.1).mpr hx
+      refine ⟨⟨g x.val, hto ((hgin x.val).mpr x.property)⟩, ?_, rfl⟩
+      exact (hgball x.val).mpr hx
   have hbd := disc_boundary D E
   refine ⟨D, D', ⟨E⟩, hD'open, ⟨c, by simp [B_sub, hρ], φ.apply_symm_apply p⟩, ?_, ?_, ?_⟩
   · rintro _ ⟨y, hy, rfl⟩
     have hy' : (y : EuclideanPlane) ∈ Metric.ball (c : EuclideanPlane) ρ := hy
-    let x : EuclideanPlane := ρ⁻¹ • ((y : EuclideanPlane) - c.1)
+    let x : EuclideanPlane := ρ⁻¹ • ((y : EuclideanPlane) - c.val)
     have hgx : g x = (y : EuclideanPlane) := by
       simp only [g, x, smul_smul, mul_inv_cancel₀ hρ.ne', one_smul, add_sub_cancel]
     have hxm : x ∈ OpenUnitDisc := by
@@ -146,8 +146,8 @@ theorem disc_exists_closedDisc_nbhd (hS : IsClosedDiscSpace S) {O : Set S} (hO :
     congr 1
     exact Subtype.ext hgx
   · rintro _ ⟨x, rfl⟩
-    have hxW : g x.1 ∈ W := (hclosed ((hgin x.1).mpr x.2)).1
-    have hxP : (⟨g x.1, hto ((hgin x.1).mpr x.2)⟩ : ClosedUnitDisc) ∈ P := by
+    have hxW : g x.val ∈ W := (hclosed ((hgin x.val).mpr x.property)).1
+    have hxP : (⟨g x.val, hto ((hgin x.val).mpr x.property)⟩ : ClosedUnitDisc) ∈ P := by
       rw [← hW_eq]
       exact hxW
     exact hxP.1
@@ -156,14 +156,14 @@ theorem disc_exists_closedDisc_nbhd (hS : IsClosedDiscSpace S) {O : Set S} (hO :
     constructor
     · rintro ⟨⟨x, rfl⟩, hq⟩
       refine ⟨x, ?_, hE_val x⟩
-      have hle : ‖x.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.2
-      have hne : ¬ ‖x.1‖ < 1 := fun hlt => hq ((hkD' x).mpr (by simpa [OpenUnitDisc] using hlt))
-      have : ‖x.1‖ = 1 := le_antisymm hle (not_lt.mp hne)
+      have hle : ‖x.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.property
+      have hne : ¬ ‖x.val‖ < 1 := fun hlt => hq ((hkD' x).mpr (by simpa [OpenUnitDisc] using hlt))
+      have : ‖x.val‖ = 1 := le_antisymm hle (not_lt.mp hne)
       simpa [UnitCircle] using this
     · rintro ⟨x, hx, rfl⟩
       refine ⟨⟨x, (hE_val x).symm⟩, fun hin => ?_⟩
-      have h₁ : ‖x.1‖ < 1 := by simpa [OpenUnitDisc] using (hkD' x).mp hin
-      have h₂ : ‖x.1‖ = 1 := by simpa [UnitCircle] using hx
+      have h₁ : ‖x.val‖ < 1 := by simpa [OpenUnitDisc] using (hkD' x).mp hin
+      have h₂ : ‖x.val‖ = 1 := by simpa [UnitCircle] using hx
       linarith
 
 /-- Small punctured neighborhoods in a closed disc space `S`. -/
@@ -185,7 +185,7 @@ theorem disc_exists_punctured_nbhd (hS : IsClosedDiscSpace S) {O : Set S} (hO : 
       have hcP : c ∈ P := by simp [P, hφc, hx]
       rw [← hW_eq] at hcP
       exact hcP
-    obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp (hW_open.inter Metric.isOpen_ball) c.1 hcW
+    obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp (hW_open.inter Metric.isOpen_ball) c.val hcW
     have hsub : Metric.ball (c : EuclideanPlane) δ ⊆ ClosedUnitDisc :=
       fun y hy => Metric.ball_subset_closedBall (hball hy).2
     let B : Set ClosedUnitDisc := Subtype.val ⁻¹' Metric.ball (c : EuclideanPlane) δ
@@ -203,7 +203,7 @@ theorem disc_exists_punctured_nbhd (hS : IsClosedDiscSpace S) {O : Set S} (hO : 
         have : y = c := φ.injective (hq.trans hφc.symm)
         rw [this]
         rfl
-    refine ⟨φ '' B, φ.isOpenMap _ (Metric.isOpen_ball.preimage continuous_subtype_val),
+    refine ⟨φ '' B, φ.isOpenMap _ (Metric.isOpen_ball.preimage continuous_subtypeVal),
       ⟨c, by simp [B, hδ], hφc⟩, ?_, ?_, ?_⟩
     · rintro _ ⟨y, hy, rfl⟩
       have hyW : (y : EuclideanPlane) ∈ W := (hball hy).1
@@ -243,7 +243,7 @@ theorem disc_exists_punctured_nbhd (hS : IsClosedDiscSpace S) {O : Set S} (hO : 
       have hcP : c ∈ P := by simp [P, hφc, hx]
       rw [← hW_eq] at hcP
       exact hcP
-    obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hW_open c.1 hcW
+    obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hW_open c.val hcW
     let B : Set ClosedUnitDisc := Subtype.val ⁻¹' Metric.ball (c : EuclideanPlane) δ
     let U_open : Set EuclideanPlane := Metric.ball (c : EuclideanPlane) δ ∩ OpenUnitDisc
     have hU_sub : U_open ⊆ ClosedUnitDisc :=
@@ -266,7 +266,7 @@ theorem disc_exists_punctured_nbhd (hS : IsClosedDiscSpace S) {O : Set S} (hO : 
       have hcl : (y : EuclideanPlane) ∈ closure (OpenUnitDisc : Set EuclideanPlane) := by
         rw [show closure (OpenUnitDisc : Set EuclideanPlane) = ClosedUnitDisc from
           closure_ball _ one_ne_zero]
-        exact y.2
+        exact y.property
       exact Metric.isOpen_ball.inter_closure ⟨hy, hcl⟩
     have hB_diff_conn : IsPreconnected (B \ {c}) :=
       hB_open_conn.subset_closure hB_sub_diff (sdiff_subset.trans hB_sub_cl)
@@ -283,7 +283,7 @@ theorem disc_exists_punctured_nbhd (hS : IsClosedDiscSpace S) {O : Set S} (hO : 
       · rintro ⟨y, ⟨hy, hne⟩, rfl⟩
         refine ⟨⟨y, hy, rfl⟩, fun hq => hne ?_⟩
         exact φ.injective (hq.trans hφc.symm)
-    refine ⟨φ '' B, φ.isOpenMap _ (Metric.isOpen_ball.preimage continuous_subtype_val),
+    refine ⟨φ '' B, φ.isOpenMap _ (Metric.isOpen_ball.preimage continuous_subtypeVal),
       ⟨c, Metric.mem_ball_self hδ, hφc⟩, ?_, ?_, ?_⟩
     · rintro _ ⟨y, hy, rfl⟩
       have hyW : (y : EuclideanPlane) ∈ W := hball hy
@@ -666,10 +666,11 @@ theorem IsDiscDualDrawing.disjoint_V_dual_U {G G_dual : Drawing S}
   · obtain ⟨e', he', hve'⟩ := G_dual.exists_edge_of_mem hvU hvVd
     obtain ⟨edgeEquiv, hedge⟩ := hDual.2.2.2.2.2.2
     let e := edgeEquiv.symm ⟨e', he'⟩
-    have he_eq : (edgeEquiv e).1 = e' := congrArg Subtype.val (edgeEquiv.apply_symm_apply ⟨e', he'⟩)
-    have hmem : v ∈ (edgeEquiv e).1 ∩ G.U := ⟨he_eq ▸ hve', G.V_subset_U hv⟩
+    have he_eq : (edgeEquiv e).val = e' := congrArg Subtype.val (edgeEquiv.apply_symm_apply ⟨e',
+        he'⟩)
+    have hmem : v ∈ (edgeEquiv e).val ∩ G.U := ⟨he_eq ▸ hve', G.V_subset_U hv⟩
     rw [(hedge e).1] at hmem
-    exact (e.2.2.1 hmem.2).2 hv
+    exact (e.property.2.1 hmem.2).2 hv
 
 /-- If `IsDiscDualDrawing G G_dual`, then `G.V ∩ G_dual.V = ∅`. -/
 theorem IsDiscDualDrawing.V_inter_dual_V_eq_empty {G G_dual : Drawing S}
@@ -895,11 +896,12 @@ theorem IsDiscDualDrawing.exists_unique_vertex_in_dual_region (hS : IsClosedDisc
   · obtain ⟨e', he', hinc⟩ := hex
     obtain ⟨edgeEquiv, hedge⟩ := hDual.2.2.2.2.2.2
     let e := edgeEquiv.symm ⟨e', he'⟩
-    have he_eq : (edgeEquiv e).1 = e' := congrArg Subtype.val (edgeEquiv.apply_symm_apply ⟨e', he'⟩)
+    have he_eq : (edgeEquiv e).val = e' := congrArg Subtype.val (edgeEquiv.apply_symm_apply ⟨e',
+        he'⟩)
     obtain ⟨he1, he2, he3, he4, _⟩ := hedge e
     rw [he_eq] at he1 he2 he3 he4
     obtain ⟨⟨u, hu, v, hv, _, _, _, _, hall⟩, _⟩ :=
-      hDual.edge_half_regions hS e.2 he' he2 he3 he4
+      hDual.edge_half_regions hS e.property he' he2 he3 he4
     rcases hall r_dual hr_dual hinc with rfl | rfl
     · exact ⟨u, ⟨(hDual.connectedComponentIn_mem_dual_R hu).2, hu⟩,
         fun y hy => huniq y u hy ⟨(hDual.connectedComponentIn_mem_dual_R hu).2, hu⟩⟩
@@ -954,18 +956,18 @@ theorem IsDiscDualDrawing.symm_of_connected (hS : IsClosedDiscSpace S) {G G_dual
     obtain ⟨he1, he2, he3, he4, he5⟩ := hedge e
     rw [he_eq] at he1 he2 he3 he4 he5
     refine ⟨he2, he1, by rw [inter_comm, he3], ?_,
-      (hDual.edge_half_regions hS e.2 e'.2 he2 he3 he4).2⟩
+      (hDual.edge_half_regions hS e.property e'.property he2 he3 he4).2⟩
     intro r hr hinc
-    obtain ⟨γ', hγ', h0', h1', _, _, hcl', hlink'⟩ := exists_edge_param_isLink G_dual e'.2
+    obtain ⟨γ', hγ', h0', h1', _, _, hcl', hlink'⟩ := exists_edge_param_isLink G_dual e'.property
     obtain ⟨r₁, hr₁, hw₁⟩ := hDual.2.2.2.1 (γ' 0) h0'
     obtain ⟨r₂, hr₂, hw₂⟩ := hDual.2.2.2.1 (γ' 1) h1'
     have hall := ((he5 r₁ hr₁ r₂ hr₂ (γ' 0) ⟨hw₁, h0'⟩ (γ' 1) ⟨hw₂, h1'⟩).mp hlink').2.2
     rcases hall r hr hinc with hr_eq | hr_eq
     · subst hr_eq
-      have h0_cl : γ' 0 ∈ closure e'.1 := by rw [hcl']; exact mem_range_self 0
+      have h0_cl : γ' 0 ∈ closure e'.val := by rw [hcl']; exact mem_range_self 0
       exact mem_closure_iff.mp h0_cl r (region_isOpen hr) hw₁
     · subst hr_eq
-      have h1_cl : γ' 1 ∈ closure e'.1 := by rw [hcl']; exact mem_range_self 1
+      have h1_cl : γ' 1 ∈ closure e'.val := by rw [hcl']; exact mem_range_self 1
       exact mem_closure_iff.mp h1_cl r (region_isOpen hr) hw₂
 
 /-- One-way vertex-region incidence transposition: if `w ∈ closure r_dual`, then `v ∈ closure r`. -/
@@ -1004,7 +1006,7 @@ theorem IsDiscDualDrawing.mem_closure_region_of_mem_closure_dual (hS : IsClosedD
     let e : G.E := ⟨e₀, he₀⟩
     obtain ⟨_, he2, he3, he4, _⟩ := hedge e
     obtain ⟨⟨u₁, hu₁, u₂, hu₂, hlink, he_diff, _, _, _⟩, _⟩ :=
-      hDual.edge_half_regions hS he₀ (edgeEquiv e).2 he2 he3 he4
+      hDual.edge_half_regions hS he₀ (edgeEquiv e).property he2 he3 he4
     have hz_diff : z ∈ e₀ \ G_dual.U := ⟨hze₀, region_subset hr_dual hz_rd⟩
     rcases he_diff hz_diff with hzu₁ | hzu₂
     · have h_eq : r_dual = connectedComponentIn (univ \ G_dual.U) u₁ :=
@@ -1039,7 +1041,8 @@ theorem IsDiscDualDrawing.to_pair (hS : IsClosedDiscSpace S) {G G_dual : Drawing
       fun hw_cl => hDual.mem_closure_region_of_mem_closure_dual hS hv hr hw hr_dual hv_rd hw_cl⟩
   · intro e
     obtain ⟨he1, he2, he3, he4, he5⟩ := hedge e
-    exact ⟨he1, he2, he3, he5, (hDual.edge_half_regions hS e.2 (edgeEquiv e).2 he2 he3 he4).2⟩
+    exact ⟨he1, he2, he3, he5,
+        (hDual.edge_half_regions hS e.property (edgeEquiv e).property he2 he3 he4).2⟩
 
 /-- Symmetry of `IsDiscDualDrawingPair`. -/
 theorem IsDiscDualDrawingPair.symm {G G_dual : Drawing S}

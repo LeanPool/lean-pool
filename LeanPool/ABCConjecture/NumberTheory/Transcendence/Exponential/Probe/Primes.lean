@@ -13,6 +13,7 @@ import Mathlib.NumberTheory.Padics.Hensel
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Polynomial.Basic
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # The sparse prime input
@@ -206,7 +207,7 @@ theorem mass (hd : 0 < d) (k : ℕ) (m : ℕ → ℕ) (hm : Function.Injective m
   rw [Finset.filter_true_of_mem (fun p hp => (ht p hp).1)] at hs
   have hf (n : U) : m n ∈ Nat.factoredNumbers T := by
     refine Nat.mem_factoredNumbers.mpr ⟨(hm' n).1.ne', fun p hp => ?_⟩
-    exact Finset.mem_biUnion.mpr ⟨n, n.2, List.mem_toFinset.mpr hp⟩
+    exact Finset.mem_biUnion.mpr ⟨n, n.property, List.mem_toFinset.mpr hp⟩
   let e : U ↪ Nat.factoredNumbers T :=
     ⟨fun n => ⟨m n, hf n⟩, fun _ _ h => Subtype.ext (hm (congrArg Subtype.val h))⟩
   calc
@@ -284,16 +285,16 @@ theorem windows : Windows := by
     unfold a at hw
     rw [Finset.sum_const, nsmul_eq_mul, mul_le_mul_iff_left₀ (Real.exp_pos _)] at hw
     exact_mod_cast hw
-  let e : V ↪ Nat.Primes := ⟨fun p => ⟨p,(hT p (hVT p.2)).1⟩, fun _ _ h =>
+  let e : V ↪ Nat.Primes := ⟨fun p => ⟨p,(hT p (hVT p.property)).1⟩, fun _ _ h =>
     Subtype.ext (congrArg (fun p : Nat.Primes => p.val) h)⟩
   refine ⟨s, by omega, V.attach.map e, by simpa using hv, ?_⟩
   rintro p hp
   obtain ⟨p,-,rfl⟩ := Finset.mem_map.mp hp
-  obtain ⟨-,n,hn⟩ := hT p (hVT p.2)
+  obtain ⟨-,n,hn⟩ := hT p (hVT p.property)
   have hBp : B < p :=
     (Nat.cast_lt.mp ((le_max_left ..).trans_lt hL)).trans_le
-      (Finset.mem_filter.mp (Finset.mem_filter.mp p.2).1).2
-  refine ⟨hlog p.2, hgood (e p) hBp ((n+k : ℕ) : ℤ) ?_⟩
+      (Finset.mem_filter.mp (Finset.mem_filter.mp p.property).1).2
+  refine ⟨hlog p.property, hgood (e p) hBp ((n+k : ℕ) : ℤ) ?_⟩
   rw [← (hvals n).2.2]
   exact Int.natCast_dvd_natCast.mpr hn
 

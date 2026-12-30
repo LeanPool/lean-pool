@@ -190,7 +190,7 @@ theorem bigTwins_subset (V₂ : Finset (Finset α)) {d : ℕ} (c : (Fin d → V�
     bigTwins V₂ c ⊆ V₂ := by
   intro s hs
   obtain ⟨u, -, rfl⟩ := mem_map.1 hs
-  exact u.2
+  exact u.property
 
 theorem pickSide_sub_V₂ {V₁ : Finset α} {V₂ S : Finset (Finset α)} {A : α → Finset α → Bool}
     (hS : S ⊆ V₂) : pickSide V₁ V₂ S A ⊆ V₂ := by
@@ -248,7 +248,7 @@ theorem decodeV₂_map (V₂ : Finset (Finset α)) (x : List V₂) :
     simp, choiceCells_map_inr]
   induction x with
   | nil => rfl
-  | cons u x ih => simpa [u.2] using ih
+  | cons u x ih => simpa [u.property] using ih
 
 /-! ### One level and the recursion -/
 

@@ -96,12 +96,14 @@ theorem jointBellCorrelation_state_maximal_components (A B : VonNeumannAlgebra H
     (hcomm : Commuting A B) (φ ψ : StateSpace (jointAlgebra A B))
     {t : ℝ} (ht : 0 < t) (ht1 : t < 1)
     (hm : jointBellCorrelation A B
-      (fun T => t • φ.1 T + (1 - t) • ψ.1 T) = Real.sqrt 2) :
-    jointBellCorrelation A B φ.1 = Real.sqrt 2 ∧
-      jointBellCorrelation A B ψ.1 = Real.sqrt 2 := by
-  exact jointBellCorrelation_maximal_components A B φ.1 ψ.1 ht ht1
-    (jointBellValues_bddAbove_of_bound A B φ.1 ‖φ.1‖ (norm_nonneg _) (fun T => φ.1.le_opNorm T))
-    (jointBellValues_bddAbove_of_bound A B ψ.1 ‖ψ.1‖ (norm_nonneg _) (fun T => ψ.1.le_opNorm T))
+      (fun T => t • φ.val T + (1 - t) • ψ.val T) = Real.sqrt 2) :
+    jointBellCorrelation A B φ.val = Real.sqrt 2 ∧
+      jointBellCorrelation A B ψ.val = Real.sqrt 2 := by
+  exact jointBellCorrelation_maximal_components A B φ.val ψ.val ht ht1
+    (jointBellValues_bddAbove_of_bound A B φ.val ‖φ.val‖ (norm_nonneg _)
+        (fun T => φ.val.le_opNorm T))
+    (jointBellValues_bddAbove_of_bound A B ψ.val ‖ψ.val‖ (norm_nonneg _)
+        (fun T => ψ.val.le_opNorm T))
     (jointBellCorrelation_bounds A B hcomm φ).2
     (jointBellCorrelation_bounds A B hcomm ψ).2 hm
 

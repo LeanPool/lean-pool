@@ -35,8 +35,8 @@ variable (R : Type) [CommRing R] {X : Type u} [TopologicalSpace X]
 private theorem exists_compact_openImage
     (U : Set X) (K : Compacts X) (hK : (K : Set X) ⊆ U) :
     ∃ L : Compacts U,
-      openEmbeddingCompactImage (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)) L = K := by
-  let f : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
+      openEmbeddingCompactImage (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X)) L = K := by
+  let f : C(U, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hRange : (K : Set X) ⊆ Set.range f := by
     intro x hx
     exact ⟨⟨x, hK hx⟩, rfl⟩
@@ -53,11 +53,11 @@ private theorem exists_openExtension_of_representative
     (p : ℕ) (a : relativeSingularCohomology R ((K : Set X)ᶜ) p) :
     ∃ b : compactSupportCohomology R U p,
       compactSupportCohomologyOpenExtension R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)) hU.isOpenEmbedding_subtypeVal p b =
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X)) hU.isOpenEmbedding_subtypeVal p b =
           compactSupportCohomologyClass R X K p a := by
   obtain ⟨L, hL⟩ := exists_compact_openImage U K hK
   subst K
-  let f : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(U, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let J := openEmbeddingCohomologySupportPullback R f hU.isOpenEmbedding_subtypeVal L p
   let := isIso_openEmbeddingCohomologySupportPullback R f hU.isOpenEmbedding_subtypeVal L p
   refine ⟨compactSupportCohomologyClass R U L p (J a), ?_⟩
@@ -73,7 +73,7 @@ theorem compactSupportCohomology_exists_openExtension_of_directedCover
     (p : ℕ) (a : compactSupportCohomology R X p) :
     ∃ (i : ι) (b : compactSupportCohomology R (U i) p),
       compactSupportCohomologyOpenExtension R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X))
         (hU i).isOpenEmbedding_subtypeVal p b = a := by
   -- Capture the original compact support in one cover member.
   obtain ⟨K, c, hc⟩ := compactSupportCohomology_exists_representative R X p a
@@ -95,7 +95,7 @@ private theorem openExtension_eq_zero_of_support_relation
     (hzero : (compactSupportCohomologyFunctor R X p).map (homOfLE hKP)
       d = 0) :
     compactSupportCohomologyOpenExtension R (ContinuousMap.inclusion hUV)
-      (IsOpenEmbedding.inclusion hUV (hU.preimage continuous_subtype_val)) p
+      (IsOpenEmbedding.inclusion hUV (hU.preimage continuous_subtypeVal)) p
         (compactSupportCohomologyClass R U K p c) = 0 := by
   /- Lift the actual larger ambient compact control into V. Naturality of
   the same excision pullbacks transfers its zero relation to V before
@@ -106,7 +106,7 @@ private theorem openExtension_eq_zero_of_support_relation
   let g := ContinuousMap.subtypeVal V
   let j := ContinuousMap.inclusion hUV
   have hj : IsOpenEmbedding j :=
-    IsOpenEmbedding.inclusion hUV (hU.preimage continuous_subtype_val)
+    IsOpenEmbedding.inclusion hUV (hU.preimage continuous_subtypeVal)
   let L := openEmbeddingCompactImage j K
   let KX := openEmbeddingCompactImage f K
   have hLQ : L ≤ Q := by
@@ -165,7 +165,7 @@ theorem compactSupportCohomology_exists_openExtension_eq_zero_of_directedCover
       (hU i).isOpenEmbedding_subtypeVal p a = 0) :
     ∃ (j : ι) (hij : U i ⊆ U j),
       compactSupportCohomologyOpenExtension R (ContinuousMap.inclusion hij)
-        (IsOpenEmbedding.inclusion hij ((hU i).preimage continuous_subtype_val)) p a = 0 := by
+        (IsOpenEmbedding.inclusion hij ((hU i).preimage continuous_subtypeVal)) p a = 0 := by
   /- Detect the given zero in the original compact-support colimit. Its
   witnessing compact enlargement lies in a later open member, where
   the same excision square witnesses zero before ambient extension. -/
@@ -203,9 +203,9 @@ theorem compactSupportCohomology_exists_openExtension_eq_of_directedCover
           (hU j).isOpenEmbedding_subtypeVal p b) :
     ∃ (k : ι) (hik : U i ⊆ U k) (hjk : U j ⊆ U k),
       compactSupportCohomologyOpenExtension R (ContinuousMap.inclusion hik)
-        (IsOpenEmbedding.inclusion hik ((hU i).preimage continuous_subtype_val)) p a =
+        (IsOpenEmbedding.inclusion hik ((hU i).preimage continuous_subtypeVal)) p a =
       compactSupportCohomologyOpenExtension R (ContinuousMap.inclusion hjk)
-        (IsOpenEmbedding.inclusion hjk ((hU j).preimage continuous_subtype_val)) p b := by
+        (IsOpenEmbedding.inclusion hjk ((hU j).preimage continuous_subtypeVal)) p b := by
   /- Put both classes in one stage, apply the preceding zero-detection
   result to their difference, and use the specified extension composition
   to retain the original two inclusion maps. -/
@@ -213,11 +213,11 @@ theorem compactSupportCohomology_exists_openExtension_eq_of_directedCover
     (ContinuousMap.subtypeVal (U i)) (hU i).isOpenEmbedding_subtypeVal p
   let inc (i j : ι) (hij : U i ⊆ U j) := compactSupportCohomologyOpenExtension R
     (ContinuousMap.inclusion hij)
-      (IsOpenEmbedding.inclusion hij ((hU i).preimage continuous_subtype_val)) p
+      (IsOpenEmbedding.inclusion hij ((hU i).preimage continuous_subtypeVal)) p
   have hcomp (i j : ι) (hij : U i ⊆ U j) : inc i j hij ≫ ext j = ext i := by
     simpa only [ContinuousMap.subtypeVal_comp_inclusion] using
       (compactSupportCohomologyOpenExtension_comp R (ContinuousMap.inclusion hij)
-        (IsOpenEmbedding.inclusion hij ((hU i).preimage continuous_subtype_val))
+        (IsOpenEmbedding.inclusion hij ((hU i).preimage continuous_subtypeVal))
         (ContinuousMap.subtypeVal (U j)) (hU j).isOpenEmbedding_subtypeVal p).symm
   obtain ⟨k, hik, hjk⟩ := hdir i j
   have hzero : ext k (inc i k hik a - inc j k hjk b) = 0 := by
@@ -237,9 +237,9 @@ theorem compactSupportCohomology_exists_openExtension_eq_of_directedCover
       inc i k hik ≫ inc k l hkl = inc i l (hik.trans hkl) := by
     simpa only [ContinuousMap.inclusion_comp_inclusion] using
       (compactSupportCohomologyOpenExtension_comp R (ContinuousMap.inclusion hik)
-        (IsOpenEmbedding.inclusion hik ((hU i).preimage continuous_subtype_val))
+        (IsOpenEmbedding.inclusion hik ((hU i).preimage continuous_subtypeVal))
         (ContinuousMap.inclusion hkl)
-        (IsOpenEmbedding.inclusion hkl ((hU k).preimage continuous_subtype_val)) p).symm
+        (IsOpenEmbedding.inclusion hkl ((hU k).preimage continuous_subtypeVal)) p).symm
   have hi := congrArg (fun f ↦ f a) (hinc i k l hik hkl)
   have hj := congrArg (fun f ↦ f b) (hinc j k l hjk hkl)
   exact hi.symm.trans (hl.trans hj)

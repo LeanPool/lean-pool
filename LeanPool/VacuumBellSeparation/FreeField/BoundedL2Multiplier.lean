@@ -57,8 +57,8 @@ theorem boundedL2Multiplier_toLp (w : EuclideanSpace ℝ (Fin 3) → ℂ)
     (hw : MemLp w ⊤ volume) (ht : Function.HasTemperateGrowth w) (f : SpatialSchwartz) :
     boundedL2Multiplier w hw (f.toLp 2) = (SchwartzMap.smulLeftCLM ℂ w f).toLp 2 := by
   apply Lp.ext
-  filter_upwards [coeFn_boundedL2Multiplier w hw (f.toLp 2), f.coeFn_toLp 2,
-    (SchwartzMap.smulLeftCLM ℂ w f).coeFn_toLp 2] with x hx hfx hprod
+  filter_upwards [coeFn_boundedL2Multiplier w hw (f.toLp 2), f.coeFn_toLp two_ne_zero,
+    (SchwartzMap.smulLeftCLM ℂ w f).coeFn_toLp two_ne_zero] with x hx hfx hprod
   rw [hx, hfx, hprod, SchwartzMap.smulLeftCLM_apply_apply ht]
   rfl
 

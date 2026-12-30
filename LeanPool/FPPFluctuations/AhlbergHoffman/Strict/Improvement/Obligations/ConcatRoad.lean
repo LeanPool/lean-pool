@@ -80,11 +80,11 @@ theorem concatRoad
     (γ : Config → grid.Walk 0 z)
     (E₀ : Set Edge)
     (hγ : ∀ w : grid.Walk 0 z, MeasurableSet[MeasurableSpace.comap
-      (fun ω : Config => fun e : E₀ => ω e.1) inferInstance] {ω | γ ω = w})
+      (fun ω : Config => fun e : E₀ => ω e.val) inferInstance] {ω | γ ω = w})
     (hint : Integrable (fun ω : Config => ((walkCost ω (γ ω) : ℝ≥0) : ℝ)) P)
     (htrack : ∀ ω : Config, ∀ v ∈ (γ ω).support, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
       ‖frame ((1 / (n : ℝ)) • (toPlane v - θ • toPlane z))‖ ≤ r)
-    (hball : ∀ e ∈ E₀, ∀ v ∈ e.1, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+    (hball : ∀ e ∈ E₀, ∀ v ∈ e.val, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
       ‖frame ((1 / (n : ℝ)) • (toPlane v - θ • toPlane z))‖ ≤ 10) :
     ∃ R : AdmissibleRoad P n frame d r U, ∀ h : Plane →L[ℝ] ℝ,
       periodMean h R =

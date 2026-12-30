@@ -45,7 +45,7 @@ variable {M : Model 𝒯 parabolicSemigroup} {g : ParabolicSpace → ι → Para
 theorem kGammaRemG_apply_emb_zero_eq_integral_wnear (hK : KernelPair h r N) (hN : N' ≤ N)
     {P : PolynomialSector 𝒯 N'} (hM : M.IsPolyCompatible P) (I : (ι → ℝ) →ₗ[ℝ] (ι → ℝ))
     (hg : M.IsSmoothFunctionModelBelow g γ) (S : LayerSettingWNear M f γ η α Cf CPi CGam T)
-    {x : ParabolicSpace} (hx : x ∈ timeSlab T) (kk : PolyIndex N') (hkk : kk.1 = 0)
+    {x : ParabolicSpace} (hx : x ∈ timeSlab T) (kk : PolyIndex N') (hkk : kk.val = 0)
     (hI0 : I (f x) (P.emb kk) = 0) {H : ParabolicSpace → ℝ}
     (hH : ∀ z, z ≠ 0 → H z = ∑' n, scaledShell h n z + r z) :
     M.kGammaRemG h r P I γ f x (P.emb kk) =

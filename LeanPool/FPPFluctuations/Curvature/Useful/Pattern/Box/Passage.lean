@@ -75,7 +75,8 @@ theorem pattern_eventually_measure_inaccurate_passage_le (G : Measure ℝ≥0)
       ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P G →
         ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ s : Vertex 1,
           P {ω | ∃ u ∈ patBox N r s, ∃ w ∈ patBox N r s,
-            (N : ℝ) < |(passageTime ω u w : ℝ) - μ.1 (point w - point u)|} ≤ ENNReal.ofReal η := by
+            (N : ℝ) < |(passageTime ω u w : ℝ) - μ.val (point w - point u)|} ≤ ENNReal.ofReal
+                η := by
   obtain ⟨C, hC, htail⟩ := measure_abs_passageTime_sub_integral_gt_le G hW
   obtain ⟨A, hA, hmean⟩ := integral_passageTime_sub_timeConstant_bounds G hW
   obtain ⟨M, hM⟩ := pattern_eventually_mean_error_le r hA
@@ -101,7 +102,7 @@ theorem pattern_eventually_measure_inaccurate_passage_le (G : Measure ℝ≥0)
     rw [← mul_inv_cancel₀ hd.ne']
     exact mul_le_mul_of_nonneg_left hNd hd.le
   let E (u w : Vertex 1) := {ω : Config 1 |
-    (N : ℝ) < |(passageTime ω u w : ℝ) - μ.1 (point w - point u)|}
+    (N : ℝ) < |(passageTime ω u w : ℝ) - μ.val (point w - point u)|}
   have hE (u : Vertex 1) (hu : u ∈ patBox N r s) (w : Vertex 1) (hw : w ∈ patBox N r s) :
       P (E u w) ≤ ENNReal.ofReal (Real.exp (-(d * N))) := by
     by_cases huw : u = w
@@ -133,11 +134,11 @@ theorem pattern_eventually_measure_inaccurate_passage_le (G : Measure ℝ≥0)
     refine (measure_mono ?_).trans (htail P hP u w huw (d * N) hv)
     intro ω hω
     let m := ∫ ξ, (passageTime ξ u w : ℝ) ∂P
-    have hmd : |m - μ.1 (point w - point u)| ≤ N / 2 := by
+    have hmd : |m - μ.val (point w - point u)| ≤ N / 2 := by
       rw [abs_of_nonneg (sub_nonneg.mpr hlo)]
       linarith only [hhi, hh]
-    have htri := abs_sub_le ((passageTime ω u w : ℝ)) m (μ.1 (point w - point u))
-    change (N : ℝ) < |(passageTime ω u w : ℝ) - μ.1 (point w - point u)| at hω
+    have htri := abs_sub_le ((passageTime ω u w : ℝ)) m (μ.val (point w - point u))
+    change (N : ℝ) < |(passageTime ω u w : ℝ) - μ.val (point w - point u)| at hω
     change _ < |(passageTime ω u w : ℝ) - m|
     linarith only [htri, hmd, hthreshold, hω]
   refine (pattern_measure_box_pair_union_le P N r s E hE).trans ?_

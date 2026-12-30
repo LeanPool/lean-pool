@@ -45,7 +45,7 @@ theorem lower_log_certificate (k : ℕ) (s x : ℚ) (hs0 : 0 ≤ s) (hs1 : s ≤
   have hh := mul_le_mul (pow_le_pow_left₀ (Real.exp_pos _).le ha k) ht (Real.exp_pos _).le (by
     positivity)
   have v : Real.exp ((k : ℝ) + s) ≤ (x : ℝ) := by
-    rw [Real.exp_add, show (k : ℝ) = (k : ℝ) * 1 by ring, Real.exp_nat_mul]
+    rw [Real.exp_add, show (k : ℝ) = (k : ℝ) * 1 by ring, Real.exp_natCast_mul]
     exact hh.trans (by exact_mod_cast h)
   exact (Real.le_log_iff_exp_le ((Real.exp_pos _).trans_le v)).mpr v
 
@@ -60,7 +60,7 @@ theorem upper_log_certificate (k : ℕ) (s x : ℚ) (hx : 0 < x) (hs0 : 0 ≤ s)
     have : (0 : ℝ) ≤ s := by exact_mod_cast hs0
     unfold expPoly; push_cast; positivity
   apply (Real.log_le_iff_le_exp (by exact_mod_cast hx)).mpr
-  rw [Real.exp_add, show (k : ℝ) = (k : ℝ) * 1 by ring, Real.exp_nat_mul]
+  rw [Real.exp_add, show (k : ℝ) = (k : ℝ) * 1 by ring, Real.exp_natCast_mul]
   exact (show (x : ℝ) ≤ _ by exact_mod_cast h).trans
     (mul_le_mul (pow_le_pow_left₀ (by norm_num) ha k) ht he (by positivity))
 

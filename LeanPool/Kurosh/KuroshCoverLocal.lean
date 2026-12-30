@@ -91,53 +91,53 @@ noncomputable def coverCostarInv {ι : Type v}
           let l : H := quotientEdgeLabel G H ce.2.2
           let m : H := l * s
           let h₀ : H := treeKuroshProductToH G H q * m
-          have ht_target : t.1 • rawBassSerreEdgeDataTarget G r =
+          have ht_target : t.val • rawBassSerreEdgeDataTarget G r =
                 rawBassSerreEdgeDataTarget G fd := by
             calc
-              t.1 • rawBassSerreEdgeDataTarget G r =
-                  rawBassSerreEdgeDataTarget G (t.1 • r) := by
+              t.val • rawBassSerreEdgeDataTarget G r =
+                  rawBassSerreEdgeDataTarget G (t.val • r) := by
                     rw [rawBassSerreEdgeData_target_action]
               _ = rawBassSerreEdgeDataTarget G fd := by
                 rw [Internal.rawEdgeAlign_spec G H horbit]
-          have hm_target : m.1 • rawBassSerreEdgeDataTarget G r =
+          have hm_target : m.val • rawBassSerreEdgeDataTarget G r =
                 rawTreeRepresentative G H a := by
             dsimp [m]
             rw [mul_smul]
             exact quotientEdgeLabel_transport_coherent G H ce.2.2
-          have h0_target : h₀.1 • rawBassSerreEdgeDataTarget G r =
+          have h0_target : h₀.val • rawBassSerreEdgeDataTarget G r =
                 coverVertexMap G H ⟨a, c⟩ := by
             dsimp [h₀]
             rw [mul_smul, hm_target]
             rw [hc]
             exact (coverVertexMap_mk G H a q).symm
           have hu_target :
-                (h₀⁻¹ * t).1 • rawBassSerreEdgeDataTarget G r =
+                (h₀⁻¹ * t).val • rawBassSerreEdgeDataTarget G r =
                   rawBassSerreEdgeDataTarget G r := by
-            have hcoe : (h₀⁻¹ * t).1 = h₀.1⁻¹ * t.1 := rfl
+            have hcoe : (h₀⁻¹ * t).val = h₀.val⁻¹ * t.val := rfl
             rw [hcoe, mul_smul]
             rw [ht_target, rawBassSerreEdgeDataOf_target G f]
             rw [← h0_target]
-            change (h₀⁻¹).1 • (h₀.1 • rawBassSerreEdgeDataTarget G r) = _
+            change (h₀⁻¹).val • (h₀.val • rawBassSerreEdgeDataTarget G r) = _
             rw [smul_smul]
             simp
           have hv :
-                (m * (h₀⁻¹ * t) * m⁻¹).1 •
+                (m * (h₀⁻¹ * t) * m⁻¹).val •
                     rawTreeRepresentative G H a =
                   rawTreeRepresentative G H a := by
             rw [← hm_target]
-            have hcoe : (m * (h₀⁻¹ * t) * m⁻¹).1 =
-                m.1 * (h₀⁻¹ * t).1 * (m⁻¹).1 := rfl
+            have hcoe : (m * (h₀⁻¹ * t) * m⁻¹).val =
+                m.val * (h₀⁻¹ * t).val * (m⁻¹).val := rfl
             rw [hcoe]
             calc
-              (m.1 * (h₀⁻¹ * t).1 * (m⁻¹).1) •
-                    (m.1 • rawBassSerreEdgeDataTarget G r) =
-                  m.1 • ((h₀⁻¹ * t).1 •
-                    ((m⁻¹).1 • (m.1 • rawBassSerreEdgeDataTarget G r))) := by
+              (m.val * (h₀⁻¹ * t).val * (m⁻¹).val) •
+                    (m.val • rawBassSerreEdgeDataTarget G r) =
+                  m.val • ((h₀⁻¹ * t).val •
+                    ((m⁻¹).val • (m.val • rawBassSerreEdgeDataTarget G r))) := by
                       simp only [smul_smul, mul_assoc]
-              _ = m.1 • ((h₀⁻¹ * t).1 •
+              _ = m.val • ((h₀⁻¹ * t).val •
                     rawBassSerreEdgeDataTarget G r) := by
                       simp
-              _ = m.1 • rawBassSerreEdgeDataTarget G r := by
+              _ = m.val • rawBassSerreEdgeDataTarget G r := by
                       rw [hu_target]
           let k : treeVertexStabilizer G H a :=
             ⟨m * (h₀⁻¹ * t) * m⁻¹, hv⟩
@@ -223,7 +223,7 @@ theorem Internal.coverEdge_eq_of_target_val_eq {ι : Type v}
       (rawBassSerreOrbitQuiver.inst G H) a b}
     {f : @Quiver.Hom (RawBassSerreOrbitVertex G H)
       (rawBassSerreOrbitQuiver.inst G H) c d}
-    (h : b = d) (hv : e.1 = f.1) :
+    (h : b = d) (hv : e.val = f.val) :
     (⟨a, b, e⟩ : CoverEdge G H) = ⟨c, d, f⟩ := by
   rcases e with ⟨e, he⟩
   rcases f with ⟨f, hf⟩
@@ -245,42 +245,42 @@ theorem Internal.coverEdge_base_eq_of_map_data_eq_costar {ι : Type v}
     (e : @Quiver.Hom (CoverVertex G H) (coverQuiver G H) z x)
     (h : rawBassSerreEdgeDataOf G (coverEdgeMap G H d) =
       rawBassSerreEdgeDataOf G (coverEdgeMap G H e)) :
-    d.1.2 = e.1.2 := by
+    d.val.2 = e.val.2 := by
   let rd : rawBassSerreEdgeData G :=
-    quotientEdgeRawData G H d.1.2.2.2
+    quotientEdgeRawData G H d.val.2.2.2
   let re : rawBassSerreEdgeData G :=
-    quotientEdgeRawData G H e.1.2.2.2
-  let hd : H := treeKuroshProductToH G H d.1.1 *
-    quotientEdgeCoherentSourceAlign G H d.1.2.2.2
-  let he : H := treeKuroshProductToH G H e.1.1 *
-    quotientEdgeCoherentSourceAlign G H e.1.2.2.2
-  have hdata : hd.1 • rd = he.1 • re := by
+    quotientEdgeRawData G H e.val.2.2.2
+  let hd : H := treeKuroshProductToH G H d.val.1 *
+    quotientEdgeCoherentSourceAlign G H d.val.2.2.2
+  let he : H := treeKuroshProductToH G H e.val.1 *
+    quotientEdgeCoherentSourceAlign G H e.val.2.2.2
+  have hdata : hd.val • rd = he.val • re := by
     rw [Internal.coverEdgeMap_data G H d, Internal.coverEdgeMap_data G H e] at h
     simpa [hd, he, rd, re] using h
   have horbit : actionOrbitMk H (rawBassSerreEdgeData G) rd =
         actionOrbitMk H (rawBassSerreEdgeData G) re := by
-    have hdo : actionOrbitMk H (rawBassSerreEdgeData G) (hd.1 • rd) =
+    have hdo : actionOrbitMk H (rawBassSerreEdgeData G) (hd.val • rd) =
           actionOrbitMk H (rawBassSerreEdgeData G) rd := by
       rw [← Subgroup.smul_def hd, actionOrbitMk_smul]
-    have heo : actionOrbitMk H (rawBassSerreEdgeData G) (he.1 • re) =
+    have heo : actionOrbitMk H (rawBassSerreEdgeData G) (he.val • re) =
           actionOrbitMk H (rawBassSerreEdgeData G) re := by
       rw [← Subgroup.smul_def he, actionOrbitMk_smul]
     calc
       actionOrbitMk H (rawBassSerreEdgeData G) rd =
-          actionOrbitMk H (rawBassSerreEdgeData G) (hd.1 • rd) := hdo.symm
-      _ = actionOrbitMk H (rawBassSerreEdgeData G) (he.1 • re) :=
+          actionOrbitMk H (rawBassSerreEdgeData G) (hd.val • rd) := hdo.symm
+      _ = actionOrbitMk H (rawBassSerreEdgeData G) (he.val • re) :=
         congrArg (actionOrbitMk H (rawBassSerreEdgeData G)) hdata
       _ = actionOrbitMk H (rawBassSerreEdgeData G) re := heo
-  have hbase : d.1.2.2.2.1 = e.1.2.2.2.1 := by
+  have hbase : d.val.2.2.2.val = e.val.2.2.2.val := by
     calc
-      d.1.2.2.2.1 = rawBassSerreOrbitEdgeMk G H rd := by
+      d.val.2.2.2.val = rawBassSerreOrbitEdgeMk G H rd := by
         symm
-        exact quotientEdgeRawData_mk G H d.1.2.2.2
+        exact quotientEdgeRawData_mk G H d.val.2.2.2
       _ = rawBassSerreOrbitEdgeMk G H re := horbit
-      _ = e.1.2.2.2.1 := quotientEdgeRawData_mk G H e.1.2.2.2
-  have htarget : d.1.2.2.1 = e.1.2.2.1 := by
-    have hd' := congrArg Sigma.fst d.2.2
-    have he' := congrArg Sigma.fst e.2.2
+      _ = e.val.2.2.2.val := quotientEdgeRawData_mk G H e.val.2.2.2
+  have htarget : d.val.2.2.1 = e.val.2.2.1 := by
+    have hd' := congrArg Sigma.fst d.property.2
+    have he' := congrArg Sigma.fst e.property.2
     exact hd'.trans he'.symm
   exact Internal.coverEdge_eq_of_target_val_eq G H htarget hbase
 
@@ -315,66 +315,66 @@ theorem Internal.coverEdge_pair_eq_of_map_data_eq_costar {ι : Type v}
     (e : @Quiver.Hom (CoverVertex G H) (coverQuiver G H) z x)
     (h : rawBassSerreEdgeDataOf G (coverEdgeMap G H d) =
       rawBassSerreEdgeDataOf G (coverEdgeMap G H e)) :
-    d.1 = e.1 := by
-  have hce : d.1.2 = e.1.2 :=
+    d.val = e.val := by
+  have hce : d.val.2 = e.val.2 :=
     Internal.coverEdge_base_eq_of_map_data_eq_costar G H x d e h
-  have hr : quotientEdgeRawData G H d.1.2.2.2 =
-        quotientEdgeRawData G H e.1.2.2.2 := by
+  have hr : quotientEdgeRawData G H d.val.2.2.2 =
+        quotientEdgeRawData G H e.val.2.2.2 := by
     exact congrArg (fun ce : CoverEdge G H =>
       quotientEdgeRawData G H ce.2.2) hce
-  have hsa : quotientEdgeCoherentSourceAlign G H d.1.2.2.2 =
-        quotientEdgeCoherentSourceAlign G H e.1.2.2.2 := by
+  have hsa : quotientEdgeCoherentSourceAlign G H d.val.2.2.2 =
+        quotientEdgeCoherentSourceAlign G H e.val.2.2.2 := by
     exact congrArg (fun ce : CoverEdge G H =>
       quotientEdgeCoherentSourceAlign G H ce.2.2) hce
   let rd : rawBassSerreEdgeData G :=
-    quotientEdgeRawData G H d.1.2.2.2
+    quotientEdgeRawData G H d.val.2.2.2
   let re : rawBassSerreEdgeData G :=
-    quotientEdgeRawData G H e.1.2.2.2
-  let hd : H := treeKuroshProductToH G H d.1.1 *
-    quotientEdgeCoherentSourceAlign G H d.1.2.2.2
-  let he : H := treeKuroshProductToH G H e.1.1 *
-    quotientEdgeCoherentSourceAlign G H e.1.2.2.2
-  have hdata : hd.1 • rd = he.1 • re := by
+    quotientEdgeRawData G H e.val.2.2.2
+  let hd : H := treeKuroshProductToH G H d.val.1 *
+    quotientEdgeCoherentSourceAlign G H d.val.2.2.2
+  let he : H := treeKuroshProductToH G H e.val.1 *
+    quotientEdgeCoherentSourceAlign G H e.val.2.2.2
+  have hdata : hd.val • rd = he.val • re := by
     rw [Internal.coverEdgeMap_data G H d, Internal.coverEdgeMap_data G H e] at h
     simpa [hd, he, rd, re] using h
-  have hdata' : hd.1 • re = he.1 • re := by
+  have hdata' : hd.val • re = he.val • re := by
     simpa [rd, re, hr] using hdata
   have hde : hd = he := Internal.rawBassSerreEdgeData_action_injective
     G H re hdata'
-  have hphi : treeKuroshProductToH G H d.1.1 =
-        treeKuroshProductToH G H e.1.1 := by
+  have hphi : treeKuroshProductToH G H d.val.1 =
+        treeKuroshProductToH G H e.val.1 := by
     have hcoe := congrArg Subtype.val hde
-    change (treeKuroshProductToH G H d.1.1).1 *
-          (quotientEdgeCoherentSourceAlign G H d.1.2.2.2).1 =
-          (treeKuroshProductToH G H e.1.1).1 *
-          (quotientEdgeCoherentSourceAlign G H e.1.2.2.2).1 at hcoe
+    change (treeKuroshProductToH G H d.val.1).val *
+          (quotientEdgeCoherentSourceAlign G H d.val.2.2.2).val =
+          (treeKuroshProductToH G H e.val.1).val *
+          (quotientEdgeCoherentSourceAlign G H e.val.2.2.2).val at hcoe
     rw [hsa] at hcoe
     exact Subtype.ext (mul_right_cancel hcoe)
   have hcoset := Internal.coverTarget_coset_eq_of_edge_eq G H hce
-    (he := d.2.2) (hf := e.2.2)
+    (he := d.property.2) (hf := e.property.2)
   rcases (rightCosetMk_eq_iff
-    (MonoidHom.range (treeKuroshVertexInclusion G H d.1.2.2.1)) _ _).1
+    (MonoidHom.range (treeKuroshVertexInclusion G H d.val.2.2.1)) _ _).1
       hcoset with ⟨k, hpk⟩
   rcases k.property with ⟨kk, hkk⟩
-  have hpk' : d.1.1 * (coverEdgeLetter G H d.1.2)⁻¹ *
-        (k : CoverSource G H) = e.1.1 *
-        (coverEdgeLetter G H d.1.2)⁻¹ := by
+  have hpk' : d.val.1 * (coverEdgeLetter G H d.val.2)⁻¹ *
+        (k : CoverSource G H) = e.val.1 *
+        (coverEdgeLetter G H d.val.2)⁻¹ := by
     simpa [hce] using hpk
-  let L : CoverSource G H := coverEdgeLetter G H d.1.2
-  have hprod : treeKuroshProductToH G H d.1.1 *
+  let L : CoverSource G H := coverEdgeLetter G H d.val.2
+  have hprod : treeKuroshProductToH G H d.val.1 *
         (treeKuroshProductToH G H L)⁻¹ *
         treeKuroshProductToH G H (k : CoverSource G H) =
-      treeKuroshProductToH G H e.1.1 *
+      treeKuroshProductToH G H e.val.1 *
         (treeKuroshProductToH G H L)⁻¹ := by
     simpa only [L, map_mul, map_inv] using congrArg
       (treeKuroshProductToH G H) hpk'
   have hkl : (treeKuroshProductToH G H L)⁻¹ *
         treeKuroshProductToH G H (k : CoverSource G H) =
       (treeKuroshProductToH G H L)⁻¹ := by
-    have hprod' : treeKuroshProductToH G H d.1.1 *
+    have hprod' : treeKuroshProductToH G H d.val.1 *
           ((treeKuroshProductToH G H L)⁻¹ *
             treeKuroshProductToH G H (k : CoverSource G H)) =
-        treeKuroshProductToH G H d.1.1 *
+        treeKuroshProductToH G H d.val.1 *
           (treeKuroshProductToH G H L)⁻¹ := by
       simpa [hphi, mul_assoc] using hprod
     exact mul_left_cancel hprod'
@@ -386,17 +386,17 @@ theorem Internal.coverEdge_pair_eq_of_map_data_eq_costar {ι : Type v}
     apply Subtype.ext
     calc
       (kk : H) = treeKuroshProductToH G H
-          (treeKuroshVertexInclusion G H d.1.2.2.1 kk) :=
-        (treeKuroshProductToH_vertex G H d.1.2.2.1 kk).symm
+          (treeKuroshVertexInclusion G H d.val.2.2.1 kk) :=
+        (treeKuroshProductToH_vertex G H d.val.2.2.1 kk).symm
       _ = treeKuroshProductToH G H (k : CoverSource G H) := by rw [hkk]
       _ = 1 := hkphi
   have hk1 : (k : CoverSource G H) = 1 := by
     calc
-      (k : CoverSource G H) = treeKuroshVertexInclusion G H d.1.2.2.1 kk := hkk.symm
-      _ = treeKuroshVertexInclusion G H d.1.2.2.1 1 := by rw [hkk1]
+      (k : CoverSource G H) = treeKuroshVertexInclusion G H d.val.2.2.1 kk := hkk.symm
+      _ = treeKuroshVertexInclusion G H d.val.2.2.1 1 := by rw [hkk1]
       _ = 1 := by simp
-  have hp : d.1.1 = e.1.1 := by
-    have hpeq : d.1.1 * L⁻¹ = e.1.1 * L⁻¹ := by
+  have hp : d.val.1 = e.val.1 := by
+    have hpeq : d.val.1 * L⁻¹ = e.val.1 * L⁻¹ := by
       simpa [L, hk1] using hpk'
     exact mul_right_cancel hpeq
   exact Prod.ext hp hce
@@ -406,11 +406,11 @@ theorem Internal.coverCostar_eq_of_pair_eq {ι : Type v}
     {x y z : CoverVertex G H}
     (d : @Quiver.Hom (CoverVertex G H) (coverQuiver G H) y x)
     (e : @Quiver.Hom (CoverVertex G H) (coverQuiver G H) z x)
-    (hp : d.1 = e.1) :
+    (hp : d.val = e.val) :
     (⟨y, d⟩ : Quiver.Costar x) = ⟨z, e⟩ := by
-  have hyz : y = z := d.2.1.symm.trans
+  have hyz : y = z := d.property.1.symm.trans
       ((congrArg (fun pe : CoverSource G H × CoverEdge G H =>
-        coverEdgeSource G H pe) hp).trans e.2.1)
+        coverEdgeSource G H pe) hp).trans e.property.1)
   apply Sigma.ext hyz
   cases hyz
   exact heq_of_eq (Subtype.ext hp)

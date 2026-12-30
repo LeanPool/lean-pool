@@ -146,7 +146,7 @@ def RawCopiedEnergyPathsStatement : Prop :=
   ∀ (ν ρ a b : ℝ) (v : ℝ → Vec 2 → Vec 2), 0 < ν → 0 < ρ → a ≤ b →
     Providers.WeakGen.Comparison.TorusDriftData ν ρ a b v Kmax →
   ∀ A : ∀ x y : ι × Fin (H + 1), (d : admissibleOrders K D x y) → ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h y.1)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h y.1)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h x.1)),
     (∀ x y d, coefficientSeminorm ρ (K x) a b (A x y d) ≠ ⊤) →
     (∀ x y d, Measurable (fun p : Set.Icc a b × Vec 2 => A x y d p.1 p.2)) →
@@ -234,7 +234,7 @@ section CopyFacts
 variable {X : Type*} [AddCommGroup X] [Module ℝ X]
   {ν a b : ℝ} {v : ℝ → Vec 2 → Vec 2} {D : ℕ} {K : ι × Fin (H + 1) → ℕ}
   {A : ∀ (x y : ι × Fin (H + 1)) (d : admissibleOrders K D x y), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h y.1)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h y.1)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h x.1))}
   (J : X → ∀ x : ι × Fin (H + 1), TorusHk (K x) (h x.1))
   (L : X →ₗ[ℝ] (∀ x : ι × Fin (H + 1), ℝ → TorusHk (K x) (h x.1)))
@@ -453,7 +453,7 @@ theorem raw_solution_copy_dissipation {H D : ℕ}
     (hab : a ≤ b) (hd : TorusDriftData ν ρ a b v Kmax) (hD : 2 ≤ D)
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (A : ∀ x y : ι × Fin (H + 1), (d : admissibleOrders Kc D x y) → ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h y.1)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h y.1)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h x.1)))
     (hfinite : ∀ x y d, coefficientSeminorm ρ (Kc x) a b (A x y d) ≠ ⊤)
     (hmeas : ∀ x y d, Measurable (fun p : Set.Icc a b × Vec 2 => A x y d p.1 p.2))

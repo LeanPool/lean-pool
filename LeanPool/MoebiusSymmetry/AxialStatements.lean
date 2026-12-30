@@ -75,7 +75,7 @@ lemma coeff_antiSwap (a : ℂ) (P : BPoly) (i j : ℕ) :
         rw [M1.exponent_inj] at he
         apply h
         rw [M1.exponent_self s, he.1, he.2]
-      simp [h, h']
+      simp [Ne.symm h, h'.symm]
   | add p q hp hq =>
     rw [map_add, M1.coeff_add', M1.coeff_add', hp, hq]
     ring

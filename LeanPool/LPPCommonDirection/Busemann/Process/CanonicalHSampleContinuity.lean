@@ -114,7 +114,7 @@ private theorem ae_sample_limits_from_left
   · obtain ⟨hs₀, hs₀side, hs₀lim⟩ := hExists
     have hs₀first : Tendsto (fun n => (hs₀ n).val.1) atTop
         (𝓝 d.val.val.1) :=
-      ((continuous_fst.comp continuous_subtype_val).tendsto d.val).comp hs₀lim
+      ((continuous_fst.comp continuous_subtypeVal).tendsto d.val).comp hs₀lim
     obtain ⟨φ, hφinc⟩ := strictMono_subseq_of_below_tendsto
       (fun n => (hs₀ n).val.1) d.val.val.1
       (fun n => (hs₀side n).2) hs₀first
@@ -145,7 +145,7 @@ private theorem ae_sample_limits_from_left
     intro x y hs hhsSide hhsLim
     have hhsFirst : Tendsto (fun n => (hs n).val.1) atTop
         (𝓝 d.val.val.1) :=
-      ((continuous_fst.comp continuous_subtype_val).tendsto d.val).comp hhsLim
+      ((continuous_fst.comp continuous_subtypeVal).tendsto d.val).comp hhsLim
     have hEast (z : Lattice) : Tendsto
         (fun n => C (hs n) z (z + ((1 : ℤ), (0 : ℤ))) ω) atTop
         (𝓝 (C d.val z (z + ((1 : ℤ), (0 : ℤ))) ω)) := by
@@ -252,7 +252,7 @@ private theorem ae_sample_limits_from_right
   · obtain ⟨hs₀, hs₀side, hs₀lim⟩ := hExists
     have hs₀first : Tendsto (fun n => (hs₀ n).val.1) atTop
         (𝓝 d.val.val.1) :=
-      ((continuous_fst.comp continuous_subtype_val).tendsto d.val).comp hs₀lim
+      ((continuous_fst.comp continuous_subtypeVal).tendsto d.val).comp hs₀lim
     obtain ⟨φ, hφinc⟩ := strictMono_subseq_of_below_tendsto
       (fun n => -((hs₀ n).val.1)) (-d.val.val.1)
       (fun n => neg_lt_neg (hs₀side n).2) hs₀first.neg
@@ -285,7 +285,7 @@ private theorem ae_sample_limits_from_right
     intro x y hs hhsSide hhsLim
     have hhsFirst : Tendsto (fun n => (hs n).val.1) atTop
         (𝓝 d.val.val.1) :=
-      ((continuous_fst.comp continuous_subtype_val).tendsto d.val).comp hhsLim
+      ((continuous_fst.comp continuous_subtypeVal).tendsto d.val).comp hhsLim
     have hEast (z : Lattice) : Tendsto
         (fun n => C (hs n) z (z + ((1 : ℤ), (0 : ℤ))) ω) atTop
         (𝓝 (C d.val z (z + ((1 : ℤ), (0 : ℤ))) ω)) := by
@@ -445,7 +445,7 @@ theorem ae_canonical_field_sided_continuous_on_countable_sample
       ∀ᵐ ω ∂P, ∀ x y : Lattice,
         Tendsto (fun n => C (F n) x y ω) atTop (𝓝 (C d x y ω)) := by
     have hPair : Tendsto (fun n => (F n).val) atTop (𝓝 d.val) :=
-      continuous_subtype_val.tendsto d |>.comp hFlim
+      continuous_subtypeVal.tendsto d |>.comp hFlim
     obtain ⟨L, hL, hLforward, hLcoal, hLtilt, hLlim, _hLL1, _hLEast, _hLNorth⟩ :=
       exists_forward_coalescing_monotone_cocycle_limit
         μ hμ hmoment (fun n => C (F n)) (fun n => hGen (F n))

@@ -49,9 +49,9 @@ theorem brownian_on_full_event
     ⟨fun t => (ℱ t).comap Subtype.val,
       fun _ _ h => MeasurableSpace.comap_mono (ℱ.mono h),
       fun t => MeasurableSpace.comap_mono (ℱ.le t)⟩
-  have he := MeasurableEmbedding.subtype_coe hS
+  have he := MeasurableEmbedding.subtypeVal hS
   have hmp : MeasurePreserving (Subtype.val : S → Ω) (P.comap Subtype.val) P := by
-    refine ⟨measurable_subtype_coe, ?_⟩
+    refine ⟨measurable_subtypeVal, ?_⟩
     rw [he.map_comap, Subtype.range_coe, Measure.restrict_eq_self_of_ae_mem hfull]
   have hprob : IsProbabilityMeasure (P.comap (Subtype.val : S → Ω)) :=
     he.isProbabilityMeasure_comap (by simpa only [Subtype.range_coe] using hfull)
@@ -65,7 +65,7 @@ theorem brownian_on_full_event
   · intro s t hst
     have hm : Measurable (fun ω => B t ω - B s ω) :=
       ((hB.adapted t).mono (ℱ.le _) le_rfl).sub ((hB.adapted s).mono (ℱ.le _) le_rfl)
-    have hi := indep_comap_measurePreserving hm.comap_le (ℱ.le s.1) hmp
+    have hi := indep_comap_measurePreserving hm.comap_le (ℱ.le s.val) hmp
       (hB.indep_past s t hst)
     rw [MeasurableSpace.comap_comp] at hi
     exact hi

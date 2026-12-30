@@ -187,7 +187,7 @@ theorem gBall_row_adjoint_mem (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.Ma
   rw [← ContinuousLinearMap.comp_apply ((fp.ballFamT l s mb G j p).proj u.1),
     fp.ballFamT_cell l s mb G j p hu, fp.relabel_ballCell l s mb G j p hu]
   exact mainRange_mono A.G fp.Mc (bf.origCols l) s u le_rfl
-    (fun t ht => fp.bmask_pad_mono u G j (show (p : ℕ) + 1 ≤ fp.P from p.2) t ht)
+    (fun t ht => fp.bmask_pad_mono u G j (show (p : ℕ) + 1 ≤ fp.P from p.isLt) t ht)
     (Submodule.starProjection_apply_mem _ _)
 
 end ActiveSetup.BasicFamilies.FamParams
@@ -257,13 +257,13 @@ theorem liftConst_le_G0 (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudg
     have! h1 : (40 : ℝ) ≤ Real.exp 1 ^ 4 :=
       le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) (by linarith [Real.exp_one_gt_d9] :
         (2.7 : ℝ) ≤ Real.exp 1) 4)
-    rw [← Real.exp_nat_mul] at h1
+    rw [← Real.exp_natCast_mul] at h1
     refine h1.trans (Real.exp_le_exp.mpr ?_)
     push_cast; nlinarith only [hX1]
   have! hexp : E1 ^ 2 * E4 * Real.exp (4 * X ^ 2) =
       Real.exp ((6144 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + 4) * X ^ 2) := by
     simp only [E1, E4]
-    rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add, hK1]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add, hK1]
     congr 1; push_cast; ring
   calc 2 * ((1 + τ * N * A.colBudget ^ 2) * (5 * c * compression1 (bf.mainTree fp.Mc s mb) ^ 2) *
         compressionC (bf.mainTree fp.Mc s mb) ls.length ^ 2 *

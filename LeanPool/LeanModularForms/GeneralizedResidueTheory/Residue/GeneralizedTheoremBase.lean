@@ -190,7 +190,7 @@ lemma cauchyPrincipalValueOn_singular_sum (S0 : Finset ℂ) (f : ℂ → ℂ)
       sub_zero, false_and,
         exists_const, ↓reduceIte, tendsto_const_nhds_iff, exists_eq']
   · have hS0_nonempty : S0.Nonempty :=
-      Finset.nonempty_iff_ne_empty.mpr hS0_empty
+      Finset.ne_empty_iff_nonempty.mp hS0_empty
     unfold CauchyPrincipalValueExistsOn
     exact CompleteSpace.complete
       (cpv_cauchy_of_sum_and_regular S0 f γ hS0_nonempty hPV_each hg_reg_cont)

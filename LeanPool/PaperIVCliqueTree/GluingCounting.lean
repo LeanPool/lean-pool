@@ -33,7 +33,7 @@ theorem union_piece_edges :
     rcases Finset.mem_union.mp he with he | he <;> exact (Finset.mem_filter.mp he).1
   · intro he
     induction e using Sym2.inductionOn with
-    | hf u v =>
+    | mk u v =>
       have huv : G.Adj u v := SimpleGraph.mem_edgeFinset.mp he
       rcases h.edge_in_piece huv with ⟨hu, hv⟩ | ⟨hu, hv⟩
       · apply Finset.mem_union.mpr

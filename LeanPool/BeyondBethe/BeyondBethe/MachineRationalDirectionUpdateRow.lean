@@ -286,7 +286,7 @@ theorem machineRationalDirectionUpdateRowCode_mem_FP :
 @[simp] theorem machineDirectionRowNormSqRawCode_encode {d : ℕ}
     (b : Fin d → ℚ) (i : Fin d) :
     machineDirectionRowNormSqRawCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (pair (List.replicate d true) (pair d.bits
             (rationalFiniteVectorCode b)))) =
       rawRatBinaryCode (rawDirectionNormSq b) := by
@@ -299,7 +299,7 @@ theorem machineRationalDirectionUpdateRowCode_mem_FP :
 @[simp] theorem machineDirectionRowGapRawCode_encode {d : ℕ}
     (b : Fin d → ℚ) (i : Fin d) :
     machineDirectionRowGapRawCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (pair (List.replicate d true)
             (pair d.bits (rationalFiniteVectorCode b)))) =
       rawRatBinaryCode (rawDirectionGap d) := by
@@ -315,7 +315,7 @@ theorem machineRationalDirectionUpdateRowCode_mem_FP :
 @[simp] theorem machineDirectionRowCoefficientRawCode_encode {d : ℕ}
     (b : Fin d → ℚ) (i : Fin d) :
     machineDirectionRowCoefficientRawCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (pair (List.replicate d true)
             (pair d.bits (rationalFiniteVectorCode b)))) =
       rawRatBinaryCode (rawDirectionCoefficient b) := by
@@ -328,7 +328,7 @@ theorem machineRationalDirectionUpdateRowCode_mem_FP :
 @[simp] theorem machineDirectionRowBEntry_encode {d : ℕ}
     (b : Fin d → ℚ) (i : Fin d) :
     machineDirectionRowBEntry
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (pair (List.replicate d true)
             (pair d.bits (rationalFiniteVectorCode b)))) =
       rationalEntryBinaryCode (b i) := by
@@ -344,7 +344,7 @@ theorem machineRationalDirectionUpdateRowCode_mem_FP :
 @[simp] theorem machineDirectionRowScaleRawCode_encode {d : ℕ}
     (b : Fin d → ℚ) (i : Fin d) :
     machineDirectionRowScaleRawCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (pair (List.replicate d true)
             (pair d.bits (rationalFiniteVectorCode b)))) =
       rawRatBinaryCode (rawDirectionRowScale b i) := by
@@ -357,7 +357,7 @@ theorem machineRationalDirectionUpdateRowCode_mem_FP :
 @[simp] theorem machineDirectionRowScaledVectorCode_encode {d : ℕ}
     (b : Fin d → ℚ) (i : Fin d) :
     machineDirectionRowScaledVectorCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (pair (List.replicate d true)
             (pair d.bits (rationalFiniteVectorCode b)))) =
       rationalFiniteVectorCode
@@ -371,7 +371,7 @@ theorem machineRationalDirectionUpdateRowCode_mem_FP :
 @[simp] theorem machineDirectionRowDiagonalCode_encode {d : ℕ}
     (b : Fin d → ℚ) (i : Fin d) :
     machineDirectionRowDiagonalCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (pair (List.replicate d true)
             (pair d.bits (rationalFiniteVectorCode b)))) =
       rationalFiniteVectorCode
@@ -387,21 +387,21 @@ theorem machineRationalDirectionUpdateRowCode_mem_FP :
   change machineListUpdate
       (machineListUpdateCanonicalInput rationalEntryBinaryCode
         (List.ofFn (fun _ : Fin d ↦ (0 : ℚ)))
-        (rationalEllipsoidPerpScale d) i.1) = _
+        (rationalEllipsoidPerpScale d) i.val) = _
   rw [machineListUpdate_binaryListCode]
   · rw [rationalFiniteVectorCode]
     congr 1
     apply List.ext_getElem
     · simp
     · intro j hjLeft hjRight
-      by_cases hji : j = i.1
+      by_cases hji : j = i.val
       · subst j
         simp [rationalDirectionDiagonalRow]
       · have hfin : i ≠ ⟨j, by simpa using! hjRight⟩ := by
           intro h
           apply hji
           exact (congrArg Fin.val h).symm
-        have hij : i.1 ≠ j := Ne.symm hji
+        have hij : i.val ≠ j := Ne.symm hji
         simp [hij, rationalDirectionDiagonalRow, hfin]
   · simp
 
@@ -420,7 +420,7 @@ theorem rationalDirectionUpdateRow_eq {d : ℕ}
 @[simp] theorem machineRationalDirectionUpdateRowCode_encode {d : ℕ}
     (b : Fin d → ℚ) (i : Fin d) :
     machineRationalDirectionUpdateRowCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (pair (List.replicate d true)
             (pair d.bits (rationalFiniteVectorCode b)))) =
       rationalFiniteVectorCode

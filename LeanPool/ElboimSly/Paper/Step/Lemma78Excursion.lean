@@ -68,6 +68,33 @@ theorem step78_card_le {Tn : ℝ} (_hT0 : 0 ≤ Tn) {n : ℕ} (hT : Tn ≤ (4 : 
   have h2 : (1 : ℝ) ≤ (10 / 9 : ℝ) ^ n := one_le_pow₀ (by norm_num)
   linarith
 
+private theorem step78_bracketS_bound {d n card : ℕ} {β C42 L Tn : ℝ}
+    (hC42 : 0 < C42) (hβ : 0 < β) (hL : 0 ≤ L) (hT0 : 0 ≤ Tn) (hT : Tn ≤ (4 : ℝ) ^ n)
+    (hcard : (card : ℝ) ≤ Tn / (3.6 : ℝ) ^ n + 1) :
+    ENNReal.ofReal (2 * (β ^ 2)⁻¹) + ENNReal.ofReal (C42 * L ^ (-(1 : ℝ) / 30)) +
+        (ENNReal.ofReal (Real.exp (-(((n - 1 : ℕ) : ℝ) ^ 2))) +
+          (card : ℝ≥0∞) * ENNReal.ofReal (ElboimSly.Brownian.Cfar d *
+            (3 * (19 / 10 : ℝ) ^ n / Real.sqrt ((389 / 100 : ℝ) ^ n)) ^ (d - 2))) ≤
+      ENNReal.ofReal (step78BracketS d C42 β n L) := by
+  have hcardE : (card : ℝ≥0∞) ≤ ENNReal.ofReal (2 * (10 / 9 : ℝ) ^ n) := by
+    rw [← ENNReal.ofReal_natCast]
+    exact ENNReal.ofReal_le_ofReal (step78_card_le hT0 hT hcard)
+  have hCf := ElboimSly.Brownian.Cfar_pos d
+  unfold step78BracketS
+  have hA : 0 ≤ ElboimSly.Brownian.Cfar d *
+      (3 * (19 / 10 : ℝ) ^ n / Real.sqrt ((389 / 100 : ℝ) ^ n)) ^ (d - 2) := by positivity
+  have hb : 0 ≤ C42 * L ^ (-(1 : ℝ) / 30) := by positivity
+  calc _ ≤ ENNReal.ofReal (2 * (β ^ 2)⁻¹) + ENNReal.ofReal (C42 * L ^ (-(1 : ℝ) / 30)) +
+        (ENNReal.ofReal (Real.exp (-(((n - 1 : ℕ) : ℝ) ^ 2))) +
+          ENNReal.ofReal (2 * (10 / 9 : ℝ) ^ n) * ENNReal.ofReal (ElboimSly.Brownian.Cfar d *
+            (3 * (19 / 10 : ℝ) ^ n / Real.sqrt ((389 / 100 : ℝ) ^ n)) ^ (d - 2))) := by
+        gcongr
+    _ = _ := by
+        rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_add (by positivity)
+          (by positivity), ← ENNReal.ofReal_add (by positivity) (by positivity),
+          ← ENNReal.ofReal_add (by positivity) (by positivity)]
+        congr 1; ring
+
 /-- The fresh walk `R(ω) = (regenWalk of the slices of N'')` is a.e. measurable. -/
 theorem step78_aemeasurable_regen {d : ℕ} {β : ℝ} [Fact (0 < β)] {Ω : Type*}
     [MeasurableSpace Ω] {Pr : Measure Ω} {N'' : Ω → Measure (ℕ × RingSpace d β)}
@@ -231,7 +258,7 @@ theorem step78_excursion (hd : 5 ≤ d) :
     have hgood : CycGood (cycNgood N ω) := cycGood_cycNgood N ω
     set w1 : ℝ → Fin d → ℤ := fun s => cycWalk (cycSlice () (cycNgood N ω)) 0 0 s with hw1
     have hcyc : IsCyclicPath w1 := isCyclicPath_cycWalk (hgood ())
-    have hT0 : (0 : ℝ) ≤ Tn := Tn.2
+    have hT0 : (0 : ℝ) ≤ Tn := Tn.val_nonneg
     have hτ' := hτhat
     unfold heavyTauHat heavyTauCheck at hτ'
     simp only [lt_min_iff] at hτ'
@@ -252,28 +279,9 @@ theorem step78_excursion (hd : 5 ≤ d) :
       fun r' hr' => step78_count_V hd ht1 ht4 hHT hcyc hT0 hj hτ (D.w r ω) hL3 hL4 hr'
     obtain ⟨Zc, hcov, hcard⟩ := step78_cover_V hT0 hosc
     have hlaw := Hb β n₁ n t₀ hreg hβ14 hβ4 hN₀ hL1 hL2 (D.w r ω) (D.V ω) hfar' hcnt Zc hcov
-    have hcardE : (Zc.card : ℝ≥0∞) ≤ ENNReal.ofReal (2 * (10 / 9 : ℝ) ^ n) := by
-      rw [← ENNReal.ofReal_natCast]
-      exact ENNReal.ofReal_le_ofReal (step78_card_le hT0 hTn.le hcard)
-    have hCf := ElboimSly.Brownian.Cfar_pos d
-    refine hlaw.trans ?_
-    unfold step78BracketS
-    have hA : 0 ≤ ElboimSly.Brownian.Cfar d *
-        (3 * (19 / 10 : ℝ) ^ n / Real.sqrt ((389 / 100 : ℝ) ^ n)) ^ (d - 2) := by positivity
-    have hb : 0 ≤ C42 * L ^ (-(1 : ℝ) / 30) := by positivity
-    calc _ ≤ ENNReal.ofReal (2 * (β ^ 2)⁻¹) + ENNReal.ofReal (C42 * L ^ (-(1 : ℝ) / 30)) +
-          (ENNReal.ofReal (Real.exp (-(((n - 1 : ℕ) : ℝ) ^ 2))) +
-            ENNReal.ofReal (2 * (10 / 9 : ℝ) ^ n) * ENNReal.ofReal (ElboimSly.Brownian.Cfar d *
-              (3 * (19 / 10 : ℝ) ^ n / Real.sqrt ((389 / 100 : ℝ) ^ n)) ^ (d - 2))) := by
-          gcongr
-      _ = _ := by
-          rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_add (by positivity)
-            (by positivity), ← ENNReal.ofReal_add (by positivity) (by positivity),
-            ← ENNReal.ofReal_add (by positivity) (by positivity)]
-          congr 1; ring
+    exact hlaw.trans (step78_bracketS_bound hC42 hβ0 hL0 hT0 hTn.le hcard)
   -- freezing
-  have hfr : Pr (G ∩ {ω | Y ω ∈ (fun e : (Fin d → ℤ) × Set (Fin d → ℤ) =>
-      step78Sbad d β n e.1 e.2) (x ω)}) ≤
+  have hfr : Pr (G ∩ {ω | Y ω ∈ step78Sbad d β n (x ω).1 (x ω).2}) ≤
       ENNReal.ofReal (step78BracketS d C42 β n L) * Pr G :=
     step78_freeze_le2 (P := Pr) ⟨hT.measurableSpace, hT.measurableSpace_le⟩ hcount hxm (Pr.map R) M
       hind (fun e => measurableSet_step78Sbad β n e.1 e.2) hGT hGM hε
@@ -291,8 +299,7 @@ theorem step78_excursion (hd : 5 ≤ d) :
     have : (1 : ℝ) ≤ (4 : ℝ) ^ (n₁ + 1) := one_le_pow₀ (by norm_num)
     linarith
   have hsub : G ∩ {ω | D.zp (i + 1) ω < (Tn : WithTop ℝ≥0)} ≤ᵐ[Pr]
-      (G ∩ B1) ∪ (G ∩ {ω | Y ω ∈ (fun e : (Fin d → ℤ) × Set (Fin d → ℤ) =>
-        step78Sbad d β n e.1 e.2) (x ω)}) := by
+      (G ∩ B1) ∪ (G ∩ {ω | Y ω ∈ step78Sbad d β n (x ω).1 (x ω).2}) := by
     filter_upwards [hc2] with ω hω hmem
     obtain ⟨hωG, hzp⟩ := hmem
     have hlt := hGZ hωG
@@ -328,10 +335,8 @@ theorem step78_excursion (hd : 5 ≤ d) :
       rw [hsr]; exact hS
     · exact Or.inl ⟨hωG, r, hr, hH⟩
   calc Pr (G ∩ {ω | D.zp (i + 1) ω < (Tn : WithTop ℝ≥0)})
-      ≤ Pr ((G ∩ B1) ∪ (G ∩ {ω | Y ω ∈ (fun e : (Fin d → ℤ) × Set (Fin d → ℤ) =>
-        step78Sbad d β n e.1 e.2) (x ω)})) := measure_mono_ae hsub
-    _ ≤ Pr (G ∩ B1) + Pr (G ∩ {ω | Y ω ∈ (fun e : (Fin d → ℤ) × Set (Fin d → ℤ) =>
-        step78Sbad d β n e.1 e.2) (x ω)}) := measure_union_le _ _
+      ≤ Pr ((G ∩ B1) ∪ (G ∩ {ω | Y ω ∈ step78Sbad d β n (x ω).1 (x ω).2})) := measure_mono_ae hsub
+    _ ≤ Pr (G ∩ B1) + Pr (G ∩ {ω | Y ω ∈ step78Sbad d β n (x ω).1 (x ω).2}) := measure_union_le _ _
     _ ≤ ENNReal.ofReal (Cτ * β ^ (-indDelta d / 30)) * Pr G +
         ENNReal.ofReal (step78BracketS d C42 β n L) * Pr G := add_le_add hτb hfr
     _ = ENNReal.ofReal (step78Bracket d Cτ C42 β n L) * Pr G := by

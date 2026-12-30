@@ -113,7 +113,7 @@ theorem realize_relativizeTo (S : L.Substructure M) (hS : ∀ x : M, x ∈ S ↔
     simp only [BoundedFormula.realize_all, BoundedFormula.realize_imp]
     constructor
     · intro h b
-      have hguard : RelMap R ![((b : M))] := (hS _).mp b.2
+      have hguard : RelMap R ![((b : M))] := (hS _).mp b.property
       have hb := h (b : M) ((realize_lastGuard _ _).mpr (by simpa using hguard))
       rw [show Fin.snoc (fun i => ((xs i : M))) ((b : M)) =
           fun i => (((Fin.snoc xs b : Fin _ → S) i : M)) by

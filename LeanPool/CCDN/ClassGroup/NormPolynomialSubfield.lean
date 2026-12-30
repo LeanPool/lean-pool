@@ -9,6 +9,7 @@ module
 Upstream: jasondavies/ccdn-dimension-growth @ bb025e7207f3a35a21b898629f5678b72aa7e44f. -/
 
 public import LeanPool.CCDN.ClassGroup.NormPolynomial
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 import Mathlib.NumberTheory.NumberField.Norm
 
 /-! The full norm polynomial is the minimal polynomial raised to the

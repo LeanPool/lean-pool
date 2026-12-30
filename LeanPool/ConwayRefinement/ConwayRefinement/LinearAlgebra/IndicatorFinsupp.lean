@@ -37,12 +37,13 @@ theorem indicatorFinsupp_apply_of_mem (L : Set M) {y : M} (h : y ∈ L) (z : L) 
     L.indicatorFinsupp R y z = if (z : M) = y then 1 else 0 := by
   rw [indicatorFinsupp, dite_eq_left h, Finsupp.single_apply]
   by_cases hz : (z : M) = y
-  · rw [ite_eq_left hz, ite_eq_left (Subtype.ext hz).symm]
-  · rw [ite_eq_right hz, ite_eq_right fun h' ↦ hz (congrArg Subtype.val h').symm]
+  · subst y
+    simp only [Subtype.coe_eta, ↓reduceIte]
+  · rw [ite_eq_right hz, ite_eq_right (fun h' ↦ hz (congrArg Subtype.val h'))]
 
 theorem indicatorFinsupp_apply_of_notMem (L : Set M) {y : M} (h : y ∉ L) (z : L) :
     L.indicatorFinsupp R y z = 0 := by
-  rw [indicatorFinsupp, dite_eq_right h, Finsupp.zero_apply]
+  rw [indicatorFinsupp, dite_eq_right h, zero_apply]
 
 /-- The indicator of `y` evaluated at the basis vector of `y` itself is `1`. -/
 theorem indicatorFinsupp_apply_self (L : Set M) {y : M} (h : y ∈ L) :

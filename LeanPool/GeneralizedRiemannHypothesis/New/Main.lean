@@ -196,10 +196,10 @@ lemma New.grh : DirichletLNonvanishingRightOfHalf := fun q _ χ ρ hρ pole zero
     IsUnit (9240 * q - 1 : ZMod (_ * q))) (fun d h ↦ ?_) ρ (by grind) _ induced
   -- each prime `d` of the class gives parameters, and `eventually_primeError_le_rpow` is the bound
   -- that is asked for
-  let P := mk _ d ⟨q, rfl⟩ d.2 (by
+  let P := mk _ d ⟨q, rfl⟩ d.property (by
     simp [← natCast_eq_zero_iff, h]; norm_cast; simp [↓natCast_eq_zero_iff, ← mul_assoc,
       mul_dvd_mul_iff_right])
-  exact ⟨⟨P.instHeegD.2, (P.coprime_N₁_d 0).coprime_mul_right⟩,
+  exact ⟨⟨P.instHeegD.mod_eight, (P.coprime_N₁_d 0).coprime_mul_right⟩,
     eventually_primeError_le_rpow P (by grind)⟩
 
 /-- Assume h: no Dirichlet L-function vanishes in Re s > 1/2 (the pole at s = 1 excepted). Then GRH

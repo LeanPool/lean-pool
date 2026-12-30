@@ -20,7 +20,8 @@ Finite checks and representation data for escalation candidate 27.
 @[expose] public section
 namespace Freely290
 
-private def candidate27KernelGrouped20254Genus1Pruned4A : List ℕ :=
+/-- Chunk 0 of the table `candidate27KernelGrouped20254Genus1Pruned4A`. -/
+private def candidate27KernelGrouped20254Genus1Pruned4AChunk0 : List ℕ :=
   [freelyPackedNat%[
       0x240e0703a23fffff04cb0085ffff00004adb734b3,
       0x5601077fa08fd6a0c0000a3278480de8efa3defc9e9496ac62670577bd7ec6fb
@@ -140,8 +141,11 @@ private def candidate27KernelGrouped20254Genus1Pruned4A : List ℕ :=
     freelyPackedNat%[
         0x240221a03fffff84c30005ffff000002ca33400,
         0x07eb4fffe3ffffffeb400a32784c8de8efa3defc9e9496ac62670577bd7ec6fb
-      ],
-    freelyPackedNat%[
+      ]]
+
+/-- Chunk 1 of the table `candidate27KernelGrouped20254Genus1Pruned4A`. -/
+private def candidate27KernelGrouped20254Genus1Pruned4AChunk1 : List ℕ :=
+  [freelyPackedNat%[
         0x248221a03fffff04c30005ffff000002ca33400,
         0x068b4fffe2ffd6a0c2000a32784c8de8efa3defc9ebfffffff670577bd7ec6fb
       ],
@@ -264,8 +268,11 @@ private def candidate27KernelGrouped20254Genus1Pruned4A : List ℕ :=
     freelyPackedNat%[
         0x4c201a03fffff04c30005ffff000002ca33400,
         0x0601077fa08fd6a0c0000a3278480de8efa3defc9ebfffffffffffffffffffff
-      ],
-    freelyPackedNat%[
+      ]]
+
+/-- Chunk 2 of the table `candidate27KernelGrouped20254Genus1Pruned4A`. -/
+private def candidate27KernelGrouped20254Genus1Pruned4AChunk2 : List ℕ :=
+  [freelyPackedNat%[
         0xe0a0480040201a03fffff06c36b4fffffc64002ca33400,
         0x0601077fa08fd6a0c0000a3278480fffffffffffffd496ac62670577bd7ec6fb
       ],
@@ -385,6 +392,11 @@ private def candidate27KernelGrouped20254Genus1Pruned4A : List ℕ :=
         0x2b40810103850285e5bfffff05f79435ffff209002ca33400,
         0x0601077fa08fd6a0c00ffffffffb7de8efa3defc9e9496ac62670577bd7ec6fb
       ]]
+
+private def candidate27KernelGrouped20254Genus1Pruned4A : List ℕ :=
+  candidate27KernelGrouped20254Genus1Pruned4AChunk0 ++
+    candidate27KernelGrouped20254Genus1Pruned4AChunk1 ++
+    candidate27KernelGrouped20254Genus1Pruned4AChunk2
 private def candidate27KernelGrouped20254Genus1Pruned4B : List ℕ :=
   [freelyPackedNat%[
       0x3060b4a0012a103e0a21140f78209020e318c04c432518704,

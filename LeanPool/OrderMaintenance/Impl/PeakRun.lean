@@ -69,7 +69,10 @@ theorem theoremW_M_clean {m₀ : State} {KB : Nat} (hkb : m₀.loc "kb" = KB) (h
     ∀ i (hi : i < ops.length),
       dpk (opS ops[i]) (runSt (exec initWS m₀).st (ops.take i)) < 2 ^ (128 * Nat.log2 (i + 1) +
         1286) := by
-  obtain ⟨hinit, hops⟩ := theoremW_M hkb h4 h512 ops hv
+  have hW : dpk initWS m₀ < 2 ^ 1029 ∧ ∀ i (hi : i < ops.length),
+      dpk (opS ops[i]) (runSt (exec initWS m₀).st (ops.take i)) <
+        2 ^ (128 * Nat.log2 (i + 1) + 1285) + 2 * (i + 1) := theoremW_M hkb h4 h512 ops hv
+  obtain ⟨hinit, hops⟩ := hW
   exact ⟨hinit, fun i hi => lt_of_lt_of_le (hops i hi) (clean_le i)⟩
 
 /-- **Theorem W for a run of `t` operations.** Initialization and every operation of a valid
@@ -101,11 +104,17 @@ theorem theoremW_M_run {m₀ : State} {KB : Nat} (hkb : m₀.loc "kb" = KB) (h4 
     m₀ with
     peak := 0
   } hkb
+  have hB : ∀ i (hi : i < ops.length),
+      dpk (opS ops[i]) (runSt (exec initWS {
+        m₀ with
+        peak := 0
+      }).st (ops.take i)) ≤ 2 ^ (128 * Nat.log2 (ops.length + 1) + 1286) - 1 :=
+    fun i hi => Nat.le_sub_one_of_lt (hops' i hi)
   have hr := runSt_peak (B := 2 ^ (128 * Nat.log2 (ops.length + 1) + 1286) - 1) ops
     (exec initWS {
       m₀ with
       peak := 0
-    }).st (fun i hi => by have := hops' i hi; omega)
+    }).st hB
   have e := Machine.peak_exec initWS {
     m₀ with
     peak := 0
@@ -128,8 +137,12 @@ theorem theoremW_M_peak_clean {m₀ : State} {KB : Nat} (hkb : m₀.loc "kb" = K
     (runSt (exec initWS m₀).st ops).peak ≤ max m₀.peak (2 ^ (128 * Nat.log2 (ops.length + 1) +
       1286) - 1) := by
   obtain ⟨hinit, hops, -⟩ := theoremW_M_run hkb h4 h512 ops hv
+  have hB : ∀ i (hi : i < ops.length),
+      dpk (opS ops[i]) (runSt (exec initWS m₀).st (ops.take i)) ≤
+        2 ^ (128 * Nat.log2 (ops.length + 1) + 1286) - 1 :=
+    fun i hi => Nat.le_sub_one_of_lt (hops i hi)
   have hr := runSt_peak (B := 2 ^ (128 * Nat.log2 (ops.length + 1) + 1286) - 1) ops
-    (exec initWS m₀).st (fun i hi => by have := hops i hi; omega)
+    (exec initWS m₀).st hB
   refine le_trans hr (max_le ?_ (le_max_right _ _))
   rw [Machine.peak_exec]
   exact max_le (le_max_left _ _) (le_trans (by omega) (le_max_right _ _))

@@ -73,20 +73,20 @@ theorem projectiveDehomogenize_homogenizeAtZero {m : ℕ}
     intro i
     rw [show projectiveDehomogenize
         (MvPolynomial.rename Fin.succ (MvPolynomial.homogeneousComponent i f)) =
-      MvPolynomial.bind₁ (Fin.cases 1 fun j ↦ MvPolynomial.X j)
+      MvPolynomial.aeval (Fin.cases 1 fun j ↦ MvPolynomial.X j)
         (MvPolynomial.rename Fin.succ
           (MvPolynomial.homogeneousComponent i f)) by rfl]
-    rw [MvPolynomial.bind₁_rename]
+    rw [MvPolynomial.aeval_rename]
     have hfun :
         ((fun a : Fin (m + 1) ↦
             Fin.cases 1 (fun j ↦ MvPolynomial.X (R := K) j) a) ∘
             Fin.succ) = MvPolynomial.X (R := K) := by
       funext j
       simp
-    rw [hfun, MvPolynomial.bind₁_X_left]
+    rw [hfun, MvPolynomial.aeval_X_left]
     rfl
   simp_rw [hcomponent]
-  simp only [projectiveDehomogenize, MvPolynomial.aeval_eq_bind₁, MvPolynomial.bind₁_X_right,
+  simp only [projectiveDehomogenize, MvPolynomial.aeval_X,
     Fin.cases_zero, one_pow, one_mul]
   exact MvPolynomial.sum_homogeneousComponent f
 
@@ -220,8 +220,8 @@ theorem algebraMap_projectiveDehomogenizeAt {m : ℕ}
           (ChartOverlapRing (K := K) chart)
           (chartProjectiveCoordinate chart a)) p := by
   rw [show projectiveDehomogenizeAt chart p =
-      MvPolynomial.bind₁ (chartProjectiveCoordinate (K := K) chart) p by rfl]
-  rw [MvPolynomial.hom_bind₁]
+      MvPolynomial.aeval (chartProjectiveCoordinate (K := K) chart) p by rfl]
+  rw [MvPolynomial.map_aeval]
   change MvPolynomial.eval₂ _ _ p = MvPolynomial.eval₂ _ _ p
   apply MvPolynomial.eval₂_congr
   intro _ _ _ _
@@ -241,11 +241,12 @@ theorem chartZeroToChosenOverlap_projectiveDehomogenize {m : ℕ}
             algebraMap (MvPolynomial (Fin m) K)
               (ChartOverlapRing (K := K) chart)
               (chartProjectiveCoordinate chart a)) p := by
-  rw [show projectiveDehomogenize p = MvPolynomial.bind₁
+  rw [show projectiveDehomogenize p = MvPolynomial.aeval
       (Fin.cases 1 fun i ↦ MvPolynomial.X i) p by rfl]
-  rw [MvPolynomial.hom_bind₁]
+  rw [MvPolynomial.map_aeval]
   have hcoeff :
-      (chartZeroToChosenOverlap (K := K) chart).comp MvPolynomial.C =
+      (chartZeroToChosenOverlap (K := K) chart).comp
+          (algebraMap K (MvPolynomial (Fin m) K)) =
         algebraMap K (ChartOverlapRing (K := K) chart) := by
     ext k
     simp [chartZeroToChosenOverlap]

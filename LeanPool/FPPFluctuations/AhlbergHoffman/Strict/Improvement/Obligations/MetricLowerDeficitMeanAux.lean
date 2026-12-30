@@ -39,7 +39,8 @@ open AhlbergHoffman.Strict
 noncomputable def deficit (μ : PlaneNorm) (C₁ : ℝ) (n : ℕ) (a : Plane) (ω : Config) : ℝ≥0∞ :=
   ⨆ xy : {xy : MetricGraphPoint × MetricGraphPoint //
         (∀ i : Fin 2, |xy.1.val i - a i| ≤ C₁ * n) ∧ (∀ i : Fin 2, |xy.2.val i - a i| ≤ C₁ * n)},
-    ENNReal.ofReal (μ.1 (xy.1.2.val - xy.1.1.val) - (metricGraphPassageTime ω xy.1.1 xy.1.2 : ℝ))
+    ENNReal.ofReal (μ.val (xy.val.2.val - xy.val.1.val) -
+        (metricGraphPassageTime ω xy.val.1 xy.val.2 : ℝ))
 
 /-- The event that some pair of lattice vertices of the box of radius `r` about `a` has a lower
 deficit `t`.
@@ -47,7 +48,7 @@ deficit `t`.
 def badEvent (μ : PlaneNorm) (r : ℝ) (a : Plane) (t : ℝ) : Set Config :=
   {ω | ∃ x y : ℤ × ℤ, (∀ i : Fin 2, |toPlane x i - a i| ≤ r) ∧ (∀ i : Fin 2, |toPlane y i - a i| ≤
     r) ∧
-    (passageTime ω x y : ℝ) < μ.1 (toPlane y - toPlane x) - t}
+    (passageTime ω x y : ℝ) < μ.val (toPlane y - toPlane x) - t}
 
 /-- An endpoint of an edge carrying a point of a box of radius `R` lies in the box of radius `R +
 1`.
@@ -78,13 +79,13 @@ theorem deficit_le_bound (μ : PlaneNorm) (C₁ : ℝ) (n : ℕ) (a : Plane) (ω
     deficit μ C₁ n a ω ≤ ENNReal.ofReal (muMax μ * (4 * C₁ * n)) := by
   refine iSup_le fun xy => ENNReal.ofReal_le_ofReal ?_
   have hM := AllPairs.muMax_nonneg μ
-  have hT : (0 : ℝ) ≤ (metricGraphPassageTime ω xy.1.1 xy.1.2 : ℝ) := NNReal.coe_nonneg _
-  have h0 := abs_sub_le_two (xy.2.1 0) (xy.2.2 0)
-  have h1 := abs_sub_le_two (xy.2.1 1) (xy.2.2 1)
-  have hl1 : planeL1 (xy.1.2.val - xy.1.1.val) ≤ 4 * C₁ * n := by
-    change |xy.1.2.val 0 - xy.1.1.val 0| + |xy.1.2.val 1 - xy.1.1.val 1| ≤ _
+  have hT : (0 : ℝ) ≤ (metricGraphPassageTime ω xy.val.1 xy.val.2 : ℝ) := NNReal.coe_nonneg _
+  have h0 := abs_sub_le_two (xy.property.1 0) (xy.property.2 0)
+  have h1 := abs_sub_le_two (xy.property.1 1) (xy.property.2 1)
+  have hl1 : planeL1 (xy.val.2.val - xy.val.1.val) ≤ 4 * C₁ * n := by
+    change |xy.val.2.val 0 - xy.val.1.val 0| + |xy.val.2.val 1 - xy.val.1.val 1| ≤ _
     linarith only [h0, h1]
-  have hmu := (AllPairs.seminorm_le_muMax μ (xy.1.2.val - xy.1.1.val)).trans
+  have hmu := (AllPairs.seminorm_le_muMax μ (xy.val.2.val - xy.val.1.val)).trans
     (mul_le_mul_of_nonneg_left hl1 hM)
   linarith only [hmu, hT]
 
@@ -95,12 +96,12 @@ theorem deficit_le_of_good (μ : PlaneNorm) (C₁ : ℝ) (n : ℕ) (a : Plane) (
     (ht : 0 ≤ t)
     (hgood : ∀ u v : ℤ × ℤ, (∀ i : Fin 2, |toPlane u i - a i| ≤ C₁ * n + 1) →
       (∀ i : Fin 2, |toPlane v i - a i| ≤ C₁ * n + 1) →
-      μ.1 (toPlane v - toPlane u) - t ≤ (passageTime ω u v : ℝ)) :
+      μ.val (toPlane v - toPlane u) - t ≤ (passageTime ω u v : ℝ)) :
     deficit μ C₁ n a ω ≤ ENNReal.ofReal (t + 2 * muMax μ) := by
   refine iSup_le fun xy => ENNReal.ofReal_le_ofReal ?_
-  have hlow := AllPairs.metricGraph_lower_of_vertex_lower μ ω (MetricGraph.representation xy.1.1)
-    (MetricGraph.representation xy.1.2) ht fun u v hu hv =>
-      hgood u v (endpoint_near _ hu xy.2.1) (endpoint_near _ hv xy.2.2)
+  have hlow := AllPairs.metricGraph_lower_of_vertex_lower μ ω (MetricGraph.representation xy.val.1)
+    (MetricGraph.representation xy.val.2) ht fun u v hu hv =>
+      hgood u v (endpoint_near _ hu xy.property.1) (endpoint_near _ hv xy.property.2)
   linarith only [hlow]
 
 /-- The expectation of the deficit is at most `t + 2 μ_max` plus the deterministic bound times the

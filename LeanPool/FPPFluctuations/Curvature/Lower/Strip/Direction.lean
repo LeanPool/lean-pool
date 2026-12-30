@@ -103,14 +103,14 @@ private theorem strip_support_close_of_triangle_excess (μ : PtNorm 1)
     (hBK : 3 * K * (4 : ℝ) ^ (3 / 4 : ℝ) ≤ B)
     (hangle : ∀ (r δ : ℝ) (a b : Pt 1), 0 < r → 0 < δ → δ ≤ δ₀ →
       1 ≤ δ * r → r ≤ ‖a‖ → ‖a‖ ≤ B * r → ‖b‖ ≤ B * r →
-      μ.1 a + μ.1 b - μ.1 (a + b) ≤ B * δ * r + 3 →
+      μ.val a + μ.val b - μ.val (a + b) ≤ B * δ * r + 3 →
       a + b ≠ 0 ∧
-      ‖fderiv ℝ (fun w => μ.1 w) a - fderiv ℝ (fun w => μ.1 w) (a + b)‖ ≤
+      ‖fderiv ℝ (fun w => μ.val w) a - fderiv ℝ (fun w => μ.val w) (a + b)‖ ≤
         C * δ ^ ((1 : ℝ) / 5))
     {u v : Pt 1} (hR : 1 ≤ R) (hu : R ≤ ‖u‖) (hv : ‖v‖ ≤ 3 * ‖u‖)
-    (hdef : μ.1 u + μ.1 (v - u) - μ.1 v ≤ 3 * K * (max R (‖u‖ + ‖v‖)) ^ (3 / 4 : ℝ))
+    (hdef : μ.val u + μ.val (v - u) - μ.val v ≤ 3 * K * (max R (‖u‖ + ‖v‖)) ^ (3 / 4 : ℝ))
     (hδ : ‖u‖ ^ (-(1 / 4) : ℝ) ≤ δ₀) :
-    ‖fderiv ℝ (fun w => μ.1 w) u - fderiv ℝ (fun w => μ.1 w) v‖ ≤
+    ‖fderiv ℝ (fun w => μ.val w) u - fderiv ℝ (fun w => μ.val w) v‖ ≤
       C * ‖u‖ ^ (-(1 / 20) : ℝ) := by
   let r := ‖u‖
   let δ := r ^ (-(1 / 4) : ℝ)
@@ -125,7 +125,7 @@ private theorem strip_support_close_of_triangle_excess (μ : PtNorm 1)
     (norm_sub_le _ _).trans ((by linarith only [hv] : ‖v‖ + r ≤ 4 * r).trans
       (mul_le_mul_of_nonneg_right hB hr.le))
   have hadd : u + (v - u) = v := by abel
-  have hexcess : μ.1 u + μ.1 (v - u) - μ.1 (u + (v - u)) ≤ B * δ * r + 3 := by
+  have hexcess : μ.val u + μ.val (v - u) - μ.val (u + (v - u)) ≤ B * δ * r + 3 := by
     rw [hadd, mul_assoc B δ r, hδr]
     have hpow := Real.rpow_le_rpow
       (le_trans (zero_le_one.trans hR) (le_max_left _ _)) hsum (by norm_num : 0 ≤ (3 / 4 : ℝ))
@@ -152,10 +152,10 @@ private theorem exists_strip_support_tracking (μ : PtNorm 1)
       ∀ (v : ℕ → Pt 1) (N : ℕ) (R : ℝ), R₁ ≤ R →
         (∀ i < N, ‖v (i + 1) - v i‖ ≤ 1) →
         (∀ i j, i ≤ j → j ≤ N →
-          μ.1 (v i) + μ.1 (v j - v i) - μ.1 (v j) ≤
+          μ.val (v i) + μ.val (v j - v i) - μ.val (v j) ≤
             3 * K * (max R (‖v i‖ + ‖v j‖)) ^ (3 / 4 : ℝ)) →
         ∀ i ≤ N, R ≤ ‖v i‖ →
-          ‖fderiv ℝ (fun w => μ.1 w) (v i) - fderiv ℝ (fun w => μ.1 w) (v N)‖ ≤
+          ‖fderiv ℝ (fun w => μ.val w) (v i) - fderiv ℝ (fun w => μ.val w) (v N)‖ ≤
             A * R ^ (-(1 / 20) : ℝ) := by
   let B := max 4 (3 * K * (4 : ℝ) ^ (3 / 4 : ℝ))
   have hB : 1 ≤ B := (by norm_num : (1 : ℝ) ≤ 4).trans (le_max_left _ _)
@@ -169,7 +169,7 @@ private theorem exists_strip_support_tracking (μ : PtNorm 1)
   have hA : 0 < A := div_pos hC (sub_pos.mpr
     (Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (neg_lt_zero.mpr hβ)))
   refine ⟨A, max 1 r₀, hA, le_max_left _ _, fun v N R hR hstep hdef i hi hir => ?_⟩
-  let D := fderiv ℝ (fun w => μ.1 w)
+  let D := fderiv ℝ (fun w => μ.val w)
   have hRone : 1 ≤ R := (le_max_left _ _).trans hR
   have hlocal (i j : ℕ) (hij : i ≤ j) (hj : j ≤ N) (hir : R ≤ ‖v i‖)
       (hjr : ‖v j‖ ≤ 3 * ‖v i‖) :
@@ -229,11 +229,11 @@ theorem exists_strip_geodesic_support_close (μ : PtNorm 1)
     ∃ R₀ : ℝ, 1 ≤ R₀ ∧ ∀ (R : ℝ), R₀ ≤ R →
       ∀ (ω : Config 1) {x y : Vertex 1},
       ∀ (p : (latticeGraph 1).Walk x y), walkCost ω p = passageTime ω x y →
-        (∀ u ∈ p.support, ∀ v ∈ p.support, |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+        (∀ u ∈ p.support, ∀ v ∈ p.support, |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
           K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ)) →
         ∀ z ∈ p.support, R ≤ ‖point z - point x‖ →
-          ‖fderiv ℝ (fun w => μ.1 w) (point z - point x) -
-            fderiv ℝ (fun w => μ.1 w) (point y - point x)‖ ≤ η := by
+          ‖fderiv ℝ (fun w => μ.val w) (point z - point x) -
+            fderiv ℝ (fun w => μ.val w) (point y - point x)‖ ≤ η := by
   obtain ⟨A, R₁, _hA, hR₁, htrack⟩ := exists_strip_support_tracking μ hC1 K hK
   have hlim : Tendsto (fun r : ℝ => A * r ^ (-(1 / 20) : ℝ)) atTop (nhds 0) := by
     simpa only [mul_zero] using
@@ -249,7 +249,7 @@ theorem exists_strip_geodesic_support_close (μ : PtNorm 1)
       norm_sub_rev]
     exact (norm_point_sub_point_of_adj (p.adj_getVert_succ hi)).le
   have hdef (i j : ℕ) (hij : i ≤ j) (_hj : j ≤ p.length) :
-      μ.1 (v i) + μ.1 (v j - v i) - μ.1 (v j) ≤
+      μ.val (v i) + μ.val (v j - v i) - μ.val (v j) ≤
         3 * K * (max R (‖v i‖ + ‖v j‖)) ^ (3 / 4 : ℝ) := by
     let W := (max R (‖v i‖ + ‖v j‖)) ^ (3 / 4 : ℝ)
     have hbound {s : ℝ} (hs : s ≤ ‖v i‖ + ‖v j‖) : K * (max R s) ^ (3 / 4 : ℝ) ≤ K * W :=
@@ -267,7 +267,7 @@ theorem exists_strip_geodesic_support_close (μ : PtNorm 1)
     have hT : (passageTime ω x (p.getVert i) : ℝ) + passageTime ω (p.getVert i) (p.getVert j) =
         passageTime ω x (p.getVert j) := by
       exact_mod_cast strip_prefix_passageTime_eq_add p hp hij
-    change μ.1 (v i) + μ.1 (v j - v i) - μ.1 (v j) ≤ 3 * K * W
+    change μ.val (v i) + μ.val (v j - v i) - μ.val (v j) ≤ 3 * K * W
     linarith only [(abs_le.mp h1).1, (abs_le.mp h2').1, (abs_le.mp h3).2, hT]
   have hd := htrack v p.length R ((le_max_left _ _).trans hR) hstep hdef i hi hzR
   rw [hvN] at hd

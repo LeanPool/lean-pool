@@ -90,13 +90,13 @@ noncomputable instance : Module ℂ (PrincipalPartData U) :=
   inferInstanceAs (Module ℂ ↥(principalPartCarrier U))
 
 /-- Coefficient tail at each point. -/
-def coeff (D : PrincipalPartData U) : ℂ → (ℤ →₀ ℂ) := D.1
+def coeff (D : PrincipalPartData U) : ℂ → (ℤ →₀ ℂ) := D.val
 
-theorem coeff_neg (D : PrincipalPartData U) : ∀ p, ∀ k ∈ (D.coeff p).support, k < 0 := D.2.1
+theorem coeff_neg (D : PrincipalPartData U) : ∀ p, ∀ k ∈ (D.coeff p).support, k < 0 := D.property.1
 
-theorem mem_of_ne_zero (D : PrincipalPartData U) : ∀ p, D.coeff p ≠ 0 → p ∈ U := D.2.2.1
+theorem mem_of_ne_zero (D : PrincipalPartData U) : ∀ p, D.coeff p ≠ 0 → p ∈ U := D.property.2.1
 
-theorem finite_support (D : PrincipalPartData U) : {p | D.coeff p ≠ 0}.Finite := D.2.2.2
+theorem finite_support (D : PrincipalPartData U) : {p | D.coeff p ≠ 0}.Finite := D.property.2.2
 
 /-- Constructor matching the structure-literal API. -/
 def mk' (coeff : ℂ → (ℤ →₀ ℂ)) (coeff_neg : ∀ p, ∀ k ∈ (coeff p).support, k < 0)
@@ -186,7 +186,7 @@ theorem mlCoeff_finite_support {f : ℂ → ℂ} {U : Set ℂ}
   by_cases hpU : p ∈ U
   · have horder := hp' hpU
     by_cases hk0 : k < 0
-    · simp only [hpU, hk0, and_self, ite_true, Finsupp.coe_zero, Pi.zero_apply]
+    · simp only [hpU, hk0, and_self, ite_true, FunLike.coe_zero, Pi.zero_apply]
       apply laurentCoeffAt_eq_zero_of_lt_order
       calc (k : WithTop ℤ) < (0 : WithTop ℤ) := by exact_mod_cast hk0
         _ ≤ meromorphicOrderAt f p := horder
@@ -212,13 +212,13 @@ theorem Realizes.add {f g : ℂ → ℂ} {D E : PrincipalPartData U} (hf : Reali
   obtain ⟨hgmero, hgeq⟩ := hg
   refine ⟨fun p hp => (hfmero p hp).add (hgmero p hp), fun p hp k hk => ?_⟩
   rw [laurentCoeffAt_add (hfmero p hp) (hgmero p hp), hfeq p hp k hk, hgeq p hp k hk,
-    coeff_add, Pi.add_apply, Finsupp.add_apply]
+    coeff_add, Pi.add_apply, add_apply]
 
 theorem Realizes.smul {f : ℂ → ℂ} {D : PrincipalPartData U} (c : ℂ) (hf : Realizes f D) :
     Realizes (fun z => c * f z) (c • D) := by
   obtain ⟨hfmero, hfeq⟩ := hf
   refine ⟨fun p hp => (MeromorphicAt.const c p).mul (hfmero p hp), fun p hp k hk => ?_⟩
-  rw [laurentCoeffAt_const_mul, hfeq p hp k hk, coeff_smul, Pi.smul_apply, Finsupp.smul_apply,
+  rw [laurentCoeffAt_const_mul, hfeq p hp k hk, coeff_smul, Pi.smul_apply, smul_apply,
     smul_eq_mul]
 
 /-- Two realizations differ by a pole-free function (the ML gluing atom: differences of

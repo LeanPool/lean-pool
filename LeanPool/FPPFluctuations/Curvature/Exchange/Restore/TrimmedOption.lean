@@ -19,6 +19,7 @@ import LeanPool.FPPFluctuations.Curvature.Exchange.Restore.Unchanged
 import LeanPool.FPPFluctuations.Curvature.Exchange.Restore.CoreSupport
 import LeanPool.FPPFluctuations.Curvature.Exchange.Restore.CutTimes
 import LeanPool.FPPFluctuations.Curvature.Exchange.Sep.Walks
+import Mathlib.Combinatorics.SimpleGraph.Walk.Subwalks
 import Mathlib.Tactic.Linarith
 
 /-! Trim the old option core and discard the old hole, retaining bounds on their cost and motion. -/
@@ -28,6 +29,18 @@ public section
 namespace FPPCurvature
 
 open CurvatureVariance FPPLattice SimpleGraph Set
+
+private theorem restore_four_subwalks {a b c d e : Vertex 1}
+    (p₁ : (latticeGraph 1).Walk a b) (p₂ : (latticeGraph 1).Walk b c)
+    (p₃ : (latticeGraph 1).Walk c d) (p₄ : (latticeGraph 1).Walk d e)
+    {p : (latticeGraph 1).Walk a e} (hp : p = p₁.append (p₂.append (p₃.append p₄))) :
+    p₁.IsSubwalk p ∧ p₂.IsSubwalk p ∧ p₃.IsSubwalk p ∧ p₄.IsSubwalk p := by
+  have hTail := Walk.isSubwalk_of_append_right hp
+  have hInner := (Walk.isSubwalk_of_append_right (p₁ := p₂) (p₂ := p₃.append p₄) rfl).trans hTail
+  exact ⟨Walk.isSubwalk_of_append_left hp,
+    (Walk.isSubwalk_of_append_left (p₁ := p₂) (p₂ := p₃.append p₄) rfl).trans hTail,
+    (Walk.isSubwalk_of_append_left (p₁ := p₃) (p₂ := p₄) rfl).trans hInner,
+    (Walk.isSubwalk_of_append_right (p₁ := p₃) (p₂ := p₄) rfl).trans hInner⟩
 
 /-- Trimming the option to the witness cuts and removing its old hole retains five ordinary
 pieces. Their costs and the three endpoint errors are controlled on the common short scale. -/
@@ -139,21 +152,11 @@ theorem restore_trimmed_option_core {L d m : ℕ} (hL : 1 ≤ L) {o : Site}
   have hn (y : ℤ) : U (cutSite L n y) = -h := (restore_time_hole_faces (d := d) o hr hσr y).1
   have hp (y : ℤ) : U (cutSite L p y) = h := (restore_time_hole_faces (d := d) o hr hσr y).2
   obtain ⟨hTL, hHL, hM, hHR, hTR⟩ := restore_five_short_gaps hₕ he hLr hLh htL htR
-  have hsTL (x) (hx : x ∈ trimL.support) : x ∈ (W.pre.drop b₁).support := by
-    rw [hsplitL, Walk.mem_support_append_iff]
-    exact Or.inl hx
-  have hsHL (x) (hx : x ∈ holeL.support) : x ∈ (W.pre.drop b₁).support := by
-    rw [hsplitL, Walk.mem_support_append_iff, Walk.mem_support_append_iff,
-    Walk.mem_support_append_iff]
-    exact Or.inr (Or.inr (Or.inr hx))
-  have hsHR (x) (hx : x ∈ holeR.support) : x ∈ (W.post.take a₂).support := by
-    rw [hsplitR, Walk.mem_support_append_iff]
-    exact Or.inl hx
-  have hsTR (x) (hx : x ∈ trimR.support) : x ∈ (W.post.take a₂).support := by
-    rw [hsplitR, Walk.mem_support_append_iff, Walk.mem_support_append_iff,
-    Walk.mem_support_append_iff,
-      Walk.mem_support_append_iff]
-    exact Or.inr (Or.inr (Or.inr (Or.inr hx)))
+  obtain ⟨hTrimL, hFirst, hLeft, hHoleL⟩ := restore_four_subwalks trimL first left holeL hsplitL
+  have hHoleR := Walk.isSubwalk_of_append_left hsplitR
+  have hTail := Walk.isSubwalk_of_append_right hsplitR
+  obtain ⟨hAdjust, hRight, hLast, hTrimR⟩ := restore_four_subwalks adjust right last trimR rfl
+  have hTrimRSubwalk := hTrimR.trans hTail
   have hbTL : |U (cutSite L a ya) - U (W.pre.getVert b₁)| ≤ gap := by rw [ha]; exact hTL
   have hbHL : |U (cutSite L o.1 W.y₁) - U (cutSite L n yn)| ≤ gap := by rw [hU₀, hn]; exact hHL
   have hbM : |U (cutSite L ((o.1 : ℤ) + 1) W.y₂) -
@@ -162,12 +165,16 @@ theorem restore_trimmed_option_core {L d m : ℕ} (hL : 1 ≤ L) {o : Site}
       gap := by rw [hp, hU₁]; exact hHR
   have hbTR : |U (W.post.getVert a₂) - U (cutSite L z yz)| ≤ gap := by rw [hz]; exact hTR
   have hmotionL :=
-    hmL _ (hsTL _ (Walk.start_mem_support _)) _ (hsTL _ (Walk.end_mem_support _)) hbTL
+    hmL _ (hTrimL.support_subset (Walk.start_mem_support _))
+      _ (hTrimL.support_subset (Walk.end_mem_support _)) hbTL
   have hmotionR :=
-    hmR _ (hsTR _ (Walk.start_mem_support _)) _ (hsTR _ (Walk.end_mem_support _)) hbTR
-  have hhL := hmL _ (hsHL _ (Walk.start_mem_support _)) _ (hsHL _ (Walk.end_mem_support _)) hbHL
+    hmR _ (hTrimRSubwalk.support_subset (Walk.start_mem_support _))
+      _ (hTrimRSubwalk.support_subset (Walk.end_mem_support _)) hbTR
+  have hhL := hmL _ (hHoleL.support_subset (Walk.start_mem_support _))
+    _ (hHoleL.support_subset (Walk.end_mem_support _)) hbHL
   have hhM := hmM _ (Walk.start_mem_support _) _ (Walk.end_mem_support _) hbM
-  have hhR := hmR _ (hsHR _ (Walk.start_mem_support _)) _ (hsHR _ (Walk.end_mem_support _)) hbHR
+  have hhR := hmR _ (hHoleR.support_subset (Walk.start_mem_support _))
+    _ (hHoleR.support_subset (Walk.end_mem_support _)) hbHR
   have hOldHole := restore_option_hole_height μ t r O W (cutSite L n yn) (cutSite L p yp)
     hW (A' * power) (A' * power) (A' * power) hhL hhM hhR
   have htrimL' : |Y (cutSite L a ya) - y₂ (clsOf l)| ≤ A' * power + (εv + (2 * K) * (2 * εv)) :=
@@ -199,58 +206,33 @@ theorem restore_trimmed_option_core {L d m : ℕ} (hL : 1 ≤ L) {o : Site}
   have hdiscard :=
     restore_discard_partition_costs μ t τ trimL first left holeL W.mid holeR adjust right last trimR
       htrimL hholeL W.mid_layered hholeR htrimR U InSq (A * power * Q) gap
-    (hs₀ _ hUtrimL (hYL _ (hsTL _ (Walk.start_mem_support _))))
-    (hs₀ _ (hUa ya) (hYL _ (hsTL _ (Walk.end_mem_support _))))
-    (hs₀ _ (hUn yn) (hYL _ (hsHL _ (Walk.start_mem_support _))))
-    (hs₀ _ (hU0 W.y₁) (hYL _ (hsHL _ (Walk.end_mem_support _))))
+    (hs₀ _ hUtrimL (hYL _ (hTrimL.support_subset (Walk.start_mem_support _))))
+    (hs₀ _ (hUa ya) (hYL _ (hTrimL.support_subset (Walk.end_mem_support _))))
+    (hs₀ _ (hUn yn) (hYL _ (hHoleL.support_subset (Walk.start_mem_support _))))
+    (hs₀ _ (hU0 W.y₁) (hYL _ (hHoleL.support_subset (Walk.end_mem_support _))))
     (hs₀ _ (hU0 _) (hyM _ (Walk.start_mem_support _)))
     (hs₀ _ (hU1 _) (hyM _ (Walk.end_mem_support _)))
-    (hs₀ _ (hU1 _) (hYR _ (hsHR _ (Walk.start_mem_support _))))
-    (hs₀ _ (hUp yp) (hYR _ (hsHR _ (Walk.end_mem_support _))))
-    (hs₀ _ (hUz yz) (hYR _ (hsTR _ (Walk.start_mem_support _))))
-    (hs₀ _ hUtrimR (hYR _ (hsTR _ (Walk.end_mem_support _))))
+    (hs₀ _ (hU1 _) (hYR _ (hHoleR.support_subset (Walk.start_mem_support _))))
+    (hs₀ _ (hUp yp) (hYR _ (hHoleR.support_subset (Walk.end_mem_support _))))
+    (hs₀ _ (hUz yz) (hYR _ (hTrimRSubwalk.support_subset (Walk.start_mem_support _))))
+    (hs₀ _ hUtrimR (hYR _ (hTrimRSubwalk.support_subset (Walk.end_mem_support _))))
     htest hbTL hbHL hbM hbHR hbTR
   refine ⟨hab, hbn, hni, hip, hpu, huv, hvz, ya, yb, yn, yp, yu, yv, yz,
     first, left, adjust, right, last, hfirst, hleft, hadjust, hright, hlast, ?_, ?_,
     hbandL, hbandR, hcutL, hcutR, htrimL', htrimR', ?_, ?_⟩
   · intro j
-    refine ⟨restore_noVisitsBox_of_dart_subset (p := W.pre.drop b₁) ?_ (hnoL j),
-      restore_noVisitsBox_of_dart_subset (p := W.pre.drop b₁) ?_ (hnoL j),
-      restore_noVisitsBox_of_dart_subset (p := W.post.take a₂) ?_ (hnoR j),
-      restore_noVisitsBox_of_dart_subset (p := W.post.take a₂) ?_ (hnoR j),
-      restore_noVisitsBox_of_dart_subset (p := W.post.take a₂) ?_ (hnoR j)⟩
-    · intro x hx
-      simp only [hsplitL, Walk.darts_append, List.mem_append]
-      exact Or.inr (Or.inl hx)
-    · intro x hx
-      simp only [hsplitL, Walk.darts_append, List.mem_append]
-      exact Or.inr (Or.inr (Or.inl hx))
-    · intro x hx
-      simp only [hsplitR, Walk.darts_append, List.mem_append]
-      exact Or.inr (Or.inl hx)
-    · intro x hx
-      simp only [hsplitR, Walk.darts_append, List.mem_append]
-      exact Or.inr (Or.inr (Or.inl hx))
-    · intro x hx
-      simp only [hsplitR, Walk.darts_append, List.mem_append]
-      exact Or.inr (Or.inr (Or.inr (Or.inl hx)))
+    exact ⟨restore_noVisitsBox_of_dart_subset hFirst.darts_subset (hnoL j),
+      restore_noVisitsBox_of_dart_subset hLeft.darts_subset (hnoL j),
+      restore_noVisitsBox_of_dart_subset (hAdjust.trans hTail).darts_subset (hnoR j),
+      restore_noVisitsBox_of_dart_subset (hRight.trans hTail).darts_subset (hnoR j),
+      restore_noVisitsBox_of_dart_subset (hLast.trans hTail).darts_subset (hnoR j)⟩
   · intro x hx
     rcases hx with hx | hx | hx | hx | hx
-    · apply hYL
-      simp only [hsplitL, Walk.mem_support_append_iff]
-      exact Or.inr (Or.inl hx)
-    · apply hYL
-      simp only [hsplitL, Walk.mem_support_append_iff]
-      exact Or.inr (Or.inr (Or.inl hx))
-    · apply hYR
-      simp only [hsplitR, Walk.mem_support_append_iff]
-      exact Or.inr (Or.inl hx)
-    · apply hYR
-      simp only [hsplitR, Walk.mem_support_append_iff]
-      exact Or.inr (Or.inr (Or.inl hx))
-    · apply hYR
-      simp only [hsplitR, Walk.mem_support_append_iff]
-      exact Or.inr (Or.inr (Or.inr (Or.inl hx)))
+    · exact hYL _ (hFirst.support_subset hx)
+    · exact hYL _ (hLeft.support_subset hx)
+    · exact hYR _ ((hAdjust.trans hTail).support_subset hx)
+    · exact hYR _ ((hRight.trans hTail).support_subset hx)
+    · exact hYR _ ((hLast.trans hTail).support_subset hx)
   · linarith only [hOldHole]
   · dsimp only [core]
     rw [hsplitL, hsplitR]

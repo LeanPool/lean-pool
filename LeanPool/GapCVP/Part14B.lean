@@ -977,17 +977,22 @@ private theorem paperVariableAritySourceIrreducibleFactorPairMarker_query
           (sourceIrreducibleFormulaDegree formula)
           candidateRank)
         pairRank] := by
+  have hrank : (sourceIrreducibleProperFactorFirstIndex _ pairRank hpair).val *
+      2 ^ sourceIrreducibleFormulaDegree formula +
+        (sourceIrreducibleProperFactorSecondIndex _ pairRank hpair).val = pairRank :=
+    Nat.div_add_mod' pairRank (2 ^ sourceIrreducibleFormulaDegree formula)
+  have hbit := factor400BinaryIndexedProperFactorPairBit_rank
+    (indexedWord (sourceIrreducibleFormulaDegree formula) candidateRank)
+    (sourceIrreducibleProperFactorFirstIndex _ pairRank hpair)
+    (sourceIrreducibleProperFactorSecondIndex _ pairRank hpair)
+  rw [hrank] at hbit
   unfold sourceIrreducibleFactorPairMarker
   rw [sourceQaryMaskSquareComputedWordEquality_valid,
     paperVariableAritySourceIrreducibleFactorPairProductWord_query
       formula candidateRank pairRank hpair,
     paperVariableAritySourceIrreducibleFactorPairMonicWord_query
       formula candidateRank pairRank]
-  simp only [paperVariableAritySourceFiniteWordBits_eq_iff]
-  simp only [sourceIrreducibleProperFactorFirstIndex, sourceIrreducibleProperFactorSecondIndex,
-      binaryIndexedProperFactorPairBit, hpair, ↓reduceDIte,
-      List.cons.injEq, and_true]
-  rfl
+  simp only [paperVariableAritySourceFiniteWordBits_eq_iff, hbit]
 
 private theorem paperVariableAritySourceIrreducibleFactorPairMarkerStream_valid
     (formula : ThreeCNF)
@@ -2437,9 +2442,8 @@ private theorem paperVariableArityPhysicalGlobalFieldCoefficient_eq_mixedRadix
         (sourceFormulaExplicitGridOrder
           encodingLength (srcFormula formula)
           fieldRow)).val = fieldRow.val := by
-    simp only [sourceFormulaExplicitGridOrder, Equiv.trans_apply, finCongr_apply,
-        Equiv.symm_apply_apply,
-        Fin.val_cast]
+    exact congrArg Fin.val ((sourceFormulaGridOrder encodingLength
+      (srcFormula formula)).symm_apply_apply (Fin.cast (Fintype.card_coe _) fieldRow))
   have hgrid :
       decoded.2.1 =
           sourceFormulaExplicitGridOrder
@@ -2987,11 +2991,9 @@ private theorem paperVariableArityPhysicalRefinementProductGridWordRank
       fieldRow.val /
         Fintype.card
           (PaperVariableArityPhysicalWordField encodingLength formula) := by
-  simp only [sourceFormulaExplicitRefinementOrder, finProdFinEquiv, Equiv.symm_mk,
-      sourceFormulaExplicitGridOrder, Equiv.trans_apply, finCongr_apply, Equiv.coe_fn_mk,
-          Equiv.prodCongr_apply,
-      Equiv.coe_trans, Prod.map_apply, Function.comp_apply, Equiv.symm_apply_apply, Fin.val_cast,
-          Fin.coe_divNat]
+  exact congrArg Fin.val ((sourceFormulaGridOrder encodingLength
+    (srcFormula formula)).symm_apply_apply
+      (Fin.cast (Fintype.card_coe _) (Fin.divNat (Fin.cast (Fintype.card_prod _ _) fieldRow))))
 
 end PhysicalRefinementRowProjection
 

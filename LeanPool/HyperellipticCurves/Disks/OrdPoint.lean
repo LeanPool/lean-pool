@@ -127,16 +127,16 @@ theorem finite_setOf_ordAffine_ne_zero (hh : h ≠ 0) :
 point-sum below splits off the term at infinity. -/
 theorem finite_support_ordAffine (hh : h ≠ 0) :
     (Function.support fun p : {p : κ × κ // p.2 ^ 2 = f.eval p.1} ↦
-      ordAffine f h p.1.1 p.1.2).Finite :=
+      ordAffine f h p.val.1 p.val.2).Finite :=
   Set.Finite.subset (Set.Finite.preimage Subtype.val_injective.injOn
-    (finite_setOf_ordAffine_ne_zero hh)) fun p hp ↦ ⟨p.2, hp⟩
+    (finite_setOf_ordAffine_ne_zero hh)) fun p hp ↦ ⟨p.property, hp⟩
 
 /-- **`ω_bar = h_bar dx/y` has finitely many zeros**, so the point-sums below are genuine finite
 sums over any residue field. -/
 theorem finite_support_ordPoint (hh : h ≠ 0) :
     (Function.support (ordPoint f h)).Finite := by
   refine Set.Finite.subset (((finite_support_ordAffine hh).image
-    fun p ↦ CurvePoint.affine p.1.1 p.1.2 p.2).insert CurvePoint.infinity) fun P hP ↦ ?_
+    fun p ↦ CurvePoint.affine p.val.1 p.val.2 p.property).insert CurvePoint.infinity) fun P hP ↦ ?_
   cases P with
   | infinity => exact Set.mem_insert _ _
   | affine x y hxy => exact Set.mem_insert_of_mem _ ⟨⟨(x, y), hxy⟩, hP, rfl⟩

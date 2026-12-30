@@ -41,7 +41,7 @@ variable {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [Decidable
 
 theorem regPi_eq_zero_of_nonpos (x : ParabolicSpace) (τ : ι → ℝ) {t : ℝ} (ht : t ≤ 0)
     (z : ParabolicSpace) : M.regPi x τ t z = 0 :=
-  congrFun ((M.pi x τ).2.1 ht) z
+  congrFun ((M.pi x τ).property.1 ht) z
 
 theorem realRegP_of_nonpos (x : ParabolicSpace) (d : ι) {t : ℝ} (ht : t ≤ 0) (z : ParabolicSpace) :
     realRegP M h x d t z = 0 := by

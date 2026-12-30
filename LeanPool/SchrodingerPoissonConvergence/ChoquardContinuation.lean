@@ -49,10 +49,10 @@ theorem choquard_unique_on {D : Set ℝ} (hopen : IsOpen D) (hconn : IsPreconnec
     intro x hx
     have hD : D ∈ 𝓝 (x : ℝ) := hopen.mem_nhds x.property
     have h := choquard_local_unique (mem_of_superset hD hf) (mem_of_superset hD hg) hx
-    exact continuous_subtype_val.continuousAt h
+    exact continuous_subtypeVal.continuousAt h
   have heq := isClopen_iff.mp (show IsClopen E from ⟨hclosed, hopenE⟩)
   have hmem : (⟨t₀, ht₀⟩ : D) ∈ E := h₀
-  have hAll : E = univ := heq.resolve_left (nonempty_iff_ne_empty.mp ⟨_, hmem⟩)
+  have hAll : E = univ := heq.resolve_left (ne_empty_iff_nonempty.mpr ⟨_, hmem⟩)
   intro t ht
   have hmem' : (⟨t, ht⟩ : D) ∈ E := hAll.symm ▸ mem_univ _
   exact hmem'

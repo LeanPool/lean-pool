@@ -96,7 +96,7 @@ private lemma openCellChart_ae_bound (𝔰 : Shape) :
 ∫_H∫_{𝐔⁰}∫_{𝐔⁰} f(u k γ_Z (v h)⁻¹) du dv dh dZ for every k in H, then L ≤ ∫_{G₁} f. -/
 lemma le_lintegral_of_gramSection {𝔰 : Shape} {f L} (hf : Measurable f) (h : ∀ k,
   L ≤ ∫⁻ Z in openCell, .ofReal (𝔰.openCellConst * gramDiscReal Z ^ (𝔰.k - 1)) * ∫⁻ h, ∫⁻ v, ∫⁻ u,
-  f (u.1 * (embedH k * (gramSection Z * (v.1 * embedH h)⁻¹))) ∂besselHaar₀ ∂𝔰.besselHaar₀) :
+  f (u.val * (embedH k * (gramSection Z * (v.val * embedH h)⁻¹))) ∂besselHaar₀ ∂𝔰.besselHaar₀) :
   L ≤ ∫⁻ γ, f γ := by
   obtain ⟨t, rotateEstimate⟩ := (openCellChart_ae_bound 𝔰).exists
   let rotated (g : 𝔰.G₁) := f ((circleScalar t : 𝔰.G₁)⁻¹ * g)
@@ -222,7 +222,7 @@ lemma lintegral_mul_le_of_frameMatrix_le {𝔰 : Shape} {w φ : 𝔰.G₁ → _}
     calc
       _ = ∫⁻ x, ∫⁻ u, φ (u.val * (liftUnitri x * (u₀.val * y))) ∂𝔰.besselHaar₀ := by
         rw [← lintegral_mul_right_eq_self (μ := 𝔰.besselHaar)
-          (fun u : besselU ↦ φ (u.1 * y)) u₀, Shape.besselHaar,
+          (fun u : besselU ↦ φ (u.val * y)) u₀, Shape.besselHaar,
           lintegral_map (by fun_prop) (by fun_prop), lintegral_prod _ (by fun_prop)]
         simp [mul_assoc]
       _ = ∫⁻ x in box, ∫⁻ u, φ (u.val * (liftUnitri x * (u₀.val * y))) ∂𝔰.besselHaar₀ :=
@@ -252,45 +252,45 @@ private lemma lintegral_fixerChart_le {𝔰 : Shape} {c : ℝ} (hc : 0 < c)
     (disc : ∀ Z ∈ Q, c ≤ gramDiscReal Z) {w : 𝔰.G₁ → ℝ≥0∞}
     (invariant : besselS.FixesLeft w)
     {χ : 𝔰.G₁ → ℝ≥0∞} (mχ : Measurable χ)
-    (cutoff : ∀ g : 𝔰.G₁, ∫⁻ u : besselU0, χ (u.1 * g) ∂𝔰.besselHaar₀ = 1)
+    (cutoff : ∀ g : 𝔰.G₁, ∫⁻ u : besselU0, χ (u.val * g) ∂𝔰.besselHaar₀ = 1)
     (k : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
     ∫⁻ Z in Q, ∫⁻ ω : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0,
-      w (gramSection Z * (ω.2.1 * embedH ω.1)⁻¹) ∂
+      w (gramSection Z * (ω.2.val * embedH ω.1)⁻¹) ∂
         (ENNReal.ofReal (𝔰.openCellConst * c ^ (𝔰.k - 1)) • volume.prod 𝔰.besselHaar₀) ≤
     ∫⁻ Z in 𝔰.openCell, ENNReal.ofReal (𝔰.openCellConst * gramDiscReal Z ^ (𝔰.k - 1)) *
       ∫⁻ h, ∫⁻ v, ∫⁻ u,
         ((realFrameGram ⁻¹' Q).indicator χ *
-          w) (u.1 * (embedH k * (gramSection Z * (v.1 * embedH h)⁻¹)))
+          w) (u.val * (embedH k * (gramSection Z * (v.val * embedH h)⁻¹)))
           ∂𝔰.besselHaar₀ ∂𝔰.besselHaar₀ := by
   refine le_trans ?_ (lintegral_mono_set openQ)
   apply setLIntegral_mono' hQ
   intro Z hZ
   have fiber (h : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) (v : besselU0) :
       (∫⁻ u : besselU0, ((realFrameGram ⁻¹' Q).indicator χ * w)
-        (u.1 * (embedH k * (gramSection Z * (v.1 * embedH h)⁻¹))) ∂𝔰.besselHaar₀) =
-        w (gramSection Z * (v.1 * embedH h)⁻¹) := by
-    let g : 𝔰.G₁ := gramSection Z * (v.1 * embedH h)⁻¹
+        (u.val * (embedH k * (gramSection Z * (v.val * embedH h)⁻¹))) ∂𝔰.besselHaar₀) =
+        w (gramSection Z * (v.val * embedH h)⁻¹) := by
+    let g : 𝔰.G₁ := gramSection Z * (v.val * embedH h)⁻¹
     have embedMem (l : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) : embedH l ∈ besselH := by
       simp [embedH]
-    have gram (u : besselU0) : realFrameGram (u.1 * (embedH k * g)) = Z := by
-      have rightMem : (v.1 * embedH h)⁻¹ ∈ besselU0 ⊔ besselH :=
-        inv_mem (mul_mem (mem_sup_left v.2) (mem_sup_right (embedMem h)))
-      rw [(realFrameGram_mul_invariant (s := u.1) (x := embedH k * g)
-        (mem_sup_left u.2)).1,
+    have gram (u : besselU0) : realFrameGram (u.val * (embedH k * g)) = Z := by
+      have rightMem : (v.val * embedH h)⁻¹ ∈ besselU0 ⊔ besselH :=
+        inv_mem (mul_mem (mem_sup_left v.property) (mem_sup_right (embedMem h)))
+      rw [(realFrameGram_mul_invariant (s := u.val) (x := embedH k * g)
+        (mem_sup_left u.property)).1,
         (realFrameGram_mul_invariant (s := embedH k) (x := g)
           (mem_sup_right (embedMem k))).1]
       unfold g
       rw [(realFrameGram_mul_invariant (x := gramSection Z) rightMem).2,
         realFrameGram_gramSection (openQ hZ)]
-    have same (u : besselU0) : w (u.1 * (embedH k * g)) = w g := by
-      rw [invariant _ (besselU0_sup_besselH_le_besselS (mem_sup_left u.2)),
+    have same (u : besselU0) : w (u.val * (embedH k * g)) = w g := by
+      rw [invariant _ (besselU0_sup_besselH_le_besselS (mem_sup_left u.property)),
         invariant _ (besselU0_sup_besselH_le_besselS (mem_sup_right (embedMem k)))]
     have pointwise (u : besselU0) : ((realFrameGram ⁻¹' Q).indicator χ * w)
-        (u.1 * (embedH k * g)) = χ (u.1 * (embedH k * g)) * w g := by
+        (u.val * (embedH k * g)) = χ (u.val * (embedH k * g)) * w g := by
       change (realFrameGram ⁻¹' Q).indicator χ _ * w _ = _
       rw [indicator_of_mem (mem_preimage.2 (gram u ▸ hZ)), same u]
     change (∫⁻ u : besselU0, ((realFrameGram ⁻¹' Q).indicator χ * w)
-      (u.1 * (embedH k * g)) ∂𝔰.besselHaar₀) = w g
+      (u.val * (embedH k * g)) ∂𝔰.besselHaar₀) = w g
     simp_rw [pointwise]
     rw [lintegral_mul_const (μ := 𝔰.besselHaar₀) _ (by fun_prop), cutoff, one_mul]
   simp_rw [fiber]
@@ -308,8 +308,9 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
   {Z : 𝔰.FrameMat} (hP : 8 * 𝔰.r ≤ P) (hV : HasSchurBound (I := I) F rep P D) (hc : 0 < c) (B : ∀
     {y}, y ∈ ball Z (P ^ 6)⁻¹ → c
   ≤ gramDiscReal y ∧ IsBoundedInCell y P) {φ : _ → ℂ} (hφ : Measurable φ) (hi : Integrable φ) (hφ' :
-  ∀ y, φ y ≠ 0 → ‖y.1.1‖ ≤ P ^ 20) : ∫⁻ ω in {ω | ‖ω.2.1.1.1‖ ≤ P ^ 20}, ‖∫ y, φ y • F (gramSection
-  Z * (ω.2.1 * embedH ω.1)⁻¹ * y)‖ₑ ^ 2 ∂ENNReal.ofReal (𝔰.openCellConst * c ^ (𝔰.k - 1)) •
+  ∀ y, φ y ≠ 0 → ‖y.val.val‖ ≤ P ^ 20) : ∫⁻ ω in {ω | ‖ω.2.val.val.val‖ ≤ P ^ 20}, ‖∫ y,
+  φ y • F (gramSection
+  Z * (ω.2.val * embedH ω.1)⁻¹ * y)‖ₑ ^ 2 ∂ENNReal.ofReal (𝔰.openCellConst * c ^ (𝔰.k - 1)) •
   volume.prod 𝔰.besselHaar₀ ≤ .ofReal (P ^ (2000 * 𝔰.n ^ 2)) * D * ∫⁻ y, ‖φ y‖ₑ ^ 2 := by
   simp only [Fintype.card_sum, Fintype.card_fin, Fintype.card_unique, Nat.cast_add,
     Nat.cast_one, mul_comm] at hP
@@ -317,7 +318,8 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
   let e :=
     (basisOneI.smulTower (A := 𝔰.FrameMat) (stdBasis ..)).equivFun.symm.toContinuousLinearEquiv
   obtain ⟨he, he'⟩ : MeasurePreserving (Z + e ·) ∧ ∀ x, ‖e x‖ ≤ _ * (‖x‖ + ‖x‖) := by
-    use (HasGaussianIntegral.measurePreserving e.1 ?_).add_left .., fun _ ↦ l2_opNorm_le_of_apply ?_
+    use (HasGaussianIntegral.measurePreserving e.toLinearEquiv ?_).add_left ..,
+        fun _ ↦ l2_opNorm_le_of_apply ?_
       <;> simp [e, ite_and, sum_prod_type, stdBasis_eq_single, Matrix.sum_apply, norm_le_pi_norm,
       ← sq, -norm_eq_abs, RCLike.norm_sq_eq_def, norm_add_le_of_le, single_apply]
   choose bg o bi bn _ using fun {y} h ↦ B (ball_half_subset y h (mem_ball_self (by bound)))
@@ -325,7 +327,7 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
   have hx {x} (h : x ∈ Icc 0 fun _ ↦ (P ^ 8)⁻¹) : Z + e x ∈ Q := by
     grw [add_mem_ball_iff_norm, he', ← dist_zero_right, dist_le_of_mem_pi_Icc h (by grind)]
     simp [*, field]; nlinarith
-  let ψ := List.foldr (fun ((a, b), c, d) ψ y ↦ ψ y * (y⁻¹.1 a d * y.1 c b / P ^ 40)) φ
+  let ψ := List.foldr (fun ((a, b), c, d) ψ y ↦ ψ y * (y⁻¹.val a d * y.val c b / P ^ 40)) φ
   choose _ hψ using (List.rec (by tauto) fun _ _ ⟨h, k⟩ ↦ ⟨h.mul (by fun_prop), fun y ↦
     (norm_mul_le_of_le (k y) le_rfl).trans ((em' (φ y = 0)).elim (by grw [norm_div, norm_mul,
     norm_apply_le_l2_opNorm, norm_apply_le_l2_opNorm, U.norm_inv, hφ' _ ·]; simp [*, field])
@@ -336,14 +338,15 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
     (ENNReal.ofReal (P ^ (2 * (2 * 𝔰.n ^ 2))) * D * ∫⁻ y, ‖φ y‖ₑ ^ 2)
   refine (lintegral_congr (by simp [T, ψ, v])).trans_le
     ((sobolev_chain (K := K) (Λ := P ^ 112) (ε := (P ^ 8)⁻¹)
-      (fun i x (a, b) ↦ ∫ y, T i (gramSection (Z + e x) * (embedH a⁻¹ * b.1⁻¹)) y)
+      (fun i x (a, b) ↦ ∫ y, T i (gramSection (Z + e x) * (embedH a⁻¹ * b.val⁻¹)) y)
       (by fun_prop) (by positivity) (inv_le_one_of_one_le₀ (one_le_pow₀ h1))
       (ae_restrict_of_forall_mem (measurableSet_le (by fun_prop) measurable_const)
         fun ω h i j x _ k ↦ ?_)
       (fun i hi ↦ ?_)).trans ?_)
   · let p t := Z + e (Function.update x j t)
-    let g t := gramSection (p t) * (embedH ω.1⁻¹ * ω.2.1⁻¹)
-    choose! A hA' hA using fun {t} (q : p t ∈ Q) ↦ show ∃ A, HasDerivAt (g · |>.1.1) (g t * A) t ∧
+    let g t := gramSection (p t) * (embedH ω.1⁻¹ * ω.2.val⁻¹)
+    choose! A hA' hA using fun {t} (q : p t ∈ Q) ↦ show ∃ A, HasDerivAt (g · |>.val.val) (g t *
+        A) t ∧
         ‖P ^ 40 • A‖ ≤ P ^ 112 by
       have ⟨a, b⟩ := norm_sectionMatrix_le (o q) (by positivity) h8 fun _ k ↦
         (B (ball_half_subset _ q k)).2
@@ -398,17 +401,17 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
       intro s hs g
       exact congrArg (fun value : ℝ≥0∞ ↦ value ^ 2)
         ((hW _).enorm_integral_besselS_mul hs (ψ i) g)
-    have orbit (g : 𝔰.G₁) : ∫⁻ u : besselU0, χ (u.1 * g) ∂𝔰.besselHaar₀ = 1 := v g
+    have orbit (g : 𝔰.G₁) : ∫⁻ u : besselU0, χ (u.val * g) ∂𝔰.besselHaar₀ = 1 := v g
     refine (le_lintegral_of_gramSection (f := cut * w) (by fun_prop) fun k ↦ ?_).trans ?_
     · let chart (Y : 𝔰.FrameMat) := ∫⁻ ω : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0,
-          w (gramSection Y * (ω.2.1 * embedH ω.1)⁻¹) ∂
+          w (gramSection Y * (ω.2.val * embedH ω.1)⁻¹) ∂
             (ENNReal.ofReal (𝔰.openCellConst * c ^ (𝔰.k - 1)) • volume.prod 𝔰.besselHaar₀)
       refine (lintegral_mono (g := fun x ↦ chart (Z + e x)) fun x ↦ ?_).trans
         ((lintegral_mono_set (t := (fun x ↦ Z + e x) ⁻¹' Q) fun _ hx' ↦ hx hx').trans ?_)
       · have inverse (h : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
             embedH h⁻¹ = ((toBesselH 𝔰 1) h)⁻¹ := (toBesselH 𝔰 1).map_inv h
         have shift (ω : GRH.U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × besselU0) :
-            (ω.2.1 * embedH ω.1)⁻¹ = ((toBesselH 𝔰 1) ω.1)⁻¹ * ω.2.1⁻¹ :=
+            (ω.2.val * embedH ω.1)⁻¹ = ((toBesselH 𝔰 1) ω.1)⁻¹ * ω.2.val⁻¹ :=
           _root_.mul_inv_rev _ _
         dsimp only [chart]
         simp_rw [inverse, shift]
@@ -427,7 +430,7 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
           _ = ‖(realFrameGram y * (realFrameGram (s * y))⁻¹) b a‖ := by simp [adjoint]
           _ ≤ ‖realFrameGram y * (realFrameGram (s * y))⁻¹‖ := norm_apply_le_l2_opNorm b a
           _ ≤ P ^ 2 := by simpa [pow_two] using norm_mul_le_of_le (bn hyQ) (bi hsyQ)
-      have orbitCut (g : 𝔰.G₁) : ∫⁻ u : besselU0, cut (u.1 * g) ∂𝔰.besselHaar₀ ≤ 1 :=
+      have orbitCut (g : 𝔰.G₁) : ∫⁻ u : besselU0, cut (u.val * g) ∂𝔰.besselHaar₀ ≤ 1 :=
         (lintegral_mono fun u ↦ indicator_le_self _ χ _).trans_eq (orbit g)
       refine (lintegral_mul_le_of_frameMatrix_le mw mc inv orbitCut cutBounding
         (one_le_pow₀ h1)).trans ?_

@@ -34,8 +34,8 @@ private theorem powSave_shiftDest_injective (s : ℤ) : Function.Injective (shif
 theorem powSave_fresh_shiftDest {n m : ℕ} {I J : Finset ℤ} {g₁ g₂ : ℤ → ℝ}
     {lag : ℝ} {ω : Config 1} {copy : Edge 1 → Option (Edge 1)}
     (hc : PowCopyTrace n m I J g₁ g₂ lag ω copy) {e : Edge 1}
-    (he : ∀ x ∈ e.1, PowStrictSecond n I J g₁ g₂ lag ω x)
-    (hd : ∀ x ∈ (shiftDest (-(m : ℤ)) true e).1, PowStrictFirst n I J g₁ g₂ lag ω x) :
+    (he : ∀ x ∈ e.val, PowStrictSecond n I J g₁ g₂ lag ω x)
+    (hd : ∀ x ∈ (shiftDest (-(m : ℤ)) true e).val, PowStrictFirst n I J g₁ g₂ lag ω x) :
     copy (shiftDest (-(m : ℤ)) true e) = none := by
   let d := shiftDest (-(m : ℤ)) true e
   let label := edgeLabel 0 n ω (I.image (vtx 0)) (fun x => g₁ (x.2 0))

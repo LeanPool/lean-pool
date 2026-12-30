@@ -197,7 +197,7 @@ theorem of_dilation_family {σ I : Type*} [Fintype I]
   · simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ Real.exp p ^ (q ^ t).natAbs := pow_le_pow_left₀ (Nat.cast_nonneg _) hcard _
-      _ = Real.exp (((q ^ t).natAbs : ℝ) * p) := (Real.exp_nat_mul p _).symm
+      _ = Real.exp (((q ^ t).natAbs : ℝ) * p) := (Real.exp_natCast_mul _ p).symm
       _ ≤ Real.exp r := Real.exp_le_exp.mpr htr
   · intro a b
     exact ⟨(NativeIntegerExpansion.ofModelFamily R (a, b)).mono hbr⟩

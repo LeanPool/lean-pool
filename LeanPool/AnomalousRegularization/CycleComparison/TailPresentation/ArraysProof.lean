@@ -88,7 +88,7 @@ theorem zero0_entry (c : LiftCoeff ι h) {p q m : ℕ} (α : DerivativeWord2 m) 
       exact IsBoxSmooth.zero
     · change zero0 c 0 α t X (z + AVenhance.latticeShift s) v u = zero0 c 0 α t X z v u
       rw [he, he]
-    · simp only [he, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    · simp only [he, iteratedFDeriv_fun_zero, norm_zero]
       exact hM
   · obtain ⟨hb, hp, hB⟩ := hc hm
     have he : ∀ X z, zero0 c m α t X z v u = c m α t X z v u := fun X z =>
@@ -439,7 +439,7 @@ theorem setting_rawEntry (Cc : ℕ → ℕ → LiftCoeff ι h)
     · change rawFluxCoefficient Q Cc hh n k₀ m α t X (z + AVenhance.latticeShift s) v u =
         rawFluxCoefficient Q Cc hh n k₀ m α t X z v u
       rw [hz, hz]
-    · simp only [hz, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    · simp only [hz, iteratedFDeriv_fun_zero, norm_zero]
       exact mul_nonneg hT hw
 
 include P in
@@ -482,7 +482,7 @@ theorem setting_tailEntry (Cc : ℕ → ℕ → LiftCoeff ι h)
     · change tailLeftCoefficient Q Cc N hh n m α t X (z + AVenhance.latticeShift s) v u =
         tailLeftCoefficient Q Cc N hh n m α t X z v u
       rw [hz, hz]
-    · simp only [hz, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    · simp only [hz, iteratedFDeriv_fun_zero, norm_zero]
       exact mul_nonneg hT hw
 
 include P in

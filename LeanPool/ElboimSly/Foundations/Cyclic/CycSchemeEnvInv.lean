@@ -48,12 +48,12 @@ noncomputable def pth (k : ℕ) : CycPath d := envPath ν (dat P ν k)
 
 /-- The set whose infimum is the stopping length of walk `k`. -/
 def cand (k : ℕ) : Set ℝ≥0∞ :=
-  {t | ∃ a : ℕ, 1 ≤ a ∧ (pth P ν k).1.jt a < ⊤ ∧
+  {t | ∃ a : ℕ, 1 ≤ a ∧ (pth P ν k).val.jt a < ⊤ ∧
       P.st k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) a) = true ∧
-        t = (pth P ν k).1.jt a} ∪
-    {t | ∃ a : ℕ, (pth P ν k).1.jt a < ⊤ ∧
-      t = (pth P ν k).1.jt a + P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) a) ∧
-        t < (pth P ν k).1.jt (a + 1)}
+        t = (pth P ν k).val.jt a} ∪
+    {t | ∃ a : ℕ, (pth P ν k).val.jt a < ⊤ ∧
+      t = (pth P ν k).val.jt a + P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) a) ∧
+        t < (pth P ν k).val.jt (a + 1)}
 
 omit [Fact (0 < β)] in
 theorem stopLen_eq_sInf (k : ℕ) :

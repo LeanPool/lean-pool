@@ -36,10 +36,10 @@ universe u v
 variable {α : Type u} {β : Type v}
 
 theorem CyclicPerm.getElem_ofFn_left {s : ℕ} (a b : Fin s → α) (k : Fin s)
-    (hk : s - 1 - k.1 < ((List.ofFn a).reverse ++ List.ofFn b).length) :
-    ((List.ofFn a).reverse ++ List.ofFn b)[s - 1 - k.1]'hk = a k := by
-  have hk' := k.2
-  have h₁ : s - 1 - k.1 < (List.ofFn a).reverse.length := by simp; omega
+    (hk : s - 1 - k.val < ((List.ofFn a).reverse ++ List.ofFn b).length) :
+    ((List.ofFn a).reverse ++ List.ofFn b)[s - 1 - k.val]'hk = a k := by
+  have hk' := k.isLt
+  have h₁ : s - 1 - k.val < (List.ofFn a).reverse.length := by simp; omega
   rw [List.getElem_append_left h₁, List.getElem_reverse]
   simp only [List.getElem_ofFn, List.length_ofFn]
   congr 1
@@ -48,8 +48,8 @@ theorem CyclicPerm.getElem_ofFn_left {s : ℕ} (a b : Fin s → α) (k : Fin s)
   omega
 
 theorem CyclicPerm.getElem_ofFn_right {s : ℕ} (a b : Fin s → α) (k : Fin s)
-    (hk : s + k.1 < ((List.ofFn a).reverse ++ List.ofFn b).length) :
-    ((List.ofFn a).reverse ++ List.ofFn b)[s + k.1]'hk = b k := by
+    (hk : s + k.val < ((List.ofFn a).reverse ++ List.ofFn b).length) :
+    ((List.ofFn a).reverse ++ List.ofFn b)[s + k.val]'hk = b k := by
   rw [List.getElem_append_right (by simp)]
   simp only [List.getElem_ofFn, List.length_reverse, List.length_ofFn]
   congr 1
@@ -63,45 +63,45 @@ theorem CyclicPerm.isClockwise3_of_ofFn {Ω : CyclicPerm α} {s : ℕ} {a b : Fi
       Injective a ∧ Injective b ∧ (∀ i j, a i ≠ b j) ∧ (∀ i, a i ∈ Ω.bar) ∧ ∀ i, b i ∈ Ω.bar := by
   set L := (List.ofFn a).reverse ++ List.ofFn b with hL
   have hlen : L.length = s + s := by simp [hL]
-  have ha : ∀ (k : Fin s) (hk : s - 1 - k.1 < L.length), L[s - 1 - k.1]'hk = a k :=
+  have ha : ∀ (k : Fin s) (hk : s - 1 - k.val < L.length), L[s - 1 - k.val]'hk = a k :=
     fun k hk => CyclicPerm.getElem_ofFn_left a b k hk
-  have hb : ∀ (k : Fin s) (hk : s + k.1 < L.length), L[s + k.1]'hk = b k :=
+  have hb : ∀ (k : Fin s) (hk : s + k.val < L.length), L[s + k.val]'hk = b k :=
     fun k hk => CyclicPerm.getElem_ofFn_right a b k hk
   have hnd := h.1
   refine ⟨fun i j hij => ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have hi := i.2
-    have hj := j.2
-    have hij' : i.1 < j.1 := hij
-    have h₁ := Ω.mem_interval_of_lt h (i₁ := s - 1 - j.1) (i₂ := s - 1 - i.1) (i₃ := s + i.1)
+  · have hi := i.isLt
+    have hj := j.isLt
+    have hij' : i.val < j.val := hij
+    have h₁ := Ω.mem_interval_of_lt h (i₁ := s - 1 - j.val) (i₂ := s - 1 - i.val) (i₃ := s + i.val)
       (by omega) (by omega) (by omega)
-    have h₂ := Ω.mem_interval_of_lt h (i₁ := s - 1 - i.1) (i₂ := s + i.1) (i₃ := s + j.1)
+    have h₂ := Ω.mem_interval_of_lt h (i₁ := s - 1 - i.val) (i₂ := s + i.val) (i₃ := s + j.val)
       (by omega) (by omega) (by omega)
     rw [ha j, ha i, hb i] at h₁
     rw [ha i, hb i, hb j] at h₂
     exact ⟨Ω.isClockwise3_rotate (Ω.isClockwise3_rotate h₁.2), Ω.isClockwise3_rotate h₂.2⟩
   · intro i j e
-    have hi := i.2
-    have hj := j.2
-    have := (List.Nodup.getElem_inj_iff hnd (i := s - 1 - i.1) (j := s - 1 - j.1)
+    have hi := i.isLt
+    have hj := j.isLt
+    have := (List.Nodup.getElem_inj_iff hnd (i := s - 1 - i.val) (j := s - 1 - j.val)
       (hi := by omega) (hj := by omega)).mp (by rw [ha i, ha j, e])
     exact Fin.ext (by omega)
   · intro i j e
-    have hi := i.2
-    have hj := j.2
-    have := (List.Nodup.getElem_inj_iff hnd (i := s + i.1) (j := s + j.1)
+    have hi := i.isLt
+    have hj := j.isLt
+    have := (List.Nodup.getElem_inj_iff hnd (i := s + i.val) (j := s + j.val)
       (hi := by omega) (hj := by omega)).mp (by rw [hb i, hb j, e])
     exact Fin.ext (by omega)
   · intro i j e
-    have hi := i.2
-    have hj := j.2
-    have := (List.Nodup.getElem_inj_iff hnd (i := s - 1 - i.1) (j := s + j.1)
+    have hi := i.isLt
+    have hj := j.isLt
+    have := (List.Nodup.getElem_inj_iff hnd (i := s - 1 - i.val) (j := s + j.val)
       (hi := by omega) (hj := by omega)).mp (by rw [ha i, hb j, e])
     omega
   · intro i
-    have hi := i.2
+    have hi := i.isLt
     exact h.2.1 _ (ha i (by omega) ▸ List.getElem_mem (by omega))
   · intro i
-    have hi := i.2
+    have hi := i.isLt
     exact h.2.1 _ (hb i (by omega) ▸ List.getElem_mem (by omega))
 
 /-- The arcs and the sides of a detour along a circuit, for (10.2). `Ra, Rb` are paths from `a, b`
@@ -139,8 +139,8 @@ theorem exists_detour {N : Neighborhood α β} (P_pres : Presentation N) {C Ra R
     circuit_two_arcs_drawing Γ hC hD hdisc hyC hy'C hyy'
   have hyG := hC.1.vertexSet_mono hyC
   have hy'G := hC.1.vertexSet_mono hy'C
-  set py := (Γ.iso.vertexEquiv ⟨y, hyG⟩).1
-  set py' := (Γ.iso.vertexEquiv ⟨y', hy'G⟩).1
+  set py := (Γ.iso.vertexEquiv ⟨y, hyG⟩).val
+  set py' := (Γ.iso.vertexEquiv ⟨y', hy'G⟩).val
   have hsy : graphDrawingVertexSet Γ y = {py} := graphDrawingVertexSet_eq_singleton Γ hyG
   have hsy' : graphDrawingVertexSet Γ y' = {py'} := graphDrawingVertexSet_eq_singleton Γ hy'G
   have h₁ := subgraphU_inter_disc P_pres hC.1 hD hDΔ hbd ha hRa hVa
@@ -154,11 +154,11 @@ theorem exists_detour {N : Neighborhood α β} (P_pres : Presentation N) {C Ra R
   have hRΔ : R ⊆ P_pres.Δ := union_subset (hUΔ _) (hUΔ _)
   have hpaG : a ∈ V(N.G) := N.bar_subset ha
   have hpbG : b ∈ V(N.G) := N.bar_subset hb
-  have hpa' : pa = (Γ.iso.vertexEquiv ⟨a, hpaG⟩).1 := by
+  have hpa' : pa = (Γ.iso.vertexEquiv ⟨a, hpaG⟩).val := by
     have := graphDrawingVertexSet_eq_singleton Γ hpaG
     rw [hpa] at this
     exact singleton_injective this
-  have hpb' : pb = (Γ.iso.vertexEquiv ⟨b, hpbG⟩).1 := by
+  have hpb' : pb = (Γ.iso.vertexEquiv ⟨b, hpbG⟩).val := by
     have := graphDrawingVertexSet_eq_singleton Γ hpbG
     rw [hpb] at this
     exact singleton_injective this
@@ -446,15 +446,13 @@ $\{Q_1, \dots, Q_s\}$ in $(G, \Omega)$ such that $Q_i$ has ends $a_i, b_i$ and $
 every path from $\Omega(a_i, b_i)$ to $\Omega(b_i, a_i) \cup \bar{\Omega}_0$ $(1 \le i \le
 s)$."
 That `Q_i` meets every such path we state with a separation with `V(G₁ ∩ G₂) = V(Q_i)`. -/
-theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s : ℕ}
-    (h_nest : ∃ C₀ : Fin s → Graph α β, N.IsNest P_pres C₀) {a b : Fin s → α}
-    (hX : N.IsWeaklyLinked (range a ∪ range b))
-    (hcw : N.Ω.IsClockwiseSeq ((List.ofFn a).reverse ++ List.ofFn b)) :
-    ∃ Q : Fin s → Graph α β, (∀ i, IsGraphPathWithEnds N.G (Q i) (a i) (b i)) ∧
-      Pairwise (fun i j => Disjoint V(Q i) V(Q j)) ∧
-      ∀ i, ∃ G₁ G₂ : Graph α β, IsGraphSeparation N.G G₁ G₂ ∧ V(G₁) ∩ V(G₂) = V(Q i) ∧
-        Q i ≤ G₁ ∧ N.Ω.interval (a i) (b i) ⊆ V(G₁) ∧ N.Ω.interval (b i) (a i) ⊆ V(G₂) ∧
-        N.Ω₀.bar ⊆ V(G₂) := by
+theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s : ℕ} (h_nest : ∃ C₀
+    : Fin s → Graph α β, N.IsNest P_pres C₀) {a b : Fin s → α} (hX : N.IsWeaklyLinked (range a ∪
+    range b)) (hcw : N.Ω.IsClockwiseSeq ((List.ofFn a).reverse ++ List.ofFn b)) : ∃ Q : Fin s →
+    Graph α β, (∀ i, IsGraphPathWithEnds N.G (Q i) (a i) (b i)) ∧ Pairwise (fun i j => Disjoint
+    V(Q i) V(Q j)) ∧ ∀ i, ∃ G₁ G₂ : Graph α β, IsGraphSeparation N.G G₁ G₂ ∧ V(G₁) ∩ V(G₂) = V(Q
+    i) ∧ Q i ≤ G₁ ∧ N.Ω.interval (a i) (b i) ⊆ V(G₁) ∧ N.Ω.interval (b i) (a i) ⊆ V(G₂) ∧ N.Ω₀.bar
+    ⊆ V(G₂) := by
   classical
   by_cases hs0 : s = 0
   · subst hs0
@@ -474,8 +472,7 @@ theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s
       have e' : st i = st j := congrArg Subtype.val e
       exact Set.disjoint_left.mp (hPd hne) (hst_V i) (e' ▸ hst_V j)
     have : Finite X := hX_fin
-    have hcard : Nat.card X ≤ Nat.card (Fin X.ncard) := by
-      rw [Nat.card_coe_set_eq, Nat.card_fin]
+    have hcard : Nat.card X ≤ Nat.card (Fin X.ncard) := by rw [Nat.card_coe_set_eq, Nat.card_fin]
     intro x hx
     obtain ⟨i, hi⟩ := (Function.Injective.bijective_of_nat_card_le finj hcard).2 ⟨x, hx⟩
     exact ⟨i, congrArg Subtype.val hi⟩
@@ -497,15 +494,12 @@ theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s
   set Γ := P_pres.Γ
   have hpt : ∀ v, v ∈ V(N.G) → ∃ p, graphDrawingVertexSet Γ v = {p} := fun v hv =>
     ⟨_, graphDrawingVertexSet_eq_singleton Γ hv⟩
-  have key : ∀ i, ∃ Ra Rb A Q : Graph α β, IsGraphPathWithEnds N.G Q (a i) (b i) ∧
-      V(Q) = V(Ra) ∪ V(A) ∪ V(Rb) ∧ V(Ra) ⊆ V(P (idx (a i))) ∧ V(Rb) ⊆ V(P (idx (b i))) ∧
-      V(A) ⊆ V(C (Fin.rev i)) ∧
-      (∀ m, m < Fin.rev i → Disjoint (V(Ra) ∪ V(Rb)) V(C m)) ∧
-      (∀ t, t ≠ idx (a i) → t ≠ idx (b i) → st t ∈ N.Ω.interval (b i) (a i) →
-        Disjoint V(P t) V(A)) ∧
-      ∃ G₁ G₂ : Graph α β, IsGraphSeparation N.G G₁ G₂ ∧ V(G₁) ∩ V(G₂) = V(Q) ∧
-        Q ≤ G₁ ∧ N.Ω.interval (a i) (b i) ⊆ V(G₁) ∧ N.Ω.interval (b i) (a i) ⊆ V(G₂) ∧
-        N.Ω₀.bar ⊆ V(G₂) := by
+  have key : ∀ i, ∃ Ra Rb A Q : Graph α β, IsGraphPathWithEnds N.G Q (a i) (b i) ∧ V(Q) = V(Ra) ∪
+      V(A) ∪ V(Rb) ∧ V(Ra) ⊆ V(P (idx (a i))) ∧ V(Rb) ⊆ V(P (idx (b i))) ∧ V(A) ⊆ V(C (Fin.rev i))
+      ∧ (∀ m, m < Fin.rev i → Disjoint (V(Ra) ∪ V(Rb)) V(C m)) ∧ (∀ t, t ≠ idx (a i) → t ≠ idx (b
+      i) → st t ∈ N.Ω.interval (b i) (a i) → Disjoint V(P t) V(A)) ∧ ∃ G₁ G₂ : Graph α β,
+      IsGraphSeparation N.G G₁ G₂ ∧ V(G₁) ∩ V(G₂) = V(Q) ∧ Q ≤ G₁ ∧ N.Ω.interval (a i) (b i) ⊆
+      V(G₁) ∧ N.Ω.interval (b i) (a i) ⊆ V(G₂) ∧ N.Ω₀.bar ⊆ V(G₂) := by
     intro i
     set k := Fin.rev i
     have hPa := hPpath (a i) (ha_X i)
@@ -519,8 +513,7 @@ theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s
     obtain ⟨y, Ra, hRaP, hRa, hVa⟩ := initialSegmentMeeting (Z := C k) hPa hzP hzC
     obtain ⟨y', Rb, hRbP, hRb, hVb⟩ := initialSegmentMeeting (Z := C k) hPb hzP' hzC'
     have hne_idx : idx (a i) ≠ idx (b i) := hidx_inj (ha_X i) (hb_X i) (hab i i)
-    have hd : Disjoint V(Ra) V(Rb) :=
-      (hPd hne_idx).mono hRaP.vertexSet_mono hRbP.vertexSet_mono
+    have hd : Disjoint V(Ra) V(Rb) := (hPd hne_idx).mono hRaP.vertexSet_mono hRbP.vertexSet_mono
     obtain ⟨pa, hpa⟩ := hpt (a i) (N.bar_subset (ha_bar i))
     obtain ⟨pb, hpb⟩ := hpt (b i) (N.bar_subset (hb_bar i))
     have hbdp : ∀ {v : α}, v ∈ N.Ω.bar → ∀ {p : EuclideanPlane},
@@ -543,7 +536,7 @@ theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s
       rw [hpb] at e₃
       rw [hp] at e₂
       have := hfst t₁ t₂ t₃ h₁₂ h₂₃ h₃₁ e₁ e₃
-      rwa [show (φ (Circle.exp t₂)).1 = p from e₂] at this
+      rwa [show (φ (Circle.exp t₂)).val = p from e₂] at this
     have hmem₂ : ∀ c ∈ N.Ω.interval (b i) (a i), ∀ p, graphDrawingVertexSet Γ c = {p} → p ∈ I₂ := by
       intro c hc p hp
       obtain ⟨t₁, t₂, t₃, h₁₂, h₂₃, h₃₁, e₁, e₂, e₃⟩ := hagree.2 _ _ _ hc.2
@@ -551,10 +544,9 @@ theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s
       rw [hpa] at e₃
       rw [hp] at e₂
       have := hsnd t₁ t₂ t₃ h₁₂ h₂₃ h₃₁ e₁ e₃
-      rwa [show (φ (Circle.exp t₂)).1 = p from e₂] at this
+      rwa [show (φ (Circle.exp t₂)).val = p from e₂] at this
     obtain ⟨A, A', Q, Q', Y₁, Y₂, Y₁', Y₂', hAC, hVAA', hun, hAle, hA'le, hApath, hA'path, hUAA',
-      hQ,
-      hVQ, hQ', hVQ', hUAQ, hUQ', hs, hs', hDA, hDA'⟩ :=
+      hQ, hVQ, hQ', hVQ', hUAQ, hUQ', hs, hs', hDA, hDA'⟩ :=
       exists_detour P_pres (hcir k) (hDd k).1 (hDs k).2 (hDd k).2 (ha_bar i) (hb_bar i) hRa hRb hVa
         hVb hd (hab i i) hpa hpb hI₁ hI₂ hId hIu
     have hyA : y ∈ V(A) := hApath.left_mem

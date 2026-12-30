@@ -40,8 +40,8 @@ def Admits {B : Board} (S : Lift.Seed B) (Γ : Subgroup GQ) (hF : Γ ≤ GK S.F)
   ∃ P : B.Packet q Γ, P.F.card = f ∧
     (∀ x, Often (C : ℝ)⁻¹ fun σ => ∃ h : σ ∈ Γ, P.Good ⟨σ, h⟩ x) ∧
     ∀ σ : Γ, ∃ τ : (ZMod q)ˣ, ∀ x,
-      S.Rel ⟨σ.1, hF σ.2⟩ τ none (P.d 1 x) (P.d σ x) ∧
-      S.Rel ⟨σ.1, hF σ.2⟩ τ none (P.b 1 x) (P.b σ x)
+      S.Rel ⟨σ.val, hF σ.property⟩ τ none (P.d 1 x) (P.d σ x) ∧
+      S.Rel ⟨σ.val, hF σ.property⟩ τ none (P.b 1 x) (P.b σ x)
 
 /-- The nonexistence assertion for the specified packet over a number field at sufficiently
 large scales. -/

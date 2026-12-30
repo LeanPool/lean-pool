@@ -53,7 +53,7 @@ noncomputable def walkWeight (μ : PMF ℕ) (x : List ℤ) : ℝ≥0∞ :=
 
 /-- `Ψ_n(s) = P(S_n = s)`: the total walk weight of `levelSet n s`. -/
 noncomputable def walkMass (μ : PMF ℕ) (n : ℕ) (s : ℤ) : ℝ≥0∞ :=
-  ∑' x : levelSet n s, walkWeight μ x.1
+  ∑' x : levelSet n s, walkWeight μ x.val
 
 theorem walkWeight_append (μ : PMF ℕ) (x y : List ℤ) :
     walkWeight μ (x ++ y) = walkWeight μ x * walkWeight μ y := by
@@ -99,7 +99,7 @@ theorem dfsSeq_mem_excursionSet (T : PlaneTree) : T.dfsSeq ∈ excursionSet T.ve
 
 /-- The DFS coding of trees with `n` vertices. -/
 def dfsMap (n : ℕ) : {T : PlaneTree // T.vertexCount = n} → excursionSet n :=
-  fun T => ⟨T.1.dfsSeq, by have := dfsSeq_mem_excursionSet T.1; rwa [T.2] at this⟩
+  fun T => ⟨T.val.dfsSeq, by have := dfsSeq_mem_excursionSet T.val; rwa [T.property] at this⟩
 
 theorem dfsMap_bijective (n : ℕ) : Function.Bijective (dfsMap n) := by
   constructor
@@ -119,8 +119,8 @@ noncomputable def dfsEquiv (n : ℕ) : {T : PlaneTree // T.vertexCount = n} ≃ 
 /-- **DFS law of `𝒯^n`, weighted form.** Summing `P_μ(T) g(𝐱(T))` over trees with `n`
 vertices gives the sum of `P(X_1 = x_1, …, X_n = x_n) g(𝐱)` over `{ζ = n}`. -/
 theorem tsum_weight_mul_dfsSeq (μ : PMF ℕ) (n : ℕ) (g : List ℤ → ℝ≥0∞) :
-    ∑' T : {T : PlaneTree // T.vertexCount = n}, weight μ T.1 * g T.1.dfsSeq =
-      ∑' x : excursionSet n, walkWeight μ x.1 * g x.1 := by
+    ∑' T : {T : PlaneTree // T.vertexCount = n}, weight μ T.val * g T.val.dfsSeq =
+      ∑' x : excursionSet n, walkWeight μ x.val * g x.val := by
   rw [← (dfsEquiv n).tsum_eq]
   refine tsum_congr fun T => ?_
   rw [weight_eq_walkWeight]
@@ -131,9 +131,9 @@ theorem tsum_weight_mul_dfsSeq (μ : PMF ℕ) (n : ℕ) (g : List ℤ → ℝ≥
 /-- `(T, 𝐲) ↦ 𝐱(T) 𝐲`, from trees with at most `n` vertices and sequences in
 `ℤ_{≥ -1}^{n - |T|}` with sum `0`, to bridges of length `n`. -/
 def appendMap (n : ℕ) :
-    (Σ T : {T : PlaneTree // T.vertexCount ≤ n}, levelSet (n - T.1.vertexCount) 0) →
+    (Σ T : {T : PlaneTree // T.vertexCount ≤ n}, levelSet (n - T.val.vertexCount) 0) →
       bridgeSet n :=
-  fun p => ⟨p.1.1.dfsSeq ++ p.2.1, by
+  fun p => ⟨p.1.val.dfsSeq ++ p.2.val, by
     obtain ⟨⟨T, hT⟩, ⟨y, hyl, hyge, hys⟩⟩ := p
     refine ⟨?_, ?_, ?_⟩
     · simp only [List.length_append, length_dfsSeq, hyl]
@@ -145,8 +145,8 @@ def appendMap (n : ℕ) :
     · simp only [List.sum_append, sum_dfsSeq, hys, add_zero]⟩
 
 @[simp] theorem coe_appendMap (n : ℕ)
-    (p : Σ T : {T : PlaneTree // T.vertexCount ≤ n}, levelSet (n - T.1.vertexCount) 0) :
-    (appendMap n p : List ℤ) = p.1.1.dfsSeq ++ p.2.1 := rfl
+    (p : Σ T : {T : PlaneTree // T.vertexCount ≤ n}, levelSet (n - T.val.vertexCount) 0) :
+    (appendMap n p : List ℤ) = p.1.val.dfsSeq ++ p.2.val := rfl
 
 theorem appendMap_bijective (n : ℕ) : Function.Bijective (appendMap n) := by
   constructor
@@ -171,7 +171,7 @@ theorem appendMap_bijective (n : ℕ) : Function.Bijective (appendMap n) := by
 /-- **First-passage decomposition** (Markov property at `ζ`): bridges of length `n` correspond
 to pairs `(T, 𝐲)` with `|T| ≤ n` and `𝐲 ∈ ℤ_{≥ -1}^{n - |T|}` of sum `0`, via `𝐱(T) 𝐲`. -/
 noncomputable def appendEquiv (n : ℕ) :
-    (Σ T : {T : PlaneTree // T.vertexCount ≤ n}, levelSet (n - T.1.vertexCount) 0) ≃
+    (Σ T : {T : PlaneTree // T.vertexCount ≤ n}, levelSet (n - T.val.vertexCount) 0) ≃
       bridgeSet n :=
   Equiv.ofBijective _ (appendMap_bijective n)
 
@@ -179,14 +179,14 @@ noncomputable def appendEquiv (n : ℕ) :
 `P(𝐗 = 𝐱) G(T(𝐱))` equals `E[G(𝒯) Ψ_{n - |𝒯|}(0)]` in weights, with `Ψ_{n-m}(0) = 0` for
 `m > n`. -/
 theorem tsum_bridge_mul_ofSeq (μ : PMF ℕ) (n : ℕ) (G : PlaneTree → ℝ≥0∞) :
-    ∑' x : bridgeSet n, walkWeight μ x.1 * (ofSeq x.1).elim 0 G =
+    ∑' x : bridgeSet n, walkWeight μ x.val * (ofSeq x.val).elim 0 G =
       ∑' T : PlaneTree, if T.vertexCount ≤ n then
         weight μ T * G T * walkMass μ (n - T.vertexCount) 0 else 0 := by
   rw [← (appendEquiv n).tsum_eq, tsum_sigma']
   have h1 : ∀ p : Σ T : {T : PlaneTree // T.vertexCount ≤ n},
-      levelSet (n - T.1.vertexCount) 0,
-      walkWeight μ (appendEquiv n p).1 * (ofSeq (appendEquiv n p).1).elim 0 G =
-        weight μ p.1.1 * G p.1.1 * walkWeight μ p.2.1 := by
+      levelSet (n - T.val.vertexCount) 0,
+      walkWeight μ (appendEquiv n p).val * (ofSeq (appendEquiv n p).val).elim 0 G =
+        weight μ p.1.val * G p.1.val * walkWeight μ p.2.val := by
     rintro ⟨⟨T, hT⟩, ⟨y, hy⟩⟩
     change walkWeight μ (T.dfsSeq ++ y) * (ofSeq (T.dfsSeq ++ y)).elim 0 G = _
     rw [ofSeq_dfsSeq_append, walkWeight_append, ← weight_eq_walkWeight]
@@ -210,14 +210,15 @@ theorem natCast_mul_tsum_weight_eq_walkMass (μ : PMF ℕ) (n : ℕ) :
 `E[G(𝒯^n_{U_n})] = E[G(𝒯) Ψ_{n - |𝒯|}(0)] / Ψ_n(-1)`. -/
 theorem tsum_sum_weight_mul_fringe (μ : PMF ℕ) (n : ℕ) (G : PlaneTree → ℝ≥0∞) :
     ∑' T : {T : PlaneTree // T.vertexCount = n}, ∑ i : Fin n,
-        weight μ T.1 *
-          G (T.1.fringeTrees[(i : ℕ)]'(lt_length_fringeTrees (lt_of_lt_of_eq i.2 T.2.symm))) =
+        weight μ T.val *
+          G (T.val.fringeTrees[(i : ℕ)]'(lt_length_fringeTrees
+              (lt_of_lt_of_eq i.isLt T.property.symm))) =
       ∑' T : PlaneTree, if T.vertexCount ≤ n then
         weight μ T * G T * walkMass μ (n - T.vertexCount) 0 else 0 := by
   rw [← tsum_bridge_mul_ofSeq]
   refine Eq.trans ?_ (tsum_sum_weight_mul_rotate μ n (fun x => (ofSeq x).elim 0 G))
   refine tsum_congr fun T => Finset.sum_congr rfl fun i _ => ?_
-  rw [ofSeq_rotate_dfsSeq T.1 i (lt_of_lt_of_eq i.2 T.2.symm)]
+  rw [ofSeq_rotate_dfsSeq T.val i (lt_of_lt_of_eq i.isLt T.property.symm)]
   rfl
 
 end PlaneTree

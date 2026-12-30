@@ -242,7 +242,7 @@ theorem deviation_le_of_tilt (X : Setting m) {B : ℝ} (hB : ∀ ω x, X.ρ ω x
     refine Real.iSup_le (fun u => Real.iSup_le (fun v => Real.iSup_le (fun γ => Real.iSup_le
       (fun t => ?_) hR0) hR0) hR0) hR0
     exact infDist_le_of_tilt X hB ω ha₀ haσ hσb hρσ hS g hn hc' hε hrε hC₀ hκ htilt hI hI' hIS
-      hI'S h1 h2 h3 h4 u.2 v.2 γ.2 t.2
+      hI'S h1 h2 h3 h4 u.property v.property γ.property t.property
   have hW0 : 0 ≤ W⁻¹ := by positivity
   calc W⁻¹ * maxSegmentDeviation σ S I I' ≤ W⁻¹ * R := mul_le_mul_of_nonneg_left hdev hW0
     _ = _ := normalized_tilt_eq hn hW hQ hWQ hc'

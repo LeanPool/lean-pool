@@ -735,12 +735,9 @@ private theorem endpoint_physical_radius_certificates (d : ℕ)
     simpa only [physical_scale_coeff_eq_triadicDilation] using! hpull
   exact ⟨hradiusTail, hfinPhysical, hfinAll, hcoarsePhysical⟩
 
-private theorem endpoint_physical_stopped_row_bound (d : ℕ)
-    [NeZero d] {g alpha eta : ℝ}
-    {A D Qraw R q : ℕ}
-    {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
-    {E Abar : BlockMat d} {Psi : ℝ → ℝ} {K : ℝ} {S : CoeffSpace d → ℝ}
-    {Nann : ℕ}
+private theorem endpoint_physical_stopped_row_bound (d : ℕ) [NeZero d] {g alpha eta : ℝ}
+    {A D Qraw R q : ℕ} {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
+    {E Abar : BlockMat d} {Psi : ℝ → ℝ} {K : ℝ} {S : CoeffSpace d → ℝ} {Nann : ℕ}
     (hdag : HCPoly.Frozen.CoarseEllipticityDagger P g E Psi K S)
     (hAbar : IsSymmetricBlockMat Abar) (hAbarPos : Book.Ch02.BlockPosDef Abar)
     (hsandwich : ∀ j : ℕ,
@@ -749,14 +746,11 @@ private theorem endpoint_physical_stopped_row_bound (d : ℕ)
         (blockScale (1 + 6 * (3 : ℝ) ^ (-alpha * (j : ℝ))) Abar))
     (heta : 0 < eta) (hetaAlpha : eta ≤ alpha)
     (hthetaR : 1 ≤ (eta / ((A + D + 1 : ℕ) : ℝ)) * (R : ℝ))
-    (hqLow : (2 + aspectRatio E * K) ^ 2 ≤ (3 : ℝ) ^ (q : ℤ))
-    (hg0 : 0 ≤ g)
+    (hqLow : (2 + aspectRatio E * K) ^ 2 ≤ (3 : ℝ) ^ (q : ℤ)) (hg0 : 0 ≤ g)
     (hrhoGap : 0 < ((1 + 3 * g) / 4) - g)
     (hgammaRho : ((g + ((1 + 3 * g) / 4)) / 2) < ((1 + 3 * g) / 4))
-    (hgamma0 : 0 ≤ ((g + ((1 + 3 * g) / 4)) / 2))
-    (hgr : g ≤ ((g + ((1 + 3 * g) / 4)) / 2))
-    (hdeltaOut : (1 / 2) ∈ Set.Ioo (0 : ℝ) 1)
-    (hL : 0 < (A + D + 1))
+    (hgamma0 : 0 ≤ ((g + ((1 + 3 * g) / 4)) / 2)) (hgr : g ≤ ((g + ((1 + 3 * g) / 4)) / 2))
+    (hdeltaOut : (1 / 2) ∈ Set.Ioo (0 : ℝ) 1) (hL : 0 < (A + D + 1))
     (hgeomG : 0 ≤ ((1 - (3 : ℝ) ^ (-(((1 + 3 * g) / 4) - g)))⁻¹))
     (hCblk : 0 < (1 + 48 * ((1 - (3 : ℝ) ^ (-(((1 + 3 * g) / 4) - g)))⁻¹) + 4 * (3 : ℝ) ^ eta * ((1
       - (3 : ℝ) ^ (-(((1 + 3 * g) / 4) - ((g + ((1 + 3 * g) / 4)) / 2))))⁻¹)))
@@ -776,8 +770,7 @@ private theorem endpoint_physical_stopped_row_bound (d : ℕ)
     (hstartAnnealed : 6 * (3 : ℝ) ^ (-alpha * (((Qraw + 4) * q) : ℝ)) ≤ (1 / 2))
     (hhalf : ∀ n : ℕ, ((A + D + 1) * ((Qraw + 4) * q)) ≤ n →
       ((triadicRebasedGauge Nann Psi) ((3 : ℝ) ^
-        ((n : ℤ) - (endpointReferenceOffset A D (A + D + 1) n : ℤ))))⁻¹ ≤
-          1 / 2)
+        ((n : ℤ) - (endpointReferenceOffset A D (A + D + 1) n : ℤ))))⁻¹ ≤ 1 / 2)
     (hAhatPos : ∀ n : ℕ, ((A + D + 1) * ((Qraw + 4) * q)) ≤ n →
       Book.Ch02.BlockPosDef ((fun n : ℕ =>
     annealedBlock (triadicRebasedLaw Nann P)
@@ -791,10 +784,8 @@ private theorem endpoint_physical_stopped_row_bound (d : ℕ)
           (physicalScaleCoefficient Nann a) ≠ ⊤)
     (hcoarsePhysical : ∀ᵐ a ∂P,
       ∀ M : ℤ, (triadicRebasedSource Nann S) (physicalScaleCoefficient Nann a) ≤ (3 : ℝ) ^ M →
-        ∀ k : ℤ, k ≤ M → ∀ w : Fin d → ℤ,
-          standardCellCenter k w ∈ centeredCube d M →
-          BlockMatLoewnerLE
-            (coarseBlock (standardCell d k w) (physicalScaleCoefficient Nann a))
+        ∀ k : ℤ, k ≤ M → ∀ w : Fin d → ℤ, standardCellCenter k w ∈ centeredCube d M →
+          BlockMatLoewnerLE (coarseBlock (standardCell d k w) (physicalScaleCoefficient Nann a))
             (blockScale ((3 : ℝ) ^ (g * ((M : ℝ) - (k : ℝ)))) E))
     : (∀ᵐ a ∂P, ∀ m : ℕ, ((A + D + 1) * ((Qraw + 4) * q)) ≤ m → (fun m a =>
     quenchedBlockRow ((1 + 3 * g) / 4) Abar
@@ -830,33 +821,27 @@ private theorem endpoint_physical_stopped_row_bound (d : ℕ)
   let Sbase : CoeffSpace d → ℝ := triadicRebasedSource Nann S
   let Psibase : ℝ → ℝ := triadicRebasedGauge Nann Psi
   let Ahat : ℕ → BlockMat d := fun n =>
-    annealedBlock Pbase
-      (centeredCube d ((n : ℤ) - (endpointReferenceOffset A D L n : ℤ)))
+    annealedBlock Pbase (centeredCube d ((n : ℤ) - (endpointReferenceOffset A D L n : ℤ)))
   let radiusBase : ℕ → CoeffSpace d → ℝ := fun n =>
     renormRadius Sbase (Ahat n) (endpointTolerance deltaOut eta q0 L n)
       gamma (endpointWindowLength A L n) n
   let radius : ℕ → CoeffSpace d → ℝ := fun n a =>
     radiusBase n (physicalScaleCoefficient Nann a)
   let Brow : ℕ → CoeffSpace d → ℝ := fun m a =>
-    quenchedBlockRow rho Abar
-      (max 1 (S a / (3 : ℝ) ^ Nann)) (physicalScaleCoefficient Nann a) m
+    quenchedBlockRow rho Abar (max 1 (S a / (3 : ℝ) ^ Nann)) (physicalScaleCoefficient Nann a) m
   have hq0Cast : (q0 : ℝ) = ((Qraw : ℝ) + 4) * (q : ℝ) := by
     simp only [q0, Q, Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat]
   have hstartLocal : 6 * (3 : ℝ) ^ (-alpha * (q0 : ℝ)) ≤ deltaOut := by
     simpa only [hq0Cast, deltaOut, Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat]
       using hstartAnnealed
-  have hrowDecay : ∀ᵐ a ∂P, ∀ m : ℕ, nstar ≤ m → Brow m a ≤
-        Cblk * deltaOut *
-          (3 : ℝ) ^ (-theta *
-            ((m : ℝ) - (stoppingGeneration nstar qfb radius m a : ℝ) -
-              (nstar : ℝ))) := by
+  have hrowDecay : ∀ᵐ a ∂P, ∀ m : ℕ, nstar ≤ m → Brow m a ≤ Cblk * deltaOut * (3 : ℝ) ^ (-theta *
+            ((m : ℝ) - (stoppingGeneration nstar qfb radius m a : ℝ) - (nstar : ℝ))) := by
     filter_upwards [hfinAll, hcoarsePhysical] with a hfin hcoarse
     intro m hm
     change quenchedBlockRow rho Abar
       (max 1 (S a / (3 : ℝ) ^ Nann)) (physicalScaleCoefficient Nann a) m ≤ _
     rw [quenched_block_row_max_one_source]
-    have hsourceEq : Sbase (physicalScaleCoefficient Nann a) =
-        S a / (3 : ℝ) ^ Nann :=
+    have hsourceEq : Sbase (physicalScaleCoefficient Nann a) = S a / (3 : ℝ) ^ Nann :=
       triadicRebasedSource_physical_scale_coeff Nann S a
     rw [← hsourceEq]
     apply quenched_block_row_le_stoppingGeneration_of_endpoint_family
@@ -864,24 +849,20 @@ private theorem endpoint_physical_stopped_row_bound (d : ℕ)
       (eta := eta) (Cblk := Cblk) (E := E) (Abar := Abar)
       (S := Sbase) (Ahat := Ahat) (radius := radiusBase)
       (nstar := nstar) (qfb := qfb) (q0 := q0) (A := A) (L := L)
-      (a := physicalScaleCoefficient Nann a) rfl hgamma0
-      hgr hgammaRho hdeltaOut.1 heta hL
+      (a := physicalScaleCoefficient Nann a) rfl hgamma0 hgr hgammaRho hdeltaOut.1 heta hL
       hAbar hAbarPos hcoarse (fun _ _ => rfl) ?_ hdeltaOut.2.le hCblk
       (by simpa only [geomGamma] using hCblkMain) ?_ m hm
     · apply endpoint_window_certificate (D := D) (alpha := alpha)
         (a := physicalScaleCoefficient Nann a) hfin hAhatPos
       · intro n hn
-        simpa only [Ahat] using
-          blockMatLoewnerLE_blockScale_annealedBlock_reference hdagBase
+        simpa only [Ahat] using blockMatLoewnerLE_blockScale_annealedBlock_reference hdagBase
             ((n : ℤ) - (endpointReferenceOffset A D L n : ℤ))
             (hasIntegrableCoarseBlock_of_coarseEllipticityDagger hdagBase _) (hhalf n hn)
       · intro n hn
         let inner : ℕ := n - endpointReferenceOffset A D L n
         have hsand := (hsandwich inner).2
-        have hcov : Ahat n = annealedBlock P
-            (centeredCube d ((Nann + inner : ℕ) : ℤ)) := by
-          have hoff := endpointReferenceOffset_le
-            (A := A) (D := D) (L := L) (n := n) rfl
+        have hcov : Ahat n = annealedBlock P (centeredCube d ((Nann + inner : ℕ) : ℤ)) := by
+          have hoff := endpointReferenceOffset_le (A := A) (D := D) (L := L) (n := n) rfl
           dsimp only [Ahat, Pbase, inner]
           rw [annealedBlock_triadicRebasedLaw]
           congr 2
@@ -889,8 +870,7 @@ private theorem endpoint_physical_stopped_row_bound (d : ℕ)
           rw [Nat.cast_sub hoff]
         rwa [← hcov] at hsand
       · intro n hn
-        exact annealed_error_le_endpointTolerance
-          (q0 := q0) (A := A) (D := D) (L := L) (n := n)
+        exact annealed_error_le_endpointTolerance (q0 := q0) (A := A) (D := D) (L := L) (n := n)
           hdeltaOut.1.le heta.le hetaAlpha (show L = A + D + 1 by rfl)
           (by simpa only [nstar] using hn) hstartLocal
       · exact hburnN
@@ -899,10 +879,8 @@ private theorem endpoint_physical_stopped_row_bound (d : ℕ)
       let inner : ℕ := nstar - endpointReferenceOffset A D L nstar
       have href := blockMatLoewnerLE_blockScale_annealedBlock_reference hdagBase
         ((nstar : ℤ) - (endpointReferenceOffset A D L nstar : ℤ))
-        (hasIntegrableCoarseBlock_of_coarseEllipticityDagger hdagBase _)
-        (hhalf nstar le_rfl)
-      have hcomp0 : BlockMatLoewnerLE (Ahat nstar)
-          (blockScale (1 + deltaOut) Abar) := by
+        (hasIntegrableCoarseBlock_of_coarseEllipticityDagger hdagBase _) (hhalf nstar le_rfl)
+      have hcomp0 : BlockMatLoewnerLE (Ahat nstar) (blockScale (1 + deltaOut) Abar) := by
         have herr := annealed_error_le_endpointTolerance
           (q0 := q0) (A := A) (D := D) (L := L) (n := nstar)
           hdeltaOut.1.le heta.le hetaAlpha (show L = A + D + 1 by rfl) le_rfl ?_
@@ -911,18 +889,15 @@ private theorem endpoint_physical_stopped_row_bound (d : ℕ)
             simp only [endpointTolerance, nstar, endpointWindowIndex_mul_stride L q0 hL,
               Nat.sub_self, Nat.cast_zero, mul_zero, Real.rpow_zero, mul_one]
           rw [htol] at herr
-          have hcov : Ahat nstar = annealedBlock P
-              (centeredCube d ((Nann + inner : ℕ) : ℤ)) := by
-            have hoff := endpointReferenceOffset_le
-              (A := A) (D := D) (L := L) (n := nstar) rfl
+          have hcov : Ahat nstar = annealedBlock P (centeredCube d ((Nann + inner : ℕ) : ℤ)) := by
+            have hoff := endpointReferenceOffset_le (A := A) (D := D) (L := L) (n := nstar) rfl
             dsimp only [Ahat, Pbase, inner]
             rw [annealedBlock_triadicRebasedLaw]
             congr 2
             push_cast
             rw [Nat.cast_sub hoff]
           rw [← hcov] at hsand
-          have hscale : BlockMatLoewnerLE
-              (blockScale (1 + 6 * (3 : ℝ) ^
+          have hscale : BlockMatLoewnerLE (blockScale (1 + 6 * (3 : ℝ) ^
                 (-alpha * ((nstar - endpointReferenceOffset A D L nstar : ℕ) : ℝ))) Abar)
               (blockScale (1 + deltaOut) Abar) := by
             apply blockMatLoewnerLE_blockScale_mono
@@ -930,13 +905,10 @@ private theorem endpoint_physical_stopped_row_bound (d : ℕ)
             · exact hAbarPos
           exact hsand.trans hscale
         · exact hstartLocal
-      have hfb := quenched_block_row_le_fallback
-        (g := g) (rho := rho) (eps := deltaOut) (E := E)
+      have hfb := quenched_block_row_le_fallback (g := g) (rho := rho) (eps := deltaOut) (E := E)
         (Ahat := Ahat nstar) (Abar := Abar) (S := Sbase)
-        (a := physicalScaleCoefficient Nann a) (m := m') hg0
-        (lt_of_sub_pos hrhoGap)
-        (⟨hdeltaOut.1.le, hdeltaOut.2.le⟩ : deltaOut ∈ Set.Icc (0 : ℝ) 1)
-        hAbar hAbarPos
+        (a := physicalScaleCoefficient Nann a) (m := m') hg0 (lt_of_sub_pos hrhoGap)
+        (⟨hdeltaOut.1.le, hdeltaOut.2.le⟩ : deltaOut ∈ Set.Icc (0 : ℝ) 1) hAbar hAbarPos
         (zero_le_one.trans (Initialization.one_le_kappaRef hdag.refBlock_isSymm
           hdag.refBlock_posDef (Initialization.blockMatLoewnerLE_blockSharp_reference hdag)))
         (by simpa only [Ahat] using href) hcomp0 hcoarse hsource
@@ -1424,29 +1396,19 @@ private theorem endpoint_bracket_and_gain_bounds (d : ℕ)
 /-- The endpoint-relative renormalization family supplies the complete datum
 consumed by the coupled witness assembly. -/
 theorem exists_coupledWitnessEngineData_of_endpoint (d : ℕ) (hd : 2 ≤ d) :
-    ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
-      ∀ alpha : ℝ, 0 < alpha →
-      ∃ Cmix theta deltaOut : ℝ,
+    ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 → ∀ alpha : ℝ, 0 < alpha → ∃ Cmix theta deltaOut : ℝ,
         0 < Cmix ∧ 0 < theta ∧ deltaOut ∈ Set.Ioo (0 : ℝ) 1 ∧
         ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d)
-          (Psi : ℝ → ℝ) (K : ℝ) (S : CoeffSpace d → ℝ)
-          (Abar : BlockMat d) (Nann : ℕ),
-          IsProbabilityMeasure P →
-          HCPoly.Frozen.IsStationaryLaw P →
-          HCPoly.Frozen.IsUnitRangeLaw P →
-          HCPoly.Frozen.CoarseEllipticityDagger P g E Psi K S →
-          IsSymmetricBlockMat Abar →
-          Book.Ch02.BlockPosDef Abar →
-          (∀ j : ℕ, annealedContrast P ((Nann + j : ℕ) : ℤ) - 1 ≤
-            (3 : ℝ) ^ (-alpha * (j : ℝ))) →
-          (∀ j : ℕ,
-            BlockMatLoewnerLE Abar
+          (Psi : ℝ → ℝ) (K : ℝ) (S : CoeffSpace d → ℝ) (Abar : BlockMat d) (Nann : ℕ),
+          IsProbabilityMeasure P → HCPoly.Frozen.IsStationaryLaw P →
+          HCPoly.Frozen.IsUnitRangeLaw P → HCPoly.Frozen.CoarseEllipticityDagger P g E Psi K S →
+          IsSymmetricBlockMat Abar → Book.Ch02.BlockPosDef Abar →
+          (∀ j : ℕ, annealedContrast P ((Nann + j : ℕ) : ℤ) - 1 ≤ (3 : ℝ) ^ (-alpha * (j : ℝ))) →
+          (∀ j : ℕ, BlockMatLoewnerLE Abar
                 (annealedBlock P (centeredCube d ((Nann + j : ℕ) : ℤ))) ∧
-              BlockMatLoewnerLE
-                (annealedBlock P (centeredCube d ((Nann + j : ℕ) : ℤ)))
+              BlockMatLoewnerLE (annealedBlock P (centeredCube d ((Nann + j : ℕ) : ℤ)))
                 (blockScale (1 + 6 * (3 : ℝ) ^ (-alpha * (j : ℝ))) Abar)) →
-          Nonempty (CoupledWitnessEngineData P g E Psi K S Abar Nann
-            theta deltaOut Cmix) := by
+          Nonempty (CoupledWitnessEngineData P g E Psi K S Abar Nann theta deltaOut Cmix) := by
   let : NeZero d := ⟨by omega⟩
   intro g hg alpha halpha
   let rho : ℝ := (1 + 3 * g) / 4
@@ -1466,20 +1428,16 @@ theorem exists_coupledWitnessEngineData_of_endpoint (d : ℕ) (hd : 2 ≤ d) :
   have hgn : g ≤ (d : ℝ) / 2 := by dsimp only [mu] at hmu; linarith only [hmu]
   have hgr : g ≤ gamma := by linarith only [hgammaGap]
   have hdeltaOut : deltaOut ∈ Set.Ioo (0 : ℝ) 1 := by dsimp only [deltaOut]; norm_num
-  let G0 : ℝ := 192 * (d : ℝ) ^ 2 * (3 : ℝ) ^ g * frThreshold d *
-    (1 + renormShift d)
+  let G0 : ℝ := 192 * (d : ℝ) ^ 2 * (3 : ℝ) ^ g * frThreshold d * (1 + renormShift d)
   have hG0 : 0 < G0 := by
     have hdR : 0 < (d : ℝ) := by exact_mod_cast (show 0 < d by omega)
     have hshift : 0 ≤ renormShift d := renormShift_nonneg d
     have hfr : 0 < frThreshold d := frThreshold_pos d
     dsimp only [G0]
     positivity
-  obtain ⟨T, A, D, B, hT, hTthr, hA, hAcoef, hAbase,
-      hD, hDcoef, hDbase, hB, hBbase⟩ :=
-    exists_renormalization_parameters d hgammaGap hmu hdeltaOut.1
-      hdeltaOut.2 hG0
-  obtain ⟨eta, heta, hetaAlpha, hetaMu, hetaGapA⟩ :=
-    exists_endpoint_eta halpha hgammaGap hmu hA
+  obtain ⟨T, A, D, B, hT, hTthr, hA, hAcoef, hAbase, hD, hDcoef, hDbase, hB, hBbase⟩ :=
+    exists_renormalization_parameters d hgammaGap hmu hdeltaOut.1 hdeltaOut.2 hG0
+  obtain ⟨eta, heta, hetaAlpha, hetaMu, hetaGapA⟩ := exists_endpoint_eta halpha hgammaGap hmu hA
   let L : ℕ := A + D + 1
   have hL : 0 < L := by dsimp only [L]; omega
   let theta : ℝ := eta / (L : ℝ)
@@ -1489,8 +1447,7 @@ theorem exists_coupledWitnessEngineData_of_endpoint (d : ℕ) (hd : 2 ≤ d) :
   have hQ : 4 ≤ Q := by dsimp only [Q]; omega
   have hQpos : 1 ≤ Q := le_trans (by omega) hQ
   have hQannealed : 12 ≤ (3 : ℝ) ^ (alpha * (Q : ℝ)) := by
-    have hmono : (3 : ℝ) ^ (alpha * (Qraw : ℝ)) ≤
-        (3 : ℝ) ^ (alpha * (Q : ℝ)) := by
+    have hmono : (3 : ℝ) ^ (alpha * (Qraw : ℝ)) ≤ (3 : ℝ) ^ (alpha * (Q : ℝ)) := by
       apply Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 3)
       have hcast : (Qraw : ℝ) ≤ (Q : ℝ) := by exact_mod_cast (show Qraw ≤ Q by simp [Q])
       exact mul_le_mul_of_nonneg_left hcast halpha.le
@@ -1518,8 +1475,7 @@ theorem exists_coupledWitnessEngineData_of_endpoint (d : ℕ) (hd : 2 ≤ d) :
   have hC2 : 0 ≤ C2 := by dsimp only [C2]; exact Real.logb_nonneg (by norm_num) hBconst
   have hCmix : 0 < Cmix := by dsimp only [Cmix, Cround, Cstop, C1, C3]; positivity
   refine ⟨Cmix, theta, deltaOut, hCmix, htheta, hdeltaOut, ?_⟩
-  intro P E Psi K S Abar Nann hP hstat hunit hdag hAbar hAbarPos
-    _hcontrast hsandwich
+  intro P E Psi K S Abar Nann hP hstat hunit hdag hAbar hAbarPos _hcontrast hsandwich
   let : IsProbabilityMeasure P := hP
   let base : ℝ := 2 + aspectRatio E * K
   have hbase : 3 ≤ base := by simpa only [base] using three_le_rebaseBase hdag
@@ -1536,13 +1492,11 @@ theorem exists_coupledWitnessEngineData_of_endpoint (d : ℕ) (hd : 2 ≤ d) :
   let Psibase : ℝ → ℝ := triadicRebasedGauge Nann Psi
   have hstatBase : HCPoly.Frozen.IsStationaryLaw Pbase :=
     stationaryLaw_triadicRebasedLaw hstat Nann
-  have hunitBase : HCPoly.Frozen.IsUnitRangeLaw Pbase :=
-    unitRangeLaw_triadicRebasedLaw hunit Nann
+  have hunitBase : HCPoly.Frozen.IsUnitRangeLaw Pbase := unitRangeLaw_triadicRebasedLaw hunit Nann
   have hdagBase : HCPoly.Frozen.CoarseEllipticityDagger Pbase g E Psibase K Sbase := by
     simpa only [Pbase, Psibase, Sbase] using hdag.triadicRebased Nann
   let Ahat : ℕ → BlockMat d := fun n =>
-    annealedBlock Pbase
-      (centeredCube d ((n : ℤ) - (endpointReferenceOffset A D L n : ℤ)))
+    annealedBlock Pbase (centeredCube d ((n : ℤ) - (endpointReferenceOffset A D L n : ℤ)))
   let radiusBase : ℕ → CoeffSpace d → ℝ := fun n =>
     renormRadius Sbase (Ahat n) (endpointTolerance deltaOut eta q0 L n)
       gamma (endpointWindowLength A L n) n
@@ -1580,10 +1534,8 @@ theorem exists_coupledWitnessEngineData_of_endpoint (d : ℕ) (hd : 2 ≤ d) :
         simpa only [Q, Nat.cast_add, Nat.cast_ofNat] using hQannealed)
       hbase
   let Brow : ℕ → CoeffSpace d → ℝ := fun m a =>
-    quenchedBlockRow rho Abar
-      (max 1 (S a / (3 : ℝ) ^ Nann)) (physicalScaleCoefficient Nann a) m
-  have hrowDecay : ∀ᵐ a ∂P, ∀ m : ℕ, nstar ≤ m → Brow m a ≤
-      Cblk * deltaOut * (3 : ℝ) ^ (-theta *
+    quenchedBlockRow rho Abar (max 1 (S a / (3 : ℝ) ^ Nann)) (physicalScaleCoefficient Nann a) m
+  have hrowDecay : ∀ᵐ a ∂P, ∀ m : ℕ, nstar ≤ m → Brow m a ≤ Cblk * deltaOut * (3 : ℝ) ^ (-theta *
         ((m : ℝ) - (stoppingGeneration nstar qfb radius m a : ℝ) - (nstar : ℝ))) := by
     simpa only [Brow, Cblk, geomG, geomGamma, rho, gamma, deltaOut, theta, L,
       nstar, q0, Q, qfb, radius, radiusBase, Ahat, Pbase, Sbase,
@@ -1591,8 +1543,7 @@ theorem exists_coupledWitnessEngineData_of_endpoint (d : ℕ) (hd : 2 ≤ d) :
       endpoint_physical_stopped_row_bound d (g := g) (alpha := alpha) (eta := eta) (A := A) (D := D)
         (Qraw := Qraw) (R := R) (q := q) (P := P) (E := E) (Abar := Abar) (Psi := Psi) (K := K)
         (S := S) (Nann := Nann) hdag hAbar hAbarPos hsandwich heta hetaAlpha
-        (by simpa only [Nat.cast_add, Nat.cast_one] using hthetaR)
-        hqLow hg0
+        (by simpa only [Nat.cast_add, Nat.cast_one] using hthetaR) hqLow hg0
         hrhoGap hgammaRho hgamma0 hgr hdeltaOut hL hgeomG hCblk hCblkMain hCblkFallback hbase
           hdagBase
         hburnN hstartAnnealed hhalf hAhatPos hfinAll hcoarsePhysical
@@ -1600,8 +1551,7 @@ theorem exists_coupledWitnessEngineData_of_endpoint (d : ℕ) (hd : 2 ≤ d) :
     endpoint_row_summability_and_measurability d (g := g) (eta := eta) (A := A) (D := D) (B := B)
       (Qraw := Qraw) (R := R) (q := q) (P := P) (E := E) (Abar := Abar) (Psi := Psi) (K := K)
       (S := S) (Nann := Nann) hAbar hAbarPos hg0 hmu hdeltaOut
-      (by simpa only [theta, L, Nat.cast_add, Nat.cast_one] using htheta)
-      hCblk hdagBase
+      (by simpa only [theta, L, Nat.cast_add, Nat.cast_one] using htheta) hCblk hdagBase
       (by simpa only [Brow, Cblk, geomG, geomGamma, rho, gamma, deltaOut, theta, L,
         nstar, q0, Q, qfb, radius, radiusBase, Ahat, Pbase, Sbase,
         Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat] using hrowDecay) hradiusTail
@@ -1610,8 +1560,7 @@ theorem exists_coupledWitnessEngineData_of_endpoint (d : ℕ) (hd : 2 ≤ d) :
       simpa only [Brow, rho, theta, L, Nat.cast_add, Nat.cast_one] using hsummable)
   have hN0star : nstar ≤ N0 := by dsimp only [N0]; omega
   obtain ⟨hthresholdLow, hthresholdGain, hthresholdAbs, hnormalizerRel, hN0eq, hgenCost, hnormCost⟩
-    :=
-    endpoint_threshold_and_polynomial_costs d (g := g) (eta := eta) (A := A) (D := D)
+    := endpoint_threshold_and_polynomial_costs d (g := g) (eta := eta) (A := A) (D := D)
       (B := B) (Qraw := Qraw) (R := R) (Nfix := Nfix) (q := q) (E := E) (K := K) (Cblk := Cblk)
         (Bconst := Bconst)
       hBconst (by simpa only [Nat.cast_add, Nat.cast_one, Nat.cast_zero] using hlowFix)

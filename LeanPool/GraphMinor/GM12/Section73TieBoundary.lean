@@ -55,8 +55,8 @@ theorem oArc_subset_closure_sdiff_finite
     {S : Type*} [TopologicalSpace S] [T2Space S] {F T : Set S}
     (hF : IsOArc F) (hT : T.Finite) : F ⊆ closure (F \ T) := by
   obtain ⟨e⟩ := hF
-  let p : S := (e 1).1
-  have hp : p ∈ F := (e 1).2
+  let p : S := (e 1).val
+  have hp : p ∈ F := (e 1).property
   have hF : IsOArc F := ⟨e⟩
   obtain ⟨q, hq, hpq⟩ := hF.exists_ne p
   obtain ⟨A, B, hA, hB, hAB, _⟩ := hF.lines hp hq hpq.symm

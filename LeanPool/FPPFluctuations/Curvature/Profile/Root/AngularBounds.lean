@@ -32,20 +32,20 @@ theorem profileRoot_point_origin : point (vtx 0 0) = (0 : Pt 1) := by
   exact point_zero
 
 theorem profileRoot_abs_slopeCost_le (μ : PtNorm 1) (t : ℝ) (ht : |t| ≤ 5 / 4) :
-    |slopeCost μ t| ≤ |slopeCost μ 0| + (5 / 4) * μ.1 (pt2 0 1) := by
+    |slopeCost μ t| ≤ |slopeCost μ 0| + (5 / 4) * μ.val (pt2 0 1) := by
   have h := abs_add_le (slopeCost μ t - slopeCost μ 0) (slopeCost μ 0)
   rw [sub_add_cancel] at h
   have hs := abs_slopeCost_sub_le μ t 0
   rw [sub_zero] at hs
-  have ht' := mul_le_mul_of_nonneg_left ht (apply_nonneg μ.1 (pt2 0 1))
+  have ht' := mul_le_mul_of_nonneg_left ht (apply_nonneg μ.val (pt2 0 1))
   linarith only [h, hs, ht']
 
 theorem profileRoot_walkCost_le_of_reduced (μ : PtNorm 1) (t : ℝ) (ht : |t| ≤ 5 / 4)
     (N : ℕ) {j : ℤ} (ω : Config 1)
     (π : (latticeGraph 1).Walk (vtx 0 0) (vtx N j)) :
     (walkCost ω π : ℝ) ≤ reducedCost μ t (deriv (slopeCost μ) t) ω π +
-      (|slopeCost μ 0| + (5 / 4) * μ.1 (pt2 0 1)) * N +
-      μ.1 (pt2 0 1) * |lineOffset t 0 (vtx N j)| := by
+      (|slopeCost μ 0| + (5 / 4) * μ.val (pt2 0 1)) * N +
+      μ.val (pt2 0 1) * |lineOffset t 0 (vtx N j)| := by
   have ht' := profileRoot_abs_slopeCost_le μ t ht
   have hp := profileRoot_abs_deriv_le μ t
   have hp' := mul_le_mul_of_nonneg_right hp (abs_nonneg (lineOffset t 0 (vtx N j)))

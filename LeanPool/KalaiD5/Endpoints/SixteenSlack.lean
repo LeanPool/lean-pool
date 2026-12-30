@@ -134,7 +134,7 @@ private theorem charge_eq_zero_of_vertexSurplus_eq_zero
     (hX : PolytopeSet X) {F : Face X} (hF : F.rank = 5) (hv : vertexSurplus (F : Set E) = 0) :
       charge (F : Set E) = 0 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hr := Face.rank_eq_finrank_vectorSpan_add_one F hFne
   have h4 : finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by omega
   exact ((F.isFaceOf.polytopeSet hX).squareCost_eq_three_of_vertexSurplus_eq_zero h4 hv).1
@@ -151,7 +151,7 @@ private theorem squareCost_eq_of_charge_lt_two (hX : PolytopeSet X)
     {F : Face X} (hF : F.rank = 5) (hu : charge (F : Set E) < 2) :
     squareCost (F : Set E) = if vertexSurplus (F : Set E) = 0 then 3 else 0 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hFf : IsFaceOf (F : Set E) X := F.isFaceOf
   have hFp : PolytopeSet (F : Set E) := hFf.polytopeSet hX
   have hr := Face.rank_eq_finrank_vectorSpan_add_one F hFne
@@ -190,7 +190,7 @@ theorem finsum_pairLift_squareCost_eq_of_ncard_eq_sixteen
       3 * (Nat.card {π : AntipodalPairs X 5 //
           pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
         ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-          pairLift squareCost squareCost_neg π.1 := by
+          pairLift squareCost squareCost_neg π.val := by
   classical
   have := hX.finite_face
   have : Finite (AntipodalPairs X 5) := Quotient.finite _
@@ -201,8 +201,8 @@ theorem finsum_pairLift_squareCost_eq_of_ncard_eq_sixteen
     intro π hπ
     induction π using Quotient.inductionOn with
     | h G =>
-      exact squareCost_eq_of_charge_lt_two hX hfull hc h5 h16 hA G.2 (by
-        change ¬ 2 ≤ charge ((G.1 : Face X) : Set E) at hπ; omega)
+      exact squareCost_eq_of_charge_lt_two hX hfull hc h5 h16 hA G.property (by
+        change ¬ 2 ≤ charge ((G.val : Face X) : Set E) at hπ; omega)
   rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype,
     ← Finset.sum_filter_add_sum_filter_not Finset.univ (fun π ↦ 2 ≤ pairCharge π),
     ← Finset.sum_subtype (Finset.univ.filter fun π : AntipodalPairs X 5 ↦ 2 ≤ pairCharge π)
@@ -213,8 +213,8 @@ theorem finsum_pairLift_squareCost_eq_of_ncard_eq_sixteen
     intro π hπ
     induction π using Quotient.inductionOn with
     | h G =>
-      have := charge_eq_zero_of_vertexSurplus_eq_zero hX G.2 hπ
-      change ¬ 2 ≤ charge ((G.1 : Face X) : Set E)
+      have := charge_eq_zero_of_vertexSurplus_eq_zero hX G.property hπ
+      change ¬ 2 ≤ charge ((G.val : Face X) : Set E)
       omega
   rw [Finset.sum_congr rfl fun π hmem ↦ hπ π (Finset.mem_filter.1 hmem).2, Finset.sum_ite,
     Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul, Nat.card_eq_fintype_card,
@@ -243,7 +243,7 @@ theorem sixteen_slack [FiniteDimensional ℝ E]
       3 * (Nat.card {π : AntipodalPairs X 5 //
           pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
         ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-          pairLift squareCost squareCost_neg π.1 ≤ 3 * (excess X - 32) := by
+          pairLift squareCost squareCost_neg π.val ≤ 3 * (excess X - 32) := by
   have h1 := finsum_pairLift_squareCost_eq hX hfull hc h5
   have h2 := finsum_pairLift_squareCost_eq_of_ncard_eq_sixteen hX hfull hc h5 h16 hA
   have h3 := finsum_pairLift_squareWeight_le hX hfull hc h5 h16
@@ -263,7 +263,7 @@ theorem squareCost_nonneg_of_ncard_eq_sixteen (hX : PolytopeSet X)
     {F : Face X} (hF : F.rank = 5) (hu : 2 ≤ charge (F : Set E)) :
     0 ≤ squareCost (F : Set E) := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hFf : IsFaceOf (F : Set E) X := F.isFaceOf
   have hFp : PolytopeSet (F : Set E) := hFf.polytopeSet hX
   have hr := Face.rank_eq_finrank_vectorSpan_add_one F hFne
@@ -288,7 +288,7 @@ private theorem pairLift_squareCost_nonneg (hX : PolytopeSet X)
     (π : AntipodalPairs X 5) (hπ : 2 ≤ pairCharge π) :
     0 ≤ pairLift squareCost squareCost_neg π := by
   induction π using Quotient.inductionOn with
-  | h G => exact squareCost_nonneg_of_ncard_eq_sixteen hX hfull hc h5 h16 hpyr G.2 hπ
+  | h G => exact squareCost_nonneg_of_ncard_eq_sixteen hX hfull hc h5 h16 hpyr G.property hπ
 
 /-- `K_high ≥ 0` for a sixteen-vertex shore without full pyramid facets. -/
 private theorem K_high_nonneg (hX : PolytopeSet X)
@@ -296,8 +296,8 @@ private theorem K_high_nonneg (hX : PolytopeSet X)
     (h16 : (extremePoints ℝ X).ncard = 16)
     (hpyr : ∀ F : Face X, IsFullFacet F → ∀ (R : Set E) (a : E), ¬ IsPyramid (F : Set E) R a) :
     0 ≤ ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-      pairLift squareCost squareCost_neg π.1 :=
-  finsum_nonneg fun π ↦ pairLift_squareCost_nonneg hX hfull hc h5 h16 hpyr π.1 π.2
+      pairLift squareCost squareCost_neg π.val :=
+  finsum_nonneg fun π ↦ pairLift_squareCost_nonneg hX hfull hc h5 h16 hpyr π.val π.property
 
 /-- **The corollary `x(X) ≥ 32`** (sixteen slack (d)): if `X` is a
 full-dimensional polytope centred at `0` in a five-dimensional space with sixteen vertices, no full
@@ -341,14 +341,14 @@ theorem eq_zero_of_excess_eq_thirty_two [FiniteDimensional ℝ E]
   have hσ0 : (Nat.card {π : AntipodalPairs X 5 //
       pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) = 0 := by linarith
   have hK0 : ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-      pairLift squareCost squareCost_neg π.1 = 0 := by linarith
+      pairLift squareCost squareCost_neg π.val = 0 := by linarith
   refine ⟨hk0, by exact_mod_cast hσ0, ?_, ?_⟩
   · have := hX.finite_face
     have : Finite (AntipodalPairs X 5) := Quotient.finite _
     have : Fintype {π : AntipodalPairs X 5 // 2 ≤ pairCharge π} := Fintype.ofFinite _
     rw [finsum_eq_sum_of_fintype,
       Finset.sum_eq_zero_iff_of_nonneg fun π _ ↦
-        pairLift_squareCost_nonneg hX hfull hc h5 h16 hpyr π.1 π.2] at hK0
+        pairLift_squareCost_nonneg hX hfull hc h5 h16 hpyr π.val π.property] at hK0
     intro π hπ
     exact hK0 ⟨π, hπ⟩ (Finset.mem_univ _)
   · have h1 := finsum_pairLift_squareCost_eq hX hfull hc h5

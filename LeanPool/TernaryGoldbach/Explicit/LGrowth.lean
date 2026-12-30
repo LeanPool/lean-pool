@@ -11,6 +11,7 @@ public import Mathlib.NumberTheory.LSeries.SumCoeff
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.Analysis.Analytic.Uniqueness
 
 /-!
 # Growth of `L(s, χ)` in `ℜs > 0` (`χ ≠ 1`)

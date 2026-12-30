@@ -94,9 +94,9 @@ theorem lie_pi_structure_height (f : ∀ a, Basis (κ a) ℚ (M a)) {H : ℕ} (h
     · subst b
       rw [Pi.single_eq_same]
       exact hf a i j k
-    · rw [Pi.single_eq_of_ne (Ne.symm hba), lie_zero, map_zero, Finsupp.zero_apply]
+    · rw [Pi.single_eq_of_ne (Ne.symm hba), lie_zero, map_zero, zero_apply]
       exact rationalHeightLE_zero hH
-  · rw [Pi.single_eq_of_ne (Ne.symm hac), zero_lie, map_zero, Finsupp.zero_apply]
+  · rw [Pi.single_eq_of_ne (Ne.symm hac), zero_lie, map_zero, zero_apply]
     exact rationalHeightLE_zero hH
 
 variable [LieAlgebra ℚ L] {ι : Type*} [Fintype ι]

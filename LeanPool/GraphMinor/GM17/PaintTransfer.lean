@@ -146,17 +146,17 @@ theorem inOrderOn_of_image {Θ : Set S} {Φ : Set T} [CompactSpace Θ] [T2Space 
   (hι : Function.Injective ι) (hc : ContinuousOn ι Θ) (he : ι '' Θ = Φ)
     {a b c d : S} (h : GM19.InOrderOn Φ (ι a) (ι b) (ι c) (ι d)) : GM19.InOrderOn Θ a b c d := by
   obtain ⟨g, t₁, t₂, t₃, t₄, h1, h2, h3, h4, h5, h6, h7, h8⟩ := h
-  have hcont : Continuous fun x : Θ => ι x.1 := continuousOn_iff_continuous_domRestrict.mp hc
-  have hemb : IsEmbedding fun x : Θ => ι x.1 := (hcont.isClosedEmbedding fun x y h => Subtype.ext
+  have hcont : Continuous fun x : Θ => ι x.val := continuousOn_iff_continuous_domRestrict.mp hc
+  have hemb : IsEmbedding fun x : Θ => ι x.val := (hcont.isClosedEmbedding fun x y h => Subtype.ext
     (hι h)).isEmbedding
-  have hr : Φ = range fun x : Θ => ι x.1 := by
+  have hr : Φ = range fun x : Θ => ι x.val := by
     rw [← he]
     ext z
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact ⟨⟨x, hx⟩, rfl⟩
     · rintro ⟨x, rfl⟩
-      exact ⟨x.1, x.2, rfl⟩
+      exact ⟨x.val, x.property, rfl⟩
   let g' : Circle ≃ₜ Θ := (g.trans (Homeomorph.setCongr hr)).trans hemb.toHomeomorph.symm
   have hg : ∀ t, ι (GM19.cuffPoint g' t) = GM19.cuffPoint g t := fun t => by
     have h9 := hemb.toHomeomorph.apply_symm_apply (Homeomorph.setCongr hr (g (Circle.exp t)))
@@ -177,15 +177,15 @@ theorem cutSide_of_part [CompactSpace S] [T2Space S] [T2Space T]
   classical
   have hcK : CompactSpace A := isCompact_iff_compactSpace.mp hA.isCompact
   have hv : IsClosedEmbedding (Subtype.val : A → S) := hA.isClosedEmbedding_subtypeVal
-  have hf0 : Continuous fun x : A => ι x.1 := continuousOn_iff_continuous_domRestrict.mp hcont
-  have hf : IsClosedEmbedding fun x : A => ι x.1 := hf0.isClosedEmbedding fun x y h => Subtype.ext
+  have hf0 : Continuous fun x : A => ι x.val := continuousOn_iff_continuous_domRestrict.mp hcont
+  have hf : IsClosedEmbedding fun x : A => ι x.val := hf0.isClosedEmbedding fun x y h => Subtype.ext
     (hι h)
   have hrv : range (Subtype.val : A → S) = A := Subtype.range_val
-  have hrf : range (fun x : A => ι x.1) = ι '' A := by
+  have hrf : range (fun x : A => ι x.val) = ι '' A := by
     ext z
     constructor
     · rintro ⟨x, rfl⟩
-      exact ⟨x.1, x.2, rfl⟩
+      exact ⟨x.val, x.property, rfl⟩
     · rintro ⟨x, hx, rfl⟩
       exact ⟨⟨x, hx⟩, rfl⟩
   have hconn' : ∀ D : Set S, IsPreconnected D → D ⊆ Γ.U → (D ∩ range (Subtype.val : A
@@ -193,8 +193,8 @@ theorem cutSide_of_part [CompactSpace S] [T2Space S] [T2Space T]
     rw [hrv]
     exact hconn
   have hr : range (Subtype.val : A → S) ⊆ Γ.U := hrv.subset.trans hAU
-  have hb' : bd T ⊆ range fun x : A => ι x.1 := hrf ▸ hb
-  have hbd' : ∀ x : A, ι x.1 ∈ bd T ↔ x.1 ∈ bd S := fun x => hbd x.1 x.2
+  have hb' : bd T ⊆ range fun x : A => ι x.val := hrf ▸ hb
+  have hbd' : ∀ x : A, ι x.val ∈ bd T ↔ x.val ∈ bd S := fun x => hbd x.val x.property
   let Γ' := Γ.transfer hv hf hconn' hr hb' hbd'
   have hC : Γ'.C = (fun c => ι '' c) '' {c ∈ Γ.C | c ⊆ A} := by
     rw [Painting.transfer_C]
@@ -203,7 +203,7 @@ theorem cutSide_of_part [CompactSpace S] [T2Space S] [T2Space T]
     · rintro ⟨c₁, hc₁, rfl⟩
       refine ⟨Subtype.val '' c₁, ⟨image_mem_C hv.isEmbedding hconn' hr hc₁, ?_⟩, image_image _ _ _⟩
       rintro _ ⟨x, -, rfl⟩
-      exact x.2
+      exact x.property
     · rintro ⟨c, ⟨hc, hs⟩, rfl⟩
       obtain ⟨x, hx⟩ := arcComponentsIn_nonempty hc
       have hx' : x ∈ range (Subtype.val : A → S) := by
@@ -212,17 +212,17 @@ theorem cutSide_of_part [CompactSpace S] [T2Space S] [T2Space T]
       obtain ⟨c₁, hc₁, rfl⟩ := exists_arc_of_C hv.isEmbedding hconn' hr hc ⟨x, hx, hx'⟩
       exact ⟨c₁, hc₁, (image_image _ _ _).symm⟩
   have hN : Γ'.N = ι '' (Γ.N ∩ A) := by
-    change (fun x : A => ι x.1) '' (Subtype.val ⁻¹' Γ.N) = _
+    change (fun x : A => ι x.val) '' (Subtype.val ⁻¹' Γ.N) = _
     ext z
     constructor
     · rintro ⟨x, hx, rfl⟩
-      exact ⟨x.1, ⟨hx, x.2⟩, rfl⟩
+      exact ⟨x.val, ⟨hx, x.property⟩, rfl⟩
     · rintro ⟨x, hx, rfl⟩
       exact ⟨⟨x, hx.2⟩, hx.1, rfl⟩
   have htil : ∀ c ⊆ A, tilde (ι '' c) = ι '' tilde c := fun c hs => by
     have h1 : c = Subtype.val '' (Subtype.val ⁻¹' c : Set A) := by
       rw [Subtype.image_preimage_coe, inter_eq_right.mpr hs]
-    have h2 : ι '' c = (fun x : A => ι x.1) '' (Subtype.val ⁻¹' c : Set A) := by
+    have h2 : ι '' c = (fun x : A => ι x.val) '' (Subtype.val ⁻¹' c : Set A) := by
       conv_lhs => rw [h1]
       rw [image_image]
     rw [h2, tilde_image_emb hf]
@@ -247,20 +247,20 @@ theorem cutSide_of_part [CompactSpace S] [T2Space S] [T2Space T]
       (hcont.mono hsA)) ⟨y, mem_connectedComponentIn hyb, rfl⟩ ?_
       rintro _ ⟨z, hz, rfl⟩
       exact (hbd z (hsA hz)).mpr (hcuffb hΘ hz)
-    · have hQ : connectedComponentIn (bd T) (ι y) ⊆ range fun x : A => ι x.1 :=
+    · have hQ : connectedComponentIn (bd T) (ι y) ⊆ range fun x : A => ι x.val :=
       (connectedComponentIn_subset _ _).trans hb'
       have h3 := image_preimage_eq_of_subset hQ
-      have h4 : IsPreconnected ((fun x : A => ι x.1) ⁻¹' connectedComponentIn (bd T) (ι y)) := by
+      have h4 : IsPreconnected ((fun x : A => ι x.val) ⁻¹' connectedComponentIn (bd T) (ι y)) := by
         rw [← hf.isEmbedding.isInducing.isPreconnected_image, h3]
         exact isPreconnected_connectedComponentIn
-      have h5 := h4.image _ continuous_subtype_val.continuousOn
+      have h5 := h4.image _ continuous_subtypeVal.continuousOn
       have h6 := h5.subset_connectedComponentIn (x := y) ⟨⟨y, hyA⟩, mem_connectedComponentIn hx,
         rfl⟩ (by
         rintro _ ⟨z, hz, rfl⟩
         exact (hbd' z).mp (connectedComponentIn_subset _ _ hz))
       rw [← h3]
       rintro _ ⟨z, hz, rfl⟩
-      exact ⟨z.1, h6 ⟨z, hz, rfl⟩, rfl⟩
+      exact ⟨z.val, h6 ⟨z, hz, rfl⟩, rfl⟩
   have hactive : ∀ n ∈ Γ.N, n ∈ A → n ∈ bd S →
       n ∈ {n ∈ Γ.N \ (∅ : Set S) | ∃ c ∈ {c ∈ Γ.C | c ⊆ A}, n ∈ tilde c} := fun n hn hnA hnb => by
     obtain ⟨c, hc, hnt⟩ := exists_cell_node hS hn hnb

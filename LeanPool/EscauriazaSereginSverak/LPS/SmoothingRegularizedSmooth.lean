@@ -48,7 +48,7 @@ theorem lps_regR12FreqCurve_moment_integrable
       CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * (r + 2) : ℕ) : ℝ) (by positivity) (v s) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha s.1) := by
+          (CKN.Leray.regR12Curve ρ ε hε a ha s.val) := by
     intro s
     simpa only [CKN.Leray.regR12Curve] using hv s
   let G : ComplexVectorL2 := lpsRegR12HighLiftFreq r t ht v t

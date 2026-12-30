@@ -151,14 +151,14 @@ lemma InFil.primitive (hx : InFil (p + 1) x) (hc : T.tot.Cycle x)
     ∃ z, InFil p z ∧ T.tot.d g z = x := by
   let S (n : ℕ) := {z : T.tot.E j // InFil (p+n+1) (x - T.tot.d g z)}
   let s0 : S 0 := ⟨0, by simpa⟩
-  have step (n : ℕ) (s : S n) : ∃ t : S (n+1), InFil (p+n) (t.1 - s.1) := by
-    obtain ⟨w,hw,h⟩ := s.2.clear_succ (hc.sub (cycle_d ..)) (he _ (by omega)) g
-    refine ⟨⟨s.1+w, ?_⟩, by simpa⟩
+  have step (n : ℕ) (s : S n) : ∃ t : S (n+1), InFil (p+n) (t.val - s.val) := by
+    obtain ⟨w,hw,h⟩ := s.property.clear_succ (hc.sub (cycle_d ..)) (he _ (by omega)) g
+    refine ⟨⟨s.val+w, ?_⟩, by simpa⟩
     rw [map_add, ← sub_sub]
     exact h
   choose f hf using step
   let z (n : ℕ) : S n := Nat.rec s0 f n
-  obtain ⟨y,hy⟩ := complete p (fun n => (z n).1) (fun n => hf n (z n))
+  obtain ⟨y,hy⟩ := complete p (fun n => (z n).val) (fun n => hf n (z n))
   refine ⟨y, ?_, ?_⟩
   · have h : InFil p (y-0) := hy 0
     simpa using h
@@ -166,7 +166,7 @@ lemma InFil.primitive (hx : InFil (p + 1) x) (hc : T.tot.Cycle x)
     rw [← sub_eq_zero]
     apply separated p
     intro n
-    have h := ((z n).2.mono (Nat.le_succ _)).sub ((hy n).d g)
+    have h := ((z n).property.mono (Nat.le_succ _)).sub ((hy n).d g)
     rw [map_sub, sub_sub_sub_cancel_right] at h
     exact h
 

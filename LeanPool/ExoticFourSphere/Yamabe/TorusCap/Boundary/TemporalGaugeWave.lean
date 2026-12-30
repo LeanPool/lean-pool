@@ -146,7 +146,7 @@ public theorem continuous_amplitude {P : Type} [TopologicalSpace P] [Space P]
       f q.2.1 (q.1,q.2.2)) := by
     refine continuous_prod_of_discrete_left.mpr fun a => ?_
     exact ((smoothOn_test hθ hz a.1 (k := a.2) (by omega)).continuousOn.comp_continuous
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
       (fun q => ⟨mem_univ _,q.2.property⟩)).norm
   have hg : Continuous (Function.uncurry f) :=
     hf.comp (continuous_snd.fst.prodMk (continuous_fst.prodMk continuous_snd.snd))

@@ -104,15 +104,15 @@ theorem renormalisedPi_basis_psiSqX_eq (C : RenormalisationConstants) (z : E) (i
   ring
 
 private theorem iPsi_gt_one : 1 < homogeneity κ .iPsi := by
-  have := κ.2.2
+  have := κ.property.2
   simp only [homogeneity]; linarith
 
 private theorem iPsiCube_pos : 0 < homogeneity κ .iPsiCube := by
-  have := κ.2.2
+  have := κ.property.2
   simp only [homogeneity]; linarith
 
 private theorem iPsiCube_not_gt_one : ¬ 1 < homogeneity κ .iPsiCube := by
-  have := κ.2.1
+  have := κ.property.1
   simp only [homogeneity]; linarith
 
 /-- Taylor-subtracted integration at a constant-order homogeneity (`0 < r ≤ 1`). -/

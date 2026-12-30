@@ -34,7 +34,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 theorem mem_Fixed {x : X} : x ∈ Fixed u ↔ u x = x := Iff.rfl
 
-theorem fixed_coe (x : Fixed u) : u (x : X) = x := x.2
+theorem fixed_coe (x : Fixed u) : u (x : X) = x := x.property
 
 instance : IsClosed (Fixed u : Set X) := isClosed_eq u.continuous continuous_id
 
@@ -62,7 +62,7 @@ theorem coe_proj_of_fix (h : Function.Involutive u) {x : X} (hx : u x = x) :
   rw [coe_proj h, hx, ← two_smul ℝ, inv_smul_smul₀ (by simp : (2 : ℝ) ≠ 0)]
 
 theorem proj_coe (h : Function.Involutive u) (x : Fixed u) : proj u x = x :=
-  Subtype.ext (coe_proj_of_fix h x.2)
+  Subtype.ext (coe_proj_of_fix h x.property)
 
 theorem proj_comp_subtype (h : Function.Involutive u) :
     proj u ∘L (Fixed u).subtypeL = ContinuousLinearMap.id ℝ _ :=

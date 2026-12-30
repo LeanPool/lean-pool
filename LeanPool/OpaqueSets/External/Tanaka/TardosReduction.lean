@@ -362,6 +362,36 @@ private lemma segList_cover_collinear_curve {γ : ℝ → E2} (hcont : Continuou
       rw [dist_self]
       nlinarith
 
+private lemma exists_unitInterval_gridPoint_dist_lt {N : ℕ} (hN_pos : (0 : ℝ) < (N : ℝ))
+    {δ : ℝ} (hδ_pos : 0 < δ) (hN_inv : 1 / (N : ℝ) < δ) {s : ℝ}
+    (hs : s ∈ Set.Icc (0 : ℝ) 1) :
+    ∃ j ≤ N, dist s ((j : ℝ) / (N : ℝ)) < δ := by
+  let j : ℕ := min N ⌊s * (N : ℝ)⌋₊
+  refine ⟨j, min_le_left _ _, ?_⟩
+  rw [Real.dist_eq]
+  by_cases htop : N ≤ ⌊s * (N : ℝ)⌋₊
+  · have hjN : j = N := min_eq_left htop
+    rw [hjN, div_self hN_pos.ne']
+    have h1 : (N : ℝ) ≤ s * (N : ℝ) := by
+      have hle : (N : ℝ) ≤ (⌊s * (N : ℝ)⌋₊ : ℝ) := by exact_mod_cast htop
+      exact hle.trans (Nat.floor_le (mul_nonneg hs.1 hN_pos.le))
+    have hs1 : s = 1 := le_antisymm hs.2 (by nlinarith)
+    rw [hs1, sub_self, abs_zero]
+    exact hδ_pos
+  · push Not at htop
+    have hj : j = ⌊s * (N : ℝ)⌋₊ := min_eq_right htop.le
+    rw [hj]
+    have hlo : (⌊s * (N : ℝ)⌋₊ : ℝ) ≤ s * (N : ℝ) :=
+      Nat.floor_le (mul_nonneg hs.1 hN_pos.le)
+    have hhi : s * (N : ℝ) < (⌊s * (N : ℝ)⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one _
+    have hsub_nn : 0 ≤ s - (⌊s * (N : ℝ)⌋₊ : ℝ) / (N : ℝ) := by
+      rw [sub_nonneg, div_le_iff₀ hN_pos]; exact hlo
+    rw [abs_of_nonneg hsub_nn]
+    have hlt : s - (⌊s * (N : ℝ)⌋₊ : ℝ) / (N : ℝ) < 1 / (N : ℝ) := by
+      rw [sub_lt_iff_lt_add, ← add_div, lt_div_iff₀ hN_pos]
+      linarith
+    exact hlt.trans hN_inv
+
 /-- Single-curve Tardos approximation: every continuous curve `γ` on `[0, 1]` of finite Euclidean
 variation admits a finite segment list `F` of total length `≤ (1 + ε) * var(γ)` covering the
 projection of `γ([0, 1])` at every angle `α`, and staying within `2 * ε * R` of any convex set `S`
@@ -490,35 +520,10 @@ theorem exists_segList_cover_curve {γ : ℝ → E2} (hcont : ContinuousOn γ (S
         have : proj α (γ' t_min) = proj α c + (1 + ε) * (proj α (γ t_min) - proj α c) := by
           simp only [γ', proj_add, proj_smul, proj_sub]
         nlinarith
-      have snap : ∀ s ∈ Set.Icc (0 : ℝ) 1, ∃ j ≤ N,
-          dist s ((j : ℝ) / (N : ℝ)) < δ := fun s hs => by
-        let j : ℕ := min N ⌊s * (N : ℝ)⌋₊
-        refine ⟨j, min_le_left _ _, ?_⟩
-        rw [Real.dist_eq]
-        by_cases htop : N ≤ ⌊s * (N : ℝ)⌋₊
-        · have hjN : j = N := min_eq_left htop
-          rw [hjN, div_self hN_pos.ne']
-          have h1 : (N : ℝ) ≤ s * (N : ℝ) := by
-            have hle : (N : ℝ) ≤ (⌊s * (N : ℝ)⌋₊ : ℝ) := by exact_mod_cast htop
-            exact hle.trans (Nat.floor_le (mul_nonneg hs.1 hN_pos.le))
-          have hs1 : s = 1 := le_antisymm hs.2 (by nlinarith)
-          rw [hs1, sub_self, abs_zero]
-          exact hδ_pos
-        · push Not at htop
-          have hj : j = ⌊s * (N : ℝ)⌋₊ := min_eq_right htop.le
-          rw [hj]
-          have hlo : (⌊s * (N : ℝ)⌋₊ : ℝ) ≤ s * (N : ℝ) :=
-            Nat.floor_le (mul_nonneg hs.1 hN_pos.le)
-          have hhi : s * (N : ℝ) < (⌊s * (N : ℝ)⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one _
-          have hsub_nn : 0 ≤ s - (⌊s * (N : ℝ)⌋₊ : ℝ) / (N : ℝ) := by
-            rw [sub_nonneg, div_le_iff₀ hN_pos]; exact hlo
-          rw [abs_of_nonneg hsub_nn]
-          have hlt : s - (⌊s * (N : ℝ)⌋₊ : ℝ) / (N : ℝ) < 1 / (N : ℝ) := by
-            rw [sub_lt_iff_lt_add, ← add_div, lt_div_iff₀ hN_pos]
-            linarith
-          exact hlt.trans hN_inv
-      obtain ⟨j_max, hj_max_le, hj_max_dist⟩ := snap t_max ht_max
-      obtain ⟨j_min, hj_min_le, hj_min_dist⟩ := snap t_min ht_min
+      obtain ⟨j_max, hj_max_le, hj_max_dist⟩ :=
+        exists_unitInterval_gridPoint_dist_lt hN_pos hδ_pos hN_inv ht_max
+      obtain ⟨j_min, hj_min_le, hj_min_dist⟩ :=
+        exists_unitInterval_gridPoint_dist_lt hN_pos hδ_pos hN_inv ht_min
       have hj_max_mem : ((j_max : ℝ) / (N : ℝ)) ∈ Set.Icc (0 : ℝ) 1 :=
         ⟨div_nonneg (Nat.cast_nonneg _) hN_pos.le, (div_le_one hN_pos).mpr (by exact_mod_cast
           hj_max_le)⟩

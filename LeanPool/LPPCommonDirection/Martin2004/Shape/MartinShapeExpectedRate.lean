@@ -68,12 +68,12 @@ private theorem tendsto_normalized_error (g : Quadrant → ℝ) (T : ℕ × ℕ 
       atTop (𝓝 0) := by
   rw [Metric.tendsto_nhds]
   intro η hη
-  have hs : 0 ≤ (x.1 : ℝ) + x.2 := add_nonneg x.1.2 x.2.2
+  have hs : 0 ≤ (x.1 : ℝ) + x.2 := add_nonneg x.1.val_nonneg x.2.val_nonneg
   have hs1 : 0 < 2 * ((x.1 : ℝ) + x.2 + 1) := by linarith only [hs]
   have hε : 0 < η / (2 * ((x.1 : ℝ) + x.2 + 1)) := div_pos hη hs1
   obtain ⟨N, hN⟩ := hclose _ hε
   obtain ⟨M, -, hM⟩ := exists_abs_error_le_add g T _ hε.le N hN
-  have hlen := tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ) x.1.2 x.2.2
+  have hlen := tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ) x.1.val_nonneg x.2.val_nonneg
   have hbound : Tendsto (fun n : ℕ =>
       η / (2 * ((x.1 : ℝ) + x.2 + 1)) *
           (((⌊(n : ℝ) * (x.1 : ℝ)⌋₊ + ⌊(n : ℝ) * (x.2 : ℝ)⌋₊ : ℕ) : ℝ) / (n : ℝ)) +
@@ -104,7 +104,7 @@ private theorem tendsto_g_floor_div (g : Quadrant → ℝ) (hcont : Continuous g
       ((n : ℝ≥0)⁻¹ * (⌊(n : ℝ) * (u : ℝ)⌋₊ : ℝ≥0))) atTop (𝓝 u) := by
     intro u
     refine NNReal.tendsto_coe.mp
-      ((tendsto_nat_floor_mul_div_nat (u : ℝ) u.2).congr fun n => ?_)
+      ((tendsto_nat_floor_mul_div_nat (u : ℝ) u.val_nonneg).congr fun n => ?_)
     simp only [NNReal.coe_mul, NNReal.coe_inv, NNReal.coe_natCast]
     rw [inv_mul_eq_div]
   have hq : Tendsto (fun n : ℕ => (((n : ℝ≥0)⁻¹ * (⌊(n : ℝ) * (x.1 : ℝ)⌋₊ : ℝ≥0)),

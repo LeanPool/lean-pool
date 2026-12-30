@@ -118,7 +118,7 @@ no two edges of the smaller grid use the same wall edge. -/
 theorem sphereWallGridEdge_projection (θ : ℕ) (e : Sym2 (Fin θ × Fin θ)) :
     Sym2.map (sphereWallPairProjection θ) (sphereWallGridEdge θ e) = e := by
   induction e with
-  | h x y =>
+  | mk x y =>
     rw [sphereWallGridEdge_mk]
     unfold sphereWallEdgePair
     split_ifs <;> simp only [Sym2.map_mk, sphereWallPairProjection_vertex]
@@ -135,7 +135,7 @@ theorem sphereWallGridEdge_mem {θ : ℕ} {e : Sym2 (Fin θ × Fin θ)}
     (he : e ∈ E(GM01.gridGraph θ)) :
     sphereWallGridEdge θ e ∈ E(sphereWallGraph θ) := by
   induction e with
-  | h x y =>
+  | mk x y =>
     have hxy : (pathGraph θ □ pathGraph θ).Adj x y := he
     rw [SimpleGraph.boxProd_adj] at hxy
     rw [sphereWallGridEdge_mk]

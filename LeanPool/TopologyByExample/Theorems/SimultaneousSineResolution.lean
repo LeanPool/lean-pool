@@ -51,7 +51,7 @@ theorem isClosed_simultaneousCarrier : IsClosed (simultaneousCarrier D) := by
   intro d
   have h := SineCurves.isClosed_setOf_le_or_eq.preimage
     ((continuous_fst.dist continuous_const).prodMk
-      (continuous_subtype_val.comp ((continuous_apply d).comp continuous_snd)) :
+      (continuous_subtypeVal.comp ((continuous_apply d).comp continuous_snd)) :
       Continuous (fun z : X × (D → Height) ↦ (dist z.1 d.val, (z.2 d).val)))
   simpa only [preimage_ofPred_eq, dist_le_zero] using h
 
@@ -60,7 +60,7 @@ instance [CompactSpace X] : CompactSpace (Simultaneous D) :=
 
 /-- Forget all the inserted height coordinates. -/
 def simultaneousProjection : C(Simultaneous D, X) :=
-  ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtype_val⟩
+  ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtypeVal⟩
 
 /-- The canonical sine graph point over any point of the original space. -/
 def simultaneousGraphPoint (x : X) : Simultaneous D :=
@@ -161,8 +161,8 @@ instance [CompactSpace X] [ConnectedSpace X] : ConnectedSpace (Simultaneous D) :
 /-- Forgetting all but one height gives the corresponding actual single-point resolution. -/
 def singleCoordinate (d : D) : C(Simultaneous D, Resolution d.val) :=
   ⟨fun z ↦ ⟨(z.val.1, (z.val.2 d).val), (z.val.2 d).property, z.property d⟩,
-    ((continuous_fst.comp continuous_subtype_val).prodMk
-      (continuous_subtype_val.comp ((continuous_apply d).comp
-        (continuous_snd.comp continuous_subtype_val)))).subtype_mk _⟩
+    ((continuous_fst.comp continuous_subtypeVal).prodMk
+      (continuous_subtypeVal.comp ((continuous_apply d).comp
+        (continuous_snd.comp continuous_subtypeVal)))).subtype_mk _⟩
 
 end TopologyByExample.SineInsertion

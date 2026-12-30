@@ -69,7 +69,7 @@ omit [CharZero k] in
 private lemma offPoints_whisker_le_preimage_scaledGraph [IsSepFunctor X] {E : Type} [Field E]
     [Algebra k E] {W : CommAlg E ⥤ Type 1} (u c : W ⟶ restrictAlg k E ⋙ X)
     (s : Finset (W.obj (of E E))) (t : E)
-    (h_field : ∀ K : CommAlg E, IsField K.1 → ∀ x : W.obj K, c.app K x = u.app K x →
+    (h_field : ∀ K : CommAlg E, IsField K.carrier → ∀ x : W.obj K, c.app K x = u.app K x →
       ∃ w ∈ s, x = W.map structureMap w) :
     (offPoints (s : Set (W.obj (of E E)))).whisker sqZeroExt ≤
       (((offDiagonal X).whisker (restrictAlg k E)).whisker sqZeroExt).preimage
@@ -172,7 +172,7 @@ private lemma map_scaledGraph_localSymbol [IsSepFunctor X] {E : Type} {dimension
     (hφ : X.map φ A.point = u.app a.R a.point)
     (hψ : X.map ψ A.point = c.app a.R a.point) {f : Fin dimension → a.R}
     (hf : f = (φ ∘ A.coordinate : Fin dimension → a.R) - (ψ ∘ A.coordinate : Fin dimension → a.R))
-    (ker_le : ker ζ.hom ≤ span (.range f))
+    (ker_le : ker ζ.hom.toRingHom ≤ span (.range f))
     (f_cut : CutsOutLocus W (ComesFromPoints {W.map ζ a.point}) a.point f)
     (V_le : (offPoints {W.map ζ a.point}).preimage (pointMap a.point) ≤
       (offPoints (s : Set (W.obj (of E E)))).preimage (pointMap a.point))
@@ -275,7 +275,7 @@ private lemma diagonal_point_sum [IsSepFunctor X] {E : Type} {dimension : ℕ}
     (s : Finset (W.obj (of E E))) (t : E) (n : W.obj (of E E) → E)
     (hs' : IsCoincidenceSet u c s) (hJ : ∀ w ∈ s, HasJacobianRatio u c dimension t (n w) w)
     (δ : HodgeH (relFreeAb (offDiagonal X)) dimension)
-    (hδ : ∀ K (z : X.obj K), IsField K.1 →
+    (hδ : ∀ K (z : X.obj K), IsField K.carrier →
       ∃ (a : EtaleChart dimension X) (O : Subfunctor (X ⊗ X)), IsOpenSub O ∧
       (z, z) ∈ O K ∧ ∀ B, ∀ p ∈ O B, ∃ φ ψ, X.map φ a.point = p.1 ∧
       X.map ψ a.point = p.2 ∧ IsLocalSymbol δ p (fun _ x ↦ x.1 = x.2)
@@ -291,7 +291,7 @@ private lemma diagonal_point_sum [IsSepFunctor X] {E : Type} {dimension : ℕ}
     ⟨congr(($(h w hw), _)) ▸ hw', by simp [mem_offPoints_iff, toIsField, ComesFromPoints]⟩
   obtain ⟨φ, ψ, hφ, hψ, Z, -⟩ := L _ _ ha
   let f := (φ ∘ A.coordinate : _ → a.R) - by exact ψ ∘ A.coordinate
-  have Z {C} (α : a.R ⟶ C) : span _ ≤ ker α.hom ↔ _ := (Z ..).trans (eq_comm.trans
+  have Z {C} (α : a.R ⟶ C) : span _ ≤ ker α.hom.toRingHom ↔ _ := (Z ..).trans (eq_comm.trans
     ((c.naturality_apply α a.point).congr (u.naturality_apply α a.point) :).symm)
   obtain ⟨b, o, hb⟩ := exists_mem_colon_of_tangent rfl ((Z ζ).2 (by tauto)) fun p _ l r ↦
     congr(($(a.eq_comp_of_map_point_eq _ (hr _ ((Z _).1 l))) r).2)
@@ -388,8 +388,8 @@ lemma exists_diagonal_pointClass : ∃ δ, ∀ z, (∃ ξ : HodgeH (_root_.GRH.r
 
 /-- If X has an atlas of dimension d and the k-points z, z' take the same value under every map
 from X to the affine line, then cl(z) = cl(z') in Hdg^d(X). -/
-lemma pointClass_eq_of_functions_eq {z z'} (e : ∀ g : X ⟶ affineSpace k 1, (g _ z).1 0 =
-  (g _ z').1 0) : pointClass d z = pointClass d z' := by
+lemma pointClass_eq_of_functions_eq {z z'} (e : ∀ g : X ⟶ affineSpace k 1, (g _ z).down 0 =
+  (g _ z').down 0) : pointClass d z = pointClass d z' := by
   repeat rw [← (exists_diagonal_pointClass.choose_spec _).2.1]
   apply AddMonoidHom.eqOn_closureM _ (kunneth _)
   rintro _ ⟨a, n, h, x, y, rfl⟩
@@ -403,6 +403,6 @@ lemma pointClass_eq_of_functions_eq {z z'} (e : ∀ g : X ⟶ affineSpace k 1, (
     e (freeAb.homEquiv X _ ((𝟭 _).whiskerRight (H := _ ⋙ sqZeroExt) ⟨fun _ ↦
     ofHom (TrivSqZeroExt.inlAlgHom ..), by intros; ext; exact TrivSqZeroExt.ext rfl (by ext ⟨⟩)⟩
     (freeAb X) ≫ (withIndex _).whiskerLeft (Abelian.Ext.homEquiv₀ x)) ≫ ⟨fun A ↦ ↾(⟨fun _ ↦
-    formBasis.repr ·.1 i⟩), by intros; ext; congrm ⟨fun _ ↦ $(repr_withIndex_map ..)⟩⟩))))
+    formBasis.repr ·.down i⟩), by intros; ext; congrm ⟨fun _ ↦ $(repr_withIndex_map ..)⟩⟩))))
 
 end GRH

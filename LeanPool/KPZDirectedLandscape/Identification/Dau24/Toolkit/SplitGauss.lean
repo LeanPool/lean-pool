@@ -50,7 +50,7 @@ private theorem isGaussianProcess_bridge (hst : s < t) (x y r : ℝ) :
     IsGaussianProcess (fun (u : Set.Icc s t) (w : C(ℝ≥0, ℝ)) =>
       brownianBridgePath hst x y (r • w) u) (standardWienerPathLaw : Measure C(ℝ≥0, ℝ)) :=
   ⟨fun I => (BridgeDisintegrationAux.bridge_scaled_eval hst x y r _
-    standardWienerPathLaw_isBrownian.toIsPreBrownianReal (fun i : I => i.1)).1⟩
+    standardWienerPathLaw_isBrownian.toIsPreBrownianReal (fun i : I => i.val)).1⟩
 
 private theorem memLp_bridge (hst : s < t) (x y r : ℝ) (u : Set.Icc s t) :
     MemLp (fun w : C(ℝ≥0, ℝ) => brownianBridgePath hst x y (r • w) u) 2
@@ -60,14 +60,14 @@ private theorem memLp_bridge (hst : s < t) (x y r : ℝ) (u : Set.Icc s t) :
 private theorem cov_bridge (hst : s < t) (x y r : ℝ) (u u' : Set.Icc s t) :
     cov[fun w : C(ℝ≥0, ℝ) => brownianBridgePath hst x y (r • w) u,
       fun w => brownianBridgePath hst x y (r • w) u'; (standardWienerPathLaw : Measure C(ℝ≥0, ℝ))] =
-      r ^ 2 * (min (u.1 - s) (u'.1 - s) - (u.1 - s) * (u'.1 - s) / (t - s)) := by
+      r ^ 2 * (min (u.val - s) (u'.val - s) - (u.val - s) * (u'.val - s) / (t - s)) := by
   have h := (BridgeDisintegrationAux.bridge_scaled_eval hst x y r _
     standardWienerPathLaw_isBrownian.toIsPreBrownianReal ![u, u']).2.2 0 1
   simpa using h
 
 private theorem integral_bridge (hst : s < t) (x y r : ℝ) (u : Set.Icc s t) :
     (∫ w, brownianBridgePath hst x y (r • w) u ∂(standardWienerPathLaw : Measure C(ℝ≥0, ℝ))) =
-      x + (u.1 - s) / (t - s) * (y - x) := by
+      x + (u.val - s) / (t - s) * (y - x) := by
   have h := (BridgeDisintegrationAux.bridge_scaled_eval hst x y r _
     standardWienerPathLaw_isBrownian.toIsPreBrownianReal ![u]).2.1 0
   simpa using h
@@ -81,10 +81,10 @@ private theorem cov_noise_bridge (hst : s < t) (hsa : s ≤ a) (hab : a < b) (hb
     (x y r : ℝ) (ρ : Set.Icc a b) (u : Set.Icc s t) :
     cov[fun w : C(ℝ≥0, ℝ) => dau24SplitNoise hsa hab hbt (brownianBridgePath hst x y (r • w)) ρ,
       fun w => brownianBridgePath hst x y (r • w) u; (standardWienerPathLaw : Measure C(ℝ≥0, ℝ))] =
-      r ^ 2 * ((min (ρ.1 - s) (u.1 - s) - (ρ.1 - s) * (u.1 - s) / (t - s)) -
-        (min (a - s) (u.1 - s) - (a - s) * (u.1 - s) / (t - s)) -
-        (ρ.1 - a) / (b - a) * ((min (b - s) (u.1 - s) - (b - s) * (u.1 - s) / (t - s)) -
-          (min (a - s) (u.1 - s) - (a - s) * (u.1 - s) / (t - s)))) := by
+      r ^ 2 * ((min (ρ.val - s) (u.val - s) - (ρ.val - s) * (u.val - s) / (t - s)) -
+        (min (a - s) (u.val - s) - (a - s) * (u.val - s) / (t - s)) -
+        (ρ.val - a) / (b - a) * ((min (b - s) (u.val - s) - (b - s) * (u.val - s) / (t - s)) -
+          (min (a - s) (u.val - s) - (a - s) * (u.val - s) / (t - s)))) := by
   have hm := memLp_bridge hst x y r
   have hd := memLp_bridge_sub hst x y r
   simp only [dau24SplitNoise_apply]
@@ -96,14 +96,14 @@ private theorem cov_noise_bridge (hst : s < t) (hsa : s ≤ a) (hab : a < b) (hb
 
 /-- The middle noise is uncorrelated with the bridge outside `(a, b)`. -/
 private theorem cov_noise_bridge_eq_zero (hst : s < t) (hsa : s ≤ a) (hab : a < b) (hbt : b ≤ t)
-    (x y r : ℝ) (ρ : Set.Icc a b) (u : Set.Icc s t) (hu : u.1 ≤ a ∨ b ≤ u.1) :
+    (x y r : ℝ) (ρ : Set.Icc a b) (u : Set.Icc s t) (hu : u.val ≤ a ∨ b ≤ u.val) :
     cov[fun w : C(ℝ≥0, ℝ) => dau24SplitNoise hsa hab hbt (brownianBridgePath hst x y (r • w)) ρ,
       fun w => brownianBridgePath hst x y (r • w) u;
         (standardWienerPathLaw : Measure C(ℝ≥0, ℝ))] = 0 := by
   rw [cov_noise_bridge]
   have hT : t - s ≠ 0 := by linarith
   have hD : b - a ≠ 0 := by linarith
-  obtain ⟨hρ1, hρ2⟩ := ρ.2
+  obtain ⟨hρ1, hρ2⟩ := ρ.property
   rcases hu with hu | hu
   · rw [min_eq_right (by linarith), min_eq_right (by linarith), min_eq_right (by linarith)]
     field_simp
@@ -150,12 +150,12 @@ private theorem cov_noise_outer (hst : s < t) (hsa : s ≤ a) (hab : a < b) (hbt
   simp only [dau24SplitOuter_apply]
   rw [covariance_fun_sub_right (hN ρ) (hm u) (hN _), cov_noise_noise_eq]
   set v := dau24SplitIncl hsa hbt (dau24SplitClamp hab u)
-  have hv : v.1 = max a (min u.1 b) := rfl
-  rcases le_total u.1 a with hua | hua
+  have hv : v.val = max a (min u.val b) := rfl
+  rcases le_total u.val a with hua | hua
   · rw [cov_noise_bridge_eq_zero hst hsa hab hbt x y r ρ u (Or.inl hua),
       cov_noise_bridge_eq_zero hst hsa hab hbt x y r ρ v (Or.inl (by
         rw [hv, min_eq_left (hua.trans hab.le), max_eq_left hua])), sub_zero]
-  rcases le_total b u.1 with hub | hub
+  rcases le_total b u.val with hub | hub
   · rw [cov_noise_bridge_eq_zero hst hsa hab hbt x y r ρ u (Or.inr hub),
       cov_noise_bridge_eq_zero hst hsa hab hbt x y r ρ v (Or.inr (by
         rw [hv, min_eq_right hub, max_eq_right hab.le])), sub_zero]
@@ -168,17 +168,17 @@ private theorem cov_noise_noise (hst : s < t) (hsa : s ≤ a) (hab : a < b) (hbt
     cov[fun w : C(ℝ≥0, ℝ) => dau24SplitNoise hsa hab hbt (brownianBridgePath hst x y (r • w)) ρ,
       fun w => dau24SplitNoise hsa hab hbt (brownianBridgePath hst x y (r • w)) ρ';
         (standardWienerPathLaw : Measure C(ℝ≥0, ℝ))] =
-      r ^ 2 * (min (ρ.1 - a) (ρ'.1 - a) - (ρ.1 - a) * (ρ'.1 - a) / (b - a)) := by
+      r ^ 2 * (min (ρ.val - a) (ρ'.val - a) - (ρ.val - a) * (ρ'.val - a) / (b - a)) := by
   rw [cov_noise_noise_eq, cov_noise_bridge]
-  have hi : (dau24SplitIncl hsa hbt ρ').1 = ρ'.1 := rfl
+  have hi : (dau24SplitIncl hsa hbt ρ').val = ρ'.val := rfl
   rw [hi]
   have hT : t - s ≠ 0 := by linarith
   have hD : b - a ≠ 0 := by linarith
-  obtain ⟨hρ1, hρ2⟩ := ρ.2
-  obtain ⟨hρ1', hρ2'⟩ := ρ'.2
-  rw [min_eq_left (show a - s ≤ ρ'.1 - s by linarith),
-    min_eq_right (show ρ'.1 - s ≤ b - s by linarith)]
-  rcases le_total ρ.1 ρ'.1 with h | h
+  obtain ⟨hρ1, hρ2⟩ := ρ.property
+  obtain ⟨hρ1', hρ2'⟩ := ρ'.property
+  rw [min_eq_left (show a - s ≤ ρ'.val - s by linarith),
+    min_eq_right (show ρ'.val - s ≤ b - s by linarith)]
+  rcases le_total ρ.val ρ'.val with h | h
   · rw [min_eq_left (by linarith), min_eq_left (by linarith)]
     field_simp
     ring
@@ -217,7 +217,7 @@ private theorem isGaussianProcess_outer_noise (hst : s < t) (hsa : s ≤ a) (hab
   set pb := dau24PtB hsa hab hbt
   rintro (u | ρ)
   · set v := dau24SplitIncl hsa hbt (dau24SplitClamp hab u)
-    set l := ((dau24SplitClamp hab u : Set.Icc a b).1 - a) / (b - a)
+    set l := ((dau24SplitClamp hab u : Set.Icc a b).val - a) / (b - a)
     let I : Finset (Set.Icc s t) := {u, v, pa, pb}
     let p (z : Set.Icc s t) (hz : z ∈ I) : (I → ℝ) →L[ℝ] ℝ :=
       ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : I => ℝ) ⟨z, hz⟩
@@ -225,7 +225,7 @@ private theorem isGaussianProcess_outer_noise (hst : s < t) (hsa : s ≤ a) (hab
       l • (p pb (by simp [I]) - p pa (by simp [I]))), fun w => ?_⟩
     simp only [Sum.elim_inl, dau24SplitOuter_apply, dau24SplitNoise_apply]
     rfl
-  · set l := (ρ.1 - a) / (b - a)
+  · set l := (ρ.val - a) / (b - a)
     set v := dau24SplitIncl hsa hbt ρ
     let I : Finset (Set.Icc s t) := {v, pa, pb}
     let p (z : Set.Icc s t) (hz : z ∈ I) : (I → ℝ) →L[ℝ] ℝ :=
@@ -286,22 +286,22 @@ theorem dau24_split_noise_law (hst : s < t) (hsa : s ≤ a) (hab : a < b) (hbt :
     (Measure.isProbabilityMeasure_map_iff mB.aemeasurable).2 inferInstance
   apply eq_of_finset_eval_map_eq_on_dense _ _ Set.univ dense_univ
   intro F
-  have mE : Measurable (fun f : C(Set.Icc a b, ℝ) => fun u : F => f u.1.1) :=
+  have mE : Measurable (fun f : C(Set.Icc a b, ℝ) => fun u : F => f u.val.val) :=
     Measurable.of_eval fun u => ContinuousMap.measurable_eval _
   rw [Measure.map_map mE mN, Measure.map_map mE mB]
   have hN := ((isGaussianProcess_outer_noise hst hsa hab hbt x y r).comp_right
-    (fun u : (Set.univ : Set (Set.Icc a b)) => Sum.inr u.1)).hasGaussianLaw F
+    (fun u : (Set.univ : Set (Set.Icc a b)) => Sum.inr u.val)).hasGaussianLaw F
   have hB := BridgeDisintegrationAux.bridge_scaled_eval hab 0 0 r _
-    standardWienerPathLaw_isBrownian.toIsPreBrownianReal (fun u : F => u.1.1)
+    standardWienerPathLaw_isBrownian.toIsPreBrownianReal (fun u : F => u.val.val)
   apply BridgeDisintegrationAux.gaussian_map_eq_of_mean_covariance hN hB.1
   · intro i
     rw [hB.2.1 i]
-    change (∫ w, dau24SplitNoise hsa hab hbt (brownianBridgePath hst x y (r • w)) i.1.1
+    change (∫ w, dau24SplitNoise hsa hab hbt (brownianBridgePath hst x y (r • w)) i.val.val
       ∂(standardWienerPathLaw : Measure C(ℝ≥0, ℝ))) = _
     rw [integral_noise]
     ring
   · intro i j
     rw [hB.2.2 i j]
-    exact cov_noise_noise hst hsa hab hbt x y r i.1.1 j.1.1
+    exact cov_noise_noise hst hsa hab hbt x y r i.val.val j.val.val
 
 end KPZIdentification.Dau24.Toolkit

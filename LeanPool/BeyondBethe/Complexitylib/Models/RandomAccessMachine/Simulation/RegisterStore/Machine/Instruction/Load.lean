@@ -209,20 +209,20 @@ theorem indirectLoadInstructionTM_hoareTime_frame_internal
   have houtputParked := TM.hasBinaryPrefix_parked houtput
   have haddress := entryLookupStatic_hoareTime_internal tapes.lhsLookup store
     addressRegister initialWork inp₀ out₀ hinitial hinput houtputParked
+  let loadedPost : TM.TapePred n := fun inp work out =>
+    inp = inp₀ ∧
+    (∃ addressWork,
+      EntryLookupStaticResult tapes.lhsLookup store addressRegister initialWork addressWork ∧
+      EntryLookupRestoreResult tapes.indirectLoadLookup store
+        (RegisterStore.read store addressRegister) addressWork work) ∧
+    out = out₀
   have hloaded : (entryLookupLoadedTM tapes.indirectLoadLookup).HoareTime
       (fun inp work out =>
         inp = inp₀ ∧
         EntryLookupStaticResult tapes.lhsLookup store addressRegister
           initialWork work ∧
         out = out₀)
-      (fun inp work out =>
-        inp = inp₀ ∧
-        (∃ addressWork,
-          EntryLookupStaticResult tapes.lhsLookup store addressRegister
-            initialWork addressWork ∧
-          EntryLookupRestoreResult tapes.indirectLoadLookup store
-            (RegisterStore.read store addressRegister) addressWork work) ∧
-        out = out₀)
+      loadedPost
       (entryLookupLoadedTime tapes.indirectLoadLookup store
         (RegisterStore.read store addressRegister)) := by
     rintro inp work out ⟨hinp, haddressResult, hout⟩
@@ -238,14 +238,7 @@ theorem indirectLoadInstructionTM_hoareTime_frame_internal
       ⟨work, haddressResult, hloadedResult⟩, hfinalOutput⟩
   have hquery :
       (TM.binaryAddConstTM tapes.update.entry.query destination).HoareTime
-        (fun inp work out =>
-          inp = inp₀ ∧
-          (∃ addressWork,
-            EntryLookupStaticResult tapes.lhsLookup store addressRegister
-              initialWork addressWork ∧
-            EntryLookupRestoreResult tapes.indirectLoadLookup store
-              (RegisterStore.read store addressRegister) addressWork work) ∧
-          out = out₀)
+        loadedPost
         (fun inp work out =>
           inp = inp₀ ∧
           (∃ addressWork loadedWork,
@@ -348,9 +341,7 @@ theorem indirectLoadInstructionTM_hoareTime_frame_internal
             _ = (initialWork tapes.update.entry.source).cells :=
               haddressResult.sourceCells⟩,
       hfinalOutput⟩
-  have hqueryUpdate := TM.seqTM_hoareTime
-    (TM.binaryAddConstTM tapes.update.entry.query destination)
-    (entryUpdateTM tapes.update) hquery
+  have hqueryUpdate := TM.seqTM_hoareTime _ _ hquery
     (by
       rintro inp work out ⟨hinp, ⟨addressWork, loadedWork, haddressResult,
         hloadedResult, hwork⟩, hout⟩
@@ -367,10 +358,7 @@ theorem indirectLoadInstructionTM_hoareTime_frame_internal
       exact ⟨hinp, ⟨addressWork, loadedWork, haddressResult,
         hloadedResult, rfl⟩, hout⟩)
     hupdate
-  have hloadedRest := TM.seqTM_hoareTime
-    (entryLookupLoadedTM tapes.indirectLoadLookup)
-    (TM.seqTM (TM.binaryAddConstTM tapes.update.entry.query destination)
-      (entryUpdateTM tapes.update)) hloaded
+  have hloadedRest := TM.seqTM_hoareTime _ _ hloaded
     (by
       rintro inp work out ⟨hinp, ⟨addressWork, haddressResult,
         hloadedResult⟩, hout⟩
@@ -381,11 +369,7 @@ theorem indirectLoadInstructionTM_hoareTime_frame_internal
       rw [hi, hw, ho]
       exact ⟨hinp, ⟨addressWork, haddressResult, hloadedResult⟩, hout⟩)
     hqueryUpdate
-  have hall := TM.seqTM_hoareTime
-    (entryLookupStaticTM tapes.lhsLookup addressRegister)
-    (TM.seqTM (entryLookupLoadedTM tapes.indirectLoadLookup)
-      (TM.seqTM (TM.binaryAddConstTM tapes.update.entry.query destination)
-        (entryUpdateTM tapes.update))) haddress
+  have hall := TM.seqTM_hoareTime _ _ haddress
     (by
       rintro inp work out ⟨hinp, haddressResult, hout⟩
       obtain ⟨hi, hw, ho⟩ := TM.phaseTransition_of_parked

@@ -50,7 +50,7 @@ theorem embeddedArcCoordinate {E : Type*} [TopologicalSpace E] [T2Space E]
   have hemb := (hc.domRestrict.isClosedEmbedding hinj.injective).isEmbedding
   have hη : Continuous η := hemb.continuous_iff.mpr (by
     simpa only [Function.comp_def, domRestrict_apply, η, heq] using hγ)
-  have hθ : Continuous θ := continuous_subtype_val.comp hη
+  have hθ : Continuous θ := continuous_subtypeVal.comp hη
   have hθinj : Function.Injective θ := by
     intro t u h
     apply hγinj
@@ -59,7 +59,7 @@ theorem embeddedArcCoordinate {E : Type*} [TopologicalSpace E] [T2Space E]
     hemb.tendsto_nhds_iff.mpr (by
       simpa only [Function.comp_def, domRestrict_apply, η, heq] using hback)
   have hθback : Tendsto θ atBot (𝓝 (0 : ℝ)) :=
-    continuous_subtype_val.continuousAt.tendsto.comp hηback
+    continuous_subtypeVal.continuousAt.tendsto.comp hηback
   have hmono : StrictMono θ := (hθ.strictMono_of_inj hθinj).resolve_right (by
     intro hanti
     exact (not_le_of_gt (hmem 0).1) (hanti.antitone.ge_of_tendsto hθback 0))

@@ -306,8 +306,9 @@ theorem exists_flat_extension_atoms (Lh : ℕ) {r : ℕ} (hr : 1 ≤ r) :
       (ENNReal.mul_ne_top (ENNReal.natCast_ne_top _)
         (ENNReal.mul_ne_top ENNReal.ofReal_ne_top measure_ball_lt_top.ne))),
     fun j h hh => ⟨fun m => ?_, fun x S hS => ?_⟩⟩
-  · exact isRegularAtomOn_of_isSmoothAtom convex_univ MeasurableSet.univ hint hr le_rfl hd hBA
-      (hext hA (hsm j hh m))
+  · have hhLp := (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2 hh
+    exact isRegularAtomOn_of_isSmoothAtom convex_univ MeasurableSet.univ hint hr le_rfl hd hBA
+      (hext hA (hsm j hhLp m))
   · refine card_le_of_norm_sub_cellCenter_le j (by positivity) (Ω.proj x) S fun m hm => ?_
     calc ‖Ω.proj x - cellCenter j m‖ = ‖Ω.proj (x - Ω.extendCenter j (cellCenter j m))‖ := by
           rw [map_sub, Ω.proj_extendCenter]
@@ -481,7 +482,7 @@ theorem trace_ae_eq_of_continuousOn (hp : p ≠ ∞) {L : ℕ} (hL : 1 ≤ L) {s
   rw [← Ω.trace_congr hp L hcut]
   filter_upwards [Ω.trace_ae_eq_comp_graphMap hp hL hs hq hFfin hG'c hFG] with x' hx'
   have hx'0 : inner ℝ (x' : V) e = 0 := by
-    have h := x'.2
+    have h := x'.property
     rw [Submodule.mem_orthogonal_singleton_iff_inner_right, real_inner_comm] at h
     exact h
   rw [hx', Function.comp_apply, LipschitzGraph.flat_graphMap]

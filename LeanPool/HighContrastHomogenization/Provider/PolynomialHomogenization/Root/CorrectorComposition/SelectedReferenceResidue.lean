@@ -54,7 +54,7 @@ recording exactly.
   returns exactly
   `∀ Q : TriadicCube d, (aRef.coeffOn Q).toCoeffField =
       affineCoefficient (Selection.normalizedRoot (symmPart abar)) _
-        ⇑(normalizedCenteredCoeff a abar hS).1`,
+        ⇑(normalizedCenteredCoeff a abar hS).val`,
   pointwise and on every cube; the stationary corrector family clause's supply route consumes that
   witness
   and then **discards the identity** when it packages `aRef` through

@@ -67,17 +67,10 @@ theorem associatedPressureCompactGradient_nonlinearPressure_cancel
       (volume : Measure (Vec3 × ℝ)) := fun i j =>
     associatedPressureTensor_memLp_threeHalves hLH i j
   let p3 := rieszPressureSpaceTime (3 / 2 : ℝ) (by norm_num) F hF
-  have hQmeas : MeasurableSet Q := by
-    dsimp [Q]
-    exact MeasurableSet.prod MeasurableSet.univ measurableSet_Ioo
+  have hQmeas : MeasurableSet Q := MeasurableSet.univ.prod measurableSet_Ioo
   have hμ : μ = (volume : Measure (Vec3 × ℝ)).restrict Q := by
-    calc
-      μ = ((volume : Measure Vec3).restrict Set.univ).prod
-          (volume.restrict (Ioo 0 T)) := by simp [μ]
-      _ = ((volume : Measure Vec3).prod (volume : Measure ℝ)).restrict Q := by
-        rw [Measure.prod_restrict]
-      _ = (volume : Measure (Vec3 × ℝ)).restrict Q := by
-        rw [← Measure.volume_eq_prod Vec3 ℝ]
+    dsimp [μ, Q]
+    rw [Measure.volume_eq_prod, ← Measure.prod_restrict, Measure.restrict_univ]
   have hdecay := associatedPressurePotentialDecay_of_compactSupport hg hgc
   have hDual := rieszPressureSpaceTime_noncompactPotential_duality
     F hF hg hdecay
@@ -89,22 +82,12 @@ theorem associatedPressureCompactGradient_nonlinearPressure_cancel
       (ENNReal.ofReal (3 : ℝ)) (volume : Measure (Vec3 × ℝ)) :=
     hLapSmooth.continuous.memLp_of_hasCompactSupport hLapCompact
   have hPMem : MemLp p3 (ENNReal.ofReal (3 / 2 : ℝ))
-      (volume : Measure (Vec3 × ℝ)) := by
-    dsimp [p3, F, hF]
-    exact rieszPressureSpaceTime_memLp (3 / 2 : ℝ) (by norm_num)
-      (associatedPressureTensor T u)
-      (fun i j => associatedPressureTensor_memLp_threeHalves hLH i j)
+      (volume : Measure (Vec3 × ℝ)) := rieszPressureSpaceTime_memLp (3 / 2 : ℝ) (by norm_num) F hF
   have hLapMu : MemLp (rieszPressureJointLaplacian g)
-      (ENNReal.ofReal (3 : ℝ)) μ := by
-    rw [hμ]
-    exact hLapMem.restrict Q
-  have hPMu : MemLp p3 (ENNReal.ofReal (3 / 2 : ℝ)) μ := by
-    rw [hμ]
-    exact hPMem.restrict Q
-  have hFmu (i j : Fin 3) : MemLp (F i j)
-      (ENNReal.ofReal (3 / 2 : ℝ)) μ := by
-    rw [hμ]
-    exact (hF i j).restrict Q
+      (ENNReal.ofReal (3 : ℝ)) μ := hμ.symm ▸ hLapMem.restrict Q
+  have hPMu : MemLp p3 (ENNReal.ofReal (3 / 2 : ℝ)) μ := hμ.symm ▸ hPMem.restrict Q
+  have hFmu (i j : Fin 3) : MemLp (F i j) (ENNReal.ofReal (3 / 2 : ℝ)) μ :=
+    hμ.symm ▸ (hF i j).restrict Q
   have hHessSmooth (i j : Fin 3) :
       ContDiff ℝ (⊤ : ℕ∞) (rieszPressureJointHessian g i j) :=
     rieszPressureJointHessian_contDiff hg i j
@@ -115,9 +98,7 @@ theorem associatedPressureCompactGradient_nonlinearPressure_cancel
       (ENNReal.ofReal (3 : ℝ)) (volume : Measure (Vec3 × ℝ)) :=
     (hHessSmooth i j).continuous.memLp_of_hasCompactSupport (hHessCompact i j)
   have hHessMu (i j : Fin 3) : MemLp (rieszPressureJointHessian g i j)
-      (ENNReal.ofReal (3 : ℝ)) μ := by
-    rw [hμ]
-    exact (hHessMem i j).restrict Q
+      (ENNReal.ofReal (3 : ℝ)) μ := hμ.symm ▸ (hHessMem i j).restrict Q
   let : ENNReal.HolderTriple (ENNReal.ofReal (3 / 2 : ℝ))
       (ENNReal.ofReal (3 : ℝ)) 1 := by
     have h : Real.HolderTriple (3 / 2 : ℝ) 3 1 :=
@@ -317,32 +298,22 @@ theorem associatedPressureCompactGradient_momentum_zero
     ∑ i : Fin 3,
       u (parabolicHomeomorph.symm z) i *
         CKN.timePartialProd (CKN.spatialPartialProd g i) z
-  have hQmeas : MeasurableSet Q := by
-    dsimp [Q]
-    exact MeasurableSet.prod MeasurableSet.univ measurableSet_Ioo
+  have hQmeas : MeasurableSet Q := MeasurableSet.univ.prod measurableSet_Ioo
   have hμ : μ = (volume : Measure (Vec3 × ℝ)).restrict Q := by
-    calc
-      μ = ((volume : Measure Vec3).restrict Set.univ).prod
-          (volume.restrict (Ioo 0 T)) := by simp [μ]
-      _ = ((volume : Measure Vec3).prod (volume : Measure ℝ)).restrict Q := by
-        rw [Measure.prod_restrict]
-      _ = (volume : Measure (Vec3 × ℝ)).restrict Q := by
-        rw [← Measure.volume_eq_prod Vec3 ℝ]
-  have hU : MemLp (fun z : Vec3 × ℝ => u (parabolicHomeomorph.symm z)) 2 μ := by
-    simpa [μ] using associatedPressureSolution_velocity_memLp_two_productSlab hLH
-  have hDu : MemLp (fun z : Vec3 × ℝ => Du (parabolicHomeomorph.symm z)) 2 μ := by
-    simpa [μ] using associatedPressureSolution_gradient_memLp_two_productSlab hLH
+    dsimp [μ, Q]
+    rw [Measure.volume_eq_prod, ← Measure.prod_restrict, Measure.restrict_univ]
+  have hU : MemLp (fun z : Vec3 × ℝ => u (parabolicHomeomorph.symm z)) 2 μ :=
+    associatedPressureSolution_velocity_memLp_two_productSlab hLH
+  have hDu : MemLp (fun z : Vec3 × ℝ => Du (parabolicHomeomorph.symm z)) 2 μ :=
+    associatedPressureSolution_gradient_memLp_two_productSlab hLH
   have hLapSmooth : ContDiff ℝ (⊤ : ℕ∞) (rieszPressureJointLaplacian g) :=
     rieszPressureJointLaplacian_contDiff hg
   have hLapCompact : HasCompactSupport (rieszPressureJointLaplacian g) :=
     rieszPressureJointLaplacian_hasCompactSupport hgc
-  have hLap3 : MemLp (rieszPressureJointLaplacian g)
-      (ENNReal.ofReal (3 : ℝ)) μ := by
-    have hglobal : MemLp (rieszPressureJointLaplacian g)
-        (ENNReal.ofReal (3 : ℝ)) (volume : Measure (Vec3 × ℝ)) :=
-      hLapSmooth.continuous.memLp_of_hasCompactSupport hLapCompact
-    rw [hμ]
-    exact hglobal.restrict Q
+  have hMem3 {φ : Vec3 × ℝ → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
+      MemLp φ (ENNReal.ofReal (3 : ℝ)) μ :=
+    hμ.symm ▸ (hφ.memLp_of_hasCompactSupport (μ := volume) hφc).restrict Q
+  have hLap3 := hMem3 hLapSmooth.continuous hLapCompact
   have hHsmooth (i j : Fin 3) :
       ContDiff ℝ (⊤ : ℕ∞) (CKN.spatialSecondPartialProd g i j) := by
     exact CKN.spatialPartial_contDiff (CKN.spatialPartial_contDiff hg i) j
@@ -356,13 +327,7 @@ theorem associatedPressureCompactGradient_momentum_zero
   have hH2 (i j : Fin 3) : MemLp (CKN.spatialSecondPartialProd g i j) 2 μ := by
     simpa [μ] using associatedPressureCompact_memLp_two (T := T)
       (hHsmooth i j) (hHcompact i j)
-  have hH3 (i j : Fin 3) : MemLp (CKN.spatialSecondPartialProd g i j)
-      (ENNReal.ofReal (3 : ℝ)) μ := by
-    have hglobal : MemLp (CKN.spatialSecondPartialProd g i j)
-        (ENNReal.ofReal (3 : ℝ)) (volume : Measure (Vec3 × ℝ)) :=
-      (hHsmooth i j).continuous.memLp_of_hasCompactSupport (hHcompact i j)
-    rw [hμ]
-    exact hglobal.restrict Q
+  have hH3 (i j : Fin 3) := hMem3 (hHsmooth i j).continuous (hHcompact i j)
   have hTimeSmooth (i : Fin 3) :
       ContDiff ℝ (⊤ : ℕ∞)
         (CKN.timePartialProd (CKN.spatialPartialProd g i)) := by

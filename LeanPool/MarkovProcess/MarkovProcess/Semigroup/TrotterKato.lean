@@ -214,7 +214,7 @@ theorem tendsto_resolvent_of_tendsto_operator [l.IsCountablyGenerated]
       ((S i).continuous_laplaceIntegrand μ x).aestronglyMeasurable.restrict)
     (Eventually.of_forall fun i ↦ Eventually.of_forall fun s ↦
       (S i).norm_laplaceIntegrand_le (μ : ℝ) x s)
-    ((exp_neg_integrableOn_Ioi 0 μ.2).mul_const ‖x‖) (Eventually.of_forall fun s ↦ ?_)
+    ((exp_neg_integrableOn_Ioi 0 μ.property).mul_const ‖x‖) (Eventually.of_forall fun s ↦ ?_)
   simp only [laplaceIntegrand_apply]
   exact (hop (Real.toNNReal s)).const_smul (Real.exp (-(μ : ℝ) * s))
 

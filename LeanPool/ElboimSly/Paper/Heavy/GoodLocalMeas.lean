@@ -41,7 +41,7 @@ theorem cycWalk_rlc' {ν : Measure (RingSpace d β)} (hν : Good ν) (u : Fin d 
 
 /-- A good configuration viewed through the clamped walk `s ↦ W(max s 0)`. -/
 noncomputable def clampWalk (u : Fin d → ℤ) (q : ℝ) (ν : GoodSet d β) (s : ℝ) : Fin d → ℤ :=
-  cycWalk ν.1 u q (max s 0)
+  cycWalk ν.val u q (max s 0)
 
 theorem measurable_clampWalk (u : Fin d → ℤ) (q : ℝ) :
     Measurable fun p : GoodSet d β × ℝ => clampWalk u q p.1 p.2 := by
@@ -53,7 +53,7 @@ theorem measurable_clampWalk (u : Fin d → ℤ) (q : ℝ) :
 theorem clampWalk_rlc (u : Fin d → ℤ) (q : ℝ) (ν : GoodSet d β) (s : ℝ) :
     ∃ ε > 0, ∀ s' ∈ Ico s (s + ε), clampWalk u q ν s' = clampWalk u q ν s := by
   by_cases hs : 0 ≤ s
-  · obtain ⟨ε, hε, h⟩ := cycWalk_rlc' ν.2 u q (r := s) hs
+  · obtain ⟨ε, hε, h⟩ := cycWalk_rlc' ν.property u q (r := s) hs
     refine ⟨ε, hε, fun s' hs' => ?_⟩
     have h0 : 0 ≤ s' := hs.trans hs'.1
     simp only [clampWalk, max_eq_left h0, max_eq_left hs]
@@ -63,24 +63,24 @@ theorem clampWalk_rlc (u : Fin d → ℤ) (q : ℝ) (ν : GoodSet d β) (s : ℝ
     simp only [clampWalk, max_eq_right hs.le, max_eq_right (by linarith [hs'.2] : s' ≤ 0)]
 
 theorem measurableSet_closes (u : Fin d → ℤ) (q tk : ℝ) :
-    MeasurableSet {ν : GoodSet d β | cycClosesBy ν.1 u q tk} := by
+    MeasurableSet {ν : GoodSet d β | cycClosesBy ν.val u q tk} := by
   have := (measurableSet_cycClosesBy (d := d) (β := β) u q tk).preimage
-    (measurable_subtype_coe : Measurable fun ν : GoodSet d β => ν.1)
+    (measurable_subtypeVal : Measurable fun ν : GoodSet d β => ν.val)
   convert this using 1
   ext ν
-  simp [ν.2]
+  simp [ν.property]
 
 theorem measurableSet_omega (u₁ u₂ : Fin d → ℤ) (q₁ q₂ tk : ℝ) :
-    MeasurableSet {ν : GoodSet d β | cycOmega ν.1 u₁ u₂ q₁ q₂ tk} := by
+    MeasurableSet {ν : GoodSet d β | cycOmega ν.val u₁ u₂ q₁ q₂ tk} := by
   have := (measurableSet_cycOmega (d := d) (β := β) u₁ u₂ q₁ q₂ tk).preimage
-    (measurable_subtype_coe : Measurable fun ν : GoodSet d β => ν.1)
+    (measurable_subtypeVal : Measurable fun ν : GoodSet d β => ν.val)
   convert this using 1
   ext ν
-  simp [ν.2]
+  simp [ν.property]
 
 theorem measurable_relaxedVolume (u : Fin d → ℤ) (q tk : ℝ) :
     Measurable fun ν : GoodSet d β =>
-      volume {s : ℝ | s ∈ Icc 0 tk ∧ IsRelaxedTimeWrt β (fun r => cycWalk ν.1 u q r) 0 s} := by
+      volume {s : ℝ | s ∈ Icc 0 tk ∧ IsRelaxedTimeWrt β (fun r => cycWalk ν.val u q r) 0 s} := by
   have hR := measurableSet_isRelaxedTimeWrt (β := β) (d := d) (Ω := GoodSet d β)
     (fun ν s => clampWalk u q ν s) (fun _ _ => 0) (measurable_clampWalk u q) measurable_const
     (fun ν s => clampWalk_rlc u q ν s)
@@ -104,21 +104,21 @@ theorem measurableSet_imp_const {α : Type*} [MeasurableSpace α] (p : Prop) {S 
   · simp [hp]
 
 theorem measurableSet_gb2 (u : Fin d → ℤ) (q tk R : ℝ) :
-    MeasurableSet {ν : GoodSet d β | ∀ s ∈ Icc (0 : ℝ) tk, ‖cycWalk ν.1 u q s - u‖ ≤ R} := by
+    MeasurableSet {ν : GoodSet d β | ∀ s ∈ Icc (0 : ℝ) tk, ‖cycWalk ν.val u q s - u‖ ≤ R} := by
   by_cases htk : 0 ≤ tk
-  · have key : ∀ ν : GoodSet d β, (∃ s ∈ Icc (0 : ℝ) tk, R < ‖cycWalk ν.1 u q s - u‖) ↔
-        (∃ r : ℚ, (r : ℝ) ∈ Ico 0 tk ∧ R < ‖cycWalk ν.1 u q r - u‖) ∨
-          R < ‖cycWalk ν.1 u q tk - u‖ := fun ν =>
-      exists_Icc_iff_rational htk (P := fun s => R < ‖cycWalk ν.1 u q s - u‖)
+  · have key : ∀ ν : GoodSet d β, (∃ s ∈ Icc (0 : ℝ) tk, R < ‖cycWalk ν.val u q s - u‖) ↔
+        (∃ r : ℚ, (r : ℝ) ∈ Ico 0 tk ∧ R < ‖cycWalk ν.val u q r - u‖) ∨
+          R < ‖cycWalk ν.val u q tk - u‖ := fun ν =>
+      exists_Icc_iff_rational htk (P := fun s => R < ‖cycWalk ν.val u q s - u‖)
         (fun s hs hP => by
-          obtain ⟨ε, hε, h⟩ := cycWalk_rlc' ν.2 u q hs.1
+          obtain ⟨ε, hε, h⟩ := cycWalk_rlc' ν.property u q hs.1
           exact ⟨ε, hε, fun s' hs' => by rw [h s' hs']; exact hP⟩)
-    have hm : ∀ s : ℝ, 0 ≤ s → MeasurableSet {ν : GoodSet d β | R < ‖cycWalk ν.1 u q s - u‖} :=
+    have hm : ∀ s : ℝ, 0 ≤ s → MeasurableSet {ν : GoodSet d β | R < ‖cycWalk ν.val u q s - u‖} :=
       fun s hs => measurableSet_lt measurable_const
         ((measurable_of_countable (fun v : Fin d → ℤ => ‖v - u‖)).comp (measurable_cycWalk u q hs))
-    have e : {ν : GoodSet d β | ∀ s ∈ Icc (0 : ℝ) tk, ‖cycWalk ν.1 u q s - u‖ ≤ R} =
-        ((⋃ r : ℚ, {ν : GoodSet d β | (r : ℝ) ∈ Ico 0 tk ∧ R < ‖cycWalk ν.1 u q r - u‖}) ∪
-          {ν : GoodSet d β | R < ‖cycWalk ν.1 u q tk - u‖})ᶜ := by
+    have e : {ν : GoodSet d β | ∀ s ∈ Icc (0 : ℝ) tk, ‖cycWalk ν.val u q s - u‖ ≤ R} =
+        ((⋃ r : ℚ, {ν : GoodSet d β | (r : ℝ) ∈ Ico 0 tk ∧ R < ‖cycWalk ν.val u q r - u‖}) ∪
+          {ν : GoodSet d β | R < ‖cycWalk ν.val u q tk - u‖})ᶜ := by
       ext ν
       simp only [mem_ofPred_eq, mem_compl_iff, mem_union, mem_iUnion]
       rw [← key ν]
@@ -127,7 +127,7 @@ theorem measurableSet_gb2 (u : Fin d → ℤ) (q tk R : ℝ) :
     rw [e]
     refine (MeasurableSet.union (MeasurableSet.iUnion fun r => ?_) (hm tk htk)).compl
     exact measurableSet_and_of (α := GoodSet d β) ((r : ℝ) ∈ Ico 0 tk) fun h => hm r h.1
-  · have : {ν : GoodSet d β | ∀ s ∈ Icc (0 : ℝ) tk, ‖cycWalk ν.1 u q s - u‖ ≤ R} = univ := by
+  · have : {ν : GoodSet d β | ∀ s ∈ Icc (0 : ℝ) tk, ‖cycWalk ν.val u q s - u‖ ≤ R} = univ := by
       ext ν
       simp only [mem_ofPred_eq, mem_univ, iff_true]
       intro s hs
@@ -136,39 +136,40 @@ theorem measurableSet_gb2 (u : Fin d → ℤ) (q tk R : ℝ) :
 
 theorem measurableSet_prox (u₁ u₂ : Fin d → ℤ) (q₁ q₂ tk ρ : ℝ) :
     MeasurableSet {p : GoodSet d β × ℝ | p.2 ∈ Icc 0 tk ∧ ∃ s₁ ∈ Icc (0 : ℝ) tk,
-      ‖cycWalk p.1.1 u₁ q₁ s₁ - cycWalk p.1.1 u₂ q₂ p.2‖ ≤ ρ} := by
+      ‖cycWalk p.1.val u₁ q₁ s₁ - cycWalk p.1.val u₂ q₂ p.2‖ ≤ ρ} := by
   by_cases htk : 0 ≤ tk
-  · have hf₂ : Measurable fun p : GoodSet d β × ℝ => cycWalk p.1.1 u₂ q₂ p.2 :=
+  · have hf₂ : Measurable fun p : GoodSet d β × ℝ => cycWalk p.1.val u₂ q₂ p.2 :=
       (measurable_cycWalk_joint (β := β) u₂).comp
         (measurable_fst.prodMk (measurable_const.prodMk measurable_snd))
     have hnorm : Measurable fun v : (Fin d → ℤ) × (Fin d → ℤ) => ‖v.1 - v.2‖ :=
       measurable_of_countable _
     have hm : ∀ s : ℝ, 0 ≤ s → MeasurableSet {p : GoodSet d β × ℝ |
-        ‖cycWalk p.1.1 u₁ q₁ s - cycWalk p.1.1 u₂ q₂ p.2‖ ≤ ρ} := by
+        ‖cycWalk p.1.val u₁ q₁ s - cycWalk p.1.val u₂ q₂ p.2‖ ≤ ρ} := by
       intro s hs
-      have h1 : Measurable fun p : GoodSet d β × ℝ => cycWalk p.1.1 u₁ q₁ s :=
+      have h1 : Measurable fun p : GoodSet d β × ℝ => cycWalk p.1.val u₁ q₁ s :=
         (measurable_cycWalk u₁ q₁ hs).comp measurable_fst
       have h2 := hnorm.comp (h1.prodMk hf₂)
       exact measurableSet_le h2 measurable_const
     have e : {p : GoodSet d β × ℝ | p.2 ∈ Icc 0 tk ∧ ∃ s₁ ∈ Icc (0 : ℝ) tk,
-        ‖cycWalk p.1.1 u₁ q₁ s₁ - cycWalk p.1.1 u₂ q₂ p.2‖ ≤ ρ} =
+        ‖cycWalk p.1.val u₁ q₁ s₁ - cycWalk p.1.val u₂ q₂ p.2‖ ≤ ρ} =
         {p : GoodSet d β × ℝ | p.2 ∈ Icc 0 tk} ∩
           ((⋃ r : ℚ, {p : GoodSet d β × ℝ | (r : ℝ) ∈ Ico 0 tk ∧
-              ‖cycWalk p.1.1 u₁ q₁ r - cycWalk p.1.1 u₂ q₂ p.2‖ ≤ ρ}) ∪
-            {p : GoodSet d β × ℝ | ‖cycWalk p.1.1 u₁ q₁ tk - cycWalk p.1.1 u₂ q₂ p.2‖ ≤ ρ}) := by
+              ‖cycWalk p.1.val u₁ q₁ r - cycWalk p.1.val u₂ q₂ p.2‖ ≤ ρ}) ∪
+            {p : GoodSet d β × ℝ |
+              ‖cycWalk p.1.val u₁ q₁ tk - cycWalk p.1.val u₂ q₂ p.2‖ ≤ ρ}) := by
       ext p
       simp only [mem_ofPred_eq, mem_inter_iff, mem_union, mem_iUnion]
       refine and_congr Iff.rfl ?_
       exact exists_Icc_iff_rational htk
-        (P := fun s => ‖cycWalk p.1.1 u₁ q₁ s - cycWalk p.1.1 u₂ q₂ p.2‖ ≤ ρ) (fun s hs hP => by
-          obtain ⟨ε, hε, h⟩ := cycWalk_rlc' p.1.2 u₁ q₁ hs.1
+        (P := fun s => ‖cycWalk p.1.val u₁ q₁ s - cycWalk p.1.val u₂ q₂ p.2‖ ≤ ρ) (fun s hs hP => by
+          obtain ⟨ε, hε, h⟩ := cycWalk_rlc' p.1.property u₁ q₁ hs.1
           exact ⟨ε, hε, fun s' hs' => by rw [h s' hs']; exact hP⟩)
     rw [e]
     refine (measurable_snd measurableSet_Icc).inter (MeasurableSet.union
       (MeasurableSet.iUnion fun r => ?_) (hm tk htk))
     exact measurableSet_and_of (α := GoodSet d β × ℝ) ((r : ℝ) ∈ Ico 0 tk) fun h => hm r h.1
   · have : {p : GoodSet d β × ℝ | p.2 ∈ Icc 0 tk ∧ ∃ s₁ ∈ Icc (0 : ℝ) tk,
-        ‖cycWalk p.1.1 u₁ q₁ s₁ - cycWalk p.1.1 u₂ q₂ p.2‖ ≤ ρ} = ∅ := by
+        ‖cycWalk p.1.val u₁ q₁ s₁ - cycWalk p.1.val u₂ q₂ p.2‖ ≤ ρ} = ∅ := by
       ext p
       simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and]
       intro h
@@ -178,27 +179,27 @@ theorem measurableSet_prox (u₁ u₂ : Fin d → ℤ) (q₁ q₂ tk ρ : ℝ) :
 theorem measurable_proxVolume (u₁ u₂ : Fin d → ℤ) (q₁ q₂ tk ρ : ℝ) :
     Measurable fun ν : GoodSet d β =>
       volume {s₂ : ℝ | s₂ ∈ Icc 0 tk ∧ ∃ s₁ ∈ Icc (0 : ℝ) tk,
-        ‖cycWalk ν.1 u₁ q₁ s₁ - cycWalk ν.1 u₂ q₂ s₂‖ ≤ ρ} :=
+        ‖cycWalk ν.val u₁ q₁ s₁ - cycWalk ν.val u₂ q₂ s₂‖ ≤ ρ} :=
   measurable_measure_prodMk_left (ν := (volume : Measure ℝ)) (measurableSet_prox u₁ u₂ q₁ q₂ tk ρ)
 
 /-- Goodness is local; independence at distance (a), on the good configurations. -/
 theorem measurableSet_heavyBlockGood (t₀ : ℝ) (n : ℕ) (ι : Fin d → ℤ) :
-    MeasurableSet {ν : GoodSet d β | HeavyBlockGood d β t₀ n ν.1 ι} := by
+    MeasurableSet {ν : GoodSet d β | HeavyBlockGood d β t₀ n ν.val ι} := by
   set k := heavyLevel d n with hk
   set tk := heavyTkPrime d t₀ n with htk
   set U := latNbhd (heavyBlock k ι) ((2 : ℝ) ^ (k + 2)) with hU
-  have e : {ν : GoodSet d β | HeavyBlockGood d β t₀ n ν.1 ι} =
+  have e : {ν : GoodSet d β | HeavyBlockGood d β t₀ n ν.val ι} =
       ⋂ u₁ : Fin d → ℤ, ⋂ u₂ : Fin d → ℤ, ⋂ q₁ : ℤ, ⋂ q₂ : ℤ,
         {ν : GoodSet d β | (u₁ ∈ U ∧ u₂ ∈ U ∧ (0 : ℝ) ≤ q₁ ∧ (q₁ : ℝ) ≤ β ∧ (0 : ℝ) ≤ q₂ ∧
             (q₂ : ℝ) ≤ β) →
-          ((cycClosesBy ν.1 u₁ q₁ tk ∨
+          ((cycClosesBy ν.val u₁ q₁ tk ∨
             ENNReal.ofReal ((9 / 10 + 1 / (heavyLevelPrime d t₀ n : ℝ)) * tk) ≤
               volume {s : ℝ | s ∈ Icc 0 tk ∧
-                IsRelaxedTimeWrt β (fun r => cycWalk ν.1 u₁ q₁ r) 0 s}) ∧
-          (∀ s ∈ Icc (0 : ℝ) tk, ‖cycWalk ν.1 u₁ q₁ s - u₁‖ ≤ (2 : ℝ) ^ (k - 1)) ∧
-          (cycOmega ν.1 u₁ u₂ q₁ q₂ tk →
+                IsRelaxedTimeWrt β (fun r => cycWalk ν.val u₁ q₁ r) 0 s}) ∧
+          (∀ s ∈ Icc (0 : ℝ) tk, ‖cycWalk ν.val u₁ q₁ s - u₁‖ ≤ (2 : ℝ) ^ (k - 1)) ∧
+          (cycOmega ν.val u₁ u₂ q₁ q₂ tk →
             volume {s₂ : ℝ | s₂ ∈ Icc 0 tk ∧ ∃ s₁ ∈ Icc (0 : ℝ) tk,
-              ‖cycWalk ν.1 u₁ q₁ s₁ - cycWalk ν.1 u₂ q₂ s₂‖ ≤ (1.9 : ℝ) ^ k} <
+              ‖cycWalk ν.val u₁ q₁ s₁ - cycWalk ν.val u₂ q₂ s₂‖ ≤ (1.9 : ℝ) ^ k} <
               ENNReal.ofReal ((3.9 : ℝ) ^ k)))} := by
     ext ν
     simp only [mem_ofPred_eq, mem_iInter, HeavyBlockGood]

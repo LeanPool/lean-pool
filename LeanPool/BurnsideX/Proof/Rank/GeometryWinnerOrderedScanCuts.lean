@@ -1913,9 +1913,9 @@ private theorem prepared_inverse_thirteen_positions {α : Type*}
   have hRevLength := hLengths q.rev
   omega
 
-/-- Four consecutive actual proper translates contradict the scan, even when its origin lies inside
-the power. -/
-private theorem prepared_four_proper_translates_impossible
+section
+
+variable
     {m n r J : ℕ} (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 0 < r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -1962,7 +1962,14 @@ private theorem prepared_four_proper_translates_impossible
       (familyOcc ∅ j).1.length = (familyOcc ∅ i).1.length + a.toWord.length)
     (q : Fin 2)
     (hFirstProper : start < (indices ⟨q.val, by have := q.isLt; omega⟩).val)
-    (hLastProper : (indices ⟨q.val + 3, by have := q.isLt; omega⟩).val < start + t) : False := by
+    (hLastProper : (indices ⟨q.val + 3, by have := q.isLt; omega⟩).val < start + t)
+
+include hm hn hbound hr hprev hFamily hNarrow hSigned hTables hScan a P Q N hword ha hN indices
+    hPosition U hBody c hRoot hleft hNear hright hsharp period hperiod hIndex hMove q
+    hFirstProper hLastProper in
+/-- Four consecutive actual proper translates contradict the scan, even when its origin lies inside
+the power. -/
+private theorem prepared_four_proper_translates_impossible : False := by
   have hBound := hScan.end_bound
   have hq := q.isLt
   let i₀ := indices ⟨q.val, by omega⟩
@@ -2138,6 +2145,8 @@ private theorem prepared_four_proper_translates_impossible
         rw [hCost]
         exact hSmall
 
+end
+
 /-- Count the actual proper positions in the same thirteen-copy array. -/
 private theorem prepared_proper_translate_card_le_three
     {m n r J : ℕ} (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 0 < r)
@@ -2280,10 +2289,9 @@ variable {m n r N M : ℕ} {A B : FreeGroup (Fin m)}
       otherSideCores otherSideCoreRoots otherCost otherInteracts otherAllowedLeft
           otherAllowedRight otherMinimum otherCorners otherChoice)
 
-include hRun hOtherRun in
-/-- Construct one actual output scan cutoff from the canonical common prefix.
-The single wholly-prefix common-label allowance includes an omitted source owner. -/
-private theorem prepared_actual_left_scan_cut
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -2293,7 +2301,234 @@ private theorem prepared_actual_left_scan_cut
     (common oldTail newTail p P : List (Fin m × Bool))
     (hSourceWord : A.toWord = common ++ oldTail) (hInputWord : H.toWord = common ++ newTail)
     (hpP : p <+: P) (hpCases : p = common ∨ p = P)
-    (base : Finset (Fin N)) (first : Fin N) (_hFirst : first ∈ base)
+    (base : Finset (Fin N)) (first : Fin N)
+
+
+namespace prepared_actual_left_scan_cut
+
+variable
+    (hChoiceFirst : choice first.val = true) (hFirstMin : ∀ i ∈ base, first ≤ i)
+    (hPSource : P.length ≤ (familyOcc ∅ first).1.length)
+    {K : ℕ} (oldIndex : Fin K → Fin N) (newIndex : Fin K → Fin M) (baseNew : Finset (Fin M))
+    (hOldOrder : StrictMono oldIndex) (hNewOrder : StrictMono newIndex)
+    (frozen : Finset (Fin N)) (hFrozenRange : ∀ k, oldIndex k ∉ frozen)
+    (hCube : ∀ (T : Finset (Fin K)) (k : Fin K),
+      signedOcc (frozen ∪ T.image oldIndex) (oldIndex k) =
+        otherSignedOcc (baseNew ∆ T.image newIndex) (newIndex k))
+    (hPeriods : ∀ k, lengths (oldIndex k) = otherLengths (newIndex k))
+    (hOldMarginal : ∀ i : Fin N, (∀ k, oldIndex k ≠ i) → ∃ l q, cost i l (if i ∈ frozen then true
+        else false) q < 78)
+    (hNewMarginal : ∀ i : Fin M, (∀ k, newIndex k ≠ i) → ∃ l q, otherCost i l false q < 78)
+    (hBaseCovered : baseNew ⊆ Finset.univ.image newIndex)
+    (hRange : ∀ i : Fin N, i ∈ Set.range oldIndex ↔
+      78 * lengths i ≤ (signedOcc base i).2.1.length)
+    (hAtBase : ∀ k, signedOcc base (oldIndex k) = otherFamilyOcc ∅ (newIndex k))
+    (mid : RankRephasedScanSource m n (r + 1) N)
+    (hMidLengths : ∀ j, lengths j = mid.lengths j)
+    (hMidMarks : ∀ T j, signedOcc T j = mid.signedOcc (frozen ∆ T) j)
+    (anchor : Fin K) (hAnchor : oldIndex anchor = first)
+    (observed : Fin M) (hObserved : p.length < (otherFamilyOcc ∅ observed).1.length)
+    (hOriginIfP : p = P → (newIndex anchor).val ≤ observed.val)
+
+include hRun hOtherRun common p P hpP hpCases base first hPSource oldIndex newIndex hOldOrder
+    hNewOrder hRange hAtBase anchor hAnchor observed hObserved hOriginIfP in
+private theorem left_cut_of_guarded_scan
+    (hAnchorLeft : oldIndex anchor = first)
+    (hLeftStopBefore : ∀ (owner : Fin N),
+      (familyOcc ∅ owner).1.length + (familyOcc ∅ owner).2.1.length ≤ common.length →
+        first < owner →
+          ∃ endpoint,
+            ((↑owner : ℕ) ≤ (↑(oldIndex endpoint) : ℕ) ∨
+                (↑(oldIndex endpoint) : ℕ) + 1 = (↑owner : ℕ) ∧ ∀ (k : Fin K), oldIndex k ≠
+      owner) ∧
+              (↑(newIndex anchor) : ℕ) ≤ (↑observed : ℕ) ∧
+                (endpoint = anchor ∨
+                  ∃ own',
+                    ∃ (ha' : (↑(newIndex anchor) : ℕ) + 1 < M),
+                      ∃ t' g' mask' word',
+                        RankCertificationScanWordHypotheses m n (r + 1) M otherLengths
+      otherWords otherSignedOcc
+                            otherSignedRoots (↑(newIndex anchor) : ℕ) t' ha' own'
+                            (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q =
+      true then 31 else 0) g' mask'
+                            word' ∧
+                          (↑(newIndex endpoint) : ℕ) ≤ (↑(newIndex anchor) : ℕ) + t'))
+    (hEarlierLeftContext : ∀ k < first, (signedOcc base k).1 = (familyOcc ∅ k).1)
+    (hEarlierBody : ∀ (k : Fin N), (↑k : ℕ) + 1 < (↑first : ℕ) → (signedOcc base k).2.1 =
+      (familyOcc ∅ k).2.1) :
+    ∃ cut,
+      (cut = 0 ∨ ∃ endpoint, (↑(newIndex endpoint) : ℕ) = cut) ∧
+        (Finset.univ.filter (fun k =>
+          cut ≤ (newIndex k).val ∧
+            (familyOcc ∅ (oldIndex k)).1.length + (familyOcc ∅ (oldIndex k)).2.1.length
+              ≤ common.length)).card ≤
+            1 ∧
+          (cut ≤ (↑observed : ℕ) ∨
+            ∃ own',
+              ∃ (ha' : (↑(newIndex anchor) : ℕ) + 1 < M),
+                ∃ t' g' mask' word',
+                  RankCertificationScanWordHypotheses m n (r + 1) M otherLengths otherWords
+      otherSignedOcc otherSignedRoots
+                      (↑(newIndex anchor) : ℕ) t' ha' own'
+                      (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true
+      then 31 else 0) g' mask' word' ∧
+                    (↑(newIndex anchor) : ℕ) ≤ (↑observed : ℕ) ∧ cut ≤ (↑(newIndex anchor) :
+      ℕ) + t') := by
+  classical
+  have hLeftStopWithoutScan (owner : Fin N)
+      (hOwnerWhole : (familyOcc ∅ owner).1.length + (familyOcc ∅ owner).2.1.length ≤
+          common.length)
+      (hAfter : owner ≤ first) :
+      (∃ endpoint : Fin K,
+        (oldIndex endpoint = owner ∨ ((oldIndex endpoint).val + 1 = owner.val ∧ ∀ k,
+            oldIndex k ≠ owner)) ∧
+        (newIndex endpoint).val ≤ observed.val) ∨
+      (owner.val = 0 ∧ ∀ k, oldIndex k ≠ owner) := by
+    have hPosition (endpoint : Fin K) (hEnd : oldIndex endpoint ≤ owner) :
+        (newIndex endpoint).val ≤ observed.val := by
+      by_cases hpEq : p = P
+      · have hFirstBefore : (newIndex anchor).val ≤ observed.val := hOriginIfP hpEq
+        have hEndFirst : endpoint ≤ anchor := hOldOrder.le_iff_le.mp (by
+          rw [hAnchorLeft]
+          exact hEnd.trans hAfter)
+        exact le_trans (hNewOrder.monotone hEndFirst) hFirstBefore
+      · have hpEqL : p = common := hpCases.resolve_right hpEq
+        have hEndLtFirst : oldIndex endpoint < first := by
+          by_contra hnot
+          have hEq : oldIndex endpoint = first := le_antisymm (hEnd.trans hAfter) (le_of_not_gt
+              hnot)
+          have hStart := hRun.family.ordered.monotone hEnd
+          change (familyOcc ∅ (oldIndex endpoint)).1.length ≤
+            (familyOcc ∅ owner).1.length at hStart
+          rw [hEq] at hStart
+          have hpLen := hpP.length_le
+          rw [hpEqL] at hpLen
+          have hpEqP : p = P := hpP.eq_of_length (by rw [hpEqL]; omega)
+          exact hpEq hpEqP
+        apply hOtherRun.family.ordered.le_iff_le.mp
+        rw [← hAtBase endpoint, hEarlierLeftContext (oldIndex endpoint) hEndLtFirst]
+        have hStart := hRun.family.ordered.monotone hEnd
+        change (familyOcc ∅ (oldIndex endpoint)).1.length ≤ (familyOcc ∅ owner).1.length at hStart
+        have h := hObserved
+        rw [hpEqL] at h
+        omega
+    by_cases hOwnerCommon : ∃ endpoint, oldIndex endpoint = owner
+    · obtain ⟨endpoint, hMap⟩ := hOwnerCommon
+      exact Or.inl ⟨endpoint, Or.inl hMap, hPosition endpoint (by rw [hMap])⟩
+    · have hOwnerMissing : ∀ k, oldIndex k ≠ owner := fun k hk => hOwnerCommon ⟨k, hk⟩
+      by_cases hz : owner.val = 0
+      · exact Or.inr ⟨hz, hOwnerMissing⟩
+      · have hOwnerLt : owner < first := by
+          apply lt_of_le_of_ne hAfter
+          intro heq
+          exact hOwnerMissing anchor (hAnchorLeft.trans heq.symm)
+        let previous : Fin N := ⟨owner.val - 1, by have := owner.isLt; omega⟩
+        have hBodyPrevious := hEarlierBody previous (by dsimp only [previous]; omega)
+        have hEligible : 78 * lengths previous ≤ (signedOcc base previous).2.1.length := by
+          rw [hBodyPrevious]
+          exact (hRun.family.original_bounds previous).1
+        obtain ⟨endpoint, hMap⟩ := (hRange previous).mpr hEligible
+        apply Or.inl
+        refine ⟨endpoint, Or.inr ⟨?_, hOwnerMissing⟩, hPosition endpoint ?_⟩
+        · rw [hMap]; dsimp only [previous]; omega
+        · rw [hMap]; change owner.val - 1 ≤ owner.val; omega
+  have hLeftClosedCommonCard (owner : Fin N)
+      (hLastWhole : ∀ k : Fin N,
+        (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ common.length → k ≤ owner)
+      (endpoint : Fin K)
+      (hStop : owner.val ≤ (oldIndex endpoint).val ∨
+        ((oldIndex endpoint).val + 1 = owner.val ∧ ∀ k, oldIndex k ≠ owner)) :
+      (Finset.univ.filter (fun k : Fin K =>
+        (newIndex endpoint).val ≤ (newIndex k).val ∧
+        (familyOcc ∅ (oldIndex k)).1.length + (familyOcc ∅ (oldIndex k)).2.1.length ≤
+            common.length)).card ≤ 1 := by
+    apply Finset.card_le_one.mpr
+    intro x hx y hy
+    have hEach (k : Fin K) (hk :
+        (newIndex endpoint).val ≤ (newIndex k).val ∧
+        (familyOcc ∅ (oldIndex k)).1.length + (familyOcc ∅ (oldIndex k)).2.1.length ≤
+            common.length) : k = endpoint := by
+      have hlo := hOldOrder.monotone (hNewOrder.le_iff_le.mp hk.1)
+      have hhi := hLastWhole (oldIndex k) hk.2
+      apply hOldOrder.injective
+      apply Fin.ext
+      rcases hStop with hstop | ⟨hstop, hMissing⟩
+      · change (oldIndex endpoint).val ≤ (oldIndex k).val at hlo
+        change (oldIndex k).val ≤ owner.val at hhi
+        omega
+      · have hnot := hMissing k
+        have hne : (oldIndex k).val ≠ owner.val := fun heq => hnot (Fin.ext heq)
+        change (oldIndex endpoint).val ≤ (oldIndex k).val at hlo
+        change (oldIndex k).val ≤ owner.val at hhi
+        omega
+    exact (hEach x (Finset.mem_filter.mp hx).2).trans (hEach y (Finset.mem_filter.mp hy).2).symm
+  have hLeftCut : ∃ cut : ℕ, (cut = 0 ∨ ∃ endpoint : Fin K, (newIndex endpoint).val = cut) ∧
+      (Finset.univ.filter (fun k : Fin K => cut ≤ (newIndex k).val ∧
+        (familyOcc ∅ (oldIndex k)).1.length + (familyOcc ∅ (oldIndex k)).2.1.length ≤
+            common.length)).card ≤ 1 ∧
+      (cut ≤ observed.val ∨
+        ∃ (own' : Bool) (ha' : (newIndex anchor).val + 1 < M)
+          (t' : ℕ) (g' : ℕ → Bool) (mask' : Finset (Fin M)) (word' : FreeGroup (Fin m)),
+          RankCertificationScanWordHypotheses m n (r + 1) M otherLengths otherWords otherSignedOcc
+              otherSignedRoots
+            (newIndex anchor).val t' ha' own'
+            (fun q => ((n / 2 : ℕ) : ℚ) + 46 + if rankCertificationSequence q then 31 else 0)
+            g' mask' word' ∧ (newIndex anchor).val ≤ observed.val ∧
+              cut ≤ (newIndex anchor).val + t') := by
+    let wholeLeft := Finset.univ.filter (fun k : Fin N =>
+      (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ common.length)
+    by_cases hNe : wholeLeft.Nonempty
+    · let owner := wholeLeft.max' hNe
+      have hOwnerWhole : (familyOcc ∅ owner).1.length + (familyOcc ∅ owner).2.1.length ≤
+          common.length :=
+        (Finset.mem_filter.mp (Finset.max'_mem wholeLeft hNe)).2
+      have hOwnerLast (k : Fin N)
+          (hk : (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ common.length) : k ≤
+              owner :=
+        Finset.le_max' wholeLeft k (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hk⟩)
+      by_cases hBefore : first < owner
+      · obtain ⟨endpoint, hStop, hOrigin, hScanOrAnchor⟩ := hLeftStopBefore owner hOwnerWhole
+          hBefore
+        refine ⟨(newIndex endpoint).val, Or.inr ⟨endpoint, rfl⟩, hLeftClosedCommonCard owner
+            hOwnerLast endpoint hStop, ?_⟩
+        rcases hScanOrAnchor with hEq | ⟨own', ha', t', g', mask', word', hScan, hEndpoint⟩
+        · apply Or.inl
+          simpa only [hEq] using hOrigin
+        · exact Or.inr ⟨own', ha', t', g', mask', word', hScan, hOrigin, hEndpoint⟩
+      · obtain ⟨endpoint, hStop, hPosition⟩ | ⟨hZero, hMissing⟩ :=
+          hLeftStopWithoutScan owner hOwnerWhole (le_of_not_gt hBefore)
+        · have hStop' : owner.val ≤ (oldIndex endpoint).val ∨
+              ((oldIndex endpoint).val + 1 = owner.val ∧ ∀ k, oldIndex k ≠ owner) := by
+            rcases hStop with hEq | hDrop
+            · exact Or.inl (by rw [hEq])
+            · exact Or.inr hDrop
+          refine ⟨(newIndex endpoint).val, Or.inr ⟨endpoint, rfl⟩, hLeftClosedCommonCard owner
+              hOwnerLast endpoint hStop', Or.inl ?_⟩
+          exact hPosition
+        · refine ⟨0, Or.inl rfl, ?_, Or.inl (Nat.zero_le _)⟩
+          apply Finset.card_le_one.mpr
+          intro x hx y _hy
+          have hWhole := (Finset.mem_filter.mp hx).2.2
+          have hOwnerBound := hOwnerLast (oldIndex x) hWhole
+          have hEq : oldIndex x = owner := Fin.ext (by
+            change (oldIndex x).val ≤ owner.val at hOwnerBound
+            omega)
+          exact False.elim (hMissing x hEq)
+    · refine ⟨0, Or.inl rfl, ?_, Or.inl (Nat.zero_le _)⟩
+      apply Finset.card_le_one.mpr
+      intro x hx y _hy
+      have hWhole := (Finset.mem_filter.mp hx).2.2
+      exact False.elim (hNe ⟨oldIndex x, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hWhole⟩⟩)
+  exact hLeftCut
+
+end prepared_actual_left_scan_cut
+
+open prepared_actual_left_scan_cut
+
+include hRun hOtherRun hm hn hbound hr hprev H hCanonical common oldTail newTail p P hSourceWord
+    hInputWord hpP hpCases base first in
+private theorem prepared_actual_left_scan_cut
+    (_hFirst : first ∈ base)
     (hChoiceFirst : choice first.val = true) (hFirstMin : ∀ i ∈ base, first ≤ i)
     (hPSource : P.length ≤ (familyOcc ∅ first).1.length)
     {K : ℕ} (oldIndex : Fin K → Fin N) (newIndex : Fin K → Fin M) (baseNew : Finset (Fin M))
@@ -2468,197 +2703,12 @@ private theorem prepared_actual_left_scan_cut
     have hLocal : (signedOcc base k).2.1 = (signedOcc ∅ k).2.1 := by
       simpa only [Finset.filter_false] using h
     exact hLocal.trans (congrArg (fun x => x.2.1) ((hRun.signed.side ∅ k).unprocessed (by simp)).1)
-  exact left_cut_of_guarded_scan hAnchorLeft hLeftStopBefore hEarlierLeftContext hEarlierBody
-where
-  left_cut_of_guarded_scan
-      (hAnchorLeft : oldIndex anchor = first)
-      (hLeftStopBefore : ∀ (owner : Fin N),
-        (familyOcc ∅ owner).1.length + (familyOcc ∅ owner).2.1.length ≤ common.length →
-          first < owner →
-            ∃ endpoint,
-              ((↑owner : ℕ) ≤ (↑(oldIndex endpoint) : ℕ) ∨
-                  (↑(oldIndex endpoint) : ℕ) + 1 = (↑owner : ℕ) ∧ ∀ (k : Fin K), oldIndex k ≠
-        owner) ∧
-                (↑(newIndex anchor) : ℕ) ≤ (↑observed : ℕ) ∧
-                  (endpoint = anchor ∨
-                    ∃ own',
-                      ∃ (ha' : (↑(newIndex anchor) : ℕ) + 1 < M),
-                        ∃ t' g' mask' word',
-                          RankCertificationScanWordHypotheses m n (r + 1) M otherLengths
-        otherWords otherSignedOcc
-                              otherSignedRoots (↑(newIndex anchor) : ℕ) t' ha' own'
-                              (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q =
-        true then 31 else 0) g' mask'
-                              word' ∧
-                            (↑(newIndex endpoint) : ℕ) ≤ (↑(newIndex anchor) : ℕ) + t'))
-      (hEarlierLeftContext : ∀ k < first, (signedOcc base k).1 = (familyOcc ∅ k).1)
-      (hEarlierBody : ∀ (k : Fin N), (↑k : ℕ) + 1 < (↑first : ℕ) → (signedOcc base k).2.1 =
-        (familyOcc ∅ k).2.1) :
-      ∃ cut,
-        (cut = 0 ∨ ∃ endpoint, (↑(newIndex endpoint) : ℕ) = cut) ∧
-          (Finset.univ.filter (fun k =>
-            cut ≤ (newIndex k).val ∧
-              (familyOcc ∅ (oldIndex k)).1.length + (familyOcc ∅ (oldIndex k)).2.1.length
-                ≤ common.length)).card ≤
-              1 ∧
-            (cut ≤ (↑observed : ℕ) ∨
-              ∃ own',
-                ∃ (ha' : (↑(newIndex anchor) : ℕ) + 1 < M),
-                  ∃ t' g' mask' word',
-                    RankCertificationScanWordHypotheses m n (r + 1) M otherLengths otherWords
-        otherSignedOcc otherSignedRoots
-                        (↑(newIndex anchor) : ℕ) t' ha' own'
-                        (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true
-        then 31 else 0) g' mask' word' ∧
-                      (↑(newIndex anchor) : ℕ) ≤ (↑observed : ℕ) ∧ cut ≤ (↑(newIndex anchor) :
-        ℕ) + t') := by
-    classical
-    have hLeftStopWithoutScan (owner : Fin N)
-        (hOwnerWhole : (familyOcc ∅ owner).1.length + (familyOcc ∅ owner).2.1.length ≤
-            common.length)
-        (hAfter : owner ≤ first) :
-        (∃ endpoint : Fin K,
-          (oldIndex endpoint = owner ∨ ((oldIndex endpoint).val + 1 = owner.val ∧ ∀ k,
-              oldIndex k ≠ owner)) ∧
-          (newIndex endpoint).val ≤ observed.val) ∨
-        (owner.val = 0 ∧ ∀ k, oldIndex k ≠ owner) := by
-      have hPosition (endpoint : Fin K) (hEnd : oldIndex endpoint ≤ owner) :
-          (newIndex endpoint).val ≤ observed.val := by
-        by_cases hpEq : p = P
-        · have hFirstBefore : (newIndex anchor).val ≤ observed.val := hOriginIfP hpEq
-          have hEndFirst : endpoint ≤ anchor := hOldOrder.le_iff_le.mp (by
-            rw [hAnchorLeft]
-            exact hEnd.trans hAfter)
-          exact le_trans (hNewOrder.monotone hEndFirst) hFirstBefore
-        · have hpEqL : p = common := hpCases.resolve_right hpEq
-          have hEndLtFirst : oldIndex endpoint < first := by
-            by_contra hnot
-            have hEq : oldIndex endpoint = first := le_antisymm (hEnd.trans hAfter) (le_of_not_gt
-                hnot)
-            have hStart := hRun.family.ordered.monotone hEnd
-            change (familyOcc ∅ (oldIndex endpoint)).1.length ≤
-              (familyOcc ∅ owner).1.length at hStart
-            rw [hEq] at hStart
-            have hpLen := hpP.length_le
-            rw [hpEqL] at hpLen
-            have hpEqP : p = P := hpP.eq_of_length (by rw [hpEqL]; omega)
-            exact hpEq hpEqP
-          apply hOtherRun.family.ordered.le_iff_le.mp
-          rw [← hAtBase endpoint, hEarlierLeftContext (oldIndex endpoint) hEndLtFirst]
-          have hStart := hRun.family.ordered.monotone hEnd
-          change (familyOcc ∅ (oldIndex endpoint)).1.length ≤ (familyOcc ∅ owner).1.length at hStart
-          have h := hObserved
-          rw [hpEqL] at h
-          omega
-      by_cases hOwnerCommon : ∃ endpoint, oldIndex endpoint = owner
-      · obtain ⟨endpoint, hMap⟩ := hOwnerCommon
-        exact Or.inl ⟨endpoint, Or.inl hMap, hPosition endpoint (by rw [hMap])⟩
-      · have hOwnerMissing : ∀ k, oldIndex k ≠ owner := fun k hk => hOwnerCommon ⟨k, hk⟩
-        by_cases hz : owner.val = 0
-        · exact Or.inr ⟨hz, hOwnerMissing⟩
-        · have hOwnerLt : owner < first := by
-            apply lt_of_le_of_ne hAfter
-            intro heq
-            exact hOwnerMissing anchor (hAnchorLeft.trans heq.symm)
-          let previous : Fin N := ⟨owner.val - 1, by have := owner.isLt; omega⟩
-          have hBodyPrevious := hEarlierBody previous (by dsimp only [previous]; omega)
-          have hEligible : 78 * lengths previous ≤ (signedOcc base previous).2.1.length := by
-            rw [hBodyPrevious]
-            exact (hRun.family.original_bounds previous).1
-          obtain ⟨endpoint, hMap⟩ := (hRange previous).mpr hEligible
-          apply Or.inl
-          refine ⟨endpoint, Or.inr ⟨?_, hOwnerMissing⟩, hPosition endpoint ?_⟩
-          · rw [hMap]; dsimp only [previous]; omega
-          · rw [hMap]; change owner.val - 1 ≤ owner.val; omega
-    have hLeftClosedCommonCard (owner : Fin N)
-        (hLastWhole : ∀ k : Fin N,
-          (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ common.length → k ≤ owner)
-        (endpoint : Fin K)
-        (hStop : owner.val ≤ (oldIndex endpoint).val ∨
-          ((oldIndex endpoint).val + 1 = owner.val ∧ ∀ k, oldIndex k ≠ owner)) :
-        (Finset.univ.filter (fun k : Fin K =>
-          (newIndex endpoint).val ≤ (newIndex k).val ∧
-          (familyOcc ∅ (oldIndex k)).1.length + (familyOcc ∅ (oldIndex k)).2.1.length ≤
-              common.length)).card ≤ 1 := by
-      apply Finset.card_le_one.mpr
-      intro x hx y hy
-      have hEach (k : Fin K) (hk :
-          (newIndex endpoint).val ≤ (newIndex k).val ∧
-          (familyOcc ∅ (oldIndex k)).1.length + (familyOcc ∅ (oldIndex k)).2.1.length ≤
-              common.length) : k = endpoint := by
-        have hlo := hOldOrder.monotone (hNewOrder.le_iff_le.mp hk.1)
-        have hhi := hLastWhole (oldIndex k) hk.2
-        apply hOldOrder.injective
-        apply Fin.ext
-        rcases hStop with hstop | ⟨hstop, hMissing⟩
-        · change (oldIndex endpoint).val ≤ (oldIndex k).val at hlo
-          change (oldIndex k).val ≤ owner.val at hhi
-          omega
-        · have hnot := hMissing k
-          have hne : (oldIndex k).val ≠ owner.val := fun heq => hnot (Fin.ext heq)
-          change (oldIndex endpoint).val ≤ (oldIndex k).val at hlo
-          change (oldIndex k).val ≤ owner.val at hhi
-          omega
-      exact (hEach x (Finset.mem_filter.mp hx).2).trans (hEach y (Finset.mem_filter.mp hy).2).symm
-    have hLeftCut : ∃ cut : ℕ, (cut = 0 ∨ ∃ endpoint : Fin K, (newIndex endpoint).val = cut) ∧
-        (Finset.univ.filter (fun k : Fin K => cut ≤ (newIndex k).val ∧
-          (familyOcc ∅ (oldIndex k)).1.length + (familyOcc ∅ (oldIndex k)).2.1.length ≤
-              common.length)).card ≤ 1 ∧
-        (cut ≤ observed.val ∨
-          ∃ (own' : Bool) (ha' : (newIndex anchor).val + 1 < M)
-            (t' : ℕ) (g' : ℕ → Bool) (mask' : Finset (Fin M)) (word' : FreeGroup (Fin m)),
-            RankCertificationScanWordHypotheses m n (r + 1) M otherLengths otherWords otherSignedOcc
-                otherSignedRoots
-              (newIndex anchor).val t' ha' own'
-              (fun q => ((n / 2 : ℕ) : ℚ) + 46 + if rankCertificationSequence q then 31 else 0)
-              g' mask' word' ∧ (newIndex anchor).val ≤ observed.val ∧
-                cut ≤ (newIndex anchor).val + t') := by
-      let wholeLeft := Finset.univ.filter (fun k : Fin N =>
-        (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ common.length)
-      by_cases hNe : wholeLeft.Nonempty
-      · let owner := wholeLeft.max' hNe
-        have hOwnerWhole : (familyOcc ∅ owner).1.length + (familyOcc ∅ owner).2.1.length ≤
-            common.length :=
-          (Finset.mem_filter.mp (Finset.max'_mem wholeLeft hNe)).2
-        have hOwnerLast (k : Fin N)
-            (hk : (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ common.length) : k ≤
-                owner :=
-          Finset.le_max' wholeLeft k (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hk⟩)
-        by_cases hBefore : first < owner
-        · obtain ⟨endpoint, hStop, hOrigin, hScanOrAnchor⟩ := hLeftStopBefore owner hOwnerWhole
-            hBefore
-          refine ⟨(newIndex endpoint).val, Or.inr ⟨endpoint, rfl⟩, hLeftClosedCommonCard owner
-              hOwnerLast endpoint hStop, ?_⟩
-          rcases hScanOrAnchor with hEq | ⟨own', ha', t', g', mask', word', hScan, hEndpoint⟩
-          · apply Or.inl
-            simpa only [hEq] using hOrigin
-          · exact Or.inr ⟨own', ha', t', g', mask', word', hScan, hOrigin, hEndpoint⟩
-        · obtain ⟨endpoint, hStop, hPosition⟩ | ⟨hZero, hMissing⟩ :=
-            hLeftStopWithoutScan owner hOwnerWhole (le_of_not_gt hBefore)
-          · have hStop' : owner.val ≤ (oldIndex endpoint).val ∨
-                ((oldIndex endpoint).val + 1 = owner.val ∧ ∀ k, oldIndex k ≠ owner) := by
-              rcases hStop with hEq | hDrop
-              · exact Or.inl (by rw [hEq])
-              · exact Or.inr hDrop
-            refine ⟨(newIndex endpoint).val, Or.inr ⟨endpoint, rfl⟩, hLeftClosedCommonCard owner
-                hOwnerLast endpoint hStop', Or.inl ?_⟩
-            exact hPosition
-          · refine ⟨0, Or.inl rfl, ?_, Or.inl (Nat.zero_le _)⟩
-            apply Finset.card_le_one.mpr
-            intro x hx y _hy
-            have hWhole := (Finset.mem_filter.mp hx).2.2
-            have hOwnerBound := hOwnerLast (oldIndex x) hWhole
-            have hEq : oldIndex x = owner := Fin.ext (by
-              change (oldIndex x).val ≤ owner.val at hOwnerBound
-              omega)
-            exact False.elim (hMissing x hEq)
-      · refine ⟨0, Or.inl rfl, ?_, Or.inl (Nat.zero_le _)⟩
-        apply Finset.card_le_one.mpr
-        intro x hx y _hy
-        have hWhole := (Finset.mem_filter.mp hx).2.2
-        exact False.elim (hNe ⟨oldIndex x, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hWhole⟩⟩)
-    exact hLeftCut
+  exact left_cut_of_guarded_scan
+    hRun hOtherRun common p P hpP hpCases base first hPSource oldIndex newIndex hOldOrder
+    hNewOrder hRange hAtBase anchor hAnchor observed hObserved hOriginIfP hAnchorLeft
+    hLeftStopBefore hEarlierLeftContext hEarlierBody
 
+end
 end PreparedCountSourceStops
 
 private theorem prepared_closed_scan_array_le_four
@@ -2847,55 +2897,15 @@ private theorem prepared_scan_initial_cost_minimum
   rw [hCurrent, hToggle] at hInitial
   simpa only [Nat.add_sub_cancel, Nat.add_assoc] using hInitial
 
-private theorem exclude_a_single_label_period
-    (m : ℕ) (n : ℕ) (hbound : 491 ≤ n) (r : ℕ) (_ : FreeGroup (Fin m)) (_ : FreeGroup (Fin m))
-    (W : FreeGroup (Fin m)) (_ : FreeGroup (Fin m)) (_ : FreeGroup (Fin m))
-    (_ : FreeGroup (Fin m)) (_ : ℕ) (_ : List (Fin m × Bool)) (_ : FreeGroup (Fin m))
-    (Ns : ℕ)
-    (_ : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m ×
-      Bool))
-    (_ : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m ×
-      Bool))
-    (_ : ℕ → Bool) (No : ℕ) (outLengths : Fin No → ℕ) (outCores : Fin No → List (Fin m × Bool))
-    (outCoreRoots : Fin No → FreeGroup (Fin m))
+private abbrev SingleLabelPeriodConstraints
+    (m n r No Kc : ℕ) (outLengths : Fin No → ℕ)
     (outWords : Finset (Fin No) → FreeGroup (Fin m))
-    (outOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin
-      m × Bool))
-    (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
-    (outLeft : Finset (Fin No) → Fin No → List (Fin m × Bool))
-    (outRight : Finset (Fin No) → Fin No → List (Fin m × Bool))
-    (outSideOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
-      (Fin m × Bool))
-    (outSideRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
-    (outSigned : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
-      (Fin m × Bool))
+    (outSigned : Finset (Fin No) → Fin No →
+      List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
     (outSignedRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
-    (outSignedLeft : Finset (Fin No) → Fin No → List (Fin m × Bool))
-    (outSignedRight : Finset (Fin No) → Fin No → List (Fin m × Bool))
-    (outSideCores : Fin No → Bool → List (Fin m × Bool))
-    (outSideCoreRoots : Fin No → Bool → FreeGroup (Fin m))
     (outCost : Fin No → Bool → Bool → Bool → ℚ)
-    (outInteracts : Fin No → Fin No → Prop) (outAllowedLeft : Fin No → Bool → Prop)
-    (outAllowedRight : Fin No → Bool → Prop)
-    (outMinimum : Fin No → Bool → Bool × Bool) (outCorners : Fin No → Bool → Finset (Fin No))
-    (outChoice : ℕ → Bool)
-    (outRun : RankWinnerRunHypotheses m n (r + 1) No W outLengths outCores outCoreRoots
-      outWords outOcc outRoots outLeft outRight
-      outSideOcc outSideRoots outSigned outSignedRoots outSignedLeft outSignedRight
-      outSideCores outSideCoreRoots outCost
-      outInteracts outAllowedLeft outAllowedRight outMinimum outCorners outChoice)
-    (Kc : ℕ) (_ : Fin Kc → Fin Ns) (newIndex : Fin Kc → Fin No) (_ : List (Fin m × Bool))
-    (_ : List (Fin m × Bool))
-    (indices : Fin 13 → Fin No) (labelPeriod : ℕ)
-    (hRows : ∀ (i j : Fin No),
-      (↑j : ℕ) = (↑i : ℕ) + labelPeriod →
-        (↑(indices 0) : ℕ) + 1 ≤ (↑i : ℕ) →
-          (↑i : ℕ) + 1 ≤ (↑(indices 11) : ℕ) → ∀ (l own right : Bool), outCost i l own right =
-      outCost j l own right)
-    (_ : Fin Ns) (_ : Fin Ns) (_ : FreeGroup (Fin m)) (_ : FreeGroup (Fin m))
-    (anchorLeft : Fin Kc)
-    (anchorRight : Fin Kc) (_ : FreeGroup (Fin m)) (_ : FreeGroup (Fin m)) (_ : Finset (Fin Ns))
-    (_ : ℕ) :
+    (newIndex : Fin Kc → Fin No) (indices : Fin 13 → Fin No) (labelPeriod : ℕ)
+    (anchorLeft anchorRight : Fin Kc) : Prop :=
     let newIndexInv : Fin Kc → Fin No := fun k => (newIndex k.rev).rev
     ∀ (_ : ℕ),
     ∀ (labelPeriodInv : ℕ),
@@ -2977,7 +2987,60 @@ private theorem exclude_a_single_label_period
         outCost (indices 9) (!gRight ((↑(indices 9) : ℕ) - 1)) (gRight (↑(indices 9) : ℕ))
       (gRight ((↑(indices 9) : ℕ) + 1))),
     ∀ (_ : ∀ (l own right : Bool), outCost center₀ l own right = outCost center₉ l own right),
-    False := by
+    False
+
+private theorem exclude_a_single_label_period
+    (m : ℕ) (n : ℕ) (hbound : 491 ≤ n) (r : ℕ) (_ : FreeGroup (Fin m)) (_ : FreeGroup (Fin m))
+    (W : FreeGroup (Fin m)) (_ : FreeGroup (Fin m)) (_ : FreeGroup (Fin m))
+    (_ : FreeGroup (Fin m)) (_ : ℕ) (_ : List (Fin m × Bool)) (_ : FreeGroup (Fin m))
+    (Ns : ℕ)
+    (_ : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m ×
+      Bool))
+    (_ : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m ×
+      Bool))
+    (_ : ℕ → Bool) (No : ℕ) (outLengths : Fin No → ℕ) (outCores : Fin No → List (Fin m × Bool))
+    (outCoreRoots : Fin No → FreeGroup (Fin m))
+    (outWords : Finset (Fin No) → FreeGroup (Fin m))
+    (outOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin
+      m × Bool))
+    (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outLeft : Finset (Fin No) → Fin No → List (Fin m × Bool))
+    (outRight : Finset (Fin No) → Fin No → List (Fin m × Bool))
+    (outSideOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool))
+    (outSideRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outSigned : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool))
+    (outSignedRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outSignedLeft : Finset (Fin No) → Fin No → List (Fin m × Bool))
+    (outSignedRight : Finset (Fin No) → Fin No → List (Fin m × Bool))
+    (outSideCores : Fin No → Bool → List (Fin m × Bool))
+    (outSideCoreRoots : Fin No → Bool → FreeGroup (Fin m))
+    (outCost : Fin No → Bool → Bool → Bool → ℚ)
+    (outInteracts : Fin No → Fin No → Prop) (outAllowedLeft : Fin No → Bool → Prop)
+    (outAllowedRight : Fin No → Bool → Prop)
+    (outMinimum : Fin No → Bool → Bool × Bool) (outCorners : Fin No → Bool → Finset (Fin No))
+    (outChoice : ℕ → Bool)
+    (outRun : RankWinnerRunHypotheses m n (r + 1) No W outLengths outCores outCoreRoots
+      outWords outOcc outRoots outLeft outRight
+      outSideOcc outSideRoots outSigned outSignedRoots outSignedLeft outSignedRight
+      outSideCores outSideCoreRoots outCost
+      outInteracts outAllowedLeft outAllowedRight outMinimum outCorners outChoice)
+    (Kc : ℕ) (_ : Fin Kc → Fin Ns) (newIndex : Fin Kc → Fin No) (_ : List (Fin m × Bool))
+    (_ : List (Fin m × Bool))
+    (indices : Fin 13 → Fin No) (labelPeriod : ℕ)
+    (hRows : ∀ (i j : Fin No),
+      (↑j : ℕ) = (↑i : ℕ) + labelPeriod →
+        (↑(indices 0) : ℕ) + 1 ≤ (↑i : ℕ) →
+          (↑i : ℕ) + 1 ≤ (↑(indices 11) : ℕ) → ∀ (l own right : Bool), outCost i l own right =
+      outCost j l own right)
+    (_ : Fin Ns) (_ : Fin Ns) (_ : FreeGroup (Fin m)) (_ : FreeGroup (Fin m))
+    (anchorLeft : Fin Kc)
+    (anchorRight : Fin Kc) (_ : FreeGroup (Fin m)) (_ : FreeGroup (Fin m)) (_ : Finset (Fin Ns))
+    (_ : ℕ) :
+    SingleLabelPeriodConstraints m n r No Kc outLengths outWords outSigned outSignedRoots
+      outCost newIndex indices labelPeriod anchorLeft anchorRight := by
+  unfold SingleLabelPeriodConstraints
   classical
   intro newIndexInv rightCutInv labelPeriodInv hLabelPeriodInv hSameLabelPeriod hMiddleRows
     hFirstMapped hLastMapped ownL haL tL gLeft maskL wordL hScanL hOriginL tR gInv hStartL
@@ -3069,7 +3132,9 @@ private theorem exclude_a_single_label_period
     · intro q hlo hhi l own right
       simpa only [hPeriodOne] using hLocalRows q hlo (by omega) l own right
 
-private theorem compare_the_two_scan_periods
+section
+
+variable
     (m : ℕ) (n : ℕ) (hbound : 491 ≤ n) (r : ℕ) (L : FreeGroup (Fin m)) (R : FreeGroup (Fin m))
     (W : FreeGroup (Fin m)) (p : FreeGroup (Fin m)) (q : FreeGroup (Fin m))
     (a : FreeGroup (Fin m)) (N : ℕ) (uᵢ : List (Fin m × Bool)) (c : FreeGroup (Fin m))
@@ -3143,7 +3208,15 @@ private theorem compare_the_two_scan_periods
       Finset.image Fin.rev (outCorners j.rev own))
     (anchorLeft : Fin Kc) (anchorRight : Fin Kc) (leftCorrection : FreeGroup (Fin m))
     (rightCorrection : FreeGroup (Fin m))
-    (bad : Finset (Fin Ns)) (leftCut : ℕ) :
+    (bad : Finset (Fin Ns)) (leftCut : ℕ)
+
+include m n hbound r L R W p q a N uᵢ c Ns srcOcc srcSigned srcChoice No outLengths outCores
+    outCoreRoots outWords outOcc outRoots outLeft outRight outSideOcc outSideRoots outSigned
+    outSignedRoots outSignedLeft outSignedRight outSideCores outSideCoreRoots outCost
+    outInteracts outAllowedLeft outAllowedRight outMinimum outCorners outChoice outRun Kc
+    oldIndex newIndex X₀ Y₀ indices labelPeriod hRows first last P Qlast hOutputDataInv
+    anchorLeft anchorRight leftCorrection rightCorrection bad leftCut in
+private theorem compare_the_two_scan_periods :
     let newIndexInv : Fin Kc → Fin No := fun k => (newIndex k.rev).rev
     ∀ (_ : ℕ),
     ∀ (labelPeriodInv : ℕ),
@@ -3315,6 +3388,138 @@ private theorem compare_the_two_scan_periods
     hProperNextL hThreshold hLeftCenterRow hLeftNextRow hRightCenterRow
     hRightMarkerRow hCenterRows
 
+end
+
+private abbrev statement_count_the_common_labels_result
+    (m : ℕ)
+    (n : ℕ)
+    (r : ℕ)
+    (W : FreeGroup (Fin m))
+    (_ : FreeGroup (Fin
+    m))
+    (a : FreeGroup (Fin m))
+    (N : ℕ)
+    (uᵢ : List (Fin m × Bool))
+    (c : FreeGroup (Fin m))
+    (No : ℕ)
+    (outLengths : Fin No → ℕ)
+    (outWords : Finset (Fin No) → FreeGroup (Fin m))
+    (outOcc : Finset (Fin
+    No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outSigned : Finset (Fin No) →
+    Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (outSignedRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outCost : Fin No → Bool → Bool → Bool → ℚ)
+    (Kc : ℕ)
+    (newIndex : Fin Kc → Fin No)
+    (powerPrefix : List (Fin m × Bool))
+    (powerSuffix : List (Fin m × Bool))
+    (indices : Fin 13 → Fin No)
+    (labelPeriod : ℕ)
+    (anchorRight : Fin Kc)
+    (leftCut : ℕ)
+    (inverseOcc : List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) →
+      List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (inverseRoot : List (Fin m × Bool) → FreeGroup (Fin m) → FreeGroup (Fin m))
+    (newIndexInv : Fin Kc → Fin No)
+    (rightCutInv : ℕ)
+    : Prop :=
+    ∀ (_ : rightCutInv ≤ (↑(indices 12).rev : ℕ) ∨
+      ∃ own',
+        ∃ (ha' : (↑(newIndexInv anchorRight.rev) : ℕ) + 1 < No),
+          ∃ t' g' mask' word',
+            RankCertificationScanWordHypotheses m n (r + 1) No (fun j => outLengths j.rev)
+                (fun T => (outWords ((fun T => Finset.image Fin.rev T) T))⁻¹)
+                (fun T j =>
+                  (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
+      x.1))
+                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev))
+                (fun T j =>
+                  (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
+                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev).2.1
+                    (outSignedRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
+                (↑(newIndexInv anchorRight.rev) : ℕ) t' ha' own'
+                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
+      else 0) g' mask' word' ∧
+              (↑(newIndexInv anchorRight.rev) : ℕ) ≤ (↑(indices 12).rev : ℕ) ∧
+                rightCutInv ≤ (↑(newIndexInv anchorRight.rev) : ℕ) + t'),
+    let remainingPower : List (Fin m × Bool) := (List.replicate (N - 15) a.toWord).flatten ++
+      powerSuffix
+    let indicesInv : Fin 13 → Fin No := fun q => (indices q.rev).rev
+    ∀ (_ : W⁻¹.toWord = FreeGroup.invRev remainingPower ++ (List.replicate 15
+      a⁻¹.toWord).flatten ++ FreeGroup.invRev powerPrefix),
+    let cInv : FreeGroup (Fin m) := (FreeGroup.mk uᵢ)⁻¹ * c⁻¹ * FreeGroup.mk uᵢ
+    ∀ (_ : ∀ (q : Fin 13),
+      (inverseOcc (outOcc ∅ (indicesInv q).rev)).1.length =
+        (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length + (↑q : ℕ) * a⁻¹.toWord.length),
+    ∀ (_ : ∀ (q : Fin 13), (inverseOcc (outOcc ∅ (indicesInv q).rev)).2.1 = FreeGroup.invRev
+      uᵢ),
+    ∀ (_ : ∀ (q : Fin 13), inverseRoot (outOcc ∅ (indicesInv q).rev).2.1 (outRoots ∅
+      (indicesInv q).rev) = cInv),
+    ∀ (_ : (FreeGroup.invRev remainingPower).length < (inverseOcc (outOcc ∅ (indicesInv
+      0).rev)).1.length),
+    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length ≤ (FreeGroup.invRev
+      remainingPower).length + 3 * a⁻¹.toWord.length),
+    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 12).rev)).1.length + (FreeGroup.invRev uᵢ).length
+      <
+      (FreeGroup.invRev remainingPower).length + 15 * a⁻¹.toWord.length),
+    ∀ (_ : (FreeGroup.invRev uᵢ).length < a⁻¹.toWord.length + cInv.toWord.length),
+    ∀ (labelPeriodInv : ℕ),
+    ∀ (_ : 0 < labelPeriodInv),
+    ∀ (_ : ∀ (q : Fin 13), (↑(indicesInv q) : ℕ) = (↑(indicesInv 0) : ℕ) + (↑q : ℕ) *
+      labelPeriodInv),
+    ∀ (_ : ∀ (i : Fin No),
+      indicesInv 0 ≤ i →
+        i ≤ indicesInv 11 →
+          ∃ j : Fin No,
+            (↑j : ℕ) = (↑i : ℕ) + labelPeriodInv ∧
+              ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
+      x.1))
+                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).2.1 =
+                  ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
+      x.1))
+                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).2.1 ∧
+                (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
+                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev).2.1
+                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) j.rev) =
+                    (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
+                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev).2.1
+                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) i.rev) ∧
+                  outLengths j.rev = outLengths i.rev ∧
+                    ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
+      FreeGroup.invRev x.1))
+                            (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).1.length =
+                      ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
+      FreeGroup.invRev x.1))
+                              (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).1.length +
+                        a⁻¹.toWord.length),
+    ∀ (_ : labelPeriodInv = labelPeriod),
+    let rightCut : ℕ := No - (rightCutInv + 1)
+    let central : Finset (Fin Kc) := {k | leftCut ≤ (↑(newIndex k) : ℕ) ∧ (↑(newIndex k) : ℕ)
+      ≤ rightCut}
+    let leftArray : Finset (Fin 13) := {q | (↑(indices q) : ℕ) < leftCut}
+    let rightArrayInv : Finset (Fin 13) := {q | (↑(indicesInv q) : ℕ) < rightCutInv}
+    let rightArray : Finset (Fin 13) := {q | rightCut < (↑(indices q) : ℕ)}
+    ∀ (_ : StrictMono indicesInv),
+    ∀ (_ : leftArray.card ≤ 4 ∧
+      ∀ q ∈ leftArray, (q = 0 ∧ ∃ k, newIndex k = indices q) ∨ ∀ (l right : Bool), 78 ≤
+      outCost (indices q) l false right),
+    ∀ (_ : rightArrayInv.card ≤ 4 ∧
+      ∀ q ∈ rightArrayInv,
+        (q = 0 ∧ ∃ k, newIndex k = indices q.rev) ∨ ∀ (l right : Bool), 78 ≤ outCost (indices
+      q.rev) right false l),
+    ∀ (_ : rightArray.card ≤ rightArrayInv.card),
+    ∀ (_ : rightArray.card ≤ 4 ∧
+      ∀ q ∈ rightArray, (q = 12 ∧ ∃ k, newIndex k = indices q) ∨ ∀ (l right : Bool), 78 ≤
+      outCost (indices q) l false right),
+    ∀ (_ : ∀ (k : ℕ) (hk : k ≤ 10) (l own right : Bool), outCost (indices 1) l own right =
+      outCost (indices ⟨k + 1, (by omega)⟩) l own right),
+    let commonLabels : Finset ℕ := Finset.image (fun k => (↑(newIndex k) : ℕ)) central
+    ∀ (_ : commonLabels.card ≤ 5),
+    ∀ (_ : ∀ (k : ℕ) (hk : k < 11), ∃ j, newIndex j = indices ⟨k + 1, (by omega)⟩),
+    False
+
 private abbrev statement_count_the_common_labels : Prop :=
   ∀ (m : ℕ) (n : ℕ) (_ : 2 ≤ m) (_ : Odd n) (_ : 491 ≤ n) (r : ℕ) (_ : 1 ≤ r) (triangles : ℕ →
     FreeGroup (Fin m) → FreeGroup (Fin m) → FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup
@@ -3434,100 +3639,9 @@ private abbrev statement_count_the_common_labels : Prop :=
       => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u
     let newIndexInv : Fin Kc → Fin No := fun k => (newIndex k.rev).rev
     ∀ (rightCutInv : ℕ),
-    ∀ (_ : rightCutInv ≤ (↑(indices 12).rev : ℕ) ∨
-      ∃ own',
-        ∃ (ha' : (↑(newIndexInv anchorRight.rev) : ℕ) + 1 < No),
-          ∃ t' g' mask' word',
-            RankCertificationScanWordHypotheses m n (r + 1) No (fun j => outLengths j.rev)
-                (fun T => (outWords ((fun T => Finset.image Fin.rev T) T))⁻¹)
-                (fun T j =>
-                  (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
-      x.1))
-                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev))
-                (fun T j =>
-                  (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
-                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev).2.1
-                    (outSignedRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
-                (↑(newIndexInv anchorRight.rev) : ℕ) t' ha' own'
-                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
-      else 0) g' mask' word' ∧
-              (↑(newIndexInv anchorRight.rev) : ℕ) ≤ (↑(indices 12).rev : ℕ) ∧
-                rightCutInv ≤ (↑(newIndexInv anchorRight.rev) : ℕ) + t'),
-    let remainingPower : List (Fin m × Bool) := (List.replicate (N - 15) a.toWord).flatten ++
-      powerSuffix
-    let indicesInv : Fin 13 → Fin No := fun q => (indices q.rev).rev
-    ∀ (_ : W⁻¹.toWord = FreeGroup.invRev remainingPower ++ (List.replicate 15
-      a⁻¹.toWord).flatten ++ FreeGroup.invRev powerPrefix),
-    let cInv : FreeGroup (Fin m) := (FreeGroup.mk uᵢ)⁻¹ * c⁻¹ * FreeGroup.mk uᵢ
-    ∀ (_ : ∀ (q : Fin 13),
-      (inverseOcc (outOcc ∅ (indicesInv q).rev)).1.length =
-        (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length + (↑q : ℕ) * a⁻¹.toWord.length),
-    ∀ (_ : ∀ (q : Fin 13), (inverseOcc (outOcc ∅ (indicesInv q).rev)).2.1 = FreeGroup.invRev
-      uᵢ),
-    ∀ (_ : ∀ (q : Fin 13), inverseRoot (outOcc ∅ (indicesInv q).rev).2.1 (outRoots ∅
-      (indicesInv q).rev) = cInv),
-    ∀ (_ : (FreeGroup.invRev remainingPower).length < (inverseOcc (outOcc ∅ (indicesInv
-      0).rev)).1.length),
-    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length ≤ (FreeGroup.invRev
-      remainingPower).length + 3 * a⁻¹.toWord.length),
-    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 12).rev)).1.length + (FreeGroup.invRev uᵢ).length
-      <
-      (FreeGroup.invRev remainingPower).length + 15 * a⁻¹.toWord.length),
-    ∀ (_ : (FreeGroup.invRev uᵢ).length < a⁻¹.toWord.length + cInv.toWord.length),
-    ∀ (labelPeriodInv : ℕ),
-    ∀ (_ : 0 < labelPeriodInv),
-    ∀ (_ : ∀ (q : Fin 13), (↑(indicesInv q) : ℕ) = (↑(indicesInv 0) : ℕ) + (↑q : ℕ) *
-      labelPeriodInv),
-    ∀ (_ : ∀ (i : Fin No),
-      indicesInv 0 ≤ i →
-        i ≤ indicesInv 11 →
-          ∃ j : Fin No,
-            (↑j : ℕ) = (↑i : ℕ) + labelPeriodInv ∧
-              ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
-      x.1))
-                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).2.1 =
-                  ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
-      x.1))
-                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).2.1 ∧
-                (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
-                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev).2.1
-                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) j.rev) =
-                    (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
-                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev).2.1
-                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) i.rev) ∧
-                  outLengths j.rev = outLengths i.rev ∧
-                    ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
-      FreeGroup.invRev x.1))
-                            (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).1.length =
-                      ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
-      FreeGroup.invRev x.1))
-                              (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).1.length +
-                        a⁻¹.toWord.length),
-    ∀ (_ : labelPeriodInv = labelPeriod),
-    let rightCut : ℕ := No - (rightCutInv + 1)
-    let central : Finset (Fin Kc) := {k | leftCut ≤ (↑(newIndex k) : ℕ) ∧ (↑(newIndex k) : ℕ)
-      ≤ rightCut}
-    let leftArray : Finset (Fin 13) := {q | (↑(indices q) : ℕ) < leftCut}
-    let rightArrayInv : Finset (Fin 13) := {q | (↑(indicesInv q) : ℕ) < rightCutInv}
-    let rightArray : Finset (Fin 13) := {q | rightCut < (↑(indices q) : ℕ)}
-    ∀ (_ : StrictMono indicesInv),
-    ∀ (_ : leftArray.card ≤ 4 ∧
-      ∀ q ∈ leftArray, (q = 0 ∧ ∃ k, newIndex k = indices q) ∨ ∀ (l right : Bool), 78 ≤
-      outCost (indices q) l false right),
-    ∀ (_ : rightArrayInv.card ≤ 4 ∧
-      ∀ q ∈ rightArrayInv,
-        (q = 0 ∧ ∃ k, newIndex k = indices q.rev) ∨ ∀ (l right : Bool), 78 ≤ outCost (indices
-      q.rev) right false l),
-    ∀ (_ : rightArray.card ≤ rightArrayInv.card),
-    ∀ (_ : rightArray.card ≤ 4 ∧
-      ∀ q ∈ rightArray, (q = 12 ∧ ∃ k, newIndex k = indices q) ∨ ∀ (l right : Bool), 78 ≤
-      outCost (indices q) l false right),
-    ∀ (_ : ∀ (k : ℕ) (hk : k ≤ 10) (l own right : Bool), outCost (indices 1) l own right =
-      outCost (indices ⟨k + 1, (by omega)⟩) l own right),
-    let commonLabels : Finset ℕ := Finset.image (fun k => (↑(newIndex k) : ℕ)) central
-    ∀ (_ : commonLabels.card ≤ 5),
-    ∀ (_ : ∀ (k : ℕ) (hk : k < 11), ∃ j, newIndex j = indices ⟨k + 1, (by omega)⟩),
-    False
+    statement_count_the_common_labels_result m n r W q a N uᵢ c No outLengths outWords outOcc
+      outRoots outSigned outSignedRoots outCost Kc newIndex powerPrefix powerSuffix indices
+      labelPeriod anchorRight leftCut inverseOcc inverseRoot newIndexInv rightCutInv
 
 private theorem count_the_common_labels : statement_count_the_common_labels := by
   unfold statement_count_the_common_labels
@@ -3718,6 +3832,134 @@ private theorem count_the_common_labels : statement_count_the_common_labels := b
         hStartR hProperR₃ hEndBoundL hIndex₁ hIndex₃ hIndex₉ hIndex₁₁ hIndex₁₂
         hProperCenterL hProperNextL
 
+private abbrev statement_combine_the_outer_bounds_result
+    (m : ℕ)
+    (n : ℕ)
+    (r : ℕ)
+    (W : FreeGroup (Fin m))
+    (_ : FreeGroup (Fin
+    m))
+    (a : FreeGroup (Fin m))
+    (N : ℕ)
+    (uᵢ : List (Fin m × Bool))
+    (c : FreeGroup (Fin m))
+    (No : ℕ)
+    (outLengths : Fin No → ℕ)
+    (outWords : Finset (Fin No) → FreeGroup (Fin m))
+    (outOcc : Finset (Fin
+    No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outSigned : Finset (Fin No) →
+    Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (outSignedRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outCost : Fin No → Bool → Bool → Bool → ℚ)
+    (Kc : ℕ)
+    (newIndex : Fin Kc → Fin No)
+    (powerPrefix : List (Fin m × Bool))
+    (powerSuffix : List (Fin m × Bool))
+    (indices : Fin 13 → Fin No)
+    (labelPeriod : ℕ)
+    (anchorRight : Fin Kc)
+    (leftCut : ℕ)
+    : Prop :=
+    let inverseOcc : List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) →
+      List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) := fun x =>
+      (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1)
+    let inverseRoot : List (Fin m × Bool) → FreeGroup (Fin m) → FreeGroup (Fin m) := fun u a
+      => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u
+    let newIndexInv : Fin Kc → Fin No := fun k => (newIndex k.rev).rev
+    ∀ (rightCutInv : ℕ),
+    ∀ (_ : rightCutInv ≤ (↑(indices 12).rev : ℕ) ∨
+      ∃ own',
+        ∃ (ha' : (↑(newIndexInv anchorRight.rev) : ℕ) + 1 < No),
+          ∃ t' g' mask' word',
+            RankCertificationScanWordHypotheses m n (r + 1) No (fun j => outLengths j.rev)
+                (fun T => (outWords ((fun T => Finset.image Fin.rev T) T))⁻¹)
+                (fun T j =>
+                  (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
+      x.1))
+                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev))
+                (fun T j =>
+                  (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
+                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev).2.1
+                    (outSignedRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
+                (↑(newIndexInv anchorRight.rev) : ℕ) t' ha' own'
+                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
+      else 0) g' mask' word' ∧
+              (↑(newIndexInv anchorRight.rev) : ℕ) ≤ (↑(indices 12).rev : ℕ) ∧
+                rightCutInv ≤ (↑(newIndexInv anchorRight.rev) : ℕ) + t'),
+    let remainingPower : List (Fin m × Bool) := (List.replicate (N - 15) a.toWord).flatten ++
+      powerSuffix
+    let indicesInv : Fin 13 → Fin No := fun q => (indices q.rev).rev
+    ∀ (_ : W⁻¹.toWord = FreeGroup.invRev remainingPower ++ (List.replicate 15
+      a⁻¹.toWord).flatten ++ FreeGroup.invRev powerPrefix),
+    let cInv : FreeGroup (Fin m) := (FreeGroup.mk uᵢ)⁻¹ * c⁻¹ * FreeGroup.mk uᵢ
+    ∀ (_ : ∀ (q : Fin 13),
+      (inverseOcc (outOcc ∅ (indicesInv q).rev)).1.length =
+        (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length + (↑q : ℕ) * a⁻¹.toWord.length),
+    ∀ (_ : ∀ (q : Fin 13), (inverseOcc (outOcc ∅ (indicesInv q).rev)).2.1 = FreeGroup.invRev
+      uᵢ),
+    ∀ (_ : ∀ (q : Fin 13), inverseRoot (outOcc ∅ (indicesInv q).rev).2.1 (outRoots ∅
+      (indicesInv q).rev) = cInv),
+    ∀ (_ : (FreeGroup.invRev remainingPower).length < (inverseOcc (outOcc ∅ (indicesInv
+      0).rev)).1.length),
+    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length ≤ (FreeGroup.invRev
+      remainingPower).length + 3 * a⁻¹.toWord.length),
+    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 12).rev)).1.length + (FreeGroup.invRev uᵢ).length
+      <
+      (FreeGroup.invRev remainingPower).length + 15 * a⁻¹.toWord.length),
+    ∀ (_ : (FreeGroup.invRev uᵢ).length < a⁻¹.toWord.length + cInv.toWord.length),
+    ∀ (labelPeriodInv : ℕ),
+    ∀ (_ : 0 < labelPeriodInv),
+    ∀ (_ : ∀ (q : Fin 13), (↑(indicesInv q) : ℕ) = (↑(indicesInv 0) : ℕ) + (↑q : ℕ) *
+      labelPeriodInv),
+    ∀ (_ : ∀ (i : Fin No),
+      indicesInv 0 ≤ i →
+        i ≤ indicesInv 11 →
+          ∃ j : Fin No,
+            (↑j : ℕ) = (↑i : ℕ) + labelPeriodInv ∧
+              ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
+      x.1))
+                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).2.1 =
+                  ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
+      x.1))
+                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).2.1 ∧
+                (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
+                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev).2.1
+                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) j.rev) =
+                    (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
+                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev).2.1
+                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) i.rev) ∧
+                  outLengths j.rev = outLengths i.rev ∧
+                    ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
+      FreeGroup.invRev x.1))
+                            (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).1.length =
+                      ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
+      FreeGroup.invRev x.1))
+                              (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).1.length +
+                        a⁻¹.toWord.length),
+    ∀ (_ : labelPeriodInv = labelPeriod),
+    ∀ (_ : rightCutInv < No),
+    let rightCut : ℕ := No - (rightCutInv + 1)
+    ∀ (_ : rightCut = No - 1 ∨ ∃ k, (↑(newIndex k) : ℕ) = rightCut),
+    let central : Finset (Fin Kc) := {k | leftCut ≤ (↑(newIndex k) : ℕ) ∧ (↑(newIndex k) : ℕ)
+      ≤ rightCut}
+    ∀ (_ : central.card ≤ 5),
+    let leftArray : Finset (Fin 13) := {q | (↑(indices q) : ℕ) < leftCut}
+    let rightArrayInv : Finset (Fin 13) := {q | (↑(indicesInv q) : ℕ) < rightCutInv}
+    let rightArray : Finset (Fin 13) := {q | rightCut < (↑(indices q) : ℕ)}
+    ∀ (_ : StrictMono indicesInv),
+    ∀ (_ : leftArray.card ≤ 4 ∧
+      ∀ q ∈ leftArray, (q = 0 ∧ ∃ k, newIndex k = indices q) ∨ ∀ (l right : Bool), 78 ≤
+      outCost (indices q) l false right),
+    ∀ (_ : rightArrayInv.card ≤ 4 ∧
+      ∀ q ∈ rightArrayInv,
+        (q = 0 ∧ ∃ k, newIndex k = indices q.rev) ∨ ∀ (l right : Bool), 78 ≤ outCost (indices
+      q.rev) right false l),
+    ∀ (_ : ∀ q ∈ rightArray, q.rev ∈ rightArrayInv),
+    ∀ (_ : rightArray.card ≤ rightArrayInv.card),
+    False
+
 private abbrev statement_combine_the_outer_bounds : Prop :=
   ∀ (m : ℕ) (n : ℕ) (_ : 2 ≤ m) (_ : Odd n) (_ : 491 ≤ n) (r : ℕ) (_ : 1 ≤ r) (triangles : ℕ →
     FreeGroup (Fin m) → FreeGroup (Fin m) → FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup
@@ -3843,103 +4085,9 @@ private abbrev statement_combine_the_outer_bounds : Prop :=
       else 0) g' mask' word' ∧
               (↑(newIndex anchorLeft) : ℕ) ≤ (↑(indices 0) : ℕ) ∧ leftCut ≤ (↑(newIndex
       anchorLeft) : ℕ) + t'),
-    let inverseOcc : List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) →
-      List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) := fun x =>
-      (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1)
-    let inverseRoot : List (Fin m × Bool) → FreeGroup (Fin m) → FreeGroup (Fin m) := fun u a
-      => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u
-    let newIndexInv : Fin Kc → Fin No := fun k => (newIndex k.rev).rev
-    ∀ (rightCutInv : ℕ),
-    ∀ (_ : rightCutInv ≤ (↑(indices 12).rev : ℕ) ∨
-      ∃ own',
-        ∃ (ha' : (↑(newIndexInv anchorRight.rev) : ℕ) + 1 < No),
-          ∃ t' g' mask' word',
-            RankCertificationScanWordHypotheses m n (r + 1) No (fun j => outLengths j.rev)
-                (fun T => (outWords ((fun T => Finset.image Fin.rev T) T))⁻¹)
-                (fun T j =>
-                  (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
-      x.1))
-                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev))
-                (fun T j =>
-                  (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
-                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev).2.1
-                    (outSignedRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
-                (↑(newIndexInv anchorRight.rev) : ℕ) t' ha' own'
-                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
-      else 0) g' mask' word' ∧
-              (↑(newIndexInv anchorRight.rev) : ℕ) ≤ (↑(indices 12).rev : ℕ) ∧
-                rightCutInv ≤ (↑(newIndexInv anchorRight.rev) : ℕ) + t'),
-    let remainingPower : List (Fin m × Bool) := (List.replicate (N - 15) a.toWord).flatten ++
-      powerSuffix
-    let indicesInv : Fin 13 → Fin No := fun q => (indices q.rev).rev
-    ∀ (_ : W⁻¹.toWord = FreeGroup.invRev remainingPower ++ (List.replicate 15
-      a⁻¹.toWord).flatten ++ FreeGroup.invRev powerPrefix),
-    let cInv : FreeGroup (Fin m) := (FreeGroup.mk uᵢ)⁻¹ * c⁻¹ * FreeGroup.mk uᵢ
-    ∀ (_ : ∀ (q : Fin 13),
-      (inverseOcc (outOcc ∅ (indicesInv q).rev)).1.length =
-        (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length + (↑q : ℕ) * a⁻¹.toWord.length),
-    ∀ (_ : ∀ (q : Fin 13), (inverseOcc (outOcc ∅ (indicesInv q).rev)).2.1 = FreeGroup.invRev
-      uᵢ),
-    ∀ (_ : ∀ (q : Fin 13), inverseRoot (outOcc ∅ (indicesInv q).rev).2.1 (outRoots ∅
-      (indicesInv q).rev) = cInv),
-    ∀ (_ : (FreeGroup.invRev remainingPower).length < (inverseOcc (outOcc ∅ (indicesInv
-      0).rev)).1.length),
-    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length ≤ (FreeGroup.invRev
-      remainingPower).length + 3 * a⁻¹.toWord.length),
-    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 12).rev)).1.length + (FreeGroup.invRev uᵢ).length
-      <
-      (FreeGroup.invRev remainingPower).length + 15 * a⁻¹.toWord.length),
-    ∀ (_ : (FreeGroup.invRev uᵢ).length < a⁻¹.toWord.length + cInv.toWord.length),
-    ∀ (labelPeriodInv : ℕ),
-    ∀ (_ : 0 < labelPeriodInv),
-    ∀ (_ : ∀ (q : Fin 13), (↑(indicesInv q) : ℕ) = (↑(indicesInv 0) : ℕ) + (↑q : ℕ) *
-      labelPeriodInv),
-    ∀ (_ : ∀ (i : Fin No),
-      indicesInv 0 ≤ i →
-        i ≤ indicesInv 11 →
-          ∃ j : Fin No,
-            (↑j : ℕ) = (↑i : ℕ) + labelPeriodInv ∧
-              ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
-      x.1))
-                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).2.1 =
-                  ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
-      x.1))
-                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).2.1 ∧
-                (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
-                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev).2.1
-                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) j.rev) =
-                    (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
-                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev).2.1
-                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) i.rev) ∧
-                  outLengths j.rev = outLengths i.rev ∧
-                    ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
-      FreeGroup.invRev x.1))
-                            (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).1.length =
-                      ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
-      FreeGroup.invRev x.1))
-                              (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).1.length +
-                        a⁻¹.toWord.length),
-    ∀ (_ : labelPeriodInv = labelPeriod),
-    ∀ (_ : rightCutInv < No),
-    let rightCut : ℕ := No - (rightCutInv + 1)
-    ∀ (_ : rightCut = No - 1 ∨ ∃ k, (↑(newIndex k) : ℕ) = rightCut),
-    let central : Finset (Fin Kc) := {k | leftCut ≤ (↑(newIndex k) : ℕ) ∧ (↑(newIndex k) : ℕ)
-      ≤ rightCut}
-    ∀ (_ : central.card ≤ 5),
-    let leftArray : Finset (Fin 13) := {q | (↑(indices q) : ℕ) < leftCut}
-    let rightArrayInv : Finset (Fin 13) := {q | (↑(indicesInv q) : ℕ) < rightCutInv}
-    let rightArray : Finset (Fin 13) := {q | rightCut < (↑(indices q) : ℕ)}
-    ∀ (_ : StrictMono indicesInv),
-    ∀ (_ : leftArray.card ≤ 4 ∧
-      ∀ q ∈ leftArray, (q = 0 ∧ ∃ k, newIndex k = indices q) ∨ ∀ (l right : Bool), 78 ≤
-      outCost (indices q) l false right),
-    ∀ (_ : rightArrayInv.card ≤ 4 ∧
-      ∀ q ∈ rightArrayInv,
-        (q = 0 ∧ ∃ k, newIndex k = indices q.rev) ∨ ∀ (l right : Bool), 78 ≤ outCost (indices
-      q.rev) right false l),
-    ∀ (_ : ∀ q ∈ rightArray, q.rev ∈ rightArrayInv),
-    ∀ (_ : rightArray.card ≤ rightArrayInv.card),
-    False
+    statement_combine_the_outer_bounds_result m n r W q a N uᵢ c No outLengths outWords outOcc
+      outRoots outSigned outSignedRoots outCost Kc newIndex powerPrefix powerSuffix indices
+      labelPeriod anchorRight leftCut
 
 private theorem combine_the_outer_bounds : statement_combine_the_outer_bounds := by
   unfold statement_combine_the_outer_bounds
@@ -3949,6 +4097,7 @@ private theorem combine_the_outer_bounds : statement_combine_the_outer_bounds :=
     outSideCoreRoots outCost outInteracts outAllowedLeft outAllowedRight outMinimum outCorners
     outChoice outRun Kc oldIndex newIndex S₀ hOldOrder
   classical
+  unfold statement_combine_the_outer_bounds_result
   intro baseNew hBaseCovered hNewMarginal hMissingNeighbour X₀ Y₀ powerPrefix powerSuffix
     hWholePower haPositive hSharp indices hPositions hBodies hRoots hFirstInside hFirstNear
     hLastInside labelPeriod hLabelPeriod hIndex hMove hRows hIndexOrder first last P Qlast
@@ -4125,6 +4274,148 @@ private theorem combine_the_outer_bounds : statement_combine_the_outer_bounds :=
       hIndexInv hMoveInv hSameLabelPeriod hIndexOrderInv hLeftBounds hRightBoundsInv
       hRightSubCard hRightBounds hMiddleRows hCommonLabelsCard hMiddleMap
 
+private abbrev statement_bound_the_common_middle_result
+    (m : ℕ)
+    (n : ℕ)
+    (r : ℕ)
+    (L : FreeGroup (Fin m))
+    (R : FreeGroup (Fin m))
+    (W : FreeGroup (Fin m))
+    (_ : FreeGroup (Fin m))
+    (a : FreeGroup (Fin m))
+    (N : ℕ)
+    (uᵢ : List (Fin m × Bool))
+    (c : FreeGroup (Fin m))
+    (Ns : ℕ)
+    (srcOcc : Finset (Fin Ns) → Fin Ns → List
+    (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (No : ℕ)
+    (outLengths : Fin
+    No → ℕ)
+    (outWords : Finset (Fin No) → FreeGroup (Fin m))
+    (outOcc : Finset (Fin No) → Fin No →
+    List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (outRoots : Finset (Fin No)
+    → Fin No → FreeGroup (Fin m))
+    (outSigned : Finset (Fin No) → Fin No → List
+    (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (outSignedRoots : Finset (Fin
+    No) → Fin No → FreeGroup (Fin m))
+    (Kc : ℕ)
+    (oldIndex : Fin Kc
+    → Fin Ns)
+    (newIndex : Fin Kc → Fin No)
+    (powerPrefix : List (Fin m × Bool))
+    (powerSuffix : List (Fin m × Bool))
+    (indices : Fin 13 → Fin No)
+    (labelPeriod : ℕ)
+    (anchorLeft : Fin Kc)
+    (anchorRight : Fin Kc)
+    (leftCut : ℕ)
+    : Prop :=
+    ∀ (_ : leftCut = 0 ∨ ∃ endpoint, (↑(newIndex endpoint) : ℕ) = leftCut),
+    ∀ (_ : leftCut ≤ (↑(indices 0) : ℕ) ∨
+      ∃ own',
+        ∃ (ha' : (↑(newIndex anchorLeft) : ℕ) + 1 < No),
+          ∃ t' g' mask' word',
+            RankCertificationScanWordHypotheses m n (r + 1) No outLengths outWords outSigned
+      outSignedRoots
+                (↑(newIndex anchorLeft) : ℕ) t' ha' own'
+                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
+      else 0) g' mask' word' ∧
+              (↑(newIndex anchorLeft) : ℕ) ≤ (↑(indices 0) : ℕ) ∧ leftCut ≤ (↑(newIndex
+      anchorLeft) : ℕ) + t'),
+    let inverseOcc : List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) →
+      List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) := fun x =>
+      (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1)
+    let inverseRoot : List (Fin m × Bool) → FreeGroup (Fin m) → FreeGroup (Fin m) := fun u a
+      => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u
+    let newIndexInv : Fin Kc → Fin No := fun k => (newIndex k.rev).rev
+    ∀ (rightCutInv : ℕ),
+    ∀ (_ : rightCutInv ≤ (↑(indices 12).rev : ℕ) ∨
+      ∃ own',
+        ∃ (ha' : (↑(newIndexInv anchorRight.rev) : ℕ) + 1 < No),
+          ∃ t' g' mask' word',
+            RankCertificationScanWordHypotheses m n (r + 1) No (fun j => outLengths j.rev)
+                (fun T => (outWords ((fun T => Finset.image Fin.rev T) T))⁻¹)
+                (fun T j =>
+                  (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
+      x.1))
+                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev))
+                (fun T j =>
+                  (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
+                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev).2.1
+                    (outSignedRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
+                (↑(newIndexInv anchorRight.rev) : ℕ) t' ha' own'
+                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
+      else 0) g' mask' word' ∧
+              (↑(newIndexInv anchorRight.rev) : ℕ) ≤ (↑(indices 12).rev : ℕ) ∧
+                rightCutInv ≤ (↑(newIndexInv anchorRight.rev) : ℕ) + t'),
+    let remainingPower : List (Fin m × Bool) := (List.replicate (N - 15) a.toWord).flatten ++
+      powerSuffix
+    let indicesInv : Fin 13 → Fin No := fun q => (indices q.rev).rev
+    ∀ (_ : W⁻¹.toWord = FreeGroup.invRev remainingPower ++ (List.replicate 15
+      a⁻¹.toWord).flatten ++ FreeGroup.invRev powerPrefix),
+    let cInv : FreeGroup (Fin m) := (FreeGroup.mk uᵢ)⁻¹ * c⁻¹ * FreeGroup.mk uᵢ
+    ∀ (_ : ∀ (q : Fin 13),
+      (inverseOcc (outOcc ∅ (indicesInv q).rev)).1.length =
+        (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length + (↑q : ℕ) * a⁻¹.toWord.length),
+    ∀ (_ : ∀ (q : Fin 13), (inverseOcc (outOcc ∅ (indicesInv q).rev)).2.1 = FreeGroup.invRev
+      uᵢ),
+    ∀ (_ : ∀ (q : Fin 13), inverseRoot (outOcc ∅ (indicesInv q).rev).2.1 (outRoots ∅
+      (indicesInv q).rev) = cInv),
+    ∀ (_ : (FreeGroup.invRev remainingPower).length < (inverseOcc (outOcc ∅ (indicesInv
+      0).rev)).1.length),
+    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length ≤ (FreeGroup.invRev
+      remainingPower).length + 3 * a⁻¹.toWord.length),
+    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 12).rev)).1.length + (FreeGroup.invRev uᵢ).length
+      <
+      (FreeGroup.invRev remainingPower).length + 15 * a⁻¹.toWord.length),
+    ∀ (_ : (FreeGroup.invRev uᵢ).length < a⁻¹.toWord.length + cInv.toWord.length),
+    ∀ (labelPeriodInv : ℕ),
+    ∀ (_ : 0 < labelPeriodInv),
+    ∀ (_ : ∀ (q : Fin 13), (↑(indicesInv q) : ℕ) = (↑(indicesInv 0) : ℕ) + (↑q : ℕ) *
+      labelPeriodInv),
+    ∀ (_ : ∀ (i : Fin No),
+      indicesInv 0 ≤ i →
+        i ≤ indicesInv 11 →
+          ∃ j : Fin No,
+            (↑j : ℕ) = (↑i : ℕ) + labelPeriodInv ∧
+              ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
+      x.1))
+                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).2.1 =
+                  ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
+      x.1))
+                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).2.1 ∧
+                (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
+                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev).2.1
+                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) j.rev) =
+                    (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
+                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev).2.1
+                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) i.rev) ∧
+                  outLengths j.rev = outLengths i.rev ∧
+                    ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
+      FreeGroup.invRev x.1))
+                            (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).1.length =
+                      ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
+      FreeGroup.invRev x.1))
+                              (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).1.length +
+                        a⁻¹.toWord.length),
+    ∀ (_ : labelPeriodInv = labelPeriod),
+    ∀ (_ : rightCutInv < No),
+    let rightCut : ℕ := No - (rightCutInv + 1)
+    ∀ (_ : ∀ (j : Fin No), rightCutInv ≤ (↑j.rev : ℕ) ↔ (↑j : ℕ) ≤ rightCut),
+    ∀ (_ : rightCut = No - 1 ∨ ∃ k, (↑(newIndex k) : ℕ) = rightCut),
+    let central : Finset (Fin Kc) := {k | leftCut ≤ (↑(newIndex k) : ℕ) ∧ (↑(newIndex k) : ℕ)
+      ≤ rightCut}
+    let leftOutside : Finset (Fin Kc) := {k ∈ central | (srcOcc ∅ (oldIndex k)).1.length +
+      (srcOcc ∅ (oldIndex k)).2.1.length ≤ L.toWord.length}
+    let rightOutside : Finset (Fin Kc) := {k ∈ central | (srcOcc ∅ (oldIndex k)).2.2.length +
+      (srcOcc ∅ (oldIndex k)).2.1.length ≤ R.toWord.length}
+    ∀ (_ : leftOutside.card ≤ 1),
+    ∀ (_ : rightOutside.card ≤ 1),
+    False
+
 private abbrev statement_bound_the_common_middle : Prop :=
   ∀ (m : ℕ) (n : ℕ) (_ : 2 ≤ m) (_ : Odd n) (_ : 491 ≤ n) (r : ℕ) (_ : 1 ≤ r) (triangles : ℕ →
     FreeGroup (Fin m) → FreeGroup (Fin m) → FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup
@@ -4263,108 +4554,9 @@ private abbrev statement_bound_the_common_middle : Prop :=
     ∀ (_ : ∀ (k : Fin Kc), oldIndex k ∉ bad → newIndex k ∈ baseNew → ∀ (l right : Bool), 78 ≤
       outCost (newIndex k) l false right),
     ∀ (leftCut : ℕ),
-    ∀ (_ : leftCut = 0 ∨ ∃ endpoint, (↑(newIndex endpoint) : ℕ) = leftCut),
-    ∀ (_ : leftCut ≤ (↑(indices 0) : ℕ) ∨
-      ∃ own',
-        ∃ (ha' : (↑(newIndex anchorLeft) : ℕ) + 1 < No),
-          ∃ t' g' mask' word',
-            RankCertificationScanWordHypotheses m n (r + 1) No outLengths outWords outSigned
-      outSignedRoots
-                (↑(newIndex anchorLeft) : ℕ) t' ha' own'
-                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
-      else 0) g' mask' word' ∧
-              (↑(newIndex anchorLeft) : ℕ) ≤ (↑(indices 0) : ℕ) ∧ leftCut ≤ (↑(newIndex
-      anchorLeft) : ℕ) + t'),
-    let inverseOcc : List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) →
-      List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) := fun x =>
-      (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1)
-    let inverseRoot : List (Fin m × Bool) → FreeGroup (Fin m) → FreeGroup (Fin m) := fun u a
-      => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u
-    let newIndexInv : Fin Kc → Fin No := fun k => (newIndex k.rev).rev
-    ∀ (rightCutInv : ℕ),
-    ∀ (_ : rightCutInv ≤ (↑(indices 12).rev : ℕ) ∨
-      ∃ own',
-        ∃ (ha' : (↑(newIndexInv anchorRight.rev) : ℕ) + 1 < No),
-          ∃ t' g' mask' word',
-            RankCertificationScanWordHypotheses m n (r + 1) No (fun j => outLengths j.rev)
-                (fun T => (outWords ((fun T => Finset.image Fin.rev T) T))⁻¹)
-                (fun T j =>
-                  (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
-      x.1))
-                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev))
-                (fun T j =>
-                  (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
-                    (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev).2.1
-                    (outSignedRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
-                (↑(newIndexInv anchorRight.rev) : ℕ) t' ha' own'
-                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
-      else 0) g' mask' word' ∧
-              (↑(newIndexInv anchorRight.rev) : ℕ) ≤ (↑(indices 12).rev : ℕ) ∧
-                rightCutInv ≤ (↑(newIndexInv anchorRight.rev) : ℕ) + t'),
-    let remainingPower : List (Fin m × Bool) := (List.replicate (N - 15) a.toWord).flatten ++
-      powerSuffix
-    let indicesInv : Fin 13 → Fin No := fun q => (indices q.rev).rev
-    ∀ (_ : W⁻¹.toWord = FreeGroup.invRev remainingPower ++ (List.replicate 15
-      a⁻¹.toWord).flatten ++ FreeGroup.invRev powerPrefix),
-    let cInv : FreeGroup (Fin m) := (FreeGroup.mk uᵢ)⁻¹ * c⁻¹ * FreeGroup.mk uᵢ
-    ∀ (_ : ∀ (q : Fin 13),
-      (inverseOcc (outOcc ∅ (indicesInv q).rev)).1.length =
-        (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length + (↑q : ℕ) * a⁻¹.toWord.length),
-    ∀ (_ : ∀ (q : Fin 13), (inverseOcc (outOcc ∅ (indicesInv q).rev)).2.1 = FreeGroup.invRev
-      uᵢ),
-    ∀ (_ : ∀ (q : Fin 13), inverseRoot (outOcc ∅ (indicesInv q).rev).2.1 (outRoots ∅
-      (indicesInv q).rev) = cInv),
-    ∀ (_ : (FreeGroup.invRev remainingPower).length < (inverseOcc (outOcc ∅ (indicesInv
-      0).rev)).1.length),
-    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 0).rev)).1.length ≤ (FreeGroup.invRev
-      remainingPower).length + 3 * a⁻¹.toWord.length),
-    ∀ (_ : (inverseOcc (outOcc ∅ (indicesInv 12).rev)).1.length + (FreeGroup.invRev uᵢ).length
-      <
-      (FreeGroup.invRev remainingPower).length + 15 * a⁻¹.toWord.length),
-    ∀ (_ : (FreeGroup.invRev uᵢ).length < a⁻¹.toWord.length + cInv.toWord.length),
-    ∀ (labelPeriodInv : ℕ),
-    ∀ (_ : 0 < labelPeriodInv),
-    ∀ (_ : ∀ (q : Fin 13), (↑(indicesInv q) : ℕ) = (↑(indicesInv 0) : ℕ) + (↑q : ℕ) *
-      labelPeriodInv),
-    ∀ (_ : ∀ (i : Fin No),
-      indicesInv 0 ≤ i →
-        i ≤ indicesInv 11 →
-          ∃ j : Fin No,
-            (↑j : ℕ) = (↑i : ℕ) + labelPeriodInv ∧
-              ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
-      x.1))
-                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).2.1 =
-                  ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev
-      x.1))
-                        (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).2.1 ∧
-                (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
-                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev).2.1
-                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) j.rev) =
-                    (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u)
-                      (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev).2.1
-                      (outRoots ((fun T => Finset.image Fin.rev T) ∅) i.rev) ∧
-                  outLengths j.rev = outLengths i.rev ∧
-                    ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
-      FreeGroup.invRev x.1))
-                            (outOcc ((fun T => Finset.image Fin.rev T) ∅) j.rev)).1.length =
-                      ((fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
-      FreeGroup.invRev x.1))
-                              (outOcc ((fun T => Finset.image Fin.rev T) ∅) i.rev)).1.length +
-                        a⁻¹.toWord.length),
-    ∀ (_ : labelPeriodInv = labelPeriod),
-    ∀ (_ : rightCutInv < No),
-    let rightCut : ℕ := No - (rightCutInv + 1)
-    ∀ (_ : ∀ (j : Fin No), rightCutInv ≤ (↑j.rev : ℕ) ↔ (↑j : ℕ) ≤ rightCut),
-    ∀ (_ : rightCut = No - 1 ∨ ∃ k, (↑(newIndex k) : ℕ) = rightCut),
-    let central : Finset (Fin Kc) := {k | leftCut ≤ (↑(newIndex k) : ℕ) ∧ (↑(newIndex k) : ℕ)
-      ≤ rightCut}
-    let leftOutside : Finset (Fin Kc) := {k ∈ central | (srcOcc ∅ (oldIndex k)).1.length +
-      (srcOcc ∅ (oldIndex k)).2.1.length ≤ L.toWord.length}
-    let rightOutside : Finset (Fin Kc) := {k ∈ central | (srcOcc ∅ (oldIndex k)).2.2.length +
-      (srcOcc ∅ (oldIndex k)).2.1.length ≤ R.toWord.length}
-    ∀ (_ : leftOutside.card ≤ 1),
-    ∀ (_ : rightOutside.card ≤ 1),
-    False
+    statement_bound_the_common_middle_result m n r L R W q a N uᵢ c Ns srcOcc No outLengths
+      outWords outOcc outRoots outSigned outSignedRoots Kc oldIndex newIndex powerPrefix
+      powerSuffix indices labelPeriod anchorLeft anchorRight leftCut
 
 private theorem bound_the_common_middle : statement_bound_the_common_middle := by
   unfold statement_bound_the_common_middle
@@ -4544,6 +4736,201 @@ private theorem bound_the_common_middle : statement_bound_the_common_middle := b
     hSameLabelPeriod hRightCutBound hRightBoundary hCentralCard hIndexOrderInv hLeftBounds
     hRightBoundsInv hRightRev hRightSubCard
 
+private abbrev statement_locate_reflected_scan_result
+    (m n : ℕ)
+    (hm : 2 ≤ m)
+    (hn : Odd n)
+    (hbound : 491 ≤ n)
+    (r : ℕ)
+    (hr : 1 ≤ r)
+    (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) → FreeGroup (Fin m) × FreeGroup (Fin m) ×
+    FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m))
+    (B L W q : FreeGroup (Fin m)) (_ : FreeGroup (Fin m))
+    (hprev' : ∀ i ≤ r
+    + 1 - 1, RankConstructionHypotheses m n i triangles)
+    (Ns : ℕ)
+    (srcLengths : Fin Ns → ℕ)
+    (srcOcc srcSigned : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m
+    × Bool) × List (Fin m × Bool))
+    (srcCost : Fin Ns → Bool →
+    Bool → Bool → ℚ)
+    (srcChoice : ℕ → Bool)
+    (winnerMask : Finset (Fin Ns))
+    (No : ℕ)
+    (outLengths : Fin No → ℕ)
+    (outCores : Fin No → List (Fin m × Bool))
+    (outCoreRoots : Fin No → FreeGroup (Fin m))
+    (outWords : Finset (Fin No) → FreeGroup (Fin m))
+    (outOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool))
+    (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outLeft outRight : Finset (Fin No) → Fin No → List (Fin m × Bool))
+    (outSideOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool))
+    (outSideRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outSigned : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool))
+    (outSignedRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outSignedLeft outSignedRight : Finset (Fin No) → Fin No → List (Fin m × Bool))
+    (outSideCores : Fin No → Bool → List (Fin m × Bool))
+    (outSideCoreRoots : Fin No → Bool → FreeGroup (Fin m))
+    (outCost : Fin No → Bool → Bool → Bool → ℚ)
+    (outInteracts : Fin No → Fin No → Prop)
+    (outAllowedLeft outAllowedRight : Fin No → Bool → Prop)
+    (outMinimum : Fin No → Bool → Bool × Bool)
+    (outCorners : Fin No → Bool → Finset (Fin No))
+    (outChoice : ℕ → Bool)
+    (Kc : ℕ)
+    (oldIndex : Fin Kc → Fin Ns)
+    (newIndex : Fin Kc → Fin No)
+    (frozen : Finset (Fin Ns))
+    (mid : RankRephasedScanSource m n (r + 1) Ns)
+    (hMidSmall : ¬HasLargeRankPower n (r + 1) ((↑n : ℚ) - 123) mid.source)
+    (baseNew : Finset (Fin No))
+    (indices : Fin 13 → Fin No)
+    (last : Fin Ns)
+    (Qlast : FreeGroup (Fin m))
+    : Prop :=
+    ∀ (_ : have inverseOcc := fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
+      FreeGroup.invRev x.1);
+    have inverseRoot := fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u;
+    have mirror := fun T => Finset.image Fin.rev T;
+    RankWinnerComparisonDataHypotheses m n (r + 1) No W⁻¹ (fun j => outLengths j.rev)
+      (fun j => FreeGroup.invRev (outCores j.rev)) (fun j => inverseRoot (outCores j.rev)
+      (outCoreRoots j.rev))
+      (fun T => (outWords (mirror T))⁻¹) (fun T j => inverseOcc (outOcc (mirror T) j.rev))
+      (fun T j => inverseRoot (outOcc (mirror T) j.rev).2.1 (outRoots (mirror T) j.rev))
+      (fun T j => FreeGroup.invRev (outRight (mirror T) j.rev)) (fun T j => FreeGroup.invRev
+      (outLeft (mirror T) j.rev))
+      (fun T j => inverseOcc (outSideOcc (mirror T) j.rev))
+      (fun T j => inverseRoot (outSideOcc (mirror T) j.rev).2.1 (outSideRoots (mirror T)
+      j.rev))
+      (fun T j => inverseOcc (outSigned (mirror T) j.rev))
+      (fun T j => inverseRoot (outSigned (mirror T) j.rev).2.1 (outSignedRoots (mirror T)
+      j.rev))
+      (fun T j => FreeGroup.invRev (outSignedRight (mirror T) j.rev))
+      (fun T j => FreeGroup.invRev (outSignedLeft (mirror T) j.rev)) (fun j b =>
+      FreeGroup.invRev (outSideCores j.rev b))
+      (fun j b => inverseRoot (outSideCores j.rev b) (outSideCoreRoots j.rev b)) (fun j l own
+      q => outCost j.rev q own l)
+      (fun i j => outInteracts i.rev j.rev) (fun j own => outAllowedRight j.rev own) (fun j
+      own => outAllowedLeft j.rev own)
+      (fun j own => ((outMinimum j.rev own).2, (outMinimum j.rev own).1)) fun j own =>
+      Finset.image Fin.rev (outCorners j.rev own)),
+    ∀ (_ : ∀ (i j : Fin Ns), (↑i : ℕ) + 1 = (↑j : ℕ) ∨ (↑j : ℕ) + 1 = (↑i : ℕ) ↔ i ⋖ j ∨ j ⋖
+      i),
+    ∀ (anchorLeft : Fin Kc),
+    ∀ (anchorRight : Fin Kc),
+    ∀ (_ : oldIndex anchorRight = last),
+    ∀ (_ : FreeGroup (Fin m)),
+    ∀ (_ : FreeGroup (Fin m)),
+    ∀ (_ : B⁻¹ ∈ canonicalWords n (r + 1)),
+    ∀ (bad : Finset (Fin Ns)),
+    ∀ (_ : bad.card ≤ 2),
+    ∀ (_ : ∀ (k : Fin Kc), oldIndex k ∉ bad → newIndex k ∈ baseNew → ∀ (l right : Bool), 78 ≤
+      outCost (newIndex k) l false right),
+    ∀ (leftCut : ℕ),
+    ∀ (_ : leftCut = 0 ∨ ∃ endpoint, (↑(newIndex endpoint) : ℕ) = leftCut),
+    ∀ (_ : (Finset.univ.filter (fun k : Fin Kc =>
+        leftCut ≤ (newIndex k).val ∧
+          (srcOcc ∅ (oldIndex k)).1.length + (srcOcc ∅ (oldIndex k)).2.1.length ≤
+            L.toWord.length)).card ≤ 1),
+    ∀ (_ : leftCut ≤ (↑(indices 0) : ℕ) ∨
+      ∃ own',
+        ∃ (ha' : (↑(newIndex anchorLeft) : ℕ) + 1 < No),
+          ∃ t' g' mask' word',
+            RankCertificationScanWordHypotheses m n (r + 1) No outLengths outWords outSigned
+      outSignedRoots
+                (↑(newIndex anchorLeft) : ℕ) t' ha' own'
+                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
+      else 0) g' mask' word' ∧
+              (↑(newIndex anchorLeft) : ℕ) ≤ (↑(indices 0) : ℕ) ∧ leftCut ≤ (↑(newIndex
+      anchorLeft) : ℕ) + t'),
+    let inverseOcc : List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) →
+      List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) := fun x =>
+      (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1)
+    let oldIndexInv : Fin Kc → Fin Ns := fun k => (oldIndex k.rev).rev
+    let newIndexInv : Fin Kc → Fin No := fun k => (newIndex k.rev).rev
+    let winnerMaskInv : Finset (Fin Ns) := Finset.image Fin.rev winnerMask
+    let baseNewInv : Finset (Fin No) := Finset.image Fin.rev baseNew
+    let frozenInv : Finset (Fin Ns) := Finset.image Fin.rev frozen
+    let midInv : RankRephasedScanSource m n (r + 1) Ns := mid.inv hm hn hbound
+      (Nat.succ_le_succ hr) hprev' hMidSmall
+    ∀ (_ : StrictMono oldIndexInv),
+    ∀ (_ : StrictMono newIndexInv),
+    ∀ (_ : ∀ (T : Finset (Fin Kc)) (k : Fin Kc),
+      inverseOcc (srcSigned (Finset.image Fin.rev (frozenInv ∪ Finset.image oldIndexInv T))
+      (oldIndexInv k).rev) =
+        inverseOcc (outSigned (Finset.image Fin.rev (baseNewInv ∆ Finset.image newIndexInv T))
+      (newIndexInv k).rev)),
+    ∀ (_ : ∀ (k : Fin Kc),
+      inverseOcc (srcSigned (Finset.image Fin.rev winnerMaskInv) (oldIndexInv k).rev) =
+        inverseOcc (outOcc ∅ (newIndexInv k).rev)),
+    ∀ (_ : ∀ (k : Fin Kc), oldIndexInv k ∉ frozenInv),
+    ∀ (_ : ∀ (j : Fin Ns), srcLengths j.rev = midInv.lengths j),
+    ∀ (_ : ∀ (T : Finset (Fin Ns)) (j : Fin Ns),
+      inverseOcc (srcSigned (Finset.image Fin.rev T) j.rev) = midInv.signedOcc (frozenInv ∆ T)
+      j),
+    ∀ (_ : ∀ (i : Fin Ns),
+      (∀ (k : Fin Kc), oldIndexInv k ≠ i) → ∃ l q, srcCost i.rev q (if i ∈ frozenInv then true
+      else false) l < 78),
+    ∀ (_ : ∀ (i : Fin No), (∀ (k : Fin Kc), newIndexInv k ≠ i) → ∃ l q, outCost i.rev q false
+      l < 78),
+    ∀ (_ : baseNewInv ⊆ Finset.image newIndexInv Finset.univ),
+    ∀ (_ : ∀ (i : Fin Ns),
+      i ∈ Set.range oldIndexInv ↔
+        78 * srcLengths i.rev ≤ (inverseOcc (srcSigned (Finset.image Fin.rev winnerMaskInv)
+      i.rev)).2.1.length),
+    ∀ (_ : RankWinnerRunHypotheses m n (r + 1) No W⁻¹ (fun j => outLengths j.rev) (fun j =>
+      FreeGroup.invRev (outCores j.rev))
+      (fun j => (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (outCores j.rev)
+      (outCoreRoots j.rev))
+      (fun T => (outWords ((fun T => Finset.image Fin.rev T) T))⁻¹)
+      (fun T j =>
+        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
+          (outOcc ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j =>
+        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (outOcc ((fun T => Finset.image
+      Fin.rev T) T) j.rev).2.1
+          (outRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j => FreeGroup.invRev (outRight ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j => FreeGroup.invRev (outLeft ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j =>
+        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
+          (outSideOcc ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j =>
+        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (outSideOcc ((fun T =>
+      Finset.image Fin.rev T) T) j.rev).2.1
+          (outSideRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j =>
+        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
+          (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j =>
+        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (outSigned ((fun T =>
+      Finset.image Fin.rev T) T) j.rev).2.1
+          (outSignedRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j => FreeGroup.invRev (outSignedRight ((fun T => Finset.image Fin.rev T) T)
+      j.rev))
+      (fun T j => FreeGroup.invRev (outSignedLeft ((fun T => Finset.image Fin.rev T) T)
+      j.rev))
+      (fun j b => FreeGroup.invRev (outSideCores j.rev b))
+      (fun j b => (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (outSideCores j.rev
+      b) (outSideCoreRoots j.rev b))
+      (fun j l own q => outCost j.rev q own l) (fun i j => outInteracts i.rev j.rev)
+      (fun j own => outAllowedRight j.rev own) (fun j own => outAllowedLeft j.rev own)
+      (fun j own => ((outMinimum j.rev own).2, (outMinimum j.rev own).1))
+      (fun j own => Finset.image Fin.rev (outCorners j.rev own)) fun k => if k < No then
+      outChoice (No - (k + 1)) else false),
+    ∀ (_ : (if (↑last.rev : ℕ) < Ns then srcChoice (Ns - ((↑last.rev : ℕ) + 1)) else false) =
+      true),
+    ∀ (_ : last.rev ∈ winnerMaskInv),
+    ∀ (_ : ∀ i ∈ winnerMaskInv, last.rev ≤ i),
+    ∀ (_ : Qlast.toWord.length ≤ (srcOcc ∅ last).2.2.length),
+    ∀ (_ : q.toWord.length < (outOcc ∅ (indices 12)).2.2.length),
+    ∀ (_ : FreeGroup.invRev q.toWord = FreeGroup.invRev Qlast.toWord →
+      (↑(newIndexInv anchorRight.rev) : ℕ) ≤ (↑(indices 12).rev : ℕ)),
+    False
+
 private abbrev statement_locate_reflected_scan : Prop :=
   ∀ (m : ℕ) (n : ℕ) (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (r : ℕ) (hr : 1 ≤ r) (triangles
     : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) → FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -4718,145 +5105,12 @@ private abbrev statement_locate_reflected_scan : Prop :=
       (fun j own => ((srcMinimum j.rev own).2, (srcMinimum j.rev own).1))
       (fun j own => Finset.image Fin.rev (srcCorners j.rev own)) fun k => if k < Ns then
       srcChoice (Ns - (k + 1)) else false),
-    ∀ (_ : have inverseOcc := fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
-      FreeGroup.invRev x.1);
-    have inverseRoot := fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u;
-    have mirror := fun T => Finset.image Fin.rev T;
-    RankWinnerComparisonDataHypotheses m n (r + 1) No W⁻¹ (fun j => outLengths j.rev)
-      (fun j => FreeGroup.invRev (outCores j.rev)) (fun j => inverseRoot (outCores j.rev)
-      (outCoreRoots j.rev))
-      (fun T => (outWords (mirror T))⁻¹) (fun T j => inverseOcc (outOcc (mirror T) j.rev))
-      (fun T j => inverseRoot (outOcc (mirror T) j.rev).2.1 (outRoots (mirror T) j.rev))
-      (fun T j => FreeGroup.invRev (outRight (mirror T) j.rev)) (fun T j => FreeGroup.invRev
-      (outLeft (mirror T) j.rev))
-      (fun T j => inverseOcc (outSideOcc (mirror T) j.rev))
-      (fun T j => inverseRoot (outSideOcc (mirror T) j.rev).2.1 (outSideRoots (mirror T)
-      j.rev))
-      (fun T j => inverseOcc (outSigned (mirror T) j.rev))
-      (fun T j => inverseRoot (outSigned (mirror T) j.rev).2.1 (outSignedRoots (mirror T)
-      j.rev))
-      (fun T j => FreeGroup.invRev (outSignedRight (mirror T) j.rev))
-      (fun T j => FreeGroup.invRev (outSignedLeft (mirror T) j.rev)) (fun j b =>
-      FreeGroup.invRev (outSideCores j.rev b))
-      (fun j b => inverseRoot (outSideCores j.rev b) (outSideCoreRoots j.rev b)) (fun j l own
-      q => outCost j.rev q own l)
-      (fun i j => outInteracts i.rev j.rev) (fun j own => outAllowedRight j.rev own) (fun j
-      own => outAllowedLeft j.rev own)
-      (fun j own => ((outMinimum j.rev own).2, (outMinimum j.rev own).1)) fun j own =>
-      Finset.image Fin.rev (outCorners j.rev own)),
-    ∀ (_ : ∀ (i j : Fin Ns), (↑i : ℕ) + 1 = (↑j : ℕ) ∨ (↑j : ℕ) + 1 = (↑i : ℕ) ↔ i ⋖ j ∨ j ⋖
-      i),
-    ∀ (anchorLeft : Fin Kc),
-    ∀ (anchorRight : Fin Kc),
-    ∀ (_ : oldIndex anchorRight = last),
-    ∀ (_ : FreeGroup (Fin m)),
-    ∀ (_ : FreeGroup (Fin m)),
-    ∀ (_ : B⁻¹ ∈ canonicalWords n (r + 1)),
-    ∀ (bad : Finset (Fin Ns)),
-    ∀ (_ : bad.card ≤ 2),
-    ∀ (_ : ∀ (k : Fin Kc), oldIndex k ∉ bad → newIndex k ∈ baseNew → ∀ (l right : Bool), 78 ≤
-      outCost (newIndex k) l false right),
-    ∀ (leftCut : ℕ),
-    ∀ (_ : leftCut = 0 ∨ ∃ endpoint, (↑(newIndex endpoint) : ℕ) = leftCut),
-    ∀ (_ : (Finset.univ.filter (fun k : Fin Kc =>
-        leftCut ≤ (newIndex k).val ∧
-          (srcOcc ∅ (oldIndex k)).1.length + (srcOcc ∅ (oldIndex k)).2.1.length ≤
-            L.toWord.length)).card ≤ 1),
-    ∀ (_ : leftCut ≤ (↑(indices 0) : ℕ) ∨
-      ∃ own',
-        ∃ (ha' : (↑(newIndex anchorLeft) : ℕ) + 1 < No),
-          ∃ t' g' mask' word',
-            RankCertificationScanWordHypotheses m n (r + 1) No outLengths outWords outSigned
-      outSignedRoots
-                (↑(newIndex anchorLeft) : ℕ) t' ha' own'
-                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
-      else 0) g' mask' word' ∧
-              (↑(newIndex anchorLeft) : ℕ) ≤ (↑(indices 0) : ℕ) ∧ leftCut ≤ (↑(newIndex
-      anchorLeft) : ℕ) + t'),
-    let inverseOcc : List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) →
-      List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool) := fun x =>
-      (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1)
-    let oldIndexInv : Fin Kc → Fin Ns := fun k => (oldIndex k.rev).rev
-    let newIndexInv : Fin Kc → Fin No := fun k => (newIndex k.rev).rev
-    let winnerMaskInv : Finset (Fin Ns) := Finset.image Fin.rev winnerMask
-    let baseNewInv : Finset (Fin No) := Finset.image Fin.rev baseNew
-    let frozenInv : Finset (Fin Ns) := Finset.image Fin.rev frozen
-    let midInv : RankRephasedScanSource m n (r + 1) Ns := mid.inv hm hn hbound
-      (Nat.succ_le_succ hr) hprev' hMidSmall
-    ∀ (_ : StrictMono oldIndexInv),
-    ∀ (_ : StrictMono newIndexInv),
-    ∀ (_ : ∀ (T : Finset (Fin Kc)) (k : Fin Kc),
-      inverseOcc (srcSigned (Finset.image Fin.rev (frozenInv ∪ Finset.image oldIndexInv T))
-      (oldIndexInv k).rev) =
-        inverseOcc (outSigned (Finset.image Fin.rev (baseNewInv ∆ Finset.image newIndexInv T))
-      (newIndexInv k).rev)),
-    ∀ (_ : ∀ (k : Fin Kc),
-      inverseOcc (srcSigned (Finset.image Fin.rev winnerMaskInv) (oldIndexInv k).rev) =
-        inverseOcc (outOcc ∅ (newIndexInv k).rev)),
-    ∀ (_ : ∀ (k : Fin Kc), oldIndexInv k ∉ frozenInv),
-    ∀ (_ : ∀ (j : Fin Ns), srcLengths j.rev = midInv.lengths j),
-    ∀ (_ : ∀ (T : Finset (Fin Ns)) (j : Fin Ns),
-      inverseOcc (srcSigned (Finset.image Fin.rev T) j.rev) = midInv.signedOcc (frozenInv ∆ T)
-      j),
-    ∀ (_ : ∀ (i : Fin Ns),
-      (∀ (k : Fin Kc), oldIndexInv k ≠ i) → ∃ l q, srcCost i.rev q (if i ∈ frozenInv then true
-      else false) l < 78),
-    ∀ (_ : ∀ (i : Fin No), (∀ (k : Fin Kc), newIndexInv k ≠ i) → ∃ l q, outCost i.rev q false
-      l < 78),
-    ∀ (_ : baseNewInv ⊆ Finset.image newIndexInv Finset.univ),
-    ∀ (_ : ∀ (i : Fin Ns),
-      i ∈ Set.range oldIndexInv ↔
-        78 * srcLengths i.rev ≤ (inverseOcc (srcSigned (Finset.image Fin.rev winnerMaskInv)
-      i.rev)).2.1.length),
-    ∀ (_ : RankWinnerRunHypotheses m n (r + 1) No W⁻¹ (fun j => outLengths j.rev) (fun j =>
-      FreeGroup.invRev (outCores j.rev))
-      (fun j => (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (outCores j.rev)
-      (outCoreRoots j.rev))
-      (fun T => (outWords ((fun T => Finset.image Fin.rev T) T))⁻¹)
-      (fun T j =>
-        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
-          (outOcc ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j =>
-        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (outOcc ((fun T => Finset.image
-      Fin.rev T) T) j.rev).2.1
-          (outRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j => FreeGroup.invRev (outRight ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j => FreeGroup.invRev (outLeft ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j =>
-        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
-          (outSideOcc ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j =>
-        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (outSideOcc ((fun T =>
-      Finset.image Fin.rev T) T) j.rev).2.1
-          (outSideRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j =>
-        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
-          (outSigned ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j =>
-        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (outSigned ((fun T =>
-      Finset.image Fin.rev T) T) j.rev).2.1
-          (outSignedRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j => FreeGroup.invRev (outSignedRight ((fun T => Finset.image Fin.rev T) T)
-      j.rev))
-      (fun T j => FreeGroup.invRev (outSignedLeft ((fun T => Finset.image Fin.rev T) T)
-      j.rev))
-      (fun j b => FreeGroup.invRev (outSideCores j.rev b))
-      (fun j b => (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (outSideCores j.rev
-      b) (outSideCoreRoots j.rev b))
-      (fun j l own q => outCost j.rev q own l) (fun i j => outInteracts i.rev j.rev)
-      (fun j own => outAllowedRight j.rev own) (fun j own => outAllowedLeft j.rev own)
-      (fun j own => ((outMinimum j.rev own).2, (outMinimum j.rev own).1))
-      (fun j own => Finset.image Fin.rev (outCorners j.rev own)) fun k => if k < No then
-      outChoice (No - (k + 1)) else false),
-    ∀ (_ : (if (↑last.rev : ℕ) < Ns then srcChoice (Ns - ((↑last.rev : ℕ) + 1)) else false) =
-      true),
-    ∀ (_ : last.rev ∈ winnerMaskInv),
-    ∀ (_ : ∀ i ∈ winnerMaskInv, last.rev ≤ i),
-    ∀ (_ : Qlast.toWord.length ≤ (srcOcc ∅ last).2.2.length),
-    ∀ (_ : q.toWord.length < (outOcc ∅ (indices 12)).2.2.length),
-    ∀ (_ : FreeGroup.invRev q.toWord = FreeGroup.invRev Qlast.toWord →
-      (↑(newIndexInv anchorRight.rev) : ℕ) ≤ (↑(indices 12).rev : ℕ)),
-    False
+    statement_locate_reflected_scan_result m n hm hn hbound r hr triangles B L W q a hprev' Ns
+      srcLengths srcOcc srcSigned srcCost srcChoice winnerMask No outLengths outCores
+      outCoreRoots outWords outOcc outRoots outLeft outRight outSideOcc outSideRoots outSigned
+      outSignedRoots outSignedLeft outSignedRight outSideCores outSideCoreRoots outCost
+      outInteracts outAllowedLeft outAllowedRight outMinimum outCorners outChoice Kc oldIndex
+      newIndex frozen mid hMidSmall baseNew indices last Qlast
 
 private theorem locate_reflected_scan : statement_locate_reflected_scan := by
   unfold statement_locate_reflected_scan
@@ -5058,6 +5312,198 @@ private theorem locate_reflected_scan : statement_locate_reflected_scan := by
     hLabelPeriodInv hIndexInv hMoveInv hSameLabelPeriod hRightCutBound hRightCutLaw
     hRightBoundary hLeftOutsideCard hRightOutsideCard
 
+private abbrev statement_align_right_scan_result
+    (m : ℕ)
+    (n : ℕ)
+    (r : ℕ)
+    (B : FreeGroup (Fin m))
+    (C : FreeGroup
+    (Fin m))
+    (L : FreeGroup (Fin m))
+    (_ : FreeGroup (Fin m))
+    (W : FreeGroup (Fin m))
+    (_ : FreeGroup (Fin m))
+    (_ : FreeGroup (Fin m))
+    (_ : FreeGroup (Fin m))
+    (_ : ℕ)
+    (Ns : ℕ)
+    (srcLengths : Fin Ns → ℕ)
+    (srcCores : Fin Ns → List (Fin m × Bool))
+    (srcCoreRoots : Fin Ns → FreeGroup
+    (Fin m))
+    (srcWords : Finset (Fin Ns) → FreeGroup (Fin m))
+    (srcOcc : Finset (Fin Ns) → Fin Ns
+    → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (srcRoots : Finset (Fin
+    Ns) → Fin Ns → FreeGroup (Fin m))
+    (srcLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool))
+    (srcRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool))
+    (srcSideOcc : Finset (Fin Ns) →
+    Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (srcSideRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m))
+    (srcSigned : Finset (Fin Ns) → Fin Ns → List
+    (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (srcSignedRoots : Finset (Fin
+    Ns) → Fin Ns → FreeGroup (Fin m))
+    (srcSignedLeft : Finset (Fin Ns) → Fin Ns → List (Fin m ×
+    Bool))
+    (srcSignedRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool))
+    (srcSideCores : Fin
+    Ns → Bool → List (Fin m × Bool))
+    (srcSideCoreRoots : Fin Ns → Bool → FreeGroup (Fin m))
+    (srcCost : Fin Ns → Bool → Bool → Bool → ℚ)
+    (srcInteracts : Fin Ns → Fin Ns → Prop)
+    (srcAllowedLeft : Fin Ns → Bool → Prop)
+    (srcAllowedRight : Fin Ns → Bool → Prop)
+    (srcMinimum : Fin Ns → Bool → Bool × Bool)
+    (srcCorners : Fin Ns → Bool → Finset (Fin Ns))
+    (srcChoice : ℕ
+    → Bool)
+    (winnerMask : Finset (Fin Ns))
+    (No : ℕ)
+    (outLengths : Fin No → ℕ)
+    (outCores : Fin No → List (Fin m × Bool))
+    (outCoreRoots : Fin No → FreeGroup (Fin m))
+    (outWords : Finset (Fin No) → FreeGroup (Fin m))
+    (outOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool))
+    (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outLeft : Finset (Fin No) → Fin No → List (Fin m × Bool))
+    (outRight : Finset (Fin No) → Fin No → List (Fin m × Bool))
+    (outSideOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool))
+    (outSideRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outSigned : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool))
+    (outSignedRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outSignedLeft : Finset (Fin No) → Fin No → List (Fin m × Bool))
+    (outSignedRight : Finset (Fin No) → Fin No → List (Fin m × Bool))
+    (outSideCores : Fin No → Bool → List (Fin m × Bool))
+    (outSideCoreRoots : Fin No → Bool → FreeGroup (Fin m))
+    (outCost : Fin No → Bool → Bool → Bool → ℚ)
+    (outInteracts : Fin No → Fin No → Prop)
+    (outAllowedLeft : Fin No → Bool → Prop)
+    (outAllowedRight : Fin No → Bool → Prop)
+    (outMinimum : Fin No → Bool → Bool × Bool)
+    (outCorners : Fin No → Bool → Finset (Fin No))
+    (Kc : ℕ)
+    (oldIndex : Fin Kc → Fin Ns)
+    (newIndex : Fin Kc → Fin No)
+    (baseNew : Finset (Fin No))
+    (indices : Fin 13 → Fin No)
+    (last : Fin Ns)
+    (Qlast : FreeGroup (Fin m))
+    : Prop :=
+    ∀ (_ : RankWinnerRunHypotheses m n (r + 1) Ns C⁻¹ (fun j => srcLengths j.rev) (fun j =>
+      FreeGroup.invRev (srcCores j.rev))
+      (fun j => (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (srcCores j.rev)
+      (srcCoreRoots j.rev))
+      (fun T => (srcWords ((fun T => Finset.image Fin.rev T) T))⁻¹)
+      (fun T j =>
+        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
+          (srcOcc ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j =>
+        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (srcOcc ((fun T => Finset.image
+      Fin.rev T) T) j.rev).2.1
+          (srcRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j => FreeGroup.invRev (srcRight ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j => FreeGroup.invRev (srcLeft ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j =>
+        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
+          (srcSideOcc ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j =>
+        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (srcSideOcc ((fun T =>
+      Finset.image Fin.rev T) T) j.rev).2.1
+          (srcSideRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j =>
+        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
+          (srcSigned ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j =>
+        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (srcSigned ((fun T =>
+      Finset.image Fin.rev T) T) j.rev).2.1
+          (srcSignedRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
+      (fun T j => FreeGroup.invRev (srcSignedRight ((fun T => Finset.image Fin.rev T) T)
+      j.rev))
+      (fun T j => FreeGroup.invRev (srcSignedLeft ((fun T => Finset.image Fin.rev T) T)
+      j.rev))
+      (fun j b => FreeGroup.invRev (srcSideCores j.rev b))
+      (fun j b => (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (srcSideCores j.rev
+      b) (srcSideCoreRoots j.rev b))
+      (fun j l own q => srcCost j.rev q own l) (fun i j => srcInteracts i.rev j.rev)
+      (fun j own => srcAllowedRight j.rev own) (fun j own => srcAllowedLeft j.rev own)
+      (fun j own => ((srcMinimum j.rev own).2, (srcMinimum j.rev own).1))
+      (fun j own => Finset.image Fin.rev (srcCorners j.rev own)) fun k => if k < Ns then
+      srcChoice (Ns - (k + 1)) else false),
+    ∀ (_ : have inverseOcc := fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
+      FreeGroup.invRev x.1);
+    have inverseRoot := fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u;
+    have mirror := fun T => Finset.image Fin.rev T;
+    RankWinnerComparisonDataHypotheses m n (r + 1) No W⁻¹ (fun j => outLengths j.rev)
+      (fun j => FreeGroup.invRev (outCores j.rev)) (fun j => inverseRoot (outCores j.rev)
+      (outCoreRoots j.rev))
+      (fun T => (outWords (mirror T))⁻¹) (fun T j => inverseOcc (outOcc (mirror T) j.rev))
+      (fun T j => inverseRoot (outOcc (mirror T) j.rev).2.1 (outRoots (mirror T) j.rev))
+      (fun T j => FreeGroup.invRev (outRight (mirror T) j.rev)) (fun T j => FreeGroup.invRev
+      (outLeft (mirror T) j.rev))
+      (fun T j => inverseOcc (outSideOcc (mirror T) j.rev))
+      (fun T j => inverseRoot (outSideOcc (mirror T) j.rev).2.1 (outSideRoots (mirror T)
+      j.rev))
+      (fun T j => inverseOcc (outSigned (mirror T) j.rev))
+      (fun T j => inverseRoot (outSigned (mirror T) j.rev).2.1 (outSignedRoots (mirror T)
+      j.rev))
+      (fun T j => FreeGroup.invRev (outSignedRight (mirror T) j.rev))
+      (fun T j => FreeGroup.invRev (outSignedLeft (mirror T) j.rev)) (fun j b =>
+      FreeGroup.invRev (outSideCores j.rev b))
+      (fun j b => inverseRoot (outSideCores j.rev b) (outSideCoreRoots j.rev b)) (fun j l own
+      q => outCost j.rev q own l)
+      (fun i j => outInteracts i.rev j.rev) (fun j own => outAllowedRight j.rev own) (fun j
+      own => outAllowedLeft j.rev own)
+      (fun j own => ((outMinimum j.rev own).2, (outMinimum j.rev own).1)) fun j own =>
+      Finset.image Fin.rev (outCorners j.rev own)),
+    ∀ (_ : ∀ j ∈ winnerMask, j ≤ last),
+    ∀ (_ : ∀ (i j : Fin Ns), (↑i : ℕ) + 1 = (↑j : ℕ) ∨ (↑j : ℕ) + 1 = (↑i : ℕ) ↔ i ⋖ j ∨ j ⋖
+      i),
+    ∀ (anchorLeft : Fin Kc),
+    ∀ (anchorRight : Fin Kc),
+    ∀ (_ : oldIndex anchorRight = last),
+    ∀ (_ : FreeGroup (Fin m)),
+    ∀ (_ : FreeGroup (Fin m)),
+    ∀ (_ : ∀ (L u R : List (Fin m × Bool)),
+      IsMaximalRankOccurrence n (r + 1) (srcWords winnerMask) L u R →
+        ∀ (c : FreeGroup (Fin m)) (K : ℕ),
+          c ^ n ∈ relators n (r + 1) →
+            u <+: (List.replicate K c.toWord).flatten →
+              78 * c.toWord.length ≤ u.length →
+                Qlast.toWord.length ≤ R.length → (srcSigned winnerMask last).2.2.length ≤
+      R.length),
+    ∀ (_ : B⁻¹ ∈ canonicalWords n (r + 1)),
+    ∀ (_ : ∀ (q : Fin 13),
+      IsMaximalRankOccurrence n (r + 1) (srcWords winnerMask) (outOcc ∅ (indices q)).1 (outOcc
+      ∅ (indices q)).2.1
+        (outOcc ∅ (indices q)).2.2),
+    ∀ (bad : Finset (Fin Ns)),
+    ∀ (_ : bad.card ≤ 2),
+    ∀ (_ : ∀ (k : Fin Kc), oldIndex k ∉ bad → newIndex k ∈ baseNew → ∀ (l right : Bool), 78 ≤
+      outCost (newIndex k) l false right),
+    ∀ (leftCut : ℕ),
+    ∀ (_ : leftCut = 0 ∨ ∃ endpoint, (↑(newIndex endpoint) : ℕ) = leftCut),
+    ∀ (_ : (Finset.univ.filter (fun k : Fin Kc =>
+        leftCut ≤ (newIndex k).val ∧
+          (srcOcc ∅ (oldIndex k)).1.length + (srcOcc ∅ (oldIndex k)).2.1.length ≤
+            L.toWord.length)).card ≤ 1),
+    ∀ (_ : leftCut ≤ (↑(indices 0) : ℕ) ∨
+      ∃ own',
+        ∃ (ha' : (↑(newIndex anchorLeft) : ℕ) + 1 < No),
+          ∃ t' g' mask' word',
+            RankCertificationScanWordHypotheses m n (r + 1) No outLengths outWords outSigned
+      outSignedRoots
+                (↑(newIndex anchorLeft) : ℕ) t' ha' own'
+                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
+      else 0) g' mask' word' ∧
+              (↑(newIndex anchorLeft) : ℕ) ≤ (↑(indices 0) : ℕ) ∧ leftCut ≤ (↑(newIndex
+      anchorLeft) : ℕ) + t'),
+    False
+
 private abbrev statement_align_right_scan : Prop :=
   ∀ (m : ℕ) (n : ℕ) (_ : 2 ≤ m) (_ : Odd n) (_ : 491 ≤ n) (r : ℕ) (_ : 1 ≤ r) (triangles : ℕ →
     FreeGroup (Fin m) → FreeGroup (Fin m) → FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup
@@ -5220,115 +5666,14 @@ private abbrev statement_align_right_scan : Prop :=
       (srcRoots ∅ last) Plast Qlast),
     ∀ (_ : q.toWord <:+ Qlast.toWord),
     ∀ (_ : q = R ∨ q = Qlast),
-    ∀ (_ : RankWinnerRunHypotheses m n (r + 1) Ns C⁻¹ (fun j => srcLengths j.rev) (fun j =>
-      FreeGroup.invRev (srcCores j.rev))
-      (fun j => (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (srcCores j.rev)
-      (srcCoreRoots j.rev))
-      (fun T => (srcWords ((fun T => Finset.image Fin.rev T) T))⁻¹)
-      (fun T j =>
-        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
-          (srcOcc ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j =>
-        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (srcOcc ((fun T => Finset.image
-      Fin.rev T) T) j.rev).2.1
-          (srcRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j => FreeGroup.invRev (srcRight ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j => FreeGroup.invRev (srcLeft ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j =>
-        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
-          (srcSideOcc ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j =>
-        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (srcSideOcc ((fun T =>
-      Finset.image Fin.rev T) T) j.rev).2.1
-          (srcSideRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j =>
-        (fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1, FreeGroup.invRev x.1))
-          (srcSigned ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j =>
-        (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (srcSigned ((fun T =>
-      Finset.image Fin.rev T) T) j.rev).2.1
-          (srcSignedRoots ((fun T => Finset.image Fin.rev T) T) j.rev))
-      (fun T j => FreeGroup.invRev (srcSignedRight ((fun T => Finset.image Fin.rev T) T)
-      j.rev))
-      (fun T j => FreeGroup.invRev (srcSignedLeft ((fun T => Finset.image Fin.rev T) T)
-      j.rev))
-      (fun j b => FreeGroup.invRev (srcSideCores j.rev b))
-      (fun j b => (fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u) (srcSideCores j.rev
-      b) (srcSideCoreRoots j.rev b))
-      (fun j l own q => srcCost j.rev q own l) (fun i j => srcInteracts i.rev j.rev)
-      (fun j own => srcAllowedRight j.rev own) (fun j own => srcAllowedLeft j.rev own)
-      (fun j own => ((srcMinimum j.rev own).2, (srcMinimum j.rev own).1))
-      (fun j own => Finset.image Fin.rev (srcCorners j.rev own)) fun k => if k < Ns then
-      srcChoice (Ns - (k + 1)) else false),
-    ∀ (_ : have inverseOcc := fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
-      FreeGroup.invRev x.1);
-    have inverseRoot := fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u;
-    have mirror := fun T => Finset.image Fin.rev T;
-    RankWinnerComparisonDataHypotheses m n (r + 1) No W⁻¹ (fun j => outLengths j.rev)
-      (fun j => FreeGroup.invRev (outCores j.rev)) (fun j => inverseRoot (outCores j.rev)
-      (outCoreRoots j.rev))
-      (fun T => (outWords (mirror T))⁻¹) (fun T j => inverseOcc (outOcc (mirror T) j.rev))
-      (fun T j => inverseRoot (outOcc (mirror T) j.rev).2.1 (outRoots (mirror T) j.rev))
-      (fun T j => FreeGroup.invRev (outRight (mirror T) j.rev)) (fun T j => FreeGroup.invRev
-      (outLeft (mirror T) j.rev))
-      (fun T j => inverseOcc (outSideOcc (mirror T) j.rev))
-      (fun T j => inverseRoot (outSideOcc (mirror T) j.rev).2.1 (outSideRoots (mirror T)
-      j.rev))
-      (fun T j => inverseOcc (outSigned (mirror T) j.rev))
-      (fun T j => inverseRoot (outSigned (mirror T) j.rev).2.1 (outSignedRoots (mirror T)
-      j.rev))
-      (fun T j => FreeGroup.invRev (outSignedRight (mirror T) j.rev))
-      (fun T j => FreeGroup.invRev (outSignedLeft (mirror T) j.rev)) (fun j b =>
-      FreeGroup.invRev (outSideCores j.rev b))
-      (fun j b => inverseRoot (outSideCores j.rev b) (outSideCoreRoots j.rev b)) (fun j l own
-      q => outCost j.rev q own l)
-      (fun i j => outInteracts i.rev j.rev) (fun j own => outAllowedRight j.rev own) (fun j
-      own => outAllowedLeft j.rev own)
-      (fun j own => ((outMinimum j.rev own).2, (outMinimum j.rev own).1)) fun j own =>
-      Finset.image Fin.rev (outCorners j.rev own)),
-    ∀ (_ : ∀ j ∈ winnerMask, j ≤ last),
-    ∀ (_ : ∀ (i j : Fin Ns), (↑i : ℕ) + 1 = (↑j : ℕ) ∨ (↑j : ℕ) + 1 = (↑i : ℕ) ↔ i ⋖ j ∨ j ⋖
-      i),
-    ∀ (anchorLeft : Fin Kc),
-    ∀ (anchorRight : Fin Kc),
-    ∀ (_ : oldIndex anchorRight = last),
-    ∀ (_ : FreeGroup (Fin m)),
-    ∀ (_ : FreeGroup (Fin m)),
-    ∀ (_ : ∀ (L u R : List (Fin m × Bool)),
-      IsMaximalRankOccurrence n (r + 1) (srcWords winnerMask) L u R →
-        ∀ (c : FreeGroup (Fin m)) (K : ℕ),
-          c ^ n ∈ relators n (r + 1) →
-            u <+: (List.replicate K c.toWord).flatten →
-              78 * c.toWord.length ≤ u.length →
-                Qlast.toWord.length ≤ R.length → (srcSigned winnerMask last).2.2.length ≤
-      R.length),
-    ∀ (_ : B⁻¹ ∈ canonicalWords n (r + 1)),
-    ∀ (_ : ∀ (q : Fin 13),
-      IsMaximalRankOccurrence n (r + 1) (srcWords winnerMask) (outOcc ∅ (indices q)).1 (outOcc
-      ∅ (indices q)).2.1
-        (outOcc ∅ (indices q)).2.2),
-    ∀ (bad : Finset (Fin Ns)),
-    ∀ (_ : bad.card ≤ 2),
-    ∀ (_ : ∀ (k : Fin Kc), oldIndex k ∉ bad → newIndex k ∈ baseNew → ∀ (l right : Bool), 78 ≤
-      outCost (newIndex k) l false right),
-    ∀ (leftCut : ℕ),
-    ∀ (_ : leftCut = 0 ∨ ∃ endpoint, (↑(newIndex endpoint) : ℕ) = leftCut),
-    ∀ (_ : (Finset.univ.filter (fun k : Fin Kc =>
-        leftCut ≤ (newIndex k).val ∧
-          (srcOcc ∅ (oldIndex k)).1.length + (srcOcc ∅ (oldIndex k)).2.1.length ≤
-            L.toWord.length)).card ≤ 1),
-    ∀ (_ : leftCut ≤ (↑(indices 0) : ℕ) ∨
-      ∃ own',
-        ∃ (ha' : (↑(newIndex anchorLeft) : ℕ) + 1 < No),
-          ∃ t' g' mask' word',
-            RankCertificationScanWordHypotheses m n (r + 1) No outLengths outWords outSigned
-      outSignedRoots
-                (↑(newIndex anchorLeft) : ℕ) t' ha' own'
-                (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31
-      else 0) g' mask' word' ∧
-              (↑(newIndex anchorLeft) : ℕ) ≤ (↑(indices 0) : ℕ) ∧ leftCut ≤ (↑(newIndex
-      anchorLeft) : ℕ) + t'),
-    False
+    statement_align_right_scan_result m n r B C L R W q a c K Ns srcLengths srcCores
+      srcCoreRoots srcWords srcOcc srcRoots srcLeft srcRight srcSideOcc srcSideRoots srcSigned
+      srcSignedRoots srcSignedLeft srcSignedRight srcSideCores srcSideCoreRoots srcCost
+      srcInteracts srcAllowedLeft srcAllowedRight srcMinimum srcCorners srcChoice winnerMask No
+      outLengths outCores outCoreRoots outWords outOcc outRoots outLeft outRight outSideOcc
+      outSideRoots outSigned outSignedRoots outSignedLeft outSignedRight outSideCores
+      outSideCoreRoots outCost outInteracts outAllowedLeft outAllowedRight outMinimum outCorners
+      Kc oldIndex newIndex baseNew indices last Qlast
 
 private theorem align_right_scan : statement_align_right_scan := by
   unfold statement_align_right_scan
@@ -5512,6 +5857,139 @@ private theorem align_right_scan : statement_align_right_scan := by
     hBaseCoveredInv hRangeInv outRunInv hChoiceLastInv hLastMemInv hLastMinInv hQSourceEnd
     hRightObserved hOriginIfQ
 
+private abbrev statement_contradiction_of_nonempty_winner_boundaries_result
+    (m : ℕ)
+    (n : ℕ)
+    (r : ℕ)
+    (triangles : ℕ →
+    FreeGroup (Fin m) → FreeGroup (Fin m) → FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup
+    (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m))
+    (C : FreeGroup
+    (Fin m))
+    (L : FreeGroup (Fin m))
+    (R : FreeGroup (Fin m))
+    (p : FreeGroup (Fin m))
+    (q : FreeGroup (Fin m))
+    (a : FreeGroup (Fin m))
+    (Ns : ℕ)
+    (srcLengths : Fin Ns → ℕ)
+    (srcCores : Fin Ns → List (Fin m × Bool))
+    (srcCoreRoots : Fin Ns → FreeGroup (Fin m))
+    (srcWords : Finset
+    (Fin Ns) → FreeGroup (Fin m))
+    (srcOcc : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) ×
+    List (Fin m × Bool) × List (Fin m × Bool))
+    (srcRoots : Finset (Fin Ns) → Fin Ns → FreeGroup
+    (Fin m))
+    (srcLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool))
+    (srcRight : Finset (Fin
+    Ns) → Fin Ns → List (Fin m × Bool))
+    (srcSideOcc : Finset (Fin Ns) → Fin Ns → List (Fin m ×
+    Bool) × List (Fin m × Bool) × List (Fin m × Bool))
+    (srcSideRoots : Finset (Fin Ns) → Fin Ns
+    → FreeGroup (Fin m))
+    (srcSigned : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin
+    m × Bool) × List (Fin m × Bool))
+    (srcSignedRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin
+    m))
+    (srcSignedLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool))
+    (srcSignedRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool))
+    (srcSideCores : Fin Ns → Bool → List (Fin m
+    × Bool))
+    (srcSideCoreRoots : Fin Ns → Bool → FreeGroup (Fin m))
+    (srcCost : Fin Ns → Bool →
+    Bool → Bool → ℚ)
+    (srcInteracts : Fin Ns → Fin Ns → Prop)
+    (srcAllowedLeft : Fin Ns → Bool →
+    Prop)
+    (srcAllowedRight : Fin Ns → Bool → Prop)
+    (srcMinimum : Fin Ns → Bool → Bool × Bool)
+    (srcCorners : Fin Ns → Bool → Finset (Fin Ns))
+    (srcChoice : ℕ → Bool)
+    (No : ℕ)
+    (outLengths : Fin No → ℕ)
+    (outOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool))
+    (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m))
+    (outCost : Fin No → Bool → Bool → Bool → ℚ)
+    (indices : Fin 13 → Fin No)
+    : Prop :=
+    ∀ (labelPeriod : ℕ),
+    ∀ (_ : 0 < labelPeriod),
+    ∀ (_ : ∀ (q : Fin 13), (↑(indices q) : ℕ) = (↑(indices 0) : ℕ) + (↑q : ℕ) * labelPeriod),
+    ∀ (_ : ∀ (i : Fin No),
+      indices 0 ≤ i →
+        i ≤ indices 11 →
+          ∃ j : Fin No,
+            (↑j : ℕ) = (↑i : ℕ) + labelPeriod ∧
+              (outOcc ∅ j).2.1 = (outOcc ∅ i).2.1 ∧
+                outRoots ∅ j = outRoots ∅ i ∧
+                  outLengths j = outLengths i ∧ (outOcc ∅ j).1.length = (outOcc ∅ i).1.length
+      + a.toWord.length),
+    ∀ (_ : ∀ (i j : Fin No),
+      (↑j : ℕ) = (↑i : ℕ) + labelPeriod →
+        (↑(indices 0) : ℕ) + 1 ≤ (↑i : ℕ) →
+          (↑i : ℕ) + 1 ≤ (↑(indices 11) : ℕ) → ∀ (l own right : Bool), outCost i l own right =
+      outCost j l own right),
+    ∀ (_ : StrictMono indices),
+    ∀ (D₀ : FreeGroup (Fin m)),
+    ∀ (E₀ : FreeGroup (Fin m)),
+    ∀ (z₀ : List (Fin m × Bool)),
+    ∀ (_ : ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
+      b.toWord).flatten <:+: D₀.toWord),
+    ∀ (_ : ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
+      b.toWord).flatten <:+: E₀.toWord),
+    ∀ (_ : z₀ = [] ∨ ∃ (b : FreeGroup (Fin m)) (count : ℕ), b ^ n ∈ relators n (r + 1) ∧ z₀
+      <+: (List.replicate count b.toWord).flatten),
+    ∀ (_ : C.toWord = L.toWord ++ D₀.toWord ++ z₀ ++ E₀.toWord ++ R.toWord),
+    ∀ (first : Fin Ns),
+    ∀ (last : Fin Ns),
+    ∀ (P : FreeGroup (Fin m)),
+    ∀ (Qfirst : FreeGroup (Fin m)),
+    ∀ (Plast : FreeGroup (Fin m)),
+    ∀ (Qlast : FreeGroup (Fin m)),
+    ∀ (_ : first ∈ (Finset.univ.filter (fun i : Fin Ns => srcChoice i.val = true))),
+    ∀ (_ : last ∈ (Finset.univ.filter (fun i : Fin Ns => srcChoice i.val = true))),
+    ∀ (_ : ∀ k ∈ (Finset.univ.filter (fun i : Fin Ns => srcChoice i.val = true)), first ≤ k ∧
+      k ≤ last),
+    ∀ (_ : RankChosenTurnBoundaryHypotheses (triangles := triangles) m n (r + 1) (srcWords
+      {first}) (srcOcc ∅ first).1 (srcOcc ∅ first).2.1
+      (srcOcc ∅ first).2.2 (srcRoots ∅ first) P Qfirst),
+    ∀ (_ : RankChosenTurnBoundaryHypotheses (triangles := triangles) m n (r + 1) (srcWords
+      {last}) (srcOcc ∅ last).1 (srcOcc ∅ last).2.1 (srcOcc ∅ last).2.2
+      (srcRoots ∅ last) Plast Qlast),
+    ∀ (_ : p.toWord <+: P.toWord),
+    ∀ (_ : p = L ∨ p = P),
+    ∀ (_ : q.toWord <:+ Qlast.toWord),
+    ∀ (_ : q = R ∨ q = Qlast),
+    ∀ (_ : have inverseOcc := fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
+      FreeGroup.invRev x.1);
+    have inverseRoot := fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u;
+    have mirror := fun T => Finset.image Fin.rev T;
+    RankWinnerComparisonDataHypotheses m n (r + 1) Ns C⁻¹ (fun j => srcLengths j.rev)
+      (fun j => FreeGroup.invRev (srcCores j.rev)) (fun j => inverseRoot (srcCores j.rev)
+      (srcCoreRoots j.rev))
+      (fun T => (srcWords (mirror T))⁻¹) (fun T j => inverseOcc (srcOcc (mirror T) j.rev))
+      (fun T j => inverseRoot (srcOcc (mirror T) j.rev).2.1 (srcRoots (mirror T) j.rev))
+      (fun T j => FreeGroup.invRev (srcRight (mirror T) j.rev)) (fun T j => FreeGroup.invRev
+      (srcLeft (mirror T) j.rev))
+      (fun T j => inverseOcc (srcSideOcc (mirror T) j.rev))
+      (fun T j => inverseRoot (srcSideOcc (mirror T) j.rev).2.1 (srcSideRoots (mirror T)
+      j.rev))
+      (fun T j => inverseOcc (srcSigned (mirror T) j.rev))
+      (fun T j => inverseRoot (srcSigned (mirror T) j.rev).2.1 (srcSignedRoots (mirror T)
+      j.rev))
+      (fun T j => FreeGroup.invRev (srcSignedRight (mirror T) j.rev))
+      (fun T j => FreeGroup.invRev (srcSignedLeft (mirror T) j.rev)) (fun j b =>
+      FreeGroup.invRev (srcSideCores j.rev b))
+      (fun j b => inverseRoot (srcSideCores j.rev b) (srcSideCoreRoots j.rev b)) (fun j l own
+      q => srcCost j.rev q own l)
+      (fun i j => srcInteracts i.rev j.rev) (fun j own => srcAllowedRight j.rev own) (fun j
+      own => srcAllowedLeft j.rev own)
+      (fun j own => ((srcMinimum j.rev own).2, (srcMinimum j.rev own).1)) fun j own =>
+      Finset.image Fin.rev (srcCorners j.rev own)),
+    False
+
 private abbrev statement_contradiction_of_nonempty_winner_boundaries : Prop :=
   ∀ (m : ℕ) (n : ℕ) (_ : 2 ≤ m) (_ : Odd n) (_ : 491 ≤ n) (r : ℕ) (_ : 1 ≤ r) (triangles : ℕ →
     FreeGroup (Fin m) → FreeGroup (Fin m) → FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup
@@ -5643,81 +6121,11 @@ private abbrev statement_contradiction_of_nonempty_winner_boundaries : Prop :=
       a.toWord.length),
     ∀ (_ : (outOcc ∅ (indices 12)).1.length + uᵢ.length < powerPrefix.length + N *
       a.toWord.length),
-    ∀ (labelPeriod : ℕ),
-    ∀ (_ : 0 < labelPeriod),
-    ∀ (_ : ∀ (q : Fin 13), (↑(indices q) : ℕ) = (↑(indices 0) : ℕ) + (↑q : ℕ) * labelPeriod),
-    ∀ (_ : ∀ (i : Fin No),
-      indices 0 ≤ i →
-        i ≤ indices 11 →
-          ∃ j : Fin No,
-            (↑j : ℕ) = (↑i : ℕ) + labelPeriod ∧
-              (outOcc ∅ j).2.1 = (outOcc ∅ i).2.1 ∧
-                outRoots ∅ j = outRoots ∅ i ∧
-                  outLengths j = outLengths i ∧ (outOcc ∅ j).1.length = (outOcc ∅ i).1.length
-      + a.toWord.length),
-    ∀ (_ : ∀ (i j : Fin No),
-      (↑j : ℕ) = (↑i : ℕ) + labelPeriod →
-        (↑(indices 0) : ℕ) + 1 ≤ (↑i : ℕ) →
-          (↑i : ℕ) + 1 ≤ (↑(indices 11) : ℕ) → ∀ (l own right : Bool), outCost i l own right =
-      outCost j l own right),
-    ∀ (_ : StrictMono indices),
-    ∀ (D₀ : FreeGroup (Fin m)),
-    ∀ (E₀ : FreeGroup (Fin m)),
-    ∀ (z₀ : List (Fin m × Bool)),
-    ∀ (_ : ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
-      b.toWord).flatten <:+: D₀.toWord),
-    ∀ (_ : ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
-      b.toWord).flatten <:+: E₀.toWord),
-    ∀ (_ : z₀ = [] ∨ ∃ (b : FreeGroup (Fin m)) (count : ℕ), b ^ n ∈ relators n (r + 1) ∧ z₀
-      <+: (List.replicate count b.toWord).flatten),
-    ∀ (_ : C.toWord = L.toWord ++ D₀.toWord ++ z₀ ++ E₀.toWord ++ R.toWord),
-    ∀ (first : Fin Ns),
-    ∀ (last : Fin Ns),
-    ∀ (P : FreeGroup (Fin m)),
-    ∀ (Qfirst : FreeGroup (Fin m)),
-    ∀ (Plast : FreeGroup (Fin m)),
-    ∀ (Qlast : FreeGroup (Fin m)),
-    ∀ (_ : first ∈ (Finset.univ.filter (fun i : Fin Ns => srcChoice i.val = true))),
-    ∀ (_ : last ∈ (Finset.univ.filter (fun i : Fin Ns => srcChoice i.val = true))),
-    ∀ (_ : ∀ k ∈ (Finset.univ.filter (fun i : Fin Ns => srcChoice i.val = true)), first ≤ k ∧
-      k ≤ last),
-    ∀ (_ : RankChosenTurnBoundaryHypotheses (triangles := triangles) m n (r + 1) (srcWords
-      {first}) (srcOcc ∅ first).1 (srcOcc ∅ first).2.1
-      (srcOcc ∅ first).2.2 (srcRoots ∅ first) P Qfirst),
-    ∀ (_ : RankChosenTurnBoundaryHypotheses (triangles := triangles) m n (r + 1) (srcWords
-      {last}) (srcOcc ∅ last).1 (srcOcc ∅ last).2.1 (srcOcc ∅ last).2.2
-      (srcRoots ∅ last) Plast Qlast),
-    ∀ (_ : p.toWord <+: P.toWord),
-    ∀ (_ : p = L ∨ p = P),
-    ∀ (_ : q.toWord <:+ Qlast.toWord),
-    ∀ (_ : q = R ∨ q = Qlast),
-    ∀ (_ : have inverseOcc := fun x => (FreeGroup.invRev x.2.2, FreeGroup.invRev x.2.1,
-      FreeGroup.invRev x.1);
-    have inverseRoot := fun u a => (FreeGroup.mk u)⁻¹ * a⁻¹ * FreeGroup.mk u;
-    have mirror := fun T => Finset.image Fin.rev T;
-    RankWinnerComparisonDataHypotheses m n (r + 1) Ns C⁻¹ (fun j => srcLengths j.rev)
-      (fun j => FreeGroup.invRev (srcCores j.rev)) (fun j => inverseRoot (srcCores j.rev)
-      (srcCoreRoots j.rev))
-      (fun T => (srcWords (mirror T))⁻¹) (fun T j => inverseOcc (srcOcc (mirror T) j.rev))
-      (fun T j => inverseRoot (srcOcc (mirror T) j.rev).2.1 (srcRoots (mirror T) j.rev))
-      (fun T j => FreeGroup.invRev (srcRight (mirror T) j.rev)) (fun T j => FreeGroup.invRev
-      (srcLeft (mirror T) j.rev))
-      (fun T j => inverseOcc (srcSideOcc (mirror T) j.rev))
-      (fun T j => inverseRoot (srcSideOcc (mirror T) j.rev).2.1 (srcSideRoots (mirror T)
-      j.rev))
-      (fun T j => inverseOcc (srcSigned (mirror T) j.rev))
-      (fun T j => inverseRoot (srcSigned (mirror T) j.rev).2.1 (srcSignedRoots (mirror T)
-      j.rev))
-      (fun T j => FreeGroup.invRev (srcSignedRight (mirror T) j.rev))
-      (fun T j => FreeGroup.invRev (srcSignedLeft (mirror T) j.rev)) (fun j b =>
-      FreeGroup.invRev (srcSideCores j.rev b))
-      (fun j b => inverseRoot (srcSideCores j.rev b) (srcSideCoreRoots j.rev b)) (fun j l own
-      q => srcCost j.rev q own l)
-      (fun i j => srcInteracts i.rev j.rev) (fun j own => srcAllowedRight j.rev own) (fun j
-      own => srcAllowedLeft j.rev own)
-      (fun j own => ((srcMinimum j.rev own).2, (srcMinimum j.rev own).1)) fun j own =>
-      Finset.image Fin.rev (srcCorners j.rev own)),
-    False
+    statement_contradiction_of_nonempty_winner_boundaries_result m n r triangles C L R p q a Ns
+      srcLengths srcCores srcCoreRoots srcWords srcOcc srcRoots srcLeft srcRight srcSideOcc
+      srcSideRoots srcSigned srcSignedRoots srcSignedLeft srcSignedRight srcSideCores
+      srcSideCoreRoots srcCost srcInteracts srcAllowedLeft srcAllowedRight srcMinimum srcCorners
+      srcChoice No outLengths outOcc outRoots outCost indices
 
 private theorem contradiction_of_nonempty_winner_boundaries :
     statement_contradiction_of_nonempty_winner_boundaries := by
@@ -6364,6 +6772,588 @@ theorem rank_product_winner_middle_periodic_shift_count_le_eleven_via_actual_sca
     hNewMarginal hMissingNeighbour X₀ Y₀ hWholePower haPositive hSharp indices hPositions
     hBodies hRoots hFirstInside hFirstNear hLastFifteen hLastInside
 
+section
+
+namespace rank_prefix_winner_middle_periodic_shift_count_le_eleven_via_actual_scan
+
+variable
+    (_hnormal : RankNormalizationHypotheses m n (r + 1))
+    (_hproducts : RankProductGeometryHypotheses m n (r + 1) triangles)
+    (hset : RankCanonicalSetHypotheses m n (r + 1))
+    (A a p₀ e₁ e₃ W p M₁ M₃ : FreeGroup (Fin m)) (hA : A ∈ canonicalWords n (r + 1))
+    (ha : a.toWord <+: A.toWord)
+    (hboundary : RankPrefixBoundaryHypotheses m n r a p₀ e₁ e₃)
+    (hwinner : IsRankWinnerOutput n (r + 1) (rankCanonicalForm n r a) W)
+    (hframe : RankMaximalPrefixFrameHypotheses m a p₀ W p M₁ M₃)
+    (b : FreeGroup (Fin m)) (hb : IsPrimitive b)
+    (hnot : b ^ n ∉ (⋃ i ≤ r + 1, relators n i)) (N : ℕ)
+    (hpower : (List.replicate N b.toWord).flatten <:+: M₃.toWord)
+    (hcyclic : IsCyclicallyCanonical n r b) (hN : 15 ≤ N)
+    (Lᵢ uᵢ Rᵢ : List (Fin m × Bool)) (hL : Lᵢ ≠ []) (hR : Rᵢ ≠ [])
+    (hmax : IsMaximalRankOccurrence n (r + 1) (b ^ N) Lᵢ uᵢ Rᵢ)
+    (c : FreeGroup (Fin m)) (K : ℕ) (hrel : c ^ n ∈ relators n (r + 1))
+    (hperiod : uᵢ <+: (List.replicate K c.toWord).flatten)
+    (hlong : 78 * c.toWord.length ≤ uᵢ.length)
+    (S : Finset ℕ) (hS : S = ((Finset.range N).filter (fun k =>
+      0 < Lᵢ.length % b.toWord.length + k * b.toWord.length ∧
+        Lᵢ.length % b.toWord.length + k * b.toWord.length + uᵢ.length <
+          N * b.toWord.length)))
+
+private abbrev ClosedPrefixScanConstraints : Prop :=
+    let C : FreeGroup (Fin m) := rankCanonicalForm n r a
+    ∀ (_ : ∀ i ≤ r + 1 - 1, RankCoreHypotheses m n i triangles),
+    ∀ (Ns : ℕ),
+    ∀ (srcLengths : Fin Ns → ℕ),
+    ∀ (srcCores : Fin Ns → List (Fin m × Bool)),
+    ∀ (srcCoreRoots : Fin Ns → FreeGroup (Fin m)),
+    ∀ (srcWords : Finset (Fin Ns) → FreeGroup (Fin m)),
+    ∀ (srcOcc : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)),
+    ∀ (srcRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
+    ∀ (srcLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
+    ∀ (srcRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
+    ∀ (srcSideOcc : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool)),
+    ∀ (srcSideRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
+    ∀ (srcSigned : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)),
+    ∀ (srcSignedRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
+    ∀ (srcSignedLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
+    ∀ (srcSignedRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
+    ∀ (srcSideCores : Fin Ns → Bool → List (Fin m × Bool)),
+    ∀ (srcSideCoreRoots : Fin Ns → Bool → FreeGroup (Fin m)),
+    ∀ (srcCost : Fin Ns → Bool → Bool → Bool → ℚ),
+    ∀ (srcInteracts : Fin Ns → Fin Ns → Prop),
+    ∀ (srcAllowedLeft : Fin Ns → Bool → Prop),
+    ∀ (srcAllowedRight : Fin Ns → Bool → Prop),
+    ∀ (srcMinimum : Fin Ns → Bool → Bool × Bool),
+    ∀ (srcCorners : Fin Ns → Bool → Finset (Fin Ns)),
+    ∀ (srcChoice : ℕ → Bool),
+    ∀ (_ : RankWinnerRunHypotheses m n (r + 1) Ns C srcLengths srcCores srcCoreRoots srcWords
+      srcOcc srcRoots srcLeft srcRight
+      srcSideOcc srcSideRoots srcSigned srcSignedRoots srcSignedLeft srcSignedRight
+      srcSideCores srcSideCoreRoots srcCost
+      srcInteracts srcAllowedLeft srcAllowedRight srcMinimum srcCorners srcChoice),
+    let winnerMask : Finset (Fin Ns) := {j | srcChoice (↑j : ℕ) = true}
+    ∀ (hNonempty : winnerMask.Nonempty),
+    let first : Fin Ns := winnerMask.min' hNonempty
+    ∀ (No : ℕ),
+    ∀ (outLengths : Fin No → ℕ),
+    ∀ (outCores : Fin No → List (Fin m × Bool)),
+    ∀ (outCoreRoots : Fin No → FreeGroup (Fin m)),
+    ∀ (outWords : Finset (Fin No) → FreeGroup (Fin m)),
+    ∀ (outOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)),
+    ∀ (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
+    ∀ (outLeft : Finset (Fin No) → Fin No → List (Fin m × Bool)),
+    ∀ (outRight : Finset (Fin No) → Fin No → List (Fin m × Bool)),
+    ∀ (outSideOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool)),
+    ∀ (outSideRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
+    ∀ (outSigned : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)),
+    ∀ (outSignedRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
+    ∀ (outSignedLeft : Finset (Fin No) → Fin No → List (Fin m × Bool)),
+    ∀ (outSignedRight : Finset (Fin No) → Fin No → List (Fin m × Bool)),
+    ∀ (outSideCores : Fin No → Bool → List (Fin m × Bool)),
+    ∀ (outSideCoreRoots : Fin No → Bool → FreeGroup (Fin m)),
+    ∀ (outCost : Fin No → Bool → Bool → Bool → ℚ),
+    ∀ (outInteracts : Fin No → Fin No → Prop),
+    ∀ (outAllowedLeft : Fin No → Bool → Prop),
+    ∀ (outAllowedRight : Fin No → Bool → Prop),
+    ∀ (outMinimum : Fin No → Bool → Bool × Bool),
+    ∀ (outCorners : Fin No → Bool → Finset (Fin No)),
+    ∀ (outChoice : ℕ → Bool),
+    ∀ (_ : RankWinnerRunHypotheses m n (r + 1) No W outLengths outCores outCoreRoots outWords
+      outOcc outRoots outLeft outRight
+      outSideOcc outSideRoots outSigned outSignedRoots outSignedLeft outSignedRight
+      outSideCores outSideCoreRoots outCost
+      outInteracts outAllowedLeft outAllowedRight outMinimum outCorners outChoice),
+    ∀ (Kc : ℕ),
+    ∀ (oldIndex : Fin Kc → Fin Ns),
+    ∀ (newIndex : Fin Kc → Fin No),
+    ∀ (baseNew : Finset (Fin No)),
+    ∀ (_ : StrictMono oldIndex),
+    ∀ (_ : StrictMono newIndex),
+    ∀ (_ : ∀ (T : Finset (Fin Kc)),
+      srcWords (Finset.image oldIndex T) = outWords (baseNew ∆ Finset.image newIndex T) ∧
+        ∀ (k : Fin Kc),
+          srcSigned (Finset.image oldIndex T) (oldIndex k) = outSigned (baseNew ∆ Finset.image
+      newIndex T) (newIndex k) ∧
+            srcSignedRoots (Finset.image oldIndex T) (oldIndex k) =
+              outSignedRoots (baseNew ∆ Finset.image newIndex T) (newIndex k)),
+    ∀ (_ : ∀ (k : Fin Kc), srcLengths (oldIndex k) = outLengths (newIndex k)),
+    ∀ (_ : ∀ (i : Fin Ns), (∀ (k : Fin Kc), oldIndex k ≠ i) → ∃ l q, srcCost i l false q <
+      78),
+    ∀ (_ : ∀ (i : Fin No), (∀ (k : Fin Kc), newIndex k ≠ i) → ∃ l q, outCost i l false q <
+      78),
+    ∀ (_ : ∀ (i : Fin Ns), i ∈ Set.range oldIndex ↔ 78 * srcLengths i ≤ (srcSigned winnerMask
+      i).2.1.length),
+    ∀ (_ : baseNew ⊆ Finset.image newIndex Finset.univ),
+    ∀ (anchor : Fin Kc),
+    ∀ (_ : oldIndex anchor = first),
+    ∀ (_ : ∀ (endpoint : Fin Kc),
+      (∀ (k : Fin Kc), endpoint < k → (↑(oldIndex k) : ℕ) = Ns - 1) → No ≤ (↑(newIndex
+      endpoint) : ℕ) + 5),
+    ∀ (X₀ : List (Fin m × Bool)),
+    ∀ (Y₀ : List (Fin m × Bool)),
+    let powerPrefix : List (Fin m × Bool) := p.toWord ++ X₀
+    ∀ (_ : W.toWord = powerPrefix ++ (List.replicate N b.toWord).flatten ++ Y₀),
+    ∀ (_ : FreeGroup (Fin m)),
+    ∀ (_ : FreeGroup (Fin m)),
+    ∀ (_ : List (Fin m × Bool)),
+    ∀ (_ : (outOcc ∅ (newIndex anchor)).1.length ≤ powerPrefix.length + 2 * b.toWord.length),
+    let phase : ℕ := Lᵢ.length % b.toWord.length
+    ∀ (_ : phase < b.toWord.length),
+    ∀ (_ : ∀ k ∈ S,
+      k < N ∧
+        0 < phase + k * b.toWord.length ∧
+          phase + k * b.toWord.length + uᵢ.length < N * b.toWord.length ∧
+            ∃ j, (outOcc ∅ j).2.1 = uᵢ ∧ (outOcc ∅ j).1.length = powerPrefix.length + phase +
+      k * b.toWord.length),
+    ∀ (_ : (∀ (k : Fin Kc), anchor < k → (↑(oldIndex k) : ℕ) = Ns - 1) → S.card ≤ 11),
+    ∀ (_ : ¬Ns ≤ (↑first : ℕ) + 2),
+    ∀ (_ : 3 ≤ Ns),
+    let owner : Fin Ns := ⟨Ns - 2, (by omega)⟩
+    ∀ (hFirstBefore : first < owner),
+    ∀ (hKN : (↑owner : ℕ) + 1 ≤ Ns),
+    ∀ (_ : Fin.castLE hKN (Fin.last (↑owner : ℕ)) = owner),
+    let earlier : Fin (↑owner : ℕ) := ⟨(↑first : ℕ), hFirstBefore⟩
+    ∀ (own : Bool),
+    ∀ (hStart : (↑earlier : ℕ) + 1 < Ns),
+    ∀ (t : ℕ),
+    ∀ (gChoice : ℕ → Bool),
+    ∀ (scanMask : Finset (Fin Ns)),
+    ∀ (scanWord : FreeGroup (Fin m)),
+    ∀ (hScan : RankCertificationScanWordHypotheses m n (r + 1) Ns srcLengths srcWords srcSigned
+      srcSignedRoots (↑earlier : ℕ) t hStart
+      own (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31 else
+      0) gChoice scanMask scanWord),
+    ∀ (_ : ∀ (i k : Fin Ns), i ⋖ k → (↑earlier : ℕ) ≤ (↑i : ℕ) → (↑k : ℕ) ≤ (↑earlier : ℕ) + t
+      → srcInteracts i k),
+    ∀ (_ : (↑owner : ℕ) + 1 ≤ (↑earlier : ℕ) + t + 1),
+    ∀ (_ : ∀ (q : ℕ),
+      1 ≤ q →
+        ∀ (hqt : q < t) (T : Finset (Fin Ns)),
+          78 * (srcSignedRoots T
+            ⟨(↑earlier : ℕ) + q, (Nat.add_lt_add_left hqt _).trans
+                hScan.end_bound⟩).toWord.length ≤
+              (srcSigned T
+                ⟨(↑earlier : ℕ) + q, (Nat.add_lt_add_left hqt _).trans
+                    hScan.end_bound⟩).2.1.length),
+    ∀ (_ : Ns - 2 ≤ (↑first : ℕ) + t),
+    S.card ≤ 11
+
+include m n hm hn hbound r hr triangles a W p b hb hnot N hcyclic hN Lᵢ uᵢ c S in
+private theorem contradiction_of_closed_prefix :
+    ClosedPrefixScanConstraints m n r triangles a W p b N Lᵢ uᵢ c S := by
+  unfold ClosedPrefixScanConstraints
+  classical
+  intro C hcores Ns srcLengths srcCores srcCoreRoots srcWords srcOcc srcRoots srcLeft srcRight
+    srcSideOcc srcSideRoots srcSigned srcSignedRoots srcSignedLeft srcSignedRight srcSideCores
+    srcSideCoreRoots srcCost srcInteracts srcAllowedLeft srcAllowedRight srcMinimum srcCorners
+    srcChoice srcRun winnerMask hNonempty first No outLengths outCores outCoreRoots outWords
+    outOcc outRoots outLeft outRight outSideOcc outSideRoots outSigned outSignedRoots
+    outSignedLeft outSignedRight outSideCores outSideCoreRoots outCost outInteracts
+    outAllowedLeft outAllowedRight outMinimum outCorners outChoice outRun Kc oldIndex newIndex
+    baseNew hOldOrder hNewOrder hCube hPeriods hOldMarginal hNewMarginal hRange hBaseCovered
+    anchor hAnchor hTailFor X₀ Y₀ powerPrefix hWholePower P Q capLeft hOrigin phase hPhase
+    hPositionData hCountWithoutEscapingScan hNearEnd hNs owner hFirstBefore hKN hOwner earlier
+    own hStart t gChoice scanMask scanWord hScan hEssential hOwnerReached hProperLong hReached
+  let nextSource : Fin Ns := ⟨(↑first : ℕ) + 1, hStart⟩
+  have hInitialCover : first ⋖ nextSource := by
+    rw [Fin.covBy_iff, Nat.covBy_iff_add_one_eq]
+  by_cases hNextCommon : ∃ next, oldIndex next = nextSource
+  · obtain ⟨next, hNextMap⟩ := hNextCommon
+    have hOldCover : oldIndex anchor ⋖ oldIndex next := by
+      rw [hAnchor, hNextMap]
+      exact hInitialCover
+    have hInitialEdge : srcInteracts (oldIndex anchor) (oldIndex next) := by
+      rw [hAnchor, hNextMap]
+      apply hEssential first nextSource hInitialCover
+      · exact le_rfl
+      · have htPos := hScan.end_pos
+        dsimp only [nextSource]
+        omega
+    have hOldLocal (T : Finset (Fin Ns)) (i j : Fin Ns) (hne : i ≠ j)
+        (hNonadjacent : ¬(i.val + 1 = j.val ∨ j.val + 1 = i.val)) :
+        (srcSigned (if i ∈ T then T.erase i else insert i T) j).2.1.length =
+          (srcSigned T j).2.1.length :=
+      congrArg List.length ((rank_certification_signed_toggle_transport srcRun.signed T i j
+          hne).noninteracting hNonadjacent).1
+    obtain ⟨hStart', t', g', mask', W', hOutputScan, _hOutputEdges, Lc, endpoint,
+        hLc, hOldEndpoint, hNewEndpoint, hNewLength, hDropped⟩ :=
+      prepared_output_scan_of_actual_source_scan hOldOrder hNewOrder
+        (fun T k => ((hCube T).2 k).1) hPeriods hOldMarginal hNewMarginal hBaseCovered
+        srcRun.tables outRun.tables hOldLocal srcRun.signed outRun.signed
+        srcInteracts srcAllowedLeft srcAllowedRight outInteracts outAllowedLeft outAllowedRight
+        srcRun.policy outRun.policy hbound anchor next hOldCover hInitialEdge
+        (ha := by simpa only [hAnchor, earlier] using hStart)
+        (hScan := by
+          have hScanCopy := hScan
+          simp only [hAnchor, earlier] at hScanCopy ⊢
+          exact hScanCopy)
+    rw [hAnchor] at hOldEndpoint hDropped
+    have hOnlyLast (k : Fin Kc) (hk : endpoint < k) : (oldIndex k).val = Ns - 1 := by
+      have hOrder := hOldOrder hk
+      change (oldIndex endpoint).val < (oldIndex k).val at hOrder
+      have hBound := (oldIndex k).isLt
+      rcases hLc with hSame | hDrop
+      · omega
+      · have hMissing := hDropped hDrop k
+        omega
+    have hTail := hTailFor endpoint hOnlyLast
+    have hEndpoint : (newIndex endpoint).val ≤ (newIndex anchor).val + t' := by
+      rcases hNewLength with hSame | hExtra <;> omega
+    have hCount := prepared_prefix_periodic_count_of_scan_and_short_tail hm hn hbound
+      (by omega : 0 < r + 1) hcores outRun.family outRun.original_upper outRun.signed
+          outRun.tables hOutputScan
+      b hb hcyclic.cyclicallyReduced hnot powerPrefix Y₀ N hN hWholePower
+      uᵢ phase S hPhase hPositionData hOrigin (newIndex endpoint) hEndpoint hTail
+    omega
+  · have hNotCommon (k : Fin Kc) : (oldIndex k).val ≠ first.val + 1 := by
+      intro heq
+      exact hNextCommon ⟨k, Fin.ext heq⟩
+    have htOne : t = 1 := by
+      by_contra hnot
+      have htPos := hScan.end_pos
+      have htLong : 1 < t := by omega
+      have hLong := hProperLong 1 (by omega) htLong winnerMask
+      change 78 * (srcSignedRoots winnerMask nextSource).toWord.length ≤
+        (srcSigned winnerMask nextSource).2.1.length at hLong
+      rw [(srcRun.signed.side winnerMask nextSource).period_length] at hLong
+      obtain ⟨k, hk⟩ := (hRange nextSource).mpr hLong
+      exact hNotCommon k (congrArg Fin.val hk)
+    apply hCountWithoutEscapingScan
+    intro k hk
+    have hOrder := hOldOrder hk
+    change (oldIndex anchor).val < (oldIndex k).val at hOrder
+    rw [hAnchor] at hOrder
+    have hBound := (oldIndex k).isLt
+    have hNot := hNotCommon k
+    omega
+
+private abbrev InitialCoverageScanConstraints : Prop :=
+    let C : FreeGroup (Fin m) := rankCanonicalForm n r a
+    ∀ (_ : ∀ i ≤ r + 1 - 1, RankConstructionHypotheses m n i triangles),
+    ∀ (_ : ∀ i ≤ r + 1 - 1, RankCoreHypotheses m n i triangles),
+    ∀ (Ns : ℕ),
+    ∀ (srcLengths : Fin Ns → ℕ),
+    ∀ (srcCores : Fin Ns → List (Fin m × Bool)),
+    ∀ (srcCoreRoots : Fin Ns → FreeGroup (Fin m)),
+    ∀ (srcWords : Finset (Fin Ns) → FreeGroup (Fin m)),
+    ∀ (srcOcc : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)),
+    ∀ (srcRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
+    ∀ (srcLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
+    ∀ (srcRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
+    ∀ (srcSideOcc : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool)),
+    ∀ (srcSideRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
+    ∀ (srcSigned : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)),
+    ∀ (srcSignedRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
+    ∀ (srcSignedLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
+    ∀ (srcSignedRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
+    ∀ (srcSideCores : Fin Ns → Bool → List (Fin m × Bool)),
+    ∀ (srcSideCoreRoots : Fin Ns → Bool → FreeGroup (Fin m)),
+    ∀ (srcCost : Fin Ns → Bool → Bool → Bool → ℚ),
+    ∀ (srcInteracts : Fin Ns → Fin Ns → Prop),
+    ∀ (srcAllowedLeft : Fin Ns → Bool → Prop),
+    ∀ (srcAllowedRight : Fin Ns → Bool → Prop),
+    ∀ (srcMinimum : Fin Ns → Bool → Bool × Bool),
+    ∀ (srcCorners : Fin Ns → Bool → Finset (Fin Ns)),
+    ∀ (srcChoice : ℕ → Bool),
+    ∀ (_ : RankWinnerRunHypotheses m n (r + 1) Ns C srcLengths srcCores srcCoreRoots srcWords
+      srcOcc srcRoots srcLeft srcRight
+      srcSideOcc srcSideRoots srcSigned srcSignedRoots srcSignedLeft srcSignedRight
+      srcSideCores srcSideCoreRoots srcCost
+      srcInteracts srcAllowedLeft srcAllowedRight srcMinimum srcCorners srcChoice),
+    let winnerMask : Finset (Fin Ns) := {j | srcChoice (↑j : ℕ) = true}
+    ∀ (_ : W = srcWords winnerMask),
+    ∀ (_ : (srcWords ∅).toWord = p₀.toWord ++ e₃.toWord),
+    ∀ (_ : ∀ (j : Fin Ns),
+      IsMaximalRankOccurrence n (r + 1) (srcWords ∅) (srcOcc ∅ j).1 (srcOcc ∅ j).2.1 (srcOcc ∅
+      j).2.2 ∧
+        srcRoots ∅ j ^ n ∈ relators n (r + 1) ∧
+          ∃ K,
+            (srcOcc ∅ j).2.1 <+: (List.replicate K (srcRoots ∅ j).toWord).flatten ∧
+              78 * (srcRoots ∅ j).toWord.length ≤ (srcOcc ∅ j).2.1.length),
+    ∀ (_ : ∀ (i : Fin Ns), (srcOcc ∅ i).1.length < p₀.toWord.length),
+    ∀ (_ : ∀ (i j : Fin Ns), i < j → (srcOcc ∅ i).1.length + (srcOcc ∅ i).2.1.length <
+      p₀.toWord.length),
+    ∀ (hNonempty : winnerMask.Nonempty),
+    let first : Fin Ns := winnerMask.min' hNonempty
+    ∀ (_ : first ∈ winnerMask),
+    ∀ (_ : ∀ j ∈ winnerMask, first ≤ j),
+    ∀ (No : ℕ),
+    ∀ (outLengths : Fin No → ℕ),
+    ∀ (outCores : Fin No → List (Fin m × Bool)),
+    ∀ (outCoreRoots : Fin No → FreeGroup (Fin m)),
+    ∀ (outWords : Finset (Fin No) → FreeGroup (Fin m)),
+    ∀ (outOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)),
+    ∀ (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
+    ∀ (outLeft : Finset (Fin No) → Fin No → List (Fin m × Bool)),
+    ∀ (outRight : Finset (Fin No) → Fin No → List (Fin m × Bool)),
+    ∀ (outSideOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool)),
+    ∀ (outSideRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
+    ∀ (outSigned : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)),
+    ∀ (outSignedRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
+    ∀ (outSignedLeft : Finset (Fin No) → Fin No → List (Fin m × Bool)),
+    ∀ (outSignedRight : Finset (Fin No) → Fin No → List (Fin m × Bool)),
+    ∀ (outSideCores : Fin No → Bool → List (Fin m × Bool)),
+    ∀ (outSideCoreRoots : Fin No → Bool → FreeGroup (Fin m)),
+    ∀ (outCost : Fin No → Bool → Bool → Bool → ℚ),
+    ∀ (outInteracts : Fin No → Fin No → Prop),
+    ∀ (outAllowedLeft : Fin No → Bool → Prop),
+    ∀ (outAllowedRight : Fin No → Bool → Prop),
+    ∀ (outMinimum : Fin No → Bool → Bool × Bool),
+    ∀ (outCorners : Fin No → Bool → Finset (Fin No)),
+    ∀ (outChoice : ℕ → Bool),
+    ∀ (_ : RankWinnerRunHypotheses m n (r + 1) No W outLengths outCores outCoreRoots outWords
+      outOcc outRoots outLeft outRight
+      outSideOcc outSideRoots outSigned outSignedRoots outSignedLeft outSignedRight
+      outSideCores outSideCoreRoots outCost
+      outInteracts outAllowedLeft outAllowedRight outMinimum outCorners outChoice),
+    ∀ (Kc : ℕ),
+    ∀ (oldIndex : Fin Kc → Fin Ns),
+    ∀ (newIndex : Fin Kc → Fin No),
+    ∀ (baseNew : Finset (Fin No)),
+    ∀ (_ : StrictMono oldIndex),
+    ∀ (_ : StrictMono newIndex),
+    ∀ (_ : ∀ (T : Finset (Fin Kc)),
+      srcWords (Finset.image oldIndex T) = outWords (baseNew ∆ Finset.image newIndex T) ∧
+        ∀ (k : Fin Kc),
+          srcSigned (Finset.image oldIndex T) (oldIndex k) = outSigned (baseNew ∆ Finset.image
+      newIndex T) (newIndex k) ∧
+            srcSignedRoots (Finset.image oldIndex T) (oldIndex k) =
+              outSignedRoots (baseNew ∆ Finset.image newIndex T) (newIndex k)),
+    ∀ (_ : ∀ (k : Fin Kc), srcLengths (oldIndex k) = outLengths (newIndex k)),
+    ∀ (_ : ∀ (i : Fin Ns), (∀ (k : Fin Kc), oldIndex k ≠ i) → ∃ l q, srcCost i l false q <
+      78),
+    ∀ (_ : ∀ (i : Fin No), (∀ (k : Fin Kc), newIndex k ≠ i) → ∃ l q, outCost i l false q <
+      78),
+    ∀ (_ : ∀ (i : Fin Ns), i ∈ Set.range oldIndex ↔ 78 * srcLengths i ≤ (srcSigned winnerMask
+      i).2.1.length),
+    ∀ (_ : baseNew ⊆ Finset.image newIndex Finset.univ),
+    ∀ (anchor : Fin Kc),
+    ∀ (_ : oldIndex anchor = first),
+    ∀ (_ : ∀ (k : Fin Kc), srcSigned winnerMask (oldIndex k) = outOcc ∅ (newIndex k)),
+    ∀ (_ : ∀ (endpoint : Fin Kc),
+      (∀ (k : Fin Kc), endpoint < k → (↑(oldIndex k) : ℕ) = Ns - 1) → No ≤ (↑(newIndex
+      endpoint) : ℕ) + 5),
+    ∀ (X₀ : List (Fin m × Bool)),
+    ∀ (Y₀ : List (Fin m × Bool)),
+    let powerPrefix : List (Fin m × Bool) := p.toWord ++ X₀
+    ∀ (_ : W.toWord = powerPrefix ++ (List.replicate N b.toWord).flatten ++ Y₀),
+    ∀ (P : FreeGroup (Fin m)),
+    ∀ (_ : FreeGroup (Fin m)),
+    ∀ (_ : P.toWord <+: (srcSigned {first} first).1 ++ srcSignedLeft {first} first ++
+      srcSideCores first true),
+    ∀ (d₁ : FreeGroup (Fin m)),
+    ∀ (d₂ : FreeGroup (Fin m)),
+    ∀ (d₃ : FreeGroup (Fin m)),
+    ∀ (e : FreeGroup (Fin m)),
+    ∀ (middle : List (Fin m × Bool)),
+    ∀ (tail : List (Fin m × Bool)),
+    ∀ (capLeft : List (Fin m × Bool)),
+    ∀ (_ : RankComplementDiagramHypotheses m n (r + 1) (srcOcc ∅ first).1
+      ((srcRoots ∅ first ^ n)⁻¹ * FreeGroup.mk (srcOcc ∅ first).2.1).toWord (srcWords {first})
+      P d₁ d₂ d₃ e
+      (srcSignedRoots {first} first) middle tail (srcSigned {first} first) (srcLengths
+      first)),
+    ∀ (_ : P.toWord ++ d₃.toWord = (srcSigned {first} first).1 ++ capLeft),
+    ∀ (_ : capLeft.length < 15 * srcLengths first),
+    ∀ (_ : ∃ H K p₁ q₁ X,
+      H ∈ canonicalWords n (r + 1 - 1) ∧
+        K ∈ canonicalWords n (r + 1 - 1) ∧ triangles (r + 1 - 1) H K = (p₁, q₁, X, d₁, d₂,
+      d₃)),
+    ∀ (_ : (srcSigned {first} first).1 ++ srcSignedLeft {first} first ++ srcSideCores first
+      true <+: (srcWords {first}).toWord),
+    S.card ≤ 11
+
+include m n hm hn hbound r hr triangles hprev A a p₀ e₁ e₃ W p M₁ M₃ hA ha hboundary hframe b hb
+    hnot N hcyclic hN Lᵢ uᵢ Rᵢ hL hR hmax c K hrel hperiod hlong S hS in
+private theorem contradiction_of_initial_coverage :
+    InitialCoverageScanConstraints m n r triangles a p₀ e₃ W p b N S := by
+  unfold InitialCoverageScanConstraints
+  classical
+  intro C hprev' hcores Ns srcLengths srcCores srcCoreRoots srcWords srcOcc srcRoots srcLeft
+    srcRight srcSideOcc srcSideRoots srcSigned srcSignedRoots srcSignedLeft srcSignedRight
+    srcSideCores srcSideCoreRoots srcCost srcInteracts srcAllowedLeft srcAllowedRight
+    srcMinimum srcCorners srcChoice srcRun winnerMask hW hSourceWord hSourceMarks hSourceStart
+    hSourceEnd hNonempty first hFirst hFirstMin No outLengths outCores outCoreRoots outWords
+    outOcc outRoots outLeft outRight outSideOcc outSideRoots outSigned outSignedRoots
+    outSignedLeft outSignedRight outSideCores outSideCoreRoots outCost outInteracts
+    outAllowedLeft outAllowedRight outMinimum outCorners outChoice outRun Kc oldIndex newIndex
+    baseNew hOldOrder hNewOrder hCube hPeriods hOldMarginal hNewMarginal hRange hBaseCovered
+    anchor hAnchor hAtBase hTailFor X₀ Y₀ powerPrefix hWholePower P Q hProtected d₁ d₂ d₃ e
+    middle tail capLeft hDiagram hCapWord hCapLength hSelected hSingletonCorePrefix
+  have hPD₃Singleton : P.toWord ++ d₃.toWord <+: (srcWords {first}).toWord :=
+    ⟨middle ++ tail, by simpa only [List.append_assoc] using hDiagram.word.symm⟩
+  have hPD₃Core : P.toWord ++ d₃.toWord <+:
+      (srcSigned {first} first).1 ++ srcSignedLeft {first} first ++ srcSideCores first true := by
+    apply List.prefix_of_prefix_length_le hPD₃Singleton hSingletonCorePrefix
+    have hCapWordLength := congrArg List.length hCapWord
+    have hCoreLong := srcRun.signed.core_long first true
+    simp only [List.length_append] at hCapWordLength ⊢
+    omega
+  have hPFinal := srcRun.signed.prefix_of_first_processed_cut first winnerMask hFirst hFirstMin
+    P.toWord hProtected
+  have hPD₃Final := srcRun.signed.prefix_of_first_processed_cut first winnerMask hFirst hFirstMin
+    (P.toWord ++ d₃.toWord) hPD₃Core
+  have hPSource : P.toWord <+: (srcWords ∅).toWord := by
+    apply (show P.toWord <+: (srcOcc ∅ first).1 from ⟨d₁.toWord, hDiagram.left.symm⟩).trans
+    exact ⟨(srcOcc ∅ first).2.1 ++ (srcOcc ∅ first).2.2,
+      by simpa only [List.append_assoc] using
+        (((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp (hSourceMarks first).1).2.1).symm⟩
+  have hPp₀ : P.toWord <+: p₀.toWord := by
+    apply List.prefix_of_prefix_length_le hPSource
+      (show p₀.toWord <+: (srcWords ∅).toWord from ⟨e₃.toWord, hSourceWord.symm⟩)
+    have hPPart := congrArg List.length hDiagram.left
+    have hStart := hSourceStart first
+    simp only [List.length_append] at hPPart
+    omega
+  have hp : P.toWord.length ≤ p.toWord.length :=
+    hframe.maximal_prefix P.toWord hPp₀ (by simpa only [← hW] using hPFinal)
+  obtain ⟨finalTail, hFinalTail⟩ := hPD₃Final
+  have hFinalWord : W.toWord = P.toWord ++ d₃.toWord ++ finalTail := by
+    simpa only [← hW, List.append_assoc] using hFinalTail.symm
+  have hFirstStart : (srcSigned winnerMask first).1 = (srcSigned {first} first).1 :=
+    srcRun.signed.left_context_eq_singleton_of_first_processed first winnerMask hFirst hFirstMin
+  have hAnchorWord : outOcc ∅ (newIndex anchor) = srcSigned winnerMask first := by
+    rw [← hAnchor]
+    exact (hAtBase anchor).symm
+  have hOrigin : (outOcc ∅ (newIndex anchor)).1.length ≤
+      powerPrefix.length + 2 * b.toWord.length := by
+    rw [hAnchorWord, hFirstStart]
+    apply prepared_origin_le_power_start_add_two hm hn hbound (by omega : 2 ≤ r + 1)
+      hprev' W b P d₁ d₂ d₃ hb (by simpa only [Nat.add_sub_cancel] using hcyclic)
+      hnot hDiagram.triangle hSelected powerPrefix Y₀ finalTail (srcSigned {first} first).1 N
+      (by omega) hWholePower hFinalWord
+    · simp only [powerPrefix, List.length_append]
+      omega
+    · exact hDiagram.contains_start
+  have hbPositive : 0 < b.toWord.length := List.length_pos_iff.mpr
+    (fun hz => hb.ne_one (FreeGroup.toWord_eq_nil_iff.mp hz))
+  let phase := Lᵢ.length % b.toWord.length
+  have hPhase : phase < b.toWord.length := Nat.mod_lt _ hbPositive
+  have hPositionData (k : ℕ) (hk : k ∈ S) : k < N ∧
+      0 < phase + k * b.toWord.length ∧
+      phase + k * b.toWord.length + uᵢ.length < N * b.toWord.length ∧
+      ∃ j : Fin No, (outOcc ∅ j).2.1 = uᵢ ∧
+        (outOcc ∅ j).1.length = powerPrefix.length + phase + k * b.toWord.length := by
+    have hk' := hk
+    rw [hS, Finset.mem_filter] at hk'
+    obtain ⟨hkN, hkPositive, hkEnd⟩ := hk'
+    obtain ⟨L', R', hMax, hStart, _hEnd⟩ := exists_maximal_rank_periodic_translate
+      m n hm hn hbound (r + 1) hcores b W hcyclic.cyclicallyReduced N powerPrefix Y₀
+      Lᵢ uᵢ Rᵢ hWholePower hmax hL hR k hkPositive hkEnd
+    have hMember : (L', uᵢ, R') ∈ Set.range (outOcc ∅) := by
+      rw [outRun.family.complete]
+      exact ⟨hMax, c, hrel, K, hperiod, hlong⟩
+    obtain ⟨j, hj⟩ := hMember
+    refine ⟨Finset.mem_range.mp hkN, hkPositive, hkEnd, j, ?_, ?_⟩
+    · rw [hj]
+    · simpa only [hj, phase] using hStart
+  have hCountWithoutEscapingScan
+      (hOnlyLast : ∀ k, anchor < k → (oldIndex k).val = Ns - 1) : S.card ≤ 11 := by
+    have hTail := hTailFor anchor hOnlyLast
+    by_cases hNext : (newIndex anchor).val + 1 < No
+    · obtain ⟨t', g', mask', W', hScan⟩ := exists_rank_certification_scan_word
+        outRun.signed outRun.tables (newIndex anchor).val hNext false
+        (fun q => ((n / 2 : ℕ) : ℚ) + 46 + if rankCertificationSequence q then 31 else 0)
+      have hCount := prepared_prefix_periodic_count_of_scan_and_short_tail hm hn hbound
+        (by omega : 0 < r + 1) hcores outRun.family outRun.original_upper outRun.signed
+            outRun.tables hScan
+        b hb hcyclic.cyclicallyReduced hnot powerPrefix Y₀ N hN hWholePower
+        uᵢ phase S hPhase hPositionData hOrigin (newIndex anchor) (by omega) hTail
+      omega
+    · have hSub : S ⊆ Finset.range 3 := by
+        intro k hk
+        obtain ⟨_, _, _, j, _hBody, hPosition⟩ := hPositionData k hk
+        have hjBefore : j ≤ newIndex anchor := by have := j.isLt; omega
+        have hStartBefore := outRun.family.ordered.monotone hjBefore
+        change (outOcc ∅ j).1.length ≤ (outOcc ∅ (newIndex anchor)).1.length at hStartBefore
+        have hCut : phase + k * b.toWord.length ≤ 2 * b.toWord.length := by omega
+        apply Finset.mem_range.mpr
+        by_contra hnot
+        have hMul := Nat.mul_le_mul_right b.toWord.length (show 3 ≤ k by omega)
+        omega
+      have hCount := Finset.card_le_card hSub
+      rw [Finset.card_range] at hCount
+      omega
+  by_cases hNearEnd : Ns ≤ first.val + 2
+  · apply hCountWithoutEscapingScan
+    intro k hk
+    have hOrder := hOldOrder hk
+    change (oldIndex anchor).val < (oldIndex k).val at hOrder
+    rw [hAnchor] at hOrder
+    have hBound := (oldIndex k).isLt
+    omega
+  have hNs : 3 ≤ Ns := by have := first.isLt; omega
+  let owner : Fin Ns := ⟨Ns - 2, by omega⟩
+  let lastSource : Fin Ns := ⟨Ns - 1, by omega⟩
+  have hFirstBefore : first < owner := by change first.val < Ns - 2; omega
+  have hOwnerBefore : owner < lastSource := by change Ns - 2 < Ns - 1; omega
+  have hOwnerWhole : (srcOcc ∅ owner).1.length + (srcOcc ∅ owner).2.1.length ≤ p₀.toWord.length :=
+    (hSourceEnd owner lastSource hOwnerBefore).le
+  have hInputReplay := canonical_word_has_winner_self_replay m n hm hn hbound r hr triangles hprev
+      A hA
+  obtain ⟨_, _, Ni, inputLengths, inputCores, inputCoreRoots, inputWords, inputOcc, inputRoots,
+    inputLeft, inputRight, inputSideOcc, inputSideRoots, inputSigned, inputSignedRoots,
+    inputSignedLeft, inputSignedRight, inputSideCores, inputSideCoreRoots, inputCost,
+        inputInteracts,
+    inputAllowedLeft, inputAllowedRight, inputMinimum, inputCorners, inputChoice, inputRun, _⟩ :=
+      (isRankWinnerOutput_iff n (r + 1) A A).mp hInputReplay
+  have hKN : owner.val + 1 ≤ Ns := by have := owner.isLt; omega
+  have hOwner : Fin.castLE hKN (Fin.last owner.val) = owner := Fin.ext rfl
+  let earlier : Fin owner.val := ⟨first.val, hFirstBefore⟩
+  have hOwnerLong : 78 * (srcRoots ∅ (Fin.castLE hKN (Fin.last owner.val))).toWord.length ≤
+      (srcOcc ∅ owner).2.1.length := by
+    rw [hOwner]
+    exact (hSourceMarks owner).2.2.choose_spec.2
+  obtain ⟨inputTail, hInputTail⟩ := ha
+  have hInputWord : A.toWord = p₀.toWord ++ (e₁.toWord ++ inputTail) := by
+    rw [← hInputTail, hboundary.left]
+    simp only [List.append_assoc]
+  obtain ⟨_, own, hStart, t, gChoice, scanMask, scanWord, hScan,
+      hEssential, hOwnerReached, hProperLong⟩ :=
+    exists_rank_prepared_source_scan_at_long_common_prefix_trace
+      (hRun := srcRun) (hOtherRun := inputRun) (hm := hm) (hn := hn) (hbound := hbound)
+      (hr := hr) (hprev := hprev) (hCanonical := hA) (hKN := hKN)
+      (common := p₀.toWord) (oldTail := e₃.toWord) (newTail := e₁.toWord ++ inputTail)
+      (hA := hboundary.output) (hB := hInputWord) (trace := (srcOcc ∅ owner).2.1)
+      (hTrace := by simpa only [hOwner] using (List.prefix_refl (srcOcc ∅ owner).2.1))
+          (hLong := hOwnerLong)
+      (hFits := by simpa only [hOwner] using hOwnerWhole) (j := earlier)
+      (hProcessed := (Finset.mem_filter.mp hFirst).2)
+  have hReached : Ns - 2 ≤ first.val + t := by
+    dsimp only [earlier, owner] at hOwnerReached
+    omega
+  let nextSource : Fin Ns := ⟨first.val + 1, hStart⟩
+  exact contradiction_of_closed_prefix
+    m n hm hn hbound r hr triangles a W p b hb hnot N hcyclic hN Lᵢ uᵢ c S
+    hcores Ns srcLengths srcCores srcCoreRoots srcWords
+    srcOcc srcRoots srcLeft srcRight srcSideOcc srcSideRoots srcSigned srcSignedRoots
+    srcSignedLeft srcSignedRight srcSideCores srcSideCoreRoots srcCost srcInteracts
+    srcAllowedLeft srcAllowedRight srcMinimum srcCorners srcChoice srcRun hNonempty No
+    outLengths outCores outCoreRoots outWords outOcc outRoots outLeft outRight outSideOcc
+    outSideRoots outSigned outSignedRoots outSignedLeft outSignedRight outSideCores
+    outSideCoreRoots outCost outInteracts outAllowedLeft outAllowedRight outMinimum outCorners
+    outChoice outRun Kc oldIndex newIndex baseNew hOldOrder hNewOrder hCube hPeriods
+    hOldMarginal hNewMarginal hRange hBaseCovered anchor hAnchor hTailFor X₀ Y₀ hWholePower P
+    Q capLeft hOrigin hPhase hPositionData hCountWithoutEscapingScan hNearEnd hNs hFirstBefore
+    hKN hOwner own hStart t gChoice scanMask scanWord hScan hEssential hOwnerReached
+    hProperLong hReached
+
+end rank_prefix_winner_middle_periodic_shift_count_le_eleven_via_actual_scan
+
+open rank_prefix_winner_middle_periodic_shift_count_le_eleven_via_actual_scan
+
 include hm hn hbound hr hprev in
 /-- Directly count actual prefix-output periodic translates using the
 transported full scan and the constructed finite tail. No ordering between
@@ -6545,7 +7535,10 @@ theorem rank_prefix_winner_middle_periodic_shift_count_le_eleven_via_actual_scan
     simp only [Finset.mem_singleton_self, ite_true] at hCore
     refine ⟨srcSignedRight {first} first ++ (srcSigned {first} first).2.2, ?_⟩
     simpa only [hCore, List.append_assoc] using hWord.symm
-  exact contradiction_of_initial_coverage hprev' hcores Ns srcLengths srcCores srcCoreRoots
+  exact contradiction_of_initial_coverage
+    m n hm hn hbound r hr triangles hprev A a p₀ e₁ e₃ W p M₁ M₃ hA ha hboundary hframe b hb
+    hnot N hcyclic hN Lᵢ uᵢ Rᵢ hL hR hmax c K hrel hperiod hlong S hS
+    hprev' hcores Ns srcLengths srcCores srcCoreRoots
     srcWords srcOcc srcRoots srcLeft srcRight srcSideOcc srcSideRoots srcSigned srcSignedRoots
     srcSignedLeft srcSignedRight srcSideCores srcSideCoreRoots srcCost srcInteracts
     srcAllowedLeft srcAllowedRight srcMinimum srcCorners srcChoice srcRun hW hSourceWord
@@ -6556,542 +7549,6 @@ theorem rank_prefix_winner_middle_periodic_shift_count_le_eleven_via_actual_scan
     oldIndex newIndex baseNew hOldOrder hNewOrder hCube hPeriods hOldMarginal hNewMarginal
     hRange hBaseCovered anchor hAnchor hAtBase hTailFor X₀ Y₀ hWholePower P Q hProtected d₁ d₂
     d₃ e middle tail capLeft hDiagram hCapWord hCapLength hSelected hSingletonCorePrefix
-where
-  contradiction_of_closed_prefix :
-      let C : FreeGroup (Fin m) := rankCanonicalForm n r a
-      ∀ (_ : ∀ i ≤ r + 1 - 1, RankCoreHypotheses m n i triangles),
-      ∀ (Ns : ℕ),
-      ∀ (srcLengths : Fin Ns → ℕ),
-      ∀ (srcCores : Fin Ns → List (Fin m × Bool)),
-      ∀ (srcCoreRoots : Fin Ns → FreeGroup (Fin m)),
-      ∀ (srcWords : Finset (Fin Ns) → FreeGroup (Fin m)),
-      ∀ (srcOcc : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)),
-      ∀ (srcRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
-      ∀ (srcLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
-      ∀ (srcRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
-      ∀ (srcSideOcc : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) ×
-        List (Fin m × Bool)),
-      ∀ (srcSideRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
-      ∀ (srcSigned : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)),
-      ∀ (srcSignedRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
-      ∀ (srcSignedLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
-      ∀ (srcSignedRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
-      ∀ (srcSideCores : Fin Ns → Bool → List (Fin m × Bool)),
-      ∀ (srcSideCoreRoots : Fin Ns → Bool → FreeGroup (Fin m)),
-      ∀ (srcCost : Fin Ns → Bool → Bool → Bool → ℚ),
-      ∀ (srcInteracts : Fin Ns → Fin Ns → Prop),
-      ∀ (srcAllowedLeft : Fin Ns → Bool → Prop),
-      ∀ (srcAllowedRight : Fin Ns → Bool → Prop),
-      ∀ (srcMinimum : Fin Ns → Bool → Bool × Bool),
-      ∀ (srcCorners : Fin Ns → Bool → Finset (Fin Ns)),
-      ∀ (srcChoice : ℕ → Bool),
-      ∀ (_ : RankWinnerRunHypotheses m n (r + 1) Ns C srcLengths srcCores srcCoreRoots srcWords
-        srcOcc srcRoots srcLeft srcRight
-        srcSideOcc srcSideRoots srcSigned srcSignedRoots srcSignedLeft srcSignedRight
-        srcSideCores srcSideCoreRoots srcCost
-        srcInteracts srcAllowedLeft srcAllowedRight srcMinimum srcCorners srcChoice),
-      let winnerMask : Finset (Fin Ns) := {j | srcChoice (↑j : ℕ) = true}
-      ∀ (hNonempty : winnerMask.Nonempty),
-      let first : Fin Ns := winnerMask.min' hNonempty
-      ∀ (No : ℕ),
-      ∀ (outLengths : Fin No → ℕ),
-      ∀ (outCores : Fin No → List (Fin m × Bool)),
-      ∀ (outCoreRoots : Fin No → FreeGroup (Fin m)),
-      ∀ (outWords : Finset (Fin No) → FreeGroup (Fin m)),
-      ∀ (outOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)),
-      ∀ (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
-      ∀ (outLeft : Finset (Fin No) → Fin No → List (Fin m × Bool)),
-      ∀ (outRight : Finset (Fin No) → Fin No → List (Fin m × Bool)),
-      ∀ (outSideOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) ×
-        List (Fin m × Bool)),
-      ∀ (outSideRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
-      ∀ (outSigned : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)),
-      ∀ (outSignedRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
-      ∀ (outSignedLeft : Finset (Fin No) → Fin No → List (Fin m × Bool)),
-      ∀ (outSignedRight : Finset (Fin No) → Fin No → List (Fin m × Bool)),
-      ∀ (outSideCores : Fin No → Bool → List (Fin m × Bool)),
-      ∀ (outSideCoreRoots : Fin No → Bool → FreeGroup (Fin m)),
-      ∀ (outCost : Fin No → Bool → Bool → Bool → ℚ),
-      ∀ (outInteracts : Fin No → Fin No → Prop),
-      ∀ (outAllowedLeft : Fin No → Bool → Prop),
-      ∀ (outAllowedRight : Fin No → Bool → Prop),
-      ∀ (outMinimum : Fin No → Bool → Bool × Bool),
-      ∀ (outCorners : Fin No → Bool → Finset (Fin No)),
-      ∀ (outChoice : ℕ → Bool),
-      ∀ (_ : RankWinnerRunHypotheses m n (r + 1) No W outLengths outCores outCoreRoots outWords
-        outOcc outRoots outLeft outRight
-        outSideOcc outSideRoots outSigned outSignedRoots outSignedLeft outSignedRight
-        outSideCores outSideCoreRoots outCost
-        outInteracts outAllowedLeft outAllowedRight outMinimum outCorners outChoice),
-      ∀ (Kc : ℕ),
-      ∀ (oldIndex : Fin Kc → Fin Ns),
-      ∀ (newIndex : Fin Kc → Fin No),
-      ∀ (baseNew : Finset (Fin No)),
-      ∀ (_ : StrictMono oldIndex),
-      ∀ (_ : StrictMono newIndex),
-      ∀ (_ : ∀ (T : Finset (Fin Kc)),
-        srcWords (Finset.image oldIndex T) = outWords (baseNew ∆ Finset.image newIndex T) ∧
-          ∀ (k : Fin Kc),
-            srcSigned (Finset.image oldIndex T) (oldIndex k) = outSigned (baseNew ∆ Finset.image
-        newIndex T) (newIndex k) ∧
-              srcSignedRoots (Finset.image oldIndex T) (oldIndex k) =
-                outSignedRoots (baseNew ∆ Finset.image newIndex T) (newIndex k)),
-      ∀ (_ : ∀ (k : Fin Kc), srcLengths (oldIndex k) = outLengths (newIndex k)),
-      ∀ (_ : ∀ (i : Fin Ns), (∀ (k : Fin Kc), oldIndex k ≠ i) → ∃ l q, srcCost i l false q <
-        78),
-      ∀ (_ : ∀ (i : Fin No), (∀ (k : Fin Kc), newIndex k ≠ i) → ∃ l q, outCost i l false q <
-        78),
-      ∀ (_ : ∀ (i : Fin Ns), i ∈ Set.range oldIndex ↔ 78 * srcLengths i ≤ (srcSigned winnerMask
-        i).2.1.length),
-      ∀ (_ : baseNew ⊆ Finset.image newIndex Finset.univ),
-      ∀ (anchor : Fin Kc),
-      ∀ (_ : oldIndex anchor = first),
-      ∀ (_ : ∀ (endpoint : Fin Kc),
-        (∀ (k : Fin Kc), endpoint < k → (↑(oldIndex k) : ℕ) = Ns - 1) → No ≤ (↑(newIndex
-        endpoint) : ℕ) + 5),
-      ∀ (X₀ : List (Fin m × Bool)),
-      ∀ (Y₀ : List (Fin m × Bool)),
-      let powerPrefix : List (Fin m × Bool) := p.toWord ++ X₀
-      ∀ (_ : W.toWord = powerPrefix ++ (List.replicate N b.toWord).flatten ++ Y₀),
-      ∀ (_ : FreeGroup (Fin m)),
-      ∀ (_ : FreeGroup (Fin m)),
-      ∀ (_ : List (Fin m × Bool)),
-      ∀ (_ : (outOcc ∅ (newIndex anchor)).1.length ≤ powerPrefix.length + 2 * b.toWord.length),
-      let phase : ℕ := Lᵢ.length % b.toWord.length
-      ∀ (_ : phase < b.toWord.length),
-      ∀ (_ : ∀ k ∈ S,
-        k < N ∧
-          0 < phase + k * b.toWord.length ∧
-            phase + k * b.toWord.length + uᵢ.length < N * b.toWord.length ∧
-              ∃ j, (outOcc ∅ j).2.1 = uᵢ ∧ (outOcc ∅ j).1.length = powerPrefix.length + phase +
-        k * b.toWord.length),
-      ∀ (_ : (∀ (k : Fin Kc), anchor < k → (↑(oldIndex k) : ℕ) = Ns - 1) → S.card ≤ 11),
-      ∀ (_ : ¬Ns ≤ (↑first : ℕ) + 2),
-      ∀ (_ : 3 ≤ Ns),
-      let owner : Fin Ns := ⟨Ns - 2, (by omega)⟩
-      ∀ (hFirstBefore : first < owner),
-      ∀ (hKN : (↑owner : ℕ) + 1 ≤ Ns),
-      ∀ (_ : Fin.castLE hKN (Fin.last (↑owner : ℕ)) = owner),
-      let earlier : Fin (↑owner : ℕ) := ⟨(↑first : ℕ), hFirstBefore⟩
-      ∀ (own : Bool),
-      ∀ (hStart : (↑earlier : ℕ) + 1 < Ns),
-      ∀ (t : ℕ),
-      ∀ (gChoice : ℕ → Bool),
-      ∀ (scanMask : Finset (Fin Ns)),
-      ∀ (scanWord : FreeGroup (Fin m)),
-      ∀ (hScan : RankCertificationScanWordHypotheses m n (r + 1) Ns srcLengths srcWords srcSigned
-        srcSignedRoots (↑earlier : ℕ) t hStart
-        own (fun q => (↑(n / 2) : ℚ) + 46 + if rankCertificationSequence q = true then 31 else
-        0) gChoice scanMask scanWord),
-      ∀ (_ : ∀ (i k : Fin Ns), i ⋖ k → (↑earlier : ℕ) ≤ (↑i : ℕ) → (↑k : ℕ) ≤ (↑earlier : ℕ) + t
-        → srcInteracts i k),
-      ∀ (_ : (↑owner : ℕ) + 1 ≤ (↑earlier : ℕ) + t + 1),
-      ∀ (_ : ∀ (q : ℕ),
-        1 ≤ q →
-          ∀ (hqt : q < t) (T : Finset (Fin Ns)),
-            78 * (srcSignedRoots T
-              ⟨(↑earlier : ℕ) + q, (Nat.add_lt_add_left hqt _).trans
-                  hScan.end_bound⟩).toWord.length ≤
-                (srcSigned T
-                  ⟨(↑earlier : ℕ) + q, (Nat.add_lt_add_left hqt _).trans
-                      hScan.end_bound⟩).2.1.length),
-      ∀ (_ : Ns - 2 ≤ (↑first : ℕ) + t),
-      S.card ≤ 11 := by
-    classical
-    intro C hcores Ns srcLengths srcCores srcCoreRoots srcWords srcOcc srcRoots srcLeft srcRight
-      srcSideOcc srcSideRoots srcSigned srcSignedRoots srcSignedLeft srcSignedRight srcSideCores
-      srcSideCoreRoots srcCost srcInteracts srcAllowedLeft srcAllowedRight srcMinimum srcCorners
-      srcChoice srcRun winnerMask hNonempty first No outLengths outCores outCoreRoots outWords
-      outOcc outRoots outLeft outRight outSideOcc outSideRoots outSigned outSignedRoots
-      outSignedLeft outSignedRight outSideCores outSideCoreRoots outCost outInteracts
-      outAllowedLeft outAllowedRight outMinimum outCorners outChoice outRun Kc oldIndex newIndex
-      baseNew hOldOrder hNewOrder hCube hPeriods hOldMarginal hNewMarginal hRange hBaseCovered
-      anchor hAnchor hTailFor X₀ Y₀ powerPrefix hWholePower P Q capLeft hOrigin phase hPhase
-      hPositionData hCountWithoutEscapingScan hNearEnd hNs owner hFirstBefore hKN hOwner earlier
-      own hStart t gChoice scanMask scanWord hScan hEssential hOwnerReached hProperLong hReached
-    let nextSource : Fin Ns := ⟨(↑first : ℕ) + 1, hStart⟩
-    have hInitialCover : first ⋖ nextSource := by
-      rw [Fin.covBy_iff, Nat.covBy_iff_add_one_eq]
-    by_cases hNextCommon : ∃ next, oldIndex next = nextSource
-    · obtain ⟨next, hNextMap⟩ := hNextCommon
-      have hOldCover : oldIndex anchor ⋖ oldIndex next := by
-        rw [hAnchor, hNextMap]
-        exact hInitialCover
-      have hInitialEdge : srcInteracts (oldIndex anchor) (oldIndex next) := by
-        rw [hAnchor, hNextMap]
-        apply hEssential first nextSource hInitialCover
-        · exact le_rfl
-        · have htPos := hScan.end_pos
-          dsimp only [nextSource]
-          omega
-      have hOldLocal (T : Finset (Fin Ns)) (i j : Fin Ns) (hne : i ≠ j)
-          (hNonadjacent : ¬(i.val + 1 = j.val ∨ j.val + 1 = i.val)) :
-          (srcSigned (if i ∈ T then T.erase i else insert i T) j).2.1.length =
-            (srcSigned T j).2.1.length :=
-        congrArg List.length ((rank_certification_signed_toggle_transport srcRun.signed T i j
-            hne).noninteracting hNonadjacent).1
-      obtain ⟨hStart', t', g', mask', W', hOutputScan, _hOutputEdges, Lc, endpoint,
-          hLc, hOldEndpoint, hNewEndpoint, hNewLength, hDropped⟩ :=
-        prepared_output_scan_of_actual_source_scan hOldOrder hNewOrder
-          (fun T k => ((hCube T).2 k).1) hPeriods hOldMarginal hNewMarginal hBaseCovered
-          srcRun.tables outRun.tables hOldLocal srcRun.signed outRun.signed
-          srcInteracts srcAllowedLeft srcAllowedRight outInteracts outAllowedLeft outAllowedRight
-          srcRun.policy outRun.policy hbound anchor next hOldCover hInitialEdge
-          (ha := by simpa only [hAnchor, earlier] using hStart)
-          (hScan := by
-            have hScanCopy := hScan
-            simp only [hAnchor, earlier] at hScanCopy ⊢
-            exact hScanCopy)
-      rw [hAnchor] at hOldEndpoint hDropped
-      have hOnlyLast (k : Fin Kc) (hk : endpoint < k) : (oldIndex k).val = Ns - 1 := by
-        have hOrder := hOldOrder hk
-        change (oldIndex endpoint).val < (oldIndex k).val at hOrder
-        have hBound := (oldIndex k).isLt
-        rcases hLc with hSame | hDrop
-        · omega
-        · have hMissing := hDropped hDrop k
-          omega
-      have hTail := hTailFor endpoint hOnlyLast
-      have hEndpoint : (newIndex endpoint).val ≤ (newIndex anchor).val + t' := by
-        rcases hNewLength with hSame | hExtra <;> omega
-      have hCount := prepared_prefix_periodic_count_of_scan_and_short_tail hm hn hbound
-        (by omega : 0 < r + 1) hcores outRun.family outRun.original_upper outRun.signed
-            outRun.tables hOutputScan
-        b hb hcyclic.cyclicallyReduced hnot powerPrefix Y₀ N hN hWholePower
-        uᵢ phase S hPhase hPositionData hOrigin (newIndex endpoint) hEndpoint hTail
-      omega
-    · have hNotCommon (k : Fin Kc) : (oldIndex k).val ≠ first.val + 1 := by
-        intro heq
-        exact hNextCommon ⟨k, Fin.ext heq⟩
-      have htOne : t = 1 := by
-        by_contra hnot
-        have htPos := hScan.end_pos
-        have htLong : 1 < t := by omega
-        have hLong := hProperLong 1 (by omega) htLong winnerMask
-        change 78 * (srcSignedRoots winnerMask nextSource).toWord.length ≤
-          (srcSigned winnerMask nextSource).2.1.length at hLong
-        rw [(srcRun.signed.side winnerMask nextSource).period_length] at hLong
-        obtain ⟨k, hk⟩ := (hRange nextSource).mpr hLong
-        exact hNotCommon k (congrArg Fin.val hk)
-      apply hCountWithoutEscapingScan
-      intro k hk
-      have hOrder := hOldOrder hk
-      change (oldIndex anchor).val < (oldIndex k).val at hOrder
-      rw [hAnchor] at hOrder
-      have hBound := (oldIndex k).isLt
-      have hNot := hNotCommon k
-      omega
-  contradiction_of_initial_coverage :
-      let C : FreeGroup (Fin m) := rankCanonicalForm n r a
-      ∀ (_ : ∀ i ≤ r + 1 - 1, RankConstructionHypotheses m n i triangles),
-      ∀ (_ : ∀ i ≤ r + 1 - 1, RankCoreHypotheses m n i triangles),
-      ∀ (Ns : ℕ),
-      ∀ (srcLengths : Fin Ns → ℕ),
-      ∀ (srcCores : Fin Ns → List (Fin m × Bool)),
-      ∀ (srcCoreRoots : Fin Ns → FreeGroup (Fin m)),
-      ∀ (srcWords : Finset (Fin Ns) → FreeGroup (Fin m)),
-      ∀ (srcOcc : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)),
-      ∀ (srcRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
-      ∀ (srcLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
-      ∀ (srcRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
-      ∀ (srcSideOcc : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) ×
-        List (Fin m × Bool)),
-      ∀ (srcSideRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
-      ∀ (srcSigned : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)),
-      ∀ (srcSignedRoots : Finset (Fin Ns) → Fin Ns → FreeGroup (Fin m)),
-      ∀ (srcSignedLeft : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
-      ∀ (srcSignedRight : Finset (Fin Ns) → Fin Ns → List (Fin m × Bool)),
-      ∀ (srcSideCores : Fin Ns → Bool → List (Fin m × Bool)),
-      ∀ (srcSideCoreRoots : Fin Ns → Bool → FreeGroup (Fin m)),
-      ∀ (srcCost : Fin Ns → Bool → Bool → Bool → ℚ),
-      ∀ (srcInteracts : Fin Ns → Fin Ns → Prop),
-      ∀ (srcAllowedLeft : Fin Ns → Bool → Prop),
-      ∀ (srcAllowedRight : Fin Ns → Bool → Prop),
-      ∀ (srcMinimum : Fin Ns → Bool → Bool × Bool),
-      ∀ (srcCorners : Fin Ns → Bool → Finset (Fin Ns)),
-      ∀ (srcChoice : ℕ → Bool),
-      ∀ (_ : RankWinnerRunHypotheses m n (r + 1) Ns C srcLengths srcCores srcCoreRoots srcWords
-        srcOcc srcRoots srcLeft srcRight
-        srcSideOcc srcSideRoots srcSigned srcSignedRoots srcSignedLeft srcSignedRight
-        srcSideCores srcSideCoreRoots srcCost
-        srcInteracts srcAllowedLeft srcAllowedRight srcMinimum srcCorners srcChoice),
-      let winnerMask : Finset (Fin Ns) := {j | srcChoice (↑j : ℕ) = true}
-      ∀ (_ : W = srcWords winnerMask),
-      ∀ (_ : (srcWords ∅).toWord = p₀.toWord ++ e₃.toWord),
-      ∀ (_ : ∀ (j : Fin Ns),
-        IsMaximalRankOccurrence n (r + 1) (srcWords ∅) (srcOcc ∅ j).1 (srcOcc ∅ j).2.1 (srcOcc ∅
-        j).2.2 ∧
-          srcRoots ∅ j ^ n ∈ relators n (r + 1) ∧
-            ∃ K,
-              (srcOcc ∅ j).2.1 <+: (List.replicate K (srcRoots ∅ j).toWord).flatten ∧
-                78 * (srcRoots ∅ j).toWord.length ≤ (srcOcc ∅ j).2.1.length),
-      ∀ (_ : ∀ (i : Fin Ns), (srcOcc ∅ i).1.length < p₀.toWord.length),
-      ∀ (_ : ∀ (i j : Fin Ns), i < j → (srcOcc ∅ i).1.length + (srcOcc ∅ i).2.1.length <
-        p₀.toWord.length),
-      ∀ (hNonempty : winnerMask.Nonempty),
-      let first : Fin Ns := winnerMask.min' hNonempty
-      ∀ (_ : first ∈ winnerMask),
-      ∀ (_ : ∀ j ∈ winnerMask, first ≤ j),
-      ∀ (No : ℕ),
-      ∀ (outLengths : Fin No → ℕ),
-      ∀ (outCores : Fin No → List (Fin m × Bool)),
-      ∀ (outCoreRoots : Fin No → FreeGroup (Fin m)),
-      ∀ (outWords : Finset (Fin No) → FreeGroup (Fin m)),
-      ∀ (outOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)),
-      ∀ (outRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
-      ∀ (outLeft : Finset (Fin No) → Fin No → List (Fin m × Bool)),
-      ∀ (outRight : Finset (Fin No) → Fin No → List (Fin m × Bool)),
-      ∀ (outSideOcc : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) ×
-        List (Fin m × Bool)),
-      ∀ (outSideRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
-      ∀ (outSigned : Finset (Fin No) → Fin No → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)),
-      ∀ (outSignedRoots : Finset (Fin No) → Fin No → FreeGroup (Fin m)),
-      ∀ (outSignedLeft : Finset (Fin No) → Fin No → List (Fin m × Bool)),
-      ∀ (outSignedRight : Finset (Fin No) → Fin No → List (Fin m × Bool)),
-      ∀ (outSideCores : Fin No → Bool → List (Fin m × Bool)),
-      ∀ (outSideCoreRoots : Fin No → Bool → FreeGroup (Fin m)),
-      ∀ (outCost : Fin No → Bool → Bool → Bool → ℚ),
-      ∀ (outInteracts : Fin No → Fin No → Prop),
-      ∀ (outAllowedLeft : Fin No → Bool → Prop),
-      ∀ (outAllowedRight : Fin No → Bool → Prop),
-      ∀ (outMinimum : Fin No → Bool → Bool × Bool),
-      ∀ (outCorners : Fin No → Bool → Finset (Fin No)),
-      ∀ (outChoice : ℕ → Bool),
-      ∀ (_ : RankWinnerRunHypotheses m n (r + 1) No W outLengths outCores outCoreRoots outWords
-        outOcc outRoots outLeft outRight
-        outSideOcc outSideRoots outSigned outSignedRoots outSignedLeft outSignedRight
-        outSideCores outSideCoreRoots outCost
-        outInteracts outAllowedLeft outAllowedRight outMinimum outCorners outChoice),
-      ∀ (Kc : ℕ),
-      ∀ (oldIndex : Fin Kc → Fin Ns),
-      ∀ (newIndex : Fin Kc → Fin No),
-      ∀ (baseNew : Finset (Fin No)),
-      ∀ (_ : StrictMono oldIndex),
-      ∀ (_ : StrictMono newIndex),
-      ∀ (_ : ∀ (T : Finset (Fin Kc)),
-        srcWords (Finset.image oldIndex T) = outWords (baseNew ∆ Finset.image newIndex T) ∧
-          ∀ (k : Fin Kc),
-            srcSigned (Finset.image oldIndex T) (oldIndex k) = outSigned (baseNew ∆ Finset.image
-        newIndex T) (newIndex k) ∧
-              srcSignedRoots (Finset.image oldIndex T) (oldIndex k) =
-                outSignedRoots (baseNew ∆ Finset.image newIndex T) (newIndex k)),
-      ∀ (_ : ∀ (k : Fin Kc), srcLengths (oldIndex k) = outLengths (newIndex k)),
-      ∀ (_ : ∀ (i : Fin Ns), (∀ (k : Fin Kc), oldIndex k ≠ i) → ∃ l q, srcCost i l false q <
-        78),
-      ∀ (_ : ∀ (i : Fin No), (∀ (k : Fin Kc), newIndex k ≠ i) → ∃ l q, outCost i l false q <
-        78),
-      ∀ (_ : ∀ (i : Fin Ns), i ∈ Set.range oldIndex ↔ 78 * srcLengths i ≤ (srcSigned winnerMask
-        i).2.1.length),
-      ∀ (_ : baseNew ⊆ Finset.image newIndex Finset.univ),
-      ∀ (anchor : Fin Kc),
-      ∀ (_ : oldIndex anchor = first),
-      ∀ (_ : ∀ (k : Fin Kc), srcSigned winnerMask (oldIndex k) = outOcc ∅ (newIndex k)),
-      ∀ (_ : ∀ (endpoint : Fin Kc),
-        (∀ (k : Fin Kc), endpoint < k → (↑(oldIndex k) : ℕ) = Ns - 1) → No ≤ (↑(newIndex
-        endpoint) : ℕ) + 5),
-      ∀ (X₀ : List (Fin m × Bool)),
-      ∀ (Y₀ : List (Fin m × Bool)),
-      let powerPrefix : List (Fin m × Bool) := p.toWord ++ X₀
-      ∀ (_ : W.toWord = powerPrefix ++ (List.replicate N b.toWord).flatten ++ Y₀),
-      ∀ (P : FreeGroup (Fin m)),
-      ∀ (_ : FreeGroup (Fin m)),
-      ∀ (_ : P.toWord <+: (srcSigned {first} first).1 ++ srcSignedLeft {first} first ++
-        srcSideCores first true),
-      ∀ (d₁ : FreeGroup (Fin m)),
-      ∀ (d₂ : FreeGroup (Fin m)),
-      ∀ (d₃ : FreeGroup (Fin m)),
-      ∀ (e : FreeGroup (Fin m)),
-      ∀ (middle : List (Fin m × Bool)),
-      ∀ (tail : List (Fin m × Bool)),
-      ∀ (capLeft : List (Fin m × Bool)),
-      ∀ (_ : RankComplementDiagramHypotheses m n (r + 1) (srcOcc ∅ first).1
-        ((srcRoots ∅ first ^ n)⁻¹ * FreeGroup.mk (srcOcc ∅ first).2.1).toWord (srcWords {first})
-        P d₁ d₂ d₃ e
-        (srcSignedRoots {first} first) middle tail (srcSigned {first} first) (srcLengths
-        first)),
-      ∀ (_ : P.toWord ++ d₃.toWord = (srcSigned {first} first).1 ++ capLeft),
-      ∀ (_ : capLeft.length < 15 * srcLengths first),
-      ∀ (_ : ∃ H K p₁ q₁ X,
-        H ∈ canonicalWords n (r + 1 - 1) ∧
-          K ∈ canonicalWords n (r + 1 - 1) ∧ triangles (r + 1 - 1) H K = (p₁, q₁, X, d₁, d₂,
-        d₃)),
-      ∀ (_ : (srcSigned {first} first).1 ++ srcSignedLeft {first} first ++ srcSideCores first
-        true <+: (srcWords {first}).toWord),
-      S.card ≤ 11 := by
-    classical
-    intro C hprev' hcores Ns srcLengths srcCores srcCoreRoots srcWords srcOcc srcRoots srcLeft
-      srcRight srcSideOcc srcSideRoots srcSigned srcSignedRoots srcSignedLeft srcSignedRight
-      srcSideCores srcSideCoreRoots srcCost srcInteracts srcAllowedLeft srcAllowedRight
-      srcMinimum srcCorners srcChoice srcRun winnerMask hW hSourceWord hSourceMarks hSourceStart
-      hSourceEnd hNonempty first hFirst hFirstMin No outLengths outCores outCoreRoots outWords
-      outOcc outRoots outLeft outRight outSideOcc outSideRoots outSigned outSignedRoots
-      outSignedLeft outSignedRight outSideCores outSideCoreRoots outCost outInteracts
-      outAllowedLeft outAllowedRight outMinimum outCorners outChoice outRun Kc oldIndex newIndex
-      baseNew hOldOrder hNewOrder hCube hPeriods hOldMarginal hNewMarginal hRange hBaseCovered
-      anchor hAnchor hAtBase hTailFor X₀ Y₀ powerPrefix hWholePower P Q hProtected d₁ d₂ d₃ e
-      middle tail capLeft hDiagram hCapWord hCapLength hSelected hSingletonCorePrefix
-    have hPD₃Singleton : P.toWord ++ d₃.toWord <+: (srcWords {first}).toWord :=
-      ⟨middle ++ tail, by simpa only [List.append_assoc] using hDiagram.word.symm⟩
-    have hPD₃Core : P.toWord ++ d₃.toWord <+:
-        (srcSigned {first} first).1 ++ srcSignedLeft {first} first ++ srcSideCores first true := by
-      apply List.prefix_of_prefix_length_le hPD₃Singleton hSingletonCorePrefix
-      have hCapWordLength := congrArg List.length hCapWord
-      have hCoreLong := srcRun.signed.core_long first true
-      simp only [List.length_append] at hCapWordLength ⊢
-      omega
-    have hPFinal := srcRun.signed.prefix_of_first_processed_cut first winnerMask hFirst hFirstMin
-      P.toWord hProtected
-    have hPD₃Final := srcRun.signed.prefix_of_first_processed_cut first winnerMask hFirst hFirstMin
-      (P.toWord ++ d₃.toWord) hPD₃Core
-    have hPSource : P.toWord <+: (srcWords ∅).toWord := by
-      apply (show P.toWord <+: (srcOcc ∅ first).1 from ⟨d₁.toWord, hDiagram.left.symm⟩).trans
-      exact ⟨(srcOcc ∅ first).2.1 ++ (srcOcc ∅ first).2.2,
-        by simpa only [List.append_assoc] using
-          (((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp (hSourceMarks first).1).2.1).symm⟩
-    have hPp₀ : P.toWord <+: p₀.toWord := by
-      apply List.prefix_of_prefix_length_le hPSource
-        (show p₀.toWord <+: (srcWords ∅).toWord from ⟨e₃.toWord, hSourceWord.symm⟩)
-      have hPPart := congrArg List.length hDiagram.left
-      have hStart := hSourceStart first
-      simp only [List.length_append] at hPPart
-      omega
-    have hp : P.toWord.length ≤ p.toWord.length :=
-      hframe.maximal_prefix P.toWord hPp₀ (by simpa only [← hW] using hPFinal)
-    obtain ⟨finalTail, hFinalTail⟩ := hPD₃Final
-    have hFinalWord : W.toWord = P.toWord ++ d₃.toWord ++ finalTail := by
-      simpa only [← hW, List.append_assoc] using hFinalTail.symm
-    have hFirstStart : (srcSigned winnerMask first).1 = (srcSigned {first} first).1 :=
-      srcRun.signed.left_context_eq_singleton_of_first_processed first winnerMask hFirst hFirstMin
-    have hAnchorWord : outOcc ∅ (newIndex anchor) = srcSigned winnerMask first := by
-      rw [← hAnchor]
-      exact (hAtBase anchor).symm
-    have hOrigin : (outOcc ∅ (newIndex anchor)).1.length ≤
-        powerPrefix.length + 2 * b.toWord.length := by
-      rw [hAnchorWord, hFirstStart]
-      apply prepared_origin_le_power_start_add_two hm hn hbound (by omega : 2 ≤ r + 1)
-        hprev' W b P d₁ d₂ d₃ hb (by simpa only [Nat.add_sub_cancel] using hcyclic)
-        hnot hDiagram.triangle hSelected powerPrefix Y₀ finalTail (srcSigned {first} first).1 N
-        (by omega) hWholePower hFinalWord
-      · simp only [powerPrefix, List.length_append]
-        omega
-      · exact hDiagram.contains_start
-    have hbPositive : 0 < b.toWord.length := List.length_pos_iff.mpr
-      (fun hz => hb.ne_one (FreeGroup.toWord_eq_nil_iff.mp hz))
-    let phase := Lᵢ.length % b.toWord.length
-    have hPhase : phase < b.toWord.length := Nat.mod_lt _ hbPositive
-    have hPositionData (k : ℕ) (hk : k ∈ S) : k < N ∧
-        0 < phase + k * b.toWord.length ∧
-        phase + k * b.toWord.length + uᵢ.length < N * b.toWord.length ∧
-        ∃ j : Fin No, (outOcc ∅ j).2.1 = uᵢ ∧
-          (outOcc ∅ j).1.length = powerPrefix.length + phase + k * b.toWord.length := by
-      have hk' := hk
-      rw [hS, Finset.mem_filter] at hk'
-      obtain ⟨hkN, hkPositive, hkEnd⟩ := hk'
-      obtain ⟨L', R', hMax, hStart, _hEnd⟩ := exists_maximal_rank_periodic_translate
-        m n hm hn hbound (r + 1) hcores b W hcyclic.cyclicallyReduced N powerPrefix Y₀
-        Lᵢ uᵢ Rᵢ hWholePower hmax hL hR k hkPositive hkEnd
-      have hMember : (L', uᵢ, R') ∈ Set.range (outOcc ∅) := by
-        rw [outRun.family.complete]
-        exact ⟨hMax, c, hrel, K, hperiod, hlong⟩
-      obtain ⟨j, hj⟩ := hMember
-      refine ⟨Finset.mem_range.mp hkN, hkPositive, hkEnd, j, ?_, ?_⟩
-      · rw [hj]
-      · simpa only [hj, phase] using hStart
-    have hCountWithoutEscapingScan
-        (hOnlyLast : ∀ k, anchor < k → (oldIndex k).val = Ns - 1) : S.card ≤ 11 := by
-      have hTail := hTailFor anchor hOnlyLast
-      by_cases hNext : (newIndex anchor).val + 1 < No
-      · obtain ⟨t', g', mask', W', hScan⟩ := exists_rank_certification_scan_word
-          outRun.signed outRun.tables (newIndex anchor).val hNext false
-          (fun q => ((n / 2 : ℕ) : ℚ) + 46 + if rankCertificationSequence q then 31 else 0)
-        have hCount := prepared_prefix_periodic_count_of_scan_and_short_tail hm hn hbound
-          (by omega : 0 < r + 1) hcores outRun.family outRun.original_upper outRun.signed
-              outRun.tables hScan
-          b hb hcyclic.cyclicallyReduced hnot powerPrefix Y₀ N hN hWholePower
-          uᵢ phase S hPhase hPositionData hOrigin (newIndex anchor) (by omega) hTail
-        omega
-      · have hSub : S ⊆ Finset.range 3 := by
-          intro k hk
-          obtain ⟨_, _, _, j, _hBody, hPosition⟩ := hPositionData k hk
-          have hjBefore : j ≤ newIndex anchor := by have := j.isLt; omega
-          have hStartBefore := outRun.family.ordered.monotone hjBefore
-          change (outOcc ∅ j).1.length ≤ (outOcc ∅ (newIndex anchor)).1.length at hStartBefore
-          have hCut : phase + k * b.toWord.length ≤ 2 * b.toWord.length := by omega
-          apply Finset.mem_range.mpr
-          by_contra hnot
-          have hMul := Nat.mul_le_mul_right b.toWord.length (show 3 ≤ k by omega)
-          omega
-        have hCount := Finset.card_le_card hSub
-        rw [Finset.card_range] at hCount
-        omega
-    by_cases hNearEnd : Ns ≤ first.val + 2
-    · apply hCountWithoutEscapingScan
-      intro k hk
-      have hOrder := hOldOrder hk
-      change (oldIndex anchor).val < (oldIndex k).val at hOrder
-      rw [hAnchor] at hOrder
-      have hBound := (oldIndex k).isLt
-      omega
-    have hNs : 3 ≤ Ns := by have := first.isLt; omega
-    let owner : Fin Ns := ⟨Ns - 2, by omega⟩
-    let lastSource : Fin Ns := ⟨Ns - 1, by omega⟩
-    have hFirstBefore : first < owner := by change first.val < Ns - 2; omega
-    have hOwnerBefore : owner < lastSource := by change Ns - 2 < Ns - 1; omega
-    have hOwnerWhole : (srcOcc ∅ owner).1.length + (srcOcc ∅ owner).2.1.length ≤ p₀.toWord.length :=
-      (hSourceEnd owner lastSource hOwnerBefore).le
-    have hInputReplay := canonical_word_has_winner_self_replay m n hm hn hbound r hr triangles hprev
-        A hA
-    obtain ⟨_, _, Ni, inputLengths, inputCores, inputCoreRoots, inputWords, inputOcc, inputRoots,
-      inputLeft, inputRight, inputSideOcc, inputSideRoots, inputSigned, inputSignedRoots,
-      inputSignedLeft, inputSignedRight, inputSideCores, inputSideCoreRoots, inputCost,
-          inputInteracts,
-      inputAllowedLeft, inputAllowedRight, inputMinimum, inputCorners, inputChoice, inputRun, _⟩ :=
-        (isRankWinnerOutput_iff n (r + 1) A A).mp hInputReplay
-    have hKN : owner.val + 1 ≤ Ns := by have := owner.isLt; omega
-    have hOwner : Fin.castLE hKN (Fin.last owner.val) = owner := Fin.ext rfl
-    let earlier : Fin owner.val := ⟨first.val, hFirstBefore⟩
-    have hOwnerLong : 78 * (srcRoots ∅ (Fin.castLE hKN (Fin.last owner.val))).toWord.length ≤
-        (srcOcc ∅ owner).2.1.length := by
-      rw [hOwner]
-      exact (hSourceMarks owner).2.2.choose_spec.2
-    obtain ⟨inputTail, hInputTail⟩ := ha
-    have hInputWord : A.toWord = p₀.toWord ++ (e₁.toWord ++ inputTail) := by
-      rw [← hInputTail, hboundary.left]
-      simp only [List.append_assoc]
-    obtain ⟨_, own, hStart, t, gChoice, scanMask, scanWord, hScan,
-        hEssential, hOwnerReached, hProperLong⟩ :=
-      exists_rank_prepared_source_scan_at_long_common_prefix_trace
-        (hRun := srcRun) (hOtherRun := inputRun) (hm := hm) (hn := hn) (hbound := hbound)
-        (hr := hr) (hprev := hprev) (hCanonical := hA) (hKN := hKN)
-        (common := p₀.toWord) (oldTail := e₃.toWord) (newTail := e₁.toWord ++ inputTail)
-        (hA := hboundary.output) (hB := hInputWord) (trace := (srcOcc ∅ owner).2.1)
-        (hTrace := by simpa only [hOwner] using (List.prefix_refl (srcOcc ∅ owner).2.1))
-            (hLong := hOwnerLong)
-        (hFits := by simpa only [hOwner] using hOwnerWhole) (j := earlier)
-        (hProcessed := (Finset.mem_filter.mp hFirst).2)
-    have hReached : Ns - 2 ≤ first.val + t := by
-      dsimp only [earlier, owner] at hOwnerReached
-      omega
-    let nextSource : Fin Ns := ⟨first.val + 1, hStart⟩
-    exact contradiction_of_closed_prefix hcores Ns srcLengths srcCores srcCoreRoots srcWords
-      srcOcc srcRoots srcLeft srcRight srcSideOcc srcSideRoots srcSigned srcSignedRoots
-      srcSignedLeft srcSignedRight srcSideCores srcSideCoreRoots srcCost srcInteracts
-      srcAllowedLeft srcAllowedRight srcMinimum srcCorners srcChoice srcRun hNonempty No
-      outLengths outCores outCoreRoots outWords outOcc outRoots outLeft outRight outSideOcc
-      outSideRoots outSigned outSignedRoots outSignedLeft outSignedRight outSideCores
-      outSideCoreRoots outCost outInteracts outAllowedLeft outAllowedRight outMinimum outCorners
-      outChoice outRun Kc oldIndex newIndex baseNew hOldOrder hNewOrder hCube hPeriods
-      hOldMarginal hNewMarginal hRange hBaseCovered anchor hAnchor hTailFor X₀ Y₀ hWholePower P
-      Q capLeft hOrigin hPhase hPositionData hCountWithoutEscapingScan hNearEnd hNs hFirstBefore
-      hKN hOwner own hStart t gChoice scanMask scanWord hScan hEssential hOwnerReached
-      hProperLong hReached
 
+end
 end BurnsideX.Proof

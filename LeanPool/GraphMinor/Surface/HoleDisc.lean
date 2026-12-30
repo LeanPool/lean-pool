@@ -146,14 +146,14 @@ theorem model_genus_zero {p q : ℕ} {Λ : Set (SurfaceModel p q 1)} (hΛ : IsOp
     obtain ⟨φ⟩ := hO
     refine ⟨φ, (IsOpenDisc.isSimplyConnectedSet hZ).2 _ ?_⟩
     rintro _ ⟨w, rfl⟩
-    exact hF (φ w).2
+    exact hF (φ w).property
   obtain ⟨D, hDZ, hD, hDb⟩ := epstein_first hS' hO hF hdis hnull
   have hsph : IsSphere S' := by
     by_contra hn
     have h1 := (epstein.{0} S' _ _ hS' hcS' hO hF hdis).2.2 D Δ' hD hΔ' hDb rfl hn
     obtain ⟨φ⟩ := hΔ.isOArc_discBd
-    have h2 : (φ 1).1 ∈ Δ := discBd_subset Δ (φ 1).2
-    have h3 : (φ 1).1 ∈ Δᶜ := hZΔ ▸ hDZ (h1 ▸ hsub h2)
+    have h2 : (φ 1).val ∈ Δ := discBd_subset Δ (φ 1).property
+    have h3 : (φ 1).val ∈ Δᶜ := hZΔ ▸ hDZ (h1 ▸ hsub h2)
     exact h3 h2
   obtain ⟨E⟩ := hsph
   obtain ⟨E'⟩ := isSphere_model
@@ -162,13 +162,13 @@ theorem model_genus_zero {p q : ℕ} {Λ : Set (SurfaceModel p q 1)} (hΛ : IsOp
 
 theorem isOpenEmbedding_inclusion {S : Type u} [TopologicalSpace S] {A B : Set S} (h : A ⊆ B)
   (hA : IsOpen A) : IsOpenEmbedding (inclusion h) :=
-  ⟨.inclusion h, by rw [range_inclusion]; exact hA.preimage continuous_subtype_val⟩
+  ⟨.inclusion h, by rw [range_inclusion]; exact hA.preimage continuous_subtypeVal⟩
 
 /-- In a surface without boundary, the boundary points of a subset are the points of the subset in
 the closure of its complement. One direction is invariance of domain. -/
 theorem bd_subset_iff {S : Type u} [TopologicalSpace S] (hint : ∀ x : S, IsInteriorPoint x) {X :
   Set S} (x : ↥X) :
-    x ∈ bd ↥X ↔ x.1 ∈ closure Xᶜ := by
+    x ∈ bd ↥X ↔ x.val ∈ closure Xᶜ := by
   have hman : ∀ x : S, IsManifoldPoint x := fun x => (hint x).isManifoldPoint
   constructor
   · intro hx
@@ -178,21 +178,21 @@ theorem bd_subset_iff {S : Type u} [TopologicalSpace S] (hint : ∀ x : S, IsInt
     have hsub : (closure Xᶜ)ᶜ ⊆ X := fun z hz => by
       by_contra h'
       exact hz (subset_closure h')
-    have h1 : IsInteriorPoint (⟨x.1, h⟩ : ↥(closure Xᶜ)ᶜ) := (isInteriorPoint_sub hW).mpr (hint _)
+    have h1 : IsInteriorPoint (⟨x.val, h⟩ : ↥(closure Xᶜ)ᶜ) := (isInteriorPoint_sub hW).mpr (hint _)
     exact isInteriorPoint_of_isOpenEmbedding (isOpenEmbedding_inclusion hsub hW) h1
   · intro hx hin
     obtain ⟨U, h', g, c, -, h0⟩ := hin.exists_ballChart isOpen_univ (mem_univ _) one_pos
     have h1 : IsOpen ((Subtype.val ∘ g) '' Metric.ball 0 1) :=
-      isOpen_image_of_manifold Metric.isOpen_ball (continuous_subtype_val.comp_continuousOn c.gc)
+      isOpen_image_of_manifold Metric.isOpen_ball (continuous_subtypeVal.comp_continuousOn c.gc)
         (fun a ha b hb he => by
         have := Subtype.ext he
         have h2 := congrArg h' this
         rwa [c.hg ha, c.hg hb] at h2) fun _ _ => hman _
-    have h2 : x.1 ∈ (Subtype.val ∘ g) '' Metric.ball 0 1 := ⟨0, Metric.mem_ball_self one_pos, by
+    have h2 : x.val ∈ (Subtype.val ∘ g) '' Metric.ball 0 1 := ⟨0, Metric.mem_ball_self one_pos, by
       simp [h0]⟩
     obtain ⟨y, hy, hy'⟩ := mem_closure_iff.mp hx _ h1 h2
     obtain ⟨z, -, rfl⟩ := hy
-    exact hy' (g z).2
+    exact hy' (g z).property
 
 /-- **The closure of an open disc is a closed disc**, if its frontier is an `O`-arc off the boundary
 and the outside of the closure comes near every point of the frontier. The complement of the open
@@ -233,19 +233,19 @@ theorem closure_disc {S : Type u} [TopologicalSpace S] [ConnectedSpace S]
   have hopen : IsOpenEmbedding (inclusion hsub) := isOpenEmbedding_inclusion hsub hΛo
   have hG : IsSurface ↥(closure Λ) := by
     refine ⟨isCompact_iff_compactSpace.mp isClosed_closure.isCompact, inferInstance, fun x => ?_⟩
-    by_cases hx : x.1 ∈ Λ
-    · exact isManifoldPoint_of_isOpenEmbedding hopen (x := ⟨x.1, hx⟩) (isManifoldPoint_sub hΛo
-        (hS.2.2 x.1))
-    · exact (hside ⟨x.2, hx⟩).1
+    by_cases hx : x.val ∈ Λ
+    · exact isManifoldPoint_of_isOpenEmbedding hopen (x := ⟨x.val, hx⟩) (isManifoldPoint_sub hΛo
+        (hS.2.2 x.val))
+    · exact (hside ⟨x.property, hx⟩).1
   have hbG : bd ↥(closure Λ) = Subtype.val ⁻¹' (closure Λ \ Λ) := by
     ext x
     constructor
     · intro hx
-      refine ⟨x.2, fun h => hx ?_⟩
-      have h1 : IsInteriorPoint (⟨x.1, h⟩ : Λ) := by
+      refine ⟨x.property, fun h => hx ?_⟩
+      have h1 : IsInteriorPoint (⟨x.val, h⟩ : Λ) := by
         refine (isInteriorPoint_sub hΛo).mpr ?_
         by_contra h2
-        exact Set.disjoint_left.mp hbd x.2 h2
+        exact Set.disjoint_left.mp hbd x.property h2
       exact isInteriorPoint_of_isOpenEmbedding hopen h1
     · exact fun hx => (hside hx).2
   have hval : IsEmbedding (Subtype.val : ↥(closure Λ) → S) := IsEmbedding.subtypeVal
@@ -257,9 +257,9 @@ theorem closure_disc {S : Type u} [TopologicalSpace S] [ConnectedSpace S]
   have hbc : IsConnected (bd ↥(closure Λ)) := by
     obtain ⟨φ⟩ := id hF
     refine ⟨?_, ?_⟩
-    · have h1 : (φ 1).1 ∈ Subtype.val '' bd ↥(closure Λ) := by
+    · have h1 : (φ 1).val ∈ Subtype.val '' bd ↥(closure Λ) := by
         rw [himg]
-        exact (φ 1).2
+        exact (φ 1).property
       obtain ⟨y, hy, -⟩ := h1
       exact ⟨y, hy⟩
     · refine hval.isInducing.isPreconnected_image.mp ?_
@@ -272,7 +272,7 @@ theorem closure_disc {S : Type u} [TopologicalSpace S] [ConnectedSpace S]
     rw [← ncard_cuffs hf, ← ncard_cuffs_congr e, cuffs_eq_of_isConnected hbc, ncard_singleton]
   subst hc1
   have hΛ₀ : IsOpenDisc (e '' (Subtype.val ⁻¹' Λ)) := by
-    refine ⟨e.isOpenMap _ (hΛo.preimage continuous_subtype_val), ?_⟩
+    refine ⟨e.isOpenMap _ (hΛo.preimage continuous_subtypeVal), ?_⟩
     obtain ⟨-, ⟨φ⟩⟩ := hΛ
     have h1 : Subtype.val '' (Subtype.val ⁻¹' Λ : Set ↥(closure Λ)) = Λ := by
       rw [Subtype.image_preimage_coe]
@@ -284,7 +284,7 @@ theorem closure_disc {S : Type u} [TopologicalSpace S] [ConnectedSpace S]
     congr 1
     ext x
     simp only [mem_preimage, mem_compl_iff, mem_sdiff, not_and, not_not]
-    exact ⟨fun h _ => h, fun h => h x.2⟩
+    exact ⟨fun h _ => h, fun h => h x.property⟩
   obtain ⟨rfl, rfl⟩ := model_genus_zero hΛ₀ hb₀
   obtain ⟨d⟩ := nonempty_disc_homeo
   exact ⟨⟨(e.trans d).symm⟩, himg⟩

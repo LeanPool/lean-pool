@@ -78,7 +78,7 @@ theorem IsMatchSetting.iUnion_discEnds (hS : IsSurface S) : ⋃ i, discEnds cap 
     · rintro _ ⟨y, ⟨e, he, -, hy⟩, rfl⟩
       exact mem_image_of_mem _ (mem_biUnion he hy)
     · rintro _ ⟨y, hy, rfl⟩
-      exact mem_image_of_mem _ (mem_biUnion e.2.1 hy)
+      exact mem_image_of_mem _ (mem_biUnion e.property.1 hy)
   · rintro _ ⟨y, hy, rfl⟩
     obtain ⟨e, he, hy⟩ := mem_iUnion₂.mp hy
     by_cases hi : Painting.IsInternal e
@@ -191,13 +191,13 @@ theorem theorem_15_2_proof : Theorem152Statement.{w} := by
   have hVf : Finite P₀.Γ.V := P₀.Γ.finite_V
   let eV := Finite.equivFin P₀.Γ.V
   let Zs : Fin (Nat.card P₀.Γ.V) → Set Shat := fun j => TangleDatum.endClass cap P₀ D.P b
-    (eV.symm j).1
+    (eV.symm j).val
   have hU₁ : (⋃ i, H.V ∩ subBd (Δ' i)) = TangleDatum.allEnds cap P₀ b := by
     rw [← hM.iUnion_discEnds hS, ← iUnion_congr hUbd]
     exact eI.symm.surjective.iUnion_comp fun i => H.V ∩ subBd (Δ i)
   have hU₂ : (⋃ j, Zs j) = TangleDatum.allEnds cap P₀ b := by
     rw [← hM.iUnion_endClass, biUnion_eq_iUnion]
-    exact eV.symm.surjective.iUnion_comp fun v : P₀.Γ.V => TangleDatum.endClass cap P₀ D.P b v.1
+    exact eV.symm.surjective.iUnion_comp fun v : P₀.Γ.V => TangleDatum.endClass cap P₀ D.P b v.val
   have hUΔ : (⋃ i, Δ' i) = ⋃ i, Δ i := eI.symm.surjective.iUnion_comp Δ
   have hallF : (TangleDatum.allEnds cap P₀ b).Finite :=
     (P₀.Γ.finite_edges.biUnion fun e he => D.P.Γ.finite_V.subset (D.P.Γ.tilde_subset_V
@@ -205,12 +205,13 @@ theorem theorem_15_2_proof : Theorem152Statement.{w} := by
   obtain ⟨Dv, hD₁, hD₂, hD₃⟩ := theorem152Feasibility S Shat β cap χ P₀ D n b horient hM Δ (fun i
     => (hA i).disc) (fun i => (hA i).sub_bd) hdisj hsub hsub₃
   have hfe : GM12.IsTopologicallyFeasible Δ' Zs := by
-    refine ⟨fun j => Dv (eV.symm j).1, fun j => hD₁ _ (eV.symm j).2, ?_, ?_⟩
+    refine ⟨fun j => Dv (eV.symm j).val, fun j => hD₁ _ (eV.symm j).property, ?_, ?_⟩
     · intro i j hij
-      exact hD₂ _ (eV.symm i).2 _ (eV.symm j).2 (fun h => hij (eV.symm.injective (Subtype.ext h)))
+      exact hD₂ _ (eV.symm i).property _ (eV.symm j).property (fun h => hij (eV.symm.injective
+          (Subtype.ext h)))
     · intro j
       rw [hUΔ]
-      exact hD₃ _ (eV.symm j).2
+      exact hD₃ _ (eV.symm j).property
   have hhalf : n / 2 = 2 * m + 16 * θ + 20 := by omega
   obtain ⟨H', hs', hc', hd', hV'⟩ := hmain Δ' H m (D.skTangle H m) (GM14.tangleMetric H G₃ ins m)
     (Nat.card P₀.Γ.V) Zs
@@ -242,7 +243,7 @@ theorem theorem_15_2_proof : Theorem152Statement.{w} := by
     rw [hHv v hv]
     have h := hV' (eV ⟨v, hv⟩)
     have hzs : Zs (eV ⟨v, hv⟩) = TangleDatum.endClass cap P₀ D.P b v := by
-      change TangleDatum.endClass cap P₀ D.P b (eV.symm (eV ⟨v, hv⟩)).1 = _
+      change TangleDatum.endClass cap P₀ D.P b (eV.symm (eV ⟨v, hv⟩)).val = _
       rw [Equiv.symm_apply_apply]
     rw [hzs] at h
     exact (h ▸ hx : x ∈ (H' (eV ⟨v, hv⟩)).V ∩ _).1

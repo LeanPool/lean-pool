@@ -119,7 +119,7 @@ structure Model.Standing {m : ℕ} (M : Model m) : Prop where
   rrem_pos : 0 < M.rrem
   q₀_posDef : M.q₀.PosDef
   curvature : ∀ h : EuclideanSpace ℝ (Fin m), ‖h‖ ≤ M.rrem →
-    |M.μ.1 (WithLp.toLp 2 ((1 : ℝ), M.t₀ + h)) - M.μ.1 (WithLp.toLp 2 ((1 : ℝ), M.t₀)) -
+    |M.μ.val (WithLp.toLp 2 ((1 : ℝ), M.t₀ + h)) - M.μ.val (WithLp.toLp 2 ((1 : ℝ), M.t₀)) -
         inner ℝ M.p₀ h - M.q₀ h| ≤ M.Crem * ‖h‖ ^ (2 + M.δ)
 
 /-! ## The bounds of a family of models -/
@@ -256,7 +256,7 @@ def premiseDomain {m : ℕ} (M : Model m) (s : ℝ) : Set (Fin m → ℤ) :=
 def Premise {m : ℕ} (M : Model m) (K : ℕ) (A : ℝ) (N : ℕ) : Prop :=
   ∀ s : ℕ, 1 ≤ s → (s : ℝ) ≤ 2 * (N : ℝ) / 3 → ∀ y ∈ premiseDomain M s,
     IsAbsOs M.P 1 (Q M K A s)
-      (fun ω => passageTimeReal ω 0 ((s : ℤ), y) - M.μ.1 (point ((s : ℤ), y)))
+      (fun ω => passageTimeReal ω 0 ((s : ℤ), y) - M.μ.val (point ((s : ℤ), y)))
 
 /-- The range of the amplitude, equation `eq:regime` (Section `sec:induction`):
 `Q_N ≤ C_* √(N log(2 + N))`; the opposite range is covered by the classical estimates. -/

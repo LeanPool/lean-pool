@@ -23,7 +23,8 @@ Finite checks and representation data for escalation candidate 28.
 @[expose] public section
 namespace Freely290
 
-private def candidate28OrdinarySharedWindow248Rows : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate28OrdinarySharedWindow248Rows`. -/
+private def candidate28OrdinarySharedWindow248RowsChunk0 : List ShiftMaskRow :=
   [⟨0,
       freelyPackedNat%[
           0x6aeec2eca8ea4ae6,
@@ -158,8 +159,11 @@ private def candidate28OrdinarySharedWindow248Rows : List ShiftMaskRow :=
           0x0000000040000000000000000000000000000040000004000000000000000000,
           0x0000000000000000400000000000000000000000000000000000000000000000,
           0x4000000000000000000000000000000000000000000000000000000000000000
-        ]⟩,
-    ⟨3,
+        ]⟩]
+
+/-- Chunk 1 of the table `candidate28OrdinarySharedWindow248Rows`. -/
+private def candidate28OrdinarySharedWindow248RowsChunk1 : List ShiftMaskRow :=
+  [⟨3,
       freelyPackedNat%[
           0x80000002400,
           0x0000000000000000800000000000004000000020000000800800000004000000,
@@ -327,6 +331,9 @@ private def candidate28OrdinarySharedWindow248Rows : List ShiftMaskRow :=
           0x0000000000000000000004000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000
         ]⟩]
+
+private def candidate28OrdinarySharedWindow248Rows : List ShiftMaskRow :=
+  candidate28OrdinarySharedWindow248RowsChunk0 ++ candidate28OrdinarySharedWindow248RowsChunk1
 private def candidate28OrdinarySharedWindow248Cost (z : ℕ) :=
   54910 * z ^ 2
 private theorem candidate28OrdinarySharedWindow248Cover :

@@ -89,16 +89,19 @@ private theorem readStages_agree (R : ReadingRule I Ξ) (x : I ⊕ ℕ → Ξ) (
       rw [hbuf]
     constructor
     · intro l hl
-      rw [readStages, hp]
+      rw [readStages]
+      dsimp only
+      rw [hp]
       rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hl) with hlt | rfl
       · rw [swapArray_apply_of_ne _ Sum.inr_ne_inl (fun h => hlt.ne (Sum.inr.inj h))]
         exact ih.1 l hlt
       · rw [swapArray_apply_right, ih.2 _ (fun j hj => readIndex_ne_of_lt R W hj)]
         exact (readValues_eq R W l).symm
     · intro i hi
-      rw [readStages, hp,
-        swapArray_apply_of_ne _ (fun h => hi k (Nat.lt_succ_self k) (Sum.inl.inj h))
-          Sum.inl_ne_inr]
+      rw [readStages]
+      dsimp only
+      rw [hp, swapArray_apply_of_ne _ (fun h => hi k (Nat.lt_succ_self k) (Sum.inl.inj h))
+        Sum.inl_ne_inr]
       exact ih.2 i (fun l hl => hi l (hl.trans (Nat.lt_succ_self k)))
 
 theorem map_readValues [Countable I] (ν : Measure Ξ) [IsProbabilityMeasure ν]

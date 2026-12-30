@@ -39,7 +39,7 @@ namespace TangleDatum.WheelFrame
 /-- The spoke at a rim position depends only on the rim vertex. -/
 theorem levV_congr (fr : WheelFrame D W) {i j : ℕ} (h : fr.R.vert i = fr.R.vert j)
   (t : ℕ) : fr.levV i t = fr.levV j t := by
-  have key : ∀ (x y : bdVerts D W), x.1 = y.1 → GraphWalk.vertexAt (fr.sp.K x) (2 * t)
+  have key : ∀ (x y : bdVerts D W), x.val = y.val → GraphWalk.vertexAt (fr.sp.K x) (2 * t)
     = GraphWalk.vertexAt (fr.sp.K y) (2 * t) := by
     rintro ⟨x, hx⟩ ⟨y, hy⟩ e
     obtain rfl : x = y := e
@@ -54,7 +54,7 @@ theorem levV_wrap (fr : WheelFrame D W) (t : ℕ) : fr.levV fr.R.k t = fr.levV 0
 
 theorem top_congr (fr : WheelFrame D W) {i j : ℕ} (h : fr.R.vert i = fr.R.vert j) : fr.top i
   = fr.top j := by
-  have key : ∀ (x y : bdVerts D W), x.1 = y.1 → (fr.sp.K x).length / 2 = (fr.sp.K y).length / 2
+  have key : ∀ (x y : bdVerts D W), x.val = y.val → (fr.sp.K x).length / 2 = (fr.sp.K y).length / 2
     := by
     rintro ⟨x, hx⟩ ⟨y, hy⟩ e
     obtain rfl : x = y := e

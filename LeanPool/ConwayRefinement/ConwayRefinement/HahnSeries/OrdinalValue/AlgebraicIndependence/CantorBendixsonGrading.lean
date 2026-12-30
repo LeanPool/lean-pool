@@ -94,12 +94,14 @@ Cantor–Bendixson degree. -/
   -/)]
 def principalSubringCantorBendixsonAlgEquiv : PrincipalSubring K ≃ₐ[K]
     (HahnSeries.Nonpositive.cantorBendixsonDegreeValuation
-      (G := ℝ) (R := K)).AssociatedGraded where
-  toRingEquiv := (ordinalValueDegreeValuation K).associatedGradedCongr
-    (ordinalValueDegreeValuation_eq_cantorBendixsonDegreeValuation (K := K))
-  commutes' k := by
-    rw [principalSubring_algebraMap_eq_initialForm, cantorBendixson_algebraMap_eq_initialForm]
-    exact MaxAddDegree.associatedGradedCongr_initialForm _ _
+      (G := ℝ) (R := K)).AssociatedGraded :=
+  AlgEquiv.ofCommutes
+    ((ordinalValueDegreeValuation K).associatedGradedCongr
+      (ordinalValueDegreeValuation_eq_cantorBendixsonDegreeValuation (K := K)))
+    (by
+      intro k
+      rw [principalSubring_algebraMap_eq_initialForm, cantorBendixson_algebraMap_eq_initialForm]
+      exact MaxAddDegree.associatedGradedCongr_initialForm _ _)
 
 /-- The underlying map is transport along equality of the two degree functions. -/
 theorem principalSubringCantorBendixsonAlgEquiv_apply (x : PrincipalSubring K) :

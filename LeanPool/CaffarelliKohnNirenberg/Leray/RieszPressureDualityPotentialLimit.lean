@@ -115,7 +115,7 @@ private theorem rieszPressureComponent_laplacian_pairing_compact
     exact hCompact
   have hEq : A u = B u := by
     apply isClosed_property
-      (denseRange_subtype_val.mpr (rieszPressureSpaceTimeCore_dense r hr)) hClosed
+      (denseRange_subtypeVal.mpr (rieszPressureSpaceTimeCore_dense r hr)) hClosed
     rintro ⟨w, hw⟩
     exact hOnCore ⟨w, hw⟩
   have hAeval : A u = ∫ z,

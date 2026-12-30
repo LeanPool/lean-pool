@@ -544,7 +544,7 @@ private theorem ae_summable_wave_scale_series (M : ABKModel d) (m : ℤ) (hgap :
     ∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
       Summable (fun j : ℕ => Real.rpow (3 : ℝ) (-s * (j : ℝ)) *
         legScaleAverage (originCube d m) (m - (j : ℤ)) s
-          (fun R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2)) := by
+          (fun R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2)) := by
   have hgam : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hs : (0 : ℝ) < s := (mul_pos (by norm_num : (0 : ℝ) < 8) hgam).trans_le hs8
   have hw0 : ∀ j : ℕ, (0 : ℝ) ≤ Real.rpow (3 : ℝ) (-s * (j : ℝ)) := fun _ =>
@@ -552,7 +552,7 @@ private theorem ae_summable_wave_scale_series (M : ABKModel d) (m : ℤ) (hgap :
   refine Provider.Orlicz.ae_summable_of_isBigOWith_gammaSigma (sigma := 1)
     (X := fun (j : ℕ) (omega : CutoffSample d) => Real.rpow (3 : ℝ) (-s * (j : ℝ)) *
       legScaleAverage (originCube d m) (m - (j : ℤ)) s
-        (fun R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2))
+        (fun R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2))
     (a := fun j : ℕ => Real.rpow (3 : ℝ) (-s * (j : ℝ)) *
       (Real.rpow (3 : ℝ) (2 * M.gamma * (j : ℝ)) *
         ((1 + (j : ℝ)) ^ 2 * MultiscaleEstimate.waveKW2 d hgap)))
@@ -560,7 +560,7 @@ private theorem ae_summable_wave_scale_series (M : ABKModel d) (m : ℤ) (hgap :
   · exact fun j omega => mul_nonneg (hw0 j)
       (legScaleAverage_nonneg _ _ _ (fun _ _ => by positivity))
   · exact fun j => (((MultiscaleEstimate.measurable_waveScaleAverageW2 M m hgap j
-      hs).comp measurable_subtype_coe).const_mul _).aemeasurable
+      hs).comp measurable_subtypeVal).const_mul _).aemeasurable
   · intro j
     have h1 : (0 : ℝ) < Real.rpow (3 : ℝ) (-s * (j : ℝ)) :=
       Real.rpow_pos_of_pos (by norm_num) _
@@ -617,30 +617,30 @@ private theorem localizationWave_ennrealSeries_domination :
   have hdisc : Ch02.geometricDiscount s 2 ≤ 4 * s :=
     geometricDiscount_two_le_four_mul hs.le
   have hstep : Ch02.geometricDiscount s 2 * gridScaleSeries m s
-      (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2) ≤
+      (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2) ≤
       4 * (s * gridScaleSeries m s
-        (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2)) := by
+        (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2)) := by
     calc Ch02.geometricDiscount s 2 * gridScaleSeries m s
-          (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2)
+          (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2)
         ≤ (4 * s) * gridScaleSeries m s
-            (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2) :=
+            (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2) :=
           mul_le_mul_of_nonneg_right hdisc hwavenn
       _ = 4 * (s * gridScaleSeries m s
-            (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2)) := by
+            (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2)) := by
           ring
   calc (8 * (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
           ((Disorder.cstar M)⁻¹ * M.gamma))) *
         (Ch02.geometricDiscount s 2 * gridScaleSeries m s
-          (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2))
+          (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2))
       ≤ (8 * (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
             ((Disorder.cstar M)⁻¹ * M.gamma))) *
           (4 * (s * gridScaleSeries m s
-            (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2))) :=
+            (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2))) :=
         mul_le_mul_of_nonneg_left hstep hK0
     _ = 4 * (8 * (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
             ((Disorder.cstar M)⁻¹ * M.gamma))) *
           (s * gridScaleSeries m s
-            (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2)) := by
+            (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2)) := by
         ring
 
 private theorem localizationAssembly_comparisonBounds1 :
@@ -815,7 +815,7 @@ private theorem localizationAssembly_comparisonBounds1 :
                 (Annealed.sigmaBar M (m - (j : ℤ) - (hgap : ℤ)))) +
             8 * (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
                 ((Disorder.cstar M)⁻¹ * M.gamma)) *
-              MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2 +
+              MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2 +
             max CsA CsB * (48 * Ccg) * switchRemainder M.gamma (E : ℝ) hgap j := by
     intro j R hR hmem
     have h := hstepA j R hR hmem
@@ -914,7 +914,7 @@ theorem localization_mathcalE_estimate_ae (d : ℕ) [NeZero d] :
                         4 * (8 * (324 * responseSensitivityConst d *
                             (16 * Ccg + 8 * Ccg ^ 2) *
                             ((Disorder.cstar M)⁻¹ * M.gamma))) *
-                          MultiscaleEstimate.waveSizesTotalW2 M m hgap s omega.1 +
+                          MultiscaleEstimate.waveSizesTotalW2 M m hgap s omega.val +
                         8 * (⨆ j : ℕ, Real.rpow (3 : ℝ) (-(s / 4) * 2 * (j : ℝ)) *
                             badGridAverage M Ccg m hgap s j omega) *
                           (Ch02.HomogenizationErrorOnCube (originCube d m) (s / 4)
@@ -983,7 +983,7 @@ theorem localization_mathcalE_estimate_ae (d : ℕ) [NeZero d] :
                 (Annealed.sigmaBar M (m - (j : ℤ) - (hgap : ℤ)))) +
             8 * (324 * responseSensitivityConst d * (16 * Ccg + 8 * Ccg ^ 2) *
                 ((Disorder.cstar M)⁻¹ * M.gamma)) *
-              MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2 +
+              MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2 +
             max CsA CsB * (48 * Ccg) * switchRemainder M.gamma (E : ℝ) hgap j := by
     intro j R hR hmem
     have h := hstepB j R hR hmem
@@ -1007,7 +1007,7 @@ theorem localization_mathcalE_estimate_ae (d : ℕ) [NeZero d] :
       (coefficientCutoffTriadicCoeffFamily M (m - (j : ℤ) - (hgap : ℤ)) omega)
       (Observable.isotropicComparatorMatrix
         (Annealed.sigmaBar M (m - (j : ℤ) - (hgap : ℤ)))))
-    (wave := fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2)
+    (wave := fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2)
     (fun _ R => goodLocalEvent M Ccg R (R.scale - (hgap : ℤ))) omega
     (fun _ R _ => breakdownLegA_nonneg R _ _) (fun _ R _ => breakdownLegA_nonneg R _ _)
     (fun _ _ _ => sq_nonneg _) hstepA' hsumGoodA hsumDeepA hsumWave
@@ -1023,7 +1023,7 @@ theorem localization_mathcalE_estimate_ae (d : ℕ) [NeZero d] :
       (coefficientCutoffTriadicCoeffFamily M (m - (j : ℤ) - (hgap : ℤ)) omega)
       (Observable.isotropicComparatorMatrix
         (Annealed.sigmaBar M (m - (j : ℤ) - (hgap : ℤ)))))
-    (wave := fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2)
+    (wave := fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2)
     (fun _ R => goodLocalEvent M Ccg R (R.scale - (hgap : ℤ))) omega
     (fun _ R _ => breakdownLegB_nonneg R _ _) (fun _ R _ => breakdownLegB_nonneg R _ _)
     (fun _ _ _ => sq_nonneg _) hstepB' hsumGoodB hsumDeepB hsumWave
@@ -1054,7 +1054,7 @@ theorem localization_mathcalE_estimate_ae (d : ℕ) [NeZero d] :
   have hmulA := mul_le_mul_of_nonneg_left hsplitA hc2s
   have hmulB := mul_le_mul_of_nonneg_left hsplitB hc2s
   have hwavenn : (0 : ℝ) ≤ gridScaleSeries m s
-      (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.1 ^ 2) :=
+      (fun _ R => MultiscaleEstimate.waveSizeW2 M m hgap R omega.val ^ 2) :=
     gridScaleSeries_nonneg m s (fun _ _ _ => sq_nonneg _)
   have hwaveconv := @localizationWave_ennrealSeries_domination (d) (M) (Ccg) (m) (hgap) (s) (hs)
     (omega) (hCinj0) (hwavenn)

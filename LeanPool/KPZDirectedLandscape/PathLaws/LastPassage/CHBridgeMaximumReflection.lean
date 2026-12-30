@@ -171,8 +171,8 @@ theorem ch_centered_bridge_strict_survival (T : ℝ≥0) (hT : (0 : ℝ) < T) (a
   have hpre : F ⁻¹' {p | ∀ t, -a < p t} =
       {X | ∀ t, StrictMono (fun i => X i t)} := by
     ext X
-    simp only [Set.mem_preimage, Set.mem_ofPred_eq, F, ContinuousMap.sub_apply,
-      ContinuousMap.smul_apply, ContinuousMap.const_apply, smul_eq_mul, hs]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, F, sub_apply,
+      smul_apply, ContinuousMap.const_apply, smul_eq_mul, hs]
     constructor
     · intro h t i j hij
       have hp := h t
@@ -256,7 +256,7 @@ theorem ch_centered_bridge_strict_crossing_eq (T : ℝ≥0) (hT : (0 : ℝ) < T)
     have hT' : (u : ℝ) ≠ T := by
       intro huT
       have : B w u = 0 := by
-        have hu : u = ⟨T, by exact ⟨T.2, le_rfl⟩⟩ := Subtype.ext huT
+        have hu : u = ⟨T, by exact ⟨T.val_nonneg, le_rfl⟩⟩ := Subtype.ext huT
         subst u
         exact brownianBridgePath_end hT 0 0 w
       linarith
@@ -287,7 +287,7 @@ theorem ch_centered_bridge_maximum_tail (T : ℝ≥0) (hT : (0 : ℝ) < T) (a : 
     rw [← hneg, Measure.map_apply (by fun_prop) hs]
     congr 1
     ext p
-    simp only [Set.mem_preimage, Set.mem_ofPred_eq, ContinuousMap.neg_apply]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, neg_apply]
     constructor <;> rintro ⟨t, ht⟩ <;> exact ⟨t, by linarith⟩
   change μ _ = _
   -- Complement survival and simplify the exponential probability.

@@ -223,9 +223,9 @@ theorem Smale.ManifoldImmersion.exists_compact_boundary_derivative_repair {B E G
   have hboundary : IsCompact (Set.range b) := isCompact_range hb.continuous
   have hp (x : Set.range b) :
     ∃ p : Smale.ManifoldSmoothing.MapSmoothingPatch 𝓘(ℝ, E) J (X := E) (N := N),
-      ∃ D : Set E, p.Compatible f ∧ IsCompact D ∧ D ∈ 𝓝 x.1 ∧ D ⊆ p.plateau := by
+      ∃ D : Set E, p.Compatible f ∧ IsCompact D ∧ D ∈ 𝓝 x.val ∧ D ⊆ p.plateau := by
     obtain ⟨p, hcompatible, hplateau⟩ :=
-      Smale.ManifoldSmoothing.exists_smoothing_patch_at (I := 𝓘(ℝ, E)) (J := J) f x.1
+      Smale.ManifoldSmoothing.exists_smoothing_patch_at (I := 𝓘(ℝ, E)) (J := J) f x.val
     obtain ⟨D, hDx, hDsub, hD⟩ := local_compact_nhds (isOpen_interior.mem_nhds hplateau)
     exact ⟨p, D, hcompatible, hD, hDx, hDsub⟩
   choose p D hcompatible hD hn hsub using hp
@@ -235,13 +235,13 @@ theorem Smale.ManifoldImmersion.exists_compact_boundary_derivative_repair {B E G
   obtain ⟨s, hs⟩ :=
     hboundary.elim_finite_subcover (fun x : Set.range b => interior (D x))
       (fun _ => isOpen_interior) hcover
-  let L (i : s) := Set.range b ∩ D i.1
-  have hL (i : s) : IsCompact (L i) := hboundary.inter_right (hD i.1).isClosed
-  have hLsub (i : s) : L i ⊆ (p i.1).plateau := fun _ hx => hsub i.1 hx.2
+  let L (i : s) := Set.range b ∩ D i.val
+  have hL (i : s) : IsCompact (L i) := hboundary.inter_right (hD i.val).isClosed
+  have hLsub (i : s) : L i ⊆ (p i.val).plateau := fun _ hx => hsub i.val hx.2
   have hLrange (i : s) : L i ⊆ Set.range b := Set.inter_subset_left
   obtain ⟨g, hg, -, hhom, -, hinj⟩ :=
-    exists_finite_boundary_derivative_repair (fun i : s => p i.1) L hL hLsub f hf
-      (fun i => hcompatible i.1) hb hLrange hρ hzero hdim isCompact_empty
+    exists_finite_boundary_derivative_repair (fun i : s => p i.val) L hL hLsub f hf
+      (fun i => hcompatible i.val) hb hLrange hρ hzero hdim isCompact_empty
       (fun _ hx => False.elim hx) hcommon Finset.univ
   refine ⟨g, hg, hhom, ?_⟩
   intro y hy
@@ -363,7 +363,7 @@ private theorem
     change g (L 0) = x
     rw [map_zero, hg0]
   have hemb : Topology.IsClosedEmbedding (fun t : unitInterval => f t) := by
-    apply (f.continuous.comp continuous_subtype_val).isClosedEmbedding
+    apply (f.continuous.comp continuous_subtypeVal).isClosedEmbedding
     intro s t hst
     exact Subtype.ext (hfinj s.property t.property hst)
   refine ⟨f, hf, hf0, ?_, hemb, ?_, ?_⟩
@@ -415,7 +415,7 @@ private theorem Smale.exists_embedded_connecting_arc_avoiding_finite_dim_two {G 
   have hyC : y ∉ C := fun hy => hy.2 rfl
   let α : Path x (g 1) :=
     { toFun := fun t => g t
-      continuous_toFun := g.continuous.comp continuous_subtype_val
+      continuous_toFun := g.continuous.comp continuous_subtypeVal
       source' := hg0
       target' := rfl }
   obtain ⟨d, hd, hfix⟩ :=
@@ -426,7 +426,7 @@ private theorem Smale.exists_embedded_connecting_arc_avoiding_finite_dim_two {G 
   · change d (g 0) = x
     rw [hg0]
     exact hfix x hxC
-  · apply (f.continuous.comp continuous_subtype_val).isClosedEmbedding
+  · apply (f.continuous.comp continuous_subtypeVal).isClosedEmbedding
     intro s t hst
     exact hemb.injective (d.injective hst)
   · intro t ht
@@ -971,7 +971,7 @@ private theorem Smale.StripCoordinates.exists_clean_strip_neighborhood {A B : Ty
     let : CompactSpace R :=
       isCompact_iff_compactSpace.mp
         (CompactIccSpace.isCompact_Icc.prod CompactIccSpace.isCompact_Icc)
-    apply (hF.continuous.comp continuous_subtype_val).isClosedEmbedding
+    apply (hF.continuous.comp continuous_subtypeVal).isClosedEmbedding
     intro p q hpq
     exact Subtype.ext (hinjW (hrect p.property) (hrect q.property) hpq)
 
@@ -1703,21 +1703,12 @@ private theorem Smale.exists_native_shared_corner_strip_pair_dim_two {E M D Z N 
     (hiG : ∀ y, Function.Injective (mfderiv 𝓘(ℝ, Z) 𝓘(ℝ, E) G y)) (hdimD : 2 ≤ Module.finrank ℝ D)
     (hdimZ : 2 ≤ Module.finrank ℝ Z)
     (hcodim : Module.finrank ℝ D + Module.finrank ℝ Z = Module.finrank ℝ E)
-    (ht :
-      ∀ x y,
-        G y = F x →
-          Function.Surjective
+    (ht : ∀ x y, G y = F x → Function.Surjective
             ((mfderiv 𝓘(ℝ, D) 𝓘(ℝ, E) F x).coprod (mfderiv 𝓘(ℝ, Z) 𝓘(ℝ, E) G y)))
     {x₀ x₁ : N} {y₀ y₁ : P} (hcross₀ : G y₀ = F x₀) (hcross₁ : G y₁ = F x₁) (hxy : x₀ ≠ x₁)
     (γ : Path x₀ x₁) (η : Path y₀ y₁) :
-    ∃ f : C(ℝ, N),
-      ∃ g : C(ℝ, P),
-        ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, D) ∞ f ∧
-          ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, Z) ∞ g ∧
-            f 0 = x₀ ∧
-              f 1 = x₁ ∧
-                g 0 = y₀ ∧
-                  g 1 = y₁ ∧
+    ∃ f : C(ℝ, N), ∃ g : C(ℝ, P), ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, D) ∞ f ∧ ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, Z) ∞ g ∧
+            f 0 = x₀ ∧ f 1 = x₁ ∧ g 0 = y₀ ∧ g 1 = y₁ ∧
                     Topology.IsClosedEmbedding (fun t : unitInterval => f t) ∧
                       Topology.IsClosedEmbedding (fun t : unitInterval => g t) ∧
                         (∀ t ∈ Set.Icc (0 : ℝ) 1,
@@ -1732,8 +1723,7 @@ private theorem Smale.exists_native_shared_corner_strip_pair_dim_two {E M D Z N 
                                   ∃ c₀ :
                                     CleanCornerPatch (E := E) (Set.range F) (Set.range G) (F ∘ f)
                                       (G ∘ g),
-                                    ∃ c₁ :
-                                      CleanCornerPatch (E := E) (Set.range F) (Set.range G)
+                                    ∃ c₁ : CleanCornerPatch (E := E) (Set.range F) (Set.range G)
                                         (fun t => F (f (1 - t))) (fun t => G (g (1 - t))),
                                       ∃ k :
                                         CleanStripPatch (E := E) (Set.range F) (Set.range G)
@@ -1746,21 +1736,15 @@ private theorem Smale.exists_native_shared_corner_strip_pair_dim_two {E M D Z N 
                                                 (EuclideanSpace ℝ (Fin (Module.finrank ℝ D - 1)))
                                                 (EuclideanSpace ℝ (Fin (Module.finrank ℝ Z)))
                                                 (E := E) (Set.range F) k.map) ∧
-                                            Nonempty
-                                                (StripNormalData
-                                                  (EuclideanSpace ℝ
+                                            Nonempty (StripNormalData (EuclideanSpace ℝ
                                                     (Fin (Module.finrank ℝ Z - 1)))
                                                   (EuclideanSpace ℝ (Fin (Module.finrank ℝ D)))
                                                   (E := E) (Set.range G) l.map) ∧
-                                              (∀ p ∈ k.domain,
-                                                  ∀ q ∈ l.domain,
-                                                    k.map p = l.map q →
+                                              (∀ p ∈ k.domain, ∀ q ∈ l.domain, k.map p = l.map q →
                                                       p = q.swap ∨
                                                         StripCoordinates.reverse p =
                                                           (StripCoordinates.reverse q).swap) ∧
-                                                ∀ h : ℝ,
-                                                  0 < h →
-                                                    Nonempty
+                                                ∀ h : ℝ, 0 < h → Nonempty
                                                       (CleanBigonBoundary (E := E) (Set.range F)
                                                         (Set.range G) (F ∘ f) (G ∘ g) k.map l.map
                                                         h) := by
@@ -1894,10 +1878,7 @@ private theorem Smale.exists_native_shared_corner_strip_pair_dim_two {E M D Z N 
     exists_clean_strip_pair_neighborhoods c₀ c₁ stripF stripG hcoinc
   let k' := stripF.restrict hε' hU' hrectU' hU'sub
   let l' := stripG.restrict hδ' hV' hrectV' hV'sub
-  have hoverlap' :
-    ∀ p ∈ k'.domain,
-      ∀ q ∈ l'.domain,
-        k'.map p = l'.map q →
+  have hoverlap' : ∀ p ∈ k'.domain, ∀ q ∈ l'.domain, k'.map p = l'.map q →
           p = q.swap ∨ StripCoordinates.reverse p = (StripCoordinates.reverse q).swap :=
     hoverlap
   refine
@@ -5378,8 +5359,8 @@ private theorem Smale.HandleCoreDeformation.denominator_pos {N P : Type*} [Norme
 private theorem
     Smale.HandleCoreDeformation.continuous_denominator {N P : Type*} [NormedAddCommGroup N]
     [NormedAddCommGroup P] : Continuous (denominator (N := N) (P := P)) :=
-  (continuous_subtype_val.comp continuous_fst).norm.max
-    (continuous_const.sub ((continuous_subtype_val.comp continuous_snd).norm.div_const 2))
+  (continuous_subtypeVal.comp continuous_fst).norm.max
+    (continuous_const.sub ((continuous_subtypeVal.comp continuous_snd).norm.div_const 2))
 
 private def
     Smale.HandleCoreDeformation.negative {N P : Type*} [NormedAddCommGroup N] [NormedSpace ℝ N]
@@ -5406,15 +5387,15 @@ private def Smale.HandleCoreDeformation.positive {N P : Type*} [NormedAddCommGro
 private theorem Smale.HandleCoreDeformation.continuous_negative {N P : Type*} [NormedAddCommGroup N]
     [NormedSpace ℝ N] [NormedAddCommGroup P] : Continuous (negative (N := N) (P := P)) :=
   ((continuous_denominator.inv₀ (fun z => (denominator_pos z).ne')).smul
-        (continuous_subtype_val.comp continuous_fst)).subtype_mk
+        (continuous_subtypeVal.comp continuous_fst)).subtype_mk
     _
 
 private theorem Smale.HandleCoreDeformation.continuous_positive {N P : Type*} [NormedAddCommGroup N]
     [NormedAddCommGroup P] [NormedSpace ℝ P] : Continuous (positive (N := N) (P := P)) :=
   (Smale.RadialCoreShrink.continuous_shrink.comp
         ((continuous_const.mul
-              (continuous_const.sub (continuous_subtype_val.comp continuous_fst).norm)).prodMk
-          (continuous_subtype_val.comp continuous_snd))).subtype_mk
+              (continuous_const.sub (continuous_subtypeVal.comp continuous_fst).norm)).prodMk
+          (continuous_subtypeVal.comp continuous_snd))).subtype_mk
     _
 
 private def
@@ -5491,10 +5472,10 @@ private theorem Smale.HandleCoreDeformation.continuous_diskBlend {V : Type*} [No
     Continuous
       (fun q : (unitInterval) × (Smale.MorseHandle.UnitDisk V × Smale.MorseHandle.UnitDisk V) =>
         diskBlend q.1 q.2.1 q.2.2) :=
-  (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-            (continuous_subtype_val.comp continuous_snd.fst)).add
-        ((continuous_subtype_val.comp continuous_fst).smul
-          (continuous_subtype_val.comp continuous_snd.snd))).subtype_mk
+  (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+            (continuous_subtypeVal.comp continuous_snd.fst)).add
+        ((continuous_subtypeVal.comp continuous_fst).smul
+          (continuous_subtypeVal.comp continuous_snd.snd))).subtype_mk
     _
 
 @[simp]

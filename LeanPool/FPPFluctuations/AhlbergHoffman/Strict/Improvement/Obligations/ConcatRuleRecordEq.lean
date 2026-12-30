@@ -60,9 +60,9 @@ theorem concatRule_record_eq (m : ℕ) (hm : 1 ≤ m) (z : ℤ × ℤ) (hz : z �
     (hrule : ∀ ω : Config, ∃ S : ℤ → ℤ, S 0 = 0 ∧
       (∀ k : ℤ, S (k + 1) = S k + ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℤ)) ∧
       (∀ (k : ℤ) (j : ℕ), j ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length →
-        (rule ω).1.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
+        (rule ω).val.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
       (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-        (rule ω).1.2 u =
+        (rule ω).val.2 u =
           ((k : ℝ) + (u - S k) / ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℝ)) / m))
     (a b : ℝ) (hab : a ≤ b) (ω ω' : Config)
     (hagree : ∀ k : ℤ, (k : ℝ) / m ≤ b → a ≤ ((k : ℝ) + 1) / m →

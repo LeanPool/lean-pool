@@ -60,7 +60,7 @@ private def negFace (hc : CentralAt 0 X) (G : Face X) : Face X :=
 /-- The antipode of a face of rank `k`, as a member of `{G : Face X // G.rank = k}`. -/
 private def negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
     {G : Face X // G.rank = k} :=
-  ⟨negFace hc G.1, (Face.rank_eq_of_coe_eq_neg rfl).trans G.2⟩
+  ⟨negFace hc G.val, (Face.rank_eq_of_coe_eq_neg rfl).trans G.property⟩
 
 private theorem mk_negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
     (Quotient.mk (antipodalSetoid X k) (negRk hc G)) = Quotient.mk _ G :=
@@ -69,24 +69,24 @@ private theorem mk_negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.ra
 /-- Two members of the same antipodal pair are equal or antipodal as sets. -/
 private theorem coe_eq_or_eq_neg {k : ℕ} {G H : {G : Face X // G.rank = k}}
     (h : Quotient.mk (antipodalSetoid X k) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 /-- A square orbit contained in the pair `{H, -H}` has a lift contained in `H`. -/
 private theorem exists_lift (hc : CentralAt 0 X) {σ : AntipodalPairs X 3}
     {H : {F : Face X // F.rank = 5}} (h : SquareIn σ (Quotient.mk _ H)) :
     ∃ D : {C : Face X // C.rank = 3}, Quotient.mk _ D = σ ∧
-      (extremePoints ℝ (D.1 : Set E)).ncard = 4 ∧ D.1 ≤ H.1 := by
+      (extremePoints ℝ (D.val : Set E)).ncard = 4 ∧ D.val ≤ H.val := by
   obtain ⟨C, F, rfl, hF, h4, hle⟩ := h
   rcases coe_eq_or_eq_neg hF with h | h
   · refine ⟨C, rfl, h4, fun x hx ↦ ?_⟩
-    change x ∈ (H.1 : Set E)
+    change x ∈ (H.val : Set E)
     rw [← h]
     exact hle hx
   · refine ⟨negRk hc C, mk_negRk hc C, ?_, fun x hx ↦ ?_⟩
-    · change (extremePoints ℝ (-(C.1 : Set E))).ncard = 4
+    · change (extremePoints ℝ (-(C.val : Set E))).ncard = 4
       rw [extremePoints_neg, Set.ncard_neg, h4]
-    · have : -x ∈ (F.1 : Set E) := hle (show -x ∈ (C.1 : Set E) from hx)
+    · have : -x ∈ (F.val : Set E) := hle (show -x ∈ (C.val : Set E) from hx)
       rw [h] at this
       simpa using this
 
@@ -186,17 +186,19 @@ private theorem twelve_le_of_sourcePairs [FiniteDimensional ℝ E] (hX : Polytop
     obtain ⟨D, rfl, hD4, hDF⟩ := exists_lift hc (H := ⟨F, hF⟩) hσ.1
     obtain ⟨D', hD', -, hD'G⟩ := exists_lift hc (H := ⟨G, hG⟩) hσ.2
     rcases coe_eq_or_eq_neg hD'.symm with h | h
-    · exact twelve_le_of_common_square hX hfull hc h5 h18 hF hG hFA hGA hne hnot h2.le D.2 hD4 hDF
+    · exact twelve_le_of_common_square hX hfull hc h5 h18 hF hG hFA hGA hne hnot h2.le D.property
+          hD4 hDF
         (by
-          change (D.1 : Set E) ⊆ G
+          change (D.val : Set E) ⊆ G
           rwa [h])
     · -- the common square lies in `-G`: replace `G` by `-G`
       have hn : Quotient.mk (antipodalSetoid X 5) (negRk hc ⟨G, hG⟩) =
           Quotient.mk (antipodalSetoid X 5) ⟨G, hG⟩ := mk_negRk hc ⟨G, hG⟩
-      refine twelve_le_of_common_square hX hfull hc h5 h18 hF (negRk hc ⟨G, hG⟩).2 hFA
+      refine twelve_le_of_common_square hX hfull hc h5 h18 hF (negRk hc ⟨G, hG⟩).property hFA
         ((isSourcePair_mk_iff (negRk hc ⟨G, hG⟩)).1 (by rw [hn]; exact hπ'))
-        (by rw [hn]; exact hne) (by rw [hn]; exact hnot) (by rw [hn]; exact h2.le) D.2 hD4 hDF ?_
-      change (D.1 : Set E) ⊆ -(G : Set E)
+        (by rw [hn]; exact hne) (by rw [hn]; exact hnot) (by rw [hn]; exact h2.le) D.property hD4
+            hDF ?_
+      change (D.val : Set E) ⊆ -(G : Set E)
       rw [h]
       exact Set.neg_subset_neg.2 hD'G
 
@@ -231,8 +233,8 @@ theorem natCard_sourcePairs_le_two [FiniteDimensional ℝ E] (hX : PolytopeSet X
   rw [not_le] at hlt
   -- no facet representative of a source pair selects a `K₄`
   have hK : ∀ F : {F : Face X // F.rank = 5}, IsSourcePair (Quotient.mk (antipodalSetoid X 5) F) →
-      ¬ SelectsK4 F.1 := fun F hF hK4 ↦ by
-    have := natCard_sourcePairs_le_two_of_selectsK4 hX hfull hc h5 h18 F.2
+      ¬ SelectsK4 F.val := fun F hF hK4 ↦ by
+    have := natCard_sourcePairs_le_two_of_selectsK4 hX hfull hc h5 h18 F.property
       ((isSourcePair_mk_iff F).1 hF) hK4 ht
     omega
   -- two source pairs that are not prism-adjacent give `V ≥ 12`
@@ -241,7 +243,7 @@ theorem natCard_sourcePairs_le_two [FiniteDimensional ℝ E] (hX : PolytopeSet X
     intro π π' hπ hπ' hne hnot
     obtain ⟨F, rfl⟩ := Quotient.exists_rep π
     obtain ⟨G, rfl⟩ := Quotient.exists_rep π'
-    have := twelve_le_polygonDefect_of_not_isPrismAdjacent hX hfull hc h5 h18 F.2 G.2
+    have := twelve_le_polygonDefect_of_not_isPrismAdjacent hX hfull hc h5 h18 F.property G.property
       ((isSourcePair_mk_iff F).1 hπ) ((isSourcePair_mk_iff G).1 hπ') (hK F hπ) (hK G hπ') hne hnot
     omega
   replace hlt : 2 < {π : AntipodalPairs X 5 | IsSourcePair π}.ncard := by

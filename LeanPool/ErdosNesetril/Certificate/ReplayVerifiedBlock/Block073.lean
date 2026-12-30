@@ -9026,10 +9026,12 @@ noncomputable def Row011From000 : Array (List PatternKey × List (ℕ × ReplayP
       3 v18775 v23054 v19281 v26355 v26358 v30612;v16067 v16619 v16625 v17875 v17169 v18740 v2\
       2360 v23014 v17181 v22368 v18757 v23033 v19269 v26320 v26330 v30589"
 
-/-- The serialization and relabeling witnesses for row 011 from column 000. -/
-noncomputable def Row011From000Witnesses : Array (List (VerifiedReplayKey × CheckedMaskMove)) :=
-    replayRowMoves%
-    ";;;;;;;;;;;v15996/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb657caa4c1b7.MaskMoves.Pa\
+/-- Consecutive entries of Row011From000Witnesses, part 0. -/
+noncomputable def Row011From000WitnessesChunk0 :
+    Array (List (VerifiedReplayKey × CheckedMaskMove)) :=
+  replayRowMoves%
+    ";;;;;;;;;;;v15996/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb657caa4c1b7.MaskMove\
+    s.Pa\
     rt0001.maskMove149 v16158/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb657caa4c1b7.Mask\
     Moves.Part0001.maskMove176 v16365/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb657caa4c\
     1b7.MaskMoves.Part0001.maskMove202 v16600/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb\
@@ -9211,7 +9213,13 @@ noncomputable def Row011From000Witnesses : Array (List (VerifiedReplayKey × Che
     skMove380 v25417/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb657caa4c1b7.MaskMoves.Par\
     t0003.maskMove392 v29184/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb657caa4c1b7.MaskM\
     oves.Part0003.maskMove406 v29328/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb657caa4c1\
-    b7.MaskMoves.Part0003.maskMove420;v16815/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb6\
+    b7.MaskMoves.Part0003.maskMove420"
+
+/-- Consecutive entries of Row011From000Witnesses, part 1. -/
+noncomputable def Row011From000WitnessesChunk1 :
+    Array (List (VerifiedReplayKey × CheckedMaskMove)) :=
+  replayRowMoves%
+    "v16815/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb6\
     57caa4c1b7.MaskMoves.Part0001.maskMove159 v21708/EN.Certificate.ReplayGluingRows.Block073.Shar\
     edRowsb657caa4c1b7.MaskMoves.Part0001.maskMove186 v18322/EN.Certificate.ReplayGluingRows.Block\
     073.SharedRowsb657caa4c1b7.MaskMoves.Part0001.maskMove207 v22298/EN.Certificate.ReplayGluingRo\
@@ -9351,6 +9359,10 @@ noncomputable def Row011From000Witnesses : Array (List (VerifiedReplayKey × Che
     Move400 v26330/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb657caa4c1b7.MaskMoves.Part0\
     003.maskMove413 v30589/EN.Certificate.ReplayGluingRows.Block073.SharedRowsb657caa4c1b7.MaskMov\
     es.Part0003.maskMove427"
+
+/-- The serialization and relabeling witnesses for row 011 from column 000. -/
+noncomputable def Row011From000Witnesses : Array (List (VerifiedReplayKey × CheckedMaskMove)) :=
+  Row011From000WitnessesChunk0 ++ Row011From000WitnessesChunk1
 
 /-- The block column at an offset from column 000 in row 011. -/
 noncomputable def Row011From000Column (j : Fin 34) : Fin block.flags.size :=

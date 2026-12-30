@@ -114,7 +114,7 @@ theorem completeSeven_compactKeys :
   split
   · apply List.flatMap_congr
     intro p _
-    apply List.filterMap_congr
+    apply List.filterMap_congr rfl
     intro q _
     let a := LabelledPattern.pairIndex p.val.1 p.val.2
     let b := LabelledPattern.pairIndex q.val.1 q.val.2

@@ -210,6 +210,24 @@ private theorem principalSymbolClass_eq_of_pieceOperator_eq
     (μ := μ) m 1 1 (fun _ ↦ R) (fun _ ↦ L) hrem
 
 -- One normalized source piece supplies every group parameter's diagonal symbol.
+omit hM hT2 hSC hC [MeasurableSpace M] hBorel hE hF hG [CompactSpace G] [T2Space G]
+  [MeasurableSpace G] [BorelSpace G] in
+private theorem equivariantGlobalSymbolLinearMap_eq_zero_of_vanishes
+    (p : GlobalSymbolFunction (n := n) E F) (g : G) (x : M)
+    (ξ : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x →L[ℝ] ℝ)
+    (hp : p (g⁻¹ • x) = 0) : equivariantGlobalSymbolLinearMap IG σE σF g p x ξ = 0 := by
+  let := modelTopology (EuclideanSpace ℂ (Fin r)) E
+  let := modelTopology (EuclideanSpace ℂ (Fin q)) F
+  let (x : M) : FiniteDimensional ℂ (E x) :=
+    VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin r)) E x
+  let (x : M) : FiniteDimensional ℂ (F x) :=
+    VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin q)) F x
+  simp only [equivariantGlobalSymbolLinearMap, LinearMap.coe_mk, AddHom.coe_mk, hp]
+  change (_ : F (g • g⁻¹ • x) →L[ℂ] F x).comp
+    ((_ : F (g⁻¹ • x) →L[ℂ] F (g • g⁻¹ • x)).comp
+      ((0 : E (g⁻¹ • x) →L[ℂ] F (g⁻¹ • x)).comp _)) = 0
+  simp only [ContinuousLinearMap.zero_comp, ContinuousLinearMap.comp_zero]
+
 omit hG [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] in
 include hμ in
 open Classical in
@@ -327,28 +345,18 @@ theorem PseudodifferentialPiece.exists_symbol_equivariantLocalizedAmplitude_diag
     obtain ⟨y, ⟨z, hz, rfl⟩, rfl⟩ := hx
     have ht := hβt hz
     have hone : A.cutoff (t z) = 1 := hAone _ ⟨z, hz, rfl⟩
-    have hs : t z ∈ tsupport A.cutoff := subset_tsupport _ (by
-      change A.cutoff (t z) ≠ 0
-      rw [hone]
-      exact one_ne_zero)
+    have hs : t z ∈ tsupport A.cutoff :=
+      subset_tsupport _ (show A.cutoff (t z) ≠ 0 by rw [hone]; exact one_ne_zero)
     have hback : c.symm (t z) = g • L.chart.symm z := c.left_inv ht.2.2
     refine ⟨⟨⟨ht.2.2, ?_⟩, ?_⟩, hone⟩
-    · change g • L.chart.symm z ∈ A.frame.baseSet
-      rw [← hback]
-      exact (A.support_subset hs).2
-    · change g • L.chart.symm z ∈ B.frame.baseSet
-      rw [← hback]
-      exact (B.support_subset (by rwa [← hAB])).2
+    · simpa only [hback] using (show c.symm (t z) ∈ A.frame.baseSet from (A.support_subset hs).2)
+    · simpa only [hback] using
+        (show c.symm (t z) ∈ B.frame.baseSet from (B.support_subset (by rwa [← hAB])).2)
   have horbitZero (x : M) (hx : x ∉ (fun y : M ↦ g • y) '' K₀)
       (ξ : TangentSpace 𝓘(ℝ, X) x →L[ℝ] ℝ) :
       equivariantGlobalSymbolLinearMap IG σE σF g R.globalSymbolFunction x ξ = 0 := by
     have hnot : g⁻¹ • x ∉ K₀ := fun h ↦ hx ⟨g⁻¹ • x, h, smul_inv_smul g x⟩
-    simp only [equivariantGlobalSymbolLinearMap, LinearMap.coe_mk, AddHom.coe_mk,
-      hzero _ hnot]
-    change (_ : F (g • g⁻¹ • x) →L[ℂ] F x).comp
-      ((_ : F (g⁻¹ • x) →L[ℂ] F (g • g⁻¹ • x)).comp
-        ((0 : E (g⁻¹ • x) →L[ℂ] F (g⁻¹ • x)).comp _)) = 0
-    simp only [ContinuousLinearMap.zero_comp, ContinuousLinearMap.comp_zero]
+    exact equivariantGlobalSymbolLinearMap_eq_zero_of_vanishes IG σE σF _ g x ξ (hzero _ hnot)
   have hchart (z η : X) (hz : z ∈ tsupport A.cutoff) :
       ((B.cutoff z * A.cutoff z : ℝ) : ℂ) •
           L.equivariantLocalizedAmplitude IG σE σF c A B γ₀ g z z η =
@@ -359,14 +367,12 @@ theorem PseudodifferentialPiece.exists_symbol_equivariantLocalizedAmplitude_diag
       ⟨A.support_subset hz, (B.support_subset (by rwa [← hAB])).2⟩
     have hOld := hoverlap hz
     have hzT : z ∈ t.target := ⟨⟨hzD.1.1, mem_univ _⟩, hOld.1.1⟩
+    have hback : L.chart.symm (t.symm z) = old z := L.chart.left_inv hOld.1.1
     have hsource : t.symm z ∈ symbolChartDomain E F L.chart L.input.frame L.output.frame := by
-      refine ⟨⟨L.chart.map_source hOld.1.1, ?_⟩, ?_⟩
-      · change L.chart.symm (L.chart (g⁻¹ • c.symm z)) ∈ L.input.frame.baseSet
-        rw [L.chart.left_inv hOld.1.1]
-        exact hOld.1.2
-      · change L.chart.symm (L.chart (g⁻¹ • c.symm z)) ∈ L.output.frame.baseSet
-        rw [L.chart.left_inv hOld.1.1]
-        exact hOld.2
+      change (t.symm z ∈ L.chart.target ∧ L.chart.symm (t.symm z) ∈ L.input.frame.baseSet) ∧
+        L.chart.symm (t.symm z) ∈ L.output.frame.baseSet
+      rw [hback]
+      exact ⟨⟨L.chart.map_source hOld.1.1, hOld.1.2⟩, hOld.2⟩
     have hq (ζ : X) : globalSymbolInChart E F R.globalSymbolFunction
         L.chart L.input.frame L.output.frame (t.symm z) ζ =
           ((δ (t.symm z) * δ (t.symm z) : ℝ) : ℂ) • p₀ (t.symm z) ζ :=
@@ -376,10 +382,8 @@ theorem PseudodifferentialPiece.exists_symbol_equivariantLocalizedAmplitude_diag
       z hzD hOld η
     have regular := contDiffOn_chartTransition_via_homeomorph L.chart c L.chart_mem_atlas hc
       d.toHomeomorph d.contMDiff d.symm.contMDiff
-    have ht : ContDiffOn ℝ ∞ t t.source := regular.1
-    have hts : ContDiffOn ℝ ∞ t.symm t.target := regular.2
     let γ (w : X × X) := A.cutoff w.1 * A.cutoff w.2 * γ₀ (t.symm w.1, t.symm w.2)
-    have hdiag := coordinateAmplitude_diag t ht hts γ p₀ z η hzT
+    have hdiag := coordinateAmplitude_diag t regular.1 regular.2 γ p₀ z η hzT
     change _ = (Ro z).comp
       ((globalSymbolInChart E F R.globalSymbolFunction L.chart L.input.frame L.output.frame
         (t.symm z) ((fderiv ℝ t (t.symm z)).adjoint η)).comp (Ri z)) at hcov
@@ -391,9 +395,8 @@ theorem PseudodifferentialPiece.exists_symbol_equivariantLocalizedAmplitude_diag
     by_cases hp : p₀ (t.symm z) ((fderiv ℝ t (t.symm z)).adjoint η) = 0
     · simp only [cotangentSymbol, hp, smul_zero, ContinuousLinearMap.zero_comp,
         ContinuousLinearMap.comp_zero]
-    · have hpbase : t.symm z ∈ tsupport p₀ := subset_tsupport _ (by
-        intro h
-        exact hp (congrFun h _))
+    · have hpbase : t.symm z ∈ tsupport p₀ :=
+        subset_tsupport _ (fun h ↦ hp (congrFun h _))
       have hβ : β (t.symm z) = 1 := hβone _ (hp₀supp hpbase)
       have hδz : δ (t.symm z) = 1 := hδβ _ (hKβ (hp₀supp hpbase))
       have hAz : A.cutoff z = 1 := by
@@ -411,38 +414,20 @@ theorem PseudodifferentialPiece.exists_symbol_equivariantLocalizedAmplitude_diag
         exact zero_ne_one (hcut.symm.trans (htarget x h).2)
       rw [hcut, mul_zero, Complex.ofReal_zero, zero_smul]
       exact (horbitZero x hnot ξ).symm
-    · let Cx := ((A.frame.linearEquivAt ℂ x hx.1.2).toContinuousLinearEquiv).arrowCongr
-        ((B.frame.linearEquivAt ℂ x hx.2).toContinuousLinearEquiv)
-      apply Cx.injective
-      have hq := globalSymbolInChart_covectorInChart E F
+    · have hq := globalSymbolInChart_covectorInChart E F
         (equivariantGlobalSymbolLinearMap IG σE σF g R.globalSymbolFunction)
         c hc A.frame B.frame x hx.1.1 ξ
       have h := hchart (c x) (covectorInChart c x ξ) (subset_tsupport _ hcut)
+      change _ = equivariantGlobalSymbolLinearMap IG σE σF g R.globalSymbolFunction x ξ
       apply ContinuousLinearMap.ext
       intro v
-      have hval := congrArg (fun T : EuclideanSpace ℂ (Fin r) →L[ℂ]
-        EuclideanSpace ℂ (Fin q) ↦ T v) (h.trans hq)
-      simp only [Cx, ContinuousLinearEquiv.arrowCongr_apply,
-        ContinuousLinearMap.comp_apply, smul_apply, map_smul]
-      change ((B.cutoff (c x) * A.cutoff (c x) : ℝ) : ℂ) •
-        B.frame.linearEquivAt ℂ x hx.2
-          ((B.frame.symmL ℂ x)
-            (L.equivariantLocalizedAmplitude IG σE σF c A B γ₀ g
-              (c x) (c x) (covectorInChart c x ξ)
-              ((A.frame.continuousLinearMapAt ℂ x)
-                ((A.frame.linearEquivAt ℂ x hx.1.2).symm v)))) =
-        B.frame.linearEquivAt ℂ x hx.2
-          ((equivariantGlobalSymbolLinearMap IG σE σF g R.globalSymbolFunction x ξ)
-            ((A.frame.linearEquivAt ℂ x hx.1.2).symm v))
-      simp only [Trivialization.linearEquivAt_symm_apply,
-        Trivialization.linearEquivAt_apply, ← A.frame.symmL_apply (R := ℂ) hx.1.2,
-        ← B.frame.continuousLinearMapAt_apply_of_mem ℂ hx.2,
-        B.frame.continuousLinearMapAt_symmL hx.2,
-        A.frame.continuousLinearMapAt_symmL hx.1.2]
-      simpa only [smul_apply, ContinuousLinearMap.comp_apply] using hval
+      have hv := congrArg (fun T : EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin q) ↦
+        B.frame.symmL ℂ x (T (A.frame.continuousLinearMapAt ℂ x v))) (h.trans hq)
+      simpa only [smul_apply, ContinuousLinearMap.comp_apply, map_smul,
+        A.frame.symmL_continuousLinearMapAt hx.1.2,
+        B.frame.symmL_continuousLinearMapAt hx.2] using hv
   · rw [ite_eq_right hx]
-    have hnot : x ∉ (fun y : M ↦ g • y) '' K₀ := fun h ↦ hx (htarget x h).1
-    exact (horbitZero x hnot ξ).symm
+    exact (horbitZero x (fun h ↦ hx (htarget x h).1) ξ).symm
 
 
 private theorem transported_cutoff_support {X : Type*}
@@ -495,6 +480,20 @@ private theorem transported_cutoff_support {X : Type*}
   rintro z ⟨y, hy, rfl⟩
   exact (hsource y hy).2
 
+private theorem amplitudeApply_smul {n r q : ℕ}
+    (a : AmplitudeFunction n r q) (w : ℂ)
+    (v : 𝓢(EuclideanSpace ℝ (Fin n), EuclideanSpace ℂ (Fin r)))
+    (z : EuclideanSpace ℝ (Fin n)) :
+    amplitudeApply (fun x y ξ ↦ w • a x y ξ) v z = w • amplitudeApply a v z := by
+  unfold amplitudeApply
+  simp only [smul_apply]
+  have hcomm (ξ y : EuclideanSpace ℝ (Fin n)) :
+      Complex.exp (Complex.I * (inner ℝ (z - y) ξ : ℂ)) • (w • a z y ξ (v y)) =
+        w • (Complex.exp (Complex.I * (inner ℝ (z - y) ξ : ℂ)) • a z y ξ (v y)) := smul_comm _ _ _
+  simp_rw [hcomm]
+  simp_rw [integral_smul]
+  rw [smul_comm]
+
 /-- Every chart-fitting piece has a neighborhood on which all supported continuous weights
 admit the actual native pseudodifferential average. -/
 theorem PseudodifferentialPiece.exists_local_weighted_average_with_principalSymbol
@@ -545,26 +544,17 @@ theorem PseudodifferentialPiece.exists_local_weighted_average_with_principalSymb
       hδ hcδ hδsupp hδβ γ₀ hγ₀ hcγ₀ hγ₀supp hoff
   let γ (g : G) (z : X × X) :=
     A.cutoff z.1 * A.cutoff z.2 * γ₀ ((t g).symm z.1, (t g).symm z.2)
-  have hβt (g : G) (hg : g ∈ U) : tsupport β ⊆ (t g).source := by
-    intro y hy
-    apply (hlocal g hg).1
-    apply subset_tsupport δ
-    change δ y ≠ 0
-    rw [hδβ hy]
-    exact one_ne_zero
+  have hβt (g : G) (hg : g ∈ U) : tsupport β ⊆ (t g).source := fun y hy ↦
+    (hlocal g hg).1 (subset_tsupport δ (show δ y ≠ 0 by rw [hδβ hy]; exact one_ne_zero))
   -- The same target cutoff is smooth on its actual inverse-chart domain and zero off it.
   have hγdata (g : G) (hg : g ∈ U) : ContDiff ℝ ∞ (γ g) ∧
       HasCompactSupport (γ g) ∧ tsupport (γ g) ⊆ {z | (g, z) ∈ W} := by
     have hAt : tsupport A.cutoff ⊆ (t g).target := by
       intro y hy
       exact ⟨⟨(A.support_subset hy).1, mem_univ _⟩, ((hlocal g hg).2.1 hy).1.1⟩
-    have hψ : ContDiffOn ℝ ∞ (t g).symm (t g).target := by
-      intro y hy
-      have hcM := IsManifold.subset_maximalAtlas (I := 𝓘(ℝ, X)) (n := ∞) hc
-      have hdM := IsManifold.subset_maximalAtlas (I := 𝓘(ℝ, X)) (n := ∞) L.chart_mem_atlas
-      have hchart := contMDiffAt_symm_of_mem_maximalAtlas hcM hy.1.1
-      have hmove := (d g).symm.contMDiffAt.comp y hchart
-      exact ((contMDiffAt_of_mem_maximalAtlas hdM hy.2).comp y hmove).contDiffAt.contDiffWithinAt
+    have hψ : ContDiffOn ℝ ∞ (t g).symm (t g).target :=
+      (contDiffOn_chartTransition_via_homeomorph L.chart c L.chart_mem_atlas hc
+        (d g).toHomeomorph (d g).contMDiff (d g).symm.contMDiff).2
     exact transported_cutoff_support (t g) A.cutoff A.smooth_cutoff A.compact_support
       γ₀ hγ₀ hcγ₀ {z | (g, z) ∈ W} hAt hψ
       (fun z hz ↦ by
@@ -585,17 +575,8 @@ theorem PseudodifferentialPiece.exists_local_weighted_average_with_principalSymb
       T g v z = amplitudeApply (a g) v z := amplitudeOperator_apply m (a g) (ha g) (hca g) v z
   have hscalar (g : G) (v : 𝓢(X, EuclideanSpace ℂ (Fin r))) (z : X) :
       amplitudeApply (a g) v z = w g •
-        amplitudeApply (L.equivariantLocalizedAmplitude IG σE σF c A B γ₀ g) v z := by
-    unfold amplitudeApply
-    simp only [a, smul_apply]
-    have hcomm (ξ y : X) :
-        Complex.exp (Complex.I * (inner ℝ (z - y) ξ : ℂ)) •
-          (w g • L.equivariantLocalizedAmplitude IG σE σF c A B γ₀ g z y ξ (v y)) =
-        w g • (Complex.exp (Complex.I * (inner ℝ (z - y) ξ : ℂ)) •
-          L.equivariantLocalizedAmplitude IG σE σF c A B γ₀ g z y ξ (v y)) := smul_comm _ _ _
-    simp_rw [hcomm]
-    simp_rw [integral_smul]
-    rw [smul_comm]
+        amplitudeApply (L.equivariantLocalizedAmplitude IG σE σF c A B γ₀ g) v z :=
+    amplitudeApply_smul _ _ v z
   have hexact : ∀ g (u : smoothSections (n := n) (r := r) E) (x : M),
       (B.extend hc (T g (A.localize hc u))).val x =
         w g • ((σF.smoothSectionRepresentation IG hσF g)
@@ -620,10 +601,7 @@ theorem PseudodifferentialPiece.exists_local_weighted_average_with_principalSymb
           (σF.smoothSectionRepresentation IG hσF g
             (D.extend L.chart_mem_atlas (N (C.localize L.chart_mem_atlas
               (σE.smoothSectionRepresentation IG hσE g⁻¹ (A.extend hc (A.localize hc u))))))) := by
-        apply SchwartzMap.ext
-        intro z
-        rw [hT, hscalar, hnear]
-        rfl
+        exact SchwartzMap.ext (fun z ↦ by rw [hT, hscalar, hnear]; rfl)
       have hshell := L.extend_localize_equivariant_near IG σE σF hσE hσF β hcβ C D N hNsupp
         g c hc A B hAB (hβt g hg) (hlocal g hg).2.2.1 u
       have hsplitu := congrArg (fun P : smoothSections (n := n) (r := r) E →ₗ[ℂ]
@@ -644,10 +622,7 @@ theorem PseudodifferentialPiece.exists_local_weighted_average_with_principalSymb
       rfl
     · have hwzero : w g = 0 := image_eq_zero_of_notMem_tsupport (fun h ↦ hg (hwU h))
       have hTzero : T g (A.localize hc u) = 0 := by
-        apply SchwartzMap.ext
-        intro z
-        rw [hT, hscalar, hwzero, zero_smul]
-        rfl
+        exact SchwartzMap.ext (fun z ↦ by rw [hT, hscalar, hwzero, zero_smul]; rfl)
       rw [hTzero]
       change ((B.extendLinearMap hc) 0).val x = _
       simp [hwzero]

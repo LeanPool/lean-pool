@@ -208,7 +208,7 @@ private theorem lps_sobolevFamily_mixed_middle_bound :
     ENNReal.mul_ne_top (ENNReal.mul_ne_top hK ENNReal.ofReal_ne_top)
       (ENNReal.mul_ne_top hK ENNReal.ofReal_ne_top)
   have hmem : MemLp (fun x => D [j] x * E [] x) 2 volume :=
-    hX.trans_lt (lt_top_iff_ne_top.2 hXtop)
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (hX.trans_lt (lt_top_iff_ne_top.2 hXtop))
   refine ⟨hmem, ?_⟩
   rw [vl_integral_sq_eq hmem]
   have hle := ENNReal.toReal_mono hXtop hX

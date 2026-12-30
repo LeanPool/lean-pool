@@ -145,7 +145,7 @@ theorem heightFormAux_two_smul {r : ℕ} (s : Fin r → F) (γ : ℤ) (b : Place
     (D : Divisor (AlgebraicClosure ℚ) F) :
     heightFormAux s γ b ((2 : ℤ) • D) = 4 * heightFormAux s γ b D := by
   have hsupp : ((2 : ℤ) • D).support = D.support := Finsupp.support_smul_eq two_ne_zero
-  simp only [heightFormAux, Finsupp.sum, hsupp, Finsupp.smul_apply, smul_eq_mul, Int.cast_mul,
+  simp only [heightFormAux, Finsupp.sum, hsupp, smul_apply, smul_eq_mul, Int.cast_mul,
     Int.cast_ofNat]
   have h1 : ∑ x ∈ D.support, ((2 : ℝ) * (D x : ℝ)) = 2 * ∑ x ∈ D.support, (D x : ℝ) := by
     rw [Finset.mul_sum]
@@ -246,7 +246,7 @@ theorem JZero.IsRepOf.nsmul {n : ℕ} {c : ↥(FixedPoints.addSubgroup ↥K.fixi
     (m : ℕ) : JZero.IsRepOf N K (m * n) (m • c) (m • D) := by
   obtain ⟨E, hD, hshape, hstab, hc⟩ := h
   refine ⟨m • E, fun v => ?_, ?_, fun σ hσ => ?_, ?_⟩
-  · rw [Finsupp.smul_apply]
+  · rw [smul_apply]
     exact nsmul_nonneg (hD v) m
   · rw [← hshape, smul_add, AddSubmonoidClass.coe_nsmul, Nat.cast_mul, mul_smul, natCast_zsmul]
   · have key := map_nsmul (DistribSMul.toAddMonoidHom
@@ -269,9 +269,9 @@ theorem JZero.IsRepOf.add_single {n : ℕ}
   refine ⟨E, fun v => ?_, ?_, fun σ hσ => ?_, hc⟩
   · classical
     have h0 : (0 : ℤ) ≤ ((p : ℤ) • Finsupp.single (cuspInftyBar N) (1 : ℤ)) v := by
-      rw [Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply]
+      rw [smul_apply, smul_eq_mul, Finsupp.single_apply]
       split_ifs <;> simp
-    rw [Finsupp.add_apply]
+    rw [add_apply]
     exact add_nonneg (hD v) h0
   · rw [← hshape, Nat.cast_add, add_smul, add_assoc]
   · have key := map_zsmul (DistribSMul.toAddMonoidHom

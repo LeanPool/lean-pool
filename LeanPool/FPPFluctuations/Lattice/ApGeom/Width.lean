@@ -23,17 +23,17 @@ namespace FPPLattice
 open Set Filter CurvatureVariance
 open scoped Topology
 
-private theorem apGeom_vertical_pos (μ : PtNorm 1) : 0 < μ.1 (pt2 0 1) := by
+private theorem apGeom_vertical_pos (μ : PtNorm 1) : 0 < μ.val (pt2 0 1) := by
   refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
   intro h
-  have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.2 _ h)
+  have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.property _ h)
   change (1 : ℝ) = 0 at hz
   exact one_ne_zero hz
 
 private theorem apGeom_secondDiff_continuous (μ : PtNorm 1) (t : ℝ) :
     Continuous (secondDiff μ t) := by
   have hg : Continuous (slopeCost μ) := by
-    apply (LipschitzWith.of_dist_le' (K := μ.1 (pt2 0 1)) _).continuous
+    apply (LipschitzWith.of_dist_le' (K := μ.val (pt2 0 1)) _).continuous
     intro x y
     simpa only [Real.dist_eq] using abs_slopeCost_sub_le μ x y
   exact (((hg.comp (continuous_const.add continuous_id)).add
@@ -57,7 +57,7 @@ private theorem apGeom_root_isGreatest (μ : PtNorm 1) (t : ℝ) {q u : ℝ}
 
 theorem symWidth_spec (μ : PtNorm 1) (t : ℝ) {q : ℝ} (hq : 0 < q) :
     0 < symWidth μ t q ∧ secondDiff μ t (symWidth μ t q) = q := by
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 < L := apGeom_vertical_pos μ
   have hg : 0 ≤ slopeCost μ t := apply_nonneg _ _
   let B := (q + 2 * slopeCost μ t) / L

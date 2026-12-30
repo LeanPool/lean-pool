@@ -188,7 +188,7 @@ theorem IsDissection.exists_halves {V : Set X} {E 𝓕 : Set (Set X)} (h : IsDis
     conv_rhs => rw [← hrange e he]
     ext x
     simp only [mem_range, mem_image, mem_Icc]
-    exact ⟨fun ⟨t, _, ht⟩ => ⟨t, ht⟩, fun ⟨t, ht⟩ => ⟨t, ⟨t.2.1, t.2.2⟩, ht⟩⟩
+    exact ⟨fun ⟨t, _, ht⟩ => ⟨t, ht⟩, fun ⟨t, ht⟩ => ⟨t, ⟨t.property.1, t.property.2⟩, ht⟩⟩
   have hsU : ⋃₀ E₁ = ⋃₀ E := by
     ext x
     constructor

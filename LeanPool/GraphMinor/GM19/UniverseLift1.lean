@@ -374,8 +374,8 @@ theorem hasNullSignature_conj {h₀ : S₀ ≃ₜ S₀} (hh₀ : HasNullSignatur
   obtain ⟨g, hg₁, hg₂⟩ := hh₀ (ψ '' C) φ₀ hC₀
   refine ⟨g, hg₁, fun x ↦ ?_⟩
   have hx := hg₂ x
-  change h₀ (ψ (φ x).1) = ψ (φ (g x)).1 at hx
-  change ψ.symm (h₀ (ψ (φ x).1)) = (φ (g x)).1
+  change h₀ (ψ (φ x).val) = ψ (φ (g x)).val at hx
+  change ψ.symm (h₀ (ψ (φ x).val)) = (φ (g x)).val
   rw [hx, ψ.symm_apply_apply]
 
 theorem IsThinning.pull {Φ₀ : Frame S₀} {Γ : Painting S} {h₀ : S₀ ≃ₜ S₀} {Γ₀' : Painting S₀}
@@ -517,13 +517,13 @@ theorem preconnected_induce_mapHomeo (Γ : Painting S) {A : Set S}
   rintro ⟨_, ⟨x, hx, rfl⟩⟩ ⟨_, ⟨y, hy, rfl⟩⟩
   have hwalk : ∀ {a b : A}, (Γ.skAdj.induce A).Walk a b →
       ((Γ.mapHomeo ψ).skAdj.induce (ψ '' A)).Reachable
-        ⟨ψ a.1, mem_image_of_mem _ a.2⟩ ⟨ψ b.1, mem_image_of_mem _ b.2⟩ := by
+        ⟨ψ a.val, mem_image_of_mem _ a.property⟩ ⟨ψ b.val, mem_image_of_mem _ b.property⟩ := by
     intro a b w
     induction w with
     | nil => exact SimpleGraph.Reachable.refl _
     | @cons u v w hadj _ ih =>
       have hadj' : ((Γ.mapHomeo ψ).skAdj.induce (ψ '' A)).Adj
-          ⟨ψ u.1, mem_image_of_mem _ u.2⟩ ⟨ψ v.1, mem_image_of_mem _ v.2⟩ :=
+          ⟨ψ u.val, mem_image_of_mem _ u.property⟩ ⟨ψ v.val, mem_image_of_mem _ v.property⟩ :=
         (skAdj_mapHomeo ψ Γ).mpr hadj
       exact hadj'.reachable.trans ih
   obtain ⟨w⟩ := h ⟨x, hx⟩ ⟨y, hy⟩

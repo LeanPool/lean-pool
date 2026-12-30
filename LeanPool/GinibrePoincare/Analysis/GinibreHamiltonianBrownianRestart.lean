@@ -89,14 +89,14 @@ theorem ginibreBrownianMaximalProcess_canonical_restart
   let X : ℝ → Configuration n := fun t => ginibreBrownianMaximalProcess n α z B t.toNNReal ω
   let N := (ginibreBrownianFullContinuousNoise n (brownianFamilyShift B s) α ω).val
   have he : IsGinibreDrivenPath n α N (fun t => X (s+t)) := by
-    have hShift := ginibreDrivenPath_shift n α _ _ hω.2.2.2 s s.property
+    have hShift := ginibreDrivenPath_shift n α _ _ hω.2.2.2 s s.val_nonneg
     refine ⟨hShift.1,?_⟩
     intro t ht
     rw [hNoise t, ginibreConfigurationBrownianNoise_shift_nonneg n B α s ω t ht]
     exact hShift.2 t ht
   have h := ginibreDrivenPath_canonical_global
     (hω.1.comp (continuous_const.add continuous_id))
-    (fun t ht => hω.2.2.1 (s+t) (add_nonneg s.property ht)) he
+    (fun t ht => hω.2.2.1 (s+t) (add_nonneg s.val_nonneg ht)) he
   simpa only [X, Function.comp_def, Pi.add_apply, id_eq, add_zero, Real.toNNReal_coe,
     ← NNReal.coe_add] using h
 

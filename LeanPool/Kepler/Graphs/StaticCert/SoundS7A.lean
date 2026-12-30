@@ -656,6 +656,192 @@ private theorem packedNewFaceMaskDisjoint {fmask v usedF maskPref : Nat}
     rw [show Nat.land _ _ = _ &&& _ from rfl, Nat.testBit_and, hused_i, hbv]; rfl
   rw [hfmd0] at hbad; simp at hbad
 
+/-- The step of `maskLoopS7AK_sound` in which the current vertex is added to the selected set. -/
+private theorem maskLoopS7AK_sound_take (effMaxF nv vc fmask hGmp mask0 fsq0 : ℕ)
+    (hsh4 : ∀ (v : ℕ), v.shiftLeft 4 = Nat.mul 16 v) (f : ℕ)
+    (ih : ∀ (v mask usedF rhs pfsq maskPref : ℕ),
+          v + f ≤ 16 →
+            maskPref < 2 ^ v →
+              (∀ (u : ℕ), maskPref.testBit u = true → mask0.testBit u = true) →
+                (∀ (u : ℕ), maskPref.testBit u = true → u < nv ∧ u < 16) →
+                  (∀ i < 32,
+                      usedF.testBit i = true ↔
+                        ∃ u < v,
+                          maskPref.testBit u = true ∧ fmask.testBit (32 * u + i) = true) →
+                    (∀ (u1 u2 : ℕ),
+                        u1 < v →
+                          u2 < v →
+                            u1 ≠ u2 →
+                              maskPref.testBit u1 = true →
+                                maskPref.testBit u2 = true →
+                                  fmaskDisjointS7A fmask u1 u2 = true) →
+                      rhs =
+                          (List.map
+                                (fun u ↦
+                                  minVertexWeightS7 effMaxF (getVCGmp vc u)
+                                    (permBitsGet hGmp u))
+                                (List.filter maskPref.testBit (List.range v))).sum +
+                            fsq0 →
+                        pfsq =
+                            (List.map (fun u ↦ placedFaceSq (getVCGmp vc u))
+                                (List.filter maskPref.testBit (List.range v))).sum →
+                          (∀ u < f, mask.testBit u = true → mask0.testBit (v + u) = true) →
+                            maskLoopS7AK effMaxF nv vc fmask hGmp f v mask usedF rhs pfsq =
+                                true →
+                              ∃ maskS < 2 ^ 16,
+                                (∀ (u : ℕ), maskS.testBit u = true → mask0.testBit u = true) ∧
+                                  (∀ (u : ℕ), maskS.testBit u = true → u < nv ∧ u < 16) ∧
+                                    (∀ (u1 u2 : ℕ),
+                                        u1 ≠ u2 →
+                                          maskS.testBit u1 = true →
+                                            maskS.testBit u2 = true →
+                                              fmaskDisjointS7A fmask u1 u2 = true) ∧
+                                      15410 +
+                                          (List.map (fun u ↦ placedFaceSq (getVCGmp vc u))
+                                              (List.filter maskS.testBit
+                                                (List.range 16))).sum ≤
+                                        (List.map
+                                              (fun u ↦
+                                                minVertexWeightS7 effMaxF (getVCGmp vc u)
+                                                  (permBitsGet hGmp u))
+                                              (List.filter maskS.testBit
+                                                (List.range 16))).sum +
+                                          fsq0) (v mask usedF rhs pfsq maskPref : ℕ)
+    (hvf : v + (f + 1) ≤ 16) (hlt : maskPref < 2 ^ v)
+    (hm0 : ∀ (u : ℕ), maskPref.testBit u = true → mask0.testBit u = true)
+    (hnv : ∀ (u : ℕ), maskPref.testBit u = true → u < nv ∧ u < 16)
+    (hused : ∀ i < 32,
+          usedF.testBit i = true ↔
+            ∃ u < v, maskPref.testBit u = true ∧ fmask.testBit (32 * u + i) = true)
+    (hdisj : ∀ (u1 u2 : ℕ),
+          u1 < v →
+            u2 < v →
+              u1 ≠ u2 →
+                maskPref.testBit u1 = true →
+                  maskPref.testBit u2 = true → fmaskDisjointS7A fmask u1 u2 = true)
+    (hrhs : rhs =
+          (List.map (fun u ↦ minVertexWeightS7 effMaxF (getVCGmp vc u) (permBitsGet hGmp u))
+                (List.filter maskPref.testBit (List.range v))).sum +
+            fsq0)
+    (hpfsq : pfsq =
+          (List.map (fun u ↦ placedFaceSq (getVCGmp vc u))
+              (List.filter maskPref.testBit (List.range v))).sum)
+    (hmask : ∀ u < f + 1, mask.testBit u = true → mask0.testBit (v + u) = true)
+    (hmask' : ∀ u < f, (mask.shiftRight 1).testBit u = true → mask0.testBit (v + 1 + u) = true)
+    (hbit : (mask.land 1).beq 1 = true)
+    (hloop : maskLoopS7AK effMaxF nv vc fmask hGmp f (v.add 1) (mask.shiftRight 1)
+            (usedF.lor ((fmask.shiftRight (v.shiftLeft 5)).land 4294967295))
+            (rhs.add
+              (minVertexWeightS7FastK effMaxF
+                (((vc.shiftRight (v.shiftLeft 4)).land 65535).land 15)
+                ((((vc.shiftRight (v.shiftLeft 4)).land 65535).shiftRight 4).land 15)
+                ((((vc.shiftRight (v.shiftLeft 4)).land 65535).shiftRight 8).land 15)
+                (((vc.shiftRight (v.shiftLeft 4)).land 65535).shiftRight 12)
+                ((hGmp.shiftRight (v.shiftLeft 2)).land 15)))
+            (pfsq.add
+              (((Nat.mul 2058
+                        ((((vc.shiftRight (v.shiftLeft 4)).land 65535).shiftRight 4).land
+                          15)).add
+                    (Nat.mul 4819
+                      ((((vc.shiftRight (v.shiftLeft 4)).land 65535).shiftRight 8).land
+                        15))).add
+                (Nat.mul 7120
+                  (((vc.shiftRight (v.shiftLeft 4)).land 65535).shiftRight 12)))) =
+          true) (hvnv' : v < nv)
+    (hfmd0 : usedF.land ((fmask.shiftRight (v.shiftLeft 5)).land 4294967295) = 0) :
+    ∃ maskS < 2 ^ 16,
+      (∀ (u : ℕ), maskS.testBit u = true → mask0.testBit u = true) ∧
+        (∀ (u : ℕ), maskS.testBit u = true → u < nv ∧ u < 16) ∧
+          (∀ (u1 u2 : ℕ),
+              u1 ≠ u2 →
+                maskS.testBit u1 = true →
+                  maskS.testBit u2 = true → fmaskDisjointS7A fmask u1 u2 = true) ∧
+            15410 +
+                (List.map (fun u ↦ placedFaceSq (getVCGmp vc u))
+                    (List.filter maskS.testBit (List.range 16))).sum ≤
+              (List.map (fun u ↦ minVertexWeightS7 effMaxF (getVCGmp vc u) (permBitsGet hGmp u))
+                    (List.filter maskS.testBit (List.range 16))).sum +
+                fsq0 := by
+  have hmv0 : mask.testBit 0 = true := by
+    rw [Nat.testBit_eq_decide_div_mod_eq]; simp only [Nat.pow_zero, Nat.div_one]
+    have := Nat.eq_of_beq_eq_true hbit; rw [show Nat.land mask 1 = mask % 2 from
+      land_1_eq_mod2 mask] at this; simp [this]
+  have hfm_bit := packedFaceMaskBit fmask v
+  let maskPref' := maskPref + 2 ^ v
+  have hlt' : maskPref' < 2 ^ (v + 1) := by
+    have hpw : 2 ^ (v + 1) = 2 ^ v + 2 ^ v := by rw [Nat.pow_succ, Nat.mul_two]
+    dsimp only [maskPref']; omega
+  have hrange : (List.range (v + 1)).filter maskPref'.testBit = (List.range v).filter
+    maskPref.testBit ++ [v] := by
+    rw [List.range_succ, List.filter_append, List.filter_singleton]
+    have hf1 : (List.range v).filter maskPref'.testBit = (List.range v).filter
+      maskPref.testBit :=
+      List.filter_congr fun u hu => by
+        rw [testBit_add_pow2_lt hlt]
+        have hu_lt := List.mem_range.mp hu
+        simp [show u ≠ v by omega]
+    rw [hf1, testBit_add_pow2_lt hlt]; simp
+  have hvc := getVCGmp_bit_eq vc v; dsimp only at hvc
+  have hh_eq : Nat.land (Nat.shiftRight hGmp (Nat.shiftLeft v 2)) 15 = permBitsGet hGmp v
+    := by
+    have := permBitsGetS7AK_eq hGmp v; unfold permBitsGetS7AK at this; exact this
+  rw [hsh4, hh_eq, minVertexWeightS7FastK_eq, minVertexWeightS7K_eq] at hloop
+  have hvc_r : (⟨Nat.land (Nat.land (Nat.shiftRight vc (Nat.mul 16 v)) 65535) 15, Nat.land
+    (Nat.shiftRight (Nat.land (Nat.shiftRight vc (Nat.mul 16 v)) 65535) 4) 15, Nat.land
+    (Nat.shiftRight (Nat.land (Nat.shiftRight vc (Nat.mul 16 v)) 65535) 8) 15,
+    Nat.shiftRight (Nat.land (Nat.shiftRight vc (Nat.mul 16 v)) 65535) 12⟩ : VCountP) =
+    getVCGmp vc v := hvc
+  rw [hvc_r] at hloop
+  refine ih (v + 1) (Nat.shiftRight mask 1) (Nat.lor usedF (Nat.land (Nat.shiftRight fmask
+    (Nat.shiftLeft v 5)) 4294967295))
+    _ _ maskPref' (by omega) hlt'
+    (fun u hu => by
+      rw [testBit_add_pow2_lt hlt] at hu
+      rcases Bool.or_eq_true_iff.mp hu with h1 | h2
+      · exact hm0 u h1
+      · rw [of_decide_eq_true h2]
+        simpa using hmask 0 (by omega) hmv0)
+    (fun u hu => by
+      rw [testBit_add_pow2_lt hlt] at hu
+      rcases Bool.or_eq_true_iff.mp hu with h1 | h2
+      · exact hnv u h1
+      · rw [of_decide_eq_true h2]
+        exact ⟨hvnv', by omega⟩)
+    (fun i hi => by
+      rw [show Nat.lor usedF _ = usedF ||| _ from rfl, Nat.testBit_or,
+        Bool.or_eq_true_iff, hused i hi, hfm_bit i hi]; constructor
+      · rintro (⟨u, huv, hu, hfi⟩ | hfv)
+        · exact ⟨u, by omega, by rw [testBit_add_pow2_lt hlt]; simp [hu], hfi⟩
+        · exact ⟨v, by omega, by rw [testBit_add_pow2_lt hlt]; simp, hfv⟩
+      · rintro ⟨u, huv, hu, hfi⟩; rw [testBit_add_pow2_lt hlt] at hu
+        rcases Bool.or_eq_true_iff.mp hu with h1 | h2
+        · have hne_u : u ≠ v := by
+            intro he
+            subst u
+            rw [testBit_lt_two_pow hlt (Nat.le_refl _)] at h1
+            cases h1
+          exact Or.inl ⟨u, by omega, h1, hfi⟩
+        · rw [of_decide_eq_true h2] at hfi; exact Or.inr hfi)
+    (fun u1 u2 hu1 hu2 hne h1 h2 => by
+      have hdisj_v := packedNewFaceMaskDisjoint hused hfmd0
+      have hsym : ∀ a b, fmaskDisjointS7A fmask a b = fmaskDisjointS7A fmask b a := fun a
+        b => by
+        unfold fmaskDisjointS7A; dsimp only; rw [show Nat.land (Nat.land _ _) _ = Nat.land
+          _ (Nat.land _ _) from Nat.and_comm _ _]
+      rw [testBit_add_pow2_lt hlt] at h1 h2
+      rcases Bool.or_eq_true_iff.mp h1 with h1a | h1b <;> rcases Bool.or_eq_true_iff.mp h2
+        with h2a | h2b
+      · exact hdisj u1 u2 (maskIndexLt hlt hu1 h1a) (maskIndexLt hlt hu2 h2a)
+          hne h1a h2a
+      · rw [of_decide_eq_true h2b] at hne ⊢; exact hdisj_v u1 (by omega) h1a
+      · rw [of_decide_eq_true h1b] at hne ⊢; rw [hsym]; exact hdisj_v u2 (by omega) h2a
+      · exact False.elim (hne (by rw [of_decide_eq_true h1b, of_decide_eq_true h2b])))
+    (by rw [hrange, List.map_append, List.sum_append, List.map_singleton,
+      List.sum_singleton, nat_add_eq, hrhs]; omega)
+    (by rw [hrange, List.map_append, List.sum_append, List.map_singleton,
+      List.sum_singleton, nat_add_eq, hpfsq, ← hvc_r]; rfl)
+    hmask' hloop
+
 private theorem maskLoopS7AK_sound (effMaxF nv vc fmask hGmp mask0 fsq0 : Nat) :
     ∀ fuel v mask usedF rhs pfsq maskPref,
       v + fuel ≤ 16 →
@@ -778,85 +964,9 @@ private theorem maskLoopS7AK_sound (effMaxF nv vc fmask hGmp mask0 fsq0 : Nat) :
           · rw [hfmd] at hloop; cases hloop
           · rw [hfmd] at hloop; dsimp only at hloop
             have hfmd0 := Nat.eq_of_beq_eq_true hfmd
-            have hmv0 : mask.testBit 0 = true := by
-              rw [Nat.testBit_eq_decide_div_mod_eq]; simp only [Nat.pow_zero, Nat.div_one]
-              have := Nat.eq_of_beq_eq_true hbit; rw [show Nat.land mask 1 = mask % 2 from
-                land_1_eq_mod2 mask] at this; simp [this]
-            have hfm_bit := packedFaceMaskBit fmask v
-            let maskPref' := maskPref + 2 ^ v
-            have hlt' : maskPref' < 2 ^ (v + 1) := by
-              have hpw : 2 ^ (v + 1) = 2 ^ v + 2 ^ v := by rw [Nat.pow_succ, Nat.mul_two]
-              dsimp only [maskPref']; omega
-            have hrange : (List.range (v + 1)).filter maskPref'.testBit = (List.range v).filter
-              maskPref.testBit ++ [v] := by
-              rw [List.range_succ, List.filter_append, List.filter_singleton]
-              have hf1 : (List.range v).filter maskPref'.testBit = (List.range v).filter
-                maskPref.testBit :=
-                List.filter_congr fun u hu => by
-                  rw [testBit_add_pow2_lt hlt]
-                  have hu_lt := List.mem_range.mp hu
-                  simp [show u ≠ v by omega]
-              rw [hf1, testBit_add_pow2_lt hlt]; simp
-            have hvc := getVCGmp_bit_eq vc v; dsimp only at hvc
-            have hh_eq : Nat.land (Nat.shiftRight hGmp (Nat.shiftLeft v 2)) 15 = permBitsGet hGmp v
-              := by
-              have := permBitsGetS7AK_eq hGmp v; unfold permBitsGetS7AK at this; exact this
-            rw [hsh4, hh_eq, minVertexWeightS7FastK_eq, minVertexWeightS7K_eq] at hloop
-            have hvc_r : (⟨Nat.land (Nat.land (Nat.shiftRight vc (Nat.mul 16 v)) 65535) 15, Nat.land
-              (Nat.shiftRight (Nat.land (Nat.shiftRight vc (Nat.mul 16 v)) 65535) 4) 15, Nat.land
-              (Nat.shiftRight (Nat.land (Nat.shiftRight vc (Nat.mul 16 v)) 65535) 8) 15,
-              Nat.shiftRight (Nat.land (Nat.shiftRight vc (Nat.mul 16 v)) 65535) 12⟩ : VCountP) =
-              getVCGmp vc v := hvc
-            rw [hvc_r] at hloop
-            refine ih (v + 1) (Nat.shiftRight mask 1) (Nat.lor usedF (Nat.land (Nat.shiftRight fmask
-              (Nat.shiftLeft v 5)) 4294967295))
-              _ _ maskPref' (by omega) hlt'
-              (fun u hu => by
-                rw [testBit_add_pow2_lt hlt] at hu
-                rcases Bool.or_eq_true_iff.mp hu with h1 | h2
-                · exact hm0 u h1
-                · rw [of_decide_eq_true h2]
-                  simpa using hmask 0 (by omega) hmv0)
-              (fun u hu => by
-                rw [testBit_add_pow2_lt hlt] at hu
-                rcases Bool.or_eq_true_iff.mp hu with h1 | h2
-                · exact hnv u h1
-                · rw [of_decide_eq_true h2]
-                  exact ⟨hvnv', by omega⟩)
-              (fun i hi => by
-                rw [show Nat.lor usedF _ = usedF ||| _ from rfl, Nat.testBit_or,
-                  Bool.or_eq_true_iff, hused i hi, hfm_bit i hi]; constructor
-                · rintro (⟨u, huv, hu, hfi⟩ | hfv)
-                  · exact ⟨u, by omega, by rw [testBit_add_pow2_lt hlt]; simp [hu], hfi⟩
-                  · exact ⟨v, by omega, by rw [testBit_add_pow2_lt hlt]; simp, hfv⟩
-                · rintro ⟨u, huv, hu, hfi⟩; rw [testBit_add_pow2_lt hlt] at hu
-                  rcases Bool.or_eq_true_iff.mp hu with h1 | h2
-                  · have hne_u : u ≠ v := by
-                      intro he
-                      subst u
-                      rw [testBit_lt_two_pow hlt (Nat.le_refl _)] at h1
-                      cases h1
-                    exact Or.inl ⟨u, by omega, h1, hfi⟩
-                  · rw [of_decide_eq_true h2] at hfi; exact Or.inr hfi)
-              (fun u1 u2 hu1 hu2 hne h1 h2 => by
-                have hdisj_v := packedNewFaceMaskDisjoint hused hfmd0
-                have hsym : ∀ a b, fmaskDisjointS7A fmask a b = fmaskDisjointS7A fmask b a := fun a
-                  b => by
-                  unfold fmaskDisjointS7A; dsimp only; rw [show Nat.land (Nat.land _ _) _ = Nat.land
-                    _ (Nat.land _ _) from Nat.and_comm _ _]
-                rw [testBit_add_pow2_lt hlt] at h1 h2
-                rcases Bool.or_eq_true_iff.mp h1 with h1a | h1b <;> rcases Bool.or_eq_true_iff.mp h2
-                  with h2a | h2b
-                · exact hdisj u1 u2 (maskIndexLt hlt hu1 h1a) (maskIndexLt hlt hu2 h2a)
-                    hne h1a h2a
-                · rw [of_decide_eq_true h2b] at hne ⊢; exact hdisj_v u1 (by omega) h1a
-                · rw [of_decide_eq_true h1b] at hne ⊢; rw [hsym]; exact hdisj_v u2 (by omega) h2a
-                · exact False.elim (hne (by rw [of_decide_eq_true h1b, of_decide_eq_true h2b])))
-              (by rw [hrange, List.map_append, List.sum_append, List.map_singleton,
-                List.sum_singleton, nat_add_eq, hrhs]; omega)
-              (by rw [hrange, List.map_append, List.sum_append, List.map_singleton,
-                List.sum_singleton, nat_add_eq, hpfsq, ← hvc_r]; rfl)
-              hmask' hloop
+            exact maskLoopS7AK_sound_take effMaxF nv vc fmask hGmp mask0 fsq0 hsh4 f ih v mask
+              usedF rhs pfsq maskPref hvf hlt hm0 hnv hused hdisj hrhs hpfsq hmask hmask' hbit
+              hloop hvnv' hfmd0
         · simp only [Bool.eq_false_iff.mpr hvnv] at hloop; cases hloop
       · simp only [Bool.eq_false_iff.mpr hbit] at hloop
         have hrange : (List.range (v + 1)).filter maskPref.testBit = (List.range v).filter

@@ -39,7 +39,7 @@ private theorem upper_trim_penalty_differentiable (μ : PtNorm 1) (mode : ScPena
   | symm M =>
       exact hs.const_mul M
   | asymm δ =>
-      exact ((hs.const_mul (μ.1 (pt2 0 1) - δ)).sub
+      exact ((hs.const_mul (μ.val (pt2 0 1) - δ)).sub
         (differentiableAt_id.const_mul ((if i = 0 then 1 else -1) * p))).const_mul wQ
 
 private theorem upper_trim_tendsto_length (n : ℕ → ℕ) (Q x : ℕ → ℝ) (C X₀ : ℝ)
@@ -113,8 +113,8 @@ theorem upper_trim (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)

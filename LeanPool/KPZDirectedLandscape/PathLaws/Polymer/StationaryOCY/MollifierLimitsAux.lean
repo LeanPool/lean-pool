@@ -58,7 +58,7 @@ noncomputable def ZOn {β : PositiveReal} {n : ℕ} (M : Model β n)
     (A : ℝ) (hA : 0 ≤ A)
     (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ)))
     (K : Compacts ℝ) (k : Fin (n + 1)) : C(K, ℝ) :=
-  ⟨fun x => Z M x.val k, (continuous_Z_of_polynomial M A hA hb k).comp continuous_subtype_val⟩
+  ⟨fun x => Z M x.val k, (continuous_Z_of_polynomial M A hA hb k).comp continuous_subtypeVal⟩
 
 /-- Integrating the compact Hamiltonian profile gives exactly the normalized
 partition function, with its Bochner integrability; R, `conv_Z`. -/
@@ -72,7 +72,7 @@ theorem ZOn_integral {β : PositiveReal} {n : ℕ} (M : Model β n)
   have hi := integrable_expHOn β M.val A hA hb K k β.val β.property.le
   refine ⟨hi, ?_⟩
   ext x
-  rw [ContinuousMap.smul_apply, ContinuousMap.integral_apply hi]
+  rw [smul_apply, ContinuousMap.integral_apply hi]
   rfl
 
 /-- One positive lower bound works for bounded starts and all environments
@@ -266,7 +266,7 @@ theorem compact_uniform_Z_cutoff_convergence {β : PositiveReal} {n : ℕ} (M : 
       ∫ γ in {γ | jump γ (Fin.last (n - k.val)) ≤ (R : ℝ)}, expHOn K β.val M.val k γ
         ∂reference β (n - k.val) := by
     ext x
-    rw [ContinuousMap.smul_apply, ContinuousMap.integral_apply hi.integrableOn]
+    rw [smul_apply, ContinuousMap.integral_apply hi.integrableOn]
     rfl
   simp_rw [he]
   rw [(ZOn_integral M A hA hb K k).2]
@@ -476,7 +476,7 @@ theorem integral_density_error_le_profile_error {β : PositiveReal} {n : ℕ} (M
   refine ⟨hi, hd, integral_mono hi hd (fun γ => ?_)⟩
   have hh := ContinuousMap.norm_coe_le_norm (densityOn M A hA hb K k γ - densityOn N A hA hb' K k γ)
     x
-  simpa only [ContinuousMap.sub_apply, Real.norm_eq_abs, densityOn_apply] using hh
+  simpa only [sub_apply, Real.norm_eq_abs, densityOn_apply] using hh
 
 
 /-- The compact-kernel convolution is continuous in its input environment; R, `Beps_path`. -/

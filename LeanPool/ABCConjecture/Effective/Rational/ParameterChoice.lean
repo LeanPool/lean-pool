@@ -86,7 +86,7 @@ private lemma height_root {η H : ℝ} {k : ℕ} (hk : 2000 ≤ (k : ℝ))
     rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 2), mul_assoc, pow_succ (k : ℝ) 10000]
     exact mul_le_mul_of_nonneg_left ((by norm_num : (1000 : ℝ) * 2 ≤ 2000).trans hk)
       (by positivity)
-  · rw [← exp_nat_mul, Nat.cast_ofNat,
+  · rw [← exp_natCast_mul, Nat.cast_ofNat,
       show (1000 : ℝ) * (log H / 1000) = log H by ring, exp_log (hstar.trans_le hH)]
 
 /-!

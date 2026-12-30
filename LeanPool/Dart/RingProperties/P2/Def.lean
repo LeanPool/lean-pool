@@ -10,7 +10,6 @@ module
 public import LeanPool.Dart.RingProperty
 public import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Group.Units.Opposite
-public import Mathlib.Data.Finset.Attr
 public import Mathlib.Tactic.SetLike
 
 /-! # Database of Ring Theory property 000002 -/

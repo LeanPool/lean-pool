@@ -131,7 +131,7 @@ theorem mrep_of_res {b : ℂ} {n : ℕ} (hn : 0 < n) {y : M} (hb : b ∈ Mrep) (
   have hgd := Pseudo.f_iter_diff b n
   have hKm : MapsTo (f b)^[n] (Kf (f b)^[n] U) (Kf (f b)^[n] U) := fun _ hz => Kf_maps hz
   obtain ⟨N, H, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := id hψ
-  refine ⟨y.2, fun k hk w hw => ?_, ?_⟩
+  refine ⟨y.property, fun k hk w hw => ?_, ?_⟩
   · by_contra hcon
     have hwK : w ∈ ψ '' Kf (f b)^[n] U := by
       rw [h8]

@@ -179,20 +179,20 @@ section
 variable {α M : Type*} [AddCommMonoid M]
 
 theorem finite_own_component_sum {S T : Finset α} (hST : S ⊆ T)
-    (f : {c // c ∈ T} → M) (hzero : ∀ c, c.1 ∉ S → f c = 0) :
-    (∑ c : {c // c ∈ T}, f c) = ∑ v : {c // c ∈ S}, f ⟨v.1, hST v.2⟩ := by
+    (f : {c // c ∈ T} → M) (hzero : ∀ c, c.val ∉ S → f c = 0) :
+    (∑ c : {c // c ∈ T}, f c) = ∑ v : {c // c ∈ S}, f ⟨v.val, hST v.property⟩ := by
   classical
   let F : α → M := fun c => if hc : c ∈ T then f ⟨c, hc⟩ else 0
   have hT : (∑ c : {c // c ∈ T}, f c) = ∑ c ∈ T, F c := by
     rw [Finset.sum_subtype T (fun _ => Iff.rfl) F]
     apply Finset.sum_congr rfl
     intro c _
-    simp only [F, dite_eq_left c.2]
-  have hS : (∑ c ∈ S, F c) = ∑ v : {c // c ∈ S}, f ⟨v.1, hST v.2⟩ := by
+    simp only [F, dite_eq_left c.property]
+  have hS : (∑ c ∈ S, F c) = ∑ v : {c // c ∈ S}, f ⟨v.val, hST v.property⟩ := by
     rw [Finset.sum_subtype S (fun _ => Iff.rfl) F]
     apply Finset.sum_congr rfl
     intro v _
-    simp only [F, dite_eq_left (hST v.2)]
+    simp only [F, dite_eq_left (hST v.property)]
   rw [hT, ← hS]
   exact (Finset.sum_subset hST (fun c hcT hcS => by
     dsimp only [F]
@@ -882,7 +882,7 @@ theorem finite_fderiv_parameter_stronglyMeasurable {d : ℕ} (f : T → Vec d �
   have hS : Continuous S := by
     apply continuous_finsetSum
     intro q _
-    exact (ContinuousLinearMap.smulRightL ℝ (Vec d) E
+    exact (StrongDual.smulRightL ℝ (Vec d) E
       (ContinuousLinearMap.proj q)).continuous.comp (continuous_apply q)
   have hv : StronglyMeasurable (fun t (q : Fin d) => fderiv ℝ (f t) x (basisVec q)) :=
     (measurable_pi_iff.mpr (fun q => CycleComparison.Lift.fderiv_apply_parameter_measurable f hm hd

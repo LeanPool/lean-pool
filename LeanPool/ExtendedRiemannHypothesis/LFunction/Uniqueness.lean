@@ -28,7 +28,7 @@ theorem HasHeckeEulerFactors.unique {χ : HeckeCharacter K}
   rw [h.formula v x hx, h'.formula v x hx]
 
 theorem HasArtinEulerFactors.unique
-    {F : Type} [Field F] [NumberField F] [Algebra K F] [IsGalois K F]
+    {F : Type} [Field F] [Algebra K F]
     {V : Type} [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ Gal(F/K) V}
     (h : HasArtinEulerFactors ρ D) (h' : HasArtinEulerFactors ρ D') : D = D' := by
   funext v s

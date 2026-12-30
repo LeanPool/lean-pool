@@ -50,7 +50,7 @@ omit [Fact (0 < β)] in
 theorem mem_ringSet_one (ρ : CycRecN Unit d 1) (e : Edge d) (θ : AddCircle β) :
     (((), (e, θ)) : Unit × RingSpace d β) ∈ CycRec.ringSet β (Sum.inl ⟨1, ρ⟩) ↔
       ∃ r' : ℝ≥0, 0 < r' ∧ (r' : ℝ≥0∞) ≤ (ρ 0).len ∧ (ρ 0).path.left r' ≠ (ρ 0).path.fn r' ∧
-        θ = (ρ 0).data.clock β r' ∧ e.1 = s((ρ 0).path.left r', (ρ 0).path.fn r') := by
+        θ = (ρ 0).data.clock β r' ∧ e.val = s((ρ 0).path.left r', (ρ 0).path.fn r') := by
   constructor
   · rintro ⟨e', ⟨k, hk⟩, r', h0, h1, h2, -, h4, h5⟩
     have hk0 : k < 1 := by
@@ -112,7 +112,7 @@ theorem FirstWalk.ringSet_iff (h : FirstWalk ρ a r0 X1 L) (hL : (L : ℝ) < β)
     (hr : 0 < r) (hrL : r ≤ L) (e : Edge d) (b : Fin d → ℤ) :
     (((), (e, CycData.clock β (((), b, r0, true) : CycData Unit d) r)) : Unit × RingSpace d β) ∈
         CycRec.ringSet β (Sum.inl ⟨1, ρ⟩) ↔
-      ((ρ 0).path.left r ≠ (ρ 0).path.fn r ∧ e.1 = s((ρ 0).path.left r, (ρ 0).path.fn r)) := by
+      ((ρ 0).path.left r ≠ (ρ 0).path.fn r ∧ e.val = s((ρ 0).path.left r, (ρ 0).path.fn r)) := by
   rw [mem_ringSet_one, h.data]
   constructor
   · rintro ⟨r', -, h1, h2, h3, h4⟩
@@ -155,7 +155,7 @@ phase, is the two-particle path on `[0, L]`. -/
 theorem drivenPath_two (_hXu1 : X1.UnitJumps) (hXu2 : X2.UnitJumps) (_hX1 : X1.fn 0 = 0)
     (_hX2 : X2.fn 0 = 0) (hL : (L : ℝ) < β) (h : FirstWalk ρ a r0 X1 L) :
     ∀ t ≤ L, (drivenPath β (CycRec.region β (Sum.inl ⟨1, ρ⟩))
-      (CycRec.ringSet β (Sum.inl ⟨1, ρ⟩)) ((), b, r0, true) X2 0).1.fn t =
+      (CycRec.ringSet β (Sum.inl ⟨1, ρ⟩)) ((), b, r0, true) X2 0).val.fn t =
         twoParticle a b X1.fn X2.fn t := by
   classical
   set δ : CycData Unit d := ((), b, r0, true) with hδ
@@ -183,7 +183,7 @@ theorem drivenPath_two (_hXu1 : X1.UnitJumps) (hXu2 : X2.UnitJumps) (_hX1 : X1.f
   set v := twoParticle a b X1.fn X2.fn r with hv
   have hZ : ∀ e : Edge d, (δ.copy, (e, δ.clock β r)) ∈
       (CycRec.region β (Sum.inl ⟨1, ρ⟩) ∪ drvZown β δ (stepCPath _ hys) r) ↔
-        (a + leftLim X1.fn r) ∈ e.1 := by
+        (a + leftLim X1.fn r) ∈ e.val := by
     intro e
     rw [mem_union]
     have h1 := (notMem_own hf hL hrL (stepCPath _ hys) e).1
@@ -193,7 +193,7 @@ theorem drivenPath_two (_hXu1 : X1.UnitJumps) (hXu2 : X2.UnitJumps) (_hX1 : X1.f
   have hQ : ∀ e : Edge d, (δ.copy, (e, δ.clock β r)) ∈
       (CycRec.ringSet β (Sum.inl ⟨1, ρ⟩) ∪ drvQown β δ (stepCPath _ hys) r) ↔
         ((a + leftLim X1.fn r) ≠ (a + X1.fn r) ∧
-          e.1 = s(a + leftLim X1.fn r, a + X1.fn r)) := by
+          e.val = s(a + leftLim X1.fn r, a + X1.fn r)) := by
     intro e
     rw [mem_union]
     have h1 := (notMem_own hf hL hrL (stepCPath _ hys) e).2
@@ -213,7 +213,7 @@ theorem drivenPath_two (_hXu1 : X1.UnitJumps) (hXu2 : X2.UnitJumps) (_hX1 : X1.f
   · intro hne
     have hd : r ∈ CDisc (ρ 0).path.fn := ((ρ 0).path.mem_CDisc_iff hr).2 (by
       rw [hleft, hfn]; exact hne)
-    have := (ρ 0).2.2 r hd
+    have := (ρ 0).2.property r hd
     change ∑ i, |(ρ 0).path.fn r i - (ρ 0).path.left r i| = 1 at this
     rw [hleft, hfn] at this
     simpa [abs_sub_comm] using this
@@ -241,7 +241,7 @@ the driven path of the second walk is `b + X₂` on `[0, L]`. -/
 theorem drivenPath_two_far (hXu2 : X2.UnitJumps) (hX2 : X2.fn 0 = 0) (hL : (L : ℝ) < β)
     (h : FirstWalk ρ a r0 X1 L) {r2 : ℝ} (h1 : r0 + L < r2) (h2 : r2 + L < r0 + β) :
     ∀ t ≤ L, (drivenPath β (CycRec.region β (Sum.inl ⟨1, ρ⟩))
-      (CycRec.ringSet β (Sum.inl ⟨1, ρ⟩)) ((), b, r2, true) X2 0).1.fn t = b + X2.fn t := by
+      (CycRec.ringSet β (Sum.inl ⟨1, ρ⟩)) ((), b, r2, true) X2 0).val.fn t = b + X2.fn t := by
   have hlen : (ρ 0).len < ⊤ := by rw [h.len]; exact ENNReal.coe_lt_top
   have hQf := finite_clocks_ringSet_one (β := β) ρ hlen
   refine drivenPath_eq_of_rules hXu2 hQf (translateCPath b X2) (by simp [translateCPath,

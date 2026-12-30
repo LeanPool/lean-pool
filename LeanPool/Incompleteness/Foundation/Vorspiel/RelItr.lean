@@ -8,7 +8,6 @@ module
 public import Mathlib.Basic.Rel
 public import Mathlib.Tactic.ToAdditive
 import Mathlib.Algebra.Group.Nat.Defs
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.SetLike
 

@@ -1145,7 +1145,7 @@ theorem exterior_partial {S : Set ℝ} (hS : IsOpen S) {f : Field} (hf : Smooth 
       exact hs w.2 hw.2 w.1 hw.1.le
     change fderiv ℝ f (r, eta) v = 0
     rw [he.fderiv_eq (𝕜 := ℝ)]
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [fderiv_fun_const, zero_apply]
   have hc := hz.closure (slice_smooth hg heta).continuous continuous_const
   rw [closure_Ioi] at hc
   exact hc hR

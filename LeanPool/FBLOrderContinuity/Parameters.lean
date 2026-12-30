@@ -363,7 +363,7 @@ theorem finite_dimensional_norming_family [FiniteDimensional ℝ E] :
   let e : A ≃ Fin (m + 1) := Fintype.equivFinOfCardEq (by simpa only [Fintype.card_coe] using hcard)
   let x (i : Fin (m + 1)) : E := (1 / 2 : ℝ) • (e.symm i : E)
   have hx (i : Fin (m + 1)) : ‖x i‖ ≤ 1 := by
-    obtain ⟨y, hy, heq⟩ := hAK (subset_absConvexHull (e.symm i).2)
+    obtain ⟨y, hy, heq⟩ := hAK (subset_absConvexHull (e.symm i).property)
     have hy' : ‖y‖ ≤ 1 := by simpa only [K, Metric.mem_closedBall, dist_zero_right] using hy
     have hxy : x i = y := by
       change (1 / 2 : ℝ) • (e.symm i : E) = y
@@ -407,7 +407,7 @@ theorem finite_dimensional_norm_comparison [FiniteDimensional ℝ E] :
         simp [Subsingleton.elim x 0]
       subst φ
       change ofFVL Exponent.one (E := E) v (0 : Dual E) = 0
-      have hh := (ofFVL Exponent.one (E := E) v).1.2.1 0 (le_refl 0) (0 : Dual E)
+      have hh := (ofFVL Exponent.one (E := E) v).val.property.1 0 (le_refl 0) (0 : Dual E)
       simpa using hh
     rw [hz, norm_zero, one_mul]
     exact norm_nonneg _
@@ -421,7 +421,7 @@ private theorem norm_ofFVL_le_of_endpoint_bound (p : Exponent) {q r : Exponent}
     (hqr : q ≤ r) {C : ℝ} (hC : 0 ≤ C) (v : FVL E)
     (hbound : ‖ofFVL Exponent.one (E := E) v‖ ≤ C * ‖ofFVL r (E := E) v‖) :
     ‖ofFVL p (E := E) v‖ ≤ C * ‖ofFVL q (E := E) v‖ :=
-  (norm_ofFVL_mono (show Exponent.one ≤ p from p.2) v).trans
+  (norm_ofFVL_mono (show Exponent.one ≤ p from p.property) v).trans
     (hbound.trans (mul_le_mul_of_nonneg_left (norm_ofFVL_mono hqr v) hC))
 
 private theorem finite_dimensional_normsEquivalent [FiniteDimensional ℝ E]
@@ -457,7 +457,7 @@ theorem convexity_parameter_bound (hE : ¬ FiniteDimensional ℝ E)
       simp only [inclusion_apply]
     exact hcomp.trans hf
   have hrfinite : r.IsFinite := by
-    change max (2 : ℝ≥0∞) p.1 < ⊤
+    change max (2 : ℝ≥0∞) p.val < ⊤
     exact max_lt (by norm_num) hp
   exact (not_le_of_gt hq) (ConvexityBound.parameter_bound_ge_two hE r q hrfinite
     (le_max_left _ _) (inclusion_qConvex_of_surjective hrq honto'))

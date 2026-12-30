@@ -43,9 +43,9 @@ theorem reindex_pointwise (R : ReindexInput P Mn G G') (seedK freshK : ℕ → K
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     {H J Naux : ℕ} (hJ : J ≤ Mn.J) (hDm : Dm ≤ Naux) (E η : ℝ) (hE : 0 < E) (t : ℝ)
-    (Y : ∀ c : CompIn (G'.retained G.level H J).comps, ℝ → TorusHk Naux (hr c.1.root))
-    (aY : ℝ → Vec 2 → ∀ c : CompIn (G'.retained G.level H J).comps, hr c.1.root)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (Y : ∀ c : CompIn (G'.retained G.level H J).comps, ℝ → TorusHk Naux (hr c.val.root))
+    (aY : ℝ → Vec 2 → ∀ c : CompIn (G'.retained G.level H J).comps, hr c.val.root)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hY : ∀ c, IsClassicalRep (Y c t) (fun x => aY t x c) Naux)
     (hZ : ∀ v : CompIn G.comps, IsClassicalRep
       (succReadout G.level E η Naux (fun c => Y c t) v) (fun x => aZ t x v) Naux)
@@ -348,14 +348,14 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
   ℕ), FiniteDimensional ℝ (hr r)] in
 /-- The dimensional flux of the first-source identity at a piece. -/
 theorem fs_dimFlux_eq {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
-    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : SplitInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
-    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hdiag : (W.e v1 u1 γ0).1.IsDiag)
+    (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hdiag : (W.e v1 u1 γ0).val.IsDiag)
     (p : OddSlot) (t : ℝ) (x : Vec 2) {d : ℕ} (hd : 2 ≤ d) (I : DerivativeWord2 (d - 1)) :
     G'.fam.dimFlux (D.kap G'.level) (D.eps G'.level) (D.eps (G'.level - 1)) p (G'.actual p)
         v1 u1 γ0 d I t (((G'.fam.piece p).material t).symm x)
         ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) =
-      (W.e v1 u1 γ0).1.lam G.level Mn.η0 • fsPieceArray Mn G G' W.Cc0 p t x d I := by
+      (W.e v1 u1 γ0).val.lam G.level Mn.η0 • fsPieceArray Mn G G' W.Cc0 p t x d I := by
   have hsucc := hin.successor
   have hΛ := hin.stage.base
   have hε : D.eps G'.level ≠ 0 := (Construction.Stream.ocEpsilon_pos hΛ).ne'
@@ -371,8 +371,8 @@ theorem fs_dimFlux_eq {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm 
   simp only [ChartedFamily.dimFlux, ChartedFamily.slowFlux]
   rw [(W.spec v1 u1 γ0).2.2.2 hdiag p (G'.actual p) d I t _ _ hd, smul_inv_smul₀ hεc]
   unfold fsPieceArray
-  by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.1
-      ((G'.actual p).1.recenter D (((G'.fam.piece p).material t).symm x))
+  by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.val
+      ((G'.actual p).val.recenter D (((G'.fam.piece p).material t).symm x))
   · simp only [hadm, ↓reduceIte, smul_smul, hkk]
     rw [← hkk]
     congr 1

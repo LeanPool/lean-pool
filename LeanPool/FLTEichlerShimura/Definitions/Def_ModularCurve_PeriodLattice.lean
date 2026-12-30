@@ -265,7 +265,7 @@ theorem cuspHeckeRep_heckeGen (ℓ : Nat.Primes) :
 
 theorem cuspHeckeRep_mem (t : HeckeAlg) :
     cuspHeckeRep N t ∈ CuspForm.heckeAlgebra N 2 (∅ : Set ℕ) :=
-  (cuspHeckeAeval N t).2
+  (cuspHeckeAeval N t).property
 
 theorem range_cuspHeckeRep :
     Set.range (cuspHeckeRep N) = (CuspForm.heckeAlgebra N 2 (∅ : Set ℕ) : Set _) := by

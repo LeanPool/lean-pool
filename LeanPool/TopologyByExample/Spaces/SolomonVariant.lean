@@ -60,13 +60,13 @@ theorem completelyRegularSpace : CompletelyRegularSpace Space := inferInstance
 theorem t2Space : T2Space Space := inferInstance
 
 theorem scatteredSpace : ScatteredSpace Space :=
-  ScatteredSpace.of_injective Subtype.val_injective continuous_subtype_val
+  ScatteredSpace.of_injective Subtype.val_injective continuous_subtypeVal
 
 theorem totallySeparatedSpace : TotallySeparatedSpace Space := by
   refine totallySeparatedSpace_iff_exists_isClopen.mpr fun x y hxy ↦ ?_
   obtain ⟨U, hU, hx, hy⟩ := exists_isClopen_of_totally_separated
     (show x.val ≠ y.val from fun e ↦ hxy (Subtype.ext e))
-  exact ⟨Subtype.val ⁻¹' U, hU.preimage continuous_subtype_val, hx, hy⟩
+  exact ⟨Subtype.val ⁻¹' U, hU.preimage continuous_subtypeVal, hx, hy⟩
 
 /-- The old obstruction excludes every clopen neighbourhood near the new apex. -/
 theorem not_clopen_tip_upper_half {C : Set Space} (hC : IsClopen C) (ht : tip ∈ C)
@@ -119,7 +119,7 @@ theorem countablyMetacompact_of_singleton_exception {Y : Type*} [TopologicalSpac
 theorem countablyMetacompactSpace : CountablyMetacompactSpace Space := by
   let : DiscreteTopology reservoir := discreteTopology_iff_isOpen_singleton.mpr fun x ↦ by
     have h := (isOpen_singleton_of_mem x.property).preimage
-      (continuous_subtype_val : Continuous (Subtype.val : reservoir → SolomonScattered))
+      (continuous_subtypeVal : Continuous (Subtype.val : reservoir → SolomonScattered))
     convert h using 1
     ext y
     exact Subtype.ext_iff
@@ -131,7 +131,7 @@ theorem countablyMetacompactSpace : CountablyMetacompactSpace Space := by
     | apex => exact (hne rfl).elim
     | middle m =>
       have h := (isOpen_basic m ∅).preimage
-        (continuous_subtype_val : Continuous (Subtype.val : ↥(reservoirᶜ) → SolomonScattered))
+        (continuous_subtypeVal : Continuous (Subtype.val : ↥(reservoirᶜ) → SolomonScattered))
       convert h using 1
       ext ⟨y, hy⟩
       cases y with

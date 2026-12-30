@@ -98,8 +98,7 @@ theorem spatialJetFlow_hasFDerivAt_forward
   let R₀ : ℝ := ‖z‖ + 1
   have hR₀ : 0 ≤ R₀ := by dsimp [R₀]; positivity
   have hzR₀ : ‖z‖ ≤ R₀ := by dsimp [R₀]; linarith
-  have hY : IsFlowOn F Y := by
-    exact spatialJetFlow_isFlow hb hX n
+  have hY : IsFlowOn F Y := spatialJetFlow_isFlow hb hX n
   obtain ⟨C₀, hC₀, hYbound⟩ :=
     spatialJetFlow_bounded_on_window hb hX n a d s R₀ hR₀
   let G : ℝ × E → E := Function.uncurry F
@@ -121,9 +120,8 @@ theorem spatialJetFlow_hasFDerivAt_forward
   obtain ⟨M, hM₀, hMraw⟩ := spatialJetField_fderiv_bound_on_window hb n a d C₀
   have htubeY (r : ℝ) (hr : r ∈ Icc a d) : ‖Y r z s‖ ≤ C₀ :=
     hYbound r hr z hzR₀
-  have hAeq (r : ℝ) : A r = fderiv ℝ (F r) (Y r z s) := by
-    dsimp [A, G, F]
-    exact (spatialJetField_fderiv_eq_joint hb n r (Y r z s)).symm
+  have hAeq (r : ℝ) : A r = fderiv ℝ (F r) (Y r z s) :=
+    (spatialJetField_fderiv_eq_joint hb n r (Y r z s)).symm
   have hAbound : ∀ r, r ∈ Icc a d → ‖A r‖ ≤ M := by
     intro r hr
     rw [hAeq r]
@@ -136,7 +134,7 @@ theorem spatialJetFlow_hasFDerivAt_forward
     spatialJetField_taylor_remainder_on_window hb n a d R hR
   obtain ⟨K, hK⟩ := spatialJetField_lipschitzOnWith_on_window hb n a d 0 R
   let L : ℝ := K
-  have hL₀ : 0 ≤ L := K.2
+  have hL₀ : 0 ≤ L := K.val_nonneg
   have hwin (r : ℝ) (hr : r ∈ Ico s t) : r ∈ Icc a d := by
     constructor <;> dsimp [a, d] <;> linarith [hr.1, hr.2]
   have hwinClosed (r : ℝ) (hr : r ∈ Icc s t) : r ∈ Icc a d := by

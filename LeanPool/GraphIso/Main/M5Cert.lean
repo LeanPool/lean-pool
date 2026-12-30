@@ -149,7 +149,7 @@ theorem m5Fmap_loc {W : Set (Fin N)} (hwS : ∀ u : Fin N, u.val < n → u ∈ W
   unfold m5Fmap
   congr 2
   funext j
-  exact h _ (hwS _ j.2)
+  exact h _ (hwS _ j.isLt)
 
 theorem m5_strOn_relabel {g : Perm (Fin N)} (hg : g ∈ G) (x : Fin N → ℕ) :
     strOn hC.le (relabel g x) = smulStr (strR hC ⟨g, hg⟩) (strOn hC.le x) := by
@@ -166,7 +166,7 @@ theorem agPre_map_conj {g : Perm (Fin N)} (hg : g ∈ G) (C : Subgroup (strGroup
   constructor
   · rintro ⟨hh, c, hc, hce⟩
     obtain ⟨h₀, rfl⟩ := strR_surjective hC c
-    refine ⟨h₀.1, ag_mem_agPre.2 ⟨h₀.2, hc⟩, ?_⟩
+    refine ⟨h₀.val, ag_mem_agPre.2 ⟨h₀.property, hc⟩, ?_⟩
     have : (⟨g, hg⟩ * h₀ * (⟨g, hg⟩ : G)⁻¹ : G) = ⟨h, hh⟩ := by
       apply strR_injective hC
       rw [← hce]
@@ -306,7 +306,7 @@ theorem alt_le_of_tupTrans {Γ : Type*} [DecidableEq Γ] {P : Subgroup (Perm Γ)
     Φ.equivFin.symm.injective (Subtype.ext hij)⟩
   have hΦ : ∀ v, v ∈ Φ ↔ ∃ j, e j = v := fun v =>
     ⟨fun hv => ⟨Φ.equivFin ⟨v, hv⟩, show (Φ.equivFin.symm (Φ.equivFin ⟨v, hv⟩) : Γ) = v by
-      simp⟩, fun ⟨j, hj⟩ => hj ▸ (Φ.equivFin.symm j).2⟩
+      simp⟩, fun ⟨j, hj⟩ => hj ▸ (Φ.equivFin.symm j).property⟩
   have hmaps : ∀ g ∈ P, ∀ i, ∃ j, g (e i) = e j := fun g hg i =>
     ((hΦ _).1 (hpres g hg _ ((hΦ _).2 ⟨i, rfl⟩))).imp fun _ h => h.symm
   have hiff := Case2b.cp2_multTrans_iff (P := P) (Q := Case2b.fixGroup P ∅ e) (Φ := Φ)
@@ -349,13 +349,14 @@ theorem m5_mem_phiSet {N : ℕ} {l : List ℕ} {v : Fin N} : v ∈ phiSet N l �
 /-- The base indices of `Φ` and the positions of `Φ`. -/
 def m5PhiEquiv {n N : ℕ} {Φ : List ℕ} (hΦl : ∀ i ∈ Φ, i < N - n) :
     ↥(SoJProg.setOf (N - n) Φ) ≃ ↥(phiSet N (Φ.map (n + ·))) where
-  toFun j := ⟨basePos j.1, m5_mem_phiSet.2 (List.mem_map.2 ⟨j.1.val, SoJProg.mem_setOf.1 j.2,
+  toFun j := ⟨basePos j.val, m5_mem_phiSet.2 (List.mem_map.2 ⟨j.val.val,
+      SoJProg.mem_setOf.1 j.property,
     rfl⟩)⟩
-  invFun v := ⟨⟨v.1.val - n, by
-      obtain ⟨i, hi, hiv⟩ := List.mem_map.1 (m5_mem_phiSet.1 v.2)
+  invFun v := ⟨⟨v.val.val - n, by
+      obtain ⟨i, hi, hiv⟩ := List.mem_map.1 (m5_mem_phiSet.1 v.property)
       have := hΦl i hi
       omega⟩, by
-      obtain ⟨i, hi, hiv⟩ := List.mem_map.1 (m5_mem_phiSet.1 v.2)
+      obtain ⟨i, hi, hiv⟩ := List.mem_map.1 (m5_mem_phiSet.1 v.property)
       rw [SoJProg.mem_setOf]
       simp only
       rw [← hiv, Nat.add_sub_cancel_left]
@@ -367,7 +368,7 @@ def m5PhiEquiv {n N : ℕ} {Φ : List ℕ} (hΦl : ∀ i ∈ Φ, i < N - n) :
   right_inv v := by
     apply Subtype.ext
     apply Fin.ext
-    obtain ⟨i, hi, hiv⟩ := List.mem_map.1 (m5_mem_phiSet.1 v.2)
+    obtain ⟨i, hi, hiv⟩ := List.mem_map.1 (m5_mem_phiSet.1 v.property)
     simp only [basePos]
     omega
 
@@ -393,7 +394,7 @@ theorem m5_hFalt {N n : ℕ} {F : Subgroup (Perm (Fin N))} (hF : IsInvariant F (
   obtain ⟨g, hg, hgv⟩ := halt (γe.symm.permCongr π) (by rw [Perm.sign_permCongr, hπ])
   obtain ⟨⟨f, hf⟩, rfl⟩ := hg
   refine ⟨f, hf, fun v => ?_⟩
-  have hv : (v : Fin N) = basePos (γe.symm v).1 := by
+  have hv : (v : Fin N) = basePos (γe.symm v).val := by
     have := congrArg Subtype.val (γe.apply_symm_apply v)
     rw [← this]
     rfl

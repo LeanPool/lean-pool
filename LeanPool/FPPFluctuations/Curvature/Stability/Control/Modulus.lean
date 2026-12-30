@@ -33,7 +33,7 @@ theorem visitControl_grid_tail {A c H M v : ℝ} (hA : 0 ≤ A) (hc : 0 < c)
   have heH : c / 2 * H ≤ Real.exp (c / 2 * H) := by
     linarith only [Real.add_one_le_exp (c / 2 * H)]
   have heq : Real.exp (2 * Real.log M) = M ^ 2 := by
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from rfl, Real.exp_nat_mul, Real.exp_log hM]
+    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from rfl, Real.exp_natCast_mul, Real.exp_log hM]
   calc
     _ ≤ A * H * M ^ 2 * Real.exp (-(c * H) - 2 * Real.log M) := by gcongr
     _ = (2 * A / c) * (c / 2 * H) * Real.exp (-(c / 2 * H)) * Real.exp (-(c / 2 * H)) := by

@@ -48,7 +48,7 @@ theorem continuousAt_interpolate_of_notMem {t : unitInterval}
     (((s : ℝ) - (C.left t : ℝ)) / ((C.right t : ℝ) - (C.left t : ℝ)))
   have hq : Continuous q := by fun_prop
   have hU : {s : unitInterval | (s : ℝ) ∈ Ioo (C.left t : ℝ) (C.right t : ℝ)} ∈ 𝓝 t :=
-    (isOpen_Ioo.preimage continuous_subtype_val).mem_nhds ⟨C.left_lt ht, C.lt_right ht⟩
+    (isOpen_Ioo.preimage continuous_subtypeVal).mem_nhds ⟨C.left_lt ht, C.lt_right ht⟩
   have he : C.interpolate f p =ᶠ[𝓝 t] q := by
     filter_upwards [hU] with s hs
     exact congrArg₂ (fun a b : C.carrier ↦

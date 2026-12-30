@@ -94,7 +94,7 @@ theorem exists_pos {c : Set ↥Tᶜ} (hc : c ∈ arcComponentsIn (bd ↥Tᶜ \ s
 
 /-- An edge of `Γ` in the part that we keep is not in `Z`. -/
 theorem not_above {ω₀ : α} (hz : ∀ e ∈ D.Γ.E, χ.unionLE ω₀ (D.P.φ e) → ∃ W ∈ s.𝒲, cap.emb '' e ⊆ W)
-  {e : Set S} (he : e ∈ s.Q.Γ.E) {x : ↥Tᶜ} (hx : x.1 ∈ e) :
+  {e : Set S} (he : e ∈ s.Q.Γ.E) {x : ↥Tᶜ} (hx : x.val ∈ e) :
     ¬ χ.unionLE ω₀ (s.Q.φ e) := by
   have hE : e ∈ (D.P.Γ.push s.f.symm).E := he
   rw [push_E] at hE
@@ -104,17 +104,17 @@ theorem not_above {ω₀ : α} (hz : ∀ e ∈ D.Γ.E, χ.unionLE ω₀ (D.P.φ 
   rw [hφ] at hle
   obtain ⟨W, hW, hsub⟩ := hz c hc hle
   obtain ⟨y, hy, hxy⟩ := hx
-  have hxy' : s.f x.1 = y := by rw [← hxy]; simp
+  have hxy' : s.f x.val = y := by rw [← hxy]; simp
   have hin : cap.emb y ∈ W := hsub (mem_image_of_mem _ hy)
   have hbd : cap.emb y ∈ discBd W := by
     by_contra hb
-    have hT : x.1 ∈ cutT (cap.emb ∘ s.f) s.𝒲 := by
+    have hT : x.val ∈ cutT (cap.emb ∘ s.f) s.𝒲 := by
       refine mem_iUnion₂.mpr ⟨W, hW, ?_⟩
-      change cap.emb (s.f x.1) ∈ _
+      change cap.emb (s.f x.val) ∈ _
       rw [hxy']
       exact ⟨hin, hb⟩
     rw [s.hT] at hT
-    exact x.2 hT
+    exact x.property hT
   have hU : cap.emb y ∈ D.rad.G.U := (s.fr ⟨W, hW⟩).R.G_sub hbd
   have hyU : y ∈ D.P.Γ.U := (hc.2.1 hy).1
   have hV : cap.emb y ∈ D.P.Γ.hatV cap := by
@@ -137,7 +137,7 @@ structure IsCutOrders (s : Slice T D) (ω₀ : α) (Ω2 Ω3 Ωc : QuasiOrder α)
 theorem lift_φ (ε : Set ↥Tᶜ → Bool) {e₁ : Set ↥Tᶜ} (he₁ : e₁ ∈ (s.paint ε).E)
   (hi : Painting.IsInternal e₁) (col : ↥s.𝒲 → ℕ → α) (a₀ : α) (Z : Set ↥Tᶜ) :
     ∃ e ∈ s.Q.Γ.E, e₁ = Subtype.val ⁻¹' e ∧ Subtype.val '' e₁ = e ∧ s.cutφ col a₀ Z e₁ = s.Q.φ e ∧
-      (tilde e₁).ncard = (tilde e).ncard ∧ Painting.IsInternal e ∧ ∃ x : ↥Tᶜ, x.1 ∈ e := by
+      (tilde e₁).ncard = (tilde e).ncard ∧ Painting.IsInternal e ∧ ∃ x : ↥Tᶜ, x.val ∈ e := by
   classical
   obtain ⟨e, he, hb, hne, rfl⟩ := s.fd.exists_lift_of_internal _ he₁ hi
   have hsub := s.fd.pull.subset_R he hb hne
@@ -199,7 +199,7 @@ noncomputable def colPaint (ε : Set ↥Tᶜ → Bool) {Φ' : Frame ↥Tᶜ} {Z 
 theorem paint_pos (ε : Set ↥Tᶜ → Bool) {ω : SurfaceOrientation S} {ω₁ : SurfaceOrientation ↥Tᶜ}
     (hω₁ : ∀ Δ : Set ↥Tᶜ, IsClosedDisc Δ → InjOn Subtype.val Δ → ∀ a b c : ↥Tᶜ, a ∈ discBd Δ
       → b ∈ discBd Δ → c ∈ discBd Δ → a ≠ b → b ≠ c → a ≠ c → (ω₁.pos Δ a b c ↔ ω.pos
-        (Subtype.val '' Δ) a.1 b.1 c.1))
+        (Subtype.val '' Δ) a.val b.val c.val))
     (hω : ∀ e ∈ s.Q.Γ.E, (tilde e).ncard = 3 → ∀ a b c : S, s.Q.Γ.γ e = [a, b, c] → ω.pos
       (closure e) a b c) :
     ∀ e ∈ (s.paint ε).E, (tilde e).ncard = 3 → ∀ a b c : ↥Tᶜ, (s.paint ε).γ e = [a, b, c] → ω₁.pos

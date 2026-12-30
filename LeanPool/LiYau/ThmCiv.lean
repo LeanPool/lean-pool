@@ -123,7 +123,7 @@ theorem dg_avg (E F : Set X) (hE : MeasurableSet E) (hF : MeasurableSet F)
   rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal (sq_nonneg _),
     ENNReal.toReal_ofReal (Real.exp_pos _).le] at key
   have hE2 : Real.exp (-D ^ 2 / (2 * s)) = Real.exp (-D ^ 2 / (4 * s)) ^ 2 := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; field_simp; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; field_simp; ring
   rw [hE2] at key
   generalize (G.μ E).toReal = mE at key hmE hR ⊢
   generalize (G.μ F).toReal = mF at key hmF hR ⊢

@@ -92,12 +92,12 @@ theorem smulKron_wX_conjugate_entry (v x y : Fin n → F)
 def averageX (K : Submodule F (Fin n → F)) (M : Matrix (Fin n → F) (Fin n → F) 𝒜) :
     Matrix (Fin n → F) (Fin n → F) 𝒜 :=
   open scoped Classical in (Fintype.card K : ℂ)⁻¹ •
-    ∑ v : K, smulKron (1 : 𝒜) (wX v.1) * M * smulKron (1 : 𝒜) (wX v.1)
+    ∑ v : K, smulKron (1 : 𝒜) (wX v.val) * M * smulKron (1 : 𝒜) (wX v.val)
 
 /-- The diagonal ancillary block obtained by averaging the fiber through `x`. -/
 def averagedBlock (K : Submodule F (Fin n → F)) (M : Matrix (Fin n → F) (Fin n → F) 𝒜)
     (x : Fin n → F) : 𝒜 :=
-  open scoped Classical in (Fintype.card K : ℂ)⁻¹ • ∑ v : K, M (x + v.1) (x + v.1)
+  open scoped Classical in (Fintype.card K : ℂ)⁻¹ • ∑ v : K, M (x + v.val) (x + v.val)
 
 /-- First dephasing, then averaging `X(K)`, leaves only the averaged diagonal blocks. -/
 theorem averageX_dephaseZ_entry (K : Submodule F (Fin n → F))
@@ -119,8 +119,8 @@ theorem averagedBlock_eq_of_sub_mem (K : Submodule F (Fin n → F))
     (x y : Fin n → F) (hxy : x - y ∈ K) : averagedBlock K M x = averagedBlock K M y := by
   classical
   let t : K := ⟨x - y, hxy⟩
-  have hv (v : K) : y + (v + t).1 = x + v.1 := by
-    change y + (v.1 + (x - y)) = x + v.1
+  have hv (v : K) : y + (v + t).val = x + v.val := by
+    change y + (v.val + (x - y)) = x + v.val
     abel
   unfold averagedBlock
   congr 1

@@ -68,14 +68,14 @@ omit [T1Space S] in
 /-- An `O`-arc is nonempty. -/
 theorem IsOArc.nonempty {F : Set S} (hF : IsOArc F) : F.Nonempty := by
   obtain ⟨φ⟩ := hF
-  exact ⟨(φ 1).1, (φ 1).2⟩
+  exact ⟨(φ 1).val, (φ 1).property⟩
 
 omit [T1Space S] in
 /-- An open disc is nonempty. -/
 theorem IsOpenDisc.nonempty {D : Set S} (hD : IsOpenDisc D) : D.Nonempty := by
   obtain ⟨φ⟩ := hD.2
   have h0 : (0 : EuclideanPlane) ∈ OpenUnitDisc := by simp [OpenUnitDisc]
-  exact ⟨(φ ⟨0, h0⟩).1, (φ ⟨0, h0⟩).2⟩
+  exact ⟨(φ ⟨0, h0⟩).val, (φ ⟨0, h0⟩).property⟩
 
 omit [T1Space S] in
 /-- An `O`-arc is preconnected. -/

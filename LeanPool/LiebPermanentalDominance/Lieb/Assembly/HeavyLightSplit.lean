@@ -931,29 +931,29 @@ theorem finset_support_sqrt_sum_le_of_perm {n : ℕ} {C_k P u_cut : ℝ}
   have hScard : S.card = H_tot.card := Finset.card_map _
   let e : Fin H_tot.card ≃o S := S.orderIsoOfFin hScard
   let idx : ℕ → Option (Fin n) := fun m =>
-    if h : 1 ≤ m ∧ m ≤ H_tot.card then some (σ (e ⟨m - 1, by omega⟩).1) else none
+    if h : 1 ≤ m ∧ m ≤ H_tot.card then some (σ (e ⟨m - 1, by omega⟩).val) else none
   let q_ord : ℕ → ℝ := fun m =>
     match idx m with
     | some i => q i
     | none => 0
-  have hstrict : StrictMono fun k : Fin H_tot.card => ((e k).1 : ℕ) := by
+  have hstrict : StrictMono fun k : Fin H_tot.card => ((e k).val : ℕ) := by
     intro a b hab
     exact e.strictMono hab
-  have hge : ∀ k : Fin H_tot.card, (k : ℕ) ≤ ((e k).1 : ℕ) := by
+  have hge : ∀ k : Fin H_tot.card, (k : ℕ) ≤ ((e k).val : ℕ) := by
     intro ⟨k, hk⟩
     induction k with
     | zero => exact Nat.zero_le _
     | succ k ih =>
-      have hlt : ((e ⟨k, by omega⟩).1 : ℕ) < ((e ⟨k + 1, hk⟩).1 : ℕ) :=
+      have hlt : ((e ⟨k, by omega⟩).val : ℕ) < ((e ⟨k + 1, hk⟩).val : ℕ) :=
         hstrict (show (⟨k, by omega⟩ : Fin H_tot.card) < ⟨k + 1, hk⟩ from Nat.lt_succ_self k)
       have hprev := ih (by omega)
       dsimp at hprev ⊢
       omega
-  have hmem_H : ∀ k : Fin H_tot.card, σ (e k).1 ∈ H_tot := by
+  have hmem_H : ∀ k : Fin H_tot.card, σ (e k).val ∈ H_tot := by
     intro k
-    have hS : (e k).1 ∈ S := (e k).2
+    have hS : (e k).val ∈ S := (e k).property
     rcases Finset.mem_map.mp hS with ⟨a, ha, hEq⟩
-    have : σ (e k).1 = a := by
+    have : σ (e k).val = a := by
       simpa using congrArg σ hEq.symm
     rwa [this]
   have hsum_eq : ∀ f : ℝ → ℝ, f 0 = 0 →
@@ -965,15 +965,15 @@ theorem finset_support_sqrt_sum_le_of_perm {n : ℕ} {C_k P u_cut : ℝ}
       intro i _ hi
       rw [hq_supp i hi, hf0]
     rw [h1]
-    have h2 : ∑ i ∈ H_tot, f (q i) = ∑ k : Fin H_tot.card, f (q (σ (e k).1)) := by
+    have h2 : ∑ i ∈ H_tot, f (q i) = ∑ k : Fin H_tot.card, f (q (σ (e k).val)) := by
       have hmap : ∑ i ∈ H_tot, f (q i) = ∑ j ∈ S, f (q (σ j)) := by
         rw [Finset.sum_map]
         refine Finset.sum_congr rfl fun i _ => ?_
         simp
       rw [hmap]
       symm
-      refine Finset.sum_bij (fun (k : Fin H_tot.card) _ => (e k).1)
-        (fun k _ => (e k).2)
+      refine Finset.sum_bij (fun (k : Fin H_tot.card) _ => (e k).val)
+        (fun k _ => (e k).property)
         (fun a _ b _ h => e.injective (Subtype.ext h))
         (fun j hj => ⟨e.symm ⟨j, hj⟩, Finset.mem_univ _, by simp⟩)
         (fun _ _ => rfl)
@@ -990,7 +990,7 @@ theorem finset_support_sqrt_sum_le_of_perm {n : ℕ} {C_k P u_cut : ℝ}
         have hval := congrArg Fin.val h
         dsimp at hval
         omega)
-      (fun k _ => ⟨k.1 + 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by
+      (fun k _ => ⟨k.val + 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by
         apply Fin.ext
         simp⟩)
       (fun m hm => by
@@ -1011,16 +1011,16 @@ theorem finset_support_sqrt_sum_le_of_perm {n : ℕ} {C_k P u_cut : ℝ}
     have hm' := Finset.mem_Icc.mp hm
     simp only [q_ord, idx, hm'.1, hm'.2, and_self, ↓reduceDIte]
     set k : Fin H_tot.card := ⟨m - 1, by omega⟩
-    have hm_le_n : m - 1 < n := lt_of_le_of_lt (hge k) (e k).1.isLt
+    have hm_le_n : m - 1 < n := lt_of_le_of_lt (hge k) (e k).val.isLt
     set j₀ : Fin n := ⟨m - 1, hm_le_n⟩
-    have hj_le : j₀ ≤ (e k).1 := hge k
+    have hj_le : j₀ ≤ (e k).val := hge k
     have hj_cast : ((j₀ : ℕ) + 1 : ℝ) = (m : ℝ) := by
-      have : j₀.1 + 1 = m := by
+      have : j₀.val + 1 = m := by
         dsimp [j₀]
         omega
       exact_mod_cast this
     calc
-      q (σ (e k).1) ≤ d (σ (e k).1) := hq_le _ (hmem_H k)
+      q (σ (e k).val) ≤ d (σ (e k).val) := hq_le _ (hmem_H k)
       _ ≤ d (σ j₀) := hd_anti hj_le
       _ ≤ (C_k / ((j₀ : ℕ) + 1 : ℝ)) * Real.exp (P / ((j₀ : ℕ) + 1 : ℝ)) := hd_bound j₀
       _ = (C_k / (m : ℝ)) * Real.exp (P / (m : ℝ)) := by rw [hj_cast]

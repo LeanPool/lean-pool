@@ -68,13 +68,13 @@ theorem isClosed_image_old_of_eventually_disjoint {F : Set X} (hF : IsClosed F)
   rw [isClosed_sum_iff]
   constructor
   · rw [D.inl_preimage_old_image]
-    exact hF.preimage continuous_subtype_val
+    exact hF.preimage continuous_subtypeVal
   · rw [isClosed_sigma_iff]
     intro j
     change IsClosed (D.component j ⁻¹' (D.old '' F))
     rw [D.component_preimage_old_image, OnePoint.isClosed_image_coe]
     have hc : IsClosed {x : Σ n, D.piece (j, n) | x.2.val ∈ F} :=
-      hF.preimage (continuous_sigma fun _ ↦ continuous_subtype_val)
+      hF.preimage (continuous_sigma fun _ ↦ continuous_subtypeVal)
     refine ⟨hc, ?_⟩
     obtain ⟨m, hm⟩ := havoid j
     apply (CompactSequence.isCompact_head (fun n ↦ D.piece (j, n)) m).of_isClosed_subset hc

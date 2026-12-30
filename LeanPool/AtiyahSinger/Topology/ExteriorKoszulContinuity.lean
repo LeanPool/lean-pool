@@ -104,12 +104,12 @@ theorem continuous_exteriorMultiplication_add_contraction :
           (congrArg Prod.snd (e.apply_symm_apply' w.property))
       map_add' := (he (q w) w.property).map_add
       map_smul' := (he (q w) w.property).map_smul }
-  have hq : Continuous q := hp.comp continuous_subtype_val
+  have hq : Continuous q := hp.comp continuous_subtypeVal
   have hvcoord : Continuous (fun w : R ↦ el w w.val.snd.1) := by
-    exact (e.toOpenPartialHomeomorph.continuousOn.comp_continuous (hv.comp continuous_subtype_val)
+    exact (e.toOpenPartialHomeomorph.continuousOn.comp_continuous (hv.comp continuous_subtypeVal)
       (fun w ↦ e.mem_source.mpr w.property)).snd
   have hacoord : Continuous (fun w : R ↦ (t ⟨q w, w.val.snd.2⟩).2) := by
-    exact (t.toOpenPartialHomeomorph.continuousOn.comp_continuous (ha.comp continuous_subtype_val)
+    exact (t.toOpenPartialHomeomorph.continuousOn.comp_continuous (ha.comp continuous_subtypeVal)
       (fun w ↦ t.mem_source.mpr (htbase.symm ▸ w.property))).snd
   -- Pair with this same inverse-chart frame to obtain continuous dual coefficients.
   have hframe (i : Fin n) : Continuous (fun w : R ↦
@@ -129,7 +129,7 @@ theorem continuous_exteriorMultiplication_add_contraction :
         (⟨q w, (w.val.snd.1, (el w).symm (Pi.basisFun ℂ (Fin n) i))⟩ :
           TotalSpace Unit (E ×ᵇ E))) := by
       apply continuous_induced_rng.mpr
-      exact (hv.comp continuous_subtype_val).prodMk (hframe i)
+      exact (hv.comp continuous_subtypeVal).prodMk (hframe i)
     exact h.continuous_pairing.comp hc
   let d (w : R) : V →L[ℂ] ℂ :=
     ∑ i : Fin n, ell (q w) w.val.snd.1 ((el w).symm (Pi.basisFun ℂ (Fin n) i)) •
@@ -144,8 +144,8 @@ theorem continuous_exteriorMultiplication_add_contraction :
     intro v
     change (∑ i : Fin n, ell (q w) w.val.snd.1 ((el w).symm (Pi.basisFun ℂ (Fin n) i)) •
       ContinuousLinearMap.proj i) v = _
-    simp only [sum_apply, smul_apply,
-      ContinuousLinearMap.proj_apply, smul_eq_mul, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [sum_apply, smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul,
+      LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     have hv := (Pi.basisFun ℂ (Fin n)).sum_repr v
     conv_rhs => rw [← hv, map_sum, map_sum]
     simp only [map_smul, Pi.basisFun_repr, smul_eq_mul]
@@ -179,7 +179,7 @@ theorem continuous_exteriorMultiplication_add_contraction :
       simp only [map_mul, ExteriorAlgebra.map_apply_ι]
       rw [CliffordAlgebra.contractLeft_ι_mul, map_sub, map_smul]
       simp only [CliffordAlgebra.contractLeft_ι_mul, LinearMap.comp_apply,
-        LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+        LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
       simp only [map_mul, ExteriorAlgebra.map_apply_ι, ha]
       rfl
   have hext (w : R) (a : A (q w)) :

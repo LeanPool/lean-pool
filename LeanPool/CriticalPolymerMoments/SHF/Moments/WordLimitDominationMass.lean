@@ -29,7 +29,7 @@ theorem eventually_word_mass_le_scaled_gapPotential (ϑ : ℝ) {h : ℕ} (hh : h
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ n : ℕ, (n : ℝ) ≤ T * N →
       ∀ x : Fin h → Site,
       wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (α :: w) n x (fun _ => 1) ≤
-        C * Real.sqrt (N : ℝ) * wordGapPotential n (x α.1.2 - x α.1.1) :=
+        C * Real.sqrt (N : ℝ) * wordGapPotential n (x α.val.2 - x α.val.1) :=
   word_mass_domination_of_time_envelope ϑ hh 4 (by norm_num) wordGapTimeEnvelope_le hT α w hchain
 
 end Critical2DKPZ.SHF.Moments

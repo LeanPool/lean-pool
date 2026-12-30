@@ -105,6 +105,7 @@ theorem memLp_configurationKernelAction {n : ℕ}
     {K : Configuration n → Configuration n → ℝ≥0∞} (hK : Measurable (Function.uncurry K))
     {c : ℝ≥0∞} (hc : c ≠ ⊤) (hKF : FormBound volume volume K c)
     {F : Configuration n → ℝ} (hF : MemLp F 2) : MemLp (configurationKernelAction K F) 2 := by
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   exact (eLpNorm_configurationKernelAction_le hK hKF hF).trans_lt
     (ENNReal.mul_lt_top hc.lt_top hF.eLpNorm_lt_top)
 

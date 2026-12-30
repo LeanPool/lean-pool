@@ -157,7 +157,7 @@ lemma acov_surj (hVA : IsPreconnected (V \ A)) (ho : IsOpen (V \ A)) :
   obtain ⟨Γ, h2, -⟩ :=
     C.cov.exists_path_lifts ⟨fun s => ⟨g s, hg s⟩, by fun_prop⟩ ⟨_, h0⟩
       (Subtype.ext g.source)
-  refine ⟨Γ 1, (Γ 1).2, ?_⟩
+  refine ⟨Γ 1, (Γ 1).property, ?_⟩
   have := congrArg Subtype.val (congrFun h2 1)
   exact this.trans g.target
 

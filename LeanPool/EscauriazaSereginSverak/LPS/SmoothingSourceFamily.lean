@@ -70,7 +70,7 @@ theorem lps_exists_slice_curve {a b : ℝ} (F : Vec3 × ℝ → ℝ) :
       have hm : AEStronglyMeasurable (fun x => Fm (x, t)) volume :=
         (hFms.comp_measurable measurable_prodMk_right).aestronglyMeasurable
       have ht2 : ∫⁻ x, ‖Fm (x, t)‖ₑ ^ (2 : ℝ) < ⊤ := ht
-      exact (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
+      exact (memLp_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
         hm).2 (by simpa using ht2)
     · rw [hΓout t ht]
       exact MemLp.zero

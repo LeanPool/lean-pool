@@ -271,7 +271,7 @@ private theorem upperGammaCenteredTruncatedKernel_eq_sum
         Complex.exp
           (-((η : ℂ) + 2 * (k : ℂ) / (ℓ : ℂ)) *
             (a : ℂ)) := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     ring
   unfold upperCenteredLaplaceKernel
@@ -1406,7 +1406,7 @@ private theorem saddleGaussianTailWeight_le_two_exp_three_sq (T : ℝ) :
     pow_le_pow_left₀ (abs_nonneg T) habs 3
   have hexpcube : (Real.exp (T ^ 2)) ^ 3 =
       Real.exp (3 * T ^ 2) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     norm_num
   have hone : 1 ≤ Real.exp (3 * T ^ 2) := by
     exact (Real.one_le_exp_iff).mpr (by positivity)
@@ -1426,7 +1426,7 @@ private theorem saddleGaussianTailWeight_le_two_exp_three_abs (T : ℝ) :
     pow_le_pow_left₀ (abs_nonneg T) hlinear 3
   have hexpcube : (Real.exp |T|) ^ 3 =
       Real.exp (3 * |T|) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     norm_num
   have hone : 1 ≤ Real.exp (3 * |T|) := by
     exact (Real.one_le_exp_iff).mpr (by positivity)
@@ -2656,7 +2656,7 @@ private theorem eventually_saddleGaussianOuterPhi_uniform_polynomial
             (Real.exp (Real.log (2 + δ))) ^ 4 := by
               rw [Real.exp_log hη]
         _ = Real.exp (4 * Real.log (2 + δ)) := by
-              rw [← Real.exp_nat_mul]
+              rw [← Real.exp_natCast_mul]
               norm_num
     have hproduct :
         Real.exp (((B + 1) / 2) * δ) *

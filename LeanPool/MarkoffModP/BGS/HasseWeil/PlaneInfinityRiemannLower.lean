@@ -74,7 +74,7 @@ theorem exists_nsmul_ge_of_effective_supportedAtInfinity
         exact_mod_cast hcoeff
       have hHone : (1 : ℤ) ≤ H (.inr P) := by
         exact hHinfinity P
-      simp only [Finsupp.nsmul_apply, nsmul_eq_mul]
+      simp only [smul_apply, nsmul_eq_mul]
       nlinarith
 
 variable {K}
@@ -142,7 +142,7 @@ theorem planeCurve_infinitySupported_riemann_lower
   have hD : ∀ v, 0 ≤ D v := by
     intro v
     dsimp only [D, planeMonomialPoleBudget]
-    simp only [Finsupp.add_apply, Finsupp.nsmul_apply]
+    simp only [add_apply, smul_apply]
     exact add_nonneg
       (nsmul_nonneg (finiteExtensionPoleDivisor_effective K L x v) n)
       (nsmul_nonneg (finiteExtensionPoleDivisor_effective K L y v) (b - 1))

@@ -122,8 +122,8 @@ theorem measurable_lambdaAnnulusAtom (M : ABKModel d) (k : ℤ) (z : Vec d) :
     (Cutoff.measurable_translateCutoffSample z)
 
 private theorem measurable_shellAt (k : ℤ) :
-    Measurable fun omega : Cutoff.CutoffSample d => omega.1 k :=
-  (measurable_pi_apply k).comp measurable_subtype_coe
+    Measurable fun omega : Cutoff.CutoffSample d => omega.val k :=
+  (measurable_pi_apply k).comp measurable_subtypeVal
 
 /-- The event `𝒢₀(m)` of `d.good.event.for.lambda`:
 
@@ -139,11 +139,11 @@ noncomputable def eventG0 (M : ABKModel d) (Ccg : ℝ) (m : ℤ) :
   {omega |
     (⨆ k : {k : ℤ // k ≤ m - 1},
       ENNReal.ofReal
-          (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))) *
-        ⨆ v : ↥(latticeAnnulusSet d (k.1 - 2) m k.1),
+          (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))) *
+        ⨆ v : ↥(latticeAnnulusSet d (k.val - 2) m k.val),
           ENNReal.ofReal
-            ((Annealed.sigmaBar M (k.1 - 3) : ℝ) *
-                lambdaAnnulusAtom M k.1 (triadicLatticePoint (k.1 - 2) v.1) omega -
+            ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
+                lambdaAnnulusAtom M k.val (triadicLatticePoint (k.val - 2) v.val) omega -
               Ccg)) ≤ 1}
 
 theorem measurableSet_eventG0 (M : ABKModel d) (Ccg : ℝ) (m : ℤ) :
@@ -151,16 +151,16 @@ theorem measurableSet_eventG0 (M : ABKModel d) (Ccg : ℝ) (m : ℤ) :
   have h : Measurable fun omega : Cutoff.CutoffSample d =>
       ⨆ k : {k : ℤ // k ≤ m - 1},
         ENNReal.ofReal
-            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))) *
-          ⨆ v : ↥(latticeAnnulusSet d (k.1 - 2) m k.1),
+            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))) *
+          ⨆ v : ↥(latticeAnnulusSet d (k.val - 2) m k.val),
             ENNReal.ofReal
-              ((Annealed.sigmaBar M (k.1 - 3) : ℝ) *
-                  lambdaAnnulusAtom M k.1 (triadicLatticePoint (k.1 - 2) v.1) omega -
+              ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
+                  lambdaAnnulusAtom M k.val (triadicLatticePoint (k.val - 2) v.val) omega -
                 Ccg) := by
     refine Measurable.iSup fun k => Measurable.const_mul ?_ _
     refine Measurable.iSup fun v => ?_
-    exact ((measurable_lambdaAnnulusAtom M k.1
-      (triadicLatticePoint (k.1 - 2) v.1)).const_mul _).sub_const _ |>.ennreal_ofReal
+    exact ((measurable_lambdaAnnulusAtom M k.val
+      (triadicLatticePoint (k.val - 2) v.val)).const_mul _).sub_const _ |>.ennreal_ofReal
   exact h measurableSet_Iic
 
 /-- `𝒢₀` is monotone in the displayed constant: raising
@@ -191,16 +191,16 @@ noncomputable def eventG1 (M : ABKModel d) (m : ℤ) (s T : ℝ) :
   {omega |
       (∑' k : {k : ℤ // m ≤ k},
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
-          shellW1InfGradNorm m (omega.1 k.1))) ≤ ENNReal.ofReal T} ∩
+          shellW1InfGradNorm m (omega.val k.val))) ≤ ENNReal.ofReal T} ∩
     {omega |
       (∑' n : {n : ℤ // n ≤ m},
         ENNReal.ofReal
-            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.1 : ℤ) : ℝ))) *
-          ∑ k ∈ Finset.Icc (n.1 - 1) m,
+            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.val : ℤ) : ℝ))) *
+          ∑ k ∈ Finset.Icc (n.val - 1) m,
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                 ⨆ v : ↥(latticeCubeSet d k m),
                   ENNReal.ofReal
-                    (shellW2InfNormAt (triadicLatticePoint k v.1) k (omega.1 k))) ^ 2) ≤
+                    (shellW2InfNormAt (triadicLatticePoint k v.val) k (omega.val k))) ^ 2) ≤
         ENNReal.ofReal (T ^ 2)}
 
 theorem mem_eventG1_iff (M : ABKModel d) (m : ℤ) (s T : ℝ)
@@ -208,15 +208,15 @@ theorem mem_eventG1_iff (M : ABKModel d) (m : ℤ) (s T : ℝ)
     omega ∈ eventG1 M m s T ↔
       ((∑' k : {k : ℤ // m ≤ k},
           ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
-            shellW1InfGradNorm m (omega.1 k.1))) ≤ ENNReal.ofReal T ∧
+            shellW1InfGradNorm m (omega.val k.val))) ≤ ENNReal.ofReal T ∧
         (∑' n : {n : ℤ // n ≤ m},
           ENNReal.ofReal
-              (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.1 : ℤ) : ℝ))) *
-            ∑ k ∈ Finset.Icc (n.1 - 1) m,
+              (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.val : ℤ) : ℝ))) *
+            ∑ k ∈ Finset.Icc (n.val - 1) m,
               (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                   ⨆ v : ↥(latticeCubeSet d k m),
                     ENNReal.ofReal
-                      (shellW2InfNormAt (triadicLatticePoint k v.1) k (omega.1 k))) ^ 2) ≤
+                      (shellW2InfNormAt (triadicLatticePoint k v.val) k (omega.val k))) ^ 2) ≤
           ENNReal.ofReal (T ^ 2)) :=
   Iff.rfl
 
@@ -225,24 +225,24 @@ theorem measurableSet_eventG1 (M : ABKModel d) (m : ℤ) (s T : ℝ) :
   have h1 : Measurable fun omega : Cutoff.CutoffSample d =>
       ∑' k : {k : ℤ // m ≤ k},
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
-          shellW1InfGradNorm m (omega.1 k.1)) := by
+          shellW1InfGradNorm m (omega.val k.val)) := by
     refine Measurable.tsum (L := SummationFilter.unconditional {k : ℤ // m ≤ k}) fun k => ?_
-    exact ((measurable_shellW1InfGradNorm m).comp (measurable_shellAt k.1)).const_mul
+    exact ((measurable_shellW1InfGradNorm m).comp (measurable_shellAt k.val)).const_mul
       _ |>.ennreal_ofReal
   have h2 : Measurable fun omega : Cutoff.CutoffSample d =>
       ∑' n : {n : ℤ // n ≤ m},
         ENNReal.ofReal
-            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.1 : ℤ) : ℝ))) *
-          ∑ k ∈ Finset.Icc (n.1 - 1) m,
+            (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.val : ℤ) : ℝ))) *
+          ∑ k ∈ Finset.Icc (n.val - 1) m,
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                 ⨆ v : ↥(latticeCubeSet d k m),
                   ENNReal.ofReal
-                    (shellW2InfNormAt (triadicLatticePoint k v.1) k (omega.1 k))) ^ 2 := by
+                    (shellW2InfNormAt (triadicLatticePoint k v.val) k (omega.val k))) ^ 2 := by
     refine Measurable.tsum (L := SummationFilter.unconditional {n : ℤ // n ≤ m})
       fun n => Measurable.const_mul ?_ _
     refine Finset.measurable_sum _ fun k _ => Measurable.pow_const ?_ 2
     refine Measurable.const_mul (Measurable.iSup fun v => ?_) _
-    exact ((measurable_shellW2InfNormAt (triadicLatticePoint k v.1) k).comp
+    exact ((measurable_shellW2InfNormAt (triadicLatticePoint k v.val) k).comp
       (measurable_shellAt k)).ennreal_ofReal
   exact (h1 measurableSet_Iic).inter (h2 measurableSet_Iic)
 
@@ -266,26 +266,26 @@ noncomputable def eventG2 (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
     (ep : ℝ) : Set (Cutoff.CutoffSample d) :=
   {omega |
     ENNReal.ofReal (s : ℝ) *
-        (∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
+        (∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.val - 1},
           ENNReal.ofReal
-              (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ))) *
-            ⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+              (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ))) *
+            ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
               ENNReal.ofReal
-                (annularErrorObservable M n.1 s
-                  (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega) ^ 2)) ≤
+                (annularErrorObservable M n.val s
+                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val) omega) ^ 2)) ≤
       ENNReal.ofReal (ep ^ 2)}
 
 theorem mem_eventG2_iff (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
     (ep : ℝ) (omega : Cutoff.CutoffSample d) :
     omega ∈ eventG2 M m s ep ↔
       ENNReal.ofReal (s : ℝ) *
-          (∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
+          (∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.val - 1},
             ENNReal.ofReal
-                (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ))) *
-              ⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+                (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ))) *
+              ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
                 ENNReal.ofReal
-                  (annularErrorObservable M n.1 s
-                    (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1)
+                  (annularErrorObservable M n.val s
+                    (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val)
                       omega) ^ 2)) ≤
         ENNReal.ofReal (ep ^ 2) :=
   Iff.rfl
@@ -294,21 +294,21 @@ theorem measurableSet_eventG2 (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s}
     (ep : ℝ) : MeasurableSet (eventG2 M m s ep) := by
   have h : Measurable fun omega : Cutoff.CutoffSample d =>
       ENNReal.ofReal (s : ℝ) *
-        ∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
+        ∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.val - 1},
           ENNReal.ofReal
-              (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ))) *
-            ⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+              (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ))) *
+            ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
               ENNReal.ofReal
-                (annularErrorObservable M n.1 s
-                  (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1)
+                (annularErrorObservable M n.val s
+                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val)
                     omega) ^ 2) := by
     refine Measurable.const_mul ?_ _
     refine Measurable.tsum (L := SummationFilter.unconditional {j : ℤ // j ≤ m}) fun j =>
-      Measurable.tsum (L := SummationFilter.unconditional {n : ℤ // n ≤ j.1 - 1}) fun n => ?_
+      Measurable.tsum (L := SummationFilter.unconditional {n : ℤ // n ≤ j.val - 1}) fun n => ?_
     refine Measurable.const_mul (Measurable.iSup fun v => ?_) _
-    exact (((measurable_annularErrorObservable M n.1 s).comp
+    exact (((measurable_annularErrorObservable M n.val s).comp
       (Cutoff.measurable_translateCutoffSample
-        (triadicLatticePoint n.1 v.1))).pow_const 2).ennreal_ofReal
+        (triadicLatticePoint n.val v.val))).pow_const 2).ennreal_ofReal
   exact h measurableSet_Iic
 
 /-- `𝒢₂` is monotone in its threshold. -/

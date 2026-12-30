@@ -287,7 +287,7 @@ theorem uniform_integrable_exp_H_bound (β : PositiveReal) {n : ℕ}
       Real.exp (β.val / 2 * jump γ (Fin.last (n - k.val)))) (reference β (n - k.val)) := by
     let B : Environment n := fun _ => 0
     have hb (i : Fin (n + 1)) (t : ℝ) : |B i t| ≤ 0 * (1 + |t| ^ (3 / 4 : ℝ)) := by simp only [B,
-      ContinuousMap.zero_apply, abs_zero, zero_mul, le_refl]
+      zero_apply, abs_zero, zero_mul, le_refl]
     have hh := integrable_exp_tilted_H_of_polynomial β B 0 le_rfl hb 0 k 0 (β.val / 2) le_rfl
       (by linarith only [β.property])
     simpa only [zero_mul, add_zero] using hh
@@ -465,7 +465,7 @@ R, `int_uc`. Its norm records the compact-uniform error. -/
 noncomputable def expHOn {n : ℕ} (K : Compacts ℝ) (q : ℝ) (B : Environment n)
     (k : Fin (n + 1)) (γ : JumpTimes (n - k.val)) : C(K, ℝ) :=
   ⟨fun x => Real.exp (q * H B x.val k γ), Real.continuous_exp.comp
-    (((continuous_H_start B k γ).comp continuous_subtype_val).const_mul q)⟩
+    (((continuous_H_start B k γ).comp continuous_subtypeVal).const_mul q)⟩
 
 /-- The compact exponential profile is jointly continuous in the
 environment and tail; R, `D_Hloc`, `int_uc`. -/

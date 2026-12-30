@@ -310,10 +310,10 @@ private theorem smooth_test_data {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
     · exact fun x => subset_closure x.property
     · exact fun x => x.property
   let φM := BoundedContinuousFunction.mkOfBound
-    ⟨fun x : ↥(P.carrier Ω) => ψ x, hψ.continuous.comp continuous_subtype_val⟩ (C + C)
+    ⟨fun x : ↥(P.carrier Ω) => ψ x, hψ.continuous.comp continuous_subtypeVal⟩ (C + C)
     (fun x y => (dist_le_norm_add_norm _ _).trans (add_le_add (hC x (hcM x)) (hC y (hcM y))))
   let φΩ := BoundedContinuousFunction.mkOfBound
-    ⟨fun x : Ω => ψ x, hψ.continuous.comp continuous_subtype_val⟩ (C + C)
+    ⟨fun x : Ω => ψ x, hψ.continuous.comp continuous_subtypeVal⟩ (C + C)
     (fun x y => (dist_le_norm_add_norm _ _).trans
       (add_le_add (hC x (subset_closure x.property)) (hC y (subset_closure y.property))))
   exact ⟨φM, φΩ, fun x => hψφ (hcM x), fun x => hψφ (subset_closure x.property)⟩
@@ -384,8 +384,8 @@ private theorem strip_average_eq {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
         ∂(volume.restrict (Ω : Set (Fin n → ℝ))) := by
   let m := volume.restrict (Ω : Set (Fin n → ℝ))
   have hpres : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) (lemSlicing.domainVolume Ω) m :=
-    ⟨measurable_subtype_coe, map_comap_subtype_coe Ω.isOpen.measurableSet volume⟩
-  have he := hpres.setIntegral_preimage_emb (MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet)
+    ⟨measurable_subtypeVal, map_comap_subtypeVal Ω.isOpen.measurableSet volume⟩
+  have he := hpres.setIntegral_preimage_emb (MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet)
     (fun x => φ x * ρ x) {x | k < σ * u x ∧ σ * u x < k + h}
   rw [lemSlicing.stripAverage]
   simp_rw [hψ]

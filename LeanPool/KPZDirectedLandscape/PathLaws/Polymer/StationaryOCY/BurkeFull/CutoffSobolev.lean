@@ -199,7 +199,7 @@ noncomputable abbrev envelope {β : PositiveReal} {n : ℕ} (M : PolyModel β n)
 private theorem measurable_envelope {β : PositiveReal} {n : ℕ} :
     Measurable (fun M : PolyModel β n => envelope M) := by
   have hpaths (i : Fin (n + 1)) : Measurable (fun M : PolyModel β n => M.val.val i) :=
-    (measurable_pi_apply i).comp (measurable_subtype_coe.comp measurable_subtype_coe)
+    (measurable_pi_apply i).comp (measurable_subtypeVal.comp measurable_subtypeVal)
   exact (measurable_polynomialBrownianEnvelope_provider
     ⟨3 / 4, by norm_num, by norm_num⟩
     (fun i (M : PolyModel β n) => M.val.val i) hpaths).ennreal_toReal
@@ -243,7 +243,7 @@ theorem envelope_memLp_two {β : PositiveReal} {n : ℕ}
   convert hi.const_mul (Real.exp (-(2 * c))) using 1
   funext M
   change ((1 + envelope M) ^ r * Real.exp (c * envelope M)) ^ 2 = _
-  rw [mul_pow, ← Real.exp_nat_mul, ← pow_mul, Nat.mul_comm r 2,
+  rw [mul_pow, ← Real.exp_natCast_mul, ← pow_mul, Nat.mul_comm r 2,
     mul_left_comm (Real.exp (-(2 * c))), ← Real.exp_add]
   congr 2
   ring
@@ -354,7 +354,7 @@ theorem cutoff_weight_joint_continuous {β : PositiveReal} {n : ℕ}
       cutoffWeight (smoothedModel z.1 φ ε) A χ L u k z.2) := by
   have hsm : Continuous (fun M : PolyModel β n => (smoothedModel M φ ε).val) :=
     (continuous_mollifiedEnvironment_input φ.toFun (mollifier_domain φ)
-      ⟨ε.val, ε.property.1.le⟩).comp (continuous_subtype_val.comp continuous_subtype_val)
+      ⟨ε.val, ε.property.1.le⟩).comp (continuous_subtypeVal.comp continuous_subtypeVal)
   have hH : Continuous (fun z : PolyModel β n × JumpTimes (n - k.val) =>
       H (smoothedModel z.1 φ ε).val u.val k z.2) := (continuous_H_joint k).comp
     (((hsm.comp continuous_fst).prodMk continuous_const).prodMk continuous_snd)

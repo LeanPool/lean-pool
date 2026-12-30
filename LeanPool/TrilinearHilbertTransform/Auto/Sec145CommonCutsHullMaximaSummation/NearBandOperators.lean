@@ -179,8 +179,8 @@ theorem mainCol_mem_range (l : Fin 4) (Mc : ℕ) (s : List (CatCol bf.Vtx)) {I :
     (hmeas : Measurable (mainScalar Mc (bf.origCols l) s x)) :
     mainCol A.G Mc (bf.origCols l) s I x ∈
       LinearMap.range (colRelabel (bf.rv Mc s)).toLinearMap := by
-  set! φR : bf.RLab Mc s → ℝ → ℂ := fun w => mainScalar Mc (bf.origCols l) s w.1
-  set! εR : bf.RLab Mc s → ℝ := fun w => mainWeight Mc (bf.origCols l) w.1
+  set! φR : bf.RLab Mc s → ℝ → ℂ := fun w => mainScalar Mc (bf.origCols l) s w.val
+  set! εR : bf.RLab Mc s → ℝ := fun w => mainWeight Mc (bf.origCols l) w.val
   have hmR : MemLp ((dyadicGridCell A.G I.1 I.2).indicator
       (privateColumnValue φR εR ⟨x, hx⟩)) 2 volume := by
     refine hmem.of_le ?_ (Filter.Eventually.of_forall fun y => ?_)

@@ -184,7 +184,7 @@ private theorem acyclic (f : X ≃ₜ (Fin n → ℝ)) (r : ℝ)
       rwa [hf, Function.update_of_ne hji] at hu
     · change f x i ∈ s
       by_contra hn
-      exact hs hn hz (sub_nonneg.mpr t.2.2) t.2.1 (sub_add_cancel _ _) (hqi t x hx)
+      exact hs hn hz (sub_nonneg.mpr t.property.2) t.property.1 (sub_add_cancel _ _) (hqi t x hx)
 
 /-- Computation on boxes by Mayer-Vietoris in each coordinate. -/
 public theorem coord_box (f : X ≃ₜ (Fin n → ℝ)) (r : ℝ) (hr : 0 ≤ r) :

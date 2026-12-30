@@ -58,10 +58,10 @@ lemma sq_shift (hf : Isometry f) (o : X) (a : Plane) (t : I) :
   have e : f (a + (t : ℝ) • tip) = CAT.chord (f a) (f (a + tip)) t := by
     apply CAT.eq_chord
     · rw [d, hf.dist_eq, dist_self_add_left, norm_smul, norm_tip, Real.norm_eq_abs,
-        abs_of_nonneg t.2.1]
+        abs_of_nonneg t.property.1]
     · rw [d, hf.dist_eq, dist_add_left, dist_comm, dist_eq_norm,
         show tip - (t : ℝ) • tip = (1 - (t : ℝ)) • tip by rw [sub_smul, one_smul],
-        norm_smul, norm_tip, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr t.2.2)]
+        norm_smul, norm_tip, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr t.property.2)]
   rw [e]
   simpa only [d, one_pow, mul_one] using CAT.cn (f a) (f (a + tip)) t o
 

@@ -116,7 +116,7 @@ theorem finite_mask_real {d : ℕ} {S R : Finset (Lattice d)} (z : S → ℂ) (c
     (E : Submodule ℝ (Space d)) (x : Torus (Fin d)) :
     (torusMultiplier (mask S R z c E) x).im = 0 := by
   classical
-  simp only [mask, map_add, map_sum, ContinuousMap.add_apply, ContinuousMap.sum_apply,
+  simp only [mask, map_add, map_sum, add_apply, sum_apply,
     Complex.add_im]
   change Complex.imLm (∑ _ ∈ _, _) + Complex.imLm (∑ _ ∈ _, _) = 0
   rw [map_sum, map_sum]

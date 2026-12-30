@@ -261,8 +261,8 @@ theorem exists_enorm_bcoord_le {r : ℕ} (hr : 1 ≤ r) :
     have hRc : (degreeLTEquiv ℂ r).symm c = ⟨R, hR⟩ := by simp [c]
     have hbc : bcoord hr R j = T c ⟨j, hj⟩ := by
       have h : R ∈ degreeLT ℂ r ∧ j < r := ⟨hR, hj⟩
-      simp only [bcoord, h, and_self, ↓reduceDIte, T, LinearMap.coe_comp, LinearEquiv.coe_coe,
-        Function.comp_apply, hRc, Module.Basis.equivFun_apply]
+      simp only [bcoord, h, and_self, ↓reduceDIte, T, LinearMap.coe_comp,
+        LinearEquiv.coe_toLinearMap, Function.comp_apply, hRc, Module.Basis.equivFun_apply]
     have h1 : ‖T c ⟨j, hj⟩‖ ≤ ‖T c‖ := norm_le_pi_norm _ _
     have h2 : ‖T c‖ ≤ ‖T'‖ * ‖c‖ := T'.le_opNorm c
     have h3 : ‖c‖ ≤ K * ‖coeffToLp p r 0 1 c‖ := ZeroHomClass.bound_of_antilipschitz _ hK c

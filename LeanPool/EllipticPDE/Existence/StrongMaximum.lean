@@ -342,6 +342,23 @@ theorem deriv_nonpos_of_le_on_Ioo {φ : ℝ → ℝ} {φ' δ : ℝ} (hδ : 0 < �
   simp only [zero_add, smul_eq_mul]
   exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr ht.1.le) (by linarith [hle t ht])
 
+private theorem fderiv_barrier_inward {lam r : ℝ} {y x : EuclideanSpace ℝ (Fin d)}
+    (hx : dist x y = r) :
+    fderiv ℝ (barrier lam r y) x (y - x) = 2 * lam * r ^ 2 * barrierExp lam y x := by
+  have hfv : fderiv ℝ (barrier lam r y) x = fderiv ℝ (barrierExp lam y) x := by
+    change fderiv ℝ (fun z => barrierExp lam y z - Real.exp (-lam * r ^ 2)) x = _
+    exact fderiv_sub_const _
+  rw [hfv, fderiv_barrierExp_apply]
+  have hsq : ∑ i, (x i - y i) ^ 2 = r ^ 2 := by
+    have h := sqDist_eq y x
+    rwa [sqDist, ← dist_eq_norm, hx] at h
+  have hsum : ∑ i, 2 * (x i - y i) * (y - x) i = -2 * r ^ 2 := by
+    calc ∑ i, 2 * (x i - y i) * (y - x) i = ∑ i, -2 * (x i - y i) ^ 2 :=
+          Finset.sum_congr rfl fun i _ => by rw [PiLp.sub_apply]; ring
+      _ = -2 * r ^ 2 := by rw [← Finset.mul_sum, hsq]
+  rw [hsum]
+  ring
+
 /-- **Hopf's lemma on a ball** (Evans §6.4.2 Lemma, Gilbarg and Trudinger Lemma 3.4). A
 subsolution on a ball, continuous on the closed ball, strictly below its value at a point
 `x₀` of the sphere throughout the ball, and differentiable at `x₀`, has positive derivative
@@ -541,23 +558,8 @@ theorem hopf_lemma_ball (hd : 0 < d) {y : EuclideanSpace ℝ (Fin d)} {r : ℝ} 
     rw [hv_outer x₀ hx₀, mul_zero, add_zero]
     exact this
   have hder := deriv_nonpos_of_le_on_Ioo (by norm_num : (0 : ℝ) < 1 / 2) hφ hle
-  -- the derivative of the barrier at `x₀` along `ξ`
-  have hvder : fderiv ℝ (barrier lam r y) x₀ ξ = 2 * lam * r ^ 2 * barrierExp lam y x₀ := by
-    have hfv : fderiv ℝ (barrier lam r y) x₀ = fderiv ℝ (barrierExp lam y) x₀ := by
-      have e : barrier lam r y = fun z => barrierExp lam y z - Real.exp (-lam * r ^ 2) := rfl
-      rw [e]
-      exact fderiv_sub_const _
-    rw [hfv, fderiv_barrierExp_apply, hξ]
-    have hsq : ∑ i, (x₀ i - y i) ^ 2 = r ^ 2 := by
-      have := sqDist_eq y x₀
-      rw [sqDist, ← dist_eq_norm, hx₀] at this
-      exact this
-    have hsum : ∑ i, 2 * (x₀ i - y i) * (y - x₀) i = -2 * r ^ 2 := by
-      calc ∑ i, 2 * (x₀ i - y i) * (y - x₀) i = ∑ i, -2 * (x₀ i - y i) ^ 2 :=
-            Finset.sum_congr rfl fun i _ => by rw [PiLp.sub_apply]; ring
-        _ = -2 * r ^ 2 := by rw [← Finset.mul_sum, hsq]
-    rw [hsum]
-    ring
+  have hvder : fderiv ℝ (barrier lam r y) x₀ ξ = 2 * lam * r ^ 2 * barrierExp lam y x₀ :=
+    fderiv_barrier_inward hx₀
   have hexp := barrierExp_pos lam y x₀
   have hfu : fderiv ℝ u x₀ ξ = -fderiv ℝ u x₀ (x₀ - y) := by
     rw [hξ, ← neg_sub, map_neg]

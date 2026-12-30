@@ -136,12 +136,12 @@ theorem walkCorr_transform (π : RoadPair P g n) (W : ℤ × ℤ) (e : Λ ≃ Λ
       := by
   obtain ⟨R, h1, h2⟩ := copyWalk_worldShift π c W (relabel e x)
   refine ⟨⟨fun m => ?_, fun t => ?_⟩, rfl⟩
-  · change (copyWalk π (c.translate W) (relabel e x)).1.1 (m + 0) =
-      (copyWalk π c (worldShift π.U W (relabel e x))).1.1 m + W
+  · change (copyWalk π (c.translate W) (relabel e x)).val.1 (m + 0) =
+      (copyWalk π c (worldShift π.U W (relabel e x))).val.1 m + W
     rw [h1, h2]
     simp [translateWalk, add_assoc]
-  · change (copyWalk π (c.translate W) (relabel e x)).1.2 (t + ((0 : ℤ) : ℝ)) =
-      (copyWalk π c (worldShift π.U W (relabel e x))).1.2 t + ((0 : ℤ) : ℝ)
+  · change (copyWalk π (c.translate W) (relabel e x)).val.2 (t + ((0 : ℤ) : ℝ)) =
+      (copyWalk π c (worldShift π.U W (relabel e x))).val.2 t + ((0 : ℤ) : ℝ)
     rw [h1, h2]
     simp [translateWalk]
 

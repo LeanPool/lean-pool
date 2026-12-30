@@ -235,7 +235,7 @@ lemma eLpNorm_dyadicBeurling (r : ℝ) (hr : 0 < r) (j : ℕ) :
 indicator of `u ↦ u⁻²`. -/
 lemma memLp_dyadicBeurling (r : ℝ) (hr : 0 < r) (j : ℕ) :
     MemLp (dyadicBeurling r j) 1 volume := by
-  rw [MemLp, eLpNorm_dyadicBeurling r hr j]
+  rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero, eLpNorm_dyadicBeurling r hr j]
   exact ENNReal.ofReal_lt_top
 
 /-- **`L¹ ⋆ L² ⊆ L²`.** For `g ∈ L¹(ℂ)` and `f ∈ L²(ℂ)` the convolution `g ⋆ f`
@@ -248,8 +248,8 @@ Cotlar–Stein dyadic operators. -/
 lemma memLp_convolution_two {g : ℂ → ℂ} (hg : MemLp g 1 volume) {f : ℂ → ℂ}
     (hf : MemLp f 2 volume) :
     MemLp (MeasureTheory.convolution g f (ContinuousLinearMap.mul ℂ ℂ) volume) 2 volume := by
-  exact lt_of_le_of_lt (eLpNorm_convolution_le hg hf)
-    (ENNReal.mul_lt_top hg.eLpNorm_lt_top hf.eLpNorm_lt_top)
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt (eLpNorm_convolution_le hg hf)
+    (ENNReal.mul_lt_top hg.eLpNorm_lt_top hf.eLpNorm_lt_top))
 
 /-- For `g ∈ L¹` and `f ∈ L²`, the convolution integrand `t ↦ g t * f (x - t)` is
 integrable for a.e. `x`. This is the a.e. existence of the L¹⋆L² convolution. -/
@@ -457,7 +457,7 @@ theorem eLpNorm_convKernelStar (g : ℂ → ℂ) (hg : AEStronglyMeasurable g vo
 /-- `gTilde ∈ L¹` whenever `g ∈ L¹`. -/
 theorem memLp_convKernelStar {g : ℂ → ℂ} (hg : MemLp g 1 volume) :
     MemLp (convKernelStar g) 1 volume := by
-  rw [MemLp]
+  rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero]
   rw [eLpNorm_convKernelStar g hg.aestronglyMeasurable]
   exact hg.eLpNorm_lt_top
 
@@ -535,7 +535,7 @@ theorem joint_int (g F H : ℂ → ℂ) (hg : MemLp g 1 volume)
           (Complex.continuous_conj.comp_aestronglyMeasurable hFt.aestronglyMeasurable)
               hFt.aestronglyMeasurable
         filter_upwards with x; exact Complex.norm_conj _
-      exact (by rw [MemLp, heqn]; exact hFt.eLpNorm_lt_top)
+      exact (by rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, heqn]; exact hFt.eLpNorm_lt_top)
     exact (MemLp.integrable_mul (p := 2) (q := 2) hconjFt hH).const_mul (starRingEnd ℂ (g t))
   · have hgn : Integrable (fun a => ‖g a‖) volume := (memLp_one_iff_integrable.mp hg).norm
     have hdom : Integrable
@@ -580,7 +580,7 @@ theorem joint_int2 (g F H : ℂ → ℂ) (hg : MemLp g 1 volume)
           (Complex.continuous_conj.comp_aestronglyMeasurable hF.aestronglyMeasurable)
               hF.aestronglyMeasurable
         filter_upwards with y; exact Complex.norm_conj _
-      exact (by rw [MemLp, heqn]; exact hF.eLpNorm_lt_top)
+      exact (by rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, heqn]; exact hF.eLpNorm_lt_top)
     have hprod : Integrable (fun y => starRingEnd ℂ (F y) * H (y - t)) volume :=
       MemLp.integrable_mul (p := 2) (q := 2) hconjF hHt
     have hc := hprod.const_mul (starRingEnd ℂ (g (-t)))
@@ -709,14 +709,9 @@ theorem adjoint_convCLM (g : ℂ → ℂ) (hg : MemLp g 1 volume) :
 
 /-- The coercion `u ↦ (‖a u‖ : ℂ)` of a pointwise norm preserves membership in `Lᵖ`. -/
 lemma memLp_coe_norm {a : ℂ → ℂ} {p : ℝ≥0∞} (ha : MemLp a p volume) :
-    MemLp (fun u => (‖a u‖ : ℂ)) p volume := by
-  refine ?_
-  have : eLpNorm (fun u => ((‖a u‖ : ℝ) : ℂ)) p volume = eLpNorm a p volume := by
-    apply eLpNorm_congr_norm_ae
-      (Complex.continuous_ofReal.comp_aestronglyMeasurable ha.aestronglyMeasurable.norm)
-          ha.aestronglyMeasurable
-    filter_upwards with u; simp
-  rw [MemLp, this]; exact ha.eLpNorm_lt_top
+    MemLp (fun u => (‖a u‖ : ℂ)) p volume :=
+  ha.congr_norm (Complex.continuous_ofReal.comp_aestronglyMeasurable ha.aestronglyMeasurable.norm)
+    (by filter_upwards with u; simp)
 
 /-- The real-valued convolution `‖b‖ ⋆ ‖F‖` exists at `x` whenever the complex one does. -/
 lemma convExists_norm_of_complex {b F : ℂ → ℂ} {x : ℂ}

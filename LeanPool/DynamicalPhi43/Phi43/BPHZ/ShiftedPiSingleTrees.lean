@@ -29,14 +29,14 @@ open RegularityStructures
 variable {N : ℕ} {ρ : ℝ × (Fin 3 → ℝ) → ℝ} {κ : Kappa} {κbar : ℝ} {q : ℕ} {C1 C2 Ci Cg : ℝ}
 
 theorem shiftedPi_single_iPsiCube (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg) (hq : 1 ≤ q)
-    (hκb : κbar ≤ κ.1 / 2) {B : ℝ} (hB : 0 ≤ B) :
+    (hκb : κbar ≤ κ.val / 2) {B : ℝ} (hB : 0 ≤ B) :
     PiShiftSingleBound.{u} N ρ κ κbar q .iPsiCube B
       (C1 + 3 * B * (Ci + 3 * (Cg * parabolicSemigroup.momentConst 1))) := by
   refine PiShiftSingleBound.of_shiftMom ?_
   intro Ω _ P W ε ξ c hc hW hε hξ hgr t ht x
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hM1 := parabolicSemigroup.momentConst_nonneg 1
   have hC1 := A.nonneg.1
   have hCi := A.nonneg.2.2.1
@@ -82,8 +82,8 @@ theorem shiftedPi_single_iPsiCubePsi (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 
   refine PiShiftSingleBound.of_shiftMom ?_
   intro Ω _ P W ε ξ c hc hW hε hξ hgr t ht x
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hC1 := A.nonneg.1
   have hC2 := A.nonneg.2.1
   have hCg := A.nonneg.2.2.2
@@ -131,15 +131,15 @@ theorem shiftedPi_single_iPsiCubePsi (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 
 
 
 theorem shiftedPi_single_iPsiCubePsiSq (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg)
-    (hq : 1 ≤ q) (hκb : κbar ≤ κ.1 / 2) {B : ℝ} (hB : 0 ≤ B) :
+    (hq : 1 ≤ q) (hκb : κbar ≤ κ.val / 2) {B : ℝ} (hB : 0 ≤ B) :
     PiShiftSingleBound.{u} N ρ κ κbar q .iPsiCubePsiSq B
       (C1 + B * C1 + 3 * B * C1 + 3 * B * (3 * (Cg * C2)) +
         3 * B ^ 2 * (Ci + 3 * (Cg * parabolicSemigroup.momentConst 1)) + 3 * B * C1) := by
   refine PiShiftSingleBound.of_shiftMom ?_
   intro Ω _ P W ε ξ c hc hW hε hξ hgr t ht x
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hM1 := parabolicSemigroup.momentConst_nonneg 1
   have hC1 := A.nonneg.1
   have hC2 := A.nonneg.2.1

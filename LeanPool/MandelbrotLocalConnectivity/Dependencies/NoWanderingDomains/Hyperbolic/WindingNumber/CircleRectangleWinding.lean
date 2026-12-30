@@ -198,11 +198,9 @@ contribution from this branch is shifted by `2π i` compared to the
 principal log, and supplies the answer. Summing the four edges and
 applying `Complex.arg_neg_eq_arg_*_pi_of_im_*` collapses the result to
 `2π i`, which divided by `2π i` gives `1`. -/
-theorem rectangleWindingNumber_inside_eq_one
-    (a b c d : ℝ) (_hab : a < b) (_hcd : c < d) {w : ℂ}
+theorem rectangleWindingNumber_inside_eq_one (a b c d : ℝ) (_hab : a < b) (_hcd : c < d) {w : ℂ}
     (hw_re : a < w.re ∧ w.re < b) (hw_im : c < w.im ∧ w.im < d) :
-    (2 * Real.pi * Complex.I)⁻¹ * (
-      (∫ x in a..b, ((x : ℂ) + (c : ℂ) * Complex.I - w)⁻¹) +
+    (2 * Real.pi * Complex.I)⁻¹ * ( (∫ x in a..b, ((x : ℂ) + (c : ℂ) * Complex.I - w)⁻¹) +
       Complex.I * (∫ y in c..d, ((b : ℂ) + (y : ℂ) * Complex.I - w)⁻¹) -
       (∫ x in a..b, ((x : ℂ) + (d : ℂ) * Complex.I - w)⁻¹) -
       Complex.I * (∫ y in c..d, ((a : ℂ) + (y : ℂ) * Complex.I - w)⁻¹))
@@ -240,8 +238,7 @@ theorem rectangleWindingNumber_inside_eq_one
     left
     rw [hre_right]
     linarith [hw_re.2]
-  have hslit_left_neg : ∀ y : ℝ,
-      -((a : ℂ) + (y : ℂ) * Complex.I - w) ∈ Complex.slitPlane := by
+  have hslit_left_neg : ∀ y : ℝ, -((a : ℂ) + (y : ℂ) * Complex.I - w) ∈ Complex.slitPlane := by
     intro y
     rw [Complex.mem_slitPlane_iff]
     left
@@ -323,8 +320,7 @@ theorem rectangleWindingNumber_inside_eq_one
           ((b : ℂ) + (y : ℂ) * Complex.I - w)⁻¹ := by
         have h1 : (-Complex.I) * Complex.I = (1 : ℂ) := by
           rw [neg_mul, Complex.I_mul_I, neg_neg]
-        linear_combination
-          (((b : ℂ) + (y : ℂ) * Complex.I - w)⁻¹) * h1
+        linear_combination (((b : ℂ) + (y : ℂ) * Complex.I - w)⁻¹) * h1
       rw [show (-Complex.I) * (((b : ℂ) + (y : ℂ) * Complex.I - w)⁻¹ * Complex.I) =
           ((b : ℂ) + (y : ℂ) * Complex.I - w)⁻¹ from h_simp] at h_mul
       simpa [Function.comp_def] using! h_mul
@@ -341,8 +337,7 @@ theorem rectangleWindingNumber_inside_eq_one
   have h_left : (∫ y in c..d, ((a : ℂ) + (y : ℂ) * Complex.I - w)⁻¹) =
       (-Complex.I) * Complex.log (-((a : ℂ) + (d : ℂ) * Complex.I - w)) -
       (-Complex.I) * Complex.log (-((a : ℂ) + (c : ℂ) * Complex.I - w)) := by
-    apply intervalIntegral.integral_eq_sub_of_hasDerivAt
-      (f := fun y : ℝ => (-Complex.I) *
+    apply intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun y : ℝ => (-Complex.I) *
         Complex.log (-((a : ℂ) + (y : ℂ) * Complex.I - w)))
     · intro y _
       have h_log := Complex.hasDerivAt_log (hslit_left_neg y)
@@ -360,15 +355,13 @@ theorem rectangleWindingNumber_inside_eq_one
       -- h_real has derivative (-(a+yi-w))⁻¹ * (-I).
       have h_mul := h_real.const_mul (-Complex.I)
       -- h_mul has derivative -I * ((-(a+yi-w))⁻¹ * -I).
-      have h_simp : (-Complex.I) *
-          ((-((a : ℂ) + (y : ℂ) * Complex.I - w))⁻¹ * (-Complex.I)) =
+      have h_simp : (-Complex.I) * ((-((a : ℂ) + (y : ℂ) * Complex.I - w))⁻¹ * (-Complex.I)) =
           ((a : ℂ) + (y : ℂ) * Complex.I - w)⁻¹ := by
         rw [inv_neg]
         have hII : (-Complex.I) * (-Complex.I) = (-1 : ℂ) := by
           rw [neg_mul_neg, Complex.I_mul_I]
         linear_combination -(((a : ℂ) + (y : ℂ) * Complex.I - w)⁻¹) * hII
-      rw [show (-Complex.I) *
-            ((-((a : ℂ) + (y : ℂ) * Complex.I - w))⁻¹ * (-Complex.I)) =
+      rw [show (-Complex.I) * ((-((a : ℂ) + (y : ℂ) * Complex.I - w))⁻¹ * (-Complex.I)) =
             ((a : ℂ) + (y : ℂ) * Complex.I - w)⁻¹ from h_simp] at h_mul
       simpa [Function.comp_def] using! h_mul
     · apply Continuous.intervalIntegrable
@@ -392,8 +385,7 @@ theorem rectangleWindingNumber_inside_eq_one
     · simp only [Complex.sub_re, Complex.log_re, norm_neg, sub_self,
                  Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
                  Complex.I_re, Complex.I_im, mul_zero, zero_mul]
-    · simp only [Complex.sub_im, Complex.log_im,
-                 Complex.arg_neg_eq_arg_add_pi_of_im_neg him,
+    · simp only [Complex.sub_im, Complex.log_im, Complex.arg_neg_eq_arg_add_pi_of_im_neg him,
                  Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
                  Complex.I_re, Complex.I_im, mul_one, mul_zero, add_zero,
                  add_sub_cancel_left]
@@ -407,8 +399,7 @@ theorem rectangleWindingNumber_inside_eq_one
     · simp only [Complex.sub_re, Complex.log_re, norm_neg, sub_self,
                  Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
                  Complex.I_re, Complex.I_im, mul_zero, zero_mul]
-    · simp only [Complex.sub_im, Complex.log_im,
-                 Complex.arg_neg_eq_arg_sub_pi_of_im_pos him,
+    · simp only [Complex.sub_im, Complex.log_im, Complex.arg_neg_eq_arg_sub_pi_of_im_pos him,
                  Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
                  Complex.I_re, Complex.I_im, mul_one, mul_zero, add_zero]
       ring

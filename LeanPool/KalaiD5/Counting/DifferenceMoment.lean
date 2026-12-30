@@ -68,7 +68,7 @@ theorem natCard_rank_three_eq_of_simplicial {Y : Set E} (hY : PolytopeSet Y)
   have h := hY.twoFaceExcess_eq_of_finrank_eq_three h3
   have h0 : twoFaceExcess Y = 0 := by
     refine finsum_eq_zero_of_forall_eq_zero fun C ↦ ?_
-    rw [htri C.1 C.2]
+    rw [htri C.val C.property]
     norm_num
   linarith
 

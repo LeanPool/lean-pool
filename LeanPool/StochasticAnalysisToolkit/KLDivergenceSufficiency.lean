@@ -58,7 +58,7 @@ theorem klDiv_map_eq_of_eq_withDensity_comp (hY : Measurable Y) {g : 𝓨 → �
     klDiv (μ.map Y) (ν.map Y) = klDiv μ ν := by
   have hmap : μ.map Y = (ν.map Y).withDensity g := by
     rw [hμ]
-    exact Measure.map_withDensity_comp hY hg
+    exact Measure.map_withDensity_comp hY.aemeasurable hg.aemeasurable
   have hfit : ν.fitLaw Y (μ.map Y) = μ := by
     rw [hmap, Measure.fitLaw_withDensity hY hg.aemeasurable, hμ]
     rfl

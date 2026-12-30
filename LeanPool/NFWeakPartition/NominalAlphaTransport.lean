@@ -175,6 +175,21 @@ def _root_.NFChoice.DirectNominalPrf.Nominal.TAlphaWff.conj
     (hq : TAlphaWff env q q') : TAlphaWff env (Wff.conj p q) (Wff.conj p' q') :=
   neg (.imp hp (neg hq))
 
+/-- Reuse one alpha certificate for both sides of a conjunction of a formula with itself. -/
+@[expose]
+def _root_.NFChoice.DirectNominalPrf.Nominal.TAlphaWff.conjSelf
+    {env : TBinderEnv} {p p' : Wff} (h : TAlphaWff env p p') :
+    TAlphaWff env (Wff.conj p p) (Wff.conj p' p') :=
+  conj h h
+
+/-- Reuse one alpha certificate for both sides of an implication from a formula to its
+negation. -/
+@[expose]
+def _root_.NFChoice.DirectNominalPrf.Nominal.TAlphaWff.impNegSelf
+    {env : TBinderEnv} {p p' : Wff} (h : TAlphaWff env p p') :
+    TAlphaWff env (Wff.imp p (Wff.neg p)) (Wff.imp p' (Wff.neg p')) :=
+  .imp h (neg h)
+
 /-- Proof-translation construction identified upstream as `biimp`. -/
 @[expose]
 def _root_.NFChoice.DirectNominalPrf.Nominal.TAlphaWff.biimp

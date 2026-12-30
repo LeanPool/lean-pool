@@ -189,7 +189,7 @@ theorem finiteExtensionPrincipalDivisor_eq_zero_of_one_sub_pos
       (by simpa using hx) w
   rw [finiteExtensionPrincipalDivisor_one K L,
     show (1 : L) + -(1 - x) = x by ring] at hlower
-  simp only [Finsupp.zero_apply] at hlower
+  simp only [zero_apply] at hlower
   have hnegOrder :
       finiteExtensionPrincipalDivisor K L (-(1 - x)) w =
         finiteExtensionPrincipalDivisor K L (1 - x) w :=
@@ -201,7 +201,7 @@ theorem finiteExtensionPrincipalDivisor_eq_zero_of_one_sub_pos
     K L x (1 - x) hx hsub (by simp) w
   rw [show x + (1 - x) = (1 : L) by ring,
     finiteExtensionPrincipalDivisor_one K L] at hreverse
-  simp only [Finsupp.zero_apply] at hreverse
+  simp only [zero_apply] at hreverse
   rcases le_total (finiteExtensionPrincipalDivisor K L x w)
       (finiteExtensionPrincipalDivisor K L (1 - x) w) with hle | hle
   · rw [min_eq_left hle] at hreverse

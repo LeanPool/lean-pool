@@ -96,20 +96,20 @@ theorem rootPointwise_descendant_infinity_two_le_parent_of_lt
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (n : ℤ) (hn : n ≤ Q.scale)
     (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     {R : TriadicCube d} {k : ℤ} (hkn : k ≤ n) (hR : R ∈ descendantsAtScale Q k)
-    (t s : FractionalOrder) (hts : t.1 < s.1) :
-    ENNReal.ofReal (Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 2)
+    (t s : FractionalOrder) (hts : t.val < s.val) :
+    ENNReal.ofReal (Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 2)
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) ≤
-      ENNReal.ofReal (Real.rpow 3 (t.1 * (Int.toNat (n - k) : ℝ))) *
+      ENNReal.ofReal (Real.rpow 3 (t.val * (Int.toNat (n - k) : ℝ))) *
         Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0 hsigma0 t := by
   calc
-    ENNReal.ofReal (Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 2)
+    ENNReal.ofReal (Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 2)
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) ≤
-        ENNReal.ofReal (Ch02.HomogenizationErrorOnCube R t.1 .infinity (.finite 2)
+        ENNReal.ofReal (Ch02.HomogenizationErrorOnCube R t.val .infinity (.finite 2)
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) :=
       ENNReal.ofReal_le_ofReal
         (homogenizationErrorOnCube_infinity_two_le_of_lt R
-          (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) t.2.1 hts)
-    _ ≤ ENNReal.ofReal (Real.rpow 3 (t.1 * (Int.toNat (n - k) : ℝ))) *
+          (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) t.property.1 hts)
+    _ ≤ ENNReal.ofReal (Real.rpow 3 (t.val * (Int.toNat (n - k) : ℝ))) *
         Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0 hsigma0 t :=
       rootPointwise_descendant_infinity_two_le_parent Q n hn a sigma0 hsigma0 hkn hR t
 

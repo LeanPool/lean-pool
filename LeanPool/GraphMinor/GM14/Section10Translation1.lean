@@ -420,7 +420,7 @@ theorem isTwoCell_of_subdivision_and_representative [ConnectedSpace S]
       let A_E : Set (Set S) := {e ∈ H.E | e ⊆ Δ}
       have hAE_emp : A_E = ∅ := by
         by_contra hAE_ne
-        rw [← Ne, ← nonempty_iff_ne_empty] at hAE_ne
+        rw [← Ne, ne_empty_iff_nonempty] at hAE_ne
         have hcompl_ne := compl_disc_edges_nonempty hS hns hsd hθ hrep hΔ
         have hbd_sub : bdry H.toGraph A_E ⊆ F ∩ H.V := by
           rintro z ⟨⟨e₁, ⟨he₁E, he₁Δ⟩, hie₁⟩, e₂, ⟨he₂E, he₂_not⟩, hie₂⟩
@@ -463,8 +463,8 @@ theorem isTwoCell_of_subdivision_and_representative [ConnectedSpace S]
             rw [hAE_emp] at hg_AE
             exact hg_AE
       obtain ⟨φ⟩ := hF
-      have hpF : (φ 1).1 ∈ F := (φ 1).2
-      have hpΔ : (φ 1).1 ∈ Δ := Surface.discBd_subset Δ (hbΔ.symm ▸ hpF)
+      have hpF : (φ 1).val ∈ F := (φ 1).property
+      have hpΔ : (φ 1).val ∈ Δ := Surface.discBd_subset Δ (hbΔ.symm ▸ hpF)
       have hΔr : Δ ⊆ r :=
         subset_region hr hΔ.isPathConnected.isConnected.isPreconnected hΔ_disj hpΔ (hFr hpF)
       exact ⟨Δ, hΔr, hΔ, hbΔ⟩)

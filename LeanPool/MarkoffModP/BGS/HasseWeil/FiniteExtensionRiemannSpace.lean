@@ -121,7 +121,7 @@ theorem finiteExtensionPrincipalDivisor_algebraMap_constant [Finite K]
   ext v
   change finiteExtensionPrincipalDivisor K L (algebraMap K L c) v = (0 : ℤ)
   have hv := congrArg (fun D : FiniteExtensionDivisor K L ↦ D v) hdiv
-  simp only [Finsupp.zero_apply, Finsupp.smul_apply, nsmul_eq_mul] at hv
+  simp only [zero_apply, smul_apply, nsmul_eq_mul] at hv
   exact (mul_eq_zero.mp hv.symm).resolve_left (by exact_mod_cast hn.ne')
 
 /-- The all-place Riemann space `L(D)`.  Zero is handled separately because
@@ -230,10 +230,10 @@ theorem finiteExtensionRiemannSpace_mul_mem
   refine Or.inr ⟨mul_ne_zero hx0 hy0, ?_⟩
   intro v
   rw [finiteExtensionPrincipalDivisor_mul K L x y hx0 hy0,
-    Finsupp.add_apply]
+    add_apply]
   have hxv := hx v
   have hyv := hy v
-  simp only [Finsupp.add_apply] at hxv hyv ⊢
+  simp only [add_apply] at hxv hyv ⊢
   omega
 
 /-- Powers respect the multiplicative divisor filtration. -/
@@ -255,7 +255,7 @@ theorem finiteExtensionRiemannSpace_pow_mem
   refine Or.inr ⟨pow_ne_zero n hx0, ?_⟩
   intro v
   rw [finiteExtensionPrincipalDivisor_pow K L x hx0 n]
-  simp only [Finsupp.smul_apply, nsmul_eq_mul]
+  simp only [smul_apply, nsmul_eq_mul]
   have hxv := hx v
   have hn : (0 : ℤ) ≤ n := by positivity
   nlinarith

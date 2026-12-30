@@ -53,14 +53,14 @@ theorem tsum_volumeRatio_eq_one {d : ℕ} {ι : Type*} {s : Set ι} (hs : s.Coun
   let : Countable s := hs.to_subtype
   have hd : Pairwise (fun i j : s => Disjoint (U i) (U j)) := by
     intro i j hij
-    exact hdisj i.2 j.2 (fun h => hij (Subtype.ext h))
+    exact hdisj i.property j.property (fun h => hij (Subtype.ext h))
   have hu : volume (⋃ i : s, U i) = volume W := by
-    apply measure_eq_measure_of_null_sdiff (iUnion_subset fun i : s => hsub i i.2)
+    apply measure_eq_measure_of_null_sdiff (iUnion_subset fun i : s => hsub i i.property)
     simpa only [iUnion_subtype] using hnull
   have hsum : (∑' i : s, volume (U i)) = volume W :=
-    (measure_iUnion hd (fun i => hmeas i i.2)).symm.trans hu
+    (measure_iUnion hd (fun i => hmeas i i.property)).symm.trans hu
   rw [tsum_div_const, ← ENNReal.tsum_toReal_eq (fun i : s =>
-    volume_piece_ne_top_of_subset (hsub i i.2)), hsum, div_self hWvol]
+    volume_piece_ne_top_of_subset (hsub i i.property)), hsum, div_self hWvol]
 
 /-- Finite response defects vanish under an a.e. countable partition.
 The fixed ellipticity constants serve the parent and every piece in this proof. -/
@@ -87,11 +87,11 @@ theorem responseJ_le_tsum_of_partition {d : ℕ} {ι : Type*} {s : Set ι} (hs :
   intro F
   have hdF : (F : Set s).PairwiseDisjoint (fun i : s => U i) := by
     intro i _ j _ hij
-    exact hdisj i.2 j.2 (fun h => hij (Subtype.ext h))
+    exact hdisj i.property j.property (fun h => hij (Subtype.ext h))
   have hwF := sum_volumeRatio_add_remainder_eq_one F hWvol
-    (fun i _ => (hopen i i.2).measurableSet) (fun i _ => hsub i i.2) hdF
+    (fun i _ => (hopen i i.property).measurableSet) (fun i _ => hsub i i.property) hdF
   have hrF := responseJ_le_weightedSum_add_remainder
-    F hWopen hWvol (fun i _ => hopen i i.2) (fun i _ => hsub i i.2) hdF hEll p q
+    F hWopen hWvol (fun i _ => hopen i i.property) (fun i _ => hsub i i.property) hdF hEll p q
   change ResponseJ W p q a ≤
     ∑ i ∈ F, (volume (U i)).toReal / (volume W).toReal * ResponseJ (U i) p q a +
       (1 - ∑ i ∈ F, (volume (U i)).toReal / (volume W).toReal) * C
@@ -145,9 +145,9 @@ theorem block_bound_of_response_partition {d : ℕ} {ι : Type*} {s : Set ι} (h
         ((volume (U i)).toReal / (volume W).toReal) * v)) := by
     apply hr.tsum_le_tsum _ hUpper
     intro i
-    have hbi := hb i i.2 X
+    have hbi := hb i i.property X
     rw [quadratic_blockScale] at hbi
-    rw [hAi i i.2]
+    rw [hAi i i.property]
     simp only [neg_neg, Prod.mk.eta]
     have hw0 : 0 ≤ (volume (U i)).toReal / (volume W).toReal := by positivity
     have ht := mul_le_mul_of_nonneg_left (sub_le_sub_right hbi v) hw0
@@ -365,7 +365,7 @@ theorem block_tsum_of_response_partition {d : ℕ} {ι : Type*} {s : Set ι} (hs
           ((volume (U i)).toReal / (volume W).toReal) * v) := by
         apply tsum_congr
         intro i
-        rw [heq i, hAi i i.2]
+        rw [heq i, hAi i i.property]
         simp only [neg_neg, Prod.mk.eta]
         dsimp [v]
         ring

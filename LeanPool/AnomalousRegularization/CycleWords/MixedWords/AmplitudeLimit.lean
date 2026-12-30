@@ -9,6 +9,7 @@ module
 public import LeanPool.AnomalousRegularization.CycleWords.MixedWords.FibreDuality
 import LeanPool.AnomalousRegularization.Analysis.Convolution
 import LeanPool.AnomalousRegularization.CycleWords.MixedWords.BlochContinuity
+import Mathlib.Data.Fin.Tuple.Sort
 
 /-! Integrate the finite-lattice derivative bound, then use Parseval and the physical
 moment norm. All constants are independent of the support radius and the component spaces. -/
@@ -235,7 +236,7 @@ theorem thetaPartial_eq_sortedBasis (a b : ℕ) (f : Vec 2 → F) (θ : Vec 2) :
   funext l
   refine Fin.addCases (fun i => ?_) (fun i => ?_) l
   · rw [Fin.append_left]
-    simp [sortedBasis, i.2]
+    simp [sortedBasis, i.isLt]
   · rw [Fin.append_right]
     simp [sortedBasis]
 
@@ -279,7 +280,7 @@ theorem monotone_basis_eq_sorted {j : ℕ} {g : Fin j → Fin 2} (hg : Monotone 
   · simp only [(key l).1 h0, ↓reduceIte, h0]
   · have hlt : ¬ (l : ℕ) < Z.card := fun h => h0 ((key l).2 h)
     have h1 : g l = 1 := by
-      have := (g l).2
+      have := (g l).isLt
       ext
       have : (g l : ℕ) ≠ 0 := fun h' => h0 (Fin.ext h')
       omega

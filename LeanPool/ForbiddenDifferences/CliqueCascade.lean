@@ -95,7 +95,7 @@ section ForbidDiffGraph
 are adjacent iff neither `(u : ℤ) - (v : ℤ)` nor `(v : ℤ) - (u : ℤ)` belongs to `X`. -/
 def forbidDiffGraph (X : Set ℤ) (N : ℕ) :
     SimpleGraph {i : ℕ // i ∈ Finset.Icc 1 N} where
-  Adj u v := u ≠ v ∧ (u.1 : ℤ) - (v.1 : ℤ) ∉ X ∧ (v.1 : ℤ) - (u.1 : ℤ) ∉ X
+  Adj u v := u ≠ v ∧ (u.val : ℤ) - (v.val : ℤ) ∉ X ∧ (v.val : ℤ) - (u.val : ℤ) ∉ X
   symm := ⟨fun _ _ h ↦ ⟨h.1.symm, h.2.2, h.2.1⟩⟩
   loopless := ⟨fun _ h ↦ h.1 rfl⟩
 
@@ -104,7 +104,7 @@ def forbidDiffGraph (X : Set ℤ) (N : ℕ) :
 theorem forbidDiffGraph_adj {X : Set ℤ} {N : ℕ}
     {u v : {i : ℕ // i ∈ Finset.Icc 1 N}} :
     (forbidDiffGraph X N).Adj u v ↔
-      u ≠ v ∧ (u.1 : ℤ) - (v.1 : ℤ) ∉ X ∧ (v.1 : ℤ) - (u.1 : ℤ) ∉ X :=
+      u ≠ v ∧ (u.val : ℤ) - (v.val : ℤ) ∉ X ∧ (v.val : ℤ) - (u.val : ℤ) ∉ X :=
   Iff.rfl
 
 /-- A vertex subset `s` forms a clique in `forbidDiffGraph X N` iff its image in `ℕ` is an
@@ -116,9 +116,9 @@ theorem isDiffFree_iff_isClique_forbidDiffGraph {X : Set ℤ} {N : ℕ}
   constructor
   · intro h u hu v hv huv
     refine ⟨huv, ?_, ?_⟩
-    · exact h u.1 (Finset.mem_image_of_mem _ hu) v.1 (Finset.mem_image_of_mem _ hv)
+    · exact h u.val (Finset.mem_image_of_mem _ hu) v.val (Finset.mem_image_of_mem _ hv)
         (fun heq ↦ huv (Subtype.ext heq))
-    · exact h v.1 (Finset.mem_image_of_mem _ hv) u.1 (Finset.mem_image_of_mem _ hu)
+    · exact h v.val (Finset.mem_image_of_mem _ hv) u.val (Finset.mem_image_of_mem _ hu)
         (fun heq ↦ huv (Subtype.ext heq.symm))
   · intro h a ha b hb hab
     obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp ha
@@ -163,7 +163,7 @@ theorem forbidDiffMax_eq_cliqueNum_forbidDiffGraph (X : Set ℤ) (N : ℕ) :
     have hsub : s.image Subtype.val ⊆ Finset.Icc 1 N := by
       intro x hx
       obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp hx
-      exact u.2
+      exact u.property
     have hscard : (s.image Subtype.val).card = (forbidDiffGraph X N).cliqueNum := by
       rw [Finset.card_image_of_injective s Subtype.val_injective, hs.card_eq]
     rw [← hscard]
@@ -207,7 +207,7 @@ theorem mem_zeroNeighborhoodVerts_iff (X : Set ℤ) (N i : ℕ) :
 `u, v` iff neither `(v : ℤ) - (u : ℤ)` nor `(u : ℤ) - (v : ℤ)` lies in `X`. -/
 def zeroNeighborhoodGraph (X : Set ℤ) (N : ℕ) :
     SimpleGraph {i : ℕ // i ∈ zeroNeighborhoodVerts X N} where
-  Adj u v := u ≠ v ∧ (v.1 : ℤ) - (u.1 : ℤ) ∉ X ∧ (u.1 : ℤ) - (v.1 : ℤ) ∉ X
+  Adj u v := u ≠ v ∧ (v.val : ℤ) - (u.val : ℤ) ∉ X ∧ (u.val : ℤ) - (v.val : ℤ) ∉ X
   symm := ⟨fun _ _ h ↦ ⟨h.1.symm, h.2.2, h.2.1⟩⟩
   loopless := ⟨fun _ h ↦ h.1 rfl⟩
 
@@ -216,7 +216,7 @@ def zeroNeighborhoodGraph (X : Set ℤ) (N : ℕ) :
 theorem zeroNeighborhoodGraph_adj {X : Set ℤ} {N : ℕ}
     {u v : {i : ℕ // i ∈ zeroNeighborhoodVerts X N}} :
     (zeroNeighborhoodGraph X N).Adj u v ↔
-      u ≠ v ∧ (v.1 : ℤ) - (u.1 : ℤ) ∉ X ∧ (u.1 : ℤ) - (v.1 : ℤ) ∉ X :=
+      u ≠ v ∧ (v.val : ℤ) - (u.val : ℤ) ∉ X ∧ (u.val : ℤ) - (v.val : ℤ) ∉ X :=
   Iff.rfl
 
 /-- Lifting a clique `C` in `zeroNeighborhoodGraph X N` (`1 ≤ N`) via `u ↦ u + 1` and inserting
@@ -224,12 +224,12 @@ theorem zeroNeighborhoodGraph_adj {X : Set ℤ} {N : ℕ}
 theorem isDiffFree_insert_one_image_succ_of_isClique {X : Set ℤ} {N : ℕ} (hN : 1 ≤ N)
     {C : Finset {i : ℕ // i ∈ zeroNeighborhoodVerts X N}}
     (hC : (zeroNeighborhoodGraph X N).IsClique (C : Set _)) :
-    insert 1 (C.image (fun u ↦ u.1 + 1)) ⊆ Finset.Icc 1 N ∧
-      (insert 1 (C.image (fun u ↦ u.1 + 1))).card = C.card + 1 ∧
-      IsDiffFreeFinset X (insert 1 (C.image (fun u ↦ u.1 + 1))) := by
+    insert 1 (C.image (fun u ↦ u.val + 1)) ⊆ Finset.Icc 1 N ∧
+      (insert 1 (C.image (fun u ↦ u.val + 1))).card = C.card + 1 ∧
+      IsDiffFreeFinset X (insert 1 (C.image (fun u ↦ u.val + 1))) := by
   have huProps : ∀ u : {i : ℕ // i ∈ zeroNeighborhoodVerts X N},
-      1 ≤ u.1 ∧ u.1 ≤ N - 1 ∧ (u.1 : ℤ) ∉ X ∧ -(u.1 : ℤ) ∉ X :=
-    fun u ↦ (mem_zeroNeighborhoodVerts_iff X N u.1).mp u.2
+      1 ≤ u.val ∧ u.val ≤ N - 1 ∧ (u.val : ℤ) ∉ X ∧ -(u.val : ℤ) ∉ X :=
+    fun u ↦ (mem_zeroNeighborhoodVerts_iff X N u.val).mp u.property
   refine ⟨?_, ?_, ?_⟩
   · intro x hx
     rcases Finset.mem_insert.mp hx with rfl | hximg
@@ -237,12 +237,12 @@ theorem isDiffFree_insert_one_image_succ_of_isClique {X : Set ℤ} {N : ℕ} (hN
     · obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp hximg
       obtain ⟨hu1, huN, _⟩ := huProps u
       exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
-  · have h1not : 1 ∉ C.image (fun u ↦ u.1 + 1) := by
+  · have h1not : 1 ∉ C.image (fun u ↦ u.val + 1) := by
       intro hmem
       obtain ⟨u, _, hu⟩ := Finset.mem_image.mp hmem
       obtain ⟨hu1, _⟩ := huProps u
       omega
-    have hinj : Function.Injective (fun u : {i : ℕ // i ∈ zeroNeighborhoodVerts X N} ↦ u.1 + 1) :=
+    have hinj : Function.Injective (fun u : {i : ℕ // i ∈ zeroNeighborhoodVerts X N} ↦ u.val + 1) :=
       fun u v heq ↦ by dsimp only at heq; exact Subtype.ext (by omega)
     rw [Finset.card_insert_of_notMem h1not, Finset.card_image_of_injective C hinj]
   · rw [isDiffFreeFinset_def]
@@ -252,17 +252,18 @@ theorem isDiffFree_insert_one_image_succ_of_isClique {X : Set ℤ} {N : ℕ} (hN
     · exact False.elim (hab rfl)
     · obtain ⟨v, _, rfl⟩ := Finset.mem_image.mp hbimg
       obtain ⟨_, _, _, hvneg⟩ := huProps v
-      have hsub : ((1 : ℕ) : ℤ) - ((v.1 + 1 : ℕ) : ℤ) = -(v.1 : ℤ) := by omega
+      have hsub : ((1 : ℕ) : ℤ) - ((v.val + 1 : ℕ) : ℤ) = -(v.val : ℤ) := by omega
       rwa [hsub]
     · obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp haimg
       obtain ⟨_, _, hupos, _⟩ := huProps u
-      have hsub : ((u.1 + 1 : ℕ) : ℤ) - ((1 : ℕ) : ℤ) = (u.1 : ℤ) := by omega
+      have hsub : ((u.val + 1 : ℕ) : ℤ) - ((1 : ℕ) : ℤ) = (u.val : ℤ) := by omega
       rwa [hsub]
     · obtain ⟨u, huC, rfl⟩ := Finset.mem_image.mp haimg
       obtain ⟨v, hvC, rfl⟩ := Finset.mem_image.mp hbimg
-      have huv : u ≠ v := fun heq ↦ hab (congrArg (fun w ↦ w.1 + 1) heq)
+      have huv : u ≠ v := fun heq ↦ hab (congrArg (fun w ↦ w.val + 1) heq)
       have hadj := (hC huC hvC huv).2.2
-      have hsub : ((u.1 + 1 : ℕ) : ℤ) - ((v.1 + 1 : ℕ) : ℤ) = (u.1 : ℤ) - (v.1 : ℤ) := by omega
+      have hsub : ((u.val + 1 : ℕ) : ℤ) - ((v.val + 1 : ℕ) : ℤ) = (u.val : ℤ) - (v.val : ℤ) := by
+          omega
       rwa [hsub]
 
 /-- For every `1 ≤ N`, `D(X, N) = 1 + ω(ZeroNeighborhoodGraph(N, X))`. -/
@@ -300,28 +301,28 @@ theorem forbidDiffMax_eq_one_add_cliqueNum_zeroNeighborhoodGraph
       have hma := hmle a ha
       exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
     let C : Finset {i : ℕ // i ∈ zeroNeighborhoodVerts X N} :=
-      (zeroNeighborhoodVerts X N).attach.filter (fun u ↦ u.1 + 1 ∈ B)
+      (zeroNeighborhoodVerts X N).attach.filter (fun u ↦ u.val + 1 ∈ B)
     have hCclique : (zeroNeighborhoodGraph X N).IsClique (C : Set _) := by
       intro u hu v hv huv
       rw [Finset.mem_coe, Finset.mem_filter] at hu hv
       refine ⟨huv, ?_, ?_⟩
-      · have hne : v.1 + 1 ≠ u.1 + 1 := fun h ↦ huv (Subtype.ext (by omega)).symm
-        have hdiff := hBfree (v.1 + 1) hv.2 (u.1 + 1) hu.2 hne
-        have hsub' : ((v.1 + 1 : ℕ) : ℤ) - ((u.1 + 1 : ℕ) : ℤ) = (v.1 : ℤ) - (u.1 : ℤ) := by
+      · have hne : v.val + 1 ≠ u.val + 1 := fun h ↦ huv (Subtype.ext (by omega)).symm
+        have hdiff := hBfree (v.val + 1) hv.2 (u.val + 1) hu.2 hne
+        have hsub' : ((v.val + 1 : ℕ) : ℤ) - ((u.val + 1 : ℕ) : ℤ) = (v.val : ℤ) - (u.val : ℤ) := by
           omega
         rwa [← hsub']
-      · have hne : u.1 + 1 ≠ v.1 + 1 := fun h ↦ huv (Subtype.ext (by omega))
-        have hdiff := hBfree (u.1 + 1) hu.2 (v.1 + 1) hv.2 hne
-        have hsub' : ((u.1 + 1 : ℕ) : ℤ) - ((v.1 + 1 : ℕ) : ℤ) = (u.1 : ℤ) - (v.1 : ℤ) := by
+      · have hne : u.val + 1 ≠ v.val + 1 := fun h ↦ huv (Subtype.ext (by omega))
+        have hdiff := hBfree (u.val + 1) hu.2 (v.val + 1) hv.2 hne
+        have hsub' : ((u.val + 1 : ℕ) : ℤ) - ((v.val + 1 : ℕ) : ℤ) = (u.val : ℤ) - (v.val : ℤ) := by
           omega
         rwa [← hsub']
-    have himg : C.image (fun u ↦ u.1 + 1) = B.erase 1 := by
+    have himg : C.image (fun u ↦ u.val + 1) = B.erase 1 := by
       ext x
       rw [Finset.mem_image, Finset.mem_erase]
       constructor
       · rintro ⟨u, hu, rfl⟩
         rw [Finset.mem_filter] at hu
-        have hu1 := ((mem_zeroNeighborhoodVerts_iff X N u.1).mp u.2).1
+        have hu1 := ((mem_zeroNeighborhoodVerts_iff X N u.val).mp u.property).1
         exact ⟨by omega, hu.2⟩
       · rintro ⟨hxne, hxB⟩
         have hxIcc := Finset.mem_Icc.mp (hBIcc hxB)
@@ -339,7 +340,8 @@ theorem forbidDiffMax_eq_one_add_cliqueNum_zeroNeighborhoodGraph
           have hxadd : (x - 1) + 1 = x := by omega
           rwa [hxadd]
         · dsimp only; omega
-    have hinjC : Function.Injective (fun u : {i : ℕ // i ∈ zeroNeighborhoodVerts X N} ↦ u.1 + 1) :=
+    have hinjC : Function.Injective (fun u : {i : ℕ // i ∈ zeroNeighborhoodVerts X N} ↦ u.val +
+        1) :=
       fun u v heq ↦ by dsimp only at heq; exact Subtype.ext (by omega)
     have hCcard : C.card + 1 = B.card := by
       rw [← Finset.card_image_of_injective C hinjC, himg]
@@ -363,24 +365,24 @@ an `X`-set in `Finset.Icc 1 n` of cardinality `C.card + 1`. -/
 theorem forbidDiffMax_eq_of_isMaximumClique_zeroNeighborhoodGraph {X : Set ℤ} {N : ℕ}
     (hN : 1 ≤ N) {C : Finset {i : ℕ // i ∈ zeroNeighborhoodVerts X N}}
     (hC : (zeroNeighborhoodGraph X N).IsMaximumClique C) {n : ℕ}
-    (hlo : (if h : C.Nonempty then (C.max' h).1 else 0) + 1 ≤ n) (hn : n ≤ N) :
+    (hlo : (if h : C.Nonempty then (C.max' h).val else 0) + 1 ≤ n) (hn : n ≤ N) :
     forbidDiffMax X n = C.card + 1 ∧
-      insert 1 (C.image (fun u ↦ u.1 + 1)) ⊆ Finset.Icc 1 n ∧
-      (insert 1 (C.image (fun u ↦ u.1 + 1))).card = C.card + 1 ∧
-      IsDiffFreeFinset X (insert 1 (C.image (fun u ↦ u.1 + 1))) := by
+      insert 1 (C.image (fun u ↦ u.val + 1)) ⊆ Finset.Icc 1 n ∧
+      (insert 1 (C.image (fun u ↦ u.val + 1))).card = C.card + 1 ∧
+      IsDiffFreeFinset X (insert 1 (C.image (fun u ↦ u.val + 1))) := by
   obtain ⟨_, hcard, hfree⟩ := isDiffFree_insert_one_image_succ_of_isClique hN hC.isClique
-  have hsubn : insert 1 (C.image (fun u ↦ u.1 + 1)) ⊆ Finset.Icc 1 n := by
+  have hsubn : insert 1 (C.image (fun u ↦ u.val + 1)) ⊆ Finset.Icc 1 n := by
     intro x hx
     rcases Finset.mem_insert.mp hx with rfl | hximg
     · exact Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩
     · obtain ⟨u, huC, rfl⟩ := Finset.mem_image.mp hximg
       have hne : C.Nonempty := ⟨u, huC⟩
       have hule : u ≤ C.max' hne := Finset.le_max' C u huC
-      have hmaxeq : (if h : C.Nonempty then (C.max' h).1 else 0) = (C.max' hne).1 :=
+      have hmaxeq : (if h : C.Nonempty then (C.max' h).val else 0) = (C.max' hne).val :=
         dite_eq_left hne
       rw [hmaxeq] at hlo
-      have hu1 := ((mem_zeroNeighborhoodVerts_iff X N u.1).mp u.2).1
-      have huval : u.1 ≤ (C.max' hne).1 := hule
+      have hu1 := ((mem_zeroNeighborhoodVerts_iff X N u.val).mp u.property).1
+      have huval : u.val ≤ (C.max' hne).val := hule
       exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
   refine ⟨?_, hsubn, hcard, hfree⟩
   apply le_antisymm
@@ -395,8 +397,8 @@ theorem forbidDiffMax_eq_of_isMaximumClique_zeroNeighborhoodGraph {X : Set ℤ} 
 `C : Finset {i : ℕ // i ∈ zeroNeighborhoodVerts X N}`, `(C.max' h).1 < N`. -/
 theorem max_zeroNeighborhood_lt {X : Set ℤ} {N : ℕ} (hN : 1 ≤ N)
     {C : Finset {i : ℕ // i ∈ zeroNeighborhoodVerts X N}} (h : C.Nonempty) :
-    (C.max' h).1 < N := by
-  have hmem := (mem_zeroNeighborhoodVerts_iff X N (C.max' h).1).mp (C.max' h).2
+    (C.max' h).val < N := by
+  have hmem := (mem_zeroNeighborhoodVerts_iff X N (C.max' h).val).mp (C.max' h).property
   exact lt_of_le_of_lt hmem.2.1 (Nat.sub_lt hN zero_lt_one)
 
 end MaxCliqueCascade

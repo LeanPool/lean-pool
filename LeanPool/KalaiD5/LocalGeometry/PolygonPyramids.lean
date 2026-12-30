@@ -76,10 +76,10 @@ private theorem edgeDefect_le_two_mul_facetExcess_sub (hX : PolytopeSet X)
     rw [hG]
     exact left_mem_segment ℝ a b
   have hnn : ∀ K' : {K : Face X // K.rank = 2 ∧ a ∈ (K : Set E)},
-      0 ≤ edgeDefect X (K'.1 : Set E) := fun K' ↦ by
-    obtain ⟨c, hc, d, -, -, hG'⟩ := (Face.rank_eq_two_iff hX K'.1).1 K'.2.1
+      0 ≤ edgeDefect X (K'.val : Set E) := fun K' ↦ by
+    obtain ⟨c, hc, d, -, -, hG'⟩ := (Face.rank_eq_two_iff hX K'.val).1 K'.property.1
     rw [hG']
-    exact hX.edgeDefect_nonneg h4 hc ⟨K'.1, K'.2.1, hG'⟩
+    exact hX.edgeDefect_nonneg h4 hc ⟨K'.val, K'.property.1, hG'⟩
   have := Finset.single_le_sum (fun K' _ ↦ hnn K') (Finset.mem_univ (⟨K, hK, hKa⟩ :
     {K : Face X // K.rank = 2 ∧ a ∈ (K : Set E)}))
   rwa [hG] at this

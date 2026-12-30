@@ -67,7 +67,7 @@ lemma aeval [Algebra R S] (hf : IsWeightedHomogeneous w f m)
 lemma bind₁ (hf : IsWeightedHomogeneous w f m)
     {g : σ → MvPolynomial τ R}
     (hg : ∀ i, IsWeightedHomogeneous v (g i) (w i)) :
-    IsWeightedHomogeneous v (bind₁ g f) m :=
+    IsWeightedHomogeneous v (MvPolynomial.aeval g f) m :=
   Homogeneous.aeval hf hg
 
 lemma rename (hf : IsWeightedHomogeneous w f m) {g : σ → τ}

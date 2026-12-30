@@ -222,7 +222,7 @@ theorem exists_smooth_local_ddc_potential_of_ne_zero (hn : n ≠ 0)
       fderiv_const_mul (hwdiff.differentiable (by simp) y) _
     rw [smoothDc_apply, hρ]
     rw [hv]
-    simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+    simp only [add_apply, smul_apply,
       hRapply, hre y hy]
     simp
     field_simp [Real.pi_ne_zero]

@@ -129,16 +129,16 @@ theorem blockRule_locality
                   (∀ m : ℤ, idx (m + 1) = idx m + ((conn (W (m - 1)).finish (W m).start).length :
                     ℤ) + ((W m).length : ℤ)) ∧
                   (∀ (m : ℤ) (i : ℕ), i ≤ (conn (W (m - 1)).finish (W m).start).length →
-                    (Rw x).1.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W
+                    (Rw x).val.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W
                       m).start).getVert i) ∧
                   (∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
-                    (Rw x).1.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i :
+                    (Rw x).val.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i :
                       ℤ) + k) = (W m).2.2.getVert i) ∧
                   (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((conn (W (m - 1)).finish (W m).start).length :
                     ℝ) →
-                    (Rw x).1.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
+                    (Rw x).val.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
                   (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) →
-                    (Rw x).1.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k :
+                    (Rw x).val.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k :
                       ℤ) : ℝ) + y) = θ m y / (D : ℝ)))
               (_hLb : (Lb + 3 * (blockLength L : ℝ)) / (D : ℝ) ≤ 10),
               ∀ (a' b' : ℝ) (hab : a' ≤ b') (x y x' : World π.U BlockLabel),
@@ -255,16 +255,16 @@ theorem blockRule_locality
       · rw [h]; unfold blockShift; omega
       · rw [h]
     exact_mod_cast this
-  have hclock : ∀ m : ℤ, (Rw x).1.2 ((idx m + k : ℤ) : ℝ) = (T m : ℝ) / (D : ℝ) := by
+  have hclock : ∀ m : ℤ, (Rw x).val.2 ((idx m + k : ℤ) : ℝ) = (T m : ℝ) / (D : ℝ) := by
     intro m
     have := hc1 m 0 le_rfl (Nat.cast_nonneg _)
     simpa using this
-  have hA : (Rw x).1.2 ((idx m₁ + k : ℤ) : ℝ) < a' := by
+  have hA : (Rw x).val.2 ((idx m₁ + k : ℤ) : ℝ) < a' := by
     rw [hclock, div_lt_iff₀ hDpos]
     have h1 := hThi m₁
     push_cast at h1
     nlinarith
-  have hB : b' < (Rw x).1.2 ((idx m₂ + k : ℤ) : ℝ) := by
+  have hB : b' < (Rw x).val.2 ((idx m₂ + k : ℤ) : ℝ) := by
     rw [hclock, lt_div_iff₀ hDpos]
     have h1 := hTlo m₂
     push_cast at h1

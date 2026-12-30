@@ -40,25 +40,25 @@ theorem exists_functions_of_homeomorph {T : Type v} [TopologicalSpace T] [Nonemp
   classical
   obtain ⟨s₀⟩ := ‹Nonempty S›
   obtain ⟨t₀⟩ := ‹Nonempty T›
-  let h : S → T := fun z => if hz : z ∈ A then (e ⟨z, hz⟩).1 else t₀
-  let k : T → S := fun z => if hz : z ∈ B then (e.symm ⟨z, hz⟩).1 else s₀
-  have hv : ∀ x : A, h x.1 = (e x).1 := fun x => by simp [h]
-  have kv : ∀ x : B, k x.1 = (e.symm x).1 := fun x => by simp [k]
+  let h : S → T := fun z => if hz : z ∈ A then (e ⟨z, hz⟩).val else t₀
+  let k : T → S := fun z => if hz : z ∈ B then (e.symm ⟨z, hz⟩).val else s₀
+  have hv : ∀ x : A, h x.val = (e x).val := fun x => by simp [h]
+  have kv : ∀ x : B, k x.val = (e.symm x).val := fun x => by simp [k]
   refine ⟨h, k, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : A.domRestrict h = fun x => (e x).1 := funext hv
+    have : A.domRestrict h = fun x => (e x).val := funext hv
     rw [this]
-    exact continuous_subtype_val.comp e.continuous
+    exact continuous_subtypeVal.comp e.continuous
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : B.domRestrict k = fun x => (e.symm x).1 := funext kv
+    have : B.domRestrict k = fun x => (e.symm x).val := funext kv
     rw [this]
-    exact continuous_subtype_val.comp e.symm.continuous
+    exact continuous_subtypeVal.comp e.symm.continuous
   · intro z hz
     rw [hv ⟨z, hz⟩]
-    exact (e _).2
+    exact (e _).property
   · intro z hz
     rw [kv ⟨z, hz⟩]
-    exact (e.symm _).2
+    exact (e.symm _).property
   · intro z hz
     show k (h z) = z
     rw [hv ⟨z, hz⟩, kv]
@@ -84,7 +84,7 @@ theorem IsManifoldPoint.exists_chart {x : S} (hx : IsManifoldPoint x) :
   obtain ⟨V', hV', hVV⟩ := isOpen_induced_iff.mp hV
   let O : Set ℂ := complexPlane ⁻¹' V'
   have hO : IsOpen O := hV'.preimage complexPlane.continuous
-  let f : V → ℂ := fun v => complexPlane.symm v.1.1
+  let f : V → ℂ := fun v => complexPlane.symm v.val.val
   have hf : IsEmbedding f :=
     (complexPlane.symm.toHomeomorph.isEmbedding.comp IsEmbedding.subtypeVal).comp
       IsEmbedding.subtypeVal
@@ -93,12 +93,12 @@ theorem IsManifoldPoint.exists_chart {x : S} (hx : IsManifoldPoint x) :
     constructor
     · rintro ⟨v, rfl⟩
       refine ⟨?_, ?_⟩
-      · change complexPlane (complexPlane.symm v.1.1) ∈ V'
+      · change complexPlane (complexPlane.symm v.val.val) ∈ V'
         rw [complexPlane.apply_symm_apply]
-        have : v.1 ∈ Subtype.val ⁻¹' V' := hVV ▸ v.2
+        have : v.val ∈ Subtype.val ⁻¹' V' := hVV ▸ v.property
         exact this
-      · have h1 := v.1.2
-        change 0 ≤ (complexPlane.symm v.1.1).re
+      · have h1 := v.val.property
+        change 0 ≤ (complexPlane.symm v.val.val).re
         rw [← complexPlane_zero, complexPlane.apply_symm_apply]
         exact h1
     · rintro ⟨h1, h2⟩
@@ -304,8 +304,8 @@ theorem cuff_statement : CuffStatement.{u} := by
   obtain ⟨hcpt, ht2, hman⟩ := hS
   have hcl := isClosed_bd S
   refine ⟨hcl, ?_, ?_⟩
-  · have hchart : ∀ x : bd S, ∃ W : Set S, IsOpen W ∧ x.1 ∈ W ∧
-        W ∩ bd S ⊆ connectedComponentIn (bd S) x.1 := by
+  · have hchart : ∀ x : bd S, ∃ W : Set S, IsOpen W ∧ x.val ∈ W ∧
+        W ∩ bd S ⊆ connectedComponentIn (bd S) x.val := by
       rintro ⟨x, hx⟩
       obtain ⟨ψ, W, hc, -, hW, hxW, he, hsub⟩ := exists_boundary_chart (hman x) hx
       refine ⟨W, hW, hxW, ?_⟩
@@ -316,7 +316,7 @@ theorem cuff_statement : CuffStatement.{u} := by
     choose W hWo hxW hWsub using hchart
     obtain ⟨t, ht⟩ := hcl.isCompact.elim_finite_subcover (fun x => W x) (fun x => hWo x)
       (fun x hx => mem_iUnion.mpr ⟨⟨x, hx⟩, hxW _⟩)
-    refine (t.finite_toSet.image fun x => connectedComponentIn (bd S) x.1).subset ?_
+    refine (t.finite_toSet.image fun x => connectedComponentIn (bd S) x.val).subset ?_
     rintro _ ⟨y, hy, rfl⟩
     obtain ⟨x, hxt, hyW⟩ := mem_iUnion₂.mp (ht hy)
     exact ⟨x, hxt, connectedComponentIn_eq (hWsub x ⟨hyW, hy⟩)⟩
@@ -332,20 +332,21 @@ theorem cuff_statement : CuffStatement.{u} := by
     have : ConnectedSpace C := isConnected_iff_connectedSpace.mp ⟨⟨x, hxC⟩,
       isPreconnected_connectedComponentIn⟩
     refine exists_homeomorph_circle fun y => ?_
-    obtain ⟨ψ, W, hc, hi, hW, hyW, he, hsub⟩ := exists_boundary_chart (hman y.1) (hCsub y.2)
+    obtain ⟨ψ, W, hc, hi, hW, hyW, he,
+        hsub⟩ := exists_boundary_chart (hman y.val) (hCsub y.property)
     have hIcc : ψ '' Icc (-1) 1 ⊆ C := by
-      obtain ⟨s, hs, hse⟩ : y.1 ∈ ψ '' Ioo (-1) 1 := he ▸ ⟨hyW, hCsub y.2⟩
+      obtain ⟨s, hs, hse⟩ : y.val ∈ ψ '' Ioo (-1) 1 := he ▸ ⟨hyW, hCsub y.property⟩
       have h1 : IsPreconnected (ψ '' Icc (-1) 1) := isPreconnected_Icc.image ψ hc
       have h2 := h1.subset_connectedComponentIn ⟨s, Ioo_subset_Icc_self hs, hse⟩ hsub
-      have h3 : connectedComponentIn (bd S) y.1 = C := (connectedComponentIn_eq y.2).symm
+      have h3 : connectedComponentIn (bd S) y.val = C := (connectedComponentIn_eq y.property).symm
       rwa [h3] at h2
     have hm1 : (-1 : ℝ) ≤ 1 := by norm_num
-    let cl : ℝ → ℝ := fun s => (projIcc (-1) 1 hm1 s).1
-    have hcl1 : ∀ s, cl s ∈ Icc (-1 : ℝ) 1 := fun s => (projIcc (-1) 1 hm1 s).2
+    let cl : ℝ → ℝ := fun s => (projIcc (-1) 1 hm1 s).val
+    have hcl1 : ∀ s, cl s ∈ Icc (-1 : ℝ) 1 := fun s => (projIcc (-1) 1 hm1 s).property
     have hcl2 : ∀ s ∈ Icc (-1 : ℝ) 1, cl s = s := fun s hs => by
-      change (projIcc (-1) 1 hm1 s).1 = s
+      change (projIcc (-1) 1 hm1 s).val = s
       rw [projIcc_of_mem hm1 hs]
-    have hclc : Continuous cl := continuous_subtype_val.comp continuous_projIcc
+    have hclc : Continuous cl := continuous_subtypeVal.comp continuous_projIcc
     let χ : ℝ → C := fun s => ⟨ψ (cl s), hIcc (mem_image_of_mem ψ (hcl1 s))⟩
     refine ⟨χ, ⟨?_, ?_, ?_⟩, ?_⟩
     · exact (Continuous.subtype_mk (hc.comp_continuous hclc hcl1) _).continuousOn
@@ -363,21 +364,21 @@ theorem cuff_statement : CuffStatement.{u} := by
           rw [hcl2 s (Ioo_subset_Icc_self hs)]
           exact h1.1
         · intro hp
-          have h1 : p.1 ∈ ψ '' Ioo (-1) 1 := by
+          have h1 : p.val ∈ ψ '' Ioo (-1) 1 := by
             rw [he]
-            exact ⟨hp, hCsub p.2⟩
+            exact ⟨hp, hCsub p.property⟩
           obtain ⟨s, hs, hse⟩ := h1
           refine ⟨s, hs, Subtype.ext ?_⟩
-          change ψ (cl s) = p.1
+          change ψ (cl s) = p.val
           rw [hcl2 s (Ioo_subset_Icc_self hs), hse]
       rw [heq]
-      exact hW.preimage continuous_subtype_val
-    · have h1 : y.1 ∈ ψ '' Ioo (-1) 1 := by
+      exact hW.preimage continuous_subtypeVal
+    · have h1 : y.val ∈ ψ '' Ioo (-1) 1 := by
         rw [he]
-        exact ⟨hyW, hCsub y.2⟩
+        exact ⟨hyW, hCsub y.property⟩
       obtain ⟨s, hs, hse⟩ := h1
       refine ⟨s, hs, Subtype.ext ?_⟩
-      change ψ (cl s) = y.1
+      change ψ (cl s) = y.val
       rw [hcl2 s (Ioo_subset_Icc_self hs), hse]
 
 end GraphMinor.Surface

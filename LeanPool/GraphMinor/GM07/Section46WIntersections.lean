@@ -30,15 +30,15 @@ open Set GraphMinor.Surface
 in the construction of `J⁺` in VII (4.6), page 225. -/
 theorem W_inter_closed_long_edge {S : Type*} [TopologicalSpace S]
     {G J : Drawing S} {μ w : ℕ} (W : longSeamEdges G J μ w → Set S)
-    (hW : ∀ f, W f ⊆ f.1) (e : longSeamEdges G J μ w) :
-    (⋃ f, W f) ∩ closure e.1 = W e := by
+    (hW : ∀ f, W f ⊆ f.val) (e : longSeamEdges G J μ w) :
+    (⋃ f, W f) ∩ closure e.val = W e := by
   apply Subset.antisymm
   · intro x hx
     obtain ⟨f, hxf⟩ := mem_iUnion.mp hx.1
     have hxfE := hW f hxf
-    have hxV : x ∉ J.V := (f.2.1.2.1 hxfE).2
-    have hxe : x ∈ e.1 := J.closure_diff_V e.2.1 ▸ (⟨hx.2, hxV⟩ : x ∈ closure e.1 \ J.V)
-    have hef : e = f := Subtype.ext (J.edge_eq_of_mem e.2.1 f.2.1 hxe hxfE)
+    have hxV : x ∉ J.V := (f.property.1.2.1 hxfE).2
+    have hxe : x ∈ e.val := J.closure_diff_V e.property.1 ▸ (⟨hx.2, hxV⟩ : x ∈ closure e.val \ J.V)
+    have hef : e = f := Subtype.ext (J.edge_eq_of_mem e.property.1 f.property.1 hxe hxfE)
     exact hef ▸ hxf
   · intro x hx
     exact ⟨mem_iUnion.mpr ⟨e, hx⟩, subset_closure (hW e hx)⟩
@@ -47,8 +47,8 @@ theorem W_inter_closed_long_edge {S : Type*} [TopologicalSpace S]
 its old ends together with `W(e)`, in VII (4.6), page 225. -/
 theorem marked_vertices_closed_long_edge {S : Type*} [TopologicalSpace S]
     {G J : Drawing S} {μ w : ℕ} (W : longSeamEdges G J μ w → Set S)
-    (hW : ∀ f, W f ⊆ f.1) (e : longSeamEdges G J μ w) :
-    (J.V ∪ ⋃ f, W f) ∩ closure e.1 = (closure e.1 ∩ J.V) ∪ W e := by
+    (hW : ∀ f, W f ⊆ f.val) (e : longSeamEdges G J μ w) :
+    (J.V ∪ ⋃ f, W f) ∩ closure e.val = (closure e.val ∩ J.V) ∪ W e := by
   rw [union_inter_distrib_right, W_inter_closed_long_edge W hW e, inter_comm J.V]
 
 end GraphMinor.GM07

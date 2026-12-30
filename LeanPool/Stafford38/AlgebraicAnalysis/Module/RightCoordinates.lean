@@ -37,7 +37,6 @@ variable {S ι α : Type*} [Ring S]
 def rightCoordinateAction (v : ι →₀ S) (a : S) : ι →₀ S :=
   (MulOpposite.op a : Sᵐᵒᵖ) • v
 
-@[simp]
 theorem rightCoordinateAction_apply (v : ι →₀ S) (a : S) (i : ι) :
     rightCoordinateAction v a i = v i * a := rfl
 

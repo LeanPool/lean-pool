@@ -123,7 +123,7 @@ theorem rb_iso_one_eq (hWU : W ⊆ U) {τ' : Perm α} {H' : Subgroup (Perm α)}
     ext π
     constructor
     · rintro ⟨g, hg, rfl⟩
-      exact ⟨g, g.2, hg, rfl⟩
+      exact ⟨g, g.property, hg, rfl⟩
     · rintro ⟨l, hl, hlL, rfl⟩
       exact ⟨⟨l, hl⟩, hlL, rfl⟩
   have hH' : H' = (Subgroup.closure LG).map ρ := by
@@ -152,7 +152,7 @@ theorem rb_iso_one_eq (hWU : W ⊆ U) {τ' : Perm α} {H' : Subgroup (Perm α)}
     have hg : g ∈ G := by
       have : g = τ * g' := by rw [Subgroup.coe_subtype] at hgg'; rw [hgg']; group
       rw [this]
-      exact mul_mem hτ g'.2
+      exact mul_mem hτ g'.property
     refine ⟨hg, ?_⟩
     rw [mem_leftCoset_iff, SetLike.mem_coe]
     have he : (⟨τ, hτ⟩⁻¹ * ⟨g, hg⟩ : G) = g' := Subtype.ext (by simpa using hgg'.symm)
@@ -185,7 +185,7 @@ theorem rb_winSet_inv (hW : IsInvariant G W) :
   rintro _ ⟨g, rfl⟩ j hj
   simp only [rbWinSet, Set.mem_ofPred_eq] at hj ⊢
   rw [restrictHom_apply]
-  exact hW g g.2 _ hj
+  exact hW g g.property _ hj
 
 end RestrictSem
 
@@ -236,7 +236,7 @@ theorem rb_proper_label (hh : IsHint (baseHom G n hinv) W lab) (hT : Transitive 
   refine ⟨u, hu, ?_⟩
   by_cases hemp : lab u = ∅
   · exact absurd (by rw [hvl, hemp, Finset.smul_finset_empty]) hne
-  obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.2 hemp
+  obtain ⟨a, ha⟩ := Finset.ne_empty_iff_nonempty.1 hemp
   by_cases huniv : lab u = Finset.univ
   · exact absurd (by rw [hvl, huniv, Finset.smul_finset_univ]) hne
   obtain ⟨b, hb⟩ : ∃ b, b ∉ lab u := by
@@ -358,7 +358,7 @@ theorem rb_inv {G : Subgroup (Perm (Fin N))} (hW : IsInvariant G (w.denote N))
   change (g u).val ∈ rbPts n N w
   rcases List.mem_append.1 hu with hu | hu
   · exact List.mem_append_left _ (hW g hg u hu)
-  · exact List.mem_append_right _ (mem_basePts.2 ⟨hB g hg u (mem_basePts.1 hu).1, (g u).2⟩)
+  · exact List.mem_append_right _ (mem_basePts.2 ⟨hB g hg u (mem_basePts.1 hu).1, (g u).isLt⟩)
 
 /-- An index of the restriction set is a window index exactly when its point is a string
 position. -/
@@ -402,13 +402,13 @@ theorem rb_win (g : G) (j : Fin (rbU n N w).1.length) (hj : j.val < w.1.length) 
         ((g : Perm (Fin N)) (WinData.reindex hUv j)).val := by
   have hM : ∀ k : Fin (rbU n N w).1.length, k.val < w.1.length + (N - n) := by
     intro k
-    have := k.2
+    have := k.isLt
     change k.val < (rbPts n N w).length at this
     rwa [rb_length] at this
   have hej : ((WinData.reindex hUv j : Fin N) : ℕ) ∈ w.1 := by
     rw [rb_e_val, rb_getD_lt hj, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj]
     exact List.getElem_mem hj
-  have hgw : ((g : Perm (Fin N)) (WinData.reindex hUv j)).val ∈ w.1 := hW g g.2 _ hej
+  have hgw : ((g : Perm (Fin N)) (WinData.reindex hUv j)).val ∈ w.1 := hW g g.property _ hej
   have happ := rb_apply hUv hU g j
   have hlt : (restrictHom hU (WinData.reindex hUv) g j).val < w.1.length := by
     rw [rb_lt_iff hwin (hM _), happ]
@@ -424,13 +424,13 @@ theorem rb_base (hB : IsInvariant G (baseSet n N)) (g : G) (j : Fin (rbU n N w).
         ((g : Perm (Fin N)) (WinData.reindex hUv j)).val := by
   have hM : ∀ k : Fin (rbU n N w).1.length, k.val < w.1.length + (N - n) := by
     intro k
-    have := k.2
+    have := k.isLt
     change k.val < (rbPts n N w).length at this
     rwa [rb_length] at this
   have hej : n ≤ ((WinData.reindex hUv j : Fin N) : ℕ) := by
     rw [rb_e_val, rb_getD_ge hj (hM j)]
     omega
-  have hgb : n ≤ ((g : Perm (Fin N)) (WinData.reindex hUv j)).val := hB g g.2 _ hej
+  have hgb : n ≤ ((g : Perm (Fin N)) (WinData.reindex hUv j)).val := hB g g.property _ hej
   have happ := rb_apply hUv hU g j
   have hge : w.1.length ≤ (restrictHom hU (WinData.reindex hUv) g j).val := by
     by_contra h
@@ -468,7 +468,7 @@ theorem rb_e_win {j : Fin (rbU n N w).1.length} (hj : j.val < w.1.length) :
 
 theorem rb_e_base {j : Fin (rbU n N w).1.length} (hj : w.1.length ≤ j.val) :
     ((WinData.reindex hUv j : Fin N) : ℕ) = n + (j.val - w.1.length) := by
-  have := j.2
+  have := j.isLt
   change j.val < (rbPts n N w).length at this
   rw [rb_length] at this
   rw [rb_e_val, rb_getD_ge hj this]
@@ -564,7 +564,7 @@ theorem rb_equivar {N n : ℕ} {gs : GensData} {w : WinData} {L : LabelData}
     omega
   ext x
   simp only [List.mem_toFinset, List.mem_map]
-  rw [mr_lab_mem_iff hL hgs hw hW g.2 (rb_getD_mem hi)]
+  rw [mr_lab_mem_iff hL hgs hw hW g.property (rb_getD_mem hi)]
   constructor
   · rintro ⟨j', hj', hlt', hgj⟩
     have hj'm := hL.lab_lt _ (rb_getD_mem hi) j' hj'
@@ -575,7 +575,7 @@ theorem rb_equivar {N n : ℕ} {gs : GensData} {w : WinData} {L : LabelData}
     have hj'm := hL.lab_lt _ (rb_getD_mem hi) j' hj'
     rw [hbase j' (by omega) (hlenM j' hj'm)] at hgj
     have hgb : n ≤ ((g : Perm (Fin N)) ⟨n + j', by omega⟩).val :=
-      hB g g.2 _ (show n ≤ n + j' by omega)
+      hB g g.property _ (show n ≤ n + j' by omega)
     exact ⟨j', hj', by omega, by omega⟩
 
 /-- **The restricted instance is a valid hinted instance**, when the base action is a giant on
@@ -636,7 +636,7 @@ theorem rbHInst_valid {O : Oracle (groupSig D)} (hO : MeetsContractOn DV (· = .
   have hWi : Invariant ↥(GensData.denote N gs) (winFinset N w) := by
     intro g u hu
     rw [mem_winFinset] at hu ⊢
-    exact hW g g.2 u hu
+    exact hW g g.property u hu
   have hh := hL.isHint hgv.1 hw hW
   simp only [rbHInst]
   rw [hG']
@@ -660,15 +660,15 @@ theorem rbHInst_valid {O : Oracle (groupSig D)} (hO : MeetsContractOn DV (· = .
     have h1 := rb_baseHom_eq_one hh hT hWi halt hm g hgw
     have hgb : ∀ x : Fin N, n ≤ x.val → (g : Perm (Fin N)) x = x := by
       intro x hx
-      have hb := baseHom_apply (hG := hB) g ⟨x.val - n, by have := x.2; omega⟩
-      have hx' : basePos (n := n) (⟨x.val - n, by have := x.2; omega⟩ : Fin (N - n)) = x := by
+      have hb := baseHom_apply (hG := hB) g ⟨x.val - n, by have := x.isLt; omega⟩
+      have hx' : basePos (n := n) (⟨x.val - n, by have := x.isLt; omega⟩ : Fin (N - n)) = x := by
         apply Fin.ext
         simp only [basePos]
         omega
       rw [h1, Perm.one_apply, hx'] at hb
       exact hb.symm
     apply (restrictHom_eq_one_iff hU (WinData.reindex hUv) g).2
-    refine ⟨g.2, fun u hu => ?_⟩
+    refine ⟨g.property, fun u hu => ?_⟩
     change u.val ∈ rbPts n N w at hu
     rcases List.mem_append.1 hu with hu | hu
     · exact hgw u (mem_winFinset.2 hu)
@@ -1023,7 +1023,7 @@ theorem rb_winSet_eq {n N : ℕ} {w : WinData} (hwin : ∀ i ∈ w.1, i < n)
   change j.val ∈ List.range w.1.length ↔ (WinData.reindex hUv j : Fin N).val ∈ w.1
   rw [List.mem_range, rb_e_val]
   have hjM : j.val < w.1.length + (N - n) := by
-    have := j.2
+    have := j.isLt
     change j.val < (rbPts n N w).length at this
     rwa [rb_length] at this
   constructor

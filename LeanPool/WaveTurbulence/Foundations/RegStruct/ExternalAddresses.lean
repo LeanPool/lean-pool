@@ -17,11 +17,11 @@ open TTree Finset
 
 /-- Address form of the source property L. -/
 def ExternalAt {w : ℕ} (G : Garden w) (a : Fin w × Path) : Prop :=
-  ∃ ℓ : GLeaf G.tree, Below a ℓ.1 ∧ (G.pair ℓ).1.1 ≠ a.1
+  ∃ ℓ : GLeaf G.tree, Below a ℓ.val ∧ (G.pair ℓ).val.1 ≠ a.1
 
 /-- The address predicate is exactly property L at an actual node. -/
 theorem externalAt_iff_hasExternal {w : ℕ} (G : Garden w) (a : GNode G.tree) :
-    ExternalAt G a.1 ↔ HasExternal G a := by
+    ExternalAt G a.val ↔ HasExternal G a := by
   constructor
   · rintro ⟨ℓ,hℓ,hp⟩
     refine ⟨ℓ,Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩,hp⟩
@@ -38,7 +38,7 @@ theorem ExternalAt.ancestor {w : ℕ} {G : Garden w} {a b : Fin w × Path}
 
 /-- Existence of an actual completely paired sub-couple at two literal roots. -/
 def SubCoupleAt {w : ℕ} (G : Garden w) (a b : Fin w × Path) : Prop :=
-  ∃ A B : GNode G.tree, A.1 = a ∧ B.1 = b ∧ Comb.IsSubCouple G A B
+  ∃ A B : GNode G.tree, A.val = a ∧ B.val = b ∧ Comb.IsSubCouple G A B
 
 /-- Actual extraction and pair-block inclusion produce an address-indexed sub-couple. -/
 theorem subCoupleAt_of_decoded_block (Q C : RegCpl) (G : Garden 2) (hG : Q.Decodes G)

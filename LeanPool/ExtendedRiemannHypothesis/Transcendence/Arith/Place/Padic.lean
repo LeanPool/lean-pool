@@ -164,7 +164,7 @@ lemma exists_extension (σ : K →+* F) (h : ofHom p σ = v) :
   have hf (x) : ‖f x‖ = v.place.abv x := ((ofHom_eq_iff σ v).mp h x)
   let g := E.val.toRingHom.comp (v.place.extend f hf)
   have hg : Continuous g :=
-    continuous_subtype_val.comp (v.place.extend_isometry f hf).continuous
+    continuous_subtypeVal.comp (v.place.extend_isometry f hf).continuous
   have : CharZero F := (RingHom.charZero_iff σ.injective).mp inferInstance
   have comm (r : ℚ_[p]) : g (algebraMap ℚ_[p] _ r) = algebraMap ℚ_[p] F r := by
     refine (Padic.denseRange_ratCast p).induction_on r ?_ ?_

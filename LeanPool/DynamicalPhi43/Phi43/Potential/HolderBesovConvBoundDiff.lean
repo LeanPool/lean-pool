@@ -101,7 +101,7 @@ theorem holderBesovENorm_conv_sub_le {lam : ℝ} (hlam : 0 < lam) (h₁ : M₁.I
       have := hairerConvolution_sub_smul N hζ₁ hζ₂ (s, xt) (fun y a b => hb₁ y (by simpa using a)
         (by simpa using b)) (fun y a b => hb₂ y (by simpa using a) (by simpa using b)) lam⁻¹
       rw [this]
-      simp only [ContinuousMap.smul_apply, ContinuousMap.sub_apply, smul_eq_mul, hV₁, hV₂])
+      simp only [smul_apply, sub_apply, smul_eq_mul, hV₁, hV₂])
   have hV : V₁ - V₂ = lam • (lam⁻¹ • (V₁ - V₂)) := by
     rw [smul_smul, mul_inv_cancel₀ hlam.ne', one_smul]
   have e1 : holderBesovENorm η (V₁ - V₂) =

@@ -84,16 +84,16 @@ original index, by `brownianSequenceContinuumEvaluation` (DOV §11). -/
 theorem brownian_finite_continuum_evaluation_eq {Ω : Type*}
     (W : ℤ → Ω → C(ℝ, ℝ)) {m : ℕ}
     (z : Fin m → {q : Fin 4 → ℝ // q 2 < q 3}) (j : Fin m) (n : ℕ)
-    (hn : 1 ≤ (n : ℝ)) (hrow : -⌊(z j).1 3 * n⌋ ≤ -⌊(z j).1 2 * n⌋)
-    (horder : (z j).1 2 + 2 * (z j).1 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
-      (z j).1 3 + 2 * (z j).1 1 * (n : ℝ) ^ (-(1 : ℝ) / 3))
+    (hn : 1 ≤ (n : ℝ)) (hrow : -⌊(z j).val 3 * n⌋ ≤ -⌊(z j).val 2 * n⌋)
+    (horder : (z j).val 2 + 2 * (z j).val 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+      (z j).val 3 + 2 * (z j).val 1 * (n : ℝ) ^ (-(1 : ℝ) / 3))
     (hstart : brownianSequenceStart (R₀ (finiteEvaluationRectangle (z j)))
       (a₀ (finiteEvaluationRectangle (z j))) (b₀ (finiteEvaluationRectangle (z j)))
       (c₀ (finiteEvaluationRectangle (z j))) (d₀ (finiteEvaluationRectangle (z j)))
       (hR₀ _) (hab₀ _) (hbc₀ _) (hcd₀ _) ≤ n) (ω : Ω) :
     brownianFiniteContinuumEvaluation W z n ω j =
-      brownianPublicContinuumReadout W n ((z j).1 0) ((z j).1 1) ((z j).1 2) ((z j).1 3)
-        hn (z j).2 hrow horder ω := by
+      brownianPublicContinuumReadout W n ((z j).val 0) ((z j).val 1) ((z j).val 2) ((z j).val 3)
+        hn (z j).property hrow horder ω := by
   -- Express the original index as the start plus its local offset.
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hstart
   simp only [brownianFiniteContinuumEvaluation, ite_eq_left hstart,

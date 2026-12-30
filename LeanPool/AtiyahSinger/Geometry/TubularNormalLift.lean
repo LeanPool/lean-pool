@@ -74,7 +74,7 @@ theorem TubularNeighborhood.exists_normalLift (T : TubularNeighborhood f hf) :
       (NormedSpace.fromTangentSpace (0 : V)).symm.toContinuousLinearMap).comp
         (e x).toContinuousLinearMap
   have hT : ContMDiff I 𝓘(ℝ, F) ∞ (T.totalMap f hf) :=
-    contMDiff_subtype_val.comp T.diffeomorph.contMDiff
+    contMDiff_subtypeVal.comp T.diffeomorph.contMDiff
   have hb (x : M) : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, F) ∞ (b x) := by
     apply hT.comp
     intro w

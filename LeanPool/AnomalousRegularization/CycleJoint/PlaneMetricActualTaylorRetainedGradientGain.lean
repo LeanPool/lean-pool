@@ -250,7 +250,7 @@ theorem planeMetricSource_fiveTerm_allMoment_map_construction
     (K : ι → ℕ) (Ks D : ℕ) (hD : 2 ≤ D) (ϖ ρ : ℝ) (μ : Measure ℝ)
     (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (sourceFull Rs : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := h j) (K j + 1) ϖ ρ 0 μ) →ₗ[ℝ]
       PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (K i) ϖ ρ 0 μ)
@@ -331,7 +331,7 @@ theorem planeMetricSource_fiveTerm_allMoment_map_identification
     (K : ι → ℕ) (Ks D : ℕ) (hD : 2 ≤ D) (ϖ ρ : ℝ) (μ : Measure ℝ)
     (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (sourceFull Rs : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := h j) (K j + 1) ϖ ρ 0 μ) →ₗ[ℝ]
       PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (K i) ϖ ρ 0 μ)
@@ -411,7 +411,7 @@ theorem planeMetricSource_originalEdge_allMoment_map_construction
     (K : ι → ℕ) (Ks D : ℕ) (hD : 2 ≤ D) (ϖ ρ : ℝ) (μ : Measure ℝ)
     (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (Ledge : ∀ i j, PlaneTimeAllMomentCarrier (E := h j) (K j + 1) ϖ ρ 0 μ →ₗ[ℝ]
       PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (K i) ϖ ρ 0 μ)
@@ -473,7 +473,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeHomogeneous_higher_material_weak_curve {a b : ℝ} (hab : a ≤ b)
     (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -766,7 +766,7 @@ theorem planeComponentAllMomentResponse_metric_actualTaylor_insertion_budgets_un
           (volume.restrict (Icc a b)) x t)) (T i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (_hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (_hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Tsource : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0
@@ -879,7 +879,7 @@ theorem planeComponentAllMomentResponse_metric_actualTaylor_terminal_forcing_gai
           (volume.restrict (Icc a b)) x t)) (T i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (_hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (_hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Tsource : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0
@@ -1024,7 +1024,7 @@ theorem planeComponentAllMomentResponse_metric_actualTaylor_retained_gradient_ga
           (volume.restrict (Icc a b)) x t)) (T i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (_hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (_hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Tsource : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0

@@ -237,6 +237,30 @@ private theorem forcedHeat_fourth_root_bound
       norm_num
     _ ≤ C * (a₅₂ + a₂) := mul_le_mul_of_nonneg_right hC4 (by positivity)
 
+/-- The `3/2` power of a quantity bounded by `M²` is at most `(M²)^{1/2}` times it. -/
+private theorem forcedHeat_three_halves_le {y M : ℝ} (hy : 0 ≤ y) (hyM : y ≤ M ^ 2) :
+    y ^ (3 / 2 : ℝ) ≤ (M ^ 2) ^ (1 / 2 : ℝ) * y := by
+  calc
+    y ^ (3 / 2 : ℝ) = y ^ (1 / 2 : ℝ) * y ^ (1 : ℝ) := by
+      rw [← Real.rpow_add' hy (by norm_num)]
+      norm_num
+    _ ≤ (M ^ 2) ^ (1 / 2 : ℝ) * y := by
+      rw [Real.rpow_one]
+      exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow hy hyM (by norm_num)) hy
+
+/-- A bound `I ≤ K B^s` with `s r = 2/5` gives a linear bound for `I^r` in terms of any
+quantity controlling `B^{2/5}`. -/
+private theorem forcedHeat_critical_root_bound {I K B a r s : ℝ}
+    (hK : 0 ≤ K) (hB : 0 ≤ B) (hI : 0 ≤ I) (hr : 0 ≤ r) (hsr : s * r = 2 / 5)
+    (h : I ≤ K * B ^ s) (hB25 : B ^ (2 / 5 : ℝ) ≤ 3 * a) :
+    I ^ r ≤ 3 * K ^ r * a := by
+  calc
+    I ^ r ≤ (K * B ^ s) ^ r := Real.rpow_le_rpow hI h hr
+    _ = K ^ r * B ^ (2 / 5 : ℝ) := by
+      rw [Real.mul_rpow hK (Real.rpow_nonneg hB s), ← Real.rpow_mul hB, hsr]
+    _ ≤ K ^ r * (3 * a) := mul_le_mul_of_nonneg_left hB25 (Real.rpow_nonneg hK r)
+    _ = 3 * K ^ r * a := by ring
+
 /-- The zero-data forced heat estimates for smooth compactly supported tensors
 supported in positive times, with an absolute constant: the smooth-data form of
 `lem:pv-stokes` for the componentwise heat reformulation. -/
@@ -383,21 +407,12 @@ theorem forcedHeat_smooth_estimates :
     obtain ⟨hqint, _⟩ := hslice t ht
     have hsc : Continuous (fun x : Vec3 => ((x, t) : Vec3 × ℝ)) :=
       continuous_id.prodMk continuous_const
-    have hq32 (x : Vec3) : q (x, t) ^ (3 / 2 : ℝ) ≤ (M ^ 2) ^ (1 / 2 : ℝ) * q (x, t) := by
-      calc
-        q (x, t) ^ (3 / 2 : ℝ) = q (x, t) ^ (1 / 2 : ℝ) * q (x, t) ^ (1 : ℝ) := by
-          rw [← Real.rpow_add' (hq0 _) (by norm_num)]
-          norm_num
-        _ ≤ (M ^ 2) ^ (1 / 2 : ℝ) * q (x, t) := by
-          rw [Real.rpow_one]
-          exact mul_le_mul_of_nonneg_right
-            (Real.rpow_le_rpow (hq0 _) (hqM _) (by norm_num)) (hq0 _)
     have hq32int : Integrable (fun x : Vec3 => q (x, t) ^ (3 / 2 : ℝ)) :=
       (hqint.const_mul _).mono' ((hqc.comp hsc).rpow_const
         fun _ => Or.inr (by norm_num)).aestronglyMeasurable
         (Eventually.of_forall fun x => by
           rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (hq0 _) _)]
-          exact hq32 x)
+          exact forcedHeat_three_halves_le (hq0 _) (hqM _))
     have hbound := eLpNorm_le_of_norm_le_sqrt (μ := volume) (r := 3) (by norm_num)
       (f := fun x : Vec3 => responseVec g (x, t)) (Q := fun x => q (x, t))
       (hZc.comp hsc).aestronglyMeasurable (hqc.comp hsc).aestronglyMeasurable
@@ -407,14 +422,7 @@ theorem forcedHeat_smooth_estimates :
     · have hcrit := (response_critical_estimate hG hGc hGpos hτ.le).2 t ht
       have hI0 : 0 ≤ ∫ x, q (x, t) ^ (3 / 2 : ℝ) := integral_nonneg fun x =>
         Real.rpow_nonneg (hq0 _) _
-      calc
-        (∫ x, q (x, t) ^ (3 / 2 : ℝ)) ^ (1 / 3 : ℝ) ≤ (Kc * B ^ (6 / 5 : ℝ)) ^ (1 / 3 : ℝ) :=
-          Real.rpow_le_rpow hI0 hcrit (by norm_num)
-        _ = Kc ^ (1 / 3 : ℝ) * B ^ (2 / 5 : ℝ) := by
-          rw [Real.mul_rpow hKc (by positivity), ← Real.rpow_mul hB0]
-          norm_num
-        _ ≤ Kc ^ (1 / 3 : ℝ) * (3 * a₅₂) := mul_le_mul_of_nonneg_left hB25 (by positivity)
-        _ = 3 * Kc ^ (1 / 3 : ℝ) * a₅₂ := by ring
+      exact forcedHeat_critical_root_bound hKc hB0 hI0 (by norm_num) (by norm_num) hcrit hB25
     · exact hconstantBounds.2.1
   · -- space-time `L⁵`
     obtain ⟨h5int, _⟩ := response_rpow_five_le hG hGc hGpos hτ.le
@@ -428,14 +436,8 @@ theorem forcedHeat_smooth_estimates :
     · have hcrit := (response_critical_estimate hG hGc hGpos hτ.le).1
       have hI0 : 0 ≤ ∫ p, q p ^ (5 / 2 : ℝ) ∂μ := integral_nonneg fun p =>
         Real.rpow_nonneg (hq0 _) _
-      calc
-        (∫ p, q p ^ (5 / 2 : ℝ) ∂μ) ^ (1 / 5 : ℝ) ≤ (Kc * B ^ 2) ^ (1 / 5 : ℝ) :=
-          Real.rpow_le_rpow hI0 hcrit (by norm_num)
-        _ = Kc ^ (1 / 5 : ℝ) * B ^ (2 / 5 : ℝ) := by
-          rw [Real.mul_rpow hKc (by positivity), ← Real.rpow_natCast, ← Real.rpow_mul hB0]
-          norm_num
-        _ ≤ Kc ^ (1 / 5 : ℝ) * (3 * a₅₂) := mul_le_mul_of_nonneg_left hB25 (by positivity)
-        _ = 3 * Kc ^ (1 / 5 : ℝ) * a₅₂ := by ring
+      exact forcedHeat_critical_root_bound (s := 2) hKc hB0 hI0 (by norm_num) (by norm_num)
+        (by rw [Real.rpow_two]; exact hcrit) hB25
     · exact hconstantBounds.2.2.1
   · -- space-time `L⁴`
     rw [eLpNorm_spaceTimeSet_eq_window, show (4 : ℝ≥0∞) = ENNReal.ofReal 4 by norm_num]

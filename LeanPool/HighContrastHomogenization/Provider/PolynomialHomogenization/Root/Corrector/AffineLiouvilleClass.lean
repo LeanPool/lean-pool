@@ -45,7 +45,7 @@ private theorem affinePullback_quasiMeasurePreserving
   refine ⟨(continuous_matVecMul L).measurable.aemeasurable, ?_⟩
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi
     (M := L) hL.ne_zero
-  change Measure.map (Matrix.toLin' L) volume ≪ volume
+  change Measure.map (Matrix.mulVecLin L) volume ≪ volume
   rw [hmap]
   exact Measure.smul_absolutelyContinuous
 

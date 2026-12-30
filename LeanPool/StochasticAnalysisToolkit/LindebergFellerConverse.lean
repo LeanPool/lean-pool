@@ -212,7 +212,7 @@ theorem lindeberg_of_tendstoInDistribution_sum {ι : ℕ → Type*} [∀ n, Fint
       rw [charFun_gaussianReal]
       push_cast
       ring_nf
-    simpa only [ProbabilityMeasure.coe_mk, key, hY.map_eq, hG] using h
+    simpa only [Measure.coe_toProbabilityMeasure, key, hY.map_eq, hG] using h
   -- `exp (∑ᵢ wᵢ)` is close to the product
   have hclose : Tendsto (fun n ↦ ∏ i, charFun ((P n).map (X n i)) t -
       Complex.exp (∑ i, w n i)) atTop (𝓝 0) := by
@@ -343,7 +343,8 @@ theorem tendstoInDistribution_sum_iff_lindeberg {ι : ℕ → Type*} [∀ n, Fin
         (fun n ↦ ∑ i, (P n)[{ω | ε ≤ |X n i ω|}.indicator (fun ω ↦ X n i ω ^ 2)]) atTop
           (𝓝 0) :=
   ⟨lindeberg_of_tendstoInDistribution_sum hY hindep hL2 h0 hvar hmax,
-    hY.tendstoInDistribution_sum_of_lindeberg hindep hL2 h0 hvar⟩
+    hY.tendstoInDistribution_sum_of_lindeberg hindep hL2 h0
+      (tendsto_const_nhds.congr' (hvar.mono fun _ hn ↦ hn.symm))⟩
 
 end Feller
 

@@ -71,6 +71,7 @@ theorem MemLp.kernelIntegral_top {μ : Measure α}
     {κ : ProbabilityTheory.Kernel α α} (hκ : IsSubMarkovKernel κ)
     (hκμ : κ ∘ₘ μ ≤ μ) {f : α → ℝ} (hf : MemLp f ∞ μ) :
     MemLp (kernelIntegral κ f) ∞ μ := by
-  exact (eLpNorm_kernelIntegral_top_le hκ hκμ f).trans_lt hf.eLpNorm_lt_top
+  exact (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2
+    ((eLpNorm_kernelIntegral_top_le hκ hκμ f).trans_lt hf.eLpNorm_lt_top)
 
 end MarkovProcess

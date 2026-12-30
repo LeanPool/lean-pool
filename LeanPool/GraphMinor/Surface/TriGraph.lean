@@ -30,7 +30,7 @@ local notation "K" => ZMod 2
 
 /-- Pull back a set to a subtype and count the elements in the intersection. -/
 theorem ncard_coe_preimage {α : Type*} (V A : Set α) :
-    ({v : V | v.1 ∈ A}).ncard = (A ∩ V).ncard :=
+    ({v : V | v.val ∈ A}).ncard = (A ∩ V).ncard :=
   ncard_val_preimage V A
 
 variable {X : Type} [TopologicalSpace X] [T2Space X]
@@ -124,24 +124,25 @@ theorem graph_bound (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedS
   have := h.dis.fin.fintype
   have := hg.fine.fintype
   have hne𝓕 := h.nonempty_faces
-  have hdata : ∀ i : E₀, ∃ (u v : X) (Y : Set (Set X)), u ≠ v ∧ IsLineWithEnds i.1 u v ∧ i.1 ∩ V₀
+  have hdata : ∀ i : E₀, ∃ (u v : X) (Y : Set (Set X)), u ≠ v ∧ IsLineWithEnds i.val u v ∧
+      i.val ∩ V₀
     = {u, v} ∧ Y ⊆ E ∧
-      (∀ x ∈ Y, x ⊆ i.1) ∧ ⋃₀ Y = i.1 ∧ ((i.1 ∩ V) \ {u, v}).ncard + 1 ≤ Y.ncard ∧
-      (∀ w ∈ (i.1 ∩ V) \ {u, v}, {x ∈ Y | w ∈ x}.ncard ≤ 2) ∧ {x ∈ Y | u ∈ x}.ncard = 1
+      (∀ x ∈ Y, x ⊆ i.val) ∧ ⋃₀ Y = i.val ∧ ((i.val ∩ V) \ {u, v}).ncard + 1 ≤ Y.ncard ∧
+      (∀ w ∈ (i.val ∩ V) \ {u, v}, {x ∈ Y | w ∈ x}.ncard ≤ 2) ∧ {x ∈ Y | u ∈ x}.ncard = 1
         ∧ {x ∈ Y | v ∈ x}.ncard = 1 := fun i => by
-    obtain ⟨u, v, huv, hl, hi⟩ := hg.edge i.1 i.2
-    have hu : u ∈ i.1 ∩ V₀ := hi ▸ Or.inl rfl
-    have hv : v ∈ i.1 ∩ V₀ := hi ▸ Or.inr rfl
+    obtain ⟨u, v, huv, hl, hi⟩ := hg.edge i.val i.property
+    have hu : u ∈ i.val ∩ V₀ := hi ▸ Or.inl rfl
+    have hv : v ∈ i.val ∩ V₀ := hi ▸ Or.inr rfl
     obtain ⟨Y, h1, h2, h4, h5, h6, h7, h8⟩ := h.dis.graph.exists_subdiv _ rfl hl huv (hV hu.2)
       (hV hv.2)
-      (fun y hy => .inr (hU ⟨i.1, i.2, hy⟩))
+      (fun y hy => .inr (hU ⟨i.val, i.property, hy⟩))
     exact ⟨u, v, Y, huv, hl, hi, h1, h2, h4, h5, h6, h7, h8⟩
   choose u v Y₀ huv hl hi hYE hYs hYU hYc hYd hYu hYv using hdata
-  let Y : E₀ → Set E := fun i => {x | x.1 ∈ Y₀ i}
-  let Int : E₀ → Set V := fun i => {w | w.1 ∈ (i.1 ∩ V) \ {u i, v i}}
-  let D : E₀ → Set V := fun i => {w | w.1 ∈ i.1 ∩ V₀}
+  let Y : E₀ → Set E := fun i => {x | x.val ∈ Y₀ i}
+  let Int : E₀ → Set V := fun i => {w | w.val ∈ (i.val ∩ V) \ {u i, v i}}
+  let D : E₀ → Set V := fun i => {w | w.val ∈ i.val ∩ V₀}
   have hcard : ∀ i, (Int i).ncard + 1 ≤ (Y i).ncard := fun i => by
-    have h1 : (Int i).ncard = ((i.1 ∩ V) \ {u i, v i}).ncard := by
+    have h1 : (Int i).ncard = ((i.val ∩ V) \ {u i, v i}).ncard := by
       rw [ncard_coe_preimage]
       congr 1
       ext y
@@ -157,13 +158,13 @@ theorem graph_bound (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedS
   have hcl : ∀ i, ∀ x ∈ Y₀ i, IsClosed x := fun i x hx => by
     obtain ⟨p, q, -, hl', -⟩ := h.dis.graph.edge x (hYE i hx)
     exact hl'.isCompact.isClosed
-  have hend : ∀ i j : E₀, i ≠ j → ∀ w ∈ i.1, w ∈ j.1 → w ∈ V₀ := fun i j hij w h1 h2 =>
-    hg.disj i.1 i.2 j.1 j.2 (fun h' => hij (Subtype.ext h')) ⟨h1, h2⟩
+  have hend : ∀ i j : E₀, i ≠ j → ∀ w ∈ i.val, w ∈ j.val → w ∈ V₀ := fun i j hij w h1 h2 =>
+    hg.disj i.val i.property j.val j.property (fun h' => hij (Subtype.ext h')) ⟨h1, h2⟩
   have hS : (h.cx hT).Subdiv Y Int D := by
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro i j hij
       refine Set.disjoint_left.mpr fun x h1 h2 => ?_
-      obtain ⟨y, hy, hyV⟩ := h.exists_inner x.2
+      obtain ⟨y, hy, hyV⟩ := h.exists_inner x.property
       exact hyV (hV (hend i j hij y (hYs i _ h1 hy) (hYs j _ h2 hy)))
     · intro i
       obtain ⟨x, hx, -⟩ := hne i
@@ -183,14 +184,14 @@ theorem graph_bound (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedS
         rw [not_nonempty_iff_eq_empty] at hc
         apply hSn
         refine Subset.antisymm hSs fun x hx => ?_
-        have h1 : x.1 ∈ Y₀ i := hx
+        have h1 : x.val ∈ Y₀ i := hx
         by_contra h2
-        have h3 : x.1 ∈ B := ⟨h1, fun ⟨y, hy, h4⟩ => h2 ((Subtype.ext h4 : y = x) ▸ hy)⟩
+        have h3 : x.val ∈ B := ⟨h1, fun ⟨y, hy, h4⟩ => h2 ((Subtype.ext h4 : y = x) ▸ hy)⟩
         rw [hc] at h3
         exact h3
       obtain ⟨x₁, hx₁⟩ := hBne
       obtain ⟨x₀, hx₀⟩ := hSne
-      obtain ⟨y₀, hy₀, -⟩ := h.exists_inner x₀.2
+      obtain ⟨y₀, hy₀, -⟩ := h.exists_inner x₀.property
       obtain ⟨y₁, hy₁, -⟩ := h.exists_inner (hYE i hx₁.1)
       obtain ⟨z, hz, ⟨a, ha, hza⟩, ⟨b, hb, hzb⟩⟩ := isPreconnected_closed_iff.mp
         (hl i).isPreconnected_self _ _ hAc hBc (fun y hy => by
@@ -198,7 +199,7 @@ theorem graph_bound (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedS
         obtain ⟨x, hx, hyx⟩ := this
         by_cases hxA : x ∈ A
         · exact .inl ⟨x, hxA, hyx⟩
-        · exact .inr ⟨x, ⟨hx, hxA⟩, hyx⟩) ⟨y₀, hYs i _ (hSs hx₀) hy₀, x₀.1, ⟨x₀, hx₀, rfl⟩, hy₀⟩
+        · exact .inr ⟨x, ⟨hx, hxA⟩, hyx⟩) ⟨y₀, hYs i _ (hSs hx₀) hy₀, x₀.val, ⟨x₀, hx₀, rfl⟩, hy₀⟩
         ⟨y₁, hYs i _ hx₁.1 hy₁, x₁, hx₁, hy₁⟩
       have hne' : a ≠ b := fun h' => hb.2 (h' ▸ ha)
       have hzV : z ∈ V := h.dis.graph.disj a (hYE i (hAs ha)) b (hYE i hb.1) hne' ⟨hza, hzb⟩
@@ -215,27 +216,27 @@ theorem graph_bound (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedS
       · exact huniq (hYu i) h1.symm
       · exact huniq (hYv i) h1.symm
     · intro i w hw
-      have hsub : Subtype.val '' {x : E | (∃ j, x ∈ Y j) ∧ w ∈ (h.cx hT).ends x} ⊆ {x ∈ Y₀ i | w.1
+      have hsub : Subtype.val '' {x : E | (∃ j, x ∈ Y j) ∧ w ∈ (h.cx hT).ends x} ⊆ {x ∈ Y₀ i | w.val
         ∈ x} := by
         rintro _ ⟨x, ⟨⟨j, hj⟩, hwx⟩, rfl⟩
-        have hwx' : w.1 ∈ x.1 := hwx
+        have hwx' : w.val ∈ x.val := hwx
         have hji : j = i := by
           by_contra hne'
-          have h1 : w.1 ∈ V₀ := hend i j (Ne.symm hne') w.1 hw.1.1 (hYs j _ hj hwx')
-          have h2 : w.1 ∈ ({u i, v i} : Set X) := hi i ▸ ⟨hw.1.1, h1⟩
+          have h1 : w.val ∈ V₀ := hend i j (Ne.symm hne') w.val hw.1.1 (hYs j _ hj hwx')
+          have h2 : w.val ∈ ({u i, v i} : Set X) := hi i ▸ ⟨hw.1.1, h1⟩
           exact hw.2 h2
         subst hji
         exact ⟨hj, hwx'⟩
       have h1 := ncard_le_ncard hsub ((h.dis.graph.fine.subset (hYE i)).subset fun x hx => hx.1)
       rw [ncard_image_of_injective _ Subtype.val_injective] at h1
-      exact h1.trans (hYd i w.1 hw)
+      exact h1.trans (hYd i w.val hw)
     · intro i w hw
-      have hE : {x ∈ Y i | w ∈ (h.cx hT).ends x}.ncard = {x ∈ Y₀ i | w.1 ∈ x}.ncard := by
-        have h1 := ncard_coe_preimage E {x ∈ Y₀ i | w.1 ∈ x}
-        rw [inter_eq_left.mpr fun x (hx : x ∈ {x ∈ Y₀ i | w.1 ∈ x}) => hYE i hx.1] at h1
+      have hE : {x ∈ Y i | w ∈ (h.cx hT).ends x}.ncard = {x ∈ Y₀ i | w.val ∈ x}.ncard := by
+        have h1 := ncard_coe_preimage E {x ∈ Y₀ i | w.val ∈ x}
+        rw [inter_eq_left.mpr fun x (hx : x ∈ {x ∈ Y₀ i | w.val ∈ x}) => hYE i hx.1] at h1
         exact h1
       rw [hE]
-      have h2 : w.1 ∈ ({u i, v i} : Set X) := hi i ▸ hw
+      have h2 : w.val ∈ ({u i, v i} : Set X) := hi i ▸ hw
       rcases h2 with h2 | h2
       · rw [h2]
         exact hYu i
@@ -244,34 +245,34 @@ theorem graph_bound (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedS
     · intro i j w hw hwn x hx hwx
       exact hwn ⟨hYs j _ hx hwx, hw.2⟩
     · intro i
-      have h1 : (D i).ncard = ((i.1 ∩ V₀) ∩ V).ncard := ncard_coe_preimage V (i.1 ∩ V₀)
-      have h2 : (i.1 ∩ V₀) ∩ V = i.1 ∩ V₀ := inter_eq_left.mpr fun y hy => hV hy.2
+      have h1 : (D i).ncard = ((i.val ∩ V₀) ∩ V).ncard := ncard_coe_preimage V (i.val ∩ V₀)
+      have h2 : (i.val ∩ V₀) ∩ V = i.val ∩ V₀ := inter_eq_left.mpr fun y hy => hV hy.2
       rw [h1, h2, hi i, ncard_pair (huv i)]
     · intro i j hij
-      have hij' : {w : V | w.1 ∈ i.1 ∩ V₀} = {w : V | w.1 ∈ j.1 ∩ V₀} := hij
-      refine Subtype.ext (hs i.1 i.2 j.1 j.2 ?_)
+      have hij' : {w : V | w.val ∈ i.val ∩ V₀} = {w : V | w.val ∈ j.val ∩ V₀} := hij
+      refine Subtype.ext (hs i.val i.property j.val j.property ?_)
       ext y
       constructor
       · intro hy
-        have : (⟨y, hV hy.2⟩ : V) ∈ {w : V | w.1 ∈ j.1 ∩ V₀} := hij' ▸ hy
+        have : (⟨y, hV hy.2⟩ : V) ∈ {w : V | w.val ∈ j.val ∩ V₀} := hij' ▸ hy
         exact this
       · intro hy
-        have : (⟨y, hV hy.2⟩ : V) ∈ {w : V | w.1 ∈ i.1 ∩ V₀} := hij'.symm ▸ hy
+        have : (⟨y, hV hy.2⟩ : V) ∈ {w : V | w.val ∈ i.val ∩ V₀} := hij'.symm ▸ hy
         exact this
   have hI : 3 ≤ Fintype.card E₀ := by
     rw [← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
     exact h3
-  have hVne : ({w : V | w.1 ∈ V₀} : Set V).Nonempty := by
+  have hVne : ({w : V | w.val ∈ V₀} : Set V).Nonempty := by
     obtain ⟨i⟩ : Nonempty E₀ := Fintype.card_pos_iff.mp (by omega)
-    have hu : u i ∈ i.1 ∩ V₀ := hi i ▸ Or.inl rfl
+    have hu : u i ∈ i.val ∩ V₀ := hi i ▸ Or.inl rfl
     exact ⟨⟨u i, hV hu.2⟩, hu.2⟩
   have hb := (h.cx hT).edges_le hS hI hVne (fun i x hx w hw => by
-    have hw' : w.1 ∈ x.1 := hw
-    by_cases h1 : w.1 ∈ ({u i, v i} : Set X)
-    · have h2 : w.1 ∈ i.1 ∩ V₀ := (hi i).symm ▸ h1
+    have hw' : w.val ∈ x.val := hw
+    by_cases h1 : w.val ∈ ({u i, v i} : Set X)
+    · have h2 : w.val ∈ i.val ∩ V₀ := (hi i).symm ▸ h1
       exact .inl h2.2
-    · exact .inr (mem_iUnion.mpr ⟨i, ⟨hYs i _ hx hw', w.2⟩, h1⟩)) hcard
-  have e0 : ({w : V | w.1 ∈ V₀} : Set V).ncard = V₀.ncard := by
+    · exact .inr (mem_iUnion.mpr ⟨i, ⟨hYs i _ hx hw', w.property⟩, h1⟩)) hcard
+  have e0 : ({w : V | w.val ∈ V₀} : Set V).ncard = V₀.ncard := by
     rw [ncard_coe_preimage, inter_eq_left.mpr hV]
   rw [e0] at hb
   rw [← Nat.card_coe_set_eq E₀, ← Nat.card_coe_set_eq V, ← Nat.card_coe_set_eq E,

@@ -294,7 +294,7 @@ theorem infra_85_final_square [Nonempty J] [NoMaxOrder J] (hW : IsWorkingPackage
     ((C.pair C.origin).realEq.trans (P.arity _ _)).symm
   have hinf := W.eligible_infinite _ hν
   obtain ⟨ρ, hρ, H, l, r, hl, hr, hc, hv⟩ := types F (Sum.elim om od)
-    (WorkingScheme.sum_mk_lt_of_lt hinf ((lt_aleph0_of_finite _).trans_le hinf) hα)
+    (WorkingScheme.sum_mk_lt_of_lt hinf ((mk_lt_aleph0 _).trans_le hinf) hα)
   refine ⟨fun a => q.f.mapOcc (od a), ρ, hρ, H, l, r, hl, hr, hc, ?_⟩
   rintro (k | a)
   · have h := hv (Sum.inl k)

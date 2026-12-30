@@ -29,7 +29,7 @@ namespace GRH
 
 noncomputable section
 
-open CategoryTheory Functor AddCommGrpCat AddMonoidHom Function Abelian Ext FreeAbelianGroup
+open CategoryTheory Functor AddCommGrpCat AddMonoidHom Function Abelian Ext FreeAddCommGroup
 
 
 
@@ -58,10 +58,10 @@ variable {C} {Y E : D ⥤ Type 1} (p : E ⟶ Y) {J : Type 1} (X : J → C ⥤ Ty
 /-- For p: E → Y, the (m+1)-fold fibre power of E over Y: tuples of m+1 points of E(A) with the
 same image in Y(A). -/
 def cech m := mk ({e : Fin (m + 1) → _ // ∀ i j, p.app · (e i) = p _ (e j)})
-  fun f ↦ ↾fun e ↦ ⟨(E.map f <| e.1 ·), by simp; grind⟩
+  fun f ↦ ↾fun e ↦ ⟨(E.map f <| e.val ·), by simp; grind⟩
 
 /-- The projection from the (m+1)-fold fibre power of p: E → Y to E taking the j-th coordinate. -/
-def cech.proj m (j : Fin (m + 1)) : cech p m ⟶ E where app _ := ↾(·.1 j)
+def cech.proj m (j : Fin (m + 1)) : cech p m ⟶ E where app _ := ↾(·.val j)
 
 /-- For a family X_i of set-valued functors on C, the functor sending A to the disjoint union of
 the X_i(A). -/
@@ -155,13 +155,13 @@ def cechFunctor m := toArrowFunctor ⋙ (whiskeringRight C ..) (cech Arrow.leftT
 /-- For u: W → Y and p: E → Y, the fibre product W ×_Y E: pairs in W(A) × E(A) with the same
 image in Y(A). -/
 def fibreProd := mk ({x // u.app · x.1 = p _ x.2})
-  fun f ↦ ↾fun x ↦ ⟨(W.map f x.1.1, E.map f x.1.2), by aesop⟩
+  fun f ↦ ↾fun x ↦ ⟨(W.map f x.val.1, E.map f x.val.2), by aesop⟩
 
 /-- The first projection W ×_Y E → W from the fibre product of u: W → Y and p: E → Y. -/
-def fibreProd.fst : fibreProd u p ⟶ W where app _ := ↾(·.1.1)
+def fibreProd.fst : fibreProd u p ⟶ W where app _ := ↾(·.val.1)
 
 /-- The second projection W ×_Y E → E from the fibre product of u: W → Y and p: E → Y. -/
-def fibreProd.snd : fibreProd u p ⟶ E where app _ := ↾(·.1.2)
+def fibreProd.snd : fibreProd u p ⟶ E where app _ := ↾(·.val.2)
 
 /-- The map h_A → Y corresponding to a point y of Y(A) by the Yoneda lemma. -/
 def pointMap {A} (y : Y A) : reprBy A ⟶ Y := uliftCoyonedaEquiv.symm y
@@ -217,10 +217,11 @@ def IsComparableRing {A} [Mul A] (f : A → R) :=
 
 /-- ∑ m_i h_i = 0 for every family h_i in an abelian group depending only on v_i; equivalently,
 the integers m_i sum to zero on every fibre of v. -/
-def Cancels (m : I → ℤ) (v : I → V) := ∑ i, m i • of (v i) = 0
+def Cancels (m : I → ℤ) (v : I → V) := ∑ i, m i • FreeAddCommGroup.of (v i) = 0
 
 lemma Cancels.mono {m v v'} (h : @Cancels I V _ m v) (H : FactorsThrough v' v) : @Cancels I V' _
-    m v' := by simpa [(H.comp_left _).extend_apply] using! congr(lift (extend v (of ∘ v') 0) $h)
+    m v' := by simpa [(H.comp_left _).extend_apply] using! congr(FreeAddCommGroup.lift (extend v
+        (FreeAddCommGroup.of ∘ v') 0) $h)
 
 /-- For a family F_i of abelian-group-valued functors on C, the functor sending A to the product
 of the groups F_i(A). -/

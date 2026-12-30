@@ -38,7 +38,8 @@ private def candidate27BinaryMask494Option0 :
   candidate27NaturalWord1428D714D4Criterion.naturalPair 128 65
     ![![1, 0, 0, 7], ![0, 1, 0, 1], ![0, 0, 1, 0], ![0, 0, 0, 2]] (by decide +kernel)
 
-private def candidate27BinaryMask494Masks : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate27BinaryMask494Masks`. -/
+private def candidate27BinaryMask494MasksChunk0 : List ShiftMaskRow :=
   [⟨1,
       freelyPackedNat%[
           0x20800000a00a000800a00202000000808040,
@@ -196,8 +197,11 @@ private def candidate27BinaryMask494Masks : List ShiftMaskRow :=
           0x0000000000000000000000000000000000000000000000000040000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000400000000000000000000400000000000000000000000000
-        ]⟩,
-    ⟨134,
+        ]⟩]
+
+/-- Chunk 1 of the table `candidate27BinaryMask494Masks`. -/
+private def candidate27BinaryMask494MasksChunk1 : List ShiftMaskRow :=
+  [⟨134,
       freelyPackedNat%[
           0x40000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000400000000,
@@ -350,8 +354,11 @@ private def candidate27BinaryMask494Masks : List ShiftMaskRow :=
           0x0000000000000000000000000000000000000000000000000000000004000000,
           4 × 0x0000000000000000000000000000000000000000000000000000000000000000
         ]⟩,
-    ⟨398, 0x4000000000000000000000000000000000000000000000000000⟩, ⟨399, 0x4⟩,
-    ⟨400,
+    ⟨398, 0x4000000000000000000000000000000000000000000000000000⟩, ⟨399, 0x4⟩]
+
+/-- Chunk 2 of the table `candidate27BinaryMask494Masks`. -/
+private def candidate27BinaryMask494MasksChunk2 : List ShiftMaskRow :=
+  [⟨400,
       freelyPackedNat%[
           0x4000000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
@@ -504,8 +511,11 @@ private def candidate27BinaryMask494Masks : List ShiftMaskRow :=
       freelyPackedNat%[
           0x400000000000000000000000000000000000000,
           4 × 0x0000000000000000000000000000000000000000000000000000000000000000
-        ]⟩,
-    ⟨780,
+        ]⟩]
+
+/-- Chunk 3 of the table `candidate27BinaryMask494Masks`. -/
+private def candidate27BinaryMask494MasksChunk3 : List ShiftMaskRow :=
+  [⟨780,
       freelyPackedNat%[
           0x40000000,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -661,8 +671,11 @@ private def candidate27BinaryMask494Masks : List ShiftMaskRow :=
           0x400,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000
         ]⟩,
-    ⟨1206, 0x40000⟩,
-    ⟨1291,
+    ⟨1206, 0x40000⟩]
+
+/-- Chunk 4 of the table `candidate27BinaryMask494Masks`. -/
+private def candidate27BinaryMask494MasksChunk4 : List ShiftMaskRow :=
+  [⟨1291,
       freelyPackedNat%[
           0x400000000000000000000000000000000000000000000000000,
           0x0000000004000000000000000000000000000000000000000000000000000000,
@@ -822,6 +835,11 @@ private def candidate27BinaryMask494Masks : List ShiftMaskRow :=
           0x4000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000
         ]⟩]
+
+private def candidate27BinaryMask494Masks : List ShiftMaskRow :=
+  candidate27BinaryMask494MasksChunk0 ++ candidate27BinaryMask494MasksChunk1 ++
+    candidate27BinaryMask494MasksChunk2 ++ candidate27BinaryMask494MasksChunk3 ++
+    candidate27BinaryMask494MasksChunk4
 private def candidate27BinaryMask494Rows (r : Fin 1428) : Fin 1 × ℕ :=
   (0, ShiftMaskRow.select candidate27BinaryMask494Masks r.val)
 private def candidate27BinaryMask494Tail :=

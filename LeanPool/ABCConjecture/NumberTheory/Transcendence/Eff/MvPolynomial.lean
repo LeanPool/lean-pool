@@ -319,20 +319,19 @@ theorem can_liftAdd :
 
 @[effect] theorem can_bind₂ :
     Can (MV R σ, ALL (S : Type*) [CommSemiring S] [ERep S],
-      getE (@MvPolynomial.bind₂ σ R S _ _)) := by
+      getE (fun f : R →+* MvPolynomial σ S => eval₂Hom f (X : σ → MvPolynomial σ S))) := by
   eff_intro' R σ S f
   eff_rep
   eff_apply can_liftAdd
   · exact map_zero _
   · exact map_add _
   · eff
-  · simp only [bind₂_monomial]; eff
+  · simp only [eval₂Hom_monomial, Finsupp.prod, prod_X_pow_eq_monomial]; eff
 
 @[effect] theorem can_bind₁ :
     Can (MV R σ, ALL (τ : Type*) [ERep τ],
-      getE (fun x y : R => x * y) ⟶ₑ getE (@MvPolynomial.bind₁ σ τ R _)) := by
+      getE (fun x y : R => x * y) ⟶ₑ getE (@MvPolynomial.aeval R (MvPolynomial τ R) σ _ _ _)) := by
   eff_intro' R σ
-  unfold MvPolynomial.bind₁
   eff
 
 @[effect] theorem can_pderiv :

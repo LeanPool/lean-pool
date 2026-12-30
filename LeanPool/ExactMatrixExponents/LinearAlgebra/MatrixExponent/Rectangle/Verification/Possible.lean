@@ -473,7 +473,7 @@ theorem pivots (v : I → ℕ) (P : Matrix I I F) {q : ℕ} (hq : q ≤ P.rank) 
       exact hl.not_ge (hmin l (by simp [U, hn]))
     exact hj' (congrFun hz ⟨j, hlead⟩)
   have hdim := LinearMap.finrank_le_finrank_of_injective hinj
-  rw [Matrix.rank_eq_finrank_span_row] at hq
+  rw [← Matrix.finrank_span_range_row] at hq
   obtain ⟨S, hS, he⟩ := exists_subset_card_eq (show q ≤ t.card by simpa using hq.trans hdim)
   have hl (i : I) : ∃ w ∈ V, (w i = if i ∈ S then 1 else 0) ∧ ∀ j, v j < v i → w j = 0 := by
     by_cases hi : i ∈ S
@@ -599,8 +599,9 @@ open Finset MvPolynomial
 variable {F K E : Type*} [Field F] [Field K] [Field E] {n q r : ℕ}
 
 open scoped Classical in
-theorem rank_minor {I : Type} [Fintype I] [DecidableEq I] (S : Finset I) (P : Matrix I I F)
+theorem rank_minor {I : Type} [Finite I] [DecidableEq I] (S : Finset I) (P : Matrix I I F)
     (h : ∀ i ∈ S, ∀ j ∈ S, P i j = if i = j then 1 else 0) : S.card ≤ P.rank := by
+  have := Fintype.ofFinite I
   let f : ↥S → I := Subtype.val
   have he : P.submatrix f f = 1 := by
     ext i j

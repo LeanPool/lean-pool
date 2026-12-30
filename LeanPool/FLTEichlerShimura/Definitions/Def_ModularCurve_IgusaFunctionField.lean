@@ -149,7 +149,7 @@ def actDiff (d : IgusaDiamondData p k K₀ a) (b : (ZMod p)ˣ) :
 
 theorem act_incl (d : IgusaDiamondData p k K₀ a) (b : (ZMod p)ˣ) (x : K₀) :
     d.act b (incl K₀ a x) = incl K₀ a x :=
-  d.act_apply_of_mem b _ x.2
+  d.act_apply_of_mem b _ x.property
 
 end IgusaDiamondData
 

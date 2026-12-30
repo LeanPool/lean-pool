@@ -38,7 +38,7 @@ lemma IsStep.isNormRoot_of_one_side {μ} (hμ : IsStep E' μ) {B T} (e : B = pla
   .below E u ∉ T → z.map (evalAt u) = 1) (N : ∀ u, .below E u ∈ T →
   P.map (evalAt u) ∣ (twistedNorm (.map (adeleMap σ)) p z).map (evalAt u) - X) :
   IsNormRoot n (adeleMap σ) p (idem B) (normKer _ μ) P z ∧ ∀ γ a : Gf E' n, IsRootQuotient γ
-  (idem B • z) a → ∀ u, .below E u ∈ T → a.atPlace u = aeval (γ.atPlace u).1 (z.map (evalAt u)) :=
+  (idem B • z) a → ∀ u, .below E u ∈ T → a.atPlace u = aeval (γ.atPlace u).val (z.map (evalAt u)) :=
   have I (u : FinPlace E') S := (evalAt_apply ..).trans (idem_apply S u)
   ⟨⟨by
     apply AddMonoidAlgebra.ext
@@ -52,8 +52,10 @@ lemma IsStep.isNormRoot_of_one_side {μ} (hμ : IsStep E' μ) {B T} (e : B = pla
     · simp
     simp [hz u (fun hu ↦ hB (by simp [e, hu]))], by
   rintro g rfl
-  have N : (twistedNorm (.map (adeleMap σ)) p z).aeval g.1.1 = cutGL (idem_mul_self (.below E ⁻¹'
-    T)) g.1 := matrix_ext_evalAt fun u ↦ if a : _ then (N u a).elim (by simp_all [sub_eq_iff_eq_add,
+  have N : (twistedNorm (.map (adeleMap σ)) p z).aeval g.val.val =
+  cutGL (idem_mul_self (.below E ⁻¹'
+    T)) g.val := matrix_ext_evalAt fun u ↦ if a : _ then (N u a).elim (by
+    simp_all [sub_eq_iff_eq_add,
     aeval_self_charpoly, ← charpoly_map]) else by simp [*, (map_map (adeleMap _) (evalAt u) z).trans
     (map_map (evalAt _) (locMap _ rfl) _).symm]
   choose _ _ h using (twistedNorm_map_eq_prod p z ▸ isUnit_aeval_iff_isCoprime.1 ⟨_,
@@ -146,7 +148,7 @@ private lemma isMatchingPairAbove_of_biInvariant {μ} (hσ : σ ≠ 1) [hμ : Is
       rw [mem_trivialOn]
       intro u hu
       apply Units.ext
-      have value : (Gf.atPlace u a).1 = (Gf.atPlace u γ).1 := by
+      have value : (Gf.atPlace u a).val = (Gf.atPlace u γ).val := by
         simpa [hu] using H _ _ d u u hu rfl
       simp [map_mul, map_inv, value]
     have aA : a ∈ localLevel n A := trivialOn_le_localLevel aTrivial
@@ -166,7 +168,7 @@ stable under all (T_{w,j}, T_{u,j}) for some place u above w. -/
 lemma exists_hecke_stable_matching {μ} (hσ : σ ≠ 1) [hμ : IsStep E' μ] {S} (h : ∀ w ∈ S, w.IsSplit ∧
   IsMatched E' μ w) : let B := localLevel n (placesAbove _ S); ∃ St : Set _, (indicator B 1 ∘
     baseChangeGf (E' := E'), indicator B 1) ∈ St ∧ (∀ x ∈ St, IsMatchingPairAbove σ μ S B x.1 x.2) ∧
-    ∀ w : S, ∃ u, .below E u = w.1 ∧ ∀ x ∈ St, ∀ hw hu j, (heckeSplit
+    ∀ w : S, ∃ u, .below E u = w.val ∧ ∀ x ∈ St, ∀ hw hu j, (heckeSplit
   leftTranslation (w := w) hw j x.1, heckeSplit leftTranslation (w := u) hu j x.2) ∈ St := by
   intro B
   obtain ⟨V, hV, -, b, c⟩ := exists_subset_bijOn (.below E ⁻¹' S) fun u : FinPlace E' ↦
@@ -271,12 +273,12 @@ lemma exists_twisted_weightRep_trace (hσ : σ ≠ 1) [hp : Fact (finrank E E').
   let ρ := (stdSpace _ n).weightRep κ.baseChange.1 κ.baseChange.2
   ∃ s, (∀ δ, s * ρ δ = ρ (ω δ) * s) ∧ ∀ δ γ, twistedNorm ω (finrank E E') δ = j γ →
     (s * ρ δ).trace ℂ _ =
-  ((stdSpace ..).weightRep κ.1 κ.2 γ).trace ℂ _ := (Nat.exists_eq_add_one.2 hp.1.pos).elim (by
+  ((stdSpace ..).weightRep κ.1 κ.2 γ).trace ℂ _ := (Nat.exists_eq_add_one.2 hp.out.pos).elim (by
   intro k hE j ω ρ
   choose i hi using fun u ↦ (AlgEquiv.symm_bijective.comp (hE ▸ bijective_pow_gal hσ)).2.exists.1
     (exists_comp_symm_eq_of_comp_eq (lift _ ((Φ (u.comap (algebraMap E _))).comp conj)) ((Φ u).comp
     conj) (RingHom.ext (by simp [@starRingEnd_apply E, @starRingEnd_apply E', by
-    simpa [RingHom.ext_iff] using c.2 (Φ u)])))
+    simpa [RingHom.ext_iff] using c.mem_type_iff (Φ u)])))
   let e := ofBijective _ ((Nat.bijective_iff_injective_and_card fun u ↦ (⟨i u, u.comap (algebraMap E
     _)⟩ : Σ _, _)).2 ⟨fun _ ↦ by grind [mk_Φ, cancel_right, surjective], by simp [mul_comm, *, (⟨by
     simp [InfinitePlace.IsUnramified]⟩ : IsUnramifiedAtInfinitePlaces E E').card_infinitePlace]⟩)
@@ -287,13 +289,16 @@ lemma exists_twisted_weightRep_trace (hσ : σ ≠ 1) [hp : Fact (finrank E E').
   use (submatrix 1 (A.trans ((finRotate _).piCongrLeft' _)) A).toLin'
   simp_rw [fun δ ↦ ((LinearMap.ext (stdSpace_weightRep_apply δ)).trans (congrArg _ (Matrix.ext
     (by simp [reindex_equiv A.symm, ← hi, G, weylRep, @schur_apply_eq_prod (InfinitePlace _),
-    prod_smul, ← Fintype.prod_sigma', reindex_equiv e]; tauto))) : ρ δ = (of fun a b ↦ ∏ l, G l.1 δ
-    (A a l) (A b l)).toLin'), End.mul_eq_comp, ← toLin'_mul, mul_submatrix_one, one_submatrix_mul]
+    prod_smul, ← Fintype.prod_sigma', reindex_equiv e]; tauto))) : ρ δ = (of fun a b ↦ ∏ l,
+    G l.val δ
+    (A a l) (A b l)).toLin'), toLin'_apply', End.mul_eq_comp, ← mulVecLin_mul, mul_submatrix_one,
+    one_submatrix_mul]
   use fun δ ↦ congrArg _ (Matrix.ext fun i _ ↦ .trans (.symm (Equiv.prod_comp (finRotate _) _)) (by
     simp [G, val_add, ← hE, ← IsGalois.card_aut_eq_finrank]; rfl)), fun δ γ h ↦ .symm ?_
   simp only [prod_univ_succ, coe_ofNat_eq_mod, Nat.zero_mod, val_succ, ← cycleRange_last,
-    coe_trans, trace_toLin'_eq, trace, Matrix.diag_apply, submatrix_apply, Function.comp_apply,
-    id_eq, of_apply, apply_symm_apply, piCongrLeft'_apply, cycleRange_symm_zero,
+    coe_trans, trace_mulVecLin_eq, trace, Matrix.diag_apply,
+    submatrix_apply, Function.comp_apply, id_eq,
+    of_apply, apply_symm_apply, piCongrLeft'_apply, cycleRange_symm_zero,
     cycleRange_symm_succ, succAbove_last, reindex_equiv A.symm]
   trans (G 0 (j γ)).trace
   · simp [LinearMap.ext (g := toLin' _) (stdSpace_weightRep_apply γ), G, j, U.map, weylRep,

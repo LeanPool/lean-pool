@@ -111,26 +111,29 @@ theorem exists_contDiffOn_of_locally_ae {U : Set (EuclideanSpace ℝ (Fin d))} (
   refine ⟨fun x => if hx : x ∈ U then v x hx x else 0, ?_, ?_⟩
   · -- Almost everywhere on `U`, through a countable subcover.
     obtain ⟨T, hTc, hTU⟩ := TopologicalSpace.isOpen_iUnion_countable
-      (fun i : {x : EuclideanSpace ℝ (Fin d) // x ∈ U} => B i.1 i.2) (fun i => hBo i.1 i.2)
-    have hUeq : U = ⋃ i ∈ T, B i.1 i.2 := by
+      (fun i : {x : EuclideanSpace ℝ (Fin d) // x ∈ U} => B i.val i.property)
+      (fun i => hBo i.val i.property)
+    have hUeq : U = ⋃ i ∈ T, B i.val i.property := by
       rw [hTU]
       refine Set.Subset.antisymm (fun x hx => Set.mem_iUnion.2 ⟨⟨x, hx⟩, hxB x hx⟩) ?_
       rintro x hx
       obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hx
-      exact hBU i.1 i.2 hi
+      exact hBU i.val i.property hi
     set N : Set (EuclideanSpace ℝ (Fin d)) :=
       {x | ¬ (if hx : x ∈ U then v x hx x else 0) = u x} with hN
-    have hNi : ∀ i ∈ T, volume (N ∩ B i.1 i.2) = 0 := by
+    have hNi : ∀ i ∈ T, volume (N ∩ B i.val i.property) = 0 := by
       intro i _
-      have hlocal : ∀ᵐ x ∂(volume.restrict (B i.1 i.2)),
+      have hlocal : ∀ᵐ x ∂(volume.restrict (B i.val i.property)),
           (if hx : x ∈ U then v x hx x else 0) = u x := by
-        filter_upwards [hvae i.1 i.2, ae_restrict_mem (hBo i.1 i.2).measurableSet] with x h1 h2
-        have hk : (if hx : x ∈ U then v x hx x else 0) = v i.1 i.2 x := key i.1 i.2 h2
+        filter_upwards [hvae i.val i.property, ae_restrict_mem (hBo i.val i.property).measurableSet]
+          with x h1 h2
+        have hk : (if hx : x ∈ U then v x hx x else 0) = v i.val i.property x :=
+          key i.val i.property h2
         rw [hk, h1]
       have hz := ae_iff.1 hlocal
       rw [hN]
-      rwa [Measure.restrict_apply₀' (hBo i.1 i.2).measurableSet.nullMeasurableSet] at hz
-    have hsplit : N ∩ U = ⋃ i ∈ T, N ∩ B i.1 i.2 := by
+      rwa [Measure.restrict_apply₀' (hBo i.val i.property).measurableSet.nullMeasurableSet] at hz
+    have hsplit : N ∩ U = ⋃ i ∈ T, N ∩ B i.val i.property := by
       rw [← Set.inter_iUnion₂, ← hUeq]
     rw [Filter.EventuallyEq, ae_iff,
       Measure.restrict_apply₀' hUo.measurableSet.nullMeasurableSet]

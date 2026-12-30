@@ -70,7 +70,7 @@ theorem repr_deeper_source_row_diagonal_eq_zero
     (M : Matrix ι ι R)
     (hM : ∀ i j, level j ≤ level i → M i j = 0) (i : ι) :
     b.repr (∑ j, M i j • b j) i = 0 := by
-  rw [map_sum, Finsupp.finsetSum_apply]
+  rw [map_sum, _root_.sum_apply]
   apply Finset.sum_eq_zero
   intro j _
   by_cases hij : level j ≤ level i
@@ -90,7 +90,7 @@ theorem actual_trace_eq_correction_trace
   apply Finset.sum_congr rfl
   intro i _
   change LinearMap.toMatrix b b T i i = Q i i
-  rw [LinearMap.toMatrix_apply, hT i, map_add, Finsupp.add_apply,
+  rw [LinearMap.toMatrix_apply, hT i, map_add, _root_.add_apply,
     repr_deeper_source_row_diagonal_eq_zero b level hb M hM i, zero_add]
   simp [Finsupp.single_apply]
 
@@ -296,10 +296,8 @@ theorem finite_over_coefficientField [IsArtinianRing R]
     Module.Finite.of_surjective (Algebra.linearMap K (R ⧸ m)) hcoeff
   apply Module.finite_of_surjective_of_ker_le_nilradical
     (Ideal.Quotient.mkₐ K m) Ideal.Quotient.mk_surjective
-  · have hker : RingHom.ker (Ideal.Quotient.mkₐ K m) = m := by
-      ext z
-      exact Ideal.Quotient.eq_zero_iff_mem
-    rw [hker]
+  · change RingHom.ker (Ideal.Quotient.mkₐ K m : R →+* R ⧸ m) ≤ nilradical R
+    rw [Ideal.Quotient.mkₐ_ker]
     exact (Ideal.FG.isNilpotent_iff_le_nilradical
       (IsNoetherian.noetherian m)).mp
       (Stafford38.Characteristic.ArtinianCoefficientField.maximalIdeal_isNilpotent (R := R))

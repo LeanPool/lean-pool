@@ -113,12 +113,12 @@ theorem PolytopeSet.ncard_polygonNbrs (hP : PolytopeSet P) {C : Face P} (hC : C.
     (isEdge_iff_isFaceOf_segment.1 hy.2.2).2.of_subset C.isFaceOf
       (C.isFaceOf.convex.segment_subset hc.1 hy.1.1)
   let f : polygonNbrs P C c → {G : Face (C : Set E) // G.rank = 2 ∧ c ∈ (G : Set E)} := fun y ↦
-    ⟨⟨segment ℝ c y.1, hseg y.1 y.2⟩,
-      (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 y.2.2.1.symm, left_mem_segment ℝ _ _⟩
+    ⟨⟨segment ℝ c y.val, hseg y.val y.property⟩,
+      (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 y.property.2.1.symm, left_mem_segment ℝ _ _⟩
   have hbij : Function.Bijective f := by
     constructor
     · intro y y' h
-      have h' : segment ℝ c y.1 = segment ℝ c y'.1 := congrArg (fun G ↦ (G.1 : Set E)) h
+      have h' : segment ℝ c y.val = segment ℝ c y'.val := congrArg (fun G ↦ (G.val : Set E)) h
       exact Subtype.ext (Sym2.congr_right.1 (sym2_eq_of_segment_eq h'))
     · rintro ⟨G, hG2, hcG⟩
       obtain ⟨v, hv, w, hw, hvw, hGseg⟩ := (Face.rank_eq_two_iff hpoly G).1 hG2
@@ -227,7 +227,7 @@ theorem PolytopeSet.ncard_twoSkeleton (hP : PolytopeSet P) (a : ApexChoice P) :
   have hpair : Pairwise (Function.onFun Disjoint fun C : {C : Face P // C.rank = 3} ↦
       fanDiagonals P a C) := fun C C' hne ↦
     Set.disjoint_left.2 fun e he he' ↦
-      hne (Subtype.ext (hP.eq_of_mem_fanDiagonals a C.2 C'.2 he he'))
+      hne (Subtype.ext (hP.eq_of_mem_fanDiagonals a C.property C'.property he he'))
   have hdisj : Disjoint (edgeBars P) (⋃ C : {C : Face P // C.rank = 3}, fanDiagonals P a C) :=
     Set.disjoint_left.2 fun e he he' ↦ by
       obtain ⟨C, hC⟩ := mem_iUnion.1 he'
@@ -241,7 +241,7 @@ theorem PolytopeSet.ncard_twoSkeleton (hP : PolytopeSet P) (a : ApexChoice P) :
   push_cast
   congr 1
   refine Finset.sum_congr rfl fun C _ ↦ ?_
-  have := hP.ncard_fanDiagonals_add_three a C.2
+  have := hP.ncard_fanDiagonals_add_three a C.property
   omega
 
 end KalaiD5

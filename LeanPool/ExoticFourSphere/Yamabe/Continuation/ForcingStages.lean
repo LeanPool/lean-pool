@@ -104,7 +104,7 @@ theorem isOpen_reg : IsOpen {z : s.parameters × l.Configuration | l.Regular s z
   have h₁ := (IsOpenMap.id.prodMap l.a.isOpenMap_q) _
     ((h.openU.preimage continuous_snd).inter (h.isOpen_surjective_eval s))
   refine Eq.mp (congrArg IsOpen (Set.ext ?_)) (h₁.preimage (continuous_fst.prodMk
-    (continuous_subtype_val.comp continuous_snd) :
+    (continuous_subtypeVal.comp continuous_snd) :
     Continuous (fun z : s.parameters × l.Configuration => (z.1, z.2.val))))
   rintro ⟨p, q⟩
   constructor

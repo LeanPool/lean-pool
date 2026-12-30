@@ -146,10 +146,10 @@ def TShadow (d r : ℕ) : Type := {F : Fin 4 → Finset (Fin r) // IsTShadow d r
 instance (d r : ℕ) : Fintype (TShadow d r) := inferInstanceAs (Fintype (Subtype _))
 
 instance (d r : ℕ) : SMul (Equiv.Perm (Fin r)) (TShadow d r) :=
-  ⟨fun σ F => ⟨permShadow σ F.1, isTShadow_permShadow σ F.2⟩⟩
+  ⟨fun σ F => ⟨permShadow σ F.val, isTShadow_permShadow σ F.property⟩⟩
 
 theorem TShadow.smul_val {d r : ℕ} (σ : Equiv.Perm (Fin r)) (F : TShadow d r) :
-    (σ • F).1 = permShadow σ F.1 := rfl
+    (σ • F).val = permShadow σ F.val := rfl
 
 /-- The symmetric group `S_r` acts on the shadows of size `r` by `σ • F = (σ(F_l))_l`. -/
 instance (d r : ℕ) : MulAction (Equiv.Perm (Fin r)) (TShadow d r) where

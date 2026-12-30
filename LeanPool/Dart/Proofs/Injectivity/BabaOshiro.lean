@@ -101,7 +101,7 @@ theorem exists_proj_of_disjoint {K U : Ideal R} (hdisj : K ⊓ U = ⊥) :
       rw [hE, LinearEquiv.ofBijective_apply, hf'app]
       simp
     have h2 : E.symm x = (⟨(x : R), hx⟩, 0) := E.symm_apply_eq.mpr hxE.symm
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, h2]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h2]
     rfl
   · intro x hx
     have hxE : E (0, ⟨(x : R), hx⟩) = x := by
@@ -109,7 +109,7 @@ theorem exists_proj_of_disjoint {K U : Ideal R} (hdisj : K ⊓ U = ⊥) :
       rw [hE, LinearEquiv.ofBijective_apply, hf'app]
       simp
     have h2 : E.symm x = (0, ⟨(x : R), hx⟩) := E.symm_apply_eq.mpr hxE.symm
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, h2]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h2]
     rfl
 
 /-! ### Nicholson–Yousif Lemma 6.11 -/

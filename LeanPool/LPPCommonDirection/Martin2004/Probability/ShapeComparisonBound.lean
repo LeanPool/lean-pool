@@ -75,10 +75,10 @@ theorem bernoulli_pair_le (u v : ℝ) (hu : u - v ≤ 1) (hv : v - u ≤ 1) (n k
   have hc₂ : (p₂ : ℝ) = max 0 (min 1 (v - u)) := Set.coe_projIcc _ _ _ _
   rw [min_eq_right hu] at hc₁
   rw [min_eq_right hv] at hc₂
-  have hp₁0 : 0 ≤ (p₁ : ℝ) := p₁.2.1
-  have hp₁1 : (p₁ : ℝ) ≤ 1 := p₁.2.2
-  have hp₂0 : 0 ≤ (p₂ : ℝ) := p₂.2.1
-  have hp₂1 : (p₂ : ℝ) ≤ 1 := p₂.2.2
+  have hp₁0 : 0 ≤ (p₁ : ℝ) := p₁.property.1
+  have hp₁1 : (p₁ : ℝ) ≤ 1 := p₁.property.2
+  have hp₂0 : 0 ≤ (p₂ : ℝ) := p₂.property.1
+  have hp₂1 : (p₂ : ℝ) ≤ 1 := p₂.property.2
   -- at most one of the two parameters is nonzero, and they add to `|u - v|`
   have hcases : ((p₁ : ℝ) = 0 ∨ (p₂ : ℝ) = 0) ∧ (p₁ : ℝ) - p₂ = u - v ∧
       (p₁ : ℝ) + p₂ = |u - v| := by

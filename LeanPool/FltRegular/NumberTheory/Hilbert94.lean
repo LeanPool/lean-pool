@@ -44,8 +44,9 @@ lemma comap_span_galRestrict_eq_of_cyclic (β : B) (η : Bˣ)
     rwa [RingEquiv.toRingHom_eq_coe, Ideal.map_comap_of_equiv, map_inv] at this
   apply_fun (Ideal.span {·}) at hβ
   rw [← Ideal.span_singleton_mul_span_singleton, Ideal.span_singleton_eq_top.mpr η.isUnit,
-    ← Ideal.one_eq_top, one_mul, ← Set.image_singleton, ← Ideal.map_span] at hβ
-  change Ideal.map (galRestrict A K L B σ : B →+* B) _ = _ at hβ
+    ← Ideal.one_eq_top, one_mul, ← Set.image_singleton] at hβ
+  change Ideal.span ((galRestrict A K L B σ : B →+* B) '' {β}) = _ at hβ
+  rw [← Ideal.map_span] at hβ
   generalize σ'⁻¹ = τ
   obtain ⟨n, rfl : σ ^ n = τ⟩ := mem_powers_iff_mem_zpowers.mpr (hσ τ)
   rw [map_pow]

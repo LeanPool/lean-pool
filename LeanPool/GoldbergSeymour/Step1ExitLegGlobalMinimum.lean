@@ -37,48 +37,35 @@ lemma Step1ExitLegGlobalMinimum {V E : Type*}
     (hlower : LowerRoundInductionHypothesis G k e0 ett.rounds)
     (base : HierarchyBase ett phi)
     (H : TashkinovHierarchy ett base) (good : GoodHierarchy H)
-    (hfewer : ∀ {input' : PartialEdgeColoring E k}
-      {T' : TreeSequence G e0}
+    (hfewer : ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
       {generating' : PartialEdgeColoring E k}
       (other : ExtendedTashkinovTree G k e0 input' T' generating'),
       other.rounds = ett.rounds → MaximumProperty other →
-      ∀ (base' : HierarchyBase other generating')
-        (K : TashkinovHierarchy other base'),
+      ∀ (base' : HierarchyBase other generating') (K : TashkinovHierarchy other base'),
         GoodHierarchy K → K.dividerCount < H.dividerCount →
-        ColoredVertexSetElementary G generating'
-          (TreeSequenceVertexSet T'))
-    (hlarge : 2 * ett.rounds + 11 ≤
-      (TreeMissingColors phi
+        ColoredVertexSetElementary G generating' (TreeSequenceVertexSet T'))
+    (hlarge : 2 * ett.rounds + 11 ≤ (TreeMissingColors phi
         (ett.series.data.tree (Fin.last ett.rounds).castSucc)).card)
     (i : Fin H.dividerCount) (alpha beta : Fin k)
-    (halpha : alpha ∈
-      TreeMissingColors phi (H.stage i.succ.castSucc))
+    (halpha : alpha ∈ TreeMissingColors phi (H.stage i.succ.castSucc))
     (hne : alpha ≠ beta)
-    (hclosed : TreeColorSetClosed G phi
-      (H.stage i.succ.castSucc) {alpha})
-    (hnot : ¬ TreeInterchangeable G
-      (H.stage i.succ.castSucc) phi alpha beta) :
-    ∃ (input' : PartialEdgeColoring E k) (T' : TreeSequence G e0)
-      (psi : PartialEdgeColoring E k)
+    (hclosed : TreeColorSetClosed G phi (H.stage i.succ.castSucc) {alpha})
+    (hnot : ¬ TreeInterchangeable G (H.stage i.succ.castSucc) phi alpha beta) :
+    ∃ (input' : PartialEdgeColoring E k) (T' : TreeSequence G e0) (psi : PartialEdgeColoring E k)
       (other : ExtendedTashkinovTree G k e0 input' T' psi)
       (base' : HierarchyBase other psi)
       (K : TashkinovHierarchy other base') (good' : GoodHierarchy K),
       other.rounds = ett.rounds ∧ MaximumProperty other ∧
       K.dividerCount < H.dividerCount ∧
       IsProperEdgeColoring G psi ∧ IsOneEdgeUncolored psi e0 ∧
-      2 * other.rounds + 11 ≤
-        (TreeMissingColors psi
+      2 * other.rounds + 11 ≤ (TreeMissingColors psi
           (other.series.data.tree (Fin.last other.rounds).castSucc)).card ∧
-      TreeColorSetMinusClosed G psi T'
-        ((HierarchyTerminalStoredColors K).biUnion
+      TreeColorSetMinusClosed G psi T' ((HierarchyTerminalStoredColors K).biUnion
           (good'.gamma (Fin.last K.dividerCount))) ∧
       ColoredVertexSetElementary G psi (TreeSequenceVertexSet T') ∧
-      ∃ (a b theta : Fin k)
-        (a₁ b₁ a₂ b₂ : V)
-        (P₁ : (TwoColorIncidenceGraph G psi a b).Walk
+      ∃ (a b theta : Fin k) (a₁ b₁ a₂ b₂ : V) (P₁ : (TwoColorIncidenceGraph G psi a b).Walk
           (Sum.inl a₁) (Sum.inl b₁))
-        (P₂ : (TwoColorIncidenceGraph G psi a b).Walk
-          (Sum.inl a₂) (Sum.inl b₂))
+        (P₂ : (TwoColorIncidenceGraph G psi a b).Walk (Sum.inl a₂) (Sum.inl b₂))
         (f₁ f₂ : E),
         a ≠ b ∧ a ∈ TreeMissingColors psi T' ∧
         TreeColorSetClosed G psi T' {a} ∧
@@ -91,47 +78,35 @@ lemma Step1ExitLegGlobalMinimum {V E : Type*}
         Incident G b₁ f₁ ∧ Incident G b₂ f₂ ∧
         Sum.inr f₁ ∈ P₁.support ∧ Sum.inr f₂ ∈ P₂.support ∧
         theta ≠ a ∧ theta ≠ b ∧
-        theta ∈ TreeMissingColors psi
-          (HierarchyStarredStage K (Fin.last K.dividerCount)) ∧
-        TreeColorSetClosed G psi
-          (HierarchyStarredStage K (Fin.last K.dividerCount)) {theta} ∧
+        theta ∈ TreeMissingColors psi (HierarchyStarredStage K (Fin.last K.dividerCount)) ∧
+        TreeColorSetClosed G psi (HierarchyStarredStage K (Fin.last K.dividerCount)) {theta} ∧
         TreeColorSetClosed G psi T' {theta} ∧
         (∀ (sigma : PartialEdgeColoring E k) (U : TreeSequence G e0)
           (corr : CorrespondingExtendedTashkinovTree G k e0 other sigma U),
           IsProperEdgeColoring G sigma → IsOneEdgeUncolored sigma e0 →
-          StableColoring
-            (other.series.data.tree (Fin.last other.rounds).castSucc)
-            (TashkinovStoredColors other.series.data
-              (Fin.last other.rounds)) psi sigma →
+          StableColoring (other.series.data.tree (Fin.last other.rounds).castSucc)
+            (TashkinovStoredColors other.series.data (Fin.last other.rounds)) psi sigma →
           MaximumProperty corr.replacementETT →
           ∀ (baseU : HierarchyBase corr.replacementETT sigma)
             (L : TashkinovHierarchy corr.replacementETT baseU)
             (goodU : GoodHierarchy L),
             L.dividerCount < K.dividerCount →
-            2 * corr.replacementETT.rounds + 11 ≤
-              (TreeMissingColors sigma
+            2 * corr.replacementETT.rounds + 11 ≤ (TreeMissingColors sigma
                 (corr.replacementETT.series.data.tree
                   (Fin.last corr.replacementETT.rounds).castSucc)).card →
-            TreeColorSetMinusClosed G sigma U
-              ((HierarchyTerminalStoredColors L).biUnion
+            TreeColorSetMinusClosed G sigma U ((HierarchyTerminalStoredColors L).biUnion
                 (goodU.gamma (Fin.last L.dividerCount))) →
-            ∀ (c d : Fin k), c ≠ d →
-              c ∈ TreeMissingColors sigma U →
+            ∀ (c d : Fin k), c ≠ d → c ∈ TreeMissingColors sigma U →
               TreeColorSetClosed G sigma U {c} →
-              ∀ (u₁ v₁ u₂ v₂ : V)
-                (Q₁ : (TwoColorIncidenceGraph G sigma c d).Walk
+              ∀ (u₁ v₁ u₂ v₂ : V) (Q₁ : (TwoColorIncidenceGraph G sigma c d).Walk
                   (Sum.inl u₁) (Sum.inl v₁))
-                (Q₂ : (TwoColorIncidenceGraph G sigma c d).Walk
-                  (Sum.inl u₂) (Sum.inl v₂)),
+                (Q₂ : (TwoColorIncidenceGraph G sigma c d).Walk (Sum.inl u₂) (Sum.inl v₂)),
                 TreeExitPath U sigma c d u₁ v₁ Q₁ →
                 TreeExitPath U sigma c d u₂ v₂ Q₂ →
                 (∀ x, x ∈ Q₁.support → x ∉ Q₂.support) →
                 u₁ ≠ u₂ → False) ∧
-        (b ∈ TreeMissingColors psi T' ∨
-          (b ∉ TreeMissingColors psi T' ∧
-            ∃ (a₃ b₃ : V)
-              (P₃ : (TwoColorIncidenceGraph G psi a b).Walk
-                (Sum.inl a₃) (Sum.inl b₃)) (f₃ : E),
+        (b ∈ TreeMissingColors psi T' ∨ (b ∉ TreeMissingColors psi T' ∧ ∃ (a₃ b₃ : V)
+              (P₃ : (TwoColorIncidenceGraph G psi a b).Walk (Sum.inl a₃) (Sum.inl b₃)) (f₃ : E),
               TreeExitPath T' psi a b a₃ b₃ P₃ ∧
               (∀ x, x ∈ P₁.support → x ∉ P₃.support) ∧
               (∀ x, x ∈ P₂.support → x ∉ P₃.support) ∧
@@ -147,9 +122,7 @@ lemma Step1ExitLegGlobalMinimum {V E : Type*}
                   G k e0 other sigma U),
                 IsProperEdgeColoring G sigma →
                 IsOneEdgeUncolored sigma e0 →
-                StableColoring
-                  (other.series.data.tree
-                    (Fin.last other.rounds).castSucc)
+                StableColoring (other.series.data.tree (Fin.last other.rounds).castSucc)
                   (TashkinovStoredColors other.series.data
                     (Fin.last other.rounds)) psi sigma →
                 MaximumProperty corr.replacementETT →
@@ -221,9 +194,7 @@ lemma Step1ExitLegGlobalMinimum {V E : Type*}
           (Fin.last M.selected.hierarchy.dividerCount)) {theta} ∧
       TreeColorSetClosed G M.selected.phi M.selected.T {theta} := by
     by_cases hzero : M.selected.hierarchy.dividerCount = 0
-    · by_cases hparallel :
-          M.selected.ett.series.data.kind
-              (Fin.last M.selected.ett.rounds) =
+    · by_cases hparallel : M.selected.ett.series.data.kind (Fin.last M.selected.ett.rounds) =
             some TashkinovExtensionKind.PE
       · exact Step1ExitLegThetaZeroParallel G k e0 ett.rounds
           H.dividerCount M.selected hzero hparallel

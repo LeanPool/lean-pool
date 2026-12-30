@@ -127,7 +127,7 @@ theorem inj_disk (hp : IsLocalHomeomorph p) (hJ : InjOn p (g '' sphere 0 1))
     (convex_ball (0 : ℂ) 1).isPreconnected.image _ g.continuous.continuousOn
   have hN : N = ∅ := by
     by_contra hne
-    obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.2 hne
+    obtain ⟨x, hx⟩ := ne_empty_iff_nonempty.1 hne
     have h1 : D ⊆ N :=
       hpre.subset_of_closure_inter_subset hNo ⟨x, hx.1, hx⟩
         (by
@@ -293,7 +293,7 @@ lemma exists_sq :
   · have e := h.injective e
     exact Prod.ext (Subtype.ext (congrArg re e)) (Subtype.ext (congrArg im e))
   · rw [← h2]; ext w; constructor
-    · rintro ⟨z, rfl⟩; exact mem_image_of_mem _ ⟨z.1.2, z.2.2⟩
+    · rintro ⟨z, rfl⟩; exact mem_image_of_mem _ ⟨z.1.property, z.2.property⟩
     · rintro ⟨z, hz, rfl⟩; exact ⟨(⟨z.re, hz.1⟩, ⟨z.im, hz.2⟩), rfl⟩
   · rw [← h1, h.injective.mem_set_image]; rfl
 

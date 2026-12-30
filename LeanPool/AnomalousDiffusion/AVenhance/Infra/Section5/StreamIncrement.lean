@@ -33,7 +33,7 @@ theorem StreamIncrement.psi_zero_of_not_odd (m : ℕ) (k : ℤ) (x : Vec 2)
 
 theorem StreamIncrement.tsum_eq_odd_subtype_of_even_zero (f : ℤ → ℝ)
     (hzero : ∀ k : ℤ, ¬ Odd k → f k = 0) :
-    (∑' k : ℤ, f k) = ∑' k : {k : ℤ // Odd k}, f k.1 := by
+    (∑' k : ℤ, f k) = ∑' k : {k : ℤ // Odd k}, f k.val := by
   have hindicator : Set.indicator {k : ℤ | Odd k} f = f := by
     funext k
     by_cases hk : Odd k
@@ -42,7 +42,7 @@ theorem StreamIncrement.tsum_eq_odd_subtype_of_even_zero (f : ℤ → ℝ)
   calc
     (∑' k : ℤ, f k) = ∑' k : ℤ, Set.indicator {k : ℤ | Odd k} f k := by
       exact congrArg (fun g : ℤ → ℝ => ∑' k : ℤ, g k) hindicator.symm
-    _ = ∑' k : {k : ℤ // Odd k}, f k.1 := (tsum_subtype _ _).symm
+    _ = ∑' k : {k : ℤ // Odd k}, f k.val := (tsum_subtype _ _).symm
 
 /-- The recursive increment of `Φ_m` is exactly the odd-mode
 corrector coefficient `ψTilde_m`. -/
@@ -61,7 +61,7 @@ theorem streamSeq_increment_eq_psiTilde (hΦ : IsStreamSeq I Φ) (m : ℕ)
   have hoddSum :
       (∑' k : ℤ, I.nextStreamTerm m (Φ (m - 1)) hprev t x k) =
         ∑' k : {k : ℤ // Odd k},
-          I.nextStreamTerm m (Φ (m - 1)) hprev t x k.1 :=
+          I.nextStreamTerm m (Φ (m - 1)) hprev t x k.val :=
     StreamIncrement.tsum_eq_odd_subtype_of_even_zero _ hzero
   rw [hnextPoint, hoddSum]
   dsimp [psiTilde, Ingredients.nextStreamTerm, Ingredients.xFlowInv]

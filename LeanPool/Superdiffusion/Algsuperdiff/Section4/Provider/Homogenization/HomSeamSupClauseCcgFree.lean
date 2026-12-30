@@ -79,11 +79,11 @@ def RecutCoreSupplyFluxSupClauseAt (M : ABKModel d) (m : ℤ)
           (∀ x ∈ openCubeSet (originCube d m), G x = u.grad x - v.grad x) →
           CoarseGrainingSupMultiscale (originCube d m) (homK M)
             Ccg (homS M) (homS M / 4)
-            (recutOrderTop : FractionalOrder).1 (recutExponent d hd1).exponent.toReal
+            (recutOrderTop : FractionalOrder).val (recutExponent d hd1).exponent.toReal
             ((Annealed.sigmaBar M m : ℝ))
-            (recutPinnedE1Flux M L omega m (homK M) (Annealed.sigmaBar M m).2
+            (recutPinnedE1Flux M L omega m (homK M) (Annealed.sigmaBar M m).property
               (recutOrderBase M hlog))
-            (recutPinnedE2Flux M L omega m (homK M) (Annealed.sigmaBar M m).2
+            (recutPinnedE2Flux M L omega m (homK M) (Annealed.sigmaBar M m).property
               (recutOrderBase M hlog))
             (recutPinnedDg m recutOrderTop (recutExponent d hd1) g)
             (printedLocalEnergy (fluxCorrectedCoeffOn M L m (originCube d m) omega) u)
@@ -304,7 +304,7 @@ theorem seamBundleOfRegularityHalfSupGradBudget_of_supplyAt (d : ℕ) [NeZero d]
   filter_upwards [hsupF, hfin] with omega hsupplyOmega hfinOmega
   exact spineDatumCoarseGrainingRecutFluxAtHalfSupGrad_of_core_pinned hd M Cgap
     (seamEnlargedY M m Ctop (homMinimalScaleFactor (1 - homAlpha M) X)) m
-    (homSeamBase M hs) (Annealed.sigmaBar M m).2 (hCcg0 M) (hCcgDom M) omega
+    (homSeamBase M hs) (Annealed.sigmaBar M m).property (hCcg0 M) (hCcgDom M) omega
     (spineDatumRecutCoreFluxAtHalfSupGrad_of_supply hd1 M
       (seamEnlargedY M m Ctop (homMinimalScaleFactor (1 - homAlpha M) X)) m hs (hCcg0 M)
       omega hlog hgamma1 hCgap (hCen0 M hlog) hfinOmega hKabsC hsupplyOmega)

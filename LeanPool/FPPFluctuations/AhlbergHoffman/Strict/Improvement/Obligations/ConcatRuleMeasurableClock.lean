@@ -56,11 +56,11 @@ theorem concatRule_measurable_clock (m : ℕ) (hm : 1 ≤ m) (z : ℤ × ℤ) (h
     (hrule : ∀ ω : Config, ∃ S : ℤ → ℤ, S 0 = 0 ∧
       (∀ k : ℤ, S (k + 1) = S k + ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℤ)) ∧
       (∀ (k : ℤ) (j : ℕ), j ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length →
-        (rule ω).1.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
+        (rule ω).val.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
       (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-        (rule ω).1.2 u =
+        (rule ω).val.2 u =
           ((k : ℝ) + (u - S k) / ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℝ)) / m)) :
-    Measurable (fun ω : Config => (rule ω).1.2) := by
+    Measurable (fun ω : Config => (rule ω).val.2) := by
   classical
   obtain ⟨m', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hm)
   choose S hzero hstep _hvertices hclock using hrule
@@ -78,6 +78,6 @@ theorem concatRule_measurable_clock (m : ℕ) (hm : 1 ≤ m) (z : ℤ × ℤ) (h
     obtain ⟨k, ha, hb⟩ := ConcatRuleClockAux.exists_label_Ico (S ω) hgrow u
     exact ⟨k, ha, hb.le⟩
   exact ConcatRuleMeasurableClockAux.measurable_eval S L
-    (fun ω => (rule ω).1.2) (m' + 1) hS hL hcover hclock
+    (fun ω => (rule ω).val.2) (m' + 1) hS hL hcover hclock
 
 end AhlbergHoffman.Strict.Improvement

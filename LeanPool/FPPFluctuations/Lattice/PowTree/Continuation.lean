@@ -153,7 +153,7 @@ theorem powTree_abs_near_from_upper
     integral_passageTime_sub_timeConstant_bounds F ⟨hexp, hzero⟩
   have hZ₀ : 0 ≤ ∫ ω, Z ω ∂P := by
     have hh := (hmean P hP μ hμ x z hxz).1
-    have hnorm : powTangent μ t (point z - point x) ≤ μ.1 (point z - point x) := by
+    have hnorm : powTangent μ t (point z - point x) ≤ μ.val (point z - point x) := by
       dsimp only [z, x]
       rw [powTree_point_vtx_sub, Int.cast_mul, Int.cast_ofNat, Int.cast_natCast, Int.cast_zero,
         sub_zero]

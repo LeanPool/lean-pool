@@ -18,6 +18,21 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
+private theorem split_common_cut_before_guard {α : Type*} (head start : Bool → List α)
+    (common guard suffix : List α) (hcut : ∀ t, head t ++ suffix = start t ++ common)
+    (hlen : (start false ++ guard).length ≤ (head false).length) (hguard : guard <+: common) :
+    ∃ before, ∀ t, head t = start t ++ guard ++ before := by
+  have hp : start false ++ guard <+: head false ++ suffix := by
+    rw [hcut false]
+    obtain ⟨tail, rfl⟩ := hguard
+    exact ⟨tail, List.append_assoc _ _ _⟩
+  obtain ⟨before, hbefore⟩ := List.prefix_of_prefix_length_le hp (List.prefix_append _ _) hlen
+  have hcommon : common = guard ++ before ++ suffix := by
+    apply List.append_cancel_left (as := start false)
+    simpa only [← hbefore, List.append_assoc] using (hcut false).symm
+  refine ⟨before, fun t => List.append_cancel_right (bs := suffix) ?_⟩
+  simpa only [hcommon, List.append_assoc] using hcut t
+
 /-- The left original guard survives the nonedge right turn. Actual original
 bridge cuts and maximal order construct its common before piece. The right
 turn constructs the common after piece, even when its terminal body extends.
@@ -103,17 +118,13 @@ theorem rank_certification_right_neighbour_own_complement_eq
     simpa only [List.append_assoc] using hJword.symm.trans hIword
   have hBeforeLength : ((familyOcc ∅ (i false)).1 ++ (List.replicate 15 a.toWord).flatten ++
       (List.replicate 15 a.toWord).flatten).length ≤ (familyOcc ∅ (j false)).1.length := by
-    obtain ⟨KJ, hFracJ⟩ := (hFamily.stage ∅).fractional (j false) (hactive _)
-    have he := ((show IsMaximalRankOccurrence _ _ _ _ _ _ from (hFamily.stage ∅).maximal (i false)
-        (hactive _)).end_le_start_add_sixteen
-      m n hm hn hbound r hr hprev (words ∅)
-      (familyOcc ∅ (i false)).1 (familyOcc ∅ (i false)).2.1 (familyOcc ∅ (i false)).2.2
-      (familyOcc ∅ (j false)).1 (familyOcc ∅ (j false)).2.1 (familyOcc ∅ (j false)).2.2
+    have he := (ordered_fractional_marks_end_bound hm hn hbound hr hprev
+      ((hFamily.stage ∅).maximal (i false) (hactive _))
       ((hFamily.stage ∅).maximal (j false) (hactive _))
-      (familyRoots ∅ (i false)) (familyRoots ∅ (j false))
-      ((hFamily.stage ∅).relator (i false) (hactive _)) ((hFamily.stage ∅).relator (j false)
-          (hactive _))
-      KI KJ hFracI hFracJ (hFamily.ordered (hij false))).1
+      ((hFamily.stage ∅).relator (i false) (hactive _))
+      ((hFamily.stage ∅).relator (j false) (hactive _))
+      ((hFamily.stage ∅).fractional (i false) (hactive _))
+      ((hFamily.stage ∅).fractional (j false) (hactive _)) (hFamily.ordered (hij false))).1
     rw [hBodyI false, hRootI false] at he
     simp only [List.length_append, PowerRemainder.length_flatten_replicate]
     omega
@@ -121,29 +132,14 @@ theorem rank_certification_right_neighbour_own_complement_eq
       (List.replicate 16 d.toWord).flatten = (List.replicate 15 d.toWord).flatten ++ d.toWord := by
     rw [show 16 = 15 + 1 from rfl, List.replicate_add, List.flatten_append,
       List.replicate_one, List.flatten_singleton]
-  have hPreOuter : (familyOcc ∅ (i false)).1 ++ (List.replicate 15 a.toWord).flatten ++
-      (List.replicate 15 a.toWord).flatten <+:
-        (familyOcc ∅ (j false)).1 ++ (List.replicate 31 b.toWord).flatten :=
-    ⟨a.toWord ++ leftFacing ++ bridgeLeft, by
-      simpa only [huGuard, hSplit, List.append_assoc] using (hOriginalCut false).symm⟩
-  obtain ⟨before, hbefore⟩ := List.prefix_of_prefix_length_le hPreOuter
-    (List.prefix_append (familyOcc ∅ (j false)).1 (List.replicate 31 b.toWord).flatten)
-        hBeforeLength
-  have hCommonBefore : u ++ bridgeLeft = (List.replicate 15 a.toWord).flatten ++
-      (List.replicate 15 a.toWord).flatten ++ before ++ (List.replicate 31 b.toWord).flatten := by
-    apply List.append_cancel_left (as := (familyOcc ∅ (i false)).1)
-    simpa only [← hbefore, List.append_assoc] using (hOriginalCut false).symm
-  have hBefore (t : Bool) : (familyOcc ∅ (j t)).1 = (familyOcc ∅ (i t)).1 ++
-      (List.replicate 15 a.toWord).flatten ++ (List.replicate 15 a.toWord).flatten ++ before := by
-    apply List.append_cancel_right (bs := (List.replicate 31 b.toWord).flatten)
-    simpa only [hCommonBefore, List.append_assoc] using hOriginalCut t
-  have hLeftNonempty (t : Bool) : (familyOcc ∅ (j t)).1 ≠ [] := by
-    have ho := hFamily.ordered (hij t)
-    change (familyOcc ∅ (i t)).1.length < (familyOcc ∅ (j t)).1.length at ho
-    intro he
-    rw [he] at ho
-    simp only [List.length_nil] at ho
-    omega
+  obtain ⟨before, hBefore⟩ := split_common_cut_before_guard
+    (fun t => (familyOcc ∅ (j t)).1) (fun t => (familyOcc ∅ (i t)).1)
+    (u ++ bridgeLeft) _ (List.replicate 31 b.toWord).flatten
+    (fun t => by simpa only [List.append_assoc] using hOriginalCut t)
+    (by simpa only [List.append_assoc] using hBeforeLength)
+    ⟨a.toWord ++ leftFacing ++ bridgeLeft, by rw [huGuard, hSplit]; simp only [List.append_assoc]⟩
+  have hLeftNonempty (t : Bool) : (familyOcc ∅ (j t)).1 ≠ [] :=
+    List.length_pos_iff.mp ((Nat.zero_le _).trans_lt (hFamily.ordered (hij t)))
   have hUpperK (t : Bool) : (familyOcc ∅ (k t)).2.1.length ≤ (n - 123) * c.toWord.length := by
     simpa only [← (hFamily.stage ∅).period_length (k t) (hactive _), hRootK t]
       using hNarrow (k t)
@@ -158,7 +154,7 @@ theorem rank_certification_right_neighbour_own_complement_eq
   let S := fun t => ({k t} : Finset (Fin J))
   let U := (List.replicate 31 b.toWord).flatten ++ (List.replicate 16 b.toWord).flatten ++
       targetRight
-  have hj (t : Bool) : j t ∉ S t := by simpa only [S, Finset.mem_singleton] using hjkNe t
+  have hj (t : Bool) : j t ∉ S t := Finset.notMem_singleton.mpr (hjkNe t)
   have hOldJ (t : Bool) := ((hSigned.side (S t) (j t)).unprocessed (hj t)).1
   have hSourceBody (t : Bool) : (familyOcc (S t) (j t)).2.1 = U := by
     simpa only [← hOldJ t] using hBody t
@@ -199,19 +195,11 @@ theorem rank_certification_right_neighbour_own_complement_eq
       (List.replicate 31 b.toWord).flatten ++ (List.replicate 16 b.toWord).flatten)
     simpa only [hSourceBody t, U, List.append_assoc] using hw.symm.trans (hWordFromJ t)
   have hRightLength : targetRight.length ≤ rightMiddle.length := by
-    obtain ⟨H, hH⟩ := (hSigned.side (S false) (j false)).fractional
-    obtain ⟨G, hG⟩ := (hSigned.side (S false) (k false)).fractional
-    have he := ((show IsMaximalRankOccurrence _ _ _ _ _ _ from (hSigned.side (S false)
-        (j false)).maximal).end_le_start_add_sixteen
-      m n hm hn hbound r hr hprev (words (S false))
-      (signedOcc (S false) (j false)).1 (signedOcc (S false) (j false)).2.1 (signedOcc (S false)
-          (j false)).2.2
-      (signedOcc (S false) (k false)).1 (signedOcc (S false) (k false)).2.1 (signedOcc (S false)
-          (k false)).2.2
-      (hSigned.side (S false) (k false)).maximal (signedRoots (S false) (j false))
-      (signedRoots (S false) (k false)) (hSigned.side (S false) (j false)).relator
-      (hSigned.side (S false) (k false)).relator H G hH hG (hSigned.ordered (S false)
-          (hjk false))).2
+    have he := (ordered_fractional_marks_end_bound hm hn hbound hr hprev
+      (hSigned.side (S false) (j false)).maximal (hSigned.side (S false) (k false)).maximal
+      (hSigned.side (S false) (j false)).relator (hSigned.side (S false) (k false)).relator
+      (hSigned.side (S false) (j false)).fractional (hSigned.side (S false) (k false)).fractional
+      (hSigned.ordered (S false) (hjk false))).2
     rw [(hSigned.side (S false) (k false)).period_length, ← hcLen false, hOldJ false,
       hSourceBody false] at he
     have hc := congrArg List.length (hRightCut false)
@@ -230,8 +218,7 @@ theorem rank_certification_right_neighbour_own_complement_eq
       (List.replicate 16 c⁻¹.toWord).flatten ++ rightTail t ++ (signedOcc (S t) (k t)).2.2 := by
     apply List.append_cancel_left (as := targetRight)
     simpa only [← hafter, List.append_assoc] using hTailWord t
-  have hactiveJ (t : Bool) : j t ∈ Finset.univ \ S t :=
-    Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hj t⟩
+  have hactiveJ (t : Bool) := Finset.mem_sdiff.mpr ⟨Finset.mem_univ (j t), hj t⟩
   let ownRoot := familyRoots (S false) (j false)
   have hOwnRoot (t : Bool) : familyRoots (S t) (j t) = ownRoot := by
     obtain ⟨K₀, h₀⟩ := (hFamily.stage (S false)).fractional (j false) (hactiveJ false)

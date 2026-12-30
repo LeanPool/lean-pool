@@ -39,7 +39,7 @@ private theorem coordinateDerivative_flux_test (Q : Fin n → H¹(Ω)) (F : H¹(
         ⟪wkpCoordinateCLM (singleDerivIndex n k) F,
           baseCoordCLM (testFunctionToH10 φ)⟫ := by
   let ψ := φ.iteratedPartialDeriv [k]
-  have hψ : ψ.1.toFun = ∂[k] φ.1.toFun := rfl
+  have hψ : ψ.val.toFun = ∂[k] φ.val.toFun := rfl
   have htest := hweak (testFunctionToH10 ψ)
   simp only [inner_deriv_testFunction_data_eq_integral,
     inner_base_testFunction_eq_integral] at htest ⊢
@@ -48,31 +48,31 @@ private theorem coordinateDerivative_flux_test (Q : Fin n → H¹(Ω)) (F : H¹(
     simpa only [firstDerivIndex_one, wkpBaseCoordinateCLM_apply, wkpCoordinateCLM_apply] using
       F.property.hasWeakDerivativeOn_first (by norm_num) k
   have hfTest :
-      (∫ x, wkpBaseCoordinateCLM F x * ψ.1.toFun x ∂domainMeasure n Ω) =
-        -(∫ x, wkpCoordinateCLM (singleDerivIndex n k) F x * φ.1.toFun x
+      (∫ x, wkpBaseCoordinateCLM F x * ψ.val.toFun x ∂domainMeasure n Ω) =
+        -(∫ x, wkpCoordinateCLM (singleDerivIndex n k) F x * φ.val.toFun x
           ∂domainMeasure n Ω) := by
     simpa only [hψ, iteratedPartialDeriv, List.length_cons, List.length_nil,
-      zero_add, pow_one, neg_one_mul] using hf φ.1 φ.2
+      zero_add, pow_one, neg_one_mul] using hf φ.val φ.property
   have hfluxTest (i : Fin n) :
-      (∫ x, wkpBaseCoordinateCLM (Q i) x * (∂[i] ψ.1.toFun) x
+      (∫ x, wkpBaseCoordinateCLM (Q i) x * (∂[i] ψ.val.toFun) x
         ∂domainMeasure n Ω) =
       -(∫ x, wkpCoordinateCLM (singleDerivIndex n k) (Q i) x *
-        (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) := by
+        (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) := by
     have hQi : HasWeakDerivativeOn Ω [k]
         (wkpBaseCoordinateCLM (Q i))
         (wkpCoordinateCLM (singleDerivIndex n k) (Q i)) := by
       simpa only [firstDerivIndex_one, wkpBaseCoordinateCLM_apply, wkpCoordinateCLM_apply] using
         (Q i).property.hasWeakDerivativeOn_first (by norm_num) k
     have hcomm :
-        ∂[i] ψ.1.toFun =
-          iteratedPartialDeriv [k] (φ.iteratedPartialDeriv [i]).1.toFun := by
+        ∂[i] ψ.val.toFun =
+          iteratedPartialDeriv [k] (φ.iteratedPartialDeriv [i]).val.toFun := by
       rw [hψ, TestFunctionOn.iteratedPartialDeriv_toFun]
       simpa only [iteratedPartialDeriv, TestFunction.toFun_eq_coe]
-        using iteratedPartialDeriv_congr_perm_smooth φ.1.contDiff (List.Perm.swap k i [])
+        using iteratedPartialDeriv_congr_perm_smooth φ.val.contDiff (List.Perm.swap k i [])
     rw [hcomm]
     simpa only [TestFunctionOn.iteratedPartialDeriv_toFun, iteratedPartialDeriv,
       List.length_cons, List.length_nil, zero_add, pow_one, neg_one_mul]
-      using hQi (φ.iteratedPartialDeriv [i]).1 (φ.iteratedPartialDeriv [i]).2
+      using hQi (φ.iteratedPartialDeriv [i]).val (φ.iteratedPartialDeriv [i]).property
   rw [hfTest] at htest
   simp_rw [hfluxTest] at htest
   exact neg_injective (by simpa only [Finset.sum_neg_distrib] using htest)

@@ -9,6 +9,7 @@ public import LeanPool.FiniteRamsey.RamseyNumber
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import LeanPool.CGMS.Ramsey.BiasedFirstMoment
 import Mathlib.Data.Nat.Choose.Cast
+import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # A biased first-moment lower bound for Ramsey numbers
@@ -55,7 +56,7 @@ namespace SimpleGraph
 /-- The `TwoColoring` read off a biased colouring: an edge is red if its value is below `a`. -/
 private noncomputable def biasedColoring {n M : ℕ} (a : ℕ) (ω : Sym2 (Fin n) → Fin M) :
     TwoColoring (Fin n) :=
-  fun e => decide ((ω e.1 : ℕ) < a)
+  fun e => decide ((ω e.val : ℕ) < a)
 
 private theorem biasedColoring_adj_true {n M a : ℕ} {ω : Sym2 (Fin n) → Fin M} {x y : Fin n} :
     ((biasedColoring a ω).labelGraph true).Adj x y ↔ x ≠ y ∧ (ω s(x, y) : ℕ) < a := by

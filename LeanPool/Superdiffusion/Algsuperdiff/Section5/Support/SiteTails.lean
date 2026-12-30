@@ -99,7 +99,7 @@ theorem measureReal_shellExcessEvent_le (M : ABKModel d) {C0 ep : ℝ}
   set y : Vec d := rescaledLatticePoint n z with hy
   set Xf : Cutoff.CutoffSample d → ℝ := fun omega =>
     Section4.Support.shellW1InfGradNorm n
-      (ShellField.translate y (omega.1 (n + (L : ℤ)))) with hXf
+      (ShellField.translate y (omega.val (n + (L : ℤ)))) with hXf
   set A : ℝ := (3 : ℝ) ^ (-n) * Real.rpow 3 ((M.gamma - 1) * ((n + (L : ℤ) : ℤ) : ℝ))
     with hA
   set t : ℝ := C0 * ep * (Real.sqrt M.gamma)⁻¹ *

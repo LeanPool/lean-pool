@@ -44,14 +44,14 @@ its scalar renewal mass. -/
 theorem sum_wordFirstBlockKernel {h : ℕ} (β : ℝ) (α : CollisionPair h)
     (s r : ℕ) (x : LatticeConfiguration h) :
     (∑ v ∈ collisionWordConfigurationEndpointSet (s + r) x, wordFirstBlockKernel β α s r x v) =
-      srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+      srwKernel (2 * s) (x α.val.2 - x α.val.1) *
         (sigmaSq β * Renewal.renewalMass
           (fun k => sigmaSq β * Renewal.returnWeight k) r) :=
   sum_free_run_total_mass β α s r x
 
 /-- The first-block kernel factors over any selected set containing its collision. -/
 theorem wordFirstBlockKernel_subset_factor {h : ℕ} (S : Finset (Fin h))
-    (β : ℝ) (α : CollisionPair h) (h₁ : α.1.1 ∈ S) (h₂ : α.1.2 ∈ S)
+    (β : ℝ) (α : CollisionPair h) (h₁ : α.val.1 ∈ S) (h₂ : α.val.2 ∈ S)
     (s r : ℕ) (x v : LatticeConfiguration h) :
     wordFirstBlockKernel β α s r x v =
       wordFirstBlockKernel β (Tsai.collisionPairWithin S α h₁ h₂) s r

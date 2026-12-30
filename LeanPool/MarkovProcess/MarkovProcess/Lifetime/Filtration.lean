@@ -43,7 +43,7 @@ noncomputable def canonicalFiltration :
     MeasurableSpace.comap (coordinate (α := alpha) s) inferInstance
   mono' t u htu := by
     refine iSup_le fun s ↦ ?_
-    exact le_iSup_of_le (⟨s.1, s.2.trans htu⟩ : Set.Iic u) le_rfl
+    exact le_iSup_of_le (⟨s.val, s.property.trans htu⟩ : Set.Iic u) le_rfl
   le' t := iSup_le fun s ↦ (measurable_coordinate s).comap_le
 
 /-- The time-`t` coordinate is measurable for the canonical filtration at time `t`. -/

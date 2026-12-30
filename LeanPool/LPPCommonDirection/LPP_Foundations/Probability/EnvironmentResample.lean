@@ -43,7 +43,7 @@ theorem environmentLaw_map_update (μ : Measure ℝ) [IsProbabilityMeasure μ]
   apply Measure.eq_infinitePi
   intro s t ht
   rw [Measure.map_apply (measurable_environment_update v)
-    (MeasurableSet.pi s.countable_toSet (fun i _ => ht i))]
+    (MeasurableSet.pi s.countable_toSet (fun i hi => ht i hi))]
   have hpre :
       (fun p : ℝ × Environment => Function.update p.2 v p.1) ⁻¹' Set.pi (↑s) t =
         (if v ∈ s then t v else Set.univ) ×ˢ Set.pi (↑(s.erase v)) t := by
@@ -66,7 +66,7 @@ theorem environmentLaw_map_update (μ : Measure ℝ) [IsProbabilityMeasure μ]
   rw [hpre, Measure.prod_prod]
   change μ (if v ∈ s then t v else Set.univ) *
     Measure.infinitePi (fun _ : Lattice => μ) (Set.pi (↑(s.erase v)) t) = _
-  rw [Measure.infinitePi_pi _ (fun i _ => ht i)]
+  rw [Measure.infinitePi_pi _ (s := s.erase v) (fun i hi => ht i (Finset.mem_of_mem_erase hi))]
   by_cases hv : v ∈ s
   · rw [ite_eq_left hv]
     exact Finset.mul_prod_erase s (fun i => μ (t i)) hv

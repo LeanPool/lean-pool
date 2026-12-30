@@ -718,9 +718,8 @@ theorem Net.Linear.stepE_interact
   set Γ := Δ + W₁ with hΓ
   have e₁ : (Simulation.pairVar F α β ::ₘ Δ) + W₁ = s(Term.app α xs, Term.app β ys) ::ₘ Γ :=
     Multiset.cons_add _ _ _
-  have mem₁ : ∀ y ∈ Net.vars (s(Term.app α xs, Term.app β ys) ::ₘ Γ),
-      y ∈ Net.vars (s(Term.app α as, Term.app β bs) ::ₘ Δ) ∨
-        y ∈ Simulation.ports F (S.arity α) (S.arity β) := fun y hy =>
+  have mem₁ : ∀ y ∈ Net.vars (s(Term.app α xs, Term.app β ys) ::ₘ Γ), y ∈ Net.vars (s(Term.app α
+      as, Term.app β bs) ::ₘ Δ) ∨ y ∈ Simulation.ports F (S.arity α) (S.arity β) := fun y hy =>
     Simulation.mem_vars_expand (by rw [e₁]; exact hy)
   rw [e₁] at hlin₁ E₁
   have hB₁ : Net.Below F' (s(Term.app α xs, Term.app β ys) ::ₘ Γ) := fun y hy => by
@@ -764,13 +763,11 @@ theorem Net.Linear.stepE_interact
     rw [Net.vars_cons]; exact Multiset.mem_add.2 (Or.inr hy))
   have Ea := Simulation.equiv_contract_inst r hrl (B := F') (as := xs) (bs := ys) (Δ := Γ) f
     (fun i => by simp only [xs, Term.below_var]; omega)
-    (fun j => by simp only [ys, Term.below_var]; omega) hΓB
-    (hM₃.cast (add_assoc _ _ _).symm)
+    (fun j => by simp only [ys, Term.below_var]; omega) hΓB (hM₃.cast (add_assoc _ _ _).symm)
   have Eb := Simulation.equiv_contract_inst r hrl (B := F) (as := as) (bs := bs) (Δ := Δ) f
     has hbs hΔ (hM₂.cast (add_assoc _ _ _).symm)
-  have EM : Equiv (r.inst xs' ys' f + (Γ + W₃)) (r.inst as bs f + Δ) :=
-    (Equiv.of_eq (add_assoc _ _ _).symm).trans
-      (Ea.trans ((Equiv.of_eq (add_assoc _ _ _).symm).trans Eb))
+  have EM : Equiv (r.inst xs' ys' f + (Γ + W₃)) (r.inst as bs f + Δ) := (Equiv.of_eq (add_assoc _
+    _ _).symm).trans (Ea.trans ((Equiv.of_eq (add_assoc _ _ _).symm).trans Eb))
   -- texts
   obtain ⟨LΓ, hLΓ⟩ := Net.exists_ofList Γ
   obtain ⟨Lr, hLr⟩ := Net.exists_ofList r.net
@@ -793,9 +790,8 @@ theorem Net.Linear.stepE_interact
   have hL₁ : s(Term.app α xs, Term.app β ys) ::ₘ Γ =
       Net.ofList ((Term.app α xs, Term.app β ys) :: LΓ) := by
     rw [Net.ofList_cons, ← hLΓ]
-  have hG₁ : Net.HasGraph (s(Term.app α xs, Term.app β ys) ::ₘ Γ) G₁ :=
-    ⟨_, 0, hL₁, by rw [hraw₁, ← hZK]; exact Graph.contracts_union_left Z hKc,
-      fun x => (hG₁c x).trans_le (hK1 x)⟩
+  have hG₁ : Net.HasGraph (s(Term.app α xs, Term.app β ys) ::ₘ Γ) G₁ := ⟨_, 0, hL₁, by
+    rw [hraw₁, ← hZK]; exact Graph.contracts_union_left Z hKc, fun x => (hG₁c x).trans_le (hK1 x)⟩
   have hG₁wf := hG₁.wf
   -- the names of `K` are names of the expanded net
   have hKn : ∀ y, End.name y ∈ K.wires.bind Graph.wireEnds →
@@ -810,8 +806,7 @@ theorem Net.Linear.stepE_interact
   -- the interaction on `G₁`
   let g : Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal → ℕ :=
     Sum.elim (fun i => F' + i) (Sum.elim (fun j => F' + S.arity α + j) f)
-  have hg : Function.Injective g :=
-    injective_port_names hf (fun w => (hfF w).trans_le (by omega))
+  have hg : Function.Injective g := injective_port_names hf (fun w => (hfF w).trans_le (by omega))
   have hgW : ∀ w, End.name (g w) ∉ K.wires.bind Graph.wireEnds := by
     intro w hm
     have := hKn _ hm
@@ -834,12 +829,10 @@ theorem Net.Linear.stepE_interact
   let R'' : Graph S ℕ := ⟨R.cells.map (Prod.map id id), R.wires.map (Sym2.map (End.map id g)),
     R.loops⟩
   obtain ⟨H, hH, hH1⟩ := Graph.exists_contracts ((K.mapEnd cut).union R'')
-  have hInt : Graph.Interact I G₁ H :=
-    Graph.Interact.mk 0 1 α β K.cells K.wires K.loops r hr R hR id (Set.injOn_id _) hσG g hg hgW
-      H hH hH1
+  have hInt : Graph.Interact I G₁ H := Graph.Interact.mk 0 1 α β K.cells K.wires K.loops r hr R hR
+    id (Set.injOn_id _) hσG g hg hgW H hH hH1
   -- a text of the result: the wires `F' + i = F + i`, then `Γ`, then the rule renamed by `g`
-  let Lp : List (ℕ × ℕ) :=
-    (List.ofFn fun i : Fin (S.arity α) => (F' + (i : ℕ), F + (i : ℕ))) ++
+  let Lp : List (ℕ × ℕ) := (List.ofFn fun i : Fin (S.arity α) => (F' + (i : ℕ), F + (i : ℕ))) ++
       List.ofFn fun j : Fin (S.arity β) => (F' + S.arity α + (j : ℕ), F + S.arity α + (j : ℕ))
   set LW : List (Term S ℕ × Term S ℕ) := Lp.map fun e => (var e.1, var e.2) with hLWdef
   let Lr' := Graph.renameList g Lr
@@ -885,9 +878,8 @@ theorem Net.Linear.stepE_interact
       (K₀.mapEnd cut).union R'' := by
     simp only [Graph.union, Graph.mapEnd, K₀, R'', hc0, Graph.raw_loops, Multiset.map_add, hWΓ,
       ← hAB, Prod.map_id, Multiset.map_id, zero_add, add_assoc]
-  have hQ : Relation.ReflTransGen Graph.Contract ((K₀.mapEnd cut).union R'')
-      ((K.mapEnd cut).union R'') :=
-    Graph.contracts_union_right (Graph.contracts_mapEnd (h := id) (fun x => rfl) hKc) R''
+  have hQ : Relation.ReflTransGen Graph.Contract ((K₀.mapEnd cut).union R'') ((K.mapEnd cut).union
+    R'') := Graph.contracts_union_right (Graph.contracts_mapEnd (h := id) (fun x => rfl) hKc) R''
   have hM₃G : Net.HasGraph (r.inst xs' ys' f + (Γ + W₃)) H := by
     refine ⟨LW ++ (LΓ ++ Lr'), 2, hMtext, ?_, hH1⟩
     rw [← hXQ] at hQ

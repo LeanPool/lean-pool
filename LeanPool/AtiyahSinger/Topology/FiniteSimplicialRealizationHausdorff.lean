@@ -49,7 +49,7 @@ theorem t2Space_toTop_of_finite (X : SSet.{u}) [X.Finite] : T2Space |X| := by
       (e A).symm ⟨j, x⟩ = SSet.toTop.map (Sigma.ι A j) x := by
     change (PreservesCoproduct.iso SSet.toTop A).inv
       ((TopCat.sigmaIsoSigma (fun j ↦ SSet.toTop.obj (A j))).inv ⟨j, x⟩) = _
-    rw [TopCat.sigmaIsoSigma_inv_apply, PreservesCoproduct.inv_hom]
+    rw [TopCat.sigmaIsoSigma_inv_apply, PreservesCoproduct.iso_inv]
     exact congrArg (fun f ↦ f x) (ι_comp_sigmaComparison SSet.toTop A j)
   have hstep (n : ℕ) (h : T2Space |(skeletonOfMono i n : SSet.{u})|) :
       T2Space |(skeletonOfMono i (n + 1) : SSet.{u})| := by

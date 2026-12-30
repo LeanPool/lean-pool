@@ -80,7 +80,7 @@ theorem int_nomeet_eventually_free_rectangle
       (∀ i ∈ D, ∀ j ∈ J, (N : ℝ) + |(i : ℝ)| + |(j : ℝ)| ≤ L * (n : ℕ)) →
       P {ω | ∃ i ∈ D, ∃ j ∈ J,
         B * ((n : ℕ) : ℝ) ^ (1 / 2 + η) <
-          |(passageTime ω (vtx 0 i) (vtx N j) : ℝ) - μ.1 (pt2 N ((j : ℝ) - i))|} ≤
+          |(passageTime ω (vtx 0 i) (vtx N j) : ℝ) - μ.val (pt2 N ((j : ℝ) - i))|} ≤
         ENNReal.ofReal ((D.card : ℝ) * J.card * Real.exp (-(((n : ℕ) : ℝ) ^ η))) := by
   obtain ⟨A, hA, ht⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨C, hC, hm⟩ := integral_passageTime_sub_timeConstant_bounds F hW
@@ -94,7 +94,7 @@ theorem int_nomeet_eventually_free_rectangle
   have hs' := zero_lt_one.trans_le hs
   have hv : 1 ≤ v := Real.one_le_rpow hs hη.le
   let E (i j : ℤ) := {ω : Config 1 | B * s ^ (1 / 2 + η) <
-    |(passageTime ω (vtx 0 i) (vtx N j) : ℝ) - μ.1 (pt2 N ((j : ℝ) - i))|}
+    |(passageTime ω (vtx 0 i) (vtx N j) : ℝ) - μ.val (pt2 N ((j : ℝ) - i))|}
   have hp (i) (hi : i ∈ D) (j) (hj : j ∈ J) : P (E i j) ≤ ENNReal.ofReal (Real.exp (-v)) := by
     let x := vtx 0 i
     let y := vtx N j
@@ -141,10 +141,10 @@ theorem int_nomeet_eventually_free_rectangle
     refine (measure_mono ?_).trans (ht P hP _ _ hxy v hv)
     intro ω hw
     change B * s ^ (1 / 2 + η) <
-      |(passageTime ω x y : ℝ) - μ.1 (pt2 N ((j : ℝ) - i))| at hw
+      |(passageTime ω x y : ℝ) - μ.val (pt2 N ((j : ℝ) - i))| at hw
     rw [← int_nomeet_point_sub N i j] at hw
     have ha := abs_sub_le (passageTime ω x y : ℝ)
-      (∫ ω', (passageTime ω' x y : ℝ) ∂P) (μ.1 (point y - point x))
+      (∫ ω', (passageTime ω' x y : ℝ) ∂P) (μ.val (point y - point x))
     rw [abs_of_nonneg (sub_nonneg.mpr hmean.1)] at ha
     change A * (Real.sqrt (R * v) + v) < _
     linarith only [ha, hw, hmean.2, herror]
@@ -166,7 +166,7 @@ theorem int_nomeet_eventually_strip_rounded
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hW : AssumptionW 1 F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (hC1 : IsC1HolderOnCircle μ (1 / 4))
     (h η : ℝ) (hh : 0 < h) (hη : 0 < η) (p : ℝ) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ n : ℕ+ in atTop, ∀ (t : ℝ), |t| ≤ 1 →

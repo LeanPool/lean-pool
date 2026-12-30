@@ -380,6 +380,14 @@ private theorem stronglyMeasurable_simpleCompensator {T u : ℝ}
       funext ω; rw [Set.Icc_eq_empty (not_le.mpr hu)]; simp
     rw [heq]; exact stronglyMeasurable_const
 
+private lemma max_min_eq_add_min_sub_min {s t : ℝ} (hst : s ≤ t) (p : ℝ) :
+    max s (min p t) = s + min p t - min p s := by
+  have min_eq : min s (min p t) = min p s := by
+    rw [min_comm s (min p t), min_assoc, min_eq_right hst]
+  have max_add := max_add_min s (min p t)
+  rw [min_eq] at max_add
+  linarith
+
 /-- **Simple-level quadratic-variation martingale.** For a simple integrand `G`
 (horizon `T > 0`) adapted to a filtration `ℱ` for which `W` is a Brownian
 motion, the compensated square
@@ -426,14 +434,6 @@ lemma martingale_simpleIntegral_sq_sub_compensator
           (le_refl T)
   have hAint (u : ℝ) := integrable_simpleCompensator (P := P) (u := u) G
   have hA_adapt (u : ℝ) := stronglyMeasurable_simpleCompensator (u := u) ℱ G h_adapt
-  -- the per-point clamp identity `(Δᵗ − Δˢ) = max s (min p t) − …`.
-  have hclamp : ∀ (s t : ℝ), s ≤ t → ∀ p : ℝ,
-      max s (min p t) = s + min p t - min p s := by
-    intro s t hst p
-    have h1 : min s (min p t) = min p s := by
-      rw [min_comm s (min p t), min_assoc, min_eq_right hst]
-    have h2 := max_add_min s (min p t)
-    rw [h1] at h2; linarith
   -- conditional martingale identity for `0 ≤ s ≤ t`, via set integrals.
   have hcond : ∀ s t : ℝ, 0 ≤ s → s ≤ t →
       P[(fun ω => (simpleIntegral W G t ω) ^ 2
@@ -523,7 +523,9 @@ lemma martingale_simpleIntegral_sq_sub_compensator
           setIntegral_eval_sq_Icc_clamped G ω, ← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl (fun i _ => ?_)
         rw [← sub_mul]; congr 1
-        rw [hclamp s t hst (G.partition i.succ), hclamp s t hst (G.partition i.castSucc)]; ring
+        rw [max_min_eq_add_min_sub_min hst (G.partition i.succ),
+          max_min_eq_add_min_sub_min hst (G.partition i.castSucc)]
+        ring
       rw [MeasureTheory.setIntegral_congr_fun (hm B hB) (fun ω _ => hAdiff ω), hind,
         show (fun ω => Set.indicator B (fun _ => (1 : ℝ)) ω
               * ∑ i : Fin G.N, (max s (min (G.partition i.succ) t)
@@ -542,7 +544,7 @@ lemma martingale_simpleIntegral_sq_sub_compensator
     rw [hsetpyth] at hiso_set
     linarith [hiso_set, hsplitN_s, hsplitN_t, hsplitA]
   -- assemble the full martingale (handle `s < 0` by the tower property).
-  refine ⟨?_, fun s t hst => ?_⟩
+  refine ⟨?_, fun {s t} hst => ?_⟩
   · intro u
     have hI2 : @MeasureTheory.StronglyMeasurable Ω ℝ _ (ℱ.seq u)
         (fun ω => (simpleIntegral W G u ω) ^ 2) := by

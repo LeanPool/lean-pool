@@ -47,7 +47,7 @@ factor, is a congruence transform of `corrAvgMatrix f`.
 def CompressionHypScaled : Prop :=
   ∃ B : Block → Matrix V (Fin 3) Q,
     ∀ f : Coloring n, ∀ r : Block,
-      (blockScales[r.1]! : Q) • S (xFromColoring f) r = (B r)ᴴ * (corrAvgMatrix (f := f)) * (B r)
+      (blockScales[r.val]! : Q) • S (xFromColoring f) r = (B r)ᴴ * (corrAvgMatrix (f := f)) * (B r)
 
 private lemma posSemidef_of_pos_smul {M : Matrix (Fin 3) (Fin 3) Q} {a : Q}
     (ha : 0 < a) (h : (a • M).PosSemidef) : M.PosSemidef := by
@@ -65,9 +65,9 @@ theorem psd_of_compressionHypScaled (h : CompressionHypScaled) :
   have hCong :
       ((B r)ᴴ * (corrAvgMatrix (f := f)) * (B r)).PosSemidef :=
     Matrix.PosSemidef.conjTranspose_mul_mul_same (A := (corrAvgMatrix (f := f))) hX (B := (B r))
-  have hs : ((blockScales[r.1]! : Q) • S (xFromColoring f) r).PosSemidef := by
+  have hs : ((blockScales[r.val]! : Q) • S (xFromColoring f) r).PosSemidef := by
     simpa [hB f r] using hCong
-  have hscale : 0 < (blockScales[r.1]! : Q) := by fin_cases r <;> decide
+  have hscale : 0 < (blockScales[r.val]! : Q) := by fin_cases r <;> decide
   exact posSemidef_of_pos_smul (ha := hscale) hs
 
 end N1000000RelaxationPsdSoundness

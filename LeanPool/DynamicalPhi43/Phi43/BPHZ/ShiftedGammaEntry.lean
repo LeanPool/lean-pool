@@ -30,14 +30,14 @@ open RegularityStructures
 /-- **Entry moments from parameter moments.** -/
 theorem gammaShift_entry_lintegral_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {q : ℕ}
     (hq : 1 ≤ q) {κ : Kappa} {κbar d C1 Cg C2 C3 C4 : ℝ} (hd0 : 0 ≤ d) (g : Ω → G)
-    (b1 : ∫⁻ ω, ‖(g ω).cPsi‖ₑ ^ q ∂P ≤ ENNReal.ofReal (C1 * d ^ (3 / 2 - κ.1 + κbar)) ^ q)
+    (b1 : ∫⁻ ω, ‖(g ω).cPsi‖ₑ ^ q ∂P ≤ ENNReal.ofReal (C1 * d ^ (3 / 2 - κ.val + κbar)) ^ q)
     (bg : ∀ k : Fin 3, ∫⁻ ω, ‖(g ω).cPsiGrad k‖ₑ ^ q ∂P ≤
-      ENNReal.ofReal (Cg * d ^ (1 / 2 - κ.1 + κbar)) ^ q)
-    (b2 : ∫⁻ ω, ‖(g ω).cPsiSq‖ₑ ^ q ∂P ≤ ENNReal.ofReal (C2 * d ^ (1 - 2 * κ.1 + κbar)) ^ q)
+      ENNReal.ofReal (Cg * d ^ (1 / 2 - κ.val + κbar)) ^ q)
+    (b2 : ∫⁻ ω, ‖(g ω).cPsiSq‖ₑ ^ q ∂P ≤ ENNReal.ofReal (C2 * d ^ (1 - 2 * κ.val + κbar)) ^ q)
     (b3 : ∫⁻ ω, ‖(g ω).cPsiCube‖ₑ ^ q ∂P ≤
-      ENNReal.ofReal (C3 * d ^ (1 / 2 - 3 * κ.1 + κbar)) ^ q)
+      ENNReal.ofReal (C3 * d ^ (1 / 2 - 3 * κ.val + κbar)) ^ q)
     (b4 : ∫⁻ ω, ‖(g ω).cPsiCube * (g ω).cPsiCube‖ₑ ^ q ∂P ≤
-      ENNReal.ofReal (C4 * d ^ (1 - 6 * κ.1 + κbar)) ^ q)
+      ENNReal.ofReal (C4 * d ^ (1 - 6 * κ.val + κbar)) ^ q)
     (i j : Symbol) (hi : IsGammaFullRandom i) (hj : j ≠ i) :
     ∫⁻ ω, ‖structureGroupMap (g ω) (basis i) j‖ₑ ^ q ∂P ≤
       ENNReal.ofReal (max (max C1 Cg) (max (max C2 (2 * C3)) (max C3 C4)) *
@@ -138,7 +138,7 @@ theorem gammaShift_entry_lintegral_le {Ω : Type*} [MeasurableSpace Ω] {P : Mea
       have e : ∀ ω, structureGroupMap (g ω) (basis Symbol.iPsiCubeSq) Symbol.iPsiCube =
           2 * (g ω).cPsiCube := fun ω => (gammaFull_entry_iPsiCubeSq (g ω) _ hj).1 rfl
       simp only [e]
-      refine gammaFull_bound_of_param (a := 2 * C3) (E := 1 / 2 - 3 * κ.1 + κbar) ?_ l23 hd0 (by
+      refine gammaFull_bound_of_param (a := 2 * C3) (E := 1 / 2 - 3 * κ.val + κbar) ?_ l23 hd0 (by
         simp only [homogeneity]; ring)
       refine le_ofReal_pow_mono (lintegral_enorm_pow_const_mul_le 2 b3) ?_
       rw [abs_two]

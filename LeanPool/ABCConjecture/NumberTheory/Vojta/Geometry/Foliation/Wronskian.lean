@@ -32,7 +32,7 @@ variable {k K : Type} [Field k] [Field K] [Algebra k K]
 /-- The intermediate field of elements killed by every derivation in the foliation. -/
 @[expose] public def constants (P : Submodule K (Derivation k K K)) :
     IntermediateField k K where
-  carrier := {x | ∀ d : P, d.1 x = 0}
+  carrier := {x | ∀ d : P, d.val x = 0}
   add_mem' hx hy d := by rw [map_add, hx d, hy d, add_zero]
   mul_mem' hx hy d := by rw [Derivation.leibniz, hx d, hy d]; simp
   algebraMap_mem' x d := by simp
@@ -41,7 +41,7 @@ variable {k K : Type} [Field k] [Field K] [Algebra k K]
 
 /-- Closure of the foliation under the Lie bracket of derivations. -/
 @[expose] public def Involutive (P : Submodule K (Derivation k K K)) : Prop :=
-  ∀ d e : P, ⁅d.1, e.1⁆ ∈ P
+  ∀ d e : P, ⁅d.val, e.val⁆ ∈ P
 
 section Multi
 variable [Finite ι] {E : Type} [AddCommGroup E] [Module K E]
@@ -186,7 +186,7 @@ private lemma det_congr (n : ι → ℕ) (h : Vanish P f (∑ i, n i)) {x y : ι
   rw [← sub_add_cancel y x, MultilinearMap.map_add_univ, Finset.sum_eq_single ∅]
   · simp
   · intro s _ hs
-    obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr hs
+    obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp hs
     refine det_zero P f n h ?_ j (by simpa [hj] using hy j)
     intro i
     by_cases hi : i ∈ s

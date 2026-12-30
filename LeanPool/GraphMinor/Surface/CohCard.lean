@@ -36,7 +36,8 @@ abbrev LamT (a b : ℕ) (A : Type) [AddCommGroup A] : Type :=
 theorem card_kCl [T2Space Y] [Finite A] (hf : Presents (sW (ew a b c)) f) :
     Nat.card (KCl Y A) = Nat.card (LamT a b A) := by
   classical
-  have hex : ∀ φ : KSet Y A, ∃ g, IsPrim φ.1 (pmap f) g := fun φ => exists_prim φ.2.1 (pmap_cont hf)
+  have hex : ∀ φ : KSet Y A, ∃ g, IsPrim φ.val (pmap f) g :=
+      fun φ => exists_prim φ.property.1 (pmap_cont hf)
   choose G hG using hex
   have hsum : ∀ φ : KSet Y A, (2 : ℕ) • ∑ i : Fin b, lval a b c (G φ) (2 * a + i) = 0 := by
     intro φ
@@ -46,7 +47,7 @@ theorem card_kCl [T2Space Y] [Finite A] (hf : Presents (sW (ew a b c)) f) :
       refine Finset.sum_eq_zero fun l hl => ?_
       have hl' := Finset.mem_range.mp hl
       have e : lab a b c (4 * a + 2 * b + 3 * l + 1) = 2 * a + b + 2 * l + 1 := lab_t hl' (by omega)
-      rw [← e, ← volt_eq hf (hG φ) (by omega), volt_free hf φ.2.2 (hG φ) hl']
+      rw [← e, ← volt_eq hf (hG φ) (by omega), volt_free hf φ.property.2 (hG φ) hl']
     rw [h2, add_zero, Finset.sum_range] at h1
     exact h1
   let T : KSet Y A → LamT a b A := fun φ =>
@@ -62,11 +63,12 @@ theorem card_kCl [T2Space Y] [Finite A] (hf : Presents (sW (ew a b c)) f) :
     obtain ⟨φ, rfl⟩ := Quotient.exists_rep x
     obtain ⟨φ', rfl⟩ := Quotient.exists_rep y
     have he' : T φ = T φ' := he
-    refine Quotient.sound (cohRel_of_lval hf φ.2.1 φ'.2.1 φ.2.2 φ'.2.2 (hG φ) (hG φ') fun k hk
+    refine Quotient.sound (cohRel_of_lval hf φ.property.1 φ'.property.1 φ.property.2 φ'.property.2
+        (hG φ) (hG φ') fun k hk
       => ?_)
     by_cases h : k < 2 * a
     · exact congrFun (congrArg Prod.fst he') ⟨k, h⟩
-    · have h1 := congrFun (congrArg (fun x : LamT a b A => x.2.1) he') ⟨k - 2 * a, by omega⟩
+    · have h1 := congrFun (congrArg (fun x : LamT a b A => x.2.val) he') ⟨k - 2 * a, by omega⟩
       have e : 2 * a + (k - 2 * a) = k := by omega
       simp only [T, e] at h1
       exact h1
@@ -101,7 +103,7 @@ theorem card_fin_fun (n p : ℕ) [NeZero p] : Nat.card (Fin n → ZMod p) = p ^ 
 theorem card_lam_two (a b : ℕ) : Nat.card (LamT a b (ZMod 2)) = 2 ^ (2 * a + b) := by
   have hz : ∀ x : ZMod 2, (2 : ℕ) • x = 0 := by decide
   let e : {μ : Fin b → ZMod 2 // (2 : ℕ) • ∑ i, μ i = 0} ≃ (Fin b → ZMod 2) :=
-    ⟨fun μ => μ.1, fun μ => ⟨μ, hz _⟩, fun _ => rfl, fun _ => rfl⟩
+    ⟨fun μ => μ.val, fun μ => ⟨μ, hz _⟩, fun _ => rfl, fun _ => rfl⟩
   rw [Nat.card_prod, Nat.card_congr e, card_fin_fun, card_fin_fun, pow_add]
 
 theorem card_lam_three_zero (a : ℕ) : Nat.card (LamT a 0 (ZMod 3)) = 3 ^ (2 * a) := by
@@ -113,13 +115,13 @@ theorem card_lam_three_zero (a : ℕ) : Nat.card (LamT a 0 (ZMod 3)) = 3 ^ (2 * 
 theorem card_lam_three_succ (a b : ℕ) : Nat.card (LamT a (b + 1) (ZMod 3)) = 3 ^ (2 * a + b) := by
   have hz : ∀ x : ZMod 3, (2 : ℕ) • x = 0 → x = 0 := by decide
   let e : {μ : Fin (b + 1) → ZMod 3 // (2 : ℕ) • ∑ i, μ i = 0} ≃ (Fin b → ZMod 3) :=
-    { toFun := fun μ => fun i => μ.1 i.succ
+    { toFun := fun μ => fun i => μ.val i.succ
       invFun := fun ν => ⟨Fin.cons (-∑ i, ν i) ν, by simp [Fin.sum_univ_succ]⟩
       left_inv := fun μ => by
         apply Subtype.ext
         funext i
         refine Fin.cases ?_ (fun j => ?_) i
-        · have h1 := hz _ μ.2
+        · have h1 := hz _ μ.property
           rw [Fin.sum_univ_succ] at h1
           simp only [Fin.cons_zero]
           exact (eq_neg_of_add_eq_zero_left h1).symm ▸ rfl

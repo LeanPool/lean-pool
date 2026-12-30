@@ -98,7 +98,7 @@ theorem DE1_tendsto_dot_of_bdd {n : ℕ} {α : Type*} [MeasurableSpace α] {μ :
   have hAi : ∀ j, Integrable (fun x => dot (A j x) (B x)) μ := fun j => by
     have hfin : eLpNorm (fun x => len (A j x)) p μ < ⊤ :=
       lt_of_le_of_lt (hA j) (lt_top_iff_ne_top.2 hK)
-    have hAj : MemLp (fun x => len (A j x)) p μ := hfin
+    have hAj := (memLp_iff_eLpNorm_of_ne_zero (ENNReal.HolderConjugate.ne_zero p q)).2 hfin
     exact (hAj.integrable_mul hB).mono' (hm j) (Eventually.of_forall fun x => by
       rw [Real.norm_eq_abs]
       exact abs_dot_le _ _)

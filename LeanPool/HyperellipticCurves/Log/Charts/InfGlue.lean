@@ -237,7 +237,7 @@ theorem J1_equiv_polydisk_diskPointDiff_inf (hf : f.Monic) (hdeg : 0 < f.natDegr
               * (algebraMap O (FractionRing O) (PSeries.eval z₀ (infSeries hf)))⁻¹
                 ^ uτ.natDegree),
           MonoidHom.mem_ker.mpr
-            (redJ_diskPointDiff_eq_one_inf hf hdeg hgdeg hz₀ hz₀0)⟩).1
+            (redJ_diskPointDiff_eq_one_inf hf hdeg hgdeg hz₀ hz₀0)⟩).val
       = fun j ↦ PSeries.eval z₀ (infZeta hf uτ vτ j) := by
   suffices h : reductionKernelEquivPolydisk hu rfl hv hw hbez hf hdeg hfdeg hsq _
       = ⟨fun j ↦ PSeries.eval z₀ (infZeta hf uτ vτ j), hζ⟩ from
@@ -410,7 +410,7 @@ theorem lambda_glue_inf (hf : f.Monic) (hdeg : 0 < f.natDegree)
   simp only [hG, map_sum, PowerSeries.coeff_smul, smul_eq_mul] at hA
   have hval := hasSum_lambdaOne_diskDiffClass_inf cs hf hdeg hu hv hw hbez hvτ hgdeg hV
     hVdeg hVdvd hfdeg hsq hroot hcc ha hbv hsplit hunit hd hram hpe hz hz0
-  have hsub : (⟨mapBase K₀ f₀ hf₀ ↑c, c.2⟩ :
+  have hsub : (⟨mapBase K₀ f₀ hf₀ ↑c, c.property⟩ :
         (redJHom (K := FractionRing O) (f := f) hf hdeg).ker)
       = diskDiffClassInf hf hdeg hgdeg hz hz0 :=
     Subtype.ext (by simpa using hc)

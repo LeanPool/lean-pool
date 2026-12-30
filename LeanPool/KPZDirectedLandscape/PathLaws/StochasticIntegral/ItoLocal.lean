@@ -34,7 +34,7 @@ theorem IsContinuousBrownianIntegral.isLocal
     {f : elementaryIntegralDomain ℱ T P} {I H : Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I)
     (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-      f.1 z = H ⟨z.1, hz⟩ z.2) :
+      f.val z = H ⟨z.1, hz⟩ z.2) :
     IsLocalBrownianIntegral hB i H I := by
   -- The constant terminal localization already covers the entire horizon.
   refine ⟨hI.1, hI.2.1, fun _ _ => ⟨T, le_rfl⟩,
@@ -44,7 +44,7 @@ theorem IsContinuousBrownianIntegral.isLocal
   refine ⟨f, I, ?_, hI, Eventually.of_forall (fun _ u => ?_)⟩
   · filter_upwards [hf] with z hz hzt
     rw [hz hzt, ite_eq_left hzt]
-  · rw [min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Iic T) from u.2)]
+  · rw [min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Iic T) from u.property)]
 
 /-- Continuous adapted inputs have square-integrable stopped inputs in
 the closed elementary domain. Localization uses their accumulated energy,
@@ -53,26 +53,26 @@ theorem exists_localized_inputs_of_continuous_adapted
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ}
     {T : ℝ≥0} {P : Measure Ω} [IsProbabilityMeasure P]
     (H : Set.Iic T → Ω → ℝ)
-    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (H u))
+    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (H u))
     (hHcontinuous : ∀ᵐ ω ∂P, Continuous (fun u => H u ω)) :
     ∃ ρ : ℕ → Ω → Set.Iic T,
-      (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).1 : WithTop ℝ≥0))) ∧
+      (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).val : WithTop ℝ≥0))) ∧
       (∀ ω, Monotone (fun n => ρ n ω)) ∧
       (∀ᵐ ω ∂P, ∀ᶠ n in atTop, ρ n ω = ⟨T, le_rfl⟩) ∧
       ∀ n, ∃ f : elementaryIntegralDomain ℱ T P,
         ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-          f.1 z = if z.1 ≤ (ρ n z.2).1 then H ⟨z.1, hz⟩ z.2 else 0 := by
+          f.val z = if z.1 ≤ (ρ n z.2).val then H ⟨z.1, hz⟩ z.2 else 0 := by
   classical
   let ν : Measure ℝ≥0 := Measure.map Real.toNNReal
     (volume.restrict (Set.Icc (0 : ℝ) (T : ℝ)))
   let K : ℝ≥0 → Ω → ℝ := fun v ω => if hv : v ≤ T then H ⟨v, hv⟩ ω else 0
-  have hKu (u : Set.Iic T) : K u.1 = H u := by
+  have hKu (u : Set.Iic T) : K u.val = H u := by
     funext ω
     dsimp only [K]
     split
     · rfl
     · rename_i hu
-      exact (hu u.2).elim
+      exact (hu u.property).elim
   have hK : IsContinuousAdaptedOn ℱ T P K := by
     refine ⟨fun u => ?_, ?_⟩
     · rw [hKu]
@@ -122,13 +122,13 @@ theorem exists_localBrownianIntegral_of_localized_versions
     {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι)
     (H : Set.Iic T → Ω → ℝ) (ρ : ℕ → Ω → Set.Iic T)
-    (hρ : ∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).1 : WithTop ℝ≥0)))
+    (hρ : ∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).val : WithTop ℝ≥0)))
     (hmono : ∀ ω, Monotone (fun n => ρ n ω))
     (htop : ∀ᵐ ω ∂P, ∀ᶠ n in atTop, ρ n ω = ⟨T, le_rfl⟩)
     (f : ℕ → elementaryIntegralDomain ℱ T P)
     (J : ℕ → Set.Iic T → Ω → ℝ)
     (hf : ∀ n, ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-      (f n).1 z = if z.1 ≤ (ρ n z.2).1 then H ⟨z.1, hz⟩ z.2 else 0)
+      (f n).val z = if z.1 ≤ (ρ n z.2).val then H ⟨z.1, hz⟩ z.2 else 0)
     (hJ : ∀ n, IsContinuousBrownianIntegral hB i (f n) (J n)) :
     ∃ I, IsLocalBrownianIntegral hB i H I ∧
       ∀ n, ∀ᵐ ω ∂P, ∀ u : Set.Iic T,
@@ -139,11 +139,11 @@ theorem exists_localBrownianIntegral_of_localized_versions
   have hstopped (n : ℕ) : ∀ᵐ ω ∂P, ∀ u : Set.Iic T,
       J n u ω = J n (min u (ρ n ω)) ω := by
     have hz := (hJ n).stopped_interval_zero_provider (ρ n) (fun _ => ⟨T, le_rfl⟩)
-      (hρ n) (isStoppingTime_const ℱ T) (fun ω => (ρ n ω).2) ?_
+      (hρ n) (isStoppingTime_const ℱ T) (fun ω => (ρ n ω).property) ?_
     · filter_upwards [hz] with ω hω
       intro u
       have he := hω u
-      rw [min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.2)] at he
+      rw [min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.property)] at he
       exact sub_eq_zero.mp he
     filter_upwards [hf n, ae_timeProbabilityMeasure_mem_Ioc T P] with z hz hzt
     dsimp only [stoppedIntervalIntegrand]
@@ -155,7 +155,7 @@ theorem exists_localBrownianIntegral_of_localized_versions
   have hpair (n m : ℕ) : ∀ᵐ ω ∂P, ∀ u : Set.Iic T,
       u ≤ min (ρ n ω) (ρ m ω) → J n u ω = J m u ω := by
     have hstop : IsStoppingTime ℱ
-        (fun ω => ((min (ρ n ω) (ρ m ω)).1 : WithTop ℝ≥0)) := by
+        (fun ω => ((min (ρ n ω) (ρ m ω)).val : WithTop ℝ≥0)) := by
       convert (hρ n).min (hρ m) using 1
     apply (hJ n).localization_consistency_provider (hJ m) _ hstop
     filter_upwards [hf n, hf m, ae_timeProbabilityMeasure_mem_Ioc T P] with z hn hm hzt
@@ -188,7 +188,7 @@ theorem exists_localBrownianIntegral_of_localized_versions
   have heq : (fun u => I u ω) = (fun u => J n u ω) := by
     funext u
     have he := hl n u
-    rw [hn, min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.2)] at he
+    rw [hn, min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.property)] at he
     exact he.symm
   rw [heq]
   exact hc n
@@ -201,12 +201,12 @@ theorem exists_localBrownianIntegral_of_localized_inputs
     {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι)
     (H : Set.Iic T → Ω → ℝ) (ρ : ℕ → Ω → Set.Iic T)
-    (hρ : ∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).1 : WithTop ℝ≥0)))
+    (hρ : ∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).val : WithTop ℝ≥0)))
     (hmono : ∀ ω, Monotone (fun n => ρ n ω))
     (htop : ∀ᵐ ω ∂P, ∀ᶠ n in atTop, ρ n ω = ⟨T, le_rfl⟩)
     (hinput : ∀ n, ∃ f : elementaryIntegralDomain ℱ T P,
       ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-        f.1 z = if z.1 ≤ (ρ n z.2).1 then H ⟨z.1, hz⟩ z.2 else 0) :
+        f.val z = if z.1 ≤ (ρ n z.2).val then H ⟨z.1, hz⟩ z.2 else 0) :
     ∃ I, IsLocalBrownianIntegral hB i H I := by
   classical
   choose f hf using hinput
@@ -224,7 +224,7 @@ theorem exists_localBrownianIntegral_of_continuous_adapted_provider
     {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι)
     (H : Set.Iic T → Ω → ℝ)
-    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (H u))
+    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (H u))
     (hHcontinuous : ∀ᵐ ω ∂P, Continuous (fun u => H u ω)) :
     ∃ I, IsLocalBrownianIntegral hB i H I := by
   have : IsProbabilityMeasure P := hB.probability
@@ -255,14 +255,14 @@ theorem IsLocalBrownianIntegral.indistinguishable_provider
   have hcommon (n : ℕ) : ∀ᵐ ω ∂P, ∀ u : Set.Iic T,
       u ≤ min (ρ n ω) (σ n ω) → U n u ω = V n u ω := by
     have hstop : IsStoppingTime ℱ
-        (fun ω => ((min (ρ n ω) (σ n ω)).1 : WithTop ℝ≥0)) := by
+        (fun ω => ((min (ρ n ω) (σ n ω)).val : WithTop ℝ≥0)) := by
       convert (hρ n).min (hσ n) using 1
     apply (hU n).localization_consistency_provider (hV n) _ hstop
     filter_upwards [hf n, hg n, ae_timeProbabilityMeasure_mem_Ioc T P]
       with z hzf hzg hzt
     intro hz
-    have hzρ : z.1 ≤ (ρ n z.2).1 := hz.trans (min_le_left _ _)
-    have hzσ : z.1 ≤ (σ n z.2).1 := hz.trans (min_le_right _ _)
+    have hzρ : z.1 ≤ (ρ n z.2).val := hz.trans (min_le_left _ _)
+    have hzσ : z.1 ≤ (σ n z.2).val := hz.trans (min_le_right _ _)
     rw [hzf hzt.2, hzg hzt.2, ite_eq_left hzρ, ite_eq_left hzσ]
   -- Countably many localization identities share an event. Eventually both
   -- stopping times equal the horizon, so that event gives every endpoint.
@@ -272,10 +272,10 @@ theorem IsLocalBrownianIntegral.indistinguishable_provider
   intro u
   have hu : u ≤ min (ρ n ω) (σ n ω) := by
     rw [hnρ, hnσ, min_self]
-    exact u.2
+    exact u.property
   have he := hc n u hu
   rw [hIω n u, hJω n u, hnρ, hnσ,
-    min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.2)] at he
+    min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.property)] at he
   exact he
 
 /-- A continuous adapted input with finite time-probability square integral
@@ -284,24 +284,24 @@ theorem exists_elementaryIntegralDomain_of_continuous_adapted
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ}
     {T : ℝ≥0} {P : Measure Ω} [IsProbabilityMeasure P]
     (H : Set.Iic T → Ω → ℝ)
-    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (H u))
+    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (H u))
     (hHcontinuous : ∀ᵐ ω ∂P, Continuous (fun u => H u ω))
     (hHsq : Integrable (fun z : ℝ≥0 × Ω =>
       if hz : z.1 ≤ T then (H ⟨z.1, hz⟩ z.2) ^ 2 else 0)
         (timeProbabilityMeasure T P)) :
     ∃ f : elementaryIntegralDomain ℱ T P,
       ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-        f.1 z = H ⟨z.1, hz⟩ z.2 := by
+        f.val z = H ⟨z.1, hz⟩ z.2 := by
   classical
   -- Left-endpoint approximation gives a predictable representative of H.
   let K : ℝ≥0 → Ω → ℝ := fun v ω => if hv : v ≤ T then H ⟨v, hv⟩ ω else 0
-  have hKu (u : Set.Iic T) : K u.1 = H u := by
+  have hKu (u : Set.Iic T) : K u.val = H u := by
     funext ω
     dsimp only [K]
     split
     · rfl
     · rename_i hu
-      exact (hu u.2).elim
+      exact (hu u.property).elim
   have hK : IsContinuousAdaptedOn ℱ T P K := by
     constructor
     · intro u
@@ -331,7 +331,7 @@ theorem exists_elementaryIntegralDomain_of_continuous_adapted
   let f : elementaryIntegralDomain ℱ T P :=
     ⟨hmem.toLp _, mem_elementaryIntegralDomain_of_predictable_provider K' hK'p hmem⟩
   have hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-      f.1 z = H ⟨z.1, hz⟩ z.2 := by
+      f.val z = H ⟨z.1, hz⟩ z.2 := by
     filter_upwards [hmem.coeFn_toLp, hp.ae_eq_mk] with z hz hzK
     intro hzT
     change hmem.toLp _ z = _
@@ -352,14 +352,14 @@ theorem IsLocalBrownianIntegral.of_integrable_sq_provider
     {hB : IsBrownianVectorOn ℱ a T B P} {i : ι}
     {H I : Set.Iic T → Ω → ℝ}
     (hI : IsLocalBrownianIntegral hB i H I)
-    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (H u))
+    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (H u))
     (hHcontinuous : ∀ᵐ ω ∂P, Continuous (fun u => H u ω))
     (hHsq : Integrable (fun z : ℝ≥0 × Ω =>
       if hz : z.1 ≤ T then (H ⟨z.1, hz⟩ z.2) ^ 2 else 0)
         (timeProbabilityMeasure T P)) :
     ∃ f : elementaryIntegralDomain ℱ T P,
       (∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-        f.1 z = H ⟨z.1, hz⟩ z.2) ∧
+        f.val z = H ⟨z.1, hz⟩ z.2) ∧
       IsContinuousBrownianIntegral hB i f I ∧
       ∀ u : Set.Iic T, MemLp (I u) 2 P := by
   classical
@@ -388,11 +388,11 @@ theorem IsContinuousBrownianIntegral.tendsto_leftEndpointSum
     {f : elementaryIntegralDomain ℱ T P} {I : Set.Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I)
     (H : Set.Iic T → Ω → ℝ)
-    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (H u))
+    (hHadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (H u))
     (hHcontinuous : ∀ᵐ ω ∂P, Continuous (fun u => H u ω))
     (C : ℝ) (hC : 0 ≤ C) (hbound : ∀ᵐ ω ∂P, ∀ u, |H u ω| ≤ C)
     (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-      f.1 z = H ⟨z.1, hz⟩ z.2)
+      f.val z = H ⟨z.1, hz⟩ z.2)
     (p : ℕ → TimePartition T)
     (hmesh : Tendsto (fun n => (p n).mesh) atTop (𝓝 0)) :
     TendstoInMeasure P (fun n ω => ∑ k : Fin (p n).count,
@@ -417,14 +417,14 @@ theorem IsContinuousBrownianIntegral.tendsto_leftEndpointSum
   let U (n : ℕ) (z : ℝ≥0 × Ω) := (F n).process z.1 z.2
   have hUm (n : ℕ) : MemLp (U n) 2 μ := (F n).memLp_process_provider
   have hUstep (n : ℕ) (v : Set.Iic T) (ω : Ω) :
-      U n (v.1, ω) = (p n).leftStep (fun u => H u ω) v := by
+      U n (v.val, ω) = (p n).leftStep (fun u => H u ω) v := by
     dsimp only [U, F, PredictableElementary.process, TimePartition.leftStep]
     apply Finset.sum_congr rfl
     intro k _
     rw [Set.indicator_apply]
     rfl
   let K : ℝ≥0 × Ω → ℝ := fun z => if hz : z.1 ≤ T then H ⟨z.1, hz⟩ z.2 else 0
-  have hfK : (f.1 : ℝ≥0 × Ω → ℝ) =ᵐ[μ] K := by
+  have hfK : (f.val : ℝ≥0 × Ω → ℝ) =ᵐ[μ] K := by
     filter_upwards [hf, ae_timeProbabilityMeasure_mem_Ioc T P] with z hz hzt
     have hKz : K z = H ⟨z.1, hzt.2⟩ z.2 := by
       dsimp only [K]
@@ -433,7 +433,7 @@ theorem IsContinuousBrownianIntegral.tendsto_leftEndpointSum
       · rename_i h
         exact (h hzt.2).elim
     exact (hz hzt.2).trans hKz.symm
-  have hKmem : MemLp K 2 μ := (Lp.memLp f.1).ae_eq hfK
+  have hKmem : MemLp K 2 μ := (Lp.memLp f.val).ae_eq hfK
   have hUb (n : ℕ) : ∀ᵐ z ∂μ, ‖U n z‖ ≤ C := by
     have hB : ∀ᵐ z ∂μ, ∀ u, |H u z.2| ≤ C :=
       Measure.quasiMeasurePreserving_snd.tendsto_ae hbound
@@ -460,7 +460,7 @@ theorem IsContinuousBrownianIntegral.tendsto_leftEndpointSum
     elementaryDomainInclusion ⟨(hUm n).toLp (U n), F n, (hUm n).coeFn_toLp⟩
   have hfN : Tendsto fN atTop (𝓝 f) := by
     apply tendsto_subtype_rng.mpr
-    have hto : hKmem.toLp K = f.1 := by
+    have hto : hKmem.toLp K = f.val := by
       apply Lp.ext
       exact hKmem.coeFn_toLp.trans hfK.symm
     rw [← hto]
@@ -472,7 +472,7 @@ theorem IsContinuousBrownianIntegral.tendsto_leftEndpointSum
       (fun ω => ∑ k : Fin (p n).count, H ((p n).point k.castSucc) ω *
         (B ((p n).point k.succ) ω i - B ((p n).point k.castSucc) ω i)) := by
     funext ω
-    have hmin (v : Set.Iic T) : min v (⟨T, le_rfl⟩ : Set.Iic T) = v := min_eq_left v.2
+    have hmin (v : Set.Iic T) : min v (⟨T, le_rfl⟩ : Set.Iic T) = v := min_eq_left v.property
     simp only [PredictableElementary.brownianSum, F, hmin]
   have ht := tendstoInMeasure_of_tendsto_Lp
     (tendsto_brownianIntegralL2_provider hB i ⟨T, le_rfl⟩ fN f hfN)

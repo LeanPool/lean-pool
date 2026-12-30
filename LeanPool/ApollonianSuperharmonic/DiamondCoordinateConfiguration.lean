@@ -360,7 +360,7 @@ private theorem currentSemi :
 private theorem circleWitness :
     ∀ (K : DiamondParameter), (SemiProperQuadruple (DiamondRecursiveQuadruple K)) → (∃ C :
         BandCircle,
-      C.1.1 = (DiamondRecursiveQuadruple K) 0) := by
+      C.val.val = (DiamondRecursiveQuadruple K) 0) := by
   classical
   intro K currentSemi
   refine ⟨⟨⟨(DiamondRecursiveQuadruple K) 0, ?_⟩, ?_⟩, rfl⟩
@@ -369,12 +369,12 @@ private theorem circleWitness :
         Nat.cast_one, Int.reduceNeg, Fin.isValue, Matrix.cons_val_zero, Int.succ_ofNat_pos,
         mul_pos_iff_of_pos_right, Nat.ofNat_pos, mul_pos_iff_of_pos_left, Int.natCast_pos,
         mul_eq_zero, OfNat.ofNat_ne_zero, Int.natCast_eq_zero, false_or]
-      exact Or.inl (by exact_mod_cast K.2)
+      exact Or.inl (by exact_mod_cast K.property)
     · exact ⟨DiamondRecursiveQuadruple K, currentSemi, 0, rfl⟩
   · simp only [DiamondRecursiveQuadruple, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_add,
       Nat.cast_one, Int.reduceNeg, Fin.isValue, Matrix.cons_val_zero, Int.succ_ofNat_pos,
       mul_pos_iff_of_pos_right, Nat.ofNat_pos, mul_pos_iff_of_pos_left, Int.natCast_pos]
-    exact_mod_cast K.2
+    exact_mod_cast K.property
 
 private theorem proper :
     ∀ (K : DiamondParameter), (SemiProperQuadruple (DiamondRecursiveQuadruple K)) →
@@ -382,8 +382,8 @@ private theorem proper :
   classical
   intro K currentSemi
   refine ⟨currentSemi, ?_⟩
-  have hk : 0 < K.1 := K.2
-  have hsub : K.1 - 1 ≤ K.1 := Nat.sub_le _ _
+  have hk : 0 < K.val := K.property
+  have hsub : K.val - 1 ≤ K.val := Nat.sub_le _ _
   intro j
   fin_cases j <;> simp [DiamondRecursiveQuadruple]
   all_goals nlinarith
@@ -690,32 +690,32 @@ private theorem slopeClaims :
 end DiamondConfigurationDetails
 
 theorem DiamondCoordinateConfiguration (K : DiamondParameter) :
-    (∃ C : BandCircle, C.1.1 = (DiamondRecursiveQuadruple K) 0) ∧
+    (∃ C : BandCircle, C.val.val = (DiamondRecursiveQuadruple K) 0) ∧
     ProperBandQuadruple (DiamondRecursiveQuadruple K) ∧
     BandVectors.1 ((DiamondRecursiveQuadruple K) 1)
         ((DiamondRecursiveQuadruple K) 0) =
-      ⟨(K.1 + 1 : Int), (K.1 : Int)⟩ ∧
+      ⟨(K.val + 1 : Int), (K.val : Int)⟩ ∧
     BandVectors.1 ((DiamondRecursiveQuadruple K) 2)
         ((DiamondRecursiveQuadruple K) 0) =
-      ⟨-(K.1 : Int) - 1, (K.1 : Int)⟩ ∧
+      ⟨-(K.val : Int) - 1, (K.val : Int)⟩ ∧
     BandVectors.1 ((DiamondRecursiveQuadruple K) 3)
         ((DiamondRecursiveQuadruple K) 0) =
-      ⟨0, -(2 * K.1 : Int)⟩ ∧
+      ⟨0, -(2 * K.val : Int)⟩ ∧
     BandVectors.2 ((DiamondRecursiveQuadruple K) 1)
         ((DiamondRecursiveQuadruple K) 0) =
-      ⟨(K.1 : Int), 1⟩ ∧
+      ⟨(K.val : Int), 1⟩ ∧
     BandVectors.2 ((DiamondRecursiveQuadruple K) 2)
         ((DiamondRecursiveQuadruple K) 0) =
-      ⟨0, -(K.1 : Int)⟩ ∧
+      ⟨0, -(K.val : Int)⟩ ∧
     BandVectors.2 ((DiamondRecursiveQuadruple K) 3)
         ((DiamondRecursiveQuadruple K) 0) =
-      ⟨-(K.1 : Int), (K.1 : Int) - 1⟩ ∧
+      ⟨-(K.val : Int), (K.val : Int) - 1⟩ ∧
     BandVectors.2 ((DiamondRecursiveQuadruple K) 3)
         ((DiamondRecursiveQuadruple K) 2) =
-      ⟨1 - (K.1 : Int), 0⟩ ∧
+      ⟨1 - (K.val : Int), 0⟩ ∧
     BandVectors.2 ((DiamondRecursiveQuadruple K) 1)
         ((DiamondRecursiveQuadruple K) 3) =
-      ⟨(K.1 : Int) - 1, 1⟩ ∧
+      ⟨(K.val : Int) - 1, 1⟩ ∧
     BandVectors.2 ((DiamondRecursiveQuadruple K) 2)
         ((DiamondRecursiveQuadruple K) 1) =
       ⟨0, -1⟩ := by
@@ -726,7 +726,7 @@ theorem DiamondCoordinateConfiguration (K : DiamondParameter) :
   have currentSemi : SemiProperQuadruple (DiamondRecursiveQuadruple K) :=
       DiamondConfigurationDetails.currentSemi K semi
   have circleWitness : ∃ C : BandCircle,
-      C.1.1 = (DiamondRecursiveQuadruple K) 0 := DiamondConfigurationDetails.circleWitness K
+      C.val.val = (DiamondRecursiveQuadruple K) 0 := DiamondConfigurationDetails.circleWitness K
           currentSemi
   have proper : ProperBandQuadruple (DiamondRecursiveQuadruple K) :=
       DiamondConfigurationDetails.proper K currentSemi

@@ -158,8 +158,9 @@ private def candidate12Orthogonal51BundledUnitPackedCoeff :
     CompactQuaternaryCoefficients :=
   ⟨1, 2, 3, 10, 1, -1, -2, -1, -3, 2⟩
 
-private def candidate12Orthogonal51BundledUnitPackedV : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Orthogonal51BundledUnitPackedV`. -/
+private def candidate12Orthogonal51BundledUnitPackedVChunk0 : Signed :=
+  ⟨[freelyPackedNat%[
       0x881000050015300084425034,
       0x040100220510ffff38db0b7b9bb3ffd7bdc71e3b7cbfc9c48088414420012050,
       0x520480084480e020142b797fbd4ffee7e7e4624aafb26d40beedefbffe7ea2b3,
@@ -234,8 +235,11 @@ private def candidate12Orthogonal51BundledUnitPackedV : BitPlane.Vector :=
             0x40000000000000000000000000000000,
             0x0000000000000000000000000200000000000000000000000000000000000004,
             0x0000004000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
-    ⟨[freelyPackedNat%[
+          ]]⟩
+
+/-- Chunk 1 of the table `candidate12Orthogonal51BundledUnitPackedV`. -/
+private def candidate12Orthogonal51BundledUnitPackedVChunk1 : Signed :=
+  ⟨[freelyPackedNat%[
         0xe947f633cf20aa9daaa1cc4b,
         0x128f05d3cba90000000000000002000000000000000000006ad2af4e810b6b80,
         0xb8313bf6282d5ca8cc5900000000000000000000000000000000000000000000,
@@ -318,8 +322,11 @@ private def candidate12Orthogonal51BundledUnitPackedV : BitPlane.Vector :=
             0x0000000000000482000000400000000000000000000000009000000004041000,
             0x0000000000000000000004010880000200000000000000000000000080401000,
             0x0020000000000000000000000000034620200010400000000000000000000000
-          ]]⟩,
-    ⟨[freelyPackedNat%[
+          ]]⟩
+
+/-- Chunk 2 of the table `candidate12Orthogonal51BundledUnitPackedV`. -/
+private def candidate12Orthogonal51BundledUnitPackedVChunk2 : Signed :=
+  ⟨[freelyPackedNat%[
         0x400000000000000000000000000000000000000000000000000000000000000,
         0x0000000000000000040000000000000000000000000000000000000000000000,
         0x0000000000000000000000000000000000000000000000000000000000000000
@@ -363,7 +370,11 @@ private def candidate12Orthogonal51BundledUnitPackedV : BitPlane.Vector :=
             0x0000000000000000000000000000000000000000000000000000000000200004,
             0x0000000000000000000000080000000000000000000000400000000100000000
           ],
-        0x200000000000000000000000000000000000000000000000000]⟩,
+        0x200000000000000000000000000000000000000000000000000]⟩
+
+private def candidate12Orthogonal51BundledUnitPackedV : BitPlane.Vector :=
+  ⟨candidate12Orthogonal51BundledUnitPackedVChunk0, candidate12Orthogonal51BundledUnitPackedVChunk1,
+   candidate12Orthogonal51BundledUnitPackedVChunk2,
     ⟨[],
       [freelyPackedNat%[
           0x20000400000000000002000,
@@ -555,8 +566,9 @@ private def candidate12Orthogonal51BundledMultiplePackedCoeff :
     CompactQuaternaryCoefficients :=
   ⟨1, 2, 3, 10, 1, -1, -2, -1, -3, 2⟩
 
-private def candidate12Orthogonal51BundledMultiplePackedV : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Orthogonal51BundledMultiplePackedV`. -/
+private def candidate12Orthogonal51BundledMultiplePackedVChunk0 : Words :=
+  [freelyPackedNat%[
       0x95,
       0xf6c4fc26d8c69e64b8e9d5528967f6990fd8a3213abbe9fb4cf82062120b8ac6,
       0x884e715ef001eed583bcd2bb492d36ef2bcfc81eb0d1d210f734f428c96e044a,
@@ -673,8 +685,11 @@ private def candidate12Orthogonal51BundledMultiplePackedV : BitPlane.Vector :=
             0x000000000fe465f6329be2000000000000000000000000000000000000000000,
             0x00000000000000000000000000000000000ffb6ba7f2f76b9000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ]],
-      [freelyPackedNat%[
+          ]]
+
+/-- Chunk 1 of the table `candidate12Orthogonal51BundledMultiplePackedV`. -/
+private def candidate12Orthogonal51BundledMultiplePackedVChunk1 : Words :=
+  [freelyPackedNat%[
           0x88001000000000000000000000000000000000000020000000,
           0x0000000000000000180000000000000000000000000001000000000000008000,
           0x0000004000000000000000000000000000000000000040020200004008000404,
@@ -760,8 +775,11 @@ private def candidate12Orthogonal51BundledMultiplePackedV : BitPlane.Vector :=
             0x0000000000100800000000800000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000000010400000100000400000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
-    ⟨[freelyPackedNat%[
+          ]]
+
+/-- Chunk 2 of the table `candidate12Orthogonal51BundledMultiplePackedV`. -/
+private def candidate12Orthogonal51BundledMultiplePackedVChunk2 : Words :=
+  [freelyPackedNat%[
         0xa01842400001cc808900c1061a4061802012206064000e40000864220154005,
         0xc0ce0000a09010059a304204484116ab84011f424c210101c60090275a698408,
         0xd013465144572c8c2c442aa202d0079540a158b9002e5c230697007ccb209c14,
@@ -868,8 +886,11 @@ private def candidate12Orthogonal51BundledMultiplePackedV : BitPlane.Vector :=
             0x0000000000120800000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000000010400000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ]],
-      [freelyPackedNat%[
+          ]]
+
+/-- Chunk 3 of the table `candidate12Orthogonal51BundledMultiplePackedV`. -/
+private def candidate12Orthogonal51BundledMultiplePackedVChunk3 : Words :=
+  [freelyPackedNat%[
           0x22,
           0x04c26ad218ca8224b06b00039e13184091244120c105700092001020180800c0,
           0x1e007101412f06d00080a58237842054501020bc03001210208d0448a4000052,
@@ -982,7 +1003,14 @@ private def candidate12Orthogonal51BundledMultiplePackedV : BitPlane.Vector :=
             0x0000000000008000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000080680100000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
+          ]]
+
+private def candidate12Orthogonal51BundledMultiplePackedV : BitPlane.Vector :=
+  ⟨
+   ⟨candidate12Orthogonal51BundledMultiplePackedVChunk0,
+    candidate12Orthogonal51BundledMultiplePackedVChunk1⟩,
+   ⟨candidate12Orthogonal51BundledMultiplePackedVChunk2,
+    candidate12Orthogonal51BundledMultiplePackedVChunk3⟩,
     ⟨[freelyPackedNat%[
         0x18,
         0x0000010588021cec98783280001fa000c8416221190000a52cc1820000100100,
@@ -1102,7 +1130,8 @@ private def candidate12Orthogonal51BundledMultiplePackedV : BitPlane.Vector :=
           0xffc07ffffffffefffffffff37fbffdffffffffcfffffffc00fffffff9ffffff1
         ]]⟩⟩
 
-private def candidate12Orthogonal51BundledMultiplePackedN : Words :=
+/-- Chunk 0 of the table `candidate12Orthogonal51BundledMultiplePackedN`. -/
+private def candidate12Orthogonal51BundledMultiplePackedNChunk0 : Words :=
   [freelyPackedNat%[
       0xbf,
       0xfe07fff3c00c00000003fff00078fff9ffffc00bfdffff1ffffffe400fbfff1f,
@@ -1223,8 +1252,11 @@ private def candidate12Orthogonal51BundledMultiplePackedN : Words :=
         0x7aee73800738c639ce318c739c6318e1ce0c1739c9c6ffcc63fbb18b44630060,
         0xb9ce71c633cc639ce7ffce738ece046380018e738c639ce718c739ce3063244c,
         0x6323f9ff39c573dce40339c02e261e63ffe318ffb14631f39100338c02273a66
-      ],
-    freelyPackedNat%[
+      ]]
+
+/-- Chunk 1 of the table `candidate12Orthogonal51BundledMultiplePackedN`. -/
+private def candidate12Orthogonal51BundledMultiplePackedNChunk1 : Words :=
+  [freelyPackedNat%[
         0x15,
         0x6890a5632d62b5294a52529b5aeda52ea56b5adfa6529376b5d29414a216b446,
         0xb5914a28ead6bd5297b4adf5ad6eb53e5296d6bb0a5286b442948b129449ad72,
@@ -1337,6 +1369,10 @@ private def candidate12Orthogonal51BundledMultiplePackedN : Words :=
         0x0000000000000000000000000000000000000000000000000000000000000000
       ]]
 
+private def candidate12Orthogonal51BundledMultiplePackedN : Words :=
+  candidate12Orthogonal51BundledMultiplePackedNChunk0 ++
+    candidate12Orthogonal51BundledMultiplePackedNChunk1
+
 private def candidate12Orthogonal51BundledMultiplePackedE : ℕ :=
   freelyPackedNat%[
       0x1b,
@@ -1354,10 +1390,9 @@ private def candidate12Orthogonal51BundledMultiplePackedS : List Bool :=
   [false, false, true, false, true, true, true, false, false, true, true, false, true,
     true, true]
 
-private def candidate12Orthogonal51BundledMultiplePackedOffset (r : Fin 1596) : ℕ :=
-  (if r.val < 798 then
-    (if r.val < 399 then
-      (if r.val < 199 then
+/-- Chunk 0 of the table `candidate12Orthogonal51BundledMultiplePackedOffset`. -/
+private def candidate12Orthogonal51BundledMultiplePackedOffsetChunk0 (r : Fin 1596) : ℕ :=
+  if r.val < 199 then
         (if r.val < 99 then
           (if r.val < 49 then
             (if r.val < 24 then
@@ -1450,9 +1485,11 @@ private def candidate12Orthogonal51BundledMultiplePackedOffset (r : Fin 1596) : 
               (#[539, 541, 542, 542, 542, 542, 544, 544, 544, 545, 547, 547, 547, 547,
                       547, 547, 547, 557, 557, 557, 559, 560, 561, 561, 561] :
                     Array (ℕ)).getD
-                (r.val - 374) 0))))
-    else
-      (if r.val < 598 then
+                (r.val - 374) 0)))
+
+/-- Chunk 1 of the table `candidate12Orthogonal51BundledMultiplePackedOffset`. -/
+private def candidate12Orthogonal51BundledMultiplePackedOffsetChunk1 (r : Fin 1596) : ℕ :=
+  if r.val < 598 then
         (if r.val < 498 then
           (if r.val < 448 then
             (if r.val < 423 then
@@ -1549,10 +1586,11 @@ private def candidate12Orthogonal51BundledMultiplePackedOffset (r : Fin 1596) : 
                       1083, 1083, 1083, 1083, 1083, 1093, 1093, 1097, 1097, 1097, 1097,
                       1097, 1097] :
                     Array (ℕ)).getD
-                (r.val - 773) 0)))))
-  else
-    (if r.val < 1197 then
-      (if r.val < 997 then
+                (r.val - 773) 0)))
+
+/-- Chunk 2 of the table `candidate12Orthogonal51BundledMultiplePackedOffset`. -/
+private def candidate12Orthogonal51BundledMultiplePackedOffsetChunk2 (r : Fin 1596) : ℕ :=
+  if r.val < 997 then
         (if r.val < 897 then
           (if r.val < 847 then
             (if r.val < 822 then
@@ -1661,9 +1699,11 @@ private def candidate12Orthogonal51BundledMultiplePackedOffset (r : Fin 1596) : 
                       1632, 1632, 1632, 1632, 1632, 1632, 1632, 1635, 1636, 1636, 1636,
                       1636, 1636] :
                     Array (ℕ)).getD
-                (r.val - 1172) 0))))
-    else
-      (if r.val < 1396 then
+                (r.val - 1172) 0)))
+
+/-- Chunk 3 of the table `candidate12Orthogonal51BundledMultiplePackedOffset`. -/
+private def candidate12Orthogonal51BundledMultiplePackedOffsetChunk3 (r : Fin 1596) : ℕ :=
+  if r.val < 1396 then
         (if r.val < 1296 then
           (if r.val < 1246 then
             (if r.val < 1221 then
@@ -1772,7 +1812,14 @@ private def candidate12Orthogonal51BundledMultiplePackedOffset (r : Fin 1596) : 
                       2042, 2042, 2042, 2042, 2042, 2051, 2051, 2054, 2055, 2055, 2055,
                       2055, 2055] :
                     Array (ℕ)).getD
-                (r.val - 1571) 0))))))
+                (r.val - 1571) 0)))
+
+private def candidate12Orthogonal51BundledMultiplePackedOffset (r : Fin 1596) : ℕ :=
+  (if r.val < 798 then
+    (if r.val < 399 then candidate12Orthogonal51BundledMultiplePackedOffsetChunk0 r else
+      candidate12Orthogonal51BundledMultiplePackedOffsetChunk1 r) else
+    (if r.val < 1197 then candidate12Orthogonal51BundledMultiplePackedOffsetChunk2 r else
+      candidate12Orthogonal51BundledMultiplePackedOffsetChunk3 r))
 
 private def candidate12Orthogonal51BundledMultiplePackedRow (r : Fin 1596) : Prop :=
   nineteenNaturalMultipleGuard r = true →

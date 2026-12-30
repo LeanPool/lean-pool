@@ -131,7 +131,7 @@ private lemma abv_tpow {U : X → 𝓞 K} {A : ℝ} (v : Place K)
   change v.abv (∏ i, (up ∘ U) (y i)) ≤ _
   rw [map_prod]
   refine (Finset.prod_le_prod₀ (fun _ _ => v.abv.nonneg _) (fun i _ => h (y i))).trans_eq ?_
-  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul,
+  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_natCast_mul,
     ← Gauge.arch_const_mul, mul_left_comm (n : ℝ)]
 
 /-- Price transfer from many integral congruences. Among a sufficiently large

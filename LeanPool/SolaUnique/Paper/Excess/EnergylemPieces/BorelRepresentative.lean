@@ -17,7 +17,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 /-!
 # Borel versions of quasi continuous functions (`energylem-pieces#borel-representative`)
 
-In the paper: "`ṽ` is determined up to a polar set by Lemma `lem:qc` (q1) and `ϖ`
+In the paper: "`v~` is determined up to a polar set by Lemma `lem:qc` (q1) and `ϖ`
 does not charge polar sets […]; here and below we use Borel representatives, defined outside
 polar Borel sets."
 

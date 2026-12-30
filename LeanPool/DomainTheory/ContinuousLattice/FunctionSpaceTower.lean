@@ -236,7 +236,7 @@ noncomputable def iInfTerm (n : ℕ) : ScottMap (DInf D₀ j₀) (DInfFn D₀ j�
 @[simp] theorem iInfTerm_apply (n : ℕ) (x z : DInf D₀ j₀) :
     (iInfTerm D₀ j₀ n x) z
       = embInf (towerType D₀) (towerProj D₀ j₀) n
-          ((x.1 (n + 1)) ((projInf (towerType D₀) (towerProj D₀ j₀) n) z)) := rfl
+          ((x.val (n + 1)) ((projInf (towerType D₀) (towerProj D₀ j₀) n) z)) := rfl
 
 /-- **Scott 1972, §4 (Theorem 4.4).** The embedding `i_∞ : D_∞ → [D_∞ → D_∞]`,
 `i_∞(x) = ⨆ₙ i_{n∞} ∘ x_{n+1} ∘ j_{∞n}`. It is Scott-continuous because it is a
@@ -330,7 +330,7 @@ projection built from `proposition_4_2`. -/
 theorem conj_iInfTerm_eq (n : ℕ) (x : DInf D₀ j₀) :
     conjMap (projInf (towerType D₀) (towerProj D₀ j₀) n)
             (embInf (towerType D₀) (towerProj D₀ j₀) n)
-            (iInfTerm D₀ j₀ n x) = x.1 (n + 1) :=
+            (iInfTerm D₀ j₀ n x) = x.val (n + 1) :=
   (proposition_4_2 (towerType D₀) (towerProj D₀ j₀) n).functionSpace.retr_incl
     (projInf (towerType D₀) (towerProj D₀ j₀) (n + 1) x)
 
@@ -342,7 +342,7 @@ theorem incl_projInf_le_projInf_succ (n : ℕ) (w : DInf D₀ j₀) :
   have h := (towerProj D₀ j₀ n).incl_retr_le
     (projInf (towerType D₀) (towerProj D₀ j₀) (n + 1) w)
   rwa [show (towerProj D₀ j₀ n).retr (projInf (towerType D₀) (towerProj D₀ j₀) (n + 1) w)
-      = projInf (towerType D₀) (towerProj D₀ j₀) n w from w.2 n] at h
+      = projInf (towerType D₀) (towerProj D₀ j₀) n w from w.property n] at h
 
 /-- `i_∞` is monotone in its summand index. -/
 theorem iInfTerm_le_succ (x : DInf D₀ j₀) (m : ℕ) :
@@ -351,27 +351,28 @@ theorem iInfTerm_le_succ (x : DInf D₀ j₀) (m : ℕ) :
   intro z
   rw [iInfTerm_apply, iInfTerm_apply,
     ← embInf_succ (towerType D₀) (towerProj D₀ j₀) m
-      (x.1 (m + 1) (projInf (towerType D₀) (towerProj D₀ j₀) m z))]
+      (x.val (m + 1) (projInf (towerType D₀) (towerProj D₀ j₀) m z))]
   refine embInf_monotone (towerType D₀) (towerProj D₀ j₀) (m + 1) ?_
   have hab : (towerProj D₀ j₀ m).incl (projInf (towerType D₀) (towerProj D₀ j₀) m z)
       ≤ projInf (towerType D₀) (towerProj D₀ j₀) (m + 1) z :=
     incl_projInf_le_projInf_succ D₀ j₀ m z
   calc (towerProj D₀ j₀ m).incl
-          (x.1 (m + 1) (projInf (towerType D₀) (towerProj D₀ j₀) m z))
+          (x.val (m + 1) (projInf (towerType D₀) (towerProj D₀ j₀) m z))
       = (towerProj D₀ j₀ m).incl
-          (((towerProj D₀ j₀ (m + 1)).retr (x.1 (m + 2)))
+          (((towerProj D₀ j₀ (m + 1)).retr (x.val (m + 2)))
             (projInf (towerType D₀) (towerProj D₀ j₀) m z)) := by
-        rw [show ((towerProj D₀ j₀ (m + 1)).retr (x.1 (m + 2))) = x.1 (m + 1) from x.2 (m + 1)]
+        rw [show ((towerProj D₀ j₀ (m + 1)).retr (x.val (m + 2))) = x.val (m + 1) from
+          x.property (m + 1)]
     _ = (towerProj D₀ j₀ m).incl
           ((towerProj D₀ j₀ m).retr
-            (x.1 (m + 2) ((towerProj D₀ j₀ m).incl
+            (x.val (m + 2) ((towerProj D₀ j₀ m).incl
               (projInf (towerType D₀) (towerProj D₀ j₀) m z)))) := by
         rw [towerProj_succ_retr_apply]
-    _ ≤ x.1 (m + 2) ((towerProj D₀ j₀ m).incl
+    _ ≤ x.val (m + 2) ((towerProj D₀ j₀ m).incl
           (projInf (towerType D₀) (towerProj D₀ j₀) m z)) :=
         (towerProj D₀ j₀ m).incl_retr_le _
-    _ ≤ x.1 (m + 2) (projInf (towerType D₀) (towerProj D₀ j₀) (m + 1) z) :=
-        ScottMap.monotone (x.1 (m + 2)) hab
+    _ ≤ x.val (m + 2) (projInf (towerType D₀) (towerProj D₀ j₀) (m + 1) z) :=
+        ScottMap.monotone (x.val (m + 2)) hab
 
 theorem iInfTerm_monotone (x : DInf D₀ j₀) : Monotone (fun m => iInfTerm D₀ j₀ m x) :=
   monotone_nat_of_le_succ (iInfTerm_le_succ D₀ j₀ x)
@@ -422,7 +423,7 @@ theorem conjMap_incl_le_conjMap_succ (n : ℕ) (f : DInfFn D₀ j₀) :
 /-- `j_∞(i_∞(x)) = ⨆ₙ i_{(n+1)∞}(x_{n+1})`. -/
 theorem projInfInf_embInfInf_eq (x : DInf D₀ j₀) :
     projInfInf D₀ j₀ (embInfInf D₀ j₀ x) = ⨆ n, embInf (towerType D₀) (towerProj D₀ j₀) (n +
-      1) (x.1 (n + 1)) := by
+      1) (x.val (n + 1)) := by
   rw [projInfInf_apply]
   set g := fun n m =>
     embInf (towerType D₀) (towerProj D₀ j₀) (n + 1)
@@ -485,7 +486,7 @@ theorem projInfInf_comp_embInfInf :
     (projInfInf D₀ j₀).comp (embInfInf D₀ j₀) = ScottMap.idMap := by
   apply ScottMap.ext
   intro x
-  have hmono : Monotone (fun k => embInf (towerType D₀) (towerProj D₀ j₀) k (x.1 k)) :=
+  have hmono : Monotone (fun k => embInf (towerType D₀) (towerProj D₀ j₀) k (x.val k)) :=
     monotone_nat_of_le_succ (embInf_le_succ (towerType D₀) (towerProj D₀ j₀) x)
   rw [ScottMap.comp_apply, ScottMap.idMap_apply, projInfInf_embInfInf_eq D₀ j₀ x,
     Monotone.iSup_nat_add hmono 1]
@@ -524,7 +525,7 @@ theorem towerProj_retr_conjMap_succ (n : ℕ) (f : DInfFn D₀ j₀) :
     = projInf (towerType D₀) (towerProj D₀ j₀) n
         (f (embInf (towerType D₀) (towerProj D₀ j₀) n y))
   rw [embInf_succ (towerType D₀) (towerProj D₀ j₀) n y]
-  exact (f (embInf (towerType D₀) (towerProj D₀ j₀) n y)).2 n
+  exact (f (embInf (towerType D₀) (towerProj D₀ j₀) n y)).property n
 
 /-- **Scott 1972, §4 (Theorem 4.4, second half).** `i_∞ ∘ j_∞ = id` on `[D_∞ →
 D_∞]`. -/
@@ -579,7 +580,7 @@ theorem embInfInf_comp_projInfInf :
     exact iSup_congr (fun n => jInfTerm_apply D₀ j₀ n f)
   -- Lemma 4.5: the `(n+1)`-st component of `j_∞(f)` is the restriction `j_{∞n} ∘
   -- f ∘ i_{n∞}`.
-  have hcoord : ∀ n, (projInfInf D₀ j₀ f).1 (n + 1)
+  have hcoord : ∀ n, (projInfInf D₀ j₀ f).val (n + 1)
       = conjMap (projInf (towerType D₀) (towerProj D₀ j₀) n)
                 (embInf (towerType D₀) (towerProj D₀ j₀) n) f := by
     intro n

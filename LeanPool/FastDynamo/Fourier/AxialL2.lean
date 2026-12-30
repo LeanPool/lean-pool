@@ -65,14 +65,14 @@ noncomputable section
 
 /-- The normalized axial character `x₃ ↦ exp (2π i K x₃)`. -/
 def axialCharacter (K : ℤ) : C(AxialCircle, ℂ) :=
-  fourier K
+  AddCircle.fourier K
 
 /--
 The axial character evaluates to Mathlib's unit-period character `fourier K`; `axialCharacter`
 is definitionally that continuous map.
 -/
 @[simp] theorem axialCharacter_apply (K : ℤ) (x : AxialCircle) :
-    axialCharacter K x = fourier K x :=
+    axialCharacter K x = AddCircle.fourier K x :=
   rfl
 
 /--
@@ -81,7 +81,7 @@ an isometry pointwise.
 -/
 theorem norm_axialCharacter (K : ℤ) (x : AxialCircle) :
     ‖axialCharacter K x‖ = 1 := by
-  simp [axialCharacter, fourier_apply, Circle.norm_coe]
+  simp [axialCharacter, AddCircle.fourier_apply, Circle.norm_coe]
 
 /--
 Negating the axial index conjugates the character; combined with unit modulus this gives the
@@ -89,7 +89,7 @@ inverse character.
 -/
 theorem axialCharacter_neg (K : ℤ) (x : AxialCircle) :
     axialCharacter (-K) x = star (axialCharacter K x) := by
-  exact fourier_neg
+  exact AddCircle.fourier_neg
 
 /-- The complex multiplier representing one axial derivative. -/
 def axialMultiplier (K : ℤ) : ℂ :=
@@ -114,9 +114,9 @@ open MeasureTheory
 
 /-- Every nonconstant unit-circle Fourier character has Haar mean zero. -/
 lemma integral_fourier_eq_zero {n : ℤ} (hn : n ≠ 0) :
-    ∫ x : AxialCircle, fourier n x ∂AddCircle.haarAddCircle = 0 := by
+    ∫ x : AxialCircle, AddCircle.fourier n x ∂AddCircle.haarAddCircle = 0 := by
   have h := (orthonormal_iff_ite.mp
-    (orthonormal_fourier (T := (1 : ℝ)))) 0 n
+    (AddCircle.orthonormal_fourier (T := (1 : ℝ)))) 0 n
   simpa [MeasureTheory.ContinuousMap.inner_toLp, Ne.symm hn] using h
 
 /-- Algebraic decomposition that isolates the doubled Fourier frequency. -/
@@ -132,36 +132,36 @@ unit complex number `η` includes the arbitrary phase from Lemma 8.2.
 -/
 lemma integral_sq_re_mul_fourier (K : ℤ) (hK : K ≠ 0)
     (η z : ℂ) (hη : ‖η‖ = 1) :
-    ∫ x : AxialCircle, ((η * fourier K x * z).re) ^ 2
+    ∫ x : AxialCircle, ((η * AddCircle.fourier K x * z).re) ^ 2
         ∂AddCircle.haarAddCircle = (1 / 2 : ℝ) * ‖z‖ ^ 2 := by
   have h2K : K + K ≠ 0 := by omega
   have hsquare_integrable :
-      Integrable (fun x : AxialCircle => (η * fourier K x * z) ^ 2)
+      Integrable (fun x : AxialCircle => (η * AddCircle.fourier K x * z) ^ 2)
         AddCircle.haarAddCircle := by
     have hc : Continuous (fun x : AxialCircle =>
-        (η * fourier K x * z) ^ 2) := by fun_prop
+        (η * AddCircle.fourier K x * z) ^ 2) := by fun_prop
     exact hc.integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hsquare :
-      ∫ x : AxialCircle, (η * fourier K x * z) ^ 2
+      ∫ x : AxialCircle, (η * AddCircle.fourier K x * z) ^ 2
           ∂AddCircle.haarAddCircle = 0 := by
     calc
-      _ = ∫ x : AxialCircle, (η ^ 2 * z ^ 2) * fourier (K + K) x
+      _ = ∫ x : AxialCircle, (η ^ 2 * z ^ 2) * AddCircle.fourier (K + K) x
             ∂AddCircle.haarAddCircle := by
           apply integral_congr_ae
           filter_upwards with x
-          rw [fourier_add]
+          rw [AddCircle.fourier_add]
           ring
       _ = (η ^ 2 * z ^ 2) *
-            ∫ x : AxialCircle, fourier (K + K) x
+            ∫ x : AxialCircle, AddCircle.fourier (K + K) x
               ∂AddCircle.haarAddCircle := by rw [integral_const_mul]
       _ = 0 := by rw [integral_fourier_eq_zero h2K, mul_zero]
   have hreal_integrable :
       Integrable (fun x : AxialCircle =>
-        ((η * fourier K x * z) ^ 2).re) AddCircle.haarAddCircle := by
+        ((η * AddCircle.fourier K x * z) ^ 2).re) AddCircle.haarAddCircle := by
     simpa only [RCLike.re_eq_complex_re] using hsquare_integrable.re
   have hreal :
-      ∫ x : AxialCircle, ((η * fourier K x * z) ^ 2).re
+      ∫ x : AxialCircle, ((η * AddCircle.fourier K x * z) ^ 2).re
           ∂AddCircle.haarAddCircle = 0 := by
     have hr := integral_re hsquare_integrable
     rw [RCLike.re_eq_complex_re] at hr
@@ -169,15 +169,15 @@ lemma integral_sq_re_mul_fourier (K : ℤ) (hK : K ≠ 0)
     rfl
   calc
     _ = ∫ x : AxialCircle,
-          (1 / 2 : ℝ) * (‖z‖ ^ 2 + ((η * fourier K x * z) ^ 2).re)
+          (1 / 2 : ℝ) * (‖z‖ ^ 2 + ((η * AddCircle.fourier K x * z) ^ 2).re)
           ∂AddCircle.haarAddCircle := by
         apply integral_congr_ae
         filter_upwards with x
         rw [re_sq_identity]
         congr 2
-        simp [hη, fourier_apply, Circle.norm_coe]
+        simp [hη, AddCircle.fourier_apply, Circle.norm_coe]
     _ = (1 / 2 : ℝ) * ∫ x : AxialCircle,
-          (‖z‖ ^ 2 + ((η * fourier K x * z) ^ 2).re)
+          (‖z‖ ^ 2 + ((η * AddCircle.fourier K x * z) ^ 2).re)
           ∂AddCircle.haarAddCircle := by rw [integral_const_mul]
     _ = (1 / 2 : ℝ) * ‖z‖ ^ 2 := by
       rw [integral_add (integrable_const _) hreal_integrable,
@@ -202,7 +202,7 @@ coordinate of `z`.
 lemma integral_norm_sq_vecRe_smul_fourier {ι : Type*} [Fintype ι]
     (K : ℤ) (hK : K ≠ 0) (η : ℂ) (hη : ‖η‖ = 1)
     (z : EuclideanSpace ℂ ι) :
-    ∫ x : AxialCircle, ‖vecRe ((η * fourier K x) • z)‖ ^ 2
+    ∫ x : AxialCircle, ‖vecRe ((η * AddCircle.fourier K x) • z)‖ ^ 2
       ∂AddCircle.haarAddCircle = (1 / 2 : ℝ) * ‖z‖ ^ 2 := by
   simp_rw [EuclideanSpace.real_norm_sq_eq, vecRe_apply,
     WithLp.ofLp_smul, Pi.smul_apply]
@@ -211,7 +211,7 @@ lemma integral_norm_sq_vecRe_smul_fourier {ι : Type*} [Fintype ι]
     rw [EuclideanSpace.norm_sq_eq, Finset.mul_sum]
   · intro i hi
     have hc : Continuous (fun x : AxialCircle =>
-        ((η * fourier K x * z i).re) ^ 2) := by fun_prop
+        ((η * AddCircle.fourier K x * z i).re) ^ 2) := by fun_prop
     exact hc.integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
 

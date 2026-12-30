@@ -33,8 +33,8 @@ lemma lintegral_exitLaw {r : ℝ} {f : ℝ≥0∞ → ℝ≥0∞} (hf : Measurab
 
 lemma exitLaw_zero : exitLaw 0 = Measure.dirac 0 := by
   unfold exitLaw
-  have : (fun w : C0 => exitTime 0 w.1) = fun _ => (0 : ℝ≥0∞) := by
-    funext w; exact exitTime_of_nonpos (le_refl (0 : ℝ)) w.1
+  have : (fun w : C0 => exitTime 0 w.val) = fun _ => (0 : ℝ≥0∞) := by
+    funext w; exact exitTime_of_nonpos (le_refl (0 : ℝ)) w.val
   rw [this, Measure.map_const, measure_univ, one_smul]
 
 lemma exitLaw_top {r : ℝ} (hr : 0 ≤ r) : exitLaw r {⊤} = 0 := by

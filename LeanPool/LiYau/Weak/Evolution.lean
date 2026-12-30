@@ -28,7 +28,7 @@ private lemma decay {t ρ δ C B : ℝ} (ht : 0 < t) (hδ : 0 < δ) (hC : 1 ≤ 
   have h : (n:ℝ)^2 * (Real.log C+1) ≤ (n*ρ/8)^2/(16*δ*t) := by
     apply (le_div_iff₀ (by positivity)).mpr
     linarith only [mul_le_mul_of_nonneg_left hsmall (sq_nonneg (n:ℝ))]
-  rw [← Real.exp_log hc,← Real.exp_nat_mul,Nat.cast_pow]
+  rw [← Real.exp_log hc,← Real.exp_natCast_mul,Nat.cast_pow]
   calc
     _ = 2*B*Real.exp ((n:ℝ)^2*Real.log C + (D - (n*ρ/8)^2/(16*δ*t))) := by
       rw [Real.exp_add]; ring

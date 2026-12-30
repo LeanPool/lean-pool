@@ -52,7 +52,7 @@ theorem padN_nonempty (N : H → Finset V) (x0 : V) (k : ℕ) (h : H ⊕ Fin k) 
   · simp only [padN]
     split_ifs with h0
     · exact Finset.singleton_nonempty _
-    · exact Finset.nonempty_iff_ne_empty.mpr h0
+    · exact Finset.ne_empty_iff_nonempty.mp h0
   · exact Finset.singleton_nonempty _
 
 omit [DecidableEq H] [Fintype H] [Fintype V] in

@@ -32,13 +32,13 @@ theorem cor3_native_mean_width_radius_pos {d : ℕ} (hd : 0 < d)
   have hsmall : r < t := half_lt_self ht
   have hC := (cor3_native_support_lipschitz A hA nA).choose_spec.continuous
   have hW : Continuous (fun y : Cor3NativeSphere d => cor3NativeDirectionalWidth A y) :=
-    (hC.comp continuous_subtype_val).add (hC.comp continuous_subtype_val.neg)
+    (hC.comp continuous_subtypeVal).add (hC.comp continuous_subtypeVal.neg)
   have hI : Integrable (fun y : Cor3NativeSphere d => cor3NativeDirectionalWidth A y)
       (cor3NativeSphereLaw d) := hW.integrable_of_hasCompactSupport
         (HasCompactSupport.of_compactSpace _)
   have hlow (y : Cor3NativeSphere d) : 2 * r ≤ cor3NativeDirectionalWidth A y := by
     let z : PhysicalSpace d := y
-    have hz : ‖z‖ = 1 := (dist_zero_right z).symm.trans y.2
+    have hz : ‖z‖ = 1 := (dist_zero_right z).symm.trans y.property
     have hy (v : PhysicalSpace d) (hv : ‖v‖ = 1) : p + r • v ∈ A := by
       apply interior_subset
       apply b
@@ -83,11 +83,11 @@ theorem cor3_native_mean_width_half_orthogonal_average {d : ℕ} (hd : 0 < d)
   have hC := (cor3_native_support_lipschitz A hA nA).choose_spec.continuous
   have h₁ : Integrable (fun y : Cor3NativeSphere d => cor3NativeBodySupport A y)
       (cor3NativeSphereLaw d) :=
-    (hC.comp continuous_subtype_val).integrable_of_hasCompactSupport
+    (hC.comp continuous_subtypeVal).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have h₂ : Integrable (fun y : Cor3NativeSphere d => cor3NativeBodySupport A (Q.symm y))
       (cor3NativeSphereLaw d) :=
-    (hC.comp (Q.symm.continuous.comp continuous_subtype_val)).integrable_of_hasCompactSupport
+    (hC.comp (Q.symm.continuous.comp continuous_subtypeVal)).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   change cor3NativeMeanWidth B = _
   apply (div_left_inj₀ (by norm_num : (2 : ℝ) ≠ 0)).1

@@ -76,8 +76,8 @@ theorem divPt_notMem_lattice {m : ℕ} [NeZero m] {v : Fin m × Fin m} (hv : v �
   intro hmem
   rw [mul_ω₁_add_mul_ω₂_mem_lattice] at hmem
   obtain ⟨hd1, hd2⟩ := hmem
-  have e1 := div_den_eq_one_imp hmpos v.1.2 hd1
-  have e2 := div_den_eq_one_imp hmpos v.2.2 hd2
+  have e1 := div_den_eq_one_imp hmpos v.1.isLt hd1
+  have e2 := div_den_eq_one_imp hmpos v.2.isLt hd2
   have hv1 : v.1 = 0 := Fin.val_injective (by simpa only [Fin.coe_ofNat_eq_mod, Nat.zero_mod,
     Fin.val_eq_zero_iff] using e1)
   have hv2 : v.2 = 0 := Fin.val_injective (by simpa only [Fin.coe_ofNat_eq_mod, Nat.zero_mod,
@@ -228,7 +228,7 @@ private theorem Fm_add_period_aux {ω η : ℂ}
       = ((↑(m ^ 2) : ℂ)) * (η * (z + ω / 2)) := by push_cast; ring
   have hcoeffeq : (-1 : ℂ) ^ m * Complex.exp (η * (↑m * (↑m * z) + ↑m ^ 2 * ω / 2))
       = (-Complex.exp (η * (z + ω / 2))) ^ (m ^ 2) := by
-    rw [harg, Complex.exp_nat_mul, ← neg_one_pow_sq, ← neg_pow]
+    rw [harg, Complex.exp_natCast_mul, ← neg_one_pow_sq, ← neg_pow]
   have hcD_ne : (-Complex.exp (η * (z + ω / 2))) ^ (m ^ 2) ≠ 0 :=
     pow_ne_zero _ (neg_ne_zero.mpr (Complex.exp_ne_zero _))
   rw [hnum, hbase z, mul_pow, mul_div_mul_comm, hcoeffeq, div_self hcD_ne, one_mul]
@@ -485,7 +485,9 @@ private lemma exists_mulDiff_const {m : ℕ} [NeZero m] : ∃ c : ℂ, ∀ z, L.
       exact L.weierstrassP_add_coe _ l
     · congr 1
       rw [show (m : ℂ) * (z + l) = m * z + m * l by ring]
-      have hml : (m : ℂ) * (l : ℂ) ∈ L.lattice := by rw [← nsmul_eq_mul]; exact nsmul_mem l.2 m
+      have hml : (m : ℂ) * (l : ℂ) ∈ L.lattice := by
+        rw [← nsmul_eq_mul]
+        exact nsmul_mem l.property m
       exact L.weierstrassP_add_coe (m * z) ⟨_, hml⟩
   obtain ⟨c, hc⟩ := hell.exists_eq_const_of_differentiable hdiff
   exact ⟨c, fun z => congrFun hc z⟩
@@ -643,26 +645,26 @@ trailing coefficient `σ'(0) = 1` and the evenness `F(−u) = F(u)`), hence is e
 `SigmaZeta` lemma, re-proved from the public locally-uniform product). -/
 private lemma differentiable_sigmaProd :
     Differentiable ℂ
-      (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)) := by
+      (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) := by
   have hterm : ∀ w : ℂ, Differentiable ℂ (fun z ↦ weierstrassSigmaTerm z w) := by
     intro w; unfold weierstrassSigmaTerm; fun_prop
   rw [← differentiableOn_univ]
   refine (L.hasProdLocallyUniformly_weierstrassSigmaTerm.hasProdLocallyUniformlyOn).differentiableOn
     (.of_forall fun _ ↦ ?_) isOpen_univ
   simpa only [ne_eq, Finset.prod_fn] using
-    DifferentiableOn.finsetProd fun i _ ↦ (hterm (i.1 : ℂ)).differentiableOn
+    DifferentiableOn.finsetProd fun i _ ↦ (hterm (i.val : ℂ)).differentiableOn
 
 /-- `Q(0) = 1`. -/
 private lemma sigmaProd_zero :
-    (∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (0 : ℂ) (l.1 : ℂ)) = 1 := by
-  have h : (fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm (0 : ℂ) (l.1 : ℂ))
+    (∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (0 : ℂ) (l.val : ℂ)) = 1 := by
+  have h : (fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm (0 : ℂ) (l.val : ℂ))
       = fun _ ↦ (1 : ℂ) := by funext n; simp [weierstrassSigmaTerm]
   rw [h, tprod_one]
 
 /-- The trailing (leading Laurent) coefficient of `σ` at `0` is `σ'(0) = 1`. -/
 private lemma trailingCoeff_sigma_zero :
     meromorphicTrailingCoeffAt L.weierstrassSigma 0 = 1 := by
-  set Q := fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ) with hQ
+  set Q := fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ) with hQ
   have hQan : AnalyticAt ℂ Q 0 := (L.differentiable_sigmaProd).analyticAt 0
   have hQ0 : Q 0 = 1 := L.sigmaProd_zero
   have hEq : L.weierstrassSigma =ᶠ[𝓝[≠] (0 : ℂ)] fun z ↦ (z - 0) ^ (1 : ℤ) • Q z := by
@@ -1066,7 +1068,7 @@ private lemma sigmaQuot_isElliptic (v : ℂ) :
       (F := fun w => L.weierstrassSigma (w + v) * L.weierstrassSigma (w - v)
         / L.weierstrassSigma w ^ 2)
       (fun w => L.sigmaQuot_add_period_aux v hbase1 w)
-      (fun w => L.sigmaQuot_add_period_aux v hbase2 w) l.2 z
+      (fun w => L.sigmaQuot_add_period_aux v hbase2 w) l.property z
 
 /-- The trailing coefficient of `℘ − c` at `0` is `1` (from `℘(z) ≈ z⁻²`). -/
 private lemma trailingCoeff_wpsub_zero (c : ℂ) :
@@ -1262,7 +1264,7 @@ private lemma Fm_isElliptic (m : ℕ) : L.IsEllipticWith (L.Fm m) := by
       have := hσa ((m : ℂ) * z); fun_prop
     exact h1.meromorphicAt.div (((hσa z).fun_pow (m ^ 2)).meromorphicAt)
   · intro z l
-    exact L.Fm_periodic m l.2 z
+    exact L.Fm_periodic m l.property z
 
 /-- **Divisor match** for `propfmprod`: `F_m²` and `∏_{v ≠ 0}(℘ − ℘(u_v))` have the same
 meromorphic order at every point. -/
@@ -1433,7 +1435,7 @@ private lemma trailingCoeff_Fm_zero (m : ℕ) [NeZero m] :
   have hσa : ∀ x : ℂ, AnalyticAt ℂ L.weierstrassSigma x := fun x =>
     L.differentiable_weierstrassSigma.analyticAt x
   have hm0 : (m : ℂ) ≠ 0 := by exact Nat.cast_ne_zero.mpr (NeZero.ne m)
-  set Q : ℂ → ℂ := fun z => ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)
+  set Q : ℂ → ℂ := fun z => ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)
     with hQ
   have hQan : ∀ x : ℂ, AnalyticAt ℂ Q x := fun x => (L.differentiable_sigmaProd).analyticAt x
   have hQ0 : Q 0 = 1 := L.sigmaProd_zero
@@ -1488,7 +1490,7 @@ theorem propfmprod (m : ℕ) [NeZero m] {z : ℂ} (hz : z ∉ L.lattice) :
       exact ((hFmEll.1 x).pow 2 : MeromorphicAt _ x)
     · intro x l
       change L.Fm m (x + l) ^ 2 = L.Fm m x ^ 2
-      rw [L.Fm_periodic m l.2 x]
+      rw [L.Fm_periodic m l.property x]
   have hGell : L.IsEllipticWith G := by
     constructor
     · intro x
@@ -2156,26 +2158,26 @@ Writing `σ(z−v) = (z−v)·Q(z−v)` with the entire σ-product `Q` (`Q(0) = 
 
 /-- The σ-product `Q` is an even function. -/
 private lemma sigmaProd_even (z : ℂ) :
-    (∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (-z) (l.1 : ℂ))
-      = ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ) := by
+    (∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (-z) (l.val : ℂ))
+      = ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ) := by
   rcases eq_or_ne z 0 with rfl | hz
   · rw [neg_zero]
   · have h := L.weierstrassSigma_neg z
     have hL : L.weierstrassSigma (-z)
-        = (-z) * ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (-z) (l.1 : ℂ) := rfl
+        = (-z) * ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (-z) (l.val : ℂ) := rfl
     have hR : L.weierstrassSigma z
-        = z * ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ) := rfl
+        = z * ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ) := rfl
     rw [hL, hR] at h
-    have h2 : (-z) * (∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (-z) (l.1 : ℂ))
-        = (-z) * ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ) := by
+    have h2 : (-z) * (∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (-z) (l.val : ℂ))
+        = (-z) * ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ) := by
       linear_combination h
     exact mul_left_cancel₀ (neg_ne_zero.mpr hz) h2
 
 /-- `Q′(0) = 0` (`Q` is even and differentiable). -/
 private lemma deriv_sigmaProd_zero :
-    deriv (fun z => ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)) 0
+    deriv (fun z => ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) 0
       = 0 := by
-  set Q : ℂ → ℂ := fun z => ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)
+  set Q : ℂ → ℂ := fun z => ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)
     with hQ
   have heq : (fun z => Q (-z)) = Q := funext fun z => L.sigmaProd_even z
   have h1 : deriv (fun z => Q (-z)) 0 = -deriv Q (-0) := deriv_comp_neg Q 0
@@ -2193,7 +2195,7 @@ private lemma hasDerivAt_sigma {w : ℂ} (hw : w ∉ L.lattice) :
 /-- `F₂ = −℘′` for all `z ∉ L` (paper `propfmpm`, `m = 2`). -/
 theorem Fm_two {z : ℂ} (hz : z ∉ L.lattice) :
     L.Fm 2 z = -L.derivWeierstrassP z := by
-  set Q : ℂ → ℂ := fun w => ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm w (l.1 : ℂ)
+  set Q : ℂ → ℂ := fun w => ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm w (l.val : ℂ)
     with hQdef
   have hQdiff : Differentiable ℂ Q := L.differentiable_sigmaProd
   have hσz : L.weierstrassSigma z ≠ 0 := L.weierstrassSigma_ne_zero hz

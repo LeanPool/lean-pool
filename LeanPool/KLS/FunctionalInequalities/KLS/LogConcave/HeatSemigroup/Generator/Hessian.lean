@@ -285,7 +285,7 @@ private theorem exists_seq_smooth_tendsto_weakHessian (hνU : (ν : Measure V) =
           atTop
           (𝓝
             (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-              ⟨(F : Lp ℝ 2 (ν : Measure V)), F.2.2⟩)) ∧
+              ⟨(F : Lp ℝ 2 (ν : Measure V)), F.property.2⟩)) ∧
         Tendsto
             (fun n =>
               adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi)
@@ -296,7 +296,7 @@ private theorem exists_seq_smooth_tendsto_weakHessian (hνU : (ν : Measure V) =
             ∃ h :
               (innerSL ℝ (stdOrthonormalBasis ℝ V i)).compLp
                   (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-                    ⟨(F : Lp ℝ 2 (ν : Measure V)), F.2.2⟩) ∈
+                    ⟨(F : Lp ℝ 2 (ν : Measure V)), F.property.2⟩) ∈
                 (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi).domain,
               Tendsto
                 (fun n =>
@@ -316,7 +316,7 @@ private theorem exists_seq_smooth_tendsto_weakHessian (hνU : (ν : Measure V) =
       atTop
       (𝓝
         (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.2.2⟩)) :=
+          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.property.2⟩)) :=
     tendsto_apply_of_tendsto_adjointComp
       (hν.dense_domain_closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) (x := fun n =>
       ⟨_, hν.toLp_mem_adjointComp_domain m hi hνU hU (hfn n) (hfnc n)⟩)
@@ -343,7 +343,7 @@ private theorem exists_seq_smooth_tendsto_weakHessian (hνU : (ν : Measure V) =
       (𝓝
         ((innerSL ℝ (stdOrthonormalBasis ℝ V i)).compLp
           (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-            ⟨(F : Lp ℝ 2 (ν : Measure V)), F.2.2⟩))) := by
+            ⟨(F : Lp ℝ 2 (ν : Measure V)), F.property.2⟩))) := by
     have hc :=
       ((((innerSL ℝ (stdOrthonormalBasis ℝ V i)).compLpL 2 (ν : Measure V))).continuous.tendsto
             _).comp
@@ -396,7 +396,7 @@ theorem compLp_innerSL_mem_closedWeightedOperator_domain (hνU : (ν : Measure V
     (i : Fin (Module.finrank ℝ V)) :
     (innerSL ℝ (stdOrthonormalBasis ℝ V i)).compLp
         (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.2.2⟩) ∈
+          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.property.2⟩) ∈
       (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi).domain := by
   have hU2 : ContDiff ℝ 2 U := hUt.1.of_le (WithTop.coe_le_coe.mpr le_top)
   obtain ⟨_, _, _, -, -, hD⟩ :=
@@ -413,7 +413,7 @@ theorem compLp_innerSL_closedWeightedOperator_comm
     (F : (adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi)).domain)
     (hD : ∀ i, (innerSL ℝ (stdOrthonormalBasis ℝ V i)).compLp
         (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.2.2⟩) ∈
+          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.property.2⟩) ∈
       (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi).domain)
     (i j : Fin (Module.finrank ℝ V)) :
     (innerSL ℝ (stdOrthonormalBasis ℝ V j)).compLp
@@ -450,11 +450,11 @@ theorem sum_norm_sq_closedWeightedOperator_add_le
     (F : (adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi)).domain)
     (hD : ∀ i, (innerSL ℝ (stdOrthonormalBasis ℝ V i)).compLp
         (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.2.2⟩) ∈
+          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.property.2⟩) ∈
       (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi).domain) :
     ∑ i, ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi ⟨_, hD i⟩‖ ^ 2 +
         ρ * ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.2.2⟩‖ ^ 2 ≤
+          ⟨(F : Lp ℝ 2 (ν : Measure V)), F.property.2⟩‖ ^ 2 ≤
       ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) F‖ ^ 2 := by
   have hU1 : ContDiff ℝ 1 U := hUt.1.of_le (WithTop.coe_le_coe.mpr le_top)
   obtain ⟨fn, hfn, hfnc, hTF, hAF, hlim⟩ :=

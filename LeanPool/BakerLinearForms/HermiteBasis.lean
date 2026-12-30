@@ -6,16 +6,16 @@ Authors: Carlo Perassi
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import TauCeti.RingTheory.Polynomial.HermiteInterpolation
+public import TauCeti.LinearAlgebra.HermiteInterpolation
 
 /-!
 # Hermite interpolation over a field of characteristic `0`
 
 For a finite set `E` of nodes and `S₀ ∈ ℕ`, the jet map `q ↦ (q^{(k)}(ζ))_{ζ ∈ E, k < S₀}` on
 polynomials of degree `< |E|·S₀` is injective: this is Tau Ceti's Hermite interpolation
-(`TauCeti.ordinaryHermiteJet_bijective`) at the nodes `E`, each with multiplicity `S₀`. Both sides
-have dimension `|E|·S₀`, so the jet map is a linear isomorphism, and the Hermite basis `b_{ζ,k}` is
-the preimage of the standard basis.
+(`Polynomial.ordinaryHermiteJet_bijective`) at the nodes `E`, each with multiplicity `S₀`.
+Both sides have dimension `|E|·S₀`, so the jet map is a linear isomorphism, and the Hermite basis
+`b_{ζ,k}` is the preimage of the standard basis.
 
 The source proves the injectivity by counting roots with multiplicity; Tau Ceti's theorem replaces
 that argument.
@@ -45,17 +45,17 @@ lemma jetMap_apply (E : Finset K) (S₀ : ℕ) (q : degreeLT K (E.card * S₀)) 
   simp [jetMap, pow_apply_eq_iterate]
 
 /-- The jet map is injective: Tau Ceti's Hermite interpolation
-(`TauCeti.ordinaryHermiteJet_bijective`), at the nodes `E`, each with multiplicity `S₀`. -/
+(`Polynomial.ordinaryHermiteJet_bijective`), at the nodes `E`, each with multiplicity `S₀`. -/
 lemma jetMap_injective [CharZero K] (E : Finset K) (S₀ : ℕ) : Function.Injective (jetMap E S₀) := by
   have hsum : E.card * S₀ = ∑ _ζ : ↥E, S₀ := by simp
-  have hinj := (TauCeti.ordinaryHermiteJet_bijective (a := ((↑) : ↥E → K)) Subtype.val_injective
+  have hinj := (Polynomial.ordinaryHermiteJet_bijective (a := ((↑) : ↥E → K)) Subtype.val_injective
     (fun _ => S₀) fun _ k _ => (Nat.cast_ne_zero.2 k.factorial_ne_zero).isUnit).injective
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro q hq
-  have h0 : (⟨q, hsum ▸ q.2⟩ : degreeLT K (∑ _ζ : ↥E, S₀)) = 0 := hinj <| by
+  have h0 : (⟨q, hsum ▸ q.property⟩ : degreeLT K (∑ _ζ : ↥E, S₀)) = 0 := hinj <| by
     rw [map_zero]
     funext ζ k
-    rw [TauCeti.ordinaryHermiteJet_apply]
+    rw [Polynomial.ordinaryHermiteJet_apply]
     simpa [jetMap_apply] using congrFun hq (ζ, k)
   have h1 : (q : K[X]) = 0 := congrArg Subtype.val h0
   exact Subtype.ext h1

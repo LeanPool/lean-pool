@@ -56,7 +56,7 @@ constant field, formed inside the chosen normal closure. -/
 def functionFieldNormalClosureConstantCompositum :
     IntermediateField (RatFunc K) (FunctionFieldNormalClosure K L) :=
   IntermediateField.adjoin (RatFunc K)
-    (Set.range (fun c : FunctionFieldNormalClosureConstantField K L => c.1))
+    (Set.range (fun c : FunctionFieldNormalClosureConstantField K L => c.val))
 
 omit [Fintype K] [DecidableEq K] [DecidableEq (RatFunc K)] [FiniteDimensional (RatFunc K) L] in
 /-- The subgroup fixing the constant compositum is precisely the kernel of
@@ -71,7 +71,7 @@ theorem functionFieldNormalClosureConstantCompositum_fixingSubgroup :
     intro c
     apply Subtype.ext
     exact (IntermediateField.mem_fixingSubgroup_iff
-      (functionFieldNormalClosureConstantCompositum K L) g).mp hg c.1
+      (functionFieldNormalClosureConstantCompositum K L) g).mp hg c.val
         (IntermediateField.subset_adjoin (RatFunc K) _ ⟨c, rfl⟩)
   · apply (IntermediateField.le_fixedField_iff_le_fixingSubgroup
       (functionFieldNormalClosureConstantRestriction K L).ker
@@ -185,12 +185,12 @@ theorem functionFieldNormalClosureConstantBase_adjoin_X :
   apply top_unique
   intro y hy
   change y ∈ D
-  have hyCompositum : y.1 ∈ functionFieldNormalClosureConstantCompositum K L := by
+  have hyCompositum : y.val ∈ functionFieldNormalClosureConstantCompositum K L := by
     rw [← functionFieldNormalClosureConstantBase_eq_compositum K L]
-    exact y.2
+    exact y.property
   refine IntermediateField.adjoin_induction (RatFunc K)
     (motive := fun z _ => ∀ hzB : z ∈ FunctionFieldNormalClosureConstantBase K L,
-      (⟨z, hzB⟩ : B) ∈ D) ?_ ?_ ?_ ?_ ?_ hyCompositum y.2
+      (⟨z, hzB⟩ : B) ∈ D) ?_ ?_ ?_ ?_ ?_ hyCompositum y.property
   · rintro z ⟨c, rfl⟩ hzB
     exact D.algebraMap_mem c
   · intro r hzB

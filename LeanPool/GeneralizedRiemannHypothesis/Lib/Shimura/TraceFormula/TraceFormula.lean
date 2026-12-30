@@ -51,11 +51,12 @@ lemma trace_eq_weighted_sum {A G Γ W M I} [Group G] [Group Γ] {e : Γ →* G} 
     asAlgebraHom_eq_sum_support, coe_sum, LinearMap.coe_smul, Finset.sum_apply, Pi.smul_apply,
     Representation.ofMulAction_single, MulAction.Quotient.smul_mk, mul_one,
     MonoidAlgebra.smul_single, MonoidAlgebra.coeff_sum, MonoidAlgebra.coeff_single,
-    Finsupp.coe_finsetSum, Finsupp.single_apply, sum_mul, ite_mul, zero_mul, true_and]
+    FunLike.coe_sum, Finsupp.single_apply, sum_mul, ite_mul, zero_mul, true_and]
   congr!
   erw [← trace_comp_cycle, show _ ∘ₗ _ = ∑ g ∈ _, a.coeff g • s * (S ..).sum ρ by aesop]
   simp only [mul_sum, Algebra.smul_mul_assoc, sum_sigma', map_sum, map_smul, smul_eq_mul]
   rw [← finsum_sum_filter (·.2)]
-  simp [sum_filter, sum_sigma, mul_assoc, ← QuotientGroup.eq, ↓K.mem_comap, hσ ▸ hS]
+  simp [sum_filter, sum_sigma, mul_assoc, ← QuotientGroup.eq, ↓K.mem_comap, hσ ▸ hS,
+    eq_comm (a := (_ : G ⧸ K))]
 
 end GRH

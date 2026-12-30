@@ -65,18 +65,17 @@ theorem primeComponent_isMaximal_of_axis_avoidance
       rw [hf0]
       simp
     exact (havoid (fun _ ↦ 0) hzero) rfl
-  let e := finOnePolynomialEquiv k
-  let Q : Ideal (Polynomial k) := Ideal.map e P
-  let : Q.IsPrime := by
-    dsimp [Q]
-    infer_instance
+  let e : MvPolynomial (Fin 1) k ≃+* Polynomial k := (finOnePolynomialEquiv k).toRingEquiv
+  clear_value e
+  let φ : MvPolynomial (Fin 1) k →+* Polynomial k := e
+  let Q : Ideal (Polynomial k) := Ideal.map φ P
+  let : Q.IsPrime := Ideal.map_isPrime_of_equiv e
   have hQne : Q ≠ ⊥ := by
     intro hQ
     apply hPne
-    apply (Ideal.map_eq_bot_iff_of_injective e.injective).mp
-    exact hQ
+    exact (Ideal.map_eq_bot_iff_of_injective (f := φ) e.injective).mp hQ
   have hQmax : Q.IsMaximal := IsPrime.to_maximal_ideal hQne
-  exact (Ideal.isMaximal_map_iff_of_bijective e e.bijective).mp hQmax
+  exact (Ideal.isMaximal_map_iff_of_bijective φ e.bijective).mp hQmax
 
 /-- Componentwise one-variable production: axis avoidance forces the prime
 component to be the ideal of a nonzero point and supplies its linear

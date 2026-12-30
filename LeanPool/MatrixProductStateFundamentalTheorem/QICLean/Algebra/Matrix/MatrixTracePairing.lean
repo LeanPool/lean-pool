@@ -9,6 +9,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Algebra.Matrix.MatrixReindex
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Matrix.Vec
 
 /-!
 # Trace pairing tools for finite matrix algebras
@@ -251,7 +252,7 @@ theorem exists_identity_traceless_basis {d : ℕ} [NeZero d] :
     have h := congrArg (fun f : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] ℂ ↦
       f (b (es.symm a))) hcoord
     simp only [LinearMap.smul_apply, smul_eq_mul, Module.Basis.coord_apply,
-      Module.Basis.repr_self, Finsupp.single_apply, ite_eq_right hne] at h
+      Module.Basis.repr_self, Finsupp.single_apply, ite_eq_right hne.symm] at h
     simpa [b', tr, traceLinearMap_apply] using h
 
 /-- Projection of a finite matrix onto the traceless hyperplane along the identity. -/
@@ -353,10 +354,10 @@ theorem traceAdjointMap_smul {n m : Type*} [Fintype m]
 /-- The trace-pairing adjoint of a map precomposed with a reindexing is the trace-pairing adjoint
 of the map followed by the inverse reindexing. -/
 theorem traceAdjointMap_comp_reindexAlgEquiv {m n k : Type*} [Fintype m] [Fintype n] [Fintype k]
-    [DecidableEq m] [DecidableEq n] (e : m ≃ n) (E : Matrix m m ℂ →ₗ[ℂ] Matrix k k ℂ)
-    (A : Matrix k k ℂ) :
+    (e : m ≃ n) (E : Matrix m m ℂ →ₗ[ℂ] Matrix k k ℂ) (A : Matrix k k ℂ) :
     traceAdjointMap (E ∘ₗ (reindexAlgEquiv ℂ ℂ e.symm).toLinearMap) A =
       reindexAlgEquiv ℂ ℂ e (traceAdjointMap E A) := by
+  classical
   refine Matrix.ext_iff_trace_mul_right.mpr fun N ↦ ?_
   rw [trace_traceAdjointMap_mul, LinearMap.comp_apply, AlgEquiv.toLinearMap_apply,
     ← trace_traceAdjointMap_mul, coe_reindexAlgEquiv, coe_reindexAlgEquiv, ← trace_reindex e,

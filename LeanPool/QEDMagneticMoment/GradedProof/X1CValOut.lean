@@ -46,13 +46,13 @@ section Reg
 
 variable (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inl 0) = .inr a) (hc : C₂.1.1 (.inr c) = .inl 0) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inl 0) = .inr a) (hc : C₂.val.1 (.inr c) = .inl 0) (he : IsShuffle e)
 
 open scoped Classical in
 /-- **The regulated amplitude of `glueOut` factorizes** over the bridge indices. -/
 theorem regulatedAmplitude_glueOut {x : Wick.FermionVertex (rightKinds κ e)}
-    {y : Wick.FermionVertex (leftKinds κ e)} (hx : C₂.1.1 (.inl 0) = .inr x)
-    (hy : C₁.1.1 (.inr y) = .inl 0) (g : Grading κ) (pIn : Fin 1 → Fin 4 → ℝ)
+    {y : Wick.FermionVertex (leftKinds κ e)} (hx : C₂.val.1 (.inl 0) = .inr x)
+    (hy : C₁.val.1 (.inr y) = .inl 0) (g : Grading κ) (pIn : Fin 1 → Fin 4 → ℝ)
     (kIn : Fin nA → Fin 4 → ℝ) (k₁ : Line C₁ → Fin 4 → ℝ) (k₂ : Line C₂ → Fin 4 → ℝ)
     (r' : Fin 4 → ℝ) (αOut βIn : Fin 1 → Fin 4) (μ : Fin nA → Fin 4) :
     regulatedAmplitude P Φ D (glueOut e C₁ C₂) g pIn kIn
@@ -85,13 +85,13 @@ end Reg
 
 variable (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inl 0) = .inr a) (hc : C₂.1.1 (.inr c) = .inl 0) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inl 0) = .inr a) (hc : C₂.val.1 (.inr c) = .inl 0) (he : IsShuffle e)
 
 include ha hc he in
 /-- **The value of `glueOut` factorizes** over the bridge indices. -/
 theorem contractionValue_glueOut {x : Wick.FermionVertex (rightKinds κ e)}
-    {y : Wick.FermionVertex (leftKinds κ e)} (hx : C₂.1.1 (.inl 0) = .inr x)
-    (hy : C₁.1.1 (.inr y) = .inl 0) (hV : VerticesConnected (glueOut e C₁ C₂))
+    {y : Wick.FermionVertex (leftKinds κ e)} (hx : C₂.val.1 (.inl 0) = .inr x)
+    (hy : C₁.val.1 (.inr y) = .inl 0) (hV : VerticesConnected (glueOut e C₁ C₂))
     (hV₁ : VerticesConnected C₁) (hV₂ : VerticesConnected C₂) (hA₁ : ExternalsAttached C₁)
     (hA₂ : ExternalsAttached C₂) {r' r q : Fin 4 → ℝ} (hmom : r' = r + q) (g : Grading κ)
     (αOut βIn μ : Fin 1 → Fin 4)
@@ -113,7 +113,8 @@ theorem contractionValue_glueOut {x : Wick.FermionVertex (rightKinds κ e)}
   set B : Fin 4 × Fin 4 → (Fin (loopCount C₂) → Fin 4 → ℝ) → ℂ := fun z ℓ =>
     Bm z.1 z.2 * (twoPiInv (loopCount C₂) * regulatedAmplitude P Φ D C₂ (gradR κ e g) ![r'] ![]
       (lineMomentum₂ C₂ ![r'] ![r'] ![] ℓ) αOut ![z.1] ![]) with hB
-  have hL := (lineSplitOut C₁ C₂ ha hc he).loopCount_split hV hV₁ hV₂ (Fin.pos a.1) (Fin.pos c.1)
+  have hL := (lineSplitOut C₁ C₂ ha hc he).loopCount_split hV hV₁ hV₂ (Fin.pos a.val)
+      (Fin.pos c.val)
   have key := jointEnergyFirstIntegral_glueOut C₁ C₂ ha hc hx he hV hV₁ hV₂ hA₁ hA₂ hmom
     (fun k => twoPiInv (loopCount C₁ + loopCount C₂) *
       regulatedAmplitude P Φ D (glueOut e C₁ C₂) g ![r] ![q] k αOut βIn μ)

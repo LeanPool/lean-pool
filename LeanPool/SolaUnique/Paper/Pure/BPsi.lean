@@ -19,12 +19,12 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 # Folds across a boundary chart (`eq:BPsi`)
 
 Subsection "Boundary charts and folding": let `(𝒰, Ψ)` be a boundary
-chart as in `(eq:charts)` and `J := DΨ`; let `O ⊂ 𝒰 ∩ Ω̄` be relatively open in `Ω̄`. The folded
+chart as in `(eq:charts)` and `J := DΨ`; let `O ⊂ 𝒰 ∩ Ω‾` be relatively open in `Ω‾`. The folded
 patch is `O_Ψ := Ψ⁻¹(O) ∪ R(Ψ⁻¹(O)) ⊂ 𝒬`, and the folds are
 
 * for a function `w` on `O`: `w_Ψ(y) := w(Ψ(y))` if `y ∈ O_Ψ`, `y_n ≥ 0`, and
   `w_Ψ(y) := w(Ψ(Ry))` if `y ∈ O_Ψ`, `y_n < 0`;
-* for a finite signed measure `α` on `Ω̄`: `α_Ψ := (Ψ⁻¹)_#(α⌞O) + R_#(Ψ⁻¹)_#(α⌞O)`;
+* for a finite signed measure `α` on `Ω‾`: `α_Ψ := (Ψ⁻¹)_#(α⌞O) + R_#(Ψ⁻¹)_#(α⌞O)`;
 * for a vector field `B : Ω × ℝⁿ → ℝⁿ`: `B_Ψ(y, z) := |det J(y)| J(y)⁻¹ B(Ψ(y), J(y)^{-T} z)` if
   `y ∈ 𝒬⁺`, and `B_Ψ(y, z) := R B_Ψ(Ry, Rz)` if `y ∈ 𝒬⁻` (`eq:BPsi`).
 
@@ -40,7 +40,7 @@ The folds are ambient functions: `w_Ψ` is `0` off `O_Ψ`, and `B_Ψ(y, ·)` is 
 `y_n = 0` (a null set, where the source does not define it); values of `B_Ψ` for `y ∉ 𝒬` play no
 part. The measure `α` is a `SignedMeasure` on `↥(closure Ω)` and `α_Ψ` a `SignedMeasure` on `ℝⁿ`
 carried by `O_Ψ`. The push-forward `(Ψ⁻¹)_#(α⌞O)` is taken along the map equal to `Ψ⁻¹` on `O`
-and to `0` elsewhere in `Ω̄`; it agrees with `Ψ⁻¹` where `α⌞O` lives, and it is measurable, being
+and to `0` elsewhere in `Ω‾`; it agrees with `Ψ⁻¹` where `α⌞O` lives, and it is measurable, being
 continuous on the relatively open set `O ⊆ 𝒰` and constant off it, so the push-forward is not
 Lean's default value `0` for non-measurable maps. The identities `(eq:fold-meas)` and the openness
 of `O_Ψ` are separate facts; the reflection symmetry `R(O_Ψ) = O_Ψ` is
@@ -55,7 +55,7 @@ namespace PLaplace.Paper
 
 /-- `eq:charts`, one chart: `(𝒰, Ψ)` is a boundary chart of `Ω`, a
 bi-Lipschitz homeomorphism `Ψ : 𝒬 → 𝒰` with `Ψ(𝒬⁺) = 𝒰 ∩ Ω`, `Ψ(𝒬⁰) = 𝒰 ∩ ∂Ω`,
-`Ψ(𝒬⁻) = 𝒰 \ Ω̄`. -/
+`Ψ(𝒬⁻) = 𝒰 \ Ω‾`. -/
 def IsBoundaryChart {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ)) : Prop :=
   let Q : Set (Fin (k + 1) → ℝ) := openBox (n := k + 1) (fun _ => -1) (fun _ => 1)
@@ -68,8 +68,8 @@ def IsBoundaryChart {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)
     ⇑Ψ '' Qzero = Ψ.target ∩ frontier (Ω : Set (Fin (k + 1) → ℝ)) ∧
     ⇑Ψ '' Qminus = Ψ.target \ closure (Ω : Set (Fin (k + 1) → ℝ))
 
-/-- `eq:BPsi`: `(𝒰, Ψ)` is a boundary chart and `O ⊂ 𝒰 ∩ Ω̄` is relatively
-open in `Ω̄`. -/
+/-- `eq:BPsi`: `(𝒰, Ψ)` is a boundary chart and `O ⊂ 𝒰 ∩ Ω‾` is relatively
+open in `Ω‾`. -/
 def IsFoldPatch {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ))
     (O : Set (Fin (k + 1) → ℝ)) : Prop :=
@@ -102,7 +102,7 @@ noncomputable def foldFunction {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 
     else 0
 
 open Classical in
-/-- `eq:BPsi`: the fold of a finite signed measure `α` on `Ω̄`,
+/-- `eq:BPsi`: the fold of a finite signed measure `α` on `Ω‾`,
 `α_Ψ = (Ψ⁻¹)_#(α⌞O) + R_#(Ψ⁻¹)_#(α⌞O)`. -/
 noncomputable def foldMeasure {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ))
@@ -249,18 +249,18 @@ private theorem measurable_foldInverse (hO : IsFoldPatch Ω Ψ O) :
     Measurable (foldInverse Ω Ψ O) := by
   classical
   let A : Set ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) := Subtype.val ⁻¹' O
-  have hA : MeasurableSet A := measurable_subtype_coe (foldPatch_measurableSet hO)
-  have hcont : Continuous fun x : A => Ψ.symm (x.1 : Fin (k + 1) → ℝ) :=
+  have hA : MeasurableSet A := measurable_subtypeVal (foldPatch_measurableSet hO)
+  have hcont : Continuous fun x : A => Ψ.symm (x.val : Fin (k + 1) → ℝ) :=
     Ψ.continuousOn_symm.comp_continuous
-      (continuous_subtype_val.comp continuous_subtype_val) fun x => (hO.2.1 x.2).1
+      (continuous_subtypeVal.comp continuous_subtypeVal) fun x => (hO.2.1 x.property).1
   apply measurable_of_restrict_of_restrict_compl hA
   · convert hcont.measurable using 1
     funext x
-    exact ite_eq_left x.2
+    exact ite_eq_left x.property
   · have heq : (Aᶜ : Set ↥(closure (Ω : Set (Fin (k + 1) → ℝ)))).domRestrict
         (foldInverse Ω Ψ O) = fun _ => 0 := by
       funext x
-      exact ite_eq_right x.2
+      exact ite_eq_right x.property
     rw [heq]
     exact measurable_const
 
@@ -270,10 +270,10 @@ private theorem measurable_indicator_of_domRestrict {X : Type*} [MeasurableSpace
   apply measurable_of_restrict_of_restrict_compl hS
   · convert hf using 1
     funext x
-    exact Set.indicator_of_mem x.2 _
+    exact Set.indicator_of_mem x.property _
   · convert (measurable_const : Measurable fun _ : (Sᶜ : Set X) => (0 : ℝ)) using 1
     funext x
-    exact Set.indicator_of_notMem x.2 _
+    exact Set.indicator_of_notMem x.property _
 
 private theorem norm_indicator_le_of_bound {X : Type*} {S : Set X} {f : X → ℝ} {C : ℝ}
     (hC : ∀ x ∈ S, ‖f x‖ ≤ C) (x : X) : ‖S.indicator f x‖ ≤ max C 0 := by
@@ -309,7 +309,7 @@ theorem foldMeasure_integral (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
   let β := γ.map g
   let f := S.indicator Φ
   have hS : MeasurableSet S := (foldedPatch_isOpen Ω Ψ O hO).measurableSet
-  have hA : MeasurableSet A := measurable_subtype_coe (foldPatch_measurableSet hO)
+  have hA : MeasurableSet A := measurable_subtypeVal (foldPatch_measurableSet hO)
   have hg : Measurable g := measurable_foldInverse hO
   have hR : Measurable (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) :=
     X4_continuous_reflectLast.measurable
@@ -375,26 +375,27 @@ theorem foldMeasure_integral_fold (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
     rw [show F y = foldFunction Ω Ψ O hO φ y from rfl, foldFunction, ite_eq_left hy]
     unfold foldUpper
     split_ifs <;> rfl
-  have hmap : Continuous (fun y : S => (⟨Ψ (foldUpper y), hFO y.2⟩ : O)) := by
+  have hmap : Continuous (fun y : S => (⟨Ψ (foldUpper y), hFO y.property⟩ : O)) := by
     apply Continuous.subtype_mk
-    refine Ψ.continuousOn.comp_continuous (continuous_foldUpper.comp continuous_subtype_val) ?_
+    refine Ψ.continuousOn.comp_continuous (continuous_foldUpper.comp continuous_subtypeVal) ?_
     intro y
-    obtain ⟨x, hx, heq⟩ := (mem_foldedPatch_iff hO y).1 y.2
+    obtain ⟨x, hx, heq⟩ := (mem_foldedPatch_iff hO y).1 y.property
     rw [← heq]
     exact Ψ.map_target (hO.2.1 hx).1
   have hm : Measurable (S.domRestrict F) := by
     convert hφ.comp hmap.measurable using 1
     funext y
-    exact hF y.2
+    exact hF y.property
   obtain ⟨C, hC⟩ := hφb
   obtain ⟨hL, _, hEq⟩ :=
     foldMeasure_integral Ω Ψ O hO α F hm ⟨C, fun y hy => hF hy ▸ hC _ (hFO hy)⟩
   have hA : MeasurableSet (Subtype.val ⁻¹' O : Set ↥(closure (Ω : Set (Fin (k + 1) → ℝ)))) :=
-    measurable_subtype_coe (foldPatch_measurableSet hO)
+    measurable_subtypeVal (foldPatch_measurableSet hO)
   have hi : α.IntegrableOn (fun x => φ x) (Subtype.val ⁻¹' O) := by
     have hm' : Measurable ((Subtype.val ⁻¹' O).domRestrict
         (fun x : ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) => φ x)) :=
-      hφ.comp ((measurable_subtype_coe.comp measurable_subtype_coe).subtype_mk (h := fun x => x.2))
+      hφ.comp ((measurable_subtypeVal.comp measurable_subtypeVal).subtype_mk (h :=
+          fun x => x.property))
     exact (VectorMeasure.integrable_indicator_iff hA).1
       (signed_integrable_of_bound α (measurable_indicator_of_domRestrict hA hm')
         (norm_indicator_le_of_bound fun x hx => hC x hx))
@@ -425,7 +426,7 @@ theorem foldMeasure_face (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
   let A : Set ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) := Subtype.val ⁻¹' O
   let g := foldInverse Ω Ψ O
   let β := (α.restrict A).map g
-  have hA : MeasurableSet A := measurable_subtype_coe (foldPatch_measurableSet hO)
+  have hA : MeasurableSet A := measurable_subtypeVal (foldPatch_measurableSet hO)
   have hg : Measurable g := measurable_foldInverse hO
   have hR : Measurable (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) :=
     X4_continuous_reflectLast.measurable

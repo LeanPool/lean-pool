@@ -80,7 +80,7 @@ private lemma truncation_dominated_brownian (x : ℝ) (M : ℕ) :
     rw [← NNReal.coe_le_coe]
     simp only [coe_nnNorm, Real.norm_eq_abs]
     exact h_abs
-  exact pow_le_pow_left' (ENNReal.coe_le_coe.mpr h_nn) 2
+  exact pow_le_pow_left (ENNReal.coe_le_coe.mpr h_nn) 2
 
 -- maxHeartbeats: typechecker budget for proof-heavy goal below.
 /-- **Truncation L² convergence (Brownian).** Mirror of Compensated. -/

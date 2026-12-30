@@ -7,6 +7,7 @@ module  -- Adapted for Lean Pool from upstream.
 
 public import Mathlib.Dynamics.BirkhoffSum.NormedSpace
 public import Mathlib.Tactic.TypeStar
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Finite-dimensional mean-ergodic projection

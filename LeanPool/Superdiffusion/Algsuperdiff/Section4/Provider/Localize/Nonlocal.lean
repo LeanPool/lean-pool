@@ -122,20 +122,20 @@ private theorem eventG0_term_le_one (M : ABKModel d) (Ccg : ℝ) (m : ℤ)
     {omega : Cutoff.CutoffSample d} (homega : omega ∈ Support.eventG0 M Ccg m)
     (k : {k : ℤ // k ≤ m - 1}) :
     ENNReal.ofReal
-          (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))) *
-        ⨆ v : ↥(Support.latticeAnnulusSet d (k.1 - 2) m k.1),
+          (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))) *
+        ⨆ v : ↥(Support.latticeAnnulusSet d (k.val - 2) m k.val),
           ENNReal.ofReal
-            ((Annealed.sigmaBar M (k.1 - 3) : ℝ) *
-                Support.lambdaAnnulusAtom M k.1
-                  (Support.triadicLatticePoint (k.1 - 2) v.1) omega - Ccg) ≤ 1 :=
+            ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
+                Support.lambdaAnnulusAtom M k.val
+                  (Support.triadicLatticePoint (k.val - 2) v.val) omega - Ccg) ≤ 1 :=
   le_trans (le_iSup (fun k : {k : ℤ // k ≤ m - 1} =>
     ENNReal.ofReal
-        (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))) *
-      ⨆ v : ↥(Support.latticeAnnulusSet d (k.1 - 2) m k.1),
+        (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))) *
+      ⨆ v : ↥(Support.latticeAnnulusSet d (k.val - 2) m k.val),
         ENNReal.ofReal
-          ((Annealed.sigmaBar M (k.1 - 3) : ℝ) *
-              Support.lambdaAnnulusAtom M k.1
-                (Support.triadicLatticePoint (k.1 - 2) v.1) omega - Ccg)) k) homega
+          ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
+              Support.lambdaAnnulusAtom M k.val
+                (Support.triadicLatticePoint (k.val - 2) v.val) omega - Ccg)) k) homega
 
 /-- **`e.localize.lambdas.for.regularity.nonlocal`, per lattice point.**
 
@@ -145,7 +145,7 @@ theorem cgExcess_le_of_mem_eventG0 (M : ABKModel d) (Ccg : ℝ) {m n : ℤ}
     (hn : n ≤ m - 1) {omega : Cutoff.CutoffSample d}
     (homega : omega ∈ Support.eventG0 M Ccg m)
     (v : ↥(Support.latticeAnnulusSet d (n - 2) m n)) :
-    cgExcess M Ccg (n - 2) (Support.triadicLatticePoint (n - 2) v.1) omega ≤
+    cgExcess M Ccg (n - 2) (Support.triadicLatticePoint (n - 2) v.val) omega ≤
       Real.rpow (3 : ℝ) ((1 / 4 : ℝ) * M.gamma * ((m - n : ℤ) : ℝ)) := by
   set w : ℝ := Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - n : ℤ) : ℝ))
     with hw
@@ -153,7 +153,7 @@ theorem cgExcess_le_of_mem_eventG0 (M : ABKModel d) (Ccg : ℝ) {m n : ℤ}
   set X : ℝ :=
     (Annealed.sigmaBar M (n - 3) : ℝ) *
         Support.lambdaAnnulusAtom M n
-          (Support.triadicLatticePoint (n - 2) v.1) omega - Ccg with hX
+          (Support.triadicLatticePoint (n - 2) v.val) omega - Ccg with hX
   -- the two `le_iSup` steps
   have hterm := eventG0_term_le_one M Ccg m homega ⟨n, hn⟩
   have hpoint : ENNReal.ofReal w * ENNReal.ofReal X ≤ 1 := by
@@ -162,7 +162,7 @@ theorem cgExcess_le_of_mem_eventG0 (M : ABKModel d) (Ccg : ℝ) {m n : ℤ}
       ENNReal.ofReal
         ((Annealed.sigmaBar M (n - 3) : ℝ) *
             Support.lambdaAnnulusAtom M n
-              (Support.triadicLatticePoint (n - 2) v.1) omega - Ccg)) v
+              (Support.triadicLatticePoint (n - 2) v.val) omega - Ccg)) v
   -- back to the reals
   have hreal : w * X ≤ 1 := by
     rw [← ENNReal.ofReal_mul hwpos.le] at hpoint

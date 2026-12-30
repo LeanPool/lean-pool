@@ -78,7 +78,7 @@ theorem lppGood_of_slopes {k : ℕ} {a : Fin k → ℝ} (ha : StrictMono a) {B :
     (hB : ∀ j, ∀ ε > 0, ∃ C, ∀ x, |B j x - a j * x| ≤ C + ε * |x|) (i : Fin k) :
     LppBdd i (natExtend B) ∧ ∃ C A : ℝ, ∀ z, lppValue i (natExtend B) z ≤ C + A * |z| := by
   set a' : ℕ → ℝ := fun j => if h : j < k then a ⟨j, h⟩ else 0
-  have hik := i.2
+  have hik := i.isLt
   obtain ⟨hb, hg⟩ := lppBdd_of_growth i (natExtend B) a'
     (fun i' j hij hj => by
       have hj' : j < k := by omega

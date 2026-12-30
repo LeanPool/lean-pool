@@ -203,7 +203,7 @@ lemma nzd_element_in_span_prime
           (hP_assoc.annihilator_le (by
             rw [Submodule.mem_annihilator]
             intro m _
-            induction m using Quotient.inductionOn' with
+            induction m using Quotient.inductionOn with
             | h r => exact Ideal.Quotient.eq_zero_iff_mem.mpr
                        (Ideal.mul_mem_right r _
                          (Ideal.subset_span rfl)))))

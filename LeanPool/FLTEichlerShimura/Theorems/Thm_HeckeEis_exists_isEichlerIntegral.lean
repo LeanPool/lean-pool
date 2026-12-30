@@ -121,7 +121,7 @@ theorem coeff_assemble (g : (Fin 2 →₀ ℕ) → ℂ → ℂ) (τ : ℍ) (d : 
     AddMonoidAlgebra.coeff (assemble n g τ : MvPolynomial (Fin 2) ℂ) d = if d ∈ degExps n then g d
       (τ : ℂ) else 0 := by
   change AddMonoidAlgebra.coeff (∑ e ∈ degExps n, monomial e (g e (τ : ℂ))) d = _
-  simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq']
+  simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq]
 
 end EichlerIntegralExistence
 
@@ -134,8 +134,8 @@ theorem solution (n : ℕ) {f : UpperHalfPlane → ℂ}
     ∃ F : UpperHalfPlane → ↥(HeckeEis.BinaryForm ℂ n), HeckeEis.IsEichlerIntegral n f F := by
   let U : Set ℂ := {z | 0 < z.im}
   have hU : IsOpen U := isOpen_upperHalfPlaneSet
-  have hI : ((I : ℍ) : ℂ) ∈ U := (I : ℍ).im_pos
-  have hstar : StarConvex ℝ ((I : ℍ) : ℂ) U := (convex_halfSpace_im_gt 0).starConvex hI
+  have hI : (UpperHalfPlane.I : ℂ) ∈ U := UpperHalfPlane.I.im_pos
+  have hstar : StarConvex ℝ (UpperHalfPlane.I : ℂ) U := (convex_halfSpace_im_gt 0).starConvex hI
   have hfd : DifferentiableOn ℂ (f ∘ ofComplex) U := UpperHalfPlane.mdifferentiable_iff.mp hf
   have key : ∀ d : Fin 2 →₀ ℕ, ∃ g : ℂ → ℂ, ∀ z ∈ U,
       HasDerivAt g ((f ∘ ofComplex) z * (AddMonoidAlgebra.coeff (linePowPoly n) d).eval z) z := by

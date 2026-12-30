@@ -151,9 +151,8 @@ theorem W2_memLp_mul {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ≥0�
       rw [norm_mul, norm_mul]
       gcongr
       exact (hC x).trans (Real.le_norm_self C))
-  change eLpNorm _ p volume < ⊤
-  rw [← eLpNorm_restrict_eq_of_support_subset hm.aestronglyMeasurable hsupp]
-  exact h1
+  rw [← Set.indicator_eq_self.mpr hsupp]
+  exact (memLp_indicator_iff_restrict Ω.isOpen.measurableSet.nullMeasurableSet).2 h1
 
 /-- A compact exhaustion of `Ω`. -/
 theorem W2_exists_exhaustion (Ω : TopologicalSpace.Opens (Fin n → ℝ)) :
@@ -161,12 +160,12 @@ theorem W2_exists_exhaustion (Ω : TopologicalSpace.Opens (Fin n → ℝ)) :
       (∀ m, K m ⊆ interior (K (m + 1))) ∧ ∀ x ∈ (Ω : Set (Fin n → ℝ)), ∃ m, x ∈ K m := by
   have : LocallyCompactSpace Ω := Ω.isOpen.locallyCompactSpace
   let C := CompactExhaustion.choice Ω
-  refine ⟨fun m => Subtype.val '' C m, fun m => (C.isCompact m).image continuous_subtype_val,
+  refine ⟨fun m => Subtype.val '' C m, fun m => (C.isCompact m).image continuous_subtypeVal,
     fun m => ?_, fun m => ?_, fun x hx => ?_⟩
   · rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   · have hopen : IsOpen (Subtype.val '' interior (C (m + 1)) : Set (Fin n → ℝ)) :=
-      Ω.isOpen.isOpenMap_subtype_val _ isOpen_interior
+      Ω.isOpen.isOpenMap_subtypeVal _ isOpen_interior
     rintro _ ⟨y, hy, rfl⟩
     exact interior_maximal (image_mono interior_subset) hopen
       ⟨y, C.subset_interior_succ m hy, rfl⟩
@@ -263,8 +262,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
   have hψC : ∀ j, ContDiff ℝ ∞ (ψ j) := fun j => (hcC (j + 1)).sub (hcC j)
   have hψ0 : ∀ j x, x ∉ K (j + 1) → ψ j x = 0 := by
     intro j x hx
-    simp only [hψ_def, hcK (j + 1) x hx,
-      hcK j x fun h => hx (hKmono (Nat.le_succ j) h), sub_zero]
+    simp only [hψ_def, hcK (j + 1) x hx, hcK j x fun h => hx (hKmono (Nat.le_succ j) h), sub_zero]
   have hψc : ∀ j, HasCompactSupport (ψ j) := fun j => HasCompactSupport.intro (hKc (j + 1)) (hψ0 j)
   have hψts : ∀ j, tsupport (ψ j) ⊆ K (j + 1) := fun j =>
     closure_minimal (fun x hx => by_contra fun h => hx (hψ0 j x h)) (hKc (j + 1)).isClosed
@@ -355,8 +353,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
   have hfF : ∀ m N, m + 2 ≤ N → ∀ y ∈ K m, f y = ∑ j ∈ Finset.range N, g j y := by
     intro m N hN y hy
     exact tsum_eq_sum fun j hj => hgz m j (by simp at hj; omega) y hy
-  have hfnhds : ∀ m N, m + 3 ≤ N → ∀ y ∈ K m,
-      f =ᶠ[𝓝 y] fun x => ∑ j ∈ Finset.range N, g j x := by
+  have hfnhds : ∀ m N, m + 3 ≤ N → ∀ y ∈ K m, f =ᶠ[𝓝 y] fun x => ∑ j ∈ Finset.range N, g j x := by
     intro m N hN y hy
     filter_upwards [isOpen_interior.mem_nhds (hKi m hy)] with z hz
     exact hfF (m + 1) N (by omega) z (interior_subset hz)
@@ -371,8 +368,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
       ∑ j ∈ Finset.range N, mollifyAtLevel (kk j) (H j i) y := by
     intro m N hN y hy i
     rw [(hfnhds m N hN y hy).fderiv_eq,
-      fderiv_fun_sum fun j _ => (hgC j).differentiable (by simp) y,
-      _root_.sum_apply]
+      fderiv_fun_sum fun j _ => (hgC j).differentiable (by simp) y, _root_.sum_apply]
     exact Finset.sum_congr rfl fun j _ => hgd j i y
   have hUsum : ∀ m N, m + 1 ≤ N → ∀ y ∈ K m, ∑ j ∈ Finset.range N, v j y = U y := by
     intro m N hN y hy
@@ -380,8 +376,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
     rw [hv_def]
     simp only
     rw [← Finset.sum_mul, h, hc1 m N y hy hN, one_mul]
-  have hGsum : ∀ m N, m + 2 ≤ N → ∀ y ∈ K m, ∀ i,
-      ∑ j ∈ Finset.range N, H j i y = G i y := by
+  have hGsum : ∀ m N, m + 2 ≤ N → ∀ y ∈ K m, ∀ i, ∑ j ∈ Finset.range N, H j i y = G i y := by
     intro m N hN y hy i
     have h := congrFun (hψsum N) y
     have hd0' : ∑ j ∈ Finset.range N, fderiv ℝ (ψ j) y (Pi.single i 1) = 0 := by
@@ -397,8 +392,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
       hc1 m N y hy (by omega), one_mul, mul_zero, add_zero]
   refine ⟨f, hfC, ?_, fun i => ?_⟩
   · refine W2_error_of_sum hp1 η (a := g) (b := v) (u := f) (v := U)
-      (fun j => (hgC j).continuous.aestronglyMeasurable)
-      (fun j => (hvm j).aestronglyMeasurable)
+      (fun j => (hgC j).continuous.aestronglyMeasurable) (fun j => (hvm j).aestronglyMeasurable)
       (hfC.continuousOn.aestronglyMeasurable hΩm) hUm.aestronglyMeasurable hkv hsumη ?_
     intro y hy
     obtain ⟨m, hm⟩ := hKcov y hy
@@ -409,8 +403,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
     have hsm (j : ℕ) := contDiff_mollifyAtLevel (kk j) ((hHp j i).locallyIntegrable hp1)
     refine W2_error_of_sum hp1 η (a := fun j => mollifyAtLevel (kk j) (H j i))
       (b := fun j => H j i) (u := fun x => fderiv ℝ f x (Pi.single i 1)) (v := G i)
-      (fun j => (hsm j).continuous.aestronglyMeasurable)
-      (fun j => (hHm j i).aestronglyMeasurable)
+      (fun j => (hsm j).continuous.aestronglyMeasurable) (fun j => (hHm j i).aestronglyMeasurable)
       (hfdc.aestronglyMeasurable hΩm) (hGm i).aestronglyMeasurable
       (fun j => hkH j i) hsumη ?_
     intro y hy
@@ -436,7 +429,7 @@ theorem W2_main (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact (1
   have hU : MemLp U (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) := Lp.memLp _
   have hG : ∀ i, MemLp (G i) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     fun i => (EuclideanSpace.proj (𝕜 := ℝ) i).comp_memLp' (Lp.memLp u.grad)
-  have hw : HasWeakGradient Ω U (fun x i => G i x) := u.2
+  have hw : HasWeakGradient Ω U (fun x i => G i x) := u.property
   have happ : ∀ j : ℕ, ∃ f : (Fin n → ℝ) → ℝ, ContDiffOn ℝ ∞ f (Ω : Set (Fin n → ℝ)) ∧
       eLpNorm (fun x => f x - U x) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ)))
         ≤ ENNReal.ofReal (1 / ((j : ℝ) + 1)) ∧
@@ -450,7 +443,9 @@ theorem W2_main (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact (1
   have hfm : ∀ j, MemLp (f j) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
     intro j
     have h1 : MemLp (fun x => f j x - U x) (ENNReal.ofReal r)
-        (volume.restrict (Ω : Set (Fin n → ℝ))) := (hfv j).trans_lt ENNReal.ofReal_lt_top
+        (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+      (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2
+        ((hfv j).trans_lt ENNReal.ofReal_lt_top)
     exact MemLp.ae_eq (Eventually.of_forall fun x => by simp) (h1.add hU)
   have hGmeas : ∀ j, AEStronglyMeasurable (fun x => Gf j x - u.grad x)
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
@@ -478,7 +473,9 @@ theorem W2_main (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact (1
   have hGfm : ∀ j, MemLp (Gf j) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
     intro j
     have h1 : MemLp (fun x => Gf j x - u.grad x) (ENNReal.ofReal r)
-        (volume.restrict (Ω : Set (Fin n → ℝ))) := (hGerr j).trans_lt ENNReal.ofReal_lt_top
+        (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+      (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2
+        ((hGerr j).trans_lt ENNReal.ofReal_lt_top)
     exact MemLp.ae_eq (Eventually.of_forall fun x => by simp) (h1.add (Lp.memLp u.grad))
   -- the approximating Sobolev elements
   have hW : ∀ j, HasWeakGradient Ω ⇑((hfm j).toLp (f j))

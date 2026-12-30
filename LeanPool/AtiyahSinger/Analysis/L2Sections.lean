@@ -426,7 +426,7 @@ theorem exists_l2_norm_comparison :
         dsimp only [G]
         nlinarith only [hmul]
     have hFint : Integrable (fun z ↦ ‖A.localize j u z‖ ^ 2) :=
-      ((A.localize j u).memLp 2 volume).integrable_norm_pow (by decide)
+      ((A.localize j u).memLp 2 (by norm_num) volume).integrable_norm_pow (by decide)
     have hFtarget : (∫ z in c.target, ‖A.localize j u z‖ ^ 2) =
         ∫ z, ‖A.localize j u z‖ ^ 2 := by
       apply setIntegral_eq_integral_of_forall_compl_eq_zero

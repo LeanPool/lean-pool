@@ -126,7 +126,7 @@ theorem fundamentalSolution_periodic {ψ : ParabolicSpace → ℝ} (hψ : PerSmo
     ext x
     obtain ⟨y, rfl⟩ := torusProj_surjective x
     rw [forcePath_apply]
-    simp only [hadef, ContinuousMap.zero_apply]
+    simp only [hadef, zero_apply]
     refine hs' _ ?_
     simp [hτ, hT]
   have h1 := congrArg (fun F : C(Torus3, ℝ) => F (torusProj 0)) hP

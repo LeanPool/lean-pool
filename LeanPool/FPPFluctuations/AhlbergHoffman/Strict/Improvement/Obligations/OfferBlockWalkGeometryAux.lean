@@ -29,8 +29,8 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 
 theorem pairEnds_upper (L : ℕ) (m : ℤ) (c : Fin 4) :
     (pairEnds L m c).2 - (pairEnds L m c).1 ≤ 36 * (L : ℤ) := by
-  have hc : ((c.1 % 2 : ℕ) : ℤ) ≤ 1 := by omega
-  have h0 : (0 : ℤ) ≤ ((c.1 / 2 : ℕ) : ℤ) := by positivity
+  have hc : ((c.val % 2 : ℕ) : ℤ) ≤ 1 := by omega
+  have h0 : (0 : ℤ) ≤ ((c.val / 2 : ℕ) : ℤ) := by positivity
   have hL : (0 : ℤ) ≤ L := by positivity
   have h1 := mul_le_mul_of_nonneg_left hc (show (0 : ℤ) ≤ 12 * L by positivity)
   have h2 := mul_nonneg h0 (show (0 : ℤ) ≤ 12 * L by positivity)

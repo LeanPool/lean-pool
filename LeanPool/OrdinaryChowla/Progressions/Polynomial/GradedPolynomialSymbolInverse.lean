@@ -34,7 +34,7 @@ theorem realAdaptedShiftedGradedPolynomial_coefficient (k : ℕ)
       (F.gradedPieceProjection e ω hF (Finsupp.weight w α + k)).baseChange ℝ
         (coefficients (F.realAdaptedPolynomialMap w x) α) := by
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul a x =>
     rw [F.realAdaptedShiftedGradedPolynomial_tensor, LinearMap.baseChange_tmul,
       realificationRealLinearEquiv_apply, coefficients_realificationLinearEquiv_tmul,
@@ -63,7 +63,7 @@ theorem realAdaptedGradedPolynomialLie_constant (x : ℝ ⊗[ℚ] F.adaptedLieSu
   have hi : Finsupp.weight w (0 : σ →₀ ℕ) ≠ ω i := by
     rw [map_zero]
     exact Nat.ne_of_lt (F.adaptedBasis_weight_pos e ω hF i)
-  simpa only [map_zero, Finsupp.zero_apply] using
+  simpa only [map_zero, zero_apply] using
     F.realGradedSymbolPolynomial_coordinate_of_ne e ω hF w
       (realificationLieHom (F.polynomialSymbolMap w) x) 0 i hi
 

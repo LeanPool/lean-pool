@@ -44,13 +44,13 @@ theorem BlocksLines.tanakaOpaque {K B : Set (Space 2)} (hb : BlocksLines K B) :
 /-- Parametrizing a straight segment traverses exactly its endpoint distance. -/
 theorem segment_eVariation (a b : Space 2) :
     eVariationOn (AffineMap.lineMap a b : ℝ → Space 2) (Icc 0 1) = edist a b := by
-  have hLip : LipschitzWith (nndist a b) (AffineMap.lineMap a b : ℝ → Space 2) :=
+  have hLip : LipschitzWith (nnDist a b) (AffineMap.lineMap a b : ℝ → Space 2) :=
     lipschitzWith_lineMap a b
   have hid : eVariationOn (id : ℝ → ℝ) (Icc 0 1) = 1 := by simp
   apply le_antisymm
   · have h := hLip.lipschitzOnWith.comp_eVariationOn_le
       (g := (id : ℝ → ℝ)) (s := Icc 0 1) (mapsTo_univ _ _)
-    simpa only [Function.comp_id, hid, mul_one, edist_nndist] using h
+    simpa only [Function.comp_id, hid, mul_one, eDist_nnDist] using h
   · have h := eVariationOn.edist_le (f := (AffineMap.lineMap a b : ℝ → Space 2))
       (show (0 : ℝ) ∈ Icc 0 1 from ⟨le_rfl, zero_le_one⟩)
       (show (1 : ℝ) ∈ Icc 0 1 from ⟨zero_le_one, le_rfl⟩)

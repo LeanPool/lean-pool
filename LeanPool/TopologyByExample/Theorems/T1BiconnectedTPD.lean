@@ -72,9 +72,9 @@ private theorem biconnectedSpace_of_isPreconnected [BiconnectedSpace X] {s : Set
   have : PreconnectedSpace s := isPreconnected_iff_preconnectedSpace.mp hs
   refine ⟨fun a b ha hb hdisj _ ↦ ?_⟩
   have ha' : IsPreconnected ((Subtype.val : s → X) '' a) :=
-    ha.image Subtype.val continuous_subtype_val.continuousOn
+    ha.image Subtype.val continuous_subtypeVal.continuousOn
   have hb' : IsPreconnected ((Subtype.val : s → X) '' b) :=
-    hb.image Subtype.val continuous_subtype_val.continuousOn
+    hb.image Subtype.val continuous_subtypeVal.continuousOn
   have hdisj' : Disjoint ((Subtype.val : s → X) '' a) ((Subtype.val : s → X) '' b) :=
     Set.disjoint_image_of_injective Subtype.val_injective hdisj
   rcases BiconnectedSpace.subsingleton_or_subsingleton ha' hb' hdisj' with h1 | h2
@@ -103,10 +103,10 @@ private theorem eq_of_subset_localConstSet [T1Space Y] {g : I → Y} (hg : Conti
     rw [IsLocallyConstant.iff_eventually_eq]
     rintro ⟨t, htC⟩
     obtain ⟨V, hVo, htV, hVconst⟩ := hCU htC
-    have hopen : IsOpen ((Subtype.val : C → I) ⁻¹' V) := hVo.preimage continuous_subtype_val
+    have hopen : IsOpen ((Subtype.val : C → I) ⁻¹' V) := hVo.preimage continuous_subtypeVal
     exact Filter.mem_of_superset (hopen.mem_nhds htV) fun s hs ↦ hVconst s.val hs
   have hclopen : IsClopen ((fun t : C ↦ g t.val) ⁻¹' {g a}) :=
-    ⟨isClosed_singleton.preimage (hg.comp continuous_subtype_val), hlc {g a}⟩
+    ⟨isClosed_singleton.preimage (hg.comp continuous_subtypeVal), hlc {g a}⟩
   have hfib : (fun t : C ↦ g t.val) ⁻¹' {g a} = univ := hclopen.eq_univ ⟨⟨a, ha⟩, rfl⟩
   have hb' : (⟨b, hb⟩ : C) ∈ (fun t : C ↦ g t.val) ⁻¹' {g a} := hfib ▸ mem_univ (⟨b, hb⟩ : C)
   exact hb'.symm
@@ -268,7 +268,7 @@ theorem totallyPathDisconnectedSpace_of_t1Space_of_biconnectedSpace
   have hdense_K : ∀ {W : Set Y}, IsOpen W → W.Nonempty →
       IsOpen {t : K | g t.val ∈ W} ∧ Dense {t : K | g t.val ∈ W} := by
     intro W hWo hWne
-    refine ⟨hWo.preimage (hg_cont.comp continuous_subtype_val), ?_⟩
+    refine ⟨hWo.preimage (hg_cont.comp continuous_subtypeVal), ?_⟩
     rw [dense_iff_inter_open]
     intro V hVo ⟨⟨t, htK⟩, htV⟩
     rw [isOpen_induced_iff] at hVo
@@ -286,7 +286,7 @@ theorem totallyPathDisconnectedSpace_of_t1Space_of_biconnectedSpace
     obtain ⟨s, ⟨hsJ, hsK⟩, rfl⟩ := hyJK
     exact ⟨⟨s, hsK⟩, hJV' hsJ, hyW⟩
   let Jrat : ℚ × ℚ → Set I := fun pq ↦ Subtype.val ⁻¹' Ioo (pq.1 : ℝ) (pq.2 : ℝ)
-  have hJrat_open : ∀ pq, IsOpen (Jrat pq) := fun pq ↦ isOpen_Ioo.preimage continuous_subtype_val
+  have hJrat_open : ∀ pq, IsOpen (Jrat pq) := fun pq ↦ isOpen_Ioo.preimage continuous_subtypeVal
   have hJrat_conn : ∀ pq, IsPreconnected (Jrat pq) := fun pq ↦
     (show (Jrat pq).OrdConnected from ⟨fun _ ha _ hb _ hc ↦
       ⟨lt_of_lt_of_le ha.1 hc.1, lt_of_le_of_lt hc.2 hb.2⟩⟩).isPreconnected_of_preconnectedSpace

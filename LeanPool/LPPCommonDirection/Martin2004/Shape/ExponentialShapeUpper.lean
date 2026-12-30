@@ -76,9 +76,9 @@ theorem le_stationaryRate_of_isExpectedRateShape {g : Quadrant → ℝ}
   filter_upwards [eventually_ge_atTop 1] with N hN
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
   have hm : ((⌊(N : ℝ) * (x.1 : ℝ)⌋₊ : ℕ) : ℝ) ≤ (N : ℝ) * (x.1 : ℝ) :=
-    Nat.floor_le (mul_nonneg hNpos.le x.1.2)
+    Nat.floor_le (mul_nonneg hNpos.le x.1.val_nonneg)
   have hn : ((⌊(N : ℝ) * (x.2 : ℝ)⌋₊ : ℕ) : ℝ) ≤ (N : ℝ) * (x.2 : ℝ) :=
-    Nat.floor_le (mul_nonneg hNpos.le x.2.2)
+    Nat.floor_le (mul_nonneg hNpos.le x.2.val_nonneg)
   have hgrid := integral_lastPassage_le_stationary hρ0 hρ1 ⌊(N : ℝ) * (x.1 : ℝ)⌋₊
     ⌊(N : ℝ) * (x.2 : ℝ)⌋₊
   rw [div_le_iff₀ hNpos]

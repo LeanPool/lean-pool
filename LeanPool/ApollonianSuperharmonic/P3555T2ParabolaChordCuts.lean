@@ -1709,124 +1709,72 @@ theorem P3555T2ParabolaChordCuts {n : Nat}
   let R := root.rotate k
   have hrootlen : root.length = n + 3 := ParabolaChordLemmas.hrootlen n
   obtain ⟨emb, hemb⟩ := List.sublist_iff_exists_fin_orderEmbedding_get_eq.mp hLrot
-  have hRval (j : Fin R.length) : (R.get j).val = (j.val + k) % (n + 3) :=
-      ParabolaChordLemmas.hRval n k hrootlen j
+  have hRval := ParabolaChordLemmas.hRval n k hrootlen
   have hrankDiff (m k p s : Nat) (hm : 0 < m) (hp : p < m) (hs : s < m)
       (hps : p ≤ s) : (((s+k)%m+m-((p+k)%m))%m) = s-p := ParabolaChordLemmas.hrankDiff m k p
           s hm hs hps
-  have hsourceA : (⟨0, by simp [L]⟩ : Fin L.length).val <
-      (⟨u.length+1, by simp [L]⟩ : Fin L.length).val := ParabolaChordLemmas.hsourceA n a b u v
+  have hsourceA := ParabolaChordLemmas.hsourceA n a b u v
   have hsourceB : u.length+1 < L.length := ParabolaChordLemmas.hsourceB n a b u v hv
   let ia : Fin L.length := ⟨0, by simp [L]⟩
   let ib : Fin L.length := ⟨u.length+1, hsourceB⟩
   have haAtRoot : R.get (emb ia) = a := ParabolaChordLemmas.haAtRoot n a b u v k emb hemb
   have hbAtRoot : R.get (emb ib) = b := ParabolaChordLemmas.hbAtRoot n a b u v k emb hemb hsourceB
-  have hrootOrder : (emb ia).val < (emb ib).val := ParabolaChordLemmas.hrootOrder n a b u v k emb
-      hsourceA hsourceB
-  have hBVsubDrop : (b :: v).Sublist (R.drop (emb ib).val) := ParabolaChordLemmas.hBVsubDrop n a
-      b u v k emb hemb hsourceB
+  have hrootOrder := ParabolaChordLemmas.hrootOrder n a b u v k emb hsourceA hsourceB
+  have hBVsubDrop := ParabolaChordLemmas.hBVsubDrop n a b u v k emb hemb hsourceB
   let ip : Fin (R.take (emb ib).val).length := ⟨(emb ia).val, by
     rw [List.length_take]
     apply Nat.lt_min.mpr
     exact ⟨Fin.lt_def.mp hrootOrder, (emb ia).isLt⟩⟩
-  have hAsingleTake : ([a] : List (Fin (n+3))).Sublist (R.take (emb ib).val) :=
-      ParabolaChordLemmas.hAsingleTake n a b u v k emb hsourceB haAtRoot hrootOrder
-  have hBsubAtB : B.Sublist (R.rotate (emb ib).val) := ParabolaChordLemmas.hBsubAtB n a b u v k
-      emb hsourceB hBVsubDrop hAsingleTake
-  have hBsubRoot : ∃ k : Nat, B.Sublist (root.rotate k) := ParabolaChordLemmas.hBsubRoot n a b u
-      v k emb hsourceB hBsubAtB
-  have hvalA : a.val = ((emb ia).val + k) % (n + 3) := ParabolaChordLemmas.hvalA n a b u v k emb
-      hRval haAtRoot
-  have hvalB : b.val = ((emb ib).val + k) % (n + 3) := ParabolaChordLemmas.hvalB n a b u v k emb
-      hRval hsourceB hbAtRoot
+  have hAsingleTake := ParabolaChordLemmas.hAsingleTake n a b u v k emb hsourceB haAtRoot hrootOrder
+  have hBsubAtB := ParabolaChordLemmas.hBsubAtB n a b u v k emb hsourceB hBVsubDrop hAsingleTake
+  have hBsubRoot := ParabolaChordLemmas.hBsubRoot n a b u v k emb hsourceB hBsubAtB
+  have hvalA := ParabolaChordLemmas.hvalA n a b u v k emb hRval haAtRoot
+  have hvalB := ParabolaChordLemmas.hvalB n a b u v k emb hRval hsourceB hbAtRoot
   have hrankB : ((b.val + (n+3) - a.val) % (n+3)) =
       (emb ib).val - (emb ia).val := ParabolaChordLemmas.hrankB n a b u v k emb hrankDiff
           hsourceB hrootOrder hvalA hvalB
   let rank := fun i : Fin (n+3) => (i.val + (n+3) - a.val) % (n+3)
-  have hrankB' : rank b = (emb ib).val - (emb ia).val := ParabolaChordLemmas.hrankB' n a b u v k
-      emb hsourceB hrankB
-  have hrankAt (p : Fin L.length) (hp : ia ≤ p) (i : Fin (n+3))
-      (hpi : L.get p = i) : rank i = (emb p).val - (emb ia).val := ParabolaChordLemmas.hrankAt n
-          a b u v k emb hemb hRval hrankDiff hvalA p hp i hpi
-  have hrankU (i : Fin (n+3)) (hi : i ∈ u) : 0 < rank i ∧ rank i < rank b :=
-      ParabolaChordLemmas.hrankU n a b u v hv k emb hsourceB hrootOrder hrankB' hrankAt i hi
-  have hrankV (i : Fin (n+3)) (hi : i ∈ v) : rank b < rank i := ParabolaChordLemmas.hrankV n a b
-      u v k emb hsourceB hrootOrder hrankB' hrankAt i hi
-  have hrankFormula (i : Fin (n+3)) : rank i =
-      if a.val ≤ i.val then i.val-a.val else n+3-a.val+i.val := ParabolaChordLemmas.hrankFormula
-          n a b u v k emb haAtRoot hvalA i
-  have hrankHi (i : Fin (n+3)) (h : a.val ≤ i.val) : rank i = i.val-a.val :=
-      ParabolaChordLemmas.hrankHi n a hrankFormula i h
-  have hrankLo (i : Fin (n+3)) (h : ¬ a.val ≤ i.val) :
-      rank i = n+3-a.val+i.val := ParabolaChordLemmas.hrankLo n a hrankFormula i h
-  have hAsubRoot : ∃ k : Nat, A.Sublist
-      ((List.ofFn (fun i : Fin (n + 3) => i)).rotate k) := ParabolaChordLemmas.hAsubRoot n a b u
-          v hAsubL k hLrot
+  have hrankB' := ParabolaChordLemmas.hrankB' n a b u v k emb hsourceB hrankB
+  have hrankAt := ParabolaChordLemmas.hrankAt n a b u v k emb hemb hRval hrankDiff hvalA
+  have hrankU := ParabolaChordLemmas.hrankU n a b u v hv k emb hsourceB hrootOrder hrankB' hrankAt
+  have hrankV := ParabolaChordLemmas.hrankV n a b u v k emb hsourceB hrootOrder hrankB' hrankAt
+  have hrankFormula := ParabolaChordLemmas.hrankFormula n a b u v k emb haAtRoot hvalA
+  have hrankHi := ParabolaChordLemmas.hrankHi n a hrankFormula
+  have hrankLo := ParabolaChordLemmas.hrankLo n a hrankFormula
+  have hAsubRoot := ParabolaChordLemmas.hAsubRoot n a b u v hAsubL k hLrot
   let D := fun z => P3381T1TriangleDeterminant ![q a, q b, z]
-  have hdet (c : Fin (n + 3)) :
-      D (q c) = ((b.val : Real) - a.val) *
-        ((c.val : Real) - a.val) * ((c.val : Real) - b.val) := ParabolaChordLemmas.hdet n q hq a b c
-  have hDform (z : Real × Real) :
-      D z = ((b.val : Real) - a.val) *
-        (z.2 - ((a.val : Real)+(b.val : Real))*z.1 + a.val*b.val) := ParabolaChordLemmas.hDform n
-            q hq a b z
-  have hTaConv (c : Fin (n+3)) :
-      Convex Real {z : Real × Real | 0 ≤ z.2 - 2*(c.val : Real)*z.1 + (c.val : Real)^2} :=
-          ParabolaChordLemmas.hTaConv n c
-  have hTaV : q '' {i | i ∈ L} ⊆
-      {z : Real × Real | 0 ≤ z.2 - 2*(a.val : Real)*z.1 + (a.val : Real)^2} :=
-          ParabolaChordLemmas.hTaV n q hq a b u v
-  have hTbV : q '' {i | i ∈ L} ⊆
-      {z : Real × Real | 0 ≤ z.2 - 2*(b.val : Real)*z.1 + (b.val : Real)^2} :=
-          ParabolaChordLemmas.hTbV n q hq a b u v
-  have hTaH : H ⊆ {z : Real × Real | 0 ≤ z.2 - 2*(a.val : Real)*z.1 + (a.val : Real)^2} :=
-      ParabolaChordLemmas.hTaH n q a b u v hTaConv hTaV
-  have hTbH : H ⊆ {z : Real × Real | 0 ≤ z.2 - 2*(b.val : Real)*z.1 + (b.val : Real)^2} :=
-      ParabolaChordLemmas.hTbH n q a b u v hTaConv hTbV
+  have hdet := ParabolaChordLemmas.hdet n q hq a b
+  have hDform := ParabolaChordLemmas.hDform n q hq a b
+  have hTaConv := ParabolaChordLemmas.hTaConv n
+  have hTaV := ParabolaChordLemmas.hTaV n q hq a b u v
+  have hTbV := ParabolaChordLemmas.hTbV n q hq a b u v
+  have hTaH := ParabolaChordLemmas.hTaH n q a b u v hTaConv hTaV
+  have hTbH := ParabolaChordLemmas.hTbH n q a b u v hTaConv hTbV
   have haH : q a ∈ H := ParabolaChordLemmas.haH n q a b u v
   have hbH : q b ∈ H := ParabolaChordLemmas.hbH n q a b u v
   have hsegH : segment Real (q a) (q b) ⊆ H := ParabolaChordLemmas.hsegH n q a b u v haH hbH
   let F := fun z : Real × Real => z.2 -
     ((a.val : Real)+(b.val : Real))*z.1 + (a.val : Real)*(b.val : Real)
   have hneR : (b.val : Real)-(a.val : Real) ≠ 0 := ParabolaChordLemmas.hneR n a b hne
-  have hFfromD (z : Real × Real) (hDz : D z = 0) : F z = 0 := ParabolaChordLemmas.hFfromD n q a b
-      hDform hneR z hDz
-  have hTaLine (z : Real × Real) (hf : F z = 0) :
-      z.2 - 2*(a.val : Real)*z.1 + (a.val : Real)^2 =
-        ((b.val : Real)-(a.val : Real))*(z.1-(a.val : Real)) := ParabolaChordLemmas.hTaLine n a b
-            z hf
-  have hTbLine (z : Real × Real) (hf : F z = 0) :
-      z.2 - 2*(b.val : Real)*z.1 + (b.val : Real)^2 =
-        ((a.val : Real)-(b.val : Real))*(z.1-(b.val : Real)) := ParabolaChordLemmas.hTbLine n a b
-            z hf
-  have chordMemberInc (A B X Y : Real) (hab : A < B)
-      (hF : Y-(A+B)*X+A*B=0) (hAX : A ≤ X) (hXB : X ≤ B) :
-      (X,Y) ∈ segment Real (A,A^2) (B,B^2) := ParabolaChordLemmas.chordMemberInc A B X Y hab hF
-          hAX hXB
-  have hsegD : segment Real (q a) (q b) ⊆ {z | D z = 0} := ParabolaChordLemmas.hsegD n q hq a b
-      hDform
+  have hFfromD := ParabolaChordLemmas.hFfromD n q a b hDform hneR
+  have hTaLine := ParabolaChordLemmas.hTaLine n a b
+  have hTbLine := ParabolaChordLemmas.hTbLine n a b
+  have chordMemberInc := ParabolaChordLemmas.chordMemberInc
+  have hsegD := ParabolaChordLemmas.hsegD n q hq a b hDform
   have hzeroLine : H ∩ {z | D z = 0} = segment Real (q a) (q b) := ParabolaChordLemmas.hzeroLine
       n q hq a b u v hne hTaH hTbH hsegH hFfromD hTaLine hTbLine chordMemberInc hsegD
-  have hBcyclic : ∃ k : Nat, B.Sublist
-      ((List.ofFn (fun i : Fin (n+3) => i)).rotate k) := ParabolaChordLemmas.hBcyclic n a b v
-          hBsubRoot
-  have hDcombo (x y : Real × Real) (r s : Real) (hrs : r+s ≠ 0) :
-      D ((r/(r+s)) • x + (s/(r+s)) • y) =
-        r/(r+s)*D x + s/(r+s)*D y := ParabolaChordLemmas.hDcombo n q a b hDform x y r s hrs
-  have hDleConv : Convex Real {z : Real × Real | D z ≤ 0} := ParabolaChordLemmas.hDleConv n q a b
-      hDcombo
-  have hDgeConv : Convex Real {z : Real × Real | 0 ≤ D z} := ParabolaChordLemmas.hDgeConv n q a b
-      hDcombo
+  have hBcyclic := ParabolaChordLemmas.hBcyclic n a b v hBsubRoot
+  have hDcombo := ParabolaChordLemmas.hDcombo n q a b hDform
+  have hDleConv := ParabolaChordLemmas.hDleConv n q a b hDcombo
+  have hDgeConv := ParabolaChordLemmas.hDgeConv n q a b hDcombo
   clear hsegD hTaLine hTbLine hFfromD hneR
     chordMemberInc hTaConv hTaV hTbV hTaH hTbH haH hbH hsegH
   clear ip hAsingleTake hBsubAtB hBVsubDrop hrootOrder
   clear hrankB'
   clear hBsubRoot k hLrot root R hrootlen emb hemb hRval hrankDiff hsourceA hsourceB
     ia ib haAtRoot hbAtRoot hvalA hvalB hrankB hrankAt
-  have hUneg : ∀ i ∈ u, D (q i) < 0 := ParabolaChordLemmas.hUneg n q a b u hne hrankU hrankHi
-      hrankLo hdet
-  have hVpos : ∀ i ∈ v, 0 < D (q i) := ParabolaChordLemmas.hVpos n q a b v hne hrankV hrankHi
-      hrankLo hdet
+  have hUneg := ParabolaChordLemmas.hUneg n q a b u hne hrankU hrankHi hrankLo hdet
+  have hVpos := ParabolaChordLemmas.hVpos n q a b v hne hrankV hrankHi hrankLo hdet
   clear rank hrankU hrankV hrankFormula hrankHi hrankLo
   have hAidx : {i | i ∈ A} ⊆ {i | i ∈ L} := ParabolaChordLemmas.hAidx n a b u v hAsubL
   have hAinH : q '' {i | i ∈ A} ⊆ H := ParabolaChordLemmas.hAinH n q a b u v hAidx
@@ -1839,15 +1787,11 @@ theorem P3555T2ParabolaChordCuts {n : Nat}
   clear hdet hAidx hAinH hAhalf hBidx hBinH hBhalf hDleConv hDgeConv
   clear hL haNotTail htailNodup hparts huNodup hbNotU hvNodup hbNotV haNotU haNotV huvDisjoint
   clear hAsubL hboundary
-  have hIndexUnion : {i | i ∈ L} = {i | i ∈ A} ∪ {i | i ∈ B} := ParabolaChordLemmas.hIndexUnion n
-      a b u v
-  have hImageUnion : q '' {i | i ∈ L} =
-      (q '' {i | i ∈ A}) ∪ (q '' {i | i ∈ B}) := ParabolaChordLemmas.hImageUnion n q a b u v
-          hIndexUnion
+  have hIndexUnion := ParabolaChordLemmas.hIndexUnion n a b u v
+  have hImageUnion := ParabolaChordLemmas.hImageUnion n q a b u v hIndexUnion
   have hSA : (q '' {i | i ∈ A}).Nonempty := ParabolaChordLemmas.hSA n q a b u
   have hSB : (q '' {i | i ∈ B}).Nonempty := ParabolaChordLemmas.hSB n q a b v
-  have hHjoin : H = convexJoin Real HA HB := ParabolaChordLemmas.hHjoin n q a b u v hImageUnion
-      hSA hSB
+  have hHjoin := ParabolaChordLemmas.hHjoin n q a b u v hImageUnion hSA hSB
   have hchordA : segment Real (q a) (q b) ⊆ HA := ParabolaChordLemmas.hchordA n q a b u
   have hchordB : segment Real (q a) (q b) ⊆ HB := ParabolaChordLemmas.hchordB n q a b v
   have negativeJoinCut {S T : Set (Real × Real)} (D' : Real × Real → Real)
@@ -1865,8 +1809,7 @@ theorem P3555T2ParabolaChordCuts {n : Nat}
   have hBeq : HB = H ∩ {z | 0 ≤ D z} := ParabolaChordLemmas.hBeq n q a b u v hzeroLine hDcombo
       hAcut hBcut hHjoin hchordB negativeJoinCut
   have hunion : HA ∪ HB = H := ParabolaChordLemmas.hunion n q a b u v hAeq hBeq
-  have hinter : HA ∩ HB = segment Real (q a) (q b) := ParabolaChordLemmas.hinter n q a b u v
-      hzeroLine hAeq hBeq
+  have hinter := ParabolaChordLemmas.hinter n q a b u v hzeroLine hAeq hBeq
   exact ⟨hne, hANodup, hBNodup, hAsubRoot, hBcyclic, hsets,
     hUneg, hVpos, hAeq, hBeq, hunion, hinter⟩
 

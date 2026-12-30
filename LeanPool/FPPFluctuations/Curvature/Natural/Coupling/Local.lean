@@ -166,7 +166,7 @@ theorem exists_decreasing_localChange_withDensity (F : Measure ℝ≥0) [IsProba
     (measurePreserving_fst.comp he).map_eq
   have he_in (v : H × O) (i : S) : e.symm v i = v.1 i := by
     change (if hi : (i : Edge 1) ∈ s then v.1 ⟨i, hi⟩ else v.2 ⟨i, hi⟩) = _
-    rw [dite_eq_left (show (i : Edge 1) ∈ s from i.2)]
+    rw [dite_eq_left (show (i : Edge 1) ∈ s from i.property)]
   have he_out (v : H × O) (i : Edge 1) (hi : i ∉ s) : e.symm v i = v.2 ⟨i, hi⟩ := by
     change (if hi : i ∈ s then v.1 ⟨i, hi⟩ else v.2 ⟨i, hi⟩) = _
     rw [dite_eq_right hi]
@@ -236,7 +236,7 @@ theorem exists_decreasing_localChange_withDensity (F : Measure ℝ≥0) [IsProba
     · rw [show A q i = q.1 i from he_out _ i hi]
   · intro q q' hu hw i hi
     have hab : h q.1 = h q'.1 :=
-      funext fun l => hw l (not_not_intro l.2)
+      funext fun l => hw l (not_not_intro l.property)
     change e.symm (B (h q.1, q.2), o q.1) i = e.symm (B (h q'.1, q'.2), o q'.1) i
     rw [he_in _ ⟨i, hi⟩, he_in _ ⟨i, hi⟩, hab, hu]
   · have hre := (coupling_move_uniforms μH μO freshLaw).comp

@@ -345,9 +345,9 @@ noncomputable scoped instance instLinearOrderModel : LinearOrder M
     rintro x y (rfl | hx) <;> try simp
     rintro (rfl | hy) <;> try simp
     exact False.elim <| Arithmetic.lt_irrefl _ <| Arithmetic.lt_trans _ _ _ hx hy
-  le_total := by
-    intro x y
-    rcases Arithmetic.lt_tri x y with (h | rfl | h) <;> simp [*, le_def]
+  le_total := fun x y ↦
+    (Arithmetic.lt_tri x y).elim (fun h ↦ Or.inl (Or.inr h)) fun h ↦
+      h.elim (fun h ↦ Or.inl (Or.inl h)) fun h ↦ Or.inr (Or.inr h)
   lt_iff_le_not_ge := fun x y ↦
     ⟨fun h =>
       ⟨Or.inr h, by
@@ -629,7 +629,7 @@ scoped instance : CovariantClass M M (Function.swap (· * ·)) (· ≤ ·) :=
 
 @[simp]
 lemma one_lt_mul_self_iff {a : M} : 1 < a * a ↔ 1 < a :=
-  ⟨(fun h ↦ by push Not at h ⊢; exact mul_le_one' h h).mtr, fun h ↦ one_lt_mul'' h h⟩
+  ⟨(fun h ↦ by push Not at h ⊢; exact mul_le_one h h).mtr, fun h ↦ one_lt_mul'' h h⟩
 
 @[simp]
 lemma opos_lt_sq_pos_iff {a : M} : 0 < a ^ 2 ↔ 0 < a := by simp [sq, pos_iff_ne_zero]

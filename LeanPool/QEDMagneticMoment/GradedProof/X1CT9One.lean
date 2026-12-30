@@ -96,9 +96,9 @@ theorem t9_vacuumPolarization_two (hε : 0 < P.ε) (rep : F → F) (m₀ : ℝ) 
   · exact X0.jointEnergyFirstIntegrable_of_loopCount_eq_zero _ h0
   have hcl := QED.GradedProof.gauge_or_photonCt_of_two_photon h2 C hC
   have hR : QED.GradedProof.CtReaches C := fun t ht => by
-    rcases hcl t.1 with h' | h'
+    rcases hcl t.val with h' | h'
     · exact absurd h' ht
-    · exact absurd h' t.2
+    · exact absurd h' t.property
   have hpos : ∀ f, 0 < Φ.mass f := fun f => hm₀.trans_le (hmass f)
   set P' : Params := { P with δ₃ := P.e ^ 2 * D.d₃ 0 } with hP'
   have hamp := fun (kk : QED.WickModel.Line C → Fin 4 → ℝ) =>

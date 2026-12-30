@@ -1009,7 +1009,7 @@ theorem trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_mutuallySingular_of_ae_
     exact hL' n
   have hfin : ∀ n ω, L n ω ≠ ⊤ := fun n ω => poissonPredGirsanovDensityAt_ne_top_of_le hC hyC _ ω
   have hmL' : ∀ n : ℕ, Measurable[𝒢 (n : ℝ≥0)] fun ω => (L' n ω).toReal := fun n =>
-    (hmart.1 n).measurable
+    (hmart.stronglyAdapted n).measurable
   have hmeas : ∀ n : ℕ, AEMeasurable (L n) P := fun n => by
     refine ((hmL' n).mono (𝒢.le _) le_rfl).ennreal_ofReal.aemeasurable.congr ?_
     filter_upwards [hLL' n] with ω h
@@ -1087,7 +1087,7 @@ theorem exists_measurableSet_iSup_mppLaw_girsanovKernel_inter_eq_zero (z₀ : E)
     rw [← mppGirsanovDensityAt_poissonMPPKernel z₀ hy hε hC hyε hyC ENNReal.coe_lt_top]
     exact hL' n
   have hmL' : ∀ n : ℕ, Measurable[𝒢 (n : ℝ≥0)] fun ω => (L' n ω).toReal := fun n =>
-    (hmart.1 n).measurable
+    (hmart.stronglyAdapted n).measurable
   have hexp : Tendsto (fun K : ℕ => ENNReal.ofReal (Real.exp (-(1 / 2) * (K : ℝ≥0∞).toReal)))
       atTop (𝓝 0) := by
     rw [← ENNReal.ofReal_zero]

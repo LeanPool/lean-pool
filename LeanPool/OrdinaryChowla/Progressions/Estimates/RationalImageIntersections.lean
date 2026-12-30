@@ -48,15 +48,11 @@ theorem kernel_equations_of_transpose_kernel (A : Matrix ι κ ℚ)
     rw [Matrix.mulVec_mulVec, hDA, Matrix.zero_mulVec]
   have hdimD := LinearMap.finrank_range_add_finrank_ker D.mulVecLin
   have hdimA := LinearMap.finrank_range_add_finrank_ker Aᵀ.mulVecLin
-  change D.rank + Module.finrank ℚ (LinearMap.ker D.mulVecLin) =
-    Module.finrank ℚ (ι → ℚ) at hdimD
-  change Aᵀ.rank + Module.finrank ℚ (LinearMap.ker Aᵀ.mulVecLin) =
-    Module.finrank ℚ (ι → ℚ) at hdimA
-  rw [hrows.rank_matrix, Fintype.card_fin] at hdimD
-  rw [Matrix.rank_transpose] at hdimA
+  rw [Matrix.finrank_range_mulVecLin, hrows.rank_matrix, Fintype.card_fin] at hdimD
+  rw [Matrix.finrank_range_mulVecLin, Matrix.rank_transpose] at hdimA
   have heq : Module.finrank ℚ (LinearMap.range A.mulVecLin) =
       Module.finrank ℚ (LinearMap.ker D.mulVecLin) := by
-    change A.rank = _
+    rw [Matrix.finrank_range_mulVecLin]
     omega
   exact ⟨mulVec_surjective_of_independent_rows D hrows,
     (Submodule.eq_of_le_of_finrank_eq hle heq).symm⟩

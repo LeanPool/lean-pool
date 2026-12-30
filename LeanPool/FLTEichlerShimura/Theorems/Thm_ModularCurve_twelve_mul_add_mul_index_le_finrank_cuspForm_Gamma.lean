@@ -166,7 +166,7 @@ theorem isDomain_ring (N : ℕ) [NeZero N] : IsDomain (ring N) := by
     h.2.2.2.2.2
   have : NoZeroDivisors (ring N) :=
     ⟨fun {a b} hab => by
-      have h' := hdom (a : UpperHalfPlane → ℂ) b a.2 b.2 (by
+      have h' := hdom (a : UpperHalfPlane → ℂ) b a.property b.property (by
         have := congrArg (Subtype.val) hab
         simpa using this)
       rcases h' with h' | h'

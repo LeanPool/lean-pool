@@ -243,6 +243,35 @@ private theorem continuousOn_constant_spatialJet {T X : Type*} [TopologicalSpace
     simp only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k), Pi.zero_apply]
     exact continuousOn_const
 
+private theorem weighted_coefficient_eq_zero_of_notMem
+    {Parameter Domain W : Type*} [TopologicalSpace Parameter] [TopologicalSpace Domain]
+    [AddCommMonoid W] [Module ℂ W] (w : Parameter → ℂ) (χ : Domain → ℝ)
+    (γ : Domain × Domain → ℝ) (ψ : Parameter → Domain × Domain → Domain × Domain)
+    (S : Set (Parameter × (Domain × Domain)))
+    (hs : ∀ b : Parameter × (Domain × Domain), b.1 ∈ tsupport w →
+      b.2.1 ∈ tsupport χ → b.2.2 ∈ tsupport χ → ψ b.1 b.2 ∈ tsupport γ → b ∈ S)
+    (b : Parameter × (Domain × Domain)) (hb : b ∉ S) (J : ℝ) (A : W) :
+    (w b.1 * (((χ b.2.1 * χ b.2.2) * γ (ψ b.1 b.2) * J : ℝ) : ℂ)) • A = 0 := by
+  by_cases hw₀ : w b.1 = 0
+  · simp [hw₀]
+  by_cases hx : χ b.2.1 = 0
+  · simp [hx]
+  by_cases hy : χ b.2.2 = 0
+  · simp [hy]
+  by_cases hγ : γ (ψ b.1 b.2) = 0
+  · simp [hγ]
+  exact (hb (hs b (subset_tsupport _ hw₀) (subset_tsupport _ hx)
+    (subset_tsupport _ hy) (subset_tsupport _ hγ))).elim
+
+private theorem contDiff_windowWeight {X D : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup D] [NormedSpace ℝ D]
+    {χ : X → ℝ} {γ : X × X → ℝ} (hχ : ContDiff ℝ ∞ χ) (hγ : ContDiff ℝ ∞ γ)
+    {x y : D → X} {z : D → X × X} {J : D → ℝ}
+    (hx : ContDiff ℝ ∞ x) (hy : ContDiff ℝ ∞ y)
+    (hz : ContDiff ℝ ∞ z) (hJ : ContDiff ℝ ∞ J) :
+    ContDiff ℝ ∞ (fun b ↦ χ (x b) * χ (y b) * γ (z b) * J b) :=
+  (((hχ.comp hx).mul (hχ.comp hy)).mul (hγ.comp hz)).mul hJ
+
 include hσ hτ in
 -- This combines the same geometric support, spatial jets, and original mixed derivative bounds.
 /-- The specified localized amplitude retains uniform real-order estimates under compact weights. -/
@@ -320,13 +349,12 @@ theorem PseudodifferentialPiece.uniform_equivariantLocalizedAmplitude {m : ℝ}
     contDiffOn_coordinateChange_factors (t g) (ht g) (hψ g) _
       (hN.preimage (continuous_const.prodMk continuous_id))
       (fun z hz ↦ hseg (g, z) hz) (fun z hz ↦ hinv (g, z) hz)
-  have hφj (k : ℕ) : ContinuousOn
-      (fun b : G × (X × X) ↦ iteratedFDeriv ℝ k (φ b.1) b.2) N :=
-    continuousOn_jet_precomp_linear (ContinuousLinearMap.fst ℝ X X)
-      (fun g ↦ (t g).symm) (fun g ↦ (t g).target) D N
-      (fun g ↦ (t g).open_target) hψ
-      (fun b hb ↦ hseg b hb (right_mem_segment ℝ b.2.2 b.2.1))
-      (fun b hb ↦ hseg b hb (right_mem_segment ℝ b.2.2 b.2.1)) hψj k
+  have hjet (L : X × X →L[ℝ] X) (hL : ∀ b ∈ N, L b.2 ∈ (t b.1).target) (k : ℕ) :
+      ContinuousOn (fun b : G × (X × X) ↦ iteratedFDeriv ℝ k ((t b.1).symm ∘ L) b.2) N :=
+    continuousOn_jet_precomp_linear L (fun g ↦ (t g).symm) (fun g ↦ (t g).target) D N
+      (fun g ↦ (t g).open_target) hψ hL hL hψj k
+  have hφj := hjet (ContinuousLinearMap.fst ℝ X X)
+    (fun b hb ↦ hseg b hb (right_mem_segment ℝ b.2.2 b.2.1))
   have hΘj := continuousOn_iteratedFDeriv_coordinateFrequencyChange t hψ hD hψj N hN hseg hinv
   have hJj := continuousOn_iteratedFDeriv_coordinateJacobianFactor t ht hψ hD hψj N hN hseg hinv
   have hds (b : G × (X × X)) (hb : b ∈ N) :
@@ -356,13 +384,8 @@ theorem PseudodifferentialPiece.uniform_equivariantLocalizedAmplitude {m : ℝ}
   have hψ₂At (b : G × (X × X)) (hb : b ∈ N) : ContDiffAt ℝ ∞ (ψ₂ b.1) b.2 :=
     ((hψ b.1).contDiffAt ((t b.1).open_target.mem_nhds
       (hseg b hb (left_mem_segment ℝ b.2.2 b.2.1)))).comp b.2 contDiffAt_snd
-  have hψ₂j (k : ℕ) : ContinuousOn
-      (fun b : G × (X × X) ↦ iteratedFDeriv ℝ k (ψ₂ b.1) b.2) N :=
-    continuousOn_jet_precomp_linear (ContinuousLinearMap.snd ℝ X X)
-      (fun g ↦ (t g).symm) (fun g ↦ (t g).target) D N
-      (fun g ↦ (t g).open_target) hψ
-      (fun b hb ↦ hseg b hb (left_mem_segment ℝ b.2.2 b.2.1))
-      (fun b hb ↦ hseg b hb (left_mem_segment ℝ b.2.2 b.2.1)) hψj k
+  have hψ₂j := hjet (ContinuousLinearMap.snd ℝ X X)
+    (fun b hb ↦ hseg b hb (left_mem_segment ℝ b.2.2 b.2.1))
   let ψpair (g : G) (z : X × X) := (φ g z, ψ₂ g z)
   have hψpairAt (b : G × (X × X)) (hb : b ∈ N) :
       ContDiffAt ℝ ∞ (ψpair b.1) b.2 := ((hds b hb).fst.fst).prodMk (hψ₂At b hb)
@@ -419,17 +442,10 @@ theorem PseudodifferentialPiece.uniform_equivariantLocalizedAmplitude {m : ℝ}
     (z.1.2.2 * (((A.cutoff z.2.1 * A.cutoff z.2.2) * γ₀ z.1.1 * z.1.2.1.1 : ℝ) : ℂ)) •
       Nclm z.1.2.1.2.1.1 z.1.2.1.2.2.2
   have hf₄ : ContDiff ℝ ∞ f₄ := by
-    have hχ : ContDiff ℝ ∞ (fun z : D₄ ↦
-        (A.cutoff z.2.1 * A.cutoff z.2.2) * γ₀ z.1.1 * z.1.2.1.1) :=
-      (((A.smooth_cutoff.comp contDiff_snd.fst).mul
-        (A.smooth_cutoff.comp contDiff_snd.snd)).mul
-          (hγ₀.comp contDiff_fst.fst)).mul contDiff_fst.snd.fst.fst
-    let left (z : D₄) : Q →L[ℂ] Q := z.1.2.1.2.1.1
-    let right (z : D₄) : R →L[ℂ] R := z.1.2.1.2.2.2
-    have hweight : ContDiff ℝ ∞ (fun z : D₄ ↦ z.1.2.2) := contDiff_fst.snd.snd
-    have hleft : ContDiff ℝ ∞ left := contDiff_fst.snd.fst.snd.fst.fst
-    have hright : ContDiff ℝ ∞ right := contDiff_fst.snd.fst.snd.snd.snd
-    exact contDiff_weighted_amplitude_composition hweight hχ hleft hright
+    have hχ := contDiff_windowWeight A.smooth_cutoff hγ₀ (D := D₄)
+      contDiff_snd.fst contDiff_snd.snd contDiff_fst.fst contDiff_fst.snd.fst.fst
+    exact contDiff_weighted_amplitude_composition contDiff_fst.snd.snd hχ
+      contDiff_fst.snd.fst.snd.fst.fst contDiff_fst.snd.fst.snd.snd.snd
   let coeff (g : G) (z : X × X) : H →L[ℝ] H := f₄ (d₄ g z)
   have hcoeff (g : G) : ContDiffOn ℝ ∞ (coeff g) {z | (g, z) ∈ N} :=
     fun z hz ↦ (hf₄.contDiffAt.comp z (hd₄At (g, z) hz)).contDiffWithinAt
@@ -438,20 +454,8 @@ theorem PseudodifferentialPiece.uniform_equivariantLocalizedAmplitude {m : ℝ}
   obtain ⟨C, hC, hCN, hCsupport, hmem⟩ := exists_equivariant_chart_weight_support IG
     L.chart c w A.cutoff γ₀ hcγ₀ U W hwU hγvalid (fun g hg z hz ↦
       ⟨⟨(A.support_subset hz).1, mem_univ _⟩, (hoverlap g hg hz).1.1⟩)
-  have hzero (b : G × (X × X)) (hb : b ∉ C) : coeff b.1 b.2 = 0 := by
-    by_cases hw₀ : w b.1 = 0
-    · simp only [coeff, f₄, d₄, d₃, d₂, hw₀, zero_mul, zero_smul]
-    by_cases hx : A.cutoff b.2.1 = 0
-    · simp only [coeff, f₄, d₄, d₃, d₂, hx, zero_mul, Complex.ofReal_zero,
-        mul_zero, zero_smul]
-    by_cases hy : A.cutoff b.2.2 = 0
-    · simp only [coeff, f₄, d₄, d₃, d₂, hy, mul_zero, zero_mul, Complex.ofReal_zero,
-        zero_smul]
-    by_cases hγ : γ₀ (ψpair b.1 b.2) = 0
-    · simp only [coeff, f₄, d₄, d₃, d₂, hγ, mul_zero, zero_mul, Complex.ofReal_zero,
-        zero_smul]
-    exact (hb (hmem b (subset_tsupport _ hw₀) (subset_tsupport _ hx)
-      (subset_tsupport _ hy) (subset_tsupport _ hγ))).elim
+  have hzero (b : G × (X × X)) (hb : b ∉ C) : coeff b.1 b.2 = 0 :=
+    weighted_coefficient_eq_zero_of_notMem w A.cutoff γ₀ ψpair C hmem b hb _ _
   have hcert := uniform_amplitude_family_of_compact_coordinate_data m p hp N C hN hC hCN
     φ Θ coeff (fun g ↦ (hfactors g).fst) hdataj hΘinv hcoeff hcoeffj hzero
   have hid : (fun g x y ξ ↦ coeff g (x, y) (p (φ g (x, y)) (Θ g (x, y) ξ))) =

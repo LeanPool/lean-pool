@@ -89,22 +89,22 @@ theorem unique_entry_index {α : Type u} {β : Type v} {G : Hypergraph α β}
   by_contra hne
   have hk : 2 ≤ k := E.two_le
   have hk_pos : 0 < k := by omega
-  have v12 : i₁.1 ≠ i₂.1 := fun h => hne (Fin.ext h)
-  have b1 := i₁.2
-  have b2 := i₂.2
+  have v12 : i₁.val ≠ i₂.val := fun h => hne (Fin.ext h)
+  have b1 := i₁.isLt
+  have b2 := i₂.isLt
   have hcyc : cyclicDist (cyclicSucc hk_pos i₁) i₂ + cyclicDist i₂ (cyclicSucc hk_pos i₂) +
       cyclicDist (cyclicSucc hk_pos i₂) i₁ ≤ k := by
-    have hnext1 : (cyclicSucc hk_pos i₁).1 = if i₁.1 + 1 < k then i₁.1 + 1 else 0 := by
-      change (i₁.1 + 1) % k = _
+    have hnext1 : (cyclicSucc hk_pos i₁).val = if i₁.val + 1 < k then i₁.val + 1 else 0 := by
+      change (i₁.val + 1) % k = _
       split_ifs with h
       · exact Nat.mod_eq_of_lt h
-      · have : i₁.1 + 1 = k := by omega
+      · have : i₁.val + 1 = k := by omega
         rw [this, Nat.mod_self]
-    have hnext2 : (cyclicSucc hk_pos i₂).1 = if i₂.1 + 1 < k then i₂.1 + 1 else 0 := by
-      change (i₂.1 + 1) % k = _
+    have hnext2 : (cyclicSucc hk_pos i₂).val = if i₂.val + 1 < k then i₂.val + 1 else 0 := by
+      change (i₂.val + 1) % k = _
       split_ifs with h
       · exact Nat.mod_eq_of_lt h
-      · have : i₂.1 + 1 = k := by omega
+      · have : i₂.val + 1 = k := by omega
         rw [this, Nat.mod_self]
     simp only [cyclicDist_eq_ite, hnext1, hnext2]
     split_ifs <;> omega
@@ -170,54 +170,54 @@ theorem CuffStandardLinkages.support_stepWalk (i : Fin k) (u : α) :
 
 /-- Cyclic index `(i₀.1 + m) % k` used at step `m` of `traceVertex`. -/
 def stepIdx {k : ℕ} (hk : 2 ≤ k) (i₀ : Fin k) (m : ℕ) : Fin k :=
-  ⟨(i₀.1 + m) % k, Nat.mod_lt _ (by omega)⟩
+  ⟨(i₀.val + m) % k, Nat.mod_lt _ (by omega)⟩
 
 @[simp]
 theorem stepIdx_zero {k : ℕ} (hk : 2 ≤ k) (i₀ : Fin k) :
     stepIdx hk i₀ 0 = i₀ := by
-  ext; simp [stepIdx, Nat.mod_eq_of_lt i₀.2]
+  ext; simp [stepIdx, Nat.mod_eq_of_lt i₀.isLt]
 
 @[simp]
 theorem stepIdx_self {k : ℕ} (hk : 2 ≤ k) (i₀ : Fin k) :
     stepIdx hk i₀ k = i₀ := by
-  ext; simp [stepIdx, Nat.add_mod_right, Nat.mod_eq_of_lt i₀.2]
+  ext; simp [stepIdx, Nat.add_mod_right, Nat.mod_eq_of_lt i₀.isLt]
 
 theorem stepIdx_succ {k : ℕ} (hk : 2 ≤ k) (i₀ : Fin k) (m : ℕ) :
     stepIdx hk i₀ (m + 1) = cyclicSucc (by omega) (stepIdx hk i₀ m) := by
   ext
-  change (i₀.1 + (m + 1)) % k = ((i₀.1 + m) % k + 1) % k
+  change (i₀.val + (m + 1)) % k = ((i₀.val + m) % k + 1) % k
   rw [← Nat.add_assoc, Nat.mod_add_mod]
 
 theorem stepIdx_ne_of_lt {k : ℕ} (hk : 2 ≤ k) (i₀ : Fin k) {m₁ m₂ : ℕ}
     (hm₁ : m₁ < m₂) (hm₂ : m₂ < k) :
     stepIdx hk i₀ m₁ ≠ stepIdx hk i₀ m₂ := by
   intro hEq
-  have hval : (i₀.1 + m₁) % k = (i₀.1 + m₂) % k := congrArg Fin.val hEq
-  have hi₀ := i₀.2
-  by_cases h1 : i₀.1 + m₁ < k <;> by_cases h2 : i₀.1 + m₂ < k
+  have hval : (i₀.val + m₁) % k = (i₀.val + m₂) % k := congrArg Fin.val hEq
+  have hi₀ := i₀.isLt
+  by_cases h1 : i₀.val + m₁ < k <;> by_cases h2 : i₀.val + m₂ < k
   · rw [Nat.mod_eq_of_lt h1, Nat.mod_eq_of_lt h2] at hval; omega
-  · have h2' : i₀.1 + m₂ = (i₀.1 + m₂ - k) + 1 * k := by omega
+  · have h2' : i₀.val + m₂ = (i₀.val + m₂ - k) + 1 * k := by omega
     rw [Nat.mod_eq_of_lt h1, h2', Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt (by omega)] at hval
     omega
   · omega
-  · have h1' : i₀.1 + m₁ = (i₀.1 + m₁ - k) + 1 * k := by omega
-    have h2' : i₀.1 + m₂ = (i₀.1 + m₂ - k) + 1 * k := by omega
+  · have h1' : i₀.val + m₁ = (i₀.val + m₁ - k) + 1 * k := by omega
+    have h2' : i₀.val + m₂ = (i₀.val + m₂ - k) + 1 * k := by omega
     rw [h1', h2', Nat.add_mul_mod_self_right, Nat.add_mul_mod_self_right,
       Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at hval
     omega
 
 theorem stepIdx_surjective {k : ℕ} (hk : 2 ≤ k) (i₀ : Fin k) (j : Fin k) :
     ∃ r < k, stepIdx hk i₀ r = j := by
-  by_cases hle : i₀.1 ≤ j.1
-  · refine ⟨j.1 - i₀.1, by omega, ?_⟩
+  by_cases hle : i₀.val ≤ j.val
+  · refine ⟨j.val - i₀.val, by omega, ?_⟩
     ext
-    change (i₀.1 + (j.1 - i₀.1)) % k = j.1
-    rw [Nat.add_sub_of_le hle, Nat.mod_eq_of_lt j.2]
-  · refine ⟨j.1 + k - i₀.1, by omega, ?_⟩
+    change (i₀.val + (j.val - i₀.val)) % k = j.val
+    rw [Nat.add_sub_of_le hle, Nat.mod_eq_of_lt j.isLt]
+  · refine ⟨j.val + k - i₀.val, by omega, ?_⟩
     ext
-    change (i₀.1 + (j.1 + k - i₀.1)) % k = j.1
-    have hEq : i₀.1 + (j.1 + k - i₀.1) = j.1 + k := by omega
-    rw [hEq, Nat.add_mod_right, Nat.mod_eq_of_lt j.2]
+    change (i₀.val + (j.val + k - i₀.val)) % k = j.val
+    have hEq : i₀.val + (j.val + k - i₀.val) = j.val + k := by omega
+    rw [hEq, Nat.add_mod_right, Nat.mod_eq_of_lt j.isLt]
 
 theorem CuffStandardLinkages.traceVertex_succ (i₀ : Fin k) (v : α) (m : ℕ) :
     SL.traceVertex i₀ v (m + 1) = SL.stepVertex (stepIdx E.two_le i₀ m) (SL.traceVertex i₀ v m) :=
@@ -390,7 +390,7 @@ theorem CuffStandardLinkages.support_circWalk_eq_circumnavigationVertices
   classical
   have hstep_set : ∀ r : ℕ,
       {z | z ∈ (SL.stepWalk (stepIdx E.two_le i₀ r) (SL.traceVertex i₀ v r)).support} =
-      (let idx : Fin k := ⟨(i₀.1 + r) % k, Nat.mod_lt _ (by have := E.two_le; omega)⟩
+      (let idx : Fin k := ⟨(i₀.val + r) % k, Nat.mod_lt _ (by have := E.two_le; omega)⟩
        let cur := SL.traceVertex i₀ v r
        if h : ∃ j : Fin q, (SL.L idx j).first = cur then
          {z | z ∈ (SL.L idx (Classical.choose h)).walk.support}
@@ -399,7 +399,7 @@ theorem CuffStandardLinkages.support_circWalk_eq_circumnavigationVertices
     rw [SL.support_stepWalk]
     dsimp only [CuffStandardLinkages.stepCellWalk, stepIdx]
     by_cases h : ∃ j : Fin q,
-        (SL.L ⟨(i₀.1 + r) % k, Nat.mod_lt _ (by have := E.two_le; omega)⟩ j).first =
+        (SL.L ⟨(i₀.val + r) % k, Nat.mod_lt _ (by have := E.two_le; omega)⟩ j).first =
           SL.traceVertex i₀ v r
     · rw [dite_eq_left h, dite_eq_left h, SimpleGraph.Walk.support_copy]
     · rw [dite_eq_right h, dite_eq_right h, SimpleGraph.Walk.support_copy]
@@ -442,7 +442,7 @@ theorem CuffStandardLinkages.support_stepCellWalk_subset_circumnavigationVertice
   refine mem_iUnion₂.mpr ⟨r, Finset.mem_range.mpr hr, ?_⟩
   dsimp only [CuffStandardLinkages.stepCellWalk, stepIdx] at hz ⊢
   by_cases h : ∃ j : Fin q,
-      (SL.L ⟨(i₀.1 + r) % k, Nat.mod_lt _ (by have := E.two_le; omega)⟩ j).first =
+      (SL.L ⟨(i₀.val + r) % k, Nat.mod_lt _ (by have := E.two_le; omega)⟩ j).first =
         SL.traceVertex i₀ v r
   · rw [dite_eq_left h, SimpleGraph.Walk.support_copy] at hz
     rw [dite_eq_left h]

@@ -547,7 +547,7 @@ private theorem pow_floor_le_four_mul_exp_dissipation {c : ℝ} (u : ℝ) (hc0 :
     linarith
   calc (1 - 2 * c) ^ ⌊u⌋₊ ≤ Real.exp (-2 * c) ^ ⌊u⌋₊ := pow_le_pow_left₀ h1 h2 _
     _ = Real.exp (-2 * c * (⌊u⌋₊ : ℝ)) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         ring
     _ ≤ Real.exp (-2 * c * u + 2 * c) := Real.exp_le_exp.2 hlin

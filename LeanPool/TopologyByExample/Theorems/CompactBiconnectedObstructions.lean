@@ -101,8 +101,8 @@ theorem biconnectedSpace_of_isPreconnected [BiconnectedSpace X] {s : Set X}
     have hdisj' : Disjoint ((↑) '' a : Set X) ((↑) '' b : Set X) :=
       Set.disjoint_image_of_injective Subtype.val_injective hdisj
     rcases BiconnectedSpace.subsingleton_or_subsingleton
-        (ha.image Subtype.val continuous_subtype_val.continuousOn)
-        (hb.image Subtype.val continuous_subtype_val.continuousOn) hdisj' with ha' | hb'
+        (ha.image Subtype.val continuous_subtypeVal.continuousOn)
+        (hb.image Subtype.val continuous_subtypeVal.continuousOn) hdisj' with ha' | hb'
     · left
       intro x hx y hy
       exact Subtype.ext (ha' (mem_image_of_mem _ hx) (mem_image_of_mem _ hy))
@@ -386,7 +386,7 @@ theorem not_hasDispersionPoint_compl_singleton_of_biconnected_not_dispersion [Bi
         · exact ⟨⟨p, hpq⟩, Or.inl rfl, hzp.symm⟩
         · exact ⟨⟨z, fun h ↦ ha_sub hza (Or.inr h)⟩, Or.inr hza, rfl⟩
     rw [← himg]
-    exact hconn'.image Subtype.val continuous_subtype_val.continuousOn
+    exact hconn'.image Subtype.val continuous_subtypeVal.continuousOn
   -- Symmetrically, `insert q b` is preconnected inside `{p}ᶜ`.
   have hqb_conn : IsPreconnected (insert q b) := by
     let : PreconnectedSpace ({p}ᶜ : Set X) := isPreconnected_iff_preconnectedSpace.mp hp_conn
@@ -431,7 +431,7 @@ theorem not_hasDispersionPoint_compl_singleton_of_biconnected_not_dispersion [Bi
         · exact ⟨⟨q, hqp⟩, Or.inl rfl, hzq.symm⟩
         · exact ⟨⟨z, fun h ↦ hb_sub hzb (Or.inl h)⟩, Or.inr hzb, rfl⟩
     rw [← himg]
-    exact hconn'.image Subtype.val continuous_subtype_val.continuousOn
+    exact hconn'.image Subtype.val continuous_subtypeVal.continuousOn
   have hdisj : Disjoint (insert p a) (insert q b) := by
     rw [disjoint_insert_left, disjoint_insert_right]
     refine ⟨?_, ?_, hdis_ab⟩
@@ -476,7 +476,7 @@ theorem isPreconnected_and_not_hasDispersionPoint_compl_finite [BiconnectedSpace
         exact ⟨⟨x, hxs⟩, fun h ↦ hxp (congrArg Subtype.val h), rfl⟩
     refine ⟨?_, ?_⟩
     · rw [← himg]
-      exact hsub_conn.image Subtype.val continuous_subtype_val.continuousOn
+      exact hsub_conn.image Subtype.val continuous_subtypeVal.continuousOn
     · intro hd
       let e : ({⟨p, hps⟩}ᶜ : Set (sᶜ : Set X)) ≃ₜ ((insert p s)ᶜ : Set X) :=
         { toFun := fun z ↦ ⟨z.val.val, by

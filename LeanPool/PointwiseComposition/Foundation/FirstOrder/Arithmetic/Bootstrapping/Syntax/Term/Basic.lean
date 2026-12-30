@@ -1045,7 +1045,7 @@ lemma IsSemitermVec.def {n} {v : V} :
   ⟨by rintro ⟨h, bv⟩; exact ⟨h, fun _ ↦ bv⟩, by rintro ⟨h, bv⟩; exact ⟨h, bv _⟩⟩
 
 lemma IsSemitermVec.isUTerm {k n v : V} (h : IsSemitermVec L k n v) : IsUTermVec L k v :=
-  h.1
+  h.isUTermVec
 
 lemma IsSemitermVec.lh {k n v : V} (h : IsSemitermVec L k n v) : len v = k :=
   h.isUTerm.lh.symm

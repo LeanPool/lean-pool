@@ -120,7 +120,7 @@ theorem twoLoopStdGoal (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
       pOut pIn kIn αOut βIn μ
   · exact jointEnergyFirstIntegrable_of_nsCrit P Φ D rep hrep hPV₁ hPV₂ hε gauges5 C
       (loopCount_gauges_five hA hV)
-      (nsCheck_std C.1.1 hstd (hA.1 0 0) hcyc C (mem_withSigma C) (hA.2 0 0)
+      (nsCheck_std C.val.1 hstd (hA.1 0 0) hcyc C (mem_withSigma C) (hA.2 0 0)
         ((verticesConnected_iff C).mp hV) hF) pOut pIn kIn αOut βIn μ
 
 end QED.GradedProof.X0

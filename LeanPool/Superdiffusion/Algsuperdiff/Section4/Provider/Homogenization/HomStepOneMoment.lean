@@ -269,7 +269,7 @@ theorem ethmB_moment_of_factor_moments (M : ABKModel d) {m n : ℤ} (hnm : n ≤
               fluxCorrectedTwoScaleErrorObservableSup M m m homQuarter omega)))) ^ p
         ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤
       ENNReal.ofReal ((s : ℝ)⁻¹ * (RY * (R1 * (1 + R2)))) ^ p :=
-    lintegral_rpow_const_mul_le hp0.le (le_of_lt (inv_pos.mpr s.2)) houter
+    lintegral_rpow_const_mul_le hp0.le (le_of_lt (inv_pos.mpr s.property)) houter
   /- the square `𝓔²_{s₁/2}` at exponent `p` -/
   have hsq : (∫⁻ omega,
       (fluxCorrectedTwoScaleErrorObservableSup M m n (homQuarterOf s) omega ^ (2 : ℝ)) ^ p
@@ -327,7 +327,7 @@ theorem ethmB_moment_of_factor_moments (M : ABKModel d) {m n : ℤ} (hnm : n ≤
           fluxCorrectedTwoScaleErrorObservableSup M m n (homQuarterOf s) omega ^ (2 : ℝ)))
       (Cutoff.cutoffSampleLaw M).toMeasure := aemeasurable_const.mul (aemeasurable_const.add hsqm)
   have hgnn : (0 : ℝ) ≤ M.gamma := M.shellPrefix.gamma_pos.le
-  have hsnn : (0 : ℝ) ≤ (s : ℝ)⁻¹ := le_of_lt (inv_pos.mpr s.2)
+  have hsnn : (0 : ℝ) ≤ (s : ℝ)⁻¹ := le_of_lt (inv_pos.mpr s.property)
   have hAnn : (0 : ℝ) ≤ (s : ℝ)⁻¹ * (RY * (R1 * (1 + R2))) :=
     mul_nonneg hsnn (by positivity)
   have hBnn : (0 : ℝ) ≤ Cgap * M.gamma ^ (5 : ℕ) * (1 + R3 ^ (2 : ℕ)) := by positivity

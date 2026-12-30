@@ -376,7 +376,7 @@ private instance FreeActionLocus.isCancelSMul (G X : Type*) [Group G] [MulAction
 private instance FreeActionLocus.continuousConstSMul (G X : Type*) [Group G] [MulAction G X]
     [TopologicalSpace X] [ContinuousConstSMul G X] : ContinuousConstSMul G (Space G X) where
   continuous_const_smul
-    g := ((ContinuousConstSMul.continuous_const_smul g).comp continuous_subtype_val).subtype_mk _
+    g := ((ContinuousConstSMul.continuous_const_smul g).comp continuous_subtypeVal).subtype_mk _
 
 private instance FreeActionLocus.properlyDiscontinuousSMul (G X : Type*) [Group G] [MulAction G X]
     [TopologicalSpace X] [ProperlyDiscontinuousSMul G X] : ProperlyDiscontinuousSMul G (Space G X)
@@ -385,7 +385,7 @@ private instance FreeActionLocus.properlyDiscontinuousSMul (G X : Type*) [Group 
     hL := by
     apply
       (ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := G)
-          (hK.image continuous_subtype_val) (hL.image continuous_subtype_val)).subset
+          (hK.image continuous_subtypeVal) (hL.image continuous_subtypeVal)).subset
     rintro g ⟨y, ⟨x, hx, hxy⟩, hy⟩
     exact ⟨y.val, ⟨x.val, ⟨x, hx, rfl⟩, congrArg Subtype.val hxy⟩, ⟨y, hy, rfl⟩⟩
 
@@ -438,7 +438,7 @@ private theorem FreeActionLocus.smul_contMDiff (G X E : Type*) [Group G] [Topolo
         (fun y : Space G X => g • y) x :=
     ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff (U := opens G X)
       (fun y : Space G X => g • y) Set.univ x
-  exact he.mp (((hG g).comp (contMDiff_subtype_val (U := opens G X))) x)
+  exact he.mp (((hG g).comp (contMDiff_subtypeVal (U := opens G X))) x)
 
 @[instance_reducible]
 private def LocalOrbitQuotient.restrictedAction {G X : Type*} [Group G] [TopologicalSpace X]
@@ -506,14 +506,14 @@ private theorem
     LocalOrbitQuotient.imageProjection_continuous {G X : Type*} [Group G] [TopologicalSpace X]
     [MulAction G X] (U : TopologicalSpace.Opens X) [ContinuousConstSMul G X] :
     Continuous (imageProjection (G := G) U) :=
-  (continuous_quotient_mk'.comp continuous_subtype_val).subtype_mk _
+  (continuous_quotient_mk'.comp continuous_subtypeVal).subtype_mk _
 
 private theorem
     LocalOrbitQuotient.imageProjection_isOpenMap {G X : Type*} [Group G] [TopologicalSpace X]
     [MulAction G X] (U : TopologicalSpace.Opens X) [ContinuousConstSMul G X] :
     IsOpenMap (imageProjection (G := G) U) :=
   (MulAction.isOpenQuotientMap_quotientMk.isOpenMap.comp
-        U.isOpen.isOpenMap_subtype_val).subtype_mk
+        U.isOpen.isOpenMap_subtypeVal).subtype_mk
     _
 
 private theorem LocalOrbitQuotient.imageProjection_isOpenQuotientMap {G X : Type*} [Group G]

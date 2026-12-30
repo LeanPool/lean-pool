@@ -609,7 +609,7 @@ theorem fluxCorrectedError_ae_eq_representative (M : ABKModel d) (L k : ℤ)
   filter_upwards [ae_forall_normalizedBlockResponseMax_fluxCorrected_eq_representative
     M L k (originCube d k) (isotropicComparatorMatrix (Annealed.sigmaBar M k))]
     with omega hall
-  exact fluxCorrectedError_eq_functional_on_common_event M L k s.2 omega hall
+  exact fluxCorrectedError_eq_functional_on_common_event M L k s.property omega hall
 
 /-! ## The public `sup_{L ≥ m}` observables -/
 
@@ -619,7 +619,7 @@ condition enters the statement. -/
 noncomputable def fluxCorrectedErrorObservableSup (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) : Cutoff.CutoffSample d → ℝ≥0∞ :=
   fun omega => ⨆ L : {L : ℤ // m ≤ L},
-    ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.1 m s omega)
+    ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.val m s omega)
 
 /-- The squared supremum `sup_{L ≥ m} 𝓔_{s,∞,2}(…)²`, the left-hand side of the
 main display of `p.mathcalE.annular.decomp` read literally (the square is
@@ -627,13 +627,13 @@ inside the supremum, as printed). -/
 noncomputable def fluxCorrectedErrorObservableSqSup (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) : Cutoff.CutoffSample d → ℝ≥0∞ :=
   fun omega => ⨆ L : {L : ℤ // m ≤ L},
-    ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.1 m s omega ^ 2)
+    ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.val m s omega ^ 2)
 
 theorem measurable_fluxCorrectedErrorObservableSup (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) :
     Measurable (fluxCorrectedErrorObservableSup M m s) :=
   Measurable.iSup fun L =>
-    (measurable_fluxCorrectedErrorRepresentative M L.1 m s).ennreal_ofReal
+    (measurable_fluxCorrectedErrorRepresentative M L.val m s).ennreal_ofReal
 
 theorem le_fluxCorrectedErrorObservableSup (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) (omega : Cutoff.CutoffSample d) {L : ℤ} (hL : m ≤ L) :
@@ -641,14 +641,14 @@ theorem le_fluxCorrectedErrorObservableSup (M : ABKModel d) (m : ℤ)
       fluxCorrectedErrorObservableSup M m s omega :=
   le_iSup
     (fun L : {L : ℤ // m ≤ L} =>
-      ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.1 m s omega)) ⟨L, hL⟩
+      ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.val m s omega)) ⟨L, hL⟩
 
 theorem fluxCorrectedErrorObservableSup_le (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) (omega : Cutoff.CutoffSample d) {t : ℝ≥0∞}
     (h : ∀ L : ℤ, m ≤ L →
       ENNReal.ofReal (fluxCorrectedErrorRepresentative M L m s omega) ≤ t) :
     fluxCorrectedErrorObservableSup M m s omega ≤ t :=
-  iSup_le fun L => h L.1 L.2
+  iSup_le fun L => h L.val L.property
 
 /-- A single probability-one event carries the per-`L` identities
 simultaneously, because the index set is countable. -/
@@ -656,11 +656,11 @@ theorem ae_forall_fluxCorrectedError_eq_representative (M : ABKModel d) (m : ℤ
     (s : {s : ℝ // 0 < s}) :
     ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
       ∀ L : {L : ℤ // m ≤ L},
-        @fluxCorrectedError d M L.1 m (s : ℝ)
+        @fluxCorrectedError d M L.val m (s : ℝ)
           omega =
-          fluxCorrectedErrorRepresentative M L.1 m s omega :=
+          fluxCorrectedErrorRepresentative M L.val m s omega :=
   MeasureTheory.ae_all_iff.2 fun L =>
-    fluxCorrectedError_ae_eq_representative M L.1 m s
+    fluxCorrectedError_ae_eq_representative M L.val m s
 
 end
 

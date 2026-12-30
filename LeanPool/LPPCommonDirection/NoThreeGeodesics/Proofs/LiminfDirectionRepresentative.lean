@@ -31,14 +31,14 @@ namespace LPP.NoThreeGeodesics
 private theorem liminfEastCoordinate_mem_face_core
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ω : WeightEnvironment)
     (u : Lattice) (π : ℕ → Lattice) (hπ : π ∈ 𝒢[ω,u])
     (ξ : Direction) (hdir : IsFaceDirected g ξ π) :
     ∃ left right : Direction → Direction, ∃ ζ : Direction,
       (∀ η : Direction, IsCompact (gFace g η)) ∧
-      (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1 ∧
-      (ζ.1.1 : ℝ) = liminfEastCoordinate π ∧ ζ ∈ 𝒰[g, ξ] := by
+      (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1 ∧
+      (ζ.val.1 : ℝ) = liminfEastCoordinate π ∧ ζ ∈ 𝒰[g, ξ] := by
   -- The absolute-moment assumption makes each face a compact interval with interior endpoints.
   obtain ⟨left, right, hCompact, hInterval⟩ :=
     gFace_compact_endpoint_maps μ hμ hmoment g hShape
@@ -102,7 +102,7 @@ private theorem liminfEastCoordinate_mem_face_core
   obtain ⟨q, hq, hqEq⟩ := hdir (liminf a atTop, 1 - liminf a atTop)
     hNormalizedCluster
   obtain ⟨ζ, hζ, hζq⟩ := hq
-  have hCoordinate : (ζ.1.1 : ℝ) = liminf a atTop := by
+  have hCoordinate : (ζ.val.1 : ℝ) = liminf a atTop := by
     have h := congrArg Prod.fst hqEq
     rw [← hζq] at h
     simpa only [quadrantInclusion, Prod.fst] using h
@@ -117,14 +117,14 @@ A liminf representative and compact face bounds for any directed ordinary ray (P
 theorem liminfEastCoordinate_mem_face_of_directed
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ω : WeightEnvironment)
     (u : Lattice) (π : ℕ → Lattice) (hπ : π ∈ 𝒢[ω,u])
     (ξ : Direction) (hdir : IsFaceDirected g ξ π) :
     ∃ left right : Direction → Direction, ∃ ζ : Direction,
       (∀ η : Direction, IsCompact (gFace g η)) ∧
-      (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1 ∧
-      (ζ.1.1 : ℝ) = liminfEastCoordinate π ∧ ζ ∈ 𝒰[g, ξ] :=
+      (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1 ∧
+      (ζ.val.1 : ℝ) = liminfEastCoordinate π ∧ ζ ∈ 𝒰[g, ξ] :=
   liminfEastCoordinate_mem_face_core μ hμ hmoment g hShape ω u π hπ ξ hdir
 
 /--
@@ -135,7 +135,7 @@ theorem liminfEastCoordinate_mem_face_on_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (g : DifferentiableShape) (hμ : NotAPointMass μ)
     (hmoment : HasAbsoluteMomentAbove μ 2)
-    (hShape : IsShapeFunction μ g.1)
+    (hShape : IsShapeFunction μ g.val)
     (Q : GeodesicBusemannProcess μ g hμ hmoment)
     (ω : WeightEnvironment) (hω : ω ∈ Q.event)
     (u : Lattice) (π : ℕ → Lattice) (hπ : π ∈ 𝒢[ω,u])
@@ -143,8 +143,8 @@ theorem liminfEastCoordinate_mem_face_on_event
     ∃ ξ : Direction, ∃ left right : Direction → Direction, ∃ ζ : Direction,
       IsFaceDirected g ξ π ∧
       (∀ η : Direction, IsCompact (gFace g η)) ∧
-      (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1 ∧
-      (ζ.1.1 : ℝ) = liminfEastCoordinate π ∧ ζ ∈ 𝒰[g, ξ] := by
+      (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1 ∧
+      (ζ.val.1 : ℝ) = liminfEastCoordinate π ∧ ζ ∈ 𝒰[g, ξ] := by
   -- Every nontrivial ray is face-directed on the given process event.
   obtain ⟨ξ, hdir⟩ := Q.nontrivial_directed ω hω u π hπ hNontrivial
   obtain ⟨left, right, ζ, hCompact, hLower, hUpper, hCoordinate, hFace⟩ :=
@@ -180,12 +180,12 @@ theorem Proof.liminfEastCoordinate_mem_face
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ω : WeightEnvironment) (u : Lattice) (π : ℕ → Lattice)
     (ξ : Direction) (hπ : π ∈ 𝒢[ω,u])
     (hdir : IsFaceDirected g ξ π) :
     ∃ ζ : Direction,
-      (ζ.1.1 : ℝ) = liminfEastCoordinate π ∧ ζ ∈ 𝒰[g, ξ] := by
+      (ζ.val.1 : ℝ) = liminfEastCoordinate π ∧ ζ ∈ 𝒰[g, ξ] := by
   -- The positive- and negative-part moments imply the absolute moment needed for compact faces.
   have hmoment : HasAbsoluteMomentAbove μ 2 :=
     has_absolute_moment_above_two_of_part_moments μ hneg hpos

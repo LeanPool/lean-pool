@@ -44,15 +44,15 @@ theorem gammaBoundOn_modelSum_near (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂
     Real.rpow_nonneg (parabolicSemigroup.scaleDist_nonneg _ _) _
   rw [gammaMap_modelSum]
   rcases s with i | i <;> rcases r with j | j
-  · have hi : 𝒯.deg i.1 < γ := hs
-    have hj : 𝒯.deg j.1 < 𝒯.deg i.1 := hr
+  · have hi : 𝒯.deg i.val < γ := hs
+    have hj : 𝒯.deg j.val < 𝒯.deg i.val := hr
     rw [gammaSum_single_inl_inl]
-    exact (hG₁ i.1 j.1 hi hj x hx y hy hxy).trans (mul_le_mul_of_nonneg_right
+    exact (hG₁ i.val j.val hi hj x hx y hy hxy).trans (mul_le_mul_of_nonneg_right
       ((le_max_left _ _).trans (le_max_left _ _)) hw)
-  · have hi : 𝒯.deg i.1 < γ := hs
-    have hj : 𝒯.deg j < 𝒯.deg i.1 := hr
+  · have hi : 𝒯.deg i.val < γ := hs
+    have hj : 𝒯.deg j < 𝒯.deg i.val := hr
     rw [gammaSum_single_inl_inr]
-    exact abs_inv_mul_le hlam hw (hd i.1 j hi hj x hx y hy hxy) (le_max_right _ _)
+    exact abs_inv_mul_le hlam hw (hd i.val j hi hj x hx y hy hxy) (le_max_right _ _)
   · rw [gammaSum_single_inr_inl, abs_zero]
     exact mul_nonneg h0 hw
   · have hi : 𝒯.deg i < γ := hs

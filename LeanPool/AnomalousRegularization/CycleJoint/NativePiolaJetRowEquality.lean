@@ -736,7 +736,7 @@ theorem planeMetricSource_coefficient_data
     (K : ι → ℕ) (D : ℕ) (ρ a b : ℝ)
     (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (A : ∀ v u, (d : admissibleOrders K D v u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))
     (hA : ∀ v u d, coefficientSeminorm ρ (K v) a b (A v u d) ≠ ⊤)
     (hAc : ∀ v u d t, t ∈ Set.Icc a b → ContDiff ℝ (K v : ℕ) (A v u d t))
     (hG : ∀ v t, t ∈ Set.Icc a b → ∀ k j, ContDiff ℝ (K v : ℕ) (fun x => G t x k j))
@@ -760,7 +760,7 @@ theorem planeMetricSource_coefficient_data_of_window_metric_envelope
     (K : ι → ℕ) (Kmax D : ℕ) (hK : ∀ v, K v ≤ Kmax) (ρ a b : ℝ) (hab : a ≤ b)
     (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (A : ∀ v u, (d : admissibleOrders K D v u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v))
     (hA : ∀ v u d, coefficientSeminorm ρ (K v) a b (A v u d) ≠ ⊤)
     (hAc : ∀ v u d t, t ∈ Set.Icc a b → ContDiff ℝ (K v : ℕ) (A v u d t))
     (CG : ℕ → ℝ) (g δ : ℝ) (hg : 0 ≤ g) (hδ : 0 ≤ δ) (hg4 : g ≤ 1 / 4)
@@ -838,7 +838,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem torusRawCouplingFlux_component_memLp (K : ι → ℕ) (D : ℕ) (s : ℝ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)) (i : ι)
     (hc : ∀ i' d, Continuous (A i i' d s))
     (M : ∀ i', admissibleOrders K D i i' → ℝ)
@@ -848,8 +848,9 @@ theorem torusRawCouplingFlux_component_memLp (K : ι → ℕ) (D : ℕ) (s : ℝ
       (volume.restrict AVenhance.unitCube) := by
   have hi (i' : ι) (d : admissibleOrders K D i i') :
       MemLp (fun x => A i i' d s x (WithLp.toLp 2
-        (fun word : DerivativeWord2 (d.1 - 1) => (w i').toFunction.jet
-          ⟨⟨d.1 - 1, Nat.lt_succ_of_le (admissibleOrders_high_readout_bound K D i i' d)⟩, word⟩ x))
+        (fun word : DerivativeWord2 (d.val - 1) => (w i').toFunction.jet
+          ⟨⟨d.val - 1, Nat.lt_succ_of_le (admissibleOrders_high_readout_bound K D i i' d)⟩,
+            word⟩ x))
             k)
         2 (volume.restrict AVenhance.unitCube) := by
     apply couplingFlux_component_memLp i i' AVenhance.unitCube (A i i' d s)
@@ -863,7 +864,7 @@ theorem torusRawCouplingFlux_component_memLp (K : ι → ℕ) (D : ℕ) (s : ℝ
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem torusRawCouplingFlux_periodic (K : ι → ℕ) (D : ℕ) (s : ℝ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)) (i : ι)
     (hp : ∀ i' d, AVenhance.IsZ2Periodic (A i i' d s))
     (w : ∀ i, TorusHk (K i + 1) (h i)) :

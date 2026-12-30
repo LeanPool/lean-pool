@@ -59,13 +59,13 @@ theorem scalarH1L4_bound {x₀ : Vec3} {r : ℝ} (hr : 0 < r)
       exact Or.inl ⟨ENNReal.inv_lt_top.mpr (ENNReal.ofReal_pos.mpr hr), hfun2.eLpNorm_lt_top⟩
   have h6top : lpNormOn 6 (euclideanBall x₀ r) v.toFun < ⊤ := lt_of_le_of_lt hsob hsobRhs
   have h6 : MemLp v.toFun 6 μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact h6top
   have hpow3 : MemLp (fun x => ‖v.toFun x‖ ^ (2 : ℝ)) (3/2 : ℝ≥0∞) μ := by
-    have h := h3.norm_rpow_div (2 : ℝ≥0∞)
+    have h := h3.norm_rpow_div (q := (2 : ℝ≥0∞)) (by norm_num) (by finiteness)
     simpa [ENNReal.toReal_ofNat, div_eq_mul_inv] using h
   have hpow6 : MemLp (fun x => ‖v.toFun x‖ ^ (2 : ℝ)) 3 μ := by
-    have h := h6.norm_rpow_div (2 : ℝ≥0∞)
+    have h := h6.norm_rpow_div (q := (2 : ℝ≥0∞)) (by norm_num) (by finiteness)
     have heq : (6 : ℝ≥0∞) / 2 = 3 := by
       symm
       apply (ENNReal.eq_div_iff (a := (2 : ℝ≥0∞)) (by norm_num) (by norm_num)).2
@@ -159,7 +159,7 @@ theorem scalarH1L4_bound {x₀ : Vec3} {r : ℝ} (hr : 0 < r)
             (ENNReal.ofReal sobolevPoincareFaithfulC5 *
               (eLpNorm v.grad 2 μ + (ENNReal.ofReal r)⁻¹ * eLpNorm v.toFun 2 μ)) ^ (2 : ℝ) := by
             gcongr
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact ⟨hfourTop, hbound⟩
 
 end CKN

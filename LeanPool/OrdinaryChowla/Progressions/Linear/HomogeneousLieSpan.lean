@@ -51,7 +51,7 @@ variable {v : I → L} {g : I → σ →₀ ℕ} (E : LieGradingExpansion v g)
 
 /-- Extract the coefficient of multidegree `α` from the grading expansion. -/
 noncomputable def component (α : σ →₀ ℕ) : L →ₗ[ℚ] L :=
-  (Finsupp.lapply α).comp (coefficients.toLinearMap.comp E.expand)
+  (FunLike.evalLinearMap ℚ ((σ →₀ ℕ) →₀ L) α).comp (coefficients.toLinearMap.comp E.expand)
 
 @[simp] theorem component_apply (α : σ →₀ ℕ) (x : L) :
     E.component α x = coefficients (E.expand x) α := rfl
@@ -60,8 +60,8 @@ theorem component_tree [DecidableEq σ] (α : σ →₀ ℕ) (a : FreeMagma I) :
     E.component α (lieTreeEval v a) =
       if lieTreeMultidegree g a = α then lieTreeEval v a else 0 := by
   classical
-  rw [component_apply, E.expand_tree, coefficients_monomial]
-  simp only [Finsupp.single_apply]
+  rw [component_apply, E.expand_tree, coefficients_monomial, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 theorem component_mem_span {S : Set (σ →₀ ℕ)} {x : L} (hx : x ∈ homogeneousLieSpan v g S)
     (α : σ →₀ ℕ) : E.component α x ∈ homogeneousLieSpan v g (S ∩ {α}) := by

@@ -50,16 +50,16 @@ theorem regSolution_of_coupled (P : ProvParams) (seedK freshK : ℕ → KernelSp
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀) {ν t₀ t₁ : ℝ}
     {bv : ℝ → Vec 2 → Vec 2} {D' k : ℕ} {K : CompIn G.comps → ℕ}
     {A : ∀ v u, (d : admissibleOrders K D' v u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.1.root) →L[ℝ]
-        PiLp 2 (fun _ : Fin 2 => hr v.1.root)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root) →L[ℝ]
+        PiLp 2 (fun _ : Fin 2 => hr v.val.root)}
     (hD : D' ≤ Dm) (hkK : ∀ v, k ≤ K v) (hlift : ∀ v, k + Dm - 1 ≤ K v + 1)
-    (hA : ∀ v u d s y, A v u d s y = ∑ γ : G.fam.Γ v u, G.physCoeff v u γ d.1 s y)
+    (hA : ∀ v u d s y, A v u d s y = ∑ γ : G.fam.Γ v u, G.physCoeff v u γ d.val s y)
     (hP : ∀ v u (γ : G.fam.Γ v u) n, n ∈ Finset.Icc 2 Dm → n ∉ admissibleOrders K D' v u →
       ∀ s y, G.physCoeff v u γ n s y = 0)
     (hS : ∀ v u γ s, G.sysS P seedK freshK φ₀ hφ₀ v u γ s = ContinuousLinearMap.id ℝ _)
-    {f : ∀ v : CompIn G.comps, TorusHk (K v) (hr v.1.root)}
-    {u : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root)}
-    {w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root)}
+    {f : ∀ v : CompIn G.comps, TorusHk (K v) (hr v.val.root)}
+    {u : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root)}
+    {w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root)}
     (hc : IsCoupledWeakSolutionTorus ν t₀ t₁ bv D' K A f (fun _ _ => 0) (fun _ _ => 0) u w) :
     G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k t₀ t₁ (fun v => truncateTorusHk (hkK v) (f v))
       (fun _ _ => 0) (fun _ _ => 0) (fun v t => truncateTorusHk (hkK v) (u v t))
@@ -165,23 +165,23 @@ end WeakRawSetting
 
 /-- The coefficient of the reduction system: the sum of the physical coefficients of an edge. -/
 def weakStageCoeff (S : WeakRawSetting R) (m i : ℕ) (v u : CompIn (S.stage i).comps)
-    (d : admissibleOrders (fun v : CompIn (S.stage i).comps => weakReductionReserve R m v.1)
+    (d : admissibleOrders (fun v : CompIn (S.stage i).comps => weakReductionReserve R m v.val)
       (1 + A.Jw * A.Nw) v u) (t : ℝ) (y : Vec 2) :=
-  ∑ γ : (S.stage i).fam.Γ v u, (S.stage i).physCoeff v u γ d.1 t y
+  ∑ γ : (S.stage i).fam.Γ v u, (S.stage i).physCoeff v u γ d.val t y
 
 /-- Every edge of a stage is admissible at its orders `2 ≤ d ≤ 1 + J_w N_w`. -/
 theorem weakStage_edge_admissible (S : WeakRawSetting R) (m i : ℕ)
     (hMi : S.M ≤ i) (hit : i ≤ S.M + A.Jw) (v u : CompIn (S.stage i).comps)
     (γ : (S.stage i).fam.Γ v u) (d : ℕ) (hd : 2 ≤ d) (hdmax : d ≤ 1 + A.Jw * A.Nw) :
-    d ∈ admissibleOrders (fun v : CompIn (S.stage i).comps => weakReductionReserve R m v.1)
+    d ∈ admissibleOrders (fun v : CompIn (S.stage i).comps => weakReductionReserve R m v.val)
       (1 + A.Jw * A.Nw) v u := by
   obtain ⟨hr, he⟩ := EntryWeakProofs.weakConstruction_rank_bounds S.P _ S.M A.Jw 0 _ S.stage
     S.construction i hMi hit
   have hruv := he v u γ
-  have hrv : weakComponentRank v.1 ≤ A.Jw * A.Rw :=
-    (hr v.1 v.2).trans (Nat.mul_le_mul_right A.Rw (by omega))
-  have hrem : A.Jw * A.Rw - weakComponentRank v.1 + 1 ≤
-      A.Jw * A.Rw - weakComponentRank u.1 := by omega
+  have hrv : weakComponentRank v.val ≤ A.Jw * A.Rw :=
+    (hr v.val v.property).trans (Nat.mul_le_mul_right A.Rw (by omega))
+  have hrem : A.Jw * A.Rw - weakComponentRank v.val + 1 ≤
+      A.Jw * A.Rw - weakComponentRank u.val := by omega
   have hmul := Nat.mul_le_mul_right (A.Jw * A.Nw - 1) hrem
   rw [Nat.add_mul, Nat.one_mul] at hmul
   have hprod : 1 ≤ A.Jw * A.Nw := Nat.one_le_iff_ne_zero.mpr
@@ -195,7 +195,7 @@ theorem weakStage_edge_admissible (S : WeakRawSetting R) (m i : ℕ)
 theorem weakStage_physCoeff_nonadmissible (S : WeakRawSetting R)
     (m i : ℕ) (hMi : S.M ≤ i) (hit : i < S.M + A.Jw) (v u : CompIn (S.stage i).comps)
     (γ : (S.stage i).fam.Γ v u) (n : ℕ) (hn : n ∈ Finset.Icc 2 S.Dm)
-    (hna : n ∉ admissibleOrders (fun v : CompIn (S.stage i).comps => weakReductionReserve R m v.1)
+    (hna : n ∉ admissibleOrders (fun v : CompIn (S.stage i).comps => weakReductionReserve R m v.val)
       (1 + A.Jw * A.Nw) v u) (s : ℝ) (y : Vec 2) :
     (S.stage i).physCoeff v u γ n s y = 0 := by
   have ho := EntryWeakProofs.weakConstruction_output_maxOrder_bound S.P _ S.M A.Jw _ 0 S.stage
@@ -209,8 +209,8 @@ theorem weakStage_physCoeff_nonadmissible (S : WeakRawSetting R)
 /-- The reduction coefficients vanish unless they lower the rank. -/
 theorem weakStageCoeff_triangular (S : WeakRawSetting R) (m i : ℕ)
     (hMi : S.M ≤ i) (hit : i ≤ S.M + A.Jw) (v u : CompIn (S.stage i).comps)
-    (hvu : ¬ weakComponentRank u.1 < weakComponentRank v.1)
-    (d : admissibleOrders (fun v : CompIn (S.stage i).comps => weakReductionReserve R m v.1)
+    (hvu : ¬ weakComponentRank u.val < weakComponentRank v.val)
+    (d : admissibleOrders (fun v : CompIn (S.stage i).comps => weakReductionReserve R m v.val)
       (1 + A.Jw * A.Nw) v u) :
     weakStageCoeff S m i v u d = 0 := by
   funext t y
@@ -222,21 +222,21 @@ the reduction reserves, at every radius `ρ ≤ ε_{i-1}`. -/
 theorem weakStageCoeff_gate (S : WeakRawSetting R) (hreg : S.CoeffRegular)
     (m i : ℕ) (hMi : S.M ≤ i) (hit : i < S.M + A.Jw) (a b ρ : ℝ)
     (hρ : 0 < ρ) (hρe : ρ ≤ S.D.eps (i - 1)) (v u : CompIn (S.stage i).comps)
-    (d : admissibleOrders (fun v : CompIn (S.stage i).comps => weakReductionReserve R m v.1)
+    (d : admissibleOrders (fun v : CompIn (S.stage i).comps => weakReductionReserve R m v.val)
       (1 + A.Jw * A.Nw) v u) :
     Measurable (fun p : Set.Icc a b × Vec 2 => weakStageCoeff S m i v u d p.1 p.2) ∧
-    (∀ t ∈ Set.Icc a b, ContDiff ℝ (weakReductionReserve R m v.1 : ℕ)
+    (∀ t ∈ Set.Icc a b, ContDiff ℝ (weakReductionReserve R m v.val : ℕ)
       (weakStageCoeff S m i v u d t)) ∧
     (∀ t ∈ Set.Icc a b, AVenhance.IsZ2Periodic (weakStageCoeff S m i v u d t)) ∧
-    coefficientSeminorm ρ (weakReductionReserve R m v.1) a b
+    coefficientSeminorm ρ (weakReductionReserve R m v.val) a b
       (weakStageCoeff S m i v u d) ≠ ⊤ := by
-  have hreg := fun γ => hreg i hMi hit v u γ (weakReductionReserve R m v.1) d.1 a b
+  have hreg := fun γ => hreg i hMi hit v u γ (weakReductionReserve R m v.val) d.val a b
   refine ⟨Finset.measurable_sum _ fun γ _ => (hreg γ).1,
     fun t _ => ContDiff.sum fun γ _ => (hreg γ).2.1 t,
     fun t _ n y => Finset.sum_congr rfl fun γ _ => (hreg γ).2.2.1 t n y, ?_⟩
   refine ne_top_of_le_ne_top ?_ (CycleComparison.Error.coefficientSeminorm_finset_sum_le
-    Finset.univ ρ hρ.le (weakReductionReserve R m v.1) a b
-    (fun γ => (S.stage i).physCoeff v u γ d.1) (fun γ _ t _ => (hreg γ).2.1 t))
+    Finset.univ ρ hρ.le (weakReductionReserve R m v.val) a b
+    (fun γ => (S.stage i).physCoeff v u γ d.val) (fun γ _ t _ => (hreg γ).2.1 t))
   exact ENNReal.sum_ne_top.2 fun γ _ => (hreg γ).2.2.2 ρ hρ hρe
 
 /-- **The coupled system of one passage has a solution** from every datum at the reduction
@@ -245,14 +245,14 @@ theorem weakStage_coupled_exists (S : WeakRawSetting R) (hM2 : 2 ≤ S.M)
     (hreg : S.CoeffRegular) (m i : ℕ) (hMi : S.M < i) (hi : i ≤ S.M + A.Jw) (t₀ t₁ : ℝ)
     (ht : t₀ ≤ t₁)
     (f : ∀ v : CompIn (S.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root)) :
+      TorusHk (weakReductionReserve R m v.val) (ScalarH v.val.root)) :
     ∃ (u : ∀ v : CompIn (S.stage (i - 1)).comps, ℝ →
-        TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root))
+        TorusHk (weakReductionReserve R m v.val) (ScalarH v.val.root))
       (w : ∀ v : CompIn (S.stage (i - 1)).comps, ℝ →
-        TorusHk (weakReductionReserve R m v.1 + 1) (ScalarH v.1.root)),
+        TorusHk (weakReductionReserve R m v.val + 1) (ScalarH v.val.root)),
       IsCoupledWeakSolutionTorus (S.D.kap (S.stage (i - 1)).level) t₀ t₁
         (streamVel (S.D.Φ (S.stage (i - 1)).level)) (1 + A.Jw * A.Nw)
-        (fun v : CompIn (S.stage (i - 1)).comps => weakReductionReserve R m v.1)
+        (fun v : CompIn (S.stage (i - 1)).comps => weakReductionReserve R m v.val)
         (weakStageCoeff S m (i - 1)) f (fun _ _ => 0) (fun _ _ => 0) u w := by
   have hM1 : S.M ≤ i - 1 := by omega
   have hit : i - 1 < S.M + A.Jw := by omega
@@ -271,11 +271,11 @@ theorem weakStage_coupled_exists (S : WeakRawSetting R) (hM2 : 2 ≤ S.M)
   have hgate := weakStageCoeff_gate S hreg m (i - 1) hM1 hit t₀ t₁ _ hρ (min_le_right _ _)
   exact triangular_coupled_exists_from (hdrift _ hρ (min_le_left _ _)) ht hρ hν
     (by omega : 2 ≤ 1 + A.Jw * A.Nw)
-    (fun v : CompIn (S.stage (i - 1)).comps => weakReductionReserve R m v.1)
-    (fun v => weakReductionReserve_le R m v.1) (weakStageCoeff S m (i - 1))
+    (fun v : CompIn (S.stage (i - 1)).comps => weakReductionReserve R m v.val)
+    (fun v => weakReductionReserve_le R m v.val) (weakStageCoeff S m (i - 1))
     (fun v u d => (hgate v u d).1) (fun v u d => (hgate v u d).2.1)
     (fun v u d => (hgate v u d).2.2.1) (fun v u d => (hgate v u d).2.2.2)
-    (fun v => weakComponentRank v.1) (weakStageCoeff_triangular S m (i - 1) hM1 hit.le) f
+    (fun v => weakComponentRank v.val) (weakStageCoeff_triangular S m (i - 1) hM1 hit.le) f
 
 /-! ### The entry data as raw data -/
 
@@ -346,24 +346,24 @@ of `w`. -/
 theorem weakReduction_regSolution_of_coupled {x : WeakEntryData plan C} (g : WeakEntryStages x)
     (m i : ℕ) (hMi : x.M < i) (hi : i ≤ x.M + A.Jw) {t₀ t₁ : ℝ}
     {f : ∀ v : CompIn (g.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R (m + x.Dm - 2) v.1) (ScalarH v.1.root)}
+      TorusHk (weakReductionReserve R (m + x.Dm - 2) v.val) (ScalarH v.val.root)}
     {u : ∀ v : CompIn (g.stage (i - 1)).comps, ℝ →
-      TorusHk (weakReductionReserve R (m + x.Dm - 2) v.1) (ScalarH v.1.root)}
+      TorusHk (weakReductionReserve R (m + x.Dm - 2) v.val) (ScalarH v.val.root)}
     {w : ∀ v : CompIn (g.stage (i - 1)).comps, ℝ →
-      TorusHk (weakReductionReserve R (m + x.Dm - 2) v.1 + 1) (ScalarH v.1.root)}
+      TorusHk (weakReductionReserve R (m + x.Dm - 2) v.val + 1) (ScalarH v.val.root)}
     (hc : IsCoupledWeakSolutionTorus (x.D.kap (g.stage (i - 1)).level) t₀ t₁
       (streamVel (x.D.Φ (g.stage (i - 1)).level)) (1 + A.Jw * A.Nw)
-      (fun v : CompIn (g.stage (i - 1)).comps => weakReductionReserve R (m + x.Dm - 2) v.1)
+      (fun v : CompIn (g.stage (i - 1)).comps => weakReductionReserve R (m + x.Dm - 2) v.val)
       (weakReductionCoeff g (m + x.Dm - 2) (i - 1)) f (fun _ _ => 0) (fun _ _ => 0) u w) :
     (g.stage (i - 1)).IsRegSolution x.P (fun _ => isoPairedKernel 0 R.nW)
       (fun _ => isoPairedKernel 0 R.nW) A.φ₀ A.hφ₀ (x.D.kap (g.stage (i - 1)).level)
       (streamVel (x.D.Φ (g.stage (i - 1)).level)) (R.Kw + m) t₀ t₁
-      (fun v => truncateTorusHk (weakReductionReserve_order x m v.1) (f v)) (fun _ _ => 0)
-      (fun _ _ => 0) (fun v t => truncateTorusHk (weakReductionReserve_order x m v.1) (u v t))
-      (fun v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.1)) (w v t))
-      (fun _ u' _ t => truncateTorusHk (weakReductionReserve_lift x m u'.1) (w u' t)) :=
+      (fun v => truncateTorusHk (weakReductionReserve_order x m v.val) (f v)) (fun _ _ => 0)
+      (fun _ _ => 0) (fun v t => truncateTorusHk (weakReductionReserve_order x m v.val) (u v t))
+      (fun v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.val)) (w v t))
+      (fun _ u' _ t => truncateTorusHk (weakReductionReserve_lift x m u'.val) (w u' t)) :=
   regSolution_of_coupled x.P _ _ A.φ₀ A.hφ₀ (g.stage (i - 1)) (by have := x.order_ge; omega)
-    (fun v => weakReductionReserve_order x m v.1) (fun v => weakReductionReserve_lift x m v.1)
+    (fun v => weakReductionReserve_order x m v.val) (fun v => weakReductionReserve_lift x m v.val)
     (fun _ _ _ _ _ => rfl)
     (weakStage_physCoeff_nonadmissible (weakEntryRawSetting g) (m + x.Dm - 2) (i - 1)
       (show x.M ≤ i - 1 by omega) (show i - 1 < x.M + A.Jw by omega))
@@ -396,28 +396,28 @@ variable {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} {R : WeakPass
 
 /-- A family of a stage at the reduction reserves. -/
 abbrev WeakStageFamily (S : WeakRawSetting R) (m i : ℕ) : Type :=
-  ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root)
+  ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk (weakReductionReserve R m v.val) (ScalarH v.val.root)
 
 /-- The gradient lifts of a family of a stage at the reduction reserves. -/
 abbrev WeakStageLift (S : WeakRawSetting R) (m i : ℕ) : Type :=
   ∀ v : CompIn (S.stage i).comps, ℝ →
-    TorusHk (weakReductionReserve R m v.1 + 1) (ScalarH v.1.root)
+    TorusHk (weakReductionReserve R m v.val + 1) (ScalarH v.val.root)
 
 /-- The trace of a family of stage `i` at time `t` on the components of stage `i - 1`: its value
 on the old components, zero on the new ones. -/
 def weakStageTrace (S : WeakRawSetting R) (m i : ℕ) (U : WeakStageFamily S m i) (t : ℝ) :
     ∀ v : CompIn (S.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root) :=
-  fun v => if hv : v.1 ∈ (S.stage i).comps then U ⟨v.1, hv⟩ t else 0
+      TorusHk (weakReductionReserve R m v.val) (ScalarH v.val.root) :=
+  fun v => if hv : v.val ∈ (S.stage i).comps then U ⟨v.val, hv⟩ t else 0
 
 theorem weakStageTrace_old (S : WeakRawSetting R) (m i : ℕ) (U : WeakStageFamily S m i) (t : ℝ)
-    (v : CompIn (S.stage (i - 1)).comps) (hv : v.1 ∈ (S.stage i).comps) :
-    weakStageTrace S m i U t v = U ⟨v.1, hv⟩ t := by
+    (v : CompIn (S.stage (i - 1)).comps) (hv : v.val ∈ (S.stage i).comps) :
+    weakStageTrace S m i U t v = U ⟨v.val, hv⟩ t := by
   unfold weakStageTrace
   exact dite_eq_left hv
 
 theorem weakStageTrace_new (S : WeakRawSetting R) (m i : ℕ) (U : WeakStageFamily S m i) (t : ℝ)
-    (v : CompIn (S.stage (i - 1)).comps) (hv : v.1 ∉ (S.stage i).comps) :
+    (v : CompIn (S.stage (i - 1)).comps) (hv : v.val ∉ (S.stage i).comps) :
     weakStageTrace S m i U t v = 0 := by
   unfold weakStageTrace
   exact dite_eq_right hv
@@ -427,10 +427,10 @@ the reserves. -/
 theorem weakStage_terminalTrace (S : WeakRawSetting R) (m i : ℕ) (U : WeakStageFamily S m i)
     (t : ℝ) {k : ℕ} (hk : ∀ c, k ≤ weakReductionReserve R m c) :
     IsTerminalTrace (S.stage i) (S.stage (i - 1))
-      (fun v => truncateTorusHk (hk v.1) (U v t))
-      (fun v => truncateTorusHk (hk v.1) (weakStageTrace S m i U t v)) :=
-  ⟨fun v hv => congrArg (truncateTorusHk (hk v.1)) (weakStageTrace_old S m i U t v hv),
-    fun v hv => (congrArg (truncateTorusHk (hk v.1))
+      (fun v => truncateTorusHk (hk v.val) (U v t))
+      (fun v => truncateTorusHk (hk v.val) (weakStageTrace S m i U t v)) :=
+  ⟨fun v hv => congrArg (truncateTorusHk (hk v.val)) (weakStageTrace_old S m i U t v hv),
+    fun v hv => (congrArg (truncateTorusHk (hk v.val))
       (weakStageTrace_new S m i U t v hv)).trans (map_zero _)⟩
 
 /-- **The clock of a reduction over raw data**: the start `a`, the passage times `t_i`, and a
@@ -456,7 +456,7 @@ abbrev WeakStagePassage (S : WeakRawSetting R) (K : WeakRawClock S) (m : ℕ)
     (Uhi : ∀ i, WeakStageFamily S m i) (Whi : ∀ i, WeakStageLift S m i) (i : ℕ) : Prop :=
   IsCoupledWeakSolutionTorus (S.D.kap (S.stage (i - 1)).level) (K.tq i) (K.a + A.T₀)
     (streamVel (S.D.Φ (S.stage (i - 1)).level)) (1 + A.Jw * A.Nw)
-    (fun v : CompIn (S.stage (i - 1)).comps => weakReductionReserve R m v.1)
+    (fun v : CompIn (S.stage (i - 1)).comps => weakReductionReserve R m v.val)
     (weakStageCoeff S m (i - 1)) (weakStageTrace S m i (Uhi i) (K.tq i))
     (fun _ _ => 0) (fun _ _ => 0) (Uhi (i - 1)) (Whi (i - 1))
 
@@ -520,7 +520,7 @@ abbrev WeakReductionLift {x : WeakEntryData plan C} (g : WeakEntryStages x) (m i
 abbrev weakReductionTrace {x : WeakEntryData plan C} (g : WeakEntryStages x) (m i : ℕ)
     (U : WeakReductionFamily g m i) (t : ℝ) :
     ∀ v : CompIn (g.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root) :=
+      TorusHk (weakReductionReserve R m v.val) (ScalarH v.val.root) :=
   weakStageTrace (weakEntryRawSetting g) m i U t
 
 /-- **Every passage time lies in the window.** -/
@@ -628,11 +628,11 @@ theorem weakReduction_passageSolution {x : WeakEntryData plan C} {g : WeakEntryS
     (Whi : ∀ i, WeakReductionLift g (m + x.Dm - 2) i) (i : ℕ) (hi : x.M < i)
     (hi' : i ≤ x.M + A.Jw) (hp : WeakReductionPassage s (m + x.Dm - 2) Uhi Whi i) :
     IsWeakPassageSolution x.P A.φ₀ A.hφ₀ R.nW (R.Kw + m) (g.stage i) (g.stage (i - 1)) (s.tq i)
-      (x.a + A.T₀) (fun v t => truncateTorusHk (weakReductionReserve_order x m v.1) (Uhi i v t))
-      (fun v t => truncateTorusHk (weakReductionReserve_order x m v.1) (Uhi (i - 1) v t))
-      (fun v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.1))
+      (x.a + A.T₀) (fun v t => truncateTorusHk (weakReductionReserve_order x m v.val) (Uhi i v t))
+      (fun v t => truncateTorusHk (weakReductionReserve_order x m v.val) (Uhi (i - 1) v t))
+      (fun v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.val))
         (Whi (i - 1) v t))
-      (fun _ u _ t => truncateTorusHk (weakReductionReserve_lift x m u.1) (Whi (i - 1) u t)) := by
+      (fun _ u _ t => truncateTorusHk (weakReductionReserve_lift x m u.val) (Whi (i - 1) u t)) := by
   have htr := weakStage_terminalTrace (weakEntryRawSetting g) (m + x.Dm - 2) i (Uhi i) (s.tq i)
     (weakReductionReserve_order x m)
   have hreg := weakReduction_regSolution_of_coupled g m i hi hi' hp
@@ -651,10 +651,10 @@ theorem weakReduction_of_coupled {x : WeakEntryData plan C} {g : WeakEntryStages
             =ᵐ[volume.restrict AVenhance.unitCube] θ t)
     (hpass : ∀ i, x.M < i → i ≤ x.M + A.Jw → WeakReductionPassage s (m + x.Dm - 2) Uhi Whi i) :
     IsWeakReduction x.P A.φ₀ A.hφ₀ R.nW x.M A.Jw (R.Kw + m) 0 x.a (x.a + A.T₀) θ g.stage s.tq
-      (fun i v t => truncateTorusHk (weakReductionReserve_order x m v.1) (Uhi i v t))
-      (fun i v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.1))
+      (fun i v t => truncateTorusHk (weakReductionReserve_order x m v.val) (Uhi i v t))
+      (fun i v t => truncateTorusHk (Nat.succ_le_succ (weakReductionReserve_order x m v.val))
         (Whi i v t))
-      (fun i _ u _ t => truncateTorusHk (weakReductionReserve_lift x m u.1) (Whi i u t)) := by
+      (fun i _ u _ t => truncateTorusHk (weakReductionReserve_lift x m u.val) (Whi i u t)) := by
   refine ⟨s.start.le, (s.finish.trans (by linarith [A.τ_small])), fun hr t ht => ?_,
     fun i hi hi' => ?_⟩
   · exact (KernelEnergy.truncateTorusHk_toFunction_jet_ae (weakReductionReserve_order x m _)
@@ -683,7 +683,7 @@ theorem weakStage_coupled_families (S : WeakRawSetting R) (hM2 : 2 ≤ S.M)
     S.base128 S.D.Φ S.streams (S.M + A.Jw) hm (S.D.κ S.M) S.kappa_pos K.a (K.a + A.T₀) f θ hθ
     K.troot K.troot_gt k
   obtain ⟨Uhi, Whi, hroot, hpass⟩ := weakStage_families S hM2 hreg K m
-    (fun v => Uθ (weakReductionReserve R m v.1))
+    (fun v => Uθ (weakReductionReserve R m v.val))
   refine ⟨Uhi, Whi, fun hr t ht => ?_, hpass⟩
   rw [hroot]
   exact hUθ _ t ht
@@ -712,11 +712,11 @@ theorem weakReduction_exists_at (hcommon : WeakEntryCommonOK plan)
     (s : WeakEntrySchedule g) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
     (hθ : IsWeakSolutionOn (streamVel (x.D.Φ (x.M + A.Jw))) (x.D.κ x.M) x.a (x.a + A.T₀) f θ)
     (m : ℕ) :
-    ∃ (Ur : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk (R.Kw + m) (ScalarH v.1.root))
+    ∃ (Ur : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk (R.Kw + m) (ScalarH v.val.root))
       (Urw : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ →
-        TorusHk (R.Kw + m + 1) (ScalarH v.1.root))
+        TorusHk (R.Kw + m + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (g.stage i).fam.Γ v u), ℝ →
-        TorusHk (R.Kw + m + x.Dm - 1) (ScalarH u.1.root)),
+        TorusHk (R.Kw + m + x.Dm - 1) (ScalarH u.val.root)),
       IsWeakReduction x.P A.φ₀ A.hφ₀ R.nW x.M A.Jw (R.Kw + m) 0 x.a (x.a + A.T₀) θ g.stage
         s.tq Ur Urw Urk := by
   obtain ⟨Uhi, Whi, hroot, hpass⟩ :=

@@ -193,7 +193,7 @@ theorem exists_cutoffAffineObservable_stream (M : ABKModel d) (omega : FullSampl
     (hren : ∀ L : ℤ, m ≤ L →
       ∀ (u v h : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d)
         (Kg Kh KhInf : ℝ),
-        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField
+        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField
           (originCube d m) u h g →
         IsDirichletSolutionOn (fun _ : Vec d => sigmaBarM • (1 : Mat d)) (originCube d m) v h g →
         HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kg g →
@@ -274,7 +274,7 @@ theorem exists_cutoffQuadraticObservable_stream (m : ℤ) {sigmaBarM EBm : ℝ}
     (hren : ∀ L : ℤ, m ≤ L →
       ∀ (u v h : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d)
         (Kg Kh KhInf : ℝ),
-        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField
+        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField
           (originCube d m) u h g →
         IsDirichletSolutionOn (fun _ : Vec d => sigmaBarM • (1 : Mat d)) (originCube d m) v h g →
         HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kg g →

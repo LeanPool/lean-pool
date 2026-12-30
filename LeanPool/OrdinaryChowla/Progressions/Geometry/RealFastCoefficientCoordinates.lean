@@ -187,13 +187,13 @@ theorem firstCoefficientHorizontal_eq_zero_iff
   constructor
   · intro hx z hz
     have h := F.firstCoefficientHorizontal_projector_repr b ω hF w x z
-    rw [ite_eq_left hz, hx, map_zero, LinearEquiv.map_zero, Finsupp.zero_apply] at h
+    rw [ite_eq_left hz, hx, map_zero, LinearEquiv.map_zero, zero_apply] at h
     exact h.symm
   · intro hx
     have hp : F.firstCoefficientHorizontalSection w (F.firstCoefficientHorizontal w x) = 0 := by
       apply (F.firstCoefficientBasis b ω hF w).repr.injective
       ext z
-      rw [F.firstCoefficientHorizontal_projector_repr, LinearEquiv.map_zero, Finsupp.zero_apply]
+      rw [F.firstCoefficientHorizontal_projector_repr, LinearEquiv.map_zero, zero_apply]
       split_ifs with hz
       · exact hx z hz
       · rfl
@@ -220,7 +220,7 @@ theorem firstCoefficientRealEquiv_coordinates (x : ℝ ⊗[ℚ] F.FirstCoefficie
     (F.realFirstCoefficientBasis b ω hF w).repr (F.firstCoefficientRealEquiv w x) z =
       ((F.firstCoefficientBasis b ω hF w).baseChange ℝ).repr x z := by
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul r x =>
     obtain ⟨p, rfl⟩ := F.firstCoefficientMap_surjective w x
     have ht : r ⊗ₜ[ℚ] F.firstCoefficientMap w p =
@@ -290,14 +290,14 @@ theorem realFirstCoefficientHorizontal_eq_zero_iff
   constructor
   · intro hx z hz
     have h := F.realFirstCoefficientHorizontal_projector_repr b ω hF w x z
-    rw [ite_eq_left hz, hx, map_zero, LinearEquiv.map_zero, Finsupp.zero_apply] at h
+    rw [ite_eq_left hz, hx, map_zero, LinearEquiv.map_zero, zero_apply] at h
     exact h.symm
   · intro hx
     have hp : F.realFirstCoefficientHorizontalSection w (F.realFirstCoefficientHorizontal w x) =
       0 := by
       apply (F.realFirstCoefficientBasis b ω hF w).repr.injective
       ext z
-      rw [F.realFirstCoefficientHorizontal_projector_repr, LinearEquiv.map_zero, Finsupp.zero_apply]
+      rw [F.realFirstCoefficientHorizontal_projector_repr, LinearEquiv.map_zero, zero_apply]
       split_ifs with hz
       · exact hx z hz
       · rfl

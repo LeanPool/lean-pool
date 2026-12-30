@@ -124,8 +124,8 @@ lemma PatchInverse.exists_localPushOff (n : PatchInverse f U A B q) (d : x ∈ p
       (t := patchImage f A B) (fun x m => (n.rightInverse x
         m).smoothAt.continuousAt.continuousWithinAt)
       continuousOn_fst fun _ m => m.1
-    exact (continuousOn_const.sub (continuous_subtype_val.comp continuous_snd).continuousOn).smul
-        continuousOn_const |>.add ((continuous_subtype_val.comp continuous_snd).continuousOn.smul l)
+    exact (continuousOn_const.sub (continuous_subtypeVal.comp continuous_snd).continuousOn).smul
+        continuousOn_const |>.add ((continuous_subtypeVal.comp continuous_snd).continuousOn.smul l)
  refine ⟨f ∘ y, n.diffeoOn.cont.comp c v,?_, fun b m => by simp[y,
    (n.rightInverse b m).toLeftInverseGerm.leftInverse_apply],
         ?_, fun _ _ => by simp[y, (n.rightInverse _ d).toLeftInverseGerm.leftInverse_apply]⟩

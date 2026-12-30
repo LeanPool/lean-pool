@@ -63,7 +63,7 @@ def LowerPositiveSupportRaySafe
     (∀ r : Fin (p - 1),
       deviation hp (affineValue (localVertexMap hp C a q) w) r = 0) →
     0 < mean p (affineValue (localVertexMap hp C a q) w) →
-    (∀ k : Fin (p + 1), 0 < w k → (C.vertex q k).time.1 = 0) →
+    (∀ k : Fin (p + 1), 0 < w k → (C.vertex q k).time.val = 0) →
     ¬ (w i = 0 ∧ w j = 0)
 
 /-- Upper one-sided version of frozen positive-support safety. -/
@@ -75,7 +75,7 @@ def UpperPositiveSupportRaySafe
     (∀ r : Fin (p - 1),
       deviation hp (affineValue (localVertexMap hp C a q) w) r = 0) →
     0 < mean p (affineValue (localVertexMap hp C a q) w) →
-    (∀ k : Fin (p + 1), 0 < w k → (C.vertex q k).time.1 = 1) →
+    (∀ k : Fin (p + 1), 0 < w k → (C.vertex q k).time.val = 1) →
     ¬ (w i = 0 ∧ w j = 0)
 
 /-- Every simplex weight has a positive coordinate. -/
@@ -97,7 +97,7 @@ theorem lowerSpatialWeight_not_interior
     (i j : Fin (d + 2)) (hij : i ≠ j)
     (hzeros : w i = 0 ∧ w j = 0)
     (hsupport : ∀ k : Fin (d + 2), 0 < w k →
-      (RelativeSubdivisionCylinderCombinatorics.vertex d q k).2.1 = 0) :
+      (RelativeSubdivisionCylinderCombinatorics.vertex d q k).2.val = 0) :
     ¬ StandardSimplex.IsInterior
       (StandardSimplex.ofDelta (RelativeSubdivisionCylinderCombinatorics.spatialPoint d q w)) := by
   classical
@@ -124,14 +124,14 @@ theorem lowerSpatialWeight_not_interior
   let lowerIndex : {k // k ∈ active} → Fin (d + 1) := fun k =>
     Classical.choose
       (RelativeSubdivisionCylinderCombinatorics.vertex_eq_lowerBoundaryVertex_of_time_eq_zero
-      d q k.1 (hsupport k.1 ((Finset.mem_filter.mp k.2).2)))
+      d q k.val (hsupport k.val ((Finset.mem_filter.mp k.property).2)))
   have lowerIndex_spec : ∀ k : {k // k ∈ active},
-      RelativeSubdivisionCylinderCombinatorics.vertex d q k.1 =
+      RelativeSubdivisionCylinderCombinatorics.vertex d q k.val =
         RelativeSubdivisionCylinderCombinatorics.lowerBoundaryVertex d (lowerIndex k) := by
     intro k
     exact Classical.choose_spec
       (RelativeSubdivisionCylinderCombinatorics.vertex_eq_lowerBoundaryVertex_of_time_eq_zero
-        d q k.1 (hsupport k.1 ((Finset.mem_filter.mp k.2).2)))
+        d q k.val (hsupport k.val ((Finset.mem_filter.mp k.property).2)))
   have hinj : Function.Injective lowerIndex := by
     intro a b hab
     apply Subtype.ext
@@ -239,14 +239,14 @@ theorem lowerSafe_combined_left
       · simpa [localVertexMap_combinedAssignment_left] using hmean
       · intro k hk
         have h := hsupport k hk
-        change (C.vertex q k).time.1 / 2 = 0 at h
+        change (C.vertex q k).time.val / 2 = 0 at h
         linarith
       · exact hzeros
   | inr q =>
       obtain ⟨k, hk⟩ := exists_positive_coordinate w
       have h := hsupport k hk
-      have hnonneg := (D.vertex q k).time.2.1
-      change (1 + (D.vertex q k).time.1) / 2 = 0 at h
+      have hnonneg := (D.vertex q k).time.property.1
+      change (1 + (D.vertex q k).time.val) / 2 = 0 at h
       exfalso
       linarith
 
@@ -262,7 +262,7 @@ theorem upperSafe_reverse
   · simpa [localVertexMap_reverseAssignment] using hmean
   · intro k hk
     have h := hsupport k hk
-    change 1 - (C.vertex q k).time.1 = 1 at h
+    change 1 - (C.vertex q k).time.val = 1 at h
     linarith
   · exact hzeros
 
@@ -289,10 +289,10 @@ theorem frozenSafe_combined
         have hh := (isFrozenParameter_localParameter_iff hp
           (combinedCells C D) (Sum.inl q) k (⟨0, hp.pos⟩ : Fin p)).1 hf
         rcases hh with hh | hh
-        · change (C.vertex q k).time.1 / 2 = 0 at hh
+        · change (C.vertex q k).time.val / 2 = 0 at hh
           linarith
-        · have hle := (C.vertex q k).time.2.2
-          change (C.vertex q k).time.1 / 2 = 1 at hh
+        · have hle := (C.vertex q k).time.property.2
+          change (C.vertex q k).time.val / 2 = 1 at hh
           exfalso
           linarith
       · exact hzeros
@@ -305,11 +305,11 @@ theorem frozenSafe_combined
         have hh := (isFrozenParameter_localParameter_iff hp
           (combinedCells C D) (Sum.inr q) k (⟨0, hp.pos⟩ : Fin p)).1 hf
         rcases hh with hh | hh
-        · have hge := (D.vertex q k).time.2.1
-          change (1 + (D.vertex q k).time.1) / 2 = 0 at hh
+        · have hge := (D.vertex q k).time.property.1
+          change (1 + (D.vertex q k).time.val) / 2 = 0 at hh
           exfalso
           linarith
-        · change (1 + (D.vertex q k).time.1) / 2 = 1 at hh
+        · change (1 + (D.vertex q k).time.val) / 2 = 1 at hh
           linarith
       · exact hzeros
 

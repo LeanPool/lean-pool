@@ -32,8 +32,8 @@ namespace PathLaws.StationaryOneLevel
 noncomputable def environment {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) : Environment
   :=
   if h : ε.val = 0 then M.val
-  else mollifiedEnvironment φ ⟨ε.val, lt_of_le_of_ne ε.property (Ne.symm h)⟩
-    ⟨M.val, (M.property.2.2 ⟨ε.val, lt_of_le_of_ne ε.property (Ne.symm h)⟩).choose⟩
+  else mollifiedEnvironment φ ⟨ε.val, lt_of_le_of_ne ε.val_nonneg (Ne.symm h)⟩
+    ⟨M.val, (M.property.2.2 ⟨ε.val, lt_of_le_of_ne ε.val_nonneg (Ne.symm h)⟩).choose⟩
 
 end PathLaws.StationaryOneLevel
 

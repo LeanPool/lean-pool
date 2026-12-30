@@ -302,7 +302,7 @@ theorem eq_or_adj_of_mem_edge (e : Edge m) {u w : Vertex m} (hu : u ∈ (e : Sym
   · exact Or.inl huw
   · right
     have he : (e : Sym2 (Vertex m)) = s(u, w) := (Sym2.mem_and_mem_iff huw).1 ⟨hu, hw⟩
-    have := e.2
+    have := e.property
     rw [he, SimpleGraph.mem_edgeSet] at this
     exact this
 

@@ -187,7 +187,7 @@ theorem ModularCurve.CuspPlaceGlue.ord_eq_zero_aux
     rw [hΨ, hy, hEj]
   obtain ⟨k, g, h, hh, hxgh⟩ :=
     exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC_of_T_mem
-      Γ hT (x : LaurentSeries ℂ) x.2
+      Γ hT (x : LaurentSeries ℂ) x.property
   have hlim : ∀ γ : SL(2, ℤ), ∃ L : ℂ, L ≠ 0 ∧
       Filter.Tendsto (fun τ : ℍ => (g : ℍ → ℂ) (γ • τ) / (h : ℍ → ℂ) (γ • τ)) atImInfty (𝓝 L) :=
     ModularCurve.exists_tendsto_div_smul_of_eventuallyEq_realizeOf_of_tendsto Γ hT g h hh (x :

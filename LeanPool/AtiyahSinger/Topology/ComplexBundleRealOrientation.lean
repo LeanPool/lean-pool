@@ -345,7 +345,7 @@ theorem complexRealOrientation_locally_compatible (r : ℕ)
     have hc : Continuous (fun y : e.baseSet ↦
         (⟨y.val, e.symm y.val v⟩ : TotalSpace C E)) :=
       e.continuousOn_symm.comp_continuous
-        (continuous_subtype_val.prodMk continuous_const)
+        (continuous_subtypeVal.prodMk continuous_const)
         (fun y ↦ ⟨y.property, Set.mem_univ v⟩)
     have hret : Continuous (fun z : TotalSpace C E ↦
         (⟨z.proj, z.snd⟩ : TotalSpace V E)) :=

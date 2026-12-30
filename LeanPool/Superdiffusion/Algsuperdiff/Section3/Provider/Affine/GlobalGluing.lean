@@ -166,7 +166,7 @@ theorem continuousOn_gluedKuhnAffine {S : Finset (KuhnCell d)} {s : ℤ}
     (fun T : ↥(S : Set (KuhnCell d)) => (T : KuhnCell d).closedCarrier)).continuousOn_iUnion
     (fun T => isClosed_closedCarrier (T : KuhnCell d)) fun T => ?_
   exact (continuous_kuhnInterp (T : KuhnCell d) g).continuousOn.congr
-    (gluedKuhnAffine_eqOn_closedCarrier hscale g T.2)
+    (gluedKuhnAffine_eqOn_closedCarrier hscale g T.property)
 
 /-! ## `e.hat.linear.linearity` and clause 3 at the glued level -/
 

@@ -26,7 +26,7 @@ noncomputable section
 /-- The inverse of unit-time parametrization on a positive interval, used in
 Dauvergne–Virág Lemma 7.3, Step 3. -/
 def dvInverseBridgeTime {T : ℝ} (hT : 0 < T) : C(Icc (0 : ℝ) T, Icc (0 : ℝ) 1) :=
-  ⟨fun u => ⟨u.1 / T, div_nonneg u.2.1 hT.le, (div_le_one hT).2 u.2.2⟩,
+  ⟨fun u => ⟨u.val / T, div_nonneg u.property.1 hT.le, (div_le_one hT).2 u.property.2⟩,
     by fun_prop⟩
 
 /-- Physical-time and variance-two transport of a unit-time path in
@@ -65,7 +65,7 @@ theorem map_dvPhysicalBridgePath_unitBridgeKernel {T : ℝ} (hT : 0 < T)
     congr 1
     congr 1
     apply Subtype.ext
-    change 0 + (T - 0) * (u.1 / T) = u.1
+    change 0 + (T - 0) * (u.val / T) = u.val
     simp only [zero_add, sub_zero]
     exact mul_div_cancel₀ _ hT.ne'
   -- Push the bridge law through the two maps and apply spatial scaling.
@@ -103,7 +103,7 @@ theorem dvInverseBridgeTime_bridgeUnitTime {T : ℝ} (hT : 0 < T)
     (u : Icc (0 : ℝ) 1) : dvInverseBridgeTime hT (bridgeUnitTime hT u) = u := by
   -- Cancel the positive duration in the unit clock.
   apply Subtype.ext
-  change (0 + (T - 0) * u.1) / T = u.1
+  change (0 + (T - 0) * u.val) / T = u.val
   simp only [zero_add, sub_zero]
   exact mul_div_cancel_left₀ _ hT.ne'
 
@@ -113,7 +113,7 @@ theorem bridgeUnitTime_dvInverseBridgeTime {T : ℝ} (hT : 0 < T)
     (u : Icc (0 : ℝ) T) : bridgeUnitTime hT (dvInverseBridgeTime hT u) = u := by
   -- Cancel the positive duration in the physical clock.
   apply Subtype.ext
-  change 0 + (T - 0) * (u.1 / T) = u.1
+  change 0 + (T - 0) * (u.val / T) = u.val
   simp only [zero_add, sub_zero]
   exact mul_div_cancel₀ _ hT.ne'
 
@@ -210,9 +210,9 @@ theorem dvPhysicalBridge_ordered_coupling (T : ℝ) (hT : 0 < T) (n : ℕ)
     ∃ Q : ProbabilityMeasure ((Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ)) ×
       (Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ))),
       (Q.map Prod.fst : Measure _) = cond (dvBridgeProduct hT x y standardWienerPathLaw)
-        {p | (∀ i u, f u.1 < p i u) ∧ ∀ u, StrictMono (fun i => p i u)} ∧
+        {p | (∀ i u, f u.val < p i u) ∧ ∀ u, StrictMono (fun i => p i u)} ∧
       (Q.map Prod.snd : Measure _) = cond (dvBridgeProduct hT X Y standardWienerPathLaw)
-        {p | (∀ i u, g u.1 < p i u) ∧ ∀ u, StrictMono (fun i => p i u)} ∧
+        {p | (∀ i u, g u.val < p i u) ∧ ∀ u, StrictMono (fun i => p i u)} ∧
       (∀ᵐ z ∂(Q : Measure ((Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ)) ×
         (Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ)))), ∀ i u, z.1 i u ≤ z.2 i u) := by
   -- Scale endpoints and walls together before applying the normalized coupling.
@@ -252,7 +252,7 @@ theorem dvPhysicalBridge_ordered_coupling (T : ℝ) (hT : 0 < T) (n : ℕ)
     rw [← Measure.map_map hU measurable_fst]
     change Measure.map U (R.map Prod.fst : Measure _) = _
     rw [hR₁]
-    exact map_dvPhysicalBridgePath_conditioned hT x y ⟨fun t => f t.1, hf.domRestrict⟩
+    exact map_dvPhysicalBridgePath_conditioned hT x y ⟨fun t => f t.val, hf.domRestrict⟩
   · -- The second projection uses the same transport with its own wall.
     change Measure.map Prod.snd (Measure.map F (R : Measure _)) = _
     rw [Measure.map_map measurable_snd hF]
@@ -261,7 +261,7 @@ theorem dvPhysicalBridge_ordered_coupling (T : ℝ) (hT : 0 < T) (n : ℕ)
     rw [← Measure.map_map hU measurable_snd]
     change Measure.map U (R.map Prod.snd : Measure _) = _
     rw [hR₂]
-    exact map_dvPhysicalBridgePath_conditioned hT X Y ⟨fun t => g t.1, hg.domRestrict⟩
+    exact map_dvPhysicalBridgePath_conditioned hT X Y ⟨fun t => g t.val, hg.domRestrict⟩
   · -- Positive scaling preserves order at the inverse physical clock.
     have hord : ∀ᵐ z ∂(R : Measure ((Fin (n + 1) → C(Icc (0 : ℝ) 1, ℝ)) × (Fin (n + 1) → C(Icc (0 :
       ℝ) 1, ℝ)))), ∀ i u, z.1 i u ≤ z.2 i u := by
@@ -285,10 +285,10 @@ theorem dvPhysicalBridge_clearance_mono (T : ℝ) (hT : 0 < T) (n : ℕ)
     (hxx : ∀ i, x i ≤ X i) (hyy : ∀ i, y i ≤ Y i)
     (hfg : ∀ t ∈ Icc 0 T, f t ≤ g t) (δ v₀ v₁ : ℝ) :
     cond (dvBridgeProduct hT X Y standardWienerPathLaw)
-      {p | (∀ i u, g u.1 < p i u) ∧ ∀ u, StrictMono (fun i => p i u)}
+      {p | (∀ i u, g u.val < p i u) ∧ ∀ u, StrictMono (fun i => p i u)}
       (dvBridgeClearance δ v₀ v₁) ≤
     cond (dvBridgeProduct hT x y standardWienerPathLaw)
-      {p | (∀ i u, f u.1 < p i u) ∧ ∀ u, StrictMono (fun i => p i u)}
+      {p | (∀ i u, f u.val < p i u) ∧ ∀ u, StrictMono (fun i => p i u)}
       (dvBridgeClearance δ v₀ v₁) := by
   -- The joint law has the requested marginals and pointwise order.
   obtain ⟨Q, h₁, h₂, ho⟩ := dvPhysicalBridge_ordered_coupling T hT n f g hf hg
@@ -315,11 +315,11 @@ theorem dvPhysicalBridge_parabolic_clearance_mono (T : ℝ) (hT : 0 < T) (n : �
     cond (dvBridgeProduct hT X Y standardWienerPathLaw) (dvParabolicAvoidance c)
       (dvBridgeClearance δ v₀ v₁) ≤
     cond (dvBridgeProduct hT x y standardWienerPathLaw)
-      {p | (∀ i u, f u.1 < p i u) ∧ ∀ u, StrictMono (fun i => p i u)}
+      {p | (∀ i u, f u.val < p i u) ∧ ∀ u, StrictMono (fun i => p i u)}
       (dvBridgeClearance δ v₀ v₁) := by
   -- Adjacent strict order and bottom-wall avoidance are equivalent to all-row avoidance.
   have he : dvParabolicAvoidance (n := n) (T := T) c =
-      {p | (∀ i u, c - u.1 ^ 2 < p i u) ∧ ∀ u, StrictMono (fun i => p i u)} := by
+      {p | (∀ i u, c - u.val ^ 2 < p i u) ∧ ∀ u, StrictMono (fun i => p i u)} := by
     ext p
     constructor
     · rintro ⟨ho, hl⟩

@@ -154,7 +154,7 @@ theorem isTwoSidedBrownianReal_iff_gaussian_provider :
   constructor
   · intro hB
     have hg : IsGaussianProcess (fun x ω => B ω x) P :=
-      ⟨fun I => gaussian_evals hB (fun i : I => i.1)⟩
+      ⟨fun I => gaussian_evals hB (fun i : I => i.val)⟩
     refine ⟨hg, fun x => ⟨(hg.hasGaussianLaw_eval x).integrable, integral_eval_zero hB x⟩, ?_⟩
     intro x y
     exact (hB.finite_dimensional_laws_provider (fun i : Bool => if i then x else y)).2.2 true false

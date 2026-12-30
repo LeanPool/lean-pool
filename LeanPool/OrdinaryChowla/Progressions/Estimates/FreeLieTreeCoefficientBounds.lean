@@ -108,10 +108,10 @@ theorem freeWordCoefficients_truncation (s : ℕ) (p : FreeAlgebra ℚ X) (w : F
       if w.toList.length ≤ s then freeWordCoefficients p w else 0)
   · simp
   · intro p q hp hq
-    simp only [map_add, Finsupp.add_apply, hp, hq]
+    simp only [map_add, add_apply, hp, hq]
     split_ifs <;> simp
   · intro r p hp
-    simp only [map_smul, Finsupp.smul_apply, hp]
+    simp only [map_smul, smul_apply, hp]
     split_ifs <;> simp
   · intro v
     rw [freeTruncation_word]
@@ -297,7 +297,7 @@ theorem neg (hp : FreeCoefficientBound s D M p) : FreeCoefficientBound s D M (-p
   intro w hw
   obtain ⟨a, ha, hb⟩ := hp w hw
   refine ⟨-a, ?_, by simpa using hb⟩
-  simp only [Int.cast_neg, map_neg, Finsupp.neg_apply, mul_neg, ha]
+  simp only [Int.cast_neg, map_neg, neg_apply, mul_neg, ha]
 
 theorem add_same (hp : FreeCoefficientBound s D M p) (hq : FreeCoefficientBound s D N q) :
     FreeCoefficientBound s D (M + N) (p + q) := by
@@ -305,7 +305,7 @@ theorem add_same (hp : FreeCoefficientBound s D M p) (hq : FreeCoefficientBound 
   obtain ⟨a, ha, hb⟩ := hp w hw
   obtain ⟨b, he, hf⟩ := hq w hw
   refine ⟨a + b, ?_, (Int.natAbs_add_le _ _).trans (Nat.add_le_add hb hf)⟩
-  simp only [Int.cast_add, map_add, Finsupp.add_apply, mul_add, ha, he]
+  simp only [Int.cast_add, map_add, add_apply, mul_add, ha, he]
 
 theorem enlarge_denominator (hp : FreeCoefficientBound s D M p) (E : ℕ) :
     FreeCoefficientBound s (E * D) (E * M) p := by
@@ -322,7 +322,7 @@ theorem smul {r : ℚ} {a : ℤ} (hp : FreeCoefficientBound s D M p)
   intro w hw
   obtain ⟨b, hb, hbM⟩ := hp w hw
   refine ⟨a * b, ?_, ?_⟩
-  · simp only [Int.cast_mul, Nat.cast_mul, map_smul, Finsupp.smul_apply, smul_eq_mul, ha, hb]
+  · simp only [Int.cast_mul, Nat.cast_mul, map_smul, smul_apply, smul_eq_mul, ha, hb]
     ring
   · simpa only [Int.natAbs_mul] using Nat.mul_le_mul hbound hbM
 

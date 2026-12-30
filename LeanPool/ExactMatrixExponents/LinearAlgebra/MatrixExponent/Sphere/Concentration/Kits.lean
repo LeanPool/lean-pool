@@ -695,7 +695,7 @@ theorem selector_le (hc : Scales g ℓ D T m b d) (i : P.Occupied) :
     _ ≤ Real.exp ((n : ℝ) * Real.log 2) := by
       rw [hr, div_eq_mul_one_div]
       exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg _))
-    _ = _ := by rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    _ = _ := by rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   rw [hd, mul_div_cancel_right₀ _ hq.ne']
   exact Nat.cast_le.mpr (Nat.clog_le_of_le_pow (by exact_mod_cast bound))
 

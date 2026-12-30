@@ -860,6 +860,7 @@ theorem fibreAdjointRowCoefficients_normalization (η Cw : ℝ) (hη : η ≤ 1)
   have ha := fibreAdjointCorrectionCoefficients_series_properties η Cw hη hCw G hG hv hw ξ hξR t
   have hell := fibreAdjointRowCoefficients_series_memLp_bound η Cw hη hCw G hG hv hw ξ hξ t
   have hconst : MemLp (fun _ : Vec 2 => (1 : ℂ)) 2 (volume.restrict AVenhance.unitCube) := by
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     change cellL2Norm (fun _ : Vec 2 => (1 : ℂ)) < ⊤
     rw [cellL2Norm_const]
     simp

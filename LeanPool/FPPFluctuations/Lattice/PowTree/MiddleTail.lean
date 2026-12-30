@@ -88,7 +88,7 @@ theorem powTree_exists_middle_bad_event
       linarith only [h])
   have hD (y : ℤ) : MeasurableSet (D y) := measurableSet_lt measurable_const
     (continuous_abs.measurable.comp
-      (((continuous_subtype_val : Continuous ((↑) : ℝ≥0 → ℝ)).measurable.comp
+      ((NNReal.continuous_coe.measurable.comp
         (measurable_passageTime (vtx 0 k) (vtx n y))).sub_const _))
   have hprob (y : ℤ) (hy : y ∈ I) : P (D y) ≤ ENNReal.ofReal ((n : ℝ) ^ (-10 : ℝ)) := by
     let j := y - k

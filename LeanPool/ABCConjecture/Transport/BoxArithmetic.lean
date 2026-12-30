@@ -44,7 +44,7 @@ theorem budget_length {s : ℕ} (hs : (1000 : ℝ) ≤ s) :
       · exact add_one_le_exp s
       · simpa only [show (7 : ℝ) + 1 = 8 from by norm_num] using add_one_le_exp 7
     _ ≤ _ := by
-      rw [← exp_nat_mul, ← exp_nat_mul, ← exp_add]
+      rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add]
       gcongr
       push_cast
       nlinarith
@@ -113,7 +113,7 @@ theorem boundary_budget (w : ℝ) :
       · exact add_one_le_exp s
       · linarith only [add_one_le_exp 1]
     _ ≤ _ := by
-      rw [← exp_nat_mul, ← exp_add, ← exp_add, ← exp_add]
+      rw [← exp_natCast_mul, ← exp_add, ← exp_add, ← exp_add]
       gcongr
       push_cast
       linarith only [h.d_ge', h.s_ge]
@@ -131,7 +131,7 @@ theorem prefix_budget {n : ℕ} (hn : (n : ℝ) ≤ exp ((s : ℝ) ^ 2)) :
       apply one_plus_exp_le
       positivity
     _ ≤ _ := by
-      rw [← exp_nat_mul]
+      rw [← exp_natCast_mul]
       gcongr
       rw [h.L_eq]
       push_cast

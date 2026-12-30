@@ -52,22 +52,22 @@ noncomputable def facePlaneInverseAffineLF (f : L.Face) :
 
 theorem facePlaneHomeomorph_symm_val_LF (f : L.Face)
     (p : standardTrianglePlaneComplex.support) :
-    ((L.facePlaneHomeomorph f).symm p).1 =
-      L.facePlaneInverseAffineLF f p.1 := by
+    ((L.facePlaneHomeomorph f).symm p).val =
+      L.facePlaneInverseAffineLF f p.val := by
   let z := (standardTrianglePlaneComplex.realizationHomeomorph
     standardTrianglePlaneComplex_pure).symm p
-  have hz : z.1 = standardTrianglePlaneComplex.faceCoords
-      standardTriangleMeshFace p.1 := by
+  have hz : z.val = standardTrianglePlaneComplex.faceCoords
+      standardTriangleMeshFace p.val := by
     apply standardTrianglePlaneComplex.realizationHomeomorph_symm_val_eq_faceCoords
       standardTrianglePlaneComplex_pure standardTriangleMeshFace p
-    change p.1 ∈ standardTrianglePlaneComplex.cellCarrier
+    change p.val ∈ standardTrianglePlaneComplex.cellCarrier
       (Finset.univ : Finset (Fin 3))
     rw [standardTriangle_cellCarrier_univ]
-    exact p.2
+    exact p.property
   change
     (L.faceReindexFromStandard f
-      (standardRealizationToSimplex z)).1 =
-        L.facePlaneInverseAffineLF f p.1
+      (standardRealizationToSimplex z)).val =
+        L.facePlaneInverseAffineLF f p.val
   funext v
   simp only [faceReindexFromStandard, standardRealizationToSimplex,
     facePlaneInverseAffineLF, AffineMap.comp_apply,
@@ -90,10 +90,10 @@ theorem adaptiveFanRelabel_source_sum_apply
     (v : (K.safeSubdivision f.1.1).refined.Vertex) :
     (∑ p : {p // p ∈ K.adaptiveFanFaceVertices U hU f},
         (K.adaptiveFanRelabelSimplex U hU f x) p *
-          (K.adaptiveFanVertexSource U hU f p).1 v) =
+          (K.adaptiveFanVertexSource U hU f p).val v) =
       ∑ p : {p // p ∈ K.adaptiveFanFaceVertices U hU f},
         x ((K.adaptiveFanFaceVertexEquiv U hU f).symm p) *
-          (K.adaptiveFanVertexSource U hU f p).1 v := by
+          (K.adaptiveFanVertexSource U hU f p).val v := by
   classical
   apply Finset.sum_congr rfl
   intro p _
@@ -101,51 +101,51 @@ theorem adaptiveFanRelabel_source_sum_apply
   let q : {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f} :=
     (K.adaptiveFanFaceVertexEquiv U hU f).symm p
   have hweight :=
-    K.adaptiveFanRelabel_extended_apply U hU f x q.1
+    K.adaptiveFanRelabel_extended_apply U hU f x q.val
   change
     extendFaceCoordinates (K.adaptiveFanFaceVertices U hU f)
-        (K.adaptiveFanRelabelSimplex U hU f x) p.1 =
-      extendFaceCoordinates (K.adaptiveGlobalFanFaceVertices U hU f) x q.1
+        (K.adaptiveFanRelabelSimplex U hU f x) p.val =
+      extendFaceCoordinates (K.adaptiveGlobalFanFaceVertices U hU f) x q.val
     at hweight
-  rw [extendFaceCoordinates_of_mem _ _ p.2,
-    extendFaceCoordinates_of_mem _ _ q.2] at hweight
+  rw [extendFaceCoordinates_of_mem _ _ p.property,
+    extendFaceCoordinates_of_mem _ _ q.property] at hweight
   exact hweight
 
 theorem adaptiveGlobalFanFaceMap_standardAffine_point
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
     (aQ : ((K.safeSubdivision f.1.1).refined.Vertex → ℝ) →ᵃ[ℝ] (K.Vertex → ℝ))
     (haQ : ∀ z : (K.safeSubdivision f.1.1).refined.realization,
-      z ∈ (K.safeSubdivision f.1.1).refined.faceCarrier f.1.2.1.1 →
-        ((K.safeSubdivision f.1.1).homeo z).1 = aQ z.1)
+      z ∈ (K.safeSubdivision f.1.1).refined.faceCarrier f.1.2.val.val →
+        ((K.safeSubdivision f.1.1).homeo z).val = aQ z.val)
     (b : ({v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f} → ℝ) →ₗ[ℝ]
       (K.safeSubdivision f.1.1).refined.Vertex → ℝ)
     (hb : ∀ (z : {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f} → ℝ)
       (v : (K.safeSubdivision f.1.1).refined.Vertex),
       b z v = ∑ p : {p // p ∈ K.adaptiveFanFaceVertices U hU f},
         z ((K.adaptiveFanFaceVertexEquiv U hU f).symm p) *
-          (K.adaptiveFanVertexSource U hU f p).1 v) :
+          (K.adaptiveFanVertexSource U hU f p).val v) :
     ∀ x : stdSimplex ℝ
       {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f},
       ((K.safeSubdivision f.1.1).homeo
           (K.adaptiveFanSourcePoint U hU f
-            (K.adaptiveFanRelabelSimplex U hU f x))).1 =
+            (K.adaptiveFanRelabelSimplex U hU f x))).val =
         aQ (b ((K.adaptiveLocallyFiniteTriangleComplex U hU).facePlaneInverseAffineLF f
-          ((K.adaptiveLocallyFiniteTriangleComplex U hU).facePlaneHomeomorph f x).1)) := by
+          ((K.adaptiveLocallyFiniteTriangleComplex U hU).facePlaneHomeomorph f x).val)) := by
   classical
   let R := K.adaptiveLocallyFiniteTriangleComplex U hU
   let Q := K.safeSubdivision f.1.1
   intro x
   let y := K.adaptiveFanRelabelSimplex U hU f x
   have hyCarrier : K.adaptiveFanSourcePoint U hU f y ∈
-      Q.refined.faceCarrier f.1.2.1.1 :=
+      Q.refined.faceCarrier f.1.2.val.val :=
     K.adaptiveFanSourcePoint_mem_carrier U hU f y
-  have hxPlane : x.1 = R.facePlaneInverseAffineLF f
-      (R.facePlaneHomeomorph f x).1 := by
+  have hxPlane : x.val = R.facePlaneInverseAffineLF f
+      (R.facePlaneHomeomorph f x).val := by
     have h := R.facePlaneHomeomorph_symm_val_LF f (R.facePlaneHomeomorph f x)
     rw [(R.facePlaneHomeomorph f).symm_apply_apply] at h
     exact h
-  change (Q.homeo (K.adaptiveFanSourcePoint U hU f y)).1 =
-    aQ (b (R.facePlaneInverseAffineLF f (R.facePlaneHomeomorph f x).1))
+  change (Q.homeo (K.adaptiveFanSourcePoint U hU f y)).val =
+    aQ (b (R.facePlaneInverseAffineLF f (R.facePlaneHomeomorph f x).val))
   rw [haQ _ hyCarrier]
   apply congrArg aQ
   rw [← hxPlane, K.adaptiveFanSourcePoint_val]
@@ -158,7 +158,7 @@ noncomputable def adaptiveGlobalFanAffinePiece
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU) :
     ((K.safeSubdivision f.1.1).refined.Vertex → ℝ) →ᵃ[ℝ] (K.Vertex → ℝ) :=
   Classical.choose ((K.safeSubdivision f.1.1).affineOnFace
-    f.1.2.1.1 f.1.2.1.2)
+    f.1.2.val.val f.1.2.val.property)
 
 /-- The linear map that relabels global fan coordinates into refined coordinates. -/
 noncomputable def adaptiveGlobalFanLinearPiece
@@ -168,7 +168,7 @@ noncomputable def adaptiveGlobalFanLinearPiece
   ∑ p : {p // p ∈ K.adaptiveFanFaceVertices U hU f},
     (LinearMap.proj
       ((K.adaptiveFanFaceVertexEquiv U hU f).symm p)).smulRight
-        (K.adaptiveFanVertexSource U hU f p).1
+        (K.adaptiveFanVertexSource U hU f p).val
 
 /-- The affine map describing one global adaptive fan face in standard coordinates. -/
 noncomputable def adaptiveGlobalFanMapStandardAffine
@@ -186,7 +186,7 @@ noncomputable abbrev adaptiveGlobalFanSimplex (hU : IsOpen U) (f : K.AdaptiveFan
 noncomputable def adaptiveGlobalFanFaceMapValue
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU) :
     K.adaptiveGlobalFanSimplex hU f → (K.Vertex → ℝ) :=
-  fun x ↦ (K.adaptiveGlobalFanFaceMap U hU f x).1.1
+  fun x ↦ (K.adaptiveGlobalFanFaceMap U hU f x).val.val
 
 theorem adaptiveGlobalFanMapStandardAffine_apply
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
@@ -194,16 +194,16 @@ theorem adaptiveGlobalFanMapStandardAffine_apply
       {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f}) :
     K.adaptiveGlobalFanFaceMapValue hU f x =
       K.adaptiveGlobalFanMapStandardAffine hU f
-        ((K.adaptiveLocallyFiniteTriangleComplex U hU).facePlaneHomeomorph f x).1 := by
+        ((K.adaptiveLocallyFiniteTriangleComplex U hU).facePlaneHomeomorph f x).val := by
   classical
   have haQ := Classical.choose_spec ((K.safeSubdivision f.1.1).affineOnFace
-    f.1.2.1.1 f.1.2.1.2)
+    f.1.2.val.val f.1.2.val.property)
   have hb : ∀ (z : {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f} → ℝ)
       (v : (K.safeSubdivision f.1.1).refined.Vertex),
       K.adaptiveGlobalFanLinearPiece hU f z v =
         ∑ p : {p // p ∈ K.adaptiveFanFaceVertices U hU f},
           z ((K.adaptiveFanFaceVertexEquiv U hU f).symm p) *
-            (K.adaptiveFanVertexSource U hU f p).1 v := by
+            (K.adaptiveFanVertexSource U hU f p).val v := by
     intro z v
     rw [adaptiveGlobalFanLinearPiece, LinearMap.sum_apply, Finset.sum_apply]
     rfl
@@ -221,7 +221,7 @@ theorem adaptiveGlobalFanFaceMap_standardAffine
     ∃ a : Plane →ᵃ[ℝ] (K.Vertex → ℝ),
       ∀ x : K.adaptiveGlobalFanSimplex hU f,
         K.adaptiveGlobalFanFaceMapValue hU f x =
-          a ((K.adaptiveLocallyFiniteTriangleComplex U hU).facePlaneHomeomorph f x).1 := by
+          a ((K.adaptiveLocallyFiniteTriangleComplex U hU).facePlaneHomeomorph f x).val := by
   refine ⟨K.adaptiveGlobalFanMapStandardAffine hU f, ?_⟩
   intro x
   exact K.adaptiveGlobalFanMapStandardAffine_apply hU f x
@@ -232,26 +232,26 @@ supporting-face formula used by the bordered chart straightening. -/
 theorem adaptiveFanFaceMap_val_eq_vertex_sum
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
-    (K.adaptiveFanFaceMap U hU f x).1.1 =
+    (K.adaptiveFanFaceMap U hU f x).val.val =
       fun v ↦ ∑ p : {p // p ∈ K.adaptiveFanFaceVertices U hU f},
-        x p * p.1.1 v := by
+        x p * p.val.val v := by
   classical
   let Q := K.safeSubdivision f.1.1
-  obtain ⟨a, ha⟩ := Q.affineOnFace f.1.2.1.1 f.1.2.1.2
+  obtain ⟨a, ha⟩ := Q.affineOnFace f.1.2.val.val f.1.2.val.property
   have hsourceCarrier : K.adaptiveFanSourcePoint U hU f x ∈
-      Q.refined.faceCarrier f.1.2.1.1 :=
+      Q.refined.faceCarrier f.1.2.val.val :=
     K.adaptiveFanSourcePoint_mem_carrier U hU f x
   have hvertex (p : {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
-      a (K.adaptiveFanVertexSource U hU f p).1 = p.1.1 := by
+      a (K.adaptiveFanVertexSource U hU f p).val = p.val.val := by
     have hpCarrier := K.adaptiveFanVertexSource_mem_carrier U hU f p
     have hpAffine := ha (K.adaptiveFanVertexSource U hU f p) hpCarrier
     rw [← hpAffine]
-    exact congrArg Subtype.val (Q.homeo.apply_symm_apply p.1)
-  change (Q.homeo (K.adaptiveFanSourcePoint U hU f x)).1 =
-    fun v ↦ ∑ p, x p * p.1.1 v
+    exact congrArg Subtype.val (Q.homeo.apply_symm_apply p.val)
+  change (Q.homeo (K.adaptiveFanSourcePoint U hU f x)).val =
+    fun v ↦ ∑ p, x p * p.val.val v
   rw [ha _ hsourceCarrier, K.adaptiveFanSourcePoint_val U hU f x,
     affineMap_apply_weighted_sum a
-      (fun p ↦ (K.adaptiveFanVertexSource U hU f p).1) x]
+      (fun p ↦ (K.adaptiveFanVertexSource U hU f p).val) x]
   funext v
   apply Finset.sum_congr rfl
   intro p _
@@ -263,10 +263,10 @@ theorem adaptiveGlobalFanFaceMap_val_eq_vertex_sum
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ
       {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f}) :
-    (K.adaptiveGlobalFanFaceMap U hU f x).1.1 =
+    (K.adaptiveGlobalFanFaceMap U hU f x).val.val =
       fun k ↦ ∑ v :
           {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f},
-        x v * v.1.1.1 k := by
+        x v * v.val.val.val k := by
   classical
   let E := K.adaptiveFanFaceVertexEquiv U hU f
   let y := K.adaptiveFanRelabelSimplex U hU f x
@@ -276,23 +276,23 @@ theorem adaptiveGlobalFanFaceMap_val_eq_vertex_sum
   funext k
   rw [← E.sum_comp
     (fun p : {p // p ∈ K.adaptiveFanFaceVertices U hU f} ↦
-      y p * p.1.1 k)]
+      y p * p.val.val k)]
   apply Finset.sum_congr rfl
   intro v _
   have hweight :
       y (E v) = x v := by
-    let gv : K.AdaptiveFanVertex U hU := v.1
+    let gv : K.AdaptiveFanVertex U hU := v.val
     have h :=
       K.adaptiveFanRelabel_extended_apply U hU f x gv
-    have hp : gv.1 ∈ K.adaptiveFanFaceVertices U hU f :=
-      (E v).2
+    have hp : gv.val ∈ K.adaptiveFanFaceVertices U hU f :=
+      (E v).property
     rw [extendFaceCoordinates_of_mem
         (K.adaptiveFanFaceVertices U hU f)
           (K.adaptiveFanRelabelSimplex U hU f x) hp,
       extendFaceCoordinates_of_mem
-        (K.adaptiveGlobalFanFaceVertices U hU f) x v.2] at h
+        (K.adaptiveGlobalFanFaceVertices U hU f) x v.property] at h
     have hEv :
-        E v = (⟨gv.1, hp⟩ :
+        E v = (⟨gv.val, hp⟩ :
           {p // p ∈ K.adaptiveFanFaceVertices U hU f}) := by
       apply Subtype.ext
       rfl
@@ -310,7 +310,7 @@ noncomputable def adaptiveGlobalFanFaceVerticesInCarrier
   exact
     (K.adaptiveGlobalFanFaceVertices U hU f).filter
       (fun w : K.AdaptiveFanVertex U hU ↦
-        w.1 ∈ K.faceCarrier b)
+        w.val ∈ K.faceCarrier b)
 
 /-- Pulling an old barycentric face carrier back to one adaptive fan triangle gives the
 simplex face spanned by precisely those adaptive vertices which lie in the old carrier. -/
@@ -319,35 +319,35 @@ theorem adaptiveGlobalFanFaceMap_mem_faceCarrier_iff_supported
     (b : Finset K.Vertex)
     (x : stdSimplex ℝ
       {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f}) :
-    (K.adaptiveGlobalFanFaceMap U hU f x).1 ∈ K.faceCarrier b ↔
+    (K.adaptiveGlobalFanFaceMap U hU f x).val ∈ K.faceCarrier b ↔
       ∀ v :
           {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f},
-        v.1 ∉ K.adaptiveGlobalFanFaceVerticesInCarrier hU f b →
+        v.val ∉ K.adaptiveGlobalFanFaceVerticesInCarrier hU f b →
           x v = 0 := by
   classical
   rw [K.mem_faceCarrier_iff]
   rw [K.adaptiveGlobalFanFaceMap_val_eq_vertex_sum hU f x]
   constructor
   · intro hsupport v hv
-    have hvNot : v.1.1 ∉ K.faceCarrier b := by
+    have hvNot : v.val.val ∉ K.faceCarrier b := by
       simpa only [adaptiveGlobalFanFaceVerticesInCarrier,
-        Finset.mem_filter, v.2, true_and] using hv
+        Finset.mem_filter, v.property, true_and] using hv
     rw [K.mem_faceCarrier_iff] at hvNot
     push Not at hvNot
     obtain ⟨k, hkb, hvk⟩ := hvNot
-    have hvkPos : 0 < v.1.1.1 k :=
-      lt_of_le_of_ne (v.1.1.2.1.1 k)
+    have hvkPos : 0 < v.val.val.val k :=
+      lt_of_le_of_ne (v.val.val.property.1.1 k)
         (Ne.symm hvk)
     by_contra hxv
     have hxvPos : 0 < x v :=
-      lt_of_le_of_ne (x.2.1 v) (Ne.symm hxv)
+      lt_of_le_of_ne (x.property.1 v) (Ne.symm hxv)
     have hsumPos :
         0 < ∑ w :
             {w // w ∈ K.adaptiveGlobalFanFaceVertices U hU f},
-          x w * w.1.1.1 k := by
+          x w * w.val.val.val k := by
       apply Finset.sum_pos'
       · intro w _
-        exact mul_nonneg (x.2.1 w) (w.1.1.2.1.1 k)
+        exact mul_nonneg (x.property.1 w) (w.val.val.property.1.1 k)
       · exact ⟨v, Finset.mem_univ v, mul_pos hxvPos hvkPos⟩
     have hzero := hsupport k hkb
     exact (ne_of_gt hsumPos) hzero
@@ -355,13 +355,13 @@ theorem adaptiveGlobalFanFaceMap_mem_faceCarrier_iff_supported
     apply Finset.sum_eq_zero
     intro v _
     by_cases hv :
-        v.1 ∈ K.adaptiveGlobalFanFaceVerticesInCarrier hU f b
-    · have hvCarrier : v.1.1 ∈ K.faceCarrier b :=
+        v.val ∈ K.adaptiveGlobalFanFaceVerticesInCarrier hU f b
+    · have hvCarrier : v.val.val ∈ K.faceCarrier b :=
         (by
           simpa only [adaptiveGlobalFanFaceVerticesInCarrier,
-            Finset.mem_filter, v.2, true_and] using hv)
+            Finset.mem_filter, v.property, true_and] using hv)
       have hvzero :=
-        (K.mem_faceCarrier_iff b v.1.1).mp hvCarrier k hkb
+        (K.mem_faceCarrier_iff b v.val.val).mp hvCarrier k hkb
       rw [hvzero, mul_zero]
     · rw [hx v hv, zero_mul]
 
@@ -387,12 +387,12 @@ theorem adaptiveFaceCenter_not_mem_faceCarrier_of_subordinate
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
     (t : K.Face)
     (hsub : ∀ x : (K.safeSubdivision f.1.1).refined.realization,
-      x ∈ (K.safeSubdivision f.1.1).refined.faceCarrier f.1.2.1.1 →
-        (K.safeSubdivision f.1.1).homeo x ∈ K.faceCarrier t.1)
-    (b : Finset K.Vertex) (hbt : b ⊆ t.1) (hbcard : b.card ≤ 2) :
+      x ∈ (K.safeSubdivision f.1.1).refined.faceCarrier f.1.2.val.val →
+        (K.safeSubdivision f.1.1).homeo x ∈ K.faceCarrier t.val)
+    (b : Finset K.Vertex) (hbt : b ⊆ t.val) (hbcard : b.card ≤ 2) :
     K.adaptiveFaceCenter U f.1 ∉ K.faceCarrier b := by
   classical
-  let s : K.LevelFace f.1.1 := f.1.2.1
+  let s : K.LevelFace f.1.1 := f.1.2.val
   obtain ⟨a₀, ha₀⟩ :=
     exists_levelZeroAncestor_relInterior (K := K) f.1.1 s
   let t₀ : K.LevelFace 0 := by
@@ -409,7 +409,7 @@ theorem adaptiveFaceCenter_not_mem_faceCarrier_of_subordinate
     have hzParent := hsub z hz
     rw [hzeq] at hzParent
     change K.adaptiveFaceCenter U f.1 ∈
-      (Subdivision.refl K).homeo '' K.faceCarrier t.1
+      (Subdivision.refl K).homeo '' K.faceCarrier t.val
     exact ⟨K.adaptiveFaceCenter U f.1, hzParent, rfl⟩
   have hat : a₀ = t₀ := by
     by_contra hne
@@ -421,25 +421,25 @@ theorem adaptiveFaceCenter_not_mem_faceCarrier_of_subordinate
     rw [← hat]
     exact hcenterAnc
   have hcenterPos :
-      ∀ v ∈ t.1, 0 < (K.adaptiveFaceCenter U f.1).1 v := by
+      ∀ v ∈ t.val, 0 < (K.adaptiveFaceCenter U f.1).val v := by
     change K.adaptiveFaceCenter U f.1 ∈
       (K.safeSubdivision 0).homeo ''
         {x : (K.safeSubdivision 0).refined.realization |
-          x ∈ (K.safeSubdivision 0).refined.faceCarrier t₀.1 ∧
-            ∀ v ∈ t₀.1, 0 < x.1 v} at hcenterRel
+          x ∈ (K.safeSubdivision 0).refined.faceCarrier t₀.val ∧
+            ∀ v ∈ t₀.val, 0 < x.val v} at hcenterRel
     obtain ⟨z, ⟨-, hzpos⟩, hzeq⟩ := hcenterRel
     have hval :
-        z.1 = (K.adaptiveFaceCenter U f.1).1 := by
+        z.val = (K.adaptiveFaceCenter U f.1).val := by
       have := congrArg Subtype.val hzeq
       exact this
     intro v hvt
     rw [← congrFun hval v]
     exact hzpos v hvt
-  have hproper : b ⊂ t.1 := by
+  have hproper : b ⊂ t.val := by
     refine Finset.ssubset_iff_subset_ne.mpr ⟨hbt, ?_⟩
     intro h
     have := congrArg Finset.card h
-    rw [K.faces_card t.1 t.2] at this
+    rw [K.faces_card t.val t.property] at this
     omega
   obtain ⟨v, hvt, hvb⟩ := Finset.exists_of_ssubset hproper
   intro hcenterB
@@ -456,22 +456,22 @@ theorem adaptiveGlobalFanFaceMap_exists_exposedFace
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
     (b : Finset K.Vertex)
     (v₀ : {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f})
-    (hv₀ : v₀.1.1 ∉ K.faceCarrier b) :
+    (hv₀ : v₀.val.val ∉ K.faceCarrier b) :
     ∃ d : Finset (K.AdaptiveFanVertex U hU),
       d ⊆ K.adaptiveGlobalFanFaceVertices U hU f ∧
         d.card ≤ 2 ∧
         ∀ x : stdSimplex ℝ
             {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f},
-          ((K.adaptiveGlobalFanFaceMap U hU f x).1 ∈ K.faceCarrier b ↔
+          ((K.adaptiveGlobalFanFaceMap U hU f x).val ∈ K.faceCarrier b ↔
             ∀ v :
                 {v // v ∈ K.adaptiveGlobalFanFaceVertices U hU f},
-              v.1 ∉ d → x v = 0) := by
+              v.val ∉ d → x v = 0) := by
   classical
   let d := K.adaptiveGlobalFanFaceVerticesInCarrier hU f b
   refine ⟨d, Finset.filter_subset _ _, ?_, ?_⟩
-  · have hv₀d : v₀.1 ∉ d := by
+  · have hv₀d : v₀.val ∉ d := by
       simp only [d, adaptiveGlobalFanFaceVerticesInCarrier,
-        Finset.mem_filter, v₀.2, true_and]
+        Finset.mem_filter, v₀.property, true_and]
       exact hv₀
     have hproper :
         d ⊂ K.adaptiveGlobalFanFaceVertices U hU f := by
@@ -480,7 +480,7 @@ theorem adaptiveGlobalFanFaceMap_exists_exposedFace
       intro heq
       apply hv₀d
       rw [heq]
-      exact v₀.2
+      exact v₀.property
     have hcard :=
       Finset.card_lt_card hproper
     have hthree :

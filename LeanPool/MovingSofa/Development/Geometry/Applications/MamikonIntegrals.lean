@@ -83,7 +83,7 @@ theorem sqIntegral_quadratic_convex {α : Type*} {Ω : Type*} [MeasurableSpace �
       realCombination]
     ring
   rw [hfB, hfB, hfB, realCombination, hexp]
-  nlinarith only [hnn, mul_nonneg (mul_nonneg s.2.1 (sub_nonneg.mpr s.2.2)) hnn]
+  nlinarith only [hnn, mul_nonneg (mul_nonneg s.property.1 (sub_nonneg.mpr s.property.2)) hnn]
 
 theorem mamikon_frame_identity (K : ConvexBody Point) {a b : ℝ}
     (hab : a < b) (hturn : b ≤ a + 2 * Real.pi) (z : ContinuousBVPaths a b)
@@ -174,7 +174,7 @@ theorem mamikon_frame_identity (K : ConvexBody Point) {a b : ℝ}
     simpa [Fin.sum_univ_two] using hdot
   -- the Lebesgue density of the rotating frame
   have hfinite : IsFiniteMeasure (volume.comap (Subtype.val : Set.Icc a b → ℝ)) := ⟨by
-    rw [comap_subtype_coe_apply measurableSet_Icc]
+    rw [comap_subtypeVal_apply measurableSet_Icc]
     simp only [Set.image_univ, Subtype.range_val]
     exact measure_Icc_lt_top⟩
   let _ := hfinite
@@ -195,7 +195,7 @@ theorem mamikon_frame_identity (K : ConvexBody Point) {a b : ℝ}
         fin_cases i
         · exact Real.Angle.continuous_sin.neg
         · exact Real.Angle.continuous_cos
-      exact (h.comp (Real.Angle.continuous_coe.comp continuous_subtype_val)).aestronglyMeasurable
+      exact (h.comp (Real.Angle.continuous_coe.comp continuous_subtypeVal)).aestronglyMeasurable
     · filter_upwards with t
       fin_cases i
       · simpa [tangentVector, frame] using Real.abs_sin_le_one (t : ℝ)

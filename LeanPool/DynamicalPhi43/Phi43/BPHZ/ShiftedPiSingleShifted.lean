@@ -38,14 +38,14 @@ theorem one_le_tpow {t e : ℝ} (ht : t ∈ Set.Ioc (0 : ℝ) 1) (he : e ≤ 0) 
   Real.one_le_rpow_of_pos_of_le_one_of_nonpos ht.1 ht.2 he
 
 theorem shiftedPi_single_psiSq (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg) (hq : 1 ≤ q)
-    (hκb : κbar ≤ κ.1 / 2) {B : ℝ} (hB : 0 ≤ B) :
+    (hκb : κbar ≤ κ.val / 2) {B : ℝ} (hB : 0 ≤ B) :
     PiShiftSingleBound.{u} N ρ κ κbar q .psiSq B (C1 + B * parabolicSemigroup.momentConst 0) := by
   refine PiShiftSingleBound.of_shiftMom ?_
   intro Ω _ P W ε ξ c hc hW hε hξ hgr t ht x
   have := hW.isProbabilityMeasure
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hM0 := parabolicSemigroup.momentConst_nonneg 0
   have hC1 := A.nonneg.1
   refine ShiftMom.congr (fun ω => shiftedPi_reg_psiSq x (hξ.1 ω) (hgr ω) ht.1 rfl) ?_
@@ -72,8 +72,8 @@ theorem shiftedPi_single_psiCube (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 C
   refine PiShiftSingleBound.of_shiftMom ?_
   intro Ω _ P W ε ξ c hc hW hε hξ hgr t ht x
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hC1 := A.nonneg.1
   refine ShiftMom.congr (fun ω => shiftedPi_reg_psiCube x (hξ.1 ω) (hgr ω) ht.1 rfl) ?_
   have a1 := A.mom (σ := .psiCube) (by simp) (by simp)
@@ -88,15 +88,15 @@ theorem shiftedPi_single_psiCube (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 C
   exact this.mono (le_of_eq (by ring))
 
 theorem shiftedPi_single_psiSqX (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg) (hq : 1 ≤ q)
-    (hκb : κbar ≤ κ.1 / 2) {B : ℝ} (hB : 0 ≤ B) (k : Fin 3) :
+    (hκb : κbar ≤ κ.val / 2) {B : ℝ} (hB : 0 ≤ B) (k : Fin 3) :
     PiShiftSingleBound.{u} N ρ κ κbar q (.psiSqX k) B
       (C1 + B * parabolicSemigroup.momentConst 1) := by
   refine PiShiftSingleBound.of_shiftMom ?_
   intro Ω _ P W ε ξ c hc hW hε hξ hgr t ht x
   have := hW.isProbabilityMeasure
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hM1 := parabolicSemigroup.momentConst_nonneg 1
   have hC1 := A.nonneg.1
   refine ShiftMom.congr (fun ω => shiftedPi_reg_psiSqX x (hξ.1 ω) (hgr ω) ht.1 rfl k) ?_
@@ -122,8 +122,8 @@ theorem shiftedPi_single_iPsiPsiSq (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2
   refine PiShiftSingleBound.of_shiftMom ?_
   intro Ω _ P W ε ξ c hc hW hε hξ hgr t ht x
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hC1 := A.nonneg.1
   have hCi := A.nonneg.2.2.1
   refine ShiftMom.congr (fun ω => shiftedPi_reg_iPsiPsiSq x (hξ.1 ω) (hgr ω) ht.1 rfl) ?_
@@ -137,15 +137,15 @@ theorem shiftedPi_single_iPsiPsiSq (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2
   exact this.mono (le_of_eq (by ring))
 
 theorem shiftedPi_single_iPsiSqPsiSq (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg)
-    (hq : 1 ≤ q) (hκb : κbar ≤ κ.1 / 2) {B : ℝ} (hB : 0 ≤ B) :
+    (hq : 1 ≤ q) (hκb : κbar ≤ κ.val / 2) {B : ℝ} (hB : 0 ≤ B) :
     PiShiftSingleBound.{u} N ρ κ κbar q .iPsiSqPsiSq B
       (C1 + B * C1 + B * parabolicSemigroup.momentConst 0) := by
   refine PiShiftSingleBound.of_shiftMom ?_
   intro Ω _ P W ε ξ c hc hW hε hξ hgr t ht x
   have := hW.isProbabilityMeasure
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hM0 := parabolicSemigroup.momentConst_nonneg 0
   have hC1 := A.nonneg.1
   refine ShiftMom.congr

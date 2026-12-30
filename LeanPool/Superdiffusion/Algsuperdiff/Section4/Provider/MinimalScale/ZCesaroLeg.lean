@@ -119,9 +119,9 @@ theorem goodEventBase_subset_one (M : ABKModel d) (Ccg : ℝ) (k : ℤ) (s : {s 
     eventG2_subset_of_le M k s hep0 hep1 (goodEventBase_subset_eventG2 M Ccg k s ep homega)⟩
   refine eventG1_subset_of_le M k (s : ℝ) ?_ ?_
     (goodEventBase_subset_eventG1 M Ccg k s ep homega)
-  · exact mul_nonneg (mul_nonneg (mul_nonneg s.2.le hep0) (Real.sqrt_nonneg _))
+  · exact mul_nonneg (mul_nonneg (mul_nonneg s.property.le hep0) (Real.sqrt_nonneg _))
       (inv_nonneg.2 (Real.sqrt_nonneg _))
-  · have hstep : (s : ℝ) * ep ≤ (s : ℝ) * 1 := mul_le_mul_of_nonneg_left hep1 s.2.le
+  · have hstep : (s : ℝ) * ep ≤ (s : ℝ) * 1 := mul_le_mul_of_nonneg_left hep1 s.property.le
     have hmul := mul_le_mul_of_nonneg_right hstep hfac
     calc (s : ℝ) * ep * Real.sqrt (Disorder.cstar M) * (Real.sqrt M.gamma)⁻¹
         = (s : ℝ) * ep * (Real.sqrt (Disorder.cstar M) * (Real.sqrt M.gamma)⁻¹) := by ring

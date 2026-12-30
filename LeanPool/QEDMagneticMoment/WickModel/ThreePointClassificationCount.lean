@@ -88,7 +88,7 @@ theorem photonPairing3_inl (u : Fin 3) : photonPairing3 u (.inl 0) = .inr (Wick.
 
 /-- Two contractions with the external photon at the same vertex have the same photon pairing. -/
 theorem snd_eq_of_photonAt {C C' : Contraction 1 1 gauge3} {u : Fin 3} (h : PhotonAt C u)
-    (h' : PhotonAt C' u) : C.1.2 = C'.1.2 := by
+    (h' : PhotonAt C' u) : C.val.2 = C'.val.2 := by
   have h1 : u ≠ u + 1 := by fin_cases u <;> decide
   have h2 : u + 1 ≠ u + 2 := by fin_cases u <;> decide
   have h3 : u ≠ u + 2 := by fin_cases u <;> decide
@@ -102,7 +102,7 @@ theorem snd_eq_of_photonAt {C C' : Contraction 1 1 gauge3} {u : Fin 3} (h : Phot
 
 /-- The values of the chain pairing. -/
 theorem isChain3_of_chainPerm {C : Contraction 1 1 gauge3} {a b c : Fin 3} (hab : a ≠ b)
-    (hbc : b ≠ c) (hac : a ≠ c) (h : C.1.1 = chainPerm a b c) : IsChain3 C a b c := by
+    (hbc : b ≠ c) (hac : a ≠ c) (h : C.val.1 = chainPerm a b c) : IsChain3 C a b c := by
   have hne : ∀ s t : Fin 3, s ≠ t → (Sum.inr (Wick.fv s) : Fin 1 ⊕ Wick.FermionVertex gauge3) ≠
       .inr (Wick.fv t) := fun s t h h' => h (fv3_injective (Sum.inr_injective h'))
   refine ⟨hab, hbc, hac, ?_, ?_, ?_, ?_⟩ <;> rw [h] <;> simp only [chainPerm, Equiv.Perm.mul_apply]

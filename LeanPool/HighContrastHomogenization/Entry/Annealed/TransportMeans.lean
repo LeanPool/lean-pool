@@ -117,13 +117,13 @@ theorem transport_whitney_mean_bound (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : 
         let F := adaptedMean P q oldEnd
         let H := adaptedMean P (explicitRoundedGrid jStar mPlus) newEnd
         let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-        let f := fun (p : I) a => ((volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume
+        let f := fun (p : I) a => ((volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume
           W).toReal) •
-          toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.1.1 p.1.2) a)
+          toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.val.1 p.val.2) a)
         let Z := fun r => if hr : r ≤ cap then (hfin r hr).toFinset else ∅
         let lam := fun r => ∑ _z ∈ Z r, (volume (adaptedCell q r)).toReal / (volume W).toReal
         let G := fun a => normalizedBlock (ofFullBlockMat (∑' p, f p a)) H
-        let T := fun a => normalizedBlock (ofFullBlockMat (∑' p : {p : I // p.1.1 < (jStar :
+        let T := fun a => normalizedBlock (ofFullBlockMat (∑' p : {p : I // p.val.1 < (jStar :
           ℤ)}, f p a)) H
         let MG := ofFullBlockMat (Matrix.of fun α β => ∫ a, blockMatEntry (G a) α β ∂P)
         let decay := (3 : ℝ) ^ (-(1 - γ) * ((j : ℝ) - jStar))

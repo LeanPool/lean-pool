@@ -932,7 +932,7 @@ noncomputable def columnEvaluation {V : Type*} [Fintype V] (D : ColumnTreeData V
     (A : InheritedColumnMask D) (c : ℤ × ℤ) (y : ℝ) :
     CellCoefficients D A c →L[ℂ] ColumnHilbert V :=
   ∑ v : {v // v ∈ A.labels c},
-    ContinuousLinearMap.smulRightL ℂ (CellCoefficients D A c) (ColumnHilbert V)
+    ContinuousLinearMap.smulRightL ℂ ℂ ℂ (CellCoefficients D A c) (ColumnHilbert V)
       (PiLp.proj 2 (fun _ : {v // v ∈ A.labels c} => ℂ) v)
       (privateColumnValue D.scalar D.privateWeight v y)
 
@@ -947,7 +947,7 @@ theorem columnEvaluation_measurable {V : Type*} [Fintype V] (D : ColumnTreeData 
   classical
   apply Finset.measurable_sum
   intro v _
-  exact (ContinuousLinearMap.smulRightL ℂ (CellCoefficients D A c) (ColumnHilbert V)
+  exact (ContinuousLinearMap.smulRightL ℂ ℂ ℂ (CellCoefficients D A c) (ColumnHilbert V)
     (PiLp.proj 2 (fun _ : {v // v ∈ A.labels c} => ℂ) v)).measurable.comp
       (privateColumnValue_measurable D.scalar D.privateWeight v (D.scalar_measurable v))
 
@@ -1130,7 +1130,10 @@ theorem privateColumnValue_inner {V : Type*} [Fintype V] (φ : V → ℝ → ℂ
     (ε : V → ℝ) (v : V) (y : ℝ) (z : ColumnHilbert V) :
     inner ℂ (privateColumnValue φ ε v y) z =
       star (φ v y) * z none + (Real.sqrt (ε v) : ℂ) * z (some v) := by
-  simp [privateColumnValue, EuclideanSpace.inner_single_left, mul_comm]
+  classical
+  rw [privateColumnValue, inner_add_left, inner_smul_left, inner_smul_left,
+    EuclideanSpace.inner_single_left, EuclideanSpace.inner_single_left]
+  simp
 
 open scoped Classical in
 theorem privateColumnValue_inner_residual {V : Type*} [Fintype V] (D : ColumnTreeData V)

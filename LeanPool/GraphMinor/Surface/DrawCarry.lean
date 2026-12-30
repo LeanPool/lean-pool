@@ -55,12 +55,13 @@ theorem DrawnOn.map {S T : Type*} [TopologicalSpace S] [TopologicalSpace T] {K :
   have hinj : InjOn j K := fun x hx y hy he => by
     have := @hj.injective ⟨x, hx⟩ ⟨y, hy⟩ he
     exact congrArg Subtype.val this
-  have hsub : ∀ {L : Set S}, L ⊆ K → IsEmbedding (fun x : L => j x.1) := fun {L} hL => hj.comp
+  have hsub : ∀ {L : Set S}, L ⊆ K → IsEmbedding (fun x : L => j x.val) := fun {L} hL => hj.comp
     (IsEmbedding.inclusion hL)
-  have hrange : ∀ {L : Set S}, L ⊆ K → range (fun x : L => j x.1) = j '' L := fun {L} _ => by
+  have hrange : ∀ {L : Set S}, L ⊆ K → range (fun x : L => j x.val) = j '' L := fun {L} _ => by
     ext y
     simp [eq_comm]
-  have hhomeo : ∀ {L : Set S}, L ⊆ K → ∃ g : L ≃ₜ (j '' L), ∀ x, (g x).1 = j x.1 := fun {L} hL =>
+  have hhomeo : ∀ {L : Set S}, L ⊆ K → ∃ g : L ≃ₜ (j '' L), ∀ x, (g x).val = j x.val :=
+      fun {L} hL =>
     ⟨(hsub hL).toHomeomorph.trans (Homeomorph.setCongr (hrange hL)), fun _ => rfl⟩
   refine ⟨j ∘ ν, fun e => j '' F e, ?_, ?_, ?_, ?_, ?_, fun v hv => mem_image_of_mem _ (h₆ v hv),
     fun e he => image_mono (h₇ e he)⟩
@@ -145,11 +146,11 @@ theorem exists_nowhere_dense (hH : H.IsGraph) {T : Type} [TopologicalSpace T]
     by_cases hv : H.ends e = {u}
     · obtain ⟨hF, hm⟩ := h₃ e he u hv
       obtain ⟨φ⟩ := id hF
-      have hne : (φ 1).1 ≠ (φ (-1)).1 := fun h => by
+      have hne : (φ 1).val ≠ (φ (-1)).val := fun h => by
         have := φ.injective (Subtype.ext h)
         have h' := congrArg (fun z : Circle => (z : ℂ)) this
         norm_num at h'
-      obtain ⟨A, B, hA, hB, hu', -⟩ := hF.lines (φ 1).2 (φ (-1)).2 hne
+      obtain ⟨A, B, hA, hB, hu', -⟩ := hF.lines (φ 1).property (φ (-1)).property hne
       rw [← hu']
       exact hunion (hline hA) (hline hB)
     · obtain ⟨w, hw, hwu⟩ : ∃ w ∈ H.ends e, w ≠ u := by
@@ -193,7 +194,7 @@ theorem remove_step {Y : Type} [TopologicalSpace Y] [ConnectedSpace Y]
   obtain ⟨E, hE, hEW⟩ := exists_disc_in hx hW ⟨hxK, hxb⟩
   have hdE : discBd E ⊆ E := by
     rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   have hint : ∀ z ∈ discBd E, IsInteriorPoint z := fun z hz => by
     by_contra h
     exact (hEW (hdE hz)).2 h
@@ -206,7 +207,7 @@ theorem remove_step {Y : Type} [TopologicalSpace Y] [ConnectedSpace Y]
   have hO : IsOArc (discBd E) := hE.isOArc_discBd
   have hnb : (discBd E).Nonempty := by
     obtain ⟨φ⟩ := hO
-    exact ⟨_, (φ 1).2⟩
+    exact ⟨_, (φ 1).property⟩
   have hXne : X.Nonempty := ⟨_, by
     rw [hX]
     exact fun h => h.2 hnb.some_mem⟩
@@ -246,9 +247,9 @@ theorem remove_step {Y : Type} [TopologicalSpace Y] [ConnectedSpace Y]
     have hp : IsPreconnected (connectedComponentIn (bd ↥X) z₀) :=
       isPreconnected_connectedComponentIn
     have hsub : connectedComponentIn (bd ↥X) z₀ ⊆ bd ↥X := connectedComponentIn_subset _ _
-    have h₁ : IsClosed (Subtype.val ⁻¹' E : Set ↥X) := hEc.preimage continuous_subtype_val
-    have h₂ : IsClosed (Subtype.val ⁻¹' bd Y : Set ↥X) := hbc.preimage continuous_subtype_val
-    have hdisj : ∀ z : ↥X, z.1 ∈ E → z.1 ∉ bd Y := fun z hz hb => (hEW hz).2 hb
+    have h₁ : IsClosed (Subtype.val ⁻¹' E : Set ↥X) := hEc.preimage continuous_subtypeVal
+    have h₂ : IsClosed (Subtype.val ⁻¹' bd Y : Set ↥X) := hbc.preimage continuous_subtypeVal
+    have hdisj : ∀ z : ↥X, z.val ∈ E → z.val ∉ bd Y := fun z hz hb => (hEW hz).2 hb
     intro z hz
     by_contra hzC
     obtain ⟨w, -, hw₁, hw₂⟩ := isPreconnected_closed_iff.1 hp _ _ h₁ h₂
@@ -276,15 +277,17 @@ theorem remove_step {Y : Type} [TopologicalSpace Y] [ConnectedSpace Y]
   obtain ⟨g'⟩ := (modelCriterion.2 a₁ b₁ c₁ a b (m + 1)).mpr ⟨by omega, h₂, h₃⟩
   let g : ↥X ≃ₜ SurfaceModel a b (m + 1) := e₁.trans g'
   have hKX : K ⊆ X := fun z hz hi => (hEW hi.1).1 hz
-  have hj : IsEmbedding (K.domRestrict fun y => if h : y ∈ X then g ⟨y, h⟩ else g ⟨z₀.1, z₀.2⟩)
+  have hj : IsEmbedding (K.domRestrict fun y => if h : y ∈ X then g ⟨y, h⟩ else g ⟨z₀.val,
+      z₀.property⟩)
     := by
-    have : (K.domRestrict fun y => if h : y ∈ X then g ⟨y, h⟩ else g ⟨z₀.1, z₀.2⟩)
+    have : (K.domRestrict fun y => if h : y ∈ X then g ⟨y, h⟩ else g ⟨z₀.val, z₀.property⟩)
       = g ∘ inclusion hKX := by
       funext z
-      simp [domRestrict, hKX z.2, inclusion]
+      simp [domRestrict, hKX z.property, inclusion]
     rw [this]
     exact g.isEmbedding.comp (IsEmbedding.inclusion hKX)
-  set j : Y → SurfaceModel a b (m + 1) := fun y => if h : y ∈ X then g ⟨y, h⟩ else g ⟨z₀.1, z₀.2⟩
+  set j : Y → SurfaceModel a b (m + 1) := fun y => if h : y ∈ X then g ⟨y, h⟩ else g ⟨z₀.val,
+      z₀.property⟩
     with hjdef
   have him : j '' K = g '' (Subtype.val ⁻¹' K) := by
     ext z
@@ -292,7 +295,7 @@ theorem remove_step {Y : Type} [TopologicalSpace Y] [ConnectedSpace Y]
     · rintro ⟨y, hy, rfl⟩
       exact ⟨⟨y, hKX hy⟩, hy, by simp [hjdef, hKX hy]⟩
     · rintro ⟨y, hy, rfl⟩
-      exact ⟨y.1, hy, by simp [hjdef]⟩
+      exact ⟨y.val, hy, by simp [hjdef]⟩
   refine ⟨j '' K, ?_, ?_, ?_, hD.map hj⟩
   · rw [image_eq_range]
     have : CompactSpace ↥K := isCompact_iff_compactSpace.mp hKc
@@ -309,13 +312,14 @@ theorem remove_step {Y : Type} [TopologicalSpace Y] [ConnectedSpace Y]
         rw [← hVe]
         exact hy.1
       exact (interior_subset hm : (⟨y, hyX⟩ : ↥X) ∈ (Subtype.val ⁻¹' K : Set ↥X))
-    have huV : u.1 ∈ V := by
+    have huV : u.val ∈ V := by
       have : u ∈ Subtype.val ⁻¹' V := by
         rw [hVe]
         exact hu
       exact this
-    have huE : u.1 ∉ E := fun h => (hEW h).1 (interior_subset hu : u ∈ (Subtype.val ⁻¹' K : Set ↥X))
-    obtain ⟨y, hy, hyK⟩ := hKd.inter_open_nonempty _ (hV.inter hEc.isOpen_compl) ⟨u.1, huV, huE⟩
+    have huE : u.val ∉ E :=
+        fun h => (hEW h).1 (interior_subset hu : u ∈ (Subtype.val ⁻¹' K : Set ↥X))
+    obtain ⟨y, hy, hyK⟩ := hKd.inter_open_nonempty _ (hV.inter hEc.isOpen_compl) ⟨u.val, huV, huE⟩
     exact hyK (hoff hy)
   · rw [him, Set.disjoint_left]
     rintro _ ⟨y, hy, rfl⟩ hb
@@ -350,8 +354,8 @@ theorem not_mem_holePts {j m n : ℕ} (hj : j < m) {u : EuclideanPlane} (hu : �
   rw [he']
   simpa using hv
 
-theorem glue_not_mem {a b n : ℕ} {p q : modelBase n} (h : ModelGlue a b n p q) : p.1 ∉ holePts
-  (2 * a + b) n ∧ q.1 ∉ holePts (2 * a + b) n := by
+theorem glue_not_mem {a b n : ℕ} {p q : modelBase n} (h : ModelGlue a b n p q) : p.val ∉ holePts
+  (2 * a + b) n ∧ q.val ∉ holePts (2 * a + b) n := by
   cases h with
   | handle i hi u hu p q hp hq =>
     rw [hp, hq]
@@ -361,7 +365,7 @@ theorem glue_not_mem {a b n : ℕ} {p q : modelBase n} (h : ModelGlue a b n p q)
     exact ⟨not_mem_holePts (by omega) hu, not_mem_holePts (by omega) (by rw [norm_neg, hu])⟩
 
 theorem eq_of_eqv_hole {a b n : ℕ} {p q : modelBase n} (h : Relation.EqvGen (ModelGlue a b n) p q) :
-    (p.1 ∈ holePts (2 * a + b) n ∨ q.1 ∈ holePts (2 * a + b) n) → p = q := by
+    (p.val ∈ holePts (2 * a + b) n ∨ q.val ∈ holePts (2 * a + b) n) → p = q := by
   induction h with
   | rel p q h =>
     obtain ⟨h₁, h₂⟩ := glue_not_mem h
@@ -394,7 +398,7 @@ theorem glue_mono {a b a' b' n : ℕ} (hk : Keeps a b a' b') {p q : modelBase n}
 
 theorem glue_back {a b a' b' n : ℕ} (hk : Keeps a b a' b') (hn : 2 * a' + b'
   ≤ n) {p q : modelBase n} (h : ModelGlue a' b' n p q) :
-    ModelGlue a b n p q ∨ (p.1 ∈ holePts (2 * a + b) n ∧ q.1 ∈ holePts (2 * a + b) n) := by
+    ModelGlue a b n p q ∨ (p.val ∈ holePts (2 * a + b) n ∧ q.val ∈ holePts (2 * a + b) n) := by
   cases h with
   | handle i hi u hu p q hp hq =>
     by_cases hia : i < a
@@ -404,7 +408,7 @@ theorem glue_back {a b a' b' n : ℕ} (hk : Keeps a b a' b') (hn : 2 * a' + b'
         by rw [norm_modelMirror, hu], hq⟩⟩
   | crosscap i hi u hu p q hp hq =>
     have hq' :
-        q.1 = ((modelCentre (2 * a' + i) + -u : EuclideanPlane) : OnePoint EuclideanPlane) := by
+        q.val = ((modelCentre (2 * a' + i) + -u : EuclideanPlane) : OnePoint EuclideanPlane) := by
       rw [hq, sub_eq_add_neg]
     by_cases hc : a = a' ∧ i < b
     · obtain ⟨rfl, hib⟩ := hc
@@ -414,7 +418,7 @@ theorem glue_back {a b a' b' n : ℕ} (hk : Keeps a b a' b') (hn : 2 * a' + b'
 
 theorem eqv_back {a b a' b' n : ℕ} (hk : Keeps a b a' b') (hn : 2 * a' + b'
   ≤ n) {p q : modelBase n} (h : Relation.EqvGen (ModelGlue a' b' n) p q) :
-    Relation.EqvGen (ModelGlue a b n) p q ∨ (p.1 ∈ holePts (2 * a + b) n ∧ q.1 ∈ holePts
+    Relation.EqvGen (ModelGlue a b n) p q ∨ (p.val ∈ holePts (2 * a + b) n ∧ q.val ∈ holePts
       (2 * a + b) n) := by
   induction h with
   | rel p q h =>
@@ -442,7 +446,7 @@ theorem exists_quot_map {a b a' b' n₁ n₂ : ℕ} (h : n₁ = n₂) (hk : Keep
   (hn : 2 * a' + b' ≤ n₂) :
     ∃ φ : Quot (ModelGlue a b n₁) → Quot (ModelGlue a' b' n₂), Continuous φ
       ∧ ∀ p q : modelBase n₁, φ (Quot.mk _ p) = φ (Quot.mk _ q) →
-      Quot.mk (ModelGlue a b n₁) p = Quot.mk _ q ∨ (p.1 ∈ holePts (2 * a + b) n₁ ∧ q.1 ∈ holePts
+      Quot.mk (ModelGlue a b n₁) p = Quot.mk _ q ∨ (p.val ∈ holePts (2 * a + b) n₁ ∧ q.val ∈ holePts
         (2 * a + b) n₁) := by
   subst h
   refine ⟨Quot.lift (Quot.mk _) fun p q r => Quot.sound (glue_mono hk r),
@@ -500,7 +504,7 @@ theorem qq_circle_mem_bd {a b c I : ℕ} (hI : 2 * a + b ≤ I) (hI' : I < 2 * a
     rw [h₂, norm_mul, hw, mul_one, Complex.norm_real, Real.norm_eq_abs, sq_abs] at hok'
     nlinarith
 
-theorem hole_mem_bd {a b c : ℕ} (p : modelBase (2 * a + b + c)) (hp : p.1 ∈ holePts (2 * a + b)
+theorem hole_mem_bd {a b c : ℕ} (p : modelBase (2 * a + b + c)) (hp : p.val ∈ holePts (2 * a + b)
   (2 * a + b + c)) :
     (Quot.mk _ p : SurfaceModel a b c) ∈ bd (SurfaceModel a b c) := by
   obtain ⟨I, hI, hI', u, hu, he⟩ := hp
@@ -545,7 +549,7 @@ theorem canBeDrawn_of_keeps {a b c a' b' c' : ℕ} (hn : 2 * a + b + c = 2 * a' 
     rcases hinj p q he with h | h
     · exact Subtype.ext h
     · exact absurd (hole_mem_bd p h.1) (Set.disjoint_left.mp hKb hx)
-  have hj : IsEmbedding (K.domRestrict φ') := (hφ'.comp continuous_subtype_val).isClosedEmbedding
+  have hj : IsEmbedding (K.domRestrict φ') := (hφ'.comp continuous_subtypeVal).isClosedEmbedding
     hi |>.isEmbedding
   exact (hD.map hj).canBeDrawn
 

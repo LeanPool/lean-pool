@@ -50,7 +50,7 @@ theorem merge [Finite ι] [CompactSpace Y] [T2Space Y] (k : ∀ i, C(I × P i, Y
   let r : C((Σ i, I × P i), I × D) :=
     ⟨fun z => (z.2.1,⟨z.2.2.val,h.subset z.1 z.2.2.property⟩),
       continuous_sigma fun i => continuous_fst.prodMk
-        ((continuous_subtype_val.comp continuous_snd).subtype_mk
+        ((continuous_subtypeVal.comp continuous_snd).subtype_mk
           (fun z => h.subset i z.2.property))⟩
   have hr : IsQuotientMap r := by
     apply IsQuotientMap.of_surjective_continuous _ r.continuous
@@ -87,7 +87,7 @@ theorem collapse_family_equiv [Finite ι] [T2Space Y] [T2Space Y']
   choose a ha using contract
   let c (i : ι) := (ha i).some
   let k (i : ι) : C(I × P i,Y) :=
-    ⟨fun z => (c i z).val,continuous_subtype_val.comp (c i).continuous⟩
+    ⟨fun z => (c i z).val,continuous_subtypeVal.comp (c i).continuous⟩
   obtain ⟨K,hK⟩ := h.merge k
   have zero : ∀ d : D, K (0,d) = (ContinuousMap.id Y) d.val := by
     rintro ⟨x,hx⟩

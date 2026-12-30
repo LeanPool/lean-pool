@@ -39,7 +39,7 @@ theorem measure_stripTime_gt_passageTime_add_le_of_useful (F : Measure ℝ≥0)
     [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-      |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+      |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
         P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
               ENNReal.ofReal (C * Real.log n ^ C) <
             stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤

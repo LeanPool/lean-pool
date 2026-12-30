@@ -81,11 +81,11 @@ theorem state_shift_sq (S : H →* Perm (Fin n)) (p : Nat.Partition n)
     2 * t * state S p a - t ^ 2 ≤ state S p (a ^ 2) := by
   have hsa : IsSA (a - (t : ℂ) • (1 : MonoidAlgebra ℂ (Perm (Fin n)))) := by
     intro σ
-    simp only [coeff_sub, Finsupp.sub_apply, coeff_smul_apply, smul_eq_mul, star_sub, ha σ,
-      MonoidAlgebra.one_def, coeff_single, Finsupp.single_apply, one_eq_inv]
+    simp only [coeff_sub, sub_apply, coeff_smul_apply, smul_eq_mul, star_sub, ha σ,
+      MonoidAlgebra.one_def, coeff_single, Finsupp.single_apply, inv_eq_one]
     by_cases hs : σ = 1
     · simp [hs]
-    · simp [hs, Ne.symm hs]
+    · simp [hs]
   have h := state_sq_nonneg S p hsa
   rw [sq, sub_mul, mul_sub, mul_sub, mul_smul_comm, smul_mul_assoc, smul_mul_assoc, one_mul,
     mul_one, one_mul, map_sub, map_sub, map_sub, state_smul, state_smul, state_smul, state_one] at h

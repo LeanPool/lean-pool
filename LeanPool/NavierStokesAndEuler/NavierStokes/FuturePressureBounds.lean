@@ -9,6 +9,9 @@ module
 public import LeanPool.NavierStokesAndEuler.NavierStokes.SchedulePressure
 public import LeanPool.NavierStokesAndEuler.NavierStokes.UniformAngularReset
 import LeanPool.NavierStokesAndEuler.NavierStokes.TailEnergyBounds
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
 # Uniform future-pressure bounds for the actual outgoing schedule

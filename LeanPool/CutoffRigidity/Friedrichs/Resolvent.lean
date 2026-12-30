@@ -86,7 +86,7 @@ lemma M_mul_inv {lam : ℝ} (hlam : 0 < lam) :
 theorem resolvent_apply_D {lam : ℝ} (hlam : 0 < lam) (f : S.D) :
     S.resolvent lam (lam • (f : H) + S.A f) = f := by
   have hU := S.R_unitOp
-  have hf : S.R ((f : H) + S.A f) = f := S.R_resolvent ⟨f, f.2⟩
+  have hf : S.R ((f : H) + S.A f) = f := S.R_resolvent ⟨f, f.property⟩
   have h1 : lam • (f : H) + S.A f = ((lam - 1) • S.R + 1) ((f : H) + S.A f) := by
     simp only [add_apply, smul_apply, one_apply_eq_self, hf]
     rw [sub_smul, one_smul]; abel
@@ -207,7 +207,7 @@ theorem semigroup_integral (g : H) (t : ℝ≥0) :
 `g = f + A f`: `g - R g = A f`. -/
 theorem semigroup_integral_D (f : S.D) (t : ℝ≥0) :
     S.semigroup t (f : H) - f = -∫ s in (0 : ℝ)..t, S.semigroup s.toNNReal (S.A f) := by
-  have hf : S.R ((f : H) + S.A f) = f := S.R_resolvent ⟨f, f.2⟩
+  have hf : S.R ((f : H) + S.A f) = f := S.R_resolvent ⟨f, f.property⟩
   have h := S.semigroup_integral ((f : H) + S.A f) t
   rw [hf] at h
   have e : (f : H) + S.A f - f = S.A f := by abel
@@ -307,13 +307,13 @@ lemma AF_R (g : H) : S.AF ⟨S.R g, S.R_mem_domAF g⟩ = g - S.R g :=
 
 lemma D_subset_domAF (f : S.D) : (f : H) ∈ S.domAF := by
   rw [S.domAF_eq_range]
-  exact ⟨(f : H) + S.A f, S.R_resolvent ⟨f, f.2⟩⟩
+  exact ⟨(f : H) + S.A f, S.R_resolvent ⟨f, f.property⟩⟩
 
 lemma AF_extends (f : S.D) : S.AF ⟨f, S.D_subset_domAF f⟩ = S.A f := by
   symm
   apply (S.AF.image_iff (S.D_subset_domAF f)).mpr
   rw [CutoffRigidity.mem_positiveResolventOperator_graph_iff S.R S.R_injective]
-  exact S.R_resolvent ⟨f, f.2⟩
+  exact S.R_resolvent ⟨f, f.property⟩
 
 lemma AF_isSelfAdjoint : IsSelfAdjoint S.AF :=
   CutoffRigidity.positiveResolventOperator_selfAdjoint S.R S.R_injective

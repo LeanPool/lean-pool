@@ -112,7 +112,7 @@ lemma kernelRestrict_coeFn (htT : t ≤ T) (f : Lp ℝ 2 (volume.restrict (Set.I
 
 /-- The step `(s ∧ t, u ∧ t]` of a step `(s, u]`: the part of the step seen by time `t`. -/
 def stepClip (t : ℝ≥0) (i : StepIndex T) : StepIndex t :=
-  ⟨(min i.1.1 t, min i.1.2 t), min_le_min_right _ i.2.1, min_le_right _ _⟩
+  ⟨(min i.val.1 t, min i.val.2 t), min_le_min_right _ i.property.1, min_le_right _ _⟩
 
 lemma kernelRestrict_stepIndicatorLp (htT : t ≤ T) (i : StepIndex T) :
     kernelRestrict htT (stepIndicatorLp T i) = stepIndicatorLp t (stepClip t i) := by
@@ -161,12 +161,12 @@ lemma mem_lpMeas_of_stepIndicator (hm : m ≤ mΩ)
 
 /-- The Brownian increment, as an element of `Lp`, is `m`-measurable when its endpoints are. -/
 lemma wienerIncrementLp_mem_lpMeas (hB : IsPreBrownianReal B μ)
-    (i : StepIndex T) (h1 : StronglyMeasurable[m] (B i.1.1))
-    (h2 : StronglyMeasurable[m] (B i.1.2)) :
+    (i : StepIndex T) (h1 : StronglyMeasurable[m] (B i.val.1))
+    (h2 : StronglyMeasurable[m] (B i.val.2)) :
     wienerIncrementLp B hB i ∈ lpMeas ℝ ℝ m 2 μ := by
   rw [mem_lpMeas_iff_aestronglyMeasurable]
   exact (h2.sub h1).aestronglyMeasurable.congr
-    (MemLp.coeFn_toLp (memLp_increment hB i.1.1 i.1.2)).symm
+    (MemLp.coeFn_toLp (memLp_increment hB i.val.1 i.val.2)).symm
 
 variable [IsProbabilityMeasure μ]
 
@@ -206,17 +206,17 @@ lemma wienerIntegralLp_future_step_mem_lpMeas (hB : IsPreBrownianReal B μ) (htT
       ∈ lpMeas ℝ ℝ (postσ B t) 2 μ := by
   rw [mem_lpMeas_iff_aestronglyMeasurable, kernelRestrict_stepIndicatorLp,
     wienerIntegralLp_stepIndicator, wienerIntegralLp_stepIndicator]
-  refine ((stronglyMeasurable_postσ (B := B) (t := t) (i.1.2 - t)).sub
-    (stronglyMeasurable_postσ (B := B) (t := t) (i.1.1 - t))).aestronglyMeasurable.congr ?_
+  refine ((stronglyMeasurable_postσ (B := B) (t := t) (i.val.2 - t)).sub
+    (stronglyMeasurable_postσ (B := B) (t := t) (i.val.1 - t))).aestronglyMeasurable.congr ?_
   filter_upwards [Lp.coeFn_sub (wienerIncrementLp B hB i) (wienerIncrementLp B hB (stepClip t i)),
-    MemLp.coeFn_toLp (memLp_increment hB i.1.1 i.1.2),
-    MemLp.coeFn_toLp (memLp_increment hB (stepClip t i).1.1 (stepClip t i).1.2)] with ω h1 h2 h3
+    MemLp.coeFn_toLp (memLp_increment hB i.val.1 i.val.2),
+    MemLp.coeFn_toLp (memLp_increment hB (stepClip t i).val.1 (stepClip t i).val.2)] with ω h1 h2 h3
   rw [h1, Pi.sub_apply]
   change _ = (wienerIncrementLp B hB i : Ω → ℝ) ω - _
-  rw [show (wienerIncrementLp B hB i : Ω → ℝ) ω = B i.1.2 ω - B i.1.1 ω from h2,
+  rw [show (wienerIncrementLp B hB i : Ω → ℝ) ω = B i.val.2 ω - B i.val.1 ω from h2,
     show (wienerIncrementLp B hB (stepClip t i) : Ω → ℝ) ω
-      = B (min i.1.2 t) ω - B (min i.1.1 t) ω from h3]
-  rcases le_total i.1.2 t with h | h <;> rcases le_total i.1.1 t with h' | h' <;>
+      = B (min i.val.2 t) ω - B (min i.val.1 t) ω from h3]
+  rcases le_total i.val.2 t with h | h <;> rcases le_total i.val.1 t with h' | h' <;>
     simp [tsub_eq_zero_of_le, add_tsub_cancel_of_le, *]
 
 /-- The remainder `∫₀ᵀ f dB − ∫₀ᵗ f dB` of any kernel is `postσ`-measurable, hence independent of
@@ -254,8 +254,8 @@ lemma wienerIntegralLp_mem_lpMeas (hB : IsPreBrownianReal B μ) (hBm : ∀ s, Me
     (fun i ↦ ?_) h
   rw [wienerIntegralLp_stepIndicator]
   exact wienerIncrementLp_mem_lpMeas hB _
-    ((hF _).mono ((Filtration.natural B _).mono (i.2.1.trans i.2.2)))
-    ((hF _).mono ((Filtration.natural B _).mono i.2.2))
+    ((hF _).mono ((Filtration.natural B _).mono (i.property.1.trans i.property.2)))
+    ((hF _).mono ((Filtration.natural B _).mono i.property.2))
 
 /-- **The remainder factor.** For a `postσ`-measurable representative `N'` of the remainder
 `∫₀ᵀ f dB − ∫₀ᵗ f dB`, the factor `e^{−cN'}` is integrable with mean `e^{c²∫_t^T f²/2}`: the

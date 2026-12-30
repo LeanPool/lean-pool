@@ -173,11 +173,11 @@ theorem ScheideReplacementPathPrefix {V E : Type*}
       (TreeSequenceVertexSet T)})
     (hpair : L.lastInside ∈ ({(R d).u1, (R d).u2} : Finset V))
     (hgraph : TwoColorIncidenceGraph G
-        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
           (Sum.inl (D.v0 d))) D.alpha0 alpha =
       TwoColorIncidenceGraph G phi D.alpha0 alpha)
     (hnondef : alpha ∉ DefectiveColors G
-      (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+      (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
         (Sum.inl (D.v0 d)))
       (TreeSequenceVertexSet (R d).replacementTree)) :
     ∀ (j : Fin (L.path.length + 1)), j.val ≤ L.lastIndex.val →
@@ -185,7 +185,7 @@ theorem ScheideReplacementPathPrefix {V E : Type*}
   := by
   classical
   let phiD := TwoColorComponentSwap G phi
-    (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+    (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
   let VT := TreeSequenceVertexSet (R d).replacementTree
   let X := ScheideEnlargedVertexSet R
   let y0 : V := C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩
@@ -229,7 +229,7 @@ theorem ScheideReplacementPathPrefix {V E : Type*}
       hm.2.2).2.2.2.2
   have hTclosed : ColoredVertexSetClosed G phi (TreeSequenceVertexSet T) := by
     exact (ScheideGlobalMaximumOrder G k e0 phi T C.globally_maximum).2.2.2.2
-  have halpha0NeDelta : D.alpha0 ≠ d.1 := by
+  have halpha0NeDelta : D.alpha0 ≠ d.val := by
     intro heq
     have hf : (R d).f1 ∈ BoundaryEdges G (TreeSequenceVertexSet T) := by
       unfold BoundaryEdges
@@ -244,7 +244,7 @@ theorem ScheideReplacementPathPrefix {V E : Type*}
   have hfirstFixed : ∀ e : E,
       phiD e = some D.alpha0 ↔ phi e = some D.alpha0 := by
     intro e
-    have hgamma : C.gamma (D.gammaIndex d) ≠ d.1 := by
+    have hgamma : C.gamma (D.gammaIndex d) ≠ d.val := by
       intro heq
       have hm : C.gamma (D.gammaIndex d) ∉ PresentColors G phi (D.v0 d) := by
         simpa [MissingColors] using D.gamma_missing_at_v0 d
@@ -253,17 +253,17 @@ theorem ScheideReplacementPathPrefix {V E : Type*}
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       exact ⟨D.f0 d, by unfold Incident; rw [D.f0_ends]; simp,
         heq.symm ▸ D.f0_color d⟩
-    have hother : ∀ c : Fin k, c ≠ C.gamma (D.gammaIndex d) → c ≠ d.1 →
+    have hother : ∀ c : Fin k, c ≠ C.gamma (D.gammaIndex d) → c ≠ d.val →
         (phiD e = some c ↔ phi e = some c) := by
       intro c hc hd
       by_cases he : Sum.inr e ∈ TwoColorComponent G phi
-          (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+          (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
       · by_cases hg : phi e = some (C.gamma (D.gammaIndex d))
-        · have hv : phiD e = some d.1 := by
+        · have hv : phiD e = some d.val := by
             simp [phiD, TwoColorComponentSwap, he, hg]
           rw [hv, hg]
           simp [hc.symm, hd.symm]
-        · by_cases hdel : phi e = some d.1
+        · by_cases hdel : phi e = some d.val
           · have hv : phiD e = some (C.gamma (D.gammaIndex d)) := by
               simp [phiD, TwoColorComponentSwap, he, hdel, hgamma.symm]
             rw [hv, hdel]

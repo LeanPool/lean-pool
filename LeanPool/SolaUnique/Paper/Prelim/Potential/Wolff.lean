@@ -39,7 +39,7 @@ private theorem wolffPotential_eq_wolff {n : ℕ} (Q : TopologicalSpace.Opens (F
   change _ = (((μ.map Subtype.val) (euclidBall (x : Fin n → ℝ) t : Set (Fin n → ℝ)) /
     (ENNReal.ofReal t) ^ ((n : ℝ) - p)) ^ (1 / (p - 1))) / ENNReal.ofReal t
   rw [ENNReal.ofReal_rpow_of_pos ht.1,
-    Measure.map_apply (μ := μ) measurable_subtype_coe (euclidBall (x : Fin n → ℝ)
+    Measure.map_apply (μ := μ) measurable_subtypeVal (euclidBall (x : Fin n → ℝ)
         t).isOpen.measurableSet]
 
 /-- `thm:potential#wolff`. One structural constant gives
@@ -84,7 +84,7 @@ theorem thm_potential.wolff (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν �
     have hinf : (⨅ y ∈ (euclidBall x r : Set (Fin n → ℝ)), u y) =
         (⨅ y : (euclidBall x r : Set (Fin n → ℝ)), u y) := by
       refine le_antisymm ?_ ?_
-      · exact le_iInf fun y => (iInf_le _ (y : Fin n → ℝ)).trans (iInf_le _ y.2)
+      · exact le_iInf fun y => (iInf_le _ (y : Fin n → ℝ)).trans (iInf_le _ y.property)
       · exact le_iInf fun y => le_iInf fun hy => iInf_le (fun z : (euclidBall x r : Set (Fin n →
           ℝ)) => u z) ⟨y, hy⟩
     rw [wolffPotential_eq_wolff, wolffPotential_eq_wolff, hinf]
@@ -100,7 +100,7 @@ theorem thm_potential.wolff (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν �
     · have hUC : (U : EReal) ≤ (C : EReal) := EReal.coe_le_coe_iff.mpr (le_max_right _ _)
       refine hupp.trans (mul_le_mul_of_nonneg_right hUC (add_nonneg ?_ (EReal.coe_ennreal_nonneg
           _)))
-      exact le_iInf fun y => hnonneg y (euclidBall_mono x (by linarith) y.2)
+      exact le_iInf fun y => hnonneg y (euclidBall_mono x (by linarith) y.property)
   · refine ⟨1, le_rfl, ?_⟩
     intro Q b hb
     exact (h ⟨hb.2.1, zero_lt_one.trans_le hb.2.2.2.1⟩).elim

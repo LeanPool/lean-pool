@@ -218,6 +218,36 @@ private theorem hasOperatorSupport_apply_eq_on_nhds
   exact sub_eq_zero.mp (by simpa only [map_sub] using hN.2 (u - v) hdis)
 
 omit [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
+private theorem BundleChartCutoff.frame_extend_apply_source
+    {c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
+    (D : BundleChartCutoff (r := q) F c) (hc : c ∈ atlas (EuclideanSpace ℝ (Fin n)) M)
+    (v : 𝓢(EuclideanSpace ℝ (Fin n), EuclideanSpace ℂ (Fin q)))
+    (x : M) (hx : x ∈ c.source) (hf : x ∈ D.frame.baseSet) :
+    (D.frame ⟨x, (D.extend hc v).val x⟩).2 = (D.cutoff (c x) : ℂ) • v (c x) := by
+  let := D.frame_mem_atlas
+  change (D.frame ⟨x, D.extendedFunction v x⟩).2 = _
+  rw [BundleChartCutoff.extendedFunction, ite_eq_left hx]
+  change (D.frame.linearEquivAt ℂ x hf)
+    ((D.cutoff (c x) : ℂ) • D.frame.symmL ℂ x (v (c x))) = _
+  rw [map_smul, D.frame.symmL_apply hf]
+  exact congrArg ((D.cutoff (c x) : ℂ) • ·) (LinearEquiv.apply_symm_apply _ _)
+
+private theorem smul_eq_self_of_one_on_tsupport
+    {X W : Type*} [TopologicalSpace X] [AddCommMonoid W] [Module ℝ W]
+    {δ : X → ℝ} {v : X → W} {S : Set X} (hs : tsupport v ⊆ S)
+    (hδ : S ⊆ {x | δ x = 1}) (x : X) : δ x • v x = v x := by
+  by_cases hx : x ∈ S
+  · rw [hδ hx, one_smul]
+  · rw [image_eq_zero_of_notMem_tsupport (fun h ↦ hx (hs h)), smul_zero]
+
+private theorem mem_tsupport_of_apply_eq_one {X : Type*} [TopologicalSpace X]
+    {χ : X → ℝ} {x : X} (h : χ x = 1) : x ∈ tsupport χ := by
+  apply subset_tsupport χ
+  change χ x ≠ 0
+  rw [h]
+  exact one_ne_zero
+
+omit [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
 -- All coordinate changes, frame maps, cutoffs and the native near operator are fixed witnesses.
 omit [IsManifold IG ∞ G] in
 /-- The agreed localized amplitude is the actual conjugate of the fixed native near part. -/
@@ -282,17 +312,7 @@ theorem PseudodifferentialPiece.amplitudeApply_equivariantLocalizedAmplitude {m 
     L.output.smooth_cutoff L.input.smooth_cutoff
     L.output.compact_support L.input.compact_support
   have hcM := IsManifold.subset_maximalAtlas (I := I) (n := ∞) hc
-  have hdM := IsManifold.subset_maximalAtlas (I := I) (n := ∞) L.chart_mem_atlas
-  have ht : ContDiffOn ℝ ∞ t t.source := by
-    intro y hy
-    have hchart := contMDiffAt_symm_of_mem_maximalAtlas hdM hy.1
-    have hmove := d.contMDiffAt.comp y hchart
-    exact ((contMDiffAt_of_mem_maximalAtlas hcM hy.2.2).comp y hmove).contDiffAt.contDiffWithinAt
-  have hts : ContDiffOn ℝ ∞ t.symm t.target := by
-    intro y hy
-    have hchart := contMDiffAt_symm_of_mem_maximalAtlas hcM hy.1.1
-    have hmove := d.symm.contMDiffAt.comp y hchart
-    exact ((contMDiffAt_of_mem_maximalAtlas hdM hy.2).comp y hmove).contDiffAt.contDiffWithinAt
+  obtain ⟨ht, hts⟩ := contDiffOn_chart_diffeomorph_chart d L.chart_mem_atlas hc
   let V₀ := symbolChartDomain E F c A.frame B.frame ∩ (fun y ↦ old y) ⁻¹'
     (L.chart.source ∩ L.input.frame.baseSet ∩ L.output.frame.baseSet)
   have hcV : ContMDiffOn I I ∞ c.symm (symbolChartDomain E F c A.frame B.frame) := by
@@ -321,18 +341,12 @@ theorem PseudodifferentialPiece.amplitudeApply_equivariantLocalizedAmplitude {m 
     hasCompactSupport_cutoffMatrix A.cutoff Ri A.compact_support
   let Tin := matrixMultiplierCLM Cin hCin hcCin
   have hTin (v : 𝓢(X, EuclideanSpace ℂ (Fin r))) (y : X) :
-      Tin v y = A.cutoff y • Ri y (v y) := by
-    rw [matrixMultiplierCLM_apply]
-    rfl
+      Tin v y = A.cutoff y • Ri y (v y) :=
+    matrixMultiplierCLM_apply Cin hCin hcCin v y
   have hδ : ContDiff ℝ ∞ δ := hCcut ▸ C.smooth_cutoff
   have hcδ : HasCompactSupport δ := hCcut ▸ C.compact_support
-  have hβt : tsupport β ⊆ t.source := by
-    intro y hy
-    apply hδt
-    apply subset_tsupport δ
-    change δ y ≠ 0
-    rw [hδone hy]
-    exact one_ne_zero
+  have hβt : tsupport β ⊆ t.source := fun y hy ↦
+    hδt (mem_tsupport_of_apply_eq_one (hδone hy))
   -- On one open neighborhood of the near operator's support, the actual
   -- source localization equals the compact coordinate input pullback.
   have hinputFrame (v : smoothSections (n := n) (r := r) E) (y : X) (hy : y ∈ V₀) :
@@ -351,13 +365,8 @@ theorem PseudodifferentialPiece.amplitudeApply_equivariantLocalizedAmplitude {m 
   let v' := cutoffPullbackCLM t.source t.open_source t ht δ hδ hcδ hδt (Tin u)
   let O := t.source ∩ t ⁻¹' V₀
   have hO : IsOpen O := t.continuousOn.isOpen_inter_preimage t.open_source hV
-  have hβO : tsupport β ⊆ O := by
-    intro y hy
-    refine ⟨hβt hy, hAV ?_⟩
-    apply subset_tsupport A.cutoff
-    change A.cutoff (t y) ≠ 0
-    rw [hAone _ ⟨y, hy, rfl⟩]
-    exact one_ne_zero
+  have hβO : tsupport β ⊆ O := fun y hy ↦
+    ⟨hβt hy, hAV (mem_tsupport_of_apply_eq_one (hAone _ ⟨y, hy, rfl⟩))⟩
   have hvnear (y : X) (hy : y ∈ O) : v' y = v y := by
     have hyt := hy.1
     have hyV := hy.2
@@ -366,15 +375,7 @@ theorem PseudodifferentialPiece.amplitudeApply_equivariantLocalizedAmplitude {m 
       change g⁻¹ • c.symm (t y) = _
       rw [hcw, inv_smul_smul]
     have hframes := hinputFrame (A.extend hc u) (t y) hyV
-    have hframeExt : (A.frame ⟨c.symm (t y), (A.extend hc u).val (c.symm (t y))⟩).2 =
-        (A.cutoff (t y) : ℂ) • u (t y) := by
-      change (A.frame ⟨c.symm (t y), A.extendedFunction u (c.symm (t y))⟩).2 = _
-      rw [BundleChartCutoff.extendedFunction,
-        ite_eq_left (c.map_target hyV.1.1.1), c.right_inv hyV.1.1.1]
-      change (A.frame.linearEquivAt ℂ _ hyV.1.1.2)
-        ((A.cutoff (t y) : ℂ) • A.frame.symmL ℂ (c.symm (t y)) (u (t y))) = _
-      rw [map_smul, A.frame.symmL_apply hyV.1.1.2]
-      exact LinearEquiv.apply_symm_apply _ _ |> congrArg ((A.cutoff (t y) : ℂ) • ·)
+    have hframeExt := A.frame_extend_apply hc u (t y) hyV.1.1.1 hyV.1.1.2
     rw [hframeExt, map_smul, hOld] at hframes
     change (cutoffPullbackCLM t.source t.open_source t ht δ hδ hcδ hδt (Tin u)) y =
       C.localizedFunction (σ.smoothSectionRepresentation IG hσ g⁻¹ (A.extend hc u)) y
@@ -420,23 +421,14 @@ theorem PseudodifferentialPiece.amplitudeApply_equivariantLocalizedAmplitude {m 
     change Cout z (N v' (t.symm z)) = _
     rw [hNinput]
     let s := D.extend L.chart_mem_atlas (N v)
-    have hδout : δ (t.symm z) • N v (t.symm z) = N v (t.symm z) := by
-      by_cases hs : t.symm z ∈ tsupport β
-      · rw [hδone hs, one_smul]
-      · have hzero : N v (t.symm z) = 0 :=
-          image_eq_zero_of_notMem_tsupport (fun h ↦ hs (hNsupp.1 v h))
-        rw [hzero, smul_zero]
+    have hδout := smul_eq_self_of_one_on_tsupport (hNsupp.1 v) hδone (t.symm z)
     have hsframe : (L.output.frame ⟨old z, s.val (old z)⟩).2 = N v (t.symm z) := by
-      change (L.output.frame ⟨old z, D.extendedFunction (N v) (old z)⟩).2 = _
-      rw [BundleChartCutoff.extendedFunction, ite_eq_left hzV.2.1.1, hDcut]
-      simp only [hDframe]
-      change (L.output.frame.linearEquivAt ℂ (old z) hzV.2.2)
-        ((δ (t.symm z) : ℂ) • L.output.frame.symmL ℂ (old z) (N v (t.symm z))) = _
-      rw [map_smul, L.output.frame.symmL_apply hzV.2.2]
-      change (δ (t.symm z) : ℂ) • (L.output.frame.linearEquivAt ℂ (old z) hzV.2.2)
-        ((L.output.frame.linearEquivAt ℂ (old z) hzV.2.2).symm (N v (t.symm z))) = _
-      rw [LinearEquiv.apply_symm_apply, Complex.coe_smul]
-      exact hδout
+      have hv := D.frame_extend_apply_source L.chart_mem_atlas (N v) (old z)
+        hzV.2.1.1 (hDframe.symm ▸ hzV.2.2)
+      rw [hDframe, hDcut] at hv
+      change (L.output.frame ⟨old z, s.val (old z)⟩).2 =
+        (δ (t.symm z) : ℂ) • N v (t.symm z) at hv
+      rwa [Complex.coe_smul, hδout] at hv
     have houtputFrame : Ro z ((L.output.frame ⟨old z, s.val (old z)⟩).2) =
         (B.frame ⟨c.symm z,
           (τ.smoothSectionRepresentation IG hτ g s).val (c.symm z)⟩).2 := by

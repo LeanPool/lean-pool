@@ -96,7 +96,7 @@ theorem pow_contact200_of_atom_lt_half_of_inputs
         ∀ c₀ : ℝ, 0 < c₀ → ∀ (t w : ℕ → ℝ),
         Tendsto (fun n => w n / n) atTop (𝓝 0) →
         (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-          |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧ PowSlowWindow n (t n) (w n) μ) →
+          |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧ PowSlowWindow n (t n) (w n) μ) →
         ∀ᶠ n in atTop, c * w n / (powMovement a movementParameter n : ℝ) ≤
           powErrorScale μ n (t n) (w n) ^ 2)
     (h_isC1HolderOnCircle_of_atom_lt_half :
@@ -113,7 +113,7 @@ theorem pow_contact200_of_atom_lt_half_of_inputs
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
       (_hdir : ∀ γ K : ℝ, 0 < γ → 0 < K →
         ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-          μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)),
+          μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)),
       ∀ K : ℝ, 0 < K → ∃ s₀ : ℕ, 2 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s →
         ∀ k : ℤ, |k| ≤ 1 → ∀ v : {z : Vertex 1 // z ≠ 0},
         ∀ r t : ℝ, 0 ≤ r → r ≤ t → t ≤ 1 / (s : ℝ) →
@@ -194,7 +194,7 @@ theorem pow_move_save_of_atom_lt_half_of_inputs
         ∀ c₀ : ℝ, 0 < c₀ → ∀ (t w : ℕ → ℝ),
         Tendsto (fun n => w n / n) atTop (𝓝 0) →
         (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-          |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧ PowSlowWindow n (t n) (w n) μ) →
+          |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧ PowSlowWindow n (t n) (w n) μ) →
         ∀ᶠ n in atTop, c * w n / (powMovement a movementParameter n : ℝ) ≤
           powErrorScale μ n (t n) (w n) ^ 2)
     (h_isC1HolderOnCircle_of_atom_lt_half :
@@ -211,7 +211,7 @@ theorem pow_move_save_of_atom_lt_half_of_inputs
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
       (_hdir : ∀ γ K : ℝ, 0 < γ → 0 < K →
         ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-          μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)),
+          μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)),
       ∀ K : ℝ, 0 < K → ∃ s₀ : ℕ, 2 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s →
         ∀ k : ℤ, |k| ≤ 1 → ∀ v : {z : Vertex 1 // z ≠ 0},
         ∀ r t : ℝ, 0 ≤ r → r ≤ t → t ≤ 1 / (s : ℝ) →

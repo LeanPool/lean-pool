@@ -57,15 +57,15 @@ variable {m n d : ℕ}
 /-- Coefficient extraction at a fixed word, packaged as an additive homomorphism so that
 `map_sum` / `map_finsuppSum` / `map_zsmul` apply. -/
 noncomputable def coeffHom (u : FreeMonoid (Fin m)) : FreeIntAlgebra m →+ ℤ :=
-  (Finsupp.applyAddHom u).comp (MonoidAlgebra.coeffAddEquiv (R := ℤ)
+  (FunLike.evalAddMonoidHom (FreeMonoid (Fin m) →₀ ℤ) u).comp (MonoidAlgebra.coeffAddEquiv (R := ℤ)
     (M := FreeMonoid (Fin m))).toAddMonoidHom
 
 @[simp] theorem coeffHom_apply (u : FreeMonoid (Fin m)) (P : FreeIntAlgebra m) :
-    coeffHom u P = P.coeff u := rfl
+    coeffHom u P = P.coeff u := by simp [coeffHom]
 
 theorem coeff_finsetSum {ι : Type*} (s : Finset ι) (F : ι → FreeIntAlgebra m)
     (u : FreeMonoid (Fin m)) : (∑ i ∈ s, F i).coeff u = ∑ i ∈ s, (F i).coeff u :=
-  map_sum (coeffHom u) F s
+  by simpa only [coeffHom_apply] using map_sum (coeffHom u) F s
 
 /-! ### Composing substitutions -/
 
@@ -108,8 +108,8 @@ theorem coeff_lift_substOf (ψ : Fin m → Option (Fin n)) :
       simp [hu]
     · have hu : u ≠ 1 := by
         rintro rfl
-        exact h (by simp)
-      simp [h, Ne.symm hu]
+        exact h (by simp [FreeMonoid.toList_one])
+      simp [h, hu]
   | of_mul a w ih =>
     intro u
     rw [map_mul, FreeMonoid.lift_eval_of]
@@ -232,7 +232,8 @@ theorem coeff_blendOne (j : Fin m) (P : FreeIntAlgebra m) (u : FreeMonoid (Fin m
     (blendOne j P).coeff u = if j ∈ FreeMonoid.toList u then P.coeff u else 0 := by
   classical
   have : (blendOne j P).coeff u = P.coeff u - (evalPI (substOf (dropAt j)) P).coeff u := by
-    rw [blendOne, ← coeffHom_apply, map_sub]; rfl
+    rw [blendOne, ← coeffHom_apply, map_sub]
+    simp only [coeffHom_apply]
   rw [this]
   by_cases hj : j ∈ FreeMonoid.toList u
   · rw [coeff_evalPI_dropAt_of_mem j P u hj, ite_eq_left hj, sub_zero]

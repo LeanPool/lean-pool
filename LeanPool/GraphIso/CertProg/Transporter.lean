@@ -306,7 +306,7 @@ theorem tt_step_some (hO : MeetsContractOn DV stabOps X.O)
         rw [hden, mem_pointwiseStab]
         refine ⟨mul_mem (inv_mem hgH) hh, fun u hu => ?_⟩
         obtain ⟨j, hj, hu⟩ := hu
-        have hpj : ps.getD j 0 < N := hu ▸ u.2
+        have hpj : ps.getD j 0 < N := hu ▸ u.isLt
         have e₁ := hm j (Nat.lt_succ_of_lt hj) hpj
         have e₂ := hmap j hj hpj
         have hu' : u = ⟨ps.getD j 0, hpj⟩ := Fin.ext hu
@@ -317,7 +317,7 @@ theorem tt_step_some (hO : MeetsContractOn DV stabOps X.O)
         congr 2
         exact Fin.ext (hm i (Nat.lt_succ_self i) hpN)
       have hso : SameOrbit (GensData.denote N ks) p t :=
-        ⟨hpN, hkp ▸ (k ⟨p, hpN⟩).2, k, hkK, Fin.ext hkp⟩
+        ⟨hpN, hkp ▸ (k ⟨p, hpN⟩).isLt, k, hkK, Fin.ext hkp⟩
       obtain ⟨vr', hvr', hvr'1⟩ := List.mem_map.1 ((hfst t).2 hso)
       have := List.find?_eq_none.1 hf vr' hvr'
       simp [hvr'1] at this

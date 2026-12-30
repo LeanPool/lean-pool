@@ -52,8 +52,8 @@ def CascadeBottomData (α s q : ℝ) (ζ : ℝ → ℝ) (Λ K : ℕ) (cr C : ℝ
   ∀ (law : BirthLaw), 0 ≤ law.iota →
   ∀ (m : ℕ), mB ≤ m → m ≤ M →
   ∀ {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} (Gr : GenStage D ScalarH Dm bw j₀) (n : ℕ), K + 2 ≤ n →
-  ∀ (Yn : ∀ v : CompIn Gr.comps, TorusHk n (ScalarH v.1.root))
-    (a : Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (B : ℝ),
+  ∀ (Yn : ∀ v : CompIn Gr.comps, TorusHk n (ScalarH v.val.root))
+    (a : Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (B : ℝ),
     ContDiff ℝ (K : ℕ) a → IsZ2Periodic a →
     (∀ v, (Yn v).toFunction.jet (valueIndex2 n) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => a x v) →
@@ -273,14 +273,14 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 `cascade_rep_recursion` (with `g = C(E^{5η₀/4} + E^{μ} + E^{w})`, `c = C E^P A`). -/
 theorem passageClauses_step (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b j₀)
     (m p N depth sX sZ K : ℕ) (s η₀ mu wexp P C A tp tf : ℝ) (φ₀ : Vec 2 → ℝ) (Sr : KernelSpec)
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (h : PassageClauses D law G Gr m p N depth sX sZ K s η₀ mu wexp P C A tp tf φ₀ Sr U Y)
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root)
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root)
     (haU : ∀ t ∈ Set.Icc tp tf, IsSmoothRep (fun v => U v t) (aU t) (K + N + 2 * p + 2))
     (haY : ∀ t ∈ Set.Icc tp tf, IsSmoothRep (fun v => Y v t) (aY t) (K + N + 2 * p + 2))
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hCcT : IsPassageLift G m N depth sX sZ CcT) (t : ℝ) (ht : t ∈ Set.Icc tp tf)
     (rY : Representation (CompSpace Gr.comps)) (hrY : IsRepresentationAt (D.eps (m - 1)) K rY)
     (hval : rY.value = compField (Gr.mass law) (aY t)) :
@@ -306,8 +306,8 @@ theorem passageClauses_step (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b j�
 
 /-- The base of the recursion is a representation at every wavelength in `(0, 1]`. -/
 theorem isRepresentationAt_base {S : Finset Comp} (π : CompIn S → ℝ) {k K n : ℕ} (hKn : K ≤ n)
-    (X : ∀ v : CompIn S, TorusHk k (ScalarH v.1.root))
-    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root) (ha : IsSmoothRep X a n) (e : ℝ)
+    (X : ∀ v : CompIn S, TorusHk k (ScalarH v.val.root))
+    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root) (ha : IsSmoothRep X a n) (e : ℝ)
     (he0 : 0 < e) (he1 : e ≤ 1) :
     IsRepresentationAt e K (⟨compField π a, []⟩ : Representation (CompSpace S)) := by
   obtain ⟨hc, hp, -⟩ := ha
@@ -323,11 +323,11 @@ theorem cascade_size_of_parts (law : BirthLaw) (P : ProvParams) (seedK freshK : 
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (p N depth sX sZ K Naux : ℕ)
     (s η₀ mu wexp Pacc Q C₁ cr c₀ : ℝ) (n m₀ : ℕ) (tS t₀ tf : ℝ)
     (stage : ℕ → GenStage D ScalarH Dm b j₀) (hist st tp : ℕ → ℝ) {Nout : ℕ}
-    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.1.root)))
-    (U : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (aU : (j : ℕ) → ℝ → Vec 2 → ∀ v : CompIn (stage j).comps, ScalarH v.1.root)
-    (CcT : (j : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage j).comps) (fun v => ScalarH v.1.root))
+    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.val.root)))
+    (U : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (aU : (j : ℕ) → ℝ → Vec 2 → ∀ v : CompIn (stage j).comps, ScalarH v.val.root)
+    (CcT : (j : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage j).comps) (fun v => ScalarH v.val.root))
     (rep : (j : ℕ) → TimeRep (CompSpace (stage j).comps)) (a : ℕ → ℝ)
     (hm : m₀ < n) (hwin : ∀ j, m₀ < j → j ≤ n → tp j ≤ tS + t₀)
     (hε : ∀ k, 0 < D.eps k ∧ D.eps k ≤ 1) (hC₁ : 0 ≤ C₁) (ha : ∀ j, 0 ≤ a j)
@@ -468,15 +468,15 @@ theorem cascadeBottom : CascadeBottomStatement := by
     intro v
     unfold GenStage.mass
     exact Construction.Preservation.Buffer.birth_compMass_pos (by rw [hDq]; exact hq1)
-      (by rw [hDΛ]; exact hΛ128) law v.1
+      (by rw [hDΛ]; exact hΛ128) law v.val
   have hmark : ∀ v, 1 ≤ Gr.marker law v := by
     intro v
     unfold GenStage.marker
     exact Construction.Preservation.FullLift.compMarker_one_le (by rw [hDq]; exact hq1)
-      (by rw [hDΛ]; exact hΛ128) law hiota v.1
+      (by rw [hDΛ]; exact hΛ128) law hiota v.val
   -- truncation
   have hKn : K + 2 ≤ n := hn
-  let X : ∀ v : CompIn Gr.comps, TorusHk (K + 2) (ScalarH v.1.root) :=
+  let X : ∀ v : CompIn Gr.comps, TorusHk (K + 2) (ScalarH v.val.root) :=
     fun v => truncateTorusHk hKn (Yn v)
   have hXa : ∀ v, (X v).toFunction.jet (valueIndex2 (K + 2)) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => a x v := fun v =>
@@ -685,13 +685,13 @@ datum-independent). -/
 /-- The type of the preparations of a stage. -/
 def PrepType {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (Nout : ℕ)
     (G : GenStage D ScalarH Dm b j₀) : Type :=
-  (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-    (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root))
+  (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+    (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root))
 
 instance {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (Nout : ℕ) (G : GenStage D ScalarH Dm b j₀) :
     Nonempty (PrepType Nout G) :=
-  ⟨(0 : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-    (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root)))⟩
+  ⟨(0 : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+    (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root)))⟩
 
 /-- The data part of the run of the cascade. -/
 theorem cascadeRunData_of_parts {α s q : ℝ} {ζ : ℝ → ℝ} {Λ : ℕ} {φ₀ : Vec 2 → ℝ}

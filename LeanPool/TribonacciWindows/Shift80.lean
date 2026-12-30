@@ -18,8 +18,9 @@ suffixes certify minimality, including reachability of the undefined state.
 namespace Tribonacci.Shift80
 open Letter
 
-private def windows (q : Fin 163) : List Letter :=
-  ([[a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a,
+/-- Part 0 of the window list `windows`. -/
+private def windowsPart0 : List (List Letter) :=
+  [[a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a,
       a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c,
       a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b],
     [b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a,
@@ -183,8 +184,11 @@ private def windows (q : Fin 163) : List Letter :=
       a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b],
     [c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c,
       a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a,
-      c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a],
-    [a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a,
+      c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a]]
+
+/-- Part 1 of the window list `windows`. -/
+private def windowsPart1 : List (List Letter) :=
+  [[a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a,
       b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c,
       a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a, c],
     [b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b,
@@ -348,8 +352,11 @@ private def windows (q : Fin 163) : List Letter :=
       a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a, c],
     [a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b,
       a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a,
-      b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a, c, a],
-    [a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a,
+      b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a, c, a]]
+
+/-- Part 2 of the window list `windows`. -/
+private def windowsPart2 : List (List Letter) :=
+  [[a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a,
       a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b,
       a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a, c, a, b],
     [b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a,
@@ -508,7 +515,10 @@ private def windows (q : Fin 163) : List Letter :=
     [a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b,
       a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a,
       c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c,
-      a]] : List (List Letter)).getD q.val []
+      a]]
+
+private def windows (q : Fin 163) : List Letter :=
+  ((windowsPart0 ++ windowsPart1 ++ windowsPart2) : List (List Letter)).getD q.val []
 
 private def rawRow (q : Fin 163) : Option (Fin 163) × Option (Fin 163) :=
   [(some 0, some 1), (some 2, some 3), (some 4, some 5), (some 6, none), (some 7, some 8),

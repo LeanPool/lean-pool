@@ -265,7 +265,7 @@ private lemma ratio_le_exp_mul (n : ℕ) :
     have h2 : (1 + 1 / (n : ℝ)) ^ n ≤ Real.exp 1 := by
       calc (1 + 1 / (n : ℝ)) ^ n
           ≤ Real.exp (1 / (n : ℝ)) ^ n := pow_le_pow_left₀ (by positivity) h1 n
-        _ = Real.exp ((n : ℝ) * (1 / (n : ℝ))) := (Real.exp_nat_mul _ n).symm
+        _ = Real.exp ((n : ℝ) * (1 / (n : ℝ))) := (Real.exp_natCast_mul n _).symm
         _ = Real.exp 1 := by rw [mul_one_div, div_self hN.ne']
     have h3 : ((n : ℝ) + 1) ^ n ≤ Real.exp 1 * (n : ℝ) ^ n := by
       have hfac : (n : ℝ) + 1 = (n : ℝ) * (1 + 1 / (n : ℝ)) := by field_simp

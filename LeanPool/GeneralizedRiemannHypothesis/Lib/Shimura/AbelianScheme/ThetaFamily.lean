@@ -50,14 +50,15 @@ lemma exists_factor_through_isogeny {k} [CommRing k] [IsArtinianRing k] {A B C} 
   [IsAbelianScheme B] [IsAbelianScheme C] (f : A ⟶ B) [F : IsIsogeny f] (g : A ⟶ C) [IsAdditive g]
   (h : ∀ S [CommRing S] [IsLocalRing S] [Algebra k S] [Module.Finite k S] [IsNoetherianRing S] (y :
   specOver k S ⟶ _), y ≫ f = 0 → y ≫ g = 0) : ∃ j, IsAdditive j ∧ f ≫ j = g := by
-  choose S ι _ _ _ o H using exists_finite_kernel_ring F.2
-  choose I _ r using exists_ideal_le_ker_iff_factors ζ[C].1 (ι ≫ g).1
+  choose S ι _ _ _ o H using exists_finite_kernel_ring F.toIsFinite
+  choose I _ r using exists_ideal_le_ker_iff_factors ζ[C].left (ι ≫ g).left
   have : ι ≫ g = 0 := by
     simpa [eq_zero_iff_factors_zero_section] using (r (.id _)).1 (eq_zero_of_localization ·
       fun J _ ↦ (r _).2 (eq_zero_iff_factors_zero_section.1 (@h _ _ _ _ .of_quasiFinite
-      (EssFiniteType.isNoetherianRing k _) (specOver.map ⟨_, by tauto⟩ ≫ ι) (by simp [o]))) ·)
+      (EssFiniteType.isNoetherianRing k _) (specOver.map
+        { toRingHom := _, commutes' := by tauto } ≫ ι) (by simp [o]))) ·)
   refine (exists_hom_of_rel g _ (by bound) (by simp) (H · · |>.elim (by aesop))
-    (.singleton f.1) (by simp) (fun _ _ ⟨⟩ ↦ ⟨homMk (𝟙 _), rfl⟩)).imp ?_
+    (.singleton f.left) (by simp) (fun _ _ ⟨⟩ ↦ ⟨homMk (𝟙 _), rfl⟩)).imp ?_
   rintro j ⟨additive, equation⟩
   exact ⟨additive, by simp [equation _ (𝟙 _)]⟩
 
@@ -72,31 +73,34 @@ lemma finite_flat_of_quasiFinite {R} [CommRing R] [IsLocalRing R] {A B}
   have G {T Y P} [IsMultiplicative P] [P.IsStableUnderBaseChange] {x : T ⟶ B} y (_ : P x.left) (_ :
     P Y.hom) : P (fst .. ≫ x + snd T Y ≫ y).left := let τ s := lift (fst B Y + snd .. ≫ s) (snd ..)
     have : IsIso (τ y) := ⟨τ (-y), by aesop⟩
-    by simpa [τ] using show P (x ▷ Y ≫ τ y ≫ fst ..).1 by apply_rules [pullback_fst,
+    by simpa [τ] using show P (x ▷ Y ≫ τ y ≫ fst ..).left by apply_rules [pullback_fst,
       overPullbackMap, RespectsIso.precomp, comp_mem]
-  have ⟨L, i, _, ⟨y, _⟩, hx⟩ := exists_Spec_apply_eq (ζ[B].1 (closedPoint R))
-  obtain ⟨⟨τ, v⟩, _⟩ := map_surjective (i ≫ B.3), IsFinite.of_isProper_of_locallyQuasiFinite f.1
-  algebraize [τ.1]
+  have ⟨L, i, _, ⟨y, _⟩, hx⟩ := exists_Spec_apply_eq (ζ[B].left (closedPoint R))
+  obtain ⟨⟨τ, v⟩, _⟩ := map_surjective (i ≫ B.hom),
+      IsFinite.of_isProper_of_locallyQuasiFinite f.left
+  algebraize [τ.hom']
   have ⟨q, a@⟨⟨_, _⟩, _⟩, _⟩ := exists_minimalPrimes_le (map_le_of_le_comap
-    congr($(congr($v _).trans (congr(B.3 $hx).trans congr($(ζ[B].w) _))).1).ge)
+    congr($(congr($v _).trans (congr(B.hom $hx).trans congr($(ζ[B].w) _))).asIdeal).ge)
   let D := Localization.AtPrime q
   have E := radical_map_of_mem_minimalPrimes D _ _ a
   erw [← map_radical q.primeCompl, ((isRadical_iff_quotient_reduced _).2 (@isReduced_of_injective
     _ _ _ _ _ _ _ _ (@quotIdealMapEquivQuotTensor R ..).injective ((affine_isReduced_iff _).1 ((v ▸
-    inferInstance : GeometricallyReduced (map τ)).1 _ _ _ ((isPushout_tensorProduct _ (ResidueField
+    inferInstance : GeometricallyReduced (map τ)).geometrically_isReduced _ _ _
+    ((isPushout_tensorProduct _ (ResidueField
     R) _).op.map Scheme.Spec))))).radical, Ideal.map_map, map_eq_maximalIdeal q D] at E
-  have ⟨u, fu⟩ : ∃ u : specOver R D ⟶ B, Flat u.1 := ⟨homMk _ (v ▸ map_comp τ _).symm,
+  have ⟨u, fu⟩ : ∃ u : specOver R D ⟶ B, Flat u.left := ⟨homMk _ (v ▸ map_comp τ _).symm,
     (SpecMap_iff.2 (flat_algebraMap_iff.2 inferInstance)).comp ..⟩
-  obtain ⟨⟨P, φ, j, H⟩, hq⟩ := exists_isPullback_SpecMap f.1 u.1,
+  obtain ⟨⟨P, φ, j, H⟩, hq⟩ := exists_isPullback_SpecMap f.left u.left,
     IsPullback.of_hasPullback f (snd A _ ≫ u)
-  algebraize [φ.1, φ.1.comp (algebraMap R D)]
+  algebraize [φ.hom', φ.hom'.comp (algebraMap R D)]
   refine .mk (toFlat := (descendsAlong_flat (.mk _ respectsIso (by simp_all [flat_algebraMap_iff,
-    faithfullyFlat_algebraMap_iff, iff_flat_tensorProduct]))).1 ((.mk' (by simp [hq.w]) (by simp_all
+    faithfullyFlat_algebraMap_iff, iff_flat_tensorProduct]))).of_isPullback ((.mk' (by
+    simp [hq.w]) (by simp_all
     [pullback.hom_ext_iff, ← assoc]) fun _ c b e ↦ ⟨hq.lift (b - c ≫ fst ..) c (by simp [← e]), by
     simp⟩ : IsPullback _ (pullback.snd .. ≫ fst .. + pullback.fst ..) (_ + _) f).map (Over.forget
     _)) ⟨⟨G u hf ((flat_and_surjective_SpecMap_iff _).2 (@.of_flat_of_isLocalHom _ _ _ _ (_)
-    _ _ (by simpa using! fu.comp _ B.3) (((local_hom_tfae _).out 3 1).1 E.le))).2, by
-    simpa [add_comm, ↓← comp_left] using comp (β_ A _).1.1 _ (hg := G f fu inferInstance)⟩,
+    _ _ (by simpa using! fu.comp _ B.hom) (((local_hom_tfae _).out 3 1).1 E.le))).2, by
+    simpa [add_comm, ↓← comp_left] using comp (β_ A _).hom.left _ (hg := G f fu inferInstance)⟩,
     by simpa using .of_comp _ B.hom⟩ (of_isPullback ((hq.map _).of_right' H) (Spec_iff.2 ?_)))
   apply_rules +allowSynthFailures [of_free, free_of_maximalIdeal_rTensor_injective,
     locallyOfFinitePresentation_left, FinitePresentation.of_finite_of_finitePresentation,
@@ -104,9 +108,11 @@ lemma finite_flat_of_quasiFinite {R} [CommRing R] [IsLocalRing R] {A B}
   rw [← lTensor_inj_iff_rTensor_inj, ← show (liftBaseChange D
     ((Algebra.linearMap R D).domRestrict _)).range = maximalIdeal D by simpa]
   refine .of_comp_right (.of_comp (f := TensorProduct.rid ..) ?_) ((lTensor_surjective _ (
-    surjective_rangeRestrict _)).comp (AlgebraTensorModule.cancelBaseChange _ _ P ..).3.surjective)
+    surjective_rangeRestrict _)).comp (AlgebraTensorModule.cancelBaseChange _ _ P
+    ..).left_inv.surjective)
   convert (TensorProduct.rid ..).injective.comp (iff_lTensor_injective'.1 (by
-    simpa [(of_isPullback H.flip fu).comp .., ← Spec.map_comp] using! congr(Flat $(H.w =≫ B.3))) _)
+    simpa [(of_isPullback H.flip fu).comp .., ← Spec.map_comp] using! congr(Flat $(H.w =≫ B.hom)))
+        _)
   ext x; induction x <;> simp_all
 
 end
@@ -118,8 +124,9 @@ variable {O} [CommRing O] [ValuativeArc O] {A} [AddObj A] {V V'} [FinComplexSpac
   [FinComplexSpace V'] (u : Uniformisation (O := O) A V)
 
 lemma Uniformisation.linear_ext {F G : V' →L[ℂ] _} (h : ∀ z, u.expMap (F z) = u.expMap (G z)) : F =
-  G := F.ext (by simpa using
-  TotallyDisconnectedSpace.eq_of_continuous (β := u.L) _ ((F - G).2.subtype_mk (by simp [*])) · 0)
+  G := F.ext (by
+    simpa using TotallyDisconnectedSpace.eq_of_continuous (β := u.L) _
+      ((F - G).cont.subtype_mk (by simp [*])) · 0)
 
 /-- Let L be a lattice in a finite-dimensional complex space V and F an injective ℂ-linear
 endomorphism of V with F(L) ⊂ L. Then the index of L in F⁻¹(L) equals det F times its
@@ -138,7 +145,7 @@ V/L ≅ A(O) a uniformisation with dim V = d. For m ≠ 0, exactly m^{2d} points
 killed by m. -/
 lemma Uniformisation.card_torsion (u : Uniformisation A V) {m} (hm : m ≠ 0) :
     .card {y : 𝟙_ _ ⟶ A // m • y = 0} = m ^ (finrank ℂ V * 2) := by
-  erw [← congr(Nat.card $((nsmulAddMonoidHom m).ker.map_comap_eq_self_of_surjective u.4)),
+  erw [← congr(Nat.card $((nsmulAddMonoidHom m).ker.map_comap_eq_self_of_surjective u.surjective)),
     ← relIndex_ker, ← @Nat.cast_inj ℂ]
   convert! @relIndex_comap_lattice _ _ u.L _ ((m : ℂ) • 1) _ (lsmul_injective ?_)
     <;> simp_all [SetLike.ext_iff, pow_mul, sq, Nat.cast_smul_eq_nsmul, ↓det_smul]
@@ -206,7 +213,7 @@ the bundle N of the family along the projection. -/
 def lineBundle := @pull _ x.groupScheme.left _ X.N x.toFamily.left
 
 lemma isProjEmbedding : x.lineBundle.IsProjEmbedding x.groupScheme.hom :=
-  X.embeds.of_isPullback x.isGroupBaseChange.1
+  X.embeds.of_isPullback x.isGroupBaseChange.isPullback
 
 /-- The level points of an object: the O_E-linear map from the 𝔑-torsion of (𝔸_f / Ô)ⁿ to
 sections of its abelian scheme, pulled back from those of the family. -/
@@ -252,13 +259,14 @@ def schemeMap : map b x'.groupScheme ⟶ x.groupScheme :=
   x.isGroupBaseChange.pointEquiv.symm (homMk x'.toFamily.left (by simp [h]))
 
 lemma comp_toFamily : h.schemeMap.left ≫ x.toFamily.left = x'.toFamily.left :=
-  x.isGroupBaseChange.1.lift_fst ..
+  x.isGroupBaseChange.isPullback.lift_fst ..
 
 /-- If x' is the pull-back of x along b : S' → S, then `ThetaObject.IsPullbackAlong.schemeMap` makes
 the abelian scheme of x' the base change along b of that of x, O_E-linearly on points. -/
 lemma isGroupBaseChange : IsGroupBaseChange b h.schemeMap := by
   obtain ⟨P, rfl⟩ := x'.isGroupBaseChange, id h
-  use .of_right (h.comp_toFamily ▸ P.1) h.schemeMap.w x.isGroupBaseChange.1, fun {T} ↦ ?_
+  use .of_right (h.comp_toFamily ▸ P.isPullback) h.schemeMap.w x.isGroupBaseChange.isPullback,
+      fun {T} ↦ ?_
   convert (P.pointEquiv ≪≫ₗ x.isGroupBaseChange.pointEquiv (T := T.map b).symm).isLinear
   apply x.isGroupBaseChange.pointEquiv.eq_symm_apply.2 (ext (_ ≫= h.comp_toFamily))
 
@@ -269,7 +277,8 @@ lemma lineBundle_pow_eq_pull m : x'.lineBundle.pow m = (x.lineBundle.pow m).pull
   h.lineBundle_eq_pull ▸ (pull_pi _).symm
 
 lemma levelPoints_eq_pullSection l : x'.levelPoints l = h.isGroupBaseChange.pullSection
-  (x.levelPoints l) := ext (x'.isGroupBaseChange.1.hom_ext (by simp [↓levelPoints_comp_toFamily,
+  (x.levelPoints l) := ext (x'.isGroupBaseChange.isPullback.hom_ext (by
+      simp [↓levelPoints_comp_toFamily,
   ← h, ← h.comp_toFamily, h.isGroupBaseChange.pullSection_comp_assoc]) (by simp))
 
 end IsPullbackAlong
@@ -319,7 +328,7 @@ lemma exists_tangent_log {b : ℤ} (hb : y.baseHom (D.β - b) = 0) : ∃ ω : �
     (by simp_all [J.eq_zero_of_tangentCoords i N, M (T h), baseHom,
     (E.1.map _).mul_right_eq_zero, funext_iff, mulVec_apply_eq_sum, mul_assoc, vecMulVec,
     ← Finset.mul_sum]), fun _ h ↦ by simp [M N, (T h).smul], J.map_tangentCoords_eq_zero i N k,
-    fun _ _ _ a e ↦ by simpa using! congrFun (J.tangentCoords_comp i N ((map y).2 a) e) k⟩⟩
+    fun _ _ _ a e ↦ by simpa using! congrFun (J.tangentCoords_comp i N ((map y).map a) e) k⟩⟩
 
 lemma FullStructure.exists_isTranslationLift (e : y.FullStructure) {m l} (a : m • l = 0) : ∃ Φ,
   IsTranslationLift (y.lineBundle.pow m) (e.torsionPoint l) Φ := by

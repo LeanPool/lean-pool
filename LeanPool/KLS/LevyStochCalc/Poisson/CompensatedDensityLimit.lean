@@ -534,8 +534,8 @@ lemma monotone_tendsto_nhdsWithin_Ioi {g : ℝ → ℝ≥0∞} (hg : Monotone g)
 /-- **Left-limit existence for a monotone `ℝ≥0∞` function.** A monotone function has a
 left limit at `t`, namely `⨆_{s<t} g s` (no continuity hypothesis needed). -/
 lemma monotone_tendsto_nhdsWithin_Iio {g : ℝ → ℝ≥0∞} (hg : Monotone g) (t : ℝ) :
-    Filter.Tendsto g (nhdsWithin t (Set.Iio t)) (nhds (⨆ s : {s : ℝ // s < t}, g s.1)) := by
-  set L : ℝ≥0∞ := ⨆ s : {s : ℝ // s < t}, g s.1 with hL
+    Filter.Tendsto g (nhdsWithin t (Set.Iio t)) (nhds (⨆ s : {s : ℝ // s < t}, g s.val)) := by
+  set L : ℝ≥0∞ := ⨆ s : {s : ℝ // s < t}, g s.val with hL
   refine tendsto_order.2 ⟨fun l hl => ?_, fun u hu => ?_⟩
   · -- `l < L = ⨆ g s`, so some `s₀ < t` has `l < g s₀`; for `s ∈ (s₀, t)`, `g s ≥ g s₀ > l`.
     rw [hL, lt_iSup_iff] at hl
@@ -545,7 +545,7 @@ lemma monotone_tendsto_nhdsWithin_Iio {g : ℝ → ℝ≥0∞} (hg : Monotone g)
     exact hs₀.trans_le (hg (le_of_lt hs))
   · -- `g s ≤ L < u` for all `s < t`.
     refine Filter.eventually_inf_principal.mpr (Filter.Eventually.of_forall (fun s hs => ?_))
-    exact lt_of_le_of_lt (le_iSup (fun s : {s : ℝ // s < t} => g s.1) ⟨s, hs⟩) hu
+    exact lt_of_le_of_lt (le_iSup (fun s : {s : ℝ // s < t} => g s.val) ⟨s, hs⟩) hu
 
 /-- The clamped time-rectangle base `(min a s, min b s]` grows with `s` (for `a ≤ b`):
 when `s ≤ a` it is empty, and for `s > a` it is `(a, min b s]`, increasing in `s`. -/

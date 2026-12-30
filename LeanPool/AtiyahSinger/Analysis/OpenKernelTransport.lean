@@ -122,8 +122,8 @@ theorem SmoothKernel.exists_openTransport
   have hC' : IsCompact C' := by
     let : CompactSpace C := isCompact_iff_compactSpace.mp hC
     apply isCompact_range
-    exact continuous_subtype_val.comp (e.continuous.comp
-      (continuous_subtype_val.subtype_mk (fun x : C ↦ hCU x.property)))
+    exact continuous_subtypeVal.comp (e.continuous.comp
+      (continuous_subtypeVal.subtype_mk (fun x : C ↦ hCU x.property)))
   have hC'V : C' ⊆ V := by
     rintro y ⟨x, rfl⟩
     exact (e ⟨x.val, hCU x.property⟩).property
@@ -189,14 +189,14 @@ theorem SmoothKernel.exists_openTransport
         (hq.contMDiffAt (V.isOpen.mem_nhds hpV.1)).comp p contMDiffAt_fst
       have hyq : ContMDiffAt (I.prod I) I ∞ (fun z : N × N ↦ q z.2) p :=
         (hq.contMDiffAt (V.isOpen.mem_nhds hpV.2)).comp p contMDiffAt_snd
-      have hxM := (contMDiff_subtype_val (U := U) (I := I)).contMDiffAt.comp p hxq
-      have hyM := (contMDiff_subtype_val (U := U) (I := I)).contMDiffAt.comp p hyq
+      have hxM := (contMDiff_subtypeVal (U := U) (I := I)).contMDiffAt.comp p hxq
+      have hyM := (contMDiff_subtypeVal (U := U) (I := I)).contMDiffAt.comp p hyq
       have hAat : ContMDiffAt I
           𝓘(ℝ, EuclideanSpace ℂ (Fin G.rank) →L[ℂ] EuclideanSpace ℂ (Fin E.rank))
           ∞ A (q p.2) := by
         apply hA.contMDiffAt
-        apply ((d.open_baseSet.preimage continuous_subtype_val).inter
-          (f.open_baseSet.preimage (continuous_subtype_val.comp e.continuous))).mem_nhds
+        apply ((d.open_baseSet.preimage continuous_subtypeVal).inter
+          (f.open_baseSet.preimage (continuous_subtypeVal.comp e.continuous))).mem_nhds
         exact ⟨mem_baseSet_trivializationAt _ _ _, by
           change (e (q p.2)).val ∈ f.baseSet
           rw [hqval p.2 hpV.2]
@@ -205,8 +205,8 @@ theorem SmoothKernel.exists_openTransport
           𝓘(ℝ, EuclideanSpace ℂ (Fin F.rank) →L[ℂ] EuclideanSpace ℂ (Fin H.rank))
           ∞ B (q p.1) := by
         apply hB.contMDiffAt
-        apply ((k.open_baseSet.preimage continuous_subtype_val).inter
-          (g.open_baseSet.preimage (continuous_subtype_val.comp e.continuous))).mem_nhds
+        apply ((k.open_baseSet.preimage continuous_subtypeVal).inter
+          (g.open_baseSet.preimage (continuous_subtypeVal.comp e.continuous))).mem_nhds
         exact ⟨mem_baseSet_trivializationAt _ _ _, by
           change (e (q p.1)).val ∈ g.baseSet
           rw [hqval p.1 hpV.1]
@@ -218,18 +218,12 @@ theorem SmoothKernel.exists_openTransport
         ((k.open_baseSet.prod d.open_baseSet).mem_nhds
           ⟨mem_baseSet_trivializationAt _ _ _, mem_baseSet_trivializationAt _ _ _⟩)
       have hK := hKat.comp p (hxM.prodMk hyM)
-      have hcomp₁ : ContDiff ℝ ∞ (fun z :
-          (EuclideanSpace ℂ (Fin E.rank) →L[ℂ] EuclideanSpace ℂ (Fin F.rank)) ×
-          (EuclideanSpace ℂ (Fin G.rank) →L[ℂ] EuclideanSpace ℂ (Fin E.rank)) ↦
-            z.1.comp z.2) :=
-        (show ContDiff ℂ ∞ _ from contDiff_fst.clm_comp contDiff_snd).restrict_scalars ℝ
-      have hcomp₂ : ContDiff ℝ ∞ (fun z :
-          (EuclideanSpace ℂ (Fin F.rank) →L[ℂ] EuclideanSpace ℂ (Fin H.rank)) ×
-          (EuclideanSpace ℂ (Fin G.rank) →L[ℂ] EuclideanSpace ℂ (Fin F.rank)) ↦
-            z.1.comp z.2) :=
-        (show ContDiff ℂ ∞ _ from contDiff_fst.clm_comp contDiff_snd).restrict_scalars ℝ
-      have hright := hcomp₁.comp_contMDiffAt (hK.prodMk_space (hAat.comp p hyq))
-      have hfull := hcomp₂.comp_contMDiffAt ((hBat.comp p hxq).prodMk_space hright)
+      let comp₁ := (ContinuousLinearMap.compL ℂ (EuclideanSpace ℂ (Fin G.rank))
+        (EuclideanSpace ℂ (Fin E.rank)) (EuclideanSpace ℂ (Fin F.rank))).bilinearRestrictScalars ℝ ℝ
+      let comp₂ := (ContinuousLinearMap.compL ℂ (EuclideanSpace ℂ (Fin G.rank))
+        (EuclideanSpace ℂ (Fin F.rank)) (EuclideanSpace ℂ (Fin H.rank))).bilinearRestrictScalars ℝ ℝ
+      have hright := (comp₁.contDiff.comp_contMDiffAt hK).clm_apply (hAat.comp p hyq)
+      have hfull := (comp₂.contDiff.comp_contMDiffAt (hBat.comp p hxq)).clm_apply hright
       have hformula (x y : U) (hx : x.val ∈ k.baseSet) (hy : y.val ∈ d.baseSet) :
           kernelInFrames G.Fiber H.Fiber J f g ((e x).val, (e y).val) =
             (B x).comp ((kernelInFrames E.Fiber F.Fiber S.toFun d k (x.val, y.val)).comp

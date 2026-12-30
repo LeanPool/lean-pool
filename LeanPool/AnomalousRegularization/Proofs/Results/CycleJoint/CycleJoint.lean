@@ -145,9 +145,9 @@ theorem cycle_joint (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
         (_hmeas : F.IsTimeMeasurable)
         (A : Matrix ι ι ℝ) (Θ : ℝ) (_hΘ₀ : 0 ≤ Θ) (_hΘ₁ : Θ ≤ 1)
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m)))
         (T : F.Atlas)

@@ -283,7 +283,7 @@ theorem PolytopeSet.ncard_fanTriangles_add_four (hX : PolytopeSet X)
   have hpair : Pairwise (Function.onFun Disjoint fun C : {C : Face X // C.rank = 3} ↦
       faceFanTriangles X a C) := fun C C' hne ↦
     Set.disjoint_left.2 fun t ht ht' ↦
-      hne (Subtype.ext (hX.eq_of_mem_faceFanTriangles a C.2 C'.2 ht ht'))
+      hne (Subtype.ext (hX.eq_of_mem_faceFanTriangles a C.property C'.property ht ht'))
   have hcard : (fanTriangles X a).ncard =
       ∑ᶠ C : {C : Face X // C.rank = 3}, (faceFanTriangles X a C).ncard := by
     rw [hU, Set.ncard_iUnion_of_finite hCfin hpair]
@@ -293,7 +293,7 @@ theorem PolytopeSet.ncard_fanTriangles_add_four (hX : PolytopeSet X)
   rw [hcard, finsum_eq_sum_of_fintype]
   have hterm : ∀ C : {C : Face X // C.rank = 3}, ((faceFanTriangles X a C).ncard : ℤ) =
       (((Set.extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) + 1 := fun C ↦ by
-    have := hX.ncard_faceFanTriangles_add_two a C.2
+    have := hX.ncard_faceFanTriangles_add_two a C.property
     omega
   have hsum : (∑ C : {C : Face X // C.rank = 3}, ((faceFanTriangles X a C).ncard : ℤ)) =
       ∑ C : {C : Face X // C.rank = 3}, (((Set.extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) +

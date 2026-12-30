@@ -630,10 +630,11 @@ def projection (i : Fin 30) : Fin 149 := (if i.val < 15 then (if i.val < 7 then 
     27 then ⟨24, of_decide_eq_true rfl⟩ else ⟨40, of_decide_eq_true rfl⟩) else (if i.val < 29 then
     ⟨22, of_decide_eq_true rfl⟩ else ⟨97, of_decide_eq_true rfl⟩)))))
 end
-/-- The clauses of the encoded Boolean theory, indexed in certificate order. -/
+
+/-- Clause indices `0` through `60` of `clauses`. -/
 @[expose]
-noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 then (if i.val <
-    247 then (if i.val < 123 then (if i.val < 61 then (if i.val < 30 then (if i.val < 15 then (if
+noncomputable def clausesChunk0 (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 30 then (if i.val < 15 then (if
     i.val < 7 then (if i.val < 3 then (if i.val < 1 then [(⟨2, of_decide_eq_true rfl⟩, false),
     (⟨27, of_decide_eq_true rfl⟩, true)] else (if i.val < 2 then [(⟨2, of_decide_eq_true rfl⟩,
     false), (⟨58, of_decide_eq_true rfl⟩, true)] else [(⟨2, of_decide_eq_true rfl⟩, false), (⟨104,
@@ -720,7 +721,11 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     rfl⟩, true)] else [(⟨16, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)])
     else (if i.val < 60 then [(⟨16, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩,
     true)] else [(⟨16, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, false)]))))))
-    else (if i.val < 92 then (if i.val < 76 then (if i.val < 68 then (if i.val < 64 then (if i.val
+
+/-- Clause indices `61` through `122` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk1 (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 92 then (if i.val < 76 then (if i.val < 68 then (if i.val < 64 then (if i.val
     < 62 then [(⟨17, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else (if
     i.val < 63 then [(⟨17, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)]
     else [(⟨33, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨113,
@@ -832,8 +837,12 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true
     rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false),
     (⟨22, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨61,
-    of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, false)]))))))) else (if i.val <
-    185 then (if i.val < 154 then (if i.val < 138 then (if i.val < 130 then (if i.val < 126 then
+    of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, false)]))))))
+
+/-- Clause indices `123` through `184` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk2 (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 154 then (if i.val < 138 then (if i.val < 130 then (if i.val < 126 then
     (if i.val < 124 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩,
     false), (⟨123, of_decide_eq_true rfl⟩, true)] else (if i.val < 125 then [(⟨27,
     of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true
@@ -933,7 +942,12 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     [(⟨38, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, false), (⟨85,
     of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true
     rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false),
-    (⟨89, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 216 then (if i.val < 200 then (if
+    (⟨89, of_decide_eq_true rfl⟩, true)]))))))
+
+/-- Clause indices `185` through `246` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk3 (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 216 then (if i.val < 200 then (if
     i.val < 192 then (if i.val < 188 then (if i.val < 186 then [(⟨38, of_decide_eq_true rfl⟩,
     false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] else (if
     i.val < 187 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false),
@@ -1051,8 +1065,12 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] else [(⟨45,
     of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)]) else (if i.val < 246 then
     [(⟨45, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else [(⟨45,
-    of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)])))))))) else (if i.val <
-    371 then (if i.val < 309 then (if i.val < 278 then (if i.val < 262 then (if i.val < 254 then
+    of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)]))))))
+
+/-- Clause indices `247` through `370` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk4 (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 309 then (if i.val < 278 then (if i.val < 262 then (if i.val < 254 then
     (if i.val < 250 then (if i.val < 248 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨50,
     of_decide_eq_true rfl⟩, true)] else (if i.val < 249 then [(⟨45, of_decide_eq_true rfl⟩, false),
     (⟨52, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨64,
@@ -1226,7 +1244,12 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     rfl⟩, true)] else [(⟨75, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)])
     else (if i.val < 370 then [(⟨75, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩,
     true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨140,
-    of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 433 then (if i.val < 402 then (if i.val
+    of_decide_eq_true rfl⟩, true)])))))))
+
+/-- Clause indices `371` through `432` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk5 (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 402 then (if i.val
     < 386 then (if i.val < 378 then (if i.val < 374 then (if i.val < 372 then [(⟨77,
     of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true
     rfl⟩, true)] else (if i.val < 373 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨55,
@@ -1319,7 +1342,12 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     [(⟨27, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨83,
     of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true)] else [(⟨83,
     of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true
-    rfl⟩, true)])))))) else (if i.val < 464 then (if i.val < 448 then (if i.val < 440 then (if
+    rfl⟩, true)]))))))
+
+/-- Clause indices `433` through `494` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk6 (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 464 then (if i.val < 448 then (if i.val < 440 then (if
     i.val < 436 then (if i.val < 434 then [(⟨83, of_decide_eq_true rfl⟩, false), (⟨39,
     of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)] else (if i.val < 435 then
     [(⟨83, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨83,
@@ -1418,8 +1446,12 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)])
     else (if i.val < 494 then [(⟨92, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩,
     false), (⟨64, of_decide_eq_true rfl⟩, true)] else [(⟨92, of_decide_eq_true rfl⟩, false), (⟨100,
-    of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)]))))))))) else (if i.val <
-    743 then (if i.val < 619 then (if i.val < 557 then (if i.val < 526 then (if i.val < 510 then
+    of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)]))))))
+
+/-- Clause indices `495` through `556` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk7 (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 526 then (if i.val < 510 then
     (if i.val < 502 then (if i.val < 498 then (if i.val < 496 then [(⟨92, of_decide_eq_true rfl⟩,
     false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else (if
     i.val < 497 then [(⟨92, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, false),
@@ -1522,7 +1554,12 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     true)]) else (if i.val < 556 then [(⟨106, of_decide_eq_true rfl⟩, false), (⟨82,
     of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] else [(⟨106,
     of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true
-    rfl⟩, true)])))))) else (if i.val < 588 then (if i.val < 572 then (if i.val < 564 then (if
+    rfl⟩, true)]))))))
+
+/-- Clause indices `557` through `618` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk8 (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 588 then (if i.val < 572 then (if i.val < 564 then (if
     i.val < 560 then (if i.val < 558 then [(⟨106, of_decide_eq_true rfl⟩, false), (⟨92,
     of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true
     rfl⟩, true)] else (if i.val < 559 then [(⟨106, of_decide_eq_true rfl⟩, false), (⟨92,
@@ -1616,7 +1653,12 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     rfl⟩, true)] else [(⟨115, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)])
     else (if i.val < 618 then [(⟨115, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩,
     true), (⟨71, of_decide_eq_true rfl⟩, true)] else [(⟨116, of_decide_eq_true rfl⟩, false), (⟨62,
-    of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val <
+    of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]))))))
+
+/-- Clause indices `619` through `742` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk9 (i : Fin 991) : List (Literal 149) :=
+  (if i.val <
     681 then (if i.val < 650 then (if i.val < 634 then (if i.val < 626 then (if i.val < 622 then
     (if i.val < 620 then [(⟨116, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩,
     false)] else (if i.val < 621 then [(⟨116, of_decide_eq_true rfl⟩, false), (⟨135,
@@ -1802,7 +1844,12 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     rfl⟩, true)] else [(⟨138, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)])
     else (if i.val < 742 then [(⟨138, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩,
     true)] else [(⟨138, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩,
-    true)])))))))) else (if i.val < 867 then (if i.val < 805 then (if i.val < 774 then (if i.val <
+    true)])))))))
+
+/-- Clause indices `743` through `866` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk10 (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 805 then (if i.val < 774 then (if i.val <
     758 then (if i.val < 750 then (if i.val < 746 then (if i.val < 744 then [(⟨138,
     of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)] else (if i.val < 745 then
     [(⟨138, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨7,
@@ -1952,7 +1999,12 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨126,
     of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)]) else (if i.val < 866
     then [(⟨126, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨126,
-    of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val <
+    of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)])))))))
+
+/-- Clause indices `867` through `990` of `clauses`. -/
+@[expose]
+noncomputable def clausesChunk11 (i : Fin 991) : List (Literal 149) :=
+  (if i.val <
     929 then (if i.val < 898 then (if i.val < 882 then (if i.val < 874 then (if i.val < 870 then
     (if i.val < 868 then [(⟨126, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩,
     true)] else (if i.val < 869 then [(⟨126, of_decide_eq_true rfl⟩, false), (⟨117,
@@ -2094,6 +2146,44 @@ noncomputable def clauses (i : Fin 991) : List (Literal 149) := (if i.val < 495 
     of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨72,
     of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 990 then
     [(⟨6, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨5,
-    of_decide_eq_true rfl⟩, false), (⟨148, of_decide_eq_true rfl⟩, true)]))))))))))
+    of_decide_eq_true rfl⟩, false), (⟨148, of_decide_eq_true rfl⟩, true)])))))))
+
+/-- The clauses of the encoded Boolean theory, indexed in certificate order. -/
+@[expose]
+noncomputable def clauses (i : Fin 991) : List (Literal 149) :=
+  (if i.val < 495 then
+    (if i.val < 247 then
+      (if i.val < 123 then
+        (if i.val < 61 then
+          clausesChunk0 i
+        else
+          clausesChunk1 i)
+      else
+        (if i.val < 185 then
+          clausesChunk2 i
+        else
+          clausesChunk3 i))
+    else
+      (if i.val < 371 then
+        clausesChunk4 i
+      else
+        (if i.val < 433 then
+          clausesChunk5 i
+        else
+          clausesChunk6 i)))
+  else
+    (if i.val < 743 then
+      (if i.val < 619 then
+        (if i.val < 557 then
+          clausesChunk7 i
+        else
+          clausesChunk8 i)
+      else
+        clausesChunk9 i)
+    else
+      (if i.val < 867 then
+        clausesChunk10 i
+      else
+        clausesChunk11 i)))
 
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Candidates

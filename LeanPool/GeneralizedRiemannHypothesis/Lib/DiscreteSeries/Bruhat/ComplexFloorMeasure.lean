@@ -28,9 +28,9 @@ attribute [-instance] MeasurableSingletonClass.toDiscreteMeasurableSpace
 
 /-- The Gaussian exp(−π Σ_{b<l}(Σ_i |g_{i,e*_b}|² + (Im g_{e_b,e*_b})²)) on G₁, the inner sum
 over the basis indices i of floor (`floorOf`) greater than b. -/
-noncomputable abbrev freeGaussian l (g : 𝔰.G₁) := ‖rexp (-π * ∑ b with b.1 < l,
+noncomputable abbrev freeGaussian l (g : 𝔰.G₁) := ‖rexp (-π * ∑ b with b.val < l,
   let w :=
-    g.1.1 *ᵥ Pi.single (eStar b) 1; ∑ i with b < floorOf i, ‖w i‖ ^ 2 + (w (.inl b)).im ^ 2)‖ₑ
+    g.val.val *ᵥ Pi.single (eStar b) 1; ∑ i with b < floorOf i, ‖w i‖ ^ 2 + (w (.inl b)).im ^ 2)‖ₑ
 
 lemma lintegral_freeGaussian_ascConv {l} (hl : l ≤ 𝔰.ϱ) : ∫⁻ ν : 𝔰.G₁,
   freeGaussian l ν ∂ascConv Place.heisenbergMeasure l = 1 := by
@@ -53,11 +53,12 @@ lemma lintegral_freeGaussian_ascConv {l} (hl : l ≤ 𝔰.ϱ) : ∫⁻ ν : 𝔰
 private lemma freeGaussian_inverse (y : 𝔰.G₁) :
     freeGaussian 𝔰.ϱ y⁻¹ =
       ‖rexp (-π * ((∑ i : Fin 𝔰.ϱ × 𝔰.BesselIndex with IsFreeEntry i,
-        ‖y.1.1.toRows₁ i.1 i.2‖ ^ 2) + ∑ a : Fin 𝔰.ϱ, (y.1.1 (.inl a) (eStar a)).im ^ 2))‖ₑ := by
-  have entry (i j : 𝔰.BesselIndex) : y⁻¹.1.1 i j =
-      ∑ k, (∑ l, 𝔰.J₁ i l * (y.1.1ᴴ) l k) * 𝔰.J₁ k j := by
+        ‖y.val.val.toRows₁ i.1 i.2‖ ^ 2) + ∑ a : Fin 𝔰.ϱ,
+        (y.val.val (.inl a) (eStar a)).im ^ 2))‖ₑ := by
+  have entry (i j : 𝔰.BesselIndex) : y⁻¹.val.val i j =
+      ∑ k, (∑ l, 𝔰.J₁ i l * (y.val.valᴴ) l k) * 𝔰.J₁ k j := by
     calc
-      _ = (𝔰.J₁ * y.1.1ᴴ * 𝔰.J₁) i j :=
+      _ = (𝔰.J₁ * y.val.valᴴ * 𝔰.J₁) i j :=
         congrFun₂ (U.coe_inv IsHermInvolution.mul_self y) i j
       _ = _ := by simp only [Matrix.mul_apply]
   simp only [freeGaussian, mulVec_single, MulOpposite.op_one, one_smul, Matrix.col, transpose_apply]
@@ -74,7 +75,7 @@ measure. -/
 lemma ascConv_heisenbergMeasure_eq_besselHaar : ascConv Place.heisenbergMeasure 𝔰.ϱ =
   𝔰.besselHaar.map .val := ext_of_lintegral _ fun f hf ↦ by
   trans ∫⁻ y, ∫⁻ x,
-    freeGaussian 𝔰.ϱ (y⁻¹.1 * x) * f y ∂ascConv complexPlace.heisenbergMeasure 𝔰.ϱ ∂𝔰.besselHaar
+    freeGaussian 𝔰.ϱ (y⁻¹.val * x) * f y ∂ascConv complexPlace.heisenbergMeasure 𝔰.ϱ ∂𝔰.besselHaar
   on_goal 1 =>
     rw [eq_comm, lintegral_lintegral_swap, lintegral_congr_of_ae_imp ae_ascConv_mem_unipotentBelow
       (lintegral_mul_left_eq_self _ ⟨·, unipotentBelow_le_besselU ·⟩ |>.symm.trans (by aesop)),
@@ -89,21 +90,21 @@ lemma ascConv_heisenbergMeasure_eq_besselHaar : ascConv Place.heisenbergMeasure 
         freeEntries_apply_fst, freeEntries_apply_snd, neg_mul, one_mul]
   rw [freeGaussian_inverse]
   have entries :
-      (∑ i : Fin 𝔰.ϱ × 𝔰.BesselIndex with IsFreeEntry i, ‖y.1.1.1.toRows₁ i.1 i.2‖ ^ 2) =
-        ∑ i : Subtype (IsFreeEntry (𝔰 := 𝔰)), ‖y.1.1.1 (.inl i.1.1) i.1.2‖ ^ 2 := by
+      (∑ i : Fin 𝔰.ϱ × 𝔰.BesselIndex with IsFreeEntry i, ‖y.val.val.val.toRows₁ i.1 i.2‖ ^ 2) =
+        ∑ i : Subtype (IsFreeEntry (𝔰 := 𝔰)), ‖y.val.val.val (.inl i.val.1) i.val.2‖ ^ 2 := by
     rw [← sum_subtype_eq_sum_filter, subtype_univ]
     rfl
   erw [entries, neg_mul]
   have hy : (y : 𝔰.G₁) ∈ unipotentBelow 𝔰.ϱ := by
     rw [unipotentBelow_eq_besselU le_rfl]
-    exact y.2
+    exact y.property
   let η : Measure 𝔰.G₁ := ascConv Place.heisenbergMeasure 𝔰.ϱ
   let weight := ‖rexp (-(π * (∑ i : Subtype (IsFreeEntry (𝔰 := 𝔰)),
-    ‖y.1.1.1 (.inl i.1.1) i.1.2‖ ^ 2 + ∑ a, (y.1.1.1 (.inl a) (eStar a)).im ^ 2)))‖ₑ
-  have invariant : (∫⁻ x, f (x * y.1) ∂η) = ∫⁻ x, f x ∂η :=
+    ‖y.val.val.val (.inl i.val.1) i.val.2‖ ^ 2 + ∑ a, (y.val.val.val (.inl a) (eStar a)).im ^ 2)))‖ₑ
+  have invariant : (∫⁻ x, f (x * y.val) ∂η) = ∫⁻ x, f x ∂η :=
     (lintegral_mconv_dirac f).symm.trans
       (congrArg (lintegral · f) (ascConv_heisenbergMeasure_invariant hy).1)
-  exact (lintegral_const_mul (μ := η) weight (f := fun x ↦ f (x * y.1)) (by fun_prop)).trans
+  exact (lintegral_const_mul (μ := η) weight (f := fun x ↦ f (x * y.val)) (by fun_prop)).trans
     (congrArg (weight * ·) invariant)
 
 lemma exists_chart_ascConv_cellLaw j : ∃ g : (Fin j → ℂ) → 𝔰.G₁, Measurable g ∧ (∀ p : ℕ → ℂˣ, j ≤

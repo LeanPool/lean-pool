@@ -27,11 +27,11 @@ compact-open continuity argument supplies a detail in the real-time transfer
 implicit after DOV Definition 10.1 (DOV `D:directed-landscape`). -/
 theorem continuous_continuumLandscapeSlab_endpoints (g : C(X, ℝ)) :
     Continuous (fun p : {p : ℝ × ℝ // p.1 < p.2} =>
-      continuumLandscapeSlab p.1.1 p.1.2 p.2 g) := by
+      continuumLandscapeSlab p.val.1 p.val.2 p.property g) := by
   -- The uncurried map evaluates g at the continuously varying strict-time point.
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun q : {p : ℝ × ℝ // p.1 < p.2} × (ℝ × ℝ) =>
-    g (continuumMetricPoint q.2.1 q.2.2 q.1.1.1 q.1.1.2 q.1.2))
+    g (continuumMetricPoint q.2.1 q.2.2 q.1.val.1 q.1.val.2 q.1.property))
   apply g.continuous.comp
   unfold continuumMetricPoint
   apply Continuous.subtype_mk
@@ -40,23 +40,23 @@ theorem continuous_continuumLandscapeSlab_endpoints (g : C(X, ℝ)) :
   fin_cases j
   · exact continuous_fst.comp continuous_snd
   · exact continuous_snd.comp continuous_snd
-  · exact continuous_fst.comp (continuous_subtype_val.comp continuous_fst)
-  · exact continuous_snd.comp (continuous_subtype_val.comp continuous_fst)
+  · exact continuous_fst.comp (continuous_subtypeVal.comp continuous_fst)
+  · exact continuous_snd.comp (continuous_subtypeVal.comp continuous_fst)
 
 /-- Scaling a fixed spatial sheet varies continuously with positive duration.
 This compact-open continuity argument supplies a detail in the real-time
 marginal transfer implicit after DOV Definition 10.1 (DOV `D:directed-landscape`). -/
 theorem continuous_continuumLandscapeScaleSheet_duration (f : C(ℝ × ℝ, ℝ)) :
-    Continuous (fun d : {d : ℝ // 0 < d} => continuumLandscapeScaleSheet d.1 d.2 f) := by
+    Continuous (fun d : {d : ℝ // 0 < d} => continuumLandscapeScaleSheet d.val d.property f) := by
   -- Positive durations keep both real-power factors continuous.
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun q : {d : ℝ // 0 < d} × (ℝ × ℝ) =>
-    q.1.1 ^ ((1 : ℝ) / 3) * f
-      (q.2.1 * q.1.1 ^ (-(2 : ℝ) / 3), q.2.2 * q.1.1 ^ (-(2 : ℝ) / 3)))
-  have hd : Continuous (fun q : {d : ℝ // 0 < d} × (ℝ × ℝ) => q.1.1) :=
-    continuous_subtype_val.comp continuous_fst
-  have hp (r : ℝ) : Continuous (fun q : {d : ℝ // 0 < d} × (ℝ × ℝ) => q.1.1 ^ r) :=
-    hd.rpow_const (fun q => Or.inl (ne_of_gt q.1.2))
+    q.1.val ^ ((1 : ℝ) / 3) * f
+      (q.2.1 * q.1.val ^ (-(2 : ℝ) / 3), q.2.2 * q.1.val ^ (-(2 : ℝ) / 3)))
+  have hd : Continuous (fun q : {d : ℝ // 0 < d} × (ℝ × ℝ) => q.1.val) :=
+    continuous_subtypeVal.comp continuous_fst
+  have hp (r : ℝ) : Continuous (fun q : {d : ℝ // 0 < d} × (ℝ × ℝ) => q.1.val ^ r) :=
+    hd.rpow_const (fun q => Or.inl (ne_of_gt q.1.property))
   exact (hp _).mul (f.continuous.comp
     ((continuous_fst.comp continuous_snd |>.mul (hp _)).prodMk
       (continuous_snd.comp continuous_snd |>.mul (hp _))))
@@ -188,22 +188,22 @@ private noncomputable def floorDyadicClock (n : ℕ) (t : ℝ) : DyadicClock :=
   ⟨(⌊(2 : ℝ) ^ n * t⌋ : ℝ) / (2 : ℝ) ^ n, ⟨n, dyadicClock_floor_mem n t⟩⟩
 
 private theorem measurable_slab (p : Endpoints) :
-    Measurable (continuumLandscapeSlab p.1.1 p.1.2 p.2) := by
+    Measurable (continuumLandscapeSlab p.val.1 p.val.2 p.property) := by
   unfold continuumLandscapeSlab
   exact (ContinuousMap.continuous_precomp _).measurable
 
 private theorem measurable_scaleSheet (d : Duration) :
-    Measurable (continuumLandscapeScaleSheet d.1 d.2) := by
+    Measurable (continuumLandscapeScaleSheet d.val d.property) := by
   unfold continuumLandscapeScaleSheet
-  exact ((continuous_const_smul (d.1 ^ ((1 : ℝ) / 3))).comp
+  exact ((continuous_const_smul (d.val ^ ((1 : ℝ) / 3))).comp
     (ContinuousMap.continuous_precomp _)).measurable
 
 private theorem tendsto_slab_map (Q : ProbabilityMeasure C(X, ℝ))
     (p : ℕ → Endpoints) (q : Endpoints) (hp : Tendsto p atTop (𝓝 q)) :
-    Tendsto (fun n => Q.map (continuumLandscapeSlab (p n).1.1 (p n).1.2 (p n).2))
-      atTop (𝓝 (Q.map (continuumLandscapeSlab q.1.1 q.1.2 q.2))) := by
+    Tendsto (fun n => Q.map (continuumLandscapeSlab (p n).val.1 (p n).val.2 (p n).property))
+      atTop (𝓝 (Q.map (continuumLandscapeSlab q.val.1 q.val.2 q.property))) := by
   -- Whole slabs converge sample by sample in the compact-open topology.
-  let F (r : Endpoints) : C(X, ℝ) → Sheet := continuumLandscapeSlab r.1.1 r.1.2 r.2
+  let F (r : Endpoints) : C(X, ℝ) → Sheet := continuumLandscapeSlab r.val.1 r.val.2 r.property
   change Tendsto (fun n => Q.map (F (p n))) atTop (𝓝 (Q.map (F q)))
   have h : TendstoInDistribution (fun n => F (p n)) atTop (F q)
       (fun _ => Q.toMeasure) Q.toMeasure :=
@@ -215,10 +215,10 @@ private theorem tendsto_slab_map (Q : ProbabilityMeasure C(X, ℝ))
 
 private theorem tendsto_scaleSheet_map (σ : ProbabilityMeasure Sheet)
     (d : ℕ → Duration) (e : Duration) (hd : Tendsto d atTop (𝓝 e)) :
-    Tendsto (fun n => σ.map (continuumLandscapeScaleSheet (d n).1 (d n).2))
-      atTop (𝓝 (σ.map (continuumLandscapeScaleSheet e.1 e.2))) := by
+    Tendsto (fun n => σ.map (continuumLandscapeScaleSheet (d n).val (d n).property))
+      atTop (𝓝 (σ.map (continuumLandscapeScaleSheet e.val e.property))) := by
   -- Scaling a sample sheet is continuous at the limiting positive duration.
-  let S (r : Duration) : Sheet → Sheet := continuumLandscapeScaleSheet r.1 r.2
+  let S (r : Duration) : Sheet → Sheet := continuumLandscapeScaleSheet r.val r.property
   change Tendsto (fun n => σ.map (S (d n))) atTop (𝓝 (σ.map (S e)))
   have h : TendstoInDistribution (fun n => S (d n)) atTop (S e)
       (fun _ => σ.toMeasure) σ.toMeasure :=
@@ -232,15 +232,17 @@ private theorem dyadic_slab_map_eq (σ : ProbabilityMeasure Sheet)
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P)
     (G : DyadicLandscape → C(X, ℝ)) (hG : Measurable G)
     (hAgree : ∀ᵐ f ∂P.toMeasure, ∀ I : DyadicInterval,
-      continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f) = f I)
+      continuumLandscapeSlab I.val.1.val I.val.2.val I.property (G f) = f I)
     (I : DyadicInterval) :
-    (P.map G).map (continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2) =
-      σ.map (continuumLandscapeScaleSheet (I.1.2.1 - I.1.1.1) (sub_pos.mpr I.2)) := by
-  let p : Endpoints := ⟨(I.1.1.1, I.1.2.1), I.2⟩
-  let F : C(X, ℝ) → Sheet := continuumLandscapeSlab p.1.1 p.1.2 p.2
+    (P.map G).map (continuumLandscapeSlab I.val.1.val I.val.2.val I.property) =
+      σ.map (continuumLandscapeScaleSheet (I.val.2.val - I.val.1.val)
+          (sub_pos.mpr I.property)) := by
+  let p : Endpoints := ⟨(I.val.1.val, I.val.2.val), I.property⟩
+  let F : C(X, ℝ) → Sheet := continuumLandscapeSlab p.val.1 p.val.2 p.property
   apply ProbabilityMeasure.toMeasure_injective
   change (P.toMeasure.map G).map F =
-    σ.toMeasure.map (continuumLandscapeScaleSheet (I.1.2.1 - I.1.1.1) (sub_pos.mpr I.2))
+    σ.toMeasure.map (continuumLandscapeScaleSheet (I.val.2.val - I.val.1.val)
+        (sub_pos.mpr I.property))
   -- Agreement identifies the pushed-forward slab with the original dyadic coordinate.
   calc
     (P.toMeasure.map G).map F = P.toMeasure.map (F ∘ G) :=
@@ -257,7 +259,7 @@ theorem continuumLandscapeSlab_map_of_dyadicLaw (σ : ProbabilityMeasure Sheet)
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P)
     (G : DyadicLandscape → C(X, ℝ)) (hG : Measurable G)
     (hAgree : ∀ᵐ f ∂P.toMeasure, ∀ I : DyadicInterval,
-      continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f) = f I) :
+      continuumLandscapeSlab I.val.1.val I.val.2.val I.property (G f) = f I) :
     ∀ (t s : ℝ) (hts : t < s),
       (P.map G).toMeasure.map (continuumLandscapeSlab t s hts) =
         σ.toMeasure.map (continuumLandscapeScaleSheet (s - t) (sub_pos.mpr hts)) := by
@@ -266,11 +268,11 @@ theorem continuumLandscapeSlab_map_of_dyadicLaw (σ : ProbabilityMeasure Sheet)
   obtain ⟨N, hN⟩ := eventually_atTop.mp
     ((tendsto_dyadicClock_floor t).eventually_lt (tendsto_dyadicClock_floor s) hts)
   let hstrict (n : ℕ) :
-      (floorDyadicClock (n + N) t).1 < (floorDyadicClock (n + N) s).1 :=
+      (floorDyadicClock (n + N) t).val < (floorDyadicClock (n + N) s).val :=
     hN (n + N) (Nat.le_add_left N n)
   let I (n : ℕ) : DyadicInterval :=
     ⟨(floorDyadicClock (n + N) t, floorDyadicClock (n + N) s), hstrict n⟩
-  let p (n : ℕ) : Endpoints := ⟨((I n).1.1.1, (I n).1.2.1), (I n).2⟩
+  let p (n : ℕ) : Endpoints := ⟨((I n).val.1.val, (I n).val.2.val), (I n).property⟩
   let q : Endpoints := ⟨(t, s), hts⟩
   have hp : Tendsto p atTop (𝓝 q) := by
     apply tendsto_subtype_rng.mpr
@@ -278,16 +280,16 @@ theorem continuumLandscapeSlab_map_of_dyadicLaw (σ : ProbabilityMeasure Sheet)
       ((tendsto_dyadicClock_floor s).comp (tendsto_add_atTop_nat N))
   -- The duration is the difference of the same endpoints and stays positive.
   let duration (r : Endpoints) : Duration :=
-    ⟨r.1.2 - r.1.1, sub_pos.mpr r.2⟩
+    ⟨r.val.2 - r.val.1, sub_pos.mpr r.property⟩
   have hc : Continuous duration := by
     apply Continuous.subtype_mk
-    exact (continuous_snd.comp continuous_subtype_val).sub
-      (continuous_fst.comp continuous_subtype_val)
+    exact (continuous_snd.comp continuous_subtypeVal).sub
+      (continuous_fst.comp continuous_subtypeVal)
   let Q : ProbabilityMeasure C(X, ℝ) := P.map G
   let A (n : ℕ) : ProbabilityMeasure Sheet :=
-    Q.map (continuumLandscapeSlab (p n).1.1 (p n).1.2 (p n).2)
+    Q.map (continuumLandscapeSlab (p n).val.1 (p n).val.2 (p n).property)
   let B (n : ℕ) : ProbabilityMeasure Sheet :=
-    σ.map (continuumLandscapeScaleSheet (duration (p n)).1 (duration (p n)).2)
+    σ.map (continuumLandscapeScaleSheet (duration (p n)).val (duration (p n)).property)
   let L : ProbabilityMeasure Sheet := Q.map (continuumLandscapeSlab t s hts)
   let R : ProbabilityMeasure Sheet :=
     σ.map (continuumLandscapeScaleSheet (s - t) (sub_pos.mpr hts))
@@ -322,7 +324,7 @@ theorem continuumLandscapeSlabs_independent_of_dyadicLaw (σ : ProbabilityMeasur
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P)
     (G : DyadicLandscape → C(X, ℝ)) (hG : Measurable G)
     (hAgree : ∀ᵐ f ∂P.toMeasure, ∀ I : DyadicInterval,
-      continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f) = f I) :
+      continuumLandscapeSlab I.val.1.val I.val.2.val I.property (G f) = f I) :
     ∀ (k : ℕ) (t s : Fin k → ℝ) (hts : ∀ i, t i < s i),
       (∀ i j, i ≠ j → s i ≤ t j ∨ s j ≤ t i) →
       iIndepFun (fun i g => continuumLandscapeSlab (t i) (s i) (hts i) g)
@@ -331,23 +333,24 @@ theorem continuumLandscapeSlabs_independent_of_dyadicLaw (σ : ProbabilityMeasur
   -- One shift and one floor at each resolution work for the entire family.
   obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_dyadicClock_floor_strict k t s hts)
   let hstrict (n : ℕ) (i : Fin k) :
-      (floorDyadicClock (n + N) (t i)).1 < (floorDyadicClock (n + N) (s i)).1 :=
+      (floorDyadicClock (n + N) (t i)).val < (floorDyadicClock (n + N) (s i)).val :=
     hN (n + N) (Nat.le_add_left N n) i
   let I (n : ℕ) (i : Fin k) : DyadicInterval :=
     ⟨(floorDyadicClock (n + N) (t i), floorDyadicClock (n + N) (s i)), hstrict n i⟩
-  let p (n : ℕ) (i : Fin k) : Endpoints := ⟨((I n i).1.1.1, (I n i).1.2.1), (I n i).2⟩
+  let p (n : ℕ) (i : Fin k) : Endpoints := ⟨((I n i).val.1.val, (I n i).val.2.val),
+      (I n i).property⟩
   let q (i : Fin k) : Endpoints := ⟨(t i, s i), hts i⟩
   have hp (i : Fin k) : Tendsto (fun n => p n i) atTop (𝓝 (q i)) := by
     apply tendsto_subtype_rng.mpr
     exact ((tendsto_dyadicClock_floor (t i)).comp (tendsto_add_atTop_nat N)).prodMk_nhds
       ((tendsto_dyadicClock_floor (s i)).comp (tendsto_add_atTop_nat N))
   have hsepI (n : ℕ) (i j : Fin k) (hij : i ≠ j) :
-      (I n i).1.2.1 ≤ (I n j).1.1.1 ∨ (I n j).1.2.1 ≤ (I n i).1.1.1 :=
+      (I n i).val.2.val ≤ (I n j).val.1.val ∨ (I n j).val.2.val ≤ (I n i).val.1.val :=
     (hsep i j hij).imp (fun h => dyadicClock_floor_mono (n + N) h)
       (fun h => dyadicClock_floor_mono (n + N) h)
   let Q : ProbabilityMeasure C(X, ℝ) := P.map G
   let F (r : Fin k → Endpoints) (g : C(X, ℝ)) (i : Fin k) : Sheet :=
-    continuumLandscapeSlab (r i).1.1 (r i).1.2 (r i).2 g
+    continuumLandscapeSlab (r i).val.1 (r i).val.2 (r i).property g
   have hF (r : Fin k → Endpoints) : Measurable (F r) :=
     Measurable.of_eval fun i => measurable_slab (r i)
   -- Agreement transfers independence from the dyadic coordinates to each approximating family.

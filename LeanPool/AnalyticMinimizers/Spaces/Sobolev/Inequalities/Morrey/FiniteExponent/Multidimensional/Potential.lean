@@ -173,11 +173,11 @@ private theorem lintegral_enorm_sub_center_le_radial_fderiv
           ∂Measure.volumeIoiPow (n - 1) ∂volume.toSphere := by
         refine lintegral_mono fun θ ↦ lintegral_mono fun r ↦ ?_
         by_cases hrS : (r : ℝ) < S
-        · rw [Set.indicator_of_mem ((smul_sphere_mem_ball_iff θ r.2.le S).2 hrS),
+        · rw [Set.indicator_of_mem ((smul_sphere_mem_ball_iff θ r.property.le S).2 hrS),
             Set.indicator_of_mem (show r ∈ Set.Iio Sr from hrS), restrict_Ioo_eq_restrict_Icc]
-          exact (enorm_sub_le_lintegral_fderiv_ray u hu x θ r r.2.le).trans
+          exact (enorm_sub_le_lintegral_fderiv_ray u hu x θ r r.property.le).trans
             (lintegral_mono_set (Set.Icc_subset_Icc_right hrS.le))
-        · rw [Set.indicator_of_notMem (mt (smul_sphere_mem_ball_iff θ r.2.le S).1 hrS)]
+        · rw [Set.indicator_of_notMem (mt (smul_sphere_mem_ball_iff θ r.property.le S).1 hrS)]
           exact zero_le
     _ = _ := by
         simp_rw [lintegral_indicator_const measurableSet_Iio, hmass]
@@ -213,7 +213,7 @@ private theorem lintegral_volumeIoiPow_mul_morreyKernel_ray
     ring
   rw [Measure.volumeIoiPow, lintegral_withDensity_eq_lintegral_mul]
   rotate_left
-  · exact (measurable_subtype_coe.pow_const _).ennreal_ofReal
+  · exact (measurable_subtypeVal.pow_const _).ennreal_ofReal
   · exact (hK.indicator measurableSet_ball).comp (by fun_prop)
   let H : ℝ → ℝ≥0∞ := fun s ↦ ENNReal.ofReal (s ^ (n - 1)) *
     (Metric.ball (0 : ℝ^n) S).indicator (fun w ↦ G ‖w‖ * morreyKernel (0 : ℝ^n) w)
@@ -263,7 +263,7 @@ private theorem lintegral_sphere_radial_fderiv_eq_morreyPotential
     (G := fun r ↦ ‖fderiv ℝ u (x + r • (θ : ℝ^n))‖ₑ) (hDu.comp (by fun_prop)).measurable S]
   refine lintegral_congr fun r ↦ ?_
   by_cases hrS : (r : ℝ) • (θ : ℝ^n) ∈ Metric.ball (0 : ℝ^n) S
-  · simp only [Set.indicator_of_mem hrS, norm_smul_sphere θ r.2.le]
+  · simp only [Set.indicator_of_mem hrS, norm_smul_sphere θ r.property.le]
   · simp only [Set.indicator_of_notMem hrS]
 
 /-- Centered-ball oscillation estimate in Riesz-potential form. -/

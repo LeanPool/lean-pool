@@ -10,6 +10,7 @@ public import LeanPool.BollobasNikiforov.CP.Basic
 import LeanPool.BollobasNikiforov.CP.Closed
 import LeanPool.BollobasNikiforov.M.GammaZero
 import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Data.Fin.Tuple.Sort
 
 /-!
 # Completely positivity of `M` on a right-angle planar cone

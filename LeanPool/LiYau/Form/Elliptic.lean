@@ -9,6 +9,7 @@ Authors: Fabrice Baudoin
 module
 
 public import LeanPool.LiYau.Form.Weak
+import Mathlib.Topology.Baire.CompleteMetrizable
 
 /-! # Local iterates of the weak Laplacian
 
@@ -90,7 +91,7 @@ lemma chain_bound {V : Set X} (hv : IsOpen V) (hk : IsCompact (closure V))
     intro f a hf ht
     have hj : Tendsto (fun i => D.j ((f i).val 0)) atTop (𝓝 (D.j (a.val 0))) :=
       (D.j.continuous.tendsto _).comp ((continuous_apply 0).continuousAt.tendsto.comp
-        (continuous_subtype_val.continuousAt.tendsto.comp ht))
+        (continuous_subtypeVal.continuousAt.tendsto.comp ht))
     obtain ⟨p,_,hp⟩ := (tendstoInMeasure_of_tendsto_Lp hj).exists_seq_tendsto_ae
     have sub := subset_closure.trans hs
     have hle : ∀ᵐ x ∂μ.restrict V, |E a x| ≤ n := by

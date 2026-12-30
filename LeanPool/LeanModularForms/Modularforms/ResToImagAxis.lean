@@ -29,7 +29,7 @@ Restrict a function `F : ℍ → ℂ` to the positive imaginary axis, i.e. `t �
 If $t \le 0$, then `F (I * t)` is not defined, and we return `0` in that case.
 -/
 noncomputable def ResToImagAxis (F : ℍ → ℂ) : ℝ → ℂ :=
-  fun t => if ht : 0 < t then F ⟨(I * t), by simp [ht]⟩ else 0
+  fun t => if ht : 0 < t then F ⟨(I * t), ht.trans_eq (Complex.I_mul_im t).symm⟩ else 0
 
 namespace Function
 

@@ -6,7 +6,7 @@ Authors: C. Vuong
 module
 
 public import LeanPool.StochasticAnalysisToolkit.OptionalSampling
-import LeanPool.StochasticAnalysisToolkit.TauCetiBackports
+import TauCeti.Probability.Process.Stopping
 
 /-!
 # The class $`\mathcal M`$ characterised by expectations at stopping times
@@ -101,7 +101,7 @@ stopping time. -/
 private theorem isStoppingTime_piecewise_coe_top {t : ℝ≥0} {A : Set Ω} [DecidablePred (· ∈ A)]
     (hA : MeasurableSet[𝓕 t] A) :
     IsStoppingTime 𝓕 (A.piecewise (fun _ ↦ (t : WithTop ℝ≥0)) fun _ ↦ ⊤) :=
-  (isStoppingTime_const 𝓕 t).piecewise_of_le (TauCetiBackports.MeasureTheory.isStoppingTime_top 𝓕)
+  (isStoppingTime_const 𝓕 t).piecewise_of_le (MeasureTheory.isStoppingTime_top 𝓕)
     (fun _ ↦ le_rfl) (fun _ ↦ le_top) hA
 
 /-- **Jacod (1979), proof of Lemma 1.20**: if $`X_t`$ and the terminal variable `ξ` are integrable
@@ -117,7 +117,7 @@ theorem ae_eq_condExp_of_integral_stoppedValueTerminal [SigmaFiniteFiltration μ
     (fun A hA _ ↦ ?_) (hadp t).aestronglyMeasurable
   have hAm := 𝓕.le t A hA
   have h := (heq _ (isStoppingTime_piecewise_coe_top hA)).trans
-    (heq _ (TauCetiBackports.MeasureTheory.isStoppingTime_top 𝓕)).symm
+    (heq _ (MeasureTheory.isStoppingTime_top 𝓕)).symm
   rw [stoppedValueTerminal_piecewise_coe_top, stoppedValueTerminal_top,
     integral_piecewise hAm (hX t).integrableOn hξ.integrableOn, ← integral_add_compl hAm hξ]
     at h
@@ -166,7 +166,7 @@ private theorem integrable_of_forall_integrable_stoppedValueTerminal
     (h : ∀ τ, IsStoppingTime 𝓕 τ → Integrable (stoppedValueTerminal X ξ τ) μ) :
     (∀ t, Integrable (X t) μ) ∧ Integrable ξ μ :=
   ⟨fun t ↦ h _ (isStoppingTime_const 𝓕 t),
-    h _ (TauCetiBackports.MeasureTheory.isStoppingTime_top 𝓕)⟩
+    h _ (MeasureTheory.isStoppingTime_top 𝓕)⟩
 
 variable [IsFiniteMeasure μ]
 

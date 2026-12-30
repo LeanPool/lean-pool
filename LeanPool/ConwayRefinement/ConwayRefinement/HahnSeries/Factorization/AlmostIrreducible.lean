@@ -121,9 +121,10 @@ theorem IsAlmostIrreducible.irreducible_of_not_isUnit_of_realSupportSup_eq_zero
 
 /-- A series with strictly negative real support supremum is not irreducible. This is the final
 assertion of LM24, Remark 6.5.1. -/
-theorem not_irreducible_of_realSupportSup_lt_zero [DivisibleBy H ℤ]
+theorem not_irreducible_of_realSupportSup_lt_zero [IsDivisibleBy H ℤ]
     {b : Nonpositive H K} (hbSup : realSupportSup H b < 0) : ¬Irreducible b := by
-  let : DivisibleBy H ℕ := AddGroup.divisibleByNatOfDivisibleByInt H
+  let : IsDivisibleBy H ℕ :=
+    (AddGroup.isDivisibleBy_int_iff_isDivisibleBy_nat (A := H)).mp inferInstance
   intro hbIrreducible
   have hbNe : b ≠ 0 := hbIrreducible.ne_zero
   have hbSupNeBot : realSupportSup H b ≠ ⊥ := by
@@ -145,8 +146,7 @@ theorem not_irreducible_of_realSupportSup_lt_zero [DivisibleBy H ℤ]
   obtain ⟨_, ⟨y, hySupport, rfl⟩, hyLower⟩ := htwoSNotUpper
   have hyUpper : (y : ℝ) ≤ s := hlub.1 ⟨y, hySupport, rfl⟩
   have hyNeg : (y : ℝ) < 0 := hyUpper.trans_lt hsNeg
-  let x : H := DivisibleBy.div y (2 : ℕ)
-  have htwoX : 2 • x = y := DivisibleBy.div_cancel y (by norm_num)
+  obtain ⟨x, htwoX⟩ := IsDivisibleBy.exists_div y (by norm_num : (2 : ℕ) ≠ 0)
   have htwoXReal : (x : ℝ) + x = y := by
     exact_mod_cast (by simpa [two_nsmul] using htwoX)
   have hsLtX : s < (x : ℝ) := by linarith

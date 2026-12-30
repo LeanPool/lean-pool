@@ -280,9 +280,9 @@ theorem exists_chord_side (hT : IsClosedSurface T) {Δ E β : Set T}
   have hbdj : ∀ {X}, X ⊆ discInt E \ β → Disjoint X (discBd Δ) := fun hX ↦
     disjoint_left.2 fun x hx hb ↦ (hX hx).2 (hoff ⟨(hX hx).1, hb⟩)
   obtain ⟨f, hf0, hf1⟩ := hl
-  let b : T := (f (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)).1
-  have hbβ : b ∈ β := (f _).2
-  have hb_ne : ∀ {r : unitInterval}, r ≠ ⟨1 / 2, by norm_num, by norm_num⟩ → (f r).1 ≠ b
+  let b : T := (f (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)).val
+  have hbβ : b ∈ β := (f _).property
+  have hb_ne : ∀ {r : unitInterval}, r ≠ ⟨1 / 2, by norm_num, by norm_num⟩ → (f r).val ≠ b
     := fun hr he ↦ hr (f.injective (Subtype.ext he))
   have hbs : b ≠ s := fun he ↦ hb_ne (r := 0) (fun h ↦ by have := congrArg Subtype.val h; norm_num
     at this) (hf0.trans he.symm)
@@ -451,8 +451,8 @@ theorem oArc_inter_isPathConnected {F P Q : Set T} (hF : IsOArc F) {w : T} (hw :
   classical
   obtain ⟨φ⟩ := hF
   set c : Circle := φ.symm ⟨w, hw⟩ with hc
-  let E : ℝ → T := fun t ↦ (φ (c * Circle.exp (t + Real.pi))).1
-  have hEc : Continuous E := continuous_subtype_val.comp (φ.continuous.comp (continuous_const.mul
+  let E : ℝ → T := fun t ↦ (φ (c * Circle.exp (t + Real.pi))).val
+  have hEc : Continuous E := continuous_subtypeVal.comp (φ.continuous.comp (continuous_const.mul
     (Circle.exp.continuous.comp (continuous_id.add continuous_const))))
   let g : T → Circle := fun x ↦ if h : x ∈ F then φ.symm ⟨x, h⟩ else 1
   have hg : ∀ {x} (h : x ∈ F), g x = φ.symm ⟨x, h⟩ := fun {x} h ↦ dite_eq_left h
@@ -500,7 +500,7 @@ theorem oArc_inter_isPathConnected {F P Q : Set T} (hF : IsOArc F) {w : T} (hw :
       rw [h₁]
       simp
     refine ⟨?_, ?_⟩
-    · change (φ (c * Circle.exp (G x + Real.pi))).1 = x
+    · change (φ (c * Circle.exp (G x + Real.pi))).val = x
       have hcz : c * (z / c) = z := by rw [mul_comm, div_mul_cancel]
       rw [hexp, hcz]
       simp [hz]
@@ -511,12 +511,12 @@ theorem oArc_inter_isPathConnected {F P Q : Set T} (hF : IsOArc F) {w : T} (hw :
   have hgc : ContinuousOn g F := by
     rw [continuousOn_iff_continuous_domRestrict]
     refine φ.symm.continuous.congr fun x ↦ ?_
-    change φ.symm x = g x.1
-    rw [hg x.2]
+    change φ.symm x = g x.val
+    rw [hg x.property]
   have hGc : ContinuousOn G (F \ {w}) := by
     intro x hx
     have h₁ : ContinuousWithinAt f (F \ {w}) x :=
-      ((continuous_subtype_val.continuousWithinAt.comp ((hgc x hx.1).mono sdiff_subset)
+      ((continuous_subtypeVal.continuousWithinAt.comp ((hgc x hx.1).mono sdiff_subset)
         (mapsTo_univ _ _)).div_const _).neg
     have h₂ : f x ∈ Complex.slitPlane := by
       change -(((g x : Circle) : ℂ) / (c : ℂ)) ∈ _
@@ -626,9 +626,10 @@ theorem injOn_of_outside (hS : IsSurface S) (cap : IsCappedSurface S Shat) (hY :
   have hmeet : ∀ {w}, w ∈ connectedComponent y → ψ w = x → ((ψ ⁻¹' C) ∩ U w).Nonempty := by
     intro w hw hwx
     have hS₁ := hfrag.isSurface
-    have hcv : Continuous fun z : connectedComponent y ↦ ψ z.1 := hfrag.continuous_ψ
-    let G₁ : Set (connectedComponent y) := Subtype.val ⁻¹' U w ∩ (fun z ↦ ψ z.1) ⁻¹' (cap.emb ⁻¹' O)
-    have hG₁ : IsOpen G₁ := ((hU w).2.preimage continuous_subtype_val).inter (hOo.preimage
+    have hcv : Continuous fun z : connectedComponent y ↦ ψ z.val := hfrag.continuous_ψ
+    let G₁ : Set (connectedComponent y) :=
+        Subtype.val ⁻¹' U w ∩ (fun z ↦ ψ z.val) ⁻¹' (cap.emb ⁻¹' O)
+    have hG₁ : IsOpen G₁ := ((hU w).2.preimage continuous_subtypeVal).inter (hOo.preimage
       (cap.isEmbedding.continuous.comp hcv))
     have hwG : (⟨w, hw⟩ : connectedComponent y) ∈ G₁ := ⟨(hU w).1, by
       change cap.emb (ψ w) ∈ O
@@ -636,9 +637,9 @@ theorem injOn_of_outside (hS : IsSurface S) (cap : IsCappedSurface S Shat) (hY :
       exact hpO⟩
     obtain ⟨z, hzG, hzi⟩ := (dense_interior' hS₁).inter_open_nonempty _ hG₁ ⟨_, hwG⟩
     have hoff := disjoint_left.1 hfrag.maps_interior_disjoint (mem_image_of_mem _ hzi)
-    refine ⟨z.1, ⟨hzG.2, fun hzZ ↦ ?_⟩, hzG.1⟩
-    have hzim : cap.emb (ψ z.1) ∉ discInt Z := him (mem_image_of_mem _ z.2)
-    have hzb : cap.emb (ψ z.1) ∈ discBd Z := by
+    refine ⟨z.val, ⟨hzG.2, fun hzZ ↦ ?_⟩, hzG.1⟩
+    have hzim : cap.emb (ψ z.val) ∉ discInt Z := him (mem_image_of_mem _ z.property)
+    have hzb : cap.emb (ψ z.val) ∈ discBd Z := by
       by_contra hb
       exact hzim ⟨hzZ, hb⟩
     rcases hrest hzb with h | ⟨a, ha, hae⟩

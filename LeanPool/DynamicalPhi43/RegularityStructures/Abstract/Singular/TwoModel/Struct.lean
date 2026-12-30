@@ -67,7 +67,7 @@ theorem gammaUnit_mul (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.IsPolyCompat
 theorem gammaUnit_mem_groupSumU (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.IsPolyCompatible P)
     (x y : ParabolicSpace) :
     gammaUnit P lam M₁ M₂ h₁ h₂ x y ∈ groupSumU P :=
-  Subgroup.subset_closure ⟨_, (M₁.gamma x y).2, _, (M₂.gamma x y).2,
+  Subgroup.subset_closure ⟨_, (M₁.gamma x y).property, _, (M₂.gamma x y).property,
     fun _ hp => gammaMap_eq_of_mem_subspace h₁ h₂ x y hp, lam⁻¹, rfl⟩
 
 end TwoModel

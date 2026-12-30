@@ -76,7 +76,8 @@ theorem markedHazard_map {f : ℝ≥0∞ × E → ℝ≥0∞ × E} (hf : Measura
       mem_univ, and_true, hft]
     rw [Measure.map_apply hf (measurableSet_Ici.prod MeasurableSet.univ), hpre]
   rw [markedHazard, markedHazard, ← hd]
-  exact (Measure.map_withDensity_comp hf (measurable_markedHazardDensity _)).symm
+  exact (Measure.map_withDensity_comp (μ := G) hf.aemeasurable
+    (measurable_markedHazardDensity (G.map f)).aemeasurable).symm
 
 /-! ### The change of marks on histories and paths -/
 

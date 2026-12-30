@@ -54,7 +54,7 @@ theorem renormalisedExtensionPi_tensor_iPsiCube (N : ℕ) (κ : Kappa)
   let D := hairerCanonicalData (κ := κ) N noise
   change D.renormalisedExtensionPi c x (basis .iPsiCube) =
     D.renormalisedPi c x (basis .iPsiCube)
-  have hk : κ.1 < (1 / 16 : ℝ) := κ.2.2
+  have hk : κ.val < (1 / 16 : ℝ) := κ.property.2
   have hI : 0 < homogeneity κ .iPsiCube := by
     simp only [homogeneity]
     linarith

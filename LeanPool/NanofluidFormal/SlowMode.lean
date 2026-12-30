@@ -114,7 +114,7 @@ lemma energy_bound {w V V' a b : ℝ → ℝ} {X B : ℝ} (hX : 0 < X) (hB : 0 �
   have hGX : G X ≤ ((|w X| + X * |V X|) * exp (c / (2 * X))) ^ 2 := by
     have e : ((|w X| + X * |V X|) * exp (c / (2 * X))) ^ 2 =
         (|w X| + X * |V X|) ^ 2 * exp (c * X⁻¹) := by
-      rw [mul_pow, ← exp_nat_mul]; congr 2; field_simp; ring
+      rw [mul_pow, ← exp_natCast_mul]; congr 2; field_simp; ring
     rw [e]
     have hEX : E X ≤ (|w X| + X * |V X|) ^ 2 := by
       simp only [hE]

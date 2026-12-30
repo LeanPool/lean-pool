@@ -376,7 +376,7 @@ private theorem goodPoint_holder_extend_closure
   let Knn : ℝ≥0 := ⟨K, hK⟩
   have hfHolder : HolderOnWith ⟨K, hK⟩ ⟨γ, hγ.le⟩ f univ := by
     intro z _ z' _
-    have h := hholder z.1 z.2 z'.1 z'.2
+    have h := hholder z.val z.property z'.val z'.property
     rw [vec3EuclideanNorm_eq_l2, WithLp.toLp_sub, ← dist_eq_norm,
       ← dist_eq_parabolicDist] at h
     have he := ENNReal.ofReal_le_ofReal h
@@ -409,7 +409,7 @@ private theorem goodPoint_holder_extend_closure
       subst x
       change ‖F (inc y)‖ ≤ B
       rw [hF_eq y]
-      simpa only [vec3EuclideanNorm_eq_l2] using hbound y.1 y.2
+      simpa only [vec3EuclideanNorm_eq_l2] using hbound y.val y.property
     have hclosure : closure (Set.range inc) ⊆ Sbound := closure_minimal hrange hSclosed
     have hz : z ∈ closure (Set.range inc) := by
       rw [hincDense.closure_range]
@@ -419,7 +419,7 @@ private theorem goodPoint_holder_extend_closure
       dist (F z) (F z') ≤ K * dist z z' ^ γ := by
     apply goodPoint_holder_bound_of_dense hFUniform.continuous hγ.le hincDense
     rintro q ⟨z, rfl⟩ q' ⟨z', rfl⟩
-    have h := hholder z.1 z.2 z'.1 z'.2
+    have h := hholder z.val z.property z'.val z'.property
     rw [vec3EuclideanNorm_eq_l2, WithLp.toLp_sub, ← dist_eq_norm,
       ← dist_eq_parabolicDist] at h
     rw [hF_eq z, hF_eq z']
@@ -477,7 +477,7 @@ theorem epsilonRegularityL3_top :
   let V := goodPointPastCylinder x₀ t₀ (r / 2)
   let Center := {c : ParabolicPoint // c ∈ goodPointTopCenter x₀ r}
   let patch : Center → Set ParabolicPoint :=
-    fun c => goodPointTopPatch t₀ r c.1
+    fun c => goodPointTopPatch t₀ r c.val
   have hRpos : 0 < r / 2 := by positivity
   have hlocal : ∀ c : Center, ∃ w : ParabolicPoint → Vec3,
       w =ᵐ[volume.restrict (patch c)] u ∧
@@ -487,23 +487,23 @@ theorem epsilonRegularityL3_top :
         vec3EuclideanNorm (w z - w z') ≤
           goodPointTopLocalHolderBound C₄ r γ₀ * parabolicDist z z' ^ γ₀) := by
     intro c
-    rcases c.2 with ⟨hcx, hcs⟩
-    have hshift : parabolicCylinder c.1.1 (t₀ - c.1.2) (r / 2) ⊆
+    rcases c.property with ⟨hcx, hcs⟩
+    have hshift : parabolicCylinder c.val.1 (t₀ - c.val.2) (r / 2) ⊆
         parabolicCylinder x₀ t₀ r := by
-      exact goodPointTop_shift_cylinder_subset (x₀ := x₀) (x := c.1.1)
-        (t₀ := t₀) (r := r) (s := c.1.2) ⟨hcx, hcs⟩
-    have hclosure : closure (parabolicCylinder c.1.1 (t₀ - c.1.2) (r / 2)) ⊆
+      exact goodPointTop_shift_cylinder_subset (x₀ := x₀) (x := c.val.1)
+        (t₀ := t₀) (r := r) (s := c.val.2) ⟨hcx, hcs⟩
+    have hclosure : closure (parabolicCylinder c.val.1 (t₀ - c.val.2) (r / 2)) ⊆
         spaceTimeSet (vec3Ball x₀ ρ) (Ioo (t₀ - ρ ^ 2) t₀) := by
       exact goodPointTop_shift_closure_subset hρ hr ⟨hcx, hcs⟩
     have hsmall' := goodPoint_shifted_small (u := u) (p := p) hr hε₀
       hshift hsmall
     obtain ⟨v, hvae, hvbound, hvsemi⟩ := hRescaled
       (vec3Ball x₀ ρ) (Ioo (t₀ - ρ ^ 2) t₀) u Du p
-      hSuitable c.1.1 (t₀ - c.1.2) (r / 2) hRpos hclosure hsmall'
+      hSuitable c.val.1 (t₀ - c.val.2) (r / 2) hRpos hclosure hsmall'
     have hquarter : r / 2 / 2 = r / 4 := by ring
-    have hpatch : patch c ⊆ parabolicCylinder c.1.1 (t₀ - c.1.2) (r / 2 / 2) := by
+    have hpatch : patch c ⊆ parabolicCylinder c.val.1 (t₀ - c.val.2) (r / 2 / 2) := by
       intro z hz
-      have hz' : z ∈ parabolicCylinder c.1.1 (t₀ - c.1.2) (r / 4) := by
+      have hz' : z ∈ parabolicCylinder c.val.1 (t₀ - c.val.2) (r / 4) := by
         rcases hz with ⟨hzx, hzt⟩
         rcases hzt with ⟨hzlo, hzhi⟩
         exact ⟨hzx, hzlo, le_of_lt hzhi⟩
@@ -514,7 +514,7 @@ theorem epsilonRegularityL3_top :
         2 * C₄ * r⁻¹ := by
       intro z hz
       have hzclosed : z ∈ closure
-          (parabolicCylinder c.1.1 (t₀ - c.1.2) (r / 2 / 2)) :=
+          (parabolicCylinder c.val.1 (t₀ - c.val.2) (r / 2 / 2)) :=
         subset_closure (hpatch hz)
       have hscale : C₄ * (r / 2)⁻¹ = 2 * C₄ * r⁻¹ := by
         field_simp
@@ -526,10 +526,10 @@ theorem epsilonRegularityL3_top :
           goodPointTopLocalHolderBound C₄ r γ₀ * parabolicDist z z' ^ γ₀ := by
       intro z hz z' hz'
       have hzc : z ∈ closure
-          (parabolicCylinder c.1.1 (t₀ - c.1.2) (r / 2 / 2)) :=
+          (parabolicCylinder c.val.1 (t₀ - c.val.2) (r / 2 / 2)) :=
         subset_closure (hpatch hz)
       have hz'c : z' ∈ closure
-          (parabolicCylinder c.1.1 (t₀ - c.1.2) (r / 2 / 2)) :=
+          (parabolicCylinder c.val.1 (t₀ - c.val.2) (r / 2 / 2)) :=
         subset_closure (hpatch hz')
       simpa only [hquarter, goodPointTopLocalHolderBound] using hvsemi z hzc z' hz'c
     have hlocHolder : ParabolicHolderVecOn (patch c) v γ₀ := by
@@ -546,8 +546,8 @@ theorem epsilonRegularityL3_top :
     exact isOpen_spaceTimeSet _ _ (isOpen_vec3Ball _ _) isOpen_Ioo
   have hpatchOpen : ∀ c : Center, IsOpen (patch c) := by
     intro c
-    change IsOpen (spaceTimeSet (vec3Ball c.1.1 (r / 4))
-      (Ioo (t₀ - c.1.2 - (r / 4) ^ 2) (t₀ - c.1.2)))
+    change IsOpen (spaceTimeSet (vec3Ball c.val.1 (r / 4))
+      (Ioo (t₀ - c.val.2 - (r / 4) ^ 2) (t₀ - c.val.2)))
     exact isOpen_spaceTimeSet _ _ (isOpen_vec3Ball _ _) isOpen_Ioo
   have hcover : V ⊆ ⋃ c : Center, patch c := by
     intro z hz
@@ -558,22 +558,22 @@ theorem epsilonRegularityL3_top :
   obtain ⟨S, hS, hScov⟩ := hVlind.elim_countable_subcover patch hpatchOpen hcover
   let Index := {c : Center // c ∈ S}
   have hIndexCountable : Countable Index := hS.to_subtype
-  let patches : Index → Set ParabolicPoint := fun i => patch i.1
-  let reps : Index → ParabolicPoint → Vec3 := fun i => W i.1
+  let patches : Index → Set ParabolicPoint := fun i => patch i.val
+  let reps : Index → ParabolicPoint → Vec3 := fun i => W i.val
   have hcoverS : V ⊆ ⋃ i : Index, patches i := by
     intro z hz
     rcases Set.mem_iUnion₂.mp (hScov hz) with ⟨c, hcS, hzc⟩
     exact Set.mem_iUnion.mpr ⟨⟨c, hcS⟩, hzc⟩
   have hglueOpen : ∀ i : Index, IsOpen (patches i) := by
     intro i
-    exact hpatchOpen i.1
+    exact hpatchOpen i.val
   have hglueHolder : ∀ i : Index, ParabolicHolderVecOn (patches i) (reps i) γ₀ := by
     intro i
-    exact (hW i.1).2.1
+    exact (hW i.val).2.1
   have hglueAE : ∀ i : Index,
       reps i =ᵐ[volume.restrict (patches i)] u := by
     intro i
-    exact (hW i.1).1
+    exact (hW i.val).1
   obtain ⟨g, hgEq, hgAE⟩ :=
     @CKN.Core.Endgame.exists_holder_gluing Index hIndexCountable patches reps u γ₀ hγ₀
       hglueOpen hglueHolder hglueAE
@@ -583,16 +583,16 @@ theorem epsilonRegularityL3_top :
     intro c z hzV hzc
     obtain ⟨i, hzi⟩ := Set.mem_iUnion.mp (hcoverS hzV)
     have hoverlap := CKN.Core.Endgame.holder_representatives_eqOn_overlap
-      (hpatchOpen i.1) (hpatchOpen c) hγ₀ hγ₀
-      (hW i.1).2.1 (hW c).2.1 (hW i.1).1 (hW c).1
+      (hpatchOpen i.val) (hpatchOpen c) hγ₀ hγ₀
+      (hW i.val).2.1 (hW c).2.1 (hW i.val).1 (hW c).1
     calc
-      g z = W i.1 z := hgEq i hzi
+      g z = W i.val z := hgEq i hzi
       _ = W c z := hoverlap ⟨hzi, hzc⟩
   have hboundV : ∀ z ∈ V, vec3EuclideanNorm (g z) ≤ 2 * C₄ * r⁻¹ := by
     intro z hz
     obtain ⟨i, hzi⟩ := Set.mem_iUnion.mp (hcoverS hz)
     rw [hgEq i hzi]
-    exact (hW i.1).2.2.1 z hzi
+    exact (hW i.val).2.2.1 z hzi
   have hholderV : ∀ z ∈ V, ∀ z' ∈ V,
       vec3EuclideanNorm (g z - g z') ≤
         goodPointTopHolderBound C₄ r γ₀ * parabolicDist z z' ^ γ₀ := by

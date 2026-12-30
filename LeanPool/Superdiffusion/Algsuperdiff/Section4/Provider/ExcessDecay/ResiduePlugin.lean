@@ -682,79 +682,40 @@ private theorem residuePluginErrorWeighted_fluxCancellation :
       hcompw hmem u hdat g Sarg hsol hgL2 hgW hhW hmeanS v w hharm hval hgrad)
     w' rho' hharm' hval' hgrad'
 
-theorem exists_flushResidue_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [NeZero d] :
-    ∃ C A K : ℝ, 0 < C ∧ 0 < A ∧ 0 ≤ K ∧
-      ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
-        M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
-        M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
-            Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2) →
-        ∀ hs : 0 < s, ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m → ∀ z : Vec d,
-          z ∈ openCubeSet (originCube d m) →
-          ∀ (i : Fin d) (sigma : ℝ), (sigma = 1 ∨ sigma = -1) →
-            wellPlacedHalfGap m (n + 2) < sigma * z i →
-            ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
-              omega ∈ Algsuperdiff.Frozen.Section4.goodEventAt M
-                  (Support.cgEllipLowerConstant d) (n + 3) z
-                  ⟨s / 8, by linarith only [hs]⟩ (1 / 2) →
-                A * Support.fluxCorrectedErrorRepresentative M L (n + 3)
-                    ⟨s / 8, by linarith only [hs]⟩
-                    (Cutoff.translateCutoffSample z omega) ≤ s ^ (4 : ℕ) →
-                ∀ (u hdat : H1Function (openCubeSet (originCube d m)))
-                  (g : Vec d → Vec d),
-                  Support.IsDirichletSolutionOn
-                      (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
-                      (originCube d m) u hdat g →
-                  MemLp g 2 (Support.normalizedVolumeMeasureOn
-                    (openCubeSet (originCube d m))) →
-                  MemLp (Gagliardo.gagliardoKernel s 2 g) 2
-                    (Support.normalizedGagliardoMeasureOn
-                      (openCubeSet (originCube d m))) →
-                  MemLp (Gagliardo.gagliardoKernel s 2 hdat.grad) 2
-                    (Support.normalizedGagliardoMeasureOn
-                      (openCubeSet (originCube d m))) →
-                  ∀ (w : H1Function (translateSet (flushSubCentre z m n i sigma)
-                        (openCubeSet (originCube d n))))
-                    (rho : H10Function (translateSet (flushSubCentre z m n i sigma)
-                        (openCubeSet (originCube d n)))),
-                    Support.IsWeaklyHarmonicOn
-                        (translateSet (flushSubCentre z m n i sigma)
-                          (openCubeSet (originCube d n))) w →
-                    (∀ y, w.toFun y = u.toFun y + rho.toH1Function.toFun y) →
-                    (∀ y, w.grad y = u.grad y + rho.toH1Function.grad y) →
-                      normalizedL2On ((fun y => flushSubCentre z m n i sigma + y) ''
-                          openCubeSet (originCube d n))
-                        (fun y => u.toFun y - w.toFun y) ≤
-                        K * ((eLpNorm (fun y => u.toFun y -
-                                volumeAverage ((((fun y' => z + y') ''
-                                    openCubeSet (originCube d (n + 3))) ∩
-                                  openCubeSet (originCube d m))) u.toFun) 2
-                              (Support.normalizedVolumeMeasureOn
-                                ((((fun y' => z + y') ''
-                                    openCubeSet (originCube d (n + 3))) ∩
-                                  openCubeSet (originCube d m))))).toReal +
-                          Real.rpow s (-(6 : ℝ)) *
-                            Support.fluxCorrectedErrorRepresentative M L (n + 3)
-                              ⟨s / 8, by linarith only [hs]⟩
-                              (Cutoff.translateCutoffSample z omega) *
-                            Real.rpow (3 : ℝ) (n : ℝ) *
-                            (eLpNorm hdat.grad 2
-                              (Support.normalizedVolumeMeasureOn
-                                ((((fun y' => z + y') ''
-                                    openCubeSet (originCube d (n + 3))) ∩
-                                  openCubeSet (originCube d m))))).toReal +
-                          Real.rpow s (-(6 : ℝ)) *
-                            Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                            (Support.normalizedGagliardoESeminormOn
-                              ((((fun y' => z + y') ''
-                                  openCubeSet (originCube d (n + 3))) ∩
-                                openCubeSet (originCube d m))) s hdat.grad).toReal +
-                          Real.rpow s (-(7 : ℝ)) *
-                            ((Annealed.sigmaBar M (n + 3) : ℝ))⁻¹ *
-                            Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                            (Support.normalizedGagliardoESeminormOn
-                              ((((fun y' => z + y') ''
-                                  openCubeSet (originCube d (n + 3))) ∩
-                                openCubeSet (originCube d m))) s g).toReal) := by
+theorem exists_flushResidue_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [NeZero d] : ∃ C A K :
+    ℝ, 0 < C ∧ 0 < A ∧ 0 ≤ K ∧ ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 → M.gamma
+    ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) → M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤ Real.rpow (s /
+    8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2) → ∀ hs : 0 < s, ∀ L m n : ℤ, m ≤ L → n +
+    3 ≤ m → ∀ z : Vec d, z ∈ openCubeSet (originCube d m) → ∀ (i : Fin d) (sigma : ℝ), (sigma = 1
+    ∨ sigma = -1) → wellPlacedHalfGap m (n + 2) < sigma * z i → ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw
+    M).toMeasure, omega ∈ Algsuperdiff.Frozen.Section4.goodEventAt M (Support.cgEllipLowerConstant
+    d) (n + 3) z ⟨s / 8, by linarith only [hs]⟩ (1 / 2) → A *
+    Support.fluxCorrectedErrorRepresentative M L (n + 3) ⟨s / 8, by linarith only [hs]⟩
+    (Cutoff.translateCutoffSample z omega) ≤ s ^ (4 : ℕ) → ∀ (u hdat : H1Function (openCubeSet
+    (originCube d m))) (g : Vec d → Vec d), Support.IsDirichletSolutionOn
+    (Cutoff.coefficientCutoff M.nu L omega).toCoeffField (originCube d m) u hdat g → MemLp g 2
+    (Support.normalizedVolumeMeasureOn (openCubeSet (originCube d m))) → MemLp
+    (Gagliardo.gagliardoKernel s 2 g) 2 (Support.normalizedGagliardoMeasureOn (openCubeSet
+    (originCube d m))) → MemLp (Gagliardo.gagliardoKernel s 2 hdat.grad) 2
+    (Support.normalizedGagliardoMeasureOn (openCubeSet (originCube d m))) → ∀ (w : H1Function
+    (translateSet (flushSubCentre z m n i sigma) (openCubeSet (originCube d n)))) (rho :
+    H10Function (translateSet (flushSubCentre z m n i sigma) (openCubeSet (originCube d n)))),
+    Support.IsWeaklyHarmonicOn (translateSet (flushSubCentre z m n i sigma) (openCubeSet
+    (originCube d n))) w → (∀ y, w.toFun y = u.toFun y + rho.toH1Function.toFun y) → (∀ y, w.grad
+    y = u.grad y + rho.toH1Function.grad y) → normalizedL2On ((fun y => flushSubCentre z m n i
+    sigma + y) '' openCubeSet (originCube d n)) (fun y => u.toFun y - w.toFun y) ≤ K * ((eLpNorm
+    (fun y => u.toFun y - volumeAverage ((((fun y' => z + y') '' openCubeSet (originCube d (n +
+    3))) ∩ openCubeSet (originCube d m))) u.toFun) 2 (Support.normalizedVolumeMeasureOn ((((fun y'
+    => z + y') '' openCubeSet (originCube d (n + 3))) ∩ openCubeSet (originCube d m))))).toReal +
+    Real.rpow s (-(6 : ℝ)) * Support.fluxCorrectedErrorRepresentative M L (n + 3) ⟨s / 8, by
+    linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) * Real.rpow (3 : ℝ) (n : ℝ) *
+    (eLpNorm hdat.grad 2 (Support.normalizedVolumeMeasureOn ((((fun y' => z + y') '' openCubeSet
+    (originCube d (n + 3))) ∩ openCubeSet (originCube d m))))).toReal + Real.rpow s (-(6 : ℝ)) *
+    Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) * (Support.normalizedGagliardoESeminormOn ((((fun y' =>
+    z + y') '' openCubeSet (originCube d (n + 3))) ∩ openCubeSet (originCube d m))) s
+    hdat.grad).toReal + Real.rpow s (-(7 : ℝ)) * ((Annealed.sigmaBar M (n + 3) : ℝ))⁻¹ * Real.rpow
+    (3 : ℝ) ((1 + s) * (n : ℝ)) * (Support.normalizedGagliardoESeminormOn ((((fun y' => z + y') ''
+    openCubeSet (originCube d (n + 3))) ∩ openCubeSet (originCube d m))) s g).toReal) := by
   classical
   obtain ⟨C1, Cfin, hC1, hCfin, hcomp⟩ := exists_flushResidue_route1_composed_errorWeighted d
   obtain ⟨CS, hCS0, hScal⟩ := exists_scalarControl_flushCube_harmonicResidue d
@@ -771,8 +732,7 @@ theorem exists_flushResidue_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [Ne
   have hK'm : (fun y => flushSubCentre z m n i sigma + y) ''
       openCubeSet (originCube d n) ⊆ openCubeSet (originCube d m) :=
     flushSubCube_subset_openCubeSet hnm2 z i hsigma
-  have hK'pos := volume_toReal_image_add_openCubeSet_pos
-    (flushSubCentre z m n i sigma) n
+  have hK'pos := volume_toReal_image_add_openCubeSet_pos (flushSubCentre z m n i sigma) n
   have hK'top := volume_image_add_openCubeSet_ne_top (flushSubCentre z m n i sigma) n
   have hK'volpos : 0 < volume ((fun y => flushSubCentre z m n i sigma + y) ''
       openCubeSet (originCube d n)) := by
@@ -783,65 +743,40 @@ theorem exists_flushResidue_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [Ne
     rw [h0] at hK'pos
     simp only [ENNReal.toReal_zero] at hK'pos
     exact lt_irrefl _ hK'pos
-  have hKT : (fun y => flushSubCentre z m n i sigma + y) ''
-      openCubeSet (originCube d n) =
+  have hKT : (fun y => flushSubCentre z m n i sigma + y) '' openCubeSet (originCube d n) =
       translateSet (flushSubCentre z m n i sigma) (openCubeSet (originCube d n)) :=
     image_add_eq_translateSet _ _
   have hmemU := memLp_toFun_of_subset u hK'm
   -- (1) the residue budget at an abstract scalar, stated before any abbreviation
   have hres0 : ∀ Sarg : ℝ,
       |volumeAverage ((fun y => wellPlacedCentre z m (n + 2) + y) ''
-          openCubeSet (originCube d (n + 2)))
-          (fun y => u.toFun y - hdat.toFun y)| ≤ Sarg →
-      ∀ (w' : H1Function (translateSet (flushSubCentre z m n i sigma)
-            (openCubeSet (originCube d n))))
-        (rho' : H10Function (translateSet (flushSubCentre z m n i sigma)
-            (openCubeSet (originCube d n)))),
-        Support.IsWeaklyHarmonicOn
-            (translateSet (flushSubCentre z m n i sigma)
-              (openCubeSet (originCube d n))) w' →
-        (∀ y, w'.toFun y = u.toFun y + rho'.toH1Function.toFun y) →
-        (∀ y, w'.grad y = u.grad y + rho'.toH1Function.grad y) →
-        normalizedL2On ((fun y => flushSubCentre z m n i sigma + y) ''
-            openCubeSet (originCube d n))
-          (fun y => u.toFun y - w'.toFun y) ≤
-          Cfin *
-            (Real.rpow s (-(4 : ℝ)) *
-                Support.fluxCorrectedErrorRepresentative M L (n + 3)
-                  ⟨s / 8, by linarith only [hs]⟩
-                  (Cutoff.translateCutoffSample z omega) *
-                (eLpNorm (fun y => u.toFun y -
-                    volumeAverage ((((fun y' => z + y') ''
-                        openCubeSet (originCube d (n + 3))) ∩
-                      openCubeSet (originCube d m))) u.toFun) 2
-                  (Support.normalizedVolumeMeasureOn
-                    ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
-                      openCubeSet (originCube d m))))).toReal +
-              Real.rpow s (-(7 : ℝ)) * ((Annealed.sigmaBar M (n + 3) : ℝ))⁻¹ *
-                Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                (Support.normalizedGagliardoESeminormOn
-                  ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
-                    openCubeSet (originCube d m))) s g).toReal +
-              Real.rpow s (-(6 : ℝ)) * Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                (Support.normalizedGagliardoESeminormOn
-                  ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
-                    openCubeSet (originCube d m))) s hdat.grad).toReal +
-              Real.rpow s (-(6 : ℝ)) *
-                Support.fluxCorrectedErrorRepresentative M L (n + 3)
-                  ⟨s / 8, by linarith only [hs]⟩
-                  (Cutoff.translateCutoffSample z omega) *
-                Real.rpow (3 : ℝ) (n : ℝ) *
-                (eLpNorm hdat.grad 2
-                  (Support.normalizedVolumeMeasureOn
-                    ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
-                      openCubeSet (originCube d m))))).toReal +
-              Real.rpow s (-(4 : ℝ)) *
-                Support.fluxCorrectedErrorRepresentative M L (n + 3)
-                  ⟨s / 8, by linarith only [hs]⟩
-                  (Cutoff.translateCutoffSample z omega) * Sarg)  :=
-                    @residuePluginErrorWeighted_fluxCancellation (d) (Cfin) (M) (s) (hs) (L) (m)
-                      (n) (z) (i) (sigma) (omega) (hcompw) (hmem) (u) (hdat) (g) (hsol) (hgL2)
-                        (hgW) (hhW) (hK'top) (hK'volpos) (hKT) (hmemU)
+          openCubeSet (originCube d (n + 2))) (fun y => u.toFun y - hdat.toFun y)| ≤ Sarg →
+      ∀ (w' : H1Function (translateSet (flushSubCentre z m n i sigma) (openCubeSet (originCube d
+        n)))) (rho' : H10Function (translateSet (flushSubCentre z m n i sigma) (openCubeSet
+        (originCube d n)))), Support.IsWeaklyHarmonicOn (translateSet (flushSubCentre z m n i
+        sigma) (openCubeSet (originCube d n))) w' → (∀ y, w'.toFun y = u.toFun y +
+        rho'.toH1Function.toFun y) → (∀ y, w'.grad y = u.grad y + rho'.toH1Function.grad y) →
+        normalizedL2On ((fun y => flushSubCentre z m n i sigma + y) '' openCubeSet (originCube d
+        n)) (fun y => u.toFun y - w'.toFun y) ≤ Cfin * (Real.rpow s (-(4 : ℝ)) *
+        Support.fluxCorrectedErrorRepresentative M L (n + 3) ⟨s / 8, by linarith only [hs]⟩
+        (Cutoff.translateCutoffSample z omega) * (eLpNorm (fun y => u.toFun y - volumeAverage
+        ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩ openCubeSet (originCube d
+        m))) u.toFun) 2 (Support.normalizedVolumeMeasureOn ((((fun y' => z + y') '' openCubeSet
+        (originCube d (n + 3))) ∩ openCubeSet (originCube d m))))).toReal + Real.rpow s (-(7 : ℝ))
+        * ((Annealed.sigmaBar M (n + 3) : ℝ))⁻¹ * Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
+        (Support.normalizedGagliardoESeminormOn ((((fun y' => z + y') '' openCubeSet (originCube d
+        (n + 3))) ∩ openCubeSet (originCube d m))) s g).toReal + Real.rpow s (-(6 : ℝ)) *
+        Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) * (Support.normalizedGagliardoESeminormOn ((((fun y'
+        => z + y') '' openCubeSet (originCube d (n + 3))) ∩ openCubeSet (originCube d m))) s
+        hdat.grad).toReal + Real.rpow s (-(6 : ℝ)) * Support.fluxCorrectedErrorRepresentative M L
+        (n + 3) ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) * Real.rpow
+        (3 : ℝ) (n : ℝ) * (eLpNorm hdat.grad 2 (Support.normalizedVolumeMeasureOn ((((fun y' => z
+        + y') '' openCubeSet (originCube d (n + 3))) ∩ openCubeSet (originCube d m))))).toReal +
+        Real.rpow s (-(4 : ℝ)) * Support.fluxCorrectedErrorRepresentative M L (n + 3) ⟨s / 8, by
+        linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) * Sarg) :=
+        @residuePluginErrorWeighted_fluxCancellation (d) (Cfin) (M) (s) (hs) (L) (m) (n) (z) (i)
+        (sigma) (omega) (hcompw) (hmem) (u) (hdat) (g) (hsol) (hgL2) (hgW) (hhW) (hK'top)
+        (hK'volpos) (hKT) (hmemU)
   -- (2) the scalar control at an abstract budget
   obtain ⟨hscal0, hsumb, hzr⟩ :=
     @residuePlugin_comparisonBounds1 (d) (CS) (hScal) (M) (L) (m) (n) (z) (hz) (i)
@@ -854,8 +789,7 @@ theorem exists_flushResidue_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [Ne
       ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) :=
     Support.fluxCorrectedErrorRepresentative_nonneg _ _ _ _ _
   have hPcap : (2 * Cfin + 2 * (Cfin * CS) + 2 * (Cfin * CS) * (d : ℝ) + 1) *
-      Real.rpow s (-(4 : ℝ)) *
-      Support.fluxCorrectedErrorRepresentative M L (n + 3)
+      Real.rpow s (-(4 : ℝ)) * Support.fluxCorrectedErrorRepresentative M L (n + 3)
         ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) ≤ 1 :=
     coarseGrainingResidue_coefficient_le_of_error_small hs hApos hErep0 hpin
   -- the abbreviations
@@ -871,12 +805,10 @@ theorem exists_flushResidue_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [Ne
   set Hs : ℝ := (Support.normalizedGagliardoESeminormOn
       ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
         openCubeSet (originCube d m))) s hdat.grad).toReal with hHsdef
-  set Hn : ℝ := (eLpNorm hdat.grad 2
-      (Support.normalizedVolumeMeasureOn
+  set Hn : ℝ := (eLpNorm hdat.grad 2 (Support.normalizedVolumeMeasureOn
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
           openCubeSet (originCube d m))))).toReal with hHndef
-  set Sm : ℝ := ∑ i' : Fin d,
-    (eLpNorm (fun y => hdat.grad y i') 2
+  set Sm : ℝ := ∑ i' : Fin d, (eLpNorm (fun y => hdat.grad y i') 2
       (Support.normalizedVolumeMeasureOn
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
           openCubeSet (originCube d m))))).toReal with hSmdef
@@ -895,7 +827,7 @@ theorem exists_flushResidue_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [Ne
   have hHs0 : 0 ≤ Hs := ENNReal.toReal_nonneg
   have hHn0 : 0 ≤ Hn := ENNReal.toReal_nonneg
   have hS00 : 0 ≤ S0 := abs_nonneg _
-  have hsig : (0 : ℝ) < sig := (Annealed.sigmaBar M (n + 3)).2
+  have hsig : (0 : ℝ) < sig := (Annealed.sigmaBar M (n + 3)).property
   have hsiginv0 : (0 : ℝ) ≤ sig⁻¹ := inv_nonneg.mpr hsig.le
   have hS40 : 0 ≤ S4 := Real.rpow_nonneg hs.le _
   have hS60 : 0 ≤ S6 := Real.rpow_nonneg hs.le _
@@ -914,10 +846,8 @@ theorem exists_flushResidue_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [Ne
     ⟨_, rfl, mul_nonneg (mul_nonneg hS60 hQ1s0) hHs0⟩
   obtain ⟨Ln, hLndef, hLn0⟩ : ∃ t : ℝ, t = S6 * Erep * R3n * Hn ∧ 0 ≤ t :=
     ⟨_, rfl, mul_nonneg (mul_nonneg (mul_nonneg hS60 hErepnn) hR3n0) hHn0⟩
-  obtain ⟨p, hpdef, hp0⟩ : ∃ t : ℝ, t = S4 * Erep ∧ 0 ≤ t :=
-    ⟨_, rfl, mul_nonneg hS40 hErepnn⟩
-  obtain ⟨q, hqdef, hq0⟩ : ∃ t : ℝ, t = Cfin * p ∧ 0 ≤ t :=
-    ⟨_, rfl, mul_nonneg hCfin.le hp0⟩
+  obtain ⟨p, hpdef, hp0⟩ : ∃ t : ℝ, t = S4 * Erep ∧ 0 ≤ t := ⟨_, rfl, mul_nonneg hS40 hErepnn⟩
+  obtain ⟨q, hqdef, hq0⟩ : ∃ t : ℝ, t = Cfin * p ∧ 0 ≤ t := ⟨_, rfl, mul_nonneg hCfin.le hp0⟩
   rw [← hLgdef, ← hLhdef, ← hLndef, ← hpdef] at hres0
   rw [← hLgdef, ← hLhdef, ← hLndef]
   -- the pin, in the two forms consumed
@@ -937,8 +867,7 @@ theorem exists_flushResidue_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [Ne
     rw [hqdef]
     linarith only [hpA, hn1, hn2, hp0]
   -- the residue budget at the free scalar, and the loop
-  obtain ⟨Rb, hRbdef⟩ : ∃ t : ℝ,
-      t = Cfin * (p * X + Lg + Lh + Ln + p * S0) := ⟨_, rfl⟩
+  obtain ⟨Rb, hRbdef⟩ : ∃ t : ℝ, t = Cfin * (p * X + Lg + Lh + Ln + p * S0) := ⟨_, rfl⟩
   obtain ⟨hDpos, hRb4, hA1, hA2, hA3, hfin⟩ :=
     @residuePluginErrorWeighted_comparisonBounds2 (d) (Cfin) (hCfin) (CS) (hCS0) (hd0) (m) (n) (z)
       (i) (sigma) (u) (w) (rho) (hharm) (hval) (hgrad) (X) (Hn) (Sm) (hsumb) (Erep) (S4) (S6)

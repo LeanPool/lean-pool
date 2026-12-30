@@ -295,7 +295,7 @@ open ProbabilityTheory unitInterval
 theorem mem_edgeSet_zdGraph_iff {d : ℕ} {e : Sym2 (LatticeModels.Site d)} :
     e ∈ (LatticeModels.zdGraph d).edgeSet ↔ ∃ u i, e = s(u, u + Pi.single i 1) := by
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     rw [SimpleGraph.mem_edgeSet, LatticeModels.zdGraph_adj_iff]
     constructor
     · rintro ⟨i, h | h⟩
@@ -341,7 +341,7 @@ theorem sup_eq_inf_add_single_iff (x y : LatticeModels.Site 2) (i : Fin 2) :
 theorem dualEdge_of_not_mem {e : Sym2 (LatticeModels.Site 2)} (he : e ∉ (LatticeModels.zdGraph
     2).edgeSet) : dualEdge e = e := by
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     rw [SimpleGraph.mem_edgeSet, LatticeModels.zdGraph_adj_iff, not_exists] at he
     have h0 : ¬ x ⊔ y = x ⊓ y + Pi.single 0 1 := fun h => he 0 ((sup_eq_inf_add_single_iff x y
         0).1 h)

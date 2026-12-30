@@ -509,7 +509,7 @@ theorem exists_uniform_unit_frozen_cover (s k : ℕ) :
     by_cases hji : j = i
     · subst i
       simpa [rationalLogHeight] using hp
-    · simpa [Basis.repr_self, Finsupp.single_apply, hji, rationalLogHeight] using hp
+    · simpa [Basis.repr_self, Finsupp.single_apply, Ne.symm hji, rationalLogHeight] using hp
   obtain ⟨Λ, hΛ, hchar, hnormal, hfinite, hindex, N, hN, hin, hout, hQ, hmaps⟩ :=
     hcover D D (LieHom.id : L →ₗ⁅ℚ⁆ L) p hp hR.1 hR.1 hidheight q hq hqp
   refine ⟨Λ, hΛ, hchar, hnormal, hfinite, hindex.trans (Real.exp_le_exp.mpr hbC),

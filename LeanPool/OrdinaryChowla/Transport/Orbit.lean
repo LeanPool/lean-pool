@@ -40,10 +40,10 @@ def polySpace (W : ℕ → Submodule ℚ L) : Submodule ℚ (Poly L) where
   zero_mem' := by intro α; simp
   add_mem' hp hq := by
     intro α
-    simpa only [map_add, Finsupp.add_apply] using (W _).add_mem (hp α) (hq α)
+    simpa only [map_add, add_apply] using (W _).add_mem (hp α) (hq α)
   smul_mem' c p hp := by
     intro α
-    simpa only [map_smul, Finsupp.smul_apply] using (W _).smul_mem c (hp α)
+    simpa only [map_smul, smul_apply] using (W _).smul_mem c (hp α)
 
 theorem polySpace_mono {U V : ℕ → Submodule ℚ L} (h : ∀ j, U j ≤ V j) :
     polySpace U ≤ polySpace V := fun _ hp a => h _ (hp a)

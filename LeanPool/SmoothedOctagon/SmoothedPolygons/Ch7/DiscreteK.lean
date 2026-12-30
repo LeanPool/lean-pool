@@ -711,10 +711,10 @@ lemma poly_pow_eq_of_trace (A : Mat2) (hdet : A.det = 1) (θ' : ℝ) (hsin : Rea
     push_cast at this
     linear_combination this * Complex.I
   have hln : l ^ n = (-1) ^ k := by
-    rw [hldef, ← Complex.exp_nat_mul, hnc, Complex.exp_nat_mul, Complex.exp_pi_mul_I]
+    rw [hldef, ← Complex.exp_natCast_mul, hnc, Complex.exp_natCast_mul, Complex.exp_pi_mul_I]
   have hmn : m ^ n = (-1) ^ k := by
-    rw [hmdef, ← Complex.exp_nat_mul, show (n : ℂ) * (-(θ' : ℂ) * Complex.I) =
-      -((n : ℂ) * ((θ' : ℂ) * Complex.I)) by ring, hnc, Complex.exp_neg, Complex.exp_nat_mul,
+    rw [hmdef, ← Complex.exp_natCast_mul, show (n : ℂ) * (-(θ' : ℂ) * Complex.I) =
+      -((n : ℂ) * ((θ' : ℂ) * Complex.I)) by ring, hnc, Complex.exp_neg, Complex.exp_natCast_mul,
       Complex.exp_pi_mul_I, ← inv_pow, inv_neg, inv_one]
   -- diagonalization over `ℂ`: `A P = P D` with `P` the matrix of eigenvectors
   set φ : Mat2 →+* Matrix (Fin 2) (Fin 2) ℂ := Complex.ofRealHom.mapMatrix with hφ

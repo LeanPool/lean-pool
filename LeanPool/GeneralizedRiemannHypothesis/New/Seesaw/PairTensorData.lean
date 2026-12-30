@@ -37,13 +37,13 @@ lemma exists_branching_pairing [Nonempty n] {l l' s t r} {σ : _ ⊕ Unit ≃ n'
   (s ⊕ᵥ r) ∘ σ.symm = t) (ht : t = 1) (h : IsHCParam κ e l') (h' : IsHCParam κ' e' (-l)) (hi :
   ∀ w x, (#{j | x < l' w j} - #{i | x < l w i} : ℤ) ∈ Icc 0 1) : ∃ B : Matrix _ _ ℤ, (∃ N : _ → ℤ,
   (∀ (S R : Type) [CommRing S] [StarRing S] [Field R] [CharZero R] (f : _ → S →+* R) g u v' v,
-  weylRep κ' e' (g.1.map <| f ·) *ᵥ v' ⬝ᵥ B.map (↑) *ᵥ weylRep κ e ((U.block σ (g, u)).1.map <|
-  f ·) *ᵥ v = (∏ τ, (u.1.map (f τ)).det ^ N τ : Rˣ) * v' ⬝ᵥ B.map (↑) *ᵥ v) ∧ (∀ τ, (N τ).natAbs ≤
+  weylRep κ' e' (g.val.map <| f ·) *ᵥ v' ⬝ᵥ B.map (↑) *ᵥ weylRep κ e ((U.block σ (g, u)).val.map <|
+  f ·) *ᵥ v = (∏ τ, (u.val.map (f τ)).det ^ N τ : Rˣ) * v' ⬝ᵥ B.map (↑) *ᵥ v) ∧ (∀ τ, (N τ).natAbs ≤
   boxes κ (card n') + (e τ).natAbs) ∧ ∀ M, boxes κ (card n') ≤ M → ∀ v' v, ‖v' ⬝ᵥ B.map (↑) *ᵥ v‖ ≤
   ((M ^ M) ^ 3 :) * √(weylNormSq v') * √(weylNormSq v)) ∧ ∀ g, ∃ c, ∀ (V : Space E n s) [V.IsStd]
   (η : AlgForm n _ e') (φ : AlgForm _ _ e) u K [IsLevel K], ∫ x, ofAlgForm (-l) s η x *
   ofAlgForm l' t φ (G.reindex σ hσ (.sum (x, 1, u)) * (g, 1)) ∂V.quotMeasure = c / stdLevelIndex K *
-  classIntegral stdRatPoints K fun h ↦ η.1 h ⬝ᵥ B.map (↑) *ᵥ φ.1 (U.block σ (h, u)) := by
+  classIntegral stdRatPoints K fun h ↦ η.val h ⬝ᵥ B.map (↑) *ᵥ φ.val (U.block σ (h, u)) := by
   obtain ⟨hn, ⟨⟩, κ₀, e₀, k⟩ := by simpa using card_congr σ.symm, (by simp_all [funext_iff,
     reindex_equiv σ] : (s, r, t) = 1),
     exists_isHCParam_of_hasGap (by simpa using h'.hasGap · 0 |>.neg)
@@ -56,8 +56,9 @@ lemma exists_branching_pairing [Nonempty n] {l l' s t r} {σ : _ ⊕ Unit ≃ n'
   obtain ⟨⟨A, L, hv, -, hA⟩, b, b1, b2, b3⟩ := exists_dual_pairing_of_isHCParam k h',
     exists_branching_matrix (fun _ ↦ σ) κ₀ 0 e e₀ (funext₂ fun w q ↦ (κ w q).sub_add_min_cancel
     (d w (q - 1)).toNat) (by grind -linarith) nofun (by grind -linarith [card_pos_iff])
-  use A * b, ⟨_, by introv _; rw [map_intCast_mul_mulVec, mulVec_mulVec v, b1 _ (g.1.map <|
-    f ·) (f · |> u.1.map |>.det)] <;> simp [map_intCast_mul_mulVec, ← mulVec_mulVec, Units.smul_def,
+  use A * b, ⟨_, by introv _; rw [map_intCast_mul_mulVec, mulVec_mulVec v, b1 _ (g.val.map <|
+    f ·) (f · |> u.val.map |>.det)] <;> simp [map_intCast_mul_mulVec, ← mulVec_mulVec,
+    Units.smul_def,
     ← ext_iff, PolyRep.blockScalar, reindex_equiv σ]; tauto, fun τ ↦ ?_, fun M m _ _ ↦ ?_⟩, fun g ↦
     (integral_algFormCoeff_blockEmb (stdSpace ..) (by simp) b3 (_ ∘ₗ conjWeylRep κ e g⁻¹) _).imp
     fun _ H V _ η φ _ _ _ ↦ by simpa [algFormCoeff, map_intCast_mul_mulVec,
@@ -201,10 +202,11 @@ def liftMove (y : Matrix (D.GridIndex z (a + 1) b) (D.GridIndex z a b) (gridModu
 
 /-- For k in K_0, the character `Data.gridChar` at det k is the character modulo 𝔪 with local
 components (ω_wϑ_w)^(l+1) if c, else ω_w^(l+1), at det(k mod 𝔪), whatever the index type n. -/
-lemma gridChar_det {n'} [Fintype n'] s (k : Kf D.E n') : (gridChar ϑ c l n).1 (G.det (s := s)
-    (1, k.1)) = (gridModulus ϑ).charOfTamePart (gridTamePart ϑ c l) ((gridModulus ϑ).reductionK₀
-  k).1.det := (gridChar_hasWeight ..).apply_det_eq_charOfTamePart (by
-  cases c <;> simp +contextual [places_modulus_eq_union, liftTamePart, TameChar.pow, ϑ.1.1.5]
+lemma gridChar_det {n'} [Fintype n'] s (k : Kf D.E n') : (gridChar ϑ c l n).val (G.det (s := s)
+    (1, k.val)) = (gridModulus ϑ).charOfTamePart (gridTamePart ϑ c l) ((gridModulus ϑ).reductionK₀
+  k).val.det := (gridChar_hasWeight ..).apply_det_eq_charOfTamePart (by
+  cases c <;> simp +contextual [places_modulus_eq_union, liftTamePart, TameChar.pow,
+      ϑ.toTwist.toTameChar.ψ_eq_one]
   tauto) _
 
 /-- In grid Z, and in grid V for a ≠ 0, the index of the level at node (a, b) is the order of GL
@@ -219,13 +221,13 @@ variable {P : _} (D : Data P) (ϑ : D.TameChar)
 lemma absNorm_piGBar : Ideal.absNorm (.span {D.piGBar}) =
   D.gProd ^ D.f := by simp [span_piGBar, prod_q_chosenPlace]
 
-lemma v_chosenIdele w : Valued.v (D.chosenIdele.1 w) = Valued.v ((algebraMap _ (Ô _) D.piGBar).1
+lemma v_chosenIdele w : Valued.v (D.chosenIdele.val w) = Valued.v ((algebraMap _ (Ô _) D.piGBar).val
   w) := (Modulus.valued_generator ..).trans ((v_algebraMap_eq_intValuation _).trans
   (w.intValuation_eq_exp_neg_multiplicity D.piGBar_ne_zero)).symm
 
 lemma valuation_shift_const_eq_ideleA_norm {k hk} w : Valued.v (((D.gradingY k hk).c : 𝔸f _) w) =
-  Valued.v ((D.ideleA * star D.ideleA.1) w) :=
-  have := congr($(@id (D.ideleA.1 * _ = _) (divp_mul_cancel ..) ▸ WeilData.self_dual w) *
+  Valued.v ((D.ideleA * star D.ideleA.val) w) :=
+  have := congr($(@id (D.ideleA.val * _ = _) (divp_mul_cancel ..) ▸ WeilData.self_dual w) *
     $(w.intValuation_eq_exp_neg_multiplicity
     (ne_zero_of_differentIdeal_eq_span Parameters.different_eq_span_varpi)))
   eq_of_inv_mul_eq_one (by simp [gradingY, ← (congr($D.piGBar_mul_star) : _ = (D.gProd : D.E)),
@@ -237,7 +239,8 @@ lemma spansLattice_gradingY k hk : (gradingY k hk).SpansLattice D.ideleA D.piIde
 
 lemma chosenLevel_inf_trivialOn_le {n} [Fintype n] : chosenLevel ⊓ Gf.trivialOn n ϑ.Q ≤
   levelOf (D.levelPlaces ϑ).placeAt ⊥ := fun _ ⟨h, k⟩ ↦ mem_levelOf.2 ⟨_, funext (Sum.rec
-  (congrFun (mem_levelOf.1 h).2) (Kf.reduceAt_eq_one_of_atPlace <| Gf.mem_trivialOn.1 k _ ·.2))⟩
+  (congrFun (mem_levelOf.1 h).2) (Kf.reduceAt_eq_one_of_atPlace <| Gf.mem_trivialOn.1 k _
+      ·.property))⟩
 
 end Data
 

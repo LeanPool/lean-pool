@@ -472,7 +472,7 @@ theorem preliminary_sheet_square_coveringNumber_le (R : ℝ) (hR : 0 < R) :
     _ = (Metric.coveringNumber η (Set.univ : Set W) : ℝ≥0∞) ^ (2 : ℕ) := by
       rw [Set.encard_prod, hcard, ENat.toENNReal_mul, pow_two]
     _ ≤ ENNReal.ofReal (4 * R * (η : ℝ) ^ (-1 : ℝ)) ^ (2 : ℕ) :=
-      pow_le_pow_left' hbound 2
+      pow_le_pow_left hbound 2
     _ = _ := by
       rw [← ENNReal.ofReal_pow (by positivity), mul_pow,
         ← Real.rpow_natCast ((η : ℝ) ^ (-1 : ℝ)), ← Real.rpow_mul he.le]

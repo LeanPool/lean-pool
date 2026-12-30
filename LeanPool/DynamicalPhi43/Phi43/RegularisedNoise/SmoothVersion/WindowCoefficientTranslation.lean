@@ -28,7 +28,7 @@ namespace RegularityStructures.Phi43
 private theorem norm_globalWindowFourierMode (L : ℝ) (k : Fin 4 → ℤ) (z : SpaceTime) :
     ‖globalWindowFourierMode L k z‖ = 1 := by
   unfold globalWindowFourierMode
-  simp only [norm_mul, fourier_apply, Circle.norm_coe, norm_prod]
+  simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, norm_prod]
   simp
 
 theorem mFourierCoeff_windowKernel_eq_character

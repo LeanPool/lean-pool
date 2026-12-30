@@ -113,7 +113,7 @@ noncomputable def piRealOrbit (g : ∀ i, (F i).realification.PolynomialOrbit) :
     (∑ i, VectorPolynomial.map ((realProductSingle i).restrictScalars ℚ)
       ((g i).log (F i).realification)) (by
       intro a
-      simp only [map_sum, Finsupp.finsetSum_apply, VectorPolynomial.coefficients_map]
+      simp only [map_sum, sum_apply, VectorPolynomial.coefficients_map]
       apply Submodule.sum_mem
       intro i _
       exact realProductSingle_mem_layer F i _ ((g i).adapted (F i).realification a))
@@ -155,7 +155,7 @@ noncomputable def piRealOrbit (p : ∀ i, (F i).realification.PolynomialOrbit w)
     (∑ i, VectorPolynomial.map ((realProductSingle i).restrictScalars ℚ) (p i).log) (by
       apply ((pi F).realification.adapted_iff_coefficients w _).mpr
       intro α
-      simp only [map_sum, Finsupp.finsetSum_apply, VectorPolynomial.coefficients_map]
+      simp only [map_sum, sum_apply, VectorPolynomial.coefficients_map]
       apply Submodule.sum_mem
       intro i _
       exact realProductSingle_mem_layer F i _
@@ -199,7 +199,7 @@ theorem piRealOrbit_coefficient (p : ∀ i, (F i).realification.PolynomialOrbit 
       coefficients (p i).log α := by
   classical
   simp only [piRealOrbit, polynomialOrbitOfLog_log, map_sum,
-    Finsupp.finsetSum_apply, coefficients_map]
+    sum_apply, coefficients_map]
   rw [Finset.sum_eq_single i]
   · exact realProductSingle_projection i _
   · intro j _ hji

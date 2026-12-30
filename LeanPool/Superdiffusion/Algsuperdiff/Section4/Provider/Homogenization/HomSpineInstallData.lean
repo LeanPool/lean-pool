@@ -79,16 +79,16 @@ def cgOverlapDataConst (d : ℕ) (s2 : FractionalOrder) (p : FiniteLpExponent) :
   (cubeEuclideanWspOverlapDimensionConstant d).toReal *
     ((d : ℝ) *
       Regularity.radialKernelConst d
-          (cgGagliardoBeta d (1 / 2) s2.1 p.exponent.toReal) ^ (p.exponent.toReal)⁻¹)
+          (cgGagliardoBeta d (1 / 2) s2.val p.exponent.toReal) ^ (p.exponent.toReal)⁻¹)
 
 theorem cgOverlapDataConst_nonneg (d : ℕ) (s2 : FractionalOrder) (p : FiniteLpExponent)
-    (hlo : 0 < (1 / 2 - s2.1) * p.exponent.toReal) :
+    (hlo : 0 < (1 / 2 - s2.val) * p.exponent.toReal) :
     0 ≤ cgOverlapDataConst d s2 p := by
-  have hblt : cgGagliardoBeta d (1 / 2) s2.1 p.exponent.toReal < (d : ℝ) :=
+  have hblt : cgGagliardoBeta d (1 / 2) s2.val p.exponent.toReal < (d : ℝ) :=
     cgGagliardoBeta_lt hlo
   have hCc : (0 : ℝ) ≤
       Regularity.radialKernelConst d
-        (cgGagliardoBeta d (1 / 2) s2.1 p.exponent.toReal) ^ (p.exponent.toReal)⁻¹ :=
+        (cgGagliardoBeta d (1 / 2) s2.val p.exponent.toReal) ^ (p.exponent.toReal)⁻¹ :=
     Real.rpow_nonneg (Regularity.radialKernelConst_pos hblt).le _
   exact mul_nonneg ENNReal.toReal_nonneg (mul_nonneg (Nat.cast_nonneg d) hCc)
 
@@ -102,10 +102,10 @@ against the display's `3^{s₂n}` it reassembles into the printed
 `3^{s₂(n-m)}·3^{m/2}` (`HomSpineInstallArith.three_rpow_mesoscale_split`). -/
 theorem overlapSeminorm_toReal_le [NeZero d] (m : ℤ) (s2 : FractionalOrder)
     (p : FiniteLpExponent) {Kg : ℝ} {g : Vec d → Vec d} (hKg0 : 0 ≤ Kg)
-    (hlt : s2.1 < 1 / 2) (hgt : 1 / 2 - (d : ℝ) / p.exponent.toReal < s2.1)
+    (hlt : s2.val < 1 / 2) (hgt : 1 / 2 - (d : ℝ) / p.exponent.toReal < s2.val)
     (hg : HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kg g) :
     (ABK26.cubeEuclideanPositiveBesovOverlapESeminorm (originCube d m) s2 p g).toReal ≤
-      cgOverlapDataConst d s2 p * Kg * (3 : ℝ) ^ ((1 / 2 - s2.1) * (m : ℝ)) := by
+      cgOverlapDataConst d s2 p * Kg * (3 : ℝ) ^ ((1 / 2 - s2.val) * (m : ℝ)) := by
   obtain ⟨hlo, hhi⟩ := holderHalf_window (p := p) hlt hgt
   have hgmem : MemCubeEuclideanFullWsp (originCube d m) s2 p g :=
     memCubeEuclideanFullWsp_of_holderHalf hKg0 hlt hgt hg
@@ -121,13 +121,13 @@ theorem overlapSeminorm_toReal_le [NeZero d] (m : ℤ) (s2 : FractionalOrder)
     (q := p) (phi := g) (alpha := 1 / 2) (K := Kg) hKg0 hlo hhi hg
   set X : ℝ := (d : ℝ) * Kg *
       Regularity.radialKernelConst d
-          (cgGagliardoBeta d (1 / 2) s2.1 p.exponent.toReal) ^ (p.exponent.toReal)⁻¹ *
-      cubeScaleFactor (originCube d m) ^ ((1 / 2 : ℝ) - s2.1) with hXdef
-  have hblt : cgGagliardoBeta d (1 / 2) s2.1 p.exponent.toReal < (d : ℝ) :=
+          (cgGagliardoBeta d (1 / 2) s2.val p.exponent.toReal) ^ (p.exponent.toReal)⁻¹ *
+      cubeScaleFactor (originCube d m) ^ ((1 / 2 : ℝ) - s2.val) with hXdef
+  have hblt : cgGagliardoBeta d (1 / 2) s2.val p.exponent.toReal < (d : ℝ) :=
     cgGagliardoBeta_lt hlo
   have hCc : (0 : ℝ) ≤
       Regularity.radialKernelConst d
-        (cgGagliardoBeta d (1 / 2) s2.1 p.exponent.toReal) ^ (p.exponent.toReal)⁻¹ :=
+        (cgGagliardoBeta d (1 / 2) s2.val p.exponent.toReal) ^ (p.exponent.toReal)⁻¹ :=
     Real.rpow_nonneg (Regularity.radialKernelConst_pos hblt).le _
   have hscalepos : (0 : ℝ) < cubeScaleFactor (originCube d m) :=
     cubeScaleFactor_pos (originCube d m)
@@ -148,8 +148,8 @@ theorem overlapSeminorm_toReal_le [NeZero d] (m : ℤ) (s2 : FractionalOrder)
   have hscale : cubeScaleFactor (originCube d m) = (3 : ℝ) ^ ((m : ℝ)) := by
     change ((3 : ℝ) ^ (m : ℤ)) = (3 : ℝ) ^ ((m : ℝ))
     exact (Real.rpow_intCast (3 : ℝ) m).symm
-  have hpow : cubeScaleFactor (originCube d m) ^ ((1 / 2 : ℝ) - s2.1) =
-      (3 : ℝ) ^ ((1 / 2 - s2.1) * (m : ℝ)) := by
+  have hpow : cubeScaleFactor (originCube d m) ^ ((1 / 2 : ℝ) - s2.val) =
+      (3 : ℝ) ^ ((1 / 2 - s2.val) * (m : ℝ)) := by
     rw [hscale, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3)]
     congr 1
     ring
@@ -217,7 +217,7 @@ theorem homGapAbsorbAt {M : Section3.ABKModel d} (hlog : 4 ≤ |Real.log M.gamma
     ring
   have hgam : M.gamma ^ (5 : ℕ) = Real.exp (-(5 * u)) := by
     have hexp : Real.exp (Real.log M.gamma) = M.gamma := Real.exp_log hgpos
-    rw [← hexp, ← Real.exp_nat_mul]
+    rw [← hexp, ← Real.exp_natCast_mul]
     congr 1
     rw [habs]
     ring

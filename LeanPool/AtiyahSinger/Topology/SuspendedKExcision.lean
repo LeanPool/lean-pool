@@ -43,10 +43,10 @@ def subspaceProdHomeomorph (A : Set X) (Z : Type*) [TopologicalSpace Z] :
     A × Z ≃ₜ ((Prod.fst : X × Z → X) ⁻¹' A) where
   toEquiv := (Equiv.prodSubtypeFstEquivSubtypeProd (p := fun x ↦ x ∈ A)).symm
   continuous_toFun :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).subtype_mk _
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).subtype_mk _
   continuous_invFun :=
-    ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
-      (continuous_snd.comp continuous_subtype_val)
+    ((continuous_fst.comp continuous_subtypeVal).subtype_mk _).prodMk
+      (continuous_snd.comp continuous_subtypeVal)
 
 variable [LocallyCompactSpace X] [T2Space X] [LocallyCompactSpace Y] [T2Space Y]
 
@@ -60,7 +60,7 @@ def compactSupportKClosedRestriction (n : ℕ) (A : Set X) (hA : IsClosed A) :
     letI := hA.locallyCompactSpace
     CompactSupportK n X →+ CompactSupportK n A :=
   letI := hA.locallyCompactSpace
-  compactSupportKPullback n ⟨Subtype.val, continuous_subtype_val⟩ hA.isProperMap_subtypeVal
+  compactSupportKPullback n ⟨Subtype.val, continuous_subtypeVal⟩ hA.isProperMap_subtypeVal
 
 /-- Open extension in degree -n uses the original collapse on the same suspended open set. -/
 def compactSupportKOpenExtension (n : ℕ) (U : Set X) (hU : IsOpen U) :
@@ -120,13 +120,13 @@ theorem compactSupportKClosedRestriction_pullback (n : ℕ) (A : Set Y) (hA : Is
   let := (hA.preimage f.continuous).locallyCompactSpace
   -- Both proper composites retain the original point and every real coordinate.
   change (compactSupportKPullback n
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(f ⁻¹' A, X))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(f ⁻¹' A, X))
     (hA.preimage f.continuous).isProperMap_subtypeVal).comp
       (compactSupportKPullback n f hf) =
     (compactSupportKPullback n (preimageSubspaceMap A f)
       (isProperMap_preimageSubspaceMap A f hf)).comp
       (compactSupportKPullback n
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(A, Y)) hA.isProperMap_subtypeVal)
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, Y)) hA.isProperMap_subtypeVal)
   rw [← compactSupportKPullback_comp, ← compactSupportKPullback_comp]
   rfl
 
@@ -189,7 +189,7 @@ theorem compactSupportKClosedRestriction_action (n : ℕ) (A : Set X) (hA : IsCl
         (compactSupportKAction n f a u) =
       compactSupportKAction n (preimageSubspaceMap A f)
         (compactSupportKClosedRestriction n A hA a)
-        (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+        (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
           (hA.preimage f.continuous).isProperMap_subtypeVal u) := by
   /- Stage 1: restrict the graph (y,t) ↦ ((f(y),t),y) to the closed inverse image.
   The closed inclusions on A and on f⁻¹(A) are proper, as are their products
@@ -202,8 +202,8 @@ theorem compactSupportKClosedRestriction_action (n : ℕ) (A : Set X) (hA : IsCl
   let := (hA.preimage f.continuous).locallyCompactSpace
   let T := Fin n → ℝ
   let V : Set Y := f ⁻¹' A
-  let iA : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let iV : C(V, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iA : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let iV : C(V, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let fA := preimageSubspaceMap A f
   let F : C(Y × T, (X × T) × Y) :=
     (f.prodMap (ContinuousMap.id T)).prodMk ContinuousMap.fst

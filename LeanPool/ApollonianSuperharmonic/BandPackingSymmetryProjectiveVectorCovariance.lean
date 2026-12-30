@@ -411,13 +411,6 @@ theorem BandPackingSymmetryProjectiveVectorCovariance (g : BandPackingSymmetry)
     | conjugate => simp [L, BandPackingSymmetryVectorAction, reflection, add_comm]
     | shift w => rfl
     | comp h k ih ik => simp [L, BandPackingSymmetryVectorAction, ih, ik]
-  have lneg (h : BandPackingSymmetry) (x : GaussianInt) : L h (-x) = -L h x := by
-    induction h generalizing x with
-    | identity => rfl
-    | negate => simp [L, BandPackingSymmetryVectorAction, quarter]
-    | conjugate => simp [L, BandPackingSymmetryVectorAction, reflection]
-    | shift w => rfl
-    | comp h k ih ik => simp [L, BandPackingSymmetryVectorAction, ih, ik]
   have lzero (h : BandPackingSymmetry) : L h 0 = 0 := by
     induction h with
     | identity => rfl
@@ -425,6 +418,8 @@ theorem BandPackingSymmetryProjectiveVectorCovariance (g : BandPackingSymmetry)
     | conjugate => simp [L, BandPackingSymmetryVectorAction, reflection]
     | shift w => rfl
     | comp h k ih ik => simp [L, BandPackingSymmetryVectorAction, ih, ik]
+  have lneg (h : BandPackingSymmetry) (x : GaussianInt) : L h (-x) = -L h x := by
+    rw [eq_neg_iff_add_eq_zero, ← ladd, neg_add_cancel, lzero]
   have linj (h : BandPackingSymmetry) : Function.Injective (L h) :=
       ProjectiveCovarianceProof.linj ii_ne quarter reflection h
   have lnonzero (h : BandPackingSymmetry) (x : GaussianInt) (hx : x ≠ 0) :

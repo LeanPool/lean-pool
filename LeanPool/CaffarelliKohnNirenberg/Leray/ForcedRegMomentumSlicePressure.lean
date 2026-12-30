@@ -127,9 +127,9 @@ theorem integral_transport_pressure_slice (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
   have hsplit : ∀ ξ, (inner ℂ (-((2 * Real.pi * Complex.I : ℂ) • tensorDivergenceLinear ξ (Fh ξ)))
       (leraySymbol ξ (testHat φ (ξ, t)))).re = a ξ + b ξ := fun ξ => by
     rw [inner_divergence_leray, ha, ← fourier_sliceDiv hφ hφc t ξ, Complex.add_re]
-  have haint : Integrable a := integrable_re_inner_of_memLp' hFm ((𝓕 Θ).memLp 2)
+  have haint : Integrable a := integrable_re_inner_of_memLp' hFm ((𝓕 Θ).memLp 2 (by norm_num))
   have hχ2 : MemLp (fun ξ => 𝓕 (scalTestField χ) ξ) 2 volume := by
-    have h := (𝓕 (scalTestSchwartz χ hχs hχc)).memLp 2 (μ := (volume : Measure L2Vec3))
+    have h := (𝓕 (scalTestSchwartz χ hχs hχc)).memLp 2 (by norm_num) (volume : Measure L2Vec3)
     exact h
   have hbint : Integrable b := by
     have hF2 := hFm.integrable_norm_pow two_ne_zero

@@ -26,7 +26,7 @@ namespace Critical2DKPZ.Analysis.Sobolev
 
 /-- Pairing with a fixed test function is continuous on the finite local Sobolev carrier. -/
 theorem continuous_pairing_locNegSobolevCarrier (s : ℝ) (φ : TestFn) :
-    Continuous (fun T : LocNegSobolevCarrier s => T.1.toDistr φ) := by
+    Continuous (fun T : LocNegSobolevCarrier s => T.val.toDistr φ) := by
   obtain ⟨m, hm⟩ := exists_localizer_eq_one_on_compact φ.hasCompactSupport.isCompact
   obtain ⟨B, _, hB⟩ := Rellich.exists_test_sobolev_norm_bound s φ
   let C : ℝ≥0∞ := (Rellich.sobolevNormSq 2 s (fun x => (φ x : ℝ))) ^ (1 / 2 : ℝ)
@@ -36,22 +36,22 @@ theorem continuous_pairing_locNegSobolevCarrier (s : ℝ) (φ : TestFn) :
   intro U
   apply tendsto_iff_dist_tendsto_zero.mpr
   have hsq := tendsto_localNegSobolevSq_of_locNegSobolevTop
-    (continuous_subtype_val.tendsto U) (localizer m)
+    (continuous_subtypeVal.tendsto U) (localizer m)
   have hroot : Tendsto (fun T : LocNegSobolevCarrier s =>
-      (localNegSobolevSq s (T.1.toDistr - U.1.toDistr) (localizer m)) ^ (1 / 2 : ℝ))
+      (localNegSobolevSq s (T.val.toDistr - U.val.toDistr) (localizer m)) ^ (1 / 2 : ℝ))
       (𝓝 U) (𝓝 0) := by
     simpa using hsq.ennrpow_const (1 / 2 : ℝ)
   have hprod : Tendsto (fun T : LocNegSobolevCarrier s => C *
-      (localNegSobolevSq s (T.1.toDistr - U.1.toDistr) (localizer m)) ^ (1 / 2 : ℝ))
+      (localNegSobolevSq s (T.val.toDistr - U.val.toDistr) (localizer m)) ^ (1 / 2 : ℝ))
       (𝓝 U) (𝓝 0) := by
     simpa using ENNReal.Tendsto.const_mul hroot (Or.inr hC)
   have hbound (T : LocNegSobolevCarrier s) :
-      ENNReal.ofReal |T.1.toDistr φ - U.1.toDistr φ| ≤ C *
-        (localNegSobolevSq s (T.1.toDistr - U.1.toDistr) (localizer m)) ^ (1 / 2 : ℝ) := by
+      ENNReal.ofReal |T.val.toDistr φ - U.val.toDistr φ| ≤ C *
+        (localNegSobolevSq s (T.val.toDistr - U.val.toDistr) (localizer m)) ^ (1 / 2 : ℝ) := by
     exact Rellich.distribution_pairing_le_localNegSobolev_product s
-      (T.1.toDistr - U.1.toDistr) (localizer m) φ (hm m le_rfl)
+      (T.val.toDistr - U.val.toDistr) (localizer m) φ (hm m le_rfl)
   have hz : Tendsto (fun T : LocNegSobolevCarrier s =>
-      ENNReal.ofReal |T.1.toDistr φ - U.1.toDistr φ|) (𝓝 U) (𝓝 0) := by
+      ENNReal.ofReal |T.val.toDistr φ - U.val.toDistr φ|) (𝓝 U) (𝓝 0) := by
     apply ENNReal.tendsto_nhds_zero.mpr
     intro ε hε
     filter_upwards [(ENNReal.tendsto_nhds_zero.mp hprod) ε hε] with T hT
@@ -62,7 +62,7 @@ theorem continuous_pairing_locNegSobolevCarrier (s : ℝ) (φ : TestFn) :
 
 /-- Every localized energy, including an energy stronger than the carrier order, is measurable. -/
 theorem measurable_localEnergy_locNegSobolevCarrier (s a : ℝ) (χ : TestFn) :
-    Measurable (fun T : LocNegSobolevCarrier s => localNegSobolevSq a T.1.toDistr χ) :=
+    Measurable (fun T : LocNegSobolevCarrier s => localNegSobolevSq a T.val.toDistr χ) :=
   measurable_localNegSobolevSq (fun φ => (continuous_pairing_locNegSobolevCarrier s φ).measurable)
     a χ
 

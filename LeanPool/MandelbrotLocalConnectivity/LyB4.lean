@@ -70,7 +70,7 @@ theorem mate_nm {y : M} (hQL : QL g V' V) (hG : Gl g V' y H O) (hδ0 : 0 < δ) (
     TendstoUniformlyOn (fun n => Gm (p n) (E' n)) g atTop U ∧ TendstoLocallyUniformlyOn (fun n =>
         Im y (p n) H (E' n)) id atTop (Kf g V')ᶜ ∧ ∀ᶠ n in atTop, Fin1 g V' U A (p n) (Gm (p n)
         (E' n)) (Im y (p n) H (E' n)) := by
-  have hyM : (y : ℂ) ∈ M := y.2
+  have hyM : (y : ℂ) ∈ M := y.property
   have hKc : IsCompact (Kf g V') := hQL.isCompact_Kf
   have hoff : ∀ {z}, z ∉ Kf g V' → H z ∉ FJ y := fun hz h => hz (hG.iff.1 h)
   have hpre : H ⁻¹' (FJ y)ᶜ = (Kf g V')ᶜ := by ext z; exact not_congr hG.iff
@@ -310,7 +310,7 @@ lemma subs {y : M} {P : M → Prop}
 /-- **`Mating` is a theorem** -/
 theorem mating : Mating := by
   intro y g V' V q hy hQL hn hC hq
-  have hyM : (y : ℂ) ∈ M := y.2
+  have hyM : (y : ℂ) ∈ M := y.property
   obtain ⟨H, O, hG⟩ := glob hQL hC
   obtain ⟨K₀, hK₀⟩ := hG.qc
   have hgO : DifferentiableOn ℂ g O := hQL.diff.mono hG.le
@@ -343,26 +343,29 @@ theorem mating : Mating := by
   obtain ⟨K, hK⟩ := exists_dt (y := y) hK₀ hyM
   choose! D hD hD1 using hK
   set E : M → ℂ ≃ₜ ℂ := fun x => nmz x (D x) with hE
-  have hEd : ∀ x : M, Dt y x H (E x) K := fun x => nmz_dt (hD x x.2)
+  have hEd : ∀ x : M, Dt y x H (E x) K := fun x => nmz_dt (hD x x.property)
   have hUO : ∀ z ∈ closure U, Gr y (H z) < δ := fun z hz => (hU hz).1
   have main : ∀ q : ℕ → M, Tendsto q atTop (𝓝 y) → ∃ φ : ℕ → ℕ, TendstoUniformlyOn (fun n => Gm (q
       (φ n)) (E (q (φ n)))) g atTop U ∧
       TendstoLocallyUniformlyOn (fun n => Im y (q (φ n)) H (E (q (φ n)))) id atTop (Kf g V')ᶜ ∧ ∀ᶠ
           n in atTop, Fin1 g V' U A (q (φ n)) (Gm (q (φ n)) (E (q (φ n)))) (Im y (q (φ n))
           H (E (q (φ n)))) := fun q hq => by
-    obtain ⟨φ, E₀, hφ, hE₀, j1, j2⟩ := sublim (D := fun n => D (q n)) (fun n => (hD _ (q n).2).qc)
-        (fun n => (hD _ (q n).2).zero) (fun n => hD1 _ (q n).2)
+    obtain ⟨φ, E₀, hφ, hE₀, j1,
+        j2⟩ := sublim (D := fun n => D (q n)) (fun n => (hD _ (q n).property).qc)
+        (fun n => (hD _ (q n).property).zero) (fun n => hD1 _ (q n).property)
     have hp : Tendsto (fun n => ((q (φ n) : M) : ℂ)) atTop (𝓝 (y : ℂ)) :=
-        (continuous_subtype_val.tendsto y).comp (hq.comp hφ.tendsto_atTop)
+        (continuous_subtypeVal.tendsto y).comp (hq.comp hφ.tendsto_atTop)
     obtain ⟨a, ha, a1, a2⟩ := lim_aff hy hQL hn hC hG hδ0 hδ (p := fun n => (q (φ n) : ℂ))
-        (fun n => (q (φ n)).2) hp (fun n => hD _ (q (φ n)).2) hE₀ j1 j2
+        (fun n => (q (φ n)).property) hp (fun n => hD _ (q (φ n)).property) hE₀ j1 j2
     have hai : a⁻¹ ≠ 0 := inv_ne_zero ha
     obtain ⟨b1, b2, b3⟩ := nmz_lim (p := fun n => (q (φ n) : ℂ)) (D := fun n => D (q (φ n)))
-        hai a2 (fun n => gm_an (hD _ (q (φ n)).2) hyM (q (φ n)).2 hgO hG.openO hG.dyn hδ0 hδ) j1 j2
+        hai a2 (fun n => gm_an (hD _ (q (φ n)).property) hyM (q (φ n)).property hgO hG.openO hG.dyn
+            hδ0 hδ) j1 j2
     exact ⟨φ, mate_nm (E := mulH E₀ hai) (E' := fun n => E (q (φ n))) hQL hG hδ0 hδ S cl he hUO
         (min_le_right _ _) h10 h1Q hA.isPreconnected hA.zero_mem hA.2.1 (fun z hz => (hAN'
         hz).1.2.1) (fun z hz => (hAN hz).1.2.2)
-      (fun z hz => (hAN' hz).1.1.le) (fun n => (q (φ n)).2) hp (fun n => hEd _) b1 b2 (fun z hz =>
+      (fun z hz => (hAN' hz).1.1.le) (fun n => (q (φ n)).property) hp (fun n => hEd _) b1 b2
+          (fun z hz =>
           by rw [mulH_apply, a1 z hz, inv_mul_cancel_left₀ ha]) b3⟩
   -- all sequences
   have hKo : IsOpen (Kf g V')ᶜ := hQL.isCompact_Kf.isClosed.isOpen_compl

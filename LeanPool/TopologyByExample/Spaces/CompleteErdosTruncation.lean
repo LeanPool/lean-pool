@@ -25,7 +25,7 @@ def truncate (n : ℕ) (x : CompleteErdosSpace) : CompleteErdosSpace :=
     have he : (∑ i ∈ Finset.range n, lp.single 2 i (x.val i)) k =
         if k < n then x.val k else 0 := by
       change (∑ i ∈ Finset.range n, (lp.single 2 i (x.val i) : ℓ²(ℕ, ℝ))) k = _
-      simp only [lp.coeFn_sum, Finset.sum_apply, lp.single_apply]
+      simp only [FunLike.coe_sum, Finset.sum_apply, lp.single_apply]
       simp
     rw [he]
     split_ifs
@@ -35,7 +35,7 @@ def truncate (n : ℕ) (x : CompleteErdosSpace) : CompleteErdosSpace :=
 @[simp] theorem truncate_apply (n : ℕ) (x : CompleteErdosSpace) (k : ℕ) :
     (truncate n x).val k = if k < n then x.val k else 0 := by
   change (∑ i ∈ Finset.range n, (lp.single 2 i (x.val i) : ℓ²(ℕ, ℝ))) k = _
-  simp only [lp.coeFn_sum, Finset.sum_apply, lp.single_apply]
+  simp only [FunLike.coe_sum, Finset.sum_apply, lp.single_apply]
   simp
 
 /-- Finite-coordinate truncation is continuous. -/
@@ -44,7 +44,7 @@ theorem continuous_truncate (n : ℕ) : Continuous (truncate n) := by
   apply continuous_finsetSum
   intro i _
   exact (lp.isometry_single (p := 2) i).continuous.comp
-    ((lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) 2 i).continuous.comp continuous_subtype_val)
+    ((lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) 2 i).continuous.comp continuous_subtypeVal)
 
 /-- Truncations converge in the Hilbert metric. -/
 theorem tendsto_truncate (x : CompleteErdosSpace) :
@@ -84,8 +84,8 @@ def replacePrefix (n : ℕ) (a x : CompleteErdosSpace) : CompleteErdosSpace :=
 theorem continuous_replacePrefix (n : ℕ) (a : CompleteErdosSpace) :
     Continuous (replacePrefix n a) := by
   apply Continuous.subtype_mk
-  exact (continuous_const.add continuous_subtype_val).sub
-    (continuous_subtype_val.comp (continuous_truncate n))
+  exact (continuous_const.add continuous_subtypeVal).sub
+    (continuous_subtypeVal.comp (continuous_truncate n))
 
 @[simp] theorem replacePrefix_zero (n : ℕ) (a : CompleteErdosSpace) :
     replacePrefix n a 0 = truncate n a := by

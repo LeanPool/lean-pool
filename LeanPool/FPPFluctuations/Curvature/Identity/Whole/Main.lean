@@ -75,43 +75,44 @@ theorem whole_holdsWOP_of_inputs
     (h_strictConvex_timeConstant_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-         StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+         StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (A₀ : ℝ) (hA₀ : 0 < A₀) (ζ : ℝ) (_hζ : 0 < ζ)
     (hζ' : ζ < 1 / 100) :
        ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
-      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
         {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
-          (b * (q.1.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.1.1 * (q.1.1 ^ 19) →
-          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 3 →
-          ∀ s₀ : ℝ, ((q.1.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.1.1 ^ 19) →
-          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-              (cutSite ((q.1.1 ^ 19)) b w)), IsLayeredWalk ((q.1.1 ^ 19)) a b π →
-            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-                (cutSite ((q.1.1 ^ 19)) b w')), IsLayeredWalk ((q.1.1 ^ 19)) a b π' →
-              reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
-                reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π' +
-                  Real.log ((q.1.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.1.2) →
+          (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+          ∀ s₀ : ℝ, ((q.val.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.val.1 ^ 19) →
+          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+              (cutSite ((q.val.1 ^ 19)) b w)), IsLayeredWalk ((q.val.1 ^ 19)) a b π →
+            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+                (cutSite ((q.val.1 ^ 19)) b w')), IsLayeredWalk ((q.val.1 ^ 19)) a b π' →
+              reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+                reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π' +
+                  Real.log ((q.val.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.val.2) →
             (∀ i j : ℕ, i ≤ j → j ≤ π.length →
-              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
-              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
+              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
               s₀ ≤ ((π.getVert j).1 - (π.getVert i).1 : ℤ) →
-                |lineOffset q.1.2 0 (π.getVert j - π.getVert i)| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2 ∧
-                |segmentReduced μ q.1.2 ω π i j| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2) ∧
-            (s₀ = (q.1.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
-              c * ((q.1.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.1.1 : ℤ) ^ 19) →
-              |lineOffset q.1.2 0 (x - cutSite ((q.1.1 ^ 19)) c (walkCutHeight ((q.1.1 ^ 19)) c
+                |lineOffset q.val.2 0 (π.getVert j - π.getVert i)| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2 ∧
+                |segmentReduced μ q.val.2 ω π i j| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2) ∧
+            (s₀ = (q.val.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
+              c * ((q.val.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.val.1 : ℤ) ^ 19) →
+              |lineOffset q.val.2 0 (x - cutSite ((q.val.1 ^ 19)) c (walkCutHeight
+                  ((q.val.1 ^ 19)) c
                 π))| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2) ∧
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2) ∧
             (∀ x ∈ π.support,
-              |lineOffset q.1.2 ((y : ℝ) - q.1.2 * (a * (q.1.1 ^ 19))) x| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                  scaleW μ ((b - a) * (q.1.1 ^ 19)) q.1.2)} := by
+              |lineOffset q.val.2 ((y : ℝ) - q.val.2 * (a * (q.val.1 ^ 19))) x| ≤
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                  scaleW μ ((b - a) * (q.val.1 ^ 19)) q.val.2)} := by
   obtain ⟨ρ₁, hρ₁, hρ₁', hiter⟩ := h_displacement_iterate F hU P hP μ hμ
   let ρ := (ρ₁ + 1) / 2
   have hρ' : ρ < 1 := by dsimp [ρ]; linarith only [hρ₁']
@@ -158,42 +159,43 @@ theorem whole_holdsWOP_of_inputs
   obtain ⟨D, hD, hwalk⟩ := whole_walk_of_budgets μ (c := c) (u := u) (v := v)
     (l₀ := l₀) hc hε hε' hp' hK hg hρ hρ' hC
   refine ⟨D * B ^ p, β * p, by positivity, by positivity, ?_⟩
-  refine whole_holdsWOP_of_large (fun q => q.2.1) (max k₁ ⌈l₀⌉₊) hevent ?_
+  refine whole_holdsWOP_of_large (fun q => q.property.1) (max k₁ ⌈l₀⌉₊) hevent ?_
   intro q hq ω hω a b ha hab hb y hy s₀ hs₀ hs₀' w π hπ hslack
-  let n : ℝ := (q.1.1 : ℝ) ^ 20
-  let L : ℕ := q.1.1 ^ 19
+  let n : ℝ := (q.val.1 : ℝ) ^ 20
+  let L : ℕ := q.val.1 ^ 19
   let J := B * Real.log n ^ β
-  let S := Real.log n ^ A₀ * scaleR μ s₀ q.1.2
+  let S := Real.log n ^ A₀ * scaleR μ s₀ q.val.2
   have hlen : ((b : ℝ) - a) * L ≤ 4 * n ^ (101 / 100 : ℝ) := by
     rw [Nat.cast_pow]
     exact (mul_le_mul_of_nonneg_right (sub_le_self _ (by exact_mod_cast ha)) (by positivity)).trans
-      (hb.trans (whole_respLayers_bound q.2.1 hζ'))
+      (hb.trans (whole_respLayers_bound q.property.1 hζ'))
   have htest := hω a b ha hab hb y hy
   have hs₀L : (L : ℝ) ≤ s₀ := by simpa only [L, Nat.cast_pow] using hs₀
   have hs₀R : s₀ ≤ ((b : ℝ) - a) * L := by simpa only [L, Nat.cast_pow] using hs₀'
-  obtain ⟨hcost, hheight, herr, hS, hbudget, hsmall⟩ := hinitial q.1.1
-    ((le_max_left ..).trans hq) q.2.1 q.1.2 q.2.2 a b hab hlen y w ω π hπ s₀ hs₀L hs₀R
+  obtain ⟨hcost, hheight, herr, hS, hbudget, hsmall⟩ := hinitial q.val.1
+    ((le_max_left ..).trans hq) q.property.1 q.val.2 q.property.2 a b hab hlen y w ω π hπ s₀ hs₀L
+        hs₀R
     (by simpa only [Nat.cast_pow] using htest) hslack
-  have hL : 2 ≤ L := (by decide : 2 ≤ 2 ^ 19).trans (Nat.pow_le_pow_left q.2.1 19)
+  have hL : 2 ≤ L := (by decide : 2 ≤ 2 ^ 19).trans (Nat.pow_le_pow_left q.property.1 19)
   have hl₀L : l₀ ≤ (L : ℝ) := by
-    have hceil : ⌈l₀⌉₊ ≤ q.1.1 := (le_max_right ..).trans hq
-    have hpow : q.1.1 ≤ L := by
-      change q.1.1 ≤ q.1.1 ^ 19
+    have hceil : ⌈l₀⌉₊ ≤ q.val.1 := (le_max_right ..).trans hq
+    have hpow : q.val.1 ≤ L := by
+      change q.val.1 ≤ q.val.1 ^ 19
       exact Nat.le_self_pow (by decide) _
     exact (Nat.le_ceil l₀).trans (by exact_mod_cast hceil.trans hpow)
-  have hJ : 1 ≤ J := (Real.one_le_rpow (ends_one_le_log q.2.1) hA₀.le).trans hbudget
-  have hSQ (l : ℝ) (hl : s₀ ≤ l) : S ≤ J * scaleR μ l q.1.2 := by
+  have hJ : 1 ≤ J := (Real.one_le_rpow (ends_one_le_log q.property.1) hA₀.le).trans hbudget
+  have hSQ (l : ℝ) (hl : s₀ ≤ l) : S ≤ J * scaleR μ l q.val.2 := by
     have hs : 0 < s₀ := (show (0 : ℝ) < L by positivity).trans_le hs₀L
-    exact mul_le_mul hbudget (scaleR_mono μ hs hl q.1.2)
-      (FPPLattice.Provider.scaleR_spec μ hs q.1.2).1.le (zero_le_one.trans hJ)
-  have hh := hwalk q.1.2 (y - q.1.2 * (a * L)) T (Real.log n ^ Z) s₀ S J L a b y w ω π
+    exact mul_le_mul hbudget (scaleR_mono μ hs hl q.val.2)
+      (FPPLattice.Provider.scaleR_spec μ hs q.val.2).1.le (zero_le_one.trans hJ)
+  have hh := hwalk q.val.2 (y - q.val.2 * (a * L)) T (Real.log n ^ Z) s₀ S J L a b y w ω π
     hL hab hl₀L hs₀L hS hJ rfl hπ (by simpa only [L, Nat.cast_pow] using htest)
-    hslack hcost hheight herr hSQ hsmall (hgap q.1.2 q.2.2)
-    (fun l hl d => ((hprofile q.1.2 q.2.2 l hl).2 d).2) (hit q.1.2 q.2.2)
+    hslack hcost hheight herr hSQ hsmall (hgap q.val.2 q.property.2)
+    (fun l hl d => ((hprofile q.val.2 q.property.2 l hl).2 d).2) (hit q.val.2 q.property.2)
   have hfactor : D * J ^ p = D * B ^ p * Real.log n ^ (β * p) := by
     dsimp only [J]
-    rw [Real.mul_rpow hB.le (Real.rpow_nonneg (zero_le_one.trans (ends_one_le_log q.2.1)) β),
-      ← Real.rpow_mul (zero_le_one.trans (ends_one_le_log q.2.1))]
+    rw [Real.mul_rpow hB.le (Real.rpow_nonneg (zero_le_one.trans (ends_one_le_log q.property.1)) β),
+      ← Real.rpow_mul (zero_le_one.trans (ends_one_le_log q.property.1))]
     ring
   rw [hfactor] at hh
   simpa only [L, n, Nat.cast_pow] using hh

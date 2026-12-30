@@ -101,14 +101,14 @@ theorem reflAut_admissible {j : ℕ} {u : Fin (k + 2) → ℤ} (hadm : EscAdmiss
 theorem edgeEquiv_refl_invol (e : Edge (k + 2)) :
     edgeEquiv (reflAut k) (edgeEquiv (reflAut k) e) = e := by
   apply Subtype.ext
-  change Sym2.map (reflAut k).toEquiv (Sym2.map (reflAut k).toEquiv e.1) = e.1
+  change Sym2.map (reflAut k).toEquiv (Sym2.map (reflAut k).toEquiv e.val) = e.val
   rw [Sym2.map_map]
   have : ((reflAut k).toEquiv : (Fin (k + 2) → ℤ) → (Fin (k + 2) → ℤ)) ∘
       ((reflAut k).toEquiv : (Fin (k + 2) → ℤ) → (Fin (k + 2) → ℤ)) = id :=
     funext (reflAut_invol (k := k))
   rw [this]
-  change Sym2.map (id : (Fin (k + 2) → ℤ) → _) e.1 = e.1
-  exact congrFun Sym2.map_id e.1
+  change Sym2.map (id : (Fin (k + 2) → ℤ) → _) e.val = e.val
+  exact congrFun Sym2.map_id e.val
 
 omit [Fact (0 < β)] in
 theorem envMap_envMap (ν : Measure (ℕ × RingSpace (k + 2) β)) :

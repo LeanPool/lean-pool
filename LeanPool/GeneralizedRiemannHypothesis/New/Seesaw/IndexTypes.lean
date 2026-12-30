@@ -42,8 +42,9 @@ instance hasLogBound_varpi (v : D.Φ) (u) :
             (mem_primitiveRoots one_le).2 (hz.pow one_le (mul_comm ..))])
 
 /-- The root discriminant is the geometric mean of the `|ϖ|_v`, so lies in `[x¹⁰, x¹²]`. -/
-instance hasLogBound_rootDisc (u) : D.HasLogBound u D.rootDisc (ite u 12 10 * D.logX) := have :=
-    (D.hasLogBound_varpi · u |>.1); ⟨by split <;> apply le_of_pow_le_pow_left₀ (ne D.f) <;> simp_all
+instance hasLogBound_rootDisc (u) : D.HasLogBound u D.rootDisc (ite u 12 10 * D.logX) :=
+  have := (D.hasLogBound_varpi · u |>.out)
+  ⟨by split <;> apply le_of_pow_le_pow_left₀ (ne D.f) <;> simp_all
     [↓pow_abs, ↓← prod_varpi_eq_rootDiscr_pow, abs_prod,
     ← Finset.card_univ, ← prod_const, prod_le_prod₀, Real.exp_pos, rootDiscr_pos, le_of_lt]⟩
 
@@ -53,11 +54,11 @@ abbrev piGBar := star (algebraMap _ (𝓞 D.E) D.piG)
 
 /-- The finite place w of E is chosen: it divides the complex conjugate of the element piG ∈ 𝓞_K of
 norm g₀g₁. -/
-def IsChosen (w : FinPlace D.E) := D.piGBar ∈ w.1
+def IsChosen (w : FinPlace D.E) := D.piGBar ∈ w.asIdeal
 
 /-- The chosen places above the prime g_i: the finite places of E dividing both g_i and the complex
 conjugate of the element piG ∈ 𝓞_K of norm g₀g₁. -/
-protected abbrev ChosenPlace i := {w : FinPlace _ // D.piGBar ∈ w.1 ∧ ↑(D.g i) ∈ w.1}
+protected abbrev ChosenPlace i := {w : FinPlace _ // D.piGBar ∈ w.asIdeal ∧ ↑(D.g i) ∈ w.asIdeal}
 
 lemma piGBar_mul_star : D.piGBar * star D.piGBar = D.gProd := by
   ext; simpa [gProd, map_star_CM, mul_comm] using! congr(algebraMap P.K D.E $D.norm_piG)
@@ -69,12 +70,12 @@ lemma piGBar_ne_zero : D.piGBar ≠ 0 := by simp
 lemma exists_cofactor {i} : ∃ c : ℕ, D.piGBar * star D.piGBar = D.g i * c ∧ (D.g i).Coprime c :=
     ⟨D.g i.rev, by rw [piGBar_mul_star, gProd]; grind [coprime_primes, g_prime, g_injective]⟩
 
-lemma isChosen_iff : D.IsChosen w ↔ ∃ i, D.IsChosen w ∧ ↑(D.g i) ∈ w.1 := by
-  simpa using (w.2.2 <| mod_cast D.piGBar_mul_star ▸ mul_mem_right _ _ ·)
+lemma isChosen_iff : D.IsChosen w ↔ ∃ i, D.IsChosen w ∧ ↑(D.g i) ∈ w.asIdeal := by
+  simpa using (w.isPrime.mem_or_mem' <| mod_cast D.piGBar_mul_star ▸ mul_mem_right _ _ ·)
 
 /-- If a finite place w of E lies above the prime g_i of the data, then its absolute norm equals
 g_i; that is, w has residue degree one. -/
-lemma q_eq_g {i} {w : FinPlace D.E} : ↑(D.g i) ∈ w.1 → w.q = D.g i :=
+lemma q_eq_g {i} {w : FinPlace D.E} : ↑(D.g i) ∈ w.asIdeal → w.q = D.g i :=
   q_eq_of_modEq_one (g_modEq_one ..)
 
 lemma finite_isChosen :
@@ -107,7 +108,8 @@ lemma exists_char_hasWeight : ∃ μ, HasWeight μ (-a * D.w 0 ·) (D.ω ^ n) :=
     (.of_pow ((pow_torsionOrder_eq_one _ (algebraMap_mem_Ô.1 U)).substr .one) out)
   simp_all [↓← map_pow, w, b₁, b₂, ω, prod_eq_one, ↓zpow_mul, ↓zpow_natCast, pow_add, roundUp,
     pow_mul, pow_right_comm, ← Submonoid.one_def, pow_apply', ne, pow_right_comm _ _ D.N₁,
-    isPrimitiveRoot_zeta.1, ↓inv_pow, pow_eq_pow_of_modEq N₁_mul_d_dvd_M_omega.modEq_zero_nat]
+    isPrimitiveRoot_zeta.pow_eq_one, ↓inv_pow,
+    pow_eq_pow_of_modEq N₁_mul_d_dvd_M_omega.modEq_zero_nat]
   simp [↓prod_phi_eq_norm,
     isPrimitiveRoot_zeta.norm_eq_one (by grind [Parameters] : D.N₁ ≠ 2) (irreducible_cyclotomic ..)]
 
@@ -325,7 +327,7 @@ def signsW i := ite (D.posRank j ≤ D.basisNumber i) (-1 : ℤˣ) 1
 
 /-- The map sending a pair (i, w), with w in the i-th family of places above g, to the
 underlying finite place w of E. -/
-def chosen (x : Σ i, D.ChosenPlace i) := x.2.1
+def chosen (x : Σ i, D.ChosenPlace i) := x.2.val
 
 /-- The finite group 𝐆 = ∏ GL_r(𝔽_w), over the chosen places w above g₀ and g₁. -/
 abbrev G := ∀ x, GL D.RowIndex (ResField (D.chosen x))

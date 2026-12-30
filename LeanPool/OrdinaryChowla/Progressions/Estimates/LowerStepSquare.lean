@@ -185,7 +185,7 @@ theorem scaled_real_basis_coordinate_bound (e : Basis ι ℚ L) (b : Basis κ �
   apply coordinateL2Norm_le_card_bound _ (mul_nonneg (Nat.cast_nonneg N) hB)
   intro i
   change |(e.baseChange ℝ).repr ((N : ℝ) • (b.baseChange ℝ) j) i| ≤ _
-  simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, abs_mul]
+  simp only [map_smul, smul_apply, smul_eq_mul, abs_mul]
   rw [abs_of_nonneg (Nat.cast_nonneg N : (0 : ℝ) ≤ N)]
   apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg N)
   simpa [Basis.baseChange_apply, Basis.baseChange_repr_tmul, Algebra.smul_def] using hb i

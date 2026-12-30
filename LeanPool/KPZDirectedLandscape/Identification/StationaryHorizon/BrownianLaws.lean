@@ -95,7 +95,7 @@ theorem ae_bmLaw_hasSlope (hv : 0 < v) : ∀ᵐ f ∂(bmLaw v m), HasSlope f m :
     nlinarith
   have heq : ∀ᶠ t in atTop, f t / t = m + Real.sqrt v * (Y f t / t) := by
     filter_upwards [eventually_gt_atTop 0] with t ht
-    simp only [Y, ContinuousMap.smul_apply, ContinuousMap.sub_apply, smul_eq_mul,
+    simp only [Y, smul_apply, sub_apply, smul_eq_mul,
       PathLaws.linearDriftPath, ContinuousMap.coe_mk]
     field_simp
     ring

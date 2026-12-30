@@ -98,10 +98,10 @@ theorem weightedSqNorm_add_X_mul (c : ℝ) {A : MvPolynomial ι (MvPolynomial σ
   classical
   set U := B.support.image (· + Finsupp.single e 1)
   have hcA : ∀ β, β e = 0 → (A + X e * B).coeff β = A.coeff β := fun β h ↦ by
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_X_mul',
+    rw [AddMonoidAlgebra.coeff_add, add_apply, coeff_X_mul',
       ite_eq_right (by simpa using h), add_zero]
   have hcB : ∀ γ, (A + X e * B).coeff (γ + Finsupp.single e 1) = B.coeff γ := fun γ ↦ by
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, add_comm γ, coeff_X_mul,
+    rw [AddMonoidAlgebra.coeff_add, add_apply, add_comm γ, coeff_X_mul,
       notMem_support_iff.1 fun h ↦ by simpa using hA _ h, zero_add]
   have hsub : (A + X e * B).support ⊆ A.support ∪ U := fun β hβ ↦ by
     rw [mem_support_iff] at hβ
@@ -146,7 +146,7 @@ private theorem weightedSqNorm_sum_monomial {α : Type*} (c : ℝ) {s : Finset �
   classical
   have hcoeff : ∀ a ∈ s, (∑ b ∈ s, monomial (g b) (r b)).coeff (g a) = r a := fun a ha ↦ by
     rw [coeff_sum, sum_eq_single a (fun b hb hba ↦ by
-      rw [coeff_monomial, ite_eq_right fun h ↦ hba (hg hb ha h)]) (fun h ↦ absurd ha h),
+      rw [coeff_monomial, ite_eq_right fun h ↦ hba (hg hb ha h.symm)]) (fun h ↦ absurd ha h),
       coeff_monomial, ite_eq_left rfl]
   rw [weightedSqNorm_eq_of_support_subset c (U := s.image g) fun β hβ ↦ ?_, sum_image hg]
   · exact sum_congr rfl fun a ha ↦ by rw [hcoeff a ha]

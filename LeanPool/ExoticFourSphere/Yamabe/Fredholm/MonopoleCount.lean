@@ -264,7 +264,7 @@ private theorem familyC [Fact (B.Regular ⊤)] (hf : Equation.RegularFamily B.ro
     (s : Set T) (t : s) (x : ConfigurationSpace B (gaugeOrder + 1)) :
     Degree.SmoothFamilyAt (fun r : s => monopoleMap B (f r) gaugeOrder) t x :=
   Degree.SmoothFamilyAt.comp_param (f := fun r : T => monopoleMap B (f r) gaugeOrder)
-    (.of_smooth (smooth_Q B gaugeOrder hf)) continuous_subtype_val.continuousAt
+    (.of_smooth (smooth_Q B gaugeOrder hf)) continuous_subtypeVal.continuousAt
 
 omit [FirstCountableTopology T] [MeasurableSpace X] [BorelSpace X] in
 public theorem index_homotopy (hB : B.Regular ⊤) (hf : Equation.RegularFamily B.rotationBundle f)

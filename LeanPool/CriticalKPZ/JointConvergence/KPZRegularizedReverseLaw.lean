@@ -185,19 +185,6 @@ theorem kpzRegularized_reverse_law_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace �
     change Real.log (∫ p, heatKernel (δ i) p.1 * (fun _ : Plane => (1 : ℝ)) p.2
         ∂(Z 0 (t i - δ i) ω).map Prod.swap) = _
     exact congrArg Real.log hpair.symm
-  have hCeq (i : Fin k) : C i =
-      ∫ ω, Real.log (shfPairing Z 0 (t i - δ i) (fun _ => 1)
-        (fun y => heatKernel (δ i) y) ω) ∂P := by
-    calc
-      C i = ∫ ω, Q i (W ω i) ∂P := by
-        apply integral_congr_ae
-        filter_upwards [] with ω
-        rfl
-      _ = ∫ ω, Q i (R ω i) ∂P := (hcenterEq i).symm
-      _ = _ := by
-        apply integral_congr_ae
-        filter_upwards [] with ω
-        exact hcenterR i ω
   have hpoint (i : Fin k) (x : Plane) (ω : Ω) :
       kpzRegularized P Z (t i) (δ i) (h₀ i) x ω =
         Real.log (∫ p, heatKernel (δ i) (p.1 - x) * Real.exp (h₀ i p.2)

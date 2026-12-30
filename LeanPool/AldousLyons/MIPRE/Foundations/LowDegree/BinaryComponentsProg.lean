@@ -177,7 +177,7 @@ theorem unitBits_group_one (k : ℕ) [NeZero k] :
   congr 1
   funext i
   change Pi.single (0 : Fin k) 1 i = (AddMonoidAlgebra.single 0 1).coeff i
-  simp [Pi.single_apply, Finsupp.single_apply, eq_comm]
+  simp [Pi.single_apply, Finsupp.single_apply]
 
 /-- The raw program prints precisely the nonzero primitive components, in deterministic order. -/
 theorem groupComponentsProg_correct (k : ℕ) [NeZero k] :

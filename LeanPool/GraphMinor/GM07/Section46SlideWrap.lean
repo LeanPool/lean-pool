@@ -40,15 +40,15 @@ theorem Net.exists_matching_slide (N : Net S) {G J K L : Drawing S}
     {K' : Drawing S'} {θ : S' → S} {ψ : N.D → S'} {γ : Set S → unitInterval → S} {μ w : ℕ}
     (hγ : EdgePar J γ)
     (hsides : ∀ e ∈ J.E, e ∩ bd S = ∅ → ∃ i : Fin N.r, ∀ t, γ e t = N.φ (N.f i t))
-    (hlong : ∀ e : longSeamEdges G J μ w, Disjoint e.1 (bd S))
+    (hlong : ∀ e : longSeamEdges G J μ w, Disjoint e.val (bd S))
     (s t : longSeamEdges G J μ w → unitInterval)
     (hst : ∀ e, s e ∈ Ioo (0 : unitInterval) 1 ∧ t e ∈ Ioo (0 : unitInterval) 1 ∧ s e < t e)
-    (hendsG : ∀ e, γ e.1 (s e) ∈ G.V ∧ γ e.1 (t e) ∈ G.V)
-    (hendsL : ∀ e, γ e.1 (s e) ∈ L.U ∧ γ e.1 (t e) ∈ L.U)
-    (hcount : ∀ e, w ≤ (γ e.1 '' Ioo (s e) (t e) ∩ G.V).ncard)
-    (hKU : K.U ⊆ ⋃ e, γ e.1 '' Icc (s e) (t e))
-    (hKIoo : ∀ e, ∀ r ∈ Ioo (s e) (t e), γ e.1 r ∈ K.U)
-    (hoff : ∀ e, ∀ r ∈ Ioo (s e) (t e), γ e.1 r ∉ bd S ∪ L.U)
+    (hendsG : ∀ e, γ e.val (s e) ∈ G.V ∧ γ e.val (t e) ∈ G.V)
+    (hendsL : ∀ e, γ e.val (s e) ∈ L.U ∧ γ e.val (t e) ∈ L.U)
+    (hcount : ∀ e, w ≤ (γ e.val '' Ioo (s e) (t e) ∩ G.V).ncard)
+    (hKU : K.U ⊆ ⋃ e, γ e.val '' Icc (s e) (t e))
+    (hKIoo : ∀ e, ∀ r ∈ Ioo (s e) (t e), γ e.val r ∈ K.U)
+    (hoff : ∀ e, ∀ r ∈ Ioo (s e) (t e), γ e.val r ∉ bd S ∪ L.U)
     (hθ : IsCutAlongGraph L S' θ) (hp : IsPullbackDrawing θ K K')
     (hψcut : IsCutAlongGraph K' N.D ψ) (hψc : Continuous ψ) (hψs : Function.Surjective ψ)
     (hψ : ∀ x, θ (ψ x) = N.φ x) (hinj : InjOn θ (θ ⁻¹' K.U)) :
@@ -56,32 +56,33 @@ theorem Net.exists_matching_slide (N : Net S) {G J K L : Drawing S}
       ∃ β : S' ≃ₜ S', (∀ x ∈ bd S', β x = x) ∧ K'.U ⊆ β '' K'.U ∧ ∀ x ∈ X, β x ∈ θ ⁻¹' G.V := by
   classical
   intro X hXf hXK hXw
-  have hne : ∀ e : longSeamEdges G J μ w, e.1 ∩ bd S = ∅ := fun e =>
+  have hne : ∀ e : longSeamEdges G J μ w, e.val ∩ bd S = ∅ := fun e =>
     disjoint_iff_inter_eq_empty.mp (hlong e)
-  choose i hi using fun e : longSeamEdges G J μ w => hsides e.1 e.2.1 (hne e)
+  choose i hi using fun e : longSeamEdges G J μ w => hsides e.val e.property.1 (hne e)
   have : Finite (longSeamEdges G J μ w) :=
     Set.Finite.to_subtype (J.finite_edges.subset fun e (he : e ∈ longSeamEdges G J μ w) => he.1)
-  have hinjγ : ∀ e : longSeamEdges G J μ w, InjOn (γ e.1) (Ioo (s e) (t e)) := fun e =>
-    (hγ.inj e.1 e.2.1).mono (Ioo_subset_Ioo (hst e).1.1.le (hst e).2.1.2.le)
+  have hinjγ : ∀ e : longSeamEdges G J μ w, InjOn (γ e.val) (Ioo (s e) (t e)) := fun e =>
+    (hγ.inj e.val e.property.1).mono (Ioo_subset_Ioo (hst e).1.1.le (hst e).2.1.2.le)
   have hiinj : Function.Injective i := by
     intro e e' h
     apply Subtype.ext
-    have hfun : γ e.1 = γ e'.1 := funext fun r => by rw [hi e r, hi e' r, h]
-    rw [← hγ.image e.1 e.2.1, ← hγ.image e'.1 e'.2.1, hfun]
+    have hfun : γ e.val = γ e'.val := funext fun r => by rw [hi e r, hi e' r, h]
+    rw [← hγ.image e.val e.property.1, ← hγ.image e'.val e'.property.1, hfun]
   have hoff' : ∀ e, ∀ r ∈ Ioo (s e) (t e), N.φ (N.f (i e) r) ∉ bd S ∪ L.U := fun e r hr => by
     rw [← hi e r]
     exact hoff e r hr
   have hsame : ∀ e, ∀ r ∈ Icc (s e) (t e), ψ (N.f (i e) r) = ψ (N.g (i e) r) := fun e =>
     N.psi_sides_eq hθ hψc hψ (i e) (hst e).2.2 (hoff' e)
-  let Y : longSeamEdges G J μ w → Set unitInterval := fun e => {r ∈ Ioo (s e) (t e) | γ e.1 r ∈ G.V}
-  have hYimg : ∀ e, γ e.1 '' Y e = γ e.1 '' Ioo (s e) (t e) ∩ G.V := fun e => by
+  let Y : longSeamEdges G J μ w → Set unitInterval :=
+      fun e => {r ∈ Ioo (s e) (t e) | γ e.val r ∈ G.V}
+  have hYimg : ∀ e, γ e.val '' Y e = γ e.val '' Ioo (s e) (t e) ∩ G.V := fun e => by
     ext x
     constructor
     · rintro ⟨r, hr, rfl⟩
       exact ⟨mem_image_of_mem _ hr.1, hr.2⟩
     · rintro ⟨⟨r, hr, rfl⟩, hx⟩
       exact ⟨r, ⟨hr, hx⟩, rfl⟩
-  have hYinj : ∀ e, InjOn (γ e.1) (Y e) := fun e => (hinjγ e).mono fun r hr => hr.1
+  have hYinj : ∀ e, InjOn (γ e.val) (Y e) := fun e => (hinjγ e).mono fun r hr => hr.1
   have hYf : ∀ e, (Y e).Finite := fun e =>
     Set.Finite.of_finite_image (by
       rw [hYimg]
@@ -95,7 +96,7 @@ theorem Net.exists_matching_slide (N : Net S) {G J K L : Drawing S}
       have := congrArg θ heq
       simp only [hψ] at this
       rw [hi e r, hi e r', this]
-    have h2 : (Y e).ncard = (γ e.1 '' Ioo (s e) (t e) ∩ G.V).ncard := by
+    have h2 : (Y e).ncard = (γ e.val '' Ioo (s e) (t e) ∩ G.V).ncard := by
       rw [← hYimg, (hYinj e).ncard_image]
     have h3 := hcount e
     omega

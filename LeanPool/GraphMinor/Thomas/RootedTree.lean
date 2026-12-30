@@ -185,32 +185,32 @@ theorem edgeOrder_eq_ncard_inter {α β : Type*} {G : RootedHypergraph α β}
 
 /-- The underlying undirected simple graph of a `RootedTree` on the subtype `T.verts`. -/
 def toSimpleGraph : SimpleGraph T.verts where
-  Adj u v := (u.1 ≠ T.root ∧ T.parent u.1 = v.1) ∨ (v.1 ≠ T.root ∧ T.parent v.1 = u.1)
+  Adj u v := (u.val ≠ T.root ∧ T.parent u.val = v.val) ∨ (v.val ≠ T.root ∧ T.parent v.val = u.val)
   symm := ⟨fun _ _ h ↦ h.symm⟩
   loopless := ⟨fun u h ↦ by
     rcases h with ⟨hne, heq⟩ | ⟨hne, heq⟩ <;>
-      exact not_iterate_succ_eq_self T u.2 hne 0 heq⟩
+      exact not_iterate_succ_eq_self T u.property hne 0 heq⟩
 
 /-- The root of `T` as an element of `T.verts`. -/
 def rootVert : T.verts := ⟨T.root, T.root_mem⟩
 
 /-- The parent of `v : T.verts` as an element of `T.verts`. -/
-def parentVert (v : T.verts) : T.verts := ⟨T.parent v.1, T.parent_mem v.1 v.2⟩
+def parentVert (v : T.verts) : T.verts := ⟨T.parent v.val, T.parent_mem v.val v.property⟩
 
 /-- The distance of `v : T.verts` to the root: the smallest `n` with `T.parent^[n] v.1 = T.root`. -/
 noncomputable def depth (v : T.verts) : ℕ :=
   open Classical in
-  Nat.find (T.exists_iterate_eq_root v.1 v.2)
+  Nat.find (T.exists_iterate_eq_root v.val v.property)
 
 theorem iterate_parent_depth (v : T.verts) :
-    T.parent^[depth T v] v.1 = T.root := by
+    T.parent^[depth T v] v.val = T.root := by
   classical
-  exact Nat.find_spec (T.exists_iterate_eq_root v.1 v.2)
+  exact Nat.find_spec (T.exists_iterate_eq_root v.val v.property)
 
-theorem depth_le_of_iterate_eq_root {v : T.verts} {n : ℕ} (h : T.parent^[n] v.1 = T.root) :
+theorem depth_le_of_iterate_eq_root {v : T.verts} {n : ℕ} (h : T.parent^[n] v.val = T.root) :
     depth T v ≤ n := by
   classical
-  exact Nat.find_min' (T.exists_iterate_eq_root v.1 v.2) h
+  exact Nat.find_min' (T.exists_iterate_eq_root v.val v.property) h
 
 theorem depth_eq_zero_iff (v : T.verts) : depth T v = 0 ↔ v = rootVert T := by
   constructor
@@ -222,34 +222,34 @@ theorem depth_eq_zero_iff (v : T.verts) : depth T v = 0 ↔ v = rootVert T := by
   · rintro rfl
     exact Nat.le_zero.1 (depth_le_of_iterate_eq_root T (n := 0) rfl)
 
-theorem depth_parentVert (v : T.verts) (hne : v.1 ≠ T.root) :
+theorem depth_parentVert (v : T.verts) (hne : v.val ≠ T.root) :
     depth T (parentVert T v) + 1 = depth T v := by
   have hpos : 0 < depth T v := by
     by_contra h0
     have := (depth_eq_zero_iff T v).1 (Nat.le_zero.1 (not_lt.1 h0))
     exact hne (congrArg Subtype.val this)
   apply le_antisymm
-  · have h1 : T.parent^[depth T v - 1] (parentVert T v).1 = T.root := by
-      change T.parent^[depth T v - 1] (T.parent v.1) = T.root
+  · have h1 : T.parent^[depth T v - 1] (parentVert T v).val = T.root := by
+      change T.parent^[depth T v - 1] (T.parent v.val) = T.root
       rw [← Function.iterate_succ_apply]
       have hsub : (depth T v - 1).succ = depth T v := Nat.sub_add_cancel hpos
       rw [hsub]
       exact iterate_parent_depth T v
     have hle := depth_le_of_iterate_eq_root T h1
     omega
-  · have h2 : T.parent^[depth T (parentVert T v) + 1] v.1 = T.root := by
+  · have h2 : T.parent^[depth T (parentVert T v) + 1] v.val = T.root := by
       rw [Function.iterate_succ_apply]
       exact iterate_parent_depth T (parentVert T v)
     exact depth_le_of_iterate_eq_root T h2
 
-theorem adj_parentVert {v : T.verts} (hne : v.1 ≠ T.root) :
+theorem adj_parentVert {v : T.verts} (hne : v.val ≠ T.root) :
     (toSimpleGraph T).Adj v (parentVert T v) :=
   Or.inl ⟨hne, rfl⟩
 
 theorem toSimpleGraph_adj_iff_parentVert {u v : T.verts} :
     (toSimpleGraph T).Adj u v ↔
-      (u.1 ≠ T.root ∧ v = parentVert T u ∧ depth T v + 1 = depth T u) ∨
-      (v.1 ≠ T.root ∧ u = parentVert T v ∧ depth T u + 1 = depth T v) := by
+      (u.val ≠ T.root ∧ v = parentVert T u ∧ depth T v + 1 = depth T u) ∨
+      (v.val ≠ T.root ∧ u = parentVert T v ∧ depth T u + 1 = depth T v) := by
   constructor
   · rintro (⟨hne, heq⟩ | ⟨hne, heq⟩)
     · have hv : v = parentVert T u := Subtype.ext heq.symm
@@ -268,7 +268,7 @@ noncomputable def walkToRootAux : ∀ (n : ℕ) (v : T.verts), depth T v ≤ n �
   | 0, v, hn => Walk.nil.copy rfl ((depth_eq_zero_iff T v).1 (Nat.le_zero.1 hn))
   | n + 1, v, hn =>
     open Classical in
-    if hv : v.1 = T.root then
+    if hv : v.val = T.root then
       Walk.nil.copy rfl (Subtype.ext hv)
     else
       Walk.cons (adj_parentVert T hv)
@@ -279,7 +279,7 @@ noncomputable def walkToRoot (v : T.verts) : (toSimpleGraph T).Walk v (rootVert 
   walkToRootAux T (depth T v) v le_rfl
 
 theorem mem_walkToRootAux_support_iff (n : ℕ) (v : T.verts) (hn : depth T v ≤ n) (w : T.verts) :
-    w ∈ (walkToRootAux T n v hn).support ↔ T.Reaches w.1 v.1 := by
+    w ∈ (walkToRootAux T n v hn).support ↔ T.Reaches w.val v.val := by
   classical
   induction n generalizing v with
   | zero =>
@@ -288,9 +288,9 @@ theorem mem_walkToRootAux_support_iff (n : ℕ) (v : T.verts) (hn : depth T v �
     rw [Walk.support_copy, Walk.support_nil, List.mem_singleton]
     constructor
     · rintro rfl
-      exact reaches_refl T w.2
+      exact reaches_refl T w.property
     · intro h
-      have hv_val : v.1 = T.root := congrArg Subtype.val hv
+      have hv_val : v.val = T.root := congrArg Subtype.val hv
       rw [hv_val, reaches_root_iff T] at h
       exact Subtype.ext (h.trans hv_val.symm)
   | succ n ih =>
@@ -299,22 +299,23 @@ theorem mem_walkToRootAux_support_iff (n : ℕ) (v : T.verts) (hn : depth T v �
     · rw [Walk.support_copy, Walk.support_nil, List.mem_singleton]
       constructor
       · rintro rfl
-        exact reaches_refl T w.2
+        exact reaches_refl T w.property
       · intro h
         rw [hv, reaches_root_iff T] at h
         exact Subtype.ext (h.trans hv.symm)
     · rw [Walk.support_cons, List.mem_cons, ih (parentVert T v)]
       constructor
       · rintro (rfl | ⟨_, k, hk⟩)
-        · exact reaches_refl T w.2
-        · exact ⟨v.2, k + 1, by rw [Function.iterate_succ_apply]; exact hk⟩
+        · exact reaches_refl T w.property
+        · exact ⟨v.property, k + 1, by rw [Function.iterate_succ_apply]; exact hk⟩
       · rintro ⟨_, k, hk⟩
         rcases k with _ | k
         · exact Or.inl (Subtype.ext hk.symm)
-        · exact Or.inr ⟨(parentVert T v).2, k, by rw [Function.iterate_succ_apply] at hk; exact hk⟩
+        · exact Or.inr ⟨(parentVert T v).property, k,
+              by rw [Function.iterate_succ_apply] at hk; exact hk⟩
 
 theorem mem_walkToRoot_support_iff (v w : T.verts) :
-    w ∈ (walkToRoot T v).support ↔ T.Reaches w.1 v.1 :=
+    w ∈ (walkToRoot T v).support ↔ T.Reaches w.val v.val :=
   mem_walkToRootAux_support_iff T (depth T v) v le_rfl w
 
 theorem walkToRootAux_isPath (n : ℕ) (v : T.verts) (hn : depth T v ≤ n) :
@@ -334,9 +335,9 @@ theorem walkToRootAux_isPath (n : ℕ) (v : T.verts) (hn : depth T v ≤ n) :
       refine ⟨ih (parentVert T v) _, ?_⟩
       rw [mem_walkToRootAux_support_iff T]
       intro hreach
-      have h1 : T.Reaches (T.parent v.1) v.1 := ⟨v.2, 1, rfl⟩
+      have h1 : T.Reaches (T.parent v.val) v.val := ⟨v.property, 1, rfl⟩
       have heq := reaches_antisymm T hreach h1
-      exact not_iterate_succ_eq_self T v.2 hv 0 heq.symm
+      exact not_iterate_succ_eq_self T v.property hv 0 heq.symm
 
 theorem walkToRoot_isPath (v : T.verts) : (walkToRoot T v).IsPath :=
   walkToRootAux_isPath T (depth T v) v le_rfl
@@ -453,13 +454,13 @@ theorem walkToRoot_eq_treePath (v : T.verts) :
   eq_treePath (toSimpleGraph_isTree T) (walkToRoot T v) (walkToRoot_isPath T v)
 
 theorem onTreePath_toSimpleGraph_rootVert_iff (v w : T.verts) :
-    OnTreePath (toSimpleGraph T) v (rootVert T) w ↔ T.Reaches w.1 v.1 := by
+    OnTreePath (toSimpleGraph T) v (rootVert T) w ↔ T.Reaches w.val v.val := by
   rw [onTreePath_iff_mem_treePath (toSimpleGraph_isTree T), ← walkToRoot_eq_treePath T,
     mem_walkToRoot_support_iff T]
 
 theorem onTreePath_imp_onPath {t₁ t₂ t : T.verts}
     (ht : OnTreePath (toSimpleGraph T) t₁ t₂ t) :
-    T.OnPath t₁.1 t₂.1 t.1 := by
+    T.OnPath t₁.val t₂.val t.val := by
   have hK := toSimpleGraph_isTree T
   refine ⟨?_, ?_⟩
   · rcases onTreePath_left_or_right hK (rootVert T) ht with h1 | h2
@@ -475,40 +476,40 @@ theorem onTreePath_imp_onPath {t₁ t₂ t : T.verts}
     · rcases onTreePath_left_or_right hK t hx₂' with h2 | h2
       · have hxv_t : xv = t :=
           onTreePath_inter_eq_of_onTreePath hK ht h1 (onTreePath_symm h2)
-        have hxv_val : x = t.1 := congrArg Subtype.val hxv_t
+        have hxv_val : x = t.val := congrArg Subtype.val hxv_t
         rw [hxv_val]
-        exact reaches_refl T t.2
+        exact reaches_refl T t.property
       · exact (onTreePath_toSimpleGraph_rootVert_iff T t xv).1 h2
     · exact (onTreePath_toSimpleGraph_rootVert_iff T t xv).1 h1
 
 theorem exists_common_reaches_onTreePath (t₁ t₂ : T.verts) :
     ∃ x : T.verts, OnTreePath (toSimpleGraph T) t₁ t₂ x ∧
-      T.Reaches x.1 t₁.1 ∧ T.Reaches x.1 t₂.1 := by
+      T.Reaches x.val t₁.val ∧ T.Reaches x.val t₂.val := by
   have hK := toSimpleGraph_isTree T
-  by_cases ht₂ : T.Reaches t₂.1 t₁.1
-  · exact ⟨t₂, onTreePath_right _ t₁ t₂, ht₂, reaches_refl T t₂.2⟩
+  by_cases ht₂ : T.Reaches t₂.val t₁.val
+  · exact ⟨t₂, onTreePath_right _ t₁ t₂, ht₂, reaches_refl T t₂.property⟩
   · obtain ⟨x, y, he, hx_r, hy_not_r⟩ :=
-      exists_onTreePathEdge_of_prop hK (fun s : T.verts ↦ T.Reaches s.1 t₁.1)
-        (reaches_refl T t₁.2) ht₂
+      exists_onTreePathEdge_of_prop hK (fun s : T.verts ↦ T.Reaches s.val t₁.val)
+        (reaches_refl T t₁.property) ht₂
     have hx_par_y : x = parentVert T y := by
       rcases (toSimpleGraph_adj_iff_parentVert T).1 he.1 with ⟨_, hy_par, _⟩ | ⟨_, hx_par, _⟩
       · exfalso
-        have hyx : T.Reaches y.1 x.1 := ⟨x.2, 1, (congrArg Subtype.val hy_par).symm⟩
+        have hyx : T.Reaches y.val x.val := ⟨x.property, 1, (congrArg Subtype.val hy_par).symm⟩
         exact hy_not_r (reaches_trans T hyx hx_r)
       · exact hx_par
-    have hxy : T.Reaches x.1 y.1 := ⟨y.2, 1, (congrArg Subtype.val hx_par_y).symm⟩
-    have hy_on : T.OnPath t₁.1 t₂.1 y.1 := onTreePath_imp_onPath T he.onTreePath_right
+    have hxy : T.Reaches x.val y.val := ⟨y.property, 1, (congrArg Subtype.val hx_par_y).symm⟩
+    have hy_on : T.OnPath t₁.val t₂.val y.val := onTreePath_imp_onPath T he.onTreePath_right
     rcases hy_on.1 with hyt₁ | hyt₂
     · exact (hy_not_r hyt₁).elim
     · exact ⟨x, he.onTreePath_left, hx_r, reaches_trans T hxy hyt₂⟩
 
 theorem onTreePath_toSimpleGraph_iff (t₁ t₂ t : T.verts) :
-    OnTreePath (toSimpleGraph T) t₁ t₂ t ↔ T.OnPath t₁.1 t₂.1 t.1 := by
+    OnTreePath (toSimpleGraph T) t₁ t₂ t ↔ T.OnPath t₁.val t₂.val t.val := by
   have hK := toSimpleGraph_isTree T
   refine ⟨onTreePath_imp_onPath T, fun ht ↦ ?_⟩
   obtain ⟨x, hx_path, hx₁, hx₂⟩ := exists_common_reaches_onTreePath T t₁ t₂
   have hxt : OnTreePath (toSimpleGraph T) t (rootVert T) x :=
-    (onTreePath_toSimpleGraph_rootVert_iff T t x).2 (ht.2 x.1 hx₁ hx₂)
+    (onTreePath_toSimpleGraph_rootVert_iff T t x).2 (ht.2 x.val hx₁ hx₂)
   rcases ht.1 with ht₁ | ht₂
   · have ht₁' : OnTreePath (toSimpleGraph T) t₁ (rootVert T) t :=
       (onTreePath_toSimpleGraph_rootVert_iff T t₁ t).2 ht₁
@@ -527,20 +528,22 @@ theorem onTreePath_toSimpleGraph_iff (t₁ t₂ t : T.verts) :
 
 theorem exists_onPathEdge_of_onTreePathEdge {t₁ t₂ s s' : T.verts}
     (he : OnTreePathEdge (toSimpleGraph T) t₁ t₂ s s') :
-    ∃ f : T.verts, f.1 ∈ T.edges ∧ T.OnPathEdge t₁.1 t₂.1 f.1 ∧
+    ∃ f : T.verts, f.val ∈ T.edges ∧ T.OnPathEdge t₁.val t₂.val f.val ∧
       (s = f ∧ s' = parentVert T f ∨ s' = f ∧ s = parentVert T f) := by
-  have hs_on : T.OnPath t₁.1 t₂.1 s.1 :=
+  have hs_on : T.OnPath t₁.val t₂.val s.val :=
     (onTreePath_toSimpleGraph_iff T t₁ t₂ s).1 he.onTreePath_left
-  have hs'_on : T.OnPath t₁.1 t₂.1 s'.1 :=
+  have hs'_on : T.OnPath t₁.val t₂.val s'.val :=
     (onTreePath_toSimpleGraph_iff T t₁ t₂ s').1 he.onTreePath_right
   rcases (toSimpleGraph_adj_iff_parentVert T).1 he.1 with ⟨hne, hs', _⟩ | ⟨hne, hs, _⟩
-  · refine ⟨s, (mem_edges_iff T).2 ⟨s.2, hne⟩, ⟨(mem_edges_iff T).2 ⟨s.2, hne⟩, hs_on, ?_⟩,
+  · refine ⟨s, (mem_edges_iff T).2 ⟨s.property, hne⟩, ⟨(mem_edges_iff T).2 ⟨s.property, hne⟩, hs_on,
+        ?_⟩,
       Or.inl ⟨rfl, hs'⟩⟩
-    have hps : T.parent s.1 = s'.1 := (congrArg Subtype.val hs').symm
+    have hps : T.parent s.val = s'.val := (congrArg Subtype.val hs').symm
     rwa [hps]
-  · refine ⟨s', (mem_edges_iff T).2 ⟨s'.2, hne⟩, ⟨(mem_edges_iff T).2 ⟨s'.2, hne⟩, hs'_on, ?_⟩,
+  · refine ⟨s', (mem_edges_iff T).2 ⟨s'.property, hne⟩, ⟨(mem_edges_iff T).2 ⟨s'.property, hne⟩,
+        hs'_on, ?_⟩,
       Or.inr ⟨rfl, hs⟩⟩
-    have hps' : T.parent s'.1 = s.1 := (congrArg Subtype.val hs).symm
+    have hps' : T.parent s'.val = s.val := (congrArg Subtype.val hs).symm
     rwa [hps']
 
 end RootedTreeProps
@@ -675,7 +678,7 @@ noncomputable def rootedTreeOfIsTree (hK : K.IsTree) : RootedTree ℕ where
 
 /-- Canonical equivalence `(rootedTreeOfIsTree hK).verts ≃ Fin m`. -/
 abbrev equivFinOfIsTree (hK : K.IsTree) : (rootedTreeOfIsTree hK).verts ≃ Fin m where
-  toFun u := ⟨u.1, Finset.mem_range.1 u.2⟩
+  toFun u := ⟨u.val, Finset.mem_range.1 u.property⟩
   invFun i := ⟨i.val, Finset.mem_range.2 i.isLt⟩
   left_inv _ := Subtype.ext rfl
   right_inv _ := Fin.ext rfl
@@ -686,12 +689,12 @@ theorem toSimpleGraph_rootedTreeOfIsTree_adj_iff (hK : K.IsTree)
       K.Adj (equivFinOfIsTree hK u) (equivFinOfIsTree hK v) := by
   rw [adj_iff_parentFin hK]
   unfold toSimpleGraph rootedTreeOfIsTree treeRootFin equivFinOfIsTree
-  have hu : u.1 < m := Finset.mem_range.1 u.2
-  have hv : v.1 < m := Finset.mem_range.1 v.2
-  change ((u.1 ≠ 0 ∧ (if hn : u.1 < m then (parentFin hK ⟨u.1, hn⟩).val else 0) = v.1) ∨
-      (v.1 ≠ 0 ∧ (if hn : v.1 < m then (parentFin hK ⟨v.1, hn⟩).val else 0) = u.1)) ↔
-    ((⟨u.1, hu⟩ : Fin m) ≠ ⟨0, pos_of_isTree hK⟩ ∧ parentFin hK ⟨u.1, hu⟩ = ⟨v.1, hv⟩) ∨
-      ((⟨v.1, hv⟩ : Fin m) ≠ ⟨0, pos_of_isTree hK⟩ ∧ parentFin hK ⟨v.1, hv⟩ = ⟨u.1, hu⟩)
+  have hu : u.val < m := Finset.mem_range.1 u.property
+  have hv : v.val < m := Finset.mem_range.1 v.property
+  change ((u.val ≠ 0 ∧ (if hn : u.val < m then (parentFin hK ⟨u.val, hn⟩).val else 0) = v.val) ∨
+      (v.val ≠ 0 ∧ (if hn : v.val < m then (parentFin hK ⟨v.val, hn⟩).val else 0) = u.val)) ↔
+    ((⟨u.val, hu⟩ : Fin m) ≠ ⟨0, pos_of_isTree hK⟩ ∧ parentFin hK ⟨u.val, hu⟩ = ⟨v.val, hv⟩) ∨
+      ((⟨v.val, hv⟩ : Fin m) ≠ ⟨0, pos_of_isTree hK⟩ ∧ parentFin hK ⟨v.val, hv⟩ = ⟨u.val, hu⟩)
   rw [dite_eq_left hu, dite_eq_left hv]
   simp only [Fin.ext_iff, ne_eq]
 
@@ -721,7 +724,7 @@ theorem onTreePath_of_isTree_iff (hK : K.IsTree) (u v w : (rootedTreeOfIsTree hK
     exact ⟨w, hw, rfl⟩
 
 theorem onPath_rootedTreeOfIsTree_iff (hK : K.IsTree) (u v w : (rootedTreeOfIsTree hK).verts) :
-    (rootedTreeOfIsTree hK).OnPath u.1 v.1 w.1 ↔
+    (rootedTreeOfIsTree hK).OnPath u.val v.val w.val ↔
       OnTreePath K (equivFinOfIsTree hK u) (equivFinOfIsTree hK v) (equivFinOfIsTree hK w) := by
   rw [← onTreePath_toSimpleGraph_iff (rootedTreeOfIsTree hK), onTreePath_of_isTree_iff]
 

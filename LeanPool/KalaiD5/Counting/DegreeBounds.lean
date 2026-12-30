@@ -53,28 +53,28 @@ theorem natCard_ridges_le_choose (hX : PolytopeSet X)
   have := Fintype.ofFinite {F : Face X // F.rank = k + 2}
   have := Fintype.ofFinite {R : Face X // R.rank = k + 1}
   let S : {R : Face X // R.rank = k + 1} → Finset {F : Face X // F.rank = k + 2} := fun R ↦
-    Finset.univ.filter fun F ↦ R.1 ≤ F.1
+    Finset.univ.filter fun F ↦ R.val ≤ F.val
   have hS : ∀ R, (S R).card = 2 := fun R ↦ by
-    have h := hX.natCard_facets_ge_ridge hd R.1 R.2
+    have h := hX.natCard_facets_ge_ridge hd R.val R.property
     rw [← Nat.card_congr ((Equiv.subtypeSubtypeEquivSubtypeInter
-      (fun F : Face X ↦ F.rank = k + 2) (fun F ↦ R.1 ≤ F)).trans
+      (fun F : Face X ↦ F.rank = k + 2) (fun F ↦ R.val ≤ F)).trans
       (Equiv.subtypeEquivRight fun F ↦ and_comm)), Nat.card_eq_fintype_card,
       Fintype.card_subtype] at h
     exact h
   have hinj : Function.Injective S := by
     intro R R' h
-    have hmem : ∀ F : {F : Face X // F.rank = k + 2}, R.1 ≤ F.1 ↔ R'.1 ≤ F.1 := fun F ↦ by
+    have hmem : ∀ F : {F : Face X // F.rank = k + 2}, R.val ≤ F.val ↔ R'.val ≤ F.val := fun F ↦ by
       have := congrArg (F ∈ ·) h
       simpa [S] using this
     obtain ⟨F₁, F₂, hne, hS2⟩ := Finset.card_eq_two.1 (hS R)
     have h1 : F₁ ∈ S R := by rw [hS2]; simp
     have h2 : F₂ ∈ S R := by rw [hS2]; simp
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2
-    have hne' : F₁.1 ≠ F₂.1 := fun h ↦ hne (Subtype.ext h)
-    have e := Face.coe_inter_eq_of_rank_eq_add_one hX h1 h2 (by rw [R.2, F₁.2])
-      (by rw [R.2, F₂.2]) hne'
+    have hne' : F₁.val ≠ F₂.val := fun h ↦ hne (Subtype.ext h)
+    have e := Face.coe_inter_eq_of_rank_eq_add_one hX h1 h2 (by rw [R.property, F₁.property])
+      (by rw [R.property, F₂.property]) hne'
     have e' := Face.coe_inter_eq_of_rank_eq_add_one hX ((hmem F₁).1 h1) ((hmem F₂).1 h2)
-      (by rw [R'.2, F₁.2]) (by rw [R'.2, F₂.2]) hne'
+      (by rw [R'.property, F₁.property]) (by rw [R'.property, F₂.property]) hne'
     exact Subtype.ext (SetLike.coe_injective (e.symm.trans e'))
   calc Nat.card {R : Face X // R.rank = k + 1}
       = Fintype.card {R : Face X // R.rank = k + 1} := Nat.card_eq_fintype_card
@@ -95,13 +95,13 @@ theorem natCard_edges_mem_eq_ncard_isEdge (hX : PolytopeSet X) {v : E}
   rw [← Nat.card_coe_set_eq]
   symm
   refine Nat.card_congr (Equiv.ofBijective
-    (fun w : {w | IsEdge X v w} ↦ (⟨⟨segment ℝ v w, (isEdge_iff_isFaceOf_segment.1 w.2).2⟩,
-      (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 w.2).1,
+    (fun w : {w | IsEdge X v w} ↦ (⟨⟨segment ℝ v w, (isEdge_iff_isFaceOf_segment.1 w.property).2⟩,
+      (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 w.property).1,
       left_mem_segment ℝ v w⟩ : {K : Face X // K.rank = 2 ∧ v ∈ (K : Set E)})) ⟨?_, ?_⟩)
   · intro w w' h
     have hseg : segment ℝ v w = segment ℝ v w' :=
-      congrArg (fun K : {K : Face X // K.rank = 2 ∧ v ∈ (K : Set E)} ↦ (K.1 : Set E)) h
-    obtain ⟨hvw, -⟩ := isEdge_iff_isFaceOf_segment.1 w.2
+      congrArg (fun K : {K : Face X // K.rank = 2 ∧ v ∈ (K : Set E)} ↦ (K.val : Set E)) h
+    obtain ⟨hvw, -⟩ := isEdge_iff_isFaceOf_segment.1 w.property
     have hw : (w : E) ∈ extremePoints ℝ (segment ℝ v w') := by
       rw [← hseg, extremePoints_segment]; exact mem_insert_of_mem _ rfl
     rw [extremePoints_segment, mem_insert_iff, mem_singleton_iff] at hw

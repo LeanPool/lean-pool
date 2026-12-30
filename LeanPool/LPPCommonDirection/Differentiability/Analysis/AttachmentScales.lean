@@ -29,6 +29,39 @@ theorem attachment_ceil_bounds (kappa s : ℝ) (hkappa : 0 ≤ kappa) (hs : 0 �
       (Nat.ceil (kappa * s) : ℝ) ≤ kappa * s + 1 :=
   ⟨Nat.le_ceil _, (Nat.ceil_lt_add_one (mul_nonneg hkappa hs)).le⟩
 
+private theorem attachment_ceil_mean_bound (kappa s r eta : ℝ)
+    (hrpos : 0 < r) (heta : 0 < eta) (hsnonneg : 0 ≤ s)
+    (hkappaeta : kappa ≤ eta / (16 * (r + 1))) (hetaS : 16 * r ≤ eta * s)
+    (hmhi : (Nat.ceil (kappa * s) : ℝ) ≤ kappa * s + 1) :
+    2 * (Nat.ceil (kappa * s) : ℝ) * r ≤ eta * s / 4 := by
+  have hrplus : 0 < r + 1 := by linarith
+  have hrRatio : r / (r + 1) ≤ 1 := by
+    apply (div_le_iff₀ hrplus).2
+    linarith
+  have hkappaR : 2 * kappa * r ≤ eta / 8 := by
+    have h := mul_le_mul_of_nonneg_right hkappaeta (by positivity : 0 ≤ 2 * r)
+    have hmul : 2 * kappa * r ≤ 2 * (eta / (16 * (r + 1))) * r := by
+      nlinarith only [h]
+    calc
+      2 * kappa * r ≤ 2 * (eta / (16 * (r + 1))) * r := hmul
+      _ = (eta / 8) * (r / (r + 1)) := by
+        field_simp [hrplus.ne']
+        ring
+      _ ≤ eta / 8 := by
+        have hmulRatio := mul_le_mul_of_nonneg_left hrRatio (show 0 ≤ eta / 8 by positivity)
+        linarith only [hmulRatio]
+  have hmeanQuarter : 2 * r ≤ eta * s / 8 := by
+    nlinarith only [hetaS]
+  have hmMeanUpper :
+      2 * (Nat.ceil (kappa * s) : ℝ) * r ≤
+        2 * kappa * s * r + 2 * r := by
+    have h := mul_le_mul_of_nonneg_right hmhi (by positivity : 0 ≤ 2 * r)
+    nlinarith only [h]
+  have hmean : 2 * (Nat.ceil (kappa * s) : ℝ) * r ≤ eta * s / 4 := by
+    have hscale := mul_le_mul_of_nonneg_right hkappaR hsnonneg
+    nlinarith only [hmMeanUpper, hscale, hmeanQuarter]
+  exact hmean
+
 /-- The source attachment scale satisfies all five requirements above one
 cutoff chosen only from the source parameters. -/
 theorem attachment_scale_bounds (a theta delta eta L muMean : ℝ)
@@ -76,7 +109,6 @@ theorem attachment_scale_bounds (a theta delta eta L muMean : ℝ)
       simpa [theta0, min_eq_right hright] using hrightHalf
   have hLpos : 0 < L := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1) hL
   have hrpos : 0 < r := by dsimp [r]; positivity
-  have hrplus : 0 < r + 1 := by linarith
   have hkappapos : 0 < kappa := by
     dsimp [kappa]
     positivity
@@ -217,31 +249,7 @@ theorem attachment_scale_bounds (a theta delta eta L muMean : ℝ)
       (theta / 2) * s ≥
         2 * (Nat.ceil (kappa * s) : ℝ) * (1 + theta0 - theta / 2) := by
     nlinarith only [hangleM, hfourM]
-  have hrRatio : r / (r + 1) ≤ 1 := by
-    apply (div_le_iff₀ hrplus).2
-    linarith
-  have hkappaR : 2 * kappa * r ≤ eta / 8 := by
-    have h := mul_le_mul_of_nonneg_right hkappaeta (by positivity : 0 ≤ 2 * r)
-    have hmul : 2 * kappa * r ≤ 2 * (eta / (16 * (r + 1))) * r := by
-      nlinarith only [h]
-    calc
-      2 * kappa * r ≤ 2 * (eta / (16 * (r + 1))) * r := hmul
-      _ = (eta / 8) * (r / (r + 1)) := by
-        field_simp [hrplus.ne']
-        ring
-      _ ≤ eta / 8 := by
-        have hmulRatio := mul_le_mul_of_nonneg_left hrRatio (show 0 ≤ eta / 8 by positivity)
-        linarith only [hmulRatio]
-  have hmeanQuarter : 2 * r ≤ eta * s / 8 := by
-    nlinarith only [hetaS]
-  have hmMeanUpper :
-      2 * (Nat.ceil (kappa * s) : ℝ) * r ≤
-        2 * kappa * s * r + 2 * r := by
-    have h := mul_le_mul_of_nonneg_right hmhi (by positivity : 0 ≤ 2 * r)
-    nlinarith only [h]
-  have hmean : 2 * (Nat.ceil (kappa * s) : ℝ) * r ≤ eta * s / 4 := by
-    have hscale := mul_le_mul_of_nonneg_right hkappaR hsnonneg
-    nlinarith only [hmMeanUpper, hscale, hmeanQuarter]
+  have hmean := attachment_ceil_mean_bound kappa s r eta hrpos heta hsnonneg hkappaeta hetaS hmhi
   have hdeltaKappa : kappa * s ≤ delta * s / 4 := by
     have h := mul_le_mul_of_nonneg_right hkappadelta hsnonneg
     nlinarith only [h]

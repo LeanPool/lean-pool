@@ -777,8 +777,7 @@ theorem setIntegral_abs_profileP2Fun_weighted_le (β : ℝ) {a b : ℕ} (hab : a
     (hzero : ∀ ω, ∑ w ∈ A, η ω w = 0) (f : Site → ℝ) (M : ℝ)
     (hf : ∀ z, |f z| ≤ M)
     (G : Set Disorder) (hG : MeasurableSet[disorderPast a] G) :
-    ∫ ω in G, |profileP2Fun β a b (η ω) f ω| ∂disorderLaw ≤
-      ∫ ω in G,
+    ∫ ω in G, |profileP2Fun β a b (η ω) f ω| ∂disorderLaw ≤ ∫ ω in G,
         (|∑' y, (∑ w ∈ A, η ω w * srwKernel (b - a) (y - w)) * f y| +
           M * Real.sqrt (futureEnergy β a b (η ω))) ∂disorderLaw := by
   let B : ℝ := Classical.choose hbdd
@@ -810,8 +809,7 @@ theorem setIntegral_abs_profileP2Fun_weighted_le (β : ℝ) {a b : ℕ} (hab : a
         exact Finset.abs_sum_le_sum_abs _ _
       _ ≤ ∑ w ∈ A, B * M := Finset.sum_le_sum fun w hw => by
         rw [abs_mul]
-        exact mul_le_mul (hB ω w) (terminalWalkMean_abs_le (b - a) w f M hf)
-          (abs_nonneg _) hB0
+        exact mul_le_mul (hB ω w) (terminalWalkMean_abs_le (b - a) w f M hf) (abs_nonneg _) hB0
       _ = (A.card : ℝ) * (B * M) := by simp
   let K : ℝ := (A.card : ℝ) * (B * M)
   have hK : 0 ≤ K := mul_nonneg (Nat.cast_nonneg _) (mul_nonneg hB0 hM)
@@ -852,22 +850,18 @@ theorem setIntegral_abs_profileP2Fun_weighted_le (β : ℝ) {a b : ℕ} (hab : a
       change (X ω - m ω) ^ 2 ≤ 2 * X ω ^ 2 + 2 * m ω ^ 2
       nlinarith [sq_nonneg (X ω + m ω)]
     have hmaj : 0 ≤ 2 * X ω ^ 2 + 2 * m ω ^ 2 := by positivity
-    simpa only [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (D ω)),
-      abs_of_nonneg hmaj] using hineq
-  have hmean := condExp_randomTerminalProfilePolymer β a b hab A η f hsupp hmeasη
-    hXmeas hXint
+    simpa only [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (D ω)), abs_of_nonneg hmaj] using hineq
+  have hmean := condExp_randomTerminalProfilePolymer β a b hab A η f hsupp hmeasη hXmeas hXint
   have hD2CEvar := ae_condExp_centered_sq (disorderPast_le a) hmPast
     hXint hX2int hm2Int hMXint hmean
-  have hvarBound := ae_weighted_condVar_le_futureEnergy β hab η A hsupp hbdd hmeasη
-    hzero f M hf
+  have hvarBound := ae_weighted_condVar_le_futureEnergy β hab η A hsupp hbdd hmeasη hzero f M hf
   have hD2CEbound : disorderLaw[(fun ω => D ω ^ 2) | disorderPast a] ≤ᵐ[disorderLaw]
       fun ω => M ^ 2 * futureEnergy β a b (η ω) := by
     filter_upwards [hD2CEvar, hvarBound] with ω hEq hBound
     rw [hEq]
     exact hBound
   have hY2Int : Integrable (fun ω => ‖Y ω‖ ^ (2 : ℝ)) disorderLaw := by
-    have hEq : (fun ω => D ω ^ 2) =ᵐ[disorderLaw]
-        fun ω => ‖Y ω‖ ^ (2 : ℝ) := by
+    have hEq : (fun ω => D ω ^ 2) =ᵐ[disorderLaw] fun ω => ‖Y ω‖ ^ (2 : ℝ) := by
       filter_upwards with ω
       simp [Y, Real.norm_eq_abs]
     exact hD2Int.congr hEq

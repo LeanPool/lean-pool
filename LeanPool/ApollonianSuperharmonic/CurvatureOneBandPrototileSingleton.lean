@@ -24,7 +24,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem CurvatureOneBandPrototileSingleton (C : BandCircle) (base : ProtoTile)
-    (hcurv : C.1.1.1 = 1) (hbase : BandPrototile C.1.1 base) :
+    (hcurv : C.val.val.1 = 1) (hbase : BandPrototile C.val.val base) :
     ∃ x : GaussianInt, base.cells = {x} := by
 -- BODY
   have aux : ∀ (c : CircleCoordinates) (T : ProtoTile),
@@ -47,7 +47,7 @@ theorem CurvatureOneBandPrototileSingleton (C : BandCircle) (base : ProtoTile)
           omega
         have heq := hs.2.2 (0 : Fin 3) (1 : Fin 3) (hz 0) (hz 1)
         norm_num at heq
-  exact aux C.1.1 base hbase hcurv
+  exact aux C.val.val base hbase hcurv
 
 end ApollonianSuperharmonic
 

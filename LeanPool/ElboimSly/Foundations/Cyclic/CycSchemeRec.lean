@@ -221,7 +221,7 @@ theorem measurable_cycSigmaMk {ι : Type*} {γ : ι → Type*} [∀ i, Measurabl
   fun _ hs => MeasurableSpace.measurableSet_iInf.mp hs i
 
 theorem measurable_entry_len' : Measurable fun e : CycEntry I d => e.len :=
-  CPath.measurable_len.comp (measurable_subtype_coe.comp measurable_snd)
+  CPath.measurable_len.comp (measurable_subtypeVal.comp measurable_snd)
 
 theorem CycRec.measurable_total [Nonempty (CycEntry I d)] :
     Measurable (CycRec.total : CycRec I d → ℝ≥0∞) := by

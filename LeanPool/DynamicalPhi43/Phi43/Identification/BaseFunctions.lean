@@ -49,9 +49,9 @@ namespace RegularityStructures.Phi43
 
 /-- The symbols of degree `< κ` are exactly `F₋` and the unit. -/
 theorem homogeneity_lt_kappa_iff (κ : Kappa) (τ : Symbol) :
-    homogeneity κ τ < κ.1 ↔ τ ∈ fMinus ∨ τ = .one := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+    homogeneity κ τ < κ.val ↔ τ ∈ fMinus ∨ τ = .one := by
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   rw [mem_fMinus_iff_isFMinus]
   cases τ <;> simp only [homogeneity, isFMinus] <;> simp <;> linarith
 

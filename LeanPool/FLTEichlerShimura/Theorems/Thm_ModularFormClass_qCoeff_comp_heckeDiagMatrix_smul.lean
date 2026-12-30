@@ -143,7 +143,7 @@ theorem qCoeff_comp_smul {F : ℍ → ℂ} (hper : Periodic (F ∘ ofComplex) 1)
   have hsum : ∀ τ : ℍ, HasSum (fun m ↦ c m • Periodic.qParam 1 τ ^ m) (G τ) := by
     intro τ
     have hq : Periodic.qParam 1 ((heckeDiagMatrix d • τ : ℍ) : ℂ) = Periodic.qParam 1 τ ^ d := by
-      simp only [Periodic.qParam, ← Complex.exp_nat_mul, coe_heckeDiagMatrix_smul hd]
+      simp only [Periodic.qParam, ← Complex.exp_natCast_mul, coe_heckeDiagMatrix_smul hd]
       congr 1
       push_cast
       ring
@@ -161,7 +161,7 @@ theorem qCoeff_comp_smul {F : ℍ → ℂ} (hper : Periodic (F ∘ ofComplex) 1)
     convert hs using 1
     ext m
     simp [hc, Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hd)]
-  have key := qExpansion_coeff_unique (F := FnLike) (show FnLike from G) one_pos han hsum n
+  have key := qExpansion_coeff_unique one_pos han hsum n
   change (qExpansion 1 G).coeff n = if d ∣ n then (qExpansion 1 F).coeff (n / d) else 0
   exact key.symm
 

@@ -80,8 +80,8 @@ theorem pow_measure_crude_pair_bad (F : Measure ℝ≥0) [IsProbabilityMeasure F
 
 theorem pow_geodesic_length_le {μ : PtNorm 1} {a B L s : ℝ} {u v : Vertex 1} {ω : Config 1}
     (ha : 0 < a) (hL : 1 ≤ L) (hLB : B ≤ a * L) (hLs : 1 ≤ a * L) (hs : 0 ≤ s)
-    (hμ : μ.1 (point v - point u) ≤ B * ‖point v - point u‖)
-    (hfree : (passageTime ω u v : ℝ) ≤ μ.1 (point v - point u) + s)
+    (hμ : μ.val (point v - point u) ≤ B * ‖point v - point u‖)
+    (hfree : (passageTime ω u v : ℝ) ≤ μ.val (point v - point u) + s)
     (hcheap : ∀ (w : Vertex 1) (γ : (latticeGraph 1).Walk u w),
       γ.IsPath → s ≤ γ.length → a * γ.length < (walkCost ω γ : ℝ))
     (γ : (latticeGraph 1).Walk u v) (hp : γ.IsPath) (hcost : walkCost ω γ = passageTime ω u v) :

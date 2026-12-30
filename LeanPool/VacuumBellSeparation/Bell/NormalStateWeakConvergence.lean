@@ -34,11 +34,11 @@ theorem normalState_complex_limit_of_real_limit
     (M : VonNeumannAlgebra H) (T : ι → M.toStarSubalgebra) (L : M.toStarSubalgebra)
     (hT : ∀ i, IsSelfAdjoint (T i)) (hL : IsSelfAdjoint L)
     (φ : NormalStateSpace M)
-    (h : Tendsto (fun i => (φ.1 (T i)).re) l (𝓝 (φ.1 L).re)) :
-    Tendsto (fun i => φ.1 (T i)) l (𝓝 (φ.1 L)) := by
+    (h : Tendsto (fun i => (φ.val (T i)).re) l (𝓝 (φ.val L).re)) :
+    Tendsto (fun i => φ.val (T i)) l (𝓝 (φ.val L)) := by
   have he (a : M.toStarSubalgebra) (ha : IsSelfAdjoint a) :
-      ((φ.1 a).re : ℂ) = φ.1 a :=
-    Complex.conj_eq_iff_re.mp (stateFunctional_isSelfAdjoint M ⟨φ.1, φ.2.1⟩ ha).star_eq
+      ((φ.val a).re : ℂ) = φ.val a :=
+    Complex.conj_eq_iff_re.mp (stateFunctional_isSelfAdjoint M ⟨φ.val, φ.property.1⟩ ha).star_eq
   simpa only [Function.comp_def, he _ (hT _), he L hL] using
     Complex.continuous_ofReal.continuousAt.tendsto.comp h
 
@@ -46,7 +46,7 @@ theorem selfAdjoint_wot_limit_of_normalState_real_limits
     (M : VonNeumannAlgebra H) (T : ι → M.toStarSubalgebra) (L : M.toStarSubalgebra)
     (hT : ∀ i, IsSelfAdjoint (T i)) (hL : IsSelfAdjoint L)
     (h : ∀ φ : NormalStateSpace M,
-      Tendsto (fun i => (φ.1 (T i)).re) l (𝓝 (φ.1 L).re)) :
+      Tendsto (fun i => (φ.val (T i)).re) l (𝓝 (φ.val L).re)) :
     Tendsto (fun i => ContinuousLinearMapWOT.ofCLM (T i : H →L[ℂ] H)) l
       (𝓝 (ContinuousLinearMapWOT.ofCLM (L : H →L[ℂ] H))) := by
   have hunit (x : H) (hx : ‖x‖ = 1) :
@@ -104,13 +104,13 @@ theorem selfAdjoint_coefficientWeak_limit_of_normalState_real_limits
     (hT : ∀ i, IsSelfAdjoint (T i)) (hL : IsSelfAdjoint L)
     (R : ℝ) (hb : ∀ i, ‖T i‖ ≤ R) (hbL : ‖L‖ ≤ R)
     (h : ∀ φ : NormalStateSpace M,
-      Tendsto (fun i => (φ.1 (T i)).re) l (𝓝 (φ.1 L).re)) :
+      Tendsto (fun i => (φ.val (T i)).re) l (𝓝 (φ.val L).re)) :
     Tendsto (β := CoefficientWeakAlgebra M) (fun i => T i) l
       (nhds (X := CoefficientWeakAlgebra M) L) := by
   let F : ι → vnaWOTBall M R := fun i =>
-    ⟨ContinuousLinearMapWOT.ofCLM (T i : H →L[ℂ] H), (T i).2, hb i⟩
+    ⟨ContinuousLinearMapWOT.ofCLM (T i : H →L[ℂ] H), (T i).property, hb i⟩
   let G : vnaWOTBall M R :=
-    ⟨ContinuousLinearMapWOT.ofCLM (L : H →L[ℂ] H), L.2, hbL⟩
+    ⟨ContinuousLinearMapWOT.ofCLM (L : H →L[ℂ] H), L.property, hbL⟩
   have hw : Tendsto F l (𝓝 G) := tendsto_subtype_rng.mpr
     (selfAdjoint_wot_limit_of_normalState_real_limits M T L hT hL h)
   exact (continuous_boundedWOT_to_coefficientWeak M R).continuousAt.tendsto.comp hw

@@ -115,7 +115,7 @@ theorem free_rear {f : X → Y} (hr : 0 ≤ r) (hb : b.Sep)
   refine price_free_sum ord b (fun i c => ?_)
   have k := (h.trans ((holds_back L R r i).comap f)).right c
   rw [comap_taps] at k
-  simpa [width_tail_union hr i.2,v] using
+  simpa [width_tail_union hr i.property,v] using
     ord_taps_image (hb.add_right c) (tail_ne ..) k (tail I r)
 end
 

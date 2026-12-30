@@ -97,7 +97,7 @@ theorem exists_native_rational_representatives (s : ℕ) :
   obtain ⟨r, hr, hrgrid, γ, hγ, heq⟩ := hright g⁻¹ hginv
   refine ⟨r⁻¹, ?_, ?_, γ⁻¹, D.realLattice.inv_mem hγ, ?_⟩
   · intro i
-    simpa only [coord_inv, map_neg, Finsupp.neg_apply, abs_neg] using hr i
+    simpa only [coord_inv, map_neg, neg_apply, abs_neg] using hr i
   · change (D.basis.baseChange ℝ).equivFun (-r.coord) ∈ _
     rw [map_neg]
     exact realDenominatorGrid_neg m hrgrid

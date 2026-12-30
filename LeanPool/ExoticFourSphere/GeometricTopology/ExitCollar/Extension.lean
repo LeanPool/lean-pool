@@ -61,7 +61,7 @@ lemma noon_us {x} (u : x ∈ upperHalfInterval) : x ∈ Ioc 0 1 := ⟨lt_of_lt_o
 lemma noon_one : (1 : ℝ) ∈ upperHalfInterval := ⟨by norm_num, le_rfl⟩
 
 @[fun_prop] lemma continuous_circleCoordinates : Continuous circleCoordinates :=
- continuous_subtype_val.comp circleEquiv.continuous
+ continuous_subtypeVal.comp circleEquiv.continuous
 lemma tick_inj : Injective circleCoordinates := Subtype.val_injective.comp circleEquiv.injective
 
 variable {r t b e : ℝ}

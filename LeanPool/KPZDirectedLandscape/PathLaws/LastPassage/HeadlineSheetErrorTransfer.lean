@@ -34,7 +34,7 @@ theorem airySheet_coupled_errors_of_trajectory
     (hπ : π.map (fun w => Trajectory[w]) = ρ)
     (hρ : ∀ (K : Set (ℝ × ℝ)) (hK : IsCompact K),
       let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
-      let e : C(K, ℝ × ℝ) := ⟨Subtype.val, continuous_subtype_val⟩
+      let e : C(K, ℝ × ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
       ∃ a : ℝ, 1 < a ∧
         (∀ᶠ n : ℕ in atTop,
           Integrable (fun u => a ^ (‖(u (n + 1) - u 0).comp e‖ ^ ((3 : ℝ) / 2)))
@@ -61,7 +61,7 @@ theorem airySheet_coupled_errors_of_trajectory
   refine ⟨hm, ?_⟩
   intro K hK
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  let e : C(K, ℝ × ℝ) := ⟨Subtype.val, continuous_subtype_val⟩
+  let e : C(K, ℝ × ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
   obtain ⟨a, ha, hi, hc⟩ := hρ K hK
   have hmap : Measure.map (fun w : AirySheetCouplingSpace => (Trajectory[w] : ℕ → Sheet))
     π.toMeasure =

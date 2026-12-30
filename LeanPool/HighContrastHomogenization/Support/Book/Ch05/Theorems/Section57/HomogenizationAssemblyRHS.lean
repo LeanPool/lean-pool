@@ -248,9 +248,7 @@ theorem assemblyControlledFactors_lhs_le_compressedTwoExponentRHS_ofScalar
     B₁, M] at hctrl
   rcases hctrl with ⟨hcomparison, hH, _hweighted, hlambdaInv, hsqrtProd⟩
   have hr_half : 0 < r / 2 := half_pos hr
-  have hLamRpow :
-      Real.rpow (Ch02.lambdaSq Q (r / 2) (.finite 2) F) (-1 : ℝ) ≤
-        σ0⁻¹ * M := by
+  have hLamRpow : Real.rpow (Ch02.lambdaSq Q (r / 2) (.finite 2) F) (-1 : ℝ) ≤ σ0⁻¹ * M := by
     simpa [Q, F, M] using
       (lambdaSq_finite_two_rpow_neg_one_eq_inv Q F hr_half).trans_le
         hlambdaInv
@@ -324,9 +322,7 @@ theorem assemblyControlledFactors_lhs_le_compressedTwoExponentRHS_ofScalar
       mul_nonneg (inv_nonneg.mpr hr.le) hMhalf_nonneg
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left hH hcoeff) hEnergy_nonneg
-  have hterm₂a :
-      Real.rpow r (-(5 / 2 : ℝ)) *
-          Ch03.constantCoeffMatrixNormHalf a0 *
+  have hterm₂a : Real.rpow r (-(5 / 2 : ℝ)) * Ch03.constantCoeffMatrixNormHalf a0 *
           Ch03.coarseGrainingDepthHalfWeight r j *
           Ch03.poincareLowerEllipticityFactor Q F (r / 2) (.finite 2) *
           Ch03.coarseGrainingHomogenizationErrorAtDepth Q F a0 r j ≤
@@ -335,18 +331,12 @@ theorem assemblyControlledFactors_lhs_le_compressedTwoExponentRHS_ofScalar
           Ch03.coarseGrainingDepthHalfWeight r j *
           Lenv *
           (Ch03.coarseGrainingDepthWeight r j * B₁) := by
-    have hcoeff :
-        0 ≤ Real.rpow r (-(5 / 2 : ℝ)) *
-          Ch03.constantCoeffMatrixNormHalf a0 *
+    have hcoeff : 0 ≤ Real.rpow r (-(5 / 2 : ℝ)) * Ch03.constantCoeffMatrixNormHalf a0 *
           Ch03.coarseGrainingDepthHalfWeight r j := by
-      exact mul_nonneg
-        (mul_nonneg (Real.rpow_nonneg hr.le _) hMhalf_nonneg)
-        hdepthHalf_nonneg
+      exact mul_nonneg (mul_nonneg (Real.rpow_nonneg hr.le _) hMhalf_nonneg) hdepthHalf_nonneg
     exact product_of_lower_and_error_bounds
       hcoeff hH_nonneg hLenv_nonneg hLower hH
-  have hterm₂b :
-      Real.rpow r (-(5 / 2 : ℝ)) *
-          Ch03.coarseGrainingDepthWeight r j *
+  have hterm₂b : Real.rpow r (-(5 / 2 : ℝ)) * Ch03.coarseGrainingDepthWeight r j *
           Ch03.poincareUpperEllipticityFactor Q F (r / 2) (.finite 2) *
           Ch03.poincareLowerEllipticityFactor Q F (r / 2) (.finite 2) ≤
         Real.rpow r (-(5 / 2 : ℝ)) *

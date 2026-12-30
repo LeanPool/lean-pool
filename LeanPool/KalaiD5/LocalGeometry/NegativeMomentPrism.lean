@@ -46,10 +46,11 @@ theorem exists_prism_facet_of_two_mul_charge_lt {F : Set E} (hF : PolytopeSet F)
       0 ≤ (Nat.card {K : Face ((S : Face F) : Set E) // K.rank = 3} : ℤ) -
         (extremePoints ℝ ((S : Face F) : Set E)).ncard := fun S ↦ by
     by_contra hlt
-    have hS : PolytopeSet ((S : Face F) : Set E) := S.1.isFaceOf.polytopeSet hF
+    have hS : PolytopeSet ((S : Face F) : Set E) := S.val.isFaceOf.polytopeSet hF
     have h3 : finrank ℝ (vectorSpan ℝ ((S : Face F) : Set E)) = 3 :=
-      S.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) S.2
-    exact hno S.1 S.2 (hS.combEquiv_prism_of_natCard_facets_lt h3 (hcap S.1 S.2) (by omega))
+      S.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) S.property
+    exact hno S.val S.property (hS.combEquiv_prism_of_natCard_facets_lt h3 (hcap S.val S.property)
+        (by omega))
   have h0 := finsum_nonneg hnn
   rw [hF.finsum_natCard_rank_three_sub_ncard_ridges h4] at h0
   omega

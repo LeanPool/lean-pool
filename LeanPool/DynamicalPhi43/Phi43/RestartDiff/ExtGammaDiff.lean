@@ -34,8 +34,8 @@ variable {κ : Kappa}
 /-- The degree bound `-2 < deg j` on the `Ξ`-free block. -/
 theorem xiFree_deg_gt_neg_two {j : SymbolF}
     (hj : (Pi.single j 1 : SymbolF → ℝ) ∈ blockSpan phi43XiFreeF) : -2 < phi43DegreeF κ j := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   have hjA := mem_of_single_mem_blockSpan hj
   cases j with
   | planted p =>
@@ -49,20 +49,20 @@ theorem xiFree_deg_gt_neg_two {j : SymbolF}
 theorem exists_extGamma_const_diff (N : ℕ) (hN : 3 ≤ N) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ (M₁ M₂ : Model (phi43RegularityStructureF κ) parabolicSemigroup)
       {CPi₂ CGam₁ CGam₂ CdPi CdGam : ℝ},
-      M₁.IsRealisingP (annKernel0C N) κ.1 (phi43PolynomialSectorF κ) phi43IntegrationF
+      M₁.IsRealisingP (annKernel0C N) κ.val (phi43PolynomialSectorF κ) phi43IntegrationF
         (blockSpan phi43XiFreeF) →
-      M₂.IsRealisingP (annKernel0C N) κ.1 (phi43PolynomialSectorF κ) phi43IntegrationF
+      M₂.IsRealisingP (annKernel0C N) κ.val (phi43PolynomialSectorF κ) phi43IntegrationF
         (blockSpan phi43XiFreeF) →
-      M₁.GammaNearOn κ.1 CGam₁ hairerTimeWindow →
-      M₂.PiBoundOn κ.1 CPi₂ hairerTimeWindow → M₂.GammaNearOn κ.1 CGam₂ hairerTimeWindow →
+      M₁.GammaNearOn κ.val CGam₁ hairerTimeWindow →
+      M₂.PiBoundOn κ.val CPi₂ hairerTimeWindow → M₂.GammaNearOn κ.val CGam₂ hairerTimeWindow →
       0 ≤ CPi₂ →
-      M₁.PiDiffBoundOn M₂ κ.1 CdPi hairerTimeWindow →
-      M₁.GammaDiffNearOn M₂ κ.1 CdGam hairerTimeWindow →
+      M₁.PiDiffBoundOn M₂ κ.val CdPi hairerTimeWindow →
+      M₁.GammaDiffNearOn M₂ κ.val CdGam hairerTimeWindow →
       0 ≤ CdPi → 0 ≤ CdGam →
       (∃ (C' C'' : ℝ) (ρP ρG : ParabolicSpace → ℝ) (p q : ℝ),
-        M₁.GrowthModel κ.1 C' C'' ρP ρG p q) →
+        M₁.GrowthModel κ.val C' C'' ρP ρG p q) →
       (∃ (C' C'' : ℝ) (ρP ρG : ParabolicSpace → ℝ) (p q : ℝ),
-        M₂.GrowthModel κ.1 C' C'' ρP ρG p q) →
+        M₂.GrowthModel κ.val C' C'' ρP ρG p q) →
       ∀ i, ExtSource κ i → ∀ {x y : ParabolicSpace}, x ∈ timeSlab 1 → y ∈ timeSlab 1 →
       parabolicNorm (y - x) ≤ gammaNearRadius → ∀ j, phi43DegreeF κ j < phi43DegreeF κ i + 2 →
       |M₁.gammaMap y x (phi43IntegrationF (Pi.single i 1)) j -
@@ -71,25 +71,25 @@ theorem exists_extGamma_const_diff (N : ℕ) (hN : 3 ≤ N) :
           CdGam * (1 + CPi₂ * max (max CGam₁ CGam₂) 1)) *
           parabolicNorm (y - x) ^ (phi43DegreeF κ i + 2 - phi43DegreeF κ j) := by
   classical
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   have hone : ∀ i : SymbolF, ∃ c : ℝ, 0 ≤ c ∧ (ExtSource κ i →
       ∀ (M₁ M₂ : Model (phi43RegularityStructureF κ) parabolicSemigroup)
       {CPi₂ CGam₁ CGam₂ CdPi CdGam : ℝ},
-      M₁.IsRealisingP (annKernel0C N) κ.1 (phi43PolynomialSectorF κ) phi43IntegrationF
+      M₁.IsRealisingP (annKernel0C N) κ.val (phi43PolynomialSectorF κ) phi43IntegrationF
         (blockSpan phi43XiFreeF) →
-      M₂.IsRealisingP (annKernel0C N) κ.1 (phi43PolynomialSectorF κ) phi43IntegrationF
+      M₂.IsRealisingP (annKernel0C N) κ.val (phi43PolynomialSectorF κ) phi43IntegrationF
         (blockSpan phi43XiFreeF) →
-      M₁.GammaNearOn κ.1 CGam₁ hairerTimeWindow →
-      M₂.PiBoundOn κ.1 CPi₂ hairerTimeWindow → M₂.GammaNearOn κ.1 CGam₂ hairerTimeWindow →
+      M₁.GammaNearOn κ.val CGam₁ hairerTimeWindow →
+      M₂.PiBoundOn κ.val CPi₂ hairerTimeWindow → M₂.GammaNearOn κ.val CGam₂ hairerTimeWindow →
       0 ≤ CPi₂ →
-      M₁.PiDiffBoundOn M₂ κ.1 CdPi hairerTimeWindow →
-      M₁.GammaDiffNearOn M₂ κ.1 CdGam hairerTimeWindow →
+      M₁.PiDiffBoundOn M₂ κ.val CdPi hairerTimeWindow →
+      M₁.GammaDiffNearOn M₂ κ.val CdGam hairerTimeWindow →
       0 ≤ CdPi → 0 ≤ CdGam →
       (∃ (C' C'' : ℝ) (ρP ρG : ParabolicSpace → ℝ) (p q : ℝ),
-        M₁.GrowthModel κ.1 C' C'' ρP ρG p q) →
+        M₁.GrowthModel κ.val C' C'' ρP ρG p q) →
       (∃ (C' C'' : ℝ) (ρP ρG : ParabolicSpace → ℝ) (p q : ℝ),
-        M₂.GrowthModel κ.1 C' C'' ρP ρG p q) →
+        M₂.GrowthModel κ.val C' C'' ρP ρG p q) →
       ∀ {x y : ParabolicSpace}, x ∈ timeSlab 1 → y ∈ timeSlab 1 →
       parabolicNorm (y - x) ≤ gammaNearRadius → ∀ j, phi43DegreeF κ j < phi43DegreeF κ i + 2 →
       |M₁.gammaMap y x (phi43IntegrationF (Pi.single i 1)) j -
@@ -105,8 +105,8 @@ theorem exists_extGamma_const_diff (N : ℕ) (hN : 3 ≤ N) :
         (fun j hj _ => xiFree_deg_gt_neg_two hj)
         (fun j _ => phi43DegreeF_gt_neg_four κ j) (phi43PolynomialSectorF κ) hid hVi
         (fun k _ l hl => by
-          have hl' : (multiDeg l : ℝ) = phi43DegreeF κ i + 2 - multiDeg k.1 := hl
-          apply extSource_nat hc (multiDeg l + multiDeg k.1)
+          have hl' : (multiDeg l : ℝ) = phi43DegreeF κ i + 2 - multiDeg k.val := hl
+          apply extSource_nat hc (multiDeg l + multiDeg k.val)
           push_cast
           linarith)
         (fun k _ j hj hjV hjd hkj => by
@@ -115,7 +115,7 @@ theorem exists_extGamma_const_diff (N : ℕ) (hN : 3 ≤ N) :
           cases j with
           | planted p =>
               have := phi43DegreeF_planted_ge κ p
-              change homogeneity κ τ < κ.1 at hid
+              change homogeneity κ τ < κ.val at hid
               change phi43DegreeF κ (.planted p) ≤ homogeneity κ τ at hjd
               linarith
           | old σ =>

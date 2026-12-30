@@ -275,7 +275,7 @@ theorem realificationLieHom_repr_of_coordinate (x : ℝ ⊗[ℚ] L) (k : κ) :
     (e.baseChange ℝ).repr (realificationLieHom φ x) k = (b.baseChange ℝ).repr x (ν k) := by
   induction x using TensorProduct.inductionOn with
   | tmul r x => simp only [realificationLieHom_tmul, Basis.baseChange_repr_tmul, hν]
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 namespace NilpotentLieFiltration
 
@@ -383,7 +383,7 @@ theorem coefficient_mem_kernel_of_realPolynomialGroupMap_eq_one
   change coefficients (map ((φ.toLinearMap.baseChange ℝ).restrictScalars ℚ)
     (g.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L))) α = coefficients 0 α at hc
   simpa only [coefficients_map, LinearMap.restrictScalars_apply, map_zero,
-    Finsupp.zero_apply] using hc
+    zero_apply] using hc
 
 theorem marked_kernel_polynomial_factors
     (S : M →ₗ[ℚ] L) (hS : ∀ j, ∀ y ∈ G.layer j, S y ∈ F.layer j)

@@ -213,7 +213,7 @@ theorem lintegral_stochasticIntegralBrownian_pow_four_le
       simp only [coe_nnNorm, Real.norm_eq_abs]
       rw [(G0 n).truncate_eval hC0 s ω, abs_sub_comm (H ω s)]
       exact abs_clamp_sub_le hC0 (hCH ω s)
-    exact pow_le_pow_left' (ENNReal.coe_le_coe.mpr hle) 2
+    exact pow_le_pow_left (ENNReal.coe_le_coe.mpr hle) 2
   have htol : Filter.Tendsto (fun n : ℕ => ((n : ℝ≥0∞) + 1)⁻¹) Filter.atTop (nhds 0) := by
     have hg : Filter.Tendsto (fun n : ℕ => n + 1) Filter.atTop Filter.atTop :=
       Filter.tendsto_atTop_mono (fun n => Nat.le_succ n) Filter.tendsto_id

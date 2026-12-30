@@ -105,18 +105,18 @@ theorem vecDot_add_matVecMul_eq_of_symmPart_eq_zero {H : Mat d}
 antisymmetric `L∞` matrix field. -/
 theorem skew_pairing_integrand_ae_eq {U : Domain d}
     (h : LInfSkewMatrixFieldOn U) (F G : Vec d → Vec d) :
-    (fun x => vecDot (F x) (matVecMul (h.1.1 x) (G x)))
+    (fun x => vecDot (F x) (matVecMul (h.val.val x) (G x)))
       =ᵐ[volumeMeasureOn (U : Set (Vec d))]
-        fun x => vecDot (F x + G x) (matVecMul (h.1.1 x) (G x)) := by
-  filter_upwards [h.2] with x hx
+        fun x => vecDot (F x + G x) (matVecMul (h.val.val x) (G x)) := by
+  filter_upwards [h.property] with x hx
   exact (vecDot_add_matVecMul_eq_of_symmPart_eq_zero hx (F x) (G x)).symm
 
 /-- Average-level skew cancellation for the `D_h` integrand: the source display
 `⨍ ∇w* · h ∇w = ⨍ ∇(w* + w) · h ∇w`, with no integration by parts. -/
 theorem average_skew_pairing_eq_average_sum_pairing (U : Domain d)
     (h : LInfSkewMatrixFieldOn U) (F G : Vec d → Vec d) :
-    average U (fun x => vecDot (F x) (matVecMul (h.1.1 x) (G x))) =
-      average U (fun x => vecDot (F x + G x) (matVecMul (h.1.1 x) (G x))) := by
+    average U (fun x => vecDot (F x) (matVecMul (h.val.val x) (G x))) =
+      average U (fun x => vecDot (F x + G x) (matVecMul (h.val.val x) (G x))) := by
   unfold Book.Ch02.average
   congr 1
   exact integral_congr_ae (skew_pairing_integrand_ae_eq h F G)
@@ -132,11 +132,11 @@ theorem quadForm_coarseMatrixDerivative_eq_average_sum_pairing
     (hvAdj : IsResponseMaximizer U a.transpose p (-q) vAdj)
     (hv : IsResponseMaximizer U a p q v) :
     blockVecDot (p, -q)
-        (blockMatVecMul (coarseMatrixDerivative U a h.1) (p, -q)) =
+        (blockMatVecMul (coarseMatrixDerivative U a h.val) (p, -q)) =
       average U (fun x =>
         vecDot (vAdj.toH1.grad x + v.toH1.grad x)
-          (matVecMul (h.1.1 x) (v.toH1.grad x))) := by
-  obtain ⟨-, hFormula, -⟩ := coarseMatrixDerivative_characterization U a h.1
+          (matVecMul (h.val.val x) (v.toH1.grad x))) := by
+  obtain ⟨-, hFormula, -⟩ := coarseMatrixDerivative_characterization U a h.val
   have hv' : IsResponseMaximizer U a p (- -q) v := by
     rwa [neg_neg]
   have hquad := hFormula p (-q) vAdj v hvAdj hv'

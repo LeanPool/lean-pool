@@ -1312,13 +1312,13 @@ lemma mem_relDefM_of_realizeInM (X : M) :
       simp only [mem_sdiffM, mem_funsM, mem_eqRelM, realizeInM, realizeInP, and_false, iff_false]
       rintro ⟨hs, hnot⟩; exact hnot ⟨hs, trivial⟩
   | n, .equal t₁ t₂ => by
-      refine ⟨eqRelM X (natToM M n) (natToM M (termVarIdx t₁).1) (natToM M (termVarIdx t₂).1),
+      refine ⟨eqRelM X (natToM M n) (natToM M (termVarIdx t₁).val) (natToM M (termVarIdx t₂).val),
         mem_relDefM_eqRel (natToM_mem_omegaM n) (natToM_mem_omegaM _) (natToM_mem_omegaM _),
           fun s => ?_⟩
       simp only [mem_eqRelM, realizeInM, realizeInP, tupleToFin]
   | n, .rel (l := 2) _ ts => by
-      refine ⟨memRelM X (natToM M n) (natToM M (termVarIdx (ts 0)).1) (natToM M (termVarIdx
-        (ts 1)).1),
+      refine ⟨memRelM X (natToM M n) (natToM M (termVarIdx (ts 0)).val) (natToM M (termVarIdx
+        (ts 1)).val),
         mem_relDefM_memRel (natToM_mem_omegaM n) (natToM_mem_omegaM _) (natToM_mem_omegaM _),
           fun s => ?_⟩
       simp only [mem_memRelM, realizeInM, realizeInP, tupleToFin]
@@ -1386,8 +1386,8 @@ lemma mem_relDefM_of_realizeInM (X : M) :
               simp only [tupleToFin, Fin.val_last, Fin.snoc_last]
               exact appM_eq_of_mem hins_fn (mem_insertM.mpr (Or.inl rfl))
             | cast j =>
-              have hj_lt : natToM M j.1 ∈ₘ natToM M n := natToM_lt_of_lt j.2
-              have hpair : opairM (natToM M j.1) (s ⬝ₘ natToM M j.1) ∈ₘ insertM (opairM
+              have hj_lt : natToM M j.val ∈ₘ natToM M n := natToM_lt_of_lt j.isLt
+              have hpair : opairM (natToM M j.val) (s ⬝ₘ natToM M j.val) ∈ₘ insertM (opairM
                 (natToM M n) y) s :=
                 mem_insertM.mpr (Or.inr (opairM_appM_mem hs hj_lt))
               simpa only [tupleToFin, Fin.val_castSucc, Fin.snoc_castSucc] using appM_eq_of_mem
@@ -1406,9 +1406,9 @@ lemma mem_relDefM_of_realizeInM (X : M) :
             simp only [tupleToFin, Fin.val_last, Fin.snoc_last]
             exact appM_eq_of_mem hins_fn (mem_insertM.mpr (Or.inl rfl))
           | cast j =>
-            have hj_lt : natToM M j.1 ∈ₘ natToM M n := natToM_lt_of_lt j.2
-            have hpair : opairM (natToM M j.1) (s ⬝ₘ natToM M j.1) ∈ₘ insertM (opairM (natToM M n)
-              y) s :=
+            have hj_lt : natToM M j.val ∈ₘ natToM M n := natToM_lt_of_lt j.isLt
+            have hpair : opairM (natToM M j.val) (s ⬝ₘ natToM M j.val) ∈ₘ
+                insertM (opairM (natToM M n) y) s :=
               mem_insertM.mpr (Or.inr (opairM_appM_mem hs hj_lt))
             simpa only [tupleToFin, Fin.val_castSucc, Fin.snoc_castSucc] using appM_eq_of_mem
               hins_fn hpair

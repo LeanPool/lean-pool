@@ -209,6 +209,16 @@ private theorem atlasLocalized_sum_plateauExtend (L : AtlasBundlePresentation A)
   simp only [Submodule.coe_sum, Finset.sum_apply, hpiece]
   rw [← Finset.sum_smul, ← Complex.ofReal_sum, L.sum_cutoff, Complex.ofReal_one, one_smul]
 
+private theorem tsupport_prod_subset_of_slices {Parameter Domain V : Type*}
+    [TopologicalSpace Parameter] [TopologicalSpace Domain] [Zero V]
+    {C : Set Parameter} {K : Set Domain} (hC : IsClosed C) (hK : IsClosed K)
+    (f : Parameter → Domain → V)
+    (hleft : ∀ y ∉ C, ∀ x, f y x = 0) (hright : ∀ x ∉ K, ∀ y, f y x = 0) :
+    tsupport (fun z : Parameter × Domain ↦ f z.1 z.2) ⊆ C ×ˢ K := by
+  apply closure_minimal ?_ (hC.prod hK)
+  intro z hz
+  exact ⟨by_contra fun h ↦ hz (hleft z.1 h z.2), by_contra fun h ↦ hz (hright z.2 h z.1)⟩
+
 omit [SecondCountableTopology M] in
 /-- The same whole PDO commutes with compactly supported distributional parameter pairing. -/
 theorem AtlasPseudodifferentialOperator.apply_schwartz_parameter_pairing {m : ℝ}
@@ -245,9 +255,7 @@ theorem AtlasPseudodifferentialOperator.apply_schwartz_parameter_pairing {m : �
       smooth_cutoff := hη j
       compact_support := hcη j
       support_subset := hsη j }
-  have hreconstruct (s : A.smoothSections) :
-      (∑ j, (D j).extend (L.chart_mem_atlas j) (L.localize j s)) = s :=
-    atlasLocalized_sum_plateauExtend A L η hη hcη hsη honeη s
+  have hreconstruct := atlasLocalized_sum_plateauExtend A L η hη hcη hsη honeη
   -- Each actual localized input is jointly smooth with its original fixed compact support.
   let f (j : Fin L.size) (l : Fin d) (y : Y) := L.localize j (u y l)
   have hf (j : Fin L.size) (l : Fin d) : ContDiff ℝ ∞ (fun p : Y × X ↦ f j l p.1 p.2) :=
@@ -260,23 +268,14 @@ theorem AtlasPseudodifferentialOperator.apply_schwartz_parameter_pairing {m : �
       (fun z : Y × Xp ↦ f j l z.1 (ex.symm z.2)) :=
     (hf j l).comp (contDiff_fst.prodMk (ex.symm.contDiff.comp contDiff_snd))
   have hsupport (j : Fin L.size) (l : Fin d) (i : Fin (A.rank (L.frameIndex j))) :
-      tsupport (fun z : Y × Xp ↦ f j l z.1 (ex.symm z.2) i) ⊆ C ×ˢ Hp j := by
-    apply closure_minimal ?_ (hC.isClosed.prod (hHp j).isClosed)
-    intro z hz
-    have hy : z.1 ∈ C := by
-      by_contra h
-      have hzero := hc z.1 h l
-      have hloc : f j l z.1 = 0 := by
-        change L.localizeLinearMap j (u z.1 l) = 0
-        rw [hzero, map_zero]
-      exact hz (by simp only [hloc, zero_apply, PiLp.zero_apply])
-    have hx : ex.symm z.2 ∈ H j := by
-      apply (L.localizedFunction_properties j (u z.1 l)).2.1
-      apply subset_tsupport
-      intro h
-      apply hz
-      exact congrArg (fun v ↦ v i) h
-    exact ⟨hy, ex.apply_symm_apply z.2 ▸ ⟨ex.symm z.2, hx, rfl⟩⟩
+      tsupport (fun z : Y × Xp ↦ f j l z.1 (ex.symm z.2) i) ⊆ C ×ˢ Hp j :=
+    tsupport_prod_subset_of_slices hC.isClosed (hHp j).isClosed _ (fun y hy x ↦ by
+      have hzero : L.localizeLinearMap j (u y l) = 0 := by rw [hc y hy l, map_zero]
+      exact congrArg (fun v : 𝓢(X, EuclideanSpace ℂ (Fin (A.rank (L.frameIndex j)))) ↦
+        v (ex.symm x) i) hzero) (fun x hx y ↦ by
+      have hs := (L.localizedFunction_properties j (u y l)).2.1
+      have hzero := image_eq_zero_of_notMem_tsupport (fun h ↦ hx ⟨_, hs h, ex.apply_symm_apply x⟩)
+      exact congrArg (fun v ↦ v i) hzero)
   let test (j : Fin L.size) (l : Fin d) (i : Fin (A.rank (L.frameIndex j))) : 𝓢(Y × Xp, ℂ) :=
     HasCompactSupport.toSchwartzMap
       ((hC.prod (hHp j)).of_isClosed_subset (isClosed_tsupport _) (hsupport j l i))

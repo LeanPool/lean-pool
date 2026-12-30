@@ -80,13 +80,13 @@ theorem ShiftedPiAtoms.mono {C1 C2 Ci Cg D1 D2 Di Dg : ℝ}
     fun hW hε hξ x k => (A.grad hW hε hξ x k).mono hg⟩
 
 theorem shiftedPiSubAtoms_exists (hmiss : BphzCauchyMoments.{u} N κ) (hρ : IsMollifier ρ)
-    (hρ' : IsMollifier ρ') (hκ0 : 0 ≤ κbar) (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.1 / 2)
+    (hρ' : IsMollifier ρ') (hκ0 : 0 ≤ κbar) (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.val / 2)
     (hq : 1 ≤ q) :
     ∃ C1 C2 Ci Cg S1 S2 Si Sg : ℝ,
       ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
-  have hκb : κbar ≤ κ.1 / 2 := by linarith
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
+  have hκb : κbar ≤ κ.val / 2 := by linarith
   obtain ⟨C1, C2, Ci, Cg, A⟩ := shiftedPiAtoms_exists hmiss hρ hκ0 hκb hq
   obtain ⟨C1', C2', Ci', Cg', A'⟩ := shiftedPiAtoms_exists hmiss hρ' hκ0 hκb hq
   obtain ⟨S1, hS1, h1⟩ := exists_piSubBound_all hmiss hρ hρ' hκ0 hθ hκθ hq
@@ -108,12 +108,12 @@ theorem shiftedPiSubAtoms_exists (hmiss : BphzCauchyMoments.{u} N κ) (hρ : IsM
       t ht x
   · intro Ω _ P W ε ε' ξ ξ' hW hε hε' hξ hξ' x k
     refine (hg hW hε hε' hξ hξ' k (spaceTimeProj x)).trans ?_
-    refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q
+    refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q
     have : 0 ≤ (max ε ε') ^ θ := Real.rpow_nonneg (le_max_of_le_left hε.1.le) _
     nlinarith
   · intro Ω _ P W ε ε' ξ ξ' hW hε hε' hξ hξ' x k
     refine (hg2 hW hε hε' hξ hξ' k (spaceTimeProj x)).trans ?_
-    refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) (2 * q)
+    refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) (2 * q)
     have : 0 ≤ (max ε ε') ^ θ := Real.rpow_nonneg (le_max_of_le_left hε.1.le) _
     nlinarith
 

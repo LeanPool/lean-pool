@@ -68,7 +68,7 @@ theorem sequence_one (χ : DirichletCharacter ℂ q) (s : ℝ) {n : ℕ} (hn : 0
 
 theorem sequence_mul (χ : DirichletCharacter ℂ q) (s : ℝ) (d n : ℕ) :
     sequence χ s (d * n) = sequence χ s d * sequence χ s n := by
-  simp only [sequence, phase, coeff_mul, Nat.cast_mul, natCast_mul_natCast_cpow]
+  simp only [sequence, phase, coeff_mul, Nat.cast_mul, natCast_mul_cpow]
   ring
 
 private theorem arc (t : ℝ) : ‖exp ((t : ℂ) * I) - 1‖ ≤ 2 * |t| := by

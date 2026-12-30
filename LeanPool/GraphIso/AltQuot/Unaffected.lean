@@ -68,11 +68,11 @@ theorem card_orbit_smul_of_normal {G : Subgroup (Perm Ω)} (N : Subgroup G) [N.N
     constructor
     · rintro ⟨n, rfl⟩
       refine ⟨(⟨g⁻¹ * n * g, ?_⟩ : N) • x, ⟨⟨g⁻¹ * n * g, ?_⟩, rfl⟩, ?_⟩
-      · simpa using (inferInstance : N.Normal).conj_mem n n.2 g⁻¹
-      · simpa using (inferInstance : N.Normal).conj_mem n n.2 g⁻¹
+      · simpa using (inferInstance : N.Normal).conj_mem n n.property g⁻¹
+      · simpa using (inferInstance : N.Normal).conj_mem n n.property g⁻¹
       · simp [Subgroup.smul_def, mul_smul]
     · rintro ⟨_, ⟨n, rfl⟩, rfl⟩
-      refine ⟨⟨g * n * g⁻¹, (inferInstance : N.Normal).conj_mem n n.2 g⟩, ?_⟩
+      refine ⟨⟨g * n * g⁻¹, (inferInstance : N.Normal).conj_mem n n.property g⟩, ?_⟩
       simp [Subgroup.smul_def, mul_smul]
   rw [hset, Nat.card_image_of_injective (MulAction.injective g)]
 
@@ -189,9 +189,9 @@ theorem unaffected_stabilizer_alt [Finite Ω] {K : ℕ → ℕ} (hL : AltQuotien
     intro y
     refine le_trans ?_ (hN y)
     refine Nat.card_le_card_of_injective
-      (fun z => ⟨(z.1 : Ω), ?_⟩) ?_
-    · obtain ⟨p, hp⟩ := z.2
-      obtain ⟨g, hg⟩ := p.2
+      (fun z => ⟨(z.val : Ω), ?_⟩) ?_
+    · obtain ⟨p, hp⟩ := z.property
+      obtain ⟨g, hg⟩ := p.property
       refine ⟨g, ?_⟩
       change g • (y : Ω) = ((z : S) : Ω)
       rw [← hp]
@@ -205,7 +205,7 @@ theorem unaffected_stabilizer_alt [Finite Ω] {K : ℕ → ℕ} (hL : AltQuotien
   apply hy
   rw [eq_top_iff]
   intro b _
-  have hyD : (stabilizer G (y : Ω)).map φ = ⊤ := y.2
+  have hyD : (stabilizer G (y : Ω)).map φ = ⊤ := y.property
   obtain ⟨h, hh, rfl⟩ := Subgroup.mem_map.1 (hyD ▸ Subgroup.mem_top b)
   refine Subgroup.mem_map.2 ⟨ρ.rangeRestrict h, ?_, hψ h⟩
   rw [mem_stabilizer_iff]

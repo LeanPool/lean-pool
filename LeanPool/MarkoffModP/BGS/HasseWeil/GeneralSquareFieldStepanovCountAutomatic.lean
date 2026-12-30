@@ -63,8 +63,8 @@ theorem exists_squareFieldStepanov_budget
     finiteExtensionRationalPlaceCount_le_squareFieldStepanov_of_finitePlaceRiemann
       K S L g hcard hconstants _ hlarge
   intro Q N
-  have h := hriemann Q.1 N
-  simpa only [Q.2, Nat.mul_one] using h
+  have h := hriemann Q.val N
+  simpa only [Q.property, Nat.mul_one] using h
 
 end
 

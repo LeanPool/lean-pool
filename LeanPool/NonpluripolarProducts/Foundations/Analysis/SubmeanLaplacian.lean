@@ -12,6 +12,7 @@ public import LeanPool.NonpluripolarProducts.Foundations.Analysis.LeviForm
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
 # Polar flux and the classical submean inequality

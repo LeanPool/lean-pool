@@ -113,7 +113,7 @@ lemma degree_rowExpansion_mem_interlacing (hf : f ∈ nabla R c l) :
         Equiv.Perm.coe_one, rename_X, Prod.map_apply, Equiv.optionSubtypeNe_symm_apply,
         ↓reduceDIte, id_eq, optionProdEquiv_mk_none, sumAlgEquiv_X_inl, aevalTower_X, ↓reduceIte,
         mul_sub, mul_zero, sum_sub_distrib, Finset.sum_ite_eq', mem_range, lt_add_iff_pos_right,
-        Order.lt_one_iff, Finset.sum_ite_eq, Order.lt_add_one_iff, Nat.add_eq_left, one_ne_zero,
+        Order.lt_one_iff, Finset.sum_ite_eq, Order.lt_add_one_iff, Nat.left_eq_add, one_ne_zero,
         map_comp_sub, Pi.add_apply, Pi.sub_apply, mapAlgHom_apply, map_sub,
         AlgHom.coe_restrictScalars, map_add]
       split_ifs <;> subst_vars <;> simp_all [sub_eq_zero, mul_assoc] <;> ring
@@ -129,7 +129,7 @@ lemma degree_rowExpansion_mem_interlacing (hf : f ∈ nabla R c l) :
         Order.lt_add_one_iff, sum_const_zero, map_comp_sub, Pi.add_apply, Pi.sub_apply, map_sub,
         map_mul, map_add, Polynomial.aeval_C, Polynomial.algebraMap_eq, Polynomial.aeval_X, C_0,
         add_zero, AlgHom.coe_restrictScalars]
-      split_ifs <;> subst_vars <;> simp_all
+      split_ifs <;> subst_vars <;> first | omega | simp_all
       ring
   -- After `T ↦ s T` the coefficient of `T ^ a` is divisible by `s ^ a`.
   have h_scale (p : P) {a k : ℕ} (hk : k < a) : ((scale p).coeff a).coeff k = 0 := by
@@ -152,10 +152,10 @@ lemma degree_rowExpansion_mem_interlacing (hf : f ∈ nabla R c l) :
         θ ((rowExpansion x f).coeff n) *
           (.X ^ n i * (X (i + 1) ^ n i * (X i ^ n (i + 1) * monomial n 1) : MvPolynomial ℕ P).coeff
             δ) := by
-      -- Flags as in `h_weight`; `-map_aeval` keeps `θ` applied to the coefficients.
+      -- Flags as in `h_weight`.
       simp [Ψ, aevalTower, eval₂_eq, prod_mul_distrib, -pow_ite, prod_pow_eq_pow_sum,
-        -map_aeval, ↓if_mem_support,
-        algHom, single_apply, mul_pow, ← map_pow, mul_assoc, ← pow_mul, ← map_prod, -C_pow]
+        ↓if_mem_support, algHom, single_apply, mul_pow, ← map_pow, mul_assoc, ← pow_mul, ← map_prod,
+        -C_pow]
     rw [h_expand, Polynomial.finsetSum_coeff, Polynomial.finsetSum_coeff, Finset.sum_eq_single γ]
     · simp [P, δ, hθ, X_pow_eq_monomial, Polynomial.coeff_mul_X_pow']
     · -- Another exponent `n` reaching `δ` with `n i ≤ γ i` has `n i < γ i`, hence
@@ -165,15 +165,16 @@ lemma degree_rowExpansion_mem_interlacing (hf : f ∈ nabla R c l) :
         MvPolynomial.mem_support_iff.mp hn (coeff_eq_zero_of_lt h_lt)
       -- The term of `n` is nonzero only if `n` reaches `δ` with `n i ≤ γ i`.
       suffices h_vanish : (∀ a : ℕ,
-          (if i + 1 = a then n i else 0) + ((if i = a then n (i + 1) else 0) + n a) =
-            (if i + 1 = a then γ i else 0) + ((if i = a then γ (i + 1) else 0) + γ a)) →
+          (if a = i + 1 then γ i else 0) + ((if a = i then γ (i + 1) else 0) + γ a) =
+            (if a = i + 1 then n i else 0) + ((if a = i then n (i + 1) else 0) + n a)) →
           n i ≤ γ i → ((θ ((rowExpansion x f).coeff n)).coeff (γ i - n i)).coeff 0 = 0 by
         simpa [P, δ, X_pow_eq_monomial, Polynomial.coeff_mul_X_pow', Finsupp.ext_iff,
           apply_ite (fun p : P ↦ p.coeff (γ i)),
           apply_ite (fun p : Polynomial (MatrixPoly {a // a ≠ x} R) ↦ p.coeff 0),
           DFunLike.ite_apply, single_apply, ite_apply, ite_eq_right_iff] using h_vanish
       intro h_shape h_le
-      exact absurd (columnOrder_lt_of_forall_add_ite_eq h_shape h_le hne) h_not_lt
+      exact absurd (columnOrder_lt_of_forall_add_ite_eq
+        (fun a ↦ by simpa only [eq_comm (a := a)] using (h_shape a).symm) h_le hne) h_not_lt
     · intro hγ
       exact absurd (MvPolynomial.mem_support_iff.mpr hG) hγ
   -- By semi-invariance the coefficient in `h_left` is the one in `h_top`, so `G = 0`.

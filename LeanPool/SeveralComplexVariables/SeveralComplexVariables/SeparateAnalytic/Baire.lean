@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Baire.Lemmas
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.LocallyBounded
+import Mathlib.Topology.Baire.CompleteMetrizable
 
 /-!
 # The Baire step in Hartogs' separate-analyticity theorem
@@ -62,7 +63,7 @@ theorem exists_open_bounded_cylinder_of_separately_continuous
     exact mem_iUnion.mpr ⟨n, fun y hy => (hM (mem_image_of_mem _ hy)).trans hn⟩
   obtain ⟨n, hn⟩ := nonempty_interior_of_iUnion_of_closed hclosed hcover
   refine ⟨Subtype.val '' interior (S n),
-    hU.isOpenMap_subtype_val _ isOpen_interior, hn.image _, ?_, n, ?_⟩
+    hU.isOpenMap_subtypeVal _ isOpen_interior, hn.image _, ?_, n, ?_⟩
   · rintro _ ⟨x, _, rfl⟩
     exact x.property
   · rintro _ ⟨x, hx, rfl⟩ y hy
@@ -144,11 +145,11 @@ theorem dense_isOpen_analyticAt_of_separately_analytic_fin_two
     (hf : ∀ z ∈ U, ∀ i, AnalyticAt ℂ (fun w => f (update z i w)) (z i)) :
     Dense {z : U | AnalyticAt ℂ f z} ∧ IsOpen {z : U | AnalyticAt ℂ f z} := by
   refine ⟨dense_iff_inter_open.mpr ?_,
-    (isOpen_analyticAt ℂ f).preimage continuous_subtype_val⟩
+    (isOpen_analyticAt ℂ f).preimage continuous_subtypeVal⟩
   intro V hV hne
   have hVU : Subtype.val '' V ⊆ U := by rintro _ ⟨z, _, rfl⟩; exact z.property
   obtain ⟨z, ⟨w, hw, rfl⟩, ha⟩ := exists_analyticAt_of_separately_analytic_fin_two
-    (hU.isOpenMap_subtype_val V hV) (hne.image _) (fun z hz => hf z (hVU hz))
+    (hU.isOpenMap_subtypeVal V hV) (hne.image _) (fun z hz => hf z (hVU hz))
   exact ⟨w, hw, ha⟩
 
 end SeveralComplexVariables

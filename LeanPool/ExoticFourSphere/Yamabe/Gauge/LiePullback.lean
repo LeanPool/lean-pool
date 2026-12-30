@@ -39,15 +39,15 @@ variable {f g}
 def mk (a : G) (b : K) (h : f a = g b) : LiePullback f g := ⟨(a, b), h⟩
 
 /-- First projection defined by `x.1.1`. -/
-def fst (x : LiePullback f g) : G := x.1.1
+def fst (x : LiePullback f g) : G := x.val.1
 
 /-- Second projection defined by `x.1.2`. -/
-def snd (x : LiePullback f g) : K := x.1.2
+def snd (x : LiePullback f g) : K := x.val.2
 
 /-- Pair defined by `x.1`. -/
-def pair (x : LiePullback f g) : G × K := x.1
+def pair (x : LiePullback f g) : G × K := x.val
 
-theorem cond (x : LiePullback f g) : f x.fst = g x.snd := x.2
+theorem cond (x : LiePullback f g) : f x.fst = g x.snd := x.property
 
 @[ext]
 theorem ext {x y : LiePullback f g} (h₁ : x.fst = y.fst) (h₂ : x.snd = y.snd) : x = y :=
@@ -199,9 +199,9 @@ variable [Hilbertizable (Lie G)] [Hilbertizable (Lie K)]
 
 /-- Exponentiate both coordinates of a vector in the pullback Lie algebra. -/
 def expAux (x : lieSub f g) : LiePullback f g :=
-  mk (Lie.exp G x.1.1) (Lie.exp K x.1.2) (by
+  mk (Lie.exp G x.val.1) (Lie.exp K x.val.2) (by
     rw [f.map_exp, g.map_exp]
-    exact congrArg (Lie.exp H) x.2)
+    exact congrArg (Lie.exp H) x.property)
 
 theorem lieSub_complemented : (lieSub f g).ClosedComplemented :=
   Hilbertizable.closedComplemented (lieSub f g) (isClosed_lieSub f g)
@@ -218,12 +218,12 @@ def logAux (x : LiePullback f g) : lieSub f g :=
   projAux f g (Lie.log G x.fst, Lie.log K x.snd)
 
 theorem logAux_expAux : ∀ᶠ x in 𝓝 0, logAux f g (expAux f g x) = x := by
-  have h : Tendsto (fun x : lieSub f g => x.1.1) (𝓝 0) (𝓝 0) :=
-    continuous_subtype_val.fst.continuousAt
-  have k : Tendsto (fun x : lieSub f g => x.1.2) (𝓝 0) (𝓝 0) :=
-    continuous_subtype_val.snd.continuousAt
+  have h : Tendsto (fun x : lieSub f g => x.val.1) (𝓝 0) (𝓝 0) :=
+    continuous_subtypeVal.fst.continuousAt
+  have k : Tendsto (fun x : lieSub f g => x.val.2) (𝓝 0) (𝓝 0) :=
+    continuous_subtypeVal.snd.continuousAt
   filter_upwards [h.eventually (Lie.log_exp_ee G), k.eventually (Lie.log_exp_ee K)] with x h k
-  change projAux f g (Lie.log G (Lie.exp G x.1.1), Lie.log K (Lie.exp K x.1.2)) = x
+  change projAux f g (Lie.log G (Lie.exp G x.val.1), Lie.log K (Lie.exp K x.val.2)) = x
   rw [h, k]
   exact projAux_apply_coe f g x
 
@@ -262,10 +262,10 @@ instance : LieGroup (LiePullback f g) :=
         exact (SmoothAt.of_contDiff (projAux f g).contDiff).comp (h₁.prodMk h₂)
       log_exp_eventually := logAux_expAux f g
       exp_log_eventually := expAux_logAux f g
-      exp_add_smul s t x := ext (Lie.exp_add_smul G s t x.1.1) (Lie.exp_add_smul K s t x.1.2) }
+      exp_add_smul s t x := ext (Lie.exp_add_smul G s t x.val.1) (Lie.exp_add_smul K s t x.val.2) }
 
 theorem dLie_fstG (x : Lie (LiePullback f g)) :
-    (fstG f g).dLie x = x.1.1 := by
+    (fstG f g).dLie x = x.val.1 := by
   let L : Lie (LiePullback f g) →L[ℝ] Lie G :=
     (ContinuousLinearMap.fst ℝ (Lie G) (Lie K)).comp (lieSub f g).subtypeL
   have he : (fstG f g).dLie = L := by
@@ -276,7 +276,7 @@ theorem dLie_fstG (x : Lie (LiePullback f g)) :
   rfl
 
 theorem dLie_sndG (x : Lie (LiePullback f g)) :
-    (sndG f g).dLie x = x.1.2 := by
+    (sndG f g).dLie x = x.val.2 := by
   let L : Lie (LiePullback f g) →L[ℝ] Lie K :=
     (ContinuousLinearMap.snd ℝ (Lie G) (Lie K)).comp (lieSub f g).subtypeL
   have he : (sndG f g).dLie = L := by
@@ -300,7 +300,7 @@ theorem surjective_dLie_fstG (hg : Function.Surjective g.dLie) :
 
 theorem dLie_lift [LieGroup L] (u : L →G G) (v : L →G K)
     (h : ∀ l, f (u l) = g (v l)) (x : Lie L) :
-    ((lift u v h).dLie x).1 = (u.dLie x, v.dLie x) := by
+    ((lift u v h).dLie x).val = (u.dLie x, v.dLie x) := by
   apply Prod.ext
   · rw [← dLie_fstG]
     rw [← ContinuousLinearMap.comp_apply, ← SmoothGroupHom.dLie_comp]
@@ -310,9 +310,9 @@ theorem dLie_lift [LieGroup L] (u : L →G G) (v : L →G K)
     rfl
 
 @[simp] theorem fst_exp (x : Lie (LiePullback f g)) :
-    (Lie.exp (LiePullback f g) x).fst = Lie.exp G x.1.1 := rfl
+    (Lie.exp (LiePullback f g) x).fst = Lie.exp G x.val.1 := rfl
 @[simp] theorem snd_exp (x : Lie (LiePullback f g)) :
-    (Lie.exp (LiePullback f g) x).snd = Lie.exp K x.1.2 := rfl
+    (Lie.exp (LiePullback f g) x).snd = Lie.exp K x.val.2 := rfl
 
 end LiePullback
 end Yamabe.Gauge

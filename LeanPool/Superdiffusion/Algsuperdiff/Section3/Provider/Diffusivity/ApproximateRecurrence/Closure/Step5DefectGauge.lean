@@ -275,7 +275,7 @@ theorem continuous_finiteShellIncrement_entry (omega : ShellSeq d) (n m : ℤ)
     rw [finiteShellIncrement_apply_entry]
   rw [hfun]
   exact continuous_finsetSum _ fun k _ =>
-    ((continuous_apply j).comp ((continuous_apply i).comp (omega k).1.1.continuous))
+    ((continuous_apply j).comp ((continuous_apply i).comp (omega k).val.1.continuous))
 
 /-! ## The per-cube cross defect -/
 
@@ -601,7 +601,7 @@ theorem exists_gamma0_freshShellDirichlet_step5MeshOscillationResited_le_gamma_p
   have hbase := hmain M hMgamma m0 Eind hstate n h K j nmesh hhpos hn0 hcstar hK hnmesh hj
     e he z0 wD hsol hmem8 hEle
   have hsig0 : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    (inv_pos.2 (Annealed.sigmaBar M n).2).le
+    (inv_pos.2 (Annealed.sigmaBar M n).property).le
   have h3nn : (0 : ℝ) ≤ (3 : ℝ) ^ ((nmesh : ℤ) : ℝ) := Real.rpow_nonneg (by norm_num) _
   have hpull : gridFourthMomentRoot (cutoffSampleLaw M).toMeasure
       (descendantsAtDepth (originCube d (K : ℤ)) j)

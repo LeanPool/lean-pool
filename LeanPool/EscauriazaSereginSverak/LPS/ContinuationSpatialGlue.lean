@@ -98,8 +98,8 @@ theorem lps_spatial_weak_extend_right {a b c : ℝ} {F G : ParabolicPoint → �
   obtain ⟨hφs, hφc, -⟩ := hφ
   set ν : Measure (Vec3 × ℝ) := (volume : Measure Vec3).prod (volume.restrict (Ioo a b))
     with hν
-  have hFν := lps_memLp_slab_to_prod hF
-  have hGν := lps_memLp_slab_to_prod hG
+  have hFν := lps_memLp_slab_to_prod_of_memLp hF
+  have hGν := lps_memLp_slab_to_prod_of_memLp hG
   obtain ⟨hdc, hdk⟩ := lps_spatialPartial_cont_compact hφs hφc j
   have hA : Integrable (fun q : Vec3 × ℝ => F (parabolicHomeomorph.symm q) *
       spatialPartial φ j q) ν := hFν.integrable_mul (q := 2) (hdc.memLp_of_hasCompactSupport hdk)
@@ -162,8 +162,8 @@ theorem lps_spatial_weak_extend_left {a b c : ℝ} {F G : ParabolicPoint → ℝ
   obtain ⟨hφs, hφc, -⟩ := hφ
   set ν : Measure (Vec3 × ℝ) := (volume : Measure Vec3).prod (volume.restrict (Ioo b c))
     with hν
-  have hFν := lps_memLp_slab_to_prod hF
-  have hGν := lps_memLp_slab_to_prod hG
+  have hFν := lps_memLp_slab_to_prod_of_memLp hF
+  have hGν := lps_memLp_slab_to_prod_of_memLp hG
   obtain ⟨hdc, hdk⟩ := lps_spatialPartial_cont_compact hφs hφc j
   have hA : Integrable (fun q : Vec3 × ℝ => F (parabolicHomeomorph.symm q) *
       spatialPartial φ j q) ν := hFν.integrable_mul (q := 2) (hdc.memLp_of_hasCompactSupport hdk)
@@ -241,11 +241,12 @@ theorem lps_spatial_weak_glue {a b c : ℝ} (hab : a < b) (hbc : b < c)
   have hI1 : Integrable (fun q : Vec3 × ℝ => F (parabolicHomeomorph.symm q) *
       spatialPartial φ j (parabolicHomeomorph.symm q))
       ((volume : Measure Vec3).prod (volume.restrict (Ioo a c))) :=
-    (lps_memLp_slab_to_prod hFm).integrable_mul (q := 2) (hdc.memLp_of_hasCompactSupport hdk)
+    (lps_memLp_slab_to_prod_of_memLp hFm).integrable_mul (q := 2)
+      (hdc.memLp_of_hasCompactSupport hdk)
   have hI2 : Integrable (fun q : Vec3 × ℝ => G (parabolicHomeomorph.symm q) *
       φ (parabolicHomeomorph.symm q))
       ((volume : Measure Vec3).prod (volume.restrict (Ioo a c))) :=
-    (lps_memLp_slab_to_prod hGm).integrable_mul (q := 2)
+    (lps_memLp_slab_to_prod_of_memLp hGm).integrable_mul (q := 2)
       (hφs.continuous.memLp_of_hasCompactSupport hφc)
   have hs1 := lps_slab_integral_split hab.le hbc.le
     (f := fun z => F z * spatialPartial φ j z) hI1

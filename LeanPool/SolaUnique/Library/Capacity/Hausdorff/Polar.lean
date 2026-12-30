@@ -128,7 +128,7 @@ theorem PH2_restrict {p : ℝ}
       ∫ y in (U : Set (Fin n → ℝ)), f y = ∫ y, f y :=
     fun f hf => setIntegral_eq_integral_of_forall_compl_eq_zero hf
   refine ⟨⟨WithLp.toLp _ (MemLp.toLp _ h1, MemLp.toLp _ h2), fun i φ hφ hc hs => ?_⟩, e1, e2⟩
-  · obtain ⟨I1, I2, I3⟩ := w.2 i φ hφ hc (by simp)
+  · obtain ⟨I1, I2, I3⟩ := w.property i φ hφ hc (by simp)
     have hvan : ∀ y, y ∉ (U : Set (Fin n → ℝ)) → φ y = 0 ∧ fderiv ℝ φ y = 0 := fun y hy =>
       have hy' : y ∉ tsupport φ := fun h => hy (hs h)
       ⟨image_eq_zero_of_notMem_tsupport hy', fderiv_of_notMem_tsupport ℝ hy'⟩
@@ -487,7 +487,7 @@ theorem PH2_hausdorff_eq_zero {X : Type*} [MetricSpace X] [MeasurableSpace X] [B
     (fun m : ℕ => ENNReal.ofReal (2 * (1 / ((m : ℝ) + 1)))) hr
     (fun m (i : u m) => Metric.ball (i : X) (ρ m i))
     (Eventually.of_forall fun m i => (PH2_ediam_ball_le _ _).trans
-      (ENNReal.ofReal_le_ofReal (by linarith [(hρ m i i.2).2])))
+      (ENNReal.ofReal_le_ofReal (by linarith [(hρ m i i.property).2])))
     (Eventually.of_forall fun m y hy => by
       obtain ⟨b, hb, hyb⟩ := mem_iUnion₂.1 (hcov m hy)
       exact mem_iUnion.2 ⟨⟨b, hb⟩, hyb⟩)
@@ -497,7 +497,7 @@ theorem PH2_hausdorff_eq_zero {X : Type*} [MetricSpace X] [MeasurableSpace X] [B
     calc ∑' i : u m, Metric.ediam (Metric.ball (i : X) (ρ m i)) ^ d
         ≤ ∑' i : u m, ENNReal.ofReal (2 ^ d) * ENNReal.ofReal (ρ m i ^ d) := by
           refine tsum_le_tsum fun i => ?_
-          have hρi := (hρ m i i.2).1
+          have hρi := (hρ m i i.property).1
           calc Metric.ediam (Metric.ball (i : X) (ρ m i)) ^ d
               ≤ ENNReal.ofReal (2 * ρ m i) ^ d := ENNReal.rpow_le_rpow (PH2_ediam_ball_le _ _) hd
             _ = ENNReal.ofReal (2 ^ d) * ENNReal.ofReal (ρ m i ^ d) := by
@@ -611,7 +611,7 @@ theorem PH2_hausdorff_zero {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     have hdisj' : Pairwise (Disjoint on fun b : u =>
         (WithLp.toLp 2 ⁻¹' Metric.ball (b : EuclideanSpace ℝ (Fin n)) (ρ b) :
           Set (Fin n → ℝ))) :=
-      fun i j hij => (hdisj i.2 j.2 (fun h => hij (Subtype.ext h))).preimage _
+      fun i j hij => (hdisj i.property j.property (fun h => hij (Subtype.ext h))).preimage _
     have hmeas : ∀ b : u, MeasurableSet
         (WithLp.toLp 2 ⁻¹' Metric.ball (b : EuclideanSpace ℝ (Fin n)) (ρ b) :
           Set (Fin n → ℝ)) :=
@@ -624,7 +624,7 @@ theorem PH2_hausdorff_zero {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
               ‖w.grad z‖ₑ ^ p := by
             refine tsum_le_tsum fun b => ?_
             rw [← ENNReal.ofReal_mul hM.le]
-            exact (hρbad b (huE b.2)).le
+            exact (hρbad b (huE b.property)).le
         _ = ∫⁻ z in ⋃ b : u, WithLp.toLp 2 ⁻¹' Metric.ball (b : EuclideanSpace ℝ (Fin n)) (ρ b),
               ‖w.grad z‖ₑ ^ p := (lintegral_iUnion hmeas hdisj' _).symm
         _ ≤ _ := PH2_lintegral_grad_le w _
@@ -633,7 +633,7 @@ theorem PH2_hausdorff_zero {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
             ∑' b : u, ENNReal.ofReal (ρ b ^ ((n : ℝ) - 1)) := by
           rw [← ENNReal.tsum_mul_left]
           refine tsum_congr fun b => ?_
-          rw [Real.mul_rpow (by norm_num) (hρ0 b (huE b.2)).le,
+          rw [Real.mul_rpow (by norm_num) (hρ0 b (huE b.property)).le,
             ENNReal.ofReal_mul (by positivity)]
       _ ≤ ENNReal.ofReal (5 ^ ((n : ℝ) - 1)) * ENNReal.ofReal (‖w‖ ^ p / M) := by
           gcongr

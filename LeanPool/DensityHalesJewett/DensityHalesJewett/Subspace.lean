@@ -148,12 +148,12 @@ def composeLineToLines [Fintype (η → α)] [DecidableEq (ι → α)]
 /-- The canonical parameter word representing a point of a line contained in a subspace. -/
 noncomputable def parameterWord [Fintype (η → α)] [DecidableEq (ι → α)]
     (V : Combinatorics.Subspace η α ι) (q : Lines V) (a : α) : η → α :=
-  Classical.choose <| mem_range.mp (q.2 a)
+  Classical.choose <| mem_range.mp (q.property a)
 
 lemma parameterWord_apply [Fintype (η → α)] [DecidableEq (ι → α)]
     {V : Combinatorics.Subspace η α ι} (q : Lines V) (a : α) :
-    V (parameterWord V q a) = q.1 a :=
-  Classical.choose_spec <| mem_range.mp (q.2 a)
+    V (parameterWord V q a) = q.val a :=
+  Classical.choose_spec <| mem_range.mp (q.property a)
 
 /-- A chosen coordinate on which a subspace realizes a given parameter direction. -/
 noncomputable def properCoordinate (V : Combinatorics.Subspace η α ι) (e : η) : ι :=
@@ -166,33 +166,33 @@ lemma properCoordinate_spec (V : Combinatorics.Subspace η α ι) (e : η) :
 /-- Recover the parameter-cube line underlying an ambient line contained in a subspace. -/
 noncomputable def uncomposeLine [Fintype (η → α)] [DecidableEq (ι → α)] [Nontrivial α]
     (V : Combinatorics.Subspace η α ι) (q : Lines V) : Combinatorics.Line α η where
-  idxFun e := q.1.idxFun (properCoordinate V e)
+  idxFun e := q.val.idxFun (properCoordinate V e)
   proper := by
-    obtain ⟨j, hj⟩ := q.1.proper
+    obtain ⟨j, hj⟩ := q.val.proper
     cases hVj : V.idxFun j with
     | inl b =>
       obtain ⟨a, hab⟩ := exists_ne b
       refine absurd ?_ hab
-      rw [← q.1.apply_none a j hj, ← parameterWord_apply q a]
+      rw [← q.val.apply_none a j hj, ← parameterWord_apply q a]
       exact V.apply_inl hVj
     | inr e =>
-      cases hq : q.1.idxFun (properCoordinate V e) with
+      cases hq : q.val.idxFun (properCoordinate V e) with
       | none => exact ⟨e, hq⟩
       | some c =>
         obtain ⟨a, hac⟩ := exists_ne c
-        exact absurd (by rw [← q.1.apply_none a j hj, ← q.1.apply_some hq,
+        exact absurd (by rw [← q.val.apply_none a j hj, ← q.val.apply_some hq,
           ← parameterWord_apply q a, V.apply_inr (properCoordinate_spec V e),
           V.apply_inr hVj]) hac
 
 lemma uncomposeLine_apply [Fintype (η → α)] [DecidableEq (ι → α)] [Nontrivial α]
     {V : Combinatorics.Subspace η α ι} (q : Lines V) (a : α) :
-    V (uncomposeLine V q a) = q.1 a := by
+    V (uncomposeLine V q a) = q.val a := by
   funext i
   cases hi : V.idxFun i with
   | inl b => rw [V.apply_inl hi, ← parameterWord_apply q a, V.apply_inl hi]
   | inr e =>
     rw [V.apply_inr hi]
-    change q.1 a (properCoordinate V e) = q.1 a i
+    change q.val a (properCoordinate V e) = q.val a i
     rw [← parameterWord_apply q a, V.apply_inr (properCoordinate_spec V e), V.apply_inr hi]
 
 /-- Composition with a subspace identifies parameter-cube lines with ambient lines contained in
@@ -212,7 +212,7 @@ noncomputable def linesEquiv [Fintype (η → α)] [DecidableEq (ι → α)]
   right_inv := by
     intro q
     apply Subtype.ext
-    change composeLine V (uncomposeLine V q) = q.1
+    change composeLine V (uncomposeLine V q) = q.val
     apply Combinatorics.Line.coe_injective
     funext a
     rw [composeLine_apply]

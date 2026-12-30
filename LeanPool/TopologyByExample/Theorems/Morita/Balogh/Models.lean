@@ -51,7 +51,7 @@ namespace MainArg
 variable {κ : Cardinal.{0}} {ξs : Kap κ → Stage κ} (S : NbhdSystem κ ξs)
 
 theorem mk_finite_le (hκ : ℵ₀ ≤ κ) {α : Type} {s : Set α} (hs : s.Finite) : #s ≤ κ :=
-  hs.lt_aleph0.le.trans hκ
+  hs.mk_lt_aleph0.le.trans hκ
 
 theorem mk_kap : #(Kap κ) = κ := Cardinal.mk_ord_toType κ
 

@@ -161,8 +161,9 @@ lemma dominator_memLp [IsFiniteMeasure μ] (hp : 1 < p) (hf : Martingale f 𝒢 
   have hmeas : AEStronglyMeasurable (dominator f) μ :=
     (measurable_dominator fun k ↦
       ((hf.stronglyMeasurable k).mono (𝒢.le k)).measurable).aestronglyMeasurable
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simp [hp_pos]) ENNReal.ofReal_ne_top
-    hmeas, ENNReal.toReal_ofReal hp_pos.le]
+  rw [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr hp_pos),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simp [hp_pos]) ENNReal.ofReal_ne_top hmeas,
+    ENNReal.toReal_ofReal hp_pos.le]
   refine ENNReal.rpow_lt_top_of_nonneg (by positivity) (lt_of_le_of_lt ?_
     (enormSup_rpow_lintegral_lt_top hp hf hbound)).ne
   refine lintegral_mono fun ω ↦ ENNReal.rpow_le_rpow ?_ hp_pos.le

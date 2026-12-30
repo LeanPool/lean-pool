@@ -148,7 +148,7 @@ theorem seqPathSum_vadd (n m : ℤ) (z : Vec d) (F : ℤ → C(Vec d, Mat d)) :
     seqPathSum n m (z +ᵥ F) = z +ᵥ seqPathSum (d := d) n m F := by
   refine ContinuousMap.ext fun x => ?_
   rw [ShellField.vadd_apply]
-  simp only [seqPathSum, ContinuousMap.sum_apply]
+  simp only [seqPathSum, sum_apply]
   exact Finset.sum_congr rfl fun k _ => rfl
 
 /-- **The summation map pushes the layer law onto the shell-sum law.** -/
@@ -224,7 +224,7 @@ theorem valuePathForcing_comp_seqPathSum (e : Vec d) (n m : ℤ) :
   funext F
   change HilbertVec.ofVec (matVecMul ((∑ k ∈ Finset.Ioc n m, F k) 0) e)
     = ∑ k ∈ Finset.Ioc n m, HilbertVec.ofVec (matVecMul (F k 0) e)
-  rw [ContinuousMap.sum_apply, matVecMul_finset_sum]
+  rw [sum_apply, matVecMul_finset_sum]
   simpa only [HilbertVec.ofVecL_apply] using
     map_sum (HilbertVec.ofVecL d) (fun k => matVecMul (F k 0) e) (Finset.Ioc n m)
 

@@ -262,7 +262,7 @@ theorem exists_common_positive_partition :
       _ ≤ ∏ _i : ι, Real.exp p :=
         Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun i _ => hcard i)
       _ = Real.exp (Fintype.card ι * p) := by
-        simp only [Finset.prod_const, Finset.card_univ, Real.exp_nat_mul]
+        simp only [Finset.prod_const, Finset.card_univ, Real.exp_natCast_mul]
       _ ≤ Real.exp (p ^ 2) := Real.exp_le_exp.mpr (by nlinarith)
       _ ≤ _ := Real.exp_le_exp.mpr hsquare
   · intro x

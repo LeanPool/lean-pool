@@ -56,7 +56,7 @@ theorem root_difference_dvd_of_discr {Q : ℤ[X]} (hdeg : 2 ≤ Q.natDegree)
     (hD : ¬ p ^ (δ + 1) ∣ Q.discr) {a b : ℤ}
     (ha : p ^ ν ∣ Q.eval a) (hb : p ^ ν ∣ Q.eval b)
     (hab : p ^ (δ + 1) ∣ b - a) : p ^ (ν - δ) ∣ b - a := by
-  obtain ⟨c, hc⟩ := Q.binomExpansion a (b - a)
+  obtain ⟨c, hc⟩ := Q.binom_expansion a (b - a)
   have hdiff : Q.eval b - Q.eval a =
       (b - a) * (Q.derivative.eval a + c * (b - a)) := by
     rw [add_sub_cancel] at hc

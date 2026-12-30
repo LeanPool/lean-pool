@@ -3930,7 +3930,7 @@ theorem inputProj_mulVec_posWitness (P : DualPairOn read K f) (x : X) :
 `f` sends to `o`. -/
 noncomputable def scKer (P : DualPairOn read K f) (o : O) :
     Matrix (QBasis ι σ (Option K)) (QBasis ι σ (Option K)) ℂ :=
-  subProj (rawSpan (fun x : {x : X // f x = o} => posWitness read f P x.1))
+  subProj (rawSpan (fun x : {x : X // f x = o} => posWitness read f P x.val))
 
 omit [DecidableEq X] in
 theorem isQProjector_scKer (P : DualPairOn read K f) (o : O) :
@@ -3942,7 +3942,7 @@ contract. -/
 theorem scKer_mulVec_posWitness (P : DualPairOn read K f) {o : O} {x : X}
     (hx : f x = o) : scKer read f P o *ᵥ posWitness read f P x
       = posWitness read f P x :=
-  spanProj_mulVec_self (fun x : {x : X // f x = o} => posWitness read f P x.1) ⟨x, hx⟩
+  spanProj_mulVec_self (fun x : {x : X // f x = o} => posWitness read f P x.val) ⟨x, hx⟩
 
 omit [DecidableEq X] in
 /-- **Both contracts**, so the detector of `SourceQuantumInputDetector` answers `+1` on

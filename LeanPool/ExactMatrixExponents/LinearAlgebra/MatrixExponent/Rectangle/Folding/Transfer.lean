@@ -70,7 +70,7 @@ private theorem tail (f : X → ℝ) (hf : ∀ x, |f x| ≤ 1) (hz : ∑ x, f x 
     _ ≤ (Fintype.card X * exp (t ^ 2)) ^ n :=
       pow_le_pow_left₀ (by positivity) (moment f hf hz t) _
     _ = _ := by
-      rw [Fintype.card_fun, Nat.cast_pow, mul_pow, ← exp_nat_mul, mul_assoc, ← exp_add]
+      rw [Fintype.card_fun, Nat.cast_pow, mul_pow, ← exp_natCast_mul, mul_assoc, ← exp_add]
       unfold n
       ring_nf
 
@@ -514,7 +514,8 @@ theorem double (k : ℕ) {C K : ℝ} (hC : 0 ≤ C) (hK : 1 ≤ K) :
     unfold b s
     gcongr
   have he (j : ℕ) : u ^ j = Real.exp (-(s j) ^ 2 * B) := by
-    simp only [u, s, ← Real.exp_nat_mul, mul_pow, Real.sq_sqrt (show 0 ≤ (j : ℝ) / q by positivity)]
+    simp only [u, s, ← Real.exp_natCast_mul, mul_pow,
+      Real.sq_sqrt (show 0 ≤ (j : ℝ) / q by positivity)]
     congr 1
     ring
   have heq : u ^ q = Real.exp (-t ^ 2 * B) := by simp [he, s, hq'.ne']

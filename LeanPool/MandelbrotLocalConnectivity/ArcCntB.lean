@@ -37,7 +37,8 @@ section
 variable {T : Type} [TopologicalSpace T]
 
 /-- the reversed path -/
-def rev (t : Ioo (0 : ℝ) 1) : Ioo (0 : ℝ) 1 := ⟨1 - t, by linarith [t.2.2], by linarith [t.2.1]⟩
+def rev (t : Ioo (0 : ℝ) 1) : Ioo (0 : ℝ) 1 := ⟨1 - t, by linarith [t.property.2],
+    by linarith [t.property.1]⟩
 
 /-- **properly homotopic** paths: the homotopy is a proper map `[0, 1] × (0, 1) → T` -/
 def PHom (γ δ : Ioo (0 : ℝ) 1 → T) : Prop :=
@@ -152,7 +153,7 @@ lemma e0_iff {P : Ioo (0 : ℝ) 1 → Prop} :
   · rintro ⟨δ, h, h'⟩
     exact
       ⟨δ, h, fun t ht =>
-        h' (y := t) (by rw [Real.dist_eq, sub_zero, abs_of_pos t.2.1]; exact ht) t rfl⟩
+        h' (y := t) (by rw [Real.dist_eq, sub_zero, abs_of_pos t.property.1]; exact ht) t rfl⟩
   · rintro ⟨δ, h, h'⟩
     refine ⟨δ, h, fun y hy t e => h' t ?_⟩
     rw [e]; rw [Real.dist_eq, sub_zero] at hy; exact (le_abs_self _).trans_lt hy
@@ -200,8 +201,8 @@ lemma ends (hQ : Q.Finite) {A : Type} [TopologicalSpace A] [PreconnectedSpace A]
         ⟨1, one_pos, fun t _ b hb =>
           (h ▸ (⟨(b, t), hb, rfl⟩ : t ∈ Prod.snd '' (H ⁻¹' (Subtype.val ⁻¹' frontier D))) :
             t ∈ (∅ : Set _))⟩
-    · obtain ⟨t₀, -, ht₀⟩ := h4.exists_isMinOn h continuous_subtype_val.continuousOn
-      exact ⟨t₀, t₀.2.1, fun t ht b hb => absurd (ht₀ ⟨(b, t), hb, rfl⟩) (not_le.2 ht)⟩
+    · obtain ⟨t₀, -, ht₀⟩ := h4.exists_isMinOn h continuous_subtypeVal.continuousOn
+      exact ⟨t₀, t₀.property.1, fun t ht b hb => absurd (ht₀ ⟨(b, t), hb, rfl⟩) (not_le.2 ht)⟩
   obtain ⟨δ, hδ, h6⟩ := h5
   refine ⟨δ, hδ, fun b t ht => h1 ?_⟩
   obtain ⟨δ', hδ', h7⟩ := e0_iff.1 (h0 hD)
@@ -212,17 +213,17 @@ lemma ends (hQ : Q.Finite) {A : Type} [TopologicalSpace A] [PreconnectedSpace A]
     have : Subtype.val '' P = Ioo 0 (min 1 δ) :=
       by
       ext x; constructor
-      · rintro ⟨x, hx, rfl⟩; exact ⟨x.2.1, lt_min x.2.2 hx⟩
+      · rintro ⟨x, hx, rfl⟩; exact ⟨x.property.1, lt_min x.property.2 hx⟩
       · exact fun hx =>
           ⟨⟨x, hx.1, hx.2.trans_le (min_le_left _ _)⟩, hx.2.trans_le (min_le_right _ _),
             rfl⟩
     rw [this]; exact isPreconnected_Ioo
   have h8 : IsPreconnected ((fun z => (H z : W)) '' (univ ×ˢ P)) :=
     (isPreconnected_univ.prod hP).image _
-      (continuous_subtype_val.comp hH.continuous).continuousOn
+      (continuous_subtypeVal.comp hH.continuous).continuousOn
   by_contra hb
   let u : Ioo (0 : ℝ) 1 :=
-    ⟨min t (δ' / 2), lt_min t.2.1 (by positivity), (min_le_left _ _).trans_lt t.2.2⟩
+    ⟨min t (δ' / 2), lt_min t.property.1 (by positivity), (min_le_left _ _).trans_lt t.property.2⟩
   obtain ⟨x, ⟨⟨b', t'⟩, ⟨-, h9⟩, rfl⟩, h10⟩ :=
     meet (s := D) h8
       ⟨_, ⟨(a, u), ⟨trivial, (min_le_left _ _).trans_lt ht⟩, rfl⟩,
@@ -240,7 +241,7 @@ lemma rev_rev (t : Ioo (0 : ℝ) 1) : rev (rev t) = t := Subtype.ext (by simp [r
 def revH : Ioo (0 : ℝ) 1 ≃ₜ Ioo (0 : ℝ) 1 := ⟨⟨rev, rev, rev_rev, rev_rev⟩, rev_cont, rev_cont⟩
 
 /-- the inclusion of the open interval -/
-def io (t : Ioo (0 : ℝ) 1) : I := ⟨t, t.2.1.le, t.2.2.le⟩
+def io (t : Ioo (0 : ℝ) 1) : I := ⟨t, t.property.1.le, t.property.2.le⟩
 
 section
 variable {W : Type} [TopologicalSpace W] {p p' : W}
@@ -265,7 +266,7 @@ lemma glue {b b' : Path p p'} {F : I × Ioo (0 : ℝ) 1 → W} (hF : Continuous 
   classical
   let G : I × I → W := fun z =>
     if h : (z.2 : ℝ) ∈ Ioo (0 : ℝ) 1 then F (z.1, ⟨z.2, h⟩) else if z.2 = 0 then p else p'
-  have g1 : ∀ s (t : Ioo (0 : ℝ) 1), G (s, io t) = F (s, t) := fun s t => dite_eq_left t.2
+  have g1 : ∀ s (t : Ioo (0 : ℝ) 1), G (s, io t) = F (s, t) := fun s t => dite_eq_left t.property
   have g2 : ∀ s, G (s, 0) = p := fun s => by simp [G]
   have g3 : ∀ s, G (s, 1) = p' := fun s => by simp [G]
   have hG : Continuous G := by
@@ -276,7 +277,7 @@ lemma glue {b b' : Path p p'} {F : I × Ioo (0 : ℝ) 1 → W} (hF : Continuous 
       intro O hO
       obtain ⟨δ, hδ, h⟩ := hp O hO
       have : ∀ᶠ z : I × I in 𝓝 (s, 0), (z.2 : ℝ) < min δ 1 :=
-        (continuous_subtype_val.comp continuous_snd).continuousAt.eventually_lt
+        (continuous_subtypeVal.comp continuous_snd).continuousAt.eventually_lt
           continuousAt_const (by simpa using hδ)
       change ∀ᶠ z in 𝓝 _, G z ∈ O
       filter_upwards [this] with ⟨s', t'⟩ hz
@@ -290,7 +291,7 @@ lemma glue {b b' : Path p p'} {F : I × Ioo (0 : ℝ) 1 → W} (hF : Continuous 
       obtain ⟨δ, hδ, h⟩ := hp' O hO
       have : ∀ᶠ z : I × I in 𝓝 (s, 1), 1 - min δ 1 < (z.2 : ℝ) :=
         continuousAt_const.eventually_lt
-          (continuous_subtype_val.comp continuous_snd).continuousAt (by simpa using hδ)
+          (continuous_subtypeVal.comp continuous_snd).continuousAt (by simpa using hδ)
       change ∀ᶠ z in 𝓝 _, G z ∈ O
       filter_upwards [this] with ⟨s', t'⟩ hz
       have hz' : 1 - min δ 1 < (t' : ℝ) := hz
@@ -301,16 +302,16 @@ lemma glue {b b' : Path p p'} {F : I × Ioo (0 : ℝ) 1 → W} (hF : Continuous 
         rw [g1, ← rev_rev ⟨t', ht'.1, ht'.2⟩]
         exact h _ _ (by change 1 - (t' : ℝ) < δ; linarith [min_le_left δ 1])
     · have h2 : IsOpen {z : I × I | (z.2 : ℝ) ∈ Ioo (0 : ℝ) 1} :=
-        isOpen_Ioo.preimage (continuous_subtype_val.comp continuous_snd)
+        isOpen_Ioo.preimage (continuous_subtypeVal.comp continuous_snd)
       refine
         ContinuousOn.continuousAt (s := {z : I × I | (z.2 : ℝ) ∈ Ioo (0 : ℝ) 1}) ?_
           (h2.mem_nhds ⟨ht.1, ht.2⟩)
       rw [continuousOn_iff_continuous_domRestrict]
       have :
         Continuous fun z : {z : I × I | (z.2 : ℝ) ∈ Ioo (0 : ℝ) 1} =>
-          F (z.1.1, ⟨z.1.2, z.2⟩) :=
+          F (z.val.1, ⟨z.val.2, z.property⟩) :=
         hF.comp (by fun_prop)
-      exact this.congr fun z => (g1 z.1.1 ⟨z.1.2, z.2⟩).symm
+      exact this.congr fun z => (g1 z.val.1 ⟨z.val.2, z.property⟩).symm
   have key : ∀ (β : Path p p') s, (∀ t, F (s, t) = β (io t)) → ∀ t, G (s, t) = β t :=
     fun β s h t => by
     rcases unit_cases t with rfl | rfl | ht
@@ -347,8 +348,8 @@ theorem count_pts (hA : ArcBound) (hP : PunctRank) {W : Type} [TopologicalSpace 
   have hbQ : ∀ i (t : Ioo (0 : ℝ) 1), b i (io t) ∈ Qᶜ := fun i t h =>
     by
     rcases h with h | h
-    · exact t.2.1.ne' (congrArg Subtype.val (hi i (h.trans (b i).source.symm)))
-    · exact t.2.2.ne (congrArg Subtype.val (hi i (h.trans (b i).target.symm)))
+    · exact t.property.1.ne' (congrArg Subtype.val (hi i (h.trans (b i).source.symm)))
+    · exact t.property.2.ne (congrArg Subtype.val (hi i (h.trans (b i).target.symm)))
   let γ : Fin N → Ioo (0 : ℝ) 1 → ↥Qᶜ := fun i t => ⟨b i (io t), hbQ i t⟩
   have hio : Continuous io := by unfold io; fun_prop
   have hγ : ∀ i, IsProperMap (γ i) := fun i =>
@@ -356,7 +357,7 @@ theorem count_pts (hA : ArcBound) (hP : PunctRank) {W : Type} [TopologicalSpace 
     rw [isProperMap_iff_isCompact_preimage]
     refine ⟨((b i).continuous.comp hio).subtype_mk _, fun K hK => ?_⟩
     have h1 : IsCompact (b i ⁻¹' (Subtype.val '' K)) :=
-      ((hK.image continuous_subtype_val).isClosed.preimage (b i).continuous).isCompact
+      ((hK.image continuous_subtypeVal).isClosed.preimage (b i).continuous).isCompact
     have h2 : IsEmbedding io :=
       by
       refine ⟨⟨?_⟩, fun t t' h => Subtype.ext (congrArg (Subtype.val : I → ℝ) h)⟩
@@ -366,7 +367,7 @@ theorem count_pts (hA : ArcBound) (hP : PunctRank) {W : Type} [TopologicalSpace 
     ext t; constructor
     · rintro ⟨t, ht, rfl⟩; exact ⟨_, ht, rfl⟩
     · rintro ⟨z, hz, e⟩
-      have h3 : b i t ∈ Qᶜ := e ▸ z.2
+      have h3 : b i t ∈ Qᶜ := e ▸ z.property
       have ht : (t : ℝ) ∈ Ioo (0 : ℝ) 1 :=
         by
         rcases unit_cases t with rfl | rfl | ht
@@ -417,7 +418,7 @@ theorem count_pts (hA : ArcBound) (hP : PunctRank) {W : Type} [TopologicalSpace 
     have hc : Continuous fun t => (δ t : W) :=
       by
       have : (fun t => (δ t : W)) = fun t => (H (1, t) : W) := funext fun t => by rw [e2]
-      rw [this]; exact continuous_subtype_val.comp (hH.continuous.comp (by fun_prop))
+      rw [this]; exact continuous_subtypeVal.comp (hH.continuous.comp (by fun_prop))
     obtain ⟨t, ht⟩ := (show ∀ᶠ t in e0, (δ t : W) ∈ D from l1 hD).exists
     have h4 : ∀ᶠ x in 𝓝 p', x ∉ D := h2.isOpen_compl.mem_nhds h1'
     obtain ⟨t', ht'⟩ := (l2.eventually h4).exists
@@ -428,13 +429,13 @@ theorem count_pts (hA : ArcBound) (hP : PunctRank) {W : Type} [TopologicalSpace 
   · refine disjoint_left.2 ?_
     rintro _ ⟨t, rfl⟩ ⟨t', h⟩
     rcases hd j i hij.symm _ _ (congrArg Subtype.val h) with ⟨h, -⟩ | ⟨h, -⟩
-    · exact t'.2.1.ne' (congrArg Subtype.val h)
-    · exact t'.2.2.ne (congrArg Subtype.val h)
+    · exact t'.property.1.ne' (congrArg Subtype.val h)
+    · exact t'.property.2.ne (congrArg Subtype.val h)
   · rintro ⟨H, hH, e1, e2⟩
     obtain ⟨k1, k2⟩ := key i H hH e1
     exact
       hne i j hij
-        (glue (F := fun z => (H z : W)) (continuous_subtype_val.comp hH.continuous)
+        (glue (F := fun z => (H z : W)) (continuous_subtypeVal.comp hH.continuous)
           (fun t => congrArg Subtype.val (e1 t)) (fun t => congrArg Subtype.val (e2 t)) k1
           k2)
   · rintro ⟨H, hH, e1, e2⟩

@@ -143,7 +143,7 @@ private theorem finrank_vectorSpan_eq_five (hfull : FullDim P) (h5 : finrank ℝ
 
 /-- A face of rank `1` is nonempty. -/
 private theorem nonempty_of_rank_eq_one (G : Face P) (hG : G.rank = 1) : (G : Set E).Nonempty :=
-  nonempty_iff_ne_empty.2 fun h ↦ by simp [(Face.rank_eq_zero_iff G).2 h] at hG
+  ne_empty_iff_nonempty.1 fun h ↦ by simp [(Face.rank_eq_zero_iff G).2 h] at hG
 
 /-- A nonempty face of rank other than `6` of a five-polytope is proper. -/
 private theorem coe_ne_of_rank_ne_six (hdP : finrank ℝ (vectorSpan ℝ P) = 5) (G : Face P)
@@ -161,14 +161,14 @@ theorem CentralAt.even_natCard_flag_vertex_facet (hP : PolytopeSet P) (hfull : F
   have hdP := finrank_vectorSpan_eq_five hfull h5
   let σ : {p : Face P × Face P // p.1.rank = 1 ∧ p.2.rank = 5 ∧ p.1 ≤ p.2} →
       {p : Face P × Face P // p.1.rank = 1 ∧ p.2.rank = 5 ∧ p.1 ≤ p.2} := fun p ↦
-    ⟨(negFace hc p.1.1, negFace hc p.1.2), (rank_negFace hc _).trans p.2.1,
-      (rank_negFace hc _).trans p.2.2.1, negFace_le_negFace hc p.2.2.2⟩
+    ⟨(negFace hc p.val.1, negFace hc p.val.2), (rank_negFace hc _).trans p.property.1,
+      (rank_negFace hc _).trans p.property.2.1, negFace_le_negFace hc p.property.2.2⟩
   refine even_natCard_of_involutive (σ := σ) (fun p ↦ ?_) fun p h ↦ ?_
   · exact Subtype.ext (Prod.ext (negFace_negFace hc _) (negFace_negFace hc _))
-  · have h1 : negFace hc p.1.1 = p.1.1 := congrArg (fun q ↦ q.1.1) h
-    have hne := nonempty_of_rank_eq_one _ p.2.1
-    exact hc.neg_ne_self p.1.1.isFaceOf hne
-      (coe_ne_of_rank_ne_six hdP _ hne (by rw [p.2.1]; omega))
+  · have h1 : negFace hc p.val.1 = p.val.1 := congrArg (fun q ↦ q.val.1) h
+    have hne := nonempty_of_rank_eq_one _ p.property.1
+    exact hc.neg_ne_self p.val.1.isFaceOf hne
+      (coe_ne_of_rank_ne_six hdP _ hne (by rw [p.property.1]; omega))
       (congrArg (fun K : Face P ↦ (K : Set E)) h1)
 
 /-- The vertex–facet flags, counted vertex by vertex: `f_{04} = ∑_v #{F ⊇ v}`. -/
@@ -180,8 +180,8 @@ private theorem natCard_flag_vertex_facet_eq_finsum (hP : PolytopeSet P) :
   have := Fintype.ofFinite {v : Face P // v.rank = 1}
   rw [finsum_eq_sum_of_fintype, ← Nat.card_sigma]
   exact Nat.card_congr
-    { toFun := fun p ↦ ⟨⟨p.1.1, p.2.1⟩, ⟨p.1.2, p.2.2.2, p.2.2.1⟩⟩
-      invFun := fun s ↦ ⟨(s.1.1, s.2.1), s.1.2, s.2.2.2, s.2.2.1⟩
+    { toFun := fun p ↦ ⟨⟨p.val.1, p.property.1⟩, ⟨p.val.2, p.property.2.2, p.property.2.1⟩⟩
+      invFun := fun s ↦ ⟨(s.1.val, s.2.val), s.1.property, s.2.property.2, s.2.property.1⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
 
@@ -194,23 +194,24 @@ private theorem two_mul_natCard_facets_ge_vertex_le (hP : PolytopeSet P) (hfull 
   have hdP := finrank_vectorSpan_eq_five hfull h5
   obtain ⟨x, hx⟩ := nonempty_of_rank_eq_one v hv
   -- no facet `F` contains `v` together with `-F`
-  have key : ∀ F G : {F : Face P // v ≤ F ∧ F.rank = 5}, (F.1 : Set E) ≠ -(G.1 : Set E) := by
+  have key : ∀ F G : {F : Face P // v ≤ F ∧ F.rank = 5}, (F.val : Set E) ≠ -(G.val : Set E) := by
     intro F G h
-    have hGP := coe_ne_of_rank_ne_six hdP G.1 ⟨x, G.2.1 hx⟩ (by rw [G.2.2]; omega)
-    have hx' : x ∈ (G.1 : Set E) ∩ -(G.1 : Set E) := ⟨G.2.1 hx, h ▸ F.2.1 hx⟩
-    exact Set.notMem_empty x ((hc.inter_neg_eq_empty G.1.isFaceOf hGP).subset hx')
+    have hGP := coe_ne_of_rank_ne_six hdP G.val ⟨x, G.property.1 hx⟩ (by rw [G.property.2]; omega)
+    have hx' : x ∈ (G.val : Set E) ∩ -(G.val : Set E) := ⟨G.property.1 hx, h ▸ F.property.1 hx⟩
+    exact Set.notMem_empty x ((hc.inter_neg_eq_empty G.val.isFaceOf hGP).subset hx')
   let g : {F : Face P // v ≤ F ∧ F.rank = 5} ⊕ {F : Face P // v ≤ F ∧ F.rank = 5} →
       {F : Face P // F.rank = 5} :=
-    Sum.elim (fun F ↦ ⟨F.1, F.2.2⟩) fun F ↦ ⟨negFace hc F.1, (rank_negFace hc _).trans F.2.2⟩
+    Sum.elim (fun F ↦ ⟨F.val, F.property.2⟩) fun F ↦ ⟨negFace hc F.val,
+        (rank_negFace hc _).trans F.property.2⟩
   have hg : Function.Injective g := by
     rintro (F | F) (G | G) h
-    · have h' : F.1 = G.1 := congrArg (fun K : {F : Face P // F.rank = 5} ↦ K.1) h
+    · have h' : F.val = G.val := congrArg (fun K : {F : Face P // F.rank = 5} ↦ K.val) h
       exact congrArg Sum.inl (Subtype.ext h')
-    · exact (key F G (congrArg (fun K : {F : Face P // F.rank = 5} ↦ (K.1 : Set E)) h)).elim
-    · exact (key G F (congrArg (fun K : {F : Face P // F.rank = 5} ↦ (K.1 : Set E)) h).symm).elim
+    · exact (key F G (congrArg (fun K : {F : Face P // F.rank = 5} ↦ (K.val : Set E)) h)).elim
+    · exact (key G F (congrArg (fun K : {F : Face P // F.rank = 5} ↦ (K.val : Set E)) h).symm).elim
     · refine congrArg Sum.inr (Subtype.ext ?_)
-      have h' : negFace hc F.1 = negFace hc G.1 := congrArg Subtype.val h
-      rw [← negFace_negFace hc F.1, h', negFace_negFace]
+      have h' : negFace hc F.val = negFace hc G.val := congrArg Subtype.val h
+      rw [← negFace_negFace hc F.val, h', negFace_negFace]
   have := Nat.card_le_card_of_injective g hg
   rwa [Nat.card_sum, ← two_mul] at this
 
@@ -226,7 +227,7 @@ theorem CentralAt.two_mul_natCard_flag_vertex_facet_le (hP : PolytopeSet P) (hfu
     Nat.card_eq_fintype_card (α := {v : Face P // v.rank = 1}), ← Finset.card_univ,
     ← smul_eq_mul, ← Finset.sum_const]
   exact Finset.sum_le_sum fun v _ ↦
-    two_mul_natCard_facets_ge_vertex_le hP hfull hc h5 v.1 v.2
+    two_mul_natCard_facets_ge_vertex_le hP hfull hc h5 v.val v.property
 
 /-- **`τ(P) ∈ 2ℤ_{≥0}`** (`d = 5`): `τ(P) = 2 dim S^-(B_P)` for an antipodal
 apex choice. -/

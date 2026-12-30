@@ -160,7 +160,7 @@ theorem exists_dependentRandomChoice [Nonempty V] {t r m a : ℕ} (hr : 1 ≤ r)
   have hne : ∀ S ∈ bad τ, S.Nonempty := fun S hS => by
     rw [mem_filter, mem_powersetCard] at hS
     exact card_pos.mp (by omega)
-  set H : Finset V := (bad τ).attach.image fun S => (hne S.1 S.2).choose
+  set H : Finset V := (bad τ).attach.image fun S => (hne S.val S.property).choose
   refine ⟨W₀ τ \ H, ?_, fun S hS hSr => ?_⟩
   · have hH : #H ≤ #(bad τ) := card_image_le.trans card_attach.le
     have := le_card_sdiff H (W₀ τ)

@@ -60,7 +60,7 @@ theorem cp (hg : IsGeoFrob g q) (x : ℂ_[p]) (hx : ‖x‖ ≤ 1) :
   · simp only [← dist_zero_right]
     change IsClosed ((fun y : integers ℂ_[p] => (g • (y : ℂ_[p])) ^ q - y) ⁻¹' Metric.ball 0 1)
     exact (IsUltrametricDist.isClosed_ball ..).preimage
-      (((continuous_subtype_val.const_smul g).pow q).sub continuous_subtype_val)
+      (((continuous_subtypeVal.const_smul g).pow q).sub continuous_subtypeVal)
   · intro y
     change ‖(g • ι y) ^ q - ι y‖ < _
     rw [← algebraMap_gqp_apply, ← map_pow, ← map_sub, norm_algebraMap']

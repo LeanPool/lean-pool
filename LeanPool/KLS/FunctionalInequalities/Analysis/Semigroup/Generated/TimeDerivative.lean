@@ -51,7 +51,7 @@ include hd in
 omit [CompleteSpace H₁] in
 /-- The form bound `‖T x‖² = ⟪A x, x⟫ ≤ ‖A x‖ ‖x‖` on `D(A)`. -/
 theorem norm_map_sq_le_mul (x : (adjointComp T).domain) :
-    ‖T ⟨(x : H₀), x.2.2⟩‖ ^ 2 ≤ ‖adjointComp T x‖ * ‖(x : H₀)‖ := by
+    ‖T ⟨(x : H₀), x.property.2⟩‖ ^ 2 ≤ ‖adjointComp T x‖ * ‖(x : H₀)‖ := by
   rw [← inner_adjointComp_self hd x]
   exact real_inner_le_norm _ _
 
@@ -203,14 +203,14 @@ theorem hasDerivWithinAt_map_apply_Ici (g : H₀) {u : ℝ → H₁}
   have hx : (s - t)⁻¹ • (apply T hT hd (s - t) (F : H₀) - F) + adjointComp T F ∈
       (adjointComp T).domain :=
     (adjointComp T).domain.add_mem
-      ((adjointComp T).domain.smul_mem _ ((adjointComp T).domain.sub_mem hPhF F.2)) hG
+      ((adjointComp T).domain.smul_mem _ ((adjointComp T).domain.sub_mem hPhF F.property)) hG
   have eT : (⟨(s - t)⁻¹ • (apply T hT hd (s - t) (F : H₀) - F) + adjointComp T F, hx.2⟩ :
-      T.domain) = (s - t)⁻¹ • (⟨_, hPhF.2⟩ - ⟨(F : H₀), F.2.2⟩) + ⟨_, hG.2⟩ := rfl
+      T.domain) = (s - t)⁻¹ • (⟨_, hPhF.2⟩ - ⟨(F : H₀), F.property.2⟩) + ⟨_, hG.2⟩ := rfl
   have eA : (⟨(s - t)⁻¹ • (apply T hT hd (s - t) (F : H₀) - F) + adjointComp T F, hx⟩ :
       (adjointComp T).domain) = (s - t)⁻¹ • (⟨_, hPhF⟩ - F) + G := rfl
   have hus : u s = T ⟨_, hPhF.2⟩ := by
     rw [hu s hs0]; congr 1; exact Subtype.ext hPs
-  have hut : u t = T ⟨(F : H₀), F.2.2⟩ := hu t ht
+  have hut : u t = T ⟨(F : H₀), F.property.2⟩ := hu t ht
   have hTx : T ⟨_, hx.2⟩ = (s - t)⁻¹ • (u s - u t) + T ⟨_, hG.2⟩ := by
     rw [eT, LinearPMap.map_add, LinearPMap.map_smul, LinearPMap.map_sub, hus, hut]
   have hAx : adjointComp T ⟨_, hx⟩ =
@@ -317,21 +317,21 @@ theorem tendsto_map_apply_zero (f : T.domain) {u : ℝ → H₁}
     ((continuousOn T hT hd (Y : H₀)) 0 self_mem_Ici) η hη
   refine ⟨δ, hδ, fun s hs hsd => ?_⟩
   have hs0 : 0 ≤ s := hs
-  have hfY : (f : H₀) - Y ∈ T.domain := T.domain.sub_mem f.2 Y.2.2
+  have hfY : (f : H₀) - Y ∈ T.domain := T.domain.sub_mem f.property Y.property.2
   have hPfY := preserves_form_domain T hT hd ⟨_, hfY⟩ hs0
   have hPY : apply T hT hd s (Y : H₀) ∈ (adjointComp T).domain := preserves_domain T hT hd Y hs0
-  have hz := (adjointComp T).domain.sub_mem hPY Y.2
+  have hz := (adjointComp T).domain.sub_mem hPY Y.property
   have hsplit : u s - T f = T ⟨_, hPfY⟩ + T ⟨_, hz.2⟩ +
-      (T ⟨(Y : H₀), Y.2.2⟩ - T f) := by
+      (T ⟨(Y : H₀), Y.property.2⟩ - T f) := by
     rw [hu s hs0]
     have e1 : (⟨_, hPfY⟩ : T.domain) = ⟨apply T hT hd s f, preserves_form_domain T hT hd f hs0⟩ -
         ⟨_, hPY.2⟩ := Subtype.ext (map_sub T hT hd hs0 _ _)
-    have e2 : (⟨_, hz.2⟩ : T.domain) = ⟨_, hPY.2⟩ - ⟨(Y : H₀), Y.2.2⟩ := rfl
+    have e2 : (⟨_, hz.2⟩ : T.domain) = ⟨_, hPY.2⟩ - ⟨(Y : H₀), Y.property.2⟩ := rfl
     rw [e1, e2, LinearPMap.map_sub, LinearPMap.map_sub]
     abel
   have hb₁ : ‖T ⟨_, hPfY⟩‖ < ε / 3 := by
     refine (norm_map_apply_le T hT hd ⟨_, hfY⟩ hs0 hPfY).trans_lt ?_
-    have e : (⟨_, hfY⟩ : T.domain) = f - ⟨(Y : H₀), Y.2.2⟩ := rfl
+    have e : (⟨_, hfY⟩ : T.domain) = f - ⟨(Y : H₀), Y.property.2⟩ := rfl
     rw [e, LinearPMap.map_sub, ← dist_eq_norm, dist_comm]
     exact hn'
   have hAz : ‖adjointComp T ⟨_, hz⟩‖ ≤ 2 * ‖adjointComp T Y‖ := by
@@ -356,10 +356,10 @@ theorem tendsto_map_apply_zero (f : T.domain) {u : ℝ → H₁}
     by_contra hcon
     rw [not_lt] at hcon
     nlinarith [norm_nonneg (T ⟨_, hz.2⟩)]
-  have hb₃ : ‖T ⟨(Y : H₀), Y.2.2⟩ - T f‖ < ε / 3 := by rw [← dist_eq_norm]; exact hn'
+  have hb₃ : ‖T ⟨(Y : H₀), Y.property.2⟩ - T f‖ < ε / 3 := by rw [← dist_eq_norm]; exact hn'
   rw [dist_eq_norm, hsplit]
-  calc _ ≤ ‖T ⟨_, hPfY⟩ + T ⟨_, hz.2⟩‖ + ‖T ⟨(Y : H₀), Y.2.2⟩ - T f‖ := norm_add_le _ _
-    _ ≤ ‖T ⟨_, hPfY⟩‖ + ‖T ⟨_, hz.2⟩‖ + ‖T ⟨(Y : H₀), Y.2.2⟩ - T f‖ := by
+  calc _ ≤ ‖T ⟨_, hPfY⟩ + T ⟨_, hz.2⟩‖ + ‖T ⟨(Y : H₀), Y.property.2⟩ - T f‖ := norm_add_le _ _
+    _ ≤ ‖T ⟨_, hPfY⟩‖ + ‖T ⟨_, hz.2⟩‖ + ‖T ⟨(Y : H₀), Y.property.2⟩ - T f‖ := by
         gcongr; exact norm_add_le _ _
     _ < ε := by linarith
 

@@ -57,7 +57,7 @@ theorem CentralAt.exists_isFullFacet_P0_polar_of_ncard_eq_fourteen [FiniteDimens
   have h4 : ∀ F : Face X, F.rank = 5 → finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
     intro F hF
     have hne : (F : Set E).Nonempty := by
-      rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]; omega
+      rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]; omega
     have := F.rank_eq_finrank_vectorSpan_add_one hne
     omega
   have hg0 : ∀ F : Face X, F.rank = 5 → 0 ≤ toricG2 (F : Set E) := fun F hF ↦
@@ -75,18 +75,18 @@ theorem CentralAt.exists_isFullFacet_P0_polar_of_ncard_eq_fourteen [FiniteDimens
       induction σ using Quotient.inductionOn with
       | h G =>
         obtain ⟨h5le, h7le, hiff⟩ :=
-          CentralAt.ncard_extremePoints_facet_of_ncard_eq_fourteen hX hfull hc h5 h14 G.2
+          CentralAt.ncard_extremePoints_facet_of_ncard_eq_fourteen hX hfull hc h5 h14 G.property
         obtain ⟨hb, hb'⟩ := CentralAt.vertexSurplus_le_charge_of_ncard_eq_fourteen_of_noFullPyramid
-          hX hfull hc h5 h14 G.2 hpyr
+          hX hfull hc h5 h14 G.property hpyr
         have hce :=
           CentralAt.vertexSurplus_add_toricG2_le_facetSurplus_of_ncard_eq_fourteen_of_noFullPyramid
-            hX hfull hc h5 h14 G.2 hpyr
-        have hg := hg0 G.1 G.2
-        change 0 ≤ 4 * charge ((G.1 : Face X) : Set E) +
-          6 * facetSurplus ((G.1 : Face X) : Set E) - 23 * vertexSurplus ((G.1 : Face X) : Set
+            hX hfull hc h5 h14 G.property hpyr
+        have hg := hg0 G.val G.property
+        change 0 ≤ 4 * charge ((G.val : Face X) : Set E) +
+          6 * facetSurplus ((G.val : Face X) : Set E) - 23 * vertexSurplus ((G.val : Face X) : Set
             E) + 13
         rw [vertexSurplus] at hb hb' hce ⊢
-        by_cases h7 : (extremePoints ℝ ((G.1 : Face X) : Set E)).ncard = 7
+        by_cases h7 : (extremePoints ℝ ((G.val : Face X) : Set E)).ncard = 7
         · have hfF := hiff.1 h7
           have hu := hb' hfF
           have hs :=
@@ -94,8 +94,8 @@ theorem CentralAt.exists_isFullFacet_P0_polar_of_ncard_eq_fourteen [FiniteDimens
               hX hfull hc h5 h14 hpyr h266 h20' hfF
           rw [vertexSurplus] at hs
           rw [h7] at hu hs ⊢
-          by_cases hu3 : charge ((G.1 : Face X) : Set E) = 3
-          · have := hno G.1 G.2 hfF hu3
+          by_cases hu3 : charge ((G.val : Face X) : Set E) = 3
+          · have := hno G.val G.property hfF hu3
             push_cast at hu hs ⊢
             omega
           · push_cast at hu hs ⊢
@@ -156,16 +156,16 @@ theorem CentralAt.false_of_ncard_eq_fourteen_of_twenty_one_le [FiniteDimensional
     induction σ using Quotient.inductionOn with
     | h G =>
       obtain ⟨h5le, h7le, hiff⟩ :=
-        CentralAt.ncard_extremePoints_facet_of_ncard_eq_fourteen hX hfull hc h5 h14 G.2
+        CentralAt.ncard_extremePoints_facet_of_ncard_eq_fourteen hX hfull hc h5 h14 G.property
       obtain ⟨hb, hb'⟩ := CentralAt.vertexSurplus_le_charge_of_ncard_eq_fourteen_of_noFullPyramid
-        hX hfull hc h5 h14 G.2 hpyr
+        hX hfull hc h5 h14 G.property hpyr
       refine ⟨?_,
         CentralAt.vertexSurplus_add_toricG2_le_facetSurplus_of_ncard_eq_fourteen_of_noFullPyramid
-          hX hfull hc h5 h14 G.2 hpyr⟩
-      change 2 * vertexSurplus ((G.1 : Face X) : Set E) ≤ charge ((G.1 : Face X) : Set E) + 1
+          hX hfull hc h5 h14 G.property hpyr⟩
+      change 2 * vertexSurplus ((G.val : Face X) : Set E) ≤ charge ((G.val : Face X) : Set E) + 1
       have h7 := hb' ∘ hiff.1
       rw [vertexSurplus] at hb h7 ⊢
-      by_cases h : (extremePoints ℝ ((G.1 : Face X) : Set E)).ncard = 7
+      by_cases h : (extremePoints ℝ ((G.val : Face X) : Set E)).ncard = 7
       · have := h7 h; omega
       · omega
   have h1 : 2 * ∑ σ : AntipodalPairs X 5, pairLift vertexSurplus vertexSurplus_neg σ ≤

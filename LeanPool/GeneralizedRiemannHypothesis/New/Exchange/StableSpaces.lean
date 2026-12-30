@@ -21,7 +21,7 @@ namespace GRH
 open Matrix MeasureTheory SemilocalField schwartzBruhat IsIntMatrix Finset Function MatMul Fint
 variable {F a b m n} [V : SemilocalField F] [Fintype a] [Fintype b] [Fintype m] [Fintype n]
   {χ P Φ Ψ} [hχ : TameLocalChar χ] {e : b ⊕ a ≃ n} {U : Set (Matrix n b F)} (hP : ∀ g : GL n F,
-  ∀ f ∈ P, (f <| g.1 * ·) ∈ P) (hS : P ≤ schwartzBruhat U) (hΨ : IsLocallyConstant Ψ) (Q :
+  ∀ f ∈ P, (f <| g.val * ·) ∈ P) (hS : P ≤ schwartzBruhat U) (hΨ : IsLocallyConstant Ψ) (Q :
   IsPartner V.O e χ Φ Ψ) (A : IntegralFrame F n m b)
 
 lemma IntegralFrame.exists_stdRowDatum_eq_stdDatum σ : ∃ c, ‖c‖ = 1 ∧ stdRowDatum σ χ A.L' =
@@ -54,18 +54,18 @@ lemma partner_mem_of_stdColDatum {p x s} (hp : p ∈ P) (hx : IsIntMatrix O x) (
   let d : GL n F := V.ϖ⁻¹ ^ c • .mk'' (1 - x * (s - V.ϖ ^ c • s))
     (by simp [↓det_one_sub_mul_comm x, *])
   have continuousCoe : Continuous (fun k : intGL n V.O ↦ (k : GL n F)) :=
-    continuous_subtype_val
-  have continuousInverse : Continuous (fun k : intGL n V.O ↦ (k.1.2 : Matrix n n F)) :=
+    continuous_subtypeVal
+  have continuousInverse : Continuous (fun k : intGL n V.O ↦ (k.val.inv : Matrix n n F)) :=
     Units.continuous_val.comp continuousCoe.inv
-  have L := isLocallyConstant_curry (Γ := intGL n O) (hS hp) (d.1 * ·.1.1 * ·)
-    (·.1.2 * d.2 * ·) (hg :=
+  have L := isLocallyConstant_curry (Γ := intGL n O) (hS hp) (d.val * ·.val.val * ·)
+    (·.val.inv * d.inv * ·) (hg :=
       ((continuousInverse.comp continuous_fst).matrix_mul continuous_const).matrix_mul
         continuous_snd)
   rw [← P.smul_mem_iff ((L.comp (‖· x‖)).continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero
     (μ := .haar) (x := 1) (.of_compactSpace _) (by simp_intro _) (by simp [d, invOnUnits, *])).ne']
   convert ← integral_mem_of_isLocallyConstant .haar (L.comp (norm ∘ · • Ψ)) fun k ↦
-    (funext fun y ↦ ?_).subst (P.smul_mem (Ψ (k.1.2 * x)) (hP (d * k) _ hp))
-  · obtain ⟨_ | ⟨l, c, ⟨⟩⟩, j, a, ⟨⟩⟩ := not_or_of_imp (Q.2 ‹_›),
+    (funext fun y ↦ ?_).subst (P.smul_mem (Ψ (k.val.inv * x)) (hP (d * k) _ hp))
+  · obtain ⟨_ | ⟨l, c, ⟨⟩⟩, j, a, ⟨⟩⟩ := not_or_of_imp (Q.supp_right ‹_›),
       (valPair.exists_firstCols_iff e).2 ⟨hx, by tauto⟩
     · simp_all
     rw [← integral_mul_right_eq_self _ ⟨_, div_mem a c⟩]
@@ -78,7 +78,7 @@ lemma partner_mem_of_stdColDatum {p x s} (hp : p ∈ P) (hx : IsIntMatrix O x) (
         hχ.norm_eq_one, inv_one, mul_one, Complex.ofReal_natCast, v]
       have ⟨g, m, _⟩ :=
         isPrimitiveMatrix_iff.1 (isPrimitiveMatrix_iff_isIntegralUnit_det.2 ⟨hs.mul i, v⟩)
-      have near := hc (k.2.isIntMatrix_inv.mul (i.sub (hx.mul m.isIntMatrix)))
+      have near := hc (k.property.isIntMatrix_inv.mul (i.sub (hx.mul m.isIntMatrix)))
       erw [← Q.right_mul _ m, ← congrFun near, (_ : V.ϖ ^ c • _ + _ = y)]
       · grind [hχ.norm_eq_one v, norm_zero]
       simp [d, *, smul_sub, ← Matrix.mul_assoc, sub_sub]
@@ -100,12 +100,12 @@ lemma IntegralFrame.partner_mem_of_unimodular_vanishing {ψ} {M : Submodule ℂ 
   intro S hM h₂
   obtain ⟨⟨c, _, aK, aL, aK', _⟩, ⟨φ, hφ, e⟩, hl⟩ := A.blocks_spec,
     exists_primitive_residue_addChar κ hψ.2, fun r ↦ congrFun₂ (by aesop : (l r).map π = r)
-  let f (r : Matrix b b R) : Matrix n b F → ℂ := η r.det • S (V.ϖ.2 • (l r).map (↑))
+  let f (r : Matrix b b R) : Matrix n b F → ℂ := η r.det • S (V.ϖ.inv • (l r).map (↑))
   let g : GL n F := -V.ϖ⁻¹ • 1
   refine partner_mem_of_stdColDatum hP hS hΨ Q
     (hP g _ (h₂ (∑ r, f r) (sum_mem (by bound)) fun T Λ hZ zeroAtPrimitive ↦
       by_contra ?annihilated))
-    (aL.sub (aK.smul ϖ_mem)) c (by simp [*]) (fun y ↦ #{r | f r (g.1 * y) ≠ 0})
+    (aL.sub (aK.smul ϖ_mem)) c (by simp [*]) (fun y ↦ #{r | f r (g.val * y) ≠ 0})
     ?values ?positive
   case positive =>
     exact card_ne_zero.2 ⟨1, by simp [f, g, l, ← Units.smul_def, S, invOnUnits, *]⟩
@@ -114,7 +114,7 @@ lemma IntegralFrame.partner_mem_of_unimodular_vanishing {ψ} {M : Submodule ℂ 
     rw [Finset.sum_apply, ← sum_filter_ne_zero]
     apply sum_eq_card_nsmul
     simp_intro r hr [f, g]
-    obtain ⟨_, g, i, k, _⟩ := d (l r).det, show IsIntMatrix O ((l r).map (·.1)) by
+    obtain ⟨_, g, i, k, _⟩ := d (l r).det, show IsIntMatrix O ((l r).map (·.val)) by
       simp [IsIntMatrix], isIntMatrix_of_stdColDatum_ne_zero aK' hr.2
     obtain := d (det (of (⟨_, g.mul k · ·⟩) - of (⟨_, ϖ_mem⟩ * ⟨_, mul c i · ·⟩))), d (det (of (⟨_,
       g.mul k · ·⟩))), (aL.mul (g.mul k)).sub (i.smul ϖ_mem), invOnUnits_mul (χ :=

@@ -30,21 +30,21 @@ theorem continuous_normalizedCenteredMonomial (a : EuclideanSpace ℝ (Fin 3))
 
 theorem centeredSpatialTestMoment_eq_integral (a : EuclideanSpace ℝ (Fin 3))
     (f : SpatialTestFunction) (α : Fin 3 → ℕ) :
-    centeredSpatialTestMoment a f α = ∫ x, (∏ j, (x j - a j) ^ α j) * f.1 x := by
+    centeredSpatialTestMoment a f α = ∫ x, (∏ j, (x j - a j) ^ α j) * f.val x := by
   unfold centeredSpatialTestMoment spatialRealTestMoment
   rw [← integral_add_right_eq_self
-    (fun x : EuclideanSpace ℝ (Fin 3) => (∏ j, (x j - a j) ^ α j) * f.1 x) a]
+    (fun x : EuclideanSpace ℝ (Fin 3) => (∏ j, (x j - a j) ^ α j) * f.val x) a]
   simp only [spatialTestTranslate, sub_neg_eq_add, PiLp.add_apply, add_sub_cancel_right]
 
 theorem normalizedCenteredSourceMoment_eq_integral (a : EuclideanSpace ℝ (Fin 3))
     (s : ℝ) (f : SpatialTestFunction) (α : Fin 3 → ℕ) :
     (normalizedCenteredSourceMoment a s f α : ℂ) =
-      ∫ x, normalizedCenteredMonomial a s α x * (f.1 x : ℂ) := by
+      ∫ x, normalizedCenteredMonomial a s α x * (f.val x : ℂ) := by
   rw [normalizedCenteredSourceMoment, centeredSpatialTestMoment_eq_integral,
     ← integral_const_mul]
   rw [← integral_complex_ofReal (μ := volume)
     (f := fun x : EuclideanSpace ℝ (Fin 3) =>
-      s⁻¹ ^ (∑ j, α j) * ((∏ j, (x j - a j) ^ α j) * f.1 x))]
+      s⁻¹ ^ (∑ j, α j) * ((∏ j, (x j - a j) ^ α j) * f.val x))]
   apply integral_congr_ae
   refine Filter.Eventually.of_forall fun x => ?_
   unfold normalizedCenteredMonomial
@@ -73,17 +73,17 @@ theorem jointCenteredScaled_monomial (a : EuclideanSpace ℝ (Fin 3)) (s : ℝ)
 
 theorem integral_jointCenteredPolynomial_test (a : EuclideanSpace ℝ (Fin 3)) (s : ℝ)
     (P : MvPolynomial (Fin 6) ℂ) (f g : SpatialTestFunction) :
-    (∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) *
+    (∫ x : JointKernelSpace, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) *
       eval (jointCenteredScaledCoordinates a s x) P) =
       ∑ d ∈ P.support, P.coeff d *
         (normalizedCenteredSourceMoment a s f (spatialSixLeftExponent d) : ℂ) *
         (normalizedCenteredSourceMoment a s g (spatialSixRightExponent d) : ℂ) := by
   let T := fun (d : Fin 6 →₀ ℕ) (x : JointKernelSpace) =>
     P.coeff d * ((normalizedCenteredMonomial a s (spatialSixLeftExponent d) x.fst *
-      (f.1 x.fst : ℂ)) *
-      (normalizedCenteredMonomial a s (spatialSixRightExponent d) x.snd * (g.1 x.snd : ℂ)))
+      (f.val x.fst : ℂ)) *
+      (normalizedCenteredMonomial a s (spatialSixRightExponent d) x.snd * (g.val x.snd : ℂ)))
   have he (x : JointKernelSpace) :
-      (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) * eval (jointCenteredScaledCoordinates a s x) P =
+      (f.val x.fst : ℂ) * (g.val x.snd : ℂ) * eval (jointCenteredScaledCoordinates a s x) P =
         ∑ d ∈ P.support, T d x := by
     rw [eval_eq']
     simp only [Finset.mul_sum, jointCenteredScaled_monomial]
@@ -95,8 +95,8 @@ theorem integral_jointCenteredPolynomial_test (a : EuclideanSpace ℝ (Fin 3)) (
     have hc : Continuous (T d) := by
       have hα := continuous_normalizedCenteredMonomial a s (spatialSixLeftExponent d)
       have hβ := continuous_normalizedCenteredMonomial a s (spatialSixRightExponent d)
-      have hf := f.2.1.continuous
-      have hg := g.2.1.continuous
+      have hf := f.property.1.continuous
+      have hg := g.property.1.continuous
       dsimp only [T]
       fun_prop
     apply hc.integrable_of_hasCompactSupport
@@ -105,7 +105,7 @@ theorem integral_jointCenteredPolynomial_test (a : EuclideanSpace ℝ (Fin 3)) (
     intro x hx
     apply subset_tsupport
     by_contra hn
-    have hn' : (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) = 0 := by
+    have hn' : (f.val x.fst : ℂ) * (g.val x.snd : ℂ) = 0 := by
       simpa only [Function.mem_support, not_not] using hn
     rcases mul_eq_zero.mp hn' with hf | hg
     · exact hx (by simp only [T, hf, mul_zero, zero_mul])
@@ -118,22 +118,22 @@ theorem integral_jointCenteredPolynomial_test (a : EuclideanSpace ℝ (Fin 3)) (
   rw [integral_const_mul]
   change P.coeff d * (∫ x : JointKernelSpace,
     (fun p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
-      (normalizedCenteredMonomial a s (spatialSixLeftExponent d) p.1 * (f.1 p.1 : ℂ)) *
-        (normalizedCenteredMonomial a s (spatialSixRightExponent d) p.2 * (g.1 p.2 : ℂ)))
+      (normalizedCenteredMonomial a s (spatialSixLeftExponent d) p.1 * (f.val p.1 : ℂ)) *
+        (normalizedCenteredMonomial a s (spatialSixRightExponent d) p.2 * (g.val p.2 : ℂ)))
       (WithLp.ofLp x)) = _
   rw [integral_jointKernel_ofLp (G := ℂ)
     (fun p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
-      (normalizedCenteredMonomial a s (spatialSixLeftExponent d) p.1 * (f.1 p.1 : ℂ)) *
-        (normalizedCenteredMonomial a s (spatialSixRightExponent d) p.2 * (g.1 p.2 : ℂ)))]
+      (normalizedCenteredMonomial a s (spatialSixLeftExponent d) p.1 * (f.val p.1 : ℂ)) *
+        (normalizedCenteredMonomial a s (spatialSixRightExponent d) p.2 * (g.val p.2 : ℂ)))]
   change P.coeff d * (∫ p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3),
-    (normalizedCenteredMonomial a s (spatialSixLeftExponent d) p.1 * (f.1 p.1 : ℂ)) *
-      (normalizedCenteredMonomial a s (spatialSixRightExponent d) p.2 * (g.1 p.2 : ℂ))
+    (normalizedCenteredMonomial a s (spatialSixLeftExponent d) p.1 * (f.val p.1 : ℂ)) *
+      (normalizedCenteredMonomial a s (spatialSixRightExponent d) p.2 * (g.val p.2 : ℂ))
         ∂(volume.prod volume)) = _
   rw [integral_prod_mul (μ := volume) (ν := volume)
     (fun x : EuclideanSpace ℝ (Fin 3) =>
-      normalizedCenteredMonomial a s (spatialSixLeftExponent d) x * (f.1 x : ℂ))
+      normalizedCenteredMonomial a s (spatialSixLeftExponent d) x * (f.val x : ℂ))
     (fun y : EuclideanSpace ℝ (Fin 3) =>
-      normalizedCenteredMonomial a s (spatialSixRightExponent d) y * (g.1 y : ℂ)),
+      normalizedCenteredMonomial a s (spatialSixRightExponent d) y * (g.val y : ℂ)),
     ← normalizedCenteredSourceMoment_eq_integral, ← normalizedCenteredSourceMoment_eq_integral]
   ring
 

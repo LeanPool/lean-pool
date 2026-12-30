@@ -49,7 +49,9 @@ private def candidate27KernelGrouped17794Genus1Pruned6A : List ℕ :=
         0x2430001703012082,
         0x08802003e1bbffffffbdc03fcb04cfedfffffe004ff018ffffffffffffffffff
       ]]
-private def candidate27KernelGrouped17794Genus1Pruned6B : List ℕ :=
+
+/-- Chunk 0 of the table `candidate27KernelGrouped17794Genus1Pruned6B`. -/
+private def candidate27KernelGrouped17794Genus1Pruned6BChunk0 : List ℕ :=
   [freelyPackedNat%[
       0xfe0001ffff00320000,
       0x7ffffe020000000000023fc7cb00d000000001fff800000800003ffffffffc02
@@ -217,8 +219,11 @@ private def candidate27KernelGrouped17794Genus1Pruned6B : List ℕ :=
     freelyPackedNat%[
         0xfe0001ffff40026485,
         0x7ffffe000400000000023fc7cb05c000000001fff880400000003ffffffffc08
-      ],
-    freelyPackedNat%[
+      ]]
+
+/-- Chunk 1 of the table `candidate27KernelGrouped17794Genus1Pruned6B`. -/
+private def candidate27KernelGrouped17794Genus1Pruned6BChunk1 : List ℕ :=
+  [freelyPackedNat%[
         0xfe0001ffff40426485,
         0x7ffffe000000000000023fc7cb02c200000001fff800800000003ffffffffd08
       ],
@@ -385,8 +390,11 @@ private def candidate27KernelGrouped17794Genus1Pruned6B : List ℕ :=
     freelyPackedNat%[
         0xfe4891ffff0043094a,
         0x7ffffe000000000000023fc7cb02c200000001fff800800000003ffffffffd01
-      ],
-    freelyPackedNat%[
+      ]]
+
+/-- Chunk 2 of the table `candidate27KernelGrouped17794Genus1Pruned6B`. -/
+private def candidate27KernelGrouped17794Genus1Pruned6BChunk2 : List ℕ :=
+  [freelyPackedNat%[
         0xfea465ffff20029230,
         0xfffffe001000000000023fc7cb00c000000001fff800001000003ffffffffc04
       ],
@@ -553,8 +561,11 @@ private def candidate27KernelGrouped17794Genus1Pruned6B : List ℕ :=
     freelyPackedNat%[
         0xfe0001ffff24029230,
         0xfffffe008000000000023fe7db00c084c0110bfff800000000003ffffffffc04
-      ],
-    freelyPackedNat%[
+      ]]
+
+/-- Chunk 3 of the table `candidate27KernelGrouped17794Genus1Pruned6B`. -/
+private def candidate27KernelGrouped17794Genus1Pruned6BChunk3 : List ℕ :=
+  [freelyPackedNat%[
         0xfe0001ffff40026485,
         0x7ffffe200040002000023fcfcb00c031082055fff800000000003ffffffffc08
       ],
@@ -721,8 +732,11 @@ private def candidate27KernelGrouped17794Genus1Pruned6B : List ℕ :=
     freelyPackedNat%[
         0xfe0001ffff10060000,
         0x7ffffe800002100a0147bfd7cf00c100124481fff840220000003ffffffffc00
-      ],
-    freelyPackedNat%[
+      ]]
+
+/-- Chunk 4 of the table `candidate27KernelGrouped17794Genus1Pruned6B`. -/
+private def candidate27KernelGrouped17794Genus1Pruned6BChunk4 : List ℕ :=
+  [freelyPackedNat%[
         0xfe0001ffff100a0000,
         0x7ffffe800002100a0147bfc7cb20c400000001fff841200026433ffffffffc00
       ],
@@ -890,6 +904,13 @@ private def candidate27KernelGrouped17794Genus1Pruned6B : List ℕ :=
         0xff130bffff00020000,
         0x7fffff04009084c0a2023fc7eb80c040248821fff80a000048a47ffffffffc00
       ]]
+
+private def candidate27KernelGrouped17794Genus1Pruned6B : List ℕ :=
+  candidate27KernelGrouped17794Genus1Pruned6BChunk0 ++
+    candidate27KernelGrouped17794Genus1Pruned6BChunk1 ++
+    candidate27KernelGrouped17794Genus1Pruned6BChunk2 ++
+    candidate27KernelGrouped17794Genus1Pruned6BChunk3 ++
+    candidate27KernelGrouped17794Genus1Pruned6BChunk4
 private def candidate27KernelGrouped17794Genus1Pruned6CA : ℕ :=
   freelyPackedNat%[
       0x2430001703010082,

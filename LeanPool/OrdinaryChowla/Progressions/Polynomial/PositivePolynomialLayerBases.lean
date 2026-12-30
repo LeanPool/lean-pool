@@ -42,7 +42,7 @@ theorem mem_positiveCoefficientLayer (a : BoxedDegreeIndex bound) (x : L) :
   · have hzero : (fun i => (a i).val) = 0 := by
       funext i
       have h := congrArg (fun b : σ →₀ ℕ => b i) ha
-      simpa only [boxedDegreeMonomial_apply, Finsupp.zero_apply, Pi.zero_apply] using h
+      simpa only [boxedDegreeMonomial_apply, zero_apply, Pi.zero_apply] using h
     simp [positiveCoefficientLayer, ha, hzero, F.zero_eq_top]
   · simp [positiveCoefficientLayer, ha]
 
@@ -177,7 +177,7 @@ theorem positivePolynomialSupport_eq_span (S : Set (σ →₀ ℕ)) :
   constructor
   · intro hp j hj
     have hz : F.positivePolynomialCoefficientEquiv p j.1 = 0 := Subtype.ext (hp _ hj)
-    rw [F.positivePolynomialBasis_repr, hz, map_zero, Finsupp.zero_apply]
+    rw [F.positivePolynomialBasis_repr, hz, map_zero, zero_apply]
   · intro hp a ha
     change coefficients p.val a = 0
     by_cases hbox : (fun i => a i) ≤ bound
@@ -185,7 +185,7 @@ theorem positivePolynomialSupport_eq_span (S : Set (σ →₀ ℕ)) :
       have hz : F.positivePolynomialCoefficientEquiv p c = 0 := by
         apply (b c).repr.injective
         ext j
-        simpa only [F.positivePolynomialBasis_repr, map_zero, Finsupp.zero_apply] using hp ⟨c, j⟩ ha
+        simpa only [F.positivePolynomialBasis_repr, map_zero, zero_apply] using hp ⟨c, j⟩ ha
       exact congrArg Subtype.val hz
     · simpa only [F.terminal _ hbox, Submodule.mem_bot] using p.property.1 a
 
@@ -235,8 +235,8 @@ theorem positivePolynomialBasis_bracket_coefficient_height
   by_cases ha : boxedDegreeMonomial x.1 + boxedDegreeMonomial y.1 = boxedDegreeMonomial a
   · rw [ha, coefficients_monomial, Finsupp.single_eq_same]
     exact lie_bracket_coordinate_height e hc _ _ (hb x.1 x.2) (hb y.1 y.2) k
-  · simp only [coefficients_monomial, Finsupp.single_apply, ha, ite_false, map_zero,
-      Finsupp.zero_apply]
+  · simp only [coefficients_monomial, Finsupp.single_apply, Ne.symm ha, ite_false, map_zero,
+      zero_apply]
     exact rationalHeightLE_zero (squarefreeBracketHeight_pos _ hH)
 
 include hH hb hc in

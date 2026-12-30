@@ -109,7 +109,7 @@ lemma valid_iff_locally_valid (b : ℕ) (T : Finset ℕ) (S : Finset Nat.Primes)
         d))) := by
   constructor
   · intro h p hp
-    have hp_pos : 0 < (p : ℕ) ^ 2 := pow_pos (Nat.Prime.pos p.2) 2
+    have hp_pos : 0 < (p : ℕ) ^ 2 := pow_pos (Nat.Prime.pos p.property) 2
     constructor
     · intro hmod
       have hzero : r % (p : ℕ) ^ 2 = 0 :=
@@ -118,7 +118,7 @@ lemma valid_iff_locally_valid (b : ℕ) (T : Finset ℕ) (S : Finset Nat.Primes)
     · intro d hd hmod
       exact (h p hp).2 d hd ((shifted_dvd_iff_mod (p : ℕ) b d r hp_pos).mpr hmod)
   · intro h p hp
-    have hp_pos : 0 < (p : ℕ) ^ 2 := pow_pos (Nat.Prime.pos p.2) 2
+    have hp_pos : 0 < (p : ℕ) ^ 2 := pow_pos (Nat.Prime.pos p.property) 2
     constructor
     · intro hr
       have hzero := (dvd_iff_mod_dvd (p : ℕ) hp_pos r).mp hr
@@ -134,7 +134,7 @@ lemma valid_iff_locally_valid (b : ℕ) (T : Finset ℕ) (S : Finset Nat.Primes)
     `pow_ne_zero : ∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [NoZeroDivisors M₀] (n :
     ℕ), a ≠ 0 → a ^ n ≠ 0`. -/
 lemma prime_sq_ne_zero (p : Nat.Primes) : (p : ℕ) ^ 2 ≠ 0 := by
-  have hp : Nat.Prime p := p.2
+  have hp : Nat.Prime p := p.property
   exact pow_ne_zero 2 hp.pos.ne'
 
 lemma crt_surjective (S : Finset Nat.Primes) (t : (p : Nat.Primes) → p ∈ S → ℕ)
@@ -150,7 +150,7 @@ lemma crt_surjective (S : Finset Nat.Primes) (t : (p : Nat.Primes) → p ∈ S �
   constructor
   · exact Nat.chineseRemainderOfFinset_lt_prod a s hs hcoprime
   · intro p hp
-    have hcong : (r : ℕ) ≡ a p [MOD s p] := r.2 p hp
+    have hcong : (r : ℕ) ≡ a p [MOD s p] := r.property p hp
     have ha : a p = t p hp := by simp [a, hp]
     rw [ha] at hcong
     exact Nat.mod_eq_of_modEq hcong (ht p hp)
@@ -211,7 +211,7 @@ lemma crt_inverse_mapsTo (b : ℕ) (T : Finset ℕ) (S : Finset Nat.Primes)
     simp only [localValidResidues, Finset.mem_filter, Finset.mem_range] at hf_valid
     obtain ⟨_, hf_ndiv, hf_shift⟩ := hf_valid
     have hr_eq : r % ((p : ℕ) ^ 2) = f p hp := hr_mod p hp
-    have hp_pos : 0 < (p : ℕ) ^ 2 := pow_pos (Nat.Prime.pos p.2) 2
+    have hp_pos : 0 < (p : ℕ) ^ 2 := pow_pos (Nat.Prime.pos p.property) 2
     constructor
     · exact not_dvd_of_mod_eq_not_dvd (p : ℕ) r (f p hp) hp_pos hr_eq hf_ndiv
     · intro d hd

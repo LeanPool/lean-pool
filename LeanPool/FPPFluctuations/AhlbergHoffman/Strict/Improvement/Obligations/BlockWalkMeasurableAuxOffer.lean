@@ -107,7 +107,7 @@ theorem measurable_offerStep (hPF : IsIIDWeights P F) (π : RoadPair P g n) (L :
   let _ := worldMeasurableSpace π.U (Bool × ℤ)
   have hO := OfferIndependenceAux.measurable_completionWorld hPF π L (.offer m c)
   have hR (r : RoadCopy (Bool × ℤ)) : Measurable (fun x : World π.U BlockLabel =>
-      (copyWalk π r (completionWorld π L (.offer m c) x)).1) := (copyMeasurable_walk π _).comp hO
+      (copyWalk π r (completionWorld π L (.offer m c) x)).val) := (copyMeasurable_walk π _).comp hO
   have hentry : Measurable (fun x : World π.U BlockLabel =>
       (if i = 0 then some wl
         else (crossingMinimizer π φ ((pairEnds L m c).1 + 1 + i - 1)
@@ -144,7 +144,7 @@ theorem measurable_offerWalkBody (hPF : IsIIDWeights P F) (π : RoadPair P g n) 
   let _ := worldMeasurableSpace π.U (Bool × ℤ)
   have hO := OfferIndependenceAux.measurable_completionWorld hPF π L (.offer m c)
   have hR (r : RoadCopy (Bool × ℤ)) : Measurable (fun x : World π.U BlockLabel =>
-      (copyWalk π r (completionWorld π L (.offer m c) x)).1) := (copyMeasurable_walk π _).comp hO
+      (copyWalk π r (completionWorld π L (.offer m c) x)).val) := (copyMeasurable_walk π _).comp hO
   have hls (e : ℤ) : Measurable (fun x : World π.U BlockLabel =>
       ⌊longShift π L (.offer m c) e x⌋) :=
     Int.measurable_floor.comp (OfferIndependenceAux.measurable_longShift hPF π L (.offer m c) e)

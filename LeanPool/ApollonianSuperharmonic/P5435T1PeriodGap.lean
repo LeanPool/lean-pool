@@ -46,10 +46,10 @@ namespace ApollonianSuperharmonic
 
 theorem P5435T1PeriodGap (K : DiamondParameter) :
     ∀ v ∈ DiamondExceptionalLattice K, v ≠ 0 →
-      2 * (K.1 : Int) ≤ |v.re| + |v.im| := by
+      2 * (K.val : Int) ≤ |v.re| + |v.im| := by
 -- BODY
-  let k : Int := K.1
-  have hk : 0 < k := by dsimp [k]; exact_mod_cast K.2
+  let k : Int := K.val
+  have hk : 0 < k := by dsimp [k]; exact_mod_cast K.property
   let H : AddSubgroup GaussianInt :=
     { carrier := {v | ∃ m n : Int, v.re = n*(k+1) ∧ v.im = k*(n-2*m)}
       zero_mem' := ⟨0, 0, by simp, by simp⟩
@@ -63,8 +63,8 @@ theorem P5435T1PeriodGap (K : DiamondParameter) :
         refine ⟨-m, -n, ?_, ?_⟩
         · simp only [Zsqrtd.re_neg, hr]; ring
         · simp only [Zsqrtd.im_neg, hi]; ring }
-  have hgen : {v : GaussianInt | v = ⟨0, -(2 * K.1 : Int)⟩ ∨
-      v = ⟨(K.1 + 1 : Int), (K.1 : Int)⟩} ⊆ H := by
+  have hgen : {v : GaussianInt | v = ⟨0, -(2 * K.val : Int)⟩ ∨
+      v = ⟨(K.val + 1 : Int), (K.val : Int)⟩} ⊆ H := by
     intro v hv
     rcases hv with rfl | rfl
     · refine ⟨1, 0, by simp, ?_⟩

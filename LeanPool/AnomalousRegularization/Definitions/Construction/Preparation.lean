@@ -137,36 +137,39 @@ def IsActualSuccessor (D : OCData) (P : ProvParams) (Mn : SuccMenu)
     G'.comps = succExtComps G.level Mn.A Mn.J G.comps ∧ G'.IsNatural Mn.M ∧ G'.HasTags P ∧
     (∀ (i : ℕ) (p : ℤ) (e : Gen .ctx i p), G'.exports e ↔ G.exports e) ∧
     ∃ (e : ∀ v' u', G'.fam.Γ v' u' ≃ {s : SuccSource G //
-          s.Valid Mn.A Mn.J ∧ s.srcComp G.level = u'.1 ∧ s.tgtComp G.level = v'.1})
+          s.Valid Mn.A Mn.J ∧ s.srcComp G.level = u'.val ∧ s.tgtComp G.level = v'.val})
       (Cc : ∀ s : SuccSource G, ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (s.pathLen + 1)) (fun _ =>
         ℝ))
       (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)),
       (∀ s : SuccSource G, s.IsLiftFamily Mn (Cc s)) ∧ IsDiagLifts D Dm b j₀ Mn G.level Cc0 ∧
       ∀ v' u' (γ' : G'.fam.Γ v' u'),
-        G'.prov v' u' γ' = (e v' u' γ').1.prov G.level ∧
-        (G'.fam.identity v' u' γ').map = rootPathMap hr u'.1.root (e v' u' γ').1.maps v'.1.root ∧
-        ((¬ (e v' u' γ').1.IsDiag →
+        G'.prov v' u' γ' = (e v' u' γ').val.prov G.level ∧
+        (G'.fam.identity v' u' γ').map =
+          rootPathMap hr u'.val.root (e v' u' γ').val.maps v'.val.root ∧
+        ((¬ (e v' u' γ').val.IsDiag →
           ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1))
             (t : ℝ) (X z : Vec 2), 2 ≤ d →
             G'.fam.flux p c v' u' γ' d I t X z =
-              if IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-              then transferAt D G.level p.1 ((e v' u' γ').1.lam G.level Mn.η0)
-                (((e v' u' γ').1.prov G.level).tags P).order
-                ((e v' u' γ').1.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
-                  (Cc (e v' u' γ').1)) t
-                (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+              if IsAdmissibleChain D b j₀ G'.level p.val
+                  (c.val.recenter D (D.eps (G'.level - 1) • X))
+              then transferAt D G.level p.val ((e v' u' γ').val.lam G.level Mn.η0)
+                (((e v' u' γ').val.prov G.level).tags P).order
+                ((e v' u' γ').val.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
+                  (Cc (e v' u' γ').val)) t
+                (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
               else 0) ∧
-         ((e v' u' γ').1.IsDiag →
+         ((e v' u' γ').val.IsDiag →
           ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1))
             (t : ℝ) (X z : Vec 2), 2 ≤ d →
             G'.fam.flux p c v' u' γ' d I t X z =
-              if IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-              then ((e v' u' γ').1.lam G.level Mn.η0 *
+              if IsAdmissibleChain D b j₀ G'.level p.val
+                  (c.val.recenter D (D.eps (G'.level - 1) • X))
+              then ((e v' u' γ').val.lam G.level Mn.η0 *
                   (D.κ G'.level * D.eps G'.level ^ (d - 2))⁻¹) •
                 fluxCoeff (firstSourceFlux D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level)
                   Mn.N Mn.p
                   Mn.anchor Cc0 t
-                  (c.1.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
+                  (c.val.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
               else 0))
 
 /-- The retained part `Π G'` of an extended next family of the passage `m → m-1`: the components
@@ -253,36 +256,36 @@ namespace GenStage
 
 /-- The masses `π_v`. -/
 def mass (law : BirthLaw) (G : GenStage D hr Dm b j₀) (v : CompIn G.comps) : ℝ :=
-  compMass D.q D.Λ law v.1
+  compMass D.q D.Λ law v.val
 
 /-- The markers `d_v = ∏_{k ∈ B(v)} ε_k^{-ι}`. -/
 def marker (law : BirthLaw) (G : GenStage D hr Dm b j₀) (v : CompIn G.comps) : ℝ :=
-  compMarker D.q D.Λ law v.1
+  compMarker D.q D.Λ law v.val
 
 /-- The readout factors `ω_v`. -/
 def readoutWeight (law : BirthLaw) (G : GenStage D hr Dm b j₀) (v : CompIn G.comps) : ℝ :=
-  compReadout D.q D.Λ law v.1
+  compReadout D.q D.Λ law v.val
 
 /-- The kernel operators `S_γ(t)` of the identities. -/
 def sysS (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (G : GenStage D hr Dm b j₀) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (t : ℝ) :
-    Lp (hr u.1.root) 2 (volume.restrict AVenhance.unitCube) →L[ℝ]
-      Lp (hr u.1.root) 2 (volume.restrict AVenhance.unitCube) :=
+    Lp (hr u.val.root) 2 (volume.restrict AVenhance.unitCube) →L[ℝ]
+      Lp (hr u.val.root) 2 (volume.restrict AVenhance.unitCube) :=
   (G.kernelOf P seedK freshK v u γ).op φ₀ hφ₀ t
 
 /-- `(U, W, Y)` solves the regularized system of the stage on `[t₀, t₁]` at the common order `k`,
 with diffusivity `ν`, drift `bv`, initial value `f` and forcing `(F, g)`. -/
 def IsRegSolution (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm b j₀) (ν : ℝ) (bv : ℝ → Vec 2 → Vec 2)
-    (k : ℕ) (t₀ t₁ : ℝ) (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (F : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (g : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (γ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)) : Prop :=
-  IsKernelWeakSolutionTorus (ι := CompIn G.comps) (h := fun v => hr v.1.root) (Γ := G.fam.Γ)
-    (G := fun _ u _ => hr u.1.root) ν t₀ t₁ bv k Dm
-    (fun v u γ d => G.physCoeff v u γ d.1) (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
+    (k : ℕ) (t₀ t₁ : ℝ) (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (F : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (g : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Y : ∀ v u (γ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)) : Prop :=
+  IsKernelWeakSolutionTorus (ι := CompIn G.comps) (h := fun v => hr v.val.root) (Γ := G.fam.Γ)
+    (G := fun _ u _ => hr u.val.root) ν t₀ t₁ bv k Dm
+    (fun v u γ d => G.physCoeff v u γ d.val) (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
     (fun v u γ => G.sysS P seedK freshK φ₀ hφ₀ v u γ) f F g U W Y
 
 end GenStage
@@ -302,11 +305,12 @@ theorem compParent_root (m : ℕ) (c : Comp) : (compParent m c).root = c.root :=
 /-- The readout `(RX)_v = ∑_𝔱 E^{η₀|𝔱|} X_{(v,𝔱)}` of fields on the components `S'` of the next
 family to fields on the components `S` of the incoming family. -/
 def succReadout (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp} (k : ℕ)
-    (X : ∀ v' : CompIn S', TorusHk k (hr v'.1.root)) : ∀ v : CompIn S, TorusHk k (hr v.1.root) :=
-  fun v => ∑ v' : CompIn S', if h : compParent m v'.1 = v.1 then
-    (E ^ (η₀ * ((compWord m v'.1).length : ℝ))) •
+    (X : ∀ v' : CompIn S', TorusHk k (hr v'.val.root)) :
+    ∀ v : CompIn S, TorusHk k (hr v.val.root) :=
+  fun v => ∑ v' : CompIn S', if h : compParent m v'.val = v.val then
+    (E ^ (η₀ * ((compWord m v'.val).length : ℝ))) •
       cast (congrArg (fun r => TorusHk k (hr r))
-        ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))) (X v')
+        ((compParent_root m v'.val).symm.trans (congrArg Comp.root h))) (X v')
     else 0
 
 /-- `W = P Z` by duality, for the formally self-adjoint operator `P` on smooth periodic fields. -/
@@ -357,8 +361,8 @@ def rhoEnh (D : OCData) (cr : ℝ) (m : ℕ) : ℝ :=
 
 /-- The weighted mass norm `‖wX‖_{ρ,k;π} = (∑_v π_v⁻¹ w_v² |X_v|²_{ρ,k})^{1/2}`. -/
 def weightedNorm {S : Finset Comp} {k : ℕ} (ρ : ℝ) (π w : CompIn S → ℝ)
-    (X : ∀ v : CompIn S, TorusHk k (hr v.1.root)) : ℝ :=
-  Real.sqrt (massNormSq (E := fun v : CompIn S => hr v.1.root) (K := fun _ => k) ρ
+    (X : ∀ v : CompIn S, TorusHk k (hr v.val.root)) : ℝ :=
+  Real.sqrt (massNormSq (E := fun v : CompIn S => hr v.val.root) (K := fun _ => k) ρ
     (fun v => π v / w v ^ 2) (fun v => (X v).val))
 
 /-- The covariance primitive `H_m(t)` of level `m` with its original anchor `0`. -/
@@ -370,20 +374,21 @@ from the start `s` on the window `[s, t_f]`. -/
 def IsCommonPreparation (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm b j₀) (cr Q CQ C : ℝ)
     (p Nout Naux : ℕ) (s tf tp : ℝ)
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))) : Prop :=
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))) : Prop :=
   tp ∈ ocQuietTimes D.α D.q D.Λ D.ζ G.level ∧ s ≤ tp ∧
     tp ≤ s + 4 * ocTauPP D.α D.q D.Λ G.level ∧
-    (∀ (cv : ∀ v : CompIn G.comps, hr v.1.root) (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)),
+    (∀ (cv : ∀ v : CompIn G.comps, hr v.val.root)
+      (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)),
       (∀ v, (f v).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict AVenhance.unitCube]
         fun _ => cv v) →
       ∀ v, (Preg f v).toFunction.jet (valueIndex2 Nout) =ᵐ[volume.restrict AVenhance.unitCube]
         fun _ => cv v) ∧
     ∀ (w : CompIn G.comps → ℝ), (w = fun _ => 1) ∨ w = G.marker law →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)),
-      (∀ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root))
-         (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-         (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)),
+      (∀ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root))
+         (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.val.root))
+         (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root)),
         G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ G.level) (streamVel (D.Φ G.level)) 0 s tf f
           (fun _ _ => 0) (fun _ _ => 0) U W Y →
         weightedNorm 1 (G.mass law) w
@@ -394,7 +399,7 @@ def IsCommonPreparation (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ �
       weightedNorm (rhoEnh D cr G.level) (G.mass law) w (Preg f) ≤
         CQ * weightedNorm 1 (G.mass law) w f ∧
       ∀ (Ain : ℝ), weightedNorm 1 (G.mass law) w f ≤ Ain →
-        ∀ (Qh : ∀ v : CompIn G.comps, TorusHk Naux (hr v.1.root)),
+        ∀ (Qh : ∀ v : CompIn G.comps, TorusHk Naux (hr v.val.root)),
           (∀ v, IsCovImage (covPolyQ (covPrimitive D G.level tp) p) (Preg f v) (Qh v)) →
           weightedNorm (rhoEnh D cr G.level) (G.mass law) w Qh ≤ C * Ain
 end

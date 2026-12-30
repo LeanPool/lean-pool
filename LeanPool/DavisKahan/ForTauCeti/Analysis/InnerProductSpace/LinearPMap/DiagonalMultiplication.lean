@@ -104,9 +104,9 @@ noncomputable def lpDiagonal (d : ι → 𝕜) :
     lp (fun _ : ι => 𝕜) 2 →ₗ.[𝕜] lp (fun _ : ι => 𝕜) 2 where
   domain := lpDiagonalDomain d
   toFun :=
-    { toFun := fun x => ⟨fun i => d i * ((x : lp (fun _ : ι => 𝕜) 2) : ι → 𝕜) i, x.2⟩
+    { toFun := fun x => ⟨fun i => d i * ((x : lp (fun _ : ι => 𝕜) 2) : ι → 𝕜) i, x.property⟩
       map_add' := fun x y => by
-        apply Subtype.ext
+        apply lp.ext
         funext i
         change d i * (((x : lp (fun _ : ι => 𝕜) 2) : ι → 𝕜) i
             + ((y : lp (fun _ : ι => 𝕜) 2) : ι → 𝕜) i)
@@ -114,7 +114,7 @@ noncomputable def lpDiagonal (d : ι → 𝕜) :
             + d i * ((y : lp (fun _ : ι => 𝕜) 2) : ι → 𝕜) i
         ring
       map_smul' := fun c x => by
-        apply Subtype.ext
+        apply lp.ext
         funext i
         change d i * (c * ((x : lp (fun _ : ι => 𝕜) 2) : ι → 𝕜) i)
           = c * (d i * ((x : lp (fun _ : ι => 𝕜) 2) : ι → 𝕜) i)

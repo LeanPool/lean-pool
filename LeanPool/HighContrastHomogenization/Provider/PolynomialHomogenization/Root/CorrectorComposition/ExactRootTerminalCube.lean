@@ -65,7 +65,7 @@ Two deliberate differences from the statement:
   weakened: the generation is one admissible choice.
 * the corrector-family premise is stated against the exact-root coefficient
   `affineCoefficient (Selection.normalizedRoot (symmPart abar)) _
-  ⇑(normalizedCenteredCoeff a abar hS).1`, which is *literally* the large-scale C¹ slope
+  ⇑(normalizedCenteredCoeff a abar hS).val`, which is *literally* the large-scale C¹ slope
   approximation clause
   terminal's `bRef`.
 
@@ -96,13 +96,13 @@ theorem exists_exactRootTerminalCubeSolution [NeZero d] (a : CoeffSpace d)
       (aRef.coeffOn Q).toCoeffField =ᵐ[volume]
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           (isUnit_det_exactRoot hS)
-          (⇑(normalizedCenteredCoeff a abar hS).1))
+          (⇑(normalizedCenteredCoeff a abar hS).val))
     {R : ℝ} (m : ℤ)
     (hm : matImage (Selection.normalizedRoot (symmPart abar))
         (openCubeSet (originCube d m)) ⊆ ellipsoid abar R)
     (u : Vec d → ℝ) (Du : Vec d → Vec d)
-    (hu : MemH1a (⇑a.1 : CoeffField d) (ellipsoid abar R) u Du)
-    (hweak : IsWeakSolutionOn (⇑a.1 : CoeffField d)
+    (hu : MemH1a (⇑a.val : CoeffField d) (ellipsoid abar R) u Du)
+    (hweak : IsWeakSolutionOn (⇑a.val : CoeffField d)
       (ellipsoid abar R) Du) :
     ∃ w : Book.Ch03.CubeSolution (originCube d m) aRef,
       w.toH1.grad =
@@ -119,11 +119,11 @@ theorem exists_exactRootTerminalCubeSolution [NeZero d] (a : CoeffSpace d)
     hUdomain.isFiniteMeasure_restrict_volume
   have hUsub : U ⊆ ellipsoid abar R := hm
   obtain ⟨lam, Lam, c, hlam, _hlamLam, hell, hac⟩ :=
-    a.2.exists_ae_isEllipticMatrix_ae_eq_restrict (isBounded_ellipsoid hS R)
+    a.property.exists_ae_isEllipticMatrix_ae_eq_restrict (isBounded_ellipsoid hS R)
   obtain ⟨uPhysical, huPhysicalGrad⟩ :=
     isPotentialOn_grad_on_openSubset_of_memH1a hUdomain hUsub
       (isBounded_ellipsoid hS R) hlam hell ((memH1a_congr_coeff hac u Du).mp hu)
-  have hweakU : IsWeakSolutionOn (⇑a.1 : CoeffField d) U uPhysical.grad := by
+  have hweakU : IsWeakSolutionOn (⇑a.val : CoeffField d) U uPhysical.grad := by
     have hrestricted := hweak.mono hUsub
     simpa only [huPhysicalGrad] using hrestricted
   have hdomain : matImage Lmat⁻¹ U = openCubeSet Q :=
@@ -131,7 +131,7 @@ theorem exists_exactRootTerminalCubeSolution [NeZero d] (a : CoeffSpace d)
   have hweakPullRaw :=
     (isWeakSolutionOn_exactRootCenteredPullback_iff
       (abar := abar) hS hUdomain.isOpen
-      (⇑a.1 : CoeffField d) uPhysical.memL2 uPhysical.gradMemL2
+      (⇑a.val : CoeffField d) uPhysical.memL2 uPhysical.gradMemL2
       uPhysical.hasWeakGradient).mp hweakU
   have hPullback :
       ∃ uRoot : H1Function (openCubeSet Q),
@@ -149,12 +149,12 @@ theorem exists_exactRootTerminalCubeSolution [NeZero d] (a : CoeffSpace d)
     exact hPullbackRaw
   obtain ⟨uRoot, huRootGrad⟩ := hPullback
   have hweakRootRaw :
-      IsWeakSolutionOn (exactRootCenteredCoefficient abar hS (⇑a.1))
+      IsWeakSolutionOn (exactRootCenteredCoefficient abar hS (⇑a.val))
         (openCubeSet Q) uRoot.grad := by
     rw [huRootGrad]
     simpa only [Lmat, hdomain, huPhysicalGrad] using hweakPullRaw
   have hcoeffAE :
-      exactRootCenteredCoefficient abar hS (⇑a.1) =ᵐ[
+      exactRootCenteredCoefficient abar hS (⇑a.val) =ᵐ[
         volume.restrict (openCubeSet Q)]
           (aRef.coeffOn Q).toCoeffField :=
     ae_restrict_of_ae

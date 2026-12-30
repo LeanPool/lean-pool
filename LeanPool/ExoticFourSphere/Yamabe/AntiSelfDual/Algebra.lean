@@ -55,7 +55,7 @@ theorem plus_atom (ξ : E4) (a : Source W) :
 theorem sum_atom (d : E4 →L[ℝ] Source W) (v : Fin 2 → E4) :
     (∑ i, atom (e i) (d (e i))) v =
       d (v 0) (v 1) - d (v 1) (v 0) := by
-  simp only [ContinuousAlternatingMap.sum_apply, atom_apply, Finset.sum_sub_distrib, Rn.basis_inner]
+  simp only [sum_apply, atom_apply, Finset.sum_sub_distrib, Rn.basis_inner]
   simp only [← smul_apply, ← d.map_smul, ← sum_apply, ← map_sum, Rn.sum_smul_basis]
 
 section

@@ -74,7 +74,7 @@ theorem homogeneous_unit_eq_monomial {N : ℕ}
       rw [hdform, Finsupp.degree_single] at hdeg
       rw [hdform, hdeg]
     rw [hP.coeff_eq_zero hdegree]
-    rw [MvPolynomial.coeff_monomial, ite_eq_right (Ne.symm hd)]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right hd]
 
 /-- The unit vector on the selected coordinate or momentum axis. -/
 def axisPoint {n : ℕ} (t : PhaseVar n) : PhaseVar n → k :=
@@ -88,7 +88,7 @@ def axisPolynomial {n : ℕ} (t : PhaseVar n) :
 theorem axisPolynomial_isHomogeneous {n N : ℕ}
     (t : PhaseVar n) {P : SymbolRing k n} (hP : P.IsHomogeneous N) :
     (axisPolynomial k t P).IsHomogeneous N := by
-  simpa [axisPolynomial, ← MvPolynomial.aeval_eq_bind₁] using hP.aeval (n := 1)
+  simpa [axisPolynomial] using hP.aeval (n := 1)
     (fun i => if i = t then MvPolynomial.X () else 0)
     (fun i => by
       by_cases hi : i = t

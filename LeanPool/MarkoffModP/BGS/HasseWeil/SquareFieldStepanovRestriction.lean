@@ -278,12 +278,9 @@ theorem squareFieldStepanovFirstRestriction_eq_zero_or_principalDivisor_pos_at_f
     {α β : Type*}
     (q : FiniteExtensionFinitePlace S L)
     (f : α → L) (g : β → L) (c : α × β →₀ S)
-    (hfRegular : ∀ i,
-      0 ≤ finiteExtensionPrincipalDivisor S L (f i) (.inl q))
-    (hgRegular : ∀ j,
-      0 ≤ finiteExtensionPrincipalDivisor S L (g j) (.inl q))
-    (hsquare : ∀ z : q.asIdeal.ResidueField,
-      z ^ (Fintype.card K) ^ 2 = z)
+    (hfRegular : ∀ i, 0 ≤ finiteExtensionPrincipalDivisor S L (f i) (.inl q))
+    (hgRegular : ∀ j, 0 ≤ finiteExtensionPrincipalDivisor S L (g j) (.inl q))
+    (hsquare : ∀ z : q.asIdeal.ResidueField, z ^ (Fintype.card K) ^ 2 = z)
     (hsecond : onePointStepanovSecondRestrictionMap S L f g
       (Fintype.card K) c = 0) :
     squareFieldStepanovFirstRestriction K S L f g c = 0 ∨
@@ -359,13 +356,12 @@ theorem squareFieldStepanovFirstRestriction_eq_zero_or_principalDivisor_pos_at_f
   let eResidue :
       (RatFuncFiniteIntegralClosure S L ⧸ q.asIdeal) ≃+*
         IsLocalRing.ResidueField R :=
-    (IsLocalization.AtPrime.equivQuotMaximalIdeal q.asIdeal R).toRingEquiv
+    @AlgEquiv.toRingEquiv _ _ _ _ _ _ _ _ _
+      (IsLocalization.AtPrime.equivQuotMaximalIdeal q.asIdeal R)
   let eQuotientResidue :
       (RatFuncFiniteIntegralClosure S L ⧸ q.asIdeal) ≃+*
         q.asIdeal.ResidueField :=
-    RingEquiv.ofBijective
-      (algebraMap
-        (RatFuncFiniteIntegralClosure S L ⧸ q.asIdeal)
+    RingEquiv.ofBijective (algebraMap (RatFuncFiniteIntegralClosure S L ⧸ q.asIdeal)
         q.asIdeal.ResidueField)
       (Ideal.bijective_algebraMap_quotient_residueField q.asIdeal)
   have hsquareQuotient :

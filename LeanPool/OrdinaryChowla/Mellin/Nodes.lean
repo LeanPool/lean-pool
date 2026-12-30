@@ -30,8 +30,8 @@ private theorem node_eval (m k l j : ℕ) :
     osc (time (k, l)) (node m j) =
       (Complex.exp (2 * (π : ℂ) * Complex.I / m) ^ k /
        Complex.exp (2 * (π : ℂ) * Complex.I / m) ^ l) ^ j := by
-  rw [osc, node, time, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul,
-    ← Complex.exp_sub, ← Complex.exp_nat_mul]
+  rw [osc, node, time, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul,
+    ← Complex.exp_sub, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

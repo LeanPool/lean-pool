@@ -44,7 +44,7 @@ theorem step78_E_zero_len (path : PathRule Unit d) :
 omit [Fact (0 < β)] in
 theorem step78_E_zero_fn (path : PathRule Unit d) (s : ℝ≥0) :
     ((step78Plan d β u q Tn).E path 0).path.fn s =
-      (path 0 ((step78Plan d β u q Tn).ideal path 0)).1.fn (min s Tn) := by
+      (path 0 ((step78Plan d β u q Tn).ideal path 0)).val.fn (min s Tn) := by
   unfold CycPlan.E CycPlan.nextEntry
   simp only [CycEntry.path, CycPath.cut]
   rw [step78Plan_stopLen_zero]
@@ -60,7 +60,7 @@ theorem step78_E_one_len (path : PathRule Unit d) :
 omit [Fact (0 < β)] in
 theorem step78_E_one_fn (path : PathRule Unit d) (s : ℝ≥0) :
     ((step78Plan d β u q Tn).E path 1).path.fn s =
-      (path 1 ((step78Plan d β u q Tn).ideal path 1)).1.fn s := by
+      (path 1 ((step78Plan d β u q Tn).ideal path 1)).val.fn s := by
   unfold CycPlan.E CycPlan.nextEntry
   simp only [CycEntry.path, CycPath.cut]
   rw [step78Plan_stopLen_succ, CPath.cut_fn]
@@ -72,7 +72,7 @@ theorem step78_envFn_fwd (ν : Measure (Unit × RingSpace d β)) (δ : CycData U
     (hf : δ.fwd = true) (s : ℝ≥0) :
     envFn ν δ s = ElboimSly.cycWalk (cycSlice () ν) δ.start δ.phase (s : ℝ) := by
   unfold envFn ElboimSly.cycWalk
-  have h0 : (0 : ℝ) ≤ s := s.2
+  have h0 : (0 : ℝ) ≤ s := s.val_nonneg
   simp only [h0, ↓reduceIte]
   rw [Real.toNNReal_coe]
   simp [envMeasure, hf, CycData.copy, CycData.sgn]
@@ -91,7 +91,7 @@ theorem step78_E_zero_path_fn (s : ℝ≥0) :
   have := (envPath_len (δ := (step78Plan d β u q Tn).start 0
     ((step78Plan d β u q Tn).ideal (fun k ρ => envPath ν ((step78Plan d β u q Tn).start k ρ)) 0))
     (hν ())).2
-  change (envPath ν _).1.fn _ = _
+  change (envPath ν _).val.fn _ = _
   rw [this, step78_envFn_fwd]
   · rfl
   · rfl
@@ -105,7 +105,7 @@ theorem step78_E_one_path_fn (s : ℝ≥0) :
   have := (envPath_len (δ := (step78Plan d β u q Tn).start 1
     ((step78Plan d β u q Tn).ideal (fun k ρ => envPath ν ((step78Plan d β u q Tn).start k ρ)) 1))
     (hν ())).2
-  change (envPath ν _).1.fn _ = _
+  change (envPath ν _).val.fn _ = _
   rw [this, step78_envFn_fwd]
   · rfl
   · rfl

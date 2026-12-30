@@ -751,26 +751,18 @@ private theorem exponentialTailAbsorptionBound
       dsimp [x]
       field_simp [hB_pos.ne']
 
-private theorem oneStepAnnealedImprovement_scalar_discreteInputs
-    {d : ℕ}
+private theorem oneStepAnnealedImprovement_scalar_discreteInputs {d : ℕ}
     (params : QuantitativeCoarseGrainedEllipticityParams d)
     {C0 : ℝ} (hC0_pos : 0 < C0) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ {sigma T : ℝ}, 0 < sigma → sigma ≤ 1 / 2 → 0 ≤ T →
-      ∀ {k N : ℕ},
+    ∃ C : ℝ, 0 < C ∧ ∀ {sigma T : ℝ}, 0 < sigma → sigma ≤ 1 / 2 → 0 ≤ T → ∀ {k N : ℕ},
         C * (params.xi : ℝ) * (sigma⁻¹ ^ (4 : ℕ)) * |Real.log sigma| *
             Real.log (2 + sigma⁻¹ ^ (4 : ℕ) * (params.xi : ℝ) * T) ≤
           ((N - k : ℕ) : ℝ) →
-        ∃ delta : ℝ, ∃ h : ℕ,
-          0 < delta ∧
-          delta ≤ 1 / 2 ∧
+        ∃ delta : ℝ, ∃ h : ℕ, 0 < delta ∧ delta ≤ 1 / 2 ∧
           (Nat.ceil (2 * delta⁻¹ * |Real.log sigma|) + 1) * h ≤ N - k ∧
-          C0 * (params.xi : ℝ) *
-              Real.log (2 + delta⁻¹ * (params.xi : ℝ) * T) ≤ (h : ℝ) ∧
+          C0 * (params.xi : ℝ) * Real.log (2 + delta⁻¹ * (params.xi : ℝ) * T) ≤ (h : ℝ) ∧
           C0 * Real.rpow delta (1 / 4 : ℝ) ≤ sigma / 2 ∧
-          C0 * Real.rpow (3 : ℝ)
-              (-(coarseFluctuationBeta params) * (h : ℝ)) *
-              T ≤ sigma / 2 := by
+          C0 * Real.rpow (3 : ℝ) (-(coarseFluctuationBeta params) * (h : ℝ)) * T ≤ sigma / 2 := by
   let B : ℝ := max C0 1
   let β : ℝ := coarseFluctuationBeta params
   let D : ℝ := max B ((β * Real.log 3)⁻¹)
@@ -803,8 +795,7 @@ private theorem oneStepAnnealedImprovement_scalar_discreteInputs
     simpa using pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1) htwoB 4
   have hKlog_pos : 0 < Klog := by
     dsimp [Klog]
-    exact add_pos_of_pos_of_nonneg zero_lt_one
-      (mul_nonneg (by norm_num) hAconst_pos.le)
+    exact add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (by norm_num) hAconst_pos.le)
   have hC_pos : 0 < C := by
     dsimp [C]
     exact lt_of_lt_of_le zero_lt_one (le_max_right _ _)
@@ -818,8 +809,7 @@ private theorem oneStepAnnealedImprovement_scalar_discreteInputs
   let Bσ : ℝ := 2 + sigInv4 * ξ * T
   let H : ℝ := D * ξ * Real.log Aδ
   let h : ℕ := Nat.ceil H
-  change C * ξ * sigInv4 * |Real.log sigma| * Real.log Bσ ≤
-    ((N - k : ℕ) : ℝ) at hgap
+  change C * ξ * sigInv4 * |Real.log sigma| * Real.log Bσ ≤ ((N - k : ℕ) : ℝ) at hgap
   have hξ_ge_one : 1 ≤ ξ := by
     dsimp [ξ]
     exact_mod_cast (Nat.succ_le_of_lt params.xi_pos)
@@ -837,16 +827,12 @@ private theorem oneStepAnnealedImprovement_scalar_discreteInputs
     have hden_pos : 0 < 2 * B := by positivity
     have hden_ge_two : (2 : ℝ) ≤ 2 * B :=
       by
-        simpa using
-          mul_le_mul_of_nonneg_left hB_ge_one (by norm_num : (0 : ℝ) ≤ 2)
-    have hinv_le : (2 * B)⁻¹ ≤ (2 : ℝ)⁻¹ :=
-      inv_anti₀ (by norm_num : (0 : ℝ) < 2) hden_ge_two
+        simpa using mul_le_mul_of_nonneg_left hB_ge_one (by norm_num : (0 : ℝ) ≤ 2)
+    have hinv_le : (2 * B)⁻¹ ≤ (2 : ℝ)⁻¹ := inv_anti₀ (by norm_num : (0 : ℝ) < 2) hden_ge_two
     calc
       sigma / (2 * B) = sigma * (2 * B)⁻¹ := by ring
-      _ ≤ sigma * (2 : ℝ)⁻¹ :=
-          mul_le_mul_of_nonneg_left hinv_le hsigma_pos.le
-      _ ≤ (1 / 2 : ℝ) * (2 : ℝ)⁻¹ :=
-          mul_le_mul_of_nonneg_right hsigma_le (by norm_num)
+      _ ≤ sigma * (2 : ℝ)⁻¹ := mul_le_mul_of_nonneg_left hinv_le hsigma_pos.le
+      _ ≤ (1 / 2 : ℝ) * (2 : ℝ)⁻¹ := mul_le_mul_of_nonneg_right hsigma_le (by norm_num)
       _ ≤ 1 / 2 := by norm_num
   have hx_le_one : x ≤ 1 := hx_le_half.trans (by norm_num : (1 / 2 : ℝ) ≤ 1)
   have hdelta_pos : 0 < delta := by

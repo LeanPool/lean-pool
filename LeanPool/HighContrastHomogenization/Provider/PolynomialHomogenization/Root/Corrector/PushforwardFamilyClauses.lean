@@ -185,7 +185,7 @@ theorem correctorFamilyHole_of_normalizedSupply (d : ℕ) [NeZero d]
         ∀ (a : CoeffSpace d) (x : ℝ), GoodScale abar a x →
           ∀ e : Vec d,
             HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
-              IsWeakSolutionOn (fun y => a.1 y) Set.univ
+              IsWeakSolutionOn (fun y => a.val y) Set.univ
                 (fun y => e + gradPhi e a y) := by
   intro abar hS
   refine ⟨pushforwardPhysicalPhi d abar hS, pushforwardPhysicalGradPhi d abar hS,

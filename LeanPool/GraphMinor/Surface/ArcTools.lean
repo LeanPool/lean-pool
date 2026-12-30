@@ -49,8 +49,8 @@ noncomputable def pieceA (a : 𝕀 → X) (s r : ℝ) (u : 𝕀) : X := extI a (
 
 theorem mix_mem {s r : ℝ} (hs : 0 ≤ s) (hsr : s ≤ r) (hr : r ≤ 1) (u : 𝕀) : s + u * (r - s) ∈ Icc
   (0 : ℝ) 1 := by
-  have h0 := u.2.1
-  have h1 := u.2.2
+  have h0 := u.property.1
+  have h1 := u.property.2
   have h2 : (u : ℝ) * (r - s) ≤ 1 * (r - s) := mul_le_mul_of_nonneg_right h1 (by linarith)
   have h3 : 0 ≤ (u : ℝ) * (r - s) := mul_nonneg h0 (by linarith)
   constructor <;> linarith
@@ -78,8 +78,8 @@ theorem range_pieceA (a : 𝕀 → X) {s r : ℝ} (_hs : 0 ≤ s) (hsr : s ≤ r
   ext x
   constructor
   · rintro ⟨u, rfl⟩
-    have h0 := u.2.1
-    have h1 := u.2.2
+    have h0 := u.property.1
+    have h1 := u.property.2
     have h2 : (u : ℝ) * (r - s) ≤ 1 * (r - s) := mul_le_mul_of_nonneg_right h1 (by linarith)
     have h3 : 0 ≤ (u : ℝ) * (r - s) := mul_nonneg h0 (by linarith)
     exact ⟨_, ⟨by linarith, by linarith⟩, rfl⟩
@@ -109,8 +109,9 @@ theorem IsLineWithEnds.split [T2Space X] {L : Set X} {u v x : X} (h : IsLineWith
       := by
   obtain ⟨a, ha, rfl, rfl, rfl⟩ := h.exists_arc
   obtain ⟨t, rfl⟩ := hx
-  have h0 : (0 : ℝ) < t := lt_of_le_of_ne t.2.1 fun he => hu (congrArg a (Subtype.ext he.symm))
-  have h1 : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 fun he => hv (congrArg a (Subtype.ext he))
+  have h0 : (0 : ℝ) < t :=
+      lt_of_le_of_ne t.property.1 fun he => hu (congrArg a (Subtype.ext he.symm))
+  have h1 : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 fun he => hv (congrArg a (Subtype.ext he))
   have a1 := isArcMap_pieceA ha le_rfl h0 h1.le
   have a2 := isArcMap_pieceA ha h0.le h1 le_rfl
   have e1 : extI a 0 = a 0 := extI_coe a 0
@@ -128,7 +129,7 @@ theorem IsLineWithEnds.split [T2Space X] {L : Set X} {u v x : X} (h : IsLineWith
     · rintro ⟨r, hr, rfl⟩
       exact ⟨⟨r, hr⟩, (extI_of_mem a hr).symm⟩
     · rintro ⟨r, rfl⟩
-      exact ⟨r, r.2, extI_coe a r⟩
+      exact ⟨r, r.property, extI_coe a r⟩
   · rw [range_pieceA a le_rfl h0.le h1.le, range_pieceA a h0.le h1.le le_rfl]
     ext y
     constructor
@@ -161,10 +162,10 @@ theorem IsLineWithEnds.union [T2Space X] {L₁ L₂ : Set X} {u x v : X} (h₁ :
     have e4 : extI b 0 = b 0 := extI_coe b 0
     rw [e3, e4, e1, e2]
   have hle : ∀ t : 𝕀, (t : ℝ) ≤ 1 / 2 → 2 * (t : ℝ) ∈ Icc (0 : ℝ) 1 := fun t h =>
-    ⟨by linarith [t.2.1], by linarith⟩
+    ⟨by linarith [t.property.1], by linarith⟩
   have hge : ∀ t : 𝕀, ¬ (t : ℝ) ≤ 1 / 2 → 2 * (t : ℝ) - 1 ∈ Icc (0 : ℝ) 1 := fun t h => by
     push Not at h
-    exact ⟨by linarith, by linarith [t.2.2]⟩
+    exact ⟨by linarith, by linarith [t.property.2]⟩
   let e : 𝕀 → X := fun t => c t
   have hval : ∀ {y : X}, y ∈ range a → y ∈ range b → y = a 1 := fun {y} h1 h2 => by
     have : y ∈ range a ∩ range b := ⟨h1, h2⟩
@@ -199,7 +200,7 @@ theorem IsLineWithEnds.union [T2Space X] {L₁ L₂ : Set X} {u x v : X} (h₁ :
       (hge t h2)] at he
       have := congrArg Subtype.val (hb.2 he)
       exact Subtype.ext (by simpa using this)
-  have he : IsArcMap e := ⟨hc.comp continuous_subtype_val, hinj⟩
+  have he : IsArcMap e := ⟨hc.comp continuous_subtypeVal, hinj⟩
   have hr : range e = range a ∪ range b := by
     ext y
     constructor
@@ -211,9 +212,10 @@ theorem IsLineWithEnds.union [T2Space X] {L₁ L₂ : Set X} {u x v : X} (h₁ :
       · rw [ite_eq_right h1, extI_of_mem b (hge t h1)]
         exact .inr ⟨_, rfl⟩
     · rintro (⟨t, rfl⟩ | ⟨t, rfl⟩)
-      · have hm : (t : ℝ) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
+      · have hm : (t : ℝ) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [t.property.1],
+            by linarith [t.property.2]⟩
         refine ⟨⟨_, hm⟩, ?_⟩
-        have h1 : (t : ℝ) / 2 ≤ 1 / 2 := by linarith [t.2.2]
+        have h1 : (t : ℝ) / 2 ≤ 1 / 2 := by linarith [t.property.2]
         simp only [e, c, ite_eq_left h1]
         rw [show 2 * ((t : ℝ) / 2) = t by ring]
         exact extI_coe a t
@@ -224,10 +226,11 @@ theorem IsLineWithEnds.union [T2Space X] {L₁ L₂ : Set X} {u x v : X} (h₁ :
           rw [ite_eq_left le_rfl, ht']
           norm_num
           exact (extI_coe a 1).trans (e1.trans e2.symm)
-        · have hm : ((t : ℝ) + 1) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
+        · have hm : ((t : ℝ) + 1) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [t.property.1],
+              by linarith [t.property.2]⟩
           refine ⟨⟨_, hm⟩, ?_⟩
           have h1 : ¬ ((t : ℝ) + 1) / 2 ≤ 1 / 2 := by
-            have := lt_of_le_of_ne t.2.1 (Ne.symm ht)
+            have := lt_of_le_of_ne t.property.1 (Ne.symm ht)
             linarith
           simp only [e, c, ite_eq_right h1]
           rw [show 2 * (((t : ℝ) + 1) / 2) - 1 = t by ring]

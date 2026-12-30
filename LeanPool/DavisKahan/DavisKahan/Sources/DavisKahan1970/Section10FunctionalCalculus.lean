@@ -115,7 +115,7 @@ theorem subtypeL_comp_compressOperator_of_invariant
     U.subtypeL ∘L compressOperator U A = A ∘L U.subtypeL := by
   refine ContinuousLinearMap.ext fun x => ?_
   simp only [ContinuousLinearMap.comp_apply, compressOperator, Submodule.subtypeL_apply]
-  exact Submodule.starProjection_eq_self_iff.mpr (hAU (x : G) x.2)
+  exact Submodule.starProjection_eq_self_iff.mpr (hAU (x : G) x.property)
 
 /-- **The gap step function of a reduced self-adjoint operator is its reducing projection.**
 
@@ -262,7 +262,7 @@ theorem Question10_4_directed_functionalChange_complex
     hL0spec hL1spec hHU hHUperp hf1 hf0]
   refine ContinuousLinearMap.ext fun x => ?_
   have hx : U.starProjection (x : E) = (x : E) :=
-    Submodule.starProjection_eq_self_iff.mpr x.2
+    Submodule.starProjection_eq_self_iff.mpr x.property
   simp only [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply,
     projectorDifference, sub_apply, hx,
     neg_apply, TauCeti.principalSineOperator_apply,
@@ -292,7 +292,7 @@ theorem Question10_4_directed_functionalCalculusResidual_complex
   have hmid : U.subtypeL ∘L cfc f (compressOperator U A) = (cfc f A) ∘L U.subtypeL := by
     rw [h1, hP]
     refine ContinuousLinearMap.ext fun x => ?_
-    simp [Submodule.starProjection_eq_self_iff.mpr x.2]
+    simp [Submodule.starProjection_eq_self_iff.mpr x.property]
   rw [hmid, ← ContinuousLinearMap.sub_comp]
   exact Question10_4_directed_functionalChange_complex U V hA hH hAU hAplusH_V hδ hA0spec hA1spec
     hL0spec hL1spec hHU hHUperp hf1 hf0
@@ -424,7 +424,7 @@ theorem Question10_4_directed_functionalChange_real
     hL0spec hL1spec hHU hHUperp hf1 hf0]
   refine ContinuousLinearMap.ext fun x => ?_
   have hx : U.starProjection (x : E) = (x : E) :=
-    Submodule.starProjection_eq_self_iff.mpr x.2
+    Submodule.starProjection_eq_self_iff.mpr x.property
   simp only [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, sub_apply, hx,
     neg_apply, TauCeti.principalSineOperator_apply,
     Submodule.starProjection_orthogonal_val]
@@ -450,7 +450,7 @@ theorem Question10_4_directed_functionalCalculusResidual_real
   have hmid : U.subtypeL ∘L cfc f (compressOperator U A) = (cfc f A) ∘L U.subtypeL := by
     rw [h1, hP]
     refine ContinuousLinearMap.ext fun x => ?_
-    simp [Submodule.starProjection_eq_self_iff.mpr x.2]
+    simp [Submodule.starProjection_eq_self_iff.mpr x.property]
   rw [hmid, ← ContinuousLinearMap.sub_comp]
   exact Question10_4_directed_functionalChange_real U V hA hH hAU hAplusH_V hδ hA0spec
     hA1spec hL0spec hL1spec hHU hHUperp hf1 hf0

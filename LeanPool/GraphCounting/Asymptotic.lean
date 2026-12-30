@@ -130,7 +130,7 @@ theorem card_block_one_le_Psi : (P.block 1).card ≤ Psi P.U P.Y := by
   have hpos : 0 < k.factorization p := hpk.1.factorization_pos_of_dvd hpk.2.2 hpk.2.1
   have h1 := congrArg (fun m => m.factorization p) hk.2
   simp only [factorization_roughPart, Finsupp.filter_apply, Nat.factorization_one,
-    Finsupp.zero_apply] at h1
+    zero_apply] at h1
   split_ifs at h1 <;> omega
 
 /-- **The step count is a single power of `n + 1`**:

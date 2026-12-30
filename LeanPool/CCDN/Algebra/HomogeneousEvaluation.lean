@@ -37,7 +37,7 @@ lemma homogeneous_eq_sum_coeff {K : Type*} [CommSemiring K] {n M : ℕ}
     rw [coeff_monomial, ite_eq_right]
     intro h
     apply hp
-    rw [← h]
+    rw [h]
     exact homogeneousMonomials_degree n M j
 
 private lemma homogeneous_coefficients_ne_zero {n M : ℕ}

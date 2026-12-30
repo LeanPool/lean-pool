@@ -73,7 +73,7 @@ theorem exists_countable_subset_dense (y : Vec d) (n : ℤ)
     TopologicalSpace.exists_countable_dense (α := (s : Set C(closedCubeAt y n, Vec d)))
   refine ⟨Subtype.val '' c, hccount.image _, ?_, ?_⟩
   · rintro _ ⟨G, -, rfl⟩
-    exact G.2
+    exact G.property
   · intro F hF eps heps
     obtain ⟨G, hGc, hGdist⟩ :=
       Metric.mem_closure_iff.1 (hcdense ⟨F, hF⟩) eps heps

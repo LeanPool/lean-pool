@@ -26,44 +26,44 @@ namespace VacuumBellSeparation
 noncomputable def complexShellLocalChart (m : ℝ) :
     OpenPartialHomeomorph (Fin 3 → ℂ) (complexShell m) where
   toFun w := ⟨complexShellChart m w, complexShellChart_mem_shell m w⟩
-  invFun z := complexShellCoordinates z.1
+  invFun z := complexShellCoordinates z.val
   source := complexShellChartDomain m
-  target := {z | 0 < (z.1.2 1).re ∧ complexShellCoordinates z.1 ∈ complexShellChartDomain m}
+  target := {z | 0 < (z.val.2 1).re ∧ complexShellCoordinates z.val ∈ complexShellChartDomain m}
   map_source' := by
     intro w hw
     exact ⟨complexShellChart_second_re_pos hw, by
       simpa only [complexShellCoordinates_chart] using hw⟩
   map_target' := fun _ hz => hz.2
   left_inv' := fun _ _ => complexShellCoordinates_chart m _
-  right_inv' := fun z hz => Subtype.ext (complexShellChart_coordinates z.2 hz.1)
+  right_inv' := fun z hz => Subtype.ext (complexShellChart_coordinates z.property hz.1)
   open_source := isOpen_complexShellChartDomain m
   open_target :=
     (isOpen_lt (continuous_const : Continuous (fun _ : complexShell m => (0 : ℝ)))
-      (show Continuous (fun z : complexShell m => (z.1.2 1).re) by fun_prop)).inter
+      (show Continuous (fun z : complexShell m => (z.val.2 1).re) by fun_prop)).inter
       ((isOpen_complexShellChartDomain m).preimage
-        (complexShellCoordinates.continuous.comp continuous_subtype_val))
+        (complexShellCoordinates.continuous.comp continuous_subtypeVal))
   continuousOn_toFun := by
     apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
     intro w hw
     exact (differentiableAt_complexShellChart hw).continuousAt.continuousWithinAt
   continuousOn_invFun :=
-    (complexShellCoordinates.continuous.comp continuous_subtype_val).continuousOn
+    (complexShellCoordinates.continuous.comp continuous_subtypeVal).continuousOn
 
 /-- Complex Lorentz shell homeomorph. -/
 noncomputable def complexLorentzShellHomeomorph (m : ℝ)
     (Λ : Spacetime ≃L[ℝ] Spacetime) (hΛ : IsLorentzMap Λ) :
     complexShell m ≃ₜ complexShell m where
-  toFun z := ⟨complexifiedSpacetimeMap Λ z.1, complexifiedSpacetimeMap_mem_shell Λ hΛ z.2⟩
-  invFun z := ⟨complexifiedSpacetimeMap Λ.symm z.1,
-    complexifiedSpacetimeMap_mem_shell Λ.symm hΛ.symm z.2⟩
-  left_inv z := Subtype.ext (complexifiedSpacetimeMap_inverse Λ z.1)
+  toFun z := ⟨complexifiedSpacetimeMap Λ z.val, complexifiedSpacetimeMap_mem_shell Λ hΛ z.property⟩
+  invFun z := ⟨complexifiedSpacetimeMap Λ.symm z.val,
+    complexifiedSpacetimeMap_mem_shell Λ.symm hΛ.symm z.property⟩
+  left_inv z := Subtype.ext (complexifiedSpacetimeMap_inverse Λ z.val)
   right_inv z := Subtype.ext (by
     simpa only [ContinuousLinearEquiv.symm_symm] using
-      complexifiedSpacetimeMap_inverse Λ.symm z.1)
+      complexifiedSpacetimeMap_inverse Λ.symm z.val)
   continuous_toFun :=
-    ((complexifiedSpacetimeMap Λ).continuous.comp continuous_subtype_val).subtype_mk _
+    ((complexifiedSpacetimeMap Λ).continuous.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    ((complexifiedSpacetimeMap Λ.symm).continuous.comp continuous_subtype_val).subtype_mk _
+    ((complexifiedSpacetimeMap Λ.symm).continuous.comp continuous_subtypeVal).subtype_mk _
 
 /-- Lorentz complex shell local chart. -/
 noncomputable def lorentzComplexShellLocalChart (m : ℝ)

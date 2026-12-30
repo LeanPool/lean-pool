@@ -127,7 +127,7 @@ noncomputable def failingSequence (K : AbstractElementaryClass.{u}) (θ : Cardin
     (fun i rec =>
       Classical.choose (exists_fail_above K θ hUnb
         (failingPriorBound θ fun j : {j : Below (Order.succ (profilePaletteBound K θ)) // j < i} =>
-          rec j.1 j.2)))
+          rec j.val j.property)))
 
 theorem failingSequence_eq (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u})
     (hUnb : ∀ B : Cardinal.{u}, ∃ κ, FailsReversal K θ κ ∧ B < κ)
@@ -135,7 +135,7 @@ theorem failingSequence_eq (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u})
     failingSequence K θ hUnb i =
       Classical.choose (exists_fail_above K θ hUnb
         (failingPriorBound θ fun j : {j : Below (Order.succ (profilePaletteBound K θ)) // j < i} =>
-          failingSequence K θ hUnb j.1)) := by
+          failingSequence K θ hUnb j.val)) := by
   unfold failingSequence
   exact WellFounded.fix_eq _ _ i
 
@@ -147,7 +147,7 @@ theorem failingSequence_spec (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u
       profilePaletteBound K θ < failingSequence K θ hUnb i := by
   rw [failingSequence_eq]
   have h := Classical.choose_spec (exists_fail_above K θ hUnb
-    (failingPriorBound θ fun j : {j // j < i} => failingSequence K θ hUnb j.1))
+    (failingPriorBound θ fun j : {j // j < i} => failingSequence K θ hUnb j.val))
   exact ⟨h.1, h.2.2.1, h.2.2.2⟩
 
 theorem failingSequence_strict (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u})
@@ -156,14 +156,14 @@ theorem failingSequence_strict (K : AbstractElementaryClass.{u}) (θ : Cardinal.
     failingSequence K θ hUnb i < failingSequence K θ hUnb j := by
   rw [failingSequence_eq K θ hUnb j]
   have h := Classical.choose_spec (exists_fail_above K θ hUnb
-    (failingPriorBound θ fun k : {k // k < j} => failingSequence K θ hUnb k.1))
+    (failingPriorBound θ fun k : {k // k < j} => failingSequence K θ hUnb k.val))
   have hle : failingSequence K θ hUnb i ≤
-      failingPriorBound θ fun k : {k // k < j} => failingSequence K θ hUnb k.1 := by
+      failingPriorBound θ fun k : {k // k < j} => failingSequence K θ hUnb k.val := by
     dsimp [failingPriorBound]
     exact (le_max_left _ _).trans <| (Order.le_succ _).trans
       (Cardinal.le_sum (fun k : {k // k < j} =>
-        Order.succ (max (failingSequence K θ hUnb k.1)
-          (failingSequence K θ hUnb k.1 ^ θ))) ⟨i, hij⟩)
+        Order.succ (max (failingSequence K θ hUnb k.val)
+          (failingSequence K θ hUnb k.val ^ θ))) ⟨i, hij⟩)
   exact lt_of_le_of_lt hle h.2.1
 
 /-- Later sequence values dominate `θ`-powers of earlier ones (text.md 182). -/
@@ -173,14 +173,14 @@ theorem failingSequence_power_le (K : AbstractElementaryClass.{u}) (θ : Cardina
     failingSequence K θ hUnb i ^ θ ≤ failingSequence K θ hUnb j := by
   rw [failingSequence_eq K θ hUnb j]
   have h := Classical.choose_spec (exists_fail_above K θ hUnb
-    (failingPriorBound θ fun k : {k // k < j} => failingSequence K θ hUnb k.1))
+    (failingPriorBound θ fun k : {k // k < j} => failingSequence K θ hUnb k.val))
   have hle : failingSequence K θ hUnb i ^ θ ≤
-      failingPriorBound θ fun k : {k // k < j} => failingSequence K θ hUnb k.1 := by
+      failingPriorBound θ fun k : {k // k < j} => failingSequence K θ hUnb k.val := by
     dsimp [failingPriorBound]
     exact (le_max_right _ _).trans <| (Order.le_succ _).trans
       (Cardinal.le_sum (fun k : {k // k < j} =>
-        Order.succ (max (failingSequence K θ hUnb k.1)
-          (failingSequence K θ hUnb k.1 ^ θ))) ⟨i, hij⟩)
+        Order.succ (max (failingSequence K θ hUnb k.val)
+          (failingSequence K θ hUnb k.val ^ θ))) ⟨i, hij⟩)
   exact hle.trans h.2.1.le
 
 /-- Named orbit arrow at exact length `θ` (index `Below θ`), for profile comparison. -/

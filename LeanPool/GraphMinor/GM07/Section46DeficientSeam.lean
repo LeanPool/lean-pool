@@ -62,8 +62,8 @@ theorem Net.not_circle_in_disc (hS : IsSurface S) (N : Net S) (hcuffs : 2 ≤ (c
   obtain ⟨e⟩ := id hO
   refine ⟨e, ?_⟩
   obtain ⟨c, hc, hom⟩ := hZ.isSimplyConnectedSet.2
-    ⟨fun x => (e x).1, continuous_subtype_val.comp e.continuous⟩
-    (by rintro _ ⟨x, rfl⟩; exact hOZ (e x).2)
+    ⟨fun x => (e x).val, continuous_subtypeVal.comp e.continuous⟩
+    (by rintro _ ⟨x, rfl⟩; exact hOZ (e x).property)
   exact ⟨c, mem_univ c, hom.mono (subset_univ _)⟩
 
 /-- A path-connected set of `U - V` that meets an edge lies in that edge. -/
@@ -329,14 +329,14 @@ theorem Net.disc_misses_seam (hS : IsSurface S) (N : Net S) (hcuffs : 2 ≤ (cuf
     hZ.isOArc_discBd hFZ hZF hU hsV htV
   rw [disjoint_iff_inter_eq_empty]
   by_contra hne
-  obtain ⟨x₀, hx₀S, hx₀U⟩ := nonempty_iff_ne_empty.mpr hne
+  obtain ⟨x₀, hx₀S, hx₀U⟩ := ne_empty_iff_nonempty.mp hne
   have hSo : IsOpen (discInt Z) := hZ.isOpen_discInt hman
   have hE1 : ∀ e ∈ J'.E, (e ∩ discInt Z).Nonempty → e ⊆ discInt Z := by
     rintro e he ⟨y, hye, hyS⟩
     have hdis : Disjoint e (discBd Z) := by
       rw [disjoint_iff_inter_eq_empty]
       by_contra hn
-      exact hyS.2 (hXA (hXe e he (nonempty_iff_ne_empty.mpr hn) hye))
+      exact hyS.2 (hXA (hXe e he (ne_empty_iff_nonempty.mp hn) hye))
     rcases hZ.side hman he.2.2.1.isConnected.isPreconnected hdis with h | h
     · exact h
     · exact (disjoint_left.mp h hye hyS.1).elim

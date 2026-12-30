@@ -67,7 +67,7 @@ theorem centeredCubeH10ScalarDivergence_grad_memLp
       MeasureTheory.eLpNorm_norm _ hgrad_l2.aestronglyMeasurable,
       MeasureTheory.eLpNorm_norm _ h.euclideanMemLp.aestronglyMeasurable, hField] using
       hC m sigma0 hField w hsigma0 (by simpa only [hField] using! hsolution)
-  exact lt_of_le_of_lt hbound (ENNReal.mul_lt_top
+  refine (memLp_iff_eLpNorm_of_isFiniteMeasure).mpr <| hbound.trans_lt (ENNReal.mul_lt_top
     (ENNReal.mul_lt_top hCtop (ENNReal.inv_ne_top.mpr
       (ne_of_gt (ENNReal.ofReal_pos.mpr hsigma0))).lt_top)
     h.euclideanMemLp.eLpNorm_lt_top)

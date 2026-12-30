@@ -52,16 +52,17 @@ theorem MeasurableEmbedding.quasiMeasurePreserving_iff_comap {α β : Type*}
     QuasiMeasurePreserving e μ ν ↔ μ ≪ .comap e ν := by
   constructor <;> intro h
   · rw [← he.comap_map μ]
-    exact h.2.comap _ fun s hs ↦ (he.measurableSet_image.mpr hs).nullMeasurableSet
+    exact h.absolutelyContinuous.comap _ fun s hs ↦
+      (he.measurableSet_image.mpr hs).nullMeasurableSet
   · use he.measurable.aemeasurable
     refine (h.map he.measurable).trans ?_
     rw [he.map_comap]
     exact ν.restrict_le_self.absolutelyContinuous
 
-theorem MeasureTheory.Measure.QuasiMeasurePreserving.subtypeVal_volumeIoiPow (n : ℕ) :
+theorem MeasureTheory.QuasiMeasurePreserving.subtypeVal_volumeIoiPow (n : ℕ) :
     QuasiMeasurePreserving Subtype.val (.volumeIoiPow n) volume := by
   rw [MeasurableEmbedding.quasiMeasurePreserving_iff_comap]
-  exacts [absolutelyContinuous_volumeIoiPow_left n, .subtype_coe measurableSet_Ioi]
+  exacts [absolutelyContinuous_volumeIoiPow_left n, .subtypeVal measurableSet_Ioi]
 
 theorem absolutelyContinuous_volumeIoiPow_right (n : ℕ) :
     .comap Subtype.val volume ≪ .volumeIoiPow n := by
@@ -186,7 +187,7 @@ theorem exists_pos_forall_measure_le_toSphere_ge_le
     {_ : MeasurableSpace E} [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
     {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ δ : ℝ≥0, 0 < δ ∧ ∀ s, μ s ≤ δ →
-      μ.toSphere {x | volume {t : ℝ | 0 ≤ t ∧ t • x.1 ∈ s} ≥ ε} < ε := by
+      μ.toSphere {x | volume {t : ℝ | 0 ≤ t ∧ t • x.val ∈ s} ≥ ε} < ε := by
   nontriviality E using exists_gt, pos_iff_ne_zero.mpr hε
   set d := Module.finrank ℝ E
   obtain ⟨δ, hδ₀, hδ⟩ : ∃ δ > (0 : ℝ≥0), ∀ s, Measure.volumeIoiPow (d - 1) s < δ →
@@ -218,14 +219,14 @@ theorem exists_pos_forall_measure_le_toSphere_ge_le
       Measure.volumeIoiPow (d - 1) (Ioi (0 : ℝ) ↓∩ s) < ↑δ → volume s < ε := by
     intro s hs hsδ
     refine lt_of_le_of_lt ?_ (hδ (Ioi (0 : ℝ) ↓∩ s) hsδ)
-    rw [(MeasurableEmbedding.subtype_coe measurableSet_Ioi).comap_preimage, Subtype.range_val]
+    rw [(MeasurableEmbedding.subtypeVal measurableSet_Ioi).comap_preimage, Subtype.range_val]
     apply measure_mono_ae
     filter_upwards [Ioi_ae_eq_Ici.symm.subset] with a ha hsa using ⟨hsa, ha (hs hsa)⟩
   set T : Set E → Set (Metric.sphere (0 : E) 1) := fun s ↦
     {x | Measure.volumeIoiPow (Module.finrank ℝ E - 1)
-      {t : Ioi (0 : ℝ) | ((homeomorphUnitSphereProd E).symm (x, t)).1 ∈ s} ≥ δ}
+      {t : Ioi (0 : ℝ) | ((homeomorphUnitSphereProd E).symm (x, t)).val ∈ s} ≥ δ}
   have hT : ∀ s,
-      μ.toSphere {x | volume {t : ℝ | 0 ≤ t ∧ t • x.1 ∈ s} ≥ ε} ≤ μ.toSphere (T s)  := by
+      μ.toSphere {x | volume {t : ℝ | 0 ≤ t ∧ t • x.val ∈ s} ≥ ε} ≤ μ.toSphere (T s)  := by
     refine fun s ↦ measure_mono fun x hx ↦ ?_
     simp only [T]
     rw [mem_ofPred_eq] at hx ⊢
@@ -234,7 +235,7 @@ theorem exists_pos_forall_measure_le_toSphere_ge_le
     · exact fun _ ↦ And.left
     · convert hx using 2
       ext t
-      simp [t.2.out.le]
+      simp [t.property.out.le]
   obtain ⟨ε', hε'₀, hε'⟩ : ∃ ε' : ℝ≥0, 0 < ε' ∧ ε' < ε :=
     mod_cast ENNReal.lt_iff_exists_nnreal_btwn.mp (pos_iff_ne_zero.mpr hε)
   norm_cast at hε
@@ -262,14 +263,14 @@ theorem exists_pos_forall_measure_le_toSphere_ge_le
       · refine (setLIntegral_mono ?_ ?_).trans (setLIntegral_le_lintegral _ _)
         · apply measurable_measure_prodMk_left
           refine MeasurableEquiv.measurable _ ?_
-          exact hsm.preimage measurable_subtype_coe
+          exact hsm.preimage measurable_subtypeVal
         · intro x hx
           simpa [T, homeomorphUnitSphereProd_symm_apply_coe, Set.preimage, Set.mem_ofPred_eq]
             using hx
       · refine MeasurableEquiv.measurable _ ?_
-        exact hsm.preimage measurable_subtype_coe
+        exact hsm.preimage measurable_subtypeVal
     _ ≤ μ s := by
-      rw [(MeasurableEmbedding.subtype_coe <| by measurability).comap_preimage]
+      rw [(MeasurableEmbedding.subtypeVal <| by measurability).comap_preimage]
       exact measure_mono inter_subset_left
 
 theorem exists_pos_forall_measure_le_exists_mem_sphere_dist_lt_volume_smul_mem_lt
@@ -288,11 +289,11 @@ theorem exists_pos_forall_measure_le_exists_mem_sphere_dist_lt_volume_smul_mem_l
   calc
     min (δ : ℝ≥0∞) ε ≤ δ := min_le_left _ _
     _ ≤ μ.toSphere (ball ⟨x, hx⟩ ε) := hδ _ |>.le
-    _ ≤ μ.toSphere {y : sphere (0 : E) 1 | volume {t : ℝ | 0 ≤ t ∧ t • y.1 ∈ s} ≥ min ↑δ ↑ε} := by
+    _ ≤ μ.toSphere {y : sphere (0 : E) 1 | volume {t : ℝ | 0 ≤ t ∧ t • y.val ∈ s} ≥ min ↑δ ↑ε} := by
       gcongr μ.toSphere ?_
       intro y hy
       rw [mem_ofPred_eq]
-      exact (min_le_right _ _).trans <| hη _ y.2 hy
+      exact (min_le_right _ _).trans <| hη _ y.property hy
 
 theorem exists_pos_forall_measure_le_exists_mem_sphere_dist_lt_volume_lineMap_mem_lt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

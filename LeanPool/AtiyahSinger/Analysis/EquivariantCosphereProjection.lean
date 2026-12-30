@@ -215,7 +215,7 @@ private theorem contMDiffAt_covectorInChart_nonzero :
     let W : TopologicalSpace.Opens CT :=
       ⟨cotangentZeroSetᶜ, isClosed_cotangentZeroSet.isOpen_compl⟩
     let p : C(W, M) := (cotangentProjection (n := n) (M := M)).comp
-      ⟨Subtype.val, continuous_subtype_val⟩
+      ⟨Subtype.val, continuous_subtypeVal⟩
     ∀ z₀ : W, ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + n)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞
       (fun z : W ↦ covectorInChart (chartAt (EuclideanSpace ℝ (Fin n)) (p z₀))
@@ -228,7 +228,7 @@ private theorem contMDiffAt_covectorInChart_nonzero :
   have hreverse := (contMDiff_id_cotangentEuclidean (n := n) (M := M)).2
   have hπ := contMDiff_cotangentProjection_euclidean (n := n) (M := M)
   have hp : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + n))) 𝓘(ℝ, V₀) ∞ p :=
-    hπ.comp contMDiff_subtype_val
+    hπ.comp contMDiff_subtypeVal
   let I := 𝓘(ℝ, V₀)
   let IW := 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + n)))
   let c := chartAt V₀ (p z₀)
@@ -237,7 +237,7 @@ private theorem contMDiffAt_covectorInChart_nonzero :
   have hc : c ∈ atlas V₀ M := chart_mem_atlas _ _
   have hcm : c ∈ maximalAtlas I ∞ M := subset_maximalAtlas (I := I) hc
   have hnative : ContMDiff IW I₀ ∞ (fun z : W ↦ z.val) :=
-    hreverse.comp contMDiff_subtype_val
+    hreverse.comp contMDiff_subtypeVal
   have hsource := (contMDiffAt_hom_bundle _).mp (hnative.contMDiffAt (x := z₀))
   have hbase := hp.contMDiffAt (x := z₀)
   have hchart : ContMDiffAt IW I ∞ (fun z : W ↦ c (p z)) z₀ :=
@@ -285,7 +285,7 @@ private theorem isSmoothBundleMap_radial_cosphere
     let W : TopologicalSpace.Opens CT :=
       ⟨cotangentZeroSetᶜ, isClosed_cotangentZeroSet.isOpen_compl⟩
     let p : C(W, M) := (cotangentProjection (n := n) (M := M)).comp
-      ⟨Subtype.val, continuous_subtype_val⟩
+      ⟨Subtype.val, continuous_subtypeVal⟩
     let radial (z : W) : E (p z) →ₗ[ℂ] F (p z) :=
       (a (h.radial ⟨z.val, z.property⟩)).toLinearMap
     IsSmoothBundleMap (n := n + n) (r := r) (q := q) (M := W)
@@ -296,7 +296,7 @@ private theorem isSmoothBundleMap_radial_cosphere
   let V₀ := EuclideanSpace ℝ (Fin n)
   have hπ := contMDiff_cotangentProjection_euclidean (n := n) (M := M)
   have hp : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + n))) 𝓘(ℝ, V₀) ∞ p :=
-    hπ.comp contMDiff_subtype_val
+    hπ.comp contMDiff_subtypeVal
   rintro _ ⟨e₀, he, rfl⟩ _ ⟨f₀, hf, rfl⟩ j z₀ hz₀
   change p z₀ ∈ e₀.baseSet ∩ f₀.baseSet at hz₀
   let := he
@@ -413,14 +413,14 @@ theorem exists_continuous_equivariant_cosphere_projection
       one_smul z := Subtype.ext (one_smul G z.val)
       mul_smul g k z := Subtype.ext (mul_smul g k z.val) }
   let : ContinuousSMul G W :=
-    ⟨(continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
+    ⟨(continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
   let : ContMDiffSMul IG 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + n))) ∞ G W :=
     ⟨(ContMDiff.subtypeVal_comp_iff W (fun p : G × W ↦ p.1 • p.2)).mp
-      (contMDiff_fst.smul (contMDiff_subtype_val.comp contMDiff_snd))⟩
+      (contMDiff_fst.smul (contMDiff_subtypeVal.comp contMDiff_snd))⟩
   let p : C(W, M) := (cotangentProjection (n := n) (M := M)).comp
-    ⟨Subtype.val, continuous_subtype_val⟩
+    ⟨Subtype.val, continuous_subtypeVal⟩
   have hp : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + n)))
-      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ p := hπ.comp contMDiff_subtype_val
+      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ p := hπ.comp contMDiff_subtypeVal
   let E' := (p : W → M) *ᵖ E
   let F' := (p : W → M) *ᵖ F
   let : IsSmoothComplexBundle (n := n + n) (r := r) E' :=
@@ -537,7 +537,7 @@ theorem exists_continuous_equivariant_cosphere_projection
     have hBsm : IsSmoothBundleMap (n := n + n) (r := r) (q := q) (B a).linearMap :=
       (L a).isSmoothBundleMap_equivariantAverage ρE ρF IG hρE hρF hLsm
     let projection : C(CT, M) := cotangentProjection (n := n) (M := M)
-    let incl : C(W, CT) := ⟨Subtype.val, continuous_subtype_val⟩
+    let incl : C(W, CT) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hb₀smooth : IsSmoothOffZeroGlobalSymbol (n := n) (r := r) (q := q) E F (b₀ a) :=
       isSmoothOffZeroGlobalSymbol_of_boundary_values (b₀ a) (B a).linearMap
         (isSmoothBundleMap_iterated_pullback projection incl (B a).linearMap hBsm) (hb₀ a)

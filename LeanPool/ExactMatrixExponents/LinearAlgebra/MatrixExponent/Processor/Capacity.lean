@@ -107,9 +107,9 @@ abbrev LocalGate (i : Fin n) (g : Fin r) := {p : L.Gate // L.whereAt p i = g}
 open Classical in
 /-- In the case `.inl _`, this construction gives `⟨.inl (L.whereAt v.1), v.2⟩`. -/
 def route (i : Fin n) (g : Fin r) (v : L.LocalGate i g) :
-    Unit ⊕ PortsOf (L.op v.1) → L.LocalTape i g
-  | .inl _ => ⟨.inl (L.whereAt v.1), v.2⟩
-  | .inr p => ⟨L.arg v.1 p, by rw [L.arg_local]; exact v.2⟩
+    Unit ⊕ PortsOf (L.op v.val) → L.LocalTape i g
+  | .inl _ => ⟨.inl (L.whereAt v.val), v.property⟩
+  | .inr p => ⟨L.arg v.val p, by rw [L.arg_local]; exact v.property⟩
 
 open Classical in
 /-- Returns `weight T (x ∘ Sum.inr)` when `x (.inl ())` holds, and `1` otherwise. -/
@@ -119,7 +119,7 @@ def enabled (T : Table F) (x : Unit ⊕ PortsOf T → Bool) :=
 open Classical in
 /-- The product of `enabled (L.op v.1) (x ∘ L.route i g v)` indexed by `v : L.LocalGate i g`. -/
 def kernel (i : Fin n) (g : Fin r) (x : L.LocalTape i g → Bool) : F :=
-  ∏ v : L.LocalGate i g, enabled (L.op v.1) (x ∘ L.route i g v)
+  ∏ v : L.LocalGate i g, enabled (L.op v.val) (x ∘ L.route i g v)
 
 end MatrixMultiplicationAllFields.MatrixExponent.Diagonal.Layout
 end
@@ -173,7 +173,7 @@ theorem tape_bound (hl : r ^ n ≤ M) (i : Fin n) (g : Fin r) :
     (fun p => .inr (.inl p)) (fun p => .inr (.inr (.inl p)))
   have hi : Function.Injective ext := by rintro (x|x) (y|y) <;> simp [ext]
   have hE : multiplicity (f ∘ ext) g ≤ multiplicity f g := by
-    let lift : {v // (f ∘ ext) v = g} → {v // f v = g} := fun v => ⟨ext v.1, v.2⟩
+    let lift : {v // (f ∘ ext) v = g} → {v // f v = g} := fun v => ⟨ext v.val, v.property⟩
     exact Fintype.card_le_of_injective lift (fun _ _ h => Subtype.ext (hi (congrArg Subtype.val h)))
   have hE' := (Nat.mul_le_mul_right r hE).trans (L.vertex_bound hv i g)
   have he : (fun p : slots a ⊕ slots b => L.which (.inr (.inr p)) i) = f ∘ ext := by
@@ -276,12 +276,12 @@ theorem weight_pin (p : Position n r L.d h) :
 open Classical in
 /-- Restrict to the potentially active gates before taking their product. -/
 theorem kernel_values (i : Fin n) (g : Fin r) (hm : ∀ z, mask z = true → z i = g) :
-    L.kernel i g (fun t => L.values mask x y s j t.1) =
+    L.kernel i g (fun t => L.values mask x y s j t.val) =
       ∏ v : L.Gate, if mask (L.whereAt v) then
         weight (L.op v) (L.values mask x y s j ∘ L.arg v) else 1 := by
   let f (v : L.Gate) := if mask (L.whereAt v) then
     weight (L.op v) (L.values mask x y s j ∘ L.arg v) else 1
-  change (∏ v : L.LocalGate i g, f v.1) = ∏ v, f v
+  change (∏ v : L.LocalGate i g, f v.val) = ∏ v, f v
   rw [← Finset.prod_subtype (Finset.univ.filter (fun v => L.whereAt v i = g))
     (p := fun v => L.whereAt v i = g) (by simp) f]
   apply Finset.prod_subset (Finset.subset_univ _)
@@ -546,7 +546,7 @@ theorem base_kernel (u : Worker r) (i : Fin n) (g : Fin r)
     (ho : ∀ z, A.owner hn N R z = u → z i = g)
     (x : Fin B → Val a) (y : Fin B → Val b) (s : A.Assignment hn N R) :
     L.base A x y s u = ∏ j, L.kernel i g
-      (fun t => L.values (siteMask L A (hn := hn) (N := N) (R := R) u) x y (A.rows s) j t.1) := by
+      (fun t => L.values (siteMask L A (hn := hn) (N := N) (R := R) u) x y (A.rows s) j t.val) := by
   let f := siteMask L A (hn := hn) (N := N) (R := R) u
   have hf : ∀ z, f z = true → z i = g := fun z h => ho _ (of_decide_eq_true h)
   let v (j : Fin B) (q : G.normalized.V) :=
@@ -554,7 +554,7 @@ theorem base_kernel (u : Worker r) (i : Fin n) (g : Fin r)
       G.normalized.vertex (x j) (y j) (L.read (A.rows s q.isRight) j) q else 1
   let p (t : Position n r (B * L.d) h) :=
     if A.owner hn N R (Expansion.endpoint t false) = u then L.pin (A.rows s false) t else 1
-  have hw (j : Fin B) : L.kernel i g (fun t => L.values f x y (A.rows s) j t.1) =
+  have hw (j : Fin B) : L.kernel i g (fun t => L.values f x y (A.rows s) j t.val) =
       (∏ q, v j q) * (∏ t, p (L.batches B (j, t))) := by
     rw [kernel_values _ _ _ _ _ _ _ _ hf, Fintype.prod_sum_type]
     apply congrArg₂ (· * ·)
@@ -567,7 +567,7 @@ theorem base_kernel (u : Worker r) (i : Fin n) (g : Fin r)
       rw [L.weight_pin f x y (A.rows s) j t]
       simp only [f, siteMask, decide_eq_true_eq, whereAt]
       rfl
-  change L.base A x y s u = ∏ j, L.kernel i g (fun t => L.values f x y (A.rows s) j t.1)
+  change L.base A x y s u = ∏ j, L.kernel i g (fun t => L.values f x y (A.rows s) j t.val)
   simp_rw [hw]
   rw [Finset.prod_mul_distrib, base, Fintype.prod_sum_type, Fintype.prod_prod_type]
   apply congrArg₂ (· * ·)
@@ -645,7 +645,7 @@ def entry (u : Worker r) (x : Fin B → Val a) (y : Fin B → Val b)
     (s : A.Assignment hn N R) (i : Fin n) (j : ℕ) (t : L.LocalTape i (symbol u)) : Bool :=
   if hj : j < B ∧ i = axis hn R.1 u then
     let mask := L.siteMask A (hn := hn) (N := N) (R := R) u
-    L.active mask (L.values mask x y (A.rows s) ⟨j, hj.1⟩) t.1
+    L.active mask (L.values mask x y (A.rows s) ⟨j, hj.1⟩) t.val
   else false
 
 open Classical in
@@ -659,7 +659,7 @@ theorem base_entries (u : Worker r) (x : Fin B → Val a) (y : Fin B → Val b)
     symm
     rw [prod_padded (Fin.castLEEmb (hl i))]
     · refine prod_congr rfl (fun t _ => ?_)
-      have he : (Fin.castLEEmb (hl i) t).val < B ∧ i = axis hn R.1 u := ⟨t.2, rfl⟩
+      have he : (Fin.castLEEmb (hl i) t).val < B ∧ i = axis hn R.1 u := ⟨t.isLt, rfl⟩
       unfold entry
       simp only [dite_eq_left he]
       exact L.kernel_active _ _ _ _ _ _ _
@@ -816,7 +816,7 @@ open Classical in
 def fill (idx : P.Index M) (z : M.Data) : Bool :=
   if hv : z.2.1.val < B ∧ z.1 = Layout.axis hn R.val.1 u then
     Function.extend (idx z.1 (Layout.symbol u)) (fun t =>
-      if A.owner hn N R.val (P.which t.1) = u then P.raw A hn B R s x u ⟨z.2.1.val, hv.1⟩ t.1
+      if A.owner hn N R.val (P.which t.val) = u then P.raw A hn B R s x u ⟨z.2.1.val, hv.1⟩ t.val
       else false) (fun _ => false) z.2.2
   else false
 
@@ -852,13 +852,13 @@ theorem fill_entry (i : Fin n) (j : Fin (2 ^ M.repetitions i))
   by_cases hv : j.val < B ∧ i = Layout.axis hn R.val.1 u
   · simp only [dite_eq_left hv]
     let g (t : (ofScheme S).LocalTape i (Layout.symbol u)) :=
-      if A.owner hn N R.val ((ofScheme S).which t.1)
-        = u then (ofScheme S).raw A hn B R s x u ⟨j.val, hv.1⟩ t.1 else false
+      if A.owner hn N R.val ((ofScheme S).which t.val)
+        = u then (ofScheme S).raw A hn B R s x u ⟨j.val, hv.1⟩ t.val else false
     refine ((idx i (Layout.symbol u)).injective.extend_apply g (fun _ => false) p).trans ?_
     unfold Layout.active Layout.siteMask
     simp only [decide_eq_true_eq]
-    exact congrArg (fun t => if A.owner hn N R.val (S.layout.which p.1) = u then t else false)
-      (raw_eq S R s x u _ p.1)
+    exact congrArg (fun t => if A.owner hn N R.val (S.layout.which p.val) = u then t else false)
+      (raw_eq S R s x u _ p.val)
   · simp only [dite_eq_right hv]
 
 end MatrixMultiplicationAllFields.MatrixExponent.Processor.Format
@@ -914,15 +914,15 @@ open Classical in
 /-- The private assignment supplies both the old exterior values and
 the packet slots required by the original stations. -/
 def joint (R : P.Reports A hn B) (c : M.Bits F → Bool) (ξ : Fin l → Bool) (u : Worker r)
-    (y : Pin N l l r → Bool) (s : A.Assignment hn N R.1) : F :=
+    (y : Pin N l l r → Bool) (s : A.Assignment hn N R.val) : F :=
   let x := P.fill M A hn B R s (Pin.input C.pad y) u C.index
   Pin.mask F u ξ y * (M.result F (Sum.elim x c) * A.factor s u)
 
 open Classical in
 /-- The site used in the `Controller` construction. -/
 def site (i : Fin (3 * r)) (c : M.Bits F → Bool) (R : P.Reports A hn B) (y : Fin (N / 4) → Bool) :=
-  A.extraProcessor hn N R.1 (Worker.index r) R.2.2 C.links
-    (Pin.src (P.route A hn B R)) (Pin.dst (P.route A hn B R)) (C.pins R.1)
+  A.extraProcessor hn N R.val (Worker.index r) R.property.2 C.links
+    (Pin.src (P.route A hn B R)) (Pin.dst (P.route A hn B R)) (C.pins R.val)
     (C.joint R c (C.code (some (i, c)))) (C.number R) i y
 
 open Classical in
@@ -971,11 +971,11 @@ theorem programs (hf : S.fits) (U : Val (tape N l l) → Val .unit → F) (hu : 
     funext p a
     unfold joint Scheme.joint Layout.localWeight
     refine congrArg (fun x => Pin.mask F v ξ p * (x * A.factor a v)) ?_
-    apply hc A hn N R.1 (Pin.input C.pad p) (fun _ => unitCopies d) a
+    apply hc A hn N R.val (Pin.input C.pad p) (fun _ => unitCopies d) a
     exact Format.fill_entry S M C.index R a _ v
   have ht : C.site u c = fun R => S.simulate C.pad R (C.number R) u ξ := by
     funext R
-    exact A.extraProcessor_congr hn N R.1 (Worker.index r) R.2.2 C.links _ _ (C.pins R.1)
+    exact A.extraProcessor_congr hn N R.val (Worker.index r) R.property.2 C.links _ _ (C.pins R.val)
       (C.number R) u (he R)
   rw [hu.2 u c z y, run, ht]
   rfl

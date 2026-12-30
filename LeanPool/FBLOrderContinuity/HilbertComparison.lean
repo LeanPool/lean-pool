@@ -335,7 +335,8 @@ theorem hilbert_dual_weights {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
 /-- At exponent 2, the scalar p-sum is the square root of the sum of squares. -/
 private theorem scalarPSum_two_eq_sqrt {n : ℕ} (a : Fin n → ℝ) :
     scalarPSum Exponent.two a = Real.sqrt (∑ i, a i ^ 2) := by
-  simp [scalarPSum, Exponent.two, Real.sqrt_eq_rpow, sq_abs]
+  have htwo : Exponent.two.val = 2 := rfl
+  simp [scalarPSum, htwo, Real.sqrt_eq_rpow, sq_abs]
 
 /-- Factor an admissible one-family as `φ i = c i • ψ i`, where every coefficient
 is positive, the sum of their squares is at most 9, and ψ is an admissible two-family.
@@ -374,7 +375,7 @@ private theorem hilbert_family_bound {H : Type*} [NormedAddCommGroup H]
     ∑ i, |f (φ i)| ≤ 3 * ‖f‖ := by
   obtain ⟨c, ψ, hc, hcs, hψ, hfac⟩ := hilbert_dual_factorization φ hφ
   have hi (i : Fin n) : |f (φ i)| = c i * |f (ψ i)| := by
-    rw [hfac i, f.1.2.1 (c i) (hc i).le (ψ i), abs_mul, abs_of_pos (hc i)]
+    rw [hfac i, f.val.property.1 (c i) (hc i).le (ψ i), abs_mul, abs_of_pos (hc i)]
   have hnorm : Real.sqrt (∑ i, |f (ψ i)| ^ 2) ≤ ‖f‖ := by
     simpa only [scalarPSum_two_eq_sqrt, sq_abs] using
       freeNorm_family_le Exponent.two f ψ hψ

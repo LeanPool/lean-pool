@@ -73,7 +73,7 @@ def FiniteBundle.pullback (E : FiniteBundle Y) (f : C(X, Y)) : FiniteBundle X wh
 /-- Restriction is pullback along the subtype inclusion. -/
 @[reducible]
 def FiniteBundle.restrict (E : FiniteBundle X) (A : Set X) : FiniteBundle A :=
-  E.pullback ⟨Subtype.val, continuous_subtype_val⟩
+  E.pullback ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- Finite-rank bundle families in any universe admit small isomorphic models. -/
 theorem exists_small_bundle (E : X → Type*) [∀ x, AddCommGroup (E x)]

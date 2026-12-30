@@ -80,7 +80,7 @@ theorem hasSum_vonMangoldt_pp {s : ℝ} (h : HasSum (fun n : ℕ => (ArithmeticF
     HasSum ppTerm s := by
   refine (hasSum_iff_hasSum_of_ne_zero_bij (f := fun n : ℕ => (ArithmeticFunction.vonMangoldt n : ℝ)
     / (n : ℝ) ^ 2) (g := ppTerm)
-    (fun x => x.1.1 ^ (x.1.2 + 1)) ?_ ?_ ?_).1 h
+    (fun x => x.val.1 ^ (x.val.2 + 1)) ?_ ?_ ?_).1 h
   · rintro ⟨⟨q, k⟩, hx⟩ ⟨⟨q', k'⟩, hy⟩ hxy
     simp only [mem_support, ppTerm] at hx hy hxy
     have hq : q.Prime := by by_contra h'; simp [h'] at hx

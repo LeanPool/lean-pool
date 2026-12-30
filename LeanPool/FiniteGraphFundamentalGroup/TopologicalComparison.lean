@@ -71,7 +71,7 @@ theorem graphCoverSymmetricFreeGroupoidMap_endpoint {root : V}
   | inl e =>
       exact e.property.symm
   | inr e =>
-      change z.2 = y.2 ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.1)
+      change z.2 = y.2 ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.val)
       simpa only [Groupoid.inv_eq_inv] using (IsIso.eq_comp_inv _).2 e.property
 
 theorem coverSymPathValue_endpoint {root : V} (x : graphCoverVertex root)
@@ -129,8 +129,8 @@ def coverSymEdgeLetter {root : V}
       (Quiver.symmetrifyQuiver (graphCoverVertex root)) a b) :
     Quiver.Total V × Bool := by
   cases e using Sum.casesOn with
-  | inl e => exact (⟨_, _, e.1⟩, true)
-  | inr e => exact (⟨_, _, e.1⟩, false)
+  | inl e => exact (⟨_, _, e.val⟩, true)
+  | inr e => exact (⟨_, _, e.val⟩, false)
 
 /-- The signed base-edge word represented by a path in the symmetric cover. -/
 def coverSymPathWord {root : V}
@@ -219,8 +219,8 @@ theorem coverSymEdgeLetter_cancel {root : V}
       | inl f => simp [coverSymEdgeLetter] at hbool
       | inr f =>
           have htot :
-              (⟨b.1, c.1, e.1⟩ : Quiver.Total V) =
-                ⟨b.1, a.1, f.1⟩ := by
+              (⟨b.1, c.1, e.val⟩ : Quiver.Total V) =
+                ⟨b.1, a.1, f.val⟩ := by
             simpa [coverSymEdgeLetter] using hbase
           have hstar := graphCoverStarEquiv_map_eq_of_total_eq
             b ⟨b, c, e⟩ ⟨b, a, f⟩ rfl rfl htot
@@ -234,8 +234,8 @@ theorem coverSymEdgeLetter_cancel {root : V}
       | inr f => simp [coverSymEdgeLetter] at hbool
       | inl f =>
           have htot :
-              (⟨c.1, b.1, e.1⟩ : Quiver.Total V) =
-                ⟨a.1, b.1, f.1⟩ := by
+              (⟨c.1, b.1, e.val⟩ : Quiver.Total V) =
+                ⟨a.1, b.1, f.val⟩ := by
             simpa [coverSymEdgeLetter] using hbase
           have hcostar := graphCoverCostarEquiv_map_eq_of_total_eq
             b ⟨c, b, e⟩ ⟨a, b, f⟩ rfl rfl htot
@@ -330,14 +330,14 @@ theorem coverFreeGroupMap_letter {root : V}
   | inl e =>
       rw [graphCoverSymmetricFreeGroupoidMap_map_pos]
       have h := graphFreeGroupoidToFreeGroup_map_pos
-        (V := V) (⟨_, _, e.1⟩ : Quiver.Total V)
+        (V := V) (⟨_, _, e.val⟩ : Quiver.Total V)
       exact h
   | inr e =>
       change singleObjHomValue ((graphFreeGroupoidToFreeGroup (V := V)).map
-        (Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.1))) = _
+        (Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.val))) = _
       rw [Groupoid.inv_eq_inv, Functor.map_inv, SingleObj.inv_as_inv]
       have h := graphFreeGroupoidToFreeGroup_map_pos
-        (V := V) (⟨_, _, e.1⟩ : Quiver.Total V)
+        (V := V) (⟨_, _, e.val⟩ : Quiver.Total V)
       exact congrArg (fun q => q⁻¹) h
 
 theorem coverFreeGroupValue_cons_letter {root : V}
@@ -406,8 +406,8 @@ theorem coverSymEdge_star_eq_of_letter_eq {root : V}
       cases f using Sum.casesOn with
       | inl f =>
           have htot :
-              (⟨a.1, b.1, e.1⟩ : Quiver.Total V) =
-                ⟨a.1, c.1, f.1⟩ := by
+              (⟨a.1, b.1, e.val⟩ : Quiver.Total V) =
+                ⟨a.1, c.1, f.val⟩ := by
             simpa [coverSymEdgeLetter] using congrArg Prod.fst h
           have hstar := graphCoverStarEquiv_map_eq_of_total_eq
             a ⟨a, b, e⟩ ⟨a, c, f⟩ rfl rfl htot
@@ -420,8 +420,8 @@ theorem coverSymEdge_star_eq_of_letter_eq {root : V}
       | inl f => simp [coverSymEdgeLetter] at h
       | inr f =>
           have htot :
-              (⟨b.1, a.1, e.1⟩ : Quiver.Total V) =
-                ⟨c.1, a.1, f.1⟩ := by
+              (⟨b.1, a.1, e.val⟩ : Quiver.Total V) =
+                ⟨c.1, a.1, f.val⟩ := by
             simpa [coverSymEdgeLetter] using congrArg Prod.fst h
           have hcostar := graphCoverCostarEquiv_map_eq_of_total_eq
             a ⟨b, a, e⟩ ⟨c, a, f⟩ rfl rfl htot
@@ -771,7 +771,7 @@ def graphCoverTreeEdgeBase {V : Type u} [Quiver.{u} V]
 def graphCoverTreeEdgeSign {V : Type u} [Quiver.{u} V]
     (root : V)
     (d : Quiver.Total (graphCoverSymmetricTree root)) : Bool := by
-  cases d.hom.1 using Sum.casesOn with
+  cases d.hom.val using Sum.casesOn with
   | inl _ => exact true
   | inr _ => exact false
 
@@ -802,12 +802,12 @@ theorem graphCoverTreeEdgeChoice_exists {V : Type u} [Quiver.{u} V]
 noncomputable def graphCoverTreeEdgeChoice {V : Type u} [Quiver.{u} V]
     (root : V) (e : Quiver.Total (graphCoverVertex root)) :
     Quiver.Total (graphCoverSymmetricTree root) :=
-  (Classical.choice (graphCoverTreeEdgeChoice_exists root e)).1
+  (Classical.choice (graphCoverTreeEdgeChoice_exists root e)).val
 
 theorem graphCoverTreeEdgeChoice_base {V : Type u} [Quiver.{u} V]
     (root : V) (e : Quiver.Total (graphCoverVertex root)) :
     graphCoverTreeEdgeBase root (graphCoverTreeEdgeChoice root e) = e :=
-  (Classical.choice (graphCoverTreeEdgeChoice_exists root e)).2
+  (Classical.choice (graphCoverTreeEdgeChoice_exists root e)).property
 
 /-- Forgets membership in the symmetric cover tree from a tree vertex. -/
 def graphCoverTreeVertexForget {V : Type u} [Quiver.{u} V]
@@ -1445,7 +1445,7 @@ theorem graphCombinatorialToTopological_surjective_of_path
   let cov := graphCoverRealizationProjection_isCovering root
   let e₀ := graphCoverRootFiberPoint root
   have h₀ : γ 0 = P (e₀ : graphCoverRealization root) := by
-    exact γ.source.trans e₀.2.symm
+    exact γ.source.trans e₀.property.symm
   let L := cov.liftPath γ.toContinuousMap (e₀ : graphCoverRealization root) h₀
   let z : graphCoverRealization root := L 1
   have hz : P z = graphVertex root := by
@@ -1484,7 +1484,7 @@ theorem graphCombinatorialToTopological_surjective_of_path
   have hclasses : Path.Homotopic.Quotient.mk Lpath =
       Path.Homotopic.Quotient.mk qtop := Quotient.sound hpaths
   have hstart : graphVertex root = P (graphVertex (graphCoverRootVertex root)) :=
-    e₀.2.symm
+    e₀.property.symm
   have hxP : P (graphVertex x) = graphVertex root := by
     calc
       P (graphVertex x) = P z := congrArg P hzx.symm
@@ -1614,7 +1614,7 @@ private theorem graphLoopLiftData_exists (root : V)
   have hendpoint : P (graphVertex x) = graphVertex root := by
     change graphVertex x.1 = graphVertex root
     exact congrArg graphVertex hx
-  have hbase_cast : base = ptop.cast e₀.2 hendpoint := by
+  have hbase_cast : base = ptop.cast e₀.property hendpoint := by
     dsimp [base, ptop]
     rw [hr_cast]
     have h1 := graphRealizationQuiverPath_cast (W := V)
@@ -1630,7 +1630,7 @@ private theorem graphLoopLiftData_exists (root : V)
     rfl
   have hclass :
       (Path.Homotopic.Quotient.mk lift).map ⟨P, cov.continuous⟩ =
-        (Path.Homotopic.Quotient.mk ptop).cast e₀.2 hendpoint := by
+        (Path.Homotopic.Quotient.mk ptop).cast e₀.property hendpoint := by
     rw [← Path.Homotopic.Quotient.mk_map, hmap, hbase_cast]
     rfl
   have hmonodromy :

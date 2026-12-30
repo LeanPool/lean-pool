@@ -152,7 +152,7 @@ theorem tendsto_eLpNorm_sub_of_tendsto_two_of_uniform_high
     liminf_le_of_frequently_le' <|
       (Eventually.of_forall fun i => hBbound (ns i)).frequently
   have hg : MemLp g r μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_pos (lt_of_lt_of_le zero_lt_one (le_trans hp hpr.le))]
     exact lt_of_le_of_lt (hFatou.trans hliminf) hB
   have hstrong := tendsto_eLpNorm_sub_of_tendsto_eLpNorm_two_of_uniform_high
     hp hpr hr hf hg ⟨B, hB, hBbound⟩ h2
@@ -173,7 +173,7 @@ theorem tendsto_eLpNorm_sub_of_tendsto_two_of_uniform_ten_thirds
   obtain ⟨B, hB, hBbound⟩ := hbound
   have hfhigh : ∀ n, MemLp (f n) (10 / 3 : ℝ≥0∞) μ := by
     intro n
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_pos (by norm_num)]
     exact lt_of_le_of_lt (hBbound n) hB
   obtain ⟨_hg, hconv⟩ := tendsto_eLpNorm_sub_of_tendsto_two_of_uniform_high
     hp hpr (ENNReal.div_ne_top ENNReal.ofNat_ne_top (by norm_num))

@@ -108,6 +108,21 @@ private theorem coordinate_product_transition_first_factor {Z H X : Type*}
   · change pr (C₂ (C₁.symm w)) = c₂ (c₁.symm (pr w))
     exact hchart₂.2.trans (congrArg c₂ hi)
 
+private theorem norm_le_adjoint_of_rightInverse
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+    (A C : V →L[ℝ] V) {D : ℝ} (h : A.comp C = ContinuousLinearMap.id ℝ V)
+    (hC : ‖C‖ ≤ D) (v : V) : ‖v‖ ≤ D * ‖A.adjoint v‖ := by
+  have hinv := congrArg ContinuousLinearMap.adjoint h
+  rw [ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.adjoint_id] at hinv
+  have hv := congrArg (fun L : V →L[ℝ] V ↦ L v) hinv
+  change C.adjoint (A.adjoint v) = v at hv
+  calc
+    ‖v‖ = ‖C.adjoint (A.adjoint v)‖ := congrArg norm hv.symm
+    _ ≤ ‖C.adjoint‖ * ‖A.adjoint v‖ := C.adjoint.le_opNorm _
+    _ ≤ D * ‖A.adjoint v‖ := by
+      rw [ContinuousLinearMap.adjoint.norm_map]
+      exact mul_le_mul_of_nonneg_right hC (norm_nonneg _)
+
 /-- The diagonal cotangent blocks have upper and inverse bounds on each compact window;
 the mixed block has an upper bound. -/
 theorem exists_associatedSphereProductChart_cotangent_block_bounds
@@ -259,27 +274,18 @@ theorem exists_associatedSphereProductChart_cotangent_block_bounds
       simpa only [hi, map_zero] using h
     change qr (F z (iny (qr (Fi z (iny η))))) = η
     rw [← hsplit _ hprZero, hfull, hqriny]
-  have hFcont : ContinuousOn F e.target := by
-    intro z hz
-    exact (((he.contDiffAt (e.open_source.mem_nhds (e.map_target hz))).fderiv_right
-      (m := ∞) (by simp)).continuousAt.comp
-        (hei.contDiffAt (e.open_target.mem_nhds hz)).continuousAt).continuousWithinAt
-  have hFicont : ContinuousOn Fi e.target := by
-    intro z hz
-    exact ((hei.contDiffAt (e.open_target.mem_nhds hz)).fderiv_right
-      (m := ∞) (by simp)).continuousAt.continuousWithinAt
-  have hAcont : ContinuousOn A e.target := by
-    intro z hz
-    have hc := (pr.contDiff.contDiffAt.comp z
-      (hei.contDiffAt (e.open_target.mem_nhds hz))).continuousAt
-    exact (((hf.contDiffAt (f.open_source.mem_nhds
-      (hbase (e.symm z) (e.map_target hz)).1)).fderiv_right
-        (m := ∞) (by simp)).continuousAt.comp
-          (f := fun z : H ↦ pr (e.symm z)) (x := z) hc).continuousWithinAt
-  have hAicont : ContinuousOn Ai e.target := by
-    intro z hz
-    exact (((hfi.contDiffAt (f.open_target.mem_nhds (htarget z hz).1)).fderiv_right
-      (m := ∞) (by simp)).continuousAt.comp pr.continuous.continuousAt).continuousWithinAt
+  have hFcont : ContinuousOn F e.target :=
+    (he.continuousOn_fderiv_of_isOpen e.open_source (by simp)).comp
+      e.continuousOn_invFun (fun _ hz ↦ e.map_target hz)
+  have hFicont : ContinuousOn Fi e.target :=
+    hei.continuousOn_fderiv_of_isOpen e.open_target (by simp)
+  have hAcont : ContinuousOn A e.target :=
+    (hf.continuousOn_fderiv_of_isOpen f.open_source (by simp)).comp
+      (pr.continuous.comp_continuousOn e.continuousOn_invFun)
+      (fun z hz ↦ (hbase (e.symm z) (e.map_target hz)).1)
+  have hAicont : ContinuousOn Ai e.target :=
+    (hfi.continuousOn_fderiv_of_isOpen f.open_target (by simp)).comp
+      pr.continuous.continuousOn (fun z hz ↦ (htarget z hz).1)
   have hBcont : ContinuousOn B e.target :=
     continuousOn_const.clm_comp (hFcont.clm_comp continuousOn_const)
   have hVcont : ContinuousOn V e.target :=
@@ -316,29 +322,9 @@ theorem exists_associatedSphereProductChart_cotangent_block_bounds
     ‖(B z).adjoint‖ ≤ D ∧ ‖(V z).adjoint‖ ≤ D ∧ ∀ η, ‖η‖ ≤ D * ‖(V z).adjoint η‖
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · simpa only [ContinuousLinearMap.adjoint.norm_map] using hbounds.1
-  · intro ξ
-    have hinv := congrArg ContinuousLinearMap.adjoint (hA z (hKe hz)).1
-    rw [ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.adjoint_id] at hinv
-    have hξ := congrArg (fun L : X →L[ℝ] X ↦ L ξ) hinv
-    change (Ai z).adjoint ((A z).adjoint ξ) = ξ at hξ
-    calc
-      ‖ξ‖ = ‖(Ai z).adjoint ((A z).adjoint ξ)‖ := congrArg norm hξ.symm
-      _ ≤ ‖(Ai z).adjoint‖ * ‖(A z).adjoint ξ‖ := ((Ai z).adjoint).le_opNorm _
-      _ ≤ D * ‖(A z).adjoint ξ‖ := by
-        rw [ContinuousLinearMap.adjoint.norm_map]
-        exact mul_le_mul_of_nonneg_right hbounds.2.1 (norm_nonneg _)
+  · exact norm_le_adjoint_of_rightInverse _ _ (hA z (hKe hz)).1 hbounds.2.1
   · simpa only [ContinuousLinearMap.adjoint.norm_map] using hbounds.2.2.1
   · simpa only [ContinuousLinearMap.adjoint.norm_map] using hbounds.2.2.2.1
-  · intro η
-    have hinv := congrArg ContinuousLinearMap.adjoint (hV z (hKe hz))
-    rw [ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.adjoint_id] at hinv
-    have hη := congrArg (fun L : Y →L[ℝ] Y ↦ L η) hinv
-    change (Vi z).adjoint ((V z).adjoint η) = η at hη
-    calc
-      ‖η‖ = ‖(Vi z).adjoint ((V z).adjoint η)‖ := congrArg norm hη.symm
-      _ ≤ ‖(Vi z).adjoint‖ * ‖(V z).adjoint η‖ := ((Vi z).adjoint).le_opNorm _
-      _ ≤ D * ‖(V z).adjoint η‖ := by
-        rw [ContinuousLinearMap.adjoint.norm_map]
-        exact mul_le_mul_of_nonneg_right hbounds.2.2.2.2 (norm_nonneg _)
+  · exact norm_le_adjoint_of_rightInverse _ _ (hV z (hKe hz)) hbounds.2.2.2.2
 
 end AtiyahSinger

@@ -27,7 +27,7 @@ theorem preserve_midpoint_in_layer {L : ℕ} (hL : 0 < L) {i : ℤ} {e : Edge 1}
   have hs := (inLayer_iff_mem_stripEdgeSet hL i e).mp he
   obtain ⟨e, heMem⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hu := hs.1 u (Sym2.mem_mk_left _ _)
     have hv := hs.1 v (Sym2.mem_mk_right _ _)
     have hsum (c : ℤ) (hc : c ∈ ({i * L, (i + 1) * L} : Set ℤ))

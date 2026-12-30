@@ -39,7 +39,7 @@ theorem measurable_clamp_of_cyclic (hw : IsCyclicPath w) :
     Measurable fun s : ℝ => w (max s 0) := by
   have hrc : ∀ s : ℝ≥0, ∀ᶠ u in 𝓝[≥] s, (fun r : ℝ≥0 => w r) u = (fun r : ℝ≥0 => w r) s := by
     intro s
-    have h := hw.rc (s : ℝ) s.2
+    have h := hw.rc (s : ℝ) s.val_nonneg
     have ht : Tendsto (fun u : ℝ≥0 => (u : ℝ)) (𝓝[≥] s) (𝓝[≥] (s : ℝ)) := by
       refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
       · exact (NNReal.continuous_coe.tendsto s).mono_left nhdsWithin_le_nhds

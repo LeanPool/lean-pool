@@ -74,15 +74,15 @@ theorem TimePartition.tendsto_cell_right {T : ℝ≥0} (p : ℕ → TimePartitio
   have hm : Tendsto (fun n => ((p n).mesh : ℝ)) atTop (𝓝 0) :=
     (NNReal.continuous_coe.tendsto 0).comp hmesh
   filter_upwards [hm.eventually_lt_const hε] with n hn
-  have hlow : (v.1 : ℝ) ≤ (((p n).point (k n).succ).1 : ℝ) := (hk n).2
+  have hlow : (v.val : ℝ) ≤ (((p n).point (k n).succ).val : ℝ) := (hk n).2
   rw [Subtype.dist_eq, NNReal.dist_eq, abs_of_nonneg (sub_nonneg.mpr hlow)]
   have hh := Finset.le_sup (s := Finset.univ)
-    (f := fun j : Fin (p n).count => ((p n).point j.succ).1 - ((p n).point j.castSucc).1)
+    (f := fun j : Fin (p n).count => ((p n).point j.succ).val - ((p n).point j.castSucc).val)
     (Finset.mem_univ (k n))
-  change (((p n).point (k n).succ).1 - ((p n).point (k n).castSucc).1 : ℝ≥0) ≤ (p n).mesh at hh
+  change (((p n).point (k n).succ).val - ((p n).point (k n).castSucc).val : ℝ≥0) ≤ (p n).mesh at hh
   have hc := NNReal.coe_le_coe.mpr hh
   rw [NNReal.coe_sub ((p n).monotone_point (Fin.castSucc_le_succ (k n)))] at hc
-  have hleft : ((((p n).point (k n).castSucc).1 : ℝ)) ≤ (v.1 : ℝ) := (hk n).1.le
+  have hleft : ((((p n).point (k n).castSucc).val : ℝ)) ≤ (v.val : ℝ) := (hk n).1.le
   linarith only [hc, hleft, hn]
 
 /-- Continuous real binary operations preserve convergence in probability
@@ -139,15 +139,15 @@ theorem TimePartition.tendsto_cell_left {T : ℝ≥0} (p : ℕ → TimePartition
   have hm : Tendsto (fun n => ((p n).mesh : ℝ)) atTop (𝓝 0) :=
     (NNReal.continuous_coe.tendsto 0).comp hmesh
   filter_upwards [hm.eventually_lt_const hε] with n hn
-  have hleft : ((((p n).point (k n).castSucc).1 : ℝ)) ≤ (v.1 : ℝ) := (hk n).1.le
+  have hleft : ((((p n).point (k n).castSucc).val : ℝ)) ≤ (v.val : ℝ) := (hk n).1.le
   rw [Subtype.dist_eq, NNReal.dist_eq, abs_of_nonpos (sub_nonpos.mpr hleft)]
   have hh := Finset.le_sup (s := Finset.univ)
-    (f := fun j : Fin (p n).count => ((p n).point j.succ).1 - ((p n).point j.castSucc).1)
+    (f := fun j : Fin (p n).count => ((p n).point j.succ).val - ((p n).point j.castSucc).val)
     (Finset.mem_univ (k n))
-  change (((p n).point (k n).succ).1 - ((p n).point (k n).castSucc).1 : ℝ≥0) ≤ (p n).mesh at hh
+  change (((p n).point (k n).succ).val - ((p n).point (k n).castSucc).val : ℝ≥0) ≤ (p n).mesh at hh
   have hc := NNReal.coe_le_coe.mpr hh
   rw [NNReal.coe_sub ((p n).monotone_point (Fin.castSucc_le_succ (k n)))] at hc
-  have hright : (v.1 : ℝ) ≤ (((p n).point (k n).succ).1 : ℝ) := (hk n).2
+  have hright : (v.val : ℝ) ≤ (((p n).point (k n).succ).val : ℝ) := (hk n).2
   linarith only [hc, hright, hn]
 
 /-- A continuous coefficient sampled at left endpoints still converges
@@ -196,16 +196,16 @@ theorem tendstoInMeasure_finite_evaluation {Ω K : Type*} [MeasurableSpace Ω]
     TendstoInMeasure P (fun n ω => X n (τ ω) ω) atTop (fun ω => Y (τ ω) ω) := by
   classical
   have hsel (Z : K → Ω → ℝ) (ω : Ω) :
-      (∑ r : {r // r ∈ grid}, {ω | τ ω = r.1}.indicator (Z r.1) ω) = Z (τ ω) ω := by
+      (∑ r : {r // r ∈ grid}, {ω | τ ω = r.val}.indicator (Z r.val) ω) = Z (τ ω) ω := by
     simp only [Set.indicator_apply, Set.mem_ofPred_eq]
     simpa only [Subtype.ext_iff] using
       Finset.sum_ite_eq_of_mem Finset.univ (⟨τ ω, hτ ω⟩ : {r // r ∈ grid})
-        (fun r => Z r.1 ω) (Finset.mem_univ _)
+        (fun r => Z r.val ω) (Finset.mem_univ _)
   have hsum := tendstoInMeasure_real_sum (κ := {r // r ∈ grid})
-    (fun r n => {ω | τ ω = r.1}.indicator (X n r.1))
-    (fun r => {ω | τ ω = r.1}.indicator (Y r.1))
-    (fun r n => (hmX n r.1).indicator (hmτ r.1 r.2))
-    (fun r => (hX r.1).indicator {ω | τ ω = r.1})
+    (fun r n => {ω | τ ω = r.val}.indicator (X n r.val))
+    (fun r => {ω | τ ω = r.val}.indicator (Y r.val))
+    (fun r n => (hmX n r.val).indicator (hmτ r.val r.property))
+    (fun r => (hX r.val).indicator {ω | τ ω = r.val})
   simpa only [hsel] using hsum
 
 end PathLaws

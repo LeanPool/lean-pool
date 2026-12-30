@@ -34,14 +34,14 @@ theorem powTransfer_offer_eq (n : ℕ) (I J : Finset ℤ) (g₁ g₂ f : ℤ →
 
 private theorem powTransfer_label_true {a b : ℤ} {ω : Config 1}
     {S T : Finset (Vertex 1)} {g h : Vertex 1 → ℝ} {e : Edge 1}
-    (hs : ∀ x ∈ e.1, offerTime a b ω S g x < offerTime a b ω T h x) :
+    (hs : ∀ x ∈ e.val, offerTime a b ω S g x < offerTime a b ω T h x) :
     edgeLabel a b ω S g T h e = true := by
   classical
   unfold edgeLabel
   apply decide_eq_true
   let D := fun x => min (offerTime a b ω S g x) (offerTime a b ω T h x)
-  have hm : ∃ x ∈ e.1, ∀ y ∈ e.1, D x ≤ D y := by
-    induction e.1 using Sym2.inductionOn with
+  have hm : ∃ x ∈ e.val, ∀ y ∈ e.val, D x ≤ D y := by
+    induction e.val using Sym2.inductionOn with
     | _ u v =>
       rcases le_total (D u) (D v) with huv | hvu
       · exact ⟨u, Sym2.mem_mk_left _ _, fun y hy =>
@@ -53,7 +53,7 @@ private theorem powTransfer_label_true {a b : ℤ} {ω : Config 1}
 
 theorem powTransfer_label_eq {a b : ℤ} {ω : Config 1} {S T : Finset (Vertex 1)}
     {g h : Vertex 1 → ℝ} {e : Edge 1} (move : Bool)
-    (hs : ∀ x ∈ e.1, if move then offerTime a b ω S g x < offerTime a b ω T h x
+    (hs : ∀ x ∈ e.val, if move then offerTime a b ω S g x < offerTime a b ω T h x
       else offerTime a b ω T h x < offerTime a b ω S g x) :
     edgeLabel a b ω S g T h e = move := by
   classical
@@ -66,8 +66,8 @@ theorem powTransfer_label_eq {a b : ℤ} {ω : Config 1} {S T : Finset (Vertex 1
 
 theorem powTransfer_label_witness {a b : ℤ} {ω : Config 1} {S T : Finset (Vertex 1)}
     {g h : Vertex 1 → ℝ} {e : Edge 1}
-    (hnt : ∀ x ∈ e.1, offerTime a b ω S g x ≠ offerTime a b ω T h x) :
-    ∃ x ∈ e.1, if edgeLabel a b ω S g T h e then offerTime a b ω S g x < offerTime a b ω T h x
+    (hnt : ∀ x ∈ e.val, offerTime a b ω S g x ≠ offerTime a b ω T h x) :
+    ∃ x ∈ e.val, if edgeLabel a b ω S g T h e then offerTime a b ω S g x < offerTime a b ω T h x
       else offerTime a b ω T h x < offerTime a b ω S g x := by
   classical
   cases hl : edgeLabel a b ω S g T h e with
@@ -92,17 +92,17 @@ private theorem powTransfer_shiftDest_injective (s : ℤ) (move : Bool) :
     s)).mapEdgeSet.injective
 
 theorem powTransfer_shiftDest_pair (s : ℤ) (move : Bool) {e : Edge 1} {u v : Vertex 1}
-    (he : e.1 = Sym2.mk u v) :
-    (shiftDest s move e).1 =
+    (he : e.val = Sym2.mk u v) :
+    (shiftDest s move e).val =
       Sym2.mk (u + (if move then vtx 0 s else 0)) (v + (if move then vtx 0 s else 0)) := by
   cases move
   · simpa only [shiftDest, Bool.false_eq_true, ite_false, add_zero] using he
-  · change Sym2.map (· + vtx 0 s) e.1 = Sym2.mk (u + vtx 0 s) (v + vtx 0 s)
+  · change Sym2.map (· + vtx 0 s) e.val = Sym2.mk (u + vtx 0 s) (v + vtx 0 s)
     rw [he]
     rfl
 
 theorem powTransfer_edgeExcess_eq (move : Bool) (m : ℕ) (ω ξ : Config 1)
-    {e : Edge 1} {u v : Vertex 1} (he : e.1 = Sym2.mk u v) :
+    {e : Edge 1} {u v : Vertex 1} (he : e.val = Sym2.mk u v) :
     powEdgeExcess move m ω ξ u v =
       ENNReal.ofReal ((ξ (shiftDest (-(m : ℤ)) move e) : ℝ) - ω e) := by
   classical
@@ -116,8 +116,8 @@ theorem powTransfer_edgeExcess_eq (move : Bool) (m : ℕ) (ω ξ : Config 1)
     · intro d' hd'
       exact ite_eq_right (fun h => hd' (Subtype.ext (h.2.trans hd.symm)))
   · intro e' he'
-    have hh : ∀ d' : Edge 1, ¬ (e'.1 = Sym2.mk u v ∧
-        d'.1 = Sym2.mk (u + (if move then vtx 0 (-(m : ℤ)) else 0))
+    have hh : ∀ d' : Edge 1, ¬ (e'.val = Sym2.mk u v ∧
+        d'.val = Sym2.mk (u + (if move then vtx 0 (-(m : ℤ)) else 0))
           (v + (if move then vtx 0 (-(m : ℤ)) else 0))) :=
       fun _ h => he' (Subtype.ext (h.1.trans he.symm))
     simp only [hh, ite_false, tsum_zero]

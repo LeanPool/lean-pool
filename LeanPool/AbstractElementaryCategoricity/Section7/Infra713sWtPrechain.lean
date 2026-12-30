@@ -56,14 +56,14 @@ variable {N : W.Object μ hμ}
 /-- `s` sits in `t` over `N`: a permitted arrow `s → t` commuting with the maps into `N`. -/
 def Le (s t : Over N) : Prop :=
   ∃ f : SystemArrow K S (W.asSystem hμ s.1) (W.asSystem hμ t.1),
-    W.permitted (X := s.1) (Y := t.1) f ∧ SystemArrow.comp f t.2.1 = s.2.1
+    W.permitted (X := s.1) (Y := t.1) f ∧ SystemArrow.comp f t.2.val = s.2.val
 
 /-- Maps into a stage are determined by their composite into `N` (vertex maps are embeddings). -/
 theorem arrow_eq (t : Over N) {X : W.Object μ hμ}
     (f f' : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ t.1))
-    (h : SystemArrow.comp f t.2.1 = SystemArrow.comp f' t.2.1) : f = f' := by
+    (h : SystemArrow.comp f t.2.val = SystemArrow.comp f' t.2.val) : f = f' := by
   apply SystemArrow.ext; intro v; ext x
-  exact (t.2.1.onVertex v).injective (DFunLike.congr_fun (congrArg (fun e => e.onVertex v) h) x)
+  exact (t.2.val.onVertex v).injective (DFunLike.congr_fun (congrArg (fun e => e.onVertex v) h) x)
 
 theorem comp_refl_left {X Y : SystemObject K S} (g : SystemArrow K S X Y) :
     SystemArrow.comp (SystemArrow.refl X) g = g := SystemArrow.ext fun _ => rfl
@@ -87,7 +87,7 @@ noncomputable def lmap {s t : Over N} (h : Le s t) :
 theorem lmap_arrow {s t : Over N} (h : Le s t) : W.permitted (X := s.1) (Y := t.1) (lmap h) :=
   (Classical.choose_spec h).1
 
-theorem lmap_spec {s t : Over N} (h : Le s t) : SystemArrow.comp (lmap h) t.2.1 = s.2.1 :=
+theorem lmap_spec {s t : Over N} (h : Le s t) : SystemArrow.comp (lmap h) t.2.val = s.2.val :=
   (Classical.choose_spec h).2
 
 theorem lmap_trans {s t r : Over N} (h1 : Le s t) (h2 : Le t r) (h3 : Le s r) :
@@ -106,7 +106,7 @@ structure LimOut {ι : Type u} [LinearOrder ι] (cf : ι → Over N)
   h : SystemArrow K S (W.asSystem hμ U) (W.asSystem hμ N)
   hh : W.permitted (X := U) (Y := N) h
   cov : ∀ v (x : ((W.asSystem hμ U).obj v).carrier), ∃ i y, (u i).onVertex v y = x
-  fac : ∀ i, SystemArrow.comp (u i) h = (cf i).2.1
+  fac : ∀ i, SystemArrow.comp (u i) h = (cf i).2.val
 
 theorem limOut_nonempty (hW : IsWorkingPackage W) {ι : Type u} [LinearOrder ι] [Nonempty ι]
     (cf : ι → Over N) (hch : ∀ i j, i ≤ j → Le (cf i) (cf j)) : Nonempty (LimOut cf hch) := by
@@ -114,7 +114,7 @@ theorem limOut_nonempty (hW : IsWorkingPackage W) {ι : Type u} [LinearOrder ι]
     (fun {i j} hij => lmap (hch i j hij)) (fun {i j} hij => lmap_arrow _)
     (fun {i j k} hij hjk v => congrArg (fun e => e.onVertex v)
       (lmap_trans (hch i j hij) (hch j k hjk) (hch i k (hij.trans hjk))))
-    (fun j => (cf j).2.1) (fun j => (cf j).2.2)
+    (fun j => (cf j).2.val) (fun j => (cf j).2.property)
     (fun {i j} hij v => congrArg (fun e => e.onVertex v) (lmap_spec (hch i j hij)))
   exact ⟨⟨U, u, hu, h, hh, hcov, fun i => SystemArrow.ext (hfac i)⟩⟩
 
@@ -154,7 +154,7 @@ theorem lim_cover (hW : IsWorkingPackage W) (s0 : Over N) {ι : Type u} [LinearO
     (hne : ∃ j, j < k) (hch : ∀ i j, i ≤ j → Le (cf i) (cf j)) (v : S.Vertex)
     (x : ((W.asSystem hμ t.1).obj v).carrier) :
     ∃ i y, ∀ f : SystemArrow K S (W.asSystem hμ (cf i).1) (W.asSystem hμ t.1),
-      SystemArrow.comp f t.2.1 = (cf i).2.1 → f.onVertex v y = x := by
+      SystemArrow.comp f t.2.val = (cf i).2.val → f.onVertex v y = x := by
   rw [limStage_eq hW s0 k cf hne hch] at ht
   subst ht
   obtain ⟨i, y, hy⟩ := (limOutOf hW k cf hne hch).cov v x
@@ -166,7 +166,8 @@ theorem lim_cover (hW : IsWorkingPackage W) (s0 : Over N) {ι : Type u} [LinearO
 /-- Same-object maps over `N` that factor the base map are vertexwise bijective. -/
 theorem bij_of_eq (s t : Over N) (ht : t = s)
     (f : SystemArrow K S (W.asSystem hμ s.1) (W.asSystem hμ t.1))
-    (hf : SystemArrow.comp f t.2.1 = s.2.1) (v : S.Vertex) : Function.Bijective (f.onVertex v) := by
+    (hf : SystemArrow.comp f t.2.val = s.2.val) (v : S.Vertex) :
+      Function.Bijective (f.onVertex v) := by
   subst ht
   rw [arrow_eq _ f (SystemArrow.refl _) (hf.trans (comp_refl_left _).symm)]
   exact ⟨fun a b h => h, fun b => ⟨b, rfl⟩⟩
@@ -195,13 +196,14 @@ structure SuccOut (s : Over L.host) (i : L.δ) where
   h : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ L.host)
   dom : AllDominated f hf (L.indexAt i) b
   hh : W.permitted (X := Y) (Y := L.host) h
-  comp : SystemArrow.comp f h = s.2.1
+  comp : SystemArrow.comp f h = s.2.val
   val : ∀ k, h.mapOcc (b k) = L.val i k
 
 include hS in
 theorem succOut_nonempty (s : Over L.host) (i : L.δ) : Nonempty (SuccOut L s i) := by
   have := L.finite_each i
-  obtain ⟨Y, f, hf, b, h, hd, hh, hc, hv⟩ := hS s.1 L.host s.2.1 s.2.2 (L.indexAt i) (L.val i)
+  obtain ⟨Y, f, hf, b, h, hd, hh, hc, hv⟩ :=
+    hS s.1 L.host s.2.val s.2.property (L.indexAt i) (L.val i)
   exact ⟨⟨Y, f, hf, b, h, hd, hh, hc, hv⟩⟩
 
 /-- The chosen successor output. -/
@@ -217,9 +219,9 @@ theorem le_succ (s : Over L.host) (i : L.δ) : Le s (succStage L hS s i) :=
 
 theorem succ_dom (s : Over L.host) (i : L.δ) (t : Over L.host) (ht : t = succStage L hS s i)
     (f : SystemArrow K S (W.asSystem hμ s.1) (W.asSystem hμ t.1))
-    (hf : W.permitted (X := s.1) (Y := t.1) f) (hfc : SystemArrow.comp f t.2.1 = s.2.1)
+    (hf : W.permitted (X := s.1) (Y := t.1) f) (hfc : SystemArrow.comp f t.2.val = s.2.val)
     (b : L.indexAt i → Occurrence K S (W.asSystem hμ t.1))
-    (hb : ∀ a, t.2.1.mapOcc (b a) = L.val i a) : AllDominated f hf (L.indexAt i) b := by
+    (hb : ∀ a, t.2.val.mapOcc (b a) = L.val i a) : AllDominated f hf (L.indexAt i) b := by
   subst ht
   have h1 : f = (succOut L hS s i).f :=
     arrow_eq (succStage L hS s i) _ _ (hfc.trans (succOut L hS s i).comp.symm)
@@ -229,7 +231,7 @@ theorem succ_dom (s : Over L.host) (i : L.δ) (t : Over L.host) (ht : t = succSt
   exact (succOut L hS s i).dom
 
 theorem succ_val (s : Over L.host) (i : L.δ) (t : Over L.host) (ht : t = succStage L hS s i)
-    (a : L.indexAt i) : ∃ o, t.2.1.mapOcc o = L.val i a := by
+    (a : L.indexAt i) : ∃ o, t.2.val.mapOcc o = L.val i a := by
   subst ht
   exact ⟨_, (succOut L hS s i).val a⟩
 
@@ -297,7 +299,7 @@ theorem c_succ {i : L.δ} {j : WithTop L.δ} (h : (i : WithTop L.δ) ⋖ j) :
     (sop_coe L hS i _)
 
 theorem val_mem (i : L.δ) (j : WithTop L.δ) (h : (i : WithTop L.δ) < j) (a : L.indexAt i) :
-    ∃ o, (c hW L hS j).2.1.mapOcc o = L.val i a := by
+    ∃ o, (c hW L hS j).2.val.mapOcc o = L.val i a := by
   have hne1 : Set.Nonempty {k : WithTop L.δ | (i : WithTop L.δ) < k} := ⟨j, h⟩
   let k1 := (wellFounded_lt (α := WithTop L.δ)).min {k | (i : WithTop L.δ) < k} hne1
   have hk1 : (i : WithTop L.δ) < k1 :=
@@ -328,19 +330,19 @@ noncomputable def preChain : TiedListPreChain L where
   continuous j hno hex v x := by
     have hk : ¬ IsMin j := not_isMin_iff.2 hex
     have hs : ¬ ∃ β, β ⋖ j := fun ⟨β, hβ⟩ => hno β hβ
-    obtain ⟨⟨i, hi⟩, y, hy⟩ := lim_cover hW (s0 L) j (fun j' => c hW L hS j'.1) (c hW L hS j)
+    obtain ⟨⟨i, hi⟩, y, hy⟩ := lim_cover hW (s0 L) j (fun j' => c hW L hS j'.val) (c hW L hS j)
       (infra_78_engine_lim_eq (s0 L) () (fun _ _ => ()) (sopF L hS) (lopF hW L) hk hs).1
       hex (fun a b h => c_le hW L hS a b h) v x
     exact ⟨i, hi, y, hy _ (lmap_spec _)⟩
   top := L.host
-  toTop := (c hW L hS ⊤).2.1
-  toTop_arrow := (c hW L hS ⊤).2.2
+  toTop := (c hW L hS ⊤).2.val
+  toTop_arrow := (c hW L hS ⊤).2.property
   listToTop := SystemArrow.refl _
   listToTop_arrow := W.structural_iso _ _ _ (W.isStructIso_refl _)
   comm_A v := congrArg (fun e => e.onVertex v) (lmap_spec (s0_le hW L hS ⊤))
   mark i j h a := Classical.choose (val_mem hW L hS i j h a)
   mark_step i j k hj hjk a := by
-    apply SystemArrow.mapOcc_injective (c hW L hS k).2.1
+    apply SystemArrow.mapOcc_injective (c hW L hS k).2.val
     rw [SystemArrow.mapOcc_of_comp_eq _ _ _
       (fun v => congrArg (fun e => e.onVertex v) (lmap_spec (c_le hW L hS j k hjk))),
       Classical.choose_spec (val_mem hW L hS i j hj a),

@@ -80,7 +80,7 @@ private theorem countable_components_meeting {Z : Type*} [TopologicalSpace Z]
     apply Rado.countable_of_pairwiseDisjoint_isOpen
     · rintro W ⟨U, hU, rfl⟩
       obtain ⟨z, hz, rfl⟩ := hcomp U hU
-      exact (hF.connectedComponentIn).preimage continuous_subtype_val
+      exact (hF.connectedComponentIn).preimage continuous_subtypeVal
     · rintro W ⟨U, hU, rfl⟩
       obtain ⟨x, hxU, hxU₀⟩ := hmeet U hU
       exact ⟨⟨x, hxU₀⟩, hxU⟩

@@ -318,12 +318,12 @@ theorem exists_scalarIdentityGoodTailJointWeightedGradientBoundConstant
       simpa only [localGradientCube] using
         Book.Ch03.publicCoeffField_ae_eq_openCubeSet
           (originCube d (q : ℤ)) a
-    have hsq := ENNReal.pow_le_pow_left (hBoundApprox k :
+    have hsq := pow_le_pow_left (hBoundApprox k :
       weightedGradNorm
           (a.coeffOn (originCube d (q : ℤ))).toCoeffField
           (localGradientCube d q)
           (finiteAffineGrowthApproximation a e q k).grad ≤
-        ENNReal.ofReal (B * euclideanNorm e)) (n := 2)
+        ENNReal.ofReal (B * euclideanNorm e)) 2
     have hBnonneg : 0 ≤ B * euclideanNorm e :=
       mul_nonneg hB.le (euclideanNorm_nonneg e)
     rw [← ENNReal.ofReal_pow hBnonneg] at hsq

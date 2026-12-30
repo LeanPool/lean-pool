@@ -38,7 +38,8 @@ lemma Parameters.norm_gal_vacuumRoot P s (σ : Gal(ℂ/K P)) : ‖σ (vacuumRoot
       [prod_phi_eq_norm]⟩)‖)]
     simpa [ideleAbs_toAdele, Finset.prod_pow, infinitePlace_apply_varpi, chiFin, Circle.norm_coe,
       ← InfinitePlace.apply, Finset.prod_nonneg, NeZero.ne, chiAdelic, field] using
-      (ideleAbs_eq_prod_of_v_eq_one (x := finIdeleIncl _ * star (finIdeleIncl _) * .map toAdele.1
+      (ideleAbs_eq_prod_of_v_eq_one (x := finIdeleIncl _ * star (finIdeleIncl _) *
+          .map toAdele.toMonoidHom
       (.mk0 _ (P.relDifferentGen_ne_zero s))) (by simpa using v_alpha_mul_relDifferentGen) :)
   all_goals first | positivity | exact div_nonneg (rootDiscr_pos _).le (sqrt_nonneg _)
 

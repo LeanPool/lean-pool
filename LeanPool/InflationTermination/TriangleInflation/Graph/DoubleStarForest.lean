@@ -128,8 +128,8 @@ theorem nbr_eq_or_big {a u c : V} (hau : G.Reachable u a) (hne : u ≠ a)
     · rw [hc1]; exact p.adj_getVert_succ (i := 1) hlt
     · intro h
       have h0 : p.getVert 0 = u := by simp
-      have := hp.getVert_injOn (x₁ := 0) (x₂ := 2) (by simp only [Set.mem_ofPred_eq]; omega)
-        (by simp only [Set.mem_ofPred_eq]; omega) (h0.trans h)
+      have := hp.getVert_injOn (x₁ := 0) (x₂ := 2) (by simp only [Set.mem_Iic]; omega)
+        (by simp only [Set.mem_Iic]; omega) (h0.trans h)
       omega
   · left
     have : p.length = 1 := by omega
@@ -218,16 +218,16 @@ theorem exists_centre (hac : G.IsAcyclic) (hdiam : ∀ u v : V, G.Reachable u v 
 /-! ### Incidence -/
 
 theorem mem_inc_iff {Γ : PairGraph} (v : Γ.V) (e : Γ.Edge) :
-    e ∈ Γ.inc v ↔ v ∈ (e.1 : Sym2 Γ.V) := by
+    e ∈ Γ.inc v ↔ v ∈ (e.val : Sym2 Γ.V) := by
   simp [PairGraph.inc]
 
-theorem edge_adj {Γ : PairGraph} {e : Γ.Edge} {p q : Γ.V} (h : e.1 = s(p, q)) : Γ.G.Adj p q := by
-  have h2 := e.2
+theorem edge_adj {Γ : PairGraph} {e : Γ.Edge} {p q : Γ.V} (h : e.val = s(p, q)) : Γ.G.Adj p q := by
+  have h2 := e.property
   rw [h] at h2
   simpa using h2
 
 theorem reach_of_mem_edge {Γ : PairGraph} {e : Γ.Edge} {v v' : Γ.V}
-    (h : v ∈ (e.1 : Sym2 Γ.V)) (h' : v' ∈ (e.1 : Sym2 Γ.V)) : Γ.G.Reachable v v' := by
+    (h : v ∈ (e.val : Sym2 Γ.V)) (h' : v' ∈ (e.val : Sym2 Γ.V)) : Γ.G.Reachable v v' := by
   obtain ⟨w, hw⟩ := Sym2.mem_iff_exists.mp h
   have hadj : Γ.G.Adj v w := edge_adj hw
   rw [hw, Sym2.mem_iff] at h'
@@ -379,7 +379,7 @@ theorem leafB_true {v : Γ.V} : C.leafB v = true ↔ v ≠ C.A v ∧ v ≠ C.B v
 theorem leafB_false {v : Γ.V} : C.leafB v = false ↔ (v = C.A v ∨ v = C.B v) := by
   simp only [leafB, decide_eq_false_iff_not, not_and_or, not_not]
 
-theorem edgeAt_val (v : Γ.V) : (C.edgeAt v).1 = s(v, C.mate v) := rfl
+theorem edgeAt_val (v : Γ.V) : (C.edgeAt v).val = s(v, C.mate v) := rfl
 
 theorem edgeAt_inc (v : Γ.V) : C.edgeAt v ∈ Γ.inc v := by
   rw [mem_inc_iff, edgeAt_val]

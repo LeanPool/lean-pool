@@ -12,7 +12,6 @@ public import Mathlib.Tactic.Basic
 public import Mathlib.Tactic.ToAdditive
 public import Mathlib.Tactic.ToDual
 import LeanPool.IsoGraph.ForMathlib.Array
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum.Abs
 import Mathlib.Tactic.NormNum.DivMod

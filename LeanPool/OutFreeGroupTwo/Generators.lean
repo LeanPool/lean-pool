@@ -6,7 +6,7 @@ Authors: Michel Hua
 module
 
 public import LeanPool.OutFreeGroupTwo.ReducedPairs
-public import TauCeti.GroupTheory.FreeGroup.Nielsen
+public import TauCeti.GroupTheory.FreeGroup.Nielsen.Basic
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Fintype.Fin

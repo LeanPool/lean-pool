@@ -239,9 +239,10 @@ private theorem reg_soft_window_width {g M s q : ℝ} (hg : 0 < g)
     nlinarith only [h₃, h₄, h₅]
   exact hMwidth
 
-/-- The soft mean and deficit bounds, conditional on the published upstream estimates. -/
-theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs
-    (h_reg_measure_low_le_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_reg_measure_low_le_of_atom_lt_half` in
+`reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs`. -/
+private abbrev RegMeasureLowLeOfAtomLtHalfInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : F {minWeight F} < 1 / 2)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -259,8 +260,12 @@ theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs
           P (regLowFailure μ t b s h (c₂ / q) (C * v * q)) ≤
             ENNReal.ofReal (C * Real.exp (-(c₁ * v))) ∧
           P (regLowTerminalFailure μ t b s h (c₂ / q) (C * v * q)) ≤
-            ENNReal.ofReal (C * Real.exp (-(c₁ * v)))))
-    (h_reg_flat_mean_fourth_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            ENNReal.ofReal (C * Real.exp (-(c₁ * v))))
+
+/-- The statement assumed as `h_reg_flat_mean_fourth_of_atom_lt_half` in
+`reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs`. -/
+private abbrev RegFlatMeanFourthOfAtomLtHalfInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : F {minWeight F} < 1 / 2)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -269,8 +274,12 @@ theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs
         ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℕ, N ≤ s → ∀ a a' x : ℤ, |a' - a| = s →
           let X := fun ω => (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal
           c * scaleR μ s t ≤ (∫ ω, X ω ∂P) ∧
-          (∫ ω, |X ω| ^ 4 ∂P) ≤ C * scaleR μ s t ^ 4)
-    (h_reg_tangent_connection_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+          (∫ ω, |X ω| ^ 4 ∂P) ≤ C * scaleR μ s t ^ 4
+
+/-- The statement assumed as `h_reg_tangent_connection_of_atom_lt_half` in
+`reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs`. -/
+private abbrev RegTangentConnectionOfAtomLtHalfInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : F {minWeight F} < 1 / 2)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -284,8 +293,12 @@ theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs
               |regTransverse t x y| ≤ θ * a * q ^ 2 ∧
               C * a ^ (1 / 10 : ℝ) * v ^ 2 * q <
                 (passageTime ω x y : ℝ) - regLinear μ t (deriv (slopeCost μ) t) x y} ≤
-            ENNReal.ofReal (C * Real.exp (-v)))
-    (h_int_scaleR_growth_and_isC1HolderOnCircle : ∀
+            ENNReal.ofReal (C * Real.exp (-v))
+
+/-- The statement assumed as `h_int_scaleR_growth_and_isC1HolderOnCircle` in
+`reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs`. -/
+private abbrev IntScaleRGrowthAndIsC1HolderOnCircleInput : Prop :=
+    ∀
       (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : F {minWeight F} < 1 / 2)
@@ -295,12 +308,11 @@ theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs
         ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
           c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
           scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The conclusion of `reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs`. -/
+private abbrev RegSoftMeanAndDeficitOfAtomLtHalfOfInputsConclusion
+    (P : Measure (Config 1)) (μ : PtNorm 1) : Prop :=
     ∃ a₀ M c C : ℝ, 0 < a₀ ∧ M > 2 * a₀ + 1 ∧ 0 < c ∧ 0 < C ∧
       ∃ (N : ℕ) (_hN : 2 ≤ N),
       ∀ t : ℝ, |t| ≤ 1 → ∀ (s : ℕ) (_hs : N ≤ s), ∀ h : ℝ, ∀ a a' : ℤ, |a' - a| = s →
@@ -315,7 +327,46 @@ theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs
         Integrable G P ∧ Integrable (fun ω => (G ω) ^ 2) P ∧
         Integrable (fun ω => Real.exp (c * Z ω)) P ∧
         c ≤ (∫ ω, G ω ∂P) ∧ (∫ ω, (G ω) ^ 2 ∂P) ≤ C ∧
-        (∫ ω, Real.exp (c * Z ω) ∂P) ≤ C := by
+        (∫ ω, Real.exp (c * Z ω) ∂P) ≤ C
+
+/-- Lengthening a segment by at most its own length at most doubles the scale `scaleR`. -/
+private theorem reg_soft_scaleR_add_le (μ : PtNorm 1) (t : ℝ) {s r : ℕ} (hs : 1 ≤ s) (hrs : r ≤ s)
+    (hq : 0 ≤ scaleR μ s t) : scaleR μ (s + r : ℕ) t ≤ 2 * scaleR μ s t := by
+  have hs₁ : (1 : ℝ) ≤ s := by exact_mod_cast hs
+  have hs₀ : (0 : ℝ) < s := zero_lt_one.trans_le hs₁
+  have hlen : (s : ℝ) ≤ (s + r : ℕ) := by exact_mod_cast (show s ≤ s + r by omega)
+  refine (scaleR_le_sqrt_mul μ hs₀ hlen t).trans
+    (mul_le_mul_of_nonneg_right ?_ hq)
+  apply Real.sqrt_le_iff.mpr ⟨by norm_num, (div_le_iff₀ hs₀).2 ?_⟩
+  push_cast
+  have hr' : (r : ℝ) ≤ s := by exact_mod_cast hrs
+  linarith only [hr', hs₁]
+
+/-- The configurations for which some strip connection to a nearby point is expensive. -/
+private theorem reg_soft_measurableSet_bad (μ : PtNorm 1) (t b h W c : ℝ) (a₀ a x₀ : ℤ) :
+    MeasurableSet {ω : Config 1 | ∃ x : ℤ, |regOffset t h a x| ≤ W ∧
+      c < (regStripCost μ t b a₀ a x₀ x ω).toReal} := by
+  rw [show {ω : Config 1 | ∃ x : ℤ, |regOffset t h a x| ≤ W ∧
+      c < (regStripCost μ t b a₀ a x₀ x ω).toReal} = ⋃ x : ℤ, {ω | |regOffset t h a x| ≤ W ∧
+      c < (regStripCost μ t b a₀ a x₀ x ω).toReal} by
+    ext ω
+    simp only [mem_ofPred_eq, mem_iUnion]]
+  exact MeasurableSet.iUnion fun x => (MeasurableSet.const _).inter
+    (measurableSet_lt measurable_const (regStripCost_measurable μ t b a₀ a x₀ x).ereal_toReal)
+
+/-- The proof of `reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs`, stated with names for its
+long hypotheses and its conclusion. -/
+private theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs_core
+    (h_reg_measure_low_le_of_atom_lt_half : RegMeasureLowLeOfAtomLtHalfInput)
+    (h_reg_flat_mean_fourth_of_atom_lt_half : RegFlatMeanFourthOfAtomLtHalfInput)
+    (h_reg_tangent_connection_of_atom_lt_half : RegTangentConnectionOfAtomLtHalfInput)
+    (h_int_scaleR_growth_and_isC1HolderOnCircle : IntScaleRGrowthAndIsC1HolderOnCircleInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    RegSoftMeanAndDeficitOfAtomLtHalfOfInputsConclusion P μ := by
+  unfold RegSoftMeanAndDeficitOfAtomLtHalfOfInputsConclusion
   obtain ⟨c₁, c₂, CL, hc₁, hc₂, hCL, hlow⟩ :=
     h_reg_measure_low_le_of_atom_lt_half F hexp hatom P hP μ hμ
   obtain ⟨a₀, A, d, B, ha₀, hA, hd, _, htail⟩ :=
@@ -406,12 +457,7 @@ theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs
   have hlen : (s : ℝ) ≤ (s + r : ℕ) := by exact_mod_cast (show s ≤ s + r by omega)
   have hsposR : (0 : ℝ) < s := zero_lt_one.trans_le hs₁R
   have hQQ : q ≤ QS := scaleR_mono μ hsposR hlen t
-  have hQQ₂ : QS ≤ 2 * q := by
-    refine (scaleR_le_sqrt_mul μ hsposR hlen t).trans (mul_le_mul_of_nonneg_right ?_ hq.le)
-    apply Real.sqrt_le_iff.mpr ⟨by norm_num, (div_le_iff₀ hsposR).2 ?_⟩
-    push_cast
-    have hr' : (r : ℝ) ≤ s := by exact_mod_cast hrs
-    linarith only [hr', hs₁R]
+  have hQQ₂ : QS ≤ 2 * q := reg_soft_scaleR_add_le μ t (by omega) hrs hq.le
   let X₀ := fun ω => q⁻¹ * (regFlat μ t b a a' x₀ ω).toReal
   let X := fun ω => q⁻¹ * (regFlat μ t b aₚ a' xₚ ω).toReal
   obtain ⟨_, hiX₀, hX₀⟩ := reg_soft_normalized_flat P μ t b a a' x₀ hq le_rfl
@@ -456,13 +502,7 @@ theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs
   let Bad := {ω | ∃ x : ℤ, |regOffset t h a x| ≤ W ∧
     (V + m / 8) * q < (regStripCost μ t b aₚ a xₚ x ω).toReal}
   let Far := {ω | L < G ω + Z ω}
-  have hmBad : MeasurableSet Bad := by
-    rw [show Bad = ⋃ x : ℤ, {ω | |regOffset t h a x| ≤ W ∧
-      (V + m / 8) * q < (regStripCost μ t b aₚ a xₚ x ω).toReal} by
-      ext ω
-      simp only [Bad, mem_ofPred_eq, mem_iUnion]]
-    exact MeasurableSet.iUnion fun x => (MeasurableSet.const _).inter
-      (measurableSet_lt measurable_const (regStripCost_measurable μ t b aₚ a xₚ x).ereal_toReal)
+  have hmBad : MeasurableSet Bad := reg_soft_measurableSet_bad μ t b h W _ aₚ a xₚ
   have hmFar : MeasurableSet Far := measurableSet_lt measurable_const (hmG.add hmZ)
   obtain ⟨hlog, hdecay, hwindow⟩ := herr s r hrR hr₂ hrs
   have hlog' := hlog.trans (mul_le_mul_of_nonneg_left hqgrow (by positivity : 0 ≤ m / 8))
@@ -515,6 +555,87 @@ theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs
       (hexpm.trans (le_max_right _ _))⟩
   filter_upwards [hopt, hfinZ] with ω ⟨hb, ht, hn, hle, _⟩ hf
   exact ⟨hb, ht, hf, hn, hle⟩
+
+/-- The soft mean and deficit bounds, conditional on the published upstream estimates. -/
+theorem reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs
+    (h_reg_measure_low_le_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : F {minWeight F} < 1 / 2)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ c₁ c₂ C : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ 0 < C ∧
+        ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℕ, 1 ≤ s → ∀ h : ℝ,
+        let b := deriv (slopeCost μ) t
+        let q := scaleR μ s t
+        (∀ k : ℕ, 1 ≤ k → k ≤ s →
+          P (regLowFailure μ t b s h (c₂ / q) (C * k * scaleR μ ((s : ℝ) / k) t)) ≤
+            ENNReal.ofReal (C * Real.exp (-(c₁ * k))) ∧
+          P (regLowTerminalFailure μ t b s h (c₂ / q) (C * k * scaleR μ ((s : ℝ) / k) t)) ≤
+            ENNReal.ofReal (C * Real.exp (-(c₁ * k)))) ∧
+        (∀ v : ℝ, 1 ≤ v →
+          P (regLowFailure μ t b s h (c₂ / q) (C * v * q)) ≤
+            ENNReal.ofReal (C * Real.exp (-(c₁ * v))) ∧
+          P (regLowTerminalFailure μ t b s h (c₂ / q) (C * v * q)) ≤
+            ENNReal.ofReal (C * Real.exp (-(c₁ * v)))))
+    (h_reg_flat_mean_fourth_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : F {minWeight F} < 1 / 2)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N : ℕ, 2 ≤ N ∧
+        ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℕ, N ≤ s → ∀ a a' x : ℤ, |a' - a| = s →
+          let X := fun ω => (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal
+          c * scaleR μ s t ≤ (∫ ω, X ω ∂P) ∧
+          (∫ ω, |X ω| ^ 4 ∂P) ≤ C * scaleR μ s t ^ 4)
+    (h_reg_tangent_connection_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : F {minWeight F} < 1 / 2)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 / 4 ∧ 0 < C ∧
+        ∀ a : ℝ, 0 < a → a ≤ 1 → ∃ N : ℕ, 2 ≤ N ∧
+          ∀ (m : ℕ), N ≤ m → ∀ t : ℝ, |t| ≤ 1 → ∀ x : Vertex 1, ∀ v : ℝ, 1 ≤ v →
+            let q := scaleR μ m t
+            P {ω | ∃ y : Vertex 1,
+              |((y.1 : ℝ) - (x.1 : ℝ)) - a * (m : ℝ)| ≤ θ * a * m ∧
+              |regTransverse t x y| ≤ θ * a * q ^ 2 ∧
+              C * a ^ (1 / 10 : ℝ) * v ^ 2 * q <
+                (passageTime ω x y : ℝ) - regLinear μ t (deriv (slopeCost μ) t) x y} ≤
+            ENNReal.ofReal (C * Real.exp (-v)))
+    (h_int_scaleR_growth_and_isC1HolderOnCircle : ∀
+      (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : F {minWeight F} < 1 / 2)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      IsC1HolderOnCircle μ (1 / 2) ∧
+        ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+          c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+          scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ a₀ M c C : ℝ, 0 < a₀ ∧ M > 2 * a₀ + 1 ∧ 0 < c ∧ 0 < C ∧
+      ∃ (N : ℕ) (_hN : 2 ≤ N),
+      ∀ t : ℝ, |t| ≤ 1 → ∀ (s : ℕ) (_hs : N ≤ s), ∀ h : ℝ, ∀ a a' : ℤ, |a' - a| = s →
+        let b := deriv (slopeCost μ) t
+        let q := scaleR μ s t
+        let hq : 0 < q := (Provider.scaleR_spec μ (by exact_mod_cast (show 0 < s by omega)) t).1
+        let G := fun ω => (regSoft μ t b M h q hq a a' ω).toReal
+        let Z := fun ω => (regDeficit μ t b a₀ h q hq a a' ω).toReal
+        (∀ᵐ ω ∂P,
+          ⊥ < regSoft μ t b M h q hq a a' ω ∧ regSoft μ t b M h q hq a a' ω < ⊤ ∧
+          regDeficit μ t b a₀ h q hq a a' ω < ⊤ ∧ 0 ≤ Z ω ∧ -Z ω ≤ G ω) ∧
+        Integrable G P ∧ Integrable (fun ω => (G ω) ^ 2) P ∧
+        Integrable (fun ω => Real.exp (c * Z ω)) P ∧
+        c ≤ (∫ ω, G ω ∂P) ∧ (∫ ω, (G ω) ^ 2 ∂P) ≤ C ∧
+        (∫ ω, Real.exp (c * Z ω) ∂P) ≤ C :=
+  reg_soft_mean_and_deficit_of_atom_lt_half_of_inputs_core h_reg_measure_low_le_of_atom_lt_half
+    h_reg_flat_mean_fourth_of_atom_lt_half h_reg_tangent_connection_of_atom_lt_half
+    h_int_scaleR_growth_and_isC1HolderOnCircle F hexp hatom P hP μ hμ
 
 /-- The soft cost is measurable as a function of the restricted strip field. -/
 theorem exists_regSoft_measurable_eq_comp (μ : PtNorm 1) (t b M h q : ℝ)

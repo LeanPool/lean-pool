@@ -81,16 +81,17 @@ noncomputable def kerScaledCoords (hf : f.Monic) (hdeg : 0 < f.natDegree)
     (hsq : Squarefree (u.map (residue O))) (hram : IsUniformizer π p e)
     (c : (redJHom (K := FractionRing O) (f := f) hf hdeg).ker) : Fin n → O :=
   fun j ↦ (hram.mem_iff.mp
-    ((reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).2 j)).choose
+    ((reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).property j)).choose
 
 theorem kerScaledCoords_spec (hf : f.Monic) (hdeg : 0 < f.natDegree)
     (hfdeg : (f.map (algebraMap O (FractionRing O))).natDegree = 2 * n + 1)
     (hsq : Squarefree (u.map (residue O))) (hram : IsUniformizer π p e)
     (c : (redJHom (K := FractionRing O) (f := f) hf hdeg).ker) (j : Fin n) :
     π * kerScaledCoords hu hne hv hw hbez hf hdeg hfdeg hsq hram c j
-      = (reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).1 j :=
+      = (reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).val j :=
   (hram.mem_iff.mp
-    ((reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).2 j)).choose_spec.symm
+    ((reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).property
+        j)).choose_spec.symm
 
 /-- **The abelian logarithm on the kernel of reduction** (blueprint `def:Lam`), in the
 `π`-scaled coordinates of `thm:log-iso`: `Λ(c) = (evalT y (HL i))ᵢ` where `y` is the
@@ -126,30 +127,30 @@ theorem J1_equiv_polydisk_mul (hf : f.Monic) (hdeg : 0 < f.natDegree)
     (hunit : ∀ i j, i ≠ j → IsUnit (a i - a j))
     (hd : IsFtauFoldCerts A a b hu hne hv hw hbez d)
     (c₁ c₂ : (redJHom (K := FractionRing O) (f := f) hf hdeg).ker) :
-    (reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq (c₁ * c₂)).1
+    (reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq (c₁ * c₂)).val
       = fun j ↦ MvPSeries.eval
-          (Sum.elim (reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c₁).1
-            (reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c₂).1)
+          (Sum.elim (reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c₁).val
+            (reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq c₂).val)
           (FtauFold A a b hu hne hv hw hbez d j) := by
   set E := reductionKernelEquivPolydisk hu hne hv hw hbez hf hdeg hfdeg hsq
-  have hx : ∀ s, Sum.elim (E c₁).1 (E c₂).1 s ∈ maximalIdeal O := fun s ↦ by
+  have hx : ∀ s, Sum.elim (E c₁).val (E c₂).val s ∈ maximalIdeal O := fun s ↦ by
     cases s with
-    | inl s => exact (E c₁).2 s
-    | inr s => exact (E c₂).2 s
+    | inl s => exact (E c₁).property s
+    | inr s => exact (E c₂).property s
   have hfdegO : f.natDegree = 2 * n + 1 :=
     (hf.natDegree_map (algebraMap O (FractionRing O))).symm.trans hfdeg
-  have he : ∀ j, MvPSeries.eval (Sum.elim (E c₁).1 (E c₂).1)
+  have he : ∀ j, MvPSeries.eval (Sum.elim (E c₁).val (E c₂).val)
       (FtauFold A a b hu hne hv hw hbez d j) ∈ maximalIdeal O := fun j ↦
     eval_FtauFold_mem hu hne hv hw hbez hf hfdegO hroot hcc ha hbv hd hx j
   have hptk : ∀ c, polydiskToKer hu hne hv hw hbez hf hdeg hsq (E c) = c := fun c ↦
     (Equiv.ofBijective _
       (polydiskToKer_bijective hu hne hv hw hbez hf hdeg hfdeg hsq)).apply_symm_apply c
   have hprod : polydiskToKer hu hne hv hw hbez hf hdeg hsq
-      ⟨fun j ↦ MvPSeries.eval (Sum.elim (E c₁).1 (E c₂).1)
+      ⟨fun j ↦ MvPSeries.eval (Sum.elim (E c₁).val (E c₂).val)
         (FtauFold A a b hu hne hv hw hbez d j), he⟩ = c₁ * c₂ := by
     rw [polydiskToKer_eval_FtauFold hu hne hv hw hbez hf hdeg hfdegO hsq hroot hcc ha hbv
-      hd hsplit hunit (E c₁).2 (E c₂).2 rfl he, hptk c₁, hptk c₂]
-  have hEeq : E (c₁ * c₂) = ⟨fun j ↦ MvPSeries.eval (Sum.elim (E c₁).1 (E c₂).1)
+      hd hsplit hunit (E c₁).property (E c₂).property rfl he, hptk c₁, hptk c₂]
+  have hEeq : E (c₁ * c₂) = ⟨fun j ↦ MvPSeries.eval (Sum.elim (E c₁).val (E c₂).val)
       (FtauFold A a b hu hne hv hw hbez d j), he⟩ :=
     (congrArg E hprod).symm.trans ((Equiv.ofBijective _
       (polydiskToKer_bijective hu hne hv hw hbez hf hdeg hfdeg hsq)).symm_apply_apply _)
@@ -181,10 +182,10 @@ theorem Lam_add (hf : f.Monic) (hdeg : 0 < f.natDegree)
   set y₁ := kerScaledCoords hu hne hv hw hbez hf hdeg hfdeg hsq hram c₁ with hy₁
   set y₂ := kerScaledCoords hu hne hv hw hbez hf hdeg hfdeg hsq hram c₂ with hy₂
   set y₁₂ := kerScaledCoords hu hne hv hw hbez hf hdeg hfdeg hsq hram (c₁ * c₂) with hy₁₂
-  have hx : ∀ s, Sum.elim (E c₁).1 (E c₂).1 s ∈ maximalIdeal O := fun s ↦ by
+  have hx : ∀ s, Sum.elim (E c₁).val (E c₂).val s ∈ maximalIdeal O := fun s ↦ by
     cases s with
-    | inl s => exact (E c₁).2 s
-    | inr s => exact (E c₂).2 s
+    | inl s => exact (E c₁).property s
+    | inr s => exact (E c₂).property s
   -- the scaled coordinates of the product are the scaled `F_τ`-sum
   have hFΦ : Φ.F = FtauFold A a b hu hne hv hw hbez d := rfl
   have hyprod : y₁₂ = fun j ↦ evalT (Sum.elim y₁ y₂) (Φ.scaledF π j) := by
@@ -192,7 +193,7 @@ theorem Lam_add (hf : f.Monic) (hdeg : 0 < f.natDegree)
     refine mul_left_cancel₀ hram.ne_zero_of_charZero_fractionRing ?_
     rw [hy₁₂, kerScaledCoords_spec hu hne hv hw hbez hf hdeg hfdeg hsq hram (c₁ * c₂) j,
       ← hE, hcoords, Φ.mul_evalT_scaledF hram.mem (Sum.elim y₁ y₂) j, hFΦ]
-    have hfam : (fun s ↦ π * Sum.elim y₁ y₂ s) = Sum.elim (E c₁).1 (E c₂).1 := by
+    have hfam : (fun s ↦ π * Sum.elim y₁ y₂ s) = Sum.elim (E c₁).val (E c₂).val := by
       funext s
       cases s with
       | inl s =>

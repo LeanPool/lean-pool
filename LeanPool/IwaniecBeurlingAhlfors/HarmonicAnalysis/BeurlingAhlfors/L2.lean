@@ -75,8 +75,8 @@ private lemma bl2_eLpNorm_fourier (f : 𝓢(ℂ, ℂ)) :
     eLpNorm (𝓕 (f : ℂ → ℂ)) 2 volume = eLpNorm (f : ℂ → ℂ) 2 volume := by
   have h : ‖(𝓕 f).toLp 2 volume‖ = ‖f.toLp 2 volume‖ := SchwartzMap.norm_fourier_toL2_eq f
   rw [SchwartzMap.norm_toLp, SchwartzMap.norm_toLp] at h
-  have h' := (ENNReal.toReal_eq_toReal_iff' ((𝓕 f).memLp 2 volume).eLpNorm_ne_top
-    (f.memLp 2 volume).eLpNorm_ne_top).1 h
+  have h' := (ENNReal.toReal_eq_toReal_iff' ((𝓕 f).eLpNorm_lt_top 2 volume).ne
+    (f.eLpNorm_lt_top 2 volume).ne).1 h
   rwa [SchwartzMap.fourier_coe] at h'
 
 /-- `‖∂U‖₂ = ‖∂_zbar U‖₂` for Schwartz `U`: on the Fourier side, `|π i (conj ξ)| = |π i ξ|`. -/
@@ -105,7 +105,8 @@ theorem beurlingPowNorm_one_two_le : beurlingPowNorm 1 2 ≤ 1 := by
 
 /-- `𝓑 f ∈ L²` for Schwartz `f`. -/
 theorem memLp_beurlingPow_one_two (f : 𝓢(ℂ, ℂ)) : MemLp (beurlingPow 1 f) 2 volume := by
-  have h := memLp_fourierMultiplier (m := fun ξ => beurlingSymbol ξ ^ 1) (p := 2)
+  have h := memLp_fourierMultiplier_of_ne_zero (m := fun ξ => beurlingSymbol ξ ^ 1) (p := 2)
+    (by norm_num)
     (beurlingPowNorm_one_two_le.trans_lt ENNReal.one_lt_top).ne f
   rwa [ENNReal.ofReal_ofNat] at h
 
@@ -125,7 +126,8 @@ theorem beurlingL2_toLp (f : 𝓢(ℂ, ℂ)) :
     dsimp only [product]
     rw [SchwartzMap.toLp_fourier_eq]
     filter_upwards [Lp.coeFn_lpSMul (r := 2) TauCeti.beurlingSymbolLinf ((𝓕 f).toLp 2),
-      TauCeti.coeFn_beurlingSymbolLinf, (𝓕 f).coeFn_toLp 2] with ξ hmul hsymbol hfourier
+      TauCeti.coeFn_beurlingSymbolLinf,
+      (𝓕 f).coeFn_toLp (p := 2) two_ne_zero] with ξ hmul hsymbol hfourier
     rw [hmul, Pi.smul_apply', hsymbol, hfourier, SchwartzMap.fourier_coe]
     by_cases hξ : ξ = 0
     · simp [hξ, TauCeti.beurlingSymbol_zero, beurlingSymbol]
@@ -267,7 +269,7 @@ theorem eLpNorm_beurlingL2_le {p : ℝ} (hp : 1 ≤ p) (u : Lp ℂ 2 (volume : M
   have hL2 : Tendsto (fun n => (φ n).toLp 2 volume) atTop (𝓝 u) := by
     rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm']
     refine hφ2.congr fun n => eLpNorm_congr_ae ?_
-    filter_upwards [(φ n).coeFn_toLp 2 volume] with x hx
+    filter_upwards [(φ n).coeFn_toLp (p := 2) two_ne_zero volume] with x hx
     simp [hx]
   have hB : Tendsto (fun n => beurlingL2 ((φ n).toLp 2 volume)) atTop (𝓝 (beurlingL2 u)) :=
     (beurlingL2.continuous.tendsto u).comp hL2
@@ -387,7 +389,7 @@ theorem beurlingL2_dzbar {g : ℂ → ℂ} {Dg : ℂ → ℂ →L[ℝ] ℂ} (hgc
     rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm]
     refine (tendsto_eLpNorm_convolution_sub bl2_tendsto_rOut one_le_two ENNReal.ofNat_ne_top
       (memLp_dzbarPart hDg)).congr fun n => eLpNorm_congr_ae ?_
-    filter_upwards [(dzbarCLM (G n)).coeFn_toLp 2 volume] with x hx
+    filter_upwards [(dzbarCLM (G n)).coeFn_toLp (p := 2) two_ne_zero volume] with x hx
     rw [Pi.sub_apply, Pi.sub_apply, hx, hdzbar]
   -- `𝓑 (∂_zbar g_n) = ∂g_n → ∂g` in `L²`
   have h2 : Tendsto (fun n => beurlingL2 ((dzbarCLM (G n)).toLp 2 volume)) atTop

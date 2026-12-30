@@ -49,13 +49,13 @@ private lemma choose_reps {α β : Type} (key : α → β) (keys : Finset β)
   classical
   let keys' := keys.filter (· ∈ Set.range key)
   have hmax (i : {i // i ∈ keys'}) :
-      ∃ b, key b = i.1 ∧ ∀ a, key a = i.1 → w a ≤ 2*w b := by
-    let values := w '' {a | key a = i.1}
+      ∃ b, key b = i.val ∧ ∀ a, key a = i.val → w a ≤ 2*w b := by
+    let values := w '' {a | key a = i.val}
     have hb : BddAbove values := by
       refine ⟨1, ?_⟩
       rintro _ ⟨a, _, rfl⟩
       exact (hw a).2
-    obtain ⟨a, ha⟩ := (Finset.mem_filter.mp i.2).2
+    obtain ⟨a, ha⟩ := (Finset.mem_filter.mp i.property).2
     have hmem : w a ∈ values := ⟨a,ha,rfl⟩
     have hpos : 0 < sSup values := lt_of_lt_of_le (hw a).1 (le_csSup hb hmem)
     obtain ⟨_, ⟨b, he, rfl⟩, hb'⟩ :=

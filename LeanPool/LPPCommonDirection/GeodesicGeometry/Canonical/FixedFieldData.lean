@@ -58,7 +58,7 @@ theorem directionalTiltIndex_eq_at_differentiable
     (hIndex : ∀ ξ sign,
       (ι ξ sign).val = (oneSidedSupportTilt μ g hShape ξ sign).val)
     (ξ : InteriorDirection)
-    (hDiff : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.1)) :
+    (hDiff : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.val)) :
     ι ξ false = ι ξ true := by
   apply directionalTiltIndex_eq_of_equal_support_tilts μ g hShape ι hIndex ξ ξ false true
   exact oneSidedSupportTilt_eq_of_differentiable μ g hShape ξ hDiff
@@ -93,8 +93,8 @@ theorem directionalBusemannField_eq_at_differentiable_contact
     (hIndex : ∀ ξ sign,
       (ι ξ sign).val = (oneSidedSupportTilt μ g hShape ξ sign).val)
     (ξ η : InteriorDirection)
-    (hDiffξ : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.1))
-    (hDiffη : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion η.1))
+    (hDiffξ : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.val))
+    (hDiffη : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion η.val))
     (hContact : η ∈ supportFace g (oneSidedSupportTilt μ g hShape ξ false) ∨
       η ∈ supportFace g (oneSidedSupportTilt μ g hShape ξ true)) :
     ∀ sign x y ω,
@@ -130,7 +130,7 @@ theorem ae_directionalBusemannField_eq_at_differentiable
     (hIndex : ∀ ξ sign,
       (ι ξ sign).val = (oneSidedSupportTilt μ g hShape ξ sign).val)
     (ξ : InteriorDirection)
-    (hDiff : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.1)) :
+    (hDiff : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.val)) :
     ∀ᵐ ω ∂environmentLaw μ, ∀ x y,
       directionalBusemannField Bm Bp ι ξ true x y ω =
         directionalBusemannField Bm Bp ι ξ false x y ω := by

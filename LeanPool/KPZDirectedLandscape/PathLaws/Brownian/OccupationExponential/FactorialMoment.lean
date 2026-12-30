@@ -201,7 +201,7 @@ theorem brownian_ordered_moment_le
   let := hB.probability
   let μ := occupationTimeMeasure T
   let F : Filtration (Iic T) mΩ :=
-    ⟨fun u => ℱ u.1, fun _ _ h => ℱ.mono h, fun u => ℱ.le u.1⟩
+    ⟨fun u => ℱ u.val, fun _ _ h => ℱ.mono h, fun u => ℱ.le u.val⟩
   -- The measurable version agrees with the entire original path on one full event.
   have hm (u : Iic T) : Measurable (fun ω => d + B u ω 0) :=
     measurable_const.add ((by fun_prop : Measurable fun z : EuclideanSpace ℝ (Fin 1) => z 0).comp

@@ -49,7 +49,7 @@ theorem measurable_partialOutput [Finite α]
     funext x
     exact partialOutput_eq_totalOutput M a x
   rw [he]
-  exact (measurable_totalOutput M a).comp measurable_subtype_coe
+  exact (measurable_totalOutput M a).comp measurable_subtypeVal
 
 /-- Partial inverse image: an input belongs only if an infinite output exists. -/
 def selectedPreimage (M : Selector α Q) (s : Set (ℕ → α)) : Set (ℕ → α) :=

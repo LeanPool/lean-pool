@@ -40,19 +40,19 @@ variable {K L M : Type*} [Field K] [Field L] [Field M]
 def equiv : RZ K ≃ ValuationSubring K := ⟨ring, mk, fun _ => rfl, fun _ => rfl⟩
 
 /-- The set `|x| ≤ 1`. -/
-def basic (x : K) : Set (RZ K) := {v | x ∈ v.1}
+def basic (x : K) : Set (RZ K) := {v | x ∈ v.ring}
 
 instance : TopologicalSpace (RZ K) := generateFrom (range basic)
 
-@[simp] theorem mem_basic {v : RZ K} {x : K} : v ∈ basic x ↔ x ∈ v.1 := Iff.rfl
+@[simp] theorem mem_basic {v : RZ K} {x : K} : v ∈ basic x ↔ x ∈ v.ring := Iff.rfl
 
 theorem isOpen_basic (x : K) : IsOpen (basic x) :=
   isOpen_generateFrom_of_mem (mem_range_self _)
 
 /-- Relative Riemann–Zariski space: valuation rings containing `S`. -/
-def over (S : Set K) : Set (RZ K) := {v | S ⊆ v.1}
+def over (S : Set K) : Set (RZ K) := {v | S ⊆ v.ring}
 
-theorem mem_over {S : Set K} {v : RZ K} : v ∈ over S ↔ S ⊆ v.1 := Iff.rfl
+theorem mem_over {S : Set K} {v : RZ K} : v ∈ over S ↔ S ⊆ v.ring := Iff.rfl
 
 theorem subbasis :
     (instTopologicalSpace : TopologicalSpace (RZ K)) = generateFrom (range basic) := rfl
@@ -61,7 +61,7 @@ theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → RZ K} :
     Continuous f ↔ ∀ x, IsOpen (f ⁻¹' basic x) := by
   rw [subbasis, continuous_generateFrom_iff, forall_mem_range]
 
-theorem specializes_iff {v w : RZ K} : v ⤳ w ↔ w.1 ≤ v.1 := by
+theorem specializes_iff {v w : RZ K} : v ⤳ w ↔ w.ring ≤ v.ring := by
   rw [specializes_iff_subbasis subbasis, forall_mem_range]
   exact ⟨fun h x hx => h x hx, fun h _ hx => h hx⟩
 
@@ -70,23 +70,25 @@ instance : T0Space (RZ K) := (t0Space_iff_inseparable _).mpr fun _ _ h =>
     (specializes_iff.mp h.specializes))
 
 theorem basic_union_inv (x : K) : basic x ∪ basic (x⁻¹) = univ :=
-  eq_univ_of_forall fun v => v.1.mem_or_inv_mem x
+  eq_univ_of_forall fun v => v.ring.mem_or_inv_mem x
 
 private theorem ufp (u : Ultrafilter (RZ K)) :
     ∃ v, ∀ s ∈ range basic, v ∈ s ↔ s ∈ u := by
   let V : ValuationSubring K :=
-    { carrier := {x | ∀ᶠ (v : RZ K) in u, x ∈ v.1}
-      zero_mem' := show ∀ᶠ (v : RZ K) in u, (0 : K) ∈ v.1 from .of_forall fun v => v.1.zero_mem
-      one_mem' := show ∀ᶠ (v : RZ K) in u, (1 : K) ∈ v.1 from .of_forall fun v => v.1.one_mem
+    { carrier := {x | ∀ᶠ (v : RZ K) in u, x ∈ v.ring}
+      zero_mem' := show ∀ᶠ (v : RZ K) in u, (0 : K) ∈ v.ring from
+        .of_forall fun v => v.ring.zero_mem
+      one_mem' := show ∀ᶠ (v : RZ K) in u, (1 : K) ∈ v.ring from
+        .of_forall fun v => v.ring.one_mem
       add_mem' := by
         simp only [Set.mem_ofPred]
-        exact fun {x y} hx hy => (hx.and hy).mono fun v h => v.1.add_mem x y h.1 h.2
+        exact fun {x y} hx hy => (hx.and hy).mono fun v h => v.ring.add_mem x y h.1 h.2
       mul_mem' := by
         simp only [Set.mem_ofPred]
-        exact fun {x y} hx hy => (hx.and hy).mono fun v h => v.1.mul_mem x y h.1 h.2
+        exact fun {x y} hx hy => (hx.and hy).mono fun v h => v.ring.mul_mem x y h.1 h.2
       neg_mem' := by
         simp only [Set.mem_ofPred]
-        exact fun {x} hx => hx.mono fun v h => v.1.neg_mem x h
+        exact fun {x} hx => hx.mono fun v h => v.ring.neg_mem x h
       mem_or_inv_mem' := fun x => by
         change basic x ∈ u ∨ basic x⁻¹ ∈ u
         apply Ultrafilter.union_mem_iff.mp
@@ -164,7 +166,7 @@ theorem hasBasis_nhds (v : RZ K) :
   · rintro ⟨S, ⟨hS, hv⟩, h⟩; exact ⟨_, ⟨S, hS, rfl⟩, hv, h⟩
 
 theorem hasBasis_nhds_sub {U : Set (RZ K)} (v : U) :
-    (𝓝 v).HasBasis (fun S => S.Finite ∧ v.1 ∈ over S) (fun S => Subtype.val ⁻¹' over S) := by
+    (𝓝 v).HasBasis (fun S => S.Finite ∧ v.val ∈ over S) (fun S => Subtype.val ⁻¹' over S) := by
   rw [nhds_subtype]
   exact (hasBasis_nhds _).comap _
 
@@ -183,7 +185,7 @@ instance : IrreducibleSpace (RZ K) :=
 def genericOver (S : Set K) : over S := ⟨generic, fun _ _ => trivial⟩
 
 theorem genericOver_spec {S : Set K} (v : over S) : genericOver S ⤳ v :=
-  IsInducing.subtypeVal.specializes_iff.mp (generic_spec v.1)
+  IsInducing.subtypeVal.specializes_iff.mp (generic_spec v.val)
 
 instance (S : Set K) : IrreducibleSpace (over S) :=
   (irreducibleSpace_def _).mpr
@@ -194,11 +196,11 @@ instance (S : Set K) : IrreducibleSpace (over S) :=
 
 /-- Restriction of valuations. -/
 def restrict (f : K →+* L) : C(RZ L, RZ K) where
-  toFun v := ⟨v.1.comap f⟩
+  toFun v := ⟨v.ring.comap f⟩
   continuous_toFun := continuous_iff.mpr (fun x => isOpen_basic (f x))
 
 @[simp] theorem restrict_ring (f : K →+* L) (v : RZ L) :
-    (restrict f v).1 = v.1.comap f := rfl
+    (restrict f v).ring = v.ring.comap f := rfl
 
 @[simp] theorem restrict_id : restrict (RingHom.id K) = ContinuousMap.id (RZ K) := rfl
 
@@ -220,11 +222,11 @@ theorem isSpectralMap_restrict (f : K →+* L) : IsSpectralMap (restrict f) :=
 /-- The continuous map of Riemann–Zariski spaces obtained by restricting valuation subrings. -/
 def map {S : Set K} {T : Set L} (f : K →+* L) (h : MapsTo f S T) :
     C(over T, over S) where
-  toFun v := ⟨restrict f v.1, fun _ hx => v.2 (h hx)⟩
-  continuous_toFun := ((restrict f).continuous.comp continuous_subtype_val).subtype_mk _
+  toFun v := ⟨restrict f v.val, fun _ hx => v.property (h hx)⟩
+  continuous_toFun := ((restrict f).continuous.comp continuous_subtypeVal).subtype_mk _
 
 @[simp] theorem map_val {S : Set K} {T : Set L} (f : K →+* L) (h : MapsTo f S T)
-    (v : over T) : (map f h v).1 = restrict f v.1 := rfl
+    (v : over T) : (map f h v).val = restrict f v.val := rfl
 
 theorem isSpectralMap_map {S : Set K} {T : Set L} (f : K →+* L) (h : MapsTo f S T) :
     IsSpectralMap (map f h) :=
@@ -254,7 +256,7 @@ theorem local_iff (f : K →+* L) (g : A →+* B) (h : ∀ x : A, (g x : L) = f 
     · obtain ⟨hx, hx'⟩ := mem_nonunits_iff_exists_mem_maximalIdeal.mp hx
       rw [nonunits_comap]
       exact h ⟨x, hx⟩ ▸ coe_mem_nonunits_iff.mpr (hg hx')
-    · exact ValuationSubring.mem_comap.mpr (h ⟨x, hx⟩ ▸ (g ⟨x, hx⟩).2)
+    · exact ValuationSubring.mem_comap.mpr (h ⟨x, hx⟩ ▸ (g ⟨x, hx⟩).property)
   · intro he x hx
     rw [Ideal.mem_comap, ← coe_mem_nonunits_iff, h, ← nonunits_comap, he,
       coe_mem_nonunits_iff]
@@ -263,7 +265,7 @@ theorem local_iff (f : K →+* L) (g : A →+* B) (h : ∀ x : A, (g x : L) = f 
 /-- Restrict a field homomorphism to the valuation subrings when the image lies in the target.
 -/
 def valuationMap (f : K →+* L) (h : A ≤ B.comap f) : A →+* B :=
-  (f.comp A.subtype).codRestrict B (fun x => h x.2)
+  (f.comp A.subtype).codRestrict B (fun x => h x.property)
 
 @[simp] theorem valuationMap_apply (f : K →+* L) (h : A ≤ B.comap f) (x : A) :
     (valuationMap f h x : L) = f x := rfl
@@ -279,31 +281,31 @@ theorem exists_extension (f : K →+* L) (V : ValuationSubring K) :
 end
 
 theorem restrict_surjective (f : K →+* L) : Function.Surjective (restrict f) := fun v =>
-  let ⟨W, h⟩ := exists_extension f v.1
+  let ⟨W, h⟩ := exists_extension f v.ring
   ⟨⟨W⟩, equiv.injective h⟩
 
 theorem map_surjective (f : K →+* L) (S : Set K) :
     Function.Surjective (map f (mapsTo_image f S)) := by
   intro v
-  obtain ⟨w, hw⟩ := restrict_surjective f v.1
+  obtain ⟨w, hw⟩ := restrict_surjective f v.val
   have : w ∈ over (f '' S) := by
     rw [← restrict_preimage_over, mem_preimage, hw]
-    exact v.2
+    exact v.property
   exact ⟨⟨w, this⟩, Subtype.ext hw⟩
 
 /-! ## Everywhere regular functions -/
 
 /-- The elements of `K` belonging to all valuations in `U`. -/
 def regular (U : Set (RZ K)) : Subring K where
-  carrier := {x | ∀ v ∈ U, x ∈ v.1}
-  zero_mem' v _ := v.1.zero_mem
-  one_mem' v _ := v.1.one_mem
-  add_mem' ha hb v hv := v.1.add_mem _ _ (ha v hv) (hb v hv)
-  neg_mem' ha v hv := v.1.neg_mem _ (ha v hv)
-  mul_mem' ha hb v hv := v.1.mul_mem _ _ (ha v hv) (hb v hv)
+  carrier := {x | ∀ v ∈ U, x ∈ v.ring}
+  zero_mem' v _ := v.ring.zero_mem
+  one_mem' v _ := v.ring.one_mem
+  add_mem' ha hb v hv := v.ring.add_mem _ _ (ha v hv) (hb v hv)
+  neg_mem' ha v hv := v.ring.neg_mem _ (ha v hv)
+  mul_mem' ha hb v hv := v.ring.mul_mem _ _ (ha v hv) (hb v hv)
 
 theorem mem_regular {U : Set (RZ K)} {x : K} :
-    x ∈ regular U ↔ ∀ v ∈ U, x ∈ v.1 := Iff.rfl
+    x ∈ regular U ↔ ∀ v ∈ U, x ∈ v.ring := Iff.rfl
 
 theorem regular_anti : Antitone (regular (K := K)) :=
   fun _ _ h _ hx v hv => hx v (h hv)
@@ -320,14 +322,14 @@ theorem over_regular_over (S : Set K) : over (regular (over S) : Set K) = over S
 
 @[simp] theorem over_closure (S : Set K) :
     over (Subring.closure S : Set K) = over S :=
-  Set.ext fun v => Subring.closure_le (t := v.1.toSubring)
+  Set.ext fun v => Subring.closure_le (t := v.ring.toSubring)
 
 theorem regular_over_eq (S : Set K) :
     regular (over S) = (integralClosure (Subring.closure S) K).toSubring := by
   rw [← iInf_valuationSubring_superset]
   refine SetLike.ext fun x => ?_
   rw [mem_regular, Subring.mem_iInf]
-  exact ⟨fun h v => h ⟨v.1⟩ v.2, fun h v hv => h ⟨v.1, hv⟩⟩
+  exact ⟨fun h v => h ⟨v.val⟩ v.property, fun h v hv => h ⟨v.ring, hv⟩⟩
 
 theorem mem_regular_over {S : Set K} {x : K} :
     x ∈ regular (over S) ↔ IsIntegral (Subring.closure S) x := by

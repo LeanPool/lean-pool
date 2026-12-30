@@ -45,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
 
 private theorem ofReal_nnreal_mul (C : NNReal) (a : ℝ) :
     ENNReal.ofReal ((C : ℝ) * a) = (C : ENNReal) * ENNReal.ofReal a := by
-  convert! ENNReal.ofReal_mul (q := a) C.2 using 1
+  convert! ENNReal.ofReal_mul (q := a) C.val_nonneg using 1
   simp
 
 private theorem variance_eq_coe_L2 {α : Type*} [MeasurableSpace α]
@@ -114,7 +114,7 @@ theorem holds_iff_localSlope (ν : ProbabilityMeasure E) (m : Measure E)
       ← ofReal_nnreal_mul C]
     exact ENNReal.ofReal_le_ofReal hreal
   · intro h
-    refine ⟨inferInstance, C.2, ?_⟩
+    refine ⟨inferInstance, C.val_nonneg, ?_⟩
     intro f hf
     have hlip : LocallyLipschitz f := (hf.smooth'.of_le (by simp)).locallyLipschitz
     have hgL2 := (memLp_two_iff_integrable_sq_norm (hgradmeas f)).mpr hf.energy_integrable
@@ -124,7 +124,7 @@ theorem holds_iff_localSlope (ν : ProbabilityMeasure E) (m : Measure E)
     rw [← ProbabilityTheory.ofReal_variance hf.memLp_two,
       literatureEnergy_eq_ofReal_energy ν m hν f hlip hgL2,
       ← ofReal_nnreal_mul C] at hb
-    exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg C.2 (energy_nonneg _ _))).mp hb
+    exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg C.val_nonneg (energy_nonneg _ _))).mp hb
 
 /-- Step 6: equality of the infima of valid finite constants on this same coordinate space.
 The subtype infimum is the existing Poincare.LocalSlope.Holds definition, without a second intrinsic
@@ -132,10 +132,10 @@ map. -/
 theorem constant_eq_localSlope_infimum (ν : ProbabilityMeasure E) (m : Measure E)
     [Measure.IsAddHaarMeasure m] (hν : (ν : Measure E) ≪ m) :
     optimalConstant (ν : Measure E) =
-      ⨅ C : { C : NNReal // Poincare.LocalSlope.Holds ν C }, (C.1 : ENNReal) := by
+      ⨅ C : { C : NNReal // Poincare.LocalSlope.Holds ν C }, (C.val : ENNReal) := by
   apply le_antisymm
   · refine le_iInf fun C => ?_
-    exact constant_le ((holds_iff_localSlope ν m hν C.1).mpr C.2)
+    exact constant_le ((holds_iff_localSlope ν m hν C.val).mpr C.property)
   · apply le_constant
     intro C hC
     exact iInf_le_of_le ⟨C, (holds_iff_localSlope ν m hν C).mp hC⟩ le_rfl
@@ -161,7 +161,7 @@ private theorem holds_iff_intrinsicMeasure (μ : ProbabilityMeasure E) (C : NNRe
           f.contDiff.continuous.aemeasurable
   constructor
   · intro h
-    refine ⟨inferInstance, C.2, ?_⟩
+    refine ⟨inferInstance, C.val_nonneg, ?_⟩
     intro g hg
     let gt : Energy.SmoothGradient.Test ν := ⟨g, hg.smooth', hg.memLp_two, hg.energy_integrable⟩
     obtain ⟨f, heq, _, henergy⟩ := Energy.SmoothGradient.Test.exists_ambient_extension μ gt
@@ -172,7 +172,7 @@ private theorem holds_iff_intrinsicMeasure (μ : ProbabilityMeasure E) (C : NNRe
     rw [hvar f gt (fun v => (heq v).symm), ← he]
     exact h.variance_le ⟨f.contDiff, f.memLp_two, f.gradient_sq_integrable⟩
   · intro h
-    refine ⟨inferInstance, C.2, ?_⟩
+    refine ⟨inferInstance, C.val_nonneg, ?_⟩
     intro f hf
     let ft : Energy.SmoothGradient.Test μ := ⟨f, hf.smooth', hf.memLp_two, hf.energy_integrable⟩
     obtain ⟨g, heq, _, henergy⟩ := Energy.SmoothGradient.Test.exists_intrinsic_restriction μ ft
@@ -182,7 +182,7 @@ private theorem holds_iff_intrinsicMeasure (μ : ProbabilityMeasure E) (C : NNRe
     change
       ProbabilityTheory.variance ft.toFun (μ : Measure E) ≤ C * energy (μ : Measure E) ft.toFun
     rw [← hvar ft g heq]
-    exact hb.trans (mul_le_mul_of_nonneg_left he C.2)
+    exact hb.trans (mul_le_mul_of_nonneg_left he C.val_nonneg)
 
 /-- Step 7: the exact ambient / intrinsic / literature chain from the Blueprint theorem.
 Use the proved smooth-test restriction and normal-constant extension for the first equality.

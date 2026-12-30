@@ -911,8 +911,8 @@ private def subtypeSumHomeomorph (S : Set (X ⊕ Y)) :
       exact this
   continuous_invFun := by
     refine continuous_sum_dom.2 ⟨?_, ?_⟩
-    · exact Continuous.subtype_mk (continuous_inl.comp continuous_subtype_val) _
-    · exact Continuous.subtype_mk (continuous_inr.comp continuous_subtype_val) _
+    · exact Continuous.subtype_mk (continuous_inl.comp continuous_subtypeVal) _
+    · exact Continuous.subtype_mk (continuous_inr.comp continuous_subtypeVal) _
 
 /-- Helper: `S ≃ₜ (Sum.inl '' S : Set (X ⊕ Y))`. -/
 private def subtypeInlImageHomeomorph (S : Set X) :
@@ -930,7 +930,7 @@ private def subtypeInlImageHomeomorph (S : Set X) :
   right_inv z := by
     rcases z with ⟨zval, a, ha, rfl⟩
     rfl
-  continuous_toFun := Continuous.subtype_mk (continuous_inl.comp continuous_subtype_val) _
+  continuous_toFun := Continuous.subtype_mk (continuous_inl.comp continuous_subtypeVal) _
   continuous_invFun := by
     rw [continuous_def]
     intro W hWo
@@ -956,7 +956,7 @@ private def subtypeInrImageHomeomorph (T : Set Y) :
   right_inv z := by
     rcases z with ⟨zval, b, hb, rfl⟩
     rfl
-  continuous_toFun := Continuous.subtype_mk (continuous_inr.comp continuous_subtype_val) _
+  continuous_toFun := Continuous.subtype_mk (continuous_inr.comp continuous_subtypeVal) _
   continuous_invFun := by
     rw [continuous_def]
     intro W hWo

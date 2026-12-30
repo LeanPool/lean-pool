@@ -147,6 +147,7 @@ theorem solve_eq {eqb : ℕ → ℕ → Bool} {s P M T : ℕ}
     exact (ok T e he).trans (and_iff_right bound)
   rw [solve]
   rw [hp]
+  dsimp only
   have hs : onset (fun i => eqb i (i + P)) T = s := by
     apply onset_eq bound
     intro i

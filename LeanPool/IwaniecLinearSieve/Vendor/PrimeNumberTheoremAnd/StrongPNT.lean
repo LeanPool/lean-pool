@@ -1093,7 +1093,7 @@ theorem FinalBound {B r' r R' R : ℝ} {f : ℂ → ℂ} {z : ℂ}
           rw [div_eq_div_iff (blaschke_sub_ne ρ hρ), one_mul, neg_mul, mul_sub, mul_div, neg_sub,
             mul_comm _ z, ← mul_div_assoc, sub_left_inj]
           · field_simp
-            exact mul_div_cancel_left₀ _ (star_ne_zero.mpr (ρ_ne_zero ρ hρ))
+            exact div_self (star_ne_zero.mpr (ρ_ne_zero ρ hρ))
           · intro h; apply blaschke_sub_ne ρ hρ
             have hconj : (starRingEnd ℂ) ρ ≠ 0 := star_ne_zero.mpr (ρ_ne_zero ρ hρ)
             have hR : (↑R : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt R_pos)
@@ -1198,7 +1198,7 @@ lemma ZetaFixedLowerBound (t : ℝ) :
       ‖1 + (p : ℂ) ^ ((-3 : ℂ) / 2)‖₊ * ‖1 - (p : ℂ) ^ (-((3 : ℂ) / 2))‖₊ := by
     rw [← nnNorm_mul]; congr 1; ring_nf; rw [← Complex.cpow_nat_mul]; ring_nf
   have hne : ∀ {s : ℂ}, 1 < s.re → (1 - (p : ℂ) ^ (-s)) ≠ 0 :=
-    fun hs ↦ Complex.one_sub_prime_cpow_ne_zero p.2 hs
+    fun hs ↦ Complex.one_sub_prime_cpow_ne_zero p.property hs
   rw [inv_le_inv₀, hfact]
   · apply _root_.mul_le_mul_left
     rw [← norm_toNNReal, ← norm_toNNReal]
@@ -1209,7 +1209,8 @@ lemma ZetaFixedLowerBound (t : ℝ) :
       _ = ‖1 + (p : ℂ) ^ (-(3 : ℂ) / 2)‖ := by
           have : 0 ≤ 1 + (p : ℝ) ^ (-(3 : ℝ) / 2) :=
             by linarith only [Real.rpow_nonneg (cast_nonneg' ↑p) (-3 / 2)]
-          simp only [Complex.norm_natCast_cpow_of_pos (Nat.Prime.pos p.2), add_re, neg_re, mul_re,
+          simp only [Complex.norm_natCast_cpow_of_pos (Nat.Prime.pos p.property), add_re, neg_re,
+              mul_re,
             I_re, ofReal_re, zero_mul, I_im, ofReal_im, mul_zero, sub_self, div_ofNat_re, re_ofNat,
             neg_div', add_zero]
           rw [← Real.norm_of_nonneg this, ← Complex.norm_real, Complex.ofReal_add,

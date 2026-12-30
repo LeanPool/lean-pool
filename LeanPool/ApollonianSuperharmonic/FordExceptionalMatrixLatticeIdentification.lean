@@ -29,15 +29,15 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem FordExceptionalMatrixLatticeIdentification (P : FordFareyParameter)
-    (C : BandCircle) (hC : C.1.1 = FordCircleCoordinate P.p P.q) :
+    (C : BandCircle) (hC : C.val.val = FordCircleCoordinate P.p P.q) :
     CircleMatrix C = FordPeakMatrix P.p P.q P.q_pos P.reduced ∧
       IntegralityLattice C = FordExceptionalLattice P := by
 -- BODY
   have hmatrix :
       CircleMatrix C =
-        let c : ℝ := C.1.1.1
-        let x : ℝ := C.1.1.2.re
-        let y : ℝ := C.1.1.2.im
+        let c : ℝ := C.val.val.1
+        let x : ℝ := C.val.val.2.re
+        let y : ℝ := C.val.val.2.im
         (2 * c)⁻¹ • ![![1 + x, y], ![y, 1 - x]] := by
     ext i j
     fin_cases i <;> fin_cases j <;>

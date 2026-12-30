@@ -51,13 +51,13 @@ theorem pairPartition_injective {h : ℕ} :
 @[instance_reducible] def collisionWordPairPartition {h n : ℕ}
     (w : CollisionWord h (n + 1)) :
     Fin (n + 1) → ReplicaPartition h :=
-  fun j => pairPartition (w.1 j)
+  fun j => pairPartition (w.val j)
 
 /-- Every label in the partition word is nontrivial. -/
 theorem collisionWordPairPartition_ne_bot {h n : ℕ}
     (w : CollisionWord h (n + 1)) (j : Fin (n + 1)) :
     collisionWordPairPartition w j ≠ (⊥ : ReplicaPartition h) :=
-  pairPartition_ne_bot (w.1 j)
+  pairPartition_ne_bot (w.val j)
 
 /-- Adjacent letters remain distinct pair partitions. -/
 theorem collisionWordPairPartition_adjacent_ne {h n : ℕ}
@@ -65,7 +65,7 @@ theorem collisionWordPairPartition_adjacent_ne {h n : ℕ}
     collisionWordPairPartition w j.castSucc ≠
       collisionWordPairPartition w j.succ := by
   intro he
-  have hword := w.2 j.castSucc j.succ (by simp)
+  have hword := w.property j.castSucc j.succ (by simp)
   exact hword (pairPartition_injective he)
 
 

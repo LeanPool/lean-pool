@@ -39,14 +39,14 @@ def ChunkSpec (conn : ∀ a b : ℤ × ℤ, grid.Walk a b) (D : ℕ+) (p : Param
   (∀ m : ℤ, idx (m + 1) = idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + ((W
     m).length : ℤ)) ∧
   (∀ (m : ℤ) (i : ℕ), i ≤ (conn (W (m - 1)).finish (W m).start).length →
-    p.1.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W m).start).getVert i) ∧
+    p.val.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W m).start).getVert i) ∧
   (∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
-    p.1.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i : ℤ) + k) =
+    p.val.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i : ℤ) + k) =
       (W m).2.2.getVert i) ∧
   (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((conn (W (m - 1)).finish (W m).start).length : ℝ) →
-    p.1.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
+    p.val.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
   (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) →
-    p.1.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k : ℤ) : ℝ) + y) =
+    p.val.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k : ℤ) : ℝ) + y) =
       θ m y / (D : ℝ))
 
 /-- A point of a chain of labels `T k₀ ≤ x ≤ T (k₁ + 1)` lies in some step `[T k, T (k + 1)]`, `k₀ ≤
@@ -88,9 +88,9 @@ theorem chunk_agree_step (hs : ChunkSpec conn D p k idx W T θ) (hs' : ChunkSpec
   W' T' θ')
     (m s : ℤ) (hW1 : W' (m - 1) = W (m - 1)) (hW0 : W' m = W m) (hT : T' m = T m) (hθ : θ' m = θ m)
     (hsh : idx' m + k' = idx m + k + s) :
-    (∀ i : ℤ, idx m + k ≤ i → i ≤ idx (m + 1) + k → p'.1.1 (i + s) = p.1.1 i) ∧
-    (∀ u : ℝ, ((idx m + k : ℤ) : ℝ) ≤ u → u ≤ ((idx (m + 1) + k : ℤ) : ℝ) → p'.1.2 (u + s) =
-      p.1.2 u) := by
+    (∀ i : ℤ, idx m + k ≤ i → i ≤ idx (m + 1) + k → p'.val.1 (i + s) = p.val.1 i) ∧
+    (∀ u : ℝ, ((idx m + k : ℤ) : ℝ) ≤ u → u ≤ ((idx (m + 1) + k : ℤ) : ℝ) → p'.val.2 (u + s) =
+      p.val.2 u) := by
   obtain ⟨hidx, hv1, hv2, hc1, hc2⟩ := hs
   obtain ⟨hidx', hv1', hv2', hc1', hc2'⟩ := hs'
   have hidxm := hidx m
@@ -157,15 +157,16 @@ theorem chunk_agree (hs : ChunkSpec conn D p k idx W T θ) (hs' : ChunkSpec conn
     (hW : ∀ m, m₁ - 1 ≤ m → m < m₂ → W' m = W m)
     (hT : ∀ m, m₁ ≤ m → m < m₂ → T' m = T m)
     (hθ : ∀ m, m₁ ≤ m → m < m₂ → θ' m = θ m) :
-    ∃ s : ℤ, (∀ i : ℤ, idx m₁ + k ≤ i → i ≤ idx m₂ + k → p'.1.1 (i + s) = p.1.1 i) ∧
-      (∀ u : ℝ, ((idx m₁ + k : ℤ) : ℝ) ≤ u → u ≤ ((idx m₂ + k : ℤ) : ℝ) → p'.1.2 (u + s) = p.1.2 u)
+    ∃ s : ℤ, (∀ i : ℤ, idx m₁ + k ≤ i → i ≤ idx m₂ + k → p'.val.1 (i + s) = p.val.1 i) ∧
+      (∀ u : ℝ, ((idx m₁ + k : ℤ) : ℝ) ≤ u → u ≤ ((idx m₂ + k : ℤ) : ℝ) → p'.val.2 (u + s) =
+          p.val.2 u)
       := by
   have hsh := idx_shift hs hs' m₁ m₂ hW
   have hstep : ∀ m, m₁ ≤ m → m < m₂ →
       (∀ i : ℤ, idx m + k ≤ i → i ≤ idx (m + 1) + k →
-        p'.1.1 (i + (idx' m₁ + k' - (idx m₁ + k))) = p.1.1 i) ∧
+        p'.val.1 (i + (idx' m₁ + k' - (idx m₁ + k))) = p.val.1 i) ∧
       (∀ u : ℝ, ((idx m + k : ℤ) : ℝ) ≤ u → u ≤ ((idx (m + 1) + k : ℤ) : ℝ) →
-        p'.1.2 (u + ((idx' m₁ + k' - (idx m₁ + k) : ℤ) : ℝ)) = p.1.2 u) := by
+        p'.val.2 (u + ((idx' m₁ + k' - (idx m₁ + k) : ℤ) : ℝ)) = p.val.2 u) := by
     intro m hm1 hm2
     exact chunk_agree_step hs hs' m _ (hW (m - 1) (by omega) (by omega)) (hW m (by omega) hm2) (hT m
     hm1 hm2)

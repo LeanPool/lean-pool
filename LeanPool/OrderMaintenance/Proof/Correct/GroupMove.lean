@@ -984,10 +984,9 @@ theorem INV.eP_in_run {s : Core} {A : Abs} (h : INV s A) {g x : Nat} (hg : g ∈
   exact predOf_flatten hnd (List.mem_map.mpr ⟨g, hg, rfl⟩) hx hf
 
 /-- **Moving the last element of `g` to the front of the group after it preserves INV-S.** -/
-theorem inv_moveLastRight {s : Core} {A : Abs} (hI : INV s A) {g gr lab : Nat}
-    (hg : g ∈ A.glist) (hne : gF s g ≠ NIL) (hadj : gP s gr = g)
-    (hlab : gF s gr ≠ NIL → lab < eL s (gF s gr)) :
-    ∃ A', INV (moveLastRight s g gr (gLs s g) lab) A' ∧ A'.elist = A.elist := by
+theorem inv_moveLastRight {s : Core} {A : Abs} (hI : INV s A) {g gr lab : Nat} (hg : g ∈ A.glist)
+    (hne : gF s g ≠ NIL) (hadj : gP s gr = g) (hlab : gF s gr ≠ NIL → lab < eL s (gF s gr)) : ∃
+    A', INV (moveLastRight s g gr (gLs s g) lab) A' ∧ A'.elist = A.elist := by
   have hg0 : g ≠ NIL := fun e => hI.gList.nonil (e ▸ hg)
   have hgr := hI.mem_of_gP hadj hg0
   have hpred : predOf A.glist gr = g := by rw [← hI.gList.prev gr hgr]; exact hadj
@@ -1002,8 +1001,7 @@ theorem inv_moveLastRight {s : Core} {A : Abs} (hI : INV s A) {g gr lab : Nat}
     · rw [h] at hgE; exact absurd hgE.1 hne
     · refine ⟨r, ?_⟩
       rw [h]; rw [h] at hgE
-      have := hgE.2; simp only [List.concat_eq_append,
-        ] at this; rw [← hedef, this]; simp
+      have := hgE.2; simp only [List.concat_eq_append, ] at this; rw [← hedef, this]; simp
   have he : e ∈ A.elist := A.elts_sub_elist hg (by rw [hrun]; simp)
   have hes := ((hI.eAlloc e).mp he).2
   have hrnd := hI.run_nodup hg
@@ -1115,8 +1113,7 @@ theorem inv_moveLastRight {s : Core} {A : Abs} (hI : INV s A) {g gr lab : Nat}
             · rw [hI.eP_in_run hb (by rw [h2, hrun]; simp) (by
                 rw [h2, hrun]; rcases r with _ | ⟨b0, r'⟩
                 · simp only [List.concat_eq_append, List.nil_append, List.cons_append,
-                  List.head?_cons, ne_eq,
-                    Option.some.injEq]; intro h0; exact her (by simp [h0])
+                  List.head?_cons, ne_eq, Option.some.injEq]; intro h0; exact her (by simp [h0])
                 · simp only [List.concat_eq_append, List.cons_append, List.append_assoc,
                   List.nil_append, List.head?_cons,
                     ne_eq, Option.some.injEq]; intro h0; exact her (by simp [h0])), h2, hrun]

@@ -63,7 +63,7 @@ theorem setIntegral_unitCube_comp_add {f : (Fin m → ℝ) → ℝ}
   -- `f` is invariant under the lattice
   have hinv : ∀ (g : Submodule.span ℤ (Set.range b)) (x : Fin m → ℝ), f (g +ᵥ x) = f x := by
     intro g x
-    have hg := (Module.Basis.mem_span_iff_repr_mem ℤ b (g : Fin m → ℝ)).1 g.2
+    have hg := (Module.Basis.mem_span_iff_repr_mem ℤ b (g : Fin m → ℝ)).1 g.property
     choose z hz using fun i => hg i
     have : (g : Fin m → ℝ) = fun i => (z i : ℝ) := by
       funext i

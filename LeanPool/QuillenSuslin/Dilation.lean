@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.Ideal.Span
 public import Mathlib.RingTheory.OreLocalization.Ring
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.RingTheory.WittVector.IsPoly
 
 /-!

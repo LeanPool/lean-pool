@@ -30,7 +30,7 @@ lemma isPreconnected_realSegment : IsPreconnected realSegment :=
  isPreconnected_range (by unfold toComplex; fun_prop)
 lemma mem_realSegment {z} : z ∈ realSegment ↔ z.re ∈ Icc (-1 : ℝ) 1 ∧ z.im = 0 := by
   constructor
-  · rintro ⟨t, rfl⟩; exact ⟨t.2, rfl⟩
+  · rintro ⟨t, rfl⟩; exact ⟨t.property, rfl⟩
   exact fun ⟨w, t⟩ => ⟨⟨z.re, w⟩, Complex.ext rfl t.symm⟩
 
 /-- Signed endpoint defined by `toComplex (endpointSign s) 0`. -/

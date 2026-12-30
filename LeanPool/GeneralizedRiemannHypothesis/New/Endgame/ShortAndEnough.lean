@@ -90,7 +90,7 @@ lemma Data.abs_mainHeight_add_remainder_le : |D.mainHeight| + D.m * |D.remainder
   have := D.hasLogUpper_of_abs_le (by grind [c, sum_nonneg] : |chowlaSelbergConst P.d| ≤ P.c)
   -- `|λ(ν)| ≤ 2ν` bounds the asks
   have {σ y l} [h : D.HasLogUpper (D.a * (2 * y)) l] : D.HasLogUpper (D.primeSum y σ) l :=
-    ⟨h.1.trans' (by
+    ⟨h.out.trans' (by
       grw [primeSum, abs_sum_le_sum_abs, sum_le_card_nsmul _ _ |2 * y|] <;>
         (conv => simp [posPart, abs_of_nonneg])
       all_goals try trivial
@@ -130,7 +130,7 @@ lemma Data.remainder_eq : D.remainder = D.a * (#D.thick *
 
 /-- The map i_N from the ramified columns to the columns: the inclusion times the non-zero
 constant chosen from the seesaw identity `Data.seesaw`. -/
-noncomputable def Data.scaledInclusion := D.seesaw.choose.1 • D.ramifiedColumns.subtype
+noncomputable def Data.scaledInclusion := D.seesaw.choose.val • D.ramifiedColumns.subtype
 
 /-- For s in the finite group 𝐆, the linear map |𝐆|·e₀ s P i_N from the ramified columns to the
 rows, P the Poincaré series `Data.poincare`. -/
@@ -140,7 +140,8 @@ noncomputable abbrev Data.projectedPoincare (s : D.G) : D.ramifiedColumns →ₗ
 /-- The set of ramified columns that are integral (`integralFormsAt` with d = 1) at every place ι
 above l, for every prime l. -/
 abbrev Data.integralRamified :=
-  {φ : D.ramifiedColumns | ∀ l [Fact l.Prime] [PadicPlace l], φ.1.1 ∈ integralFormsAt D.Column 1}
+  {φ : D.ramifiedColumns | ∀ l [Fact l.Prime] [PadicPlace l],
+      φ.val.val ∈ integralFormsAt D.Column 1}
 
 /-- Index at most δ: some e has ∑_{l∈U} e_l ≤ δ for all finite U; for ι above l, ϑ prime to l, an
 O_ι-matrix u with |det u| ≥ exp(−e_l) turns y into rows with ι-integral lifts `Data.Θ`. -/
@@ -161,8 +162,9 @@ lemma Data.short_forms : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projected
     (fun l ↦ ⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes)
     (D.gain l) 0⌋) (by grind [N_prime]) (by grind [allowedLoss, Int.floor_zero])
   choose Ψ G S using D.seesaw.choose_spec
-  let short : Set D.ramifiedColumns := {φ | IsShort D.budget.exp φ.1.1}
-  refine ⟨q, q0, _, rfl, ⟨short, fun φ k l _ _ ↦ ⟨φ.1.2, k.1 l⟩, D.span_short_ramifiedColumns,
+  let short : Set D.ramifiedColumns := {φ | IsShort D.budget.exp φ.val.val}
+  refine ⟨q, q0, _, rfl, ⟨short, fun φ k l _ _ ↦ ⟨φ.val.property, k.1 l⟩,
+      D.span_short_ramifiedColumns,
     fun φ k s σ ↦ (map_smul (D.projectedPoincare s) .. ▸ normSqAt_goodProjTranslate_le
     (S .. ▸ weylNormSq_Bmu_le (B := 2 * log q + D.budget)
     (G 1) (by simpa [two_mul, exp_add, exp_log, q0, sq] using k.2 σ ·) ·)).trans (by
@@ -178,8 +180,8 @@ lemma Data.short_forms : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projected
     ((q : ℂ) • D.projectedPoincare · |>.restrictScalars embValRing)) (fun s ↦ b.1.comap
     (D.ramifiedColumns.subtype.restrictScalars _) le_rfl fun φ _ h ↦ congr($((D.Θ ϑ).map_smul ..) ∈
     integralForms ι).mpr (goodProjTranslate_mem_integralForms ι (fun g ↦ by
-    erw [weylGauge_smul, congr($(S ..).1 g)]
-    simpa [v, weylGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.2).2 g) s)) t _ y
+    erw [weylGauge_smul, congr($(S ..).val g)]
+    simpa [v, weylGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.property).2 g) s)) t _ y
     fun k ↦ subset_span (.inl (Set.image2_subset_left (by exact fun _ ↦ (· l)) (h k)))).imp
     fun u ⟨k, h⟩ ↦ ⟨?_, h⟩⟩⟩
   · apply (Valuation.valuationSubring.integers _).le_of_dvd at k

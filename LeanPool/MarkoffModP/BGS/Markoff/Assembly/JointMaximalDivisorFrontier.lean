@@ -95,7 +95,7 @@ theorem puncturedMarkoffTransitiveAt_of_jointSquareEnvelope_frontier
           squareEnvelope d * d ^ 2 < p ^ 2)
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv (ZMod p) c)) z) :
     PuncturedMarkoffTransitiveAt p := by
@@ -135,7 +135,7 @@ theorem puncturedMarkoffTransitiveAt_of_jointMaximalDivisorBounds
           (central d ^ 2 + 3 * productEnvelope d) * d ^ 2 < p ^ 2)
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv (ZMod p) c)) z) :
     PuncturedMarkoffTransitiveAt p := by

@@ -41,14 +41,14 @@ scoped[Topology.Homotopy] notation "∂I^" n => Cube.boundary (Fin n)
 scoped[Topology.Homotopy] notation "⊔I^" n => Cube.boundaryJar n
 
 /-- `boundaryIncl` -/
-def boundaryIncl (n : ℕ) : C(∂I^n, I^ (Fin n)) := ⟨Subtype.val, continuous_subtype_val⟩
+def boundaryIncl (n : ℕ) : C(∂I^n, I^ (Fin n)) := ⟨Subtype.val, continuous_subtypeVal⟩
 /-- `boundaryJarIncl` -/
-def boundaryJarIncl (n : ℕ) : C(⊔I^n, I^ (Fin n)) := ⟨Subtype.val, continuous_subtype_val⟩
+def boundaryJarIncl (n : ℕ) : C(⊔I^n, I^ (Fin n)) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 instance isEmpty_boundary_zero : IsEmpty (∂I^0) :=
   Set.isEmpty_coe_sort.mpr <| Set.subset_empty_iff.mp fun _ ⟨i, _⟩ ↦ isEmptyElim i
-instance isEmpty_boundaryJar_zero : IsEmpty (⊔I^0) := by
-  rw [Set.isEmpty_coe_sort]; rfl
+instance isEmpty_boundaryJar_zero : IsEmpty (⊔I^0) :=
+  Set.isEmpty_coe_sort.mpr rfl
 
 lemma boundaryJar_subset_boundary (n : ℕ) : (⊔I^n) ⊆ (∂I^n) :=
   match n with
@@ -58,7 +58,7 @@ lemma boundaryJar_subset_boundary (n : ℕ) : (⊔I^n) ⊆ (∂I^n) :=
 /-- `boundaryJarInclToBoundary` -/
 def boundaryJarInclToBoundary (n : ℕ) : C(⊔I^n, ∂I^n) where
   toFun := fun ⟨y, hy⟩ ↦ ⟨y, boundaryJar_subset_boundary n hy⟩
-  continuous_toFun := by fun_prop
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 lemma mem_boundaryJar_of_lt_last {n : ℕ} (y : I^(Fin (n + 1)))
     (hy : ∃ i < Fin.last _, y i = 0 ∨ y i = 1) : y ∈ ⊔I^(n+1) := by
@@ -92,33 +92,32 @@ lemma mem_boundaryLid_or_mem_boundaryJar_of_mem_boundary {n : ℕ} (y : I^Fin n)
         · exact hy
         · intro hyn'; exfalso; exact hyn hyn'
 
+/-- Uniqueness helper for `uniqueBoundaryJarOne`. -/
+lemma uniqueBoundaryJarOne_uniq (a : ⊔I^1) :
+    a = ⟨0, ⟨⟨0, Or.inl rfl⟩, fun h ↦ absurd h (by norm_num)⟩⟩ := by
+  obtain ⟨y, ⟨⟨i, hi⟩, hy2⟩⟩ := a
+  ext j
+  have : Unique (Fin 1) := inferInstance
+  have iz : i = 0 := Subsingleton.eq_zero i
+  have jz : j = 0 := Subsingleton.eq_zero j
+  rw [iz] at hi
+  obtain h0 | h1 := hi
+  all_goals simp only [Pi.zero_apply, Set.Icc.coe_zero, Set.Icc.coe_eq_zero]; rw [jz]
+  · exact h0
+  · exfalso; obtain ⟨k, hk⟩ := hy2 h1; exact Nat.not_succ_le_zero k hk.left
+
 /-- `⊔I^1 = {0}` is a singleton -/
 instance uniqueBoundaryJarOne : Unique (⊔I^1) where
-  default := ⟨0,
-    ⟨ by use 0; simp only [Pi.zero_apply, zero_ne_one, or_false],
-      by intro h; simp only [Pi.zero_apply, zero_ne_one] at h ⟩ ⟩
-  uniq := fun ⟨y, ⟨⟨i, hi⟩, hy2⟩⟩ ↦ by
-    ext j
-    have : Unique (Fin 1) := by infer_instance
-    have iz : i = 0 := Subsingleton.eq_zero i
-    have jz : j = 0 := Subsingleton.eq_zero j
-    rw [iz] at hi
-    obtain h0 | h1 := hi
-    all_goals simp only [Pi.zero_apply, Set.Icc.coe_zero, Set.Icc.coe_eq_zero]; rw [jz]
-    · exact h0
-    · exfalso; obtain ⟨k, hk⟩ := hy2 h1; exact Nat.not_succ_le_zero k hk.left
+  default := ⟨0, ⟨⟨0, Or.inl rfl⟩, fun h ↦ absurd h zero_ne_one⟩⟩
+  uniq := uniqueBoundaryJarOne_uniq
 
 /-- `homeoNeqLast` -/
 def homeoNeqLast {n : ℕ} : (I^ Fin n) ≃ₜ I^{ j : Fin (n + 1) // j ≠ Fin.last _ } :=
   Homeomorph.piCongr
-    { toFun i := ⟨i.castSucc, by
-        simp_all ⟩
-      invFun i := ⟨i, by
-        have := i.2
-        simp only [ne_eq] at this
-        exact Fin.lt_last_iff_ne_last.mpr this ⟩
-      left_inv i := by simp only [Fin.val_castSucc, Fin.eta]
-      right_inv i := by simp only [ne_eq, Fin.castSucc_mk, Fin.eta, Subtype.coe_eta] }
+    { toFun i := ⟨i.castSucc, Fin.castSucc_ne_last i⟩
+      invFun i := ⟨i, Fin.lt_last_iff_ne_last.mpr i.property⟩
+      left_inv _ := Fin.ext rfl
+      right_inv _ := Subtype.ext (Fin.ext rfl) }
     fun _ ↦ Homeomorph.refl _
 
 /-- A homeomorphism that sends `(y₀, y₁, …, yₙ₋₁, yₙ)` to `(yₙ, (y₀, y₁, …, yₙ₋₁))` -/
@@ -177,25 +176,22 @@ lemma mem_boundaryJar_iff_splitAtLast {n : ℕ} {y : I^Fin (n + 1)} :
     y ∈ (⊔I^(n+1)) ↔ (splitAtLast y).fst = 0 ∨ (splitAtLast y).snd ∈ ∂I^n := by
   constructor
   · intro hy
-    simp only [splitAtLast, ne_eq, Homeomorph.trans_apply, Homeomorph.funSplitAt_apply,
-      Homeomorph.coe_prodCongr, Homeomorph.refl_apply, Prod.map_apply, id_eq]
+    rw [splitAtLast_fst_eq]
     by_cases h0 : y (Fin.last n) = 0
-    · left; exact h0
+    · exact Or.inl h0
     · right
+      have memBoundaryOfSide (i : Fin (n + 1)) (hi : i < Fin.last n)
+          (h : y i = 0 ∨ y i = 1) : (splitAtLast y).snd ∈ ∂I^n := by
+        have hcast : (⟨i.val, hi⟩ : Fin n).castSucc = i := Fin.ext rfl
+        refine ⟨⟨i.val, hi⟩, ?_⟩
+        simpa only [splitAtLast_snd_apply_eq, hcast] using h
       by_cases h1 : y (Fin.last n) = 1
-      · have := hy.right h1
-        obtain ⟨i, hi, h⟩ := hy.right h1
-        use ⟨i, hi⟩
-        rcases h with h | h
-        · left; change (homeoNeqLast.invFun _) _ = 0; simpa [homeoNeqLast]
-        · right; change (homeoNeqLast.invFun _) _ = 1; simpa [homeoNeqLast]
+      · obtain ⟨i, hi, h⟩ := hy.right h1
+        exact memBoundaryOfSide i hi h
       · obtain ⟨i, h⟩ := hy.left
-        have : i ≠ (Fin.last n) := fun hn ↦ by
+        have hi : i ≠ Fin.last n := fun hn ↦ by
           rw [hn] at h; rcases h with h | h; exacts [h0 h, h1 h]
-        use ⟨i.val, Fin.lt_last_iff_ne_last.mpr this⟩
-        rcases h with h | h
-        · left; change (homeoNeqLast.invFun _) _ = 0; simpa [homeoNeqLast]
-        · right; change (homeoNeqLast.invFun _) _ = 1; simpa [homeoNeqLast]
+        exact memBoundaryOfSide i (Fin.lt_last_iff_ne_last.mpr hi) h
   · intro hy
     rcases hy with hy | ⟨i, hi⟩
     · rw [splitAtLast_fst_eq] at hy
@@ -277,8 +273,8 @@ lemma splitAtLast_inclToTop_eq {n : ℕ} {y : I^Fin n} :
 
 /-- `(y₀, y₁, …, yₙ₋₁, yₙ) ↦ (y₀, y₁, …, yₙ₋₁)` -/
 def discardLast {n : ℕ} : C(I^ Fin (n + 1), I^ Fin n) where
-  toFun y := fun i ↦ y ⟨i.val, i.prop.trans (by omega : n < n + 1)⟩
-  continuous_toFun := by fun_prop
+  toFun y := fun i ↦ y ⟨i.val, i.prop.trans (Nat.lt_succ_self n)⟩
+  continuous_toFun := continuous_pi fun _ ↦ continuous_apply _
 
 /-- (y₀, y₁, …, yₙ₋₁) ↦ (y₀, y₁, …, yₙ₋₁, 0) -/
 def inclToBot {n : ℕ} : C(I^ Fin n, I^ Fin (n + 1)) where
@@ -310,6 +306,19 @@ def inclToBoundaryJarBot {n : ℕ} : C(I^ Fin n, ⊔I^(n+1)) where
   toFun y := ⟨ inclToBot y, inclToBot.mem_boundaryJar y ⟩
   continuous_toFun := Continuous.subtype_mk inclToBot.continuous _
 
+/-- Membership helper for `inclToBoundaryJarSides`. -/
+lemma inclToBoundaryJarSides_mem {n : ℕ} (yt : (∂I^n) × I) :
+    (ContinuousMap.ofClass splitAtLastComm.symm |>.comp <|
+      ContinuousMap.prodMap (boundaryIncl n) (ContinuousMap.id _)) yt ∈ ⊔I^(n + 1) := by
+  obtain ⟨⟨y, ⟨i, hyi⟩⟩, t⟩ := yt
+  constructor
+  · use i.castSucc
+    simp [splitAtLastComm, splitAtLast, homeoNeqLast, boundaryIncl]
+    simpa [Fin.castSucc_ne_last]
+  · intro _; use i.castSucc
+    simp [splitAtLastComm, splitAtLast, homeoNeqLast, boundaryIncl]
+    simpa [Fin.castSucc_ne_last, Fin.castSucc_lt_last]
+
 /-- The inclusion `(y, t) ↦ (y₀, y₁, …, yₙ₋₁, t)` to
 the sides of `⊔I^(n+1)`, i.e.,
 the closure of the complement of the top and bottom faces of `∂I^(n+1)`. -/
@@ -317,25 +326,15 @@ def inclToBoundaryJarSides {n : ℕ} : C((∂I^n) × I, ⊔I^(n+1)) where
   toFun := fun yt ↦
     ⟨ (ContinuousMap.ofClass splitAtLastComm.symm |>.comp <|
         ContinuousMap.prodMap (boundaryIncl n) (ContinuousMap.id _)) yt,
-    by
-      obtain ⟨⟨y, ⟨i, hyi⟩⟩, t⟩ := yt
-      constructor
-      · use i.castSucc
-        simp [splitAtLastComm, splitAtLast, homeoNeqLast, boundaryIncl]
-        simpa [Fin.castSucc_ne_last]
-      · intro _; use i.castSucc
-        simp [splitAtLastComm, splitAtLast, homeoNeqLast, boundaryIncl]
-        simpa [Fin.castSucc_ne_last, Fin.castSucc_lt_last]  ⟩
-  continuous_toFun := by
-    refine Continuous.subtype_mk ?_ _
-    simp only [ContinuousMap.coe_comp, ContinuousMap.coe_ofClass, Homeomorph.comp_continuous_iff]
-    apply ContinuousMapClass.map_continuous
+      inclToBoundaryJarSides_mem yt ⟩
+  continuous_toFun :=
+    (ContinuousMapClass.map_continuous _).subtype_mk _
 
 /-- The inclusion `(y, t) ↦ (y₀, y₁, …, yₙ₋₁, t)` to the sides of
 the $(n+1)$-dimensional cube. -/
 def inclToSides {n : ℕ} : C((∂I^n) × I, I^ Fin (n + 1)) where
   toFun := Subtype.val ∘ inclToBoundaryJarSides
-  continuous_toFun := Continuous.subtype_val inclToBoundaryJarSides.continuous
+  continuous_toFun := Continuous.subtypeVal inclToBoundaryJarSides.continuous
 
 end Cube
 
@@ -366,34 +365,64 @@ def cubeBoundaryIncl (n : ℕ) : cubeBoundary.{u} n ⟶ cube.{u} n :=
   ofHom
     { toFun := fun ⟨⟨p, _⟩⟩ ↦ ⟨p⟩
       continuous_toFun :=
-        continuous_uliftUp.comp <| continuous_subtype_val.comp continuous_induced_dom }
+        continuous_uliftUp.comp <| continuous_subtypeVal.comp continuous_induced_dom }
 
 /-- `cubeBoundaryJarInclToBoundary` -/
 def cubeBoundaryJarInclToBoundary (n : ℕ) : cubeBoundaryJar.{u} n ⟶ cubeBoundary.{u} n :=
   ofHom
     { toFun := fun ⟨p⟩ ↦ ⟨Cube.boundaryJarInclToBoundary n p⟩
-      continuous_toFun := by fun_prop }
+      continuous_toFun :=
+        continuous_uliftUp.comp
+          ((Cube.boundaryJarInclToBoundary n).continuous.comp continuous_uliftDown) }
 
 @[simp↓]
 lemma cubeBoundaryIncl_apply_down_eq {n : ℕ} (y : I^Fin n) (hy : y ∈ ∂I^n) :
     (cubeBoundaryIncl n ⟨⟨y, hy⟩⟩).down = y := rfl
 
+/-- Continuity helper for `cubeSplitAtLast.hom`. -/
+lemma cubeSplitAtLast_hom_continuous {n : ℕ} :
+    Continuous (fun x : 𝕀 (n + 1) ↦
+      ((Cube.splitAtLast x.down).fst, (⟨(Cube.splitAtLast x.down).snd⟩ : 𝕀 n))) := by
+  fun_prop
+
+/-- Continuity helper for `cubeSplitAtLast.inv`. -/
+lemma cubeSplitAtLast_inv_continuous {n : ℕ} :
+    Continuous (fun x : I × 𝕀 n ↦ (⟨Cube.splitAtLast.symm ⟨x.1, x.2.down⟩⟩ : 𝕀 (n + 1))) := by
+  fun_prop
+
+/-- `inv_hom_id` helper for `cubeSplitAtLast`. -/
+lemma cubeSplitAtLast_inv_hom_id {n : ℕ} :
+    CategoryTheory.CategoryStruct.comp
+      (ofHom
+        { toFun := fun x : I × 𝕀 n ↦ ULift.up (Cube.splitAtLast.symm (x.1, x.2.down))
+          continuous_toFun := cubeSplitAtLast_inv_continuous } :
+          TopCat.of (I × 𝕀 n) ⟶ 𝕀 (n + 1))
+      (ofHom
+        { toFun := fun y : 𝕀 (n + 1) ↦
+            ((Cube.splitAtLast y.down).fst, ULift.up (Cube.splitAtLast y.down).snd)
+          continuous_toFun := cubeSplitAtLast_hom_continuous } :
+          𝕀 (n + 1) ⟶ TopCat.of (I × 𝕀 n)) =
+      CategoryTheory.CategoryStruct.id (TopCat.of (I × 𝕀 n)) := by
+  apply TopCat.hom_ext
+  apply ContinuousMap.ext
+  intro ⟨t, ⟨y⟩⟩
+  simp only [hom_comp, CategoryTheory.ConcreteCategory.hom_ofHom, ContinuousMap.comp_apply,
+    ContinuousMap.coe_mk, hom_id, ContinuousMap.id_apply]
+  change ((Cube.splitAtLast (Cube.splitAtLast.symm (t, y))).1,
+    ULift.up (Cube.splitAtLast (Cube.splitAtLast.symm (t, y))).2) = (t, ULift.up y)
+  simp only [Homeomorph.apply_symm_apply]
+
 /-- `cubeSplitAtLast` -/
 def cubeSplitAtLast {n : ℕ} : 𝕀 (n + 1) ≅ TopCat.of (I × 𝕀 n) where
-  hom := ofHom ⟨fun ⟨y⟩ ↦ ⟨(Cube.splitAtLast y).fst, ⟨(Cube.splitAtLast y).snd⟩⟩, by fun_prop⟩
-  inv := ofHom ⟨fun x ↦ ⟨Cube.splitAtLast.symm ⟨x.1, x.2.down⟩⟩, by fun_prop⟩
-  hom_inv_id := by
-    ext ⟨y⟩
-    change ULift.up (Cube.splitAtLast.symm (Cube.splitAtLast y)) = ULift.up y
-    exact congrArg ULift.up (Cube.splitAtLast.symm_apply_apply y)
-  inv_hom_id := by
-    ext ⟨t, ⟨y⟩⟩
-    all_goals simp only [hom_id, ContinuousMap.id_apply]
-    · congr 1
-      change (Cube.splitAtLast (Cube.splitAtLast.symm _)).fst = _
-      simp only [Homeomorph.apply_symm_apply]
-    · change ({ down := (Cube.splitAtLast (Cube.splitAtLast.symm (t, y))).2 } : ULift _) = _
-      simp only [Homeomorph.apply_symm_apply]
+  hom := ofHom
+    ⟨fun ⟨y⟩ ↦ ⟨(Cube.splitAtLast y).fst, ⟨(Cube.splitAtLast y).snd⟩⟩,
+      cubeSplitAtLast_hom_continuous⟩
+  inv := ofHom
+    ⟨fun x ↦ ⟨Cube.splitAtLast.symm ⟨x.1, x.2.down⟩⟩,
+      cubeSplitAtLast_inv_continuous⟩
+  hom_inv_id := TopCat.hom_ext <| ContinuousMap.ext fun ⟨y⟩ ↦
+    congrArg ULift.up (Cube.splitAtLast.symm_apply_apply y)
+  inv_hom_id := cubeSplitAtLast_inv_hom_id
 
 /-- This lemma should be applied before expanding the `match` expression. -/
 @[simp↓]
@@ -413,16 +442,13 @@ of the boundary of the (n+1)-dimensional cube,
 mapping (y₀, y₁, …, yₙ₋₁) to (y₀, y₁, …, yₙ₋₁, t). -/
 def cubeInclToBotOrTop {n : ℕ} (t : unitInterval.zeroOne) : 𝕀 n ⟶ ∂𝕀 (n + 1) :=
   ofHom
-    { toFun := fun ⟨y⟩ ↦ ⟨Cube.splitAtLast.symm ⟨unitInterval.zeroOneIncl t, y⟩, by
-        use Fin.last _
-        simp only [Cube.splitAtLast, ne_eq, ContinuousMap.coe_mk,
-          Homeomorph.symm_trans_apply, Homeomorph.prodCongr_symm, Homeomorph.refl_symm,
-          Homeomorph.symm_symm, Homeomorph.coe_prodCongr, Homeomorph.refl_apply, Prod.map_apply,
-          id_eq, Homeomorph.funSplitAt_symm_apply, ↓reduceDIte]
-        obtain ht | ht := unitInterval.zeroOne.val_eq_zero_or_val_eq_one t
-        · left; simp_all only [Set.Icc.mk_zero]
-        · right; simp_all only [Set.Icc.mk_one] ⟩
-      continuous_toFun := by fun_prop }
+    { toFun := fun ⟨y⟩ ↦ ⟨Cube.splitAtLast.symm ⟨unitInterval.zeroOneIncl t, y⟩,
+        ⟨Fin.last _, (unitInterval.zeroOne.val_eq_zero_or_val_eq_one t).imp
+          (fun h ↦ (Cube.splitAtLast_symm_apply_last _ _).trans (Subtype.ext h))
+          (fun h ↦ (Cube.splitAtLast_symm_apply_last _ _).trans (Subtype.ext h))⟩⟩
+      continuous_toFun := continuous_uliftUp.comp (Continuous.subtype_mk
+        (Cube.splitAtLast.symm.continuous.comp
+          (Continuous.prodMk continuous_const continuous_uliftDown)) _) }
 
 /-- `botOrTop` -/
 abbrev botOrTop (n : ℕ) (t : unitInterval.zeroOne) : Set (∂𝕀 (n + 1)) :=

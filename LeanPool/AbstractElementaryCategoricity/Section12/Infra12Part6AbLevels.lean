@@ -40,9 +40,9 @@ theorem infra_12_6_ab_levels (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   classical
   have : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
   let bb : Cardinal.{u} := max (ls K) aleph0
-  let G : Cardinal.{u} → Cardinal.{u} := fun c => ⨆ p : Set.Iic c × Set.Iic c, g p.1.1 p.2.1
+  let G : Cardinal.{u} → Cardinal.{u} := fun c => ⨆ p : Set.Iic c × Set.Iic c, g p.1.val p.2.val
   have hG : ∀ {c σ τ : Cardinal.{u}}, σ ≤ c → τ ≤ c → g σ τ ≤ G c := fun {c σ τ} hσ hτ =>
-    le_ciSup (f := fun p : Set.Iic c × Set.Iic c => g p.1.1 p.2.1) bddAbove_of_small (⟨σ, hσ⟩,
+    le_ciSup (f := fun p : Set.Iic c × Set.Iic c => g p.1.val p.2.val) bddAbove_of_small (⟨σ, hσ⟩,
       ⟨τ, hτ⟩)
   let P : Cardinal.{u} → Prop := fun μ => ls K < μ ∧ aleph0 < μ ∧ (∀ σ, σ < μ → D.t σ < μ) ∧
       (∀ l, l < μ → (2 : Cardinal.{u}) ^ l < μ) ∧ (∀ σ τ, σ < μ → τ < μ → g σ τ < μ)

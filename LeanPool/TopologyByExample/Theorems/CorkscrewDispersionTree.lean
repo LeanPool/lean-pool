@@ -555,7 +555,7 @@ private theorem exists_isClopen_point_avoiding (k : ℤ) (y : DeletedTychonoffPl
       refine ⟨?_, ?_, hne⟩ <;> intro h <;> cases h
     let xK : K := ⟨DoubleJones.Space.point k y, interior_subset hxO.1⟩
     obtain ⟨V, hV, hxV, hVO⟩ := exists_isClopen_mem_of_isOpen
-      (hO.preimage (continuous_subtype_val (p := (· ∈ K)))) (show xK ∈ _ from hxO)
+      (hO.preimage (continuous_subtypeVal (p := (· ∈ K)))) (show xK ∈ _ from hxO)
     let A : Set Cork := ((↑) : K → Cork) '' V
     have hAc : IsClosed A := hK.isClosed.isClosedEmbedding_subtypeVal.isClosedMap _ hV.1
     obtain ⟨U, hU, heU⟩ := isOpen_induced_iff.mp hV.2
@@ -644,7 +644,7 @@ private theorem isClopen_subtype_of_isOpen_sdiff
     (hU : IsOpen U) (hUc : IsOpen (({.apex}ᶜ : Set _) \ U)) :
     IsClopen (((↑) : ({.apex}ᶜ : Set (CorkscrewDispersionTree B)) →
       CorkscrewDispersionTree B) ⁻¹' U) := by
-  refine ⟨?_, hU.preimage continuous_subtype_val⟩
+  refine ⟨?_, hU.preimage continuous_subtypeVal⟩
   rw [← isOpen_compl_iff]
   have heq : (Subtype.val ⁻¹' U)ᶜ =
       ((↑) : ({.apex}ᶜ : Set (CorkscrewDispersionTree B)) →
@@ -652,7 +652,7 @@ private theorem isClopen_subtype_of_isOpen_sdiff
     ext ⟨x, hx⟩
     simp
   rw [heq]
-  exact hUc.preimage continuous_subtype_val
+  exact hUc.preimage continuous_subtypeVal
 
 /-- If `W ⊆ B` is clopen in `B`, then `baseHull W` is clopen in `{apex}ᶜ`. -/
 theorem isClopen_baseHull {W : Set B} (hW : IsClopen W) :

@@ -75,12 +75,12 @@ theorem translateField_translateField (z w : Fin d → ℤ)
 /-- Translating a coefficient sample by zero leaves it unchanged. -/
 @[simp] theorem translateCoeff_zero (a : CoeffSpace d) :
     translateCoeff 0 a = a :=
-  Subtype.ext (translateField_zero a.1)
+  Subtype.ext (translateField_zero a.val)
 
 /-- Successive coefficient translations compose. -/
 theorem translateCoeff_translateCoeff (z w : Fin d → ℤ) (a : CoeffSpace d) :
     translateCoeff z (translateCoeff w a) = translateCoeff (z + w) a :=
-  Subtype.ext (translateField_translateField z w a.1)
+  Subtype.ext (translateField_translateField z w a.val)
 
 /-! ## The invariant core of an event -/
 

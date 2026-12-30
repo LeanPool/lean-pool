@@ -120,8 +120,8 @@ private theorem exists_plane_disc {D₀ : Set SHat} (hD₀ : IsClosedDisc D₀)
     rw [hrc]
   have hrcont : ContinuousOn r (range c) := by
     rw [continuousOn_iff_continuous_domRestrict]
-    change Continuous fun y : range c => r y.1
-    have : (fun y : range c => r y.1) = hc.isEmbedding.toHomeomorph.symm := by
+    change Continuous fun y : range c => r y.val
+    have : (fun y : range c => r y.val) = hc.isEmbedding.toHomeomorph.symm := by
       funext y
       obtain ⟨_, x, rfl⟩ := y
       apply hc.isEmbedding.toHomeomorph.injective
@@ -156,9 +156,9 @@ private theorem sphere_disc_image {D : Set EuclideanPlane} (hD : IsClosedDisc D)
   have hrcont : ContinuousOn r (c '' D) := by
     have h : ContinuousOn c D := hc.continuous.continuousOn
     rw [continuousOn_iff_continuous_domRestrict]
-    change Continuous fun y : c '' D => r y.1
-    have hmap : (fun y : c '' D => r y.1) = fun y => (hc.isEmbedding.toHomeomorph.symm
-        ⟨y.1, image_subset_range c D y.2⟩ : EuclideanPlane) := by
+    change Continuous fun y : c '' D => r y.val
+    have hmap : (fun y : c '' D => r y.val) = fun y => (hc.isEmbedding.toHomeomorph.symm
+        ⟨y.val, image_subset_range c D y.property⟩ : EuclideanPlane) := by
       funext y
       obtain ⟨_, x, -, rfl⟩ := y
       rw [hrc]
@@ -232,6 +232,19 @@ private theorem ear_finish {D c L J J' : Set EuclideanPlane} {p q : EuclideanPla
         · exact hn hx
         · exact disjoint_left.mp hcJ hx h
       · exact hn h
+
+private theorem exists_ear_disc_hcJ (D c : Set EuclideanPlane) (p q : EuclideanPlane)
+    (hcD : c ∩ D ⊆ {p, q}) (J J' : Set EuclideanPlane) (hJu : J ∪ J' = discBd D \ {p, q})
+    (hJ_ne : ∀ {y : EuclideanPlane}, y ∈ J → y ≠ p ∧ y ≠ q) : Disjoint c J := by
+  classical
+  rw [disjoint_left]
+  intro x hxc hxJ
+  have hxD : x ∈ D := by
+    have : x ∈ discBd D \ {p, q} := hJu ▸ Or.inl hxJ
+    exact Surface.discBd_subset _ this.1
+  rcases hcD ⟨hxc, hxD⟩ with h | h
+  · exact (hJ_ne hxJ).1 h
+  · exact (hJ_ne hxJ).2 h
 
 /-- A line with distinct ends on the boundary of a closed disc `D`, and otherwise outside `D`, cuts
 off a closed disc `L` from the complement of `D`. The two ends split the boundary of `D` into lines
@@ -365,15 +378,7 @@ theorem exists_ear_disc {D c : Set EuclideanPlane} {p q : EuclideanPlane} (hD : 
       intro y hy
       have : y ∈ discBd D \ {p, q} := hJu ▸ Or.inr hy
       exact ⟨fun h => this.2 (Or.inl h), fun h => this.2 (Or.inr h)⟩
-    have hcJ : Disjoint c J := by
-      rw [disjoint_left]
-      intro x hxc hxJ
-      have hxD : x ∈ D := by
-        have : x ∈ discBd D \ {p, q} := hJu ▸ Or.inl hxJ
-        exact Surface.discBd_subset _ this.1
-      rcases hcD ⟨hxc, hxD⟩ with h | h
-      · exact (hJ_ne hxJ).1 h
-      · exact (hJ_ne hxJ).2 h
+    have hcJ : Disjoint c J := exists_ear_disc_hcJ D c p q hcD J J' hJu hJ_ne
     have hbL : discBd L = (J ∪ {p, q}) ∪ c := by
       apply hι.injective.image_injective
       rw [← hLb, hΔab, ← image_union]

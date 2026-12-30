@@ -46,9 +46,9 @@ private theorem exists_based {X : Batch q E} (hX : X.Finite)
     ∃ α : Type, ∃ _ : Finite α, ∃ m : α → Mask, ∃ y : α → E → ZMod q,
       Implements X m y ∧ Based T X (T.maskBose m y) ε := by
   have : Finite X := hX
-  choose m lo hi using fun i : X ↦ exists_mask i.1.2 hε
-  let y := fun i : X ↦ i.1.1
-  refine ⟨_, inferInstance, m, y, fun i ↦ ⟨_, i.2, hi i⟩, le_rfl, fun z hz ↦
+  choose m lo hi using fun i : X ↦ exists_mask i.val.2 hε
+  let y := fun i : X ↦ i.val.1
+  refine ⟨_, inferInstance, m, y, fun i ↦ ⟨_, i.property, hi i⟩, le_rfl, fun z hz ↦
     Reach.genuine (T.read_maskBose m y ⟨z, hz⟩) hε.le ?_⟩
   exact fun P ↦ sub_le_iff_le_add.mp (lo ⟨z, hz⟩ P)
 

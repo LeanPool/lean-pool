@@ -43,16 +43,16 @@ theorem FreeFieldVacuum.vacuum_cyclic_timeZero
     have hz : T x = 0 := by
       apply sourceFock_eq_zero_of_coherent_orthogonal hm U hbounded hopen hne
       intro u
-      have he : T (V.timeZeroWeyl hm u.1 V.vacuum) =
-          coherentVector _ (timeZeroL2 hm u.1) := by
-        change T (V.weyl (timeZeroSpacetimeRepresentative hm u.1) V.vacuum) = _
+      have he : T (V.timeZeroWeyl hm u.val V.vacuum) =
+          coherentVector _ (timeZeroL2 hm u.val) := by
+        change T (V.weyl (timeZeroSpacetimeRepresentative hm u.val) V.vacuum) = _
         rw [hW, hΩ, oneParticleL2_timeZeroSpacetimeRepresentative,
           literalFockWeyl_vacuum]
       rw [← he, T.inner_map_map]
       apply K.inner_left_of_mem_orthogonal ?_ hx
       apply Submodule.subset_span
-      exact ⟨V.timeZeroWeyl hm u.1,
-        V.timeZeroWeyl_mem_timeZeroLocalAlgebra hm u.1 u.2.1 u.2.2, rfl⟩
+      exact ⟨V.timeZeroWeyl hm u.val,
+        V.timeZeroWeyl_mem_timeZeroLocalAlgebra hm u.val u.property.1 u.property.2, rfl⟩
     apply T.injective
     simpa only [map_zero] using hz
   apply Submodule.orthogonal_eq_bot_iff.mp

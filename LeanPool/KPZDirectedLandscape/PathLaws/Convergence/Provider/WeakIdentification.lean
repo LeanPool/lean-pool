@@ -33,8 +33,8 @@ theorem tendsto_compact_path_laws_of_tight_of_dense_fdd
     (D : Set I) (hD : Dense D)
     (ht : IsTightMeasureSet (range (fun n ↦ (Q n : Measure C(I, S)))))
     (hf : ∀ F : Finset D,
-      Tendsto (fun n ↦ (Q n).map (fun f (u : F) ↦ f u.1.1)) atTop
-        (𝓝 (P.map (fun f (u : F) ↦ f u.1.1)))) :
+      Tendsto (fun n ↦ (Q n).map (fun f (u : F) ↦ f u.val.val)) atTop
+        (𝓝 (P.map (fun f (u : F) ↦ f u.val.val)))) :
     Tendsto Q atTop (𝓝 P) := by
   -- Prokhorov gives a compact closure containing the sequence.
   have hc : IsCompact (closure (range Q)) :=
@@ -45,9 +45,9 @@ theorem tendsto_compact_path_laws_of_tight_of_dense_fdd
   intro R _ hR
   -- Continuous mapping identifies every finite evaluation of a cluster point.
   have hm (F : Finset D) :
-      R.map (fun f (u : F) => f u.1.1) = P.map (fun f (u : F) => f u.1.1) := by
-    have he : Continuous (fun f : C(I, S) => fun u : F => f u.1.1) :=
-      continuous_pi fun u => continuous_eval_const u.1.1
+      R.map (fun f (u : F) => f u.val.val) = P.map (fun f (u : F) => f u.val.val) := by
+    have he : Continuous (fun f : C(I, S) => fun u : F => f u.val.val) :=
+      continuous_pi fun u => continuous_eval_const u.val.val
     have hp := hR.map (ProbabilityMeasure.continuous_map he).continuousAt
       (tendsto_map'_iff.mpr (hf F))
     exact eq_of_nhds_neBot hp
@@ -72,18 +72,18 @@ theorem tendsto_of_isTightMeasureSet_of_tendsto_finset_marginals_provider :
   apply tendsto_compact_path_laws_of_tight_of_dense_fdd Q P univ dense_univ ht
   intro F
   -- Reindex the marginal over a finite subset of the whole interval.
-  let A : Finset (Icc a b) := F.image (fun u => u.1)
+  let A : Finset (Icc a b) := F.image (fun u => u.val)
   let r : (A → ℝ) → (F → ℝ) := fun w u =>
-    w ⟨u.1.1, Finset.mem_image.mpr ⟨u.1, u.2, rfl⟩⟩
+    w ⟨u.val.val, Finset.mem_image.mpr ⟨u.val, u.property, rfl⟩⟩
   have hr : Continuous r := continuous_pi fun _ => continuous_apply _
   have he : Measurable (fun f : C(Icc a b, ℝ) => fun u : A => f u) :=
     .of_eval fun u => ContinuousMap.measurable_eval (u : Icc a b)
   have hmap (M : ProbabilityMeasure C(Icc a b, ℝ)) :
       (M.map (fun f (u : A) => f u)).map r =
-        M.map (fun f (u : F) => f u.1.1) := by
+        M.map (fun f (u : F) => f u.val.val) := by
     apply Subtype.ext
     change ((M.map (fun f (u : A) => f u)).map r).toMeasure =
-      (M.map (fun f (u : F) => f u.1.1)).toMeasure
+      (M.map (fun f (u : F) => f u.val.val)).toMeasure
     simp only [ProbabilityMeasure.toMeasure_map, Measure.map_map hr.measurable he,
       Function.comp_def, r]
   have h := (ProbabilityMeasure.continuous_map hr).continuousAt.tendsto.comp (hf A)

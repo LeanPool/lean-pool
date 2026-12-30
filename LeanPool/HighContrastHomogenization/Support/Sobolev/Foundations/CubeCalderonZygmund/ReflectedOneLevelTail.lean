@@ -168,15 +168,13 @@ theorem sqWeightedMeasure_reflected_oneLevel_tail_originCube
     (hweak : ∀ psi : H10Function (openCubeSet (originCube d m)),
       sigma0 * ∫ x in openCubeSet (originCube d m),
           vecDot (u.toH1Function.grad x) (psi.toH1Function.grad x) ∂volume =
-        -∫ x in openCubeSet (originCube d m),
-          vecDot (H x) (psi.toH1Function.grad x) ∂volume)
+        -∫ x in openCubeSet (originCube d m), vecDot (H x) (psi.toH1Function.grad x) ∂volume)
     (hlevel : reflectedGoodLambdaCutoff m depth eps sigma0 u H < level) :
     sqWeightedMeasure (hilbertifyVecField u.toH1Function.grad) volume
         ({x | M * level < ‖hilbertifyVecField u.toH1Function.grad x‖} ∩
           openCubeSet (originCube d m)) ≤
       ((3 : ℝ≥0∞) ^ d) * oneStoppingBallCoefficient depth G *
-        (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) +
-          ENNReal.ofReal (eps ^ (2 : ℕ))) *
+        (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) + ENNReal.ofReal (eps ^ (2 : ℕ))) *
         (sqWeightedMeasure (hilbertifyVecField u.toH1Function.grad) volume
             ({x | level / 2 < ‖hilbertifyVecField u.toH1Function.grad x‖} ∩
               openCubeSet (originCube d m)) +
@@ -190,8 +188,7 @@ theorem sqWeightedMeasure_reflected_oneLevel_tail_originCube
   let g : Vec d → HilbertVec d := sigma0⁻¹ • hilbertifyVecField H
   obtain ⟨uP, _huP_fun, huP_grad, hweakP⟩ :=
     exists_h1Function_cubeDirichletOddReflectionParent_divergence_rhs_originCube hH hweak
-  let HP : Vec d → Vec d :=
-    cubeDirichletOddReflectionVectorField (originCube d m) H
+  let HP : Vec d → Vec d := cubeDirichletOddReflectionVectorField (originCube d m) H
   have hHP : MemVectorL2 P HP := by
     simpa only [P, HP] using
       memVectorL2_openCubeSet_succ_originCube_cubeDirichletOddReflectionVectorField hH
@@ -206,21 +203,17 @@ theorem sqWeightedMeasure_reflected_oneLevel_tail_originCube
   have hF : MemLp F 2 volume := by
     simpa only [F] using memLp_reflectedParentGradientExtension_two m uP
   have hHext : MemLp (hilbertifyVecField Hext) 2 volume := by
-    simpa only [Hext] using
-      memLp_hilbertify_reflectedParentDatumExtension_two m HP hHP
+    simpa only [Hext] using memLp_hilbertify_reflectedParentDatumExtension_two m HP hHP
   have hgext : MemLp gext 2 volume := by
     exact hHext.const_smul sigma0⁻¹
-  have hcutoff :
-      Real.sqrt (((2 * (cubeRadius (originCube d m) /
-        (10 * (3 : ℝ) ^ depth))) ^ d)⁻¹ *
+  have hcutoff : Real.sqrt (((2 * (cubeRadius (originCube d m) / (10 * (3 : ℝ) ^ depth))) ^ d)⁻¹ *
         ((∫ y, ‖F y‖ ^ (2 : ℕ) ∂volume) +
           (eps⁻¹) ^ (2 : ℕ) * ∫ y, ‖gext y‖ ^ (2 : ℕ) ∂volume)) < level := by
     have hglobal := reflectedGoodLambdaCutoff_eq_globalEnergy
       (depth := depth) (eps := eps) hsigma0 u uP H HP hH huP_grad (by rfl)
     rw [hglobal] at hlevel
     simpa only [reflectedStoppingRadius, reflectedGlobalSquaredEnergy, F, Hext, gext] using! hlevel
-  have hlevel_pos : 0 < level :=
-    lt_of_le_of_lt (Real.sqrt_nonneg _) hcutoff
+  have hlevel_pos : 0 < level := lt_of_le_of_lt (Real.sqrt_nonneg _) hcutoff
   let T : Set (Vec d) := {x | M * level < ‖F x‖} ∩ Q
   obtain ⟨D, radius, hDnull, hradius⟩ :=
     exists_globalStoppingFamily depth F gext eps M level hF hgext heps hM
@@ -241,8 +234,7 @@ theorem sqWeightedMeasure_reflected_oneLevel_tail_originCube
     rw [huP_grad, cubeDirichletOddReflectionVectorField_eq_self_of_mem_openCubeSet
       (originCube d m) _ hx]
   let K : ℝ≥0∞ := oneStoppingBallCoefficient depth G *
-    (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) +
-      ENNReal.ofReal (eps ^ (2 : ℕ)))
+    (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) + ENNReal.ofReal (eps ^ (2 : ℕ)))
   have hvitali : sqWeightedMeasure F volume (T ∩ D) ≤
       K * oneStoppingBallTailControl F gext eps level P := by
     apply measure_le_mul_measure_of_vitali_stopping_family
@@ -264,8 +256,7 @@ theorem sqWeightedMeasure_reflected_oneLevel_tail_originCube
         (reflectedParentLocalSolution (depth := depth) m x (radius x) uP
           (stoppingComparisonParent_axisCube_subset_openCubeSet_originCube_succ
             depth hx.1.2 hr hcutoffx)) hlocalF hlocalweak hstop hlast
-      have hmono :
-          sqWeightedMeasure F volume ((T ∩ D) ∩ Metric.closedBall x (5 * radius x)) ≤
+      have hmono : sqWeightedMeasure F volume ((T ∩ D) ∩ Metric.closedBall x (5 * radius x)) ≤
             sqWeightedMeasure F volume
               ({y | M * level < ‖F y‖} ∩ Metric.closedBall x (5 * radius x)) := by
         apply measure_mono
@@ -275,22 +266,17 @@ theorem sqWeightedMeasure_reflected_oneLevel_tail_originCube
         sqWeightedMeasure F volume ((T ∩ D) ∩ Metric.closedBall x (5 * radius x)) ≤
             sqWeightedMeasure F volume
               ({y | M * level < ‖F y‖} ∩ Metric.closedBall x (5 * radius x)) := hmono
-        _ ≤ K *
-            (sqWeightedMeasure F volume
+        _ ≤ K * (sqWeightedMeasure F volume
                 ({y | level / 2 < ‖F y‖} ∩ Metric.closedBall x (radius x)) +
-              ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) *
-                sqWeightedMeasure gext volume
-                  ({y | eps * level / 2 < ‖gext y‖} ∩
-                    Metric.closedBall x (radius x))) := by
+              ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) * sqWeightedMeasure gext volume
+                  ({y | eps * level / 2 < ‖gext y‖} ∩ Metric.closedBall x (radius x))) := by
               simpa only [K, gext] using hball
-        _ = K * oneStoppingBallTailControl F gext eps level
-            (Metric.closedBall x (radius x)) := by
+        _ = K * oneStoppingBallTailControl F gext eps level (Metric.closedBall x (radius x)) := by
               rw [oneStoppingBallTailControl_apply F gext eps level measurableSet_closedBall]
     · intro y hy
       rcases Set.mem_iUnion₂.mp hy with ⟨x, hx, hyx⟩
       obtain ⟨hr, hcutoffx, _hstop, _hlast⟩ := hradius x hx
-      exact closedBall_subset_openCubeSet_originCube_succ_of_mem hx.1.2 hr.le
-        (by
+      exact closedBall_subset_openCubeSet_originCube_succ_of_mem hx.1.2 hr.le (by
           have hdenom : 2 ≤ 10 * (3 : ℝ) ^ depth := by
             have hpow : 1 ≤ (3 : ℝ) ^ depth := one_le_pow₀ (by norm_num)
             nlinarith
@@ -304,20 +290,15 @@ theorem sqWeightedMeasure_reflected_oneLevel_tail_originCube
   have hfu_meas : AEStronglyMeasurable fu (volume.restrict Q) := by
     simpa only [fu, Q, volumeMeasureOn] using
       (memHilbertVectorL2_hilbertifyVecField u.toH1Function.grad_memVectorL2).aestronglyMeasurable
-  have hF_tail (a : ℝ) :
-      sqWeightedMeasure F volume ({x | a < ‖F x‖} ∩ P) =
+  have hF_tail (a : ℝ) : sqWeightedMeasure F volume ({x | a < ‖F x‖} ∩ P) =
         sqWeightedMeasure fu volume ({x | a < ‖fu x‖} ∩ Q) * ((3 : ℝ≥0∞) ^ d) := by
     have hindicator := sqWeightedMeasure_indicator_tail_inter_eq_of_subset
       (μ := volume) (f := hilbertifyVecField uP.grad) (a := a)
       hPmeas hPmeas (by rintro x hx; exact hx)
-    have hreflect :
-        sqWeightedMeasure F volume ({x | a < ‖F x‖} ∩ P) =
-          sqWeightedMeasure
-            (fun x => HilbertVec.ofVec
-              (cubeDirichletOddReflectionVectorField (originCube d m)
+    have hreflect : sqWeightedMeasure F volume ({x | a < ‖F x‖} ∩ P) = sqWeightedMeasure
+            (fun x => HilbertVec.ofVec (cubeDirichletOddReflectionVectorField (originCube d m)
                 (fun y => u.toH1Function.grad y) x)) volume
-            ({x | a < ‖HilbertVec.ofVec
-              (cubeDirichletOddReflectionVectorField (originCube d m)
+            ({x | a < ‖HilbertVec.ofVec (cubeDirichletOddReflectionVectorField (originCube d m)
                 (fun y => u.toH1Function.grad y) x)‖} ∩ P) := by
       simpa only [F, P, reflectedParentGradientExtension, huP_grad] using! hindicator
     calc

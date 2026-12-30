@@ -182,7 +182,7 @@ theorem lacunaryLowActionAtLevel_enorm_le_middle_add_verySmall
   apply eNorm_tsum_le_tsum_eNorm.trans
   have hterm (j : ↑(S B c m : Set ℤ)ᶜ) :
       ‖u j‖ₑ ≤ restrictedCanonicalScaleLowActionEnorm A f k B c m j x := by
-    have hj : (j : ℤ) ∉ S B c m := j.2
+    have hj : (j : ℤ) ∉ S B c m := j.property
     rcases not_mem_S_iff_mem_L_or_tooLarge.mp hj with hjL | hjlarge
     · simp only [restrictedCanonicalScaleLowActionEnorm, indicator_of_mem hjL,
         canonicalScaleLowActionEnorm, u, le_refl]

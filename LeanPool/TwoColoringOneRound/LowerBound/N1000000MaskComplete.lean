@@ -163,12 +163,12 @@ theorem exists_dirIdx_of_isPartialPermMask {m : Mask} (hm : m < (1 <<< 9))
   have hmemList : m ∈ masks.toList := by simpa [List.mem_toFinset] using hmemFinset
   -- Extract an index `i` with `masks.toList[i] = m`.
   rcases (List.mem_iff_get).1 hmemList with ⟨i, hi⟩
-  have hiLt : i.1 < masks.size := by exact i.2
-  have hList : masks.toList[i.1] = m := by simpa [List.get_eq_getElem] using hi
-  have hToList : masks.toList[i.1] = masks[i.1] :=
-    Array.getElem_toList (xs := masks) (i := i.1) hiLt
-  have hArr : masks[i.1] = m := by exact hToList.symm.trans hList
-  refine ⟨⟨i.1, hiLt⟩, ?_⟩
+  have hiLt : i.val < masks.size := by exact i.isLt
+  have hList : masks.toList[i.val] = m := by simpa [List.get_eq_getElem] using hi
+  have hToList : masks.toList[i.val] = masks[i.val] :=
+    Array.getElem_toList (xs := masks) (i := i.val) hiLt
+  have hArr : masks[i.val] = m := by exact hToList.symm.trans hList
+  refine ⟨⟨i.val, hiLt⟩, ?_⟩
   simpa [maskAt, hiLt] using hArr
 
 end N1000000MaskComplete

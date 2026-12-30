@@ -78,7 +78,7 @@ theorem stepEventsFiniteW_stepReg {β : ℝ} [Fact (0 < β)] {x : ℝ≥0 → Fi
   · intro y hy
     simp only [Finset.mem_image] at hy
     obtain ⟨r, -, rfl⟩ := hy
-    exact r.2
+    exact r.val_nonneg
   · refine ⟨(M' : ℝ), ?_, by rw [hM'r]; linarith [le_max_left M 0]⟩
     simp [hEset]
   · intro e he s hes hsM hno

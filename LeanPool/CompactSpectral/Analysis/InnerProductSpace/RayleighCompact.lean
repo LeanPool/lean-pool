@@ -193,7 +193,7 @@ lemma continuousOn_weakClosedBall_reApplyInnerSelf_of_isCompactOperator
       have hcont :
           Continuous fun y : WeakSpace 𝕜 E =>
             ((InnerProductSpace.toDual 𝕜 E) (T (x : E))) (y : E) := by
-        have h := WeakBilin.eval_continuous (B := (topDualPairing 𝕜 E).flip)
+        have h := LinearMap.IsWeak.continuous_eval (B := WeakSpace.pairing 𝕜 E)
           (y := (InnerProductSpace.toDual 𝕜 E) (T (x : E)))
         exact h
       have :

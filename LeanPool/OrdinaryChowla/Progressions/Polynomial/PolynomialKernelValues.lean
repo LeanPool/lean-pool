@@ -228,7 +228,7 @@ noncomputable def linearPolynomial : (σ → V) →ₗ[R] VectorPolynomial σ R 
 
 theorem coefficients_linearPolynomial_single (a : σ → V) (i : σ) :
     coefficients (linearPolynomial (R := R) a) (Finsupp.single i 1) = a i := by
-  rw [linearPolynomial_apply, map_sum, Finsupp.finsetSum_apply]
+  rw [linearPolynomial_apply, map_sum, sum_apply]
   rw [Finset.sum_eq_single i]
   · rw [coefficients_monomial, Finsupp.single_eq_same]
   · intro j _ hji
@@ -238,7 +238,7 @@ theorem coefficients_linearPolynomial_single (a : σ → V) (i : σ) :
 
 theorem coefficients_linearPolynomial_of_ne (a : σ → V) (α : σ →₀ ℕ)
     (hα : ∀ i, Finsupp.single i 1 ≠ α) : coefficients (linearPolynomial (R := R) a) α = 0 := by
-  rw [linearPolynomial_apply, map_sum, Finsupp.finsetSum_apply]
+  rw [linearPolynomial_apply, map_sum, sum_apply]
   apply Finset.sum_eq_zero
   intro i _
   rw [coefficients_monomial, Finsupp.single_eq_of_ne (Ne.symm (hα i))]
@@ -248,7 +248,7 @@ theorem coefficients_linearPolynomial_zero (a : σ → V) :
   apply coefficients_linearPolynomial_of_ne
   intro i h
   have hi := congrArg (fun α : σ →₀ ℕ => α i) h
-  simp only [Finsupp.single_eq_same, Finsupp.zero_apply, Nat.one_ne_zero] at hi
+  simp only [Finsupp.single_eq_same, zero_apply, Nat.one_ne_zero] at hi
 
 theorem eval₂_linearPolynomial {S : Type*} [CommRing S] [Algebra R S]
     [Module S V] [IsScalarTower R S V] (a : σ → V) (t : σ → S) :
@@ -294,12 +294,12 @@ theorem eq_zero_of_eval₂_eq_zero_on_grid
       rw [← hx, ← coordinate_eval₂, heval, map_zero]
   apply coefficients.injective
   ext α
-  simp only [map_zero, Finsupp.zero_apply]
+  simp only [map_zero, zero_apply]
   apply e.repr.injective
   ext k
   have hk := congrArg (fun polynomial : MvPolynomial σ S => polynomial.coeff α) (hcoord k)
   simpa only [coeff_coordinate, AddMonoidAlgebra.coeff_zero, map_zero,
-    Finsupp.zero_apply, LinearMap.toAddMonoidHom_coe, Module.Basis.coord_apply] using hk
+    zero_apply, LinearMap.toAddMonoidHom_coe, Module.Basis.coord_apply] using hk
 
 theorem eq_of_eval₂_eq_on_grid
     (length : σ → ℕ) (x : ∀ i, Fin (length i) → S)
@@ -313,7 +313,7 @@ theorem eq_of_eval₂_eq_on_grid
   apply sub_eq_zero.mp
   apply eq_zero_of_eval₂_eq_zero_on_grid length x hinj
   · intro α hα
-    simp only [map_sub, Finsupp.sub_apply, hp α hα, hq α hα, sub_self]
+    simp only [map_sub, sub_apply, hp α hα, hq α hα, sub_self]
   · exact hlen
   · intro j
     rw [map_sub, heval j, sub_self]
@@ -375,11 +375,11 @@ theorem realMatrixPolynomialMap_eq_zero_iff (A : Matrix η κ ℚ)
   constructor
   · intro h α
     have he := congrArg (fun q => coefficients q α) h
-    simpa only [coefficients_realMatrixPolynomialMap, map_zero, Finsupp.zero_apply] using he
+    simpa only [coefficients_realMatrixPolynomialMap, map_zero, zero_apply] using he
   · intro h
     apply coefficients.injective
     ext α i
-    simpa only [coefficients_realMatrixPolynomialMap, map_zero, Finsupp.zero_apply, Pi.zero_apply]
+    simpa only [coefficients_realMatrixPolynomialMap, map_zero, zero_apply, Pi.zero_apply]
       using congrFun (h α) i
 
 theorem realMatrixPolynomialMap_joint_eq_zero_iff (A : ∀ i, Matrix (ρ i) κ ℚ)

@@ -57,9 +57,8 @@ variable {d : ℕ}
 preserving. -/
 lemma memLp_comp_translate {p : ℝ≥0∞} {f : EuclideanSpace ℝ (Fin d) → ℝ}
     (hf : MemLp f p volume) (h : EuclideanSpace ℝ (Fin d)) :
-    MemLp (fun y => f (y + h)) p volume := by
-  rw [memLp_iff, eLpNorm_comp_translate hf.aestronglyMeasurable h p]
-  exact hf.eLpNorm_lt_top
+    MemLp (fun y => f (y + h)) p volume :=
+  hf.comp_measurePreserving (measurePreserving_translate h)
 
 /-- **Compactly supported case.** For a continuous `g` with compact support, the `Lᵖ`
 distance to its translates tends to zero: uniform continuity bounds the difference uniformly,

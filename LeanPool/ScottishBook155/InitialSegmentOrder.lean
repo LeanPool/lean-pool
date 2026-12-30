@@ -23,22 +23,22 @@ variable {J : Type u} [LinearOrder J]
 /-- Map the endpoint of a closed initial segment to the added top element. -/
 noncomputable def initialSegmentToWithTop (j : J) :
     Set.Iic j → WithTop (Set.Iio j) := fun x ↦
-  if hx : x.1 < j then ((⟨x.1, hx⟩ : Set.Iio j) : WithTop (Set.Iio j)) else ⊤
+  if hx : x.val < j then ((⟨x.val, hx⟩ : Set.Iio j) : WithTop (Set.Iio j)) else ⊤
 
 /-- Insert the added top element as the endpoint of the closed initial segment. -/
 def initialSegmentFromWithTop (j : J) :
     WithTop (Set.Iio j) → Set.Iic j := fun x ↦
-  x.recTopCoe ⟨j, le_rfl⟩ (fun i ↦ ⟨i.1, i.2.le⟩)
+  x.recTopCoe ⟨j, le_rfl⟩ (fun i ↦ ⟨i.val, i.property.le⟩)
 
 private theorem initialSegment_leftInverse (j : J) :
     Function.LeftInverse (initialSegmentFromWithTop j)
       (initialSegmentToWithTop j) := by
   intro x
-  by_cases hx : x.1 < j
+  by_cases hx : x.val < j
   · apply Subtype.ext
     simp [initialSegmentToWithTop, initialSegmentFromWithTop, hx]
   · apply Subtype.ext
-    have hxj : x.1 = j := le_antisymm x.2 (le_of_not_gt hx)
+    have hxj : x.val = j := le_antisymm x.property (le_of_not_gt hx)
     simp [initialSegmentToWithTop, initialSegmentFromWithTop, hxj]
 
 private theorem initialSegment_rightInverse (j : J) :
@@ -48,15 +48,15 @@ private theorem initialSegment_rightInverse (j : J) :
   induction x using WithTop.recTopCoe with
   | top => simp [initialSegmentToWithTop, initialSegmentFromWithTop]
   | coe x =>
-      change initialSegmentToWithTop j ⟨x.1, x.2.le⟩ = (x : WithTop (Set.Iio j))
-      have hx : (⟨x.1, x.2.le⟩ : Set.Iic j).1 < j := x.2
+      change initialSegmentToWithTop j ⟨x.val, x.property.le⟩ = (x : WithTop (Set.Iio j))
+      have hx : (⟨x.val, x.property.le⟩ : Set.Iic j).val < j := x.property
       rw [initialSegmentToWithTop, dite_eq_left hx]
 
 private theorem initialSegmentToWithTop_monotone (j : J) :
     Monotone (initialSegmentToWithTop j) := by
   intro x y hxy
-  by_cases hy : y.1 < j
-  · have hx : x.1 < j := lt_of_le_of_lt hxy hy
+  by_cases hy : y.val < j
+  · have hx : x.val < j := lt_of_le_of_lt hxy hy
     simp only [initialSegmentToWithTop, hx, hy, ↓reduceDIte, WithTop.coe_le_coe]
     exact hxy
   · simp [initialSegmentToWithTop, hy]
@@ -66,13 +66,13 @@ private theorem initialSegmentFromWithTop_monotone (j : J) :
   intro x y hxy
   induction y using WithTop.recTopCoe with
   | top =>
-      change (initialSegmentFromWithTop j x).1 ≤ j
-      exact (initialSegmentFromWithTop j x).2
+      change (initialSegmentFromWithTop j x).val ≤ j
+      exact (initialSegmentFromWithTop j x).property
   | coe y =>
       induction x using WithTop.recTopCoe with
       | top => exact False.elim (by simp at hxy)
       | coe x =>
-          change x.1 ≤ y.1
+          change x.val ≤ y.val
           have h : x ≤ y := WithTop.coe_le_coe.mp hxy
           exact h
 
@@ -103,8 +103,8 @@ predecessor. -/
 noncomputable def openSuccOrderIso (j : J) (hj : ¬ IsMax j) :
     Set.Iio (Order.succ j) ≃o Set.Iic j where
   toEquiv := {
-    toFun := fun x ↦ ⟨x.1, (Order.lt_succ_iff_of_not_isMax hj).mp x.2⟩
-    invFun := fun x ↦ ⟨x.1, (Order.lt_succ_iff_of_not_isMax hj).mpr x.2⟩
+    toFun := fun x ↦ ⟨x.val, (Order.lt_succ_iff_of_not_isMax hj).mp x.property⟩
+    invFun := fun x ↦ ⟨x.val, (Order.lt_succ_iff_of_not_isMax hj).mpr x.property⟩
     left_inv := fun _ ↦ rfl
     right_inv := fun _ ↦ rfl }
   map_rel_iff' := by intro _ _; rfl
@@ -127,14 +127,14 @@ theorem initialSegmentWithTop_apply_lt (j : J) (i : J) (hij : i < j) :
 theorem successorSegmentWithTop_apply_old (j : J) (hj : ¬ IsMax j)
     (i : Set.Iic j) :
     successorSegmentWithTop j hj
-        ⟨i.1, i.2.trans (Order.le_succ j)⟩ =
+        ⟨i.val, i.property.trans (Order.le_succ j)⟩ =
       (i : WithTop (Set.Iic j)) := by
   change WithTop.map (openSuccOrderIso j hj)
       (initialSegmentWithTop (Order.succ j)
-        ⟨i.1, i.2.trans (Order.le_succ j)⟩) = i
-  have hi : i.1 < Order.succ j :=
-    (Order.lt_succ_iff_of_not_isMax hj).mpr i.2
-  rw [initialSegmentWithTop_apply_lt (Order.succ j) i.1 hi]
+        ⟨i.val, i.property.trans (Order.le_succ j)⟩) = i
+  have hi : i.val < Order.succ j :=
+    (Order.lt_succ_iff_of_not_isMax hj).mpr i.property
+  rw [initialSegmentWithTop_apply_lt (Order.succ j) i.val hi]
   rfl
 
 end ScottishBook155

@@ -125,18 +125,18 @@ theorem disjoint_V (Γ : Painting S) {e : Set S} (he : e ∈ Γ.E) {x : S} (hx :
 
 /-- A line edge, with its ends written out. -/
 theorem exists_line (Γ : Painting S) {e : Set S} (he : e ∈ Γ.E) (h2 : (tilde e).ncard = 2) :
-    ∃ (f : I ≃ₜ closure e), (f 0).1 ≠ (f 1).1 ∧ tilde e = {(f 0).1, (f 1).1} := by
+    ∃ (f : I ≃ₜ closure e), (f 0).val ≠ (f 1).val ∧ tilde e = {(f 0).val, (f 1).val} := by
   rcases Γ.edge_shape e he with h | h
   · obtain ⟨-, hfin, ⟨f⟩, hends⟩ := h
-    have hne : (f 0).1 ≠ (f 1).1 := fun h ↦ by
+    have hne : (f 0).val ≠ (f 1).val := fun h ↦ by
       have := f.injective (Subtype.ext h)
       exact zero_ne_one this
-    have h0 : (f 0).1 ∈ tilde e := hends ▸ ⟨(f 1).1, f, rfl, rfl⟩
-    have h1 : (f 1).1 ∈ tilde e := by
+    have h0 : (f 0).val ∈ tilde e := hends ▸ ⟨(f 1).val, f, rfl, rfl⟩
+    have h1 : (f 1).val ∈ tilde e := by
       rw [← hends]
-      refine ⟨(f 0).1, (unitInterval.symmHomeomorph.trans f), ?_, ?_⟩ <;> simp
+      refine ⟨(f 0).val, (unitInterval.symmHomeomorph.trans f), ?_, ?_⟩ <;> simp
     refine ⟨f, hne, ?_⟩
-    have hsub : ({(f 0).1, (f 1).1} : Set S) ⊆ tilde e := by
+    have hsub : ({(f 0).val, (f 1).val} : Set S) ⊆ tilde e := by
       rintro x (rfl | rfl)
       · exact h0
       · exact h1
@@ -156,32 +156,32 @@ theorem tilde_subset_V (Γ : Painting S) {e : Set S} (he : e ∈ Γ.E) : tilde e
     · exact ⟨hxU, hxV⟩
   rcases Γ.size_cases he with h2 | h3
   · obtain ⟨f, hne, hset⟩ := Γ.exists_line he h2
-    have hsame : ∀ t : I, t ≠ 0 → t ≠ 1 → (f t).1 ∈ e := by
+    have hsame : ∀ t : I, t ≠ 0 → t ≠ 1 → (f t).val ∈ e := by
       intro t h0 h1
       by_contra hn
-      have : (f t).1 ∈ tilde e := ⟨(f t).2, hn⟩
+      have : (f t).val ∈ tilde e := ⟨(f t).property, hn⟩
       rw [hset] at this
       rcases this with h | h
       · exact h0 (f.injective (Subtype.ext h))
       · exact h1 (f.injective (Subtype.ext h))
     let half : I := ⟨1 / 2, by norm_num, by norm_num⟩
-    have hhalf : (f half).1 ∈ e := hsame half
+    have hhalf : (f half).val ∈ e := hsame half
       (fun h ↦ by have := congrArg Subtype.val h; norm_num [half] at this)
       (fun h ↦ by have := congrArg Subtype.val h; norm_num [half] at this)
-    have hx' : x = (f 0).1 ∨ x = (f 1).1 := by
+    have hx' : x = (f 0).val ∨ x = (f 1).val := by
       rw [hset] at hx
       exact hx
     rcases hx' with rfl | rfl
-    · let φ : I → S := fun t ↦ (f ⟨t.1 / 2, by have := t.2.1; positivity, by
-        have := t.2.2; linarith⟩).1
+    · let φ : I → S := fun t ↦ (f ⟨t.val / 2, by have := t.property.1; positivity, by
+        have := t.property.2; linarith⟩).val
       have hφ : Continuous φ := by
-        refine continuous_subtype_val.comp (f.continuous.comp (Continuous.subtype_mk ?_ _))
-        exact continuous_subtype_val.div_const 2
-      have h0 : φ 0 = (f 0).1 := by
+        refine continuous_subtypeVal.comp (f.continuous.comp (Continuous.subtype_mk ?_ _))
+        exact continuous_subtypeVal.div_const 2
+      have h0 : φ 0 = (f 0).val := by
         simp only [φ]
         congr 2
         exact Subtype.ext (by simp)
-      have h1 : φ 1 = (f half).1 := by
+      have h1 : φ 1 = (f half).val := by
         simp only [φ]
         congr 2
       refine hx.2 (h0 ▸ mem_arcComp_of_path he hφ (fun t ↦ hmem _ ?_) (h1 ▸ hhalf))
@@ -190,21 +190,21 @@ theorem tilde_subset_V (Γ : Painting S) {e : Set S} (he : e ∈ Γ.E) : tilde e
       · refine Or.inl (hsame _ (fun h ↦ ht (Subtype.ext ?_)) (fun h ↦ ?_))
         · have := congrArg Subtype.val h
           simp only [Icc.coe_zero] at this
-          simpa using (by linarith : t.1 = 0)
+          simpa using (by linarith : t.val = 0)
         · have := congrArg Subtype.val h
-          have ht1 := t.2.2
+          have ht1 := t.property.2
           simp only [Icc.coe_one] at this
           linarith
-    · let φ : I → S := fun t ↦ (f ⟨1 - t.1 / 2, by have := t.2.2; linarith, by
-        have := t.2.1; linarith⟩).1
+    · let φ : I → S := fun t ↦ (f ⟨1 - t.val / 2, by have := t.property.2; linarith, by
+        have := t.property.1; linarith⟩).val
       have hφ : Continuous φ := by
-        refine continuous_subtype_val.comp (f.continuous.comp (Continuous.subtype_mk ?_ _))
-        exact continuous_const.sub (continuous_subtype_val.div_const 2)
-      have h0 : φ 0 = (f 1).1 := by
+        refine continuous_subtypeVal.comp (f.continuous.comp (Continuous.subtype_mk ?_ _))
+        exact continuous_const.sub (continuous_subtypeVal.div_const 2)
+      have h0 : φ 0 = (f 1).val := by
         simp only [φ]
         congr 2
         exact Subtype.ext (by simp)
-      have h1 : φ 1 = (f half).1 := by
+      have h1 : φ 1 = (f half).val := by
         simp only [φ]
         congr 2
         exact Subtype.ext (by simp [half]; norm_num)
@@ -213,20 +213,20 @@ theorem tilde_subset_V (Γ : Painting S) {e : Set S} (he : e ∈ Γ.E) : tilde e
       · exact Or.inr (by rw [ht]; exact h0)
       · refine Or.inl (hsame _ (fun h ↦ ?_) (fun h ↦ ht (Subtype.ext ?_)))
         · have := congrArg Subtype.val h
-          have ht1 := t.2.2
+          have ht1 := t.property.2
           simp only [Icc.coe_zero] at this
           linarith
         · have := congrArg Subtype.val h
           simp only [Icc.coe_one] at this
-          simpa using (by linarith : t.1 = 0)
+          simpa using (by linarith : t.val = 0)
   · obtain ⟨hD, hbd, -⟩ := Γ.isDisc_of_three he h3
     obtain ⟨h, g, c⟩ := hD.exists_isChart
     have hxb := hbd hx
     have hp : h x ∈ Metric.sphere (0 : ℂ) 1 := c.bd ▸ mem_image_of_mem h hxb
     have hnorm : ‖h x‖ = 1 := by simpa using hp
-    have hball : ∀ t : I, (1 - t.1 : ℝ) • h x ∈ Metric.closedBall (0 : ℂ) 1 := fun t ↦ by
-      have h1 := t.2.1
-      have h2 := t.2.2
+    have hball : ∀ t : I, (1 - t.val : ℝ) • h x ∈ Metric.closedBall (0 : ℂ) 1 := fun t ↦ by
+      have h1 := t.property.1
+      have h2 := t.property.2
       rw [mem_closedBall_zero_iff, norm_smul, hnorm, mul_one, Real.norm_eq_abs,
         abs_of_nonneg (sub_nonneg.2 h2)]
       linarith
@@ -237,17 +237,17 @@ theorem tilde_subset_V (Γ : Painting S) {e : Set S} (he : e ∈ Γ.E) : tilde e
         exact mem_image_of_mem g hz
       by_contra hn
       exact hz'.2 (hbd ⟨hz'.1, hn⟩)
-    let φ : I → S := fun t ↦ g ((1 - t.1 : ℝ) • h x)
+    let φ : I → S := fun t ↦ g ((1 - t.val : ℝ) • h x)
     have hφ : Continuous φ := by
       refine c.gc.comp_continuous ?_ hball
-      exact (continuous_const.sub continuous_subtype_val).smul continuous_const
+      exact (continuous_const.sub continuous_subtypeVal).smul continuous_const
     have h0 : φ 0 = x := by
       simp only [φ, Icc.coe_zero, sub_zero, one_smul]
       exact c.gh (discBd_subset _ hxb)
     have hnear : ∀ t : I, t ≠ 0 → φ t ∈ e := fun t ht ↦ by
       refine hint _ ?_
-      have h1 : 0 < t.1 := lt_of_le_of_ne t.2.1 (fun h ↦ ht (Subtype.ext h.symm))
-      have h2 := t.2.2
+      have h1 : 0 < t.val := lt_of_le_of_ne t.property.1 (fun h ↦ ht (Subtype.ext h.symm))
+      have h2 := t.property.2
       simp only [Metric.mem_ball, dist_zero_right, norm_smul, hnorm, mul_one, Real.norm_eq_abs,
         abs_of_nonneg (sub_nonneg.2 h2)]
       linarith
@@ -401,9 +401,9 @@ theorem exists_drawing_image (D : Drawing S) {ι : S → T} (hι : IsClosedEmbed
     rcases D.edge_cond c hc with ⟨u, v, huv, hset', f, hf0, hf1⟩ | ⟨u, hset', ⟨f⟩⟩
     · refine Or.inl ⟨ι u, ι v, hι.injective.ne huv, ?_, f.trans e, ?_, ?_⟩
       · rw [hset', image_pair]
-      · change ι (f 0).1 = ι u
+      · change ι (f 0).val = ι u
         rw [hf0]
-      · change ι (f 1).1 = ι v
+      · change ι (f 1).val = ι v
         rw [hf1]
     · exact Or.inr ⟨ι u, by rw [hset', image_singleton], ⟨f.trans e⟩⟩
 
@@ -484,9 +484,9 @@ theorem isOpenDisc_discInt (hman : ∀ x : T, IsManifoldPoint x) {D : Set T} (hD
     IsOpenDisc (discInt D) := by
   refine ⟨hD.isOpen_discInt hman, ?_⟩
   obtain ⟨φ⟩ := hD
-  have hsub : ∀ x : OpenUnitDisc, x.1 ∈ ClosedUnitDisc := fun x ↦
-    Metric.ball_subset_closedBall x.2
-  let j : OpenUnitDisc → T := fun x ↦ (φ ⟨x.1, hsub x⟩).1
+  have hsub : ∀ x : OpenUnitDisc, x.val ∈ ClosedUnitDisc := fun x ↦
+    Metric.ball_subset_closedBall x.property
+  let j : OpenUnitDisc → T := fun x ↦ (φ ⟨x.val, hsub x⟩).val
   have hj : IsEmbedding j := by
     refine IsEmbedding.subtypeVal.comp (φ.isEmbedding.comp ?_)
     exact IsEmbedding.inclusion (fun x hx ↦ Metric.ball_subset_closedBall hx)
@@ -495,22 +495,22 @@ theorem isOpenDisc_discInt (hman : ∀ x : T, IsManifoldPoint x) {D : Set T} (hD
     ext y
     constructor
     · rintro ⟨x, rfl⟩
-      refine ⟨(φ _).2, fun hy ↦ ?_⟩
+      refine ⟨(φ _).property, fun hy ↦ ?_⟩
       rw [hbd] at hy
       obtain ⟨z, hz, hzy⟩ := hy
-      have hz' : z = ⟨x.1, hsub x⟩ := φ.injective (Subtype.ext hzy)
-      have h₁ : ‖z.1‖ = 1 := mem_sphere_zero_iff_norm.1 hz
-      have h₂ : ‖x.1‖ < 1 := mem_ball_zero_iff.1 x.2
+      have hz' : z = ⟨x.val, hsub x⟩ := φ.injective (Subtype.ext hzy)
+      have h₁ : ‖z.val‖ = 1 := mem_sphere_zero_iff_norm.1 hz
+      have h₂ : ‖x.val‖ < 1 := mem_ball_zero_iff.1 x.property
       rw [hz'] at h₁
       exact absurd h₁ h₂.ne
     · rintro ⟨hyD, hn⟩
       let z := φ.symm ⟨y, hyD⟩
-      have hzφ : (φ z).1 = y := by simp [z]
-      have h₁ : ‖z.1‖ ≤ 1 := mem_closedBall_zero_iff.1 z.2
-      have h₂ : ‖z.1‖ ≠ 1 := fun h ↦ hn (by
+      have hzφ : (φ z).val = y := by simp [z]
+      have h₁ : ‖z.val‖ ≤ 1 := mem_closedBall_zero_iff.1 z.property
+      have h₂ : ‖z.val‖ ≠ 1 := fun h ↦ hn (by
         rw [hbd]
         exact ⟨z, mem_sphere_zero_iff_norm.2 h, hzφ⟩)
-      exact ⟨⟨z.1, mem_ball_zero_iff.2 (lt_of_le_of_ne h₁ h₂)⟩, hzφ⟩
+      exact ⟨⟨z.val, mem_ball_zero_iff.2 (lt_of_le_of_ne h₁ h₂)⟩, hzφ⟩
   exact ⟨hj.toHomeomorph.trans (Homeomorph.setCongr hr)⟩
 
 /-- The image of a closed disc under a closed embedding, with its boundary. -/
@@ -1097,7 +1097,7 @@ theorem Painting.IsInternallyThreeConnected.hatRegions_isOpenDisc {Γ : Painting
       obtain ⟨hD, hDb⟩ := isClosedDisc_image hΔ₀ cap.isEmbedding
       refine ⟨ι '' Δ₀, ?_, hD, by rw [hDb, hbΔ₀, hFimg]⟩
       obtain ⟨φ⟩ := hF
-      have hFne : (F : Set Shat).Nonempty := ⟨_, (φ 1).2⟩
+      have hFne : (F : Set Shat).Nonempty := ⟨_, (φ 1).property⟩
       obtain ⟨p, hp⟩ := hFne
       have hpr : connectedComponentIn (Γ.hatU cap)ᶜ x = connectedComponentIn (Γ.hatU cap)ᶜ p :=
         connectedComponentIn_eq (hFr hp)

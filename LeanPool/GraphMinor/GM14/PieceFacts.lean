@@ -230,7 +230,7 @@ theorem exists_member_drawing (hS : IsClosedSurface S) {H : Drawing S} {B Cyl : 
     (hone : ClaimOne η S₀) :
     ∃ Γ : GraphDrawing S₀.G S, Γ.drawing.U ⊆ α_disc S₀ ∧
       Γ.drawing.U ∩ subBd (α_disc S₀) = α_pt '' S₀.Ω.bar ∧
-      (∀ v : V(S₀.G), v.1 ∈ S₀.Ω.bar → (Γ.iso.vertexEquiv v).1 = α_pt v.1) ∧
+      (∀ v : V(S₀.G), v.val ∈ S₀.Ω.bar → (Γ.iso.vertexEquiv v).val = α_pt v.val) ∧
       (∀ v ∈ H.V, v ∈ α_disc S₀ → graphDrawingVertexSet Γ (η.vMap v) = {v}) ∧
       ∀ e ∈ H.E, e ⊆ α_disc S₀ → graphDrawingEdgeSet Γ (η.eMap e) = e := by
   obtain ⟨hd, hbarpt⟩ := harr.isClosedDisc S₀ hS₀
@@ -266,7 +266,7 @@ theorem exists_reduced_drawing (hS : IsClosedSurface S) {H : Drawing S} {B Cyl :
     (hcompat : IsCompatibleWith G₁ H η S_seg α_disc α_pt)
     (hdiscs : ∀ S₀ ∈ S_seg, α_disc S₀ ⊆ Cyl) (hone : ∀ S₀ ∈ S_seg, ClaimOne η S₀) :
     ∃ (Γ : GraphDrawing G₁ S) (ν : α → S), Γ.drawing.U ⊆ ⋃ S₀ ∈ S_seg, α_disc S₀ ∧
-      (∀ v : V(G₁), (Γ.iso.vertexEquiv v).1 = ν v.1) ∧
+      (∀ v : V(G₁), (Γ.iso.vertexEquiv v).val = ν v.val) ∧
       (∀ v ∈ segregationVertices S_seg, ν v = α_pt v) ∧
       (∀ v ∈ H.V, ν (η.vMap v) = v) ∧
       (∀ e ∈ H.E, graphDrawingEdgeSet Γ (η.eMap e) = e) ∧

@@ -58,7 +58,7 @@ theorem ncard_star (hX : PolytopeSet X) (hfull : FullDim X)
     {π : AntipodalPairs X 5} (hπ : IsSourcePair π) : (star π).ncard = 5 := by
   have := finite_antipodalPairs hX
   obtain ⟨F, hFπ, hA⟩ := hπ
-  have h4 := (prismNeighbours_of_source hX hfull hc h5 h18 F.2 hA).1
+  have h4 := (prismNeighbours_of_source hX hfull hc h5 h18 F.property hA).1
   rw [hFπ] at h4
   replace h4 : {ν : AntipodalPairs X 5 | IsPrismAdjacent π ν}.ncard = 4 := by
     rw [← Nat.card_coe_set_eq]; exact h4

@@ -49,7 +49,7 @@ theorem entry_comparison_from_sector_approach {S : Type*} [TopologicalSpace S]
     exists_sector_entry_neighbourhood hD hv' hW hvW' hlocal' hregion
   let half : I := ⟨1 / 2, by norm_num, by norm_num⟩
   obtain ⟨δ, hδ, hδhalf, hδN⟩ := GM11.exists_pos_le
-    (continuous_subtype_val.comp F.symm.continuous) hN (by simpa only [Function.comp_apply,
+    (continuous_subtypeVal.comp F.symm.continuous) hN (by simpa only [Function.comp_apply,
       Path.symm_apply, unitInterval.symm_zero] using hvN)
     (show (0 : I) < half by change (0 : ℝ) < 1 / 2; norm_num)
   let t : I := σ δ

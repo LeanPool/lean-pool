@@ -127,7 +127,7 @@ theorem continuous_uncurry_shellField_entry (i j : Fin d) :
   have hvalue : Continuous
       (fun q : Algsuperdiff.Frozen.Assumptions.ShellField d × Vec d => q.1 q.2) :=
     ContinuousEval.continuous_eval.comp
-      (((continuous_subtype_val.comp continuous_fst).fst).prodMk continuous_snd)
+      (((continuous_subtypeVal.comp continuous_fst).fst).prodMk continuous_snd)
   exact (continuous_apply j).comp ((continuous_apply i).comp hvalue)
 
 /-- One shell coordinate of a sequence, jointly measurable in `(omega, x)`. -/
@@ -431,7 +431,7 @@ theorem measurable_cutoffSample_step5CrossDefect_freshShellDirichletGrad [NeZero
     Measurable fun omega : CutoffSample d =>
       step5CrossDefect R omega.val n m e (fun x => (wD omega.val).toH1Function.grad x) :=
   (measurable_step5CrossDefect_freshShellDirichletGrad hR e n m sigmaInv nsh msh eD
-    wD hwD).comp measurable_subtype_coe
+    wD hwD).comp measurable_subtypeVal
 
 end
 

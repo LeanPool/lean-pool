@@ -78,9 +78,9 @@ theorem fineIncrements (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry f) (
           i) 0))) →
       ∀ d : ℝ, d = C_d * (1 / (n : ℝ) ^ 2 + 1 / ((n : ℝ) * (N : ℝ)) + (n : ℝ) ^ (-(1 / 10 : ℝ)) + τ
       / (n : ℝ)) →
-        (r : ℝ) ≤ C_r * (N : ℝ) ∧ (∀ i, i < r → c_μ * ϱ ≤ μ.1 (incr i)) ∧
+        (r : ℝ) ≤ C_r * (N : ℝ) ∧ (∀ i, i < r → c_μ * ϱ ≤ μ.val (incr i)) ∧
         ‖∑ i ∈ Finset.range (r + 1), incr i - (N : ℝ) • e‖ ≤ d * (N : ℝ) ∧
-        |∑ i ∈ Finset.range (r + 1), μ.1 (incr i) - (N : ℝ)| ≤ d * (N : ℝ) := by
+        |∑ i ∈ Finset.range (r + 1), μ.val (incr i) - (N : ℝ)| ≤ d * (N : ℝ) := by
   exact FineIncrementsAux.fineIncrements_aux μ f g e he ϱ C₀ hϱ hC₀ CK hCK
 
 end AhlbergHoffman.Strict.Improvement

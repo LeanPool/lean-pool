@@ -93,10 +93,10 @@ theorem regenWalk_rc {ν : Measure (ℕ × RingSpace d β)} (hν : CycGood ν) (
     intro k s
     have hlen := envPath_len (δ := regionData d k) (ν := ν) (hν k)
     have hfn : ∀ u : ℝ≥0, ElboimSly.cycWalk (cycSlice k ν) 0 0 (u : ℝ) =
-        (envPath ν (regionData d k)).1.fn u := fun u => by
+        (envPath ν (regionData d k)).val.fn u := fun u => by
       rw [hlen.2]; exact (envFn_regionData' ν k u).symm
     simp only [hfn]
-    exact (envPath ν (regionData d k)).1.rc s
+    exact (envPath ν (regionData d k)).val.rc s
   have :=
     gluedWalk_rc hm h0 hbdd (w := fun k s => ElboimSly.cycWalk (cycSlice k ν) 0 0 (s : ℝ)) hw s
   simpa only [hσ, gluedWalk_eq_regenWalk] using this

@@ -245,7 +245,7 @@ theorem cutoff_moment_majorant {β : PositiveReal} {n : ℕ+}
     apply Measurable.ennreal_toReal
     apply measurable_polynomialBrownianEnvelope_provider θ
     intro i
-    exact (measurable_pi_apply i).comp (measurable_subtype_coe.comp measurable_subtype_coe)
+    exact (measurable_pi_apply i).comp (measurable_subtypeVal.comp measurable_subtypeVal)
   have hD : Measurable D := measurable_const.add (measurable_const.mul (hm.pow_const 8))
   refine ⟨D, hD.aemeasurable, fun M => le_add_of_nonneg_right (by positivity), ?_, ?_, ?_⟩
   · -- Brownian envelope moments give every positive real moment of D.

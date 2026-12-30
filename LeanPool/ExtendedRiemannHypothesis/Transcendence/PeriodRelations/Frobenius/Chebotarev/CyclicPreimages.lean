@@ -282,7 +282,7 @@ lemma majorant (ho : IsOpen (q.ker : Set (GK K))) (g : G) :
   have ho' : IsOpen (q'.ker : Set (GK L)) := by
     rw [show (q'.ker : Set (GK L)) = i ⁻¹' (q.ker : Set (GK K)) from
       Set.ext fun σ => MonoidHom.mem_ker.trans Subtype.ext_iff]
-    exact ho.preimage (continuous_subtype_val.subtype_mk _)
+    exact ho.preimage (continuous_subtypeVal.subtype_mk _)
   refine ⟨_, Abelian.hasMean q' sur' ho' ⟨g, Subgroup.mem_zpowers _⟩, ?_⟩
   filter_upwards [eventually_inertia_le L] with p hp
   exact_mod_cast pair_bound sur hfr H (Subgroup.mem_zpowers g) h he q' (fun _ => rfl) p hp

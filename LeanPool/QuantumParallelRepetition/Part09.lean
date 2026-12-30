@@ -265,6 +265,13 @@ def unitaryConjugatePOVM
               simp only [mul_sum, sum_mul]
       _ = 1 := by rw [P.complete, Matrix.mul_one, unitary]
 
+theorem unitaryConjugatePOVM_effect
+    {C d : Type} [Fintype C] [Fintype d] [DecidableEq d]
+    (U : Matrix.unitaryGroup d ℂ) (P : POVM C d) (c : C) :
+    (unitaryConjugatePOVM U P).effect c =
+      (U : Matrix d d ℂ)ᴴ * P.effect c * (U : Matrix d d ℂ) :=
+  rfl
+
 end
 
 section
@@ -597,7 +604,7 @@ private theorem exactSourceGlobalCatalystWinningEffect_tensor_quadratic
                 ((Fintype.equivFin
                   (ExactGlobalHistoryLocalIndex G n S D)) ib, kb))
           simp only [exactSourceGlobalCatalystBasisEquiv, Equiv.trans_apply,
-            tensorEmbezzlementTarget, exactGlobalHistoryFinPsi, exactGlobalHistoryFinReindex,
+            tensorEmbezzlementTarget, exactGlobalHistoryFinPsi_val, exactGlobalHistoryFinReindex,
             LinearIsometryEquiv.piLpCongrLeft_apply, finProdFinEquiv_symm_apply,
             Equiv.piCongrLeft'_apply, Equiv.prodCongr_symm, Equiv.prodCongr_apply, Prod.map_apply,
             Equiv.prodProdProdComm_apply, Equiv.coe_trans, Equiv.coe_refl, Function.comp_apply,
@@ -2281,8 +2288,8 @@ private theorem actualStoppingGlobalWinningEffect_cross_eq_zero
     apply Finset.sum_eq_zero
     intro b _
     split_ifs
-    · simp only [dependentBlockPOVM, kroneckerMap_apply, blockDiagonal'_apply, left, ↓reduceDIte,
-        mul_dite, zero_mul, mul_zero, dite_eq_ite, ite_self]
+    · simp only [dependentBlockPOVM_effect, kroneckerMap_apply, blockDiagonal'_apply, left,
+        ↓reduceDIte, mul_dite, zero_mul, mul_zero, dite_eq_ite, ite_self]
     · rfl
   · unfold actualStoppingGlobalWinningEffect
     simp only [Matrix.sum_apply]
@@ -2291,8 +2298,8 @@ private theorem actualStoppingGlobalWinningEffect_cross_eq_zero
     apply Finset.sum_eq_zero
     intro b _
     split_ifs
-    · simp only [dependentBlockPOVM, kroneckerMap_apply, blockDiagonal'_apply, right, ↓reduceDIte,
-        mul_zero]
+    · simp only [dependentBlockPOVM_effect, kroneckerMap_apply, blockDiagonal'_apply, right,
+        ↓reduceDIte, mul_zero]
     · rfl
 
 private theorem actualStoppingGlobalBorn_eq_sum
@@ -3046,7 +3053,17 @@ private theorem directDSVActualStoppingSelectedHistory_sourceProduct
   rw [dSVDensityRationalHeterogeneousActualCommonStopPhysicalState_eq_outcomeProduct]
   rw [Fin.prod_univ_succAbove _ j.castSucc]
   rw [directDSVRemainingCopyProductSplit j]
-  rw [dSVDensityRationalHeterogeneousStoppedCommonPrefixFailureVector_apply]
+  have failurePrefix :
+      dSVDensityRationalHeterogeneousStoppedCommonPrefixFailureVector
+          (N := N) width schedule ξ ζ j
+          (fun i => (beforeA i, beforeB i)) =
+        ∏ i : Fin j.val,
+          dSVDensityRationalHeterogeneousActualCommonStopScheduledOutcome
+            width schedule ξ ζ j
+            ⟨i.val, by omega⟩ (beforeA i, beforeB i) :=
+    dSVDensityRationalHeterogeneousStoppedCommonPrefixFailureVector_apply
+      width schedule ξ ζ j (fun i => (beforeA i, beforeB i))
+  rw [failurePrefix]
   rw [dSVUniformDensityIndependentSharedState_apply]
   have hitA : a j.castSucc = selectedA :=
     directDSVSelectedCopyLocalHistoryEquiv_hit j
@@ -4540,9 +4557,10 @@ theorem directDSVActualReindexedRetainedPOVMWinningEffect
   by_cases alice_work : (eA i).2 = (eA j).2 <;>
     by_cases bob_work : (eB k).2 = (eB l).2 <;>
       simp only [directDSVActualLocalPOVMWinningEffect, directDSVActualReindexedRetainedPOVM,
-        reindexedPOVM, purificationAlicePOVM, Equiv.symm_symm, Matrix.sum_apply, Matrix.ite_apply,
-        kroneckerMap_apply, submatrix_apply, Matrix.one_apply, alice_work, ↓reduceIte, mul_one,
-        bob_work, Matrix.zero_apply, directDSVActualBilateralRetainedIndexEquiv, Equiv.symm_trans,
+        reindexedPOVM_effect, purificationAlicePOVM_effect, Equiv.symm_symm, Matrix.sum_apply,
+        Matrix.ite_apply, kroneckerMap_apply, submatrix_apply, Matrix.one_apply, alice_work,
+        ↓reduceIte, mul_one, bob_work, Matrix.zero_apply,
+        directDSVActualBilateralRetainedIndexEquiv, Equiv.symm_trans,
         Equiv.prodProdProdComm_symm, Equiv.prodCongr_symm, reindex_apply, Equiv.coe_trans,
         Equiv.prodCongr_apply, Function.comp_apply, Prod.map_apply, Equiv.prodProdProdComm_apply,
         mul_zero, ite_self, sum_const_zero,
@@ -5009,6 +5027,13 @@ def physical8SelectedGlobalTargetWorkEquiv
   right_inv := by
     rintro ⟨atom, phase, work⟩
     rfl
+
+theorem physical8SelectedGlobalTargetWorkEquiv_apply
+    (P N d m : ℕ)
+    (q : UnconditionalSelectedCopyLocalIndex P d N m) :
+    physical8SelectedGlobalTargetWorkEquiv P N d m q =
+      (q.1.2, (q.1.1, q.2)) :=
+  rfl
 
 /-- The finite equivalence encoding physical 8 one scale actual global fiber. -/
 def physical8OneScaleActualGlobalFiberEquiv
@@ -6713,7 +6738,7 @@ private theorem unconditionalActualFairSourceWinningEffect_reindex
     integratorActualC485SourceAlicePOVM,
     integratorActualC485SourceBobPOVM,
     unconditionalConjugateSourceGlobalCatalystWinningEffect,
-    reindexedPOVM, Matrix.reindex_apply,
+    reindexedPOVM_effect, Matrix.reindex_apply,
     Matrix.sum_apply, Matrix.ite_apply, Matrix.zero_apply,
     Matrix.submatrix_apply, Matrix.kroneckerMap_apply,
     Equiv.prodCongr_symm, Equiv.prodCongr_apply, Prod.map]

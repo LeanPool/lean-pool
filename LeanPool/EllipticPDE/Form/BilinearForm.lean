@@ -113,7 +113,7 @@ theorem laplaceBilin_coercive_const (Ω : Set (EuclideanSpace ℝ (Fin d)))
     rw [show ‖U‖ = ‖(U : H1amb Ω)‖ from rfl, PiLp.norm_sq_eq_of_L2, Fin.sum_univ_succ]
   -- Density Poincaré controls the function part by the energy.
   have hpoin : ‖(U : H1amb Ω) 0‖ ^ 2 ≤ CP * S :=
-    poincare_H01 CP hbase U.2
+    poincare_H01 CP hbase U.property
   -- Hence `‖U‖² ≤ (C_P + 1) · S`, i.e. `(1 / (C_P + 1)) ‖U‖² ≤ B[U, U]`.
   have hkey : ‖U‖ * ‖U‖ ≤ (CP + 1) * S := by
     have : ‖U‖ ^ 2 ≤ (CP + 1) * S := by rw [hnorm]; nlinarith only [hpoin]

@@ -29,16 +29,16 @@ theorem isTightMeasureSet_spaced_doob_sequence {n : ℕ} (s : ℝ≥0) (hs : 0 <
     (ε : ℕ → {ε : ℝ // 0 < ε})
     (hε : Tendsto (fun j => (ε j : ℝ)) atTop (𝓝 0)) :
     IsTightMeasureSet (Set.range fun j => brownianChamberDoobPathLaw s
-      ⟨fun i : Fin n => (ε j : ℝ) * (i : ℝ), strictMono_spaced_start (ε j).2⟩) := by
+      ⟨fun i : Fin n => (ε j : ℝ) * (i : ℝ), strictMono_spaced_start (ε j).property⟩) := by
   -- Use the actual continuous zero entrance to identify the weak limit.
   obtain ⟨R, hR, -⟩ := existsUnique_brownianChamberEntranceZeroPathLaw n
   let P : ℕ → ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) := fun j =>
     ⟨brownianChamberDoobPathLaw s
-      ⟨fun i : Fin n => (ε j : ℝ) * (i : ℝ), strictMono_spaced_start (ε j).2⟩,
+      ⟨fun i : Fin n => (ε j : ℝ) * (i : ℝ), strictMono_spaced_start (ε j).property⟩,
       ⟨brownianChamberDoobPathLaw_mass s _⟩⟩
   have hε' : Tendsto ε atTop (comap Subtype.val (𝓝[>] (0 : ℝ))) := by
     apply tendsto_comap_iff.mpr
-    exact tendsto_nhdsWithin_iff.mpr ⟨hε, Eventually.of_forall (fun j => (ε j).2)⟩
+    exact tendsto_nhdsWithin_iff.mpr ⟨hε, Eventually.of_forall (fun j => (ε j).property)⟩
   have hP : Tendsto P atTop (𝓝 (R.map (brownianChamberGlobalRestrict s))) :=
     (tendsto_spaced_doob_compact s hs R hR.1 hR.2).comp hε'
   -- A convergent sequence has compact closure; Prokhorov gives tightness.
@@ -104,7 +104,7 @@ theorem isTightMeasureSet_spaced_ordered_bridge_prefix {n : ℕ} (T : ℝ≥0)
     (hε : Tendsto (fun j => (ε j : ℝ)) atTop (𝓝 0)) :
     IsTightMeasureSet (Set.range fun j =>
       (orderedBrownianBridgeKernel T hT (fun i : Fin n => (ε j : ℝ) * (i : ℝ))
-        ⟨fun i : Fin n => (ε j : ℝ) * (i : ℝ), strictMono_spaced_start (ε j).2⟩).map
+        ⟨fun i : Fin n => (ε j : ℝ) * (i : ℝ), strictMono_spaced_start (ε j).property⟩).map
           (fun X i => prefixPath (half_le_self (show (0 : ℝ≥0) ≤ T from zero_le)) (X i))) := by
   classical
   let s : ℝ≥0 := T / 2
@@ -112,21 +112,22 @@ theorem isTightMeasureSet_spaced_ordered_bridge_prefix {n : ℕ} (T : ℝ≥0)
   have hs : 0 < s := by dsimp [s]; positivity
   have hsT : s < T := by dsimp [s]; exact half_lt_self hTN
   let x : ℕ → BrownianChamber n := fun j =>
-    ⟨fun i : Fin n => (ε j : ℝ) * (i : ℝ), strictMono_spaced_start (ε j).2⟩
+    ⟨fun i : Fin n => (ε j : ℝ) * (i : ℝ), strictMono_spaced_start (ε j).property⟩
   let P := fun X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) =>
     fun i => prefixPath hsT.le (X i)
-  let μ := fun j => (orderedBrownianBridgeKernel T hT (x j).1 (x j)).map P
+  let μ := fun j => (orderedBrownianBridgeKernel T hT (x j).val (x j)).map P
   let ν := fun j => brownianChamberDoobPathLaw s (x j)
   have hμ : ∀ j, IsProbabilityMeasure (μ j) := by
     intro j
-    let := (orderedBrownianBridgeKernel_isMarkov T hT (x j).1 (x j).2).isProbabilityMeasure (x j)
+    let := (orderedBrownianBridgeKernel_isMarkov T hT (x j).val (x j).property).isProbabilityMeasure
+        (x j)
     exact inferInstance
   have hν : IsTightMeasureSet (Set.range ν) :=
     isTightMeasureSet_spaced_doob_sequence s hs ε hε
   -- Pull the uniform ratio estimate back along the positive spacing sequence.
   obtain ⟨B, _, hbound⟩ := exists_uniform_spaced_bridge_prefix_weight (n := n) hTN
   have hε' : Tendsto (fun j => (ε j : ℝ)) atTop (𝓝[>] (0 : ℝ)) :=
-    tendsto_nhdsWithin_iff.mpr ⟨hε, Eventually.of_forall fun j => (ε j).2⟩
+    tendsto_nhdsWithin_iff.mpr ⟨hε, Eventually.of_forall fun j => (ε j).property⟩
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (hε' hbound)
   have hdom : ∀ j ≥ N, μ j ≤ ENNReal.ofReal (B + 1) • ν j := by
     intro j hj
@@ -134,12 +135,12 @@ theorem isTightMeasureSet_spaced_ordered_bridge_prefix {n : ℕ} (T : ℝ≥0)
     -- so its terminal point lies in the strict chamber almost surely.
     have hae : ∀ᵐ p ∂ν j, StrictMono (brownianChamberEndpoint s p) := by
       apply (withDensity_absolutelyContinuous _ _).ae_le
-      exact brownianChamber_killed_prefix_endpoint_ae s (x j).1
+      exact brownianChamber_killed_prefix_endpoint_ae s (x j).val
     rw [show μ j = (ν j).withDensity (fun p => ENNReal.ofReal
       ((Matrix.det (fun i k => gaussianPDFReal
-        (p i ⟨s, s.coe_nonneg, le_rfl⟩) (T - s) ((x j).1 k)) /
-        Matrix.det (fun i k => gaussianPDFReal ((x j).1 i) T ((x j).1 k))) *
-        ((Matrix.vandermonde (x j).1).det /
+        (p i ⟨s, s.coe_nonneg, le_rfl⟩) (T - s) ((x j).val k)) /
+        Matrix.det (fun i k => gaussianPDFReal ((x j).val i) T ((x j).val k))) *
+        ((Matrix.vandermonde (x j).val).det /
           (Matrix.vandermonde (brownianChamberEndpoint s p)).det))) from
       orderedBrownianBridgeKernel_prefix_doob_density T s hT hsT (x j) (x j)]
     rw [← withDensity_const]

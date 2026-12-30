@@ -64,13 +64,13 @@ theorem exists_fibre_algebra
   obtain ⟨𝔸, hmon, hcomm, hne, hmixed, hsec⟩ :=
     exists_splitting_algebra (C := C) hu L
       (K := { T : ShortComplex C // T.ShortExact })
-      (fun k => (k.1.map (indOf : C ⥤ Ind C)).X₂)
-      (fun k => (k.1.map (indOf : C ⥤ Ind C)).X₃)
-      (fun k => (k.1.map (indOf : C ⥤ Ind C)).g)
+      (fun k => (k.val.map (indOf : C ⥤ Ind C)).X₂)
+      (fun k => (k.val.map (indOf : C ⥤ Ind C)).X₃)
+      (fun k => (k.val.map (indOf : C ⥤ Ind C)).g)
       (fun Z => by
         obtain ⟨lam, hk⟩ := hkill Z
         exact locallyMixed_indOf ψ P P₀ Z lam hk L h1)
-      (fun k => rappel210_indOf k.1 k.2 h1)
+      (fun k => rappel210_indOf k.val k.property h1)
   refine ⟨𝔸, hmon, hcomm, hne, hmixed, fun T hT => ?_⟩
   exact hsec ⟨T, hT⟩
 

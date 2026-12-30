@@ -297,7 +297,7 @@ theorem transport_fine_source_tail (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
     have htail := bridge_block_tsum_bound
       (fun i => coarseBlock (adaptedCellTranslate (explicitRoundedGrid jStar m) (r i) (y i)) a) E w
       (fun i => Ca * Real.sqrt (‖m‖ * ‖m⁻¹‖) * X a * (3 : ℝ) ^ (γ * ((jStar : ℝ) - r i)))
-      hw0 (fun i => isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1))
+      hw0 (fun i => isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val))
       (fun i => blockPosDef_coarseBlock_adapted _ (isUnit_roundedGrid hjStar hm) _ _ a)
       (fun i => by simpa only [max_eq_left (by exact_mod_cast sub_nonneg.mpr (hr i).le :
         0 ≤ (jStar : ℝ) - r i)] using ho i) hsumm
@@ -374,7 +374,7 @@ theorem transport_target_ordered_mean (d : ℕ) (hd : 2 ≤ d)
     (adaptedMean_order_consequences d hd P γ E Ψ K S hstat hdag jStar hjStar mPlus hmPlus j t hj
       hjt).1⟩
   · intro a
-    have hp := posDef_toFullBlockMat (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1))
+    have hp := posDef_toFullBlockMat (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val))
       (blockPosDef_coarseBlock_adapted q (isUnit_roundedGrid hjStar hmPlus) j (adaptedCellCenter
       q j w) a)
     have hn := normalizedBlock_posDef _ _ hp hMean
@@ -436,7 +436,7 @@ theorem transport_whitney_sum_mem (d : ℕ) (hd : 2 ≤ d)
       (cap := ((cap + 1 : ℤ) : ℝ)) (r := (r i : ℝ)) hdag.g_mem.1
       (by exact_mod_cast (show r i ≤ cap + 1 by have := hr i; omega))) (hw0 i)
     simpa only [mul_left_comm] using hh
-  have hAs (i) (a) : IsSymmetricBlockMat (A i a) := isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1)
+  have hAs (i) (a) : IsSymmetricBlockMat (A i a) := isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val)
   have hAp (i) (a) : Book.Ch02.BlockPosDef (A i a) := blockPosDef_coarseBlock_adapted _
     (isUnit_roundedGrid hjStar hm) _ _ a
   have ho : ∀ᵐ a ∂P, ∀ i, BlockMatLoewnerLE (A i a) (blockScale (c * X a * b i) E) := by
@@ -511,9 +511,9 @@ theorem transport_partition_order {d : ℕ} [NeZero d] {ι : Type*} {I : Set ι}
     simp only [blockMatEntry_ofFullBlockMat, Matrix.smul_apply, smul_eq_mul,
       toFullBlockMat_eq_blockMatEntry]
     congr 1
-    exact isSymmetricBlockMat_coarseBlockMatrix (U i) (⇑a.1) α β)
+    exact isSymmetricBlockMat_coarseBlockMatrix (U i) (⇑a.val) α β)
   have hS := matSqrt_inv_posDef_full hR
-  have hc := blockMatLoewnerLE_congr_le (isSymmetricBlockMat_coarseBlockMatrix W (⇑a.1)) hsym ho
+  have hc := blockMatLoewnerLE_congr_le (isSymmetricBlockMat_coarseBlockMatrix W (⇑a.val)) hsym ho
     (matSqrt (toFullBlockMat R)⁻¹)
   simpa only [normalizedBlock, ← Matrix.conjTranspose_eq_transpose_of_trivial,
     hS.isHermitian.eq] using! hc
@@ -539,7 +539,7 @@ private theorem transport_all_rows {ι : Type*} (w : ι → ℝ) (r : ι → ℤ
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hC) (by positivity)
   · have hzero : (∑' i : {i // r i = t}, w i) = 0 := (tsum_congr fun i => False.elim (by
       have hri := hr i
-      rw [i.2] at hri
+      rw [i.property] at hri
       omega)).trans tsum_zero
     rw [hzero]
     positivity
@@ -563,8 +563,8 @@ theorem exists_transport_whitney_ordered_data (d : ℕ) (hd : 2 ≤ d)
           let I := {p : ℤ × (Fin d → ℤ) | IsMaximalAdaptedCellIn W q (j - (ell : ℤ)) p.1 p.2}
           let F := fun a => normalizedBlock (coarseBlock W a) (adaptedMean P qPlus t)
           let G := fun a => normalizedBlock (ofFullBlockMat (∑' p : I,
-            ((volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume W).toReal) •
-              toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.1.1 p.1.2) a))) (adaptedMean
+            ((volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume W).toReal) •
+              toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.val.1 p.val.2) a))) (adaptedMean
                 P qPlus t)
           SchattenMemLp P N F ∧ SchattenMemLp P N G ∧
             (∀ᵐ a ∂P, BlockMatLoewnerLE (ofFullBlockMat 0) (F a) ∧ BlockMatLoewnerLE (F a) (G a)) ∧
@@ -572,8 +572,8 @@ theorem exists_transport_whitney_ordered_data (d : ℕ) (hd : 2 ≤ d)
               qPlus j t ∧
             BlockMatLoewnerLE (Book.Ch02.blockIdentity d) (relMean P qPlus j t) ∧
             (∀ᵐ a ∂P, Summable (fun p : I =>
-              ((volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume W).toReal) •
-                toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.1.1 p.1.2) a))) := by
+              ((volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume W).toReal) •
+                toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.val.1 p.val.2) a))) := by
   let : NeZero d := ⟨by omega⟩
   obtain ⟨Cs, hCs, hWhitney⟩ := Entry.two_grid_whitney d hd
   obtain ⟨C, hC, hpart⟩ := hWhitney K₀ hK₀
@@ -589,9 +589,9 @@ theorem exists_transport_whitney_ordered_data (d : ℕ) (hd : 2 ≤ d)
   obtain ⟨hfin, hsub, hdis, hnull, _hvol, _hcap, _hcount, _hmass, hrow⟩ := (hpart γ hγ K
     hdag.one_lt_growthWitness jStar hjStar hsrc m mPlus hm hmPlus hratio j ell hell).1
       (adaptedCellCenter qPlus j v) ⟨v, rfl⟩
-  let r := fun p : I => p.1.1
-  let z := fun p : I => adaptedCellCenter q p.1.1 p.1.2
-  let w := fun p : I => (volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume W).toReal
+  let r := fun p : I => p.val.1
+  let z := fun p : I => adaptedCellCenter q p.val.1 p.val.2
+  let w := fun p : I => (volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume W).toReal
   have hsubI (p : ℤ × (Fin d → ℤ)) (hp : p ∈ I) : adaptedCellAtCenter q p.1 p.2 ⊆ W := hsub p.1
     p.2 hp
   have hw0 (p) : 0 ≤ w p := by dsimp only [w]; positivity
@@ -602,7 +602,7 @@ theorem exists_transport_whitney_ordered_data (d : ℕ) (hd : 2 ≤ d)
     adaptedCellAtCenter q p.1 p.2) (W := W) (s := I)
     (fun p _ => (isOpen_adaptedCellTranslate hq p.1 (adaptedCellCenter q p.1
       p.2)).measurableSet) hsubI hdis
-  have hr (p : I) : r p ≤ j - (ell : ℤ) := p.2.1.1
+  have hr (p : I) : r p ≤ j - (ell : ℤ) := p.property.1.1
   have hrowI (s : ℤ) (hs : s < j - (ell : ℤ)) :
       (∑' p : {p : I // r p = s}, w p) ≤ C * (3 : ℝ) ^ ((s : ℝ) - j) := by
     exact (bridge_maximal_row_mass W q hq (j - (ell : ℤ)) s (hfin s hs.le) (volume
@@ -612,7 +612,7 @@ theorem exists_transport_whitney_ordered_data (d : ℕ) (hd : 2 ≤ d)
     dsimp only [W]; rw [adaptedCellTranslate_eq_cg_affine]; exact
       (isOpenBoundedConvexDomain_affine_openCube qPlus hqPlus j _).isBoundedDomain.isBounded
   have hraw := transport_whitney_sum_mem d hd P γ E Ψ K S hstat hdag jStar hjStar m hm W hW
-    r z w (j - (ell : ℤ)) j hr hw0 hw (fun p => hsubI p p.2) Cw hCw hrowAll N hN
+    r z w (j - (ell : ℤ)) j hr hw0 hw (fun p => hsubI p p.property) Cw hCw hrowAll N hN
   have hG := Source.memLqSchatten_normalizedBlock hraw.1 hN (adaptedMean P qPlus t)
   have hR := adaptedMean_posDef d hd P γ E Ψ K S hstat hdag jStar hjStar mPlus hmPlus t
   have hFG : ∀ᵐ a ∂P, BlockMatLoewnerLE (F a) (G a) := by
@@ -634,21 +634,21 @@ theorem transport_series_three_parts {d : ℕ} {ι : Type*} (F : ι → FullBloc
   classical
   let lo : Set ι := {i | r i < J}
   let hi : Set ι := loᶜ
-  let row := fun t : ℤ => ∑' i : {i : hi // r i = t}, F i.1
+  let row := fun t : ℤ => ∑' i : {i : hi // r i = t}, F i.val
   have hgroup := (hF.subtype (· ∈ hi)).hasSum.tsum_fiberwise (fun i : hi => r i)
   have hgroupEq : (∑' t, row t) = ∑' i : hi, F i := hgroup.tsum_eq
   have hzero (t : ℤ) (ht : t ∉ Finset.Icc J cap) : row t = 0 := by
     apply (tsum_congr fun i => ?_).trans tsum_zero
     exfalso
-    have hil : J ≤ r i.1 := not_lt.mp i.1.2
-    have hir := hr i.1
-    rw [i.2] at hil hir; exact ht (Finset.mem_Icc.mpr ⟨hil, hir⟩)
+    have hil : J ≤ r i.val := not_lt.mp i.val.property
+    have hir := hr i.val
+    rw [i.property] at hil hir; exact ht (Finset.mem_Icc.mpr ⟨hil, hir⟩)
   have heq (t : ℤ) (ht : t ∈ Finset.Icc J cap) : row t = ∑' i : {i // r i = t}, F i := by
     let e : {i : hi // r i = t} ≃ {i : ι // r i = t} :=
-      { toFun := fun i => ⟨i.1.1, i.2⟩
-        invFun := fun i => ⟨⟨i.1, by
-          change ¬r i.1 < J
-          rw [i.2]; exact not_lt.mpr (Finset.mem_Icc.mp ht).1⟩, i.2⟩
+      { toFun := fun i => ⟨i.val.val, i.property⟩
+        invFun := fun i => ⟨⟨i.val, by
+          change ¬r i.val < J
+          rw [i.property]; exact not_lt.mpr (Finset.mem_Icc.mp ht).1⟩, i.property⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }
     exact e.tsum_eq (fun i : {i : ι // r i = t} => F i)
@@ -701,32 +701,33 @@ No averaging or cardinality estimate is used in this identity. -/
 theorem transport_maximal_row_reindex {d : ℕ} (W : Set (Vec d)) (q : Mat d) (hq : IsUnit q)
     (cap t : ℤ) (hfin : (maximalAdaptedCellCenters W q cap t).Finite) (F : Vec d → FullBlockMat d) :
     let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-    (∑' i : {i : I // i.1.1 = t}, F (adaptedCellCenter q i.1.1.1 i.1.1.2)) = ∑ z ∈
+    (∑' i : {i : I // i.val.1 = t}, F (adaptedCellCenter q i.val.val.1 i.val.val.2)) = ∑ z ∈
       hfin.toFinset, F z := by
   intro I
   classical
   let Z := maximalAdaptedCellCenters W q cap t
-  let f : {i : I // i.1.1 = t} → Z := fun i => ⟨adaptedCellCenter q t i.1.1.2, by
-    refine ⟨i.1.1.2, ?_, rfl⟩
-    have hp := i.1.2
-    rwa [i.2] at hp⟩
+  let f : {i : I // i.val.1 = t} → Z := fun i => ⟨adaptedCellCenter q t i.val.val.2, by
+    refine ⟨i.val.val.2, ?_, rfl⟩
+    have hp := i.val.property
+    rwa [i.property] at hp⟩
   have hinj : Function.Injective f := by
     intro i k hik
-    have hw : i.1.1.2 = k.1.1.2 := (adaptedCellCenter_injective q t hq) (congrArg Subtype.val hik)
+    have hw : i.val.val.2 = k.val.val.2 :=
+        (adaptedCellCenter_injective q t hq) (congrArg Subtype.val hik)
     apply Subtype.ext
     apply Subtype.ext
-    exact Prod.ext (i.2.trans k.2.symm) hw
+    exact Prod.ext (i.property.trans k.property.symm) hw
   have hsurj : Function.Surjective f := by
     intro z
-    rcases z.2 with ⟨w, hw, he⟩
+    rcases z.property with ⟨w, hw, he⟩
     refine ⟨⟨⟨(t, w), hw⟩, rfl⟩, ?_⟩
     exact Subtype.ext he
   let e := Equiv.ofBijective f ⟨hinj, hsurj⟩
   let : Fintype Z := hfin.fintype
   calc
-    _ = ∑' i : {i : I // i.1.1 = t}, F (e i) := tsum_congr fun i => by
-      change F (adaptedCellCenter q i.1.1.1 i.1.1.2) = F (adaptedCellCenter q t i.1.1.2)
-      rw [i.2]
+    _ = ∑' i : {i : I // i.val.1 = t}, F (e i) := tsum_congr fun i => by
+      change F (adaptedCellCenter q i.val.val.1 i.val.val.2) = F (adaptedCellCenter q t i.val.val.2)
+      rw [i.property]
     _ = ∑' z : Z, F z := e.tsum_eq (fun z : Z => F z)
     _ = ∑ z : Z, F z := tsum_fintype _
     _ = _ := (Finset.sum_subtype hfin.toFinset (fun _ => hfin.mem_toFinset) F).symm
@@ -752,7 +753,7 @@ theorem exists_transport_parent_enlargement (d : ℕ) (hd : 2 ≤ d) (K₀ : ℝ
       ∀ t : ℤ, adaptedCell qPlus t ⊆ adaptedCell q (t + h) := by
   obtain ⟨h, hh⟩ := exists_nat_gt ((d : ℝ) * K₀)
   have hhpow : (d : ℝ) * K₀ < (3 : ℝ) ^ h := hh.trans_le (by
-    exact_mod_cast (show h < 2 ^ h from Nat.lt_two_pow_self).le.trans (pow_le_pow_left' (by
+    exact_mod_cast (show h < 2 ^ h from Nat.lt_two_pow_self).le.trans (pow_le_pow_left (by
       decide : (2 : ℕ) ≤ 3) h))
   refine ⟨h, ?_⟩
   intro q qPlus hq hratio t x hx

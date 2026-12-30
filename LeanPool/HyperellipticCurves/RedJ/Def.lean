@@ -121,9 +121,9 @@ def IsRedJPair (c : HypJac K (f.map (algebraMap O K)))
     (r : HypJac (ResidueField O) (f.map (residue O))) : Prop :=
   ∃ (L : IntermediateField K (AlgebraicClosure K)) (_ : FiniteDimensional K L)
     (I : (Ideal (HypRing L ((f.map (algebraMap O K)).map (algebraMap K L))))⁰),
-      SplitSupported I.1 ∧
+      SplitSupported I.val ∧
       HypJac.map (f.map (algebraMap O K)) c = ClassGroup.mk0 I ∧
-      r = ClassGroup.mk0 ⟨redIdealBar f L I.1,
+      r = ClassGroup.mk0 ⟨redIdealBar f L I.val,
         mem_nonZeroDivisors_of_ne_zero (redIdealBar_ne_zero f L _)⟩
 
 open nonZeroDivisors in
@@ -134,7 +134,7 @@ theorem exists_isRedJPair (c : HypJac K (f.map (algebraMap O K))) :
   classical
   obtain ⟨I₀, hI₀⟩ := ClassGroup.mk0_surjective c
   obtain ⟨u, v, hu, hdvd, hmum⟩ := exists_mk0_eq_mk0_mumfordIdeal
-    (f.map (algebraMap O K)) I₀.1 I₀.2
+    (f.map (algebraMap O K)) I₀.val I₀.property
   obtain ⟨L, hL, hsplit⟩ := exists_intermediateField_splits_base u
   have hu' := (Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr hu
   have hdvd' : u.map (algebraMap K L) ∣ (v.map (algebraMap K L)) ^ 2

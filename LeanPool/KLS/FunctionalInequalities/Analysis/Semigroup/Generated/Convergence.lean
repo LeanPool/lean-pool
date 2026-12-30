@@ -40,12 +40,12 @@ omit [CompleteSpace H₁] in
 include hd in
 /-- On the operator domain, `A y = 0` exactly when `T y = 0`. -/
 theorem adjointComp_eq_zero_iff (y : (adjointComp T).domain) :
-    adjointComp T y = 0 ↔ T ⟨y, y.2.2⟩ = 0 := by
+    adjointComp T y = 0 ↔ T ⟨y, y.property.2⟩ = 0 := by
   constructor
   · intro hA
-    have hnorm2 : ‖T ⟨(y : H₀), y.2.2⟩‖ ^ 2 = 0 := by
+    have hnorm2 : ‖T ⟨(y : H₀), y.property.2⟩‖ ^ 2 = 0 := by
       rw [← inner_adjointComp_self hd y, hA, inner_zero_left]
-    have hnorm : ‖T ⟨(y : H₀), y.2.2⟩‖ = 0 := by
+    have hnorm : ‖T ⟨(y : H₀), y.property.2⟩‖ = 0 := by
       nlinarith [hnorm2]
     exact norm_eq_zero.mp hnorm
   · intro h
@@ -59,8 +59,8 @@ theorem exists_mem_adjointComp_domain_of_map_eq_zero (x : T.domain) (hx : T x = 
     ∃ h : (x : H₀) ∈ (adjointComp T).domain, adjointComp T ⟨x, h⟩ = 0 := by
   have hmem : (x : H₀) ∈ (adjointComp T).domain := by
     rw [adjointComp_domain]
-    refine ⟨mem_adjointCompDomain.2 ⟨x.2, ?_⟩, x.2⟩
-    have hTx : T ⟨(x : H₀), x.2⟩ = T x := rfl
+    refine ⟨mem_adjointCompDomain.2 ⟨x.property, ?_⟩, x.property⟩
+    have hTx : T ⟨(x : H₀), x.property⟩ = T x := rfl
     rw [hTx, hx]
     exact Submodule.zero_mem _
   refine ⟨hmem, ?_⟩
@@ -212,7 +212,7 @@ theorem tendsto_apply_of_inner_eq_zero (g : H₀)
   apply tendsto_apply_of_mem_closure_range T hT hd
   apply mem_closure_range_of_inner_eq_zero T hT hd g
   intro k hk
-  apply hg ⟨(k : H₀), k.2.2⟩
+  apply hg ⟨(k : H₀), k.property.2⟩
   exact (adjointComp_eq_zero_iff T hd k).1 hk
 
 end FunctionalInequalities.Analysis.Semigroup.Generated

@@ -372,7 +372,7 @@ def markerTypes (W : Fin k → List α) (r : ℕ) (u : List α) (c : ℕ) : Fins
 
 /-- The marker texts ending at the cut, at each level `1, …, t`. -/
 def lowerLevelTypes (W : Fin k → List α) (t : ℕ) (u : List α) (c : ℕ) : Fin t → Finset (List α) :=
-  fun r => markerTypes W (r.1 + 1) u c
+  fun r => markerTypes W (r.val + 1) u c
 
 /-- The length of the longest marker of level at most `t` that ends at the cut. -/
 def windowLength (W : Fin k → List α) (t : ℕ) (u : List α) (c : ℕ) : ℕ :=

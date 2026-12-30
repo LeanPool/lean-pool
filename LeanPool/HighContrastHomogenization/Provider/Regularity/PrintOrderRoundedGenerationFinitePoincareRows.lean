@@ -45,7 +45,7 @@ theorem exists_roundedGenerationFiniteLipschitzPoincareConstant
         (aRounded : Book.Ch03.CoeffFamily d),
         (∀ Q : TriadicCube d,
           (aRounded.coeffOn Q).toCoeffField =
-            (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d)) →
+            (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d)) →
         ∀ (k : ℤ) (u : Book.Ch03.CubeSolution (originCube d k) aRounded),
           geom.spatialWeakError a abar hS s k ≤ 1 →
             cubeBesovScaleWeight 1 (originCube d k) *
@@ -152,7 +152,7 @@ theorem exists_roundedGenerationFiniteLipschitzAffineErrorEnergyConstant
         (aRounded : Book.Ch03.CoeffFamily d),
         (∀ Q : TriadicCube d,
           (aRounded.coeffOn Q).toCoeffField =
-            (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d)) →
+            (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d)) →
         ∀ (m : ℤ) (u : Book.Ch03.CubeSolution (originCube d m) aRounded)
           (k : ℤ), k ≤ m →
           geom.spatialWeakError a abar hS s k ≤ 1 →
@@ -206,7 +206,7 @@ theorem exists_roundedGenerationFiniteLipschitzTerminalSlopeConstant
         (aRounded : Book.Ch03.CoeffFamily d),
         (∀ Q : TriadicCube d,
           (aRounded.coeffOn Q).toCoeffField =
-            (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d)) →
+            (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d)) →
         ∀ (m : ℤ) (u : Book.Ch03.CubeSolution (originCube d m) aRounded),
           geom.spatialWeakError a abar hS s m ≤ 1 →
             euclideanNorm (finiteLipschitzBestSlope aRounded m u m) ≤

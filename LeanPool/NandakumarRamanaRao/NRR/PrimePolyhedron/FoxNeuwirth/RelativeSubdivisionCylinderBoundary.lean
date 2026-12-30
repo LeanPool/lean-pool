@@ -86,7 +86,7 @@ noncomputable def basePairing
 def tupleBoundaryWeight
     {R X : Type} [CommRing R] (d : Nat)
     (W : (Fin d → X) → R) (v : Fin (d + 1) → X) : R :=
-  ∑ j : Fin (d + 1), ((-1 : R) ^ j.1) *
+  ∑ j : Fin (d + 1), ((-1 : R) ^ j.val) *
     W (fun i : Fin d => v (j.succAbove i))
 
 /-- The triangulated cone-base chain is closed in positive dimension. -/
@@ -125,7 +125,7 @@ theorem facetTuple_zero_eq_base
 theorem faceSign_succ
     {R : Type} [CommRing R] {n : Nat} (j : Fin (n + 1)) :
     (SimplicialChain.faceSign j.succ : R) =
-      -((-1 : R) ^ j.1) := by
+      -((-1 : R) ^ j.val) := by
   simp [SimplicialChain.faceSign, pow_succ]
 
 /-- Closedness of the cone-base chain kills every radial cone facet. -/
@@ -163,7 +163,7 @@ theorem radialPairing_eq_zero_of_baseClosed
         (∑ q : RelativeSubdivisionCylinderCombinatorics.Cell (n + 1),
           RelativeSubdivisionCylinderCombinatorics.Oriented.coefficient R (n + 1) q *
             ∑ j : Fin (n + 2),
-              -((-1 : R) ^ j.1) *
+              -((-1 : R) ^ j.val) *
                 W (coneTuple (RelativeSubdivisionCylinderCombinatorics.apex (n + 1))
                   (fun i : Fin (n + 1) =>
                     RelativeSubdivisionCylinderCombinatorics.Oriented.baseFacetVertex

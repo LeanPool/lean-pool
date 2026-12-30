@@ -100,7 +100,7 @@ private theorem exists_shared_base_of_isQQSquare (hX : PolytopeSet X)
 /-- `b_QQ = 0` if no face is a QQ square. -/
 private theorem qqSquareCount_eq_zero_of_forall (h : ∀ C : Face X, ¬ C.IsQQSquare) :
     qqSquareCount X = 0 := by
-  have : IsEmpty {C : Face X // C.IsQQSquare} := ⟨fun C ↦ h C.1 C.2⟩
+  have : IsEmpty {C : Face X // C.IsQQSquare} := ⟨fun C ↦ h C.val C.property⟩
   rw [qqSquareCount, Nat.card_of_isEmpty, Nat.cast_zero]
 
 /-- `s ≥ 0`. -/
@@ -111,7 +111,7 @@ private theorem squareCount_nonneg : 0 ≤ squareCount X := Int.natCast_nonneg _
 private theorem polygonExcess_eq_zero' (h : ∀ C : Face X, C.rank = 3 →
     (extremePoints ℝ (C : Set E)).ncard ≤ 4) : polygonExcess X = 0 := by
   have : IsEmpty {C : Face X // C.rank = 3 ∧ 5 ≤ (extremePoints ℝ (C : Set E)).ncard} :=
-    ⟨fun C ↦ by have := h C.1 C.2.1; have := C.2.2; omega⟩
+    ⟨fun C ↦ by have := h C.val C.property.1; have := C.property.2; omega⟩
   rw [polygonExcess, finsum_of_isEmpty]
 
 /-- A proper face of a polytope has fewer vertices: for a facet `G` of a polytope with `n`

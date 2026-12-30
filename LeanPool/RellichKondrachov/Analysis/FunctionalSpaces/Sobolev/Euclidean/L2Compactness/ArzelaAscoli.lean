@@ -97,7 +97,7 @@ private lemma exists_norm_ψ_bound_on_diffSet (hK : IsCompact K) (hψc : Continu
     rcases hdiff.exists_isMaxOn hne (hcont.continuousOn) with ⟨z0, hz0, hzmax⟩
     refine ⟨‖ψ z0‖, norm_nonneg _, ?_⟩
     intro x t ht
-    have hx : (x : E) ∈ Kψ (K := K) (ψ := ψ) := x.2
+    have hx : (x : E) ∈ Kψ (K := K) (ψ := ψ) := x.property
     have hx_t : (x : E) - t ∈ diffSet := by
       refine ⟨((x : E), t), ?_, rfl⟩
       exact ⟨hx, ht⟩
@@ -106,7 +106,7 @@ private lemma exists_norm_ψ_bound_on_diffSet (hK : IsCompact K) (hψc : Continu
     refine ⟨0, le_rfl, ?_⟩
     intro x t ht
     exfalso
-    have hx : (x : E) ∈ Kψ (K := K) (ψ := ψ) := x.2
+    have hx : (x : E) ∈ Kψ (K := K) (ψ := ψ) := x.property
     have : (x : E) - t ∈ diffSet := by
       refine ⟨((x : E), t), ?_, rfl⟩
       exact ⟨hx, ht⟩
@@ -201,6 +201,39 @@ private lemma smoothFun_image_mem_closedBall (hK : IsCompact K)
     simpa [smoothBCF_apply (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u x,
       dist_eq_norm, Real.norm_eq_abs] using habs'
   simpa [Metric.mem_closedBall, dist_eq_norm] using this
+
+private lemma smoothBCF_apply_eq_inner (hK : IsCompact K) (hKm : MeasurableSet K)
+    (hψc : Continuous ψ) (hψcs : HasCompactSupport ψ)
+    (u : MeasureTheory.Lp ℝ (2 : ℝ≥0∞) (volume.restrict K))
+    (x : ↥(Kψ (K := K) (ψ := ψ)))
+    (hker : MemLp (fun t : E => ψ ((x : E) - t)) (2 : ℝ≥0∞) (volume.restrict K)) :
+    smoothBCF (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u x =
+      inner ℝ u (hker.toLp (fun t : E => ψ ((x : E) - t))) := by
+  let kx : MeasureTheory.Lp ℝ (2 : ℝ≥0∞) (volume.restrict K) :=
+    hker.toLp (fun t : E => ψ ((x : E) - t))
+  change smoothBCF (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u x = inner ℝ u kx
+  have hsmooth :
+      smoothFun (E := E) (K := K) ψ u (x : E) =
+        ∫ t, u t * kx t ∂(volume.restrict K) := by
+    have h_ae' :
+        (fun t : E => u t * kx t) =ᵐ[volume.restrict K]
+          fun t : E => u t * ψ ((x : E) - t) := by
+      filter_upwards [MeasureTheory.MemLp.coeFn_toLp
+        (μ := (volume.restrict K)) (p := (2 : ℝ≥0∞))
+        (f := fun t : E => ψ ((x : E) - t))
+        hker] with t ht
+      simp [kx, ht]
+    rw [smoothFun_eq_integral_restrict
+      (E := E) (K := K) (ψ := ψ) (hKm := hKm)
+      u (x : E)]
+    exact (MeasureTheory.integral_congr_ae h_ae'.symm)
+  have hsmooth' :
+      smoothFun (E := E) (K := K) ψ u (x : E) =
+        ∫ t, kx t * u t ∂(volume.restrict K) := by
+    simp [hsmooth, mul_comm]
+  erw [smoothBCF_apply (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u x,
+    MeasureTheory.L2.inner_def]
+  exact hsmooth'
 
 /-- Arzelà--Ascoli: smoothing maps `L²(K)` bounded sets into a precompact set
 in `BCF(K + tsupport ψ)`. -/
@@ -323,52 +356,12 @@ private lemma uniformEquicontinuous_smoothBCF_closedBall (hK : IsCompact K)
       -- Express each value as an inner product.
       have hx_val :
           smoothBCF (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u x =
-            inner ℝ (u : MeasureTheory.Lp ℝ (2 : ℝ≥0∞) μ) kx := by
-        have hsmooth :
-            smoothFun (E := E) (K := K) ψ u (x : E) =
-              ∫ t, u t * kx t ∂(volume.restrict K) := by
-          have h_ae' :
-              (fun t : E => u t * kx t) =ᵐ[volume.restrict K]
-                fun t : E => u t * ψ ((x : E) - t) := by
-            filter_upwards [MeasureTheory.MemLp.coeFn_toLp
-              (μ := (volume.restrict K)) (p := (2 : ℝ≥0∞))
-              (f := fun t : E => ψ ((x : E) - t))
-              hkerx] with t ht
-            simp [kx, ht]
-          rw [smoothFun_eq_integral_restrict
-            (E := E) (K := K) (ψ := ψ) (hKm := hKm)
-            u (x : E)]
-          exact (MeasureTheory.integral_congr_ae h_ae'.symm)
-        have hsmooth' :
-            smoothFun (E := E) (K := K) ψ u (x : E) =
-              ∫ t, kx t * u t ∂(volume.restrict K) := by
-          simp [hsmooth, mul_comm]
-        erw [smoothBCF_apply (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u x,
-          MeasureTheory.L2.inner_def]; exact hsmooth'
+            inner ℝ (u : MeasureTheory.Lp ℝ (2 : ℝ≥0∞) μ) kx :=
+        smoothBCF_apply_eq_inner hK hKm hψc hψcs u x hkerx
       have hy_val :
           smoothBCF (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u y =
-            inner ℝ (u : MeasureTheory.Lp ℝ (2 : ℝ≥0∞) μ) ky := by
-        have hsmooth :
-            smoothFun (E := E) (K := K) ψ u (y : E) =
-              ∫ t, u t * ky t ∂(volume.restrict K) := by
-          have h_ae' :
-              (fun t : E => u t * ky t) =ᵐ[volume.restrict K]
-                fun t : E => u t * ψ ((y : E) - t) := by
-            filter_upwards [MeasureTheory.MemLp.coeFn_toLp
-              (μ := (volume.restrict K)) (p := (2 : ℝ≥0∞))
-              (f := fun t : E => ψ ((y : E) - t))
-              hkery] with t ht
-            simp [ky, ht]
-          rw [smoothFun_eq_integral_restrict
-            (E := E) (K := K) (ψ := ψ) (hKm := hKm)
-            u (y : E)]
-          exact (MeasureTheory.integral_congr_ae h_ae'.symm)
-        have hsmooth' :
-            smoothFun (E := E) (K := K) ψ u (y : E) =
-              ∫ t, ky t * u t ∂(volume.restrict K) := by
-          simp [hsmooth, mul_comm]
-        erw [smoothBCF_apply (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u y,
-          MeasureTheory.L2.inner_def]; exact hsmooth'
+            inner ℝ (u : MeasureTheory.Lp ℝ (2 : ℝ≥0∞) μ) ky :=
+        smoothBCF_apply_eq_inner hK hKm hψc hψcs u y hkery
       have :
           ‖smoothBCF (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u x -
               smoothBCF (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u y‖ ≤

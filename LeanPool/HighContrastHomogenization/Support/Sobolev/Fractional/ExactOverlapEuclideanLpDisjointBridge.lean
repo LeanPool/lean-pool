@@ -41,8 +41,8 @@ noncomputable def cubeEuclideanPositiveBesovDisjointDepthPower {d : ℕ}
     (Q : TriadicCube d) (p : FiniteLpExponent) (F : Vec d → Vec d) (j : ℕ) : ℝ≥0∞ :=
   ((descendantsAtDepth Q j).card : ℝ≥0∞)⁻¹ *
     (descendantsAtDepth Q j).attach.sum (fun R =>
-      (eLpNorm (fun x => HilbertVec.ofVec (F x - cubeAverageVec R.1 F))
-        p.exponent (normalizedCubeMeasure R.1)) ^ p.exponent.toReal)
+      (eLpNorm (fun x => HilbertVec.ofVec (F x - cubeAverageVec R.val F))
+        p.exponent (normalizedCubeMeasure R.val)) ^ p.exponent.toReal)
 
 /-- The literal running-scale disjoint positive-Besov power series used only
 internally before the parent overlap bridge. -/
@@ -53,7 +53,7 @@ noncomputable def cubeEuclideanPositiveBesovDisjointPowerEnergy {d : ℕ}
   ∑' j : ℕ,
     ENNReal.ofReal
       (Real.rpow 3
-        (-(s.1 * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
+        (-(s.val * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
       cubeEuclideanPositiveBesovDisjointDepthPower Q p F j
 
 private theorem disjoint_residual_eq_overlap_middleChild {d : ℕ}
@@ -103,13 +103,13 @@ theorem cubeEuclideanPositiveBesovDisjointDepthPower_le_overlap {d : ℕ}
     Finset.sum_le_sum_of_subset_of_nonneg himage (fun _ _ _ => bot_le)
   have hsum_eq :
       D.attach.sum (fun R =>
-        (eLpNorm (fun x => HilbertVec.ofVec (F x - cubeAverageVec R.1 F))
-          p.exponent (normalizedCubeMeasure R.1)) ^ p.exponent.toReal) =
+        (eLpNorm (fun x => HilbertVec.ofVec (F x - cubeAverageVec R.val F))
+          p.exponent (normalizedCubeMeasure R.val)) ^ p.exponent.toReal) =
       (D.image ScalarOverlap.middleChildCube).sum G := by
     calc
       D.attach.sum (fun R =>
-          (eLpNorm (fun x => HilbertVec.ofVec (F x - cubeAverageVec R.1 F))
-            p.exponent (normalizedCubeMeasure R.1)) ^ p.exponent.toReal) =
+          (eLpNorm (fun x => HilbertVec.ofVec (F x - cubeAverageVec R.val F))
+            p.exponent (normalizedCubeMeasure R.val)) ^ p.exponent.toReal) =
           D.sum (fun R =>
             (eLpNorm (fun x => HilbertVec.ofVec (F x - cubeAverageVec R F))
               p.exponent (normalizedCubeMeasure R)) ^ p.exponent.toReal) :=
@@ -148,8 +148,8 @@ theorem cubeEuclideanPositiveBesovDisjointDepthPower_le_overlap {d : ℕ}
     (3 ^ d : ℝ≥0∞) * ((O.card : ℝ≥0∞)⁻¹ * O.attach.sum _)
   have hOattach : O.attach.sum (fun S =>
       (eLpNorm (fun x => HilbertVec.ofVec
-        (F x - ScalarOverlap.cubeAverageVec S.1 F))
-        p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ p.exponent.toReal) =
+        (F x - ScalarOverlap.cubeAverageVec S.val F))
+        p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ p.exponent.toReal) =
       O.sum G := by
     exact Finset.sum_attach O G
   rw [hsum_eq, hOattach]
@@ -174,7 +174,7 @@ theorem cubeEuclideanPositiveBesovDisjointPowerEnergy_le_overlap {d : ℕ}
   let weight : ℕ → ℝ≥0∞ := fun j =>
     ENNReal.ofReal
       (Real.rpow 3
-        (-(s.1 * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ) : ℝ)))))
+        (-(s.val * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ) : ℝ)))))
   calc
     (∑' j : ℕ, weight j * cubeEuclideanPositiveBesovDisjointDepthPower Q p F j) ≤
         ∑' j : ℕ, (3 ^ d : ℝ≥0∞) *

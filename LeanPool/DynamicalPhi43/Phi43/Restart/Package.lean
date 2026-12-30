@@ -49,7 +49,7 @@ open RegularityStructures.Phi43.LiftBounds
 @[expose] def restartGammaConst (c B : ℝ) : ℝ :=
   max (oldGammaConst (max 1 (extConst c B))) (extConst c B)
 
-theorem gamma_add_alpha_add_alpha (κ : Kappa) : gamma κ + phi43Alpha κ + phi43Alpha κ = κ.1 := by
+theorem gamma_add_alpha_add_alpha (κ : Kappa) : gamma κ + phi43Alpha κ + phi43Alpha κ = κ.val := by
   simp only [gamma, phi43Alpha]; ring
 
 theorem extConst_nonneg {c B : ℝ} (hc : 0 ≤ c) (hB : 0 ≤ B) : 0 ≤ extConst c B := by
@@ -96,13 +96,13 @@ theorem restart_quantitative (N : ℕ) (hN : 3 ≤ N) :
   refine ⟨c, hc0, fun {B} hB η T s ψ noise Cg q hg C Z hZ hs hsize M' hC hQ => ?_⟩
   obtain ⟨hreal, hgr⟩ := hQ
   unfold RestartConclusion
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   rw [gamma_add_alpha_add_alpha] at hreal hgr ⊢
-  have hlev : κ.1 ≤ 3 / 2 - 5 * κ.1 := by linarith
-  have hPi : M'.PiBoundOn κ.1 B hairerTimeWindow :=
+  have hlev : κ.val ≤ 3 / 2 - 5 * κ.val := by linarith
+  have hPi : M'.PiBoundOn κ.val B hairerTimeWindow :=
     hC.piBoundOn hlev (restart_canonical_piBoundOn_window hZ hB hs hsize)
-  have hGam : M'.GammaBoundNearOn κ.1 B 1 hairerTimeWindow :=
+  have hGam : M'.GammaBoundNearOn κ.val B 1 hairerTimeWindow :=
     hC.gammaBoundNearOn hlev (Model.GammaBoundNearOn.mono_degree
       (restart_canonical_gammaBoundNearOn_window hZ hB hs hsize) (by simp only [gamma]; linarith))
   have S := extSetting hN hreal hgr hB hPi hGam
@@ -112,7 +112,7 @@ theorem restart_quantitative (N : ℕ) (hN : 3 ≤ N) :
       (fun i hi x y hx hy hxy j hj => hc M' S i hi hx hy hxy j hj) hT'
   refine ⟨hPi, hGam, fun {T'} hT' => ?_⟩
   have h2 := hslab hT'
-  have hmono : ∀ γ : ℝ, γ ≤ κ.1 + 2 →
+  have hmono : ∀ γ : ℝ, γ ≤ κ.val + 2 →
       M'.GammaBoundNearOn γ (restartGammaConst c B) 1 (timeSlab T') := fun γ hγ =>
     Model.GammaBoundNearOn.mono_degree h2 hγ
   refine ⟨hmono _ ?_, hmono _ ?_, ?_⟩

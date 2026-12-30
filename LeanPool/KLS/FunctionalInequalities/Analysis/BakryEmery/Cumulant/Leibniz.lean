@@ -201,6 +201,22 @@ private theorem inner_inverse_covariance_comm (mu : ProbabilityMeasure E) (x y :
       (hsym x y).symm
     _ = ⟪y, Ring.inverse (Covariance.operator (mu : Measure E)) x⟫ := real_inner_comm _ _
 
+private theorem exists_comp_perm_eq_of_ofFn_perm {α : Type*} {k : ℕ} (f g : Fin k → α)
+    (hp : (List.ofFn f).Perm (List.ofFn g)) : ∃ σ : Equiv.Perm (Fin k), g ∘ σ = f := by
+  classical
+  have hm : (Finset.univ.val.map f : Multiset α) = Finset.univ.val.map g := by
+    rw [Fin.univ_val_map, Fin.univ_val_map]
+    exact Multiset.coe_eq_coe.mpr hp
+  have hcard : ∀ a, Fintype.card { i // f i = a } = Fintype.card { i // g i = a } := by
+    intro a
+    have hc := congrArg (Multiset.count a) hm
+    rw [Multiset.count_map, Multiset.count_map] at hc
+    simp only [Fintype.card_subtype]
+    simpa [Finset.card, Finset.filter_val, eq_comm] using hc
+  exact
+    ⟨Equiv.ofFiberEquiv (fun a => Fintype.equivOfCardEq (hcard a)),
+      funext fun j => Equiv.ofFiberEquiv_map _ j⟩
+
 /-- Exact deterministic grouping of BKL arXiv:2610.05474v1, (72)–(74), at a fixed law: the `2m`
 singleton/complement allocations give `2m * kappa_m`, and all middle allocations pair to twice the
 sum over the
@@ -220,11 +236,7 @@ theorem iteratedFDeriv_inner_centeredGradient_zero_grouped_of_compact
               (gradient (logLaplace (mu : Measure E)) z -
                 gradient (logLaplace (mu : Measure E)) 0)⟫)
         0 h =
-      (2 * (m : ℝ)) * cumulant (mu : Measure E) m h +
-        2 *
-          ∑
-            q ∈
-              Finset.univ.filter
+      (2 * (m : ℝ)) * cumulant (mu : Measure E) m h + 2 * ∑ q ∈ Finset.univ.filter
                 (fun q : Fin m → Bool =>
                   q i0 = true ∧
                     2 ≤ (selected h q).length ∧ 2 ≤ (selected h (fun i => !(q i))).length),
@@ -249,9 +261,7 @@ theorem iteratedFDeriv_inner_centeredGradient_zero_grouped_of_compact
   have hFcomp (q : Fin m → Bool) : F (fun i => !(q i)) = F q := by
     dsimp [F]
     simp only [Bool.not_not]
-    exact
-      (inner_inverse_covariance_comm mu
-        (cumulantVector (mu : Measure E) (selected h q))
+    exact (inner_inverse_covariance_comm mu (cumulantVector (mu : Measure E) (selected h q))
           (cumulantVector (mu : Measure E) (selected h (fun i => !(q i))))).symm
   have hpos (q : Fin m → Bool) : 1 ≤ l q ↔ ∃ i : Fin m, q i = true :=
     one_le_selected_length_iff h q
@@ -278,22 +288,6 @@ theorem iteratedFDeriv_inner_centeredGradient_zero_grouped_of_compact
     · intro hq
       exact ⟨(hpos q).1 hq.1, (hposFalse q).1 hq.2⟩
   -- Identify the singleton contractions before grouping the Boolean partition.
-  have bridge :
-    ∀ {k : ℕ} (f g : Fin k → E),
-      (List.ofFn f).Perm (List.ofFn g) → ∃ σ : Equiv.Perm (Fin k), g ∘ σ = f := by
-    intro k f g hp
-    have hm : (Finset.univ.val.map f : Multiset E) = Finset.univ.val.map g := by
-      rw [Fin.univ_val_map, Fin.univ_val_map]
-      exact Multiset.coe_eq_coe.mpr hp
-    have hcard : ∀ a, Fintype.card { i // f i = a } = Fintype.card { i // g i = a } := by
-      intro a
-      have hc := congrArg (Multiset.count a) hm
-      rw [Multiset.count_map, Multiset.count_map] at hc
-      simp only [Fintype.card_subtype]
-      simpa [Finset.card, Finset.filter_val, eq_comm] using hc
-    exact
-      ⟨Equiv.ofFiberEquiv (fun a => Fintype.equivOfCardEq (hcard a)),
-        funext fun j => Equiv.ofFiberEquiv_map _ j⟩
   have hsingleTerm (i : Fin m) : F (fun j => decide (j = i)) = cumulant (mu : Measure E) m h := by
     dsimp [F]
     obtain ⟨hlen', hperm, hsing, -⟩ := selected_mask_partition h (fun j => decide (j = i))
@@ -301,20 +295,16 @@ theorem iteratedFDeriv_inner_centeredGradient_zero_grouped_of_compact
     rw [hsing i] at hlen' hperm ⊢
     rw [inner_cumulantVector_single_ringInverse_cumulantVector mu hc hA rest (h i)]
     have hl : rest.length + 1 = m := by simpa [Nat.add_comm] using hlen'
-    have key :
-      ∀ (k : ℕ) (hk : k = m) (v : Fin k → E),
-        (List.ofFn v).Perm (List.ofFn h) →
+    have key : ∀ (k : ℕ) (hk : k = m) (v : Fin k → E), (List.ofFn v).Perm (List.ofFn h) →
           cumulant (mu : Measure E) k v = cumulant (mu : Measure E) m h := by
       rintro k rfl v hv
-      obtain ⟨σ, hσ⟩ := bridge v h hv
+      obtain ⟨σ, hσ⟩ := exists_comp_perm_eq_of_ofFn_perm v h hv
       rw [← hσ, cumulant_comp_perm_of_compact mu hc]
     apply key _ hl
     rw [List.ofFn_succ']
     simp only [Fin.snoc_castSucc, Fin.snoc_last, List.concat_eq_append, List.ofFn_get]
     exact (List.perm_append_comm).trans hperm
-  have hraw :
-    iteratedFDeriv ℝ m
-        (fun z : E =>
+  have hraw : iteratedFDeriv ℝ m (fun z : E =>
           ⟪gradient (logLaplace (mu : Measure E)) z - gradient (logLaplace (mu : Measure E)) 0,
             Ring.inverse (Covariance.operator (mu : Measure E))
               (gradient (logLaplace (mu : Measure E)) z -
@@ -330,9 +320,7 @@ theorem iteratedFDeriv_inner_centeredGradient_zero_grouped_of_compact
                   (gradient (logLaplace (mu : Measure E)) z -
                     gradient (logLaplace (mu : Measure E)) 0)⟫)
             0 h =
-          ∑
-            q ∈
-              Finset.univ.filter (fun q : Fin m → Bool => (∃ i, q i = true) ∧ ∃ i, q i = false),
+          ∑ q ∈ Finset.univ.filter (fun q : Fin m → Bool => (∃ i, q i = true) ∧ ∃ i, q i = false),
             F q := by
         simpa [F] using
           (iteratedFDeriv_inner_centeredGradient_zero_of_compact mu hc
@@ -362,9 +350,7 @@ theorem iteratedFDeriv_inner_centeredGradient_zero_grouped_of_compact
       (∑ q ∈ U, F q) =
           (∑ q ∈ U.filter (fun q => l q = 1), F q) + ∑ q ∈ U.filter (fun q => l q ≠ 1), F q :=
         hs₁.symm
-      _ =
-          (∑ q ∈ A, F q) +
-            ((∑ q ∈ (U.filter (fun q => l q ≠ 1)).filter (fun q => r q = 1), F q) +
+      _ = (∑ q ∈ A, F q) + ((∑ q ∈ (U.filter (fun q => l q ≠ 1)).filter (fun q => r q = 1), F q) +
               ∑ q ∈ (U.filter (fun q => l q ≠ 1)).filter (fun q => r q ≠ 1), F q) := by
         rw [hUA, ← hs₂]
       _ = (∑ q ∈ A, F q) + (∑ q ∈ B, F q) + ∑ q ∈ M, F q := by

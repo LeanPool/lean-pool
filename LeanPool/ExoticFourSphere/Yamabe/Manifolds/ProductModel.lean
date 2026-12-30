@@ -370,9 +370,9 @@ lemma coord_diff_comp (hy : y ∈ chartSource x) :
 
 /-- Chart differential as a continuous linear automorphism. -/
 def coordDiff (x : X) (hy : y ∈ chartSource x) : E ≃L[ℝ] E :=
-  .equivOfInverse (diff (coord x) y) (diffWithin (chartInverse x) (chartImage x) (fullChart x y))
-    (ContinuousLinearMap.ext_iff.mp (chartInverse_diff_comp hy))
-    (ContinuousLinearMap.ext_iff.mp (coord_diff_comp hy))
+  .ofContinuousLinearMap (diff (coord x) y)
+    (diffWithin (chartInverse x) (chartImage x) (fullChart x y))
+    (coord_diff_comp hy) (chartInverse_diff_comp hy)
 
 lemma coe_coordDiff (hy : y ∈ chartSource x) :
     (coordDiff x hy : E →L[ℝ] E) = diff (coord x) y := rfl

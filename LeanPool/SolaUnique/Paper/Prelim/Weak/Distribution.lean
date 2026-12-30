@@ -189,7 +189,8 @@ theorem lem_weak.distribution (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n)
     change eLpNorm u (ENNReal.ofReal r) μ ≤ ENNReal.ofReal C_S * eLpNorm F (ENNReal.ofReal p) μ
         at hS
     have hu : MemLp u (ENNReal.ofReal r) μ :=
-      hS.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hF.eLpNorm_lt_top)
+      (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 hr)).2
+        (hS.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hF.eLpNorm_lt_top))
     rw [← ofReal_lpNorm hu, ← ofReal_lpNorm hF, ← ENNReal.ofReal_mul hC,
       ENNReal.ofReal_le_ofReal_iff (mul_nonneg hC lpNorm_nonneg)] at hS
     have hFbound : lpNorm F (ENNReal.ofReal p) μ ≤ (t * e) ^ p⁻¹ := by

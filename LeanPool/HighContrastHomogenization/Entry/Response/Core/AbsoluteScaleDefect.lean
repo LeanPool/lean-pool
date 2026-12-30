@@ -119,7 +119,7 @@ private theorem coarseBlock_adaptedCellAtCenter_posSemidef [NeZero d] (q : Mat d
     (hq : IsUnit q) (j : ℤ) (w : Fin d → ℤ) (a : CoeffSpace d) :
     (toFullBlockMat (coarseBlock (adaptedCellAtCenter q j w) a)).PosSemidef :=
   (posDef_toFullBlockMat
-    (isSymmetricBlockMat_coarseBlockMatrix (adaptedCellAtCenter q j w) (⇑a.1))
+    (isSymmetricBlockMat_coarseBlockMatrix (adaptedCellAtCenter q j w) (⇑a.val))
     (Annealed.blockPosDef_coarseBlock_adapted q hq j (adaptedCellCenter q j w) a)).posSemidef
 
 /-- `‖I‖ ≤ 1` for the doubled identity in the `L²` operator norm; the `d = 0` case is the zero

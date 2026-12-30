@@ -36,7 +36,7 @@ def SmoothAffinePoint (I : Ideal (MvPolynomial (Fin n) k))
     (y : Fin n → k) : Prop :=
   ∃ e : (MvPolynomial (Fin n) k ⧸ I) →ₐ[k] k,
     (∀ p, e (Ideal.Quotient.mk I p) = MvPolynomial.aeval y p) ∧
-    let hprime : (RingHom.ker e.toRingHom).IsPrime := RingHom.ker_isPrime e
+    let hprime : (RingHom.ker e.toRingHom).IsPrime := RingHom.ker_isPrime e.toRingHom
     (⟨RingHom.ker e.toRingHom, hprime⟩ :
       PrimeSpectrum (MvPolynomial (Fin n) k ⧸ I)) ∈
       Algebra.smoothLocus k (MvPolynomial (Fin n) k ⧸ I)
@@ -75,7 +75,7 @@ theorem equationConormalClosure_smoothAffine_eq
   refine ⟨e, ?_, ?_⟩
   · intro p
     simp [e]
-  · have hopen : (⟨RingHom.ker e.toRingHom, RingHom.ker_isPrime e⟩ :
+  · have hopen : (⟨RingHom.ker e.toRingHom, RingHom.ker_isPrime e.toRingHom⟩ :
         PrimeSpectrum (MvPolynomial (Fin n) k ⧸ I)) ∈
         PrimeSpectrum.basicOpen (Ideal.Quotient.mk I f) := by
       rw [PrimeSpectrum.mem_basicOpen]

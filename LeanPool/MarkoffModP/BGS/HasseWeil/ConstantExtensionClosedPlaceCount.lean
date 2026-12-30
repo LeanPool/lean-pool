@@ -105,11 +105,11 @@ theorem sum_degree_eq_sum_degree_of_div_gcd_and_fiber_card
   let : DecidableEq Base := Classical.decEq Base
   calc
     (∑ Q, upDegree Q) =
-        ∑ z : Σ P, {Q : Up // down Q = P}, upDegree z.2.1 := by
+        ∑ z : Σ P, {Q : Up // down Q = P}, upDegree z.2.val := by
       apply Fintype.sum_equiv (Equiv.sigmaFiberEquiv down).symm
       intro Q
       rfl
-    _ = ∑ P, ∑ Q : {Q : Up // down Q = P}, upDegree Q.1 :=
+    _ = ∑ P, ∑ Q : {Q : Up // down Q = P}, upDegree Q.val :=
       Fintype.sum_sigma _
     _ = ∑ P, Fintype.card {Q : Up // down Q = P} *
         (baseDegree P /
@@ -118,7 +118,7 @@ theorem sum_degree_eq_sum_degree_of_div_gcd_and_fiber_card
       intro P _
       apply Finset.sum_const_nat
       intro Q _
-      rw [hdegree, Q.2]
+      rw [hdegree, Q.property]
     _ = ∑ P, Nat.gcd extensionDegree (baseDegree P) *
         (baseDegree P /
           Nat.gcd extensionDegree (baseDegree P)) := by
@@ -145,48 +145,48 @@ theorem sum_degree_dvd_eq_sum_degree_dvd_of_div_gcd_fibers
     (hfiber : ∀ P, Nat.card {Q : Up // down Q = P} =
       Nat.gcd extensionDegree (baseDegree P)) :
     (∑ Q : {Q : {Q : Up // upDegree Q ≤ level} //
-        upDegree Q.1 ∣ level}, upDegree Q.1.1) =
+        upDegree Q.val ∣ level}, upDegree Q.val.val) =
       ∑ P : {P : {P : Base //
           baseDegree P ≤ extensionDegree * level} //
-        baseDegree P.1 ∣ extensionDegree * level},
-        baseDegree P.1.1 := by
+        baseDegree P.val ∣ extensionDegree * level},
+        baseDegree P.val.val := by
   classical
   let BaseLE := {P : Base // baseDegree P ≤ extensionDegree * level}
   let UpLE := {Q : Up // upDegree Q ≤ level}
   let BaseDvd := {P : BaseLE //
-    baseDegree P.1 ∣ extensionDegree * level}
-  let UpDvd := {Q : UpLE // upDegree Q.1 ∣ level}
+    baseDegree P.val ∣ extensionDegree * level}
+  let UpDvd := {Q : UpLE // upDegree Q.val ∣ level}
   let downDvd : UpDvd → BaseDvd := fun Q => by
-    have hdiv : baseDegree (down Q.1.1) ∣ extensionDegree * level :=
+    have hdiv : baseDegree (down Q.val.val) ∣ extensionDegree * level :=
       (div_gcd_dvd_iff_dvd_mul extensionDegree
-        (baseDegree (down Q.1.1)) level hextension).mp (by
-          rw [← hdegree Q.1.1]
-          exact Q.2)
-    exact ⟨⟨down Q.1.1,
+        (baseDegree (down Q.val.val)) level hextension).mp (by
+          rw [← hdegree Q.val.val]
+          exact Q.property)
+    exact ⟨⟨down Q.val.val,
       Nat.le_of_dvd (Nat.mul_pos hextension hlevel) hdiv⟩, hdiv⟩
-  have hdownDvd (Q : UpDvd) : (downDvd Q).1.1 = down Q.1.1 := rfl
+  have hdownDvd (Q : UpDvd) : (downDvd Q).val.val = down Q.val.val := rfl
   have hfiberDvd (P : BaseDvd) :
       Nat.card {Q : UpDvd // downDvd Q = P} =
-        Nat.gcd extensionDegree (baseDegree P.1.1) := by
+        Nat.gcd extensionDegree (baseDegree P.val.val) := by
     let e : {Q : UpDvd // downDvd Q = P} ≃
-        {Q : Up // down Q = P.1.1} :=
-      { toFun := fun Q => ⟨Q.1.1.1, by
-          have h := congrArg (fun R : BaseDvd => R.1.1) Q.2
+        {Q : Up // down Q = P.val.val} :=
+      { toFun := fun Q => ⟨Q.val.val.val, by
+          have h := congrArg (fun R : BaseDvd => R.val.val) Q.property
           exact h⟩
         invFun := fun Q => by
-          have hbaseDiv : baseDegree (down Q.1) ∣
+          have hbaseDiv : baseDegree (down Q.val) ∣
               extensionDegree * level := by
-            simpa only [Q.2] using P.2
-          have hupDiv : upDegree Q.1 ∣ level := by
+            simpa only [Q.property] using P.property
+          have hupDiv : upDegree Q.val ∣ level := by
             rw [hdegree]
             exact (div_gcd_dvd_iff_dvd_mul extensionDegree
-              (baseDegree (down Q.1)) level hextension).mpr hbaseDiv
-          let qDvd : UpDvd := ⟨⟨Q.1,
+              (baseDegree (down Q.val)) level hextension).mpr hbaseDiv
+          let qDvd : UpDvd := ⟨⟨Q.val,
             Nat.le_of_dvd hlevel hupDiv⟩, hupDiv⟩
           refine ⟨qDvd, ?_⟩
           apply Subtype.ext
           apply Subtype.ext
-          exact Q.2
+          exact Q.property
         left_inv := fun Q => by
           apply Subtype.ext
           apply Subtype.ext
@@ -197,13 +197,13 @@ theorem sum_degree_dvd_eq_sum_degree_dvd_of_div_gcd_fibers
           rfl }
     calc
       Nat.card {Q : UpDvd // downDvd Q = P} =
-          Nat.card {Q : Up // down Q = P.1.1} := Nat.card_congr e
-      _ = Nat.gcd extensionDegree (baseDegree P.1.1) := hfiber P.1.1
+          Nat.card {Q : Up // down Q = P.val.val} := Nat.card_congr e
+      _ = Nat.gcd extensionDegree (baseDegree P.val.val) := hfiber P.val.val
   apply sum_degree_eq_sum_degree_of_div_gcd_and_fiber_card
-    downDvd (fun P : BaseDvd => baseDegree P.1.1)
-      (fun Q : UpDvd => upDegree Q.1.1) extensionDegree
+    downDvd (fun P : BaseDvd => baseDegree P.val.val)
+      (fun Q : UpDvd => upDegree Q.val.val) extensionDegree
   · intro Q
-    simpa only [hdownDvd] using hdegree Q.1.1
+    simpa only [hdownDvd] using hdegree Q.val.val
   · exact hfiberDvd
 
 variable (C S N : Type*) [Field C] [Field S] [Field N]
@@ -288,7 +288,7 @@ noncomputable def exactConstantExtensionPresentedUpstairsPlace
         C S N hExact q)
   | inr q =>
       exact .inr (exactConstantExtensionUpstairsInfinityPlace
-        C S N hExact q.1 q.2)
+        C S N hExact q.val q.property)
 
 /-- The actual downstairs exhaustive place obtained by contraction. -/
 noncomputable def exactConstantExtensionPresentedDownstairsPlace
@@ -300,7 +300,7 @@ noncomputable def exactConstantExtensionPresentedDownstairsPlace
         C S N hExact q)
   | inr q =>
       exact .inr (exactConstantExtensionDownstairsInfinityPlace
-        C S N q.1 q.2)
+        C S N q.val q.property)
 
 /-- The finite and infinity residue-degree formulas combine into one formula
 on presented exhaustive places. -/
@@ -328,7 +328,7 @@ theorem exactConstantExtensionPresentedPlace_degree_eq_div_gcd
         C S N hExact q
   | inr q =>
       exact exactConstantExtensionInfinityPlace_degree_eq_div_gcd
-        C S N hExact q.1 q.2
+        C S N hExact q.val q.property
 
 /-- A presented upstairs place is rational over `S` exactly when its
 downstairs degree divides the constant-extension degree. -/
@@ -423,8 +423,8 @@ theorem finiteExtensionClosedPlaceExtensionCount_eq_degreeDvdSum
       letI := finiteExtensionPlaceDegreeLEFintype C N r
       ∑ P : {P : FiniteExtensionPlace C N //
           finiteExtensionPlaceDegree C N P ≤ r},
-        if finiteExtensionPlaceDegree C N P.1 ∣ r then
-          finiteExtensionPlaceDegree C N P.1 else 0 := by
+        if finiteExtensionPlaceDegree C N P.val ∣ r then
+          finiteExtensionPlaceDegree C N P.val else 0 := by
   rfl
 
 end

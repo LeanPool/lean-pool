@@ -35,7 +35,7 @@ theorem int_pin_vertical_failure_bound (F : Measure ℝ≥0) [IsProbabilityMeasu
     {κ ε : ℝ} (hκ : 0 < κ) (hε : 0 < ε) :
     ∃ D : ℝ, 0 < D ∧ ∀ (N : ℕ), 2 ≤ N → ∀ i : ℤ, D ≤ -(i : ℝ) →
       P {ω | (stripTime 0 N ω (vtx 0 i) (vtx 0 0)).toReal <
-        (μ.1 (pt2 0 1) - 2 * κ) * -(i : ℝ)} ≤ ENNReal.ofReal ε := by
+        (μ.val (pt2 0 1) - 2 * κ) * -(i : ℝ)} ≤ ENNReal.ofReal ε := by
   obtain ⟨B, K, δ, hB, hK, hδ, ht⟩ :=
     pow_measure_exists_lower_failure F hW P hP μ hμ κ hκ
   have hexp := Real.tendsto_exp_neg_atTop_nhds_zero.comp
@@ -65,7 +65,7 @@ theorem int_pin_vertical_failure_bound (F : Measure ℝ≥0) [IsProbabilityMeasu
     simp only [Int.cast_zero, abs_zero, zero_add, abs_of_nonneg hd]
     rw [abs_of_nonneg hd, abs_zero, mul_zero, sub_zero] at hnorm
     change (stripTime 0 N ω (vtx 0 i) (vtx 0 0)).toReal <
-      (μ.1 (pt2 0 1) - 2 * κ) * -(i : ℝ) at hω
+      (μ.val (pt2 0 1) - 2 * κ) * -(i : ℝ) at hω
     rw [← Int.cast_neg] at hω
     nlinarith only [hfree, hω, hnorm, hB']
   · exact (mul_comm K _).le.trans ((lt_div_iff₀ hK).mp hRε).le

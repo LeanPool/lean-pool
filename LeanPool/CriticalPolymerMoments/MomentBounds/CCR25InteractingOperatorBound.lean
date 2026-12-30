@@ -523,11 +523,11 @@ private theorem endpointInteractionEnvelope_sum_le_a_bound
     A r ≤ if (I : Fin h → Fin h → Prop) (↑r : Fin h) a then B * M else B := by
   intro c I a z σ2 t hσ n k hk M B reps E F A hRle hQle r
   classical
-  by_cases hrel : I.r r.1 a
+  by_cases hrel : I.r r.val a
   · have hbound : A r ≤ B * M := by
       dsimp [A, F]
       simp_rw [ite_eq_left hrel]
-      rw [sum_endpoints_weighted_spatialRenewal_eq_tsum σ2 k n (z r.1)]
+      rw [sum_endpoints_weighted_spatialRenewal_eq_tsum σ2 k n (z r.val)]
       calc
         _ ≤ cR * Real.exp (2 * cR * k ^ 2 * n) * M := hR σ2 hσ k hk n
         _ ≤ B * M := hRle
@@ -535,7 +535,7 @@ private theorem endpointInteractionEnvelope_sum_le_a_bound
   · have hbound : A r ≤ B := by
       dsimp [A, F]
       simp_rw [ite_eq_right hrel]
-      rw [sum_endpoints_weighted_srwKernel_eq_tsum k n (z r.1)]
+      rw [sum_endpoints_weighted_srwKernel_eq_tsum k n (z r.val)]
       calc
         _ ≤ cQ * Real.exp (2 * cQ * k ^ 2 * n) := (hQ k hk n).1
         _ ≤ B := by dsimp [B]; exact hQle
@@ -627,21 +627,21 @@ private theorem endpointInteractionEnvelope_sum_le {h : ℕ} (hh : 2 ≤ h) :
   let E := {r : Fin h // r ∈ reps}
   let r₀ : E := ⟨canonicalReplicaBlockRepresentative I a,
     canonicalReplicaBlockRepresentative_mem I a⟩
-  have hr₀ : I.r r₀.1 a := canonicalReplicaBlockRepresentative_rel I a
-  have hselected (r : E) : I.r r.1 a ↔ r = r₀ := by
+  have hr₀ : I.r r₀.val a := canonicalReplicaBlockRepresentative_rel I a
+  have hselected (r : E) : I.r r.val a ↔ r = r₀ := by
     constructor
     · intro hrel
       apply Subtype.ext
-      exact selected_replica_block_representation I a r.2 hrel
+      exact selected_replica_block_representation I a r.property hrel
     · intro hr
       subst r
       exact hr₀
   let F : E → Site → ℝ := fun r y =>
-    Real.exp (k * ‖Critical2DKPZ.siteToPlane (y - z r.1)‖) *
-      (if I.r r.1 a then Collision.spatialRenewal σ2 n (y - z r.1)
-        else Critical2DKPZ.srwKernel n (y - z r.1))
+    Real.exp (k * ‖Critical2DKPZ.siteToPlane (y - z r.val)‖) *
+      (if I.r r.val a then Collision.spatialRenewal σ2 n (y - z r.val)
+        else Critical2DKPZ.srwKernel n (y - z r.val))
   let A : E → ℝ := fun r =>
-    ∑ y ∈ Critical2DKPZ.Polymer.endpoints (z r.1) n, F r y
+    ∑ y ∈ Critical2DKPZ.Polymer.endpoints (z r.val) n, F r y
   have hA_nonneg (r : E) : 0 ≤ A r := by
     dsimp [A, F]
     apply Finset.sum_nonneg
@@ -656,19 +656,19 @@ private theorem endpointInteractionEnvelope_sum_le {h : ℕ} (hh : 2 ≤ h) :
       c * Real.exp (2 * c * k ^ 2 * n) :=
      endpointInteractionEnvelope_sum_le_qle h cR cQ hc hcQ' t n
   have hA_bound (r : E) :
-      A r ≤ if I.r r.1 a then B * M else B :=
+      A r ≤ if I.r r.val a then B * M else B :=
      endpointInteractionEnvelope_sum_le_a_bound h cR hR cQ hQ I a z σ2 t hσ n hk hRle hQle r
   let T : Fin h → Finset Site := fun i => Critical2DKPZ.Polymer.endpoints (z i) n
   have hsumFact := sum_equalityConfigurations_prod_blocks I z hz n F
   have hcard : Fintype.card E ≤ h := by
-    have hinj := Fintype.card_le_of_injective (fun r : E => r.1)
+    have hinj := Fintype.card_le_of_injective (fun r : E => r.val)
       (fun r s hrs => Subtype.ext hrs)
     simpa [E] using hinj
   have hprodA : (∏ r : E, A r) ≤ B ^ Fintype.card E * M := by
     apply finiteProd_le_pow_mul_of_one r₀ hB A hA_nonneg
     · simpa [hr₀] using hA_bound r₀
     · intro r hr
-      have hnot : ¬ I.r r.1 a := by
+      have hnot : ¬ I.r r.val a := by
         intro hrel
         exact hr ((hselected r).mp hrel)
       simpa [hnot] using hA_bound r
@@ -679,14 +679,14 @@ private theorem endpointInteractionEnvelope_sum_le {h : ℕ} (hh : 2 ≤ h) :
         (pow_le_pow_right₀ hB hcard) hM
   have hBpow : B ^ h = c ^ h * Real.exp (2 * c * (h : ℝ) ^ 3 * t ^ 2 * n) := by
     dsimp [B, k]
-    rw [mul_pow, ← Real.exp_nat_mul]
+    rw [mul_pow, ← Real.exp_natCast_mul]
     congr 1
     ring_nf
   have hfinal : B ^ h * M ≤ C * Real.exp (C * t ^ 2 * n) * M :=
      endpointInteractionEnvelope_sum_le_final h cR cQ hC1 hCp hCt σ2 t n hM hBpow
   calc
     _ ≤ ∑ x ∈ (Fintype.piFinset T).filter (fun x => IsEqualityConfiguration I x),
-        ∏ r : E, F r (x r.1) := by
+        ∏ r : E, F r (x r.val) := by
       apply Finset.sum_le_sum
       intro x hx
       have hx' := (Finset.mem_filter.mp hx).2
@@ -708,10 +708,10 @@ private theorem endpointInteractionEnvelope_sum_le {h : ℕ} (hh : 2 ≤ h) :
       have hOnonneg : 0 ≤ O := otherBlocksFreeKernel_nonneg I a n z x
       have hprodExp :
           (∏ r : E, Real.exp (k *
-            ‖Critical2DKPZ.siteToPlane (x r.1 - z r.1)‖)) = Real.exp (k * S) := by
+            ‖Critical2DKPZ.siteToPlane (x r.val - z r.val)‖)) = Real.exp (k * S) := by
         calc
           _ = Real.exp (∑ r : E, k *
-              ‖Critical2DKPZ.siteToPlane (x r.1 - z r.1)‖) := by
+              ‖Critical2DKPZ.siteToPlane (x r.val - z r.val)‖) := by
                 rw [← Real.exp_sum]
           _ = Real.exp (k * S) := by
                 congr 1
@@ -726,14 +726,14 @@ private theorem endpointInteractionEnvelope_sum_le {h : ℕ} (hh : 2 ≤ h) :
         _ ≤ Real.exp (k * S) * (R * O) :=
           mul_le_mul_of_nonneg_right hexp (mul_nonneg hRnonneg hOnonneg)
         _ = (∏ r : E, Real.exp (k *
-              ‖Critical2DKPZ.siteToPlane (x r.1 - z r.1)‖)) *
-            (∏ r : E, if I.r r.1 a then
-              Collision.spatialRenewal σ2 n (x r.1 - z r.1)
-              else Critical2DKPZ.srwKernel n (x r.1 - z r.1)) := by
+              ‖Critical2DKPZ.siteToPlane (x r.val - z r.val)‖)) *
+            (∏ r : E, if I.r r.val a then
+              Collision.spatialRenewal σ2 n (x r.val - z r.val)
+              else Critical2DKPZ.srwKernel n (x r.val - z r.val)) := by
           have hkernelSubtype :
-              (∏ r : E, if I.r r.1 a then
-                Collision.spatialRenewal σ2 n (x r.1 - z r.1)
-                else Critical2DKPZ.srwKernel n (x r.1 - z r.1)) = R * O := by
+              (∏ r : E, if I.r r.val a then
+                Collision.spatialRenewal σ2 n (x r.val - z r.val)
+                else Critical2DKPZ.srwKernel n (x r.val - z r.val)) = R * O := by
             calc
               _ = ∏ r ∈ reps, if I.r r a then
                     Collision.spatialRenewal σ2 n (x r - z r)
@@ -743,16 +743,16 @@ private theorem endpointInteractionEnvelope_sum_le {h : ℕ} (hh : 2 ≤ h) :
                   else Critical2DKPZ.srwKernel n (x r - z r))
               _ = R * O := by simpa [R, O] using hkernel
           rw [hprodExp, hkernelSubtype]
-        _ = ∏ r : E, F r (x r.1) := by
+        _ = ∏ r : E, F r (x r.val) := by
           change (∏ r : E, Real.exp (k *
-              ‖Critical2DKPZ.siteToPlane (x r.1 - z r.1)‖)) *
-            (∏ r : E, if I.r r.1 a then
-              Collision.spatialRenewal σ2 n (x r.1 - z r.1)
-              else Critical2DKPZ.srwKernel n (x r.1 - z r.1)) =
+              ‖Critical2DKPZ.siteToPlane (x r.val - z r.val)‖)) *
+            (∏ r : E, if I.r r.val a then
+              Collision.spatialRenewal σ2 n (x r.val - z r.val)
+              else Critical2DKPZ.srwKernel n (x r.val - z r.val)) =
             ∏ r : E, Real.exp (k *
-              ‖Critical2DKPZ.siteToPlane (x r.1 - z r.1)‖) *
-              (if I.r r.1 a then Collision.spatialRenewal σ2 n (x r.1 - z r.1)
-                else Critical2DKPZ.srwKernel n (x r.1 - z r.1))
+              ‖Critical2DKPZ.siteToPlane (x r.val - z r.val)‖) *
+              (if I.r r.val a then Collision.spatialRenewal σ2 n (x r.val - z r.val)
+                else Critical2DKPZ.srwKernel n (x r.val - z r.val))
           symm
           exact Finset.prod_mul_distrib
     _ = ∏ r : E, A r := by

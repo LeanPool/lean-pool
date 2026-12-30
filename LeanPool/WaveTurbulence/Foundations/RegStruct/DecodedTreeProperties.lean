@@ -19,15 +19,15 @@ open TTree Finset
 theorem isPairedTree_of_decodesTree {X : RegChain} {G : Garden 1} (hX : X.DecodesTree G) :
     IsPairedTree G := by
   let L : GLeaf G.tree := ⟨(0,X.lonePath),by rw [hX.1]; exact chain_lone_mem_leaves X (G.sig 0)⟩
-  have he : ∀ ℓ : GLeaf G.tree, ℓ = L ↔ ℓ.1.2 = X.lonePath := by
+  have he : ∀ ℓ : GLeaf G.tree, ℓ = L ↔ ℓ.val.2 = X.lonePath := by
     intro ℓ
     constructor
-    · intro h; exact congrArg (fun ℓ => ℓ.1.2) h
+    · intro h; exact congrArg (fun ℓ => ℓ.val.2) h
     · intro h; exact Subtype.ext (Prod.ext (Subsingleton.elim _ _) h)
   have hm : ∀ ℓ : GLeaf G.tree, G.mark ℓ ≠ none ↔ ℓ = L := by
     intro ℓ
     rw [hX.2.1 ℓ]
-    by_cases hp : ℓ.1.2 = X.lonePath
+    by_cases hp : ℓ.val.2 = X.lonePath
     · rw [ite_eq_left hp]
       exact iff_of_true (by decide) ((he ℓ).mpr hp)
     · rw [ite_eq_right hp]
@@ -64,12 +64,12 @@ theorem decodedTree_order (X : RegChain) (ζ : ℤˣ) : (decodedTree X ζ).order
 
 /-- Fixed-sign actual tree decoding is injective on well-formed data. -/
 theorem decodedTree_wf_injective (ζ : ℤˣ) :
-    Function.Injective (fun X : {X : RegChain // X.wf = true} => decodedTree X.1 ζ) := by
+    Function.Injective (fun X : {X : RegChain // X.wf = true} => decodedTree X.val ζ) := by
   intro X Y he
-  change decodedTree X.1 ζ = decodedTree Y.1 ζ at he
-  have hx := decodedTree_decodes X.1 ζ
+  change decodedTree X.val ζ = decodedTree Y.val ζ at he
+  have hx := decodedTree_decodes X.val ζ
   rw [he] at hx
-  exact Subtype.ext (wf_decodesTree_unique X.2 Y.2 hx (decodedTree_decodes Y.1 ζ))
+  exact Subtype.ext (wf_decodesTree_unique X.property Y.property hx (decodedTree_decodes Y.val ζ))
 
 /-- Source regularity of the actual auxiliary couple supplies source tree regularity. -/
 theorem decodedTree_isRegular_of_aux (X : RegChain) (ζ : ℤˣ)

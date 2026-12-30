@@ -74,27 +74,27 @@ structure FinitePermutationSeparator
 its finite core, provided its generator permutations extend the corresponding partial actions. -/
 theorem word_action_of_generator_extensions {α : Type*}
     (H : Subgroup (FreeGroup α)) (A : Set (LeftCosetQuotient H)) (base : A)
-    (hbase : base.1 = Quotient.mk'' (1 : FreeGroup α))
+    (hbase : base.val = Quotient.mk'' (1 : FreeGroup α))
     (genPerm : α → Equiv.Perm A) (rho : FreeGroup α →* Equiv.Perm A)
     (genPerm_apply : ∀ {a : α} {z : A}
-      (hz : leftMulEquiv H (FreeGroup.of a) z.1 ∈ A),
-      genPerm a z = ⟨leftMulEquiv H (FreeGroup.of a) z.1, hz⟩)
+      (hz : leftMulEquiv H (FreeGroup.of a) z.val ∈ A),
+      genPerm a z = ⟨leftMulEquiv H (FreeGroup.of a) z.val, hz⟩)
     (genPerm_inv_apply : ∀ {a : α} {z : A}
-      (hz : leftMulEquiv H (FreeGroup.of a)⁻¹ z.1 ∈ A),
-      (genPerm a).symm z = ⟨leftMulEquiv H (FreeGroup.of a)⁻¹ z.1, hz⟩)
+      (hz : leftMulEquiv H (FreeGroup.of a)⁻¹ z.val ∈ A),
+      (genPerm a).symm z = ⟨leftMulEquiv H (FreeGroup.of a)⁻¹ z.val, hz⟩)
     (rho_singleton : ∀ x : α × Bool, rho (FreeGroup.mk [x]) =
       if x.2 then genPerm x.1 else (genPerm x.1).symm) :
     ∀ w : List (α × Bool),
       (∀ u ∈ List.tails w, ∀ x ∈ actionStates u,
         (Quotient.mk'' x : LeftCosetQuotient H) ∈ A) →
-      ((rho (FreeGroup.mk w)) base : A).1 =
+      ((rho (FreeGroup.mk w)) base : A).val =
         (Quotient.mk'' (wordValue w) : LeftCosetQuotient H) := by
   classical
   intro w
   induction w with
   | nil =>
       intro hcore
-      change ((rho 1) base : A).1 = Quotient.mk'' 1
+      change ((rho 1) base : A).val = Quotient.mk'' 1
       rw [map_one]
       exact hbase
   | cons x w ih =>
@@ -127,15 +127,15 @@ theorem word_action_of_generator_extensions {α : Type*}
             rw [leftMulEquiv_mk]
             simpa [wordValue, signedLetter] using hfinal
           calc
-            ((rho (FreeGroup.mk ((a, false) :: w))) base : A).1 =
+            ((rho (FreeGroup.mk ((a, false) :: w))) base : A).val =
                 ((rho (FreeGroup.mk [(a, false)]))
-                  (rho (FreeGroup.mk w) base) : A).1 := by
+                  (rho (FreeGroup.mk w) base) : A).val := by
               rw [show FreeGroup.mk ((a, false) :: w) =
                   FreeGroup.mk [(a, false)] * FreeGroup.mk w by
                 rw [FreeGroup.mul_mk]
                 rfl, rho.map_mul, Equiv.Perm.mul_apply]
             _ = ((genPerm a).symm
-                  ⟨Quotient.mk'' (wordValue w), hwfinal⟩ : A).1 := by
+                  ⟨Quotient.mk'' (wordValue w), hwfinal⟩ : A).val := by
               rw [hi', rho_singleton]
               rfl
             _ = (leftMulEquiv H (FreeGroup.of a)⁻¹
@@ -172,15 +172,15 @@ theorem word_action_of_generator_extensions {α : Type*}
             rw [leftMulEquiv_mk]
             simpa [wordValue, signedLetter] using hfinal
           calc
-            ((rho (FreeGroup.mk ((a, true) :: w))) base : A).1 =
+            ((rho (FreeGroup.mk ((a, true) :: w))) base : A).val =
                 ((rho (FreeGroup.mk [(a, true)]))
-                  (rho (FreeGroup.mk w) base) : A).1 := by
+                  (rho (FreeGroup.mk w) base) : A).val := by
               rw [show FreeGroup.mk ((a, true) :: w) =
                   FreeGroup.mk [(a, true)] * FreeGroup.mk w by
                 rw [FreeGroup.mul_mk]
                 rfl, rho.map_mul, Equiv.Perm.mul_apply]
             _ = (genPerm a
-                  ⟨Quotient.mk'' (wordValue w), hwfinal⟩ : A).1 := by
+                  ⟨Quotient.mk'' (wordValue w), hwfinal⟩ : A).val := by
               rw [hi', rho_singleton]
               rfl
             _ = (leftMulEquiv H (FreeGroup.of a)
@@ -195,39 +195,39 @@ theorem word_action_of_generator_extensions {α : Type*}
 coset action on words whose suffix action states remain in the set. -/
 theorem exists_finite_core_representation
     (H : Subgroup (FreeGroup α)) (A : Set (LeftCosetQuotient H)) [Finite A]
-    (base : A) (hbase : base.1 = Quotient.mk'' (1 : FreeGroup α)) :
+    (base : A) (hbase : base.val = Quotient.mk'' (1 : FreeGroup α)) :
     ∃ rho : FreeGroup α →* Equiv.Perm A, ∀ w : List (α × Bool),
       (∀ u ∈ List.tails w, ∀ x ∈ actionStates u,
         (Quotient.mk'' x : LeftCosetQuotient H) ∈ A) →
-      ((rho (FreeGroup.mk w)) base : A).1 =
+      ((rho (FreeGroup.mk w)) base : A).val =
         (Quotient.mk'' (wordValue w) : LeftCosetQuotient H) := by
   classical
   let genPerm : α → Equiv.Perm A := fun a =>
     Equiv.extendSubtype (restrictedEquiv A (leftMulEquiv H (FreeGroup.of a)))
   let rho : FreeGroup α →* Equiv.Perm A := FreeGroup.lift genPerm
   have genPerm_apply {a : α} {z : A}
-      (hz : leftMulEquiv H (FreeGroup.of a) z.1 ∈ A) :
-      genPerm a z = ⟨leftMulEquiv H (FreeGroup.of a) z.1, hz⟩ := by
+      (hz : leftMulEquiv H (FreeGroup.of a) z.val ∈ A) :
+      genPerm a z = ⟨leftMulEquiv H (FreeGroup.of a) z.val, hz⟩ := by
     apply Subtype.ext
     dsimp [genPerm]
     have h := Equiv.extendSubtype_apply_of_mem
       (restrictedEquiv A (leftMulEquiv H (FreeGroup.of a))) z hz
     simpa [restrictedEquiv] using congrArg Subtype.val h
   have genPerm_inv_apply {a : α} {z : A}
-      (hz : leftMulEquiv H (FreeGroup.of a)⁻¹ z.1 ∈ A) :
+      (hz : leftMulEquiv H (FreeGroup.of a)⁻¹ z.val ∈ A) :
       (genPerm a).symm z =
-        ⟨leftMulEquiv H (FreeGroup.of a)⁻¹ z.1, hz⟩ := by
-    let y : A := ⟨leftMulEquiv H (FreeGroup.of a)⁻¹ z.1, hz⟩
-    have hy : leftMulEquiv H (FreeGroup.of a) y.1 ∈ A := by
+        ⟨leftMulEquiv H (FreeGroup.of a)⁻¹ z.val, hz⟩ := by
+    let y : A := ⟨leftMulEquiv H (FreeGroup.of a)⁻¹ z.val, hz⟩
+    have hy : leftMulEquiv H (FreeGroup.of a) y.val ∈ A := by
       have he : leftMulEquiv H (FreeGroup.of a)
-          (leftMulEquiv H (FreeGroup.of a)⁻¹ z.1) = z.1 := by
-        exact (leftMulEquiv H (FreeGroup.of a)).apply_symm_apply z.1
-      rw [show y.1 = leftMulEquiv H (FreeGroup.of a)⁻¹ z.1 by rfl, he]
-      exact z.2
+          (leftMulEquiv H (FreeGroup.of a)⁻¹ z.val) = z.val := by
+        exact (leftMulEquiv H (FreeGroup.of a)).apply_symm_apply z.val
+      rw [show y.val = leftMulEquiv H (FreeGroup.of a)⁻¹ z.val by rfl, he]
+      exact z.property
     have hforward : genPerm a y = z := by
       rw [genPerm_apply hy]
       exact Subtype.ext (by
-        exact (leftMulEquiv H (FreeGroup.of a)).apply_symm_apply z.1)
+        exact (leftMulEquiv H (FreeGroup.of a)).apply_symm_apply z.val)
     have hback := congrArg (genPerm a).symm hforward
     simpa [y] using hback.symm
   have rho_singleton (x : α × Bool) :
@@ -273,7 +273,7 @@ theorem freeGroup_finite_permutation_separator_proved
       intro u hu x hx
       change (Quotient.mk'' x : LeftCosetQuotient H) ∈ coreStateSet H S g
       exact mem_coreStateSet (mem_corePoints_of_generator_suffix hs hu hx)
-    have hs_action : ((rho s) base : A).1 =
+    have hs_action : ((rho s) base : A).val =
         (Quotient.mk'' s : LeftCosetQuotient H) := by
       have h := word_action s.toWord hcore_s
       simpa [wordValue_eq_freeGroup_mk, FreeGroup.mk_toWord] using h
@@ -285,7 +285,7 @@ theorem freeGroup_finite_permutation_separator_proved
       exact (leftCoset_mk_eq_one_iff H s).2 hsH
     apply (MulAction.mem_stabilizer_iff).2
     apply Subtype.ext
-    change ((rho s) base : A).1 = q0
+    change ((rho s) base : A).val = q0
     rw [hs_action, hs_quotient]
   have hHK : H ≤ K := by
     rw [← hS]
@@ -300,7 +300,7 @@ theorem freeGroup_finite_permutation_separator_proved
     intro u hu x hx
     change (Quotient.mk'' x : LeftCosetQuotient H) ∈ coreStateSet H S g
     exact mem_coreStateSet (mem_corePoints_of_separating_suffix hu hx)
-  have hg_action : ((rho g) base : A).1 =
+  have hg_action : ((rho g) base : A).val =
       (Quotient.mk'' g : LeftCosetQuotient H) := by
     have h := word_action g.toWord hcore_g
     simpa [wordValue_eq_freeGroup_mk, FreeGroup.mk_toWord] using h
@@ -313,7 +313,7 @@ theorem freeGroup_finite_permutation_separator_proved
   have hg_notfix : rho g base ≠ base := by
     intro hfix
     apply hg
-    have hfix' : ((rho g) base : A).1 = q0 := by
+    have hfix' : ((rho g) base : A).val = q0 := by
       change (rho g) base = base at hfix
       exact congrArg Subtype.val hfix
     have hquot : (Quotient.mk'' g : LeftCosetQuotient H) = q0 :=

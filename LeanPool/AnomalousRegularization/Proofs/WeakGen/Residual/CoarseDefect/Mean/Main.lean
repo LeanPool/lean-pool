@@ -61,7 +61,7 @@ theorem Case.nativeData_agree (hcommon : WeakPassageCommonOK plan) (x : Case pla
 /-- The literal pulse mean flux may be read on the unmasked incoming native data. -/
 theorem Case.pulseMean_native (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (k : ℤ) (hk : k ∈ x.pulses) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (n : ℕ) (t : ℝ) (ht : t ∈ x.interval) (hne : x.weight k t ≠ 0)
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) :
     pulseMeanFluxEuler x.clock x.length x.contrast n x.grade
@@ -72,11 +72,11 @@ theorem Case.pulseMean_native (hcommon : WeakPassageCommonOK plan) (x : Case pla
   have hwin := (weakCoarsePulseGeometry hcommon x).support k hk t ht hne
   have hag := x.nativeData_agree hcommon k (CycleComparison.LiftSetting.obsPulse_odd hk) hj _ hwin
   let Q : LiftOperatorData (CompIn (x.c.stage x.i).comps)
-      (fun v => ScalarH v.1.root) x.cap :=
+      (fun v => ScalarH v.val.root) x.cap :=
     x.nativeData k (CycleComparison.LiftSetting.obsPulse_odd hk) hj
   let Q' : LiftOperatorData (CompIn (x.c.stage x.i).comps)
-      (fun v => ScalarH v.1.root) x.cap := x.data k
-  let b : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root :=
+      (fun v => ScalarH v.val.root) x.cap := x.data k
+  let b : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root :=
     fun s X => a (x.clock * s) (x.chart k (x.clock * s) (x.length • X))
   have he := liftFluxX_congr_data Q Q' hag.1 (x.input.CcR x.i k) b x.grade n hag.2
   change pulseMeanFluxEuler x.clock x.length x.contrast n x.grade Q' (x.input.CcR x.i k)
@@ -111,11 +111,11 @@ theorem Case.inheritedNative (hcommon : WeakPassageCommonOK plan) (x : Case plan
   classical
   let ctx := x.native k hk hj
   let πc : StagePath (weakWindowStage x.c x.i x.lower x.upper) g := π.recap
-  let Q := familyLiftData x.c.D (x.c.stage x.i).level k ctx.1 x.length
+  let Q := familyLiftData x.c.D (x.c.stage x.i).level k ctx.val x.length
     (pathEdges (x.c.stage x.i) π ⟨k, hk⟩ ctx)
-  let Cc := x.witness.Cc (.inherited [] g π n) k ctx.1
+  let Cc := x.witness.Cc (.inherited [] g π n) k ctx.val
   have hc : IsAdmissibleChain x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k
-      (nativeChain (x.c.stage x.i).level k) ∧ Odd k := ⟨ctx.2, hk⟩
+      (nativeChain (x.c.stage x.i).level k) ∧ Odd k := ⟨ctx.property, hk⟩
   have hs : (WeakSource.inherited [] g π n).Valid A.Nw A.Rw x.incomingOrder :=
     ⟨Or.inl rfl, hg, (Finset.mem_Icc.mp hn).1, (Finset.mem_Icc.mp hn).2⟩
   have hncap := (x.validDegree (.inherited [] g π n) hs).2
@@ -123,7 +123,7 @@ theorem Case.inheritedNative (hcommon : WeakPassageCommonOK plan) (x : Case plan
     rw [(cd_stage_inv x.c x.i x.lower x.upper).1]
   have heQ : x.pathData πc k hk ctx = restrictData x.c.order_ge Q := by
     have he := familyLiftData_recap (hN := weakStage_maxOrder_le x.c x.i x.lower x.upper)
-      (𝒮 := (x.c.stage x.i).exports) x.c.order_ge π ⟨k, hk⟩ ctx k ctx.1
+      (𝒮 := (x.c.stage x.i).exports) x.c.order_ge π ⟨k, hk⟩ ctx k ctx.val
       (x.c.D.eps ((x.c.stage x.i).level - 1))
     simp only [Case.pathData, heps, πc, Q] at he ⊢
     with_unfolding_all exact he
@@ -135,8 +135,8 @@ theorem Case.inheritedNative (hcommon : WeakPassageCommonOK plan) (x : Case plan
   have hCc : Cc = x.pathCoefficients πc k hk ctx [] n := by
     have he : x.originalPath πc = π := by cases π; rfl
     dsimp only [Case.pathCoefficients]
-    change x.witness.Cc (.inherited [] g π n) k ctx.1 =
-      x.witness.Cc (.inherited [] g (x.originalPath πc) n) k ctx.1
+    change x.witness.Cc (.inherited [] g π n) k ctx.val =
+      x.witness.Cc (.inherited [] g (x.originalPath πc) n) k ctx.val
     rw [he]
   have hchoice := x.pathMeanChoice hcommon hX hZ πc k hk hj [] n n t ht
   rw [← hCc] at hchoice
@@ -224,7 +224,7 @@ theorem Case.positivePulseMean (hcommon : WeakPassageCommonOK plan) (x : Case pl
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (g : ℕ) (hg : g + 1 ≤ A.Jw * A.Rw)
     (k : ℤ) (hk : Odd k) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (n : ℕ) (t : ℝ)
     (ht : x.clock⁻¹ * t ∈ Icc (x.left k) (x.right k))
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (j : Fin 2) :
@@ -232,7 +232,7 @@ theorem Case.positivePulseMean (hcommon : WeakPassageCommonOK plan) (x : Case pl
       (x.nativeData k hk hj) (x.input.CcR x.i k) (x.chart k) (x.label k)
       (fun _ => a) t y v j =
       ∑ᶠ π : StagePath (weakWindowStage x.c x.i x.lower x.upper) (g + 1),
-        if hπ : π.tgt = v.1 ∧ π.src ∈ (x.c.stage x.i).comps then
+        if hπ : π.tgt = v.val ∧ π.src ∈ (x.c.stage x.i).comps then
           pushFlux (x.chart k t) (x.label k t)
             (pathMeanFlux x.c.D (x.c.stage x.i).level x.length
               (x.pathData π k hk (x.native k hk hj))
@@ -256,22 +256,22 @@ theorem Case.positivePulseMean (hcommon : WeakPassageCommonOK plan) (x : Case pl
     (x.clock⁻¹ * t) ht b hb n
     (x.length⁻¹ • x.label k t y) l v (ContinuousLinearMap.id ℝ ℝ)
   have hpath (π : StagePath G (g + 1))
-      (hπ : π.tgt = v.1 ∧ π.src ∈ (x.c.stage x.i).comps) :
-      hlIn G π (r := v.1.root) (ContinuousLinearMap.id ℝ ℝ) b =
+      (hπ : π.tgt = v.val ∧ π.src ∈ (x.c.stage x.i).comps) :
+      hlIn G π (r := v.val.root) (ContinuousLinearMap.id ℝ ℝ) b =
         fun τ X => (Pi.single (0 : Fin (g + 2))
           (a (x.chart k (x.clock * τ) (x.length • X)) ⟨π.src, hπ.2⟩) : Fin (g + 2) → ℝ) := by
     funext τ X
     unfold hlIn
     have hmem : π.src ∈ G.comps := hπ.2
     rw [dite_eq_left hmem]
-    have he : rootPathMap ScalarH π.src.root π.mapList v.1.root =
+    have he : rootPathMap ScalarH π.src.root π.mapList v.val.root =
         ContinuousLinearMap.id ℝ ℝ := by
       rw [← hπ.1]
       exact x.pathMap π
     rw [he]
     rfl
   have hterm (π : StagePath G (g + 1))
-      (hπ : π.tgt = v.1 ∧ π.src ∈ (x.c.stage x.i).comps) :
+      (hπ : π.tgt = v.val ∧ π.src ∈ (x.c.stage x.i).comps) :
       pushFlux (x.chart k t) (x.label k t)
           (pathMeanFlux x.c.D (x.c.stage x.i).level x.length
             (x.pathData π k hk (x.native k hk hj))
@@ -281,7 +281,7 @@ theorem Case.positivePulseMean (hcommon : WeakPassageCommonOK plan) (x : Case pl
           (-(x.clock⁻¹ * x.contrast ^ n * x.length) *
             fieldCellMean (fun z => liftFluxX (x.pathData π k hk (x.native k hk hj))
               (x.pathCoefficients π k hk (x.native k hk hj))
-              (hlIn G π (r := v.1.root) (ContinuousLinearMap.id ℝ ℝ) b) (g + 1) n (x.clock⁻¹ * t)
+              (hlIn G π (r := v.val.root) (ContinuousLinearMap.id ℝ ℝ) b) (g + 1) n (x.clock⁻¹ * t)
               (x.length⁻¹ • x.label k t y) z l) (Fin.last (g + 1))) := by
     rw [x.pathPulseEuler hcommon π k hk hj n t _ y j]
     unfold pulseMeanFluxEuler
@@ -293,7 +293,7 @@ theorem Case.positivePulseMean (hcommon : WeakPassageCommonOK plan) (x : Case pl
   simp only [smul_eq_mul, hm, finsum_eq_sum_of_fintype, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun π _ => ?_
-  by_cases hπ : π.tgt = v.1 ∧ π.src ∈ (x.c.stage x.i).comps
+  by_cases hπ : π.tgt = v.val ∧ π.src ∈ (x.c.stage x.i).comps
   · simp only [hπ]
     exact (hterm π hπ).symm
   · simp only [hπ, ite_false, dite_false, mul_zero, Finset.sum_const_zero]
@@ -384,7 +384,7 @@ theorem Case.molecularMetric (hcommon : WeakPassageCommonOK plan) (x : Case plan
 theorem Case.zeroPulseScalar (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (k : ℤ) (hk : Odd k) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (n : ℕ) (t : ℝ)
     (ht : x.clock⁻¹ * t ∈ Icc (x.left k) (x.right k))
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (j : Fin 2) :
@@ -520,7 +520,7 @@ theorem Case.molecularScale (hcommon : WeakPassageCommonOK plan) (x : Case plan 
 theorem Case.zeroPulseDegrees (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (k : ℤ) (hk : Odd k) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (t : ℝ)
     (ht : x.clock⁻¹ * t ∈ Icc (x.left k) (x.right k))
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (j : Fin 2) :
@@ -579,7 +579,7 @@ theorem Case.positivePulseHighZero (hcommon : WeakPassageCommonOK plan) (x : Cas
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (g : ℕ) (hg : g + 1 ≤ A.Jw * A.Rw)
     (k : ℤ) (hk : Odd k) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (n : ℕ) (hn : A.Nw + x.incomingOrder < n)
     (t : ℝ) (ht : x.clock⁻¹ * t ∈ Icc (x.left k) (x.right k))
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (j : Fin 2) :
@@ -619,7 +619,7 @@ theorem Case.eddyNative (x : Case plan R) (v : CompIn (x.c.stage x.i).comps)
       weakEddyFlux x.c.D (x.c.stage x.i).level x.length (x.scalarData k)
         (x.witness.Cc0 k (nativeChain (x.c.stage x.i).level k)) n t := by
   have hc : IsAdmissibleChain x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k
-      (nativeChain (x.c.stage x.i).level k) ∧ Odd k := ⟨(x.native k hk hj).2, hk⟩
+      (nativeChain (x.c.stage x.i).level k) ∧ Odd k := ⟨(x.native k hk hj).property, hk⟩
   simp only [WeakSource.fluxOp, dite_eq_left hc]
   rfl
 
@@ -644,13 +644,14 @@ theorem Case.inheritedEulerFixed (hcommon : WeakPassageCommonOK plan) (x : Case 
     (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
     (t : ℝ) (ht : t ∈ x.interval) (f : Vec 2 → ℝ) (y : Vec 2) (j : Fin 2) :
     x.sourceEulerOf (.inherited [] g π n) t f y j =
-      ∑ k : x.pulses, x.weight k.1 t *
-        pushFlux (x.chart k.1 t) (x.label k.1 t)
+      ∑ k : x.pulses, x.weight k.val t *
+        pushFlux (x.chart k.val t) (x.label k.val t)
           (pathMeanFlux x.c.D (x.c.stage x.i).level x.length
-            (x.pathData π.recap k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2)
-              (x.native k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2) hj))
-            (x.pathCoefficients π.recap k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2)
-              (x.native k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2) hj)) n t) f y j := by
+            (x.pathData π.recap k.val (CycleComparison.LiftSetting.obsPulse_odd k.property)
+              (x.native k.val (CycleComparison.LiftSetting.obsPulse_odd k.property) hj))
+            (x.pathCoefficients π.recap k.val (CycleComparison.LiftSetting.obsPulse_odd k.property)
+              (x.native k.val (CycleComparison.LiftSetting.obsPulse_odd k.property) hj))
+            n t) f y j := by
   classical
   rw [x.sourceEulerFixed (.inherited [] g π n) t ht f y j]
   rw [← Finset.sum_coe_sort x.pulses (fun k : ℤ => x.weight k t *
@@ -659,26 +660,26 @@ theorem Case.inheritedEulerFixed (hcommon : WeakPassageCommonOK plan) (x : Case 
         (x.witness.Cc (.inherited [] g π n)) x.witness.Cc0 k t
         (nativeChain (x.c.stage x.i).level k)) f y j)]
   refine Finset.sum_congr rfl fun k _ => ?_
-  by_cases hw : x.weight k.1 t = 0
+  by_cases hw : x.weight k.val t = 0
   · rw [hw, zero_mul, zero_mul]
   · have hc : x.clock = x.c.D.cellScaleSq (x.c.stage x.i).level := by
       rw [(cd_stage_inv x.c x.i x.lower x.upper).1]
       exact weakWindow_cellTime x.c x.i x.lower (Reduction.weakPassageRawSetting x.c).kappa_pos
-    have hwin := (weakCoarsePulseGeometry hcommon x).support k.1 k.2 t ht hw
+    have hwin := (weakCoarsePulseGeometry hcommon x).support k.val k.property t ht hw
     rw [hc] at hwin
-    rw [x.inheritedNative hcommon hX hZ hg π n hn k.1
-      (CycleComparison.LiftSetting.obsPulse_odd k.2) hj t hwin]
+    rw [x.inheritedNative hcommon hX hZ hg π n hn k.val
+      (CycleComparison.LiftSetting.obsPulse_odd k.property) hj t hwin]
 
 /-- The native positive pulse may be indexed by the original paths used by stored sources. -/
 theorem Case.positivePulseRegistry (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (g : ℕ) (hg : g + 1 ≤ A.Jw * A.Rw)
     (k : ℤ) (hk : Odd k) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (n : ℕ) (t : ℝ)
     (ht : x.clock⁻¹ * t ∈ Icc (x.left k) (x.right k))
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (j : Fin 2) :
-    (∑ᶠ π : StagePath (x.c.stage x.i) (g + 1), if π.tgt = v.1 then
+    (∑ᶠ π : StagePath (x.c.stage x.i) (g + 1), if π.tgt = v.val then
       pushFlux (x.chart k t) (x.label k t)
         (pathMeanFlux x.c.D (x.c.stage x.i).level x.length
           (x.pathData π.recap k hk (x.native k hk hj))
@@ -692,7 +693,7 @@ theorem Case.positivePulseRegistry (hcommon : WeakPassageCommonOK plan) (x : Cas
   let : Fintype (StagePath G (g + 1)) := Fintype.ofFinite _
   let : Fintype (StagePath (x.c.stage x.i) (g + 1)) := Fintype.ofFinite _
   let H := fun π : StagePath G (g + 1) =>
-    if hπ : π.tgt = v.1 ∧ π.src ∈ (x.c.stage x.i).comps then
+    if hπ : π.tgt = v.val ∧ π.src ∈ (x.c.stage x.i).comps then
       pushFlux (x.chart k t) (x.label k t)
         (pathMeanFlux x.c.D (x.c.stage x.i).level x.length
           (x.pathData π k hk (x.native k hk hj))
@@ -705,9 +706,9 @@ theorem Case.positivePulseRegistry (hcommon : WeakPassageCommonOK plan) (x : Cas
   rw [hp, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype,
     ← (x.pathCapEquiv (g + 1)).sum_comp H]
   refine Finset.sum_congr rfl fun π _ => ?_
-  change (if π.tgt = v.1 then _ else 0) = H π.recap
+  change (if π.tgt = v.val then _ else 0) = H π.recap
   dsimp only [H]
-  by_cases hπ : π.tgt = v.1
+  by_cases hπ : π.tgt = v.val
   · rw [ite_eq_left hπ]
     split
     · rfl
@@ -723,31 +724,31 @@ theorem Case.sourceDegreePulse (hcommon : WeakPassageCommonOK plan) (x : Case pl
     (g : ℕ) (hg : g + 1 ≤ A.Jw * A.Rw)
     (n : ℕ) (hn : n ∈ Finset.Icc 2 (A.Nw + x.incomingOrder))
     (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (t : ℝ) (ht : t ∈ x.interval)
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (j : Fin 2) :
-    (∑ᶠ π : StagePath (x.c.stage x.i) (g + 1), if π.tgt = v.1 then
+    (∑ᶠ π : StagePath (x.c.stage x.i) (g + 1), if π.tgt = v.val then
       x.sourceEulerOf (.inherited [] (g + 1) π n) t
         (fun z => a z ⟨π.src, (cd_stagePath_mem x.c x.i π (by omega)).1⟩) y j else 0) =
-      ∑ k : x.pulses, x.weight k.1 t *
+      ∑ k : x.pulses, x.weight k.val t *
         pulseMeanFluxEuler x.clock x.length x.contrast n (g + 1)
-          (x.nativeData k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2) hj)
-          (x.input.CcR x.i k.1) (x.chart k.1) (x.label k.1) (fun _ => a) t y v j := by
+          (x.nativeData k.val (CycleComparison.LiftSetting.obsPulse_odd k.property) hj)
+          (x.input.CcR x.i k.val) (x.chart k.val) (x.label k.val) (fun _ => a) t y v j := by
   classical
   let : Fintype (StagePath (x.c.stage x.i) (g + 1)) := Fintype.ofFinite _
   let P := fun (π : StagePath (x.c.stage x.i) (g + 1)) (k : x.pulses) =>
-    pushFlux (x.chart k.1 t) (x.label k.1 t)
+    pushFlux (x.chart k.val t) (x.label k.val t)
       (pathMeanFlux x.c.D (x.c.stage x.i).level x.length
-        (x.pathData π.recap k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2)
-          (x.native k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2) hj))
-        (x.pathCoefficients π.recap k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2)
-          (x.native k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2) hj)) n t)
+        (x.pathData π.recap k.val (CycleComparison.LiftSetting.obsPulse_odd k.property)
+          (x.native k.val (CycleComparison.LiftSetting.obsPulse_odd k.property) hj))
+        (x.pathCoefficients π.recap k.val (CycleComparison.LiftSetting.obsPulse_odd k.property)
+          (x.native k.val (CycleComparison.LiftSetting.obsPulse_odd k.property) hj)) n t)
       (fun z => a z ⟨π.src, (cd_stagePath_mem x.c x.i π (by omega)).1⟩) y j
   have hterm (π : StagePath (x.c.stage x.i) (g + 1)) :
-      (if π.tgt = v.1 then x.sourceEulerOf (.inherited [] (g + 1) π n) t
+      (if π.tgt = v.val then x.sourceEulerOf (.inherited [] (g + 1) π n) t
         (fun z => a z ⟨π.src, (cd_stagePath_mem x.c x.i π (by omega)).1⟩) y j else 0) =
-      ∑ k : x.pulses, x.weight k.1 t * (if π.tgt = v.1 then P π k else 0) := by
-    by_cases hπ : π.tgt = v.1
+      ∑ k : x.pulses, x.weight k.val t * (if π.tgt = v.val then P π k else 0) := by
+    by_cases hπ : π.tgt = v.val
     · simp only [hπ, ite_true]
       exact x.inheritedEulerFixed hcommon hX hZ (by omega) π n hn hj t ht _ y j
     · simp only [hπ, ite_false, mul_zero, Finset.sum_const_zero]
@@ -755,20 +756,20 @@ theorem Case.sourceDegreePulse (hcommon : WeakPassageCommonOK plan) (x : Case pl
   rw [Finset.sum_congr rfl fun π _ => hterm π, Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [← Finset.mul_sum]
-  by_cases hw : x.weight k.1 t = 0
+  by_cases hw : x.weight k.val t = 0
   · rw [hw, zero_mul, zero_mul]
-  · have hwin := (weakCoarsePulseGeometry hcommon x).support k.1 k.2 t ht hw
-    have he := x.positivePulseRegistry hcommon hX hZ g hg k.1
-      (CycleComparison.LiftSetting.obsPulse_odd k.2) hj a ha n t hwin y v j
+  · have hwin := (weakCoarsePulseGeometry hcommon x).support k.val k.property t ht hw
+    have he := x.positivePulseRegistry hcommon hX hZ g hg k.val
+      (CycleComparison.LiftSetting.obsPulse_odd k.property) hj a ha n t hwin y v j
     rw [finsum_eq_sum_of_fintype] at he
-    exact congrArg (fun z => x.weight k.1 t * z) he
+    exact congrArg (fun z => x.weight k.val t * z) he
 
 /-- The positive native degree sum stops at the inherited registry's retained order. -/
 theorem Case.positivePulseDegrees (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (g : ℕ) (hg : g + 1 ≤ A.Jw * A.Rw)
     (k : ℤ) (hk : Odd k) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (t : ℝ)
     (ht : x.clock⁻¹ * t ∈ Icc (x.left k) (x.right k))
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (j : Fin 2) :
@@ -800,17 +801,17 @@ theorem Case.positiveGluedAction (hcommon : WeakPassageCommonOK plan) (x : Case 
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (g : ℕ) (hg : g + 1 ≤ A.Jw * A.Rw)
     (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (t : ℝ) (ht : t ∈ x.interval)
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (j : Fin 2) :
     (∑ u : CompIn (x.c.stage x.i).comps, ∑ d : Finset.Icc 2 (A.Nw + x.cap),
       cdCE x.c (A.Nw + x.cap) x.i x.lower x.upper (g + 1) v u d t y
         (WithLp.toLp 2 (fun I => orderedDerivative I (fun z => a z u) y)) j) =
-      ∑ k : x.pulses, x.weight k.1 t *
+      ∑ k : x.pulses, x.weight k.val t *
         ∑ n ∈ Finset.Icc 2 (A.Nw + x.cap),
           pulseMeanFluxEuler x.clock x.length x.contrast n (g + 1)
-            (x.nativeData k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2) hj)
-            (x.input.CcR x.i k.1) (x.chart k.1) (x.label k.1) (fun _ => a) t y v j := by
+            (x.nativeData k.val (CycleComparison.LiftSetting.obsPulse_odd k.property) hj)
+            (x.input.CcR x.i k.val) (x.chart k.val) (x.label k.val) (fun _ => a) t y v j := by
   classical
   rw [x.cePathAction hcommon hX hZ (by omega) v (A.Nw + x.cap) (Nat.le_add_left _ _)
     a ha t y j]
@@ -819,27 +820,27 @@ theorem Case.positiveGluedAction (hcommon : WeakPassageCommonOK plan) (x : Case 
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [← Finset.mul_sum]
-  by_cases hw : x.weight k.1 t = 0
+  by_cases hw : x.weight k.val t = 0
   · rw [hw, zero_mul, zero_mul]
-  · have hwin := (weakCoarsePulseGeometry hcommon x).support k.1 k.2 t ht hw
-    rw [x.positivePulseDegrees hcommon hX hZ g hg k.1
-      (CycleComparison.LiftSetting.obsPulse_odd k.2) hj a ha t hwin y v j]
+  · have hwin := (weakCoarsePulseGeometry hcommon x).support k.val k.property t ht hw
+    rw [x.positivePulseDegrees hcommon hX hZ g hg k.val
+      (CycleComparison.LiftSetting.obsPulse_odd k.property) hj a ha t hwin y v j]
 
 /-- The stored diagonal block and reference diffusion reproduce the glued native degree sum. -/
 theorem Case.zeroGluedAction (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (t : ℝ) (ht : t ∈ x.interval)
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (j : Fin 2) :
     (∑ d : Finset.Icc 2 (A.Nw + x.cap), cdAD x.c (A.Nw + x.cap) x.i x.v₀ d t y
       (WithLp.toLp 2 (fun I => orderedDerivative I (fun z => a z v) y)) j) +
       x.c.D.κ x.c.M * fderiv ℝ (fun z => a z v) y (basisVec j) =
-      ∑ k : x.pulses, x.weight k.1 t *
+      ∑ k : x.pulses, x.weight k.val t *
         ∑ n ∈ Finset.Icc 2 (A.Nw + x.cap),
           pulseMeanFluxEuler x.clock x.length x.contrast n 0
-            (x.nativeData k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2) hj)
-            (x.input.CcR x.i k.1) (x.chart k.1) (x.label k.1) (fun _ => a) t y v j := by
+            (x.nativeData k.val (CycleComparison.LiftSetting.obsPulse_odd k.property) hj)
+            (x.input.CcR x.i k.val) (x.chart k.val) (x.label k.val) (fun _ => a) t y v j := by
   classical
   let E := fun k : ℤ => ∑ n ∈ Finset.Icc 2 (A.Nw + 1),
     pushFlux (x.chart k t) (x.label k t)
@@ -849,7 +850,7 @@ theorem Case.zeroGluedAction (hcommon : WeakPassageCommonOK plan) (x : Case plan
   have heddy : (∑ d : Finset.Icc 2 (A.Nw + x.cap),
       cdAD x.c (A.Nw + x.cap) x.i x.v₀ d t y
         (WithLp.toLp 2 (fun I => orderedDerivative I (fun z => a z v) y)) j) =
-      ∑ k : x.pulses, x.weight k.1 t * E k.1 := by
+      ∑ k : x.pulses, x.weight k.val t * E k.val := by
     rw [x.adPhysicalAction hcommon hX hZ (A.Nw + x.cap) (Nat.le_add_left _ _)
       (fun z => a z v) (contDiff_pi.mp ha v) t y j]
     rw [Finset.sum_coe_sort x.pulses (fun k : ℤ => x.weight k t * E k)]
@@ -858,16 +859,16 @@ theorem Case.zeroGluedAction (hcommon : WeakPassageCommonOK plan) (x : Case plan
     exact Finset.sum_congr rfl fun k _ => by rw [← Finset.mul_sum]
   rw [heddy]
   have hterm (k : x.pulses) :
-      x.weight k.1 t * (∑ n ∈ Finset.Icc 2 (A.Nw + x.cap),
+      x.weight k.val t * (∑ n ∈ Finset.Icc 2 (A.Nw + x.cap),
         pulseMeanFluxEuler x.clock x.length x.contrast n 0
-          (x.nativeData k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2) hj)
-          (x.input.CcR x.i k.1) (x.chart k.1) (x.label k.1) (fun _ => a) t y v j) =
-      x.weight k.1 t * E k.1 + x.weight k.1 t * ref := by
-    by_cases hw : x.weight k.1 t = 0
+          (x.nativeData k.val (CycleComparison.LiftSetting.obsPulse_odd k.property) hj)
+          (x.input.CcR x.i k.val) (x.chart k.val) (x.label k.val) (fun _ => a) t y v j) =
+      x.weight k.val t * E k.val + x.weight k.val t * ref := by
+    by_cases hw : x.weight k.val t = 0
     · rw [hw, zero_mul, zero_mul, zero_mul, add_zero]
-    · have hwin := (weakCoarsePulseGeometry hcommon x).support k.1 k.2 t ht hw
-      rw [x.zeroPulseDegrees hcommon hX hZ k.1
-        (CycleComparison.LiftSetting.obsPulse_odd k.2) hj a ha t hwin y v j]
+    · have hwin := (weakCoarsePulseGeometry hcommon x).support k.val k.property t ht hw
+      rw [x.zeroPulseDegrees hcommon hX hZ k.val
+        (CycleComparison.LiftSetting.obsPulse_odd k.property) hj a ha t hwin y v j]
       exact mul_add _ _ _
   rw [Finset.sum_congr rfl fun k _ => hterm k, Finset.sum_add_distrib,
     ← Finset.sum_mul, x.pulseWeights t ht, one_mul]
@@ -916,28 +917,28 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 /-- The literal glued mean can be evaluated on the unmasked incoming native data. -/
 theorem Case.gluedNative (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (t : ℝ) (ht : t ∈ x.interval) (y : Vec 2)
     (v : CompIn (x.c.stage x.i).comps) (j : Fin 2) :
     x.gluedFlux a t y v j =
-      ∑ k : x.pulses, x.weight k.1 t *
+      ∑ k : x.pulses, x.weight k.val t *
         ∑ n ∈ Finset.Icc 2 (A.Nw + x.cap),
           pulseMeanFluxEuler x.clock x.length x.contrast n x.grade
-            (x.nativeData k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2) hj)
-            (x.input.CcR x.i k.1) (x.chart k.1) (x.label k.1) (fun _ => a t) t y v j := by
+            (x.nativeData k.val (CycleComparison.LiftSetting.obsPulse_odd k.property) hj)
+            (x.input.CcR x.i k.val) (x.chart k.val) (x.label k.val) (fun _ => a t) t y v j := by
   classical
   unfold Case.gluedFlux
   rw [← Finset.sum_coe_sort x.pulses (fun k : ℤ => x.weight k t • x.pulseFlux a k t y v j)]
   refine Finset.sum_congr rfl fun k _ => ?_
-  by_cases hw : x.weight k.1 t = 0
+  by_cases hw : x.weight k.val t = 0
   · rw [hw, zero_smul, zero_mul]
   · unfold Case.pulseFlux
     simp only [smul_eq_mul, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun n _ => congrArg (fun z => x.weight k.1 t * z) ?_
-    rw [congrFun (x.pulseMean_native hcommon k.1 k.2 hj a n t ht hw y v) j]
+    refine Finset.sum_congr rfl fun n _ => congrArg (fun z => x.weight k.val t * z) ?_
+    rw [congrFun (x.pulseMean_native hcommon k.val k.property hj a n t ht hw y v) j]
     exact congrFun (weakMean_pulse_freeze x.clock x.length x.contrast (x.scales hcommon).1.ne'
-      n x.grade (x.nativeData k.1 (CycleComparison.LiftSetting.obsPulse_odd k.2) hj)
-      (x.input.CcR x.i k.1) (x.chart k.1) (x.label k.1) a t y v) j
+      n x.grade (x.nativeData k.val (CycleComparison.LiftSetting.obsPulse_odd k.property) hj)
+      (x.input.CcR x.i k.val) (x.chart k.val) (x.label k.val) a t y v) j
 
 /-- The physical stored-letter identity at the fixed weak reserve cap. -/
 theorem weakCoarsePhysicalFlux (hcommon : WeakPassageCommonOK plan)

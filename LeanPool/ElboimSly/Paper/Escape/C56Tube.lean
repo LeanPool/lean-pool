@@ -185,49 +185,51 @@ theorem walk_tube_prob (hp : Es4Params (k + 2) β n₀ n t₀)
     rw [this]
     exact (Measurable.of_eval fun t => measurable_pi_apply _).comp_aemeasurable
       (aemeasurable_avoidPath hN)
-  have hπ : Measurable (fun p : WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1) :=
-    measurable_subtype_coe.comp measurable_fst
+  have hπ : Measurable (fun p : WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val) :=
+    measurable_subtypeVal.comp measurable_fst
   have hA :
-    Pr (Φ ⁻¹' S0) = Q ((fun p : WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1) ⁻¹' S0)
+    Pr (Φ ⁻¹' S0) = Q ((fun p : WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val) ⁻¹' S0)
       := by
     calc Pr (Φ ⁻¹' S0) = (Pr.map Φ) S0 := (Measure.map_apply_of_aemeasurable hΦm hS0m).symm
-      _ = (Q.map (fun p : WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1)) S0 :=
+      _ = (Q.map (fun p : WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val)) S0 :=
         (congrArg (fun m => m S0) hlaw).symm
       _ = _ := Measure.map_apply hπ hS0m
   set G : Set (WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ)) := {p | ENNReal.ofReal ε ≤
     ⨆ t : Set.Icc (0 : ℝ≥0) T0,
-      ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖} with hG
-  have hsub : TE ⊆ (fun p : WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1) ⁻¹' S0 ∪ G := by
+      ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖} with hG
+  have hsub : TE ⊆
+      (fun p : WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val) ⁻¹' S0 ∪ G := by
     intro p hp'
     by_cases hg : p ∈ G
     · exact Or.inr hg
     left
     have hgt : ∀ t : Set.Icc (0 : ℝ≥0) T0,
-        ‖escCast (p.1.1 t) - σ • Bz (t : ℝ≥0) p‖ < ε := by
+        ‖escCast (p.1.val t) - σ • Bz (t : ℝ≥0) p‖ < ε := by
       intro t
       have h2' : ⨆ t : Set.Icc (0 : ℝ≥0) T0, ENNReal.ofReal
-          ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖ < ENNReal.ofReal ε := not_le.1 hg
+          ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖ < ENNReal.ofReal ε :=
+        not_le.1 hg
       have := lt_of_le_of_lt (le_iSup _ t) h2'
       exact (ENNReal.ofReal_lt_ofReal_iff hε0).1 this
     obtain ⟨hp1, hp2⟩ := hp'
     have key : ∀ (r : ℝ) (ρ' : ℝ), 0 ≤ r → r ≤ T0 →
         ‖escCast x + σ • Bz r.toNNReal p - f r‖ ≤ ρ' →
-        ‖escCast (x + p.1.1 (ptT T0 r)) - f r‖ ≤ ρ' + ε := by
+        ‖escCast (x + p.1.val (ptT T0 r)) - f r‖ ≤ ρ' + ε := by
       intro r ρ' hr0 hrT hbd
       have hpt := ptT_val hr0 hrT
       have hg2 := hgt (ptT T0 r)
       rw [hpt] at hg2
       have hrr : ((r.toNNReal : ℝ≥0) : ℝ) = r := Real.coe_toNNReal _ hr0
-      calc ‖escCast (x + p.1.1 (ptT T0 r)) - f r‖
+      calc ‖escCast (x + p.1.val (ptT T0 r)) - f r‖
           = ‖(escCast x + σ • Bz r.toNNReal p - f r) +
-              (escCast (p.1.1 (ptT T0 r)) - σ • Bz r.toNNReal p)‖ := by
+              (escCast (p.1.val (ptT T0 r)) - σ • Bz r.toNNReal p)‖ := by
             rw [escCast_add]; congr 1; abel
         _ ≤ ‖escCast x + σ • Bz r.toNNReal p - f r‖ +
-              ‖escCast (p.1.1 (ptT T0 r)) - σ • Bz r.toNNReal p‖ := norm_add_le _ _
+              ‖escCast (p.1.val (ptT T0 r)) - σ • Bz r.toNNReal p‖ := norm_add_le _ _
         _ ≤ ρ' + ε := by linarith
     have key' : ∀ (r ρ' : ℝ), 0 ≤ r → r ≤ T0 →
         ‖escCast x + σ • Bz r.toNNReal p - f ((r.toNNReal : ℝ≥0) : ℝ)‖ ≤ ρ' →
-        ‖escCast (x + p.1.1 (ptT T0 r)) - f r‖ ≤ ρ' + ε := by
+        ‖escCast (x + p.1.val (ptT T0 r)) - f r‖ ≤ ρ' + ε := by
       intro r ρ' hr0 hrT hbd
       rw [Real.coe_toNNReal _ hr0] at hbd
       exact key r ρ' hr0 hrT hbd
@@ -246,7 +248,7 @@ theorem walk_tube_prob (hp : Es4Params (k + 2) β n₀ n t₀)
   have hB1 : ENNReal.ofReal (ctube (k + 2) K) ≤ Q TE := hbound
   have hfail' : Q G ≤ ENNReal.ofReal (Real.exp (-((avoidLevel T : ℕ) : ℝ) ^ 2)) := hfail
   have hmain : ENNReal.ofReal (ctube (k + 2) K) ≤
-      Q ((fun p : WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1) ⁻¹' S0) +
+      Q ((fun p : WalkPath (k + 2) T0 × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val) ⁻¹' S0) +
         ENNReal.ofReal (Real.exp (-((avoidLevel T : ℕ) : ℝ) ^ 2)) :=
     hB1.trans ((measure_mono hsub).trans ((measure_union_le _ _).trans
       (add_le_add le_rfl hfail')))

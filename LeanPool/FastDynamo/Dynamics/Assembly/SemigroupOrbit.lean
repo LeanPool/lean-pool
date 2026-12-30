@@ -178,7 +178,7 @@ theorem productH2Embedding_eq_solenoidalInductionSemigroup_of_isForwardStrongSol
     {t : ℝ} (ht : 0 ≤ t) :
     productH2Embedding (w t) =
       ((solenoidalInductionSemigroup u hu hε (Real.toNNReal t) Bin : ProductC3L2)) := by
-  have hmem : productH2Embedding (w 0) ∈ productSolenoidalSubspace := hw0 ▸ Bin.2
+  have hmem : productH2Embedding (w 0) ∈ productSolenoidalSubspace := hw0 ▸ Bin.property
   have hdiv : productDivergenceFromH2 (w 0) = 0 :=
     (productDivergenceFromH2_eq_zero_iff _).2 ((mem_productSolenoidalSubspace_iff _).1 hmem)
   rw [solenoidalInductionSemigroup_apply, ← hw0]

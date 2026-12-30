@@ -261,7 +261,7 @@ lemma spv_aux₂ {t : I} {n i : ℕ} (hi : i < n.succ)
       (Fraction (Nat.succ_pos n.succ) (Nat.succ_le_succ (Nat.zero_le n.succ))) t⟩ : I) ≤
       Fraction (Nat.succ_pos n.succ) (Nat.succ_le_of_lt (Nat.succ_lt_succ hi)) := by
   apply Subtype.coe_le_coe.mp
-  convert spv_aux₂_coed hi t.2.1 ht using 1
+  convert spv_aux₂_coed hi t.property.1 ht using 1
   · simp
   rw [Fraction.Fraction_coe]
   congr 1 <;> rw [Nat.cast_succ, Nat.cast_succ] <;> linarith

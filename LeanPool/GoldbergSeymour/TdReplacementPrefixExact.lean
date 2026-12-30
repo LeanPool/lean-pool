@@ -215,9 +215,7 @@ private theorem helper_hpredecessor_156.{u_1, u_2} :
     ∀ (sigma : PartialEdgeColoring E k),
     IsProperEdgeColoring G sigma →
     IsOneEdgeUncolored sigma e0 →
-    let q : Fin ett.rounds :=
-      (⟨ett.rounds - (1 : ℕ),
-          Nat.sub_lt (Nat.zero_lt_of_lt hpositive)
+    let q : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), Nat.sub_lt (Nat.zero_lt_of_lt hpositive)
             (Decidable.byContradiction fun (a : ¬(0 : ℕ) < (1 : ℕ)) ↦ by omega)⟩ :
         Fin ett.rounds);
     q.succ = Fin.last ett.rounds →
@@ -225,8 +223,7 @@ private theorem helper_hpredecessor_156.{u_1, u_2} :
         (TashkinovStoredColors ett.series.data q.succ) (ett.series.data.coloring q.succ)
         sigma →
     ∃ (sigmaPrev : PartialEdgeColoring E k),
-    IsProperEdgeColoring G sigmaPrev ∧
-      IsOneEdgeUncolored sigmaPrev e0 ∧
+    IsProperEdgeColoring G sigmaPrev ∧ IsOneEdgeUncolored sigmaPrev e0 ∧
         StableColoring (ett.series.data.tree q.succ.castSucc)
             (TashkinovStoredColors ett.series.data q.castSucc)
             (ett.series.data.coloring q.castSucc) sigmaPrev ∧
@@ -260,18 +257,14 @@ private theorem helper_hpredecessor_156.{u_1, u_2} :
       simp at hv
       omega
     subst i
-    have hstablePrev : StableColoring
-        (ett.series.data.tree q.succ.castSucc)
+    have hstablePrev : StableColoring (ett.series.data.tree q.succ.castSucc)
         (TashkinovStoredColors ett.series.data q.castSucc)
         (ett.series.data.coloring q.castSucc) sigma := by
       constructor
       · intro f hf hcolor
         rcases hcolor with ⟨c, hc, hfc⟩
-        have hc' :=
-          (HkuMissingStoredMonotone G k ett.rounds e0 input
-            ett.series q).1 hc
-        have hcopy := hsigmaStableQ.1 f hf
-          ⟨c, by simpa [currentColoring] using hc', by
+        have hc' := (HkuMissingStoredMonotone G k ett.rounds e0 input ett.series q).1 hc
+        have hcopy := hsigmaStableQ.1 f hf ⟨c, by simpa [currentColoring] using hc', by
             simpa [currentColoring] using hfc⟩
         simpa [currentColoring] using hcopy
       · intro v hv
@@ -307,9 +300,7 @@ private theorem helper_hpredecessor_156.{u_1, u_2} :
           rcases Finset.mem_union.mp hc with hc | hc
           · exact Finset.mem_union_left _ (by
               simpa [currentColoring] using hc)
-          · have hc'' :=
-              (HkuMissingStoredMonotone G k ett.rounds e0 input
-                ett.series q).1
+          · have hc'' := (HkuMissingStoredMonotone G k ett.rounds e0 input ett.series q).1
                 (Finset.mem_union_right _ hc)
             simpa [currentColoring] using hc''
         have hcopy := hsigmaStableQ.1 f hf
@@ -363,9 +354,7 @@ private theorem helper_hpredecessor_156.{u_1, u_2} :
         currentGamma currentDelta sigma hsigmaProper hsigmaOne
         hsigmaStableQ choice.vertexDefective.1
         (by simpa [hqSucc] using hcomponent)
-    let sigmaPrev :=
-      TwoColorComponentSwap G sigma gamma choice.color
-        (Sum.inl choice.vertex)
+    let sigmaPrev := TwoColorComponentSwap G sigma gamma choice.color (Sum.inl choice.vertex)
     have hne : gamma ≠ choice.color := by
       intro heq
       have hpresent : gamma ∈ PresentColors G choice.selected choice.vertex := by
@@ -752,10 +741,7 @@ private theorem helper_hseedPackage_853.{u_1, u_2} :
             Fin (ett.rounds + (1 : ℕ)))) :=
       { rounds := originalPrefix.rounds, roundsPositive := originalPrefix.roundsPositive,
         series := originalPrefix.series,
-        abovePenultimate :=
-          Eq.mp
-            (congrArg
-              (TreeSequenceInitialSegment
+        abovePenultimate := Eq.mp (congrArg (TreeSequenceInitialSegment
                 (originalPrefix.series.data.tree
                   (⟨originalPrefix.rounds,
                       Decidable.byContradiction
@@ -764,11 +750,7 @@ private theorem helper_hseedPackage_853.{u_1, u_2} :
                     Fin (originalPrefix.rounds + (2 : ℕ)))))
               hfinalTree)
             originalPrefix.abovePenultimate,
-        strictAbovePenultimate :=
-          Eq.mp
-            (congrArg
-              (LT.lt
-                (originalPrefix.series.data.tree
+        strictAbovePenultimate := Eq.mp (congrArg (LT.lt (originalPrefix.series.data.tree
                     (⟨originalPrefix.rounds,
                         Decidable.byContradiction
                           fun

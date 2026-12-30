@@ -50,8 +50,8 @@ omit [NormedSpace ℝ P] [NormedSpace ℝ E] in
 theorem slice_continuous {U : Set P} {F : P × ℝ → E}
     (hF : ContinuousOn F (U ×ˢ Icc a b)) {p : P} (hp : p ∈ U) :
     Continuous (fun t : Icc a b => F (p, t)) :=
-  hF.comp_continuous (continuous_const.prodMk continuous_subtype_val)
-    (fun t => ⟨hp, t.2⟩)
+  hF.comp_continuous (continuous_const.prodMk continuous_subtypeVal)
+    (fun t => ⟨hp, t.property⟩)
 
 omit [NormedSpace ℝ P] [NormedSpace ℝ E] in
 /-- Compact-open continuity becomes norm continuity because the time interval
@@ -63,12 +63,12 @@ theorem continuousOn_pathFamily {U : Set P} {F : P × ℝ → E}
   apply ContinuousMap.continuous_of_continuous_uncurry
   have hc : Continuous (fun z : U × Icc a b => F (z.1, z.2)) :=
     hF.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd))
-      (fun z => ⟨z.1.2, z.2.2⟩)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd))
+      (fun z => ⟨z.1.property, z.2.property⟩)
   convert! hc using 1
   funext z
-  exact pathFamily_apply F z.1 (slice_continuous hF z.1.2) z.2
+  exact pathFamily_apply F z.1 (slice_continuous hF z.1.property) z.2
 
 /-- Flip linear, bundling `toFun`, `toFun`, `map_add`, `map_smul` and the required compatibility
 proofs. -/
@@ -126,7 +126,7 @@ theorem hasFDerivAt_pathFamily {U : Set P} (hU : IsOpen U)
   have hq := (hδmem hv').1
   apply (ContinuousMap.norm_le _ (mul_nonneg hε.le (norm_nonneg v))).mpr
   intro t
-  simp only [ContinuousMap.sub_apply, flipPath_apply,
+  simp only [sub_apply, flipPath_apply,
     pathFamily_apply F (p + v) (slice_continuous hF hq),
     pathFamily_apply F p (slice_continuous hF hp),
     pathFamily_apply G p (slice_continuous hG hp)]
@@ -141,7 +141,7 @@ theorem hasFDerivAt_pathFamily {U : Set P} (hU : IsOpen U)
     have hcontp := slice_continuous hG hp
     calc
       _ = ‖(pathFamily G q - pathFamily G p : C(Icc a b, P →L[ℝ] E)) t‖ := by
-        simp only [ContinuousMap.sub_apply, pathFamily_apply G q hcontq,
+        simp only [sub_apply, pathFamily_apply G q hcontq,
           pathFamily_apply G p hcontp]
       _ ≤ ‖pathFamily (a := a) (b := b) G q - pathFamily G p‖ :=
         ContinuousMap.norm_coe_le_norm _ t
@@ -184,8 +184,8 @@ theorem contDiffOn_pathFamily_nat (U : Set P) (V : Set ℝ)
       hD.continuousOn.mono (Set.prod_mono Subset.rfl hI)
     have hd := fun (p : P) (hp : p ∈ U) =>
       hasFDerivAt_pathFamily (a := a) (b := b) hU F (parameterDerivative F) hFc hDc
-        (fun q hq t => ((hdata.1 (q, (t : ℝ)) ⟨hq, hI t.2⟩).differentiableAt
-          ((hU.prod hV).mem_nhds ⟨hq, hI t.2⟩)).hasFDerivAt.comp q
+        (fun q hq t => ((hdata.1 (q, (t : ℝ)) ⟨hq, hI t.property⟩).differentiableAt
+          ((hU.prod hV).mem_nhds ⟨hq, hI t.property⟩)).hasFDerivAt.comp q
             (hasFDerivAt_prodMk_left q (t : ℝ))) hp
     have hflip := (flipPath (P := P) (E := W) (a := a) (b := b)).contDiff.comp_contDiffOn
       (ih (parameterDerivative F) hD)

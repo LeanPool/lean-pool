@@ -37,7 +37,7 @@ variable {d : ℕ}
 noncomputable def walkPathOf (T : ℝ≥0) {g : ℝ≥0 → Fin d → ℤ} (hg : IsStepPath g) : WalkPath d T :=
   ⟨fun t => g t, (hg.fin T).toFinset, fun s u hsu hF => by
     have h := ElboimSly.Cyclic.const_of_no_disc hg.rc (x := (s : ℝ≥0)) (y := (u : ℝ≥0)) hsu
-      (fun r hr hd => hF r (by simpa using ⟨hd, hr.2.trans u.2.2⟩) ⟨hr.1, hr.2⟩) u
+      (fun r hr hd => hF r (by simpa using ⟨hd, hr.2.trans u.property.2⟩) ⟨hr.1, hr.2⟩) u
       ⟨hsu, le_rfl⟩
     exact h.symm⟩
 
@@ -74,10 +74,10 @@ theorem admitsBMCoupling_of_srw_law (d : ℕ) (hd : 1 ≤ d) :
   have hFm : Measurable Fm := hF1.prodMk hBp
   refine ⟨P'.map Fm, ⟨by rw [Measure.map_apply hFm MeasurableSet.univ]; simp⟩, ?_, ?_, ?_⟩
   · -- the walk marginal
-    have hg : Measurable fun p : WalkPath d T' × C(ℝ≥0, Fin d → ℝ) => p.1.1 :=
-      measurable_subtype_coe.comp measurable_fst
+    have hg : Measurable fun p : WalkPath d T' × C(ℝ≥0, Fin d → ℝ) => p.1.val :=
+      measurable_subtypeVal.comp measurable_fst
     rw [Measure.map_map hg hFm]
-    have e1 : ((fun p : WalkPath d T' × C(ℝ≥0, Fin d → ℝ) => p.1.1) ∘ Fm) =
+    have e1 : ((fun p : WalkPath d T' × C(ℝ≥0, Fin d → ℝ) => p.1.val) ∘ Fm) =
         fun ω => restrictIcc T' (X ω) := rfl
     have e2 : (fun ω (t : Set.Icc (0 : ℝ≥0) T') => Z₀ ω t) =
         restrictIcc T' ∘ Z₀ := rfl
@@ -92,7 +92,7 @@ theorem admitsBMCoupling_of_srw_law (d : ℕ) (hd : 1 ≤ d) :
     simp only [mem_preimage, mem_ofPred_eq, failTime, Fm] at hω ⊢
     refine hω.trans (iSup_le fun t => ?_)
     have ht : ((t : ℝ≥0) : ℝ) ≤ T := by
-      have h1 : (t : ℝ≥0) ≤ T.toNNReal := t.2.2
+      have h1 : (t : ℝ≥0) ≤ T.toNNReal := t.property.2
       have h2 := NNReal.coe_le_coe.2 h1
       rwa [Real.coe_toNNReal _ hT0] at h2
     exact le_iSup (fun t : {t : ℝ≥0 // (t : ℝ) ≤ T} => ENNReal.ofReal

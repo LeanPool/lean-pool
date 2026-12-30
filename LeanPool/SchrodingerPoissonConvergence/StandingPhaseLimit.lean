@@ -133,7 +133,7 @@ theorem standing_phase_window (d T freq : ℝ) (hd : 0 < d) (z w : ℂ) (hz : �
     simp [Complex.mul_re]
   have heq : r ^ n = Complex.exp (-I * (↑(freq * ((n : ℝ) * d)) : ℂ)) := by
     dsimp only [r]
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring

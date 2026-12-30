@@ -146,7 +146,7 @@ theorem free_cell_disc_cover (hS : IsClosedSurface S)
     exact (hND (hUe hxU)).2 hx
   have hbne : (discBd D).Nonempty := by
     obtain ⟨φ⟩ := hF
-    exact ⟨_, (φ 1).2⟩
+    exact ⟨_, (φ 1).property⟩
   obtain ⟨y, hy⟩ := hbne
   obtain ⟨r, hr, hyr⟩ : ∃ r ∈ Γ.R, y ∈ r := by
     have hy' : y ∈ univ \ Γ.U := ⟨trivial, disjoint_left.mp hbU hy⟩
@@ -156,9 +156,9 @@ theorem free_cell_disc_cover (hS : IsClosedSurface S)
     exact disjoint_left.mpr fun x hx h => (connectedComponentIn_subset _ _ hx).2 h
   have hbconn : IsPreconnected (discBd D) := by
     obtain ⟨φ⟩ := id hF
-    have : discBd D = range fun z => (φ z).1 := by
+    have : discBd D = range fun z => (φ z).val := by
       ext y
-      exact ⟨fun hy => ⟨φ.symm ⟨y, hy⟩, by simp⟩, by rintro ⟨z, rfl⟩; exact (φ z).2⟩
+      exact ⟨fun hy => ⟨φ.symm ⟨y, hy⟩, by simp⟩, by rintro ⟨z, rfl⟩; exact (φ z).property⟩
     rw [this]
     exact isPreconnected_range (by fun_prop)
   have hbr : discBd D ⊆ r := by
@@ -212,7 +212,7 @@ theorem region_isOpenDisc_of_free_cell (hS : IsClosedSurface S)
     intro A hA hbA hcA
     obtain ⟨z, hz⟩ : F.Nonempty := by
       obtain ⟨φ⟩ := hFO
-      exact ⟨_, (φ 1).2⟩
+      exact ⟨_, (φ 1).property⟩
     have hconn : IsPreconnected A := by
       obtain ⟨h, g, c'⟩ := hA.exists_isChart
       rw [← c'.g_closedBall]
@@ -285,9 +285,8 @@ private theorem adjacent_regions_of_cell_edge (hS : IsClosedSurface S)
     rw [hpeq, union_comm u f]
 
 /-- **Each region of a radial drawing of a 2-cell painting is an open disc.** -/
-theorem painting_region_isOpenDisc (hS : IsClosedSurface S)
-    (hrad : PreRad (PaintingOrDrawing.painting Γ) Γ') (hmax : RadMax (PaintingOrDrawing.painting Γ)
-      Γ')
+theorem painting_region_isOpenDisc (hS : IsClosedSurface S) (hrad : PreRad
+    (PaintingOrDrawing.painting Γ) Γ') (hmax : RadMax (PaintingOrDrawing.painting Γ) Γ')
     {s : Set S} (hs : s ∈ Γ'.R) : IsOpenDisc s := by
   classical
   by_cases hfree : ∃ e ∈ Γ.E, closure e ∩ Γ.V = ∅
@@ -306,8 +305,7 @@ theorem painting_region_isOpenDisc (hS : IsClosedSurface S)
   obtain ⟨D, hDU, hDV⟩ := exists_boundary_drawing hS hU Γ.finite_V Subset.rfl fun e he => by
     obtain ⟨x, hx, hxV⟩ := hv e he
     exact ⟨x, hxV, hbd e he ⟨hxV, hx⟩⟩
-  have hDR : D.R = Γ.R ∪ cellInt '' Γ.E :=
-    boundary_R hS hrad.1.2 Subset.rfl Γ.V_subset_U hbd hDU
+  have hDR : D.R = Γ.R ∪ cellInt '' Γ.E := boundary_R hS hrad.1.2 Subset.rfl Γ.V_subset_U hbd hDU
   have hGrad := radial_of_stars hrad hst hS hG hDU hDV hv hmax hDR
   have hrG : PreRad (PaintingOrDrawing.drawing D) G := ⟨hGrad.1, hGrad.2.1⟩
   have hmG := hGrad.2.2
@@ -419,10 +417,9 @@ theorem painting_region_isOpenDisc (hS : IsClosedSurface S)
             have hxb' : x ∈ b := D.closure_diff_V hb.1 ▸ (⟨hxb, hxV⟩ : x ∈ closure b \ D.V)
             exact hab (D.edge_eq_of_mem (hA' ha).1 hb.1 hx hxb')
           · exact disjoint_left.mp (hregU (hf a (hA' ha).1 (hA' ha).2) hb.1) hx hxb
-      exact glue_open_discs hS (hFE hb.1) (hu b hb.1 hb.2) (hf b hb.1 hb.2) (hne b hb.1 hb.2)
-        (hcu b hb.1 hb.2) (hcf b hb.1 hb.2) ((hui b hb.1 hb.2).trans subset_union_left) Subset.rfl
-        hih (face_isOpenDisc hrG hS hmG (hf b hb.1 hb.2)) hdisM hdiscl
-        (hregU (hf b hb.1 hb.2) hb.1)
+      exact glue_open_discs hS (hFE hb.1) (hu b hb.1 hb.2) (hf b hb.1 hb.2) (hne b hb.1 hb.2) (hcu
+        b hb.1 hb.2) (hcf b hb.1 hb.2) ((hui b hb.1 hb.2).trans subset_union_left) Subset.rfl hih
+        (face_isOpenDisc hrG hS hmG (hf b hb.1 hb.2)) hdisM hdiscl (hregU (hf b hb.1 hb.2) hb.1)
   have heq : s = M Aall := by
     have hes' : cellInt e ⊆ e := fun x hx => by
       have hxV : x ∉ Γ.V := disjoint_left.mp (cellInt_disjoint_V hS he') hx
@@ -482,9 +479,8 @@ theorem painting_region_isOpenDisc (hS : IsClosedSurface S)
           (ha.2 hy))
         exact ⟨z, hzf, hzs⟩
       obtain ⟨z, hzf, hzs⟩ := hmeet
-      exact subset_region hs (region_isPreconnected (hf a ha.1 ha.2))
-        (disjoint_left.mpr fun y hy h => disjoint_left.mp (hFdis (hf a ha.1 ha.2)) hy
-          (hG_U h)) hzf hzs
+      exact subset_region hs (region_isPreconnected (hf a ha.1 ha.2)) (disjoint_left.mpr fun y hy
+        h => disjoint_left.mp (hFdis (hf a ha.1 ha.2)) hy (hG_U h)) hzf hzs
   exact heq ▸ key Aall hAll Subset.rfl
 
 /-- **A radial drawing of a 2-cell painting or drawing is 2-cell.** Graph Minors XI, Section 3

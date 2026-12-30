@@ -9,6 +9,7 @@ module
 
 public import LeanPool.Dart.Proofs.Radicals.Levitzki
 public import Mathlib.RingTheory.SimpleRing.Basic
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 
 /-!
 # Simple rings: `R a R = R`, with an explicit finite sum

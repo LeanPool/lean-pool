@@ -1081,10 +1081,10 @@ def Tan (U : Set ℂ) : Submodule ℂ (BoundedContinuousFunction (closure U) ℂ
 
 /-- The map `f = z² + h` on the closure of `U`. -/
 noncomputable def fn {U : Set ℂ} (h : Tan U) (z : ℂ) : ℂ :=
-  open Classical in if hz : z ∈ closure U then h.1 ⟨z, hz⟩ + z ^ 2 else 0
+  open Classical in if hz : z ∈ closure U then h.val ⟨z, hz⟩ + z ^ 2 else 0
 
 lemma fn_of {U : Set ℂ} (h : Tan U) {z : ℂ} (hz : z ∈ closure U) :
-    fn h z = h.1 ⟨z, hz⟩ + z ^ 2 := by rw [fn, dite_eq_left hz]
+    fn h z = h.val ⟨z, hz⟩ + z ^ 2 := by rw [fn, dite_eq_left hz]
 
 /-- The source over `Q`: the component of the preimage of `Q` that contains `0`. -/
 noncomputable def cs (g : ℂ → ℂ) (U Q : Set ℂ) : Set ℂ := connectedComponentIn {z ∈ U | g z ∈ Q} 0
@@ -1158,7 +1158,7 @@ variable {y : ℂ} {U Q T : Set ℂ} {W : Set (Tan U)} {Ψ : Tan U → ℂ}
 
 lemma exists_tan (hb : Bornology.IsBounded U) {F : ℂ → ℂ} (hF : DiffContOnCl ℂ F U)
     (h3 : (fun z => F z - F 0) =O[𝓝 0] fun z : ℂ => z ^ 3) :
-    ∃ h : Tan U, ∀ z : closure U, h.1 z = F z :=
+    ∃ h : Tan U, ∀ z : closure U, h.val z = F z :=
   by
   have hc : IsCompact (closure U) := hb.isCompact_closure
   have : CompactSpace (closure U) := isCompact_iff_compactSpace.1 hc
@@ -1167,7 +1167,7 @@ lemma exists_tan (hb : Bornology.IsBounded U) {F : ℂ → ℂ} (hF : DiffContOn
   exact ⟨⟨h, F, hF, fun z => rfl, h3⟩, fun z => rfl⟩
 
 lemma fn_sub_le (h h' : Tan U) {z : ℂ} (hz : z ∈ closure U) : ‖fn h z - fn h' z‖ ≤ ‖h - h'‖ := by
-  have := (h - h').1.norm_coe_le_norm ⟨z, hz⟩
+  have := (h - h').val.norm_coe_le_norm ⟨z, hz⟩
   rw [fn_of h hz, fn_of h' hz, add_sub_add_right_eq_sub]
   exact this
 
@@ -1175,12 +1175,12 @@ lemma tan_dist_le {h h' : Tan U} {C : ℝ} (hC : 0 ≤ C)
     (hh : ∀ z ∈ closure U, ‖fn h z - fn h' z‖ ≤ C) : ‖h - h'‖ ≤ C :=
   by
   refine (BoundedContinuousFunction.norm_le hC).2 fun z => ?_
-  have := hh z z.2
-  rwa [fn_of h z.2, fn_of h' z.2, add_sub_add_right_eq_sub] at this
+  have := hh z z.property
+  rwa [fn_of h z.property, fn_of h' z.property, add_sub_add_right_eq_sub] at this
 
 lemma fn_diff (h : Tan U) : DifferentiableOn ℂ (fn h) U ∧ ContinuousOn (fn h) (closure U) :=
   by
-  obtain ⟨F, h1, h2, h3⟩ := h.2
+  obtain ⟨F, h1, h2, h3⟩ := h.property
   have he : EqOn (fn h) (fun z => F z + z ^ 2) (closure U) := fun z hz => by
     rw [fn_of h hz]; congr 1; exact h2 _
   exact
@@ -1190,7 +1190,7 @@ lemma fn_diff (h : Tan U) : DifferentiableOn ℂ (fn h) U ∧ ContinuousOn (fn h
 
 lemma fn_nrm (hU : IsOpen U) (h0 : (0 : ℂ) ∈ U) (h : Tan U) : Nrm (fn h) :=
   by
-  obtain ⟨F, h1, h2, h3⟩ := h.2
+  obtain ⟨F, h1, h2, h3⟩ := h.property
   refine (EventuallyEq.trans_isBigO ?_ h3)
   filter_upwards [hU.mem_nhds h0] with z hz
   have e : ∀ w ∈ U, fn h w = F w + w ^ 2 := fun w hw => by
@@ -1361,12 +1361,12 @@ variable {y : ℂ} {U Q T : Set ℂ} {W : Set (Tan U)} {Ψ : Tan U → ℂ}
 lemma Eqn.exists_poly (E : Eqn y U Q T W Ψ) {h : Tan U} (hh : h ∈ W) :
     ∃ (P : ℂ[X]) (v : Tan U),
       (fun z => P.eval z - P.eval 0) =O[𝓝 0] (fun z : ℂ => z ^ 3) ∧
-        (∀ z : closure U, v.1 z = P.eval (z : ℂ)) ∧ fderiv ℂ Ψ h v ≠ 0 :=
+        (∀ z : closure U, v.val z = P.eval (z : ℂ)) ∧ fderiv ℂ Ψ h v ≠ 0 :=
   by
   obtain ⟨u, hu⟩ : ∃ u, fderiv ℂ Ψ h u ≠ 0 := by
     by_contra hcon; push Not at hcon; exact E.subm h hh (ContinuousLinearMap.ext hcon)
   set D := fderiv ℂ Ψ h
-  obtain ⟨F, h1, h2, h3⟩ := u.2
+  obtain ⟨F, h1, h2, h3⟩ := u.property
   have h0U : (0 : ℂ) ∈ U := E.QU (E.zero_Q hh)
   obtain ⟨ρ, hρ, hρU⟩ := Metric.isOpen_iff.1 E.openU 0 h0U
   obtain ⟨R, hR⟩ := E.bdd.closure.subset_closedBall 0
@@ -1393,7 +1393,7 @@ lemma Eqn.exists_poly (E : Eqn y U Q T W Ψ) {h : Tan U} (hh : h ∈ W) :
     refine tan_dist_le (by positivity) fun z hz => ?_
     rw [fn_of u hz, fn_of v hz, add_sub_add_right_eq_sub]
     have h4 :
-      u.1 ⟨z, hz⟩ - v.1 ⟨z, hz⟩ = (F z - P.eval z) + P.coeff 1 * z + P.coeff 2 * z ^ 2 := by
+      u.val ⟨z, hz⟩ - v.val ⟨z, hz⟩ = (F z - P.eval z) + P.coeff 1 * z + P.coeff 2 * z ^ 2 := by
       rw [h2, hv, e]; ring
     rw [h4]
     have hzR : ‖z‖ ≤ R := mem_closedBall_zero_iff.1 (hR hz)
@@ -1477,7 +1477,7 @@ lemma move {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {Ψ : E → �
       _ ≤ r := by rw [hΦ0]; linarith
   have hcon : ContractingWith (1 / 2) (hmaps.restrict Φ (closedBall 0 r) (closedBall 0 r)) := by
     refine ⟨by rw [← NNReal.coe_lt_coe]; norm_num, LipschitzWith.of_dist_le_mul fun a b => ?_⟩
-    have := hlip a b (mem_closedBall_zero_iff.1 a.2) (mem_closedBall_zero_iff.1 b.2)
+    have := hlip a b (mem_closedBall_zero_iff.1 a.property) (mem_closedBall_zero_iff.1 b.property)
     simpa [Subtype.dist_eq, dist_eq_norm] using this
   obtain ⟨t, ht, hfix, -⟩ := hcon.exists_fixedPoint' (isCompact_closedBall _ _).isComplete hmaps
     (mem_closedBall_self hr0) (edist_ne_top _ _)
@@ -1496,7 +1496,7 @@ open Set Filter Topology Metric Asymptotics Polynomial
 /-- Restriction to a smaller disk. -/
 lemma tan_res {U U' : Set ℂ} (hb : Bornology.IsBounded U') (hU : U' ⊆ U) (h : Tan U) :
     ∃ h' : Tan U', ∀ z ∈ closure U', fn h' z = fn h z := by
-  obtain ⟨F, h1, h2, h3⟩ := h.2
+  obtain ⟨F, h1, h2, h3⟩ := h.property
   obtain ⟨h', hh'⟩ := exists_tan hb (h1.mono hU) h3
   refine ⟨h', fun z hz => ?_⟩
   rw [fn_of h' hz, fn_of h (closure_mono hU hz), hh' ⟨z, hz⟩, h2]
@@ -1635,7 +1635,7 @@ lemma eval_RP (p : ℕ) (c z : ℂ) : (RP p c).eval z = Ret p c z := by
 lemma coeff_RP (p k : ℕ) (c : ℂ) : (RP p c).coeff k = rc p k c := by
   rw [RP, finsetSum_coeff]
   simp only [coeff_monomial, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq' (Finset.range _) k]
+  rw [Finset.sum_ite_eq (Finset.range _) k]
   split_ifs with h
   · rfl
   · rw [rc, coeff_eq_zero_of_natDegree_lt (by simp at h; omega)]; simp
@@ -1650,12 +1650,12 @@ lemma rc_one_two {p : ℕ} (hp : 1 ≤ p) {c : ℂ} (hA : A p c ≠ 0) : rc p 1 
 
 /-- `z^k` in the slice. -/
 noncomputable def mono (U : Set ℂ) (k : ℕ) : Tan U :=
-  open Classical in if h : ∃ h : Tan U, ∀ z : closure U, h.1 z = (z : ℂ) ^ k then h.choose else 0
+  open Classical in if h : ∃ h : Tan U, ∀ z : closure U, h.val z = (z : ℂ) ^ k then h.choose else 0
 
 lemma mono_apply {U : Set ℂ} (hb : Bornology.IsBounded U) {k : ℕ} (hk : k = 0 ∨ 3 ≤ k)
-    (z : closure U) : (mono U k).1 z = (z : ℂ) ^ k :=
+    (z : closure U) : (mono U k).val z = (z : ℂ) ^ k :=
   by
-  have h : ∃ h : Tan U, ∀ z : closure U, h.1 z = (z : ℂ) ^ k :=
+  have h : ∃ h : Tan U, ∀ z : closure U, h.val z = (z : ℂ) ^ k :=
     by
     refine exists_tan hb (F := fun z => z ^ k) (differentiable_pow k).diffContOnCl ?_
     rcases hk with rfl | hk
@@ -1685,7 +1685,7 @@ lemma fn_hR {p : ℕ} (hp : 1 ≤ p) {U : Set ℂ} (hb : Bornology.IsBounded U) 
   by
   obtain ⟨h1, h2⟩ := rc_one_two hp hA
   have h3 :
-    (hR p U c).1 ⟨z, hz⟩ =
+    (hR p U c).val ⟨z, hz⟩ =
       ∑ k ∈ Finset.range ((FF p).natDegree + 3),
         if k = 1 ∨ k = 2 then 0 else rc p k c * z ^ k :=
     by
@@ -1695,7 +1695,7 @@ lemma fn_hR {p : ℕ} (hp : 1 ≤ p) {U : Set ℂ} (hb : Bornology.IsBounded U) 
     split_ifs with hk
     · rfl
     · have h4 : k = 0 ∨ 3 ≤ k := by omega
-      change rc p k c * (mono U k).1 ⟨z, hz⟩ = _
+      change rc p k c * (mono U k).val ⟨z, hz⟩ = _
       rw [mono_apply hb h4]
   have h5 : z ^ 2 = ∑ k ∈ Finset.range ((FF p).natDegree + 3), if k = 2 then z ^ 2 else 0 :=
     by rw [Finset.sum_ite_eq' (Finset.range _) 2 fun _ => z ^ 2, ite_eq_left (by simp)]
@@ -1793,11 +1793,12 @@ lemma link_disk {p : ℕ} {c b : ℂ} {V : Set ℂ} {φ : ℂ → ℂ} (hφ : Un
   let L : unitInterval × unitInterval → ℂ := fun q =>
     (1 - (q.1 : ℝ)) • χ (γ q.2) + (q.1 : ℝ) • χ (γ' q.2)
   have hLm : ∀ q, L q ∈ ball (0 : ℂ) 1 := fun q =>
-    convex_ball (0 : ℂ) 1 (hm (hγ _)) (hm (hγ' _)) (sub_nonneg.2 q.1.2.2) q.1.2.1 (by ring)
+    convex_ball (0 : ℂ) 1 (hm (hγ _)) (hm (hγ' _)) (sub_nonneg.2 q.1.property.2) q.1.property.1
+        (by ring)
   have hLc : Continuous L :=
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
           ((hg hγ).comp continuous_snd)).add
-      ((continuous_subtype_val.comp continuous_fst).smul ((hg hγ').comp continuous_snd))
+      ((continuous_subtypeVal.comp continuous_fst).smul ((hg hγ').comp continuous_snd))
   have hFc : Continuous fun q => φ (L q) := hφ.diff.continuousOn.comp_continuous hLc hLm
   have hFV : ∀ q, φ (L q) ∈ V := fun q => by
     rw [← hφ.image]
@@ -1822,13 +1823,13 @@ lemma mv_cont (p : ℕ) (c₀ : ℂ) (γ : C(unitInterval, ℂ)) :
   by
   have h := (continuous_orbit p).comp (continuous_fst (X := ℂ) (Y := unitInterval))
   have h2 : Continuous fun q : ℂ × unitInterval => ((q.2 : ℝ) : ℂ) :=
-    Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_snd)
+    Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_snd)
   exact ((map_continuous γ).comp continuous_snd).add (h2.mul (h.sub continuous_const))
 
 /-- The motion of a continuous path to another parameter. -/
 noncomputable def mvC (p : ℕ) (c₀ : ℂ) (γ : C(unitInterval, ℂ)) (c : ℂ) : C(unitInterval, ℂ) :=
   ⟨fun t => mv p c₀ γ c t, (map_continuous γ).add
-    ((Complex.continuous_ofReal.comp continuous_subtype_val).mul continuous_const)⟩
+    ((Complex.continuous_ofReal.comp continuous_subtypeVal).mul continuous_const)⟩
 
 lemma eventually_forall_I {P : ℂ → unitInterval → Prop} {c₀ : ℂ}
     (hP : IsOpen {q : ℂ × unitInterval | P q.1 q.2}) (h : ∀ t, P c₀ t) :
@@ -1938,16 +1939,16 @@ lemma linked_closure {p : ℕ} {c₀ a b : ℂ} {Q : Set ℂ} {φ : ℂ → ℂ}
       ((convex_ball (0 : ℂ) 1).isPathConnected ⟨0, mem_ball_self one_pos⟩).image'
         hφ'.diff.continuousOn
   obtain ⟨γ, hγ⟩ := hpc.joinedIn 0 (by simpa [pre] using h0) _ hz
-  have hmem : (c₀, (γ : C(unitInterval, ℂ))) ∈ Cp p :=
+  have hmem : (c₀, γ.toContinuousMap) ∈ Cp p :=
     ⟨hX, γ.source, γ.target, fun i hi t he => hm i hi (he ▸ hγ t)⟩
   have hAn : ∀ᶠ c in 𝓝 c₀, A p c ≠ 0 := (continuous_A p).continuousAt.eventually_ne hA
   obtain ⟨c, ⟨⟨γ', h1, h2, h3, h4⟩, h5⟩, h6, h7, h8⟩ :=
     (h.and_eventually
         ((link_local hmem).and ((mvC_mem (isOpen_unif hφ) hγ).and hAn))).exists
   obtain ⟨e0, e1⟩ :=
-    mvC_ends (p := p) (c₀ := c₀) (c := c) (γ := (γ : C(unitInterval, ℂ))) γ.source γ.target
+    mvC_ends (p := p) (c₀ := c₀) (c := c) (γ := γ.toContinuousMap) γ.source γ.target
   refine
-    ⟨γ, hγ, γ.source, γ.target,
+    ⟨γ.toContinuousMap, hγ, γ.source, γ.target,
       h6.symm.trans
         ((link_disk (Unif.sc h8 hφ) h4.source_mem.1 h5 h7 h1 e0 e1 h2 h3).trans h4)⟩
 
@@ -2595,8 +2596,8 @@ lemma mem_OO {p : ℕ} (hp : 1 ≤ p) {a c : ℂ} {E V : Set ℂ} (h : Adm p c E
     obtain ⟨γ', hγ'⟩ := hpc.joinedIn 0 (by simpa [pre] using X.zeroQ) _ hz
     obtain ⟨⟨-, φ₁, -, hφ₁, -⟩, -⟩ := h.ql
     exact
-      ⟨γ', hγ', γ'.source, γ'.target,
-        (link_disk hφ₁ h.mem_Xp (fun i hi => h.mark hi) (γ := (γ' : C(unitInterval, ℂ)))
+      ⟨γ'.toContinuousMap, hγ', γ'.source, γ'.target,
+        (link_disk hφ₁ h.mem_Xp (fun i hi => h.mark hi) (γ := γ'.toContinuousMap)
               (γ' := γ) (fun t => hEV (hQE _ (hγ' t))) g1 γ'.source γ'.target g2 g3).trans
           g4⟩
 
@@ -2757,19 +2758,20 @@ lemma montel {U Up : Set ℂ} (hU : IsOpen U) (hb : Bornology.IsBounded U) (h0 :
   have hc : IsCompact (closure U) := hb.isCompact_closure
   have : CompactSpace (closure U) := isCompact_iff_compactSpace.1 hc
   obtain ⟨R, hR⟩ := hc.isBounded.subset_closedBall 0
-  have hval : ∀ n (z : closure U), (h n).1 z = g n z - (z : ℂ) ^ 2 := fun n z => by
-    have := hh n z z.2; rw [fn_of (h n) z.2] at this; rw [← this, add_sub_cancel_right]
+  have hval : ∀ n (z : closure U), (h n).val z = g n z - (z : ℂ) ^ 2 := fun n z => by
+    have := hh n z z.property; rw [fn_of (h n) z.property] at this; rw [← this,
+        add_sub_cancel_right]
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0 0 (hUU (subset_closure h0)))
-  have hnorm : ∀ n (z : closure U), ‖(h n).1 z‖ ≤ B + R ^ 2 := fun n z =>
+  have hnorm : ∀ n (z : closure U), ‖(h n).val z‖ ≤ B + R ^ 2 := fun n z =>
     by
-    have hz : ‖(z : ℂ)‖ ≤ R := mem_closedBall_zero_iff.1 (hR z.2)
+    have hz : ‖(z : ℂ)‖ ≤ R := mem_closedBall_zero_iff.1 (hR z.property)
     rw [hval]
-    refine (norm_sub_le _ _).trans (add_le_add (hB n _ (hUU z.2)) ?_)
+    refine (norm_sub_le _ _).trans (add_le_add (hB n _ (hUU z.property)) ?_)
     rw [norm_pow]; gcongr
-  have heq : Equicontinuous ((↑) : (range fun n => (h n).1) → closure U → ℂ) :=
+  have heq : Equicontinuous ((↑) : (range fun n => (h n).val) → closure U → ℂ) :=
     by
     intro z
-    obtain ⟨ε, hε, hεU⟩ := Metric.isOpen_iff.1 hUp _ (hUU z.2)
+    obtain ⟨ε, hε, hεU⟩ := Metric.isOpen_iff.1 hUp _ (hUU z.property)
     rw [Metric.equicontinuousAt_iff_right]
     intro η hη
     have h1 :
@@ -2781,28 +2783,28 @@ lemma montel {U Up : Set ℂ} (hU : IsOpen U) (hb : Bornology.IsBounded U) (h0 :
       fun_prop
     rw [dist_self, dist_self, mul_zero, add_zero] at h1
     filter_upwards [h1.eventually_lt_const hη,
-      continuous_subtype_val.continuousAt.eventually_mem (ball_mem_nhds (z : ℂ) hε)] with w
+      continuous_subtypeVal.continuousAt.eventually_mem (ball_mem_nhds (z : ℂ) hε)] with w
       h2 h3
     rintro ⟨_, n, rfl⟩
-    change dist ((h n).1 z) ((h n).1 w) < η
+    change dist ((h n).val z) ((h n).val w) < η
     have h4 :=
       Complex.dist_le_div_mul_dist_of_mapsTo_ball (R₂ := 2 * B) ((hg n).mono hεU)
         (fun u hu => by
           rw [mem_closedBall, dist_eq_norm]
           refine (norm_sub_le _ _).trans ?_
-          have := hB n u (hεU hu); have := hB n z (hUU z.2); linarith)
+          have := hB n u (hεU hu); have := hB n z (hUU z.property); linarith)
         h3
     rw [dist_comm, hval, hval]
     refine lt_of_le_of_lt ?_ h2
     exact (dist_sub_sub_le _ _ _ _).trans (add_le_add h4 le_rfl)
   have hcomp :=
     BoundedContinuousFunction.arzela_ascoli (closedBall (0 : ℂ) (B + R ^ 2))
-      (isCompact_closedBall _ _) (range fun n => (h n).1)
+      (isCompact_closedBall _ _) (range fun n => (h n).val)
       (by rintro _ z ⟨n, rfl⟩; exact mem_closedBall_zero_iff.2 (hnorm n z)) heq
   obtain ⟨k, -, φ, hφ, hk⟩ :=
     hcomp.tendsto_subseq fun n => subset_closure (mem_range_self n)
   let F : ℂ → ℂ := fun z => open Classical in if hz : z ∈ closure U then k ⟨z, hz⟩ else 0
-  have hF : ∀ z : closure U, k z = F z := fun z => by simp only [F, dite_eq_left z.2]
+  have hF : ∀ z : closure U, k z = F z := fun z => by simp only [F, dite_eq_left z.property]
   let Fn : ℕ → ℂ → ℂ := fun n z => g (φ n) z - z ^ 2
   have huni : TendstoUniformlyOn Fn F atTop (closure U) :=
     by
@@ -2810,7 +2812,7 @@ lemma montel {U Up : Set ℂ} (hU : IsOpen U) (hb : Bornology.IsBounded U) (h0 :
     intro ε hε
     filter_upwards [Metric.tendsto_nhds.1 hk ε hε] with n hn z hz
     have h5 :=
-      (BoundedContinuousFunction.dist_coe_le_dist (f := (h (φ n)).1) (g := k)
+      (BoundedContinuousFunction.dist_coe_le_dist (f := (h (φ n)).val) (g := k)
             ⟨z, hz⟩).trans_lt
         hn
     rw [hval, hF] at h5
@@ -2832,11 +2834,11 @@ lemma montel {U Up : Set ℂ} (hU : IsOpen U) (hb : Bornology.IsBounded U) (h0 :
     have h6 : ∀ n, ‖Fn n z - Fn n 0‖ ≤ 2 * (B + R ^ 2) / ρ ^ 3 * ‖z ^ 3‖ :=
       by
       intro n
-      have hFnv : ∀ w (hw : w ∈ closure U), Fn n w = (h (φ n)).1 ⟨w, hw⟩ := fun w hw =>
+      have hFnv : ∀ w (hw : w ∈ closure U), Fn n w = (h (φ n)).val ⟨w, hw⟩ := fun w hw =>
         (hval _ ⟨w, hw⟩).symm
       have h7 : (fun w => Fn n w - Fn n 0) =O[𝓝 0] fun w : ℂ => w ^ 3 :=
         by
-        obtain ⟨F', k1, k2, k3⟩ := (h (φ n)).2
+        obtain ⟨F', k1, k2, k3⟩ := (h (φ n)).property
         refine EventuallyEq.trans_isBigO ?_ k3
         filter_upwards [hU.mem_nhds h0] with w hw
         rw [hFnv w (subset_closure hw), hFnv 0 (subset_closure h0), k2, k2]

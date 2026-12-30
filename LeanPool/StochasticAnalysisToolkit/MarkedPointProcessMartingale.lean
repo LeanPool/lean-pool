@@ -554,7 +554,7 @@ theorem martingale_toReal_sub_of_setLIntegral_Ioc_eq {P : Measure Ω} [IsFiniteM
   have hset (s : Set Ω) (f : Ω → ℝ≥0∞) (hf : Measurable f) (hfin : ∫⁻ ω, f ω ∂P ≠ ∞) :
       ∫ ω in s, (f ω).toReal ∂P = (∫⁻ ω in s, f ω ∂P).toReal :=
     integral_toReal hf.aemeasurable.restrict (ae_restrict_of_ae (ae_lt_top hf hfin))
-  refine ⟨hMm, fun i j hij => ?_⟩
+  refine ⟨hMm, fun {i j} hij => ?_⟩
   refine (ae_eq_condExp_of_forall_setIntegral_eq (𝓕.le i) ((hXI j).sub (hVI j))
     (fun s _ _ => ((hXI i).sub (hVI i)).integrableOn) (fun s hs _ => ?_)
     (hMm i).aestronglyMeasurable).symm

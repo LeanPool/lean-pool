@@ -70,14 +70,14 @@ theorem lineV_bijective : Function.Bijective lineV := by decide +kernel
 
 theorem photV_bijective : Function.Bijective photV := by decide +kernel
 
-theorem val_lineV : (lineV 0).1 = fv5 1 ∧ (lineV 1).1 = fv5 2 ∧ (lineV 2).1 = fv5 3 ∧
-    (lineV 3).1 = fv5 4 :=
+theorem val_lineV : (lineV 0).val = fv5 1 ∧ (lineV 1).val = fv5 2 ∧ (lineV 2).val = fv5 3 ∧
+    (lineV 3).val = fv5 4 :=
   ⟨rfl, rfl, rfl, rfl⟩
 
 theorem tail_lineV : (lineV 0).tail = fv5 0 ∧ (lineV 1).tail = fv5 1 ∧ (lineV 2).tail = fv5 4 ∧
     (lineV 3).tail = fv5 3 := by decide +kernel
 
-theorem val_photV : (photV 0).1 = ps5 0 ∧ (photV 1).1 = ps5 2 := ⟨rfl, rfl⟩
+theorem val_photV : (photV 0).val = ps5 0 ∧ (photV 1).val = ps5 2 := ⟨rfl, rfl⟩
 
 theorem head_photV : (photV 0).head = ps5 3 ∧ (photV 1).head = ps5 4 := by decide +kernel
 
@@ -120,17 +120,17 @@ theorem sum_line {M : Type*} [AddCommMonoid M]
 /-! ### The external momenta -/
 
 theorem extPsi_iff (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cV.1.1 (.inr t) = .inl 0) ↔ v = 0 := by
+    (∃ t : FV, t.val = v ∧ cV.val.1 (.inr t) = .inl 0) ↔ v = 0 := by
   revert v
   decide +kernel
 
 theorem extA_iff (v : Fin 5) :
-    (∃ a : PS, a.1 = v ∧ cV.1.2 (.inl 0) = .inr a) ↔ v = 1 := by
+    (∃ a : PS, a.1 = v ∧ cV.val.2 (.inl 0) = .inr a) ↔ v = 1 := by
   revert v
   decide +kernel
 
 theorem extPsiBar_iff (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cV.1.1 (.inl 0) = .inr t) ↔ v = 2 := by
+    (∃ t : FV, t.val = v ∧ cV.val.1 (.inl 0) = .inr t) ↔ v = 2 := by
   revert v
   decide +kernel
 

@@ -245,7 +245,7 @@ theorem ambient_doubleAngleTangent_eq_extendCoordinate
     intro u
     rw [Submodule.subtypeL_apply]
     exact (Submodule.starProjection_apply_eq_zero_iff (K := Uᗮ)).mpr
-      (Submodule.le_orthogonal_orthogonal U u.2)
+      (Submodule.le_orthogonal_orthogonal U u.property)
   have hDXinv : ∀ u : U, DX (Ring.inverse DX u) = u := by
     intro u
     have h := congrArg (fun T : U →L[ℂ] U => T u)

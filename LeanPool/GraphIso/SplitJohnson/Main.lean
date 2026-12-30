@@ -455,7 +455,7 @@ theorem sojAt_spec {c : Γ → Γ → ℕ} {t : ℕ} (hc : IsCoherent2 c) (hu : 
       exact notMem_empty y
     simpa using this
   rw [ite_eq_right hB]
-  obtain ⟨z₀, hz₀⟩ := nonempty_iff_ne_empty.2 hB
+  obtain ⟨z₀, hz₀⟩ := ne_empty_iff_nonempty.1 hB
   have hz₀' : t < (univ.filter fun z => c x z = c x z₀).card := (mem_filter.1 hz₀).2
   rw [big_eq ht x hz₀']
   have hAq : ∀ a, a ∈ (univ.filter fun z => c x z = c x z₀).image (c x) ↔ a = c x z₀ := by

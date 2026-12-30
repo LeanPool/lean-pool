@@ -128,52 +128,35 @@ theorem blowup_limit_rescaled_momentum_flux_spatial_integral
     {w : Vec3 → L2Vec3} {C : Set Vec3}
     (hwsupport : tsupport w ⊆ C) (hC : IsCompact C)
     (x₀ : Vec3) (t₀ r t : ℝ) (hr : 0 < r)
-    (himage : (fun x : Vec3 => x₀ + r • x) '' C ⊆
-      vec3Ball (0 : Vec3) (3 / 4 : ℝ))
+    (himage : (fun x : Vec3 => x₀ + r • x) '' C ⊆ vec3Ball (0 : Vec3) (3 / 4 : ℝ))
     (htime : t₀ + r ^ 2 * t ∈ Ioo (-1 : ℝ) 0) :
-    (∫ y in vec3Ball (0 : Vec3) 1,
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        u (y, t₀ + r ^ 2 * t) i * u (y, t₀ + r ^ 2 * t) j *
-          spatialDeriv
+    (∫ y in vec3Ball (0 : Vec3) 1, (∑ i : Fin 3, ∑ j : Fin 3,
+        u (y, t₀ + r ^ 2 * t) i * u (y, t₀ + r ^ 2 * t) j * spatialDeriv
             (fun z => blowupLimitPairingSpatialPullback x₀ r w z i) j y) -
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        Du (y, t₀ + r ^ 2 * t) i j *
-          spatialDeriv
+      (∑ i : Fin 3, ∑ j : Fin 3, Du (y, t₀ + r ^ 2 * t) i j * spatialDeriv
             (fun z => blowupLimitPairingSpatialPullback x₀ r w z i) j y) +
-      p (y, t₀ + r ^ 2 * t) *
-        ∑ i : Fin 3, spatialDeriv
+      p (y, t₀ + r ^ 2 * t) * ∑ i : Fin 3, spatialDeriv
           (fun z => blowupLimitPairingSpatialPullback x₀ r w z i) i y) =
-    ∫ x in C,
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        blowupVelocity x₀ t₀ r u (x,t) i *
+    ∫ x in C, (∑ i : Fin 3, ∑ j : Fin 3, blowupVelocity x₀ t₀ r u (x,t) i *
           blowupVelocity x₀ t₀ r u (x,t) j *
           spatialDeriv (fun z => w z i) j x) -
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        blowupGradient x₀ t₀ r Du (x,t) i j *
+      (∑ i : Fin 3, ∑ j : Fin 3, blowupGradient x₀ t₀ r Du (x,t) i j *
           spatialDeriv (fun z => w z i) j x) +
-      blowupPressure x₀ t₀ r p (x,t) *
-        ∑ i : Fin 3, spatialDeriv (fun z => w z i) i x := by
+      blowupPressure x₀ t₀ r p (x,t) * ∑ i : Fin 3, spatialDeriv (fun z => w z i) i x := by
   let A : Vec3 → Vec3 := fun x => x₀ + r • x
   let ψ := blowupLimitPairingSpatialPullback x₀ r w
   let H : Vec3 → ℝ := fun y =>
-    (∑ i : Fin 3, ∑ j : Fin 3,
-      u (y, t₀ + r ^ 2 * t) i * u (y, t₀ + r ^ 2 * t) j *
+    (∑ i : Fin 3, ∑ j : Fin 3, u (y, t₀ + r ^ 2 * t) i * u (y, t₀ + r ^ 2 * t) j *
         spatialDeriv (fun z => ψ z i) j y) -
-    (∑ i : Fin 3, ∑ j : Fin 3,
-      Du (y, t₀ + r ^ 2 * t) i j *
-        spatialDeriv (fun z => ψ z i) j y) +
-    p (y, t₀ + r ^ 2 * t) *
-      ∑ i : Fin 3, spatialDeriv (fun z => ψ z i) i y
+    (∑ i : Fin 3, ∑ j : Fin 3, Du (y, t₀ + r ^ 2 * t) i j * spatialDeriv (fun z => ψ z i) j y) +
+    p (y, t₀ + r ^ 2 * t) * ∑ i : Fin 3, spatialDeriv (fun z => ψ z i) i y
   let T : Vec3 → ℝ := fun x =>
-    (∑ i : Fin 3, ∑ j : Fin 3,
-      blowupVelocity x₀ t₀ r u (x,t) i *
+    (∑ i : Fin 3, ∑ j : Fin 3, blowupVelocity x₀ t₀ r u (x,t) i *
         blowupVelocity x₀ t₀ r u (x,t) j *
         spatialDeriv (fun z => w z i) j x) -
-    (∑ i : Fin 3, ∑ j : Fin 3,
-      blowupGradient x₀ t₀ r Du (x,t) i j *
+    (∑ i : Fin 3, ∑ j : Fin 3, blowupGradient x₀ t₀ r Du (x,t) i j *
         spatialDeriv (fun z => w z i) j x) +
-    blowupPressure x₀ t₀ r p (x,t) *
-      ∑ i : Fin 3, spatialDeriv (fun z => w z i) i x
+    blowupPressure x₀ t₀ r p (x,t) * ∑ i : Fin 3, spatialDeriv (fun z => w z i) i x
   have hAx (x : Vec3) : A (r⁻¹ • (A x - x₀)) = A x := by
     dsimp [A]
     rw [smul_smul, mul_inv_cancel₀ hr.ne', one_smul]
@@ -182,21 +165,16 @@ theorem blowup_limit_rescaled_momentum_flux_spatial_integral
     dsimp [A]
     rw [smul_smul, mul_inv_cancel₀ hr.ne', one_smul]
     abel
-  have hBallSub : vec3Ball (0 : Vec3) (3 / 4 : ℝ) ⊆
-      vec3Ball (0 : Vec3) 1 := by
+  have hBallSub : vec3Ball (0 : Vec3) (3 / 4 : ℝ) ⊆ vec3Ball (0 : Vec3) 1 := by
     intro z hz
     have hnorm : vec3EuclideanNorm (z - 0) < 3 / 4 := by
       simpa only [mem_vec3Ball] using hz
-    have hnorm' : vec3EuclideanNorm (z - 0) < 1 :=
-      lt_trans hnorm (by norm_num)
+    have hnorm' : vec3EuclideanNorm (z - 0) < 1 := lt_trans hnorm (by norm_num)
     simpa only [mem_vec3Ball] using hnorm'
-  have hderiv (x : Vec3) (i j : Fin 3) :
-      spatialDeriv (fun z => ψ z i) j (A x) =
+  have hderiv (x : Vec3) (i j : Fin 3) : spatialDeriv (fun z => ψ z i) j (A x) =
         r⁻¹ * spatialDeriv (fun z => w z i) j x := by
-    simpa only [A, ψ] using
-      blowupLimitPairingSpatialPullback_deriv x₀ r hr i j x
-  have htestzero (x : Vec3) (hx : x ∉ C) (i j : Fin 3) :
-      spatialDeriv (fun z => w z i) j x = 0 :=
+    simpa only [A, ψ] using blowupLimitPairingSpatialPullback_deriv x₀ r hr i j x
+  have htestzero (x : Vec3) (hx : x ∉ C) (i j : Fin 3) : spatialDeriv (fun z => w z i) j x = 0 :=
     blowupLimitPairingSpatial_deriv_eq_zero_of_notMem hwsupport hx i j
   have hpoint (x : Vec3) : T x = r ^ 3 * H (A x) := by
     by_cases hx : x ∈ C
@@ -210,9 +188,7 @@ theorem blowup_limit_rescaled_momentum_flux_spatial_integral
         simpa only [mem_vec3Ball] using hnorm'
       have hmem : (A x, t₀ + r ^ 2 * t) ∈ goodPointDomain := by
         exact ⟨hball₁, htime⟩
-      have hU (i : Fin 3) :
-          blowupVelocity x₀ t₀ r u (x,t) i =
-            r * u (A x, t₀ + r ^ 2 * t) i := by
+      have hU (i : Fin 3) : blowupVelocity x₀ t₀ r u (x,t) i = r * u (A x, t₀ + r ^ 2 * t) i := by
         rw [blowupVelocity_eq_of_mem x₀ t₀ r u (x,t) hmem]
         simp [A, parabolicTranslate, parabolicScale, Pi.smul_apply, smul_eq_mul]
       have hDU (i j : Fin 3) :
@@ -224,9 +200,7 @@ theorem blowup_limit_rescaled_momentum_flux_spatial_integral
           r ^ 2 * p (A x, t₀ + r ^ 2 * t) := by
         rw [blowupPressure_eq_of_mem x₀ t₀ r p (x,t) hmem]
         simp [A, parabolicTranslate, parabolicScale]
-      have hconv :
-          (∑ i : Fin 3, ∑ j : Fin 3,
-            blowupVelocity x₀ t₀ r u (x,t) i *
+      have hconv : (∑ i : Fin 3, ∑ j : Fin 3, blowupVelocity x₀ t₀ r u (x,t) i *
               blowupVelocity x₀ t₀ r u (x,t) j *
               spatialDeriv (fun z => w z i) j x) =
           r ^ 3 * (∑ i : Fin 3, ∑ j : Fin 3,
@@ -245,9 +219,7 @@ theorem blowup_limit_rescaled_momentum_flux_spatial_integral
                   rw [hU i, hU j, hderiv x i j]
                   field_simp [hr.ne']
           _ = _ := by simp [Finset.mul_sum]
-      have hdiff :
-          (∑ i : Fin 3, ∑ j : Fin 3,
-            blowupGradient x₀ t₀ r Du (x,t) i j *
+      have hdiff : (∑ i : Fin 3, ∑ j : Fin 3, blowupGradient x₀ t₀ r Du (x,t) i j *
               spatialDeriv (fun z => w z i) j x) =
           r ^ 3 * (∑ i : Fin 3, ∑ j : Fin 3,
             Du (A x, t₀ + r ^ 2 * t) i j *

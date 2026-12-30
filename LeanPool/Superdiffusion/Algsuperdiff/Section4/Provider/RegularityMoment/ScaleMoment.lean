@@ -73,7 +73,7 @@ private theorem three_rpow_mul_exp_pow' (c theta : ℝ) (K : ℕ) :
   have h1 : ((3 : ℝ) ^ c) ^ K = (3 : ℝ) ^ (c * (K : ℝ)) := by
     rw [← Real.rpow_natCast ((3 : ℝ) ^ c) K, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3)]
   have h2 : (Real.exp (-theta)) ^ K = Real.exp (-(theta * (K : ℝ))) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   rw [mul_pow, h1, h2]
@@ -281,7 +281,7 @@ theorem exists_minimalScaleFactor_moment_bound (Ctail : ℝ) (hCtail : 0 < Ctail
       A2 ^ p := by
     have hpow : (Real.exp (-(8 * Ctail * M.gamma)⁻¹)) ^ (N0 + 1) =
         Real.exp (-(((N0 : ℝ) + 1) * (8 * Ctail * M.gamma)⁻¹)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring

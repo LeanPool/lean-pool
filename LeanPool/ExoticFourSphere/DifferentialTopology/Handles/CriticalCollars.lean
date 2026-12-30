@@ -38,8 +38,8 @@ lemma radialBody_blockBoundary (p q : ℕ) (h : δ ∈ Ioo 0 R) :
  have : CompactSpace (criticalBlock p q R δ) := isCompact_iff_compactSpace.mp
    (criticalBlock_compact _ _ _ _)
  refine RadialBody.transport_radialBody (s := r) (ContinuousInjection.subtype _)
-     ((isClosed_eq (length_cont.comp continuous_subtype_val) continuous_const).union
-       (isClosed_eq (morseForm_cont.abs.comp continuous_subtype_val) continuous_const)) ?_ ?_ ?_ ?_
+     ((isClosed_eq (length_cont.comp continuous_subtypeVal) continuous_const).union
+       (isClosed_eq (morseForm_cont.abs.comp continuous_subtypeVal) continuous_const)) ?_ ?_ ?_ ?_
  · simp [r, Real.sqrt_le_iff, div_le_one a, div_le_one b, criticalBlock]
  · intro y
    unfold r
@@ -187,7 +187,7 @@ theorem realize_surgery (a : MorseBlock f g c R) (d : δ ∈ Ioo 0 R)
    · unfold radiusSqAt; nlinarith [mul_nonneg (show 0 ≤ R-δ by linarith [d.2]) (show 0
      ≤ r^2 - 1 by nlinarith)]
  · have p := a.diffeoOn
-   exact ⟨p.cont.comp_continuous continuous_subtype_val (fun x => x.prop.1),
+   exact ⟨p.cont.comp_continuous continuous_subtypeVal (fun x => x.prop.1),
      fun x y z => Subtype.ext (p.injOn x.prop.1 y.prop.1 z)⟩
  · exact fun v => (a.band v.prop.1).mpr v.prop
  · intro x m

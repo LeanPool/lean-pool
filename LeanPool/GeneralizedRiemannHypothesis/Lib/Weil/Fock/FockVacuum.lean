@@ -42,7 +42,7 @@ attribute [simp] signMatrix_mul_self
 negative–negative block d of u. -/
 noncomputable def realMultiplier := starRingEnd _ (principalMinor u (ε · = -1))
 
-lemma norm_realMultiplier_le : ‖realMultiplier u‖ ≤ ‖u.1.1‖ ^ Fintype.card
+lemma norm_realMultiplier_le : ‖realMultiplier u‖ ≤ ‖u.val.val‖ ^ Fintype.card
   ι := by cases isEmpty_or_nonempty ι <;> simp [realMultiplier, norm_principalMinor_le_pow.trans,
   pow_le_pow_right₀, U.one_le_norm, card_subtype_le]
 
@@ -80,7 +80,7 @@ instance isVacuum_realVac :
 
 lemma exists_norm_eval_le_exp : ∃ k C, ∀ l, ‖eval l P‖ ≤ |C| * .exp ((k : ℕ) * ‖l‖) :=
   ⟨_, _, fun l ↦ by
-  grw [eval_eq', norm_sum_le, ← le_abs_self, ‖l‖.exp_nat_mul, sum_mul]
+  grw [eval_eq', norm_sum_le, ← le_abs_self, ‖l‖.exp_natCast_mul, sum_mul]
   · simp only [Complex.norm_mul, norm_prod, norm_pow]
     grw [norm_le_pi_norm l, ‖l‖.le_exp_log, Real.log_le_self, P.monomial_le_degreeOf,
       prod_pow_eq_pow_sum] <;> bound⟩

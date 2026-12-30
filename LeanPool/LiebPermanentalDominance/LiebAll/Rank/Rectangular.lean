@@ -31,7 +31,7 @@ private theorem rect_compl (γ : YoungDiagram) {q b₀ : ℕ}
     intro u hu
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hu
     rw [Finset.mem_range]; unfold shiftedRowLen
-    have := γ.rowLen_anti 0 i.1 (Nat.zero_le _); omega
+    have := γ.rowLen_anti 0 i.val (Nat.zero_le _); omega
   have hC_sub : C ⊆ range ((q + b₀)) := by
     intro u hu
     obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hu
@@ -43,21 +43,21 @@ private theorem rect_compl (γ : YoungDiagram) {q b₀ : ℕ}
     obtain ⟨j, hj, hEq⟩ := Finset.mem_image.1 huC
     rw [Finset.mem_range] at hj
     have hci : γ.colLen j ≤ q := (γ.colLen_anti 0 j (Nat.zero_le _)).trans hcol
-    have heq' : γ.rowLen i.1 + γ.colLen j = i.1 + j + 1 := by
+    have heq' : γ.rowLen i.val + γ.colLen j = i.val + j + 1 := by
       unfold shiftedRowLen at hEq; omega
-    by_cases hmem : (i.1, j) ∈ γ
-    · have h1 : j < γ.rowLen i.1 := (YoungDiagram.mem_iff_lt_rowLen).1 hmem
-      have h2 : i.1 < γ.colLen j := (YoungDiagram.mem_iff_lt_colLen).1 hmem
+    by_cases hmem : (i.val, j) ∈ γ
+    · have h1 : j < γ.rowLen i.val := (YoungDiagram.mem_iff_lt_rowLen).1 hmem
+      have h2 : i.val < γ.colLen j := (YoungDiagram.mem_iff_lt_colLen).1 hmem
       omega
-    · have h1 : γ.rowLen i.1 ≤ j := not_lt.1 fun h => hmem ((YoungDiagram.mem_iff_lt_rowLen).2 h)
-      have h2 : γ.colLen j ≤ i.1 := not_lt.1 fun h => hmem ((YoungDiagram.mem_iff_lt_colLen).2 h)
+    · have h1 : γ.rowLen i.val ≤ j := not_lt.1 fun h => hmem ((YoungDiagram.mem_iff_lt_rowLen).2 h)
+      have h2 : γ.colLen j ≤ i.val := not_lt.1 fun h => hmem ((YoungDiagram.mem_iff_lt_colLen).2 h)
       omega
   have hA_inj : Function.Injective (shiftedRowLen γ q) := fun i₁ i₂ h => by
     unfold shiftedRowLen at h
-    rcases lt_trichotomy i₁.1 i₂.1 with hlt | heq | hgt
-    · have := γ.rowLen_anti i₁.1 i₂.1 hlt.le; omega
+    rcases lt_trichotomy i₁.val i₂.val with hlt | heq | hgt
+    · have := γ.rowLen_anti i₁.val i₂.val hlt.le; omega
     · exact Fin.ext heq
-    · have := γ.rowLen_anti i₂.1 i₁.1 hgt.le; omega
+    · have := γ.rowLen_anti i₂.val i₁.val hgt.le; omega
   have hC_inj : Set.InjOn (fun j => q + j - γ.colLen j) (range b₀ : Set ℕ) := by
     intro j₁ hj₁ j₂ hj₂ h
     dsimp only at h
@@ -455,11 +455,11 @@ private theorem rect_schur {q b₀ : ℕ} {γ : YoungDiagram} {J : Finset (ℕ �
   have hAγ_sub : (univ : Finset (Fin q)).image (shiftedRowLen γ q) ⊆ range ((q + b₀)) := by
     intro u hu; obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hu
     rw [Finset.mem_range]; unfold shiftedRowLen
-    have := γ.rowLen_anti 0 i.1 (Nat.zero_le _); omega
+    have := γ.rowLen_anti 0 i.val (Nat.zero_le _); omega
   have hAμ_sub : (univ : Finset (Fin q)).image (shiftedRowLen μ q) ⊆ range ((q + b₀)) := by
     intro u hu; obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hu
     rw [Finset.mem_range]; unfold shiftedRowLen
-    have := μ.rowLen_anti 0 i.1 (Nat.zero_le _); omega
+    have := μ.rowLen_anti 0 i.val (Nat.zero_le _); omega
   have hMγ := setVand_mul_prod_compl ((q + b₀)) _ hAγ_sub
   rw [rect_compl γ hrow.le hcol.le, hCγ, setVand_mayaRows_eq] at hMγ
   have hMμ := setVand_mul_prod_compl ((q + b₀)) _ hAμ_sub

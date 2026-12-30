@@ -38,7 +38,7 @@ theorem assembly_path_cauchy_of_steps
           ‖x m t‖ ≤ Classical.choose hbound) →
         ∀ t ∈ Icc (0 : ℝ) T, dist (x n t) (x m t) ≤ ε) :
     CauchySeq (fun n =>
-      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.1)
+      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hcont n).mono Icc_subset_Ici_self))) := by
   let L : ℝ := Classical.choose hbound
@@ -66,7 +66,7 @@ theorem assembly_path_cauchy_of_steps
   apply ciSup_le
   intro t
   have hpoint := hδstab n N (hN n N hn le_rfl) (fun s hs =>
-    ⟨hL n s hs, hL N s hs⟩) t.1 t.2
+    ⟨hL n s hs, hL N s hs⟩) t.val t.property
   exact hpoint
 
 end RegularityStructures.Phi43

@@ -24,7 +24,7 @@ namespace GRH
 
 open AddSubgroup MeasureTheory Set
 
-attribute [scoped simp] lintegral_count withDensity_smul_measure ENNReal.tsum_prod'
+attribute [scoped simp] lintegral_count withDensity_smul_measure tsum_prod'
   ENNReal.tsum_mul_left ENNReal.tsum_mul_right
 
 variable {H X G} [MeasurableSpace H] [MeasurableSpace X] [SMul H X] (ν : Measure H) (μ : Measure X)
@@ -90,13 +90,14 @@ lemma setIntegral_char (ho : @IsOpen V _ M) {χ : V → ℂ} (h : ∀ x y, χ (x
     simp_all [← mul_eq_right₀ this, ← integral_const_mul, ← h, setIntegral_add_mem]
 
 lemma setIntegral_eq_finsum [IsFiniteMeasureOnCompacts ν] [CompleteSpace X] [T2Space V] (hc :
-    @IsCompact V _ M) (hL : @IsOpen V _ L) {F : V → X} (hF : ∀ x y : M, -x.1 + y ∈ L → F y = F x) :
+    @IsCompact V _ M) (hL : @IsOpen V _ L) {F : V → X}
+    (hF : ∀ x y : M, -x.val + y ∈ L → F y = F x) :
     ∫ x in M, F x ∂ν = ν.real (L ∩ M) • ∑ᶠ q : M ⧸ L.addSubgroupOf M, F q.out := by
   have := fintypeOfIndexNeZero (hc.relIndex_ne_zero_add hL)
   rw [setIntegral_congr_fun hc.measurableSet, integral_finsetSum]
   focus
     simpa [Finset.smul_sum, hL.measurableSet] using this.sum_congr _ _
-      fun q ↦ setIntegral_add_mem (indicator L fun _ ↦ F q.out) (-q.out).2
+      fun q ↦ setIntegral_add_mem (indicator L fun _ ↦ F q.out) (-q.out).property
   all_goals intro x h
   · exact (integrableOn_const hc.measure_ne_top).indicator (measurable_const_add _ hL.measurableSet)
   · have := (@QuotientAddGroup.eq _ _ (L.addSubgroupOf M) · ⟨x, h⟩ |>.symm)

@@ -185,7 +185,7 @@ theorem transfer {h : ℝ → ℝ} (hc : Continuous h)
     rw [zero_add, add_comm δ, ← cs] at this
     rw [← this, hκ, ← intervalIntegral.integral_const_mul]
     refine integral_congr fun t _ => ?_
-    have e : ρ ^ k = exp (k * (l * δ)) := by rw [hlδ, exp_nat_mul, exp_log hρ]
+    have e : ρ ^ k = exp (k * (l * δ)) := by rw [hlδ, exp_natCast_mul, exp_log hρ]
     simp only [hcdef, e, ← exp_add]; ring_nf
   set A := C * exp (l * N) / κ with hA
   have hA0 : 0 < A := by positivity

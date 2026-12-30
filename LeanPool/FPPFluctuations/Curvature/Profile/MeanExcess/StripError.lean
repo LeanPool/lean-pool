@@ -79,7 +79,7 @@ theorem meanExcess_expected_strip_error
     rw [IsIIDWeights.mgf_walkCost hP γ hpath.isTrail.edges_nodup]
     change Real.exp (-b * R) * M ^ γ.length = 1
     have harg : -b * R = -(Real.log M * γ.length) := by dsimp [R]; field_simp
-    rw [harg, Real.exp_neg, mul_comm (Real.log M), Real.exp_nat_mul,
+    rw [harg, Real.exp_neg, mul_comm (Real.log M), Real.exp_natCast_mul,
       Real.exp_log (zero_lt_one.trans_le hM), inv_mul_cancel₀ (pow_ne_zero _ (zero_lt_one.trans_le
       hM).ne')]
   have hF := integrable_coe_of_exp hb hexp

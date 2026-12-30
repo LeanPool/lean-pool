@@ -132,7 +132,7 @@ private theorem positive_neumann {X : Op 𝕜 (Seq 𝕜 p)} (hX : PositiveSeq X)
   apply positive_closed.mem_of_tendsto hh
   filter_upwards with I
   intro x hx i
-  simpa only [sum_apply, lp.coeFn_sum, Finset.sum_apply] using
+  simpa only [sum_apply, FunLike.coe_sum, Finset.sum_apply] using
     Finset.sum_nonneg (s := I) (fun n _ => power_positive hX n x hx i)
 
 /-- Positivity of the inverse propagates along the regular real interval by a local Neumann
@@ -184,11 +184,10 @@ private theorem inverse_ray_unit {T : Op 𝕜 (Seq 𝕜 p)} {r : ℝ}
   · simp [← he]
   have hinv : r ≤ t⁻¹ := by
     simpa using (inv_anti₀ htpos ht.2)
-  have heq : (‖((t⁻¹ : ℝ) : 𝕜)‖₊ : ℝ≥0∞) = ENNReal.ofReal t⁻¹ := by
-    change ‖((t⁻¹ : ℝ) : 𝕜)‖ₑ = _
-    rw [← ofReal_norm, RCLike.norm_ofReal, abs_of_pos (inv_pos.mpr htpos)]
   have hunit := spectrum.mem_resolventSet_of_spectralRadius_lt (𝕜 := 𝕜) (a := T)
-    (k := ((t⁻¹ : ℝ) : 𝕜)) (heq ▸ (hs.trans_le (ENNReal.ofReal_le_ofReal hinv)))
+    (k := ((t⁻¹ : ℝ) : 𝕜)) (by
+      rw [← ofReal_norm, RCLike.norm_ofReal, abs_of_pos (inv_pos.mpr htpos)]
+      exact hs.trans_le (ENNReal.ofReal_le_ofReal hinv))
   have htunit : IsUnit (t : 𝕜) := isUnit_iff_ne_zero.mpr (RCLike.ofReal_ne_zero.mpr htpos.ne')
   have H := (htunit.map (algebraMap 𝕜 (Op 𝕜 (Seq 𝕜 p)))).mul
     (spectrum.mem_resolventSet_iff.mp hunit)
@@ -450,7 +449,7 @@ theorem local_quasinilpotence {T : Op 𝕜 (Seq 𝕜 p)} (hp : p < ∞) (hT : Po
   have hlow (n : ℕ) (hn : 1 ≤ n) : (min b 1 * c)^n ≤ ‖(T^(k*n)) u‖ := by
     have hdom (r : ℕ) : (u i • lp.single p i (1 : 𝕜) : Seq 𝕜 p) r ≤ u r := by
       by_cases he : r = i
-      · subst r; simp [lp.coeFn_smul]
+      · subst r; simp
       · change u i * (lp.single p i (1 : 𝕜) : Seq 𝕜 p) r ≤ u r
         rw [lp.single_apply_ne p i _ he, mul_zero]
         exact hu_pos r

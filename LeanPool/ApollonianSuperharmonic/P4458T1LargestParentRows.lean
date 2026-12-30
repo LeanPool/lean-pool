@@ -198,7 +198,7 @@ private theorem hyLattice :
             F.q ((F.slot + 2).succ)]
         (ProperBandQuadruple r) → (
         let y : GaussianInt := BandVectors.1 (r 2) (r 1)
-        (r 1 = C.1.1) → (y ∈ TilingLattice C)) ) := by
+        (r 1 = C.val.val) → (y ∈ TilingLattice C)) ) := by
   classical
   intro C orientation base Rminus Rplus hminus hplus F r hr y hRparent
   have h := (ParentVectorsInTilingLattice r hr 0 C hRparent).1
@@ -217,11 +217,11 @@ private theorem hjoinBand :
         let y : GaussianInt := BandVectors.1 (r 2) (r 1)
         ∀ (u : ↥(TilingLattice C)),
         let join : ProtoTile := TileTranslation base (u + y)
-        BandPrototile C.1.1 join ) := by
+        BandPrototile C.val.val join ) := by
   classical
   intro C orientation base Rminus Rplus hminus hplus F r y u join
   simpa [join] using
-    BandPrototileTranslation C.1.1 base (u + y) F.base_band
+    BandPrototileTranslation C.val.val base (u + y) F.base_band
 
 
 
@@ -242,13 +242,13 @@ private theorem hjoinOdo :
         let y : GaussianInt := BandVectors.1 (r 2) (r 1)
         ∀ (u : ↥(TilingLattice C)),
         let join : ProtoTile := TileTranslation base (u + y)
-        (BandPrototile C.1.1 join) → (((D.tiles F.slot false).cells = join.cells ∧ ((D.tiles
+        (BandPrototile C.val.val join) → (((D.tiles F.slot false).cells = join.cells ∧ ((D.tiles
             F.slot false).cells = ∅ → (D.tiles F.slot false).anchor = join.anchor)) →
-            (TileOdometer C.1.1 join (D.functions F.slot false))))) ) := by
+            (TileOdometer C.val.val join (D.functions F.slot false))))) ) := by
   classical
   intro C orientation base Rminus Rplus hminus hplus F D hCpositive hselectedOdo r y u join
       hjoinBand hjoinCells
-  exact PositiveCurvatureTileOdometerSupportTransport C.1.1
+  exact PositiveCurvatureTileOdometerSupportTransport C.val.val
     (D.tiles F.slot false) join (D.functions F.slot false)
     (by rw [← F.parent]; exact hCpositive)
     (by rw [← F.parent]; exact hselectedOdo) hjoinBand hjoinCells.1
@@ -592,7 +592,7 @@ private theorem hCgt1 :
       exact
         ∀ (C : BandCircle),
           ∀ (p : Fin 4 → CircleCoordinates),
-            ProperBandQuadruple p → C.1.1 = p 0 → 1 < C.1.1.1
+            ProperBandQuadruple p → C.val.val = p 0 → 1 < C.val.val.1
     ) := by
   classical
   intro C p hp hCcoord
@@ -634,7 +634,7 @@ private theorem hbasep :
         ∀ (C : BandCircle), ∀ (orientation : Bool), ∀ (base : ProtoTile), ∀ (Rminus : ProtoTile),
             ∀ (Rplus : ProtoTile), ∀ (hminus : PartialOdometer), ∀ (hplus : PartialOdometer),
             (P4458T1BoundaryFrame C orientation base Rminus Rplus hminus hplus) → (∀ (p : Fin 4
-            → CircleCoordinates), (C.1.1 = p 0) → (BandPrototile (p 0) base)) ) := by
+            → CircleCoordinates), (C.val.val = p 0) → (BandPrototile (p 0) base)) ) := by
   classical
   intro C orientation base Rminus Rplus hminus hplus F p hCcoord
   rw [← hCcoord]
@@ -652,7 +652,7 @@ private theorem hleftTouch :
           ![F.q 0, F.q F.slot.succ, F.q ((F.slot + 1).succ),
             F.q ((F.slot + 2).succ)]
         let y : GaussianInt := BandVectors.1 (r 2) (r 1)
-        (C.1.1 = p 0) → (∀ (u : ↥(TilingLattice C)),
+        (C.val.val = p 0) → (∀ (u : ↥(TilingLattice C)),
         let join : ProtoTile := TileTranslation base (u + y)
         (join ∈ RegularTileFamily base (TilingLattice C)) → ((y = BandVectors.1 (p 2) (p 0)) →
             ((TileCentroid join - TileCentroid Rminus = GaussianRealPoint y) → ((BandPrototile (p
@@ -678,7 +678,7 @@ private theorem hrightTouch :
         let I : GaussianInt := ⟨0, 1⟩
         let x : GaussianInt := BandVectors.1 (r 1) (r 3)
         let y : GaussianInt := BandVectors.1 (r 2) (r 1)
-        (C.1.1 = p 0) → (∀ (u : ↥(TilingLattice C)),
+        (C.val.val = p 0) → (∀ (u : ↥(TilingLattice C)),
         let join : ProtoTile := TileTranslation base (u + y)
         (join ∈ RegularTileFamily base (TilingLattice C)) → ((TileCentroid Rplus - TileCentroid
             join = GaussianRealPoint (I * x)) → (((⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) *
@@ -754,9 +754,9 @@ private theorem hleftAdjacent :
             F.q ((F.slot + 2).succ)]
         let y : GaussianInt := BandVectors.1 (r 2) (r 1)
         let ya : GaussianInt := BandVectors.2 (r 2) (r 1)
-        (C.1.1 = p 0) → (∀ (u : ↥(TilingLattice C)),
+        (C.val.val = p 0) → (∀ (u : ↥(TilingLattice C)),
         let join : ProtoTile := TileTranslation base (u + y)
-        (TileOdometer C.1.1 join (D.functions F.slot false)) → (∀ (joinSlope : ℝ × ℝ),
+        (TileOdometer C.val.val join (D.functions F.slot false)) → (∀ (joinSlope : ℝ × ℝ),
             (PartialOdometerSlope (D.functions F.slot false) = some joinSlope) → ((y =
             BandVectors.1 (p 2) (p 0)) → ((ya = BandVectors.2 (p 2) (p 0)) → ((TileCentroid join
             - TileCentroid Rminus = GaussianRealPoint y) → ((joinSlope.1 - F.minusSlope.1 =
@@ -828,9 +828,9 @@ private theorem hrightAdjacent :
         let x : GaussianInt := BandVectors.1 (r 1) (r 3)
         let y : GaussianInt := BandVectors.1 (r 2) (r 1)
         let xa : GaussianInt := BandVectors.2 (r 1) (r 3)
-        (C.1.1 = p 0) → (∀ (u : ↥(TilingLattice C)),
+        (C.val.val = p 0) → (∀ (u : ↥(TilingLattice C)),
         let join : ProtoTile := TileTranslation base (u + y)
-        (TileOdometer C.1.1 join (D.functions F.slot false)) → ((TileCentroid Rplus -
+        (TileOdometer C.val.val join (D.functions F.slot false)) → ((TileCentroid Rplus -
             TileCentroid join = GaussianRealPoint (I * x)) → (∀ (joinSlope : ℝ × ℝ),
             (PartialOdometerSlope (D.functions F.slot false) = some joinSlope) → (((⟨(0 : ℤ), (1
             : ℤ)⟩ : GaussianInt) * BandVectors.1 (p (0 : Fin (4 : ℕ))) (p (3 : Fin (4 : ℕ))) =
@@ -896,11 +896,11 @@ private theorem hMnonempty :
             ∀ (Rplus : ProtoTile), ∀ (hminus : PartialOdometer), ∀ (hplus : PartialOdometer),
             (P4458T1BoundaryFrame C orientation base Rminus Rplus hminus hplus) → ((∀ (c :
             CircleCoordinates), ∀ (T : ProtoTile), 0 < c.1 → BandPrototile c T →
-            T.cells.Nonempty) → ((1 < C.1.1.1) → (Rminus.cells.Nonempty))) ) := by
+            T.cells.Nonempty) → ((1 < C.val.val.1) → (Rminus.cells.Nonempty))) ) := by
   classical
   intro C orientation base Rminus Rplus hminus hplus F positiveCells hCgt1
-  apply positiveCells C.1.1 Rminus (by omega)
-  exact TileOdometerBandPrototile C.1.1 Rminus hminus F.minus_odo
+  apply positiveCells C.val.val Rminus (by omega)
+  exact TileOdometerBandPrototile C.val.val Rminus hminus F.minus_odo
 
 private theorem hPnonempty :
     (by
@@ -910,11 +910,11 @@ private theorem hPnonempty :
             ∀ (Rplus : ProtoTile), ∀ (hminus : PartialOdometer), ∀ (hplus : PartialOdometer),
             (P4458T1BoundaryFrame C orientation base Rminus Rplus hminus hplus) → ((∀ (c :
             CircleCoordinates), ∀ (T : ProtoTile), 0 < c.1 → BandPrototile c T →
-            T.cells.Nonempty) → ((1 < C.1.1.1) → (Rplus.cells.Nonempty))) ) := by
+            T.cells.Nonempty) → ((1 < C.val.val.1) → (Rplus.cells.Nonempty))) ) := by
   classical
   intro C orientation base Rminus Rplus hminus hplus F positiveCells hCgt1
-  apply positiveCells C.1.1 Rplus (by omega)
-  exact TileOdometerBandPrototile C.1.1 Rplus hplus F.plus_odo
+  apply positiveCells C.val.val Rplus (by omega)
+  exact TileOdometerBandPrototile C.val.val Rplus hplus F.plus_odo
 
 private theorem hleftNe :
     (by
@@ -982,7 +982,7 @@ private theorem largestParentCertificate :
             2 = p 2) → ((r 3 = p 3) → (
         let y : GaussianInt := BandVectors.1 (r 2) (r 1)
         let ya : GaussianInt := BandVectors.2 (r 2) (r 1)
-        ((((((((((((((((((C.1.1 = p
+        ((((((((((((((((((C.val.val = p
             0) → (((∀ (u : ↥(TilingLattice C)), ((
         let join : ProtoTile := TileTranslation base (u + y)
         (((
@@ -1001,12 +1001,12 @@ private theorem largestParentCertificate :
             (F.slot + (1 : Fin (3 : ℕ))).succ, F.q (F.slot + (2 : Fin (3 : ℕ))).succ] (1 : Fin (4
             : ℕ))))) → (((((D.tiles F.slot false).cells =
             join.cells ∧ ((D.tiles F.slot false).cells = ∅ → (D.tiles F.slot false).anchor =
-            join.anchor)) → ((TileOdometer C.1.1 (TileTranslation base ((↑u : GaussianInt) +
+            join.anchor)) → ((TileOdometer C.val.val (TileTranslation base ((↑u : GaussianInt) +
             BandVectors.1 (![F.q (0 : Fin (4 : ℕ)), F.q F.slot.succ, F.q (F.slot + (1 : Fin (3 :
             ℕ))).succ, F.q (F.slot + (2 : Fin (3 : ℕ))).succ] (2 : Fin (4 : ℕ))) (![F.q (0 : Fin
             (4 : ℕ)), F.q F.slot.succ, F.q (F.slot + (1 : Fin (3 : ℕ))).succ, F.q (F.slot + (2 :
             Fin (3 : ℕ))).succ] (1 : Fin (4 : ℕ))))) (D.functions F.slot false)) →
-            ((AncestorOdometer C.1.1 F.outer.1.1
+            ((AncestorOdometer C.val.val F.outer.val.val
             (TileTranslation base ((↑u : GaussianInt) + BandVectors.1 (![F.q (0 : Fin (4 : ℕ)),
             F.q F.slot.succ, F.q (F.slot + (1 : Fin (3 : ℕ))).succ, F.q (F.slot + (2 : Fin (3 :
             ℕ))).succ] (2 : Fin (4 : ℕ))) (![F.q (0 : Fin (4 : ℕ)), F.q F.slot.succ, F.q (F.slot
@@ -1093,7 +1093,7 @@ private theorem largestParentCertificate :
       hleftTouch hMnonempty
   have hrightNe := LargestParentGeometry.hrightNe C orientation base Rminus Rplus hminus hplus F
       u hrightTouch hPnonempty
-  have hnonunit : C.1.1.1 ≠ 1 := by omega
+  have hnonunit : C.val.val.1 ≠ 1 := by omega
   have leftString := TileStringPairOfNonunit C orientation base Rminus join F.base_band
     F.minus_family hjoinFamily hleftNe hnonunit hleftTouch
   refine ⟨⟨join, hjoinCells.1.symm, hjoinOdo, hjoinAncestor,
@@ -1172,8 +1172,8 @@ theorem P4458T1LargestParentRows
   have hcenter :=
     BoundaryFrameRowGeometry.centroidDifference C orientation base Rminus Rplus hminus hplus F D
       hUcenter hMcenter hcenterRe hcenterIm
-  have hCcoord : C.1.1 = p 0 := F.parent.symm.trans hq1
-  have hRparent : r 1 = C.1.1 := by simpa [r] using F.parent
+  have hCcoord : C.val.val = p 0 := F.parent.symm.trans hq1
+  have hRparent : r 1 = C.val.val := by simpa [r] using F.parent
   have hyLattice := LargestParentGeometry.hyLattice C orientation base Rminus Rplus hminus hplus
       F hr hRparent
   obtain ⟨u, huRminus, hRminusUnique⟩ :=
@@ -1195,7 +1195,7 @@ theorem P4458T1LargestParentRows
   have hUbandC := BoundaryFrameJoinGeometry.parentPrototile C orientation base Rminus Rplus
       hminus hplus F D
       hUband
-  have hjoinCells := BandPrototileCentroidUnique C.1.1
+  have hjoinCells := BandPrototileCentroidUnique C.val.val
     (D.tiles F.slot false) join hUbandC hjoinBand
     hjoinCenterEq
   have hjoinOdo := LargestParentGeometry.hjoinOdo C orientation base Rminus Rplus hminus hplus F

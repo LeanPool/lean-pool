@@ -224,7 +224,7 @@ theorem liftComponentEdge_mem_graphEdges
   revert he
   refine Sym2.inductionOn e ?_
   intro u v huv
-  change G.Adj u.1 v.1
+  change G.Adj u.val v.val
   exact huv.1
 
 omit [Fintype V] [DecidableEq V] [Fintype Color] [DecidableEq Color] [DecidableRel G.Adj] in
@@ -378,7 +378,7 @@ theorem anchor_liftComponentEdge_mem_support
   have hmem : edgeAnchor (liftComponentEdge (G := G) colour a b c e) ∈
       Sym2.map Subtype.val e := edgeAnchor_mem _
   obtain ⟨v, _hv, hval⟩ := Sym2.mem_map.mp hmem
-  exact hval ▸ v.2
+  exact hval ▸ v.property
 
 omit [DecidableEq V] [Fintype Color] in
 /-- Restricting a component preserves the size of either selected colour class. -/

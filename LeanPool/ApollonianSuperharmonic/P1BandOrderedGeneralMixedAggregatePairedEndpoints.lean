@@ -1780,36 +1780,11 @@ private theorem completePackages :
   intro q cfg C₀ T cert endpointRelations pLit qLit literalData translated_sym literalSym pOdd
       qOdd oddLiteralData g halfTurnComparison tripleRetarget qmul qneg qinj R obsId companionObs
       obsTrans halfAtRoot evenPackage oddPackage
-  have retargetPackage (a b : GaussianInt) (P Q U V : ProtoTile)
-      (hP : P.cells = U.cells ∧ (P.cells = ∅ → P.anchor = U.anchor))
-      (hQ : Q.cells = V.cells ∧ (Q.cells = ∅ → Q.anchor = V.anchor))
-      (D : ExactTileInterfaceTriple T (TileTranslation T a) P)
-      (L : ExactTileInterfaceTriple T (TileTranslation T b) P)
-      (E : ExactTileInterfaceTriple T P Q)
-      (hp : D.point = E.point) (hne : L.point ≠ E.point) :
-      ∃ D' : ExactTileInterfaceTriple T (TileTranslation T a) U,
-        ∃ L' : ExactTileInterfaceTriple T (TileTranslation T b) U,
-          ∃ E' : ExactTileInterfaceTriple T U V,
-            D'.point = E'.point ∧ L'.point ≠ E'.point ∧
-            L'.otherCA = E'.point ∧ D'.otherCA = L'.point ∧ E'.otherAB = L'.point :=
-                PairedEndpointGeometry.retargetPackage T endpointRelations tripleRetarget obsId a
-                b P Q U V hP hQ D L E hp hne
-  have halfPackage (a b : GaussianInt) (P Q U V : ProtoTile)
-      (hP : (R (R P)).cells = U.cells ∧ ((R (R P)).cells = ∅ → (R (R P)).anchor = U.anchor))
-      (hQ : (R (R Q)).cells = V.cells ∧ ((R (R Q)).cells = ∅ → (R (R Q)).anchor = V.anchor))
-      (D : ExactTileInterfaceTriple T (TileTranslation T a) P)
-      (L : ExactTileInterfaceTriple T (TileTranslation T b) P)
-      (E : ExactTileInterfaceTriple T P Q)
-      (hp : D.point = E.point) (hne : L.point ≠ E.point) :
-      ∃ D' : ExactTileInterfaceTriple T (TileTranslation T (-a)) U,
-        ∃ L' : ExactTileInterfaceTriple T (TileTranslation T (-b)) U,
-          ∃ E' : ExactTileInterfaceTriple T U V,
-            D'.point = E'.point ∧ L'.point ≠ E'.point ∧
-            L'.otherCA = E'.point ∧ D'.otherCA = L'.point ∧ E'.otherAB = L'.point :=
-                PairedEndpointGeometry.halfPackage T endpointRelations g qinj
-                    (PairedEndpointGeometry.halfCompanionObs T g qneg companionObs
-                    (PairedEndpointGeometry.obsTurn g) obsTrans)
-                halfAtRoot a b P Q U V hP hQ D L E hp hne
+  have retargetPackage := PairedEndpointGeometry.retargetPackage T endpointRelations
+    tripleRetarget obsId
+  have halfPackage := PairedEndpointGeometry.halfPackage T endpointRelations g qinj
+    (PairedEndpointGeometry.halfCompanionObs T g qneg companionObs
+      (PairedEndpointGeometry.obsTurn g) obsTrans) halfAtRoot
   have realAdd (a b : GaussianInt) :
       GaussianRealPoint (a + b) = GaussianRealPoint a + GaussianRealPoint b :=
           PairedEndpointGeometry.realAdd a b

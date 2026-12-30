@@ -235,8 +235,8 @@ partial order
 (reflexive, transitive, antisymmetric — Definition 6.10's API). -/
 instance subPartialOrder (E : NeighborhoodSystem α) :
     PartialOrder {D : NeighborhoodSystem α // D ◁ E} where
-  le D₀ D₁ := D₀.1 ◁ D₁.1
-  le_refl D := Subsystem.refl D.1
+  le D₀ D₁ := D₀.val ◁ D₁.val
+  le_refl D := Subsystem.refl D.val
   le_trans _ _ _ h₁ h₂ := h₁.trans h₂
   le_antisymm _ _ h₁ h₂ := Subtype.ext (h₁.antisymm h₂)
 
@@ -272,14 +272,14 @@ reflected by
 Scott's remark `Subsystem.subsystem_iff_subset_of_common`. -/
 def subIso (E : NeighborhoodSystem α) :
     {D : NeighborhoodSystem α // D ◁ E} ≃o {𝒮 : Set (Set α) // 𝒮 ∈ subFam E} where
-  toFun D := ⟨{X | D.1.mem X}, ⟨D.1, D.2, rfl⟩⟩
-  invFun 𝒮 := ⟨ofMem E 𝒮.1 𝒮.2, ofMem_subsystem E 𝒮.1 𝒮.2⟩
+  toFun D := ⟨{X | D.val.mem X}, ⟨D.val, D.property, rfl⟩⟩
+  invFun 𝒮 := ⟨ofMem E 𝒮.val 𝒮.property, ofMem_subsystem E 𝒮.val 𝒮.property⟩
   left_inv := by
     intro D
     apply Subtype.ext
     apply NeighborhoodSystem.ext
     · intro X; exact Iff.rfl
-    · exact D.2.master_eq.symm
+    · exact D.property.master_eq.symm
   right_inv := by
     intro 𝒮
     apply Subtype.ext
@@ -287,10 +287,10 @@ def subIso (E : NeighborhoodSystem α) :
     exact Iff.rfl
   map_rel_iff' := by
     intro a b
-    change ({X | a.1.mem X} : Set (Set α)) ⊆ {X | b.1.mem X} ↔ a.1 ◁ b.1
+    change ({X | a.val.mem X} : Set (Set α)) ⊆ {X | b.val.mem X} ↔ a.val ◁ b.val
     constructor
     · intro hsub
-      refine (Subsystem.subsystem_iff_subset_of_common a.2 b.2).mpr ?_
+      refine (Subsystem.subsystem_iff_subset_of_common a.property b.property).mpr ?_
       simp_all
     · intro hsub X hX
       exact hsub.sub hX

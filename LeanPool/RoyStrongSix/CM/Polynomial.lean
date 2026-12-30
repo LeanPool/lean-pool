@@ -75,7 +75,7 @@ lemma Polynomial.localization_at_comap_maximal_isCM_isCM [IsNoetherianRing R]
   by_cases eq0 : p.map (Polynomial.mapRingHom (IsLocalRing.residue R)) = ⊥
   · have reg : IsRegular (Localization.AtPrime p)
       (rs.map (algebraMap R (Localization.AtPrime p))) := by
-      refine ⟨IsWeaklyRegular.of_flat reg.1, ?_⟩
+      refine ⟨IsWeaklyRegular.of_flat reg.toIsWeaklyRegular, ?_⟩
       simp only [smul_eq_mul, mul_top]
       apply (ne_top_of_le_ne_top (b := maximalIdeal _) IsPrime.ne_top' _).symm
       exact Ideal.span_le.mpr fun a ha => mem' a ha  -- PORT
@@ -93,14 +93,15 @@ lemma Polynomial.localization_at_comap_maximal_isCM_isCM [IsNoetherianRing R]
       rw [comap_map_of_surjective' _ (map_surjective _ IsLocalRing.residue_surjective),
         sup_of_le_left (by simpa [ker_mapRingHom, ker_residue] using qle)] at gmem
       exact gmem
-    have reg'' : IsWeaklyRegular R[X] (rs.map (algebraMap R R[X])) := IsWeaklyRegular.of_flat reg.1
+    have reg'' : IsWeaklyRegular R[X] (rs.map (algebraMap R R[X])) :=
+        IsWeaklyRegular.of_flat reg.toIsWeaklyRegular
     have reg' : IsWeaklyRegular R[X] ((rs.map (algebraMap R R[X])) ++ [f]) := by
       refine ⟨fun i hi ↦ ?_⟩
       simp only [List.length_append, List.length_cons, List.length_nil, zero_add,
         Nat.lt_succ_iff] at hi
       rw [List.take_append_of_le_length hi]
       rcases lt_or_eq_of_le hi with lt|eq
-      · simpa only [← List.getElem_append_left' lt [f]] using reg''.1 i lt
+      · simpa only [← List.getElem_append_left' lt [f]] using reg''.regular_mod_prev i lt
       · rw [List.getElem_concat_length eq, List.take_of_length_le (ge_of_eq eq), smul_eq_mul,
           mul_top, ← map_ofList, algebraMap_eq]
         let _ : Algebra R[X] (R ⧸ ofList rs)[X] := RingHom.toAlgebra
@@ -146,7 +147,7 @@ theorem Polynomial.isCM_of_isCM [IsNoetherianRing R] [IsCohenMacaulayRing R] :
   let _ : Algebra R[X] S := algebra R (Localization.AtPrime q)
   have _ : IsLocalization pc S := {
     map_units x := by
-      rcases x.2 with ⟨y, mem, eq⟩
+      rcases x.property with ⟨y, mem, eq⟩
       apply IsUnit.of_mul_eq_one (C (Localization.mk 1 ⟨y, mem⟩))
       simp [← eq, S, ← map_mul, ← Localization.mk_one_eq_algebraMap, Localization.mk_mul]
     surj z := by
@@ -154,14 +155,14 @@ theorem Polynomial.isCM_of_isCM [IsNoetherianRing R] [IsCohenMacaulayRing R] :
       · rename_i f g hf hg
         rcases hf with ⟨⟨x1, y1⟩, h1⟩
         rcases hg with ⟨⟨x2, y2⟩, h2⟩
-        use (x2 * y1.1 + x1 * y2.1, y1 * y2)
+        use (x2 * y1.val + x1 * y2.val, y1 * y2)
         simp only [Submonoid.coe_mul, map_mul, add_mul, map_add]
         nth_rw 4 [mul_comm]
         simp [← mul_assoc, h1, h2, add_comm]
       · rename_i n a
         rcases Localization.mkHom_surjective a with ⟨⟨x, y⟩, h⟩
-        have : y.1 ∉ q := y.2
-        use ((monomial n) x, ⟨C y.1, by simpa [pc]⟩)
+        have : y.val ∉ q := y.property
+        use ((monomial n) x, ⟨C y.val, by simpa [pc]⟩)
         simp only [← h, Localization.mkHom_apply, algebraMap_def, coe_mapRingHom, map_C, ←
           Localization.mk_one_eq_algebraMap, monomial_mul_C, map_monomial, S, Localization.mk_mul]
         congr 1
@@ -177,13 +178,13 @@ theorem Polynomial.isCM_of_isCM [IsNoetherianRing R] [IsCohenMacaulayRing R] :
       have g_spec (n : ℕ) := Classical.choose_spec
         (IsLocalization.exists_of_eq (M := q.primeCompl) (eq' n))
       let s := ∏ n ∈ x.support ∪ y.support, g n  -- PORT
-      have : s.1 ∉ q := s.2
-      use ⟨C s.1, by simpa [pc]⟩
+      have : s.val ∉ q := s.property
+      use ⟨C s.val, by simpa [pc]⟩
       ext n
       simp only [coeff_C_mul, s]
       by_cases mem : n ∈ x.support ∪ y.support
       · rcases Finset.dvd_prod_of_mem g mem with ⟨t, ht⟩
-        simp only [ht, Submonoid.coe_mul, mul_comm _ t.1, mul_assoc]
+        simp only [ht, Submonoid.coe_mul, mul_comm _ t.val, mul_assoc]
         rw [g_spec n]
       · simp only [Finset.mem_union, Polynomial.mem_support_iff, ne_eq, not_or, not_not] at mem
         simp [mem] }
@@ -197,7 +198,7 @@ theorem Polynomial.isCM_of_isCM [IsNoetherianRing R] [IsCohenMacaulayRing R] :
     convert IsLocalization.isLocalization_isLocalization_atPrime_isLocalization pc
       (Localization.AtPrime pS) pS
     exact (IsLocalization.under_map_of_isPrime_disjoint pc _ ‹_› disj).symm
-  let _ := (isCohenMacaulayRing_def R).mp ‹_› q (comap_isPrime C p)
+  let _ := (isCohenMacaulayRing_def R).mp ‹_› q (comap_isPrime p C)
   have : comap C pS = maximalIdeal (Localization.AtPrime q) := by
     rw [← IsLocalization.map_under q.primeCompl _ (comap C pS),
       ← IsLocalization.map_under q.primeCompl _ (maximalIdeal (Localization.AtPrime q))]

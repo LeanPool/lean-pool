@@ -244,10 +244,11 @@ private theorem natCard_bipyramids_eq_zero :
     intro w hw
     rw [Nat.card_eq_one_iff_unique]
     refine ⟨⟨fun a b ↦ Subtype.ext ?_⟩, ⟨⟨G0, hG0, hG05, hG09, extremePoints_subset hw.1, hw.2⟩⟩⟩
-    exact (hZeq a.1 a.2.1 a.2.2.1 a.2.2.2.1).trans (hZeq b.1 b.2.1 b.2.2.1 b.2.2.2.1).symm
+    exact (hZeq a.val a.property.1 a.property.2.1 a.property.2.2.1).trans
+        (hZeq b.val b.property.1 b.property.2.1 b.property.2.2.1).symm
   have hTle : ∀ w, Nat.card {G : Face X // G.rank = 4 ∧ (V (G : Set E)).ncard = 4 ∧
       w ∈ (G : Set E)} ≤ Nat.card {G : Face X // G.rank = 4 ∧ (V (G : Set E)).ncard = 4} :=
-    fun w ↦ Nat.card_le_card_of_injective (fun G ↦ ⟨G.1, G.2.1, G.2.2.1⟩)
+    fun w ↦ Nat.card_le_card_of_injective (fun G ↦ ⟨G.val, G.property.1, G.property.2.1⟩)
       fun a b h ↦ Subtype.ext (Subtype.mk.inj h)
   have hAfin : A.Finite := hP0.extremePoints_finite.subset fun w hw ↦ hw.1
   rcases Nat.lt_or_ge (Nat.card {G : Face X // G.rank = 4 ∧ (V (G : Set E)).ncard = 4}) 1 with
@@ -270,7 +271,8 @@ private theorem natCard_bipyramids_eq_zero :
           w ∈ (G : Set E)} = 1 := by
         rw [Nat.card_eq_one_iff_unique]
         refine ⟨⟨fun a b ↦ Subtype.ext ?_⟩, ⟨⟨T0, hT0r, hT04, hwT⟩⟩⟩
-        exact (huniq' a.1 a.2.1 a.2.2.1).trans (huniq' b.1 b.2.1 b.2.2.1).symm
+        exact (huniq' a.val a.property.1 a.property.2.1).trans
+            (huniq' b.val b.property.1 b.property.2.1).symm
       have := hX.even_natCard_tetrahedra_add_apices h4 hcap hwX
       rw [hone, Nat.even_iff] at this
       exact hZmem w hwX (by omega)
@@ -296,7 +298,8 @@ private theorem exists_tetrahedra_finset :
           Nat.card {K : Face (G : Set E) // K.rank = 2} = 9 ∧ w ∈ (G : Set E) ∧
           Nat.card {K : Face (G : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} = 3} = 0 := by
         refine Nat.eq_zero_of_le_zero (hZ0 ▸ ?_)
-        exact Nat.card_le_card_of_injective (fun G ↦ ⟨G.1, G.2.1, G.2.2.1, G.2.2.2.1⟩)
+        exact Nat.card_le_card_of_injective (fun G ↦ ⟨G.val, G.property.1, G.property.2.1,
+            G.property.2.2.1⟩)
           fun a b h ↦ Subtype.ext (Subtype.mk.inj h)
       rw [hZle, add_zero] at hev
       convert hev using 1

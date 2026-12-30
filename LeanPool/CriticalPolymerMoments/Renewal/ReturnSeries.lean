@@ -123,7 +123,7 @@ theorem hasSum_damped_harmonic (a : ℝ) (ha : 0 < a) (N : ℕ) :
     rw [abs_of_pos (Real.exp_pos _), Real.exp_lt_one_iff]
     exact div_neg_of_neg_of_pos (neg_neg_of_pos ha) (by positivity)
   have he (n : ℕ) : dampingFactor a N n = Real.exp (-a / (N + 1)) ^ (n + 1) := by
-    rw [dampingFactor, ← Real.exp_nat_mul]
+    rw [dampingFactor, ← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -138,8 +138,8 @@ theorem hasSum_damped_return (a : {a : ℝ // 0 < a}) (N : ℕ) :
     HasSum (fun n => returnWeight (n + 1) * dampingFactor a N n)
       ((1 / Real.pi) * (-Real.log (1 - Real.exp (-a / (N + 1)))) +
         ∑' n, returnError n * dampingFactor a N n) := by
-  have h := ((hasSum_damped_harmonic a a.2 N).mul_left (1 / Real.pi)).add
-    (summable_damped_returnError a.2.le N).hasSum
+  have h := ((hasSum_damped_harmonic a a.property N).mul_left (1 / Real.pi)).add
+    (summable_damped_returnError a.property.le N).hasSum
   convert h using 1
   funext n
   simp only [returnError, div_eq_mul_inv]

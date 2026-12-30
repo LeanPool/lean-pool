@@ -39,7 +39,7 @@ private theorem rpow_two_mul {d : ℝ} (hd : 0 ≤ d) (e : ℝ) : (d ^ e) ^ 2 = 
 
 /-- **`q`-th moment of `Q_t Π_x I(Ψ³)² (x)`.** -/
 theorem regPi_iPsiCubeSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -52,8 +52,8 @@ theorem regPi_iPsiCubeSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 �
             (Pi.single Symbol.iPsiCubeSq (1 : ℝ) : Symbol → ℝ) t x‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C * t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiCubeSq + κbar) /
             parabolicSemigroup.order)) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   obtain ⟨C₀, hC₀, h⟩ := gammaWickCube_lintegral_enorm_pow_le_all.{u} N hρ (κ := κ) (κbar := κbar /
     2)
     (by linarith) (by linarith) (q := 2 * q) (by omega)
@@ -109,7 +109,7 @@ private theorem cubeSq_pointwise {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
 /-- **Two-model difference of `Q_t Π_x I(Ψ³)² (x)`.** -/
 theorem regPi_iPsiCubeSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hκb : κbar ≤ κ.1 / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hκb : κbar ≤ κ.val / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {Cst Cst' : RenormalisationConstants},
@@ -126,8 +126,8 @@ theorem regPi_iPsiCubeSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (
           ENNReal.ofReal (C * (max ε ε') ^ θ *
             t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiCubeSq + κbar) /
               parabolicSemigroup.order)) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hq2 : 1 ≤ 2 * q := by omega
   obtain ⟨C₀, hC₀, h⟩ := gammaWickCube_lintegral_enorm_pow_le_all.{u} N hρ (κ := κ) (κbar := κbar /
     2)
@@ -186,12 +186,12 @@ theorem regPi_iPsiCubeSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (
     have h2 : ∫⁻ ω, ‖gammaWickCube N ρ ε ξ (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ (2 * q) ∂P ≤
         ENNReal.ofReal (Dm * parabolicSemigroup.scaleDist y x ^
           (homogeneity κ .iPsiCube + κbar / 2)) ^ (2 * q) :=
-      (h hW hε hξ x y).trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal
+      (h hW hε hξ x y).trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal
         (mul_le_mul_of_nonneg_right (le_max_left _ _) hdd)) _)
     have h3 : ∫⁻ ω, ‖gammaWickCube N ρ' ε' ξ' (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ (2 * q) ∂P ≤
         ENNReal.ofReal (Dm * parabolicSemigroup.scaleDist y x ^
           (homogeneity κ .iPsiCube + κbar / 2)) ^ (2 * q) :=
-      (h' hW hε' hξ' x y).trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal
+      (h' hW hε' hξ' x y).trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal
         (mul_le_mul_of_nonneg_right (le_max_right _ _) hdd)) _)
     have h1 : ∫⁻ ω, ‖gammaWickCube N ρ ε ξ (spaceTimeProj x) (spaceTimeProj y) ω -
         gammaWickCube N ρ' ε' ξ' (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ (2 * q) ∂P ≤

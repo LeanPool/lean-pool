@@ -66,7 +66,7 @@ private theorem ae_of_diffuse_qe {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < 
     (P₀ := fun x => P x) ?_
   refine isPolar_mono ?_ hq
   rintro x ⟨y, hy, rfl⟩
-  exact ⟨y.2, hy⟩
+  exact ⟨y.property, hy⟩
 
 /-- `thm:potential#test`. The KKT testing identity splits
 into the diffuse integral and the upper tail of the test profile on the polar carrier. The
@@ -136,7 +136,7 @@ theorem thm_potential.test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)
   let : IsLocallyFiniteMeasure μ := hμ.2.2.1
   let : IsLocallyFiniteMeasure μc := Measure.isLocallyFiniteMeasure_of_le hcle
   have hφμc : Integrable (fun y : Q => φ y) μc :=
-    (hφ.continuous.comp continuous_subtype_val).integrable_of_hasCompactSupport
+    (hφ.continuous.comp continuous_subtypeVal).integrable_of_hasCompactSupport
       (hasCompactSupport_comp_val hφc hφQ)
   have he := Testing.integral_split_of_ae_eq μd μc F H (fun y => φ y) (h M) hH hφμc hFd hFc
   have hEq := hcore.trans (hsplit.symm ▸ he)

@@ -203,7 +203,7 @@ private theorem halfSpinBivector_covariant (m : ℕ) (i : ZMod 2)
       B C := by
     have h := congrArg (fun z ↦ (1 / 4 : ℝ) • z)
       (euclideanSpin_conjugate_bivector (2 * m) q A)
-    simpa only [B, C, b, j, G, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simpa only [B, C, b, j, G, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       mul_smul_comm, smul_mul_assoc] using h
   have hinv : (q⁻¹ : spinGroup (euclideanSpinQuadraticForm (2 * m))).val * q.val = 1 :=
     spinGroup.star_mul_self_of_mem q.property

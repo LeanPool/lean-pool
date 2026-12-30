@@ -133,9 +133,9 @@ theorem continuous_lift [T1Space Y] : Continuous (p.lift c) := by
  let e' (x : U) : (Sᶜ : Set Y) := ⟨p.h (c.f x), fun s => x.prop (p.avoids_other_fibers _ s)⟩
  have v : Continuous (fun z : U => p.lift c z.val) := by
    have h (z : U) : p.lift c z.val = (c.regularHomeomorph.symm (e' z)).val := dite_eq_right z.prop
-   simpa [h, Function.comp_def, e'] using (continuous_subtype_val.comp
+   simpa [h, Function.comp_def, e'] using (continuous_subtypeVal.comp
      (c.regularHomeomorph.symm.continuous.comp
-     ((p.openEmbedding.continuous.comp (c.proper.continuous.comp continuous_subtype_val)).subtype_mk
+     ((p.openEmbedding.continuous.comp (c.proper.continuous.comp continuous_subtypeVal)).subtype_mk
       (fun x : U => (e' x).prop))))
  have q : ContinuousOn (p.lift c) U := continuousOn_iff_continuous_domRestrict.mpr v
  exact q.continuousAt ((isOpen_compl_singleton.preimage c.proper.continuous).mem_nhds
@@ -174,7 +174,7 @@ theorem proper_localize : IsProperMap (c.localize p) := by
  have l : IsCompact L := p.openEmbedding.toIsEmbedding.isCompact_iff.mpr (by
      unfold L
      rw [image_preimage_eq_of_subset (by rintro y ⟨x, h, rfl⟩; exact x.prop)]
-     exact v.image (c.proper.continuous.comp continuous_subtype_val))
+     exact v.image (c.proper.continuous.comp continuous_subtypeVal))
  refine (c.proper.isCompact_preimage l).of_isClosed_subset
    (v.isClosed.preimage (c.continuous_localize p oE aO sE)) ?_
  intro x hx

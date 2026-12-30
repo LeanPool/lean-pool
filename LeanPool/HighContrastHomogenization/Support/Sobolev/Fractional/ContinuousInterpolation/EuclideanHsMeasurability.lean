@@ -48,7 +48,7 @@ theorem measurable_euclideanHsIntegrand_of_measurable {d : ℕ}
   · exact ((HilbertVec.ofVecL d).continuous.measurable.comp
       ((hF.comp measurable_fst).sub (hF.comp measurable_snd))).norm.pow measurable_const
   · change Measurable (fun z : Vec d × Vec d =>
-      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.1))
+      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.val))
     exact (measurable_euclideanDist_pair d).pow measurable_const
 
 /-- The exact Euclidean integrand is a.e.-measurable for every stored `L²`

@@ -24,18 +24,18 @@ namespace Critical2DKPZ.SHF.Moments
 theorem tsum_pair_entrance_constant {h : ℕ} (s : ℕ) (α : CollisionPair h)
     (x : LatticeConfiguration h) (C : ℝ) :
     (∑' u : LatticeConfiguration h, (∏ i, srwKernel s (u i - x i)) *
-      (if u α.1.1 = u α.1.2 then C else 0)) =
-      srwKernel (2 * s) (x α.1.2 - x α.1.1) * C := by
+      (if u α.val.1 = u α.val.2 then C else 0)) =
+      srwKernel (2 * s) (x α.val.2 - x α.val.1) * C := by
   classical
   let F : (Fin 2 → Site) → ℝ := fun p =>
     (∏ j, srwKernel s (p j - pairRestrict α x j)) * (if p 0 = p 1 then C else 0)
   have hpoint (u : LatticeConfiguration h) :
-      (∏ i, srwKernel s (u i - x i)) * (if u α.1.1 = u α.1.2 then C else 0) =
-        F (pairRestrict α u) * ∏ i : Spectator α, srwKernel s (u i.1 - x i.1) := by
+      (∏ i, srwKernel s (u i - x i)) * (if u α.val.1 = u α.val.2 then C else 0) =
+        F (pairRestrict α u) * ∏ i : Spectator α, srwKernel s (u i.val - x i.val) := by
     rw [wordLimit_prod_pair_spectators α]
     dsimp only [F]
-    have hu0 : pairRestrict α u 0 = u α.1.1 := rfl
-    have hu1 : pairRestrict α u 1 = u α.1.2 := rfl
+    have hu0 : pairRestrict α u 0 = u α.val.1 := rfl
+    have hu1 : pairRestrict α u 1 = u α.val.2 := rfl
     rw [hu0, hu1]
     simp only [Fin.prod_univ_two]
     simp [pairRestrict]
@@ -44,9 +44,10 @@ theorem tsum_pair_entrance_constant {h : ℕ} (s : ℕ) (α : CollisionPair h)
   · simp_rw [hpoint]
     simp only [collisionWordConfigurationEndpointSet]
     rw [wordLimit_sum_pair_spectator_coordinates α (fun i => endpoints (x i) s) F
-      (fun i z => srwKernel s (z - x i.1))]
+      (fun i z => srwKernel s (z - x i.val))]
     have hpair :
-        (∑ p ∈ Fintype.piFinset (fun j : Fin 2 => endpoints (x (if j = 0 then α.1.1 else α.1.2)) s),
+        (∑ p ∈ Fintype.piFinset
+            (fun j : Fin 2 => endpoints (x (if j = 0 then α.val.1 else α.val.2)) s),
           F p) =
         ∑' p : Fin 2 → Site, F p := by
       symm
@@ -68,7 +69,7 @@ theorem tsum_pair_entrance_run_mass {h : ℕ} (β : ℝ) (α : CollisionPair h)
     (s r : ℕ) (x : LatticeConfiguration h) :
     (∑' u : LatticeConfiguration h, (∏ i, srwKernel s (u i - x i)) *
       ∑' v : LatticeConfiguration h, collisionWordUndampedPairRunFactor β α r u v) =
-      srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+      srwKernel (2 * s) (x α.val.2 - x α.val.1) *
         (sigmaSq β * Renewal.renewalMass
           (fun k => sigmaSq β * Renewal.returnWeight k) r) := by
   simp_rw [tsum_pairRunFactor_eq_renewalMass]

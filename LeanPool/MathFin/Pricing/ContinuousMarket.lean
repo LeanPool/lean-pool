@@ -188,7 +188,7 @@ martingale stopped at the horizon, and is what `isEMM_noArbitrageSimple` uses. -
 theorem martingale_comp_monotone {Q : Measure Ω} {S : ℝ≥0 → Ω → F}
     (hS : Martingale S 𝓕 Q) {t : ℕ → ℝ≥0} (ht : Monotone t) :
     Martingale (fun n ↦ S (t n)) (sampledFiltration 𝓕 ht) Q :=
-  ⟨fun n ↦ hS.1 (t n), fun i j hij ↦ hS.2 (t i) (t j) (ht hij)⟩
+  ⟨fun n ↦ hS.stronglyAdapted (t n), fun hij ↦ hS.condExp_ae_eq (ht hij)⟩
 
 namespace SimpleStrategy
 
@@ -209,11 +209,11 @@ theorem schedule_le {T : ℝ≥0} (hψT : ψ.time (Fin.last ψ.N) ≤ T) (n : �
 
 omit [FiniteDimensional ℝ F] in
 theorem schedule_castSucc (i : Fin ψ.N) : ψ.schedule i = ψ.time i.castSucc :=
-  congrArg ψ.time (Fin.ext (min_eq_left i.2.le))
+  congrArg ψ.time (Fin.ext (min_eq_left i.isLt.le))
 
 omit [FiniteDimensional ℝ F] in
 theorem schedule_succ (i : Fin ψ.N) : ψ.schedule (i + 1) = ψ.time i.succ :=
-  congrArg ψ.time (Fin.ext (min_eq_left i.2))
+  congrArg ψ.time (Fin.ext (min_eq_left i.isLt))
 
 /-- The simple strategy as a **discrete** one: the holding in force over the `n`-th step of the
 schedule, `0` outside the trading window. -/
@@ -224,7 +224,7 @@ omit [FiniteDimensional ℝ F] in
 theorem toDiscrete_succ (i : Fin ψ.N) : ψ.toDiscrete (i + 1) = ψ.hold i := by
   funext ω
   simp only [toDiscrete]
-  rw [dite_eq_left ⟨by omega, i.2⟩]
+  rw [dite_eq_left ⟨by omega, i.isLt⟩]
   rfl
 
 omit [FiniteDimensional ℝ F] in

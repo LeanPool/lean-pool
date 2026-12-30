@@ -66,7 +66,7 @@ theorem partC0Resolvent_le_analyticCubeResolvent {V : Set (Vec d)}
     A.partC0Resolvent hV lam f hf hfD x ≤ A.analyticCubeResolvent lam f hf hfD m x := by
   have hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   set F : ScalarL2 (wholeSpaceCube d m) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe) (fun y ↦ hfD y) with hFdef
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal) (fun y ↦ hfD y) with hFdef
   have hF0 : ∀ᵐ z ∂volumeMeasureOn (wholeSpaceCube d m), 0 ≤ F z :=
     ae_nonneg_boundedMeasurableToScalarL2 hU hf hf0 hfD
   have hrem := partDomainRemainder_nonneg_ae A.a hV hU hVU lam.property A.hnu

@@ -342,7 +342,7 @@ theorem iteratedFDeriv_sub_cutoffMul_eq_zero (u : 𝓢(V, ℂ)) {n : ℕ} {x : V
   have h : ((u - cutoffMul n u : 𝓢(V, ℂ)) : V → ℂ) =ᶠ[𝓝 x] fun _ => (0 : ℂ) := by
     filter_upwards [cutoffMul_eventuallyEq u hx] with y hy
     simp [hy]
-  rw [(h.iteratedFDeriv ℝ m).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply]
+  rw [(h.iteratedFDeriv ℝ m).eq_of_nhds, iteratedFDeriv_fun_zero]
 
 /-- The constant of the cut-off estimate `Rd.seminorm_sub_cutoffMul_le`:
 `p_{k+1,m}(u) + ∑_{i ≤ m} C(m,i) p_{0,i}(χ) p_{k+1,m-i}(u)` in the Schwartz seminorms of `u` and

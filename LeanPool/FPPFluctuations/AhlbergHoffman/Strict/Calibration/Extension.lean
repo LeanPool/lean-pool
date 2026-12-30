@@ -32,7 +32,7 @@ variable {F : Measure ℝ≥0} [IsProbabilityMeasure F]
 
 theorem integral_limit_increment (hPF : IsIIDWeights P F)
     (hmin : ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞)
-    {μ : PlaneNorm} (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.1 x)
+    {μ : PlaneNorm} (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.val x)
     (hBM : MIBoundaryMean P μ) {ν : ProbabilityMeasure State} {φ : ℕ → ℕ}
     (hφ : StrictMono φ)
     (hν : Tendsto (fun k => averagedProbability h P (φ k)) atTop (𝓝 ν))
@@ -57,7 +57,7 @@ all countably many domination and additivity clauses on a single event. -/
 theorem exists_stationary_calibration (hPF : IsIIDWeights P F)
     (hmin : ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞)
     {μ : PlaneNorm} (hμ : IsShapeNorm P μ)
-    (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.1 x) :
+    (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.val x) :
     ∃ ν : ProbabilityMeasure State,
       MeasurePreserving environment (ν : Measure State) P ∧
       (∀ u : ℤ × ℤ, MeasurePreserving (shiftState u) (ν : Measure State) (ν : Measure State)) ∧

@@ -269,6 +269,7 @@ theorem match_jump (hw : 0 < w) (hv : v ∈ Ioo 0 (w / 2))
   · obtain ⟨y, hy, rfl⟩ := hx'
     obtain ⟨z, hz, rfl⟩ := (jump_bij w v).surjOn hy
     have hz' : z ∉ closedTubeDomain (w / 2) := fun hz' => hx ⟨jump w v z, hz', rfl⟩
+    change i (e (jump w v z)) = e (jump w v z)
     rw [hi z hz, twist_jump hw hv hz']
   · exact hi' x hx'
 

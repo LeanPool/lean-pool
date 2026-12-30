@@ -179,7 +179,7 @@ theorem bchPiSingle_comap_inner_grid (Λ : Subgroup (NilpotentLieFiltration.pi F
     change (f a).equivFun ((f a).equivFun.symm ((m : ℚ) • fun k => (z k : ℚ))) j = _
     rw [LinearEquiv.apply_symm_apply]
     rfl
-  · simp only [Pi.single_eq_of_ne hi, map_zero, Finsupp.zero_apply, Pi.zero_apply,
+  · simp only [Pi.single_eq_of_ne hi, map_zero, zero_apply, Pi.zero_apply,
       Int.cast_zero, Pi.smul_apply, smul_eq_mul, mul_zero]
 
 omit [DecidableEq α] in

@@ -102,8 +102,8 @@ theorem brownian_bulk_increment_uniform_tail (A : ℝ) (hA : 0 < A) :
       have hs : Real.sqrt ((n.val : ℝ) / ((n.val : ℝ) + (h : ℝ))) ≤ 1 := by
         rw [← Real.sqrt_one]
         apply Real.sqrt_le_sqrt
-        exact (div_le_one (by positivity)).2 (by linarith [h.2])
-      exact le_trans (mul_le_mul_of_nonneg_right hs h.2) (by ring_nf; exact le_rfl)
+        exact (div_le_one (by positivity)).2 (by linarith [h.val_nonneg])
+      exact le_trans (mul_le_mul_of_nonneg_right hs h.val_nonneg) (by ring_nf; exact le_rfl)
     by_cases hmC : m ≤ C * Real.sqrt (n.val : ℝ)
     · -- The moderate range has Gaussian decay.
       have ht := brownian_bulk_increment_moderate_tail n P hB hind A C k m h (h : ℝ)

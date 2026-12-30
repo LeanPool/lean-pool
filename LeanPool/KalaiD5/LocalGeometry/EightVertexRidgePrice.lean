@@ -62,7 +62,7 @@ private theorem two_mul_card_le_card_tetrahedra {Y : Set E}
       Disjoint (extremePoints ℝ (p.1 : Set E)) (extremePoints ℝ (p.2 : Set E)))
     (hMM : ∀ p ∈ M, ∀ q ∈ M, p ≠ q → p.1 ≠ q.1 ∧ p.1 ≠ q.2 ∧ p.2 ≠ q.1 ∧ p.2 ≠ q.2) :
     2 * M.card ≤ (Finset.univ.filter fun K : {K : Face Y // K.rank = 4} ↦
-      (extremePoints ℝ (K.1 : Set E)).ncard = 4).card := by
+      (extremePoints ℝ (K.val : Set E)).ncard = 4).card := by
   classical
   -- the two entries of a pair differ
   have hne : ∀ p ∈ M, p.1 ≠ p.2 := fun p hp h ↦ by
@@ -72,12 +72,12 @@ private theorem two_mul_card_le_card_tetrahedra {Y : Set E}
     omega
   -- the entry `p.1` (for `true`) or `p.2` (for `false`) of a pair `p ∈ M`
   let g : M × Bool → {K : {K : Face Y // K.rank = 4} //
-      (extremePoints ℝ (K.1 : Set E)).ncard = 4} := fun x ↦
-    if x.2 then ⟨⟨x.1.1.1, (hM _ x.1.2).1⟩, (hM _ x.1.2).2.2.1⟩
-    else ⟨⟨x.1.1.2, (hM _ x.1.2).2.1⟩, (hM _ x.1.2).2.2.2.1⟩
+      (extremePoints ℝ (K.val : Set E)).ncard = 4} := fun x ↦
+    if x.2 then ⟨⟨x.1.val.1, (hM _ x.1.property).1⟩, (hM _ x.1.property).2.2.1⟩
+    else ⟨⟨x.1.val.2, (hM _ x.1.property).2.1⟩, (hM _ x.1.property).2.2.2.1⟩
   have hg : Function.Injective g := by
     rintro ⟨⟨p, hp⟩, b⟩ ⟨⟨q, hq⟩, c⟩ h
-    have h' := congrArg (fun x ↦ (x.1.1 : Face Y)) h
+    have h' := congrArg (fun x ↦ (x.val.val : Face Y)) h
     by_cases hpq : p = q
     · subst hpq
       have := hne p hp
@@ -131,25 +131,27 @@ theorem CentralAt.joint_resource_of_four_le_facetSurplus {X : Set E}
   have ht := two_mul_card_le_card_tetrahedra M hM hMM
   -- the facets of `F`: `4 ≤ f₀ ≤ 6`, `θ ≥ 0` at most five vertices, `θ ≥ 1` at six vertices
   have hK : ∀ K : {K : Face (F : Set E) // K.rank = 4},
-      4 ≤ (extremePoints ℝ (K.1 : Set E)).ncard ∧ (extremePoints ℝ (K.1 : Set E)).ncard ≤ 6 ∧
-      ((extremePoints ℝ (K.1 : Set E)).ncard ≤ 5 →
-        (extremePoints ℝ (K.1 : Set E)).ncard ≤ Nat.card {C : Face (K.1 : Set E) // C.rank = 3}) ∧
-      ((extremePoints ℝ (K.1 : Set E)).ncard = 6 →
-        6 < Nat.card {C : Face (K.1 : Set E) // C.rank = 3}) := fun K ↦ by
-    have hKp : PolytopeSet (K.1 : Set E) := K.1.isFaceOf.polytopeSet hFp
-    have h3 : finrank ℝ (vectorSpan ℝ (K.1 : Set E)) = 3 :=
-      K.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.2
+      4 ≤ (extremePoints ℝ (K.val : Set E)).ncard ∧ (extremePoints ℝ (K.val : Set E)).ncard ≤ 6 ∧
+      ((extremePoints ℝ (K.val : Set E)).ncard ≤ 5 →
+        (extremePoints ℝ (K.val : Set E)).ncard ≤ Nat.card {C : Face (K.val : Set E) // C.rank =
+            3}) ∧
+      ((extremePoints ℝ (K.val : Set E)).ncard = 6 →
+        6 < Nat.card {C : Face (K.val : Set E) // C.rank = 3}) := fun K ↦ by
+    have hKp : PolytopeSet (K.val : Set E) := K.val.isFaceOf.polytopeSet hFp
+    have h3 : finrank ℝ (vectorSpan ℝ (K.val : Set E)) = 3 :=
+      K.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.property
     have hlo :=
-      hKp.finrank_vectorSpan_add_one_le_ncard (K.1.nonempty_of_rank_eq_add_one (k := 3) K.2)
-    exact ⟨by omega, hFp.ncard_extremePoints_facet_le_six h4 h8 hnp K.2,
+      hKp.finrank_vectorSpan_add_one_le_ncard (K.val.nonempty_of_rank_eq_add_one (k :=
+          3) K.property)
+    exact ⟨by omega, hFp.ncard_extremePoints_facet_le_six h4 h8 hnp K.property,
       hKp.ncard_le_natCard_rank_three_of_ncard_le_five h3,
-      hFp.six_lt_natCard_twoFaces_of_complementary h4 h8 M hM hMM h2 K.2⟩
+      hFp.six_lt_natCard_twoFaces_of_complementary h4 h8 M hM hMM h2 K.property⟩
   -- Steps 2 and 3: the per-facet bound `(f₀ - 4) - 1 + [f₀ = 4] ≤ θ`, summed
   have hpt : ∀ K : {K : Face (F : Set E) // K.rank = 4},
-      (((extremePoints ℝ (K.1 : Set E)).ncard : ℤ) - 4) - 1 +
-          (if (extremePoints ℝ (K.1 : Set E)).ncard = 4 then 1 else 0) ≤
-        (Nat.card {C : Face (K.1 : Set E) // C.rank = 3} : ℤ) -
-          (extremePoints ℝ (K.1 : Set E)).ncard := fun K ↦ by
+      (((extremePoints ℝ (K.val : Set E)).ncard : ℤ) - 4) - 1 +
+          (if (extremePoints ℝ (K.val : Set E)).ncard = 4 then 1 else 0) ≤
+        (Nat.card {C : Face (K.val : Set E) // C.rank = 3} : ℤ) -
+          (extremePoints ℝ (K.val : Set E)).ncard := fun K ↦ by
     obtain ⟨h1, h2, h3, h4⟩ := hK K
     split_ifs with h <;> omega
   have hA := hFp.finsum_ncard_extremePoints_ridges h4
@@ -157,13 +159,13 @@ theorem CentralAt.joint_resource_of_four_le_facetSurplus {X : Set E}
   have hg := hFp.toricG2_eq_of_finrank_eq_four h4
   rw [finsum_eq_sum_of_fintype] at hA hD
   have hsum : ∑ K : {K : Face (F : Set E) // K.rank = 4},
-      ((((extremePoints ℝ (K.1 : Set E)).ncard : ℤ) - 4) - 1 +
-        (if (extremePoints ℝ (K.1 : Set E)).ncard = 4 then 1 else 0)) =
+      ((((extremePoints ℝ (K.val : Set E)).ncard : ℤ) - 4) - 1 +
+        (if (extremePoints ℝ (K.val : Set E)).ncard = 4 then 1 else 0)) =
       4 * vertexSurplus (F : Set E) - 4 * facetSurplus (F : Set E) + charge (F : Set E) +
         flagDefect (F : Set E) -
         (Finset.univ : Finset {K : Face (F : Set E) // K.rank = 4}).card +
         (Finset.univ.filter fun K : {K : Face (F : Set E) // K.rank = 4} ↦
-          (extremePoints ℝ (K.1 : Set E)).ncard = 4).card := by
+          (extremePoints ℝ (K.val : Set E)).ncard = 4).card := by
     rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, Finset.sum_boole, hA,
       nsmul_eq_mul, mul_one]
   have hle := Finset.sum_le_sum (s := Finset.univ) fun K _ ↦ hpt K
@@ -172,19 +174,19 @@ theorem CentralAt.joint_resource_of_four_le_facetSurplus {X : Set E}
   -- Step 4: equality would give a six-vertex facet with seven two-faces, hence `e = 4`
   by_contra hlt
   obtain ⟨K₀, hK₀⟩ : ∃ K₀ : {K : Face (F : Set E) // K.rank = 4},
-      (extremePoints ℝ (K₀.1 : Set E)).ncard = 6 := by
+      (extremePoints ℝ (K₀.val : Set E)).ncard = 6 := by
     by_contra hno
     simp only [not_exists] at hno
     have hle' := Finset.sum_le_sum (s := Finset.univ)
       fun (K : {K : Face (F : Set E) // K.rank = 4}) _ ↦ (show
-      (((extremePoints ℝ (K.1 : Set E)).ncard : ℤ) - 4) - 1 +
-          (if (extremePoints ℝ (K.1 : Set E)).ncard = 4 then 1 else 0) ≤ 0 by
+      (((extremePoints ℝ (K.val : Set E)).ncard : ℤ) - 4) - 1 +
+          (if (extremePoints ℝ (K.val : Set E)).ncard = 4 then 1 else 0) ≤ 0 by
         obtain ⟨h1, h2, -, -⟩ := hK K
         have := hno K
         split_ifs <;> omega)
     rw [hsum, Finset.sum_const_zero] at hle'
     omega
-  have h7 : Nat.card {C : Face (K₀.1 : Set E) // C.rank = 3} = 7 := by
+  have h7 : Nat.card {C : Face (K₀.val : Set E) // C.rank = 3} = 7 := by
     obtain ⟨-, -, -, h6⟩ := hK K₀
     have h6 := h6 hK₀
     by_contra h7
@@ -192,9 +194,10 @@ theorem CentralAt.joint_resource_of_four_le_facetSurplus {X : Set E}
       ⟨K₀, Finset.mem_univ _, by split_ifs <;> omega⟩
     rw [hsum, hD] at hlt'
     omega
-  obtain ⟨Q, hQ, hQ4⟩ := (K₀.1.isFaceOf.polytopeSet hFp).exists_square_of_natCard_twoFaces_eq_seven
-    (K₀.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K₀.2) hK₀ h7
-  have hM2 := hFp.card_le_two_of_complementary_of_square h4 h8 M hM hMM K₀.2 hK₀ hQ hQ4
+  obtain ⟨Q, hQ, hQ4⟩ :=
+      (K₀.val.isFaceOf.polytopeSet hFp).exists_square_of_natCard_twoFaces_eq_seven
+    (K₀.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K₀.property) hK₀ h7
+  have hM2 := hFp.card_le_two_of_complementary_of_square h4 h8 M hM hMM K₀.property hK₀ hQ hQ4
   omega
 
 end KalaiD5

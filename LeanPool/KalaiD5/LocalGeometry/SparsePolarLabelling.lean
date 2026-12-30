@@ -440,9 +440,10 @@ private theorem exists_syms_sparseFacets (hX : PolytopeSet X)
       fun G ↦ by rw [← image_faceLabels hσ.2.1 G, ncard_image_coe hσ.1]
     let f : {G : Face X // G.rank = 4 ∧ (extremePoints ℝ (G : Set E)).ncard = 5 ∧
         Nat.card {K : Face (G : Set E) // K.rank = 2} = 9} → F.filter (·.card = 5) :=
-      fun G ↦ ⟨faceLabels σ G.1, Finset.mem_filter.2 ⟨hmemF G.1 G.2.1
-        (one_mem_or_two_mem _ (labelAdm_faceLabels hX hTZ hσ G.2.1) ((hcard G.1).trans G.2.2.1)),
-        (hcard G.1).trans G.2.2.1⟩⟩
+      fun G ↦ ⟨faceLabels σ G.val, Finset.mem_filter.2 ⟨hmemF G.val G.property.1
+        (one_mem_or_two_mem _ (labelAdm_faceLabels hX hTZ hσ G.property.1)
+            ((hcard G.val).trans G.property.2.1)),
+        (hcard G.val).trans G.property.2.1⟩⟩
     have hf : Function.Injective f := fun G G' h ↦
       Subtype.ext (eq_of_faceLabels_eq hX hσ.2.1 (congrArg Subtype.val h))
     have := Nat.card_le_card_of_injective f hf

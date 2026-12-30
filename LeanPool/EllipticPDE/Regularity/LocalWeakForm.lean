@@ -252,7 +252,7 @@ theorem differentiated_weakForm_of_weakSolution {n : ℕ} (Op : FullEllipticOp (
     (restrictL2 (Ω := V) (extendL2 hΩm ((u : H1amb Ω) 0)))
     (fun i => restrictL2 (Ω := V) (extendL2 hΩm ((u : H1amb Ω) i.succ)))
     D2 (restrictL2 (Ω := V) (extendL2 hΩm f)) Df
-    (fun i => hasWeakDerivOn_of_hasWeakDeriv i (hasWeakDeriv_extendL2_of_mem_H01 hΩm i u.2))
+    (fun i => hasWeakDerivOn_of_hasWeakDeriv i (hasWeakDeriv_extendL2_of_mem_H01 hΩm i u.property))
     (fun i => hD2w ℓ i) (fun i j => hD2w j i) hf_Df
     (fun w hwc hwcs hwV => localWeakForm_of_fullBilin Op hΩm hVm hVΩ u f hu w hwc hwcs hwV)
     hφc hφcs hφV

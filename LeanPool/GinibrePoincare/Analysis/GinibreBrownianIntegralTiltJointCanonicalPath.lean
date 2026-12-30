@@ -71,11 +71,11 @@ def ginibreCanonicalJointHorizonPath {n : ℕ} (α : ℝ) (T : ℝ≥0)
     (p : {z : Configuration n // CollisionFree z} × GinibreContinuousNoise n) :
     C(Icc (0 : ℝ) (T : ℝ), Configuration n) :=
   ⟨fun t => ginibreDrivenGlobalPathElement α p t.val,
-    (ginibreDrivenGlobalPathElement α p).continuous.comp continuous_subtype_val⟩
+    (ginibreDrivenGlobalPathElement α p).continuous.comp continuous_subtypeVal⟩
 
 theorem ginibreCanonicalJointHorizonPath_measurable {n : ℕ} (hn : 0 < n) (α : ℝ) (T : ℝ≥0) :
     Measurable (ginibreCanonicalJointHorizonPath (n := n) α T) := by
-  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.property⟩⟩⟩
+  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.val_nonneg⟩⟩⟩
   apply ginibre_measurable_continuousMap_of_evaluations
   intro t
   exact (continuous_eval_const t.val).measurable.comp (ginibreDrivenGlobalPathElement_measurable hn
@@ -93,7 +93,7 @@ theorem ginibreCanonicalJointHorizonPath_apply_of_global {n : ℕ} (α : ℝ) (T
 
 @[simp] theorem ginibreCanonicalJointHorizonPath_initial {n : ℕ} (α : ℝ) (T : ℝ≥0)
     (p : {z : Configuration n // CollisionFree z} × GinibreContinuousNoise n) :
-    ginibreCanonicalJointHorizonPath α T p ⟨0, ⟨le_rfl, T.property⟩⟩=p.1.val := by
+    ginibreCanonicalJointHorizonPath α T p ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩=p.1.val := by
   classical
   by_cases hTop : ginibreDrivenMaximalLifetime n α p.2.val p.1.val=⊤
   · rw [ginibreCanonicalJointHorizonPath_apply_of_global α T p hTop]
@@ -148,7 +148,7 @@ theorem ginibreBrownian_original_joint_killed_compact_path_law {Ω : Type*}
       (⟨z, hz⟩, ginibreBrownianFullContinuousNoise n B α ω))).restrict
         (ginibreHamiltonianCompactSurvival n T R)=
     (P.withDensity (fun ω => ENNReal.ofReal (Real.exp (ginibreInteractionPotential n z)*
-      ginibreHamiltonianKilledOUActionWeight n α T R T.property
+      ginibreHamiltonianKilledOUActionWeight n α T R T.val_nonneg
         (ginibreHamiltonianOUReferenceHorizon n α z B T ω)))).map
           (ginibreHamiltonianOUReferenceHorizon n α z B T) := by
   rw [Measure.map_congr (ginibreCanonicalJointHorizonPath_ae_eq_compact hn α z hz B P hB hind T)]
@@ -165,7 +165,7 @@ theorem ginibreBrownian_original_joint_killed_compact_path_law_all_initial {Ω :
       (⟨z, hz⟩, ginibreBrownianFullContinuousNoise n B α ω))).restrict
         (ginibreHamiltonianCompactSurvival n T R)=
     (P.withDensity (fun ω => ENNReal.ofReal (Real.exp (ginibreInteractionPotential n z)*
-      ginibreHamiltonianKilledOUActionWeight n α T R T.property
+      ginibreHamiltonianKilledOUActionWeight n α T R T.val_nonneg
         (ginibreHamiltonianOUReferenceHorizon n α z B T ω)))).map
           (ginibreHamiltonianOUReferenceHorizon n α z B T) := by
   classical
@@ -185,12 +185,12 @@ theorem ginibreBrownian_original_joint_killed_compact_path_law_all_initial {Ω :
       (measurable_const.prodMk (ginibreBrownianFullContinuousNoise_measurable n B P hB α))
     have hXnot (ω : Ω) : X ω∉G := by
       intro h
-      have hh := h ⟨0, ⟨le_rfl, T.property⟩⟩
+      have hh := h ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩
       rw [ginibreCanonicalJointHorizonPath_initial] at hh
       exact hznot hh
     have hOnot (ω : Ω) : O ω∉G := by
       intro h
-      have hh := h ⟨0, ⟨le_rfl, T.property⟩⟩
+      have hh := h ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩
       change ginibreHamiltonianOUReferenceProcess n α z B (0 : ℝ).toNNReal
           ω∈ginibreHamiltonianOUSublevelDomain n R at hh
       simp only [Real.toNNReal_zero] at hh
@@ -202,7 +202,7 @@ theorem ginibreBrownian_original_joint_killed_compact_path_law_all_initial {Ω :
         exact iff_false_intro (hXnot ω)
       rw [Measure.restrict_map hXm hG, hpre, Measure.restrict_empty, Measure.map_zero]
     have hDensityZero : (fun ω => ENNReal.ofReal (Real.exp (ginibreInteractionPotential n z)*
-      ginibreHamiltonianKilledOUActionWeight n α T R T.property (O ω)))=0 := by
+      ginibreHamiltonianKilledOUActionWeight n α T R T.val_nonneg (O ω)))=0 := by
       funext ω
       have hm : O ω∉ginibreHamiltonianCompactSurvival n T R := hOnot ω
       simp only [ginibreHamiltonianKilledOUActionWeight, indicator_of_notMem hm, mul_zero,

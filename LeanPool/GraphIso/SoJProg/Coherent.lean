@@ -259,7 +259,7 @@ theorem min'_eq_minD {s : Finset ℕ} {a : ℕ} {l : List ℕ} (hs : s = (a :: l
   · exact Finset.le_min' _ _ _ fun y hy => minD_cons_le a l y (List.mem_toFinset.1 hy)
 
 theorem nonempty_toFinset_iff {l : List ℕ} : l.toFinset.Nonempty ↔ l ≠ [] := by
-  rw [Finset.nonempty_iff_ne_empty, Ne, List.toFinset_eq_empty_iff]
+  rw [← Finset.ne_empty_iff_nonempty, Ne, List.toFinset_eq_empty_iff]
 
 variable {f : ℕ → ℕ → ℕ} {c : Array ℕ}
 

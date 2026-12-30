@@ -317,7 +317,7 @@ private theorem exists_belt_of_three_le (hX : PolytopeSet X)
         Finset.mem_filter.2 ⟨Finset.mem_offDiag.2 ⟨hUPr hL, hUPr hL', hLL'⟩, hn⟩
       rw [hB] at this
       exact Finset.notMem_empty _ this
-    · obtain ⟨⟨K, K'⟩, hq⟩ := Finset.nonempty_iff_ne_empty.2 hB
+    · obtain ⟨⟨K, K'⟩, hq⟩ := Finset.ne_empty_iff_nonempty.1 hB
       obtain ⟨hq1, hn⟩ := Finset.mem_filter.1 hq
       obtain ⟨hK, hK', hKK'⟩ := Finset.mem_offDiag.1 hq1
       have hq' : (K', K) ∈ Bd :=

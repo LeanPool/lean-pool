@@ -102,7 +102,7 @@ theorem dyson_step (A B : Submodule k K)
         Submodule.map (ε : K →ₗ[k] K) A ⊓ B := by
       ext x
       simp only [A', Submodule.mem_map_equiv, Submodule.mem_inf, Submodule.mem_comap,
-        LinearEquiv.coe_coe]
+        LinearEquiv.coe_toLinearMap]
       rw [ε.apply_symm_apply]
     have hfinA' : Module.finrank k A' =
         Module.finrank k ↑(Submodule.map (ε : K →ₗ[k] K) A ⊓ B) := by

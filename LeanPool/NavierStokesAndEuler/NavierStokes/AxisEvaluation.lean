@@ -47,7 +47,7 @@ theorem polynomialJet_hasDerivAt (n k : ℕ) (Y : ℝ) :
 
 /-- Term, given by `polynomialJet n k p.1 * jet I (weight ε) A.1 n m p.2`. -/
 def term (I : Window) (ε : ℝ) (A : AxisSpace I ε) (k m n : ℕ) (p : ℝ × ℝ) : ℝ :=
-  polynomialJet n k p.1 * jet I (weight ε) A.1 n m p.2
+  polynomialJet n k p.1 * jet I (weight ε) A.val n m p.2
 
 /-- Mixed series, given by `∑' n : ℕ, term I ε A k m n p`. -/
 def mixedSeries (I : Window) (ε : ℝ) (A : AxisSpace I ε) (k m : ℕ) (p : ℝ × ℝ) : ℝ :=
@@ -107,7 +107,7 @@ theorem polynomialJet_bound {R Y : ℝ} (hR : 1 ≤ R) (hY : |Y| ≤ R) (n k : �
 theorem term_bound (I : Window) {ε R : ℝ} (hε : 0 < ε) (hR : 1 ≤ R)
     (A : AxisSpace I ε) (k m n : ℕ) {p : ℝ × ℝ} (hp : |p.1| ≤ R) :
     ‖term I ε A k m n p‖ ≤ majorant ε ‖A‖ R k m n := by
-  have hj : |jet I (weight ε) A.1 n m p.2| ≤ weight ε n m * ‖A‖ := by
+  have hj : |jet I (weight ε) A.val n m p.2| ≤ weight ε n m * ‖A‖ := by
     simpa only [abs_of_pos (weight_pos hε n m)] using abs_jet_le I (weight ε) A n m p.2
   rw [term, Real.norm_eq_abs, abs_mul]
   calc
@@ -144,7 +144,7 @@ theorem summable_term (I : Window) {ε R : ℝ} (hε : 0 < ε)
 theorem term_continuous (I : Window) (ε : ℝ) (A : AxisSpace I ε) (k m n : ℕ) :
     Continuous (term I ε A k m n) := by
   exact (continuous_const.mul (continuous_fst.pow (n - k))).mul
-    ((continuous_jet I (weight ε) A.1 n m).comp continuous_snd)
+    ((continuous_jet I (weight ε) A.val n m).comp continuous_snd)
 
 /-- Uniform convergence of every mixed derivative series on every strictly
 smaller closed radial interval, uniformly over the parameter interval. In
@@ -194,7 +194,7 @@ theorem term_hasFDerivAt (I : Window) (ε : ℝ) (A : AxisSpace I ε) (k m n : �
     (hasFDerivAt_fst (𝕜 := ℝ) (E := ℝ) (F := ℝ))
   have hη := (hasDerivAt_jet_interior I (weight ε) A n m hp).comp_hasFDerivAt p
     (hasFDerivAt_snd (𝕜 := ℝ) (E := ℝ) (F := ℝ))
-  change HasFDerivAt (fun x : ℝ × ℝ => polynomialJet n k x.1 * jet I (weight ε) A.1 n m x.2) _ p
+  change HasFDerivAt (fun x : ℝ × ℝ => polynomialJet n k x.1 * jet I (weight ε) A.val n m x.2) _ p
   convert! hy.mul hη using 1
   apply ContinuousLinearMap.ext
   intro v
@@ -331,7 +331,7 @@ theorem mixed_derivative_profile (I : Window) {ε : ℝ} (hε : 0 < ε)
     (hY : Y ∈ Ioo (-20 : ℝ) 20) (hη : η ∈ Ioo I.left I.right) :
     iteratedDeriv m (fun x => iteratedDeriv k (fun y => profile I ε A (y, x)) Y) η =
       ∑' n : ℕ, (n.descFactorial k : ℝ) * Y ^ (n - k) *
-        jet I (weight ε) A.1 n m η := by
+        jet I (weight ε) A.val n m η := by
   rw [← mixedSeries_zero]
   have heq :
       (fun x => iteratedDeriv k (fun y => mixedSeries I ε A 0 0 (y, x)) Y) =ᶠ[𝓝 η]
@@ -457,13 +457,13 @@ theorem profile_smooth_radius (I : Window) {ε R : ℝ} (hε : 0 < ε) (hR20 : R
 
 theorem coefficient_iteratedDeriv (I : Window) (ε : ℝ) (A : AxisSpace I ε)
     (n m : ℕ) {η : ℝ} (hη : η ∈ Ioo I.left I.right) :
-    iteratedDeriv m (coefficient I (weight ε) A n) η = jet I (weight ε) A.1 n m η := by
+    iteratedDeriv m (coefficient I (weight ε) A n) η = jet I (weight ε) A.val n m η := by
   induction m generalizing η with
   | zero => rfl
   | succ m ih =>
       rw [iteratedDeriv_succ]
       have heq : iteratedDeriv m (coefficient I (weight ε) A n) =ᶠ[𝓝 η]
-          jet I (weight ε) A.1 n m := by
+          jet I (weight ε) A.val n m := by
         filter_upwards [Ioo_mem_nhds hη.1 hη.2] with x hx
         exact ih hx
       rw [heq.deriv_eq, (hasDerivAt_jet_interior I (weight ε) A n m hη).deriv]

@@ -596,7 +596,7 @@ private theorem sum_fin_seven_sq_le_fortynine_sum_sq (a : Fin 7 → ℝ≥0∞) 
     exact Finset.single_le_sum
       (fun i _ ↦ (bot_le : (0 : ℝ≥0∞) ≤ (a i) ^ 2)) hr
   calc
-    (∑ r : Fin 7, a r) ^ 2 ≤ (7 * m) ^ 2 := pow_le_pow_left' hsum 2
+    (∑ r : Fin 7, a r) ^ 2 ≤ (7 * m) ^ 2 := pow_le_pow_left hsum 2
     _ = 49 * m ^ 2 := by ring
     _ ≤ 49 * ∑ r : Fin 7, (a r) ^ 2 := mul_le_mul' le_rfl hmaxsq
 
@@ -732,7 +732,7 @@ theorem offsetTailMaximalOn_sq_lintegral_le_root
           (directResidueOutput S A scale (f : ℝ → ℂ) r s) x) ^ 2 := by
       apply lintegral_mono
       intro x
-      exact pow_le_pow_left'
+      exact pow_le_pow_left
         (offsetTailMaximalOn_le_sum_seven_tailMax_of_geometry
           S A scale (f : ℝ → ℂ) ell₀ s N x hA hscale hnonneg hbound) 2
     _ ≤ 1372 *

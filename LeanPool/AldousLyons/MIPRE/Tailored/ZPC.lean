@@ -46,14 +46,14 @@ open Cost Finset
 section Answers
 
 /-- The first `L` bits of an answer, as a vector. -/
-def bitVec {T : ℕ} (L : ℕ) (a : Verifier.Answers T) : Fin L → Bool := fun i => a.1.getD i false
+def bitVec {T : ℕ} (L : ℕ) (a : Verifier.Answers T) : Fin L → Bool := fun i => a.val.getD i false
 
 /-- A vector of length at most `T`, as an answer. -/
 def ofVec {T L : ℕ} (hL : L ≤ T) (v : Fin L → Bool) : Verifier.Answers T :=
   ⟨List.ofFn v, by simpa using hL⟩
 
-theorem ofFn_bitVec {T L : ℕ} (a : Verifier.Answers T) (h : a.1.length = L) :
-    List.ofFn (bitVec L a) = a.1 := by
+theorem ofFn_bitVec {T L : ℕ} (a : Verifier.Answers T) (h : a.val.length = L) :
+    List.ofFn (bitVec L a) = a.val := by
   apply List.ext_getElem (by simp [h])
   intro i h1 h2
   simp [bitVec, h2]
@@ -69,16 +69,16 @@ theorem ofVec_injective {T L : ℕ} (hL : L ≤ T) : Function.Injective (ofVec (
 /-- **Summing over the answers of length `L`** is summing over the vectors of length `L`. -/
 theorem sum_answers_ite {M : Type*} [AddCommMonoid M] {L T : ℕ} (hL : L ≤ T)
     (g : (Fin L → Bool) → M) :
-    ∑ a : Verifier.Answers T, (if a.1.length = L then g (bitVec L a) else 0) = ∑ v, g v := by
+    ∑ a : Verifier.Answers T, (if a.val.length = L then g (bitVec L a) else 0) = ∑ v, g v := by
   classical
-  calc ∑ a : Verifier.Answers T, (if a.1.length = L then g (bitVec L a) else 0)
-      = ∑ a ∈ univ.image (ofVec hL), (if a.1.length = L then g (bitVec L a) else 0) := by
+  calc ∑ a : Verifier.Answers T, (if a.val.length = L then g (bitVec L a) else 0)
+      = ∑ a ∈ univ.image (ofVec hL), (if a.val.length = L then g (bitVec L a) else 0) := by
         refine (Finset.sum_subset (Finset.subset_univ _) fun a _ ha => ?_).symm
         split_ifs with hlen
         · refine absurd (Finset.mem_image.2 ⟨bitVec L a, Finset.mem_univ _, ?_⟩) ha
           exact Subtype.ext (ofFn_bitVec a hlen)
         · rfl
-    _ = ∑ v, (if (ofVec hL v).1.length = L then g (bitVec L (ofVec hL v)) else 0) :=
+    _ = ∑ v, (if (ofVec hL v).val.length = L then g (bitVec L (ofVec hL v)) else 0) :=
         Finset.sum_image fun _ _ _ _ h => ofVec_injective hL h
     _ = ∑ v, g v := Finset.sum_congr rfl fun v _ => by
         rw [ite_eq_left (by simp [ofVec]), bitVec_ofVec]
@@ -228,7 +228,7 @@ theorem dotBit_of_obsChar {x y : X} (hxy : 0 < G.μ x y) {a α : Fin (G.len x) �
 the length of the answers at `x`, and zero otherwise. -/
 noncomputable def ansProj (T : ℕ) (x : X) (a : Verifier.Answers T) :
     Matrix (Fin S.m) (Fin S.m) ℂ :=
-  if a.1.length = G.len x then S.proj x (bitVec (G.len x) a) else 0
+  if a.val.length = G.len x then S.proj x (bitVec (G.len x) a) else 0
 
 theorem isPVMIn_ansProj {T : ℕ} (x : X) (hT : G.len x ≤ T) : IsPVMIn (S.ansProj T x) where
   star_eq a := by
@@ -290,25 +290,25 @@ theorem value_toSync (S : PermStrategy G.doubled) : S.toSync.value = S.value := 
   have hterm : ∀ (a b : Verifier.Answers G.maxLen),
       G.toGame.doubled.μ p q * (if G.toGame.doubled.D p q a b then 1 else 0) *
         ((S.toSync.P.M p a * S.toSync.P.M q b).trace.re / (S.toSync.d : ℝ)) =
-      if a.1.length = G.doubled.len p then
-        (if b.1.length = G.doubled.len q then F (bitVec _ a) (bitVec _ b) else 0) else 0 := by
+      if a.val.length = G.doubled.len p then
+        (if b.val.length = G.doubled.len q then F (bitVec _ a) (bitVec _ b) else 0) else 0 := by
     intro a b
     change G.toGame.doubled.μ p q * (if G.toGame.doubled.D p q a b then 1 else 0) *
         ((S.ansProj _ p a * S.ansProj _ q b).trace.re / (S.m : ℝ)) = _
     unfold ansProj
-    by_cases ha : a.1.length = G.doubled.len p
-    · by_cases hb : b.1.length = G.doubled.len q
+    by_cases ha : a.val.length = G.doubled.len p
+    · by_cases hb : b.val.length = G.doubled.len q
       · simp only [ha, hb, ite_true]
         rw [hF]
         dsimp only
         rw [ofFn_bitVec a ha, ofFn_bitVec b hb]
         by_cases hpq : p.1 = false ∧ q.1 = true
-        · have hD : G.toGame.doubled.D p q a b = decide (G.doubled.Accepts p q a.1 b.1) := by
+        · have hD : G.toGame.doubled.D p q a b = decide (G.doubled.Accepts p q a.val b.val) := by
             change (if p.1 = false ∧ q.1 = true then G.toGame.D p.2 q.2 a b else false) = _
             rw [ite_eq_left hpq]
             rfl
           rw [hD]
-          by_cases hacc : G.doubled.Accepts p q a.1 b.1
+          by_cases hacc : G.doubled.Accepts p q a.val b.val
           · simp only [hacc, decide_true, ite_true]
             rfl
           · simp only [hacc, decide_false, Bool.false_eq_true, ite_false, mul_zero, zero_mul]
@@ -320,9 +320,9 @@ theorem value_toSync (S : PermStrategy G.doubled) : S.toSync.value = S.value := 
     · simp only [ha, ite_false, zero_mul, Matrix.trace_zero, Complex.zero_re, zero_div, mul_zero]
   simp_rw [hterm]
   have hinner : ∀ a : Verifier.Answers G.maxLen,
-      (∑ b : Verifier.Answers G.maxLen, if a.1.length = G.doubled.len p then
-        (if b.1.length = G.doubled.len q then F (bitVec _ a) (bitVec _ b) else 0) else 0) =
-      if a.1.length = G.doubled.len p then ∑ w, F (bitVec _ a) w else 0 := by
+      (∑ b : Verifier.Answers G.maxLen, if a.val.length = G.doubled.len p then
+        (if b.val.length = G.doubled.len q then F (bitVec _ a) (bitVec _ b) else 0) else 0) =
+      if a.val.length = G.doubled.len p then ∑ w, F (bitVec _ a) w else 0 := by
     intro a
     split_ifs with ha
     · exact sum_answers_ite (L := G.doubled.len q) (G.len_le_maxLen q.2) _

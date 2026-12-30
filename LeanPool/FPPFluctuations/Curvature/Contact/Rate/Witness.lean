@@ -162,7 +162,7 @@ theorem eventually_rate_witness_of_rateFlat (F : Measure ℝ≥0) [IsProbability
     (K a : ℝ) (ha : 0 < a) (haK : a < K) (hR : RateFlat P μ K)
     (aMax M ξ : ℝ) (haMax : 0 < aMax) (hM : 1 ≤ M) (hξ : 0 < ξ) :
     ∃ h₀ : ℝ, ∀ h : ℝ, h₀ ≤ h → ∀ k : ℤ, |k| ≤ 1 → ∀ z : {z : Vertex 1 // z ≠ 0},
-      corRadius k z.1 = ⌈h ^ ξ * h⌉₊ →
+      corRadius k z.val = ⌈h ^ ξ * h⌉₊ →
       ∃ τ ∈ Ioo 0 aMax,
         corRate P μ k z τ = ((Real.log h ^ (-a) * h / ⌈h ^ ξ * h⌉₊ : ℝ) : EReal) ∧
         ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ τ →

@@ -42,7 +42,7 @@ noncomputable def parahoricEigenspace f (c : _ → ℂ) := levelSpace ρ.ρ proI
 /-- For smooth ρ, a uniformiser ϖ and any function χ, the pro-p Iwahori Hecke operator of
 diag(ϖ,1,…,1) preserves the pro-p Iwahori fixed vectors on which each integral k fixing the
 first coordinate line modulo ϖ acts by χ of its top left entry. -/
-lemma heckeCoset_mem_parahoricEigenspace {ϖ : (LocField w)ˣ} (hϖ : v ϖ.1 =
+lemma heckeCoset_mem_parahoricEigenspace {ϖ : (LocField w)ˣ} (hϖ : v ϖ.val =
   exp (-1)) {χ} : let t := diagGL (mulSingle 0 ϖ)
   parahoricEigenspace ρ (min 1) (χ ∘ (· 0 0)) ∈ (heckeCoset ρ.ρ proIwahori t).invtSubmodule := by
   intro t y ⟨h₀, (hy : ∀ k, _)⟩
@@ -52,7 +52,8 @@ lemma heckeCoset_mem_parahoricEigenspace {ϖ : (LocField w)ˣ} (hϖ : v ϖ.1 =
     (isClosed_of_isOpen _ (isOpen_of_mem_nhds _ (IsSmoothRep.eventually_fixed y)))).compactSpace
   have D k (hk : k ∈ blockParahoric _) : ρ k (compactMean _ S (ρ t y)) = compactMean _ proIwahori (ρ
     t (ρ k y)) := .trans (compactMean_eq_self _ fun g ↦ by simpa using (apply_compactMean (H := S)
-    ⟨(blockParahoric _).mul_mem (mul_mem (inv_mem hk) (proIwahori_le_blockParahoric (by omega) g.2))
+    ⟨(blockParahoric _).mul_mem (mul_mem (inv_mem hk) (proIwahori_le_blockParahoric (by
+    omega) g.property))
     hk, show ρ _ y = y by simp; simp_all⟩ _)).symm <| map_compactMean_of_const (_ ∘ₗ _) fun g ⟨h,
     (_ : ρ g y = y)⟩ ↦ (exists_clear_first_row (mul_mem hk h)).elim
     -- conjugation by `t` keeps the action on `y` of an element with cleared first row

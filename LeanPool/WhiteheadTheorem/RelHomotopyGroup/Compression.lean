@@ -37,12 +37,15 @@ lemma compression_criterion_1 (f : RelGenLoop (n + 1) X A a) (g : C(I^Fin (n + 1
     let R := Cube.strongDeformRetrToBoundaryJar n
     let g_bd : ∀ y ∈ ∂I^(n+1), g y = f.val y :=
       fun y hy ↦ (H.map_one_left y).symm.trans (H.prop' 1 y hy)
-    { toContinuousMap := (ContinuousMap.Homotopy.refl g).comp R.H.toHomotopy
-      map_zero_left y := by simp [RelGenLoop.ofHomotopyRel]
+    { toContinuousMap := ((ContinuousMap.Homotopy.refl g).comp R.H.toHomotopy).toContinuousMap
+      map_zero_left y := by
+        simp only [toFun_eq_coe, Homotopy.coe_toContinuousMap, Homotopy.apply_zero,
+          comp_apply, id_apply]
+        rfl
       map_one_left y := by
-        unfold RelGenLoop.const
-        simp only [id_apply, Homotopy.apply_one, comp_apply,
-          ContinuousMap.const_apply]
+        simp only [id_apply, toFun_eq_coe, Homotopy.coe_toContinuousMap,
+          Homotopy.apply_one, comp_apply]
+        change g (R.r y) = ↑a
         have r_y_in_jar : R.r y ∈ ⊔I^(n+1) := Set.range_subset_iff.mp R.r_range y
         have r_y_in_bd : R.r y ∈ ∂I^(n+1) := Cube.boundaryJar_subset_boundary (n+1) r_y_in_jar
         rw [g_bd (R.r y) r_y_in_bd, f.property.right (R.r y) r_y_in_jar]
@@ -56,7 +59,7 @@ lemma compression_criterion_1 (f : RelGenLoop (n + 1) X A a) (g : C(I^Fin (n + 1
 
 /-- Same as `compression_criterion_1`, except that the codomain of `g` is explicitly `A`. -/
 lemma compression_criterion_1_subtype (f : RelGenLoop (n + 1) X A a) (g : C(I^Fin (n + 1), A))
-    (H : ContinuousMap.HomotopyRel f ⟨Subtype.val ∘ g, g.continuous.subtype_val⟩ (∂I^(n + 1))) :
+    (H : ContinuousMap.HomotopyRel f ⟨Subtype.val ∘ g, g.continuous.subtypeVal⟩ (∂I^(n + 1))) :
     ⟦f⟧ = (⟦RelGenLoop.const⟧ : π_rel (n + 1) X A a) := by
   refine compression_criterion_1 n X A a f _ ?_ H
   intro x
@@ -81,8 +84,8 @@ lemma compression_criterion_2
       rcases Cube.mem_boundaryJar_iff_splitAtLast.mp hy with h_bot | h_side
       · change (Nonempty.some H).toFun
           ⟨(Cube.splitAtLast y).fst, (Cube.splitAtLast y).snd⟩ ∈ A
-        rw [h_bot, H.some.map_zero_left (Cube.splitAtLast y).snd, RelGenLoop.const]
-        simp only [ContinuousMap.const_apply, Subtype.coe_prop]
+        rw [h_bot, H.some.map_zero_left (Cube.splitAtLast y).snd]
+        exact Subtype.coe_prop a
       · exact H.some.prop' (Cube.splitAtLast y).fst |>.left _ h_side
     exact this (R.r <| Cube.inclToTop y) <| R.r_range <| Set.mem_range_self _
   · exact Nonempty.intro <|
@@ -111,7 +114,7 @@ lemma compression_criterion_2
 lemma compression_criterion_2_subtype
     (f : RelGenLoop n X A a) (fz : ⟦f⟧ = (⟦RelGenLoop.const⟧ : π_rel n X A a)) :
     ∃ g : C(I^ Fin n, A), ContinuousMap.HomotopicRel f
-      ⟨Subtype.val ∘ g, g.continuous.subtype_val⟩ (∂I^n) := by
+      ⟨Subtype.val ∘ g, g.continuous.subtypeVal⟩ (∂I^n) := by
   have ⟨g', ⟨hg', H'⟩⟩ := compression_criterion_2 n X A a f fz
   use ⟨fun y ↦ ⟨g' y, hg' (Set.mem_range_self y)⟩, Continuous.subtype_mk g'.continuous _⟩
   exact H'

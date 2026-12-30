@@ -112,10 +112,11 @@ theorem eq_sum_range {P : MvPolynomial (Fin 2) R} (hP : P ∈ BinaryForm R n) :
   simp only [MvPolynomial.coeff_monomial]
   by_cases hd : d.degree = n
   · obtain ⟨j, hj, rfl⟩ := (degree_eq_iff d).mp hd
-    rw [Finset.sum_eq_single j (fun i hi hne => ite_eq_right fun h => hne (expo_injOn hi hj h)) (fun
-      h => (h hj).elim),
-      ite_eq_left rfl]
-  · rw [Finset.sum_eq_zero fun i hi => ite_eq_right fun h => hd ((degree_eq_iff d).mpr ⟨i, hi, h⟩)]
+    rw [Finset.sum_eq_single j
+      (fun i hi hne => ite_eq_right fun h => hne (expo_injOn hi hj h.symm))
+      (fun h => (h hj).elim), ite_eq_left rfl]
+  · rw [Finset.sum_eq_zero fun i hi => ite_eq_right fun h =>
+      hd ((degree_eq_iff d).mpr ⟨i, hi, h.symm⟩)]
     exact ((MvPolynomial.mem_homogeneousSubmodule n P).mp hP).coeff_eq_zero hd
 
 noncomputable def dehom : MvPolynomial (Fin 2) R →ₐ[R] R[X] := MvPolynomial.aeval ![1, Polynomial.X]
@@ -220,7 +221,7 @@ theorem SolMain.A2 {R : Type*} [CommRing R] [IsDomain R] (n : ℕ) {h : ℤ}
     (P : MvPolynomial (Fin 2) R) :=
     by
     rw [← dehom_binarySubst_T_zpow, hsub]
-  have hconst := eq_C_of_comp_X_add_C_eq (natDegree_dehom_le P.2) hh hn hq
+  have hconst := eq_C_of_comp_X_add_C_eq (natDegree_dehom_le P.property) hh hn hq
   refine ⟨AddMonoidAlgebra.coeff (P : MvPolynomial (Fin 2) R) (expo n 0), ?_⟩
   have hcoeff : ∀ j ∈ Finset.range (n + 1), j ≠ 0 → AddMonoidAlgebra.coeff (P : MvPolynomial (Fin 2)
     R) (expo n j) = 0 :=
@@ -228,8 +229,8 @@ theorem SolMain.A2 {R : Type*} [CommRing R] [IsDomain R] (n : ℕ) {h : ℤ}
     intro j hj hj0
     have := congrArg (fun r : R[X] => r.coeff j) hconst
     simp only [Polynomial.coeff_C, ite_eq_right hj0] at this
-    rwa [coeff_dehom P.2, ite_eq_left hj] at this
-  conv_lhs => rw [eq_sum_range P.2]
+    rwa [coeff_dehom P.property, ite_eq_left hj] at this
+  conv_lhs => rw [eq_sum_range P.property]
   rw [Finset.sum_eq_single 0 (fun j hj hj0 => by rw [hcoeff j hj hj0,
     map_zero]) (fun h0 => (h0 (by simp)).elim)]
   rw [expo, Nat.sub_zero, Finsupp.single_zero, add_zero, ← MvPolynomial.C_mul_X_pow_eq_monomial,

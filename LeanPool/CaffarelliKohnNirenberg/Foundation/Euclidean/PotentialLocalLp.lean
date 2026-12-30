@@ -155,7 +155,7 @@ theorem pressureNewtonianPotential_memLp_ball
   have hkernel : MemLp (truncatedNewtonianPotentialKernel (R + ρ))
       (ENNReal.ofReal (6 / 5 : ℝ)) volume :=
     truncatedNewtonianPotentialKernel_memLp hRρ (by norm_num) (by norm_num)
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (by norm_num)).ne']
   refine lt_of_le_of_lt
     (pressureNewtonianPotential_eLpNorm_three_halves_restrict_ball_le hGmeas hGzero) ?_
   exact ENNReal.mul_lt_top hG.eLpNorm_lt_top hkernel.eLpNorm_lt_top
@@ -172,7 +172,7 @@ theorem pressureNewtonianDerivativePotential_memLp_ball
   have hkernel : MemLp (truncatedNewtonianDerivative (R + ρ) i)
       (ENNReal.ofReal (6 / 5 : ℝ)) volume :=
     truncatedNewtonianDerivative_memLp_of_lt_three_halves hRρ (by norm_num) (by norm_num) i
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (by norm_num)).ne']
   refine lt_of_le_of_lt
     (pressureNewtonianDerivativePotential_eLpNorm_three_halves_restrict_ball_le
       i hR hρ hGmeas hG hGzero) ?_

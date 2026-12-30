@@ -52,8 +52,7 @@ theorem polyWindow_card_le {h n : ℝ} (hh : 0 < h) (hn : 1 ≤ n) :
     _ = _ := by
       have hPow : n * v = n ^ ((19 : ℝ) / 10) := by
         dsimp only [v]
-        conv_lhs => congr; rw [← Real.rpow_one n]
-        rw [← Real.rpow_add hn0]
+        rw [← Real.rpow_one_add' hn0.le (by norm_num)]
         norm_num
       rw [← hPow]
       ring

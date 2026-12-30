@@ -282,7 +282,7 @@ theorem normalizedFluctuationSelf_one_sandwich (d : ℕ) (hd : 2 ≤ d) (γ : �
     rw [normalizedFluctuation, hcell]
   rw [hSelfEq]
   set Cb := coarseBlock (HighContrast.adaptedCell (1 : Mat d) j) a with hCbdef
-  have hCbSym : IsSymmetricBlockMat Cb := isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1)
+  have hCbSym : IsSymmetricBlockMat Cb := isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val)
   have hCbPosDef : Book.Ch02.BlockPosDef Cb := by
     have h0 := Annealed.blockPosDef_coarseBlock_adapted (1 : Mat d) (Geometry.isUnit_one_grid d)
       j 0 a

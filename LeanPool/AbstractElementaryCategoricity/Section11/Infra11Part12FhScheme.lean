@@ -42,7 +42,7 @@ theorem infra_11_12_fh_scheme (K : AbstractElementaryClass.{u}) (S : SystemShape
   have hEe : EligibleSubclass W.eligible T79 := EligibleSubclass.trans hE hTe
   refine ⟨T79, hE, ⟨hEe.1, hEe.2.1⟩, ?_⟩
   intro μ hμ X Y sf hsf ι d hι
-  have hfin : Finite ι := Cardinal.lt_aleph0_iff_finite.mp hι
+  have hfin : Finite ι := Cardinal.mk_lt_aleph0_iff.mp hι
   let p : TupleOver K S W (hEe.1 hμ) X :=
     asTuple (W := W) sf hsf (fun i => (Gd.F Y).occOf (d i).1 (d i).2)
   obtain ⟨Z, sz, hsz, b, hAll, hGal⟩ := (h79 μ hμ X p).1 rfl hfin

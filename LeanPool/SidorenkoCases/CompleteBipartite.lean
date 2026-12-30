@@ -66,12 +66,12 @@ theorem proved (s t : ℕ)
       { toFun := fun h => ⟨fun i => h (.inl i),
             fun j => ⟨h (.inr j), fun i => h.map_adj (by simp [completeBipartiteGraph_adj])⟩⟩
         invFun := fun ⟨f, g⟩ =>
-          { toFun := Sum.elim f (fun j => (g j).1)
+          { toFun := Sum.elim f (fun j => (g j).val)
             map_rel' := by
               rintro (i | j) (a | b) h
               · simp [completeBipartiteGraph_adj] at h
-              · exact ((g b).2 i).symm
-              · exact (g j).2 a
+              · exact ((g b).property i).symm
+              · exact (g j).property a
               · simp [completeBipartiteGraph_adj] at h }
         left_inv := by
           intro h
@@ -82,8 +82,8 @@ theorem proved (s t : ℕ)
     simp [Nat.card_eq_fintype_card, c]
   have swap : (∑ f : Fin s → W, c f) = ∑ w : W, G.degree w ^ s := by
     let e : (Σ f : Fin s → W, C f) ≃ Σ w : W, Fin s → G.neighborSet w :=
-      { toFun := fun ⟨f, w⟩ => ⟨w.1, fun i => ⟨f i, w.2 i⟩⟩
-        invFun := fun ⟨w, g⟩ => ⟨fun i => (g i).1, ⟨w, fun i => (g i).2⟩⟩
+      { toFun := fun ⟨f, w⟩ => ⟨w.val, fun i => ⟨f i, w.property i⟩⟩
+        invFun := fun ⟨w, g⟩ => ⟨fun i => (g i).val, ⟨w, fun i => (g i).property⟩⟩
         left_inv := by rintro ⟨f, w⟩; rfl
         right_inv := by rintro ⟨w, g⟩; rfl }
     simpa only [Fintype.card_sigma, Fintype.card_fun, card_neighborSet_eq_degree,

@@ -265,7 +265,7 @@ theorem onePointStepanovGrid_order
   rw [finiteExtensionPrincipalDivisor_mul K L _ _
       (hf ij.1) (pow_ne_zero s (hg ij.2)),
     finiteExtensionPrincipalDivisor_pow K L _ (hg ij.2) s]
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul,
+  simp only [add_apply, smul_apply, nsmul_eq_mul,
     hfOrder, hgOrder, onePointStepanovMixedOrder]
   push_cast
   ring

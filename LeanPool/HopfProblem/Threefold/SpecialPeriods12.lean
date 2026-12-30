@@ -139,8 +139,8 @@ private def ManifoldAtlasTransport.chartedSpace {H M N : Type*} [TopologicalSpac
     [TopologicalSpace M] [TopologicalSpace N] [ChartedSpace H M] (h : M ≃ₜ N) : ChartedSpace H N
     where
   atlas :=
-    (fun e : OpenPartialHomeomorph M H => e.lift_openEmbedding h.isOpenEmbedding) '' atlas H M
-  chartAt y := (chartAt H (h.symm y)).lift_openEmbedding h.isOpenEmbedding
+    (fun e : OpenPartialHomeomorph M H => e.liftOpenEmbedding h.isOpenEmbedding) '' atlas H M
+  chartAt y := (chartAt H (h.symm y)).liftOpenEmbedding h.isOpenEmbedding
   mem_chart_source y := ⟨h.symm y, mem_chart_source H (h.symm y), h.apply_symm_apply y⟩
   chart_mem_atlas y := ⟨chartAt H (h.symm y), chart_mem_atlas H (h.symm y), rfl⟩
 
@@ -148,10 +148,10 @@ public
 theorem
     ManifoldAtlasTransport.transition_eq {H M N : Type*} [TopologicalSpace H] [Nonempty H]
     [TopologicalSpace M] [TopologicalSpace N] (h : M ≃ₜ N) (e e' : OpenPartialHomeomorph M H) :
-    (e.lift_openEmbedding h.isOpenEmbedding).symm.trans
-        (e'.lift_openEmbedding h.isOpenEmbedding) =
+    (e.liftOpenEmbedding h.isOpenEmbedding).symm.trans
+        (e'.liftOpenEmbedding h.isOpenEmbedding) =
       e.symm.trans e' :=
-  e.lift_openEmbedding_trans e' h.isOpenEmbedding
+  e.liftOpenEmbedding_symm_trans e' h.isOpenEmbedding
 
 private theorem ManifoldAtlasTransport.isManifold {H M N : Type*} [TopologicalSpace H] [Nonempty H]
     [TopologicalSpace M] [TopologicalSpace N] [ChartedSpace H M] {𝕜 E : Type*}

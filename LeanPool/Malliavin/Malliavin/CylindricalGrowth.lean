@@ -576,7 +576,7 @@ theorem abs_pow_le_exp_mul_abs (x : ℝ) {i n : ℕ} (hi : i ≤ n) :
   calc |x| ^ i ≤ Real.exp |x| ^ i := by
         gcongr
         exact (le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp |x|)
-    _ = Real.exp (i * |x|) := by rw [← Real.exp_nat_mul]
+    _ = Real.exp (i * |x|) := by rw [← Real.exp_natCast_mul]
     _ ≤ Real.exp (n * |x|) := by
         gcongr
 

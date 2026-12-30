@@ -98,8 +98,8 @@ theorem bakryBrownianDyadicLevel_norm_le (n : ℕ) (x : Fin (2 ^ n) → ℝ)
     ‖bakryBrownianDyadicLevel n x‖ ≤ (1 / Real.sqrt 2)^n * A / 2 := by
   apply (ContinuousMap.norm_le _ (by positivity)).mpr
   intro t
-  simp only [bakryBrownianDyadicLevel, ContinuousMap.smul_apply,
-    ContinuousMap.sum_apply, smul_eq_mul]
+  simp only [bakryBrownianDyadicLevel, smul_apply,
+    sum_apply, smul_eq_mul]
   change ‖(1 / Real.sqrt 2)^n * ∑ k, x k * bakryBrownianDyadicTent n k t‖ ≤ _
   rw [norm_mul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
   have hs : |∑ k, x k * bakryBrownianDyadicTent n k t| ≤ A/2 := by

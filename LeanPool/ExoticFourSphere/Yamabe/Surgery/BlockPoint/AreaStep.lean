@@ -53,7 +53,7 @@ private theorem area_turn (s : Sector) (x : CornerCoord) :
       (s.edge.sign : ℝ) • productArea Cyl.area Cyl.area := by
   apply ext_pair
   intro u v
-  rw [pull_pair, tangent_turn, tangent_turn, ContinuousAlternatingMap.smul_apply]
+  rw [pull_pair, tangent_turn, tangent_turn, smul_apply]
   simp only [prod_pair, cyl_pair, smul_eq_mul]
   ring
 

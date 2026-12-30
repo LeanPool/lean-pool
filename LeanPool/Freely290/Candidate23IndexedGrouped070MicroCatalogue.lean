@@ -31,11 +31,10 @@ def candidate23IndexedGrouped070MicroBasis : Fin 8 → BinaryWindowBasis :=
     sharedBinaryWindowBasisR64, sharedBinaryWindowBasisR16, sharedBinaryWindowBasisR16,
     sharedBinaryWindowBasisR16, sharedBinaryWindowBasisR16]
 
-/-- The candidate 23 indexed grouped 070 micro entry data used in the quadratic-form certificates.
--/
-def candidate23IndexedGrouped070MicroEntry (r : Fin 65) :
-    IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963 :=
-  (#[⟨0, (5, 4, 43), 12, 0, ⟨-2, -6, -1, -11, 5, 19, 31⟩, 2, 476, 7,
+/-- Chunk 0 of the table `candidate23IndexedGrouped070MicroEntry`. -/
+def candidate23IndexedGrouped070MicroEntryChunk0 :
+    List (IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963) :=
+  [⟨0, (5, 4, 43), 12, 0, ⟨-2, -6, -1, -11, 5, 19, 31⟩, 2, 476, 7,
             [(0, 0), (-4, 3), (-1, 1), (-2, 1), (-2, 2), (-7, 5), (-6, 5), (-11, 8)], []⟩,
           ⟨4, (1, 9, 31), 24, 1, ⟨-2, -10, -1, -6, 5, 7, 31⟩, 1, 153, 6,
             [(0, 0), (1, 2), (2, 3), (0, 1), (1, 0), (0, 2)], []⟩,
@@ -151,8 +150,12 @@ def candidate23IndexedGrouped070MicroEntry (r : Fin 65) :
           ⟨128, (2, 12, 43), 509, 4, ⟨-2, -9, -1, -3, 5, 19, 31⟩, 3, 3220, 10,
             [(0, 0), (1, 0), (-1, 1), (-2, 1), (0, 1), (2, 0), (-2, 2), (-3, 1), (-3, 2),
               (1, 1), (-1, 2), (3, 0), (-4, 1)],
-            []⟩,
-          ⟨129, (2, 8, 32), 513, 18, ⟨-2, -9, -1, -7, 5, 8, 31⟩, 3, 3725, 10,
+            []⟩]
+
+/-- Chunk 1 of the table `candidate23IndexedGrouped070MicroEntry`. -/
+def candidate23IndexedGrouped070MicroEntryChunk1 :
+    List (IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963) :=
+  [⟨129, (2, 8, 32), 513, 18, ⟨-2, -9, -1, -7, 5, 8, 31⟩, 3, 3725, 10,
             [(0, 0), (1, 0), (0, 1), (1, 1), (-1, 1), (2, 1), (2, 0), (1, 2), (0, 2),
               (2, 2), (-2, 1), (-1, 2), (3, 0), (0, 3)],
             []⟩,
@@ -267,7 +270,15 @@ def candidate23IndexedGrouped070MicroEntry (r : Fin 65) :
           ⟨395, (3, 13, 27), 1556, 11, ⟨-2, -8, -1, -2, 5, 3, 31⟩, 3, 4067, 10,
             [(0, 0), (1, 0), (1, 1), (0, 1), (2, 0), (2, 1), (-1, 1), (3, 1), (3, 0),
               (-2, 1), (1, 2), (3, 2)],
-            []⟩] :
+            []⟩]
+
+/-- The candidate 23 indexed grouped 070 micro entry data used in the quadratic-form certificates.
+-/
+def candidate23IndexedGrouped070MicroEntry (r : Fin 65) :
+    IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963 :=
+    (
+        (candidate23IndexedGrouped070MicroEntryChunk0 ++
+          candidate23IndexedGrouped070MicroEntryChunk1).toArray :
         Array (IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963)).getD
     r.val
     ⟨0, (5, 4, 43), 12, 0, ⟨-2, -6, -1, -11, 5, 19, 31⟩, 2, 476, 7,

@@ -40,8 +40,7 @@ private theorem lps_mixed_prod_memLp {f g : Vec3 → ℝ} {p q r : ℝ}
 /-- The advective cross terms reduce to the relative convection form for a
 finite Serrin pair. The proof uses only the integrable products
 `|u||v||Du|`, `|u|²|Du|`, and `|v||u||Du|` (`lem:lps-comparison`). -/
-theorem lps_slice_relative_cancellation
-    {s : ℝ} (hs : 3 < s)
+theorem lps_slice_relative_cancellation {s : ℝ} (hs : 3 < s)
     {u v : Vec3 → Vec3} {Du Dv : Vec3 → Fin 3 → Vec3}
     (hu : SerrinSlice u Du)
     (huS : MemLp u (ENNReal.ofReal s) volume)
@@ -182,12 +181,8 @@ theorem lps_slice_relative_cancellation
     fun x =>
       (∑ k : Fin 3, ∑ j : Fin 3,
         u x j * (Dv x k j * u x k + v x k * Du x k j)) +
-      (1 / 2 : ℝ) *
-        (∑ k : Fin 3, ∑ j : Fin 3,
-          v x j * (Du x k j * u x k + u x k * Du x k j)) -
-      (1 / 2 : ℝ) *
-        ∑ k : Fin 3, ∑ j : Fin 3,
-          u x j * (Du x k j * u x k + u x k * Du x k j) := by
+      (1 / 2 : ℝ) * (∑ k : Fin 3, ∑ j : Fin 3, v x j * (Du x k j * u x k + u x k * Du x k j)) -
+      (1 / 2 : ℝ) * ∑ k : Fin 3, ∑ j : Fin 3, u x j * (Du x k j * u x k + u x k * Du x k j) := by
     funext x
     simp only [Fin.sum_univ_three]
     ring

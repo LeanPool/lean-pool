@@ -284,7 +284,7 @@ theorem matrixOperatorNorm_le_localCubeControl_cubeSet (ell : ℤ) (j : ShellFie
     {x : Vec d} (hx : x ∈ cubeSet (originCube d ell)) :
     Ch02.matrixOperatorNorm (j x) ≤ Cutoff.localCubeControl ell j :=
   le_of_mem_cubeSet_of_continuous
-    (ShellField.continuous_matrixOperatorNorm.comp j.1.1.continuous)
+    (ShellField.continuous_matrixOperatorNorm.comp j.val.1.continuous)
     (fun _y hy => matrixOperatorNorm_le_localCubeControl_openCubeSet ell j hy) hx
 
 /-- A nonnegative pointwise bound controls the value gauge. -/

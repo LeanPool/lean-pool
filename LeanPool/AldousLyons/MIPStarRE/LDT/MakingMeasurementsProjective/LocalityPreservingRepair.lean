@@ -327,12 +327,13 @@ private lemma one_le_orthonormalizationMainLemmaError_of_quarter_lt {ζ : Error}
   exact hone.trans hscaled
 
 private lemma matrix_eq_zero_of_rank_eq_zero {m n : Type*}
-    [Finite m] [Fintype n] (A : Matrix m n ℂ) (hA : A.rank = 0) :
+    [Finite m] [Finite n] (A : Matrix m n ℂ) (hA : A.rank = 0) :
     A = 0 := by
   let _ : Fintype m := Fintype.ofFinite m
+  let _ : Fintype n := Fintype.ofFinite n
   classical
   have hrange : A.mulVecLin.range = ⊥ := by
-    rw [Matrix.rank] at hA
+    rw [← Matrix.finrank_range_mulVecLin] at hA
     exact Submodule.finrank_eq_zero.mp hA
   ext i j
   have hv : A.mulVecLin (Pi.single j 1) ∈ A.mulVecLin.range := ⟨Pi.single j 1, rfl⟩

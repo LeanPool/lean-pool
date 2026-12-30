@@ -106,7 +106,7 @@ theorem existsUnique_energyExtension {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 
   have hdense : DenseRange (ep3Proj D p) := EP3_denseRange_proj D p hp
   have hnorm : ∀ x, ‖ep3IntegralMap D p μ x‖ ≤ (A : ℝ) * ‖ep3Proj D p x‖ := by
     intro x
-    obtain ⟨hφ, hφc, hφs, hφv, hφg⟩ := (PLaplace.mem_smoothTestPairs D p).1 x.2
+    obtain ⟨hφ, hφc, hφs, hφv, hφg⟩ := (PLaplace.mem_smoothTestPairs D p).1 x.property
     have h : ‖ep3IntegralMap D p μ x‖ ≤
         (A : ℝ) * ‖(x : ((Fin n → ℝ) → ℝ) × zeroTraceSubspace D p).2‖ :=
       (Real.norm_eq_abs _).trans_le (hA _ _ hφ hφc hφs hφv hφg)
@@ -121,7 +121,7 @@ theorem existsUnique_energyExtension {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 
     exact (congrArg (LinearMap.extendOfNorm (E := ep3Pairs D p) (ep3IntegralMap D p μ)
       (ep3Proj D p)) (PLaplace.smoothTestPairProj_apply D p y)).symm.trans (h.trans
           (PLaplace.smoothTestPairIntegral_apply D p μ y))
-  · exact EP3_opNorm_le D p _ A.2 fun y =>
+  · exact EP3_opNorm_le D p _ A.val_nonneg fun y =>
       LinearMap.norm_extendOfNorm_apply_le (E := ep3Pairs D p) (f := ep3IntegralMap D p μ)
         (e := ep3Proj D p) hdense _ hnorm y
   · intro L' hL'

@@ -31,20 +31,20 @@ theorem outsideSigma_antitone {Ω : Type*} (weights : Ω → Environment)
     cases j with
     | inl x =>
         -- A site outside `V` is also outside `U`.
-        have hxU : x.1 ∉ U := by
+        have hxU : x.val ∉ U := by
           intro hx
-          exact x.2 (hUV hx)
-        change Measurable (fun ω : Ω => weights ω x.1)
-        exact (measurable_pi_apply (Sum.inl ⟨x.1, hxU⟩)).comp
+          exact x.property (hUV hx)
+        change Measurable (fun ω : Ω => weights ω x.val)
+        exact (measurable_pi_apply (Sum.inl ⟨x.val, hxU⟩)).comp
           (comap_measurable (outsideWeightsAndCocycleIncrements weights B U))
     | inr yi =>
         rcases yi with ⟨y, i⟩
         -- An edge root outside all `V` lower orthants is outside all `U` lower orthants.
-        have hyU : y.1 ∈ outsideLowerOrthants U := by
+        have hyU : y.val ∈ outsideLowerOrthants U := by
           intro x hx
-          exact y.2 x (hUV hx)
-        change Measurable (fun ω : Ω => B y.1 (y.1 + finiteEdgeStep i) ω)
-        exact (measurable_pi_apply (Sum.inr (⟨y.1, hyU⟩, i))).comp
+          exact y.property x (hUV hx)
+        change Measurable (fun ω : Ω => B y.val (y.val + finiteEdgeStep i) ω)
+        exact (measurable_pi_apply (Sum.inr (⟨y.val, hyU⟩, i))).comp
           (comap_measurable (outsideWeightsAndCocycleIncrements weights B U))
   exact hArray.comap_le
 
@@ -64,10 +64,10 @@ theorem outsideSigma_le {Ω : Type*} [mΩ : MeasurableSpace Ω]
     apply measurable_pi_iff.mpr
     intro j
     cases j with
-    | inl x => exact hWeights x.1
+    | inl x => exact hWeights x.val
     | inr yi =>
         rcases yi with ⟨y, i⟩
-        exact hB y.1 (y.1 + finiteEdgeStep i)
+        exact hB y.val (y.val + finiteEdgeStep i)
   simpa only [outsideSigma] using hArray.comap_le
 
 /-- A weight outside `V` is measurable in the outside field. See GRS,

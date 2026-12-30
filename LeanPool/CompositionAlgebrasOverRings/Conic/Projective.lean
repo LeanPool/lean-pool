@@ -135,7 +135,7 @@ theorem norm_eq_of_projective (C D : ConicAlgebra k A) : C.norm = D.norm := by
   have hdN : d.comp N.subtype = 0 := by
     refine LinearMap.eq_zero_of_smul_self_eq_zero _ fun z ↦ ?_
     refine Subtype.ext ?_
-    have hz : C.unitForm (z : A) = 0 := z.2
+    have hz : C.unitForm (z : A) = 0 := z.property
     have h := hd (z : A)
     rw [hdnorm, hz, mul_zero, zero_smul] at h
     simpa using h
@@ -190,7 +190,7 @@ theorem traceDefect_eq_zero_of_projective (x y : A) : C.traceDefect x y = 0 := b
   have hzero : (C.traceDefectLeft y).comp N.subtype = 0 := by
     refine LinearMap.eq_zero_of_smul_self_eq_zero _ fun z ↦ ?_
     refine Subtype.ext ?_
-    have hz : C.unitForm (z : A) = 0 := z.2
+    have hz : C.unitForm (z : A) = 0 := z.property
     have := C.traceDefect_smul_sub_smul_one (z : A) y
     rw [hz, zero_smul, sub_zero] at this
     simpa using this

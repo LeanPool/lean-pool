@@ -33,7 +33,7 @@ with the external `Ψ_bar(yᵢ)`, and otherwise the momentum of its internal fer
 noncomputable def psiMomentum {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
     (C : Contraction nf nA κ) (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (ℓ : Fin 4 → ℝ) (t : Wick.FermionVertex κ) : Fin 4 → ℝ :=
-  match h : C.1.1 (.inr t) with
+  match h : C.val.1 (.inr t) with
   | .inl i => pIn i
   | .inr _ => lineMomentum C pOut pIn kIn ℓ (.inl ⟨t, by simp [h]⟩)
 

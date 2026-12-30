@@ -60,7 +60,7 @@ theorem coefficients_substitute (f : σ → MvPolynomial τ R) (p : VectorPolyno
     coefficients (substitute f p) α = ∑ β ∈ (coefficients p).support,
       (MvPolynomial.aeval (R := R) f (MvPolynomial.monomial β 1)).coeff α • coefficients p β := by
   conv_lhs => rw [← sum_monomial_coefficients p]
-  simp only [Finsupp.sum, map_sum, Finsupp.finsetSum_apply, coefficients_substitute_monomial]
+  simp only [Finsupp.sum, map_sum, sum_apply, coefficients_substitute_monomial]
 
 theorem eval_substitute (f : σ → MvPolynomial τ R) (x : τ → R) (p : VectorPolynomial σ R V) :
     eval x (substitute f p) = eval (fun i => MvPolynomial.aeval (R := R) x (f i)) p := by
@@ -144,10 +144,10 @@ noncomputable def adaptedSubmodule (w : σ → ℕ) : Submodule ℚ (VectorPolyn
   zero_mem' := by intro α; simp
   add_mem' hp hq := by
     intro α
-    simpa only [map_add, Finsupp.add_apply] using (F.layer _).add_mem (hp α) (hq α)
+    simpa only [map_add, add_apply] using (F.layer _).add_mem (hp α) (hq α)
   smul_mem' c p hp := by
     intro α
-    simpa only [map_smul, Finsupp.smul_apply] using (F.layer _).smul_mem c (hp α)
+    simpa only [map_smul, smul_apply] using (F.layer _).smul_mem c (hp α)
 
 theorem mem_adaptedSubmodule (w : σ → ℕ) (p : VectorPolynomial σ ℚ L) :
     p ∈ F.adaptedSubmodule w ↔ F.Adapted w p := (F.adapted_iff_coefficients w p).symm
@@ -333,10 +333,10 @@ noncomputable def polynomialLayer (i : ℕ) : Submodule ℚ (VectorPolynomial σ
   zero_mem' := by intro α; simp
   add_mem' hp hq := by
     intro α
-    simpa only [map_add, Finsupp.add_apply] using (F.layer i).add_mem (hp α) (hq α)
+    simpa only [map_add, add_apply] using (F.layer i).add_mem (hp α) (hq α)
   smul_mem' c p hp := by
     intro α
-    simpa only [map_smul, Finsupp.smul_apply] using (F.layer i).smul_mem c (hp α)
+    simpa only [map_smul, smul_apply] using (F.layer i).smul_mem c (hp α)
 
 theorem monomial_mem_polynomialLayer (i : ℕ) (α : σ →₀ ℕ) {a : L} (ha : a ∈ F.layer i) :
     monomial (R := ℚ) α a ∈ F.polynomialLayer i := by
@@ -379,7 +379,7 @@ noncomputable def polynomialFiltration : NilpotentLieFiltration (VectorPolynomia
     apply coefficients.injective
     ext α
     have h := hp α
-    simpa only [F.terminal, Submodule.mem_bot, map_zero, Finsupp.zero_apply] using h
+    simpa only [F.terminal, Submodule.mem_bot, map_zero, zero_apply] using h
 
 /-- Coefficientwise filtration restricted to the adapted polynomial Lie algebra. -/
 noncomputable def adaptedPolynomialFiltration (w : σ → ℕ) :

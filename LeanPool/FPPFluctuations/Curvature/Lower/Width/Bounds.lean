@@ -96,7 +96,7 @@ private theorem width_lower_of_endpoints (μ : PtNorm 1) {q l H : ℝ} (hH : 0 <
     rw [← Real.rpow_natCast, ← Real.rpow_mul hw]
     norm_num
   have hpow := pow_le_pow_left₀ (by positivity) hroot 4
-  rwa [mul_pow, hfour, ← Real.exp_nat_mul,
+  rwa [mul_pow, hfour, ← Real.exp_natCast_mul,
     show (4 : ℕ) * (-l) = -4 * l by push_cast; ring] at hpow
 
 private theorem width_envelope_bounds (μ : PtNorm 1) {q l₀ C : ℝ}
@@ -151,7 +151,7 @@ theorem windowWidth_bounds_of_useful_of_inputs
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ 1 →
           DifferentiableAt ℝ (slopeCost μ) t ∧
-          |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 4 * κ)
+          |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 4 * κ)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
@@ -162,7 +162,7 @@ theorem windowWidth_bounds_of_useful_of_inputs
         BddBelow (derivWindow μ q l) ∧
         deriv (slopeCost μ) (sSup (derivWindow μ q l)) = q + Real.exp (-l) ∧
         deriv (slopeCost μ) (sInf (derivWindow μ q l)) = q - Real.exp (-l) ∧
-        (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.1 (pt2 0 1) - 3 * κ) ∧
+        (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.val (pt2 0 1) - 3 * κ) ∧
         c * Real.exp (-4 * l) ≤ windowWidth μ q l ∧ windowWidth μ q l ≤ C ∧
         windowWidth μ q l ≤ windowEnvelope μ q l₀ l ∧ windowEnvelope μ q l₀ l ≤ C ∧
         ∀ l' : ℝ, l₀ ≤ l' → l' ≤ l →
@@ -187,9 +187,9 @@ theorem windowWidth_bounds_of_useful_of_inputs
   intro s₀ hs₀
   let q := deriv (slopeCost μ) s₀
   change ∀ l, l₀ ≤ l → _
-  have hq : |q| ≤ μ.1 (pt2 0 1) - 4 * κ := (hvertical s₀ hs₀).2
+  have hq : |q| ≤ μ.val (pt2 0 1) - 4 * κ := (hvertical s₀ hs₀).2
   have hband (l : ℝ) (hl : l₀ ≤ l) (p : ℝ) (hp : |p - q| ≤ Real.exp (-l)) :
-      |p| ≤ μ.1 (pt2 0 1) - 3 * κ := by
+      |p| ≤ μ.val (pt2 0 1) - 3 * κ := by
     have hexp : Real.exp (-l) < κ := hB l ((le_max_right _ _).trans hl)
     have habs : |p| ≤ |p - q| + |q| := by simpa only [sub_add_cancel] using abs_add_le (p - q) q
     linarith only [hq, hexp, hp, habs]

@@ -22,7 +22,7 @@ namespace PathLaws
 /-- The raised parabolic wall in Dauvergne–Virág Lemma 7.3, Step 3,
 with height parameter `c`. -/
 def dvParabolicWall {T : ℝ} (c : ℝ) : C(Icc (0 : ℝ) T, ℝ) :=
-  ⟨fun u => c - u.1 ^ 2, by fun_prop⟩
+  ⟨fun u => c - u.val ^ 2, by fun_prop⟩
 
 /-- Strict row order and avoidance of the raised parabolic wall in
 Dauvergne–Virág Lemma 7.3, Step 3. -/
@@ -100,7 +100,7 @@ theorem dvBridgeChannels_subset_parabolic {n : ℕ} {T b δ : ℝ}
   refine ⟨⟨ha.1.1, ?_⟩, ha.2⟩
   -- The bottom channel also clears the excess of the parabola over its chord.
   intro u
-  exact dv_parabolic_wall_below_channel hT hT₁ hb u.2.1 u.2.2 hl₀ hl₁
+  exact dv_parabolic_wall_below_channel hT hT₁ hb u.property.1 u.property.2 hl₀ hl₁
     (dv_norm_channel_implies_pointwise hT (x 0) (y 0) (p 0) (hp 0) u)
 
 /-- The conditioned variance-two bridge product satisfies the clearance bound

@@ -138,7 +138,7 @@ theorem Proof.ergodic_events
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D) :
     MeasurableSet (signEqualityEvent P D) ∧
@@ -183,9 +183,9 @@ theorem Proof.ergodic_events
             {ω : WeightEnvironment |
               Tendsto
                 (fun n : ℕ => P.plus ξ (shiftEnvironment z ω) 0
-                  ((n : ℤ) • e.1) / (n : ℝ))
+                  ((n : ℤ) • e.val) / (n : ℝ))
                 atTop
-                (𝓝 (shapeGradient g ξ ((e.1.1 : ℝ), (e.1.2 : ℝ))))} := by
+                (𝓝 (shapeGradient g ξ ((e.val.1 : ℝ), (e.val.2 : ℝ))))} := by
     -- Replace the direction and axis implications by countable subtypes.
     ext ω
     simp only [birkhoffEvent, Set.mem_inter_iff, Set.mem_iInter, Set.mem_ofPred_eq]
@@ -193,7 +193,7 @@ theorem Proof.ergodic_events
     · rintro ⟨hω, hLimits⟩
       refine ⟨hω, ?_⟩
       intro z ξ e
-      exact hLimits z ξ.1 ξ.2 e.1 e.2
+      exact hLimits z ξ.val ξ.property e.val e.property
     · rintro ⟨hω, hLimits⟩
       refine ⟨hω, ?_⟩
       intro z ξ hξ e he
@@ -202,27 +202,27 @@ theorem Proof.ergodic_events
     rw [hBirkhoffEventEq]
     exact P.measurable_event.inter (MeasurableSet.iInter fun z =>
       MeasurableSet.iInter fun ξ => MeasurableSet.iInter fun e =>
-        measurable_fixed_direction_edge_limit P ξ z e.1)
+        measurable_fixed_direction_edge_limit P ξ z e.val)
   have hShiftedLimits : ∀ (z : Lattice) (ξ : {ξ : Direction // ξ ∈ D})
       (e : {e : Lattice // e = e₁ ∨ e = e₂}),
       ∀ᵐ ω : WeightEnvironment ∂weightLaw μ,
         Tendsto
           (fun n : ℕ => P.plus ξ (shiftEnvironment z ω) 0
-            ((n : ℤ) • e.1) / (n : ℝ))
+            ((n : ℤ) • e.val) / (n : ℝ))
           atTop
-          (𝓝 (shapeGradient g ξ ((e.1.1 : ℝ), (e.1.2 : ℝ)))) := by
+          (𝓝 (shapeGradient g ξ ((e.val.1 : ℝ), (e.val.2 : ℝ)))) := by
     -- Each lattice translate preserves the independent, identically distributed environment law.
     intro z ξ e
     exact (measurePreserving_environmentTranslationEquiv μ z).quasiMeasurePreserving.ae
-      (fixed_direction_edge_birkhoff_limit P ξ e.1 e.2)
+      (fixed_direction_edge_birkhoff_limit P ξ e.val e.property)
   have hAllLimits : ∀ᵐ ω : WeightEnvironment ∂weightLaw μ,
       ∀ (z : Lattice) (ξ : {ξ : Direction // ξ ∈ D})
         (e : {e : Lattice // e = e₁ ∨ e = e₂}),
         Tendsto
           (fun n : ℕ => P.plus ξ (shiftEnvironment z ω) 0
-            ((n : ℤ) • e.1) / (n : ℝ))
+            ((n : ℤ) • e.val) / (n : ℝ))
           atTop
-          (𝓝 (shapeGradient g ξ ((e.1.1 : ℝ), (e.1.2 : ℝ)))) := by
+          (𝓝 (shapeGradient g ξ ((e.val.1 : ℝ), (e.val.2 : ℝ)))) := by
     -- Intersect over sites, directions and the two coordinate edges.
     apply ae_all_iff.mpr
     intro z

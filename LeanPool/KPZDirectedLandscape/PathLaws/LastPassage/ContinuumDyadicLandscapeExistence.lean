@@ -110,7 +110,7 @@ private theorem gridBlockLaw_attained (σ : ProbabilityMeasure Sheet)
 private theorem grid_duration {F : Finset DyadicInterval} {k : ℕ}
     (h : IsDyadicIntervalLevel F k) (I : F) :
     ((continuumGridSeams (dyadicIntervalGrid h I) : ℝ) + 1) * dyadicStep k =
-      I.val.1.2.1 - I.val.1.1.1 := by
+      I.val.val.2.val - I.val.val.1.val := by
   let p := dyadicIntervalGrid h I
   obtain ⟨ha, hb⟩ := dyadicIntervalGrid_endpoints h I
   have hlen : ((continuumGridSeams p + 1 : ℕ) : ℤ) = p.val.2 - p.val.1 := by
@@ -143,7 +143,7 @@ private theorem projectiveLimit_marginal (σ : ProbabilityMeasure Sheet)
     (hc : IsDyadicSheetCompositionLaw σ) (P : ProbabilityMeasure DyadicLandscape)
     (hP : IsProjectiveLimit P.toMeasure (dyadicIntervalFamilyLaw σ)) (I : DyadicInterval) :
     P.toMeasure.map (fun f => f I) =
-      dyadicScaledSheetLaw σ (I.1.2.1 - I.1.1.1) (sub_pos.mpr I.2) := by
+      dyadicScaledSheetLaw σ (I.val.2.val - I.val.1.val) (sub_pos.mpr I.property) := by
   classical
   let J : Fin 1 → DyadicInterval := fun _ => I
   obtain ⟨k, hk⟩ := exists_dyadicIntervalLevel (Finset.univ.image J)
@@ -161,8 +161,8 @@ private theorem projectiveLimit_indep (σ : ProbabilityMeasure Sheet)
     (hc : IsDyadicSheetCompositionLaw σ) (P : ProbabilityMeasure DyadicLandscape)
     (hP : IsProjectiveLimit P.toMeasure (dyadicIntervalFamilyLaw σ))
     (n : ℕ) (I : Fin n → DyadicInterval)
-    (hsep : ∀ i j, i ≠ j → (I i).1.2.1 ≤ (I j).1.1.1 ∨
-      (I j).1.2.1 ≤ (I i).1.1.1) :
+    (hsep : ∀ i j, i ≠ j → (I i).val.2.val ≤ (I j).val.1.val ∨
+      (I j).val.2.val ≤ (I i).val.1.val) :
     iIndepFun (fun i f => f (I i)) P.toMeasure := by
   classical
   obtain ⟨k, hk⟩ := exists_dyadicIntervalLevel (Finset.univ.image I)
@@ -274,7 +274,7 @@ private theorem actualGridField_metric (σ : ProbabilityMeasure Sheet)
 private theorem projectiveLimit_metric_triple (σ : ProbabilityMeasure Sheet)
     (hc : IsDyadicSheetCompositionLaw σ) (P : ProbabilityMeasure DyadicLandscape)
     (hP : IsProjectiveLimit P.toMeasure (dyadicIntervalFamilyLaw σ))
-    (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1) :
+    (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val) :
     ∀ᵐ f ∂P.toMeasure,
       AttainedSheet (f ⟨(t, r), htr⟩, f ⟨(r, s), hrs⟩) (f ⟨(t, s), htr.trans hrs⟩) := by
   classical
@@ -330,7 +330,8 @@ theorem isDyadicLandscapeLaw_of_projectiveLimit (σ : ProbabilityMeasure Sheet)
   refine ⟨projectiveLimit_marginal σ hc P hP, projectiveLimit_indep σ hc P hP, ?_⟩
   -- Intersect only over the dyadic times. Each triple already controls all real endpoints.
   let : Countable DyadicClock := countable_dyadicClock
-  have hmetric : ∀ᵐ f ∂P.toMeasure, ∀ (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1),
+  have hmetric : ∀ᵐ f ∂P.toMeasure, ∀ (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val <
+      s.val),
       AttainedSheet (f ⟨(t, r), htr⟩, f ⟨(r, s), hrs⟩) (f ⟨(t, s), htr.trans hrs⟩) := by
     exact ae_all_iff.2 fun t => ae_all_iff.2 fun r => ae_all_iff.2 fun s =>
       ae_all_iff.2 fun htr => ae_all_iff.2 fun hrs =>
@@ -372,7 +373,7 @@ private theorem adjacent_duration (k : ℕ) (a : ℤ) :
 private theorem dyadicLaw_comp (σ : ProbabilityMeasure Sheet)
     (hc : IsDyadicSheetCompositionLaw σ) (P : ProbabilityMeasure DyadicLandscape)
     (hP : IsDyadicLandscapeLaw σ P)
-    (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1) :
+    (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val) :
     ∀ᵐ f ∂P.toMeasure, f ⟨(t, s), htr.trans hrs⟩ =
       airySheetRealSeamComposition (f ⟨(t, r), htr⟩, f ⟨(r, s), hrs⟩) := by
   let L : DyadicInterval := ⟨(t, r), htr⟩

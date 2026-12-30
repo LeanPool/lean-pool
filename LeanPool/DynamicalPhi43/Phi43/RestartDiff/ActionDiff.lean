@@ -84,6 +84,47 @@ private theorem row_diff_bound (κ : Kappa) (g g' : G) {d Δ : ℝ}
   simpa only [show Δ + 3 * Δ = 4 * Δ by ring] using
     gammaWeighted_add_bound κ ht hsum σ
 
+private theorem primitiveAction_weighted_bound_diff (κ : Kappa) (g g' : G) {d Δ : ℝ}
+    (hd : 0 < d) (hΔ : 0 ≤ Δ)
+    (dx : ∀ i, |g.shift i - g'.shift i| ≤ Δ * d ^ (parabolicWeight i : ℝ))
+    (dp : |g.cPsi - g'.cPsi| ≤ Δ * d ^ homogeneity κ .iPsi)
+    (dpg : ∀ i, |g.cPsiGrad i - g'.cPsiGrad i| ≤ Δ * d ^ (homogeneity κ .iPsi - 1))
+    (ds : |g.cPsiSq - g'.cPsiSq| ≤ Δ * d ^ homogeneity κ .iPsiSq)
+    (dc : |g.cPsiCube - g'.cPsiCube| ≤ Δ * d ^ homogeneity κ .iPsiCube)
+    (υ σ : Symbol) :
+    |((primitiveAction g υ) - (primitiveAction g' υ)) σ| ≤
+      (4 * Δ) * d ^ (homogeneity κ υ - homogeneity κ σ) := by
+  have hΔ4 : 0 ≤ 4 * Δ := by positivity
+  have hconst (υ : Symbol) (c c' : ℝ) (hh : |c - c'| ≤ Δ * d ^ homogeneity κ υ)
+      (σ : Symbol) :
+      |((basis υ + c • basis .one) - (basis υ + c' • basis .one)) σ| ≤
+        (4 * Δ) * d ^ (homogeneity κ υ - homogeneity κ σ) := by
+    rw [add_sub_add_left_eq_sub, ← sub_smul]
+    exact (gammaWeightedBasis_bound κ hd hΔ .one
+      (by simpa only [homogeneity, sub_zero] using hh) σ).trans
+      (mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg hd.le _))
+  cases υ with
+  | one => simp only [primitiveAction, sub_self, zero_apply, abs_zero]
+           exact mul_nonneg hΔ4 (Real.rpow_nonneg hd.le _)
+  | noise => simp only [primitiveAction, sub_self, zero_apply, abs_zero]
+             exact mul_nonneg hΔ4 (Real.rpow_nonneg hd.le _)
+  | psi => simp only [primitiveAction, sub_self, zero_apply, abs_zero]
+           exact mul_nonneg hΔ4 (Real.rpow_nonneg hd.le _)
+  | x0 => exact hconst .x0 (g.shift 0) (g'.shift 0)
+            (by simpa [homogeneity, parabolicWeight] using dx 0) σ
+  | x i =>
+      exact hconst (.x i) (g.shift i.succ) (g'.shift i.succ)
+        (by
+          have hh := dx i.succ
+          fin_cases i <;> simpa [homogeneity, parabolicWeight] using hh) σ
+  | iPsiSq => exact hconst .iPsiSq g.cPsiSq g'.cPsiSq ds σ
+  | iPsiCube => exact hconst .iPsiCube g.cPsiCube g'.cPsiCube dc σ
+  | iPsi =>
+      exact row_diff_bound κ g g' hd hΔ dp dpg .iPsi .one Symbol.x
+        (by simp only [homogeneity]; ring) (fun i => by simp only [homogeneity]) σ
+  | _ => simp only [primitiveAction, sub_self, zero_apply, abs_zero]
+         exact mul_nonneg hΔ4 (Real.rpow_nonneg hd.le _)
+
 /-- **Lipschitz bound** for every entry of the finite structure-group action. -/
 theorem gammaStructureBasis_weighted_bound_diff (κ : Kappa) (g g' : G) {d A Δ : ℝ}
     (hd : 0 < d) (hA : 0 ≤ A) (hΔ : 0 ≤ Δ)
@@ -113,44 +154,13 @@ theorem gammaStructureBasis_weighted_bound_diff (κ : Kappa) (g g' : G) {d A Δ 
   have hK : K = 4 + 8 * n * P + 12 * n ^ 2 * P ^ 2 := rfl
   have hnP : 0 ≤ n * P := mul_nonneg hn hP
   have hnP2 : 0 ≤ n ^ 2 * P ^ 2 := by positivity
-  have hΔ4 : 0 ≤ 4 * Δ := by linarith
+  have hΔ4 : 0 ≤ 4 * Δ := by positivity
   have hprim := gammaPrimitiveAction_weighted_bound κ g hd hA hx hp hpg hs hc
   have hprim' := gammaPrimitiveAction_weighted_bound κ g' hd hA hx' hp' hpg' hs' hc'
   have hbase (υ σ : Symbol) : |basis υ σ| ≤ 1 * d ^ (homogeneity κ υ - homogeneity κ σ) := by
     simpa only [one_smul] using gammaWeightedBasis_bound κ (α := homogeneity κ υ)
       (c := 1) hd (by norm_num : (0 : ℝ) ≤ 1) υ (by simp) σ
-  have hconst (υ : Symbol) (c c' : ℝ) (hh : |c - c'| ≤ Δ * d ^ homogeneity κ υ)
-      (σ : Symbol) :
-      |((basis υ + c • basis .one) - (basis υ + c' • basis .one)) σ| ≤
-        (4 * Δ) * d ^ (homogeneity κ υ - homogeneity κ σ) := by
-    rw [add_sub_add_left_eq_sub, ← sub_smul]
-    exact (gammaWeightedBasis_bound κ hd hΔ .one
-      (by simpa only [homogeneity, sub_zero] using hh) σ).trans
-      (mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg hd.le _))
-  have hzero (υ σ : Symbol) :
-      |((primitiveAction g υ) - (primitiveAction g' υ)) σ| ≤
-        (4 * Δ) * d ^ (homogeneity κ υ - homogeneity κ σ) := by
-    cases υ with
-    | one => simp only [primitiveAction, sub_self, Finsupp.zero_apply, abs_zero]
-             exact mul_nonneg hΔ4 (Real.rpow_nonneg hd.le _)
-    | noise => simp only [primitiveAction, sub_self, Finsupp.zero_apply, abs_zero]
-               exact mul_nonneg hΔ4 (Real.rpow_nonneg hd.le _)
-    | psi => simp only [primitiveAction, sub_self, Finsupp.zero_apply, abs_zero]
-             exact mul_nonneg hΔ4 (Real.rpow_nonneg hd.le _)
-    | x0 => exact hconst .x0 (g.shift 0) (g'.shift 0)
-              (by simpa [homogeneity, parabolicWeight] using dx 0) σ
-    | x i =>
-        exact hconst (.x i) (g.shift i.succ) (g'.shift i.succ)
-          (by
-            have hh := dx i.succ
-            fin_cases i <;> simpa [homogeneity, parabolicWeight] using hh) σ
-    | iPsiSq => exact hconst .iPsiSq g.cPsiSq g'.cPsiSq ds σ
-    | iPsiCube => exact hconst .iPsiCube g.cPsiCube g'.cPsiCube dc σ
-    | iPsi =>
-        exact row_diff_bound κ g g' hd hΔ dp dpg .iPsi .one Symbol.x
-          (by simp only [homogeneity]; ring) (fun i => by simp only [homogeneity]) σ
-    | _ => simp only [primitiveAction, sub_self, Finsupp.zero_apply, abs_zero]
-           exact mul_nonneg hΔ4 (Real.rpow_nonneg hd.le _)
+  have hzero := primitiveAction_weighted_bound_diff κ g g' hd hΔ dx dp dpg ds dc
   have hprod (a b σ : Symbol) :
       |(primitiveAction g a * primitiveAction g b) σ| ≤
         (n * P ^ 2) * d ^ (homogeneity κ a + homogeneity κ b - homogeneity κ σ) := by
@@ -214,7 +224,7 @@ theorem gammaStructureBasis_weighted_bound_diff (κ : Kappa) (g g' : G) {d A Δ 
           homogeneity κ σ) := by
     refine (hdtriple' a b c σ).trans (mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg hd.le _))
     rw [hK]; linarith [mul_nonneg hnP hΔ, mul_nonneg hnP2 hΔ]
-  rw [← Finsupp.sub_apply]
+  rw [← sub_apply]
   change |(structureBasisAction g τ - structureBasisAction g' τ) σ| ≤
     K * Δ * d ^ (homogeneity κ τ - homogeneity κ σ)
   cases τ with

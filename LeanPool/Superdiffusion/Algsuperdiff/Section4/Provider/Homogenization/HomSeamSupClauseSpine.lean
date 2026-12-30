@@ -77,10 +77,10 @@ theorem homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad [NeZero d] (hd
     hcg L hL u v h g Kg Kh KhInf hsol hcomp hKg hKh hKhInf hgrad
   have hd1 : 1 ≤ d := le_trans (by norm_num) hd
   have hprPos : 0 < p.exponent.toReal := finiteLpExponent_toReal_pos p
-  have hs0 : 0 < s.1 := s.2.1
+  have hs0 : 0 < s.val := s.property.1
   have hdq : (0 : ℝ) ≤ (d : ℝ) / p.exponent.toReal :=
     div_nonneg (Nat.cast_nonneg d) hprPos.le
-  have hsle : s.1 ≤ 1 / 2 := by linarith only [hguard, hdq]
+  have hsle : s.val ≤ 1 / 2 := by linarith only [hguard, hdq]
   have hbr : 0 ≤ dataBracket sigmaBarM (Real.rpow 3 ((m : ℝ) / 2)) Kg KhInf Kh :=
     dataBracket_nonneg_of_binders (h := h) (g := g) hsig hKg hKh hKhInf
   obtain ⟨x0, y0, hx0, hy0, hne⟩ := exists_ne_pair_openCubeSet (originCube d m)
@@ -99,15 +99,15 @@ theorem homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad [NeZero d] (hd
   have hspecC := Classical.choose_spec (exists_weakNegDualBounds_of_fluxPair d hd p hp2)
   rw [← cgDualBoundConstFlux_eq d hd p hp2] at hspecC
   obtain ⟨_hCtop, hlegs⟩ := hspecC
-  have hlo : 0 < ((recutOrderHalf : FractionalOrder).1 - s'.1) *
+  have hlo : 0 < ((recutOrderHalf : FractionalOrder).val - s'.val) *
       p.conjugate.exponent.toReal := by
     rw [recutOrderHalf_val, hpin2]
     exact mul_pos (by linarith only [hsle, hs0]) (finiteLpExponent_toReal_pos p.conjugate)
-  have hhi : ((recutOrderHalf : FractionalOrder).1 - s'.1) *
+  have hhi : ((recutOrderHalf : FractionalOrder).val - s'.val) *
       p.conjugate.exponent.toReal < (d : ℝ) := by
     rw [recutOrderHalf_val, hpin2]
     exact cgOrderWindowHi_half hd hs0 hp2
-  have hs1s : s1'.1 < s'.1 := by
+  have hs1s : s1'.val < s'.val := by
     rw [hpin1, hpin2]; linarith only [hs0]
   have hsc : (originCube d m).scale = m := rfl
   have hjnZ : (0 : ℤ) < (jn : ℤ) := by exact_mod_cast hjn0
@@ -115,7 +115,7 @@ theorem homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad [NeZero d] (hd
     rw [hsc]; omega
   have hjn : (jn : ℤ) = m - ((originCube d m).scale - (jn : ℤ)) := by
     rw [hsc]; ring
-  have hwgap : s.1 - s.1 / 4 ≤ s'.1 - s1'.1 := by
+  have hwgap : s.val - s.val / 4 ≤ s'.val - s1'.val := by
     rw [hpin1, hpin2]; linarith only [hs0]
   have hframe : ∀ v' : H1Function (openCubeSet (originCube d m)),
       IsDirichletSolutionOn (fun _ => sigmaBarM • (1 : Mat d)) (originCube d m) v' h g →
@@ -145,7 +145,7 @@ theorem homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad [NeZero d] (hd
       recutOrderHalf hs1s hs's2 hlo hhi hjn sigmaBarM hsig g u v' h hsol hcomp' Kg hKg0
       hs2lt hs2gt hKg Ccg E1 E2 Dg S
       (Cw * EB * dataBracket sigmaBarM (Real.rpow 3 ((m : ℝ) / 2)) Kg KhInf Kh)
-      hCcg0 hE10 hE20 hDg0 hS0 hCdom hE1 hE2 hDg (s.1 - s.1 / 4)
+      hCcg0 hE10 hE20 hDg0 hS0 hCdom hE1 hE2 hDg (s.val - s.val / 4)
       (printedLocalEnergy (fluxCorrectedCoeffOn M L m (originCube d m) omega) u)
       hwgap
       (printedLocalEnergy_nonneg (fluxCorrectedCoeffOn M L m (originCube d m) omega) u)
@@ -160,7 +160,7 @@ theorem homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad [NeZero d] (hd
   · refine hC3.mono fun x hx => ?_
     refine hx.trans ?_
     have hfac : 96 * (d : ℝ) ^ (2 : ℕ) *
-        liftGeomFactor (s.1 + (d : ℝ) / p.exponent.toReal) * Cw ≤ Kabs := by
+        liftGeomFactor (s.val + (d : ℝ) / p.exponent.toReal) * Cw ≤ Kabs := by
       have h1 : (0 : ℝ) ≤ 2 * Cw * stepFourSchauderConstU d :=
         mul_nonneg (by linarith only [hCw]) hCschNonneg
       rw [spineClauseConst] at hKabsC
@@ -169,10 +169,10 @@ theorem homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad [NeZero d] (hd
         EB * dataBracket sigmaBarM (Real.rpow 3 ((m : ℝ) / 2)) Kg KhInf Kh :=
       mul_nonneg hEB hbr
     calc 96 * (d : ℝ) ^ (2 : ℕ) *
-          liftGeomFactor (s.1 + (d : ℝ) / p.exponent.toReal) * Cw * EB *
+          liftGeomFactor (s.val + (d : ℝ) / p.exponent.toReal) * Cw * EB *
             dataBracket sigmaBarM (Real.rpow 3 ((m : ℝ) / 2)) Kg KhInf Kh
         = (96 * (d : ℝ) ^ (2 : ℕ) *
-            liftGeomFactor (s.1 + (d : ℝ) / p.exponent.toReal) * Cw) *
+            liftGeomFactor (s.val + (d : ℝ) / p.exponent.toReal) * Cw) *
             (EB * dataBracket sigmaBarM (Real.rpow 3 ((m : ℝ) / 2)) Kg KhInf Kh) := by
           ring
       _ ≤ Kabs * (EB * dataBracket sigmaBarM (Real.rpow 3 ((m : ℝ) / 2)) Kg KhInf Kh) :=
@@ -181,14 +181,14 @@ theorem homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad [NeZero d] (hd
           ring
   · rw [dirichletComparator_energyAverage_eq hsig hcomp hcomp']
     refine hC4.trans ?_
-    have hlift : (0 : ℝ) ≤ liftGeomFactor (s.1 + (d : ℝ) / p.exponent.toReal) :=
+    have hlift : (0 : ℝ) ≤ liftGeomFactor (s.val + (d : ℝ) / p.exponent.toReal) :=
       liftGeomFactor_nonneg (by linarith only [hguard])
     have hfac : 2 * Cw * stepFourSchauderConstU d ≤ Kabs := by
       have hd2 : (0 : ℝ) ≤ 96 * (d : ℝ) ^ (2 : ℕ) := by
         have hsq : (0 : ℝ) ≤ (d : ℝ) ^ (2 : ℕ) := sq_nonneg _
         linarith only [hsq]
       have h2 : (0 : ℝ) ≤ 96 * (d : ℝ) ^ (2 : ℕ) *
-          liftGeomFactor (s.1 + (d : ℝ) / p.exponent.toReal) * Cw :=
+          liftGeomFactor (s.val + (d : ℝ) / p.exponent.toReal) * Cw :=
         mul_nonneg (mul_nonneg hd2 hlift) hCw
       rw [spineClauseConst] at hKabsC
       linarith only [h2, hKabsC]
@@ -231,7 +231,7 @@ def SeamBundleOfRegularityHalfSupGradBudget (d : ℕ)
           SpineDatumCoarseGrainingRecutFluxHalfSupGrad M Cgap
             (seamEnlargedY M m Ctop (homMinimalScaleFactor (1 - homAlpha M) X)) m
             (homSeamBase M hs) ((Annealed.sigmaBar M m : ℝ))
-            (Annealed.sigmaBar M m).2 (KabsF M) omega
+            (Annealed.sigmaBar M m).property (KabsF M) omega
 
 end
 

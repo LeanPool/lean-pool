@@ -632,7 +632,7 @@ lemma dft_exp (L a b i k : ℕ) :
     field_simp
     ring
   rw [harg, Complex.exp_add, Complex.exp_add, Complex.exp_add,
-    Complex.exp_int_mul_two_pi_mul_I, Complex.exp_nat_mul, Complex.exp_neg,
+    Complex.exp_int_mul_two_pi_mul_I, Complex.exp_natCast_mul, Complex.exp_neg,
     Complex.exp_pi_mul_I]
   simp
   ring

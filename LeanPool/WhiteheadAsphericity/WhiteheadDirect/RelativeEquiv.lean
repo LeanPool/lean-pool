@@ -65,13 +65,13 @@ theorem relativeTarget : RelativeAttach b B := by
     h j (back j z hz hm)
   refine ⟨?_, stable⟩
   have low : IsClosed ((Subtype.val : b.lower → Y) ⁻¹' B) := by
-    convert ha.closed.preimage (continuous_subtype_val.comp E.e.symm.continuous) using 1
+    convert ha.closed.preimage (continuous_subtypeVal.comp E.e.symm.continuous) using 1
     ext y
     refine ⟨rev y, fun hy => ?_⟩
     change y.val ∈ B
     simpa only [E.e.apply_symm_apply] using base (E.e.symm y) hy
   have both : IsClosed (b.lower ∩ B) := by
-    convert b.closed_lower.isClosedMap_subtype_val _ low using 1
+    convert b.closed_lower.isClosedMap_subtypeVal _ low using 1
     ext y
     exact ⟨fun hy => ⟨⟨y, hy.1⟩, hy.2, rfl⟩, by rintro ⟨x, hx, rfl⟩; exact ⟨x.property, hx⟩⟩
   apply b.quotient.isClosed_preimage.mp

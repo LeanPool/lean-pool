@@ -208,7 +208,7 @@ theorem naturalItoDuality_wienerIntegralD12
     (g : Lp ℝ 2 nonnegativeLebesgueMeasure)
     (U : PredictableProcessL2 𝓅 P) :
     let F := wienerIntegralD12 hB L hL hgen g
-    inner ℝ (F.1 - expectationL2 F.1) (naturalItoIntegral hB hsm hnat U) =
+    inner ℝ (F.val - expectationL2 F.val) (naturalItoIntegral hB hsm hnat U) =
       inner ℝ (predictableProjection 𝓅
         (timeDerivative hB L hL hgen (mderivD12 P F))) U := by
   dsimp only
@@ -227,23 +227,23 @@ theorem naturalItoDuality_iff_bestNaturalItoIntegrand_eq_predictableProjection
     (hMRT : NaturalMartingaleRepresentation hB hsm hnat)
     (F : D12 P) :
     (∀ U : PredictableProcessL2 𝓅 P,
-      inner ℝ (F.1 - expectationL2 F.1)
+      inner ℝ (F.val - expectationL2 F.val)
           (naturalItoIntegral hB hsm hnat U) =
         inner ℝ (predictableProjection 𝓅
           (timeDerivative hB L hL hgen (mderivD12 P F))) U) ↔
-      bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) =
+      bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) =
         predictableProjection 𝓅
           (timeDerivative hB L hL hgen (mderivD12 P F)) := by
   let V := predictableProjection 𝓅
     (timeDerivative hB L hL hgen (mderivD12 P F))
-  let Uₑ := bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1)
+  let Uₑ := bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val)
   have hcenter : naturalItoIntegral hB hsm hnat Uₑ =
-      F.1 - expectationL2 F.1 := by
+      F.val - expectationL2 F.val := by
     have h := centeredNaturalItoIntegral_bestNaturalItoIntegrand
-      hB hsm hnat hMRT (centeredPartL2 F.1)
+      hB hsm hnat hMRT (centeredPartL2 F.val)
     exact congrArg Subtype.val h
   have hpair (U : PredictableProcessL2 𝓅 P) :
-      inner ℝ (F.1 - expectationL2 F.1) (naturalItoIntegral hB hsm hnat U) =
+      inner ℝ (F.val - expectationL2 F.val) (naturalItoIntegral hB hsm hnat U) =
         inner ℝ Uₑ U := calc
     _ = inner ℝ (naturalItoIntegral hB hsm hnat Uₑ) (naturalItoIntegral hB hsm hnat U) :=
       congrArg (fun G : RandomL2 P ↦ inner ℝ G (naturalItoIntegral hB hsm hnat U)) hcenter.symm
@@ -267,16 +267,16 @@ theorem naturalClarkOcone
     (hnat : 𝓅 = Filtration.natural B hsm)
     (hMRT : NaturalMartingaleRepresentation hB hsm hnat)
     (F : D12 P)
-    (hBest : bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) =
+    (hBest : bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) =
       predictableProjection 𝓅
         (timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F))) :
-    F.1 = expectationL2 F.1 + naturalItoIntegral hB hsm hnat
+    F.val = expectationL2 F.val + naturalItoIntegral hB hsm hnat
       (predictableProjection 𝓅
         (timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F))) := by
   rw [← hBest]
-  exact naturalMartingaleRepresentation_canonical hB hsm hnat hMRT F.1
+  exact naturalMartingaleRepresentation_canonical hB hsm hnat hMRT F.val
 
 /-- Centered form of the concrete conditional Clark--Ocone formula. -/
 theorem sub_expectationL2_eq_naturalItoIntegral_predictableProjection
@@ -288,11 +288,11 @@ theorem sub_expectationL2_eq_naturalItoIntegral_predictableProjection
     (hnat : 𝓅 = Filtration.natural B hsm)
     (hMRT : NaturalMartingaleRepresentation hB hsm hnat)
     (F : D12 P)
-    (hBest : bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) =
+    (hBest : bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) =
       predictableProjection 𝓅
         (timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F))) :
-    F.1 - expectationL2 F.1 = naturalItoIntegral hB hsm hnat
+    F.val - expectationL2 F.val = naturalItoIntegral hB hsm hnat
       (predictableProjection 𝓅
         (timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F))) := by
@@ -312,7 +312,7 @@ noncomputable def ClarkOconeFamily.ofNaturalItoBestIntegrand
     (hnat : 𝓅 = Filtration.natural B hsm)
     (hMRT : NaturalMartingaleRepresentation hB hsm hnat)
     (hBest : ∀ F : D12 P,
-      bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) =
+      bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) =
         predictableProjection 𝓅
           (Malliavin.timeDerivative hB coordinate coordinate_apply generated
             (mderivD12 P F))) :
@@ -333,7 +333,7 @@ theorem ClarkOconeFamily.ofNaturalItoBestIntegrand_isBrownianOnElementary
     (hnat : 𝓅 = Filtration.natural B hsm)
     (hMRT : NaturalMartingaleRepresentation hB hsm hnat)
     (hBest : ∀ F : D12 P,
-      bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) =
+      bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) =
         predictableProjection 𝓅
           (Malliavin.timeDerivative hB coordinate coordinate_apply generated
             (mderivD12 P F))) :

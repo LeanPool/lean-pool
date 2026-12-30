@@ -73,7 +73,7 @@ noncomputable def basePrismChart
       apply continuous_finsetSum
       intro j hj
       split_ifs
-      · exact (continuous_apply j).comp continuous_subtype_val
+      · exact (continuous_apply j).comp continuous_subtypeVal
       · fun_prop
     have hinterval : Continuous fun w : Delta p =>
         intervalPoint q.2 (StandardSimplex.ofDelta w) := by
@@ -84,7 +84,7 @@ noncomputable def basePrismChart
       apply continuous_finsetSum
       intro j hj
       split_ifs
-      · exact (continuous_apply j).comp continuous_subtype_val
+      · exact (continuous_apply j).comp continuous_subtypeVal
       · fun_prop
     exact ((RefinedAffineMap.chart hp N q.1).continuous.comp hspatial).prodMk hinterval
 
@@ -162,7 +162,7 @@ theorem exists_staircase_refinement_oscillation
   let deltas : Finset Real := Finset.univ.image delta
   have hQ : Nonempty Q := ⟨
     (((ReferenceAffineOrbitCount.selectedOrbitEquivTopSupport hp)
-      (Quotient.mk'' BarredPermutation.TopCell.evenRepresentative)).1,
+      (Quotient.mk'' BarredPermutation.TopCell.evenRepresentative)).val,
       fun _ => Equiv.refl _), ⟨0, hp.pos⟩⟩
   have hdeltas : deltas.Nonempty :=
     ⟨delta (Classical.choice hQ),

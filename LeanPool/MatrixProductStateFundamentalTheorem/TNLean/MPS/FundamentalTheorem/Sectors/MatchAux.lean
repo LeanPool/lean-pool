@@ -106,25 +106,25 @@ lemma restricted_combined_family_eventually_li
       LinearIndependent ℂ
         (Sum.elim
           (fun j : {j : Fin P.basisCount // j ∈ T} =>
-            mpvState (α := Fin d) (P.basis j.1) N)
+            mpvState (α := Fin d) (P.basis j.val) N)
           (fun k : Fin Q.basisCount =>
             mpvState (α := Fin d) (Q.basis k) N)) := by
   classical
   let C : (x : Sum {j : Fin P.basisCount // j ∈ T} (Fin Q.basisCount)) →
       MPSTensor d
-        (Sum.elim (fun j : {j : Fin P.basisCount // j ∈ T} => P.basisDim j.1)
+        (Sum.elim (fun j : {j : Fin P.basisCount // j ∈ T} => P.basisDim j.val)
           (fun k : Fin Q.basisCount => Q.basisDim k) x) :=
     Sum.rec
       (motive := fun x => MPSTensor d
-        (Sum.elim (fun j : {j : Fin P.basisCount // j ∈ T} => P.basisDim j.1)
+        (Sum.elim (fun j : {j : Fin P.basisCount // j ∈ T} => P.basisDim j.val)
           (fun k : Fin Q.basisCount => Q.basisDim k) x))
-      (fun j => P.basis j.1) (fun k => Q.basis k)
+      (fun j => P.basis j.val) (fun k => Q.basis k)
   have h_self : ∀ x,
       Tendsto (fun N : ℕ => mpvOverlap (α := Fin d) (C x) (C x) N) atTop
         (𝓝 (1 : ℂ)) := by
     intro x
     cases x with
-    | inl j => simpa [C] using hP.basis_normalized_self_overlap j.1
+    | inl j => simpa [C] using hP.basis_normalized_self_overlap j.val
     | inr k => simpa [C] using hQ.basis_normalized_self_overlap k
   have h_cross : ∀ x y, x ≠ y →
       Tendsto (fun N : ℕ => mpvOverlap (α := Fin d) (C x) (C y) N) atTop
@@ -134,19 +134,19 @@ lemma restricted_combined_family_eventually_li
     | inl i =>
         cases y with
         | inl j =>
-            have hij : i.1 ≠ j.1 := by
+            have hij : i.val ≠ j.val := by
               intro hval
               apply hxy
               exact congrArg Sum.inl (Subtype.ext hval)
             simpa [C] using hP.cross_overlap_basis_tendsto_zero hij
         | inr k =>
-            simpa [C] using hTQ i.1 i.2 k
+            simpa [C] using hTQ i.val i.property k
     | inr k =>
         cases y with
         | inl i =>
             simpa [C] using
-              (tendsto_mpvOverlap_zero_swap (α := Fin d) (A := P.basis i.1)
-                (B := Q.basis k) (N := id) (hTQ i.1 i.2 k))
+              (tendsto_mpvOverlap_zero_swap (α := Fin d) (A := P.basis i.val)
+                (B := Q.basis k) (N := id) (hTQ i.val i.property k))
         | inr l =>
             have hkl : k ≠ l := by
               intro hkl
@@ -162,7 +162,7 @@ lemma restricted_combined_family_eventually_li
         mpvState (α := Fin d) (C x) N) =
         Sum.elim
           (fun j : {j : Fin P.basisCount // j ∈ T} =>
-            mpvState (α := Fin d) (P.basis j.1) N)
+            mpvState (α := Fin d) (P.basis j.val) N)
           (fun k : Fin Q.basisCount =>
             mpvState (α := Fin d) (Q.basis k) N) := by
     funext x

@@ -53,7 +53,7 @@ theorem planeRetained_constructed_error_endpoint_energy.{u, v}
         (_W : ChartWeights G v tw S ϖ (0 : Vec 2) n Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -632,7 +632,7 @@ theorem exists_actualPreparation_planeWeakSolution (K : ι → ℕ) (Kmax : ℕ)
     intro t _
     exact hvfull.smooth.comp (contDiff_const.prodMk contDiff_id)
   have hvm : Measurable (fun p : Set.Icc a b × Vec 2 => AVenhance.streamVel (Φ m) p.1 p.2) :=
-    hvfull.smooth.continuous.measurable.comp (measurable_subtype_coe.prodMap measurable_id)
+    hvfull.smooth.continuous.measurable.comp (measurable_subtypeVal.prodMap measurable_id)
   have hdiv : ∀ t ∈ Set.Icc a b, ∀ x, ∑ k : Fin 2,
       fderiv ℝ (AVenhance.streamVel (Φ m) t) x (basisVec k) k = 0 := by
     intro t _ x
@@ -726,7 +726,7 @@ theorem exists_actualPreparation_planeWeakSolution_arbitrary_subwindow (K : ι �
     intro t _
     exact hvfull.smooth.comp (contDiff_const.prodMk contDiff_id)
   have hvm : Measurable (fun p : Set.Icc a b × Vec 2 => AVenhance.streamVel (Φ m) p.1 p.2) :=
-    hvfull.smooth.continuous.measurable.comp (measurable_subtype_coe.prodMap measurable_id)
+    hvfull.smooth.continuous.measurable.comp (measurable_subtypeVal.prodMap measurable_id)
   have hdiv : ∀ t ∈ Set.Icc a b, ∀ x, ∑ k : Fin 2,
       fderiv ℝ (AVenhance.streamVel (Φ m) t) x (basisVec k) k = 0 := by
     intro t _ x
@@ -1065,7 +1065,7 @@ theorem planeMetricSource_allMoment_map_construction
     (K : ι → ℕ) (D : ℕ) (hD : 2 ≤ D) (ϖ ρ : ℝ) (μ : Measure ℝ)
     (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (source : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := h j) (K j + 1) ϖ ρ 0 μ) →ₗ[ℝ]
       PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (K i) ϖ ρ 0 μ)

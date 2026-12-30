@@ -90,9 +90,9 @@ theorem pathLinearTerm_sub_eq {U : Domain d} (a : CoeffOn U)
     (hXflux : MemVectorL2 (U : Set (Vec d)) X.flux)
     (hYpot : MemVectorL2 (U : Set (Vec d)) Y.potential)
     (hYflux : MemVectorL2 (U : Set (Vec d)) Y.flux) :
-    pathLinearTerm a h.1 X - pathLinearTerm a h.1 Y
-      = pathLinearPairing a h.1 (X - Y) X
-        + pathLinearPairing a h.1 Y (X - Y) := by
+    pathLinearTerm a h.val X - pathLinearTerm a h.val Y
+      = pathLinearPairing a h.val (X - Y) X
+        + pathLinearPairing a h.val Y (X - Y) := by
   have hsubpot : MemVectorL2 (U : Set (Vec d)) ((X - Y).potential) :=
     hXpot.sub hYpot
   have hsubflux : MemVectorL2 (U : Set (Vec d)) ((X - Y).flux) :=
@@ -102,13 +102,13 @@ theorem pathLinearTerm_sub_eq {U : Domain d} (a : CoeffOn U)
   have hLX := integrableOn_pathLinearDensity a h hXpot hXflux
   have hLY := integrableOn_pathLinearDensity a h hYpot hYflux
   have hfun :
-      pathLinearPairingDensity a h.1 (X - Y) X
-          + pathLinearPairingDensity a h.1 Y (X - Y)
-        = pathLinearDensity a h.1 X - pathLinearDensity a h.1 Y := by
+      pathLinearPairingDensity a h.val (X - Y) X
+          + pathLinearPairingDensity a h.val Y (X - Y)
+        = pathLinearDensity a h.val X - pathLinearDensity a h.val Y := by
     funext x
-    exact pathLinearPairingDensity_add_eq a h.1 X Y x
-  change volumeAverage (U : Set (Vec d)) (pathLinearDensity a h.1 X)
-      - volumeAverage (U : Set (Vec d)) (pathLinearDensity a h.1 Y) = _
+    exact pathLinearPairingDensity_add_eq a h.val X Y x
+  change volumeAverage (U : Set (Vec d)) (pathLinearDensity a h.val X)
+      - volumeAverage (U : Set (Vec d)) (pathLinearDensity a h.val Y) = _
   rw [← volumeAverage_sub hLX hLY, ← hfun, volumeAverage_add hI1 hI2]
   rfl
 
@@ -182,9 +182,9 @@ with the other minimizer and absorbing the linear terms bounds the base energy
 of the perturbed minimizer linearly in `t`. -/
 theorem doubledMuValue_sub_doubledMu_le {U : Domain d} (a : CoeffOn U)
     (h : LInfSkewMatrixFieldOn U) (P : BlockVec d) {t : ℝ}
-    (ht : |t| ≤ pathSmallParam a h.1) {Xt : DoubledField d}
+    (ht : |t| ≤ pathSmallParam a h.val) {Xt : DoubledField d}
     (hXt : IsDoubledMuMinimizer U (perturbCoeffOn U a h t) P Xt) :
-    doubledMuValue U a Xt - doubledMu U a P ≤ pathGapConst a h.1 P * |t| := by
+    doubledMuValue U a Xt - doubledMu U a P ≤ pathGapConst a h.val P * |t| := by
   obtain ⟨X0, hX0⟩ := (doubledMuTheory U a).minimizer_exists P
   have hpot0 := memVectorL2_potential_of_isDoubledMuAdmissible hX0.1
   have hflux0 := memVectorL2_flux_of_isDoubledMuAdmissible hX0.1
@@ -192,12 +192,12 @@ theorem doubledMuValue_sub_doubledMu_le {U : Domain d} (a : CoeffOn U)
   have hfluxT := memVectorL2_flux_of_isDoubledMuAdmissible hXt.1
   set M : ℝ := doubledMu U a P with hM
   set A : ℝ := doubledMuValue U a Xt with hA
-  set L0 : ℝ := pathLinearTerm a h.1.1 X0 with hL0
-  set Lt : ℝ := pathLinearTerm a h.1.1 Xt with hLt
-  set Q0 : ℝ := pathQuadraticTerm a h.1.1 X0 with hQ0
-  set Qt : ℝ := pathQuadraticTerm a h.1.1 Xt with hQt
-  set c : ℝ := pathLinConst a h.1 with hc
-  set Cq : ℝ := pathQuadConst a h.1 with hCq
+  set L0 : ℝ := pathLinearTerm a h.val.val X0 with hL0
+  set Lt : ℝ := pathLinearTerm a h.val.val Xt with hLt
+  set Q0 : ℝ := pathQuadraticTerm a h.val.val X0 with hQ0
+  set Qt : ℝ := pathQuadraticTerm a h.val.val Xt with hQt
+  set c : ℝ := pathLinConst a h.val with hc
+  set Cq : ℝ := pathQuadConst a h.val with hCq
   have hX0value : doubledMuValue U a X0 = M := hX0.doubledMuValue_eq_doubledMu
   -- the two expansions
   have hexpT := doubledMuValue_perturbCoeffOn a h t hpotT hfluxT (X := Xt)
@@ -215,21 +215,21 @@ theorem doubledMuValue_sub_doubledMu_le {U : Domain d} (a : CoeffOn U)
     rw [hX0value] at this
     exact this
   have hD : 0 ≤ A - M := by linarith only [hAge]
-  have hQtnonneg : 0 ≤ Qt := pathQuadraticTerm_nonneg a h.1.1 Xt
-  have hQ0nonneg : 0 ≤ Q0 := pathQuadraticTerm_nonneg a h.1.1 X0
+  have hQtnonneg : 0 ≤ Qt := pathQuadraticTerm_nonneg a h.val.val Xt
+  have hQ0nonneg : 0 ≤ Q0 := pathQuadraticTerm_nonneg a h.val.val X0
   have hQ0le : Q0 ≤ Cq * M := by
-    have := pathQuadraticTerm_le a h.1 hpot0 hflux0
+    have := pathQuadraticTerm_le a h.val hpot0 hflux0
     rw [hX0value] at this
     exact this
   have hL0le : |L0| ≤ c * M := by
-    have := abs_pathLinearTerm_le a h.1 hpot0 hflux0
+    have := abs_pathLinearTerm_le a h.val hpot0 hflux0
     rw [hX0value] at this
     exact this
-  have hLtle : |Lt| ≤ c * A := abs_pathLinearTerm_le a h.1 hpotT hfluxT
+  have hLtle : |Lt| ≤ c * A := abs_pathLinearTerm_le a h.val hpotT hfluxT
   -- smallness of the parameter
-  have hcnonneg : 0 ≤ c := pathLinConst_nonneg a h.1
+  have hcnonneg : 0 ≤ c := pathLinConst_nonneg a h.val
   have habs : 0 ≤ |t| := abs_nonneg t
-  have htone : |t| ≤ 1 := ht.trans (pathSmallParam_le_one a h.1)
+  have htone : |t| ≤ 1 := ht.trans (pathSmallParam_le_one a h.val)
   have htc : |t| * c ≤ 1 / 2 := by
     have hden : 0 < 2 * c + 2 := by linarith only [hcnonneg]
     have h1 : |t| ≤ 1 / (2 * c + 2) := ht
@@ -271,7 +271,7 @@ theorem doubledMuValue_sub_doubledMu_le {U : Domain d} (a : CoeffOn U)
     linarith only [hstep, habsorb]
   calc
     A - M ≤ |t| * ((4 * c + 2 * Cq) * M) := hfinal
-    _ = pathGapConst a h.1 P * |t| := by
+    _ = pathGapConst a h.val P * |t| := by
       unfold pathGapConst
       rw [hc, hCq, hM]
       ring
@@ -282,11 +282,11 @@ theorem doubledMuValue_sub_doubledMu_le {U : Domain d} (a : CoeffOn U)
 minimizer converges to that of the base minimizer, with rate `√|t|`. -/
 theorem abs_pathLinearTerm_sub_le {U : Domain d} (a : CoeffOn U)
     (h : LInfSkewMatrixFieldOn U) (P : BlockVec d) {t : ℝ}
-    (ht : |t| ≤ pathSmallParam a h.1) (ht0 : t ≠ 0)
+    (ht : |t| ≤ pathSmallParam a h.val) (ht0 : t ≠ 0)
     {X0 Xt : DoubledField d} (hX0 : IsDoubledMuMinimizer U a P X0)
     (hXt : IsDoubledMuMinimizer U (perturbCoeffOn U a h t) P Xt) :
-    |pathLinearTerm a h.1.1 Xt - pathLinearTerm a h.1.1 X0|
-      ≤ pathContConst a h.1 P * Real.sqrt |t| := by
+    |pathLinearTerm a h.val.val Xt - pathLinearTerm a h.val.val X0|
+      ≤ pathContConst a h.val P * Real.sqrt |t| := by
   have hpot0 := memVectorL2_potential_of_isDoubledMuAdmissible hX0.1
   have hflux0 := memVectorL2_flux_of_isDoubledMuAdmissible hX0.1
   have hpotT := memVectorL2_potential_of_isDoubledMuAdmissible hXt.1
@@ -296,14 +296,14 @@ theorem abs_pathLinearTerm_sub_le {U : Domain d} (a : CoeffOn U)
   have hsubflux : MemVectorL2 (U : Set (Vec d)) ((X0 - Xt).flux) :=
     hflux0.sub hfluxT
   set M : ℝ := doubledMu U a P with hM
-  set C2 : ℝ := pathGapConst a h.1 P with hC2
-  set D1 : ℝ := pathLinearConstL a h.1 with hD1
+  set C2 : ℝ := pathGapConst a h.val P with hC2
+  set D1 : ℝ := pathLinearConstL a h.val with hD1
   set D2 : ℝ := pathLinearConstR a with hD2
   set δ : ℝ := doubledMuValue U a (X0 - Xt) with hδ
   have hX0value : doubledMuValue U a X0 = M := hX0.doubledMuValue_eq_doubledMu
-  have hD1nonneg : 0 ≤ D1 := pathLinearConstL_nonneg a h.1
+  have hD1nonneg : 0 ≤ D1 := pathLinearConstL_nonneg a h.val
   have hD2nonneg : 0 ≤ D2 := pathLinearConstR_nonneg a
-  have hC2nonneg : 0 ≤ C2 := pathGapConst_nonneg a h.1 P
+  have hC2nonneg : 0 ≤ C2 := pathGapConst_nonneg a h.val P
   have hMnonneg : 0 ≤ M := doubledMu_nonneg a P
   have hδnonneg : 0 ≤ δ := doubledMuValue_nonneg a (X0 - Xt)
   -- the square root parameter
@@ -311,7 +311,7 @@ theorem abs_pathLinearTerm_sub_le {U : Domain d} (a : CoeffOn U)
   set s : ℝ := Real.sqrt |t| with hs
   have hspos : 0 < s := Real.sqrt_pos.2 habs
   have hss : s * s = |t| := Real.mul_self_sqrt habs.le
-  have htone : |t| ≤ 1 := ht.trans (pathSmallParam_le_one a h.1)
+  have htone : |t| ≤ 1 := ht.trans (pathSmallParam_le_one a h.val)
   -- the energy gap and the uniform convexity
   have hgap : doubledMuValue U a Xt - M ≤ C2 * |t| :=
     doubledMuValue_sub_doubledMu_le a h P ht hXt
@@ -325,10 +325,10 @@ theorem abs_pathLinearTerm_sub_le {U : Domain d} (a : CoeffOn U)
     have h1 : C2 * |t| ≤ C2 * 1 := mul_le_mul_of_nonneg_left htone hC2nonneg
     linarith only [hgap, h1]
   -- polarization and the two Young estimates
-  have hpolar := pathLinearTerm_sub_eq a h.1 hpot0 hflux0 hpotT hfluxT
-  have hY1 := abs_pathLinearPairing_le a h.1 hsubpot hsubflux hpot0 hflux0
+  have hpolar := pathLinearTerm_sub_eq a h.val hpot0 hflux0 hpotT hfluxT
+  have hY1 := abs_pathLinearPairing_le a h.val hsubpot hsubflux hpot0 hflux0
     (η := s⁻¹) (by positivity)
-  have hY2 := abs_pathLinearPairing_le a h.1 hpotT hfluxT hsubpot hsubflux
+  have hY2 := abs_pathLinearPairing_le a h.val hpotT hfluxT hsubpot hsubflux
     (η := s) hspos
   rw [hX0value, inv_inv] at hY1
   -- bound each contribution by a multiple of `s`
@@ -352,12 +352,12 @@ theorem abs_pathLinearTerm_sub_le {U : Domain d} (a : CoeffOn U)
       mul_le_mul_of_nonneg_left hEtle hfac
     have h2 : s * D1 * (M + C2) = D1 * (M + C2) * s := by ring
     linarith only [h1, h2]
-  have hsum : |pathLinearTerm a h.1.1 X0 - pathLinearTerm a h.1.1 Xt|
-      ≤ pathContConst a h.1 P * s := by
-    have htri := abs_add_le (pathLinearPairing a h.1.1 (X0 - Xt) X0)
-      (pathLinearPairing a h.1.1 Xt (X0 - Xt))
+  have hsum : |pathLinearTerm a h.val.val X0 - pathLinearTerm a h.val.val Xt|
+      ≤ pathContConst a h.val P * s := by
+    have htri := abs_add_le (pathLinearPairing a h.val.val (X0 - Xt) X0)
+      (pathLinearPairing a h.val.val Xt (X0 - Xt))
     rw [hpolar]
-    have hcont : pathContConst a h.1 P =
+    have hcont : pathContConst a h.val P =
         2 * C2 * D1 + D2 * M + D1 * (M + C2) + 2 * C2 * D2 := by
       unfold pathContConst
       rw [hC2, hD1, hD2, hM]

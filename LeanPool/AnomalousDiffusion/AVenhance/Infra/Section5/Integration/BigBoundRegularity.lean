@@ -454,13 +454,13 @@ theorem BigBoundRegularity.psiTilde_contDiff_infty {β : ℝ} (I : Ingredients �
     ((I.zetaMK_support_finite m t).preimage
       (fun _ _ _ _ h => Subtype.ext h)).toFinset
   have hrep : psiTilde I hΦ m t = fun x =>
-      ∑ k ∈ S, I.hatZetaML m (lIdx β I.Λ m k.1) t * I.zetaMK m k.1 t *
-        psi β I.Λ m k.1 (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x) := by
+      ∑ k ∈ S, I.hatZetaML m (lIdx β I.Λ m k.val) t * I.zetaMK m k.val t *
+        psi β I.Λ m k.val (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x) := by
     funext x
     unfold psiTilde
     apply tsum_eq_sum
     intro k hk
-    have hz : I.zetaMK m k.1 t = 0 := by
+    have hz : I.zetaMK m k.val t = 0 := by
       by_contra hn
       have hS : k ∈ S := by
         simp only [S, Set.Finite.mem_toFinset, Set.mem_preimage]
@@ -471,12 +471,12 @@ theorem BigBoundRegularity.psiTilde_contDiff_infty {β : ℝ} (I : Ingredients �
   apply ContDiff.sum
   intro k hk
   have hinv : ContDiff ℝ (⊤ : ℕ∞)
-      (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t) :=
+      (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t) :=
     (Infra.Section4.amnr_xFlowInv_joint_contDiff_infty I hΦ m
-      (lIdx β I.Λ m k.1)).comp
+      (lIdx β I.Λ m k.val)).comp
       (by fun_prop : ContDiff ℝ (⊤ : ℕ∞) (fun x : Vec 2 => (t, x)))
   exact (contDiff_const.mul contDiff_const).mul
-    ((BigBoundRegularity.psi_contDiff_infty I m k.1).comp hinv)
+    ((BigBoundRegularity.psi_contDiff_infty I m k.val).comp hinv)
 
 theorem BigBoundRegularity.psiTilde_isZ2Periodic {β : ℝ} (I : Ingredients β)
     {Φ : ℕ → ℝ → Vec 2 → ℝ} (hΦ : IsStreamSeq I Φ)
@@ -486,12 +486,12 @@ theorem BigBoundRegularity.psiTilde_isZ2Periodic {β : ℝ} (I : Ingredients β)
     ((I.zetaMK_support_finite m t).preimage
       (fun _ _ _ _ h => Subtype.ext h)).toFinset
   have hrep (x : Vec 2) : psiTilde I hΦ m t x =
-      ∑ k ∈ S, I.hatZetaML m (lIdx β I.Λ m k.1) t * I.zetaMK m k.1 t *
-        psi β I.Λ m k.1 (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x) := by
+      ∑ k ∈ S, I.hatZetaML m (lIdx β I.Λ m k.val) t * I.zetaMK m k.val t *
+        psi β I.Λ m k.val (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x) := by
     unfold psiTilde
     apply tsum_eq_sum
     intro k hk
-    have hz : I.zetaMK m k.1 t = 0 := by
+    have hz : I.zetaMK m k.val t = 0 := by
       by_contra hn
       have hS : k ∈ S := by
         simp only [S, Set.Finite.mem_toFinset, Set.mem_preimage]
@@ -503,8 +503,8 @@ theorem BigBoundRegularity.psiTilde_isZ2Periodic {β : ℝ} (I : Ingredients β)
   apply Finset.sum_congr rfl
   intro k hk
   have hinv := Infra.Section4.amnr_xFlowInv_lattice_equivariant I hΦ m
-    (lIdx β I.Λ m k.1) t z x
-  rw [hinv, BigBoundRegularity.psi_isZ2Periodic I k.1 z]
+    (lIdx β I.Λ m k.val) t z x
+  rw [hinv, BigBoundRegularity.psi_isZ2Periodic I k.val z]
 
 theorem BigBoundRegularity.diffusionMatrix_contDiff_infty {β : ℝ} (I : Ingredients β)
     {Φ : ℕ → ℝ → Vec 2 → ℝ} (hΦ : IsStreamSeq I Φ)
@@ -618,13 +618,13 @@ theorem BigBoundRegularity.normie2Flux_smooth_of_iterates {β : ℝ} (I : Ingred
         ((I.zetaMK_support_finite m t).preimage
           (fun _ _ _ _ h => Subtype.ext h)).toFinset
       have hrep : psiTilde I hΦ m t = fun x =>
-          ∑ k ∈ S, I.hatZetaML m (lIdx β I.Λ m k.1) t * I.zetaMK m k.1 t *
-            psi β I.Λ m k.1 (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x) := by
+          ∑ k ∈ S, I.hatZetaML m (lIdx β I.Λ m k.val) t * I.zetaMK m k.val t *
+            psi β I.Λ m k.val (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x) := by
         funext x
         unfold psiTilde
         apply tsum_eq_sum
         intro k hk
-        have hz : I.zetaMK m k.1 t = 0 := by
+        have hz : I.zetaMK m k.val t = 0 := by
           by_contra hn
           have hS : k ∈ S := by
             simp only [S, Set.Finite.mem_toFinset, Set.mem_preimage]
@@ -635,12 +635,12 @@ theorem BigBoundRegularity.normie2Flux_smooth_of_iterates {β : ℝ} (I : Ingred
       apply ContDiff.sum
       intro k hk
       have hinv : ContDiff ℝ (⊤ : ℕ∞) (I.xFlowInv hΦ m
-          (lIdx β I.Λ m k.1) t) :=
+          (lIdx β I.Λ m k.val) t) :=
         (Infra.Section4.amnr_xFlowInv_joint_contDiff_infty I hΦ m
-          (lIdx β I.Λ m k.1)).comp
+          (lIdx β I.Λ m k.val)).comp
             (by fun_prop : ContDiff ℝ (⊤ : ℕ∞) (fun x : Vec 2 => (t, x)))
       exact (contDiff_const.mul contDiff_const).mul
-        ((BigBoundRegularity.psi_contDiff_infty I m k.1).comp hinv)
+        ((BigBoundRegularity.psi_contDiff_infty I m k.val).comp hinv)
     exact contDiff_const.add (hpsi.smul contDiff_const)
   have hHm := BigBoundRegularity.hm_slice_contDiff_infty I hΦ hm hθprev hT ht
   have hgrad := Infra.Section4.iterate_gradient_smooth hHm
@@ -723,29 +723,29 @@ theorem BigBoundRegularity.twistie3Flux_regular_of_iterates {β : ℝ} (I : Ingr
   have hDper : IsZ2Periodic (diffusionMatrix I hΦ m κm t) :=
     BigBoundRegularity.diffusionMatrix_isZ2Periodic I hΦ hm κm t
   have hG (k : {k : ℤ // Odd k}) :
-      ContDiff ℝ (⊤ : ℕ∞) (G I hΦ m Tlast (lIdx β I.Λ m k.1) t) :=
-    G_contDiff_infty I hΦ m Tlast t (lIdx β I.Λ m k.1) hTsm
+      ContDiff ℝ (⊤ : ℕ∞) (G I hΦ m Tlast (lIdx β I.Λ m k.val) t) :=
+    G_contDiff_infty I hΦ m Tlast t (lIdx β I.Λ m k.val) hTsm
   have hGper (k : {k : ℤ // Odd k}) :
-      IsZ2Periodic (G I hΦ m Tlast (lIdx β I.Λ m k.1) t) :=
-    G_isZ2Periodic I hΦ m Tlast t (lIdx β I.Λ m k.1) hTper
+      IsZ2Periodic (G I hΦ m Tlast (lIdx β I.Λ m k.val) t) :=
+    G_isZ2Periodic I hΦ m Tlast t (lIdx β I.Λ m k.val) hTper
       ((contDiff_infty.mp hTsm) 1)
   have hrep : twistie3Flux I hΦ m κm Tlast t = fun x =>
-      ∑ k ∈ U, I.xiMK m k.1 t •
+      ∑ k ∈ U, I.xiMK m k.val t •
         (diffusionMatrix I hΦ m κm t x).mulVec
           (spaceGrad (Tlast t) x - G I hΦ m Tlast
-            (lIdx β I.Λ m k.1) t x) := by
+            (lIdx β I.Λ m k.val) t x) := by
     funext x
     exact xiMK_odd_tsum_eq_subtype_support_sum I m hm t (fun k =>
       (diffusionMatrix I hΦ m κm t x).mulVec
         (spaceGrad (Tlast t) x - G I hΦ m Tlast
-          (lIdx β I.Λ m k.1) t x))
+          (lIdx β I.Λ m k.val) t x))
   constructor
   · rw [hrep]
     apply ContDiff.sum
     intro k hk
     have hv := (hgrad.sub (hG k))
     exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-      (fun _ : Vec 2 => I.xiMK m k.1 t)).smul
+      (fun _ : Vec 2 => I.xiMK m k.val t)).smul
         (BigBoundRegularity.matrixMulVec_contDiff_infty hD hv)
   · rw [hrep]
     intro z x
@@ -777,39 +777,39 @@ theorem BigBoundRegularity.normie1Flux_regular_of_iterates {β : ℝ} (I : Ingre
     BigBoundRegularity.diffusionMatrix_isZ2Periodic I hΦ hm κm t
   have hgradG (k : {k : ℤ // Odd k}) :
       ContDiff ℝ (⊤ : ℕ∞) (gradG I hΦ m Tlast
-        (lIdx β I.Λ m k.1) t) :=
-    BigBoundRegularity.gradG_contDiff_infty I hΦ m Tlast t (lIdx β I.Λ m k.1) hTsm
+        (lIdx β I.Λ m k.val) t) :=
+    BigBoundRegularity.gradG_contDiff_infty I hΦ m Tlast t (lIdx β I.Λ m k.val) hTsm
   have hgradGper (k : {k : ℤ // Odd k}) :
-      IsZ2Periodic (gradG I hΦ m Tlast (lIdx β I.Λ m k.1) t) := by
-    exact BigBoundRegularity.gradG_isZ2Periodic I hΦ m Tlast t (lIdx β I.Λ m k.1)
-      (G_isZ2Periodic I hΦ m Tlast t (lIdx β I.Λ m k.1) hTper
+      IsZ2Periodic (gradG I hΦ m Tlast (lIdx β I.Λ m k.val) t) := by
+    exact BigBoundRegularity.gradG_isZ2Periodic I hΦ m Tlast t (lIdx β I.Λ m k.val)
+      (G_isZ2Periodic I hΦ m Tlast t (lIdx β I.Λ m k.val) hTper
         ((contDiff_infty.mp hTsm) 1))
-      (G_contDiff_infty I hΦ m Tlast t (lIdx β I.Λ m k.1) hTsm)
+      (G_contDiff_infty I hΦ m Tlast t (lIdx β I.Λ m k.val) hTsm)
   have hχ (k : {k : ℤ // Odd k}) :
-      IsZ2Periodic (I.chiTilde hΦ m κm k.1 t) :=
-    BigBoundRegularity.chiTilde_isZ2Periodic I hΦ m κm k.1 t
+      IsZ2Periodic (I.chiTilde hΦ m κm k.val t) :=
+    BigBoundRegularity.chiTilde_isZ2Periodic I hΦ m κm k.val t
   have hrep : normie1Flux I hΦ m κm Tlast t = fun x =>
-      ∑ k ∈ U, I.xiMK m k.1 t •
+      ∑ k ∈ U, I.xiMK m k.val t •
         (diffusionMatrix I hΦ m κm t x).mulVec
-          (chiGradG I hΦ m κm Tlast k.1 t x) := by
+          (chiGradG I hΦ m κm Tlast k.val t x) := by
     funext x
     exact xiMK_odd_tsum_eq_subtype_support_sum I m hm t (fun k =>
       (diffusionMatrix I hΦ m κm t x).mulVec
-        (chiGradG I hΦ m κm Tlast k.1 t x))
+        (chiGradG I hΦ m κm Tlast k.val t x))
   constructor
   · rw [hrep]
     apply ContDiff.sum
     intro k hk
-    have hχsm := BigBoundRegularity.chiTilde_contDiff_infty I hΦ m κm k.1 t
-    have hv := BigBoundRegularity.chiGradG_contDiff_infty I hΦ m κm Tlast k.1 t hTsm
+    have hχsm := BigBoundRegularity.chiTilde_contDiff_infty I hΦ m κm k.val t
+    have hv := BigBoundRegularity.chiGradG_contDiff_infty I hΦ m κm Tlast k.val t hTsm
     exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-      (fun _ : Vec 2 => I.xiMK m k.1 t)).smul
+      (fun _ : Vec 2 => I.xiMK m k.val t)).smul
         (BigBoundRegularity.matrixMulVec_contDiff_infty hD hv)
   · rw [hrep]
     intro z x
     apply Finset.sum_congr rfl
     intro k hk
-    have hχG := BigBoundRegularity.chiGradG_isZ2Periodic I hΦ m κm Tlast k.1 t
+    have hχG := BigBoundRegularity.chiGradG_isZ2Periodic I hΦ m κm Tlast k.val t
       (hχ k) (hgradGper k)
     rw [hDper z x, hχG z x]
 

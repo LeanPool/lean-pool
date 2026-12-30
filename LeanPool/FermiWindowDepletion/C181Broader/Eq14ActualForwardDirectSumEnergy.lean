@@ -37,7 +37,7 @@ theorem eq14_native_coefficient_energy_pos {d : ℕ} (J K : Finset (Fin d → �
   let f (i : J) := ∑ l ∈ K, ‖eq14FiniteForwardCoefficients K (a i) l‖^2
   let g (j' : Fin d → ℤ) := ‖eq14FiniteForwardCoefficients K (a i) j'‖^2
   have h₁ : g j ≤ f i :=
-    Finset.single_le_sum (f := g) (fun _ _ => sq_nonneg _) j.2
+    Finset.single_le_sum (f := g) (fun _ _ => sq_nonneg _) j.property
   have h₂ : f i ≤ eq14NativeCoefficientEnergy J K a :=
     Finset.single_le_sum (f := f) (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _))
       (Finset.mem_univ i)

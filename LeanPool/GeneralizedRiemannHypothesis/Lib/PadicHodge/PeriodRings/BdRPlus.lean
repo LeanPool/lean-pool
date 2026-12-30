@@ -105,13 +105,14 @@ def thetaEquiv := (quotientEquivAlgOfEq _ (by aesop : span {↑xi} = _)).trans
 
 /-- The ring homomorphism θ from B_dR^+ to C_p: projection to B^+/ξB^+ followed by the
 isomorphism of that quotient with C_p. -/
-def thetaBdR : BdRPlus →ₐ[ℚ_[p]] ℂ_[p] := .comp thetaEquiv ⟨(AdicCompletion.evalOneₐ _).1, by tauto⟩
+def thetaBdR : BdRPlus →ₐ[ℚ_[p]] ℂ_[p] :=
+    .comp thetaEquiv { toRingHom := (AdicCompletion.evalOneₐ _).toRingHom, commutes' := by tauto }
 
 /-- The map θ: B_dR^+ → C_p extends θ on B^+: for a in B^+, θ of the image of a in B_dR^+ equals
 θ(a). -/
 @[simp] lemma thetaBdR_algebraMap_BPlus : thetaBdR y = thetaBPlus y := (rfl)
 
-@[simp] lemma thetaBdR_ainf : thetaBdR a = (theta a).1 := thetaBPlus_ainf a
+@[simp] lemma thetaBdR_ainf : thetaBdR a = (theta a).val := thetaBPlus_ainf a
 
 /-- For y in B^+ and a natural number n, ξ^n divides the image of y in B_dR^+ if and only if ξ^n
 divides y in B^+. -/

@@ -769,7 +769,7 @@ theorem prune_eval (neutral : ∀ v, G.arity v = 0 → ∀ t, Transcript.sample 
     change (G.coarsen f).weight q (w ∘ .inl) (w ∘ .inr) = 1
     rw [h.weight]
     refine prod_eq_one fun i _ => ?_
-    have he : G.arity i = 0 := h.zero i (i.2.symm ▸ Nat.eq_zero_of_not_pos hq)
+    have he : G.arity i = 0 := h.zero i (i.property.symm ▸ Nat.eq_zero_of_not_pos hq)
     exact neutral i he (fun j => w (h.ends (G.portEquiv ⟨i.val, j⟩)))
   refine Eq.trans ?_ (G.eval_coarsen f)
   funext u v
@@ -779,7 +779,7 @@ theorem prune_eval (neutral : ∀ v, G.arity v = 0 → ∀ t, Transcript.sample 
   intro z _
   rw [← Fintype.prod_subtype_mul_prod_subtype (fun v => 0 < K.arity v) (K.vertex u v z)]
   rw [show (∏ q : {q // ¬0 < K.arity q}, K.vertex u v z q) = 1 from
-    prod_eq_one fun q _ => hz _ q.2 _ _ _, mul_one]
+    prod_eq_one fun q _ => hz _ q.property _ _ _, mul_one]
   rfl
 
 end Separated

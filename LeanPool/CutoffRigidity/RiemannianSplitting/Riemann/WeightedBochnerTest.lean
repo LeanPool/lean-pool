@@ -134,7 +134,8 @@ private theorem hessian_zero_of_chart {G : M → ℝ} (x : M) (ξ : F →L[ℝ] 
   let W (v : TangentSpace 𝓘(ℝ, F) x) := FiberBundle.extend F v
   have hEq : (fun y => mvfderiv 𝓘(ℝ, F) G y (W wT y)) =ᶠ[𝓝 x]
       (Kfun x ξ w ∘ e) := by
-    refine (TauCeti.Manifold.mvfderiv_extend_eventuallyEq ((hGs x).of_le (by simp)) w).trans ?_
+    refine (TauCeti.Manifold.mvfderiv_extend_eventuallyEq G
+      BoundarylessManifold.isInteriorPoint w).trans ?_
     filter_upwards [(continuousAt_extChartAt (I := 𝓘(ℝ, F)) x).eventually hG.eventuallyEq_nhds]
       with y hy
     change fderiv ℝ (G ∘ e.symm) (e y) w = Kfun x ξ w (e y)
@@ -159,7 +160,7 @@ private theorem hessian_zero_of_chart {G : M → ℝ} (x : M) (ξ : F →L[ℝ] 
     exact (TauCeti.Manifold.covariantDerivative_extend_eq_christoffelMap (I := 𝓘(ℝ, F))
       (cov := CovariantDerivative.leviCivitaConnection 𝓘(ℝ, F) M)
       (Module.finBasis ℝ F) aT wT).trans (gamCLM_symm x w a)
-  rw [TauCeti.Manifold.hessian_def, hΓ] at h
+  rw [ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient, hΓ] at h
   rw [hWa, hWw, hB] at h
   rw [mvfderiv_eq_xi x ξ hG, sub_self] at h
   exact h

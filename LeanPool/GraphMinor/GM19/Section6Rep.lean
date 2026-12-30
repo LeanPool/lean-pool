@@ -182,11 +182,11 @@ theorem start_mem_closure {X : Type} [TopologicalSpace X] {u v : X} (g : Path u 
   rw [_root_.mem_closure_iff]
   intro O hO huO
   obtain ⟨t, ht, hs⟩ := exists_time g.continuous hO (by simpa using huO)
-  have h₀ : (0 : ℝ) < min t.1 (1 / 2) := lt_min ht (by norm_num)
-  let s : 𝕀 := ⟨min t.1 (1 / 2), h₀.le, (min_le_right _ _).trans (by norm_num)⟩
-  have hs₁ : s ≤ t := (show min t.1 (1 / 2) ≤ t.1 from min_le_left _ _)
+  have h₀ : (0 : ℝ) < min t.val (1 / 2) := lt_min ht (by norm_num)
+  let s : 𝕀 := ⟨min t.val (1 / 2), h₀.le, (min_le_right _ _).trans (by norm_num)⟩
+  have hs₁ : s ≤ t := (show min t.val (1 / 2) ≤ t.val from min_le_left _ _)
   have hs₂ : s < 1 := by
-    change min t.1 (1 / 2) < 1
+    change min t.val (1 / 2) < 1
     exact lt_of_le_of_lt (min_le_right _ _) (by norm_num)
   exact ⟨g s, hs s hs₁, hg s h₀ hs₂⟩
 
@@ -219,7 +219,7 @@ omit [T2Space S] in
 /-- A point of a step with an end `c` in `R*`, other than the other end, lies in the region of `c`.
 -/
 theorem step_mem' {a b : rad.G.V} (h : (rad.G.adj.induce rad.G.V).Adj a b) {x c : Shat}
-    (hc : c ∈ rad.Rstar) (hset : ({a.1, b.1} : Set Shat) = {x, c}) (t : 𝕀)
+    (hc : c ∈ rad.Rstar) (hset : ({a.val, b.val} : Set Shat) = {x, c}) (t : 𝕀)
     (ht : stepP (rad_loopFree rad) h t ≠ x) : stepP (rad_loopFree rad) h t ∈ rad.regionOf c := by
   have hl := rad_loopFree rad
   have hE := stepE_mem hl h
@@ -240,8 +240,8 @@ theorem step_mem' {a b : rad.G.V} (h : (rad.G.adj.induce rad.G.V).Adj a b) {x c 
 
 omit [T2Space S] in
 /-- A step that ends at a vertex of `R*` lies in the region of that vertex, after its start. -/
-theorem step_mem {a b : rad.G.V} (h : (rad.G.adj.induce rad.G.V).Adj a b) (hb : b.1 ∈ rad.Rstar) :
-    ∀ t : 𝕀, 0 < t → stepP (rad_loopFree rad) h t ∈ rad.regionOf b.1 := fun t ht =>
+theorem step_mem {a b : rad.G.V} (h : (rad.G.adj.induce rad.G.V).Adj a b) (hb : b.val ∈ rad.Rstar) :
+    ∀ t : 𝕀, 0 < t → stepP (rad_loopFree rad) h t ∈ rad.regionOf b.val := fun t ht =>
   step_mem' rad h hb rfl t fun he =>
     ht.ne' (stepP_injective (rad_loopFree rad) h (he.trans (stepP (rad_loopFree rad)
       h).source.symm))
@@ -251,8 +251,8 @@ omit [T2Space S] in
 its
 start. -/
 theorem step_symm_mem {a b : rad.G.V} (h : (rad.G.adj.induce rad.G.V).Adj a b)
-  (ha : a.1 ∈ rad.Rstar) :
-    ∀ t : 𝕀, 0 < t → (stepP (rad_loopFree rad) h).symm t ∈ rad.regionOf a.1 := fun t ht => by
+  (ha : a.val ∈ rad.Rstar) :
+    ∀ t : 𝕀, 0 < t → (stepP (rad_loopFree rad) h).symm t ∈ rad.regionOf a.val := fun t ht => by
   change stepP (rad_loopFree rad) h (unitInterval.symm t) ∈ _
   refine step_mem' rad h ha (pair_comm _ _) _ fun he => ht.ne' ?_
   have := stepP_injective (rad_loopFree rad) h (he.trans (stepP (rad_loopFree rad) h).target.symm)
@@ -518,10 +518,10 @@ theorem segment_cell {ρ : Set Shat} (hρ : ρ ∈ D.R) {c₀ : Set S} (hc₀ : 
     rw [← GM11.IsClosedDisc.frontier_eq_discBd hT hC] at hfr
     exact hfr.2 hin
   obtain ⟨f₂, f₀, f₁⟩ := id hL
-  let ε : Path (cap.emb u₀) (cap.emb v₀) := ⟨⟨fun t => (f₂ t).1, by fun_prop⟩, f₀, f₁⟩
+  let ε : Path (cap.emb u₀) (cap.emb v₀) := ⟨⟨fun t => (f₂ t).val, by fun_prop⟩, f₀, f₁⟩
   have hεr : range ε ⊆ closure e := by
     rintro _ ⟨t, rfl⟩
-    exact (f₂ t).2
+    exact (f₂ t).property
   have hgC : g.Homotopic ε := by
     exact homotopy_in_closed_cell (cap := cap) (ρ := ρ) (c₀ := c₀) hrs hC
       u₀ hu₁ v₀ hv₁ g hg e hLC ε hεr
@@ -566,7 +566,7 @@ theorem segment_walk {u v : Shat} (huV : u ∈ D.V) (hvV : v ∈ D.V) (huG : u �
 
 omit hS hD h3 hγ hval in
 theorem circuit_of_closed {G : Drawing Shat} (hl : LoopFree G) {n : ℕ} {a b : G.V} (h : a = b)
-    (w : (G.adj.induce G.V).Walk a b) (hlen : w.length ≤ n) (q : Path a.1 b.1)
+    (w : (G.adj.induce G.V).Walk a b) (hlen : w.length ≤ n) (q : Path a.val b.val)
     (hq : q.Homotopic (walkP hl w))
     (hnn : ¬ (q.cast rfl (congrArg Subtype.val h)).Homotopic (Path.refl _)) :
     ∃ C : Drawing Shat, C.IsCircuitOf G ∧ ¬ IsNullHomotopicOArc C.U ∧ C.E.ncard ≤ n := by
@@ -584,7 +584,7 @@ theorem subP_self (f : C(𝕀, Shat)) (s : 𝕀) : subP f s s = Path.refl (f s) 
   congr 1
   ext
   simp only [seg]
-  change (1 - x.1) * s.1 + x.1 * s.1 = s.1
+  change (1 - x.val) * s.val + x.val * s.val = s.val
   ring
 
 /-- **A curve gives a circuit of `Γ*`.** An `O`-arc that is not null-homotopic and meets `sk(Γ)`
@@ -606,32 +606,32 @@ theorem exists_circuit_of_curve {F : Set Shat} (hF : IsOArc F) (hn : D.IsNormal 
   · exfalso
     obtain ⟨φ⟩ := id hF
     have hFU : Disjoint F D.U := disjoint_left.mpr fun x hx hxU => hne ⟨x, hx, hn ⟨hx, hxU⟩⟩
-    have hFr : F = range fun z : Circle => (φ z).1 := by
+    have hFr : F = range fun z : Circle => (φ z).val := by
       ext x
       constructor
       · intro hx
         exact ⟨φ.symm ⟨x, hx⟩, by simp⟩
       · rintro ⟨z, rfl⟩
-        exact (φ z).2
+        exact (φ z).property
     have hFc : IsPreconnected F := by
       rw [hFr]
       exact (isPreconnected_range (by fun_prop))
-    have hy := (φ 1).2
+    have hy := (φ 1).property
     obtain ⟨ρ, hρ, hyρ⟩ := exists_region_of_notMem (disjoint_left.mp hFU hy)
     have hsub := subset_region hρ hFc hFU hy hyρ
     obtain ⟨x, hx, H, -, h0, h1⟩ := (sk_region_disc hS hD h3 hρ).isSimplyConnectedSet.2
-      ⟨fun z => (φ z).1, by fun_prop⟩ (by
+      ⟨fun z => (φ z).val, by fun_prop⟩ (by
         rintro _ ⟨z, rfl⟩
-        exact hsub (φ z).2)
+        exact hsub (φ z).property)
     exact hnn ⟨φ, x, mem_univ _, H, fun _ => mem_univ _, h0, h1⟩
   obtain ⟨a, ha, haV⟩ := hne
   obtain ⟨φ₀⟩ := id hF
   obtain ⟨z₀, hz₀⟩ := φ₀.surjective ⟨a, ha⟩
   let φ : Circle ≃ₜ F := (Homeomorph.mulLeft z₀).trans φ₀
-  have hφ1 : (φ 1).1 = a := by
-    change (φ₀ (z₀ * 1)).1 = a
+  have hφ1 : (φ 1).val = a := by
+    change (φ₀ (z₀ * 1)).val = a
     rw [mul_one, hz₀]
-  let γ : C(Circle, Shat) := ⟨fun z => (φ z).1, by fun_prop⟩
+  let γ : C(Circle, Shat) := ⟨fun z => (φ z).val, by fun_prop⟩
   let f : C(𝕀, Shat) := γ.comp (arcParam 1)
   have hf0 : f 0 = a := by
     change γ (arcParam 1 0) = a
@@ -641,7 +641,7 @@ theorem exists_circuit_of_curve {F : Set Shat} (hF : IsOArc F) (hn : D.IsNormal 
     change γ (arcParam 1 1) = a
     rw [arcParam_one]
     exact hφ1
-  have hfF : ∀ t, f t ∈ F := fun t => (φ _).2
+  have hfF : ∀ t, f t ∈ F := fun t => (φ _).property
   have hfeq : ∀ {s t : 𝕀}, f s = f t → s = t ∨ (s = 0 ∧ t = 1) ∨ (s = 1 ∧ t = 0) := fun {s t} h =>
     arcParam_eq_iff 1 (φ.injective (Subtype.ext h))
   let T₀ : Set 𝕀 := {t | 0 < t ∧ f t ∈ D.V}
@@ -694,14 +694,14 @@ theorem exists_circuit_of_curve {F : Set Shat} (hF : IsOArc F) (hn : D.IsNormal 
       obtain ⟨s₀, hst, ⟨hs₀, w₀, hw₀, hh₀⟩, hnone⟩ := hprev
       have hseg : ∀ x : 𝕀, 0 < x → x < 1 → subP f s₀ t x ∉ D.U := by
         intro x h0 h1 hU
-        have hx0 : 0 < x.1 := h0
-        have hx1 : x.1 < 1 := h1
-        have hst' : s₀.1 < t.1 := hst
+        have hx0 : 0 < x.val := h0
+        have hx1 : x.val < 1 := h1
+        have hst' : s₀.val < t.val := hst
         have hlo : s₀ < seg s₀ t x := by
-          change s₀.1 < (1 - x.1) * s₀.1 + x.1 * t.1
+          change s₀.val < (1 - x.val) * s₀.val + x.val * t.val
           nlinarith
         have hhi : seg s₀ t x < t := by
-          change (1 - x.1) * s₀.1 + x.1 * t.1 < t.1
+          change (1 - x.val) * s₀.val + x.val * t.val < t.val
           nlinarith
         exact hnone _ hlo hhi (hn ⟨hfF _, hU⟩)
       obtain ⟨w₂, hw₂, hh₂⟩ := segment_walk rad hS hD h3 hγ hval hs₀ ht.2 (hDG _ hs₀) (hDG _ ht.2)
@@ -724,7 +724,7 @@ theorem exists_circuit_of_curve {F : Set Shat} (hF : IsOArc F) (hn : D.IsNormal 
     change f t = f (seg 0 1 t)
     congr 1
     ext
-    change t.1 = (1 - t.1) * (0 : ℝ) + t.1 * 1
+    change t.val = (1 - t.val) * (0 : ℝ) + t.val * 1
     ring
   exact ⟨φ, null_of_path_refl _ hγP hc⟩
 

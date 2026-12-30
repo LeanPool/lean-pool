@@ -44,32 +44,32 @@ instance : MeasurableSpace TwoPointParams :=
 /-- The Markov kernel sending `(x,y)` to the mean-one two-point law
 `Q_{x,y}`. -/
 noncomputable def twoPointKernel : Kernel TwoPointParams ℝ where
-  toFun p := twoPointMeasure p.1.1 p.1.2
+  toFun p := twoPointMeasure p.val.1 p.val.2
   measurable' := by
     apply Measure.measurable_of_measurable_coe
     intro B hB
-    exact (measurable_twoPointMeasure_apply hB).comp measurable_subtype_coe
+    exact (measurable_twoPointMeasure_apply hB).comp measurable_subtypeVal
 
 @[simp] theorem twoPointKernel_apply (p : TwoPointParams) :
-    twoPointKernel p = twoPointMeasure p.1.1 p.1.2 :=
+    twoPointKernel p = twoPointMeasure p.val.1 p.val.2 :=
   rfl
 
 instance : IsMarkovKernel twoPointKernel where
   isProbabilityMeasure p :=
-    twoPointMeasure_isProbability p.2.1 p.2.2.1 p.2.2.2
+    twoPointMeasure_isProbability p.property.1 p.property.2.1 p.property.2.2
 
 theorem twoPointKernel_mean (p : TwoPointParams) :
     (∫ z : ℝ, z ∂(twoPointKernel p)) = 1 := by
   rw [twoPointKernel_apply]
-  exact twoPointMeasure_mean p.2.1 p.2.2.1 p.2.2.2
+  exact twoPointMeasure_mean p.property.1 p.property.2.1 p.property.2.2
 
 theorem twoPointKernel_nonnegative_support (p : TwoPointParams)
-    (hx : 0 ≤ p.1.1) :
+    (hx : 0 ≤ p.val.1) :
     twoPointKernel p (Iio 0) = 0 := by
   rw [twoPointKernel_apply, twoPointMeasure]
   simp only [add_apply, smul_apply,
     Measure.dirac_apply' _ measurableSet_Iio]
-  have hy : 0 ≤ p.1.2 := le_trans (by norm_num) p.2.2.1
+  have hy : 0 ≤ p.val.2 := le_trans (by norm_num) p.property.2.1
   simp [not_lt_of_ge hx, not_lt_of_ge hy]
 
 /-- The genuine measure obtained by sampling latent two-point parameters and
@@ -86,7 +86,7 @@ instance (ν : Measure TwoPointParams) [IsProbabilityMeasure ν] :
 theorem kernelTwoPointMixture_apply (ν : Measure TwoPointParams)
     {B : Set ℝ} (hB : MeasurableSet B) :
     kernelTwoPointMixture ν B =
-      ∫⁻ p, twoPointMeasure p.1.1 p.1.2 B ∂ν := by
+      ∫⁻ p, twoPointMeasure p.val.1 p.val.2 B ∂ν := by
   rw [kernelTwoPointMixture, Measure.bind_apply hB twoPointKernel.aemeasurable]
   rfl
 
@@ -94,11 +94,11 @@ theorem kernelTwoPointMixture_apply (ν : Measure TwoPointParams)
 theorem kernelTwoPointMixture_apply_le
     (ν : Measure TwoPointParams) [IsProbabilityMeasure ν]
     {B : Set ℝ} (hB : MeasurableSet B) {c : ENNReal}
-    (hc : ∀ p : TwoPointParams, twoPointMeasure p.1.1 p.1.2 B ≤ c) :
+    (hc : ∀ p : TwoPointParams, twoPointMeasure p.val.1 p.val.2 B ≤ c) :
     kernelTwoPointMixture ν B ≤ c := by
   rw [kernelTwoPointMixture_apply ν hB]
   calc
-    (∫⁻ p, twoPointMeasure p.1.1 p.1.2 B ∂ν) ≤ ∫⁻ _p, c ∂ν :=
+    (∫⁻ p, twoPointMeasure p.val.1 p.val.2 B ∂ν) ≤ ∫⁻ _p, c ∂ν :=
       lintegral_mono fun p ↦ hc p
     _ = c := by simp
 
@@ -403,13 +403,13 @@ theorem nondegenerateKernelMixture_univ
       MeasurableSet.univ]
     simp
   rw [show (∫⁻ p : TwoPointParams,
-      twoPointMeasure p.1.1 p.1.2 Set.univ
+      twoPointMeasure p.val.1 p.val.2 Set.univ
         ∂latentParamsMeasure μ (belowMoment μ)) =
       latentParamsMeasure μ (belowMoment μ) Set.univ by
         rw [← lintegral_one]
         apply lintegral_congr
         intro p
-        let := twoPointMeasure_isProbability p.2.1 p.2.2.1 p.2.2.2
+        let := twoPointMeasure_isProbability p.property.1 p.property.2.1 p.property.2.2
         exact measure_univ]
   rw [hmap, latentPairMeasure_univ_meanOne hμ hmean hM]
 
@@ -437,13 +437,13 @@ theorem nondegenerateKernelMixture_apply_pair
     (μ : Measure ℝ) (M : ℝ) {B : Set ℝ} (hB : MeasurableSet B) :
     nondegenerateKernelMixture μ M B =
       ∫⁻ p : ℝ × ℝ,
-        twoPointMeasure (pairToParams p).1.1 (pairToParams p).1.2 B
+        twoPointMeasure (pairToParams p).val.1 (pairToParams p).val.2 B
           ∂latentPairMeasure μ M := by
   rw [nondegenerateKernelMixture, kernelTwoPointMixture_apply _ hB]
   rw [latentParamsMeasure]
   have hf : Measurable (fun q : TwoPointParams ↦
-      twoPointMeasure q.1.1 q.1.2 B) := by
-    exact (measurable_twoPointMeasure_apply hB).comp measurable_subtype_coe
+      twoPointMeasure q.val.1 q.val.2 B) := by
+    exact (measurable_twoPointMeasure_apply hB).comp measurable_subtypeVal
   rw [lintegral_map hf measurable_pairToParams]
 
 theorem nondegenerateKernelMixture_apply_strict

@@ -36,9 +36,9 @@ noncomputable section
 Dauvergne–Virág Lemma 7.3. -/
 def dvSuffixCellTime (t : ℝ) (ℓ : ℕ) (r : Fin ℓ) :
     C(Icc (0 : ℝ) (t / ℓ), Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ)) :=
-  ⟨fun u => ⟨meshTime t ℓ r.castSucc + u.1,
-    le_add_of_nonneg_right u.2.1, by
-      have hu : (u : ℝ) ≤ t / ℓ := u.2.2
+  ⟨fun u => ⟨meshTime t ℓ r.castSucc + u.val,
+    le_add_of_nonneg_right u.property.1, by
+      have hu : (u : ℝ) ≤ t / ℓ := u.property.2
       have hd := meshTime_succ_sub_castSucc t ℓ r
       linarith only [hu, hd]⟩, by fun_prop⟩
 
@@ -50,11 +50,11 @@ theorem dv_suffix_cell_clocks (t : ℝ) (ℓ : ℕ) (r : Fin ℓ) :
   constructor
   · intro u
     apply Subtype.ext
-    change meshTime t ℓ r.castSucc + u.1 - meshTime t ℓ r.castSucc = u.1
+    change meshTime t ℓ r.castSucc + u.val - meshTime t ℓ r.castSucc = u.val
     ring
   · intro u
     apply Subtype.ext
-    change meshTime t ℓ r.castSucc + (u.1 - meshTime t ℓ r.castSucc) = u.1
+    change meshTime t ℓ r.castSucc + (u.val - meshTime t ℓ r.castSucc) = u.val
     ring
 
 /-- Translating the physical cell to elapsed time transports its conditioned
@@ -154,7 +154,7 @@ theorem dv_suffix_conditioned_add_chord {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) 
   have hpre : F ⁻¹' E = {p | (∀ i u, wall u < p i u) ∧
       ∀ u, StrictMono (fun i => p i u)} := by
     ext p
-    simp only [F, E, mem_preimage, mem_ofPred_eq, ContinuousMap.add_apply,
+    simp only [F, E, mem_preimage, mem_ofPred_eq, add_apply,
       StrictMono, add_lt_add_iff_right]
   -- The event is the preimage of the shifted wall event.
   rw [← hpre, map_cond_preimage _ F hF E hE]
@@ -284,7 +284,7 @@ theorem dv_splice_suffix_reindexed {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 
     (J : Fin (2 * k)) (hJ : DVBridgeSpliceEvents.spliceCut δ hk r h.val.1 = J.val) :
     let wall : C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) :=
       h.val.2.comp ⟨fun u => ((AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm u).val,
-        continuous_subtype_val.comp (AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ
+        continuous_subtypeVal.comp (AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ
           r).symm.continuous⟩
     (DVBridgeSpliceKernel.spliceKernel t ht hℓ δ hk h).map
       (fun z i => z r (suffixRow J i)) =
@@ -325,7 +325,7 @@ theorem dv_splice_suffix_shifted {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 
     let wall : BridgePath T :=
       h.val.2.comp ⟨fun u => ((AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm
         (dvSuffixCellTime t ℓ r u)).val, by
-          exact continuous_subtype_val.comp
+          exact continuous_subtypeVal.comp
             ((AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm.continuous.comp
               (dvSuffixCellTime t ℓ r).continuous)⟩
     (DVBridgeSpliceKernel.spliceKernel t ht hℓ δ hk h).map
@@ -353,7 +353,7 @@ theorem dv_splice_suffix_shifted {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 
   have hH : Measurable H := by fun_prop
   let physicalWall : C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) :=
     h.val.2.comp ⟨fun u => ((AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm u).val,
-      continuous_subtype_val.comp (AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm.continuous⟩
+      continuous_subtypeVal.comp (AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm.continuous⟩
   have hshift := dv_suffix_conditioned_add_chord T hT x y wall s₀ s₁ W
   have hclock := dv_suffix_conditioned_cell_time t ht hℓ r x y physicalWall
   have hrows := dv_splice_suffix_reindexed t ht hℓ δ hδ hk r h J hJ
@@ -421,7 +421,7 @@ theorem dv_splice_suffix_failure_law {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ 
     let wall : BridgePath T :=
       h.val.2.comp ⟨fun u => ((AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm
         (dvSuffixCellTime t ℓ r u)).val, by
-          exact continuous_subtype_val.comp
+          exact continuous_subtypeVal.comp
             ((AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm.continuous.comp
               (dvSuffixCellTime t ℓ r).continuous)⟩
     let i : Fin (2 * k) := ⟨J.val - 1, by have := J.isLt; omega⟩

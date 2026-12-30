@@ -221,7 +221,7 @@ theorem dyadicTree_bound (X : Setting m) {Bd : ℝ} (hBd : ∀ ω x, X.ρ ω x �
     refine isOs_generation hκ0 hCs fun pq hpq => ?_
     obtain ⟨q, -, rfl⟩ := Finset.mem_image.mp hpq
     obtain ⟨h1, h2, -⟩ := attached_step (σ := fun κ => q.2 κ) he hg0 hdiam hline' htpos hr₀ hr j
-      (fun κ => q.1 κ) fun κ => (q.2 κ).2
+      (fun κ => q.1 κ) fun κ => (q.2 κ).isLt
     exact hstep j (eight_le_genScale (by linarith only [ht]) (mem_range.mp hj)) _ _ h1 h2
   -- the sum over the generations
   let Z : X.Ω → ℝ := fun ω => ∑ j ∈ range J, max (Y j ω) 0
@@ -262,8 +262,8 @@ theorem dyadicTree_bound (X : Setting m) {Bd : ℝ} (hBd : ∀ ω x, X.ρ ω x �
   have hmeas : AEMeasurable (fun ω => ⨆ z : (g '' stdBox r₀ r),
       (X.passTime ω x z - ⟪(z : Pt m) - x, e⟫)) X.P := by
     refine aemeasurable_iSup_of_continuous (fun ω => ?_) hbdd fun z => ?_
-    · exact ((continuous_passTime hBd ω).comp (continuous_const.prodMk continuous_subtype_val)).sub
-        ((continuous_subtype_val.sub continuous_const).inner continuous_const)
+    · exact ((continuous_passTime hBd ω).comp (continuous_const.prodMk continuous_subtypeVal)).sub
+        ((continuous_subtypeVal.sub continuous_const).inner continuous_const)
     · exact (aemeasurable_passTime x z).sub_const _
   have hle : ∀ ω, ⨆ z : (g '' stdBox r₀ r), (X.passTime ω x z - ⟪(z : Pt m) - x, e⟫) ≤
       Z ω + D := by

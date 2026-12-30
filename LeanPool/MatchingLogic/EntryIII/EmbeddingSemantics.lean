@@ -10,7 +10,6 @@ module
 
 public import LeanPool.MatchingLogic.EntryIII.Injection
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.SetLike
 

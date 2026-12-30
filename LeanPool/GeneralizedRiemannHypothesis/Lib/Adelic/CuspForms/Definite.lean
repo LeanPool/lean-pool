@@ -53,7 +53,7 @@ attribute [local simp] le_of_lt mul_assoc
 lemma exists_height_le_mul (h : IsCompact K) :
     ∃ C ≥ 1, ∀ γ g k, g⁻¹ * V.ratEmbed γ * k ∈ K → V.height k ≤ C * V.height g := by
   obtain ⟨⟨c, hc, H⟩, R, hR⟩ := V.exists_smul_mulVec_mem_latticeBall (h.image_auto (·.2)),
-    h.exists_bound_of_continuousOn (f := (·.1 · |>.1.1)) (by fun_prop)
+    h.exists_bound_of_continuousOn (f := (·.1 · |>.val.val)) (by fun_prop)
   use 1 ⊔ c * R, by simp, fun γ g k m ↦ inv_le_of_inv_le₀ (by simp) ?_
   simp only [height, mul_inv_rev, inv_inv, le_firstMinimum_iff, fieldLe, le_max_iff,
     firstMinimum_le_one, true_or, ne_eq, true_and]
@@ -112,6 +112,7 @@ lemma Space.isRapid_of_isCocompact : Continuous F → V.Γ.FixesLeft F → V.Γ.
 
 lemma Space.IsAutomorphic.mem_rapidFunctions (h : V.IsAutomorphic F) (d : ∀ i j, s i =
   s j := by simp) :
-  F ∈ V.rapidFunctions := ⟨h, isRapid_of_isCocompact h.1 h.2 (V.exists_isCompact_of_definite d)⟩
+  F ∈ V.rapidFunctions :=
+      ⟨h, isRapid_of_isCocompact h.continuous h.rat_mul (V.exists_isCompact_of_definite d)⟩
 
 end GRH

@@ -36,7 +36,7 @@ theorem repr_form :
 
 theorem denominator (hr : ∀ j, rationalLogHeight (χ (e j)) ≤ r) :
     (arrayDenominator (fun j => χ (e j)) : ℝ) ≤ exp (d * r) := by
-  rw [arrayDenominator, Nat.cast_prod, Real.exp_nat_mul]
+  rw [arrayDenominator, Nat.cast_prod, Real.exp_natCast_mul]
   calc
     _ ≤ ∏ _j : Fin d, exp r := prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) fun j _ =>
       ((rationalLogHeight_le_iff _ _).mp (hr j)).2

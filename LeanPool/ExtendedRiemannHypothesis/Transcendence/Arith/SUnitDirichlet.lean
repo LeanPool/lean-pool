@@ -49,7 +49,7 @@ private lemma upper (K : Type*) [Field K] [NumberField K] (S : Set Nat.Primes)
   let e : InfinitePlace K ⊕ J ≃ places K S :=
     { toFun
       | .inl v => ⟨_, inf_mem_places v⟩
-      | .inr w => ⟨.fin w.1, w.2⟩
+      | .inr w => ⟨.fin w.val, w.property⟩
       invFun
       | ⟨.inf v, _⟩ => .inl v
       | ⟨.fin v, hv⟩ => .inr ⟨v, hv⟩
@@ -58,14 +58,14 @@ private lemma upper (K : Type*) [Field K] [NumberField K] (S : Set Nat.Primes)
   have : _root_.Finite (InfinitePlace K ⊕ J) := Finite.of_equiv _ e.symm
   have : _root_.Finite J := Finite.of_injective Sum.inr (Sum.inr_injective (α := InfinitePlace K))
   let d₀ (x : Additive (SUnits K S)) (w : J) :=
-    (w.1.valuation K x.toMul.val.val).log
-  have hd₀ (x) (w : J) : w.1.abv x.toMul.val = w.1.step ^ d₀ x w :=
-    w.1.abv_eq_step (Units.ne_zero _)
+    (w.val.valuation K x.toMul.val.val).log
+  have hd₀ (x) (w : J) : w.val.abv x.toMul.val = w.val.step ^ d₀ x w :=
+    w.val.abv_eq_step (Units.ne_zero _)
   have hd₁ (x y) : d₀ (x+y) = d₀ x + d₀ y := by
     ext w
-    apply (zpow_right_strictMono₀ w.1.one_lt_step).injective
+    apply (zpow_right_strictMono₀ w.val.one_lt_step).injective
     beta_reduce
-    rw [Pi.add_apply, zpow_add₀ w.1.step_pos.ne', ← hd₀, ← hd₀, ← hd₀]
+    rw [Pi.add_apply, zpow_add₀ w.val.step_pos.ne', ← hd₀, ← hd₀, ← hd₀]
     exact map_mul _ _ _
   let d := (AddMonoidHom.mk' d₀ hd₁).toIntLinearMap
   have hmem (x : d.ker) : x.val.toMul.val ∈ SUnits K ∅ := by

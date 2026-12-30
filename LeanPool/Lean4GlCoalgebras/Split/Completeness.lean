@@ -88,7 +88,7 @@ lemma rewind_history_one_step_in_cone {Γ} (g : coalgebraGame.Pos)
     · cases h.1
   case myStep q q_in_cone q_has_moves P_turn_q =>
     rw [rewind_history_one_step_of_move
-      (move_iff_in_moves.2 (strat q P_turn_q q_has_moves).2) h]
+      (move_iff_in_moves.2 (strat q P_turn_q q_has_moves).property) h]
     exact q_in_cone
   case oStep q q_in_cone B_turn_q g_in_moves_q =>
     rw [rewind_history_one_step_of_move (move_iff_in_moves.2 g_in_moves_q) h]
@@ -103,7 +103,7 @@ def rewindHistory
         else
           min (2 * g.2.1.length) (2 * g.2.2.length + 1)) + 1)) :
     coalgebraGame.Pos :=
-  match n_def : n.1 with
+  match n_def : n.val with
     | 0 => g
     | m + 1 => rewindHistory (rewindHistoryOneStep g (by
       rcases g with ⟨Γ | R, Γs, Rs⟩
@@ -113,7 +113,7 @@ def rewindHistory
         · intro hRs
           subst hRs
           have hn := n.isLt
-          change n.1 < 1 at hn
+          change n.val < 1 at hn
           omega
       · right
         constructor
@@ -121,7 +121,7 @@ def rewindHistory
         · intro hΓs
           subst hΓs
           have hn := n.isLt
-          change n.1 < 1 at hn
+          change n.val < 1 at hn
           omega)) ⟨m, by
             have ⟨n_val, n_prop⟩ := n
             simp_all only [Nat.lt_add_one_iff, ge_iff_le]
@@ -135,7 +135,7 @@ def rewindHistory
               have hm : n_val = m + 1 := by simpa using n_def
               change n_val < min (2 * Γs.length) (2 * Rs.length + 1) + 1 at n_prop
               omega⟩
-termination_by n.1
+termination_by n.val
 decreasing_by
   omega
 
@@ -175,13 +175,13 @@ def builderRuleApp (g : coalgebraGame.Pos) (h : coalgebraGame.turn g = Builder) 
 /-- Defines the premise when we do not have a repeat. -/
 def nextNext {Γ Δ : SplitSequent} {strat : Strategy coalgebraGame Prover}
     (g : proof_type Γ strat)
-    (h : winning strat (startPos Γ)) (nrep : Δ ∉ g.1.2.1)
-    (pos : Δ ∈ (builderRuleApp g.1 g.2.2).splitSequents) : proof_type Γ strat :=
-  let next : GamePos := ⟨Sum.inl <| Δ, g.1.2.1, builderRuleApp g.1 g.2.2 :: g.1.2.2⟩
+    (h : winning strat (startPos Γ)) (nrep : Δ ∉ g.val.2.1)
+    (pos : Δ ∈ (builderRuleApp g.val g.property.2).splitSequents) : proof_type Γ strat :=
+  let next : GamePos := ⟨Sum.inl <| Δ, g.val.2.1, builderRuleApp g.val g.property.2 :: g.val.2.2⟩
   have P_next : coalgebraGame.turn next = Prover := by
     unfold Game.turn next
     simp
-  have next_in_moves : next ∈ coalgebraGame.moves g.1 := by
+  have next_in_moves : next ∈ coalgebraGame.moves g.val := by
     rcases g with ⟨⟨Γ | R, Γs, Rs⟩, _, b_move⟩
     · change Prover = Builder at b_move
       cases b_move
@@ -190,34 +190,34 @@ def nextNext {Γ Δ : SplitSequent} {strat : Strategy coalgebraGame Prover}
       exact (Finset.mem_filterMap _).mpr
         ⟨Δ, by simpa [builderRuleApp] using pos, by simp [nrep]; rfl⟩
   have still_winning_next : winning strat next := by
-    have g_winning := winning_of_in_cone_winning g.2.1 h
-    exact @winning_of_whatever_other_move Prover coalgebraGame strat g.1 g.2.2 g_winning
+    have g_winning := winning_of_in_cone_winning g.property.1 h
+    exact @winning_of_whatever_other_move Prover coalgebraGame strat g.val g.property.2 g_winning
       ⟨next, next_in_moves⟩
   have P_has_moves_next : (coalgebraGame.moves next).Nonempty :=
     winning_has_moves P_next still_winning_next
   let nextNext := strat next P_next P_has_moves_next
-  have B_next_next : coalgebraGame.turn nextNext.1 = Builder := by
-    have next_next_in_moves := nextNext.2
+  have B_next_next : coalgebraGame.turn nextNext.val = Builder := by
+    have next_next_in_moves := nextNext.property
     unfold next Game.Pos.moves Game.moves at next_next_in_moves
     dsimp [coalgebraGame] at next_next_in_moves
     rcases (Finset.mem_map).mp next_next_in_moves with ⟨R, _, hR⟩
     rw [← hR]
     rfl
   have next_next_in_cone : inMyCone strat (startPos Γ) nextNext := by
-    have := @inMyCone.oStep _ _ strat _ _ _ g.2.1 g.2.2 next_in_moves
+    have := @inMyCone.oStep _ _ strat _ _ _ g.property.1 g.property.2 next_in_moves
     exact inMyCone.myStep this P_has_moves_next P_next
   ⟨nextNext, next_next_in_cone, B_next_next⟩
 
 /-- The sequent at the premise defined by `nextNext` is the sequent `Δ` which we expect. -/
 lemma next_next_cor {Γ Δ : SplitSequent} {strat : Strategy coalgebraGame Prover}
-    (g : proof_type Γ strat) (h : winning strat (startPos Γ)) (nrep : Δ ∉ g.1.2.1)
-    (pos : Δ ∈ (builderRuleApp g.1 g.2.2).splitSequents) :
-    f (builderRuleApp (nextNext g h nrep pos).1 (nextNext g h nrep pos).2.2) = Δ := by
-  let next : GamePos := ⟨Sum.inl <| Δ, g.1.2.1, builderRuleApp g.1 g.2.2 :: g.1.2.2⟩
+    (g : proof_type Γ strat) (h : winning strat (startPos Γ)) (nrep : Δ ∉ g.val.2.1)
+    (pos : Δ ∈ (builderRuleApp g.val g.property.2).splitSequents) :
+    f (builderRuleApp (nextNext g h nrep pos).val (nextNext g h nrep pos).property.2) = Δ := by
+  let next : GamePos := ⟨Sum.inl <| Δ, g.val.2.1, builderRuleApp g.val g.property.2 :: g.val.2.2⟩
   have P_next : coalgebraGame.turn next = Prover := by
     unfold Game.turn next
     simp
-  have next_in_moves : next ∈ coalgebraGame.moves g.1 := by
+  have next_in_moves : next ∈ coalgebraGame.moves g.val := by
     rcases g with ⟨⟨Γ | R, Γs, Rs⟩, _, b_move⟩
     · change Prover = Builder at b_move
       cases b_move
@@ -226,15 +226,15 @@ lemma next_next_cor {Γ Δ : SplitSequent} {strat : Strategy coalgebraGame Prove
       exact (Finset.mem_filterMap _).mpr
         ⟨Δ, by simpa [builderRuleApp] using pos, by simp [nrep]; rfl⟩
   have still_winning_next : winning strat next := by
-    have g_winning := winning_of_in_cone_winning g.2.1 h
-    exact @winning_of_whatever_other_move Prover coalgebraGame strat g.1 g.2.2 g_winning
+    have g_winning := winning_of_in_cone_winning g.property.1 h
+    exact @winning_of_whatever_other_move Prover coalgebraGame strat g.val g.property.2 g_winning
       ⟨next, next_in_moves⟩
   have P_has_moves_next : (coalgebraGame.moves next).Nonempty :=
     winning_has_moves P_next still_winning_next
   let next_next' := strat next P_next P_has_moves_next
-  have h : next_next'.1 = (nextNext g h nrep pos).1 := by grind [nextNext]
+  have h : next_next'.val = (nextNext g h nrep pos).val := by grind [nextNext]
   simp only [← h]
-  have next_next_in_moves := next_next'.2
+  have next_next_in_moves := next_next'.property
   unfold next Game.Pos.moves Game.moves coalgebraGame at next_next_in_moves
   simp only [Finset.mem_map] at next_next_in_moves
   have ⟨R, R_prop, R_eq⟩ := next_next_in_moves
@@ -275,12 +275,12 @@ lemma history_length_in_cone {Γ : SplitSequent} (strat : Strategy coalgebraGame
 
 /-- Defines the premise when we do not have a repeat. -/
 def repPos {Γ Δ : SplitSequent} {strat : Strategy coalgebraGame Prover} (g : proof_type Γ strat)
- (rep : Δ ∈ g.1.2.1) : coalgebraGame.Pos :=
+ (rep : Δ ∈ g.val.2.1) : coalgebraGame.Pos :=
   let n := Fin.find _ (List.mem_iff_get.1 rep)
-  rewindHistory g.1 ⟨2 * n.1, by
-    have := (history_length_in_cone strat g.1 g.2.1).2 g.2.2
+  rewindHistory g.val ⟨2 * n.val, by
+    have := (history_length_in_cone strat g.val g.property.1).2 g.property.2
     unfold instMinNat min minOfLe
-    simp [g.2.2]
+    simp [g.property.2]
     split <;> grind⟩
 
 /-- Rewinding the game one step changes the player. -/
@@ -301,7 +301,7 @@ lemma rewind_turn_one_step {g n h1 h2} :
 /-- Rewinding an even number of moves is the same players turn, rewinding an odd number is other
     players turn. -/
 lemma rewind_turn {g n} :
-    if Even n.1 then
+    if Even n.val then
       coalgebraGame.turn (rewindHistory g n) = coalgebraGame.turn g
     else
       coalgebraGame.turn (rewindHistory g n) = other (coalgebraGame.turn g) := by
@@ -419,8 +419,8 @@ lemma rewind_history_one_step_correspondence {Γ g} (strat : Strategy coalgebraG
   : f (builderRuleApp (rewindHistoryOneStep g h0) h1) = g.2.1[0]'h2 := by
   cases in_cone <;> try simp at h2
   case myStep q q_in_cone q_has_moves P_turn_q =>
-    have mv : Move q (strat q P_turn_q q_has_moves).1 :=
-      move_iff_in_moves.2 (strat q P_turn_q q_has_moves).2
+    have mv : Move q (strat q P_turn_q q_has_moves).val :=
+      move_iff_in_moves.2 (strat q P_turn_q q_has_moves).property
     rw [rewind_history_one_step_of_move mv h0] at h1
     simp_all
   case oStep q q_in_cone B_turn_q g_in_moves_q =>
@@ -431,7 +431,7 @@ lemma rewind_history_one_step_correspondence {Γ g} (strat : Strategy coalgebraG
     case nil =>
       simp_all
     case myStep q' q_in_cone' q_has_moves' P_turn_q' =>
-      have q_mem := (strat q' P_turn_q' q_has_moves').2
+      have q_mem := (strat q' P_turn_q' q_has_moves').property
       rcases q' with ⟨Δ0 | R0, Δs, Rs⟩
       · unfold Game.Pos.moves Game.moves at q_mem
         dsimp [coalgebraGame] at q_mem
@@ -464,7 +464,7 @@ lemma builder_RuleApp_head_of_in_cone {Γ g} (strat : Strategy coalgebraGame Pro
     change Prover = Builder at h
     cases h
   case myStep q q_in_cone q_has_moves P_turn_q =>
-    have q_mem := (strat q P_turn_q q_has_moves).2
+    have q_mem := (strat q P_turn_q q_has_moves).property
     rcases q with ⟨Δ0 | R0, Δs, Rs⟩
     · unfold Game.Pos.moves Game.moves at q_mem
       dsimp [coalgebraGame] at q_mem
@@ -609,25 +609,26 @@ lemma rewind_history_correspondence (Γ g) (strat : Strategy coalgebraGame Prove
 
 /-- Defines the premise when we have a repeat. -/
 def repNext (Γ : SplitSequent) {Δ : SplitSequent} {strat : Strategy coalgebraGame Prover}
-  (g : proof_type Γ strat) (rep : Δ ∈ g.1.2.1) : (proof_type Γ strat) :=
+  (g : proof_type Γ strat) (rep : Δ ∈ g.val.2.1) : (proof_type Γ strat) :=
   ⟨repPos g rep,
-   rewind_history_in_cone g.1 ⟨(2 * (Fin.find _ (List.mem_iff_get.1 rep)).1), _⟩ strat g.2.1,
+   rewind_history_in_cone g.val ⟨(2 * (Fin.find _ (List.mem_iff_get.1 rep)).val), _⟩
+      strat g.property.1,
     by
-      have := @rewind_turn g.1 ⟨(2 * (Fin.find _ (List.mem_iff_get.1 rep)).1), by
-        have length := history_length_in_cone strat g.1 g.2.1
-        have hlen := length.2 g.2.2
-        have hfind := (Fin.find _ (List.mem_iff_get.1 rep)).2
-        simp only [g.2.2, reduceCtorEq, ite_false]
+      have := @rewind_turn g.val ⟨(2 * (Fin.find _ (List.mem_iff_get.1 rep)).val), by
+        have length := history_length_in_cone strat g.val g.property.1
+        have hlen := length.2 g.property.2
+        have hfind := (Fin.find _ (List.mem_iff_get.1 rep)).isLt
+        simp only [g.property.2, reduceCtorEq, ite_false]
         omega⟩
-      simp only [g.2.2, Nat.even_mul, even_two, true_or, ite_true] at this
+      simp only [g.property.2, Nat.even_mul, even_two, true_or, ite_true] at this
       convert this using 2
       unfold repPos
       congr 1⟩
 
 /-- The sequent at the premise defined by `repNext` is the sequent `Δ` which we expect. -/
 lemma rep_next_cor (Γ : SplitSequent) {Δ : SplitSequent} {strat : Strategy coalgebraGame Prover}
-  (g : proof_type Γ strat) (rep : Δ ∈ g.1.2.1) :
-  f (builderRuleApp (repNext Γ g rep).1 (repNext Γ g rep).2.2) = Δ := by
+  (g : proof_type Γ strat) (rep : Δ ∈ g.val.2.1) :
+  f (builderRuleApp (repNext Γ g rep).val (repNext Γ g rep).property.2) = Δ := by
   have Δ_eq := Fin.find_spec (List.mem_iff_get.1 rep)
   conv =>
   · congr
@@ -636,14 +637,14 @@ lemma rep_next_cor (Γ : SplitSequent) {Δ : SplitSequent} {strat : Strategy coa
   let n := Fin.find _ (List.mem_iff_get.1 rep)
   simp only [repNext, repPos, List.get_eq_getElem, Fin.val_find]
   convert
-    (rewind_history_correspondence Γ g.1 strat
-      (Fin.find _ (List.mem_iff_get.1 rep)).1 _ _ _ _ g.2.1).1 _ <;>
+    (rewind_history_correspondence Γ g.val strat
+      (Fin.find _ (List.mem_iff_get.1 rep)).val _ _ _ _ g.property.1).1 _ <;>
       (simp_all; try grind)
-  · have length := history_length_in_cone strat g.1 g.2.1
-    simp [g.2.2] at *
+  · have length := history_length_in_cone strat g.val g.property.1
+    simp [g.property.2] at *
     grind
-  · have length := history_length_in_cone strat g.1 g.2.1
-    simp [g.2.2] at *
+  · have length := history_length_in_cone strat g.val g.property.1
+    simp [g.property.2] at *
     grind
 
 /-- A left game position is a Prover turn, so it cannot be a Builder turn. -/
@@ -761,7 +762,7 @@ private lemma start_pos_turn_prover (Γ : SplitSequent) :
 private def prover_win_proof {Γ : SplitSequent} (strat : Strategy coalgebraGame Prover)
     (h : winning strat (startPos Γ)) : Proof where
   X := proof_type Γ strat
-  α g := ⟨builderRuleApp g.1 g.2.2, builderMovePremises g h⟩
+  α g := ⟨builderRuleApp g.val g.property.2, builderMovePremises g h⟩
   step := by  -- scary!!!!
       intro g
       rcases g_def : g with ⟨⟨Γ | R, Γs, Rs⟩, in_cone, b_move⟩
@@ -936,14 +937,14 @@ theorem prover_win_builds_proof {Γ : SplitSequent} (strat : Strategy coalgebraG
   use prover_win_proof strat h
   have turn_P : coalgebraGame.turn (startPos Γ) = Prover := start_pos_turn_prover Γ
   let next_move := strat (startPos Γ) turn_P (winning_has_moves turn_P h)
-  have turn_next_move_B : coalgebraGame.turn next_move.1 = Builder := by
-    have next_move_in_moves := next_move.2
+  have turn_next_move_B : coalgebraGame.turn next_move.val = Builder := by
+    have next_move_in_moves := next_move.property
     unfold Game.Pos.moves Game.moves at next_move_in_moves
     dsimp [coalgebraGame] at next_move_in_moves
     rcases (Finset.mem_map).mp next_move_in_moves with ⟨R, _, hR⟩
     rw [← hR]
     rfl
-  have next_in_cone : inMyCone strat (startPos Γ) next_move.1 := by
+  have next_in_cone : inMyCone strat (startPos Γ) next_move.val := by
     apply inMyCone.myStep
     exact inMyCone.nil
   use ⟨next_move, next_in_cone, turn_next_move_B⟩
@@ -1036,7 +1037,7 @@ lemma maximal_path_ends_in_prover_turn {Γ : SplitSequent}
       have B_turn : coalgebraGame.turn ⟨Sum.inr R, Γs, Rs⟩ = Builder := by rfl
       have has_moves := winning_has_moves B_turn is_winning
       let z := strat ⟨Sum.inr R, Γs, Rs⟩ B_turn has_moves
-      refine ⟨z.1, ?_, ?_⟩
+      refine ⟨z.val, ?_, ?_⟩
       · apply move_iff_in_moves.2
         simp_all
       · have ⟨z, z_in⟩ := z
@@ -1069,7 +1070,7 @@ noncomputable def makePathFrom
                 move_iff_in_moves.1 (g_def ▸ exists_non_box_move.choose_spec.1)⟩)
       else [⟨Sum.inr R, Γs, Rs⟩]
 termination_by
-  coalgebraGame.wf.2.wrap g
+  coalgebraGame.wf.wf.wrap g
 decreasing_by
   · apply coalgebraGame.move_rel
     exact move_iff_in_moves.1 (g_def ▸ exists_non_box_move.choose_spec.1)
@@ -1119,7 +1120,7 @@ lemma make_path_from_is_chain (strat : Strategy coalgebraGame Builder) (g : coal
         intro g g_in
         have in_moves := (strat (Sum.inr R, Γs, Rs) (by rfl)
           ⟨exists_non_box_move.choose,
-            move_iff_in_moves.1 exists_non_box_move.choose_spec.1⟩).2
+            move_iff_in_moves.1 exists_non_box_move.choose_spec.1⟩).property
         have := make_path_from_head? strat
           (strat (Sum.inr R, Γs, Rs) (by rfl)
             ⟨exists_non_box_move.choose,
@@ -1136,14 +1137,14 @@ lemma make_path_from_is_chain (strat : Strategy coalgebraGame Builder) (g : coal
             have strat_eq :
                 (strat (Sum.inr R, Γs, Rs) (by rfl)
                     ⟨exists_non_box_move.choose,
-                      move_iff_in_moves.1 exists_non_box_move.choose_spec.1⟩).1 =
+                      move_iff_in_moves.1 exists_non_box_move.choose_spec.1⟩).val =
                   (Sum.inl Γ, Γs, R :: Rs) :=
               move_eq.symm
             rw [strat_eq]
             simp [isBox]
     else by simp_all [makePathFrom]
 termination_by
-  coalgebraGame.wf.2.wrap g
+  coalgebraGame.wf.wf.wrap g
 decreasing_by
   · apply coalgebraGame.move_rel
     exact move_iff_in_moves.1 (g_def ▸ exists_non_box_move.choose_spec.1)
@@ -1179,7 +1180,7 @@ lemma make_path_is_max (strat : Strategy coalgebraGame Builder) (g : coalgebraGa
               move_iff_in_moves.1 (g_def ▸ exists_non_box_move.choose_spec.1)⟩)))]
     else by simp_all [makePathFrom]
 termination_by
-  coalgebraGame.wf.2.wrap g
+  coalgebraGame.wf.wf.wrap g
 decreasing_by
   · apply coalgebraGame.move_rel
     exact move_iff_in_moves.1 (g_def ▸ exists_non_box_move.choose_spec.1)
@@ -1339,7 +1340,7 @@ def gameBModel (Γ : SplitSequent) {strat : Strategy coalgebraGame Builder}
     apply @RelHomClass.wellFounded _ _
       (Function.swap (pathRelation Γ strat))
       (Relation.TransGen (Function.swap Move)) Unit instFunLike instRelHome ()
-      (WellFounded.transGen coalgebraGame.wf.2)
+      (WellFounded.transGen coalgebraGame.wf.wf)
 
 lemma move_from_last_implies_box {Γ : SplitSequent}
     {strat : Strategy coalgebraGame Builder} (π : MaximalPath Γ strat) :
@@ -1831,47 +1832,19 @@ private lemma no_penultimate_prover_turn {Δ : SplitSequent}
     cases P_turn_last'
   · simp_all
 
-mutual
-
-/-- If Builder wins, no formula in the sequents at Prover positions evaluates to true. -/
-lemma builder_win_strong {Δ : SplitSequent}
+/-- The winning argument for formulas at a smaller formula length or reverse index. -/
+private abbrev BuilderWinBelow {Δ : SplitSequent}
     (strat : Strategy coalgebraGame Builder) (h : winning strat (startPos Δ))
-    (π : MaximalPath Δ strat) (φ) (i : ℕ) (lt : i < π.list.length) helper (ps) :
-    Sum.inl φ ∈ proverSplitSequent ((π.list)[π.list.length - i - 1]'helper) ps ∨
-      Sum.inr φ ∈ proverSplitSequent ((π.list)[π.list.length - i - 1]'helper) ps →
-    ¬ evaluate (gameBModel Δ h, π) φ := by
-  intro φ_in
-  rcases φ_in with φ_in | φ_in
-  · match h_i : i with
-    | 0 =>
-      exact builder_win_strong_left_zero strat h π φ i h_i (by simpa [h_i] using lt)
-        (by simpa [h_i] using helper) (by simpa [h_i] using ps)
-        (no_terminal_rule_app_at_last h π) (no_nonbox_rule_app_at_last h π)
-        (by simpa [h_i] using φ_in)
-    | Nat.succ j =>
-      exact builder_win_strong_left_succ strat h π φ i j h_i (by simpa [h_i] using lt)
-        (by simpa [h_i] using helper) (by simpa [h_i] using ps)
-        (by simpa [h_i] using φ_in)
-  · match h_i : i with
-    | 0 =>
-      exact builder_win_strong_right_zero strat h π φ i h_i (by simpa [h_i] using lt)
-        (by simpa [h_i] using helper) (by simpa [h_i] using ps)
-        (no_terminal_rule_app_at_last h π) (no_nonbox_rule_app_at_last h π)
-        (by simpa [h_i] using φ_in)
-    | Nat.succ j =>
-      exact builder_win_strong_right_succ strat h π φ i j h_i (by simpa [h_i] using lt)
-        (by simpa [h_i] using helper) (by simpa [h_i] using ps)
-        (by simpa [h_i] using φ_in)
-termination_by (φ.length, i, 4)
-decreasing_by
-  all_goals
-    apply Prod.Lex.right
-    first
-    | apply Prod.Lex.left; omega
-    | rw [h_i]; apply Prod.Lex.right; omega
+    (φ : Formula) (i : ℕ) : Prop :=
+  ∀ (ρ : MaximalPath Δ strat) (ψ : Formula) (j : ℕ),
+    (ψ.length < φ.length ∨ ψ.length = φ.length ∧ j < i) →
+    j < ρ.list.length → ∀ helper ps,
+    Sum.inl ψ ∈ proverSplitSequent ((ρ.list)[ρ.list.length - j - 1]'helper) ps ∨
+      Sum.inr ψ ∈ proverSplitSequent ((ρ.list)[ρ.list.length - j - 1]'helper) ps →
+    ¬ evaluate (gameBModel Δ h, ρ) ψ
 
 /-- Left-side last-node case for `builder_win_strong`. -/
-lemma builder_win_strong_left_zero {Δ : SplitSequent}
+private lemma builder_win_strong_left_zero_of_smaller {Δ : SplitSequent}
     (strat : Strategy coalgebraGame Builder) (h : winning strat (startPos Δ))
     (π : MaximalPath Δ strat) (φ) (i : ℕ) (h_i : i = 0) (lt : i < π.list.length)
     helper (ps)
@@ -1880,7 +1853,8 @@ lemma builder_win_strong_left_zero {Δ : SplitSequent}
         R.splitSequents = ∅ → False)
     (noNonbox :
       ∀ R, R ∈ SplitSequent.ruleApps (lastSplitSequent h π) →
-        ¬R.isBox → False) :
+        ¬R.isBox → False)
+    (recur : BuilderWinBelow strat h φ i) :
     Sum.inl φ ∈ proverSplitSequent ((π.list)[π.list.length - i - 1]'helper) ps →
     ¬ evaluate (gameBModel Δ h, π) φ := by
   subst i
@@ -1929,7 +1903,7 @@ lemma builder_win_strong_left_zero {Δ : SplitSequent}
   case diamond φ =>
     simp only [evaluate, not_exists, not_and]
     intro ρ π_ρ
-    exact builder_win_strong strat h ρ φ (ρ.list.length - 1)
+    exact recur ρ φ (ρ.list.length - 1) (Or.inl (by simp [Formula.length]))
       (maximal_path_last_reverse_index_lt ρ)
       (maximal_path_first_reverse_index_lt ρ)
       (maximal_path_first_reverse_index_turn ρ)
@@ -1949,7 +1923,7 @@ lemma builder_win_strong_left_zero {Δ : SplitSequent}
     have ⟨ρ, ρ_def, first_mem⟩ := box_successor_path_of_last_left_box h π φ_in'
     refine ⟨ρ, ?_, ?_⟩
     · simpa [gameBModel] using ρ_def
-    · exact builder_win_strong strat h ρ φ (ρ.list.length - 1)
+    · exact recur ρ φ (ρ.list.length - 1) (Or.inl (by simp [Formula.length]))
         (maximal_path_last_reverse_index_lt ρ)
         (maximal_path_first_reverse_index_lt ρ)
         (maximal_path_first_reverse_index_turn ρ)
@@ -1957,17 +1931,13 @@ lemma builder_win_strong_left_zero {Δ : SplitSequent}
           rcases first_mem with hleft | hright
           · exact Or.inl (first_split_sequent_mem_at_reverse_index ρ hleft)
           · exact Or.inr (first_split_sequent_mem_at_reverse_index ρ hright))
-termination_by (φ.length, i, 3)
-decreasing_by
-  all_goals
-    apply Prod.Lex.left
-    simp [Formula.length]
 
 /-- Left-side successor case for `builder_win_strong`. -/
-lemma builder_win_strong_left_succ {Δ : SplitSequent}
+private lemma builder_win_strong_left_succ_of_smaller {Δ : SplitSequent}
     (strat : Strategy coalgebraGame Builder) (h : winning strat (startPos Δ))
     (π : MaximalPath Δ strat) (φ) (j i : ℕ) (h_j : j = i + 1)
-    (lt : j < π.list.length) helper (ps) :
+    (lt : j < π.list.length) helper (ps)
+    (recur : BuilderWinBelow strat h φ j) :
     Sum.inl φ ∈ proverSplitSequent ((π.list)[π.list.length - j - 1]'helper) ps →
     ¬ evaluate (gameBModel Δ h, π) φ := by
   subst j
@@ -2024,7 +1994,8 @@ lemma builder_win_strong_left_succ {Δ : SplitSequent}
       prover_SplitSequent_eq_of_inl u₂_def
     by_cases Sum.inl φ ∈ Γ'
     case pos φ_in =>
-      exact builder_win_strong strat h ⟨π, ne, chain, max, head_cases, in_cone⟩ φ i i_lt
+      exact recur ⟨π, ne, chain, max, head_cases, in_cone⟩ φ i
+        (Or.inr ⟨rfl, by omega⟩) i_lt
         helper_i P_turn (Or.inl (by simpa [eq_helper] using φ_in))
     case neg nφ_in =>
       cases R <;>
@@ -2047,12 +2018,12 @@ lemma builder_win_strong_left_succ {Δ : SplitSequent}
         simp only [evaluate, not_and_or]
         rcases Γ'_R with eq | eq <;> subst eq
         · left
-          apply builder_win_strong strat h
-            ⟨π, ne, chain, max, head_cases, in_cone⟩ A i i_lt helper_i P_turn
+          apply recur ⟨π, ne, chain, max, head_cases, in_cone⟩ A i
+            (Or.inl (by simp [Formula.length]; omega)) i_lt helper_i P_turn
           simp_all
         · right
-          apply builder_win_strong strat h
-            ⟨π, ne, chain, max, head_cases, in_cone⟩ B i i_lt helper_i P_turn
+          apply recur ⟨π, ne, chain, max, head_cases, in_cone⟩ B i
+            (Or.inl (by simp [Formula.length]; omega)) i_lt helper_i P_turn
           simp_all
       case andᵣ source A B source_mem =>
         exfalso
@@ -2074,11 +2045,11 @@ lemma builder_win_strong_left_succ {Δ : SplitSequent}
         subst eq1 eq2 Γ'_R
         simp only [evaluate, not_or]
         constructor
-        · apply builder_win_strong strat h
-            ⟨π, ne, chain, max, head_cases, in_cone⟩ A i i_lt helper_i P_turn
+        · apply recur ⟨π, ne, chain, max, head_cases, in_cone⟩ A i
+            (Or.inl (by simp [Formula.length]; omega)) i_lt helper_i P_turn
           simp_all
-        · apply builder_win_strong strat h
-            ⟨π, ne, chain, max, head_cases, in_cone⟩ B i i_lt helper_i P_turn
+        · apply recur ⟨π, ne, chain, max, head_cases, in_cone⟩ B i
+            (Or.inl (by simp [Formula.length]; omega)) i_lt helper_i P_turn
           simp_all
       case orᵣ source A B source_mem =>
         exfalso
@@ -2097,16 +2068,9 @@ lemma builder_win_strong_left_succ {Δ : SplitSequent}
         apply no_box_u₁
         rw [←u₁_def]
         rfl
-termination_by (φ.length, i + 1, 3)
-decreasing_by
-  all_goals
-    first
-    | apply Prod.Lex.left; simp; done
-    | apply Prod.Lex.left; rw [eq1]; simp [Formula.length]; omega
-    | apply Prod.Lex.right; apply Prod.Lex.left; omega
 
 /-- Right-side last-node case for `builder_win_strong`. -/
-lemma builder_win_strong_right_zero {Δ : SplitSequent}
+private lemma builder_win_strong_right_zero_of_smaller {Δ : SplitSequent}
     (strat : Strategy coalgebraGame Builder) (h : winning strat (startPos Δ))
     (π : MaximalPath Δ strat) (φ) (i : ℕ) (h_i : i = 0) (lt : i < π.list.length)
     helper (ps)
@@ -2115,7 +2079,8 @@ lemma builder_win_strong_right_zero {Δ : SplitSequent}
         R.splitSequents = ∅ → False)
     (noNonbox :
       ∀ R, R ∈ SplitSequent.ruleApps (lastSplitSequent h π) →
-        ¬R.isBox → False) :
+        ¬R.isBox → False)
+    (recur : BuilderWinBelow strat h φ i) :
     Sum.inr φ ∈ proverSplitSequent ((π.list)[π.list.length - i - 1]'helper) ps →
     ¬ evaluate (gameBModel Δ h, π) φ := by
   subst i
@@ -2174,7 +2139,7 @@ lemma builder_win_strong_right_zero {Δ : SplitSequent}
   case diamond φ =>
     simp only [evaluate, not_exists, not_and]
     intro ρ π_ρ
-    exact builder_win_strong strat h ρ φ (ρ.list.length - 1)
+    exact recur ρ φ (ρ.list.length - 1) (Or.inl (by simp [Formula.length]))
       (maximal_path_last_reverse_index_lt ρ)
       (maximal_path_first_reverse_index_lt ρ)
       (maximal_path_first_reverse_index_turn ρ)
@@ -2193,7 +2158,7 @@ lemma builder_win_strong_right_zero {Δ : SplitSequent}
     have ⟨ρ, ρ_def, first_mem⟩ := box_successor_path_of_last_right_box h π φ_in'
     refine ⟨ρ, ?_, ?_⟩
     · simpa [gameBModel] using ρ_def
-    · exact builder_win_strong strat h ρ φ (ρ.list.length - 1)
+    · exact recur ρ φ (ρ.list.length - 1) (Or.inl (by simp [Formula.length]))
         (maximal_path_last_reverse_index_lt ρ)
         (maximal_path_first_reverse_index_lt ρ)
         (maximal_path_first_reverse_index_turn ρ)
@@ -2201,17 +2166,13 @@ lemma builder_win_strong_right_zero {Δ : SplitSequent}
           rcases first_mem with hleft | hright
           · exact Or.inl (first_split_sequent_mem_at_reverse_index ρ hleft)
           · exact Or.inr (first_split_sequent_mem_at_reverse_index ρ hright))
-termination_by (φ.length, i, 3)
-decreasing_by
-  all_goals
-    apply Prod.Lex.left
-    simp [Formula.length]
 
 /-- Right-side successor case for `builder_win_strong`. -/
-lemma builder_win_strong_right_succ {Δ : SplitSequent}
+private lemma builder_win_strong_right_succ_of_smaller {Δ : SplitSequent}
     (strat : Strategy coalgebraGame Builder) (h : winning strat (startPos Δ))
     (π : MaximalPath Δ strat) (φ) (j i : ℕ) (h_j : j = i + 1)
-    (lt : j < π.list.length) helper (ps) :
+    (lt : j < π.list.length) helper (ps)
+    (recur : BuilderWinBelow strat h φ j) :
     Sum.inr φ ∈ proverSplitSequent ((π.list)[π.list.length - j - 1]'helper) ps →
     ¬ evaluate (gameBModel Δ h, π) φ := by
   subst j
@@ -2268,7 +2229,8 @@ lemma builder_win_strong_right_succ {Δ : SplitSequent}
       prover_SplitSequent_eq_of_inl u₂_def
     by_cases Sum.inr φ ∈ Γ'
     case pos φ_in =>
-      exact builder_win_strong strat h ⟨π, ne, chain, max, head_cases, in_cone⟩ φ i i_lt
+      exact recur ⟨π, ne, chain, max, head_cases, in_cone⟩ φ i
+        (Or.inr ⟨rfl, by omega⟩) i_lt
         helper_i P_turn (Or.inr (by simpa [eq_helper] using φ_in))
     case neg nφ_in =>
       cases R <;>
@@ -2289,12 +2251,12 @@ lemma builder_win_strong_right_succ {Δ : SplitSequent}
         simp only [evaluate, not_and_or]
         rcases Γ'_R with eq | eq <;> subst eq
         · left
-          apply builder_win_strong strat h
-            ⟨π, ne, chain, max, head_cases, in_cone⟩ A i i_lt helper_i P_turn
+          apply recur ⟨π, ne, chain, max, head_cases, in_cone⟩ A i
+            (Or.inl (by simp [Formula.length]; omega)) i_lt helper_i P_turn
           simp_all
         · right
-          apply builder_win_strong strat h
-            ⟨π, ne, chain, max, head_cases, in_cone⟩ B i i_lt helper_i P_turn
+          apply recur ⟨π, ne, chain, max, head_cases, in_cone⟩ B i
+            (Or.inl (by simp [Formula.length]; omega)) i_lt helper_i P_turn
           simp_all
       case andₗ source A B source_mem =>
         exfalso
@@ -2316,11 +2278,11 @@ lemma builder_win_strong_right_succ {Δ : SplitSequent}
         subst eq1 Γ'_R
         simp only [evaluate, not_or]
         constructor
-        · apply builder_win_strong strat h
-            ⟨π, ne, chain, max, head_cases, in_cone⟩ A i i_lt helper_i P_turn
+        · apply recur ⟨π, ne, chain, max, head_cases, in_cone⟩ A i
+            (Or.inl (by simp [Formula.length]; omega)) i_lt helper_i P_turn
           simp_all
-        · apply builder_win_strong strat h
-            ⟨π, ne, chain, max, head_cases, in_cone⟩ B i i_lt helper_i P_turn
+        · apply recur ⟨π, ne, chain, max, head_cases, in_cone⟩ B i
+            (Or.inl (by simp [Formula.length]; omega)) i_lt helper_i P_turn
           simp_all
       case orₗ source A B source_mem =>
         exfalso
@@ -2339,13 +2301,141 @@ lemma builder_win_strong_right_succ {Δ : SplitSequent}
         apply no_box_u₁
         rw [←u₁_def]
         rfl
-termination_by (φ.length, i + 1, 3)
+
+mutual
+
+/-- If Builder wins, no formula in the sequents at Prover positions evaluates to true. -/
+lemma builder_win_strong {Δ : SplitSequent}
+    (strat : Strategy coalgebraGame Builder) (h : winning strat (startPos Δ))
+    (π : MaximalPath Δ strat) (φ) (i : ℕ) (lt : i < π.list.length) helper (ps) :
+    Sum.inl φ ∈ proverSplitSequent ((π.list)[π.list.length - i - 1]'helper) ps ∨
+      Sum.inr φ ∈ proverSplitSequent ((π.list)[π.list.length - i - 1]'helper) ps →
+    ¬ evaluate (gameBModel Δ h, π) φ := by
+  intro φ_in
+  rcases φ_in with φ_in | φ_in
+  · match h_i : i with
+    | 0 =>
+      exact builder_win_strong_left_zero strat h π φ i h_i (by simpa [h_i] using lt)
+        (by simpa [h_i] using helper) (by simpa [h_i] using ps)
+        (no_terminal_rule_app_at_last h π) (no_nonbox_rule_app_at_last h π)
+        (by simpa [h_i] using φ_in)
+    | Nat.succ j =>
+      exact builder_win_strong_left_succ strat h π φ i j h_i (by simpa [h_i] using lt)
+        (by simpa [h_i] using helper) (by simpa [h_i] using ps)
+        (by simpa [h_i] using φ_in)
+  · match h_i : i with
+    | 0 =>
+      exact builder_win_strong_right_zero strat h π φ i h_i (by simpa [h_i] using lt)
+        (by simpa [h_i] using helper) (by simpa [h_i] using ps)
+        (no_terminal_rule_app_at_last h π) (no_nonbox_rule_app_at_last h π)
+        (by simpa [h_i] using φ_in)
+    | Nat.succ j =>
+      exact builder_win_strong_right_succ strat h π φ i j h_i (by simpa [h_i] using lt)
+        (by simpa [h_i] using helper) (by simpa [h_i] using ps)
+        (by simpa [h_i] using φ_in)
+termination_by (φ.length, i, 4)
 decreasing_by
   all_goals
+    apply Prod.Lex.right
     first
-    | apply Prod.Lex.left; simp; done
-    | apply Prod.Lex.left; rw [eq1]; simp [Formula.length]; omega
-    | apply Prod.Lex.right; apply Prod.Lex.left; omega
+    | apply Prod.Lex.left; omega
+    | rw [h_i]; apply Prod.Lex.right; omega
+
+/-- Left-side last-node case for `builder_win_strong`. -/
+lemma builder_win_strong_left_zero {Δ : SplitSequent}
+    (strat : Strategy coalgebraGame Builder) (h : winning strat (startPos Δ))
+    (π : MaximalPath Δ strat) (φ) (i : ℕ) (h_i : i = 0) (lt : i < π.list.length)
+    helper (ps)
+    (noTerminal :
+      ∀ R, R ∈ SplitSequent.ruleApps (lastSplitSequent h π) →
+        R.splitSequents = ∅ → False)
+    (noNonbox :
+      ∀ R, R ∈ SplitSequent.ruleApps (lastSplitSequent h π) →
+        ¬R.isBox → False) :
+    Sum.inl φ ∈ proverSplitSequent ((π.list)[π.list.length - i - 1]'helper) ps →
+    ¬ evaluate (gameBModel Δ h, π) φ := by
+  refine builder_win_strong_left_zero_of_smaller
+    strat h π φ i h_i lt helper ps noTerminal noNonbox ?_
+  intro ρ ψ k hsmaller hk hindex hturn hmem
+  exact builder_win_strong strat h ρ ψ k hk hindex hturn hmem
+termination_by (φ.length, i, 3)
+decreasing_by
+  rcases hsmaller with hlength | ⟨hlength, hstep⟩
+  · apply Prod.Lex.left
+    exact hlength
+  · rw [hlength]
+    apply Prod.Lex.right
+    apply Prod.Lex.left
+    omega
+
+/-- Left-side successor case for `builder_win_strong`. -/
+lemma builder_win_strong_left_succ {Δ : SplitSequent}
+    (strat : Strategy coalgebraGame Builder) (h : winning strat (startPos Δ))
+    (π : MaximalPath Δ strat) (φ) (j i : ℕ) (h_j : j = i + 1)
+    (lt : j < π.list.length) helper (ps) :
+    Sum.inl φ ∈ proverSplitSequent ((π.list)[π.list.length - j - 1]'helper) ps →
+    ¬ evaluate (gameBModel Δ h, π) φ := by
+  refine builder_win_strong_left_succ_of_smaller
+    strat h π φ j i h_j lt helper ps ?_
+  intro ρ ψ k hsmaller hk hindex hturn hmem
+  exact builder_win_strong strat h ρ ψ k hk hindex hturn hmem
+termination_by (φ.length, i + 1, 3)
+decreasing_by
+  rcases hsmaller with hlength | ⟨hlength, hstep⟩
+  · apply Prod.Lex.left
+    exact hlength
+  · rw [hlength]
+    apply Prod.Lex.right
+    apply Prod.Lex.left
+    omega
+
+/-- Right-side last-node case for `builder_win_strong`. -/
+lemma builder_win_strong_right_zero {Δ : SplitSequent}
+    (strat : Strategy coalgebraGame Builder) (h : winning strat (startPos Δ))
+    (π : MaximalPath Δ strat) (φ) (i : ℕ) (h_i : i = 0) (lt : i < π.list.length)
+    helper (ps)
+    (noTerminal :
+      ∀ R, R ∈ SplitSequent.ruleApps (lastSplitSequent h π) →
+        R.splitSequents = ∅ → False)
+    (noNonbox :
+      ∀ R, R ∈ SplitSequent.ruleApps (lastSplitSequent h π) →
+        ¬R.isBox → False) :
+    Sum.inr φ ∈ proverSplitSequent ((π.list)[π.list.length - i - 1]'helper) ps →
+    ¬ evaluate (gameBModel Δ h, π) φ := by
+  refine builder_win_strong_right_zero_of_smaller
+    strat h π φ i h_i lt helper ps noTerminal noNonbox ?_
+  intro ρ ψ k hsmaller hk hindex hturn hmem
+  exact builder_win_strong strat h ρ ψ k hk hindex hturn hmem
+termination_by (φ.length, i, 3)
+decreasing_by
+  rcases hsmaller with hlength | ⟨hlength, hstep⟩
+  · apply Prod.Lex.left
+    exact hlength
+  · rw [hlength]
+    apply Prod.Lex.right
+    apply Prod.Lex.left
+    omega
+
+/-- Right-side successor case for `builder_win_strong`. -/
+lemma builder_win_strong_right_succ {Δ : SplitSequent}
+    (strat : Strategy coalgebraGame Builder) (h : winning strat (startPos Δ))
+    (π : MaximalPath Δ strat) (φ) (j i : ℕ) (h_j : j = i + 1)
+    (lt : j < π.list.length) helper (ps) :
+    Sum.inr φ ∈ proverSplitSequent ((π.list)[π.list.length - j - 1]'helper) ps →
+    ¬ evaluate (gameBModel Δ h, π) φ := by
+  refine builder_win_strong_right_succ_of_smaller
+    strat h π φ j i h_j lt helper ps ?_
+  intro ρ ψ k hsmaller hk hindex hturn hmem
+  exact builder_win_strong strat h ρ ψ k hk hindex hturn hmem
+termination_by (φ.length, i + 1, 3)
+decreasing_by
+  rcases hsmaller with hlength | ⟨hlength, hstep⟩
+  · apply Prod.Lex.left
+    exact hlength
+  · rw [hlength]
+    apply Prod.Lex.right
+    apply Prod.Lex.left
+    omega
 
 end
 

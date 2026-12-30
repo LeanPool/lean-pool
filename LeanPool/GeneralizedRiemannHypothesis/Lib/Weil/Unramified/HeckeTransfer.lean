@@ -38,8 +38,8 @@ variable {E n m W Z : Type} [Field E] [CMType E] [Fintype n] [Fintype m] {w} [Ad
 lemma FinPlace.q_eq_sqrt_sq : (w.q : ℂ) = √w.q ^ 2 := mod_cast by simp
 
 lemma CharUnramifiedAt.apply_locFullIdele {χ} (h : CharUnramifiedAt (finPart χ) w) x :
-  χ.1 (locFullIdele w x) =
-  χ.atUnif w ^ (-(v x.1).log) := by simpa using! congr($(h.apply_locIdele_eq_zpow x).1)
+  χ.val (locFullIdele w x) =
+  χ.atUnif w ^ (-(v x.val).log) := by simpa using! congr($(h.apply_locIdele_eq_zpow x).val)
 
 lemma heckePolyOp_eq_sum {v} (hv : v ∈ sphericalAt π w) X : heckePolyOp π hw X v = ∑ U,
   heckePolyCoeff X U • π (atSplit hw (transposeGL (basicCosetRep U))) v ∧
@@ -59,7 +59,7 @@ lemma isSphericalWith_trivialHecke {v} (hv : ∀ g, π g v = v) : IsSphericalWit
 include ha hw
 
 lemma CharUnramifiedAt.det_maxCompactAt_eq_one {g s} (hg : g ∈ maxCompactAt n w) :
-  a.1 (detFin s g) = 1 := by ext; erw [det_of_supportedOn, detOn_eq_prod, prod_singleton,
+  a.val (detFin s g) = 1 := by ext; erw [det_of_supportedOn, detOn_eq_prod, prod_singleton,
   ha.apply_locFullIdele] <;> simp_all [mem_intGL_iff_det.1 (mem_Kf_iff.1 ..)]
 
 
@@ -106,8 +106,8 @@ lemma sum_heckePolyCoeff_smul_pairWeil X : let N d c :=
       SubmonoidClass.coe_pow, Gf.atPlace, atSplit, map_inv, star_inv, MonoidHom.mk'_apply,
       MonoidHom.coe_comp, Function.comp_apply, Gf.subtype_apply, map_mul, prod_mul_distrib,
       prod_singleton, evalAt_locGL, prod_inv_distrib, ne_eq, not_false_eq_true, evalAt_star_locGL,
-      map_one, inv_one, mul_one, ContinuousMonoidHom.mul_apply, circleChar_inv_apply,
-      ContinuousMonoidHom.pow_apply, Circle.coe_mul, apply_locFullIdele, atUnif,
+      map_one, inv_one, mul_one, _root_.mul_apply, circleChar_inv_apply,
+      _root_.pow_apply, Circle.coe_mul, apply_locFullIdele, atUnif,
       GeneralLinearGroup.val_det_apply, val_transposeGL, det_transpose, (basicCosetRep_spec _).1.2,
       WithZero.log_exp, neg_neg, zpow_natCast, Circle.coe_inv, Circle.coe_pow,
       charUnramifiedAt_upsilon, OneMemClass.coe_one, prod_const_one,
@@ -142,7 +142,7 @@ lemma sum_heckePolyCoeff_smul_pairWeil X : let N d c :=
     simp only [inv_pow, Subgroup.coe_mul, InvMemClass.coe_inv,
       SubmonoidClass.coe_pow, Gf.atPlace, MonoidHom.coe_comp, Function.comp_apply,
       Gf.subtype_apply, OneMemClass.coe_one, map_one, prod_const_one,
-      ContinuousMonoidHom.mul_apply, circleChar_inv_apply, ContinuousMonoidHom.pow_apply, one_pow,
+      _root_.mul_apply, circleChar_inv_apply, _root_.pow_apply, one_pow,
       inv_one, mul_one, Circle.coe_one, atSplit, map_inv, star_inv, MonoidHom.mk'_apply, inv_inv,
       map_mul, prod_mul_distrib, prod_inv_distrib, prod_singleton, evalAt_locGL, ne_eq,
       not_false_eq_true, evalAt_star_locGL, Circle.coe_mul, Circle.coe_inv, apply_locFullIdele,
@@ -213,7 +213,7 @@ lemma hecke_transfer_of_equivariant (Λ : _ →ₗ[ℂ] W) π ρ (hΛ : ∀ g h,
 ρ(h)B(f,v) = B(ω(g,h)f, π(g)v) for finite g, h, and v K_w-fixed. Then B(f,v) is K_w-fixed
 and P_w^ρ(X)B(f,v) = ∏_{l<k}(1 − q^{l+n/2}χ_S(w)X)·B(f, P_w^π(q^{k/2}χ_Sχ_T⁻¹(w)X)v). -/
 lemma hecke_transfer_of_pairing {ρ} {M : Submodule ℂ _} (B : M →ₗ[ℂ] W →ₗ[ℂ] Z) o (hB : ∀ g h v,
-  ∃ Ψ, Ψ.1 = pairWeil S T a b ((1, g), 1, h) f ∧ ρ h (B ⟨f, o⟩ v) = B Ψ (π g v)) {v} (hv :
+  ∃ Ψ, Ψ.val = pairWeil S T a b ((1, g), 1, h) f ∧ ρ h (B ⟨f, o⟩ v) = B Ψ (π g v)) {v} (hv :
   v ∈ sphericalAt π w) : B ⟨f, o⟩ v ∈ sphericalAt ρ w ∧ ∀ X, heckePolyOp ρ hw X (B ⟨f, o⟩ v) =
   trivialHecke w.q k (a.frobValue n w * X) • B ⟨f, o⟩ (heckePolyOp π hw
   (w.q ^ k * a.frobValue n w / b.frobValue m w * X) v) := by

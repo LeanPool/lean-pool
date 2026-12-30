@@ -79,8 +79,8 @@ theorem nonempty_goodSeparator : Nonempty GoodSeparator := by
     exact isPreconnected_univ.image _ (continuous_id.prodMk continuous_const).continuousOn
   have hBs : MillerTheory.SeparatingSet ((Subtype.val : carrier → ℝ × ℝ) ⁻¹' B) := by
     refine ⟨{p : carrier | p.val.2 < y₀}, {p : carrier | y₀ < p.val.2},
-      isOpen_Iio.preimage (continuous_snd.comp continuous_subtype_val),
-      isOpen_Ioi.preimage (continuous_snd.comp continuous_subtype_val),
+      isOpen_Iio.preimage (continuous_snd.comp continuous_subtypeVal),
+      isOpen_Ioi.preimage (continuous_snd.comp continuous_subtypeVal),
       disjoint_left.mpr (fun p (h1 : p.val.2 < y₀) (h2 : y₀ < p.val.2) ↦ not_lt_of_gt h1 h2),
       ⟨verticalPoint ⟨0, zero_mem_cantorSet⟩ ⟨-1, by norm_num⟩, hy₀_mem.1⟩,
       ⟨verticalPoint ⟨0, zero_mem_cantorSet⟩ ⟨1, by norm_num⟩, hy₀_mem.2⟩, ?_⟩
@@ -346,7 +346,7 @@ theorem exists_locallyDense_of_seed_partition (D₁ : Set carrier) (hD₁ : D₁
     rw [← closure_union, union_sdiff_cancel hD₁, seed_dense.closure_eq]
   let W : Set carrier := {p : carrier | p.val.2 ∈ Ioo (-1 : ℝ) 1}
   have hWopen : IsOpen W :=
-    isOpen_Ioo.preimage (continuous_snd.comp continuous_subtype_val)
+    isOpen_Ioo.preimage (continuous_snd.comp continuous_subtypeVal)
   by_cases hW : W ⊆ closure D₁
   · left
     refine ⟨⟨0, zero_mem_cantorSet⟩, -1, 1, -1, 1, by norm_num, by norm_num, by norm_num,

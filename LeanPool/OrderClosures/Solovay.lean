@@ -381,7 +381,7 @@ theorem solovayLE_eq_sInf (n : ℕ) (eta : Gamma) :
     change g n ≤ eta
     by_contra hgn
     have hetagn : eta < g n := lt_of_not_ge hgn
-    rcases isOpen_pi_iff.mp W.2 g hg with ⟨F, v, hv, hvW⟩
+    rcases isOpen_pi_iff.mp W.is_open' g hg with ⟨F, v, hv, hvW⟩
     obtain ⟨m, hm⟩ := (insert n F).exists_nat_subset_range
     have hmF : m ∉ F := by
       intro hmF
@@ -513,7 +513,7 @@ theorem solovay_union_cylinders_below
   constructor
   · intro hxU
     rcases isOpen_pi_iff.mp
-        (U : TopologicalSpace.Opens (SolovayProduct Gamma)).2 x hxU with
+        (U : TopologicalSpace.Opens (SolovayProduct Gamma)).is_open' x hxU with
       ⟨F, v, hv, hvU⟩
     let V := solovayCylinder Gamma F x
     have hVU :
@@ -638,38 +638,38 @@ instance booleanStoneT2Space : T2Space (BooleanStone B) := inferInstance
 /-- The clopen set of Stone points evaluating a Boolean element to true; used
 for the faithful Stone representation. -/
 def booleanStoneClopen (b : B) : Set (BooleanStone B) :=
-  {x | x.1 b = true}
+  {x | x.val b = true}
 
 /-- Shows that evaluation at a Boolean element defines a clopen subset of the
 Stone spectrum; used for the clopen representation and its indicators. -/
 theorem isClopen_booleanStoneClopen (b : B) :
     IsClopen (booleanStoneClopen B b) :=
   (isClopen_discrete {true}).preimage
-    ((continuous_apply b).comp continuous_subtype_val)
+    ((continuous_apply b).comp continuous_subtypeVal)
 
 /-- Bundles a Stone point as a bounded-lattice homomorphism; used to access
 its algebraic laws uniformly. -/
 def booleanStoneHom (x : BooleanStone B) : BoundedLatticeHom B Bool where
-  toFun := x.1
-  map_inf' := x.2.2.2.1
-  map_sup' := x.2.2.2.2
-  map_top' := x.2.2.1
-  map_bot' := x.2.1
+  toFun := x.val
+  map_inf' := x.property.2.2.1
+  map_sup' := x.property.2.2.2
+  map_top' := x.property.2.1
+  map_bot' := x.property.1
 
-@[simp] theorem booleanStone_apply_bot (x : BooleanStone B) : x.1 ⊥ = false :=
-  x.2.1
+@[simp] theorem booleanStone_apply_bot (x : BooleanStone B) : x.val ⊥ = false :=
+  x.property.1
 
-@[simp] theorem booleanStone_apply_top (x : BooleanStone B) : x.1 ⊤ = true :=
-  x.2.2.1
+@[simp] theorem booleanStone_apply_top (x : BooleanStone B) : x.val ⊤ = true :=
+  x.property.2.1
 
 @[simp] theorem booleanStone_apply_inf (x : BooleanStone B) (a b : B) :
-    x.1 (a ⊓ b) = x.1 a ⊓ x.1 b := x.2.2.2.1 a b
+    x.val (a ⊓ b) = x.val a ⊓ x.val b := x.property.2.2.1 a b
 
 @[simp] theorem booleanStone_apply_sup (x : BooleanStone B) (a b : B) :
-    x.1 (a ⊔ b) = x.1 a ⊔ x.1 b := x.2.2.2.2 a b
+    x.val (a ⊔ b) = x.val a ⊔ x.val b := x.property.2.2.2 a b
 
 @[simp] theorem booleanStone_apply_compl (x : BooleanStone B) (a : B) :
-    x.1 aᶜ = (x.1 a)ᶜ := by
+    x.val aᶜ = (x.val a)ᶜ := by
   exact map_compl' (booleanStoneHom B x) a
 
 /-- Constructs the Stone point associated with a prime ideal; used to separate
@@ -705,7 +705,7 @@ noncomputable def booleanStonePointOfPrime (J : Order.Ideal B)
 /-- Separates a failed Boolean inequality by a Stone point; used to prove
 faithfulness of the clopen representation. -/
 theorem exists_booleanStonePoint_of_not_le {a b : B} (hab : ¬ a ≤ b) :
-    ∃ x : BooleanStone B, x.1 a = true ∧ x.1 b = false := by
+    ∃ x : BooleanStone B, x.val a = true ∧ x.val b = false := by
   let F : Order.PFilter B := Order.PFilter.principal a
   let I : Order.Ideal B := Order.Ideal.principal b
   have hFI : Disjoint (F : Set B) (I : Set B) := by
@@ -733,8 +733,8 @@ theorem booleanStoneClopen_subset_iff {a b : B} :
     rcases exists_booleanStonePoint_of_not_le B hab with ⟨x, hxa, hxb⟩
     exact Bool.false_ne_true (hxb.symm.trans (h hxa))
   · intro hab x hxa
-    change x.1 b = true
-    have hmap : x.1 a ≤ x.1 b :=
+    change x.val b = true
+    have hmap : x.val a ≤ x.val b :=
       OrderHomClass.monotone (booleanStoneHom B x) hab
     rw [hxa] at hmap
     exact top_unique hmap
@@ -767,15 +767,15 @@ theorem booleanStoneClopen_injective :
 /-- Selects `b` or its complement according to a Stone coordinate; used to
 encode signed finite cylinders as Boolean elements. -/
 def booleanStoneSignedCoordinate (x : BooleanStone B) (b : B) : B :=
-  if x.1 b = true then b else bᶜ
+  if x.val b = true then b else bᶜ
 
 /-- Evaluates membership in a signed-coordinate cylinder through its Boolean
 element; used to translate finite Cantor cylinders to Stone clopens. -/
 theorem booleanStoneClopen_signedCoordinate (x : BooleanStone B) (b : B) :
     booleanStoneClopen B (booleanStoneSignedCoordinate B x b) =
-      {y | y.1 b = x.1 b} := by
+      {y | y.val b = x.val b} := by
   ext y
-  by_cases hx : x.1 b = true
+  by_cases hx : x.val b = true
   · simp [booleanStoneSignedCoordinate, hx, booleanStoneClopen]
   · simp [booleanStoneSignedCoordinate, hx, booleanStoneClopen]
 
@@ -789,14 +789,14 @@ its Boolean cylinder element; used to prove the clopen basis theorem. -/
 theorem booleanStoneClopen_cylinderElement (F : Finset B)
     (x : BooleanStone B) :
     booleanStoneClopen B (booleanStoneCylinderElement B F x) =
-      {y | ∀ b ∈ F, y.1 b = x.1 b} := by
+      {y | ∀ b ∈ F, y.val b = x.val b} := by
   classical
   induction F using Finset.induction_on with
   | empty => simp [booleanStoneCylinderElement]
   | @insert b F hb ih =>
       unfold booleanStoneCylinderElement
       change booleanStoneClopen B (F.inf (booleanStoneSignedCoordinate B x)) =
-        {y | ∀ b ∈ F, y.1 b = x.1 b} at ih
+        {y | ∀ b ∈ F, y.val b = x.val b} at ih
       rw [Finset.inf_insert, booleanStoneClopen_inf,
         booleanStoneClopen_signedCoordinate, ih]
       ext y
@@ -808,17 +808,17 @@ theorem booleanStone_clopen_basis {U : Set (BooleanStone B)}
     (hU : IsOpen U) {x : BooleanStone B} (hxU : x ∈ U) :
     ∃ b : B, x ∈ booleanStoneClopen B b ∧ booleanStoneClopen B b ⊆ U := by
   rcases isOpen_induced_iff.mp hU with ⟨V, hV, hVU⟩
-  have hxV : x.1 ∈ V := by
+  have hxV : x.val ∈ V := by
     have : x ∈ Subtype.val ⁻¹' V := by simpa [hVU] using hxU
     exact this
-  rcases isOpen_pi_iff.mp hV x.1 hxV with ⟨F, v, hv, hvV⟩
+  rcases isOpen_pi_iff.mp hV x.val hxV with ⟨F, v, hv, hvV⟩
   refine ⟨booleanStoneCylinderElement B F x, ?_, ?_⟩
   · rw [booleanStoneClopen_cylinderElement]
     exact fun _ _ ↦ rfl
   · intro y hy
-    have hycoord : ∀ b ∈ F, y.1 b = x.1 b := by
+    have hycoord : ∀ b ∈ F, y.val b = x.val b := by
       rwa [booleanStoneClopen_cylinderElement] at hy
-    have hyV : y.1 ∈ V := by
+    have hyV : y.val ∈ V := by
       apply hvV
       intro b hb
       rw [hycoord b (Finset.mem_coe.mp hb)]
@@ -1143,8 +1143,8 @@ noncomputable def booleanStoneIndicator (b : B) : C(BooleanStone B, ℝ) :=
     (isClopen_booleanStoneClopen B b)
 
 @[simp] theorem booleanStoneIndicator_apply (b : B) (x : BooleanStone B) :
-    booleanStoneIndicator B b x = if x.1 b = true then 1 else 0 := by
-  by_cases hxb : x.1 b = true
+    booleanStoneIndicator B b x = if x.val b = true then 1 else 0 := by
+  by_cases hxb : x.val b = true
   · simp [booleanStoneIndicator, booleanStoneClopen, hxb]
   · simp [booleanStoneIndicator, booleanStoneClopen, hxb]
 
@@ -1156,20 +1156,20 @@ noncomputable def booleanStoneIndicator (b : B) : C(BooleanStone B, ℝ) :=
     booleanStoneIndicator B (a ⊓ b) =
       booleanStoneIndicator B a ⊓ booleanStoneIndicator B b := by
   ext x
-  by_cases ha : x.1 a = true <;> by_cases hb : x.1 b = true <;>
+  by_cases ha : x.val a = true <;> by_cases hb : x.val b = true <;>
     simp [booleanStoneIndicator_apply, ha, hb]
 
 @[simp] theorem booleanStoneIndicator_sup (a b : B) :
     booleanStoneIndicator B (a ⊔ b) =
       booleanStoneIndicator B a ⊔ booleanStoneIndicator B b := by
   ext x
-  by_cases ha : x.1 a = true <;> by_cases hb : x.1 b = true <;>
+  by_cases ha : x.val a = true <;> by_cases hb : x.val b = true <;>
     simp [booleanStoneIndicator_apply, ha, hb]
 
 @[simp] theorem booleanStoneIndicator_compl (a : B) :
     booleanStoneIndicator B aᶜ = 1 - booleanStoneIndicator B a := by
   ext x
-  by_cases ha : x.1 a = true <;> simp [booleanStoneIndicator_apply, ha]
+  by_cases ha : x.val a = true <;> simp [booleanStoneIndicator_apply, ha]
 
 /-- Shows that arbitrary Boolean suprema correspond to closures of unions of
 Stone clopens; used to transfer completeness into vector sublattices. -/
@@ -1274,33 +1274,33 @@ theorem booleanSubalgebraInVectorSublattice_complete
     let F₀ : I := ⟨{b₀}, Finset.singleton_nonempty b₀⟩
     let : Nonempty I := ⟨F₀⟩
     let : IsDirected I (· ≤ ·) := ⟨fun F G ↦
-      ⟨⟨F.1 ∪ G.1, F.2.mono Finset.subset_union_left⟩,
+      ⟨⟨F.val ∪ G.val, F.property.mono Finset.subset_union_left⟩,
         Finset.subset_union_left, Finset.subset_union_right⟩⟩
     let u : I → C(BooleanStone B, ℝ) := fun F ↦
-      F.1.sup' F.2 (fun b ↦ booleanStoneIndicator B b.1)
+      F.val.sup' F.property (fun b ↦ booleanStoneIndicator B b.val)
     have huZ : ∀ F, u F ∈ Z := by
       intro F
       apply Finset.sup'_mem (Z : Set C(BooleanStone B, ℝ))
-        (fun _ hx _ hy ↦ Z.sup_mem hx hy) F.1 F.2
+        (fun _ hx _ hy ↦ Z.sup_mem hx hy) F.val F.property
       intro b hb
-      exact hS b.2
+      exact hS b.property
     have humono : Monotone u := by
       intro F G hFG
-      change F.1.sup' F.2 (fun b ↦ booleanStoneIndicator B b.1) ≤
-        G.1.sup' G.2 (fun b ↦ booleanStoneIndicator B b.1)
+      change F.val.sup' F.property (fun b ↦ booleanStoneIndicator B b.val) ≤
+        G.val.sup' G.property (fun b ↦ booleanStoneIndicator B b.val)
       exact Finset.sup'_mono
-        (f := fun b : S ↦ booleanStoneIndicator B b.1)
-        (s₁ := F.1) (s₂ := G.1) hFG F.2
+        (f := fun b : S ↦ booleanStoneIndicator B b.val)
+        (s₁ := F.val) (s₂ := G.val) hFG F.property
     have hlub : IsLUB (Set.range u) (booleanStoneIndicator B (sSup S)) := by
       constructor
       · rintro _ ⟨F, rfl⟩
         apply Finset.sup'_le
         intro b hb
-        exact booleanStoneIndicator_mono B (le_sSup b.2)
+        exact booleanStoneIndicator_mono B (le_sSup b.property)
       · intro k hk
         have hkzero : (0 : C(BooleanStone B, ℝ)) ≤ k := by
           have hF₀k : u F₀ ≤ k := hk ⟨F₀, rfl⟩
-          exact (booleanStoneIndicator_nonneg B b₀.1).trans (by
+          exact (booleanStoneIndicator_nonneg B b₀.val).trans (by
             simpa [u, F₀] using hF₀k)
         intro x
         by_cases hxs : x ∈ booleanStoneClopen B (sSup S)
@@ -1448,11 +1448,11 @@ theorem booleanStoneIndicators_separateStrongly
     refine ⟨v x • (1 : C(BooleanStone B, ℝ)),
       Z.toSubmodule.smul_mem (v x) hOne, ?_, ?_⟩
     all_goals simp
-  · have hxyfun : x.1 ≠ y.1 := by
+  · have hxyfun : x.val ≠ y.val := by
       intro h
       exact hxy (Subtype.ext h)
     obtain ⟨b, hb⟩ := Function.ne_iff.mp hxyfun
-    cases hxb : x.1 b <;> cases hyb : y.1 b
+    cases hxb : x.val b <;> cases hyb : y.val b
     · exact False.elim (hb (by simp [hxb, hyb]))
     · let g := (v y - v x) • booleanStoneIndicator B b +
           v x • (1 : C(BooleanStone B, ℝ))

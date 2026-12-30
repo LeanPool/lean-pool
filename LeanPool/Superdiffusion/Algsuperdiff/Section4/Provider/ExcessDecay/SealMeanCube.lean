@@ -562,14 +562,12 @@ private theorem sealMeanCube_estimate1 :
   · exact Or.inr (Or.inr heq)
   · exact Or.inl (mem_axisBox_iff.mpr ⟨⟨hgt, hy'.1.2⟩, hy'.2⟩)
 
-theorem exists_abs_le_normalizedL2On_sealCube (d : ℕ) [NeZero d] :
-    ∃ C : ℝ, 0 ≤ C ∧
+theorem exists_abs_le_normalizedL2On_sealCube (d : ℕ) [NeZero d] : ∃ C : ℝ, 0 ≤ C ∧
       ∀ (i : Fin d) (sg L : ℝ) (c : Vec d) (W : Vec d → ℝ) (beta : ℝ),
         (sg = 1 ∨ sg = -1) → 0 < L →
         (∀ z, W (coordFaceReflection (c i + sg * (L / 2)) i z) = -W z) →
         MemLp W 2 (volume.restrict (sealDouble c L i sg)) →
-        HarmonicOnNhd ((fun y => W y - beta) ∘
-            (toEuc.symm : EuclideanSpace ℝ (Fin d) → Vec d))
+        HarmonicOnNhd ((fun y => W y - beta) ∘ (toEuc.symm : EuclideanSpace ℝ (Fin d) → Vec d))
           ((toEuc : Vec d → EuclideanSpace ℝ (Fin d)) '' sealDouble c L i sg) →
         |beta| ≤ C * normalizedL2On (sealCube c L) (fun y => W y - beta) := by
   classical
@@ -597,31 +595,25 @@ theorem exists_abs_le_normalizedL2On_sealCube (d : ℕ) [NeZero d] :
   rcases hsg with rfl | rfl
   · -- the upper face `{yᵢ = cᵢ + L/2}`
     rw [show c i + (1 : ℝ) * (L / 2) = c i + L / 2 from by ring] at hodd
-    have hDeq : sealDouble c L i 1
-        = axisBox c i (c i - L / 2) (c i + 3 * L / 2) (L / 2) := by
+    have hDeq : sealDouble c L i 1 = axisBox c i (c i - L / 2) (c i + 3 * L / 2) (L / 2) := by
       rw [sealDouble_eq_axisBox c L i (Or.inl rfl),
         show c i + (1 : ℝ) * (L / 2) - L = c i - L / 2 from by ring,
         show c i + (1 : ℝ) * (L / 2) + L = c i + 3 * L / 2 from by ring]
     rw [hDeq] at hWD hharm
     rw [sealCube_eq_axisBox c L i]
-    have hKlo : L ^ d
-        ≤ (volume (axisBox c i (c i - L / 2) (c i + L / 2) (L / 2))).toReal :=
+    have hKlo : L ^ d ≤ (volume (axisBox c i (c i - L / 2) (c i + L / 2) (L / 2))).toReal :=
       pow_le_volume_toReal_axisBox hL.le (by linarith only []) (by linarith only [])
-    have hKhi : (volume (axisBox c i (c i - L / 2) (c i + L / 2) (L / 2))).toReal
-        ≤ L ^ d :=
+    have hKhi : (volume (axisBox c i (c i - L / 2) (c i + L / 2) (L / 2))).toReal ≤ L ^ d :=
       volume_toReal_axisBox_le_pow (by linarith only [hL]) (by linarith only [hL])
         (by linarith only []) (by linarith only [])
-    have hDlo : L ^ d
-        ≤ (volume (axisBox c i (c i - L / 2) (c i + 3 * L / 2) (L / 2))).toReal :=
+    have hDlo : L ^ d ≤ (volume (axisBox c i (c i - L / 2) (c i + 3 * L / 2) (L / 2))).toReal :=
       pow_le_volume_toReal_axisBox hL.le (by linarith only [hL]) (by linarith only [])
     have hDhi : (volume (axisBox c i (c i - L / 2) (c i + 3 * L / 2) (L / 2))).toReal
         ≤ (2 * L) ^ d :=
       volume_toReal_axisBox_le_pow (by linarith only [hL]) (by linarith only [hL])
         (by linarith only []) (by linarith only [hL])
-    have hSlo : hs ^ d
-        ≤ (volume (axisBox c i (c i + L / 2 - hs) (c i + L / 2) (L / 4))).toReal :=
-      pow_le_volume_toReal_axisBox hhs0.le (by linarith only [])
-        (by linarith only [h16hs, hL])
+    have hSlo : hs ^ d ≤ (volume (axisBox c i (c i + L / 2 - hs) (c i + L / 2) (L / 4))).toReal :=
+      pow_le_volume_toReal_axisBox hhs0.le (by linarith only []) (by linarith only [h16hs, hL])
     have hSlo' : (lam * L) ^ d
         ≤ (volume (axisBox c i (c i + L / 2 - hs) (c i + L / 2) (L / 4))).toReal := by
       rw [← hhsdef]
@@ -642,8 +634,7 @@ theorem exists_abs_le_normalizedL2On_sealCube (d : ℕ) [NeZero d] :
         (by linarith only [hL])
     have hDsplit : ∀ y ∈ axisBox c i (c i - L / 2) (c i + 3 * L / 2) (L / 2),
         y ∈ axisBox c i (c i - L / 2) (c i + L / 2) (L / 2) ∨
-        coordFaceReflection (c i + L / 2) i y
-          ∈ axisBox c i (c i - L / 2) (c i + L / 2) (L / 2) ∨
+        coordFaceReflection (c i + L / 2) i y ∈ axisBox c i (c i - L / 2) (c i + L / 2) (L / 2) ∨
         y i = c i + L / 2 := by
       intro y hy
       have hy' := mem_axisBox_iff.mp hy
@@ -663,8 +654,7 @@ theorem exists_abs_le_normalizedL2On_sealCube (d : ℕ) [NeZero d] :
     have hroom' : 9 * (CH * (L / 8)⁻¹ * (L / 8)⁻¹ * (4 : ℝ) ^ d * hs ^ 2) ≤ 1 / 2 := by
       rw [hcoef]
       linarith only [hroom]
-    have hmain := hCH i (c i + L / 2) hs (L / 8)
-      (axisBox c i (c i - L / 2) (c i + L / 2) (L / 2))
+    have hmain := hCH i (c i + L / 2) hs (L / 8) (axisBox c i (c i - L / 2) (c i + L / 2) (L / 2))
       (axisBox c i (c i - L / 2) (c i + 3 * L / 2) (L / 2))
       (axisBox c i (c i + L / 2 - hs) (c i + L / 2) (L / 4))
       (axisBox c i (c i + L / 2 - 2 * hs) (c i + L / 2 + hs) (L / 4))
@@ -674,8 +664,7 @@ theorem exists_abs_le_normalizedL2On_sealCube (d : ℕ) [NeZero d] :
         (by linarith only [h16hs, hhs0]) (by linarith only [hL]))
       (axisBox_subset_axisBox (by linarith only [h16hs, hhs0]) (by linarith only [])
         (by linarith only [hL]))
-      (axisBox_subset_axisBox (by linarith only []) (by linarith only [hL])
-        (by linarith only []))
+      (axisBox_subset_axisBox (by linarith only []) (by linarith only [hL]) (by linarith only []))
       (image_sub_smul_axisBox_subset (by linarith only [h16hs, hhs0])
         (by linarith only [hhs0]) (by linarith only [hL]))
       hSmem hballs (by linarith only [hL]) hDsplit

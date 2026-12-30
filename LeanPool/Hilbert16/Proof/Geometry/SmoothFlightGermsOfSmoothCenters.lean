@@ -26,6 +26,36 @@ namespace Hilbert16.HostCyclicPassage
 open HostSourceFamily
 open Hilbert16Target (Plane)
 
+private theorem sector_graph_open {s : ℕ} {P : Set (Parameters s)} (hP : IsOpen P) {u v : ℝ}
+    (hu : 0 < u) (hv : 0 < v) (H : Parameters s → OpenPartialHomeomorph (ℝ × ℝ) Plane)
+    (S : Parameters s → Set Plane)
+    (hsource : ∀ p ∈ P, Ioo (-3 * u) (3 * u) ×ˢ Ioo (-3 * v) (3 * v) ⊆ (H p).source)
+    (hS : ∀ p ∈ P, S p = H p '' (Ioo (0 : ℝ) (2 * u) ×ˢ Ioo (0 : ℝ) (2 * v)))
+    (hH : ContDiffOn ℝ ∞ (fun z : Parameters s × (ℝ × ℝ) ↦ H z.1 z.2)
+      (P ×ˢ (Ioo (-3 * u) (3 * u) ×ˢ Ioo (-3 * v) (3 * v))))
+    (hI : ContDiffOn ℝ ∞ (fun z : Parameters s × Plane ↦ (H z.1).symm z.2)
+      {z | z.1 ∈ P ∧ z.2 ∈ H z.1 '' (Ioo (-3 * u) (3 * u) ×ˢ Ioo (-3 * v) (3 * v))}) :
+    IsOpen {q : Parameters s × Plane | q.1 ∈ P ∧ q.2 ∈ S q.1} := by
+  let box : Set (ℝ × ℝ) := Ioo (-3 * u) (3 * u) ×ˢ Ioo (-3 * v) (3 * v)
+  let quadrant : Set (ℝ × ℝ) := Ioo (0 : ℝ) (2 * u) ×ˢ Ioo (0 : ℝ) (2 * v)
+  have hqbox : quadrant ⊆ box := by
+    intro q hq
+    exact ⟨⟨by linarith [hq.1.1], by linarith [hq.1.2]⟩,
+      ⟨by linarith [hq.2.1], by linarith [hq.2.2]⟩⟩
+  have himage : IsOpen {q : Parameters s × Plane | q.1 ∈ P ∧ q.2 ∈ H q.1 '' quadrant} := by
+    apply smoothFiberImageOpen P quadrant hP (isOpen_Ioo.prod isOpen_Ioo)
+      H (fun p hp ↦ hqbox.trans (hsource p hp)) (hH.mono (prod_mono Subset.rfl hqbox))
+    intro p hp
+    exact hI.comp (contDiffOn_const.prodMk contDiffOn_id)
+      (fun q hq ↦ ⟨hp, image_mono hqbox hq⟩)
+  convert himage using 1
+  ext q
+  constructor
+  · rintro ⟨hp, hq⟩
+    exact ⟨hp, hS q.1 hp ▸ hq⟩
+  · rintro ⟨hp, hq⟩
+    exact ⟨hp, (hS q.1 hp).symm ▸ hq⟩
+
 /-- Smooth supplied centers give smooth flight germs with the same moving middle sector.
 Source: manuscript §2.4, lines 253–280; PROOF_ROUTE Section 2 items 4–5.
 DAG: G11_SmoothFlightGermsOfSmoothCenters.
@@ -163,30 +193,10 @@ theorem smoothFlightGermsOfSmoothCenters {s : ℕ} {d : HostSourceFamily.Data s}
   obtain ⟨entry, exit, a, b, hentry, horder, hexit, _, _, _, _, hin, hmid, hout⟩ :=
     hpaths k z.1 hzD.1 z.2 hzD.2
   obtain ⟨hu, hv, _, hchart, hH, hI, _⟩ := hcharts k
-  let box : Set (ℝ × ℝ) := Ioo (-3 * u k) (3 * u k) ×ˢ Ioo (-3 * v k) (3 * v k)
-  let quadrant : Set (ℝ × ℝ) := Ioo (0 : ℝ) (2 * u k) ×ˢ Ioo (0 : ℝ) (2 * v k)
-  have hqbox : quadrant ⊆ box := by
-    intro q hq
-    exact ⟨⟨by linarith [hq.1.1], by linarith [hq.1.2]⟩,
-      ⟨by linarith [hq.2.1], by linarith [hq.2.2]⟩⟩
-  have hparam : IsOpen D.parameters := (D.localData k).parameters_open
-  have himage : IsOpen {q : Parameters s × Plane |
-      q.1 ∈ D.parameters ∧ q.2 ∈ H k q.1 '' quadrant} := by
-    apply smoothFiberImageOpen D.parameters quadrant hparam (isOpen_Ioo.prod isOpen_Ioo)
-      (H k) (fun p hp ↦ hqbox.trans (hchart p hp).1)
-      (hH.mono (prod_mono Subset.rfl hqbox))
-    intro p hp
-    exact hI.comp (contDiffOn_const.prodMk contDiffOn_id)
-      (fun q hq ↦ ⟨hp, image_mono hqbox hq⟩)
   have hsector : IsOpen {q : Parameters s × Plane |
-      q.1 ∈ D.parameters ∧ q.2 ∈ N.sector q.1 k} := by
-    convert himage using 1
-    ext q
-    constructor
-    · rintro ⟨hp, hq⟩
-      exact ⟨hp, (hchart q.1 hp).2.2.2 ▸ hq⟩
-    · rintro ⟨hp, hq⟩
-      exact ⟨hp, (hchart q.1 hp).2.2.2.symm ▸ hq⟩
+      q.1 ∈ D.parameters ∧ q.2 ∈ N.sector q.1 k} :=
+    sector_graph_open (D.localData k).parameters_open hu hv (H k) (fun p ↦ N.sector p k)
+      (fun p hp ↦ (hchart p hp).1) (fun p hp ↦ (hchart p hp).2.2.2) hH hI
   have hstrip : Icc 0 (g z) ⊆ J := (hflight z hzU).1
   have hexitg : exit < g z := hgbase ▸ hexit
   have hbase (t : ℝ) (ht : t ∈ Icc entry exit) :

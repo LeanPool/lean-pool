@@ -54,7 +54,7 @@ theorem toPlane_zsmul_lattice (i : ℤ) (z : ℤ × ℤ) : toPlane (i • z) = (
   fin_cases j <;> simp [toPlane]
 
 theorem translateWalk_vertex (R : ParametrizedWalk) (s : ℤ × ℤ) (k : ℤ) :
-    (translateWalk R s).1.1 k = R.1.1 k + s := rfl
+    (translateWalk R s).val.1 k = R.val.1 k + s := rfl
 
 theorem cutParameter_translateWalk (R : ParametrizedWalk) (s : ℤ × ℤ) (t : ℝ) :
     cutParameter (translateWalk R s) t = cutParameter R t := rfl
@@ -106,10 +106,10 @@ theorem ae_covariance_copyRule (π : RoadPair P g n) (c : RoadCopy Λ) :
     ∀ᵐ q ∂(P.prod (Measure.infinitePi π.U.law)),
       ∀ (i : ℤ) (z : ℤ × ℤ), toPlane z = (n : ℝ) • ((i : ℝ) • copyDirection g c) →
         ∃ k : ℤ,
-          (∀ j : ℤ, (copyRule π c q).1.1 (j + k) =
-            (copyRule π c (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ ⇑(π.U.shift z))).1.1 j + z) ∧
-          ∀ t : ℝ, (copyRule π c q).1.2 (t + k) =
-            (copyRule π c (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ ⇑(π.U.shift z))).1.2 t + i := by
+          (∀ j : ℤ, (copyRule π c q).val.1 (j + k) =
+            (copyRule π c (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ ⇑(π.U.shift z))).val.1 j + z) ∧
+          ∀ t : ℝ, (copyRule π c q).val.2 (t + k) =
+            (copyRule π c (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ ⇑(π.U.shift z))).val.2 t + i := by
   let := π.U.sampleMeasurable
   unfold copyRule
   cases hb : c.isB
@@ -178,12 +178,12 @@ theorem cutPotential_period_of_cov
     (π : RoadPair P g n) (c : RoadCopy Λ) (w : ℤ × ℤ) (i : ℤ)
     (hw : toPlane w = (n : ℝ) • ((i : ℝ) • copyDirection g c)) (x : World π.U Λ)
     (hcov : ∃ k : ℤ,
-      (∀ j : ℤ, (copyRule π c (preparedInput π c x)).1.1 (j + k) =
+      (∀ j : ℤ, (copyRule π c (preparedInput π c x)).val.1 (j + k) =
         (copyRule π c ((preparedInput π c x).1 ∘ ⇑(Bridge.edgeShift w),
-          (preparedInput π c x).2 ∘ ⇑(π.U.shift w))).1.1 j + w) ∧
-      ∀ t : ℝ, (copyRule π c (preparedInput π c x)).1.2 (t + k) =
+          (preparedInput π c x).2 ∘ ⇑(π.U.shift w))).val.1 j + w) ∧
+      ∀ t : ℝ, (copyRule π c (preparedInput π c x)).val.2 (t + k) =
         (copyRule π c ((preparedInput π c x).1 ∘ ⇑(Bridge.edgeShift w),
-          (preparedInput π c x).2 ∘ ⇑(π.U.shift w))).1.2 t + i) :
+          (preparedInput π c x).2 ∘ ⇑(π.U.shift w))).val.2 t + i) :
     cutPotential π c (i : ℝ) x = cutPotential π (c.translate w) 0 x := by
   obtain ⟨k, hv, hc⟩ := hcov
   have hW1 := copyWalk_eq π c x
@@ -203,8 +203,8 @@ theorem cutPotential_period_of_cov
   generalize cutParameter R' 0 = u0
   have hfl : ⌊u0 + (k : ℝ)⌋ = ⌊u0⌋ + k := Int.floor_add_intCast u0 k
   have e1 : u0 + (k : ℝ) - ((⌊u0⌋ + k : ℤ) : ℝ) = u0 - ⌊u0⌋ := by push_cast; ring
-  have e2 : R.1.1 (⌊u0⌋ + k) = R'.1.1 ⌊u0⌋ + w := hv ⌊u0⌋
-  have e3 : R.1.1 (⌊u0⌋ + k + 1) = R'.1.1 (⌊u0⌋ + 1) + w := by
+  have e2 : R.val.1 (⌊u0⌋ + k) = R'.val.1 ⌊u0⌋ + w := hv ⌊u0⌋
+  have e3 : R.val.1 (⌊u0⌋ + k + 1) = R'.val.1 (⌊u0⌋ + 1) + w := by
     rw [add_right_comm]
     exact hv (⌊u0⌋ + 1)
   have e4 : ∀ v : ℤ × ℤ, v + w + c.shift = v + (c.shift + w) := fun v => by

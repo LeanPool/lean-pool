@@ -162,13 +162,13 @@ theorem Intrinsic.constant_eq_iInf_gradient (μ : ProbabilityMeasure E)
                         (ENNReal.ofReal ‖gradient g x‖) ^
                           2 ∂(Probability.intrinsicMeasure μ :
                           Measure (Probability.affineSupport μ).direction) },
-        (C.1 : ENNReal) := by
+        (C.val : ENNReal) := by
   have hiff := holds_iff_memLp_gradient (Probability.intrinsicMeasure μ) m hμ
   apply le_antisymm
   · refine le_iInf fun C => ?_
-    exact iInf_le_of_le ⟨C.1, (hiff C.1).mpr C.2⟩ le_rfl
+    exact iInf_le_of_le ⟨C.val, (hiff C.val).mpr C.property⟩ le_rfl
   · refine le_iInf fun C => ?_
-    exact iInf_le_of_le ⟨C.1, (hiff C.1).mp C.2⟩ le_rfl
+    exact iInf_le_of_le ⟨C.val, (hiff C.val).mp C.property⟩ le_rfl
 
 
 end FunctionalInequalities.Poincare.LocalSlope

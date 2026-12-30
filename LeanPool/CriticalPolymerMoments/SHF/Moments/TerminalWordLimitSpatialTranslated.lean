@@ -25,7 +25,7 @@ namespace Critical2DKPZ.SHF.Moments
 /-- Correct the terminal phase of each free collision coordinate. -/
 def wordFusedInitialParityShift {h : ℕ} (n : ℕ) (α : CollisionPair h)
     (x : LatticeConfiguration h) : Site × (Spectator α → Site) :=
-  (wordCoordinateParityShift n (x α.1.1), fun i => wordCoordinateParityShift n (x i.1))
+  (wordCoordinateParityShift n (x α.val.1), fun i => wordCoordinateParityShift n (x i.val))
 
 /-- The embedded free-coordinate correction is bounded by one site in every coordinate. -/
 theorem wordFusedInitialParityShift_site_norm_le {h : ℕ} (n : ℕ) (α : CollisionPair h)
@@ -121,14 +121,16 @@ theorem integrable_integral_wordFusedSpatialSummand_shifted {h N : ℕ} (hN : 0 
     refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
     · simpa only [a, wordFusedInitialParityShift, wordFusedSiteEmbedding, true_or, ↓reduceDIte]
       using
-        (hp α.1.1).1
+        (hp α.val.1).1
     · intro i
-      simpa [a, wordFusedInitialParityShift, wordFusedSiteEmbedding, i.2.1, i.2.2] using (hp i.1).1
+      simpa [a, wordFusedInitialParityShift, wordFusedSiteEmbedding, i.property.1, i.property.2]
+        using (hp i.val).1
     · simpa only [a, wordFusedInitialParityShift, wordFusedSiteEmbedding, true_or, ↓reduceDIte]
       using
-        (hp α.1.1).2
+        (hp α.val.1).2
     · intro i
-      simpa [a, wordFusedInitialParityShift, wordFusedSiteEmbedding, i.2.1, i.2.2] using (hp i.1).2
+      simpa [a, wordFusedInitialParityShift, wordFusedSiteEmbedding, i.property.1, i.property.2]
+        using (hp i.val).2
   exact integrable_integral_shifted_fusedPairPhaseStep hN α (n - s) (n - s - r) a G
     (finite_support_wordFusedSpatialSummand N β α w n s r x Ψ χ) hphase
 

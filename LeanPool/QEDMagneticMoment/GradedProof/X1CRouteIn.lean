@@ -36,16 +36,16 @@ open QED.WickModel (Contraction Line loopCount lineMomentum₂ externalMomentum 
 variable {N N₁ N₂ : ℕ} {κ : Fin N → Wick.VertexKind} {e : Fin N₁ ⊕ Fin N₂ ≃ Fin N}
   (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a x : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inr a) = .inl 0) (hx : C₁.1.1 (.inl 0) = .inr x)
-  (hc : C₂.1.1 (.inl 0) = .inr c)
+  (ha : C₁.val.1 (.inr a) = .inl 0) (hx : C₁.val.1 (.inl 0) = .inr x)
+  (hc : C₂.val.1 (.inl 0) = .inr c)
 
 include ha hc in
 theorem glueIn_ne_inl_left (t : Wick.FermionVertex (leftKinds κ e)) (i : Fin 1) :
-    (glueIn e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl t))) ≠ .inl i := by
-  rcases h : C₁.1.1 (.inr t) with j | s
+    (glueIn e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl t))) ≠ .inl i := by
+  rcases h : C₁.val.1 (.inr t) with j | s
   · have hj : j = 0 := Subsingleton.elim _ _
     subst hj
-    have : t = a := Sum.inr_injective (C₁.1.1.injective (h.trans ha.symm))
+    have : t = a := Sum.inr_injective (C₁.val.1.injective (h.trans ha.symm))
     subst this
     rw [glueIn_bridge C₁ C₂ ha hc]
     exact Sum.inr_ne_inl
@@ -53,21 +53,21 @@ theorem glueIn_ne_inl_left (t : Wick.FermionVertex (leftKinds κ e)) (i : Fin 1)
     exact Sum.inr_ne_inl
 
 theorem glueIn_inr_iff (t : Wick.FermionVertex (rightKinds κ e)) (i : Fin 1) :
-    (glueIn e C₁ C₂).1.1 (.inr (fvSplit κ e (.inr t))) = .inl i ↔ C₂.1.1 (.inr t) = .inl i := by
+    (glueIn e C₁ C₂).val.1 (.inr (fvSplit κ e (.inr t))) = .inl i ↔ C₂.val.1 (.inr t) = .inl i := by
   rw [glueIn_right]
-  rcases C₂.1.1 (.inr t) with j | s
+  rcases C₂.val.1 (.inr t) with j | s
   · rw [fR_inr_inl]
     simp only [Sum.inl.injEq]
   · rw [fR_inr_inr]
     exact ⟨fun h => absurd h Sum.inr_ne_inl, fun h => absurd h Sum.inr_ne_inl⟩
 
-theorem glueIn_ext_out (hx : C₁.1.1 (.inl 0) = .inr x) :
-    (glueIn e C₁ C₂).1.1 (.inl 0) = .inr (fvSplit κ e (.inl x)) := by
+theorem glueIn_ext_out (hx : C₁.val.1 (.inl 0) = .inr x) :
+    (glueIn e C₁ C₂).val.1 (.inl 0) = .inr (fvSplit κ e (.inl x)) := by
   have h := glueIn_left C₁ C₂ hx
   rwa [fL_inl_inl] at h
 
 theorem glueIn_ext_photon :
-    (glueIn e C₁ C₂).1.2 (.inl 0) = .inr (psSplit κ e (.inl (extSlot C₁))) := by
+    (glueIn e C₁ C₂).val.2 (.inl 0) = .inr (psSplit κ e (.inl (extSlot C₁))) := by
   have h := gluePhotons_left C₁ C₂ (e := e) (.inl 0)
   rw [extSlot_spec, pL_inl_inl, pL_inl_inr] at h
   exact h
@@ -76,28 +76,28 @@ include ha hx hc in
 /-- The external momenta of `glueIn` at the vertices of `C₁`, corrected by the bridge. -/
 theorem externalMomentum_glueIn_left (r' r q : Fin 4 → ℝ) (v : Fin N₁) :
     externalMomentum (glueIn e C₁ C₂) ![r'] ![r] ![q] (e (.inl v)) +
-      ((if e (.inl a.1) = e (.inl v) then r else 0) -
-        (if e (.inr c.1) = e (.inl v) then r else 0)) =
+      ((if e (.inl a.val) = e (.inl v) then r else 0) -
+        (if e (.inr c.val) = e (.inl v) then r else 0)) =
       externalMomentum C₁ ![r'] ![r] ![q] v := by
-  have I1 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.1 = e (.inl v) ∧
-      (glueIn e C₁ C₂).1.1 (.inr t) = .inl i) ↔ False := fun i => by
+  have I1 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.val = e (.inl v) ∧
+      (glueIn e C₁ C₂).val.1 (.inr t) = .inl i) ↔ False := fun i => by
     refine iff_false_intro ?_
     rintro ⟨t, ht, h⟩
     obtain ⟨y, rfl⟩ := (fvSplit κ e).surjective t
     rcases y with t | t
     · exact glueIn_ne_inl_left C₁ C₂ ha hc t i h
     · simp at ht
-  have I1' : ∀ i : Fin 1, (∃ t : Wick.FermionVertex (leftKinds κ e), t.1 = v ∧
-      C₁.1.1 (.inr t) = .inl i) ↔ a.1 = v := fun i => by
+  have I1' : ∀ i : Fin 1, (∃ t : Wick.FermionVertex (leftKinds κ e), t.val = v ∧
+      C₁.val.1 (.inr t) = .inl i) ↔ a.val = v := fun i => by
     have hi : i = 0 := Subsingleton.elim _ _
     subst hi
     constructor
     · rintro ⟨t, ht, h⟩
-      rwa [← Sum.inr_injective (C₁.1.1.injective (h.trans ha.symm))]
+      rwa [← Sum.inr_injective (C₁.val.1.injective (h.trans ha.symm))]
     · exact fun h => ⟨a, h, ha⟩
   have I2 : ∀ j : Fin 1, (∃ s : Wick.PhotonSlot κ, s.1 = e (.inl v) ∧
-      (glueIn e C₁ C₂).1.2 (.inl j) = .inr s) ↔ (∃ s : Wick.PhotonSlot (leftKinds κ e),
-        s.1 = v ∧ C₁.1.2 (.inl j) = .inr s) := fun j => by
+      (glueIn e C₁ C₂).val.2 (.inl j) = .inr s) ↔ (∃ s : Wick.PhotonSlot (leftKinds κ e),
+        s.1 = v ∧ C₁.val.2 (.inl j) = .inr s) := fun j => by
     have hj : j = 0 := Subsingleton.elim _ _
     subst hj
     rw [glueIn_ext_photon, extSlot_spec]
@@ -107,9 +107,9 @@ theorem externalMomentum_glueIn_left (r' r q : Fin 4 → ℝ) (v : Fin N₁) :
       exact ⟨_, Sum.inl_injective (e.injective hs), rfl⟩
     · rintro ⟨s, hs, rfl⟩
       exact ⟨_, by simp only [psSplit_inl, hs], rfl⟩
-  have I3 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.1 = e (.inl v) ∧
-      (glueIn e C₁ C₂).1.1 (.inl i) = .inr t) ↔ (∃ t : Wick.FermionVertex (leftKinds κ e),
-        t.1 = v ∧ C₁.1.1 (.inl i) = .inr t) := fun i => by
+  have I3 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.val = e (.inl v) ∧
+      (glueIn e C₁ C₂).val.1 (.inl i) = .inr t) ↔ (∃ t : Wick.FermionVertex (leftKinds κ e),
+        t.val = v ∧ C₁.val.1 (.inl i) = .inr t) := fun i => by
     have hi : i = 0 := Subsingleton.elim _ _
     subst hi
     rw [glueIn_ext_out C₁ C₂ hx, hx]
@@ -122,7 +122,7 @@ theorem externalMomentum_glueIn_left (r' r q : Fin 4 → ℝ) (v : Fin N₁) :
   unfold externalMomentum
   simp only [I1, I1', I2, I3, ite_false, Fin.sum_univ_one, Matrix.cons_val_zero,
     EmbeddingLike.apply_eq_iff_eq, Sum.inl.injEq, reduceCtorEq]
-  by_cases h : a.1 = v
+  by_cases h : a.val = v
   · simp only [h, ite_true, sub_zero]
     abel
   · simp [h]
@@ -131,12 +131,12 @@ include hx hc in
 /-- The external momenta of `glueIn` at the vertices of `C₂`, corrected by the bridge. -/
 theorem externalMomentum_glueIn_right (r' r q : Fin 4 → ℝ) (v : Fin N₂) :
     externalMomentum (glueIn e C₁ C₂) ![r'] ![r] ![q] (e (.inr v)) +
-      ((if e (.inl a.1) = e (.inr v) then r else 0) -
-        (if e (.inr c.1) = e (.inr v) then r else 0)) =
+      ((if e (.inl a.val) = e (.inr v) then r else 0) -
+        (if e (.inr c.val) = e (.inr v) then r else 0)) =
       externalMomentum C₂ ![r] ![r] ![] v := by
-  have J1 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.1 = e (.inr v) ∧
-      (glueIn e C₁ C₂).1.1 (.inr t) = .inl i) ↔ (∃ t : Wick.FermionVertex (rightKinds κ e),
-        t.1 = v ∧ C₂.1.1 (.inr t) = .inl i) := fun i => by
+  have J1 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.val = e (.inr v) ∧
+      (glueIn e C₁ C₂).val.1 (.inr t) = .inl i) ↔ (∃ t : Wick.FermionVertex (rightKinds κ e),
+        t.val = v ∧ C₂.val.1 (.inr t) = .inl i) := fun i => by
     constructor
     · rintro ⟨t, ht, h⟩
       obtain ⟨y, rfl⟩ := (fvSplit κ e).surjective t
@@ -146,7 +146,7 @@ theorem externalMomentum_glueIn_right (r' r q : Fin 4 → ℝ) (v : Fin N₂) :
     · rintro ⟨t, ht, h⟩
       exact ⟨fvSplit κ e (.inr t), by simp [ht], (glueIn_inr_iff C₁ C₂ t i).2 h⟩
   have J2 : ∀ j : Fin 1, (∃ s : Wick.PhotonSlot κ, s.1 = e (.inr v) ∧
-      (glueIn e C₁ C₂).1.2 (.inl j) = .inr s) ↔ False := fun j => by
+      (glueIn e C₁ C₂).val.2 (.inl j) = .inr s) ↔ False := fun j => by
     have hj : j = 0 := Subsingleton.elim _ _
     subst hj
     rw [glueIn_ext_photon]
@@ -154,8 +154,8 @@ theorem externalMomentum_glueIn_right (r' r q : Fin 4 → ℝ) (v : Fin N₂) :
     rintro ⟨s, hs, h⟩
     rw [← Sum.inr_injective h] at hs
     simp at hs
-  have J3 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.1 = e (.inr v) ∧
-      (glueIn e C₁ C₂).1.1 (.inl i) = .inr t) ↔ False := fun i => by
+  have J3 : ∀ i : Fin 1, (∃ t : Wick.FermionVertex κ, t.val = e (.inr v) ∧
+      (glueIn e C₁ C₂).val.1 (.inl i) = .inr t) ↔ False := fun i => by
     have hi : i = 0 := Subsingleton.elim _ _
     subst hi
     rw [glueIn_ext_out C₁ C₂ hx]
@@ -163,8 +163,8 @@ theorem externalMomentum_glueIn_right (r' r q : Fin 4 → ℝ) (v : Fin N₂) :
     rintro ⟨t, ht, h⟩
     rw [← Sum.inr_injective h] at ht
     simp at ht
-  have J3' : ∀ i : Fin 1, (∃ t : Wick.FermionVertex (rightKinds κ e), t.1 = v ∧
-      C₂.1.1 (.inl i) = .inr t) ↔ c.1 = v := fun i => by
+  have J3' : ∀ i : Fin 1, (∃ t : Wick.FermionVertex (rightKinds κ e), t.val = v ∧
+      C₂.val.1 (.inl i) = .inr t) ↔ c.val = v := fun i => by
     have hi : i = 0 := Subsingleton.elim _ _
     subst hi
     rw [hc]
@@ -176,7 +176,7 @@ theorem externalMomentum_glueIn_right (r' r q : Fin 4 → ℝ) (v : Fin N₂) :
   simp only [J1, J2, J3, J3', ite_false, Fin.sum_univ_one, Matrix.cons_val_zero,
     EmbeddingLike.apply_eq_iff_eq, Sum.inr.injEq, reduceCtorEq, Finset.univ_eq_empty,
     Finset.sum_empty]
-  by_cases h : c.1 = v
+  by_cases h : c.val = v
   · simp only [h, ite_true]
     abel
   · simp [h]
@@ -206,7 +206,7 @@ theorem jointEnergyFirstIntegral_glueIn (he : IsShuffle e)
   exact (lineSplitIn C₁ C₂ ha hc he).jointEnergyFirstIntegral_split hV₁ hV₂ hs₁ hs₂
     (externalMomentum_glueIn_left C₁ C₂ ha hx hc r' r q)
     (externalMomentum_glueIn_right C₁ C₂ hx hc r' r q)
-    ((lineSplitIn C₁ C₂ ha hc he).loopCount_split hV hV₁ hV₂ (Fin.pos a.1) (Fin.pos c.1)) F
+    ((lineSplitIn C₁ C₂ ha hc he).loopCount_split hV hV₁ hV₂ (Fin.pos a.val) (Fin.pos c.val)) F
 
 end QED.GradedProof.X1C
 

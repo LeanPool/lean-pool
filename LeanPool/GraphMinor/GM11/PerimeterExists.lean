@@ -38,12 +38,12 @@ theorem isOArc_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2
     (hF : IsOArc F) {G : X → Y} (hG : ContinuousOn G F) (hi : InjOn G F) : IsOArc (G '' F) := by
   obtain ⟨φ⟩ := hF
   have hc : CompactSpace F := φ.compactSpace
-  let j : F → G '' F := fun x => ⟨G x.1, x.1, x.2, rfl⟩
+  let j : F → G '' F := fun x => ⟨G x.val, x.val, x.property, rfl⟩
   have hjc : Continuous j := Continuous.subtype_mk hG.domRestrict _
   have hjb : Function.Bijective j := by
     constructor
     · intro x y hxy
-      exact Subtype.ext (hi x.2 y.2 (congrArg Subtype.val hxy))
+      exact Subtype.ext (hi x.property y.property (congrArg Subtype.val hxy))
     · rintro ⟨_, x, hx, rfl⟩
       exact ⟨⟨x, hx⟩, rfl⟩
   exact ⟨φ.trans (hjc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective j hjb))⟩
@@ -120,7 +120,7 @@ private theorem drawing_circle_bounds_subdisc
   have hnull : IsNullHomotopicOArcIn X (g '' F) := by
     refine ⟨φ, hXs.2 _ ?_⟩
     rintro _ ⟨z, rfl⟩
-    exact hFX (φ z).2
+    exact hFX (φ z).property
   obtain ⟨Δ, hΔX, hΔ, hbd⟩ := theorem_7_2_proof hS hO hFX hnull
   obtain ⟨h₁, h₂⟩ := isClosedDisc_image hΔ hf.continuousOn (hinjA.mono (hΔX.trans hXA))
   refine ⟨f '' Δ, h₁, image_mono hΔX, ?_⟩
@@ -328,7 +328,7 @@ theorem exists_perimeter_of_disc (hS : IsClosedSurface S) (hXc : IsClosed X)
     intro y hy
     obtain ⟨a, rfl⟩ := ne_infty_iff_exists.mp hy
     change collapse A (uncollapse b (a : OnePoint A)) = a
-    rw [uncollapse_coe, collapse_of_mem a.2]
+    rw [uncollapse_coe, collapse_of_mem a.property]
   have hgc : ∀ y, y ≠ ∞ → ContinuousAt g y := by
     intro y hy
     obtain ⟨a, rfl⟩ := ne_infty_iff_exists.mp hy
@@ -343,9 +343,9 @@ theorem exists_perimeter_of_disc (hS : IsClosedSurface S) (hXc : IsClosed X)
       · rintro ⟨x, hx, rfl⟩
         exact ⟨⟨x, hOA hx⟩, hx, (collapse_of_mem (hOA hx)).symm⟩
       · rintro ⟨a, ha, rfl⟩
-        exact ⟨a.1, ha, collapse_of_mem a.2⟩
+        exact ⟨a.val, ha, collapse_of_mem a.property⟩
     rw [heq]
-    exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (hO.preimage continuous_subtype_val)
+    exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (hO.preimage continuous_subtypeVal)
   set Q := f '' X with hQ
   have hQc : IsClosed Q := (hXc.isCompact.image hf).isClosed
   have hpre : f ⁻¹' Q = X := by

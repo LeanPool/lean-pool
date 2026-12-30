@@ -32,7 +32,7 @@ variable {n : ℕ} {X : Type*} [TopologicalSpace X] {A : Set X} {a : A}
 
 /-- The constant `RelGenLoop` at `a`. -/
 def const : RelGenLoop n X A a :=
-  ⟨ContinuousMap.const (I^ Fin n) a, ⟨by simp, by simp⟩⟩
+  ⟨ContinuousMap.const (I^ Fin n) a, ⟨fun _ _ ↦ a.property, fun _ _ ↦ rfl⟩⟩
 
 instance inhabited : Inhabited (RelGenLoop n X A a) :=
   ⟨const⟩
@@ -122,22 +122,16 @@ def equivPi0 : π_rel 0 X A a ≃ π_ 0 X a :=
 
 /-- `iStar'` -/
 def iStar' (f : Ω^ (Fin n) A a) : π_ n X a :=
-  Quotient.mk _ ⟨ ⟨Subtype.val ∘ f.val, f.val.continuous_toFun.subtype_val⟩,
-    by intro y hy; simp only [ContinuousMap.coe_mk, Function.comp_apply, f.property y hy] ⟩
+  Quotient.mk _ ⟨⟨Subtype.val ∘ f.val, f.val.continuous_toFun.subtypeVal⟩,
+    fun y hy ↦ congrArg Subtype.val (f.property y hy)⟩
 
 /-- The inclusion map $i_*$ (of pointed sets) from πₙ(A, a) to πₙ(X, a) -/
 def iStar : π_ n A a → π_ n X a :=
-  Quotient.lift (iStar' n X A a) fun f g H ↦   -- if `f ≈ g` by `H`
-    Quotient.sound <| Nonempty.intro   -- then `inc f ≈ inc g` by this homotopy:
+  Quotient.lift (iStar' n X A a) fun _ _ H ↦
+    Quotient.sound <| Nonempty.intro
       { toHomotopy := (ContinuousMap.Homotopy.refl
-          ⟨Subtype.val, continuous_subtype_val⟩).comp H.some.toHomotopy
-        prop' t y hy := by
-          have := H.some.prop' t y hy
-          simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,
-            ContinuousMap.Homotopy.coe_toContinuousMap,
-            ContinuousMap.HomotopyWith.coe_toHomotopy, ContinuousMap.coe_mk] at this
-          change ((Nonempty.some H) (t, y) : X) = _
-          simp_all }
+          ⟨Subtype.val, continuous_subtypeVal⟩).comp H.some.toHomotopy
+        prop' t := fun y hy ↦ congrArg Subtype.val (H.some.prop' t y hy) }
 
 /-- `jStar'` -/
 def jStar' (f : Ω^ (Fin n) X a) : π_rel n X A a :=
@@ -147,61 +141,37 @@ def jStar' (f : Ω^ (Fin n) X a) : π_rel n X A a :=
 
 /-- The inclusion map $j_*$ (of pointed sets) from πₙ(A, a) to πₙ(X, A, a) -/
 def jStar : π_ n X a → π_rel n X A a :=
-  Quotient.lift (jStar' n X A a) fun f g H ↦
+  Quotient.lift (jStar' n X A a) fun f _ H ↦
     Quotient.sound <| Nonempty.intro
       { toHomotopy := H.some.toHomotopy
         prop' t :=
-          ⟨fun y hy ↦ by
-            have := H.some.prop' t y hy
-            simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,
-              ContinuousMap.Homotopy.coe_toContinuousMap,
-              ContinuousMap.HomotopyWith.coe_toHomotopy, ContinuousMap.coe_mk] at this ⊢
-            rw [this]
-            exact Set.mem_of_eq_of_mem (f.property y hy) (Subtype.coe_prop a),
-          fun y hy ↦ by
-            have hy' := (Cube.boundaryJar_subset_boundary n) hy
-            have := H.some.prop' t y hy'
-            simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,
-              ContinuousMap.Homotopy.coe_toContinuousMap,
-              ContinuousMap.HomotopyWith.coe_toHomotopy, ContinuousMap.coe_mk] at this ⊢
-            rw [this]
-            exact f.property y hy' ⟩ }
+          ⟨fun y hy ↦ (H.some.prop' t y hy).symm ▸
+            Set.mem_of_eq_of_mem (f.property y hy) (Subtype.coe_prop a),
+          fun y hy ↦ (H.some.prop' t y (Cube.boundaryJar_subset_boundary n hy)).trans
+            (f.property y (Cube.boundaryJar_subset_boundary n hy))⟩ }
 
 /-- Restrict `f : C(I^ Fin (n + 1), X)` to the top face
 (where the last coordinate equals `1`). -/
 def bd' (f : RelGenLoop (n + 1) X A a) : π_ n A a :=
   Quotient.mk _
     ⟨ { toFun y := ⟨ (f ∘ Cube.inclToTop) y,
-          f.property.left _ ⟨Fin.last _, by right; simp [Cube.splitAtLast, Cube.inclToTop]⟩ ⟩
-        continuous_toFun := by
-          refine Continuous.subtype_mk ?_ _
-          exact f.val.continuous_toFun.comp Cube.inclToTop.continuous },
-      fun y hy ↦ by
-        apply Subtype.ext
-        apply f.property.right _
-        simp only [Cube.inclToTop, ContinuousMap.coe_mk]
-        exact Cube.inclToTop.mem_boundaryJar_of hy ⟩
+          f.property.left (Cube.inclToTop y)
+            ⟨Fin.last _, Or.inr (Cube.splitAtLast_symm_apply_last 1 y)⟩ ⟩
+        continuous_toFun := (f.val.continuous_toFun.comp Cube.inclToTop.continuous).subtype_mk _ },
+      fun _ hy ↦ Subtype.ext (f.property.right _ (Cube.inclToTop.mem_boundaryJar_of hy)) ⟩
 
 /-- The boundary map $∂$ (of pointed sets) from πₙ₊₁(X, A, a) to πₙ(A, a) -/
 def bd : π_rel (n + 1) X A a → π_ n A a :=
-  Quotient.lift (bd' n X A a) fun f g H ↦ Quotient.sound <| Nonempty.intro
+  Quotient.lift (bd' n X A a) fun f _ H ↦ Quotient.sound <| Nonempty.intro
     { toFun ty :=
         ⟨H.some.toHomotopy.comp (ContinuousMap.Homotopy.refl Cube.inclToTop) ty,
-          by apply H.some.prop' ty.1 |>.left; exact Cube.inclToTop.mem_boundary _ ⟩
-      continuous_toFun := by
-        refine Continuous.subtype_mk ?_ _
-        apply ContinuousMapClass.map_continuous
-      map_zero_left := by simp only [ContinuousMap.Homotopy.apply_zero, ContinuousMap.comp_apply,
-        Function.comp_apply, ContinuousMap.coe_mk, implies_true]
-      map_one_left := by simp only [ContinuousMap.Homotopy.apply_one, ContinuousMap.comp_apply,
-        Function.comp_apply, ContinuousMap.coe_mk, implies_true]
-      prop' t y hy := by
-        simp only [ContinuousMap.Homotopy.comp_apply, ContinuousMap.Homotopy.refl_apply,
-          ContinuousMap.HomotopyWith.coe_toHomotopy, ContinuousMap.coe_mk, Function.comp_apply,
-          Subtype.mk.injEq]
-        have hjar := H.some.prop' t |>.right _ (Cube.inclToTop.mem_boundaryJar_of hy)
-        rw [f.property.right _ (Cube.inclToTop.mem_boundaryJar_of hy)]
-        exact hjar }
+          H.some.prop' ty.1 |>.left _ (Cube.inclToTop.mem_boundary _) ⟩
+      continuous_toFun := (ContinuousMapClass.map_continuous _).subtype_mk _
+      map_zero_left y := Subtype.ext (H.some.map_zero_left (Cube.inclToTop y))
+      map_one_left y := Subtype.ext (H.some.map_one_left (Cube.inclToTop y))
+      prop' t _ hy := Subtype.ext
+        ((H.some.prop' t |>.right _ (Cube.inclToTop.mem_boundaryJar_of hy)).trans
+          (f.property.right _ (Cube.inclToTop.mem_boundaryJar_of hy)).symm) }
 
 
 /-!
@@ -240,10 +210,9 @@ def ofHomotopyRel {n : ℕ} {X : Type*} [TopologicalSpace X] {A : Set X} {a : A}
     (H : ContinuousMap.HomotopyRel f g (∂I^n)) : RelGenLoop n X A a :=
   let g_bd : ∀ y ∈ ∂I^n, g y = f.val y :=  -- g maps `∂I^n` in the same way `f` does.
     fun y hy ↦ (H.map_one_left y).symm.trans (H.prop' 1 y hy)
-  ⟨g, ⟨ fun y hy ↦ by rw [g_bd y hy]; exact f.property.left y hy,
-        fun y hy ↦ by
-          rw [g_bd y (Cube.boundaryJar_subset_boundary n hy)]
-          exact f.property.right y hy ⟩⟩
+  ⟨g, ⟨ fun y hy ↦ (g_bd y hy).symm ▸ f.property.left y hy,
+        fun y hy ↦ (g_bd y (Cube.boundaryJar_subset_boundary n hy)).trans
+          (f.property.right y hy) ⟩⟩
 
 namespace ofHomotopyRel
 

@@ -53,7 +53,7 @@ private theorem faceCount_eq_sum_natCard_rank_Icc (hX : PolytopeSet X) {d : ℕ}
       (Finset.univ.filter fun K : Face X ↦ K.rank = k).card := fun k ↦ by
     rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
   have hne : ∀ K : Face X, (K : Set E).Nonempty ↔ K.rank ≠ 0 := fun K ↦ by
-    rw [Ne, Face.rank_eq_zero_iff, ← Ne, nonempty_iff_ne_empty]
+    rw [Ne, Face.rank_eq_zero_iff, ← Ne, ← ne_empty_iff_nonempty]
   have h1 : faceCount X = (Finset.univ.filter fun K : Face X ↦ K.rank ≠ 0).card := by
     rw [faceCount, Nat.card_eq_fintype_card, Fintype.card_subtype]
     simp only [hne]

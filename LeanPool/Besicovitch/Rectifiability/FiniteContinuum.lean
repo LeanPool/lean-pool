@@ -246,17 +246,17 @@ private theorem unitPolygonalChain_lipschitz {x : (EuclideanSpace ℝ (Fin 2))}
   intro t u
   have ht : (l.length : ℝ) * (t : ℝ) ∈ Icc (0 : ℝ) l.length := by
     constructor
-    · exact mul_nonneg (Nat.cast_nonneg _) t.2.1
+    · exact mul_nonneg (Nat.cast_nonneg _) t.property.1
     · calc
         (l.length : ℝ) * (t : ℝ) ≤ l.length * 1 :=
-          mul_le_mul_of_nonneg_left t.2.2 (Nat.cast_nonneg _)
+          mul_le_mul_of_nonneg_left t.property.2 (Nat.cast_nonneg _)
         _ = l.length := mul_one _
   have hu : (l.length : ℝ) * (u : ℝ) ∈ Icc (0 : ℝ) l.length := by
     constructor
-    · exact mul_nonneg (Nat.cast_nonneg _) u.2.1
+    · exact mul_nonneg (Nat.cast_nonneg _) u.property.1
     · calc
         (l.length : ℝ) * (u : ℝ) ≤ l.length * 1 :=
-          mul_le_mul_of_nonneg_left u.2.2 (Nat.cast_nonneg _)
+          mul_le_mul_of_nonneg_left u.property.2 (Nat.cast_nonneg _)
         _ = l.length := mul_one _
   calc
     dist (unitPolygonalChain x l t) (unitPolygonalChain x l u) ≤
@@ -297,10 +297,10 @@ private theorem unitPolygonalChain_near_vertex {x : (EuclideanSpace ℝ (Fin 2))
     (t : I) : ∃ z ∈ x :: l, dist (unitPolygonalChain x l t) z ≤ δ := by
   apply polygonalChain_near_vertex hδ hchain
   constructor
-  · exact mul_nonneg (Nat.cast_nonneg _) t.2.1
+  · exact mul_nonneg (Nat.cast_nonneg _) t.property.1
   · calc
       (l.length : ℝ) * (t : ℝ) ≤ l.length * 1 :=
-        mul_le_mul_of_nonneg_left t.2.2 (Nat.cast_nonneg _)
+        mul_le_mul_of_nonneg_left t.property.2 (Nat.cast_nonneg _)
       _ = l.length := mul_one _
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
@@ -384,8 +384,8 @@ private theorem proximityGraph_connected {s F : Set X} (hs : IsConnected s)
     exact Set.mem_iUnion_of_mem v (Set.mem_iUnion_of_mem huv (by
       simpa only [Metric.mem_ball, dist_self] using show (0 : ℝ) < 3 * ε by positivity))
   rcases hs.isPreconnected.subset_or_subset hU hV hUV hsUV with hsU | hsV
-  · exact (Set.disjoint_left.mp hUV (hsU (hFs v.2)) hvV)
-  · exact (Set.disjoint_left.mp hUV huU (hsV (hFs u.2)))
+  · exact (Set.disjoint_left.mp hUV (hsU (hFs v.property)) hvV)
+  · exact (Set.disjoint_left.mp hUV huU (hsV (hFs u.property)))
 
 private theorem card_mul_scale_le_two_measure {s F : Set X} (hs : IsConnected s)
     (hsc : IsCompact s) (hFs : F ⊆ s) (hFfin : F.Finite) {ε : ℝ≥0}
@@ -396,7 +396,7 @@ private theorem card_mul_scale_le_two_measure {s F : Set X} (hs : IsConnected s)
   let : Fintype F := hFfin.fintype
   have hA_disjoint : Pairwise (Function.onFun Disjoint A) := by
     intro p q hpq
-    have hpq_sep := hsep p.2 q.2 (fun hpq' ↦ hpq (Subtype.ext hpq'))
+    have hpq_sep := hsep p.property q.property (fun hpq' ↦ hpq (Subtype.ext hpq'))
     have hpq_sep' : (2 * (ε : ℝ)) < dist (p : X) q := by
       have := (ENNReal.toReal_lt_toReal ENNReal.coe_ne_top
         (edist_ne_top (p : X) q)).mpr hpq_sep
@@ -415,8 +415,8 @@ private theorem card_mul_scale_le_two_measure {s F : Set X} (hs : IsConnected s)
       rw [dist_comm a (p : X)] at htriangle
       linarith
     rcases hfar with hpa | hpb
-    · exact hausdorffMeasure_one_inter_closedBall_ge hs.isPreconnected (hFs p.2) ha hpa
-    · exact hausdorffMeasure_one_inter_closedBall_ge hs.isPreconnected (hFs p.2) hb hpb
+    · exact hausdorffMeasure_one_inter_closedBall_ge hs.isPreconnected (hFs p.property) ha hpa
+    · exact hausdorffMeasure_one_inter_closedBall_ge hs.isPreconnected (hFs p.property) hb hpb
   have hsum : ∑ _p : F, ENNReal.ofReal ((ε : ℝ) / 2) ≤ μH[1] s := calc
     ∑ p : F, ENNReal.ofReal ((ε : ℝ) / 2) ≤ ∑ p : F, μH[1] (A p) :=
       Finset.sum_le_sum fun p _ ↦ hA_mass p
@@ -492,7 +492,7 @@ private theorem exists_short_polygonal_tour
     intro x hx
     rw [hlist] at hx
     obtain ⟨w, -, rfl⟩ := List.mem_map.mp hx
-    exact hFs w.2
+    exact hFs w.property
   have hnet : ∀ x ∈ s,
       ∃ y ∈ (v : (EuclideanSpace ℝ (Fin 2))) :: l, dist x y ≤ 2 * ε := by
     intro x hx
@@ -637,14 +637,14 @@ private theorem exists_unitInterval_lipschitz_surjection_of_not_subsingleton
       LipschitzWith (Real.toNNReal (24 * (μH[1] s).toReal)) f ∧ range f = s := by
   push Not at hss
   obtain ⟨a, ha, b, hb, hab⟩ := hss
-  let ε : ℕ → ℝ≥0 := fun n ↦ nndist a b / (n + 1)
+  let ε : ℕ → ℝ≥0 := fun n ↦ nnDist a b / (n + 1)
   have hεpos (n : ℕ) : 0 < ε n := by
     apply div_pos
     · apply NNReal.coe_pos.mp
-      simpa only [coe_nndist] using dist_pos.mpr hab
+      simpa only [coe_nnDist] using dist_pos.mpr hab
     · positivity
   have hεdiam (n : ℕ) : (ε n : ℝ) ≤ dist a b := by
-    simp only [ε, NNReal.coe_div, coe_nndist]
+    simp only [ε, NNReal.coe_div, coe_nnDist]
     exact div_le_self dist_nonneg (by norm_num)
   have hεlim : Filter.Tendsto (fun n ↦ (ε n : ℝ)) Filter.atTop (𝓝 0) := by
     have h := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul (dist a b)

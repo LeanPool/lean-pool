@@ -209,7 +209,7 @@ theorem norm_trotter_sub_le_commutator (A B : 𝔸) (n : ℕ) (hn : 1 ≤ n) :
     exact h
   have htel := norm_pow_succ_sub_pow_succ_le hfac hfacAB m
   have hCpow : C ^ m * C = Real.exp s := by
-    rw [← pow_succ, hC, ← Real.exp_nat_mul]
+    rw [← pow_succ, hC, ← Real.exp_natCast_mul]
     congr 1
     push_cast
     rw [← mul_assoc, ← hN, mul_inv_cancel₀ hNpos.ne', one_mul]

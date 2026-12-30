@@ -33,8 +33,8 @@ open ComplexConjugate Finset Matrix MeasureTheory Space Submodule U
 all ι_{i−1}φ have principal level `Data.triangleModulus`. -/
 lemma Data.iotaPlus_adjoint_weightedChain {P} (D : Data P) z ϑ {i} (h : i ≤ D.m) y
     : let U := weightedChain (triangleOrder z) (D.triLift z) ϑ 0 i y; let ι := iotaPlus ϑ z
-    (i ≠ 0 → (∀ φ u, (triangleModulus z ϑ).reductionK₀ u = 1 → formRep _ _ u.1 (ι (i - 1) φ) = ι _
-      φ) ∧ ∀ u, (triangleModulus z ϑ).reductionK₀ u = 1 → formRep _ _ u.1 U = U) ∧ ∀ φ, ∫ g, ι i φ
+    (i ≠ 0 → (∀ φ u, (triangleModulus z ϑ).reductionK₀ u = 1 → formRep _ _ u.val (ι (i - 1) φ) = ι _
+      φ) ∧ ∀ u, (triangleModulus z ϑ).reductionK₀ u = 1 → formRep _ _ u.val U = U) ∧ ∀ φ, ∫ g, ι i φ
       g * U g ∂(D.gridSpace ..).quotMeasure = ∫ g, ι 0 φ g * y g ∂(D.gridSpace ..).quotMeasure := by
   induction i with
   | zero => tauto
@@ -89,7 +89,7 @@ lemma Data.gridLevelForms_eq_map_iotaPlus {P} (D : Data P) : D.gridLevelForms 0 
       (inner_self_eq_zero.1 ((H (conjForm (isConjKernelPair_gridKernel (by simp) false).2 _)).trans
       (congr(integral _ $(mul_comm ..)).trans (inner_eq_zero_symm.1 (hz _ ⟨_,
       mem_levelSpace_formRep_iff.2 fun k h g ↦ congrArg (star <| · g) ((L NeZero.out).2 ⟨k,
-      h.1⟩ ((Modulus.mem_principalLevel_iff gridModulus_one_ideal _).1 h)), rfl⟩)))))).1))))
+      h.1⟩ ((Modulus.mem_principalLevel_iff gridModulus_one_ideal _).1 h)), rfl⟩)))))).val))))
 
 open Norms.L2Operator
 
@@ -103,19 +103,20 @@ private lemma norm_le_half_of_period_zero {P : Parameters} {D : Data P} (n : Typ
     (hA : 8 * (Fintype.card n + 1) ^ 2 < A) (hA' : 2 * D.f * (Fintype.card n + 1) + 2 ≤ A)
     (hc : ↑D.gProd * cuspConst D.E n D.cycloConductor ^ 2 ≤ β) (fβ : ↑D.f ≤ β)
     (hR : ∀ w, m ^ (3 * Fintype.card n + 2) ≤ ‖Φ w D.gridLevelGen.val‖)
-    (ω : GInf D.E (s ⊕ᵥ 1)) (c : ∀ w, ‖(ω w).1.1‖ ^ 2 ≤ β)
+    (ω : GInf D.E (s ⊕ᵥ 1)) (c : ∀ w, ‖(ω w).val.val‖ ^ 2 ≤ β)
     (b : 16 ≤ β) (ke : IsCuspKernel (4 * A) (typeKernel l s))
     (hg : ∀ w, (l w).HasLargeGap (4 * A))
     {l' : NumberField.InfinitePlace D.E → HCParam (s ⊕ᵥ 1)}
     (hg' : ∀ w, (l' w).HasLargeGap (2 * A))
-    (H : ∀ w, volume.real {r : USign s | ‖r.1.1 - 1‖ ≤ 1} ≤
+    (H : ∀ w, volume.real {r : USign s | ‖r.val.val - 1‖ ≤ 1} ≤
       β ^ N * ‖∫ r : USign s, (l w).dsCoeff r *
-        conj ((toHCParam (s ⊕ᵥ 1) (l' w)).dsCoeff ((ω w)⁻¹ * inl s 1 r * ω w).1.1)‖)
+        conj ((toHCParam (s ⊕ᵥ 1) (l' w)).dsCoeff ((ω w)⁻¹ * inl s 1 r * ω w).val.val)‖)
     (bm : β ≤ m)
     (p : ∀ (w : NumberField.InfinitePlace D.E) (g : USign s),
-      ‖(l w).dsCoeff g‖ ≤ (2 / ‖g.1.1‖) ^ (4 * A))
-    (I : Integrable (fun x : GInf D.E s ↦ ∏ i, (l i).formalDegree * (2 / ‖(x i).1.1‖) ^ (2 * A)))
-    (J : (∫ x : GInf D.E s, ∏ i, (l i).formalDegree * (2 / ‖(x i).1.1‖) ^ (2 * A)) ≤
+      ‖(l w).dsCoeff g‖ ≤ (2 / ‖g.val.val‖) ^ (4 * A))
+    (I : Integrable (fun x : GInf D.E s ↦ ∏ i, (l i).formalDegree * (2 / ‖(x i).val.val‖) ^ (2 *
+        A)))
+    (J : (∫ x : GInf D.E s, ∏ i, (l i).formalDegree * (2 / ‖(x i).val.val‖) ^ (2 * A)) ≤
       m / (16 * β) / (β ^ N * (2 * β) ^ (3 * A)) ^ D.f)
     (y : G D.E s → ℂ) (hy : V.IsForm (typeKernel l s) y)
     (h0 : ∀ φ ∈ levelSpace ((V.sum (signedSpace (n := Unit) D.E 1)).formRep
@@ -127,31 +128,33 @@ private lemma norm_le_half_of_period_zero {P : Parameters} {D : Data P} (n : Typ
     (z : (m⁻¹ ^ 2 / (↑D.gProd * cuspConst D.E n D.cycloConductor ^ 2)) ^ Fintype.card n ≤
       (V.move x).firstMinimum) :
     ‖y x‖ ≤ S / 2 := by
-  let v := (volume : Measure (USign s)).real {r | ‖r.1.1 - 1‖ ≤ 1}
+  let v := (volume : Measure (USign s)).real {r | ‖r.val.val - 1‖ ≤ 1}
   have vPositive : 0 < v := ENNReal.toReal_pos
-    (measure_sublevel_ne_zero (ν := volume) (f := fun r : USign s ↦ ‖r.1.1 - 1‖))
+    (measure_sublevel_ne_zero (ν := volume) (f := fun r : USign s ↦ ‖r.val.val - 1‖))
     (measure_ball_ne_top_of_isProperMap volume (j := MonoidHom.id (USign s)) isProperMap_id 1)
   have r : 2 ≤ β := by linarith only [b]
   have sixteen : 16 ≤ m := b.trans bm
   have sNonneg : 0 ≤ S := (norm_nonneg _).trans (hS x)
-  have F α := (norm_poincare_period_sub_le hy.1 hS Fact.out (k _ D.piGBar_dvd_gridLevelGen) hR hA'
+  have F α := (norm_poincare_period_sub_le hy.toIsAutomorphic hS Fact.out
+      (k _ D.piGBar_dvd_gridLevelGen) hR hA'
     hA hg' (by bound) x (by
     grw [← z, hc, bm] <;> simp [field, div_pow, NeZero.pos, (one_le_cuspConst ..).trans_lt']
     ring_nf; rfl) (fβ.trans bm) (by bound) ω α).imp_right (·.trans_eq' (congrArg (‖· - _‖)
     ((exists_kernel_form _ (isCuspKernel_typeKernel hg') (G.sum (x, 1) * (α, 1))⁻¹ _).elim fun Q
     hQ ↦ by simpa [↓conj_petersson, hQ, petersson, tsum_mul_left, ↓tsum_mul_right] using!
-    congrArg conj (h0 _ Q.2))))
-  have T := (congrArg _ (integral_mul_realConv hy.isBoundedMeasurable (F ω).1 ke.1.2
+    congrArg conj (h0 _ Q.property))))
+  have T := (congrArg _ (integral_mul_realConv hy.isBoundedMeasurable (F ω).1
+      ke.toIsIdempotentKernel.integrable
     (x * ⟨·, 1⟩))).ge.trans (norm_integral_le_of_norm_le
     (I.mul_const (((2 * β) ^ (3 * A) * v) ^ D.f * S * 10 / m)) (.of_forall fun u ↦ ?_))
   · simp_rw [hy.realConv_translate ke, ← mul_assoc, integral_mul_const, norm_mul] at T
     have integralProduct :
         (∫ x : GInf D.E s,
           (∏ w, conj ((l' w).dsCoeff ((ω w)⁻¹ *
-            inl s 1 (x w) * ω w).1.1)) *
+            inl s 1 (x w) * ω w).val.val)) *
             (conj (typeKernel l s x) / typeKernel l s 1)) =
         ∏ w, ∫ r : USign s, (l w).dsCoeff r *
-          conj ((toHCParam (s ⊕ᵥ 1) (l' w)).dsCoeff ((ω w)⁻¹ * inl s 1 r * ω w).1.1) := by
+          conj ((toHCParam (s ⊕ᵥ 1) (l' w)).dsCoeff ((ω w)⁻¹ * inl s 1 r * ω w).val.val) := by
       rw [← integral_fintype_prod_volume_eq_prod]
       congr 1
       funext x
@@ -192,9 +195,10 @@ private lemma norm_sub_le_half_of_near_identity {P : Parameters} {D : Data P} (n
     (fβ : ↑D.f ≤ β) (b : 16 ≤ β) (bm : β ≤ m) (ke : IsCuspKernel (4 * A) (typeKernel l s))
     (hg : ∀ w, (l w).HasLargeGap (4 * A))
     (p : ∀ (w : NumberField.InfinitePlace D.E) (g : USign s),
-      ‖(l w).dsCoeff g‖ ≤ (2 / ‖g.1.1‖) ^ (4 * A))
-    (I : Integrable (fun x : GInf D.E s ↦ ∏ i, (l i).formalDegree * (2 / ‖(x i).1.1‖) ^ (2 * A)))
-    (J : (∫ x : GInf D.E s, ∏ i, (l i).formalDegree * (2 / ‖(x i).1.1‖) ^ (2 * A)) ≤
+      ‖(l w).dsCoeff g‖ ≤ (2 / ‖g.val.val‖) ^ (4 * A))
+    (I : Integrable (fun x : GInf D.E s ↦ ∏ i, (l i).formalDegree * (2 / ‖(x i).val.val‖) ^ (2 *
+        A)))
+    (J : (∫ x : GInf D.E s, ∏ i, (l i).formalDegree * (2 / ‖(x i).val.val‖) ^ (2 * A)) ≤
       m / (16 * β) / (β ^ N * (2 * β) ^ (3 * A)) ^ D.f)
     (y : G D.E s → ℂ) (hy : V.IsForm (typeKernel l s) y)
     (S : ℝ) (hS : ∀ x, ‖y x‖ ≤ S) (x : G D.E s) (u : GInf D.E s) (h : dist u 1 ≤ m⁻¹ ^ 2) :
@@ -202,8 +206,10 @@ private lemma norm_sub_le_half_of_near_identity {P : Parameters} {D : Data P} (n
   have r : 2 ≤ β := by linarith
   have sixteen : 16 ≤ m := b.trans bm
   have sNonneg : 0 ≤ S := (norm_nonneg _).trans (hS x)
-  have j g := hy.isBoundedMeasurable.integrable_mul_comp ke.1.2 (g * ⟨·, 1⟩)
-  grw [← hy.3 ke.1.2, realConv, realConv, ← integral_mul_left_eq_self _ u⁻¹, ← integral_sub
+  have j g := hy.isBoundedMeasurable.integrable_mul_comp ke.toIsIdempotentKernel.integrable (g *
+      ⟨·, 1⟩)
+  grw [← hy.realConv_eq ke.toIsIdempotentKernel.integrable, realConv, realConv,
+      ← integral_mul_left_eq_self _ u⁻¹, ← integral_sub
     ((j _).comp_mul_left _) (j _), norm_integral_le_of_norm_le (((I.comp_mul_left u⁻¹).add
     I).mul_const (β / m * S)) (.of_forall fun r ↦ ?_), integral_mul_const, integral_add'
     (I.comp_mul_left _) I, (integral_mul_left_eq_self ..).trans_le J, J, div_le_self]
@@ -238,21 +244,22 @@ lemma eq_zero_of_petersson_restrict_eq_zero {P : Parameters} {D : Data P} (n : T
   (hA : 8 * (Fintype.card n + 1) ^ 2 < A) (hN : N < A) (hA' : 2 * D.f * (Fintype.card n + 1) + 2 ≤
   A) (hc : D.gProd * cuspConst D.E n D.cycloConductor ^ 2 ≤ β) (hβ : 2000 *
   (Fintype.card n + L + 1) ^ 6 ≤ β) (fβ : D.f ≤ β) (hm : β ^ (20 * A * (D.f + 1)) ≤ m) (hR : ∀ w,
-  m ^ (3 * Fintype.card n + 2) ≤ ‖Φ w D.gridLevelGen.val‖) (H : ∀ w, ∃ ω : USign _, ‖ω.1.1‖ ^ 2 ≤ β
-  ∧ volume.real {r : USign s | ‖r.1.1 - 1‖ ≤ 1} ≤ β ^ N * ‖∫ r : USign s, (l w).dsCoeff r * conj
-  ((toHCParam (s ⊕ᵥ 1) (l' w)).dsCoeff (ω⁻¹ * inl s 1 r * ω).1.1)‖) : ∃ g, ∀ y ∈ levelSpace
+  m ^ (3 * Fintype.card n + 2) ≤ ‖Φ w D.gridLevelGen.val‖) (H : ∀ w, ∃ ω : USign _,
+  ‖ω.val.val‖ ^ 2 ≤ β
+  ∧ volume.real {r : USign s | ‖r.val.val - 1‖ ≤ 1} ≤ β ^ N * ‖∫ r : USign s, (l w).dsCoeff r * conj
+  ((toHCParam (s ⊕ᵥ 1) (l' w)).dsCoeff (ω⁻¹ * inl s 1 r * ω).val.val)‖) : ∃ g, ∀ y ∈ levelSpace
   (V.formRep (typeKernel l s)) D.chosenLevel, (∀ φ ∈ levelSpace (((V.sum (signedSpace ..)).reindex
   (.refl _) e).formRep (typeKernel l' t)) (principalLevel _ D.gridLevelGen), V.petersson y
-  (fun x ↦ φ (G.reindex (.refl _) e (.sum (x, 1)) * (g, 1))) = 0) → y.1 = 0 := by
+  (fun x ↦ φ (G.reindex (.refl _) e (.sum (x, 1)) * (g, 1))) = 0) → y.val = 0 := by
   choose ω c H using H
   obtain ⟨rfl, b : 16 ≤ β, ke⟩ := e, hβ.trans' (mod_cast by lia), isCuspKernel_typeKernel hg
   obtain ⟨bm : β ≤ m, r : 2 ≤ β⟩ := by grw [← hm]; bound, by bound
-  let v := (volume : Measure (USign s)).real {r | ‖r.1.1 - 1‖ ≤ 1}
+  let v := (volume : Measure (USign s)).real {r | ‖r.val.val - 1‖ ≤ 1}
   choose p I J using fun w ↦ And.intro (norm_dsCoeff_le_pow (hg w) (by bound))
     (integral_tail_le (hl w) (2 * A) (by lia))
   have sixteen : 16 ≤ m := b.trans bm
   have vPositive : 0 < v := ENNReal.toReal_pos
-    (measure_sublevel_ne_zero (ν := volume) (f := fun r : USign s ↦ ‖r.1.1 - 1‖))
+    (measure_sublevel_ne_zero (ν := volume) (f := fun r : USign s ↦ ‖r.val.val - 1‖))
     (measure_ball_ne_top_of_isProperMap volume (j := MonoidHom.id (USign s)) isProperMap_id 1)
   have I : Integrable _ volume := .fintype_prod I
   have J := (integral_fintype_prod_volume_eq_prod _).trans_le
@@ -270,7 +277,7 @@ lemma eq_zero_of_petersson_restrict_eq_zero {P : Parameters} {D : Data P} (n : T
   have J := J.trans powerBound
   refine ⟨ω, fun ⟨y, hy⟩ hK h0 ↦ have k a (h : _ ∣ a) :=
       (mem_levelSpace_formRep_iff.1 hK · <| D.principalLevel_le_chosenLevel h ·)
-    funext (norm_le_zero_iff.1 <| le_of_halving hy.2.choose_spec le_rfl (fun S _ hS x ↦ .inl
+    funext (norm_le_zero_iff.1 <| le_of_halving hy.bounded.choose_spec le_rfl (fun S _ hS x ↦ .inl
     ((le_or_gt ..).elim (fun z ↦ ?_)
       (IsForm.norm_le_of_firstMinimum_lt hy ke P.cycloConductor_mem_different NeZero.out (k _ ⟨_,
     D.piGBar_mul_star.symm⟩) (δ := m⁻¹ ^ 2) (by bound) (by bound) · fun u h ↦ ?_))) ·)⟩
@@ -379,7 +386,7 @@ Z_{0,0} = Y₀ ⊕ ⟨1⟩.
 Every row pairs with a restriction of explicit level. -/
 lemma Data.eq_zero_of_orthogonal_gridLevelForms {P} (D : Data P) : ∃ g,
   ∀ y ∈ D.principalForms (D.spaceY 0), (∀ φ ∈ D.gridLevelForms 0, (spaceY ..).petersson y (fun x ↦
-  φ (G.reindex (.refl _) D.gridSigns_zero.symm (.sum (x, 1)) * (g, 1))) = 0) → y.1 = 0 := by
+  φ (G.reindex (.refl _) D.gridSigns_zero.symm (.sum (x, 1)) * (g, 1))) = 0) → y.val = 0 := by
   choose e S using D.exists_isSteep
   obtain ⟨o, a⟩ := pow_right_mono₀ (D.le_of_hasLogBound : 1 ≤ √D.gProd),
     (D.abs_gridParam_le (z := ·) · bot_le bot_le)

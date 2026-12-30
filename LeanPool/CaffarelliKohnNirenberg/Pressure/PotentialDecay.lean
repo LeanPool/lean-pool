@@ -224,10 +224,12 @@ theorem memLp_euclideanBall_of_inv_norm_decay
     {ρ : ℝ} (hρ : 0 < ρ) :
     MemLp h (ENNReal.ofReal (3 / 2 : ℝ))
       (volume.restrict (euclideanBall (0 : Vec3) ρ)) := by
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (by norm_num)).ne']
   refine lt_of_le_of_lt
     (eLpNorm_euclideanBall_le_of_inv_norm_decay hM hmeas hdecay hρ) ?_
-  exact ENNReal.add_lt_top.2 ⟨memLp_iff.1 hnear, ENNReal.ofReal_lt_top⟩
+  exact ENNReal.add_lt_top.2 ⟨
+    (memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (by norm_num)).ne').1 hnear,
+    ENNReal.ofReal_lt_top⟩
 
 /-- Linear growth of the local `L^{3/2}` norms: this is the exact shape of the
 growth hypothesis of the Liouville theorem for weakly harmonic functions. -/
@@ -249,9 +251,13 @@ theorem lpNorm_euclideanBall_le_of_inv_norm_decay
   have hfin : eLpNorm h (ENNReal.ofReal (3 / 2 : ℝ))
         (volume.restrict (Metric.ball (0 : Vec3) (2 * R))) +
       ENNReal.ofReal (M * invNormBallConstant ^ (2 / 3 : ℝ) * ρ) ≠ ⊤ :=
-    (ENNReal.add_lt_top.2 ⟨memLp_iff.1 hnear, ENNReal.ofReal_lt_top⟩).ne
+    (ENNReal.add_lt_top.2 ⟨
+      (memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (by norm_num)).ne').1 hnear,
+      ENNReal.ofReal_lt_top⟩).ne
   have htoReal := ENNReal.toReal_mono hfin hle
-  rw [ENNReal.toReal_add (memLp_iff.1 hnear).ne ENNReal.ofReal_ne_top,
+  rw [ENNReal.toReal_add
+      ((memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (by norm_num)).ne').1 hnear).ne
+      ENNReal.ofReal_ne_top,
     ENNReal.toReal_ofReal hKnn, toReal_eLpNorm, toReal_eLpNorm] at htoReal
   have hA : (0 : ℝ) ≤ lpNorm h (ENNReal.ofReal (3 / 2 : ℝ))
       (volume.restrict (Metric.ball (0 : Vec3) (2 * R))) := lpNorm_nonneg

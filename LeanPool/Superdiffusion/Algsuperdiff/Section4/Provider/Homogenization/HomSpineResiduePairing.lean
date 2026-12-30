@@ -161,7 +161,7 @@ theorem ofReal_firstLeg_le (M : ABKModel d) (Y : Cutoff.CutoffSample d → ℝ�
             (Y omega *
               (1 + fluxCorrectedTwoScaleErrorObservableSup M m m homQuarter omega)).toReal)) ≤
       ENNReal.ofReal (c * Cen0 * (s : ℝ)) * ethmBFirst M Y m n s omega :=
-  ofReal_firstLeg_core _ _ _ hc hCen0 hE1 s.2 hdom
+  ofReal_firstLeg_core _ _ _ hc hCen0 hE1 s.property hdom
 
 /-! ## 3. The second leg: the level's forcing slot against the `γ⁵` summand -/
 

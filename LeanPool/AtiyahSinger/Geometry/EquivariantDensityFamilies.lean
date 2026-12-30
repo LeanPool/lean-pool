@@ -70,6 +70,35 @@ private theorem contDiffAt_det {n : ℕ}
   exact ((b.coord (σ i)).toContinuousLinearMap.contDiff.contDiffAt.comp y
     (hf.clm_apply contDiffAt_const))
 
+private theorem preimage_chart_transition {M W : Type*}
+    [TopologicalSpace M] [TopologicalSpace W] (c d : OpenPartialHomeomorph M W)
+    (e : M ≃ₜ M) (A : Set W) :
+    let t := c.symm.trans (e.symm.toOpenPartialHomeomorph.trans d)
+    A ⊆ t.source → e ⁻¹' (c ⁻¹' A ∩ c.source) = d ⁻¹' (t '' A) ∩ d.source := by
+  dsimp only
+  intro hA
+  ext z
+  constructor
+  · rintro ⟨hy, hcz⟩
+    have hdz : z ∈ d.source := by
+      have hh := (hA hy).2.2
+      change e.symm (c.symm (c (e z))) ∈ d.source at hh
+      simpa only [c.left_inv hcz, e.symm_apply_apply] using hh
+    refine ⟨⟨c (e z), hy, ?_⟩, hdz⟩
+    change d (e.symm (c.symm (c (e z)))) = d z
+    rw [c.left_inv hcz, e.symm_apply_apply]
+  · rintro ⟨⟨y, hy, heq⟩, hz⟩
+    have hdz : e.symm (c.symm y) ∈ d.source := (hA hy).2.2
+    have heq' : e.symm (c.symm y) = z := d.injOn hdz hz heq
+    have hez : e z = c.symm y := by rw [← heq', e.apply_symm_apply]
+    have hcy : c (e z) = y := by rw [hez, c.right_inv (hA hy).1]
+    constructor
+    · change c (e z) ∈ A
+      rw [hcy]
+      exact hy
+    · rw [hez]
+      exact c.map_target (hA hy).1
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
@@ -171,28 +200,8 @@ private theorem exists_smooth_inv_smul_chart_density
     have hBsub : B ⊆ (d x).target := by
       rintro _ ⟨y, hy, rfl⟩
       exact ((t g x).map_source hy.2).1.1
-    have hset : (e g) ⁻¹' (c ⁻¹' A₀ ∩ c.source) = d x ⁻¹' B ∩ (d x).source := by
-      ext z
-      constructor
-      · rintro ⟨hy, hcz⟩
-        have hdz : z ∈ (d x).source := by
-          have hh := hy.2.2.2
-          change (e g).symm (c.symm (c (e g z))) ∈ (d x).source at hh
-          simpa only [c.left_inv hcz, (e g).symm_apply_apply] using hh
-        refine ⟨⟨c (e g z), hy, ?_⟩, hdz⟩
-        change d x ((e g).symm (c.symm (c (e g z)))) = d x z
-        rw [c.left_inv hcz, (e g).symm_apply_apply]
-      · rintro ⟨⟨y, hy, heq⟩, hz⟩
-        have hdz : (e g).symm (c.symm y) ∈ (d x).source := hy.2.2.2
-        have heq' : (e g).symm (c.symm y) = z := (d x).injOn hdz hz heq
-        have hez : e g z = c.symm y := by rw [← heq', (e g).apply_symm_apply]
-        have hcy : c (e g z) = y := by rw [hez, c.right_inv hy.2.1]
-        constructor
-        · change c (e g z) ∈ A₀
-          rw [hcy]
-          exact hy
-        · rw [hez]
-          exact c.map_target hy.2.1
+    have hset : (e g) ⁻¹' (c ⁻¹' A₀ ∩ c.source) = d x ⁻¹' B ∩ (d x).source :=
+      preimage_chart_transition c (d x) (e g).toHomeomorph A₀ Set.inter_subset_right
     have hleft : ((θ g).restrict (t g x).source) A =
         ∫⁻ y in B, ENNReal.ofReal (a x y) ∂volume := by
       rw [Measure.restrict_apply hA]
