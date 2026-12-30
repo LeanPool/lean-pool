@@ -292,6 +292,13 @@ to 502 seconds, and a squashfs image was not finished after 100 minutes.
 saved no image. The last archive is kept until `exposition-verify.yml` reads images
 too. The archives and the fallback, there and in `proof-profile.yml`, can then go.
 
+The Lean dependencies stay in an archive. A read-only squashfs image of the same
+files restored in 13 to 76 seconds instead of 73 to 91, depending on how far the
+runner is from the artifact storage. But the first build then reads Mathlib from the
+compressed image. Counting that build, the image took 91 to 123 seconds and the
+archive 112 to 159, about 30 seconds less on average, which does not pay for a second
+format.
+
 ### Packing and checkout
 
 Packing the projects of a pull request walked the whole build output, for 80 to
