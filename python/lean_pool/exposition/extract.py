@@ -32,9 +32,14 @@ GLOBAL_INPUTS = (
     "lake-manifest.json",
     "scripts/exposition/Extract.lean",
     "scripts/exposition/extract-all.sh",
-    "python/lean_pool/exposition/extract.py",
     "python/lean_pool/exposition/source_text.py",
 )
+# Lean writes the outputs, and this driver keeps them as they are. So an edit here
+# need not repeat four hours of extraction: a fingerprint holds the digest of the
+# version whose outputs are still current. After an edit that changes how Lean is
+# called or what is kept of its output, put the new file's digest here.
+DRIVER = "python/lean_pool/exposition/extract.py"
+DRIVER_DIGEST = "bae6a07131cd81b48d33400c2ca19f80936d8d8ce67640f6a2e497d9ad9db339"
 
 # Build options reach the extractor through all consumed module artifacts.
 # Missing public artifacts conservatively retain the build configuration.
@@ -134,7 +139,7 @@ def fingerprint(root: Path, project: str, digests: dict[Path, str]) -> str:
         for source in sources
     ):
         paths.add(root / BUILD_CONFIGURATION)
-    inputs = {}
+    inputs = {DRIVER: DRIVER_DIGEST}
     for path in sorted(paths):
         if path not in digests:
             digests[path] = file_digest(path)

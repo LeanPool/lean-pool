@@ -121,6 +121,18 @@ def test_global_input_invalidates_every_project(repository: Path, name: str) -> 
     assert not any(item.cached for item in _run(repository))
 
 
+def test_only_a_new_driver_digest_invalidates_for_the_driver(
+    repository: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An edit that leaves the outputs alone must not cost a full extraction."""
+    driver = repository / extraction.DRIVER
+    _run(repository)
+    driver.write_text("# a different time limit\n")
+    assert all(item.cached for item in _run(repository))
+    monkeypatch.setattr(extraction, "DRIVER_DIGEST", "changed")
+    assert not any(item.cached for item in _run(repository))
+
+
 def _compile(
     root: Path,
     project: str,
@@ -647,7 +659,7 @@ def test_only_the_publisher_may_leave_a_project_out() -> None:
         (step,) = [item for item in steps if item.get("name") == "Extract declarations"]
         return step
 
-    verification = extraction_step("exposition-verify.yml", "verify")["env"]
+    verification = extraction_step("exposition-verify.yml", "prepare")["env"]
     assert "EXTRACT_MAX_OMITTED" not in verification
     assert "EXTRACT_PROJECT_SECONDS" not in verification
     publication = yaml.safe_load((workflows / "docs-publish.yml").read_text())

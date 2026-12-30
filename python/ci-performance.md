@@ -357,7 +357,9 @@ under `.lake/exposition-cache/v1/<project>/<fingerprint>/`. Each key covers:
 
 - All Lean sources under the project, including its entry module.
 - Local transitive imports from the entry module's Lake `.setup.json` inventory.
-- The toolchain, dependency manifest, Lake configuration, extractor, and driver.
+- The toolchain, dependency manifest, Lake configuration, and extractor.
+- The driver's version, `DRIVER_DIGEST` in `extract.py`. Editing the driver keeps the
+  saved outputs, unless the edit also changes this value.
 
 Run after `lake build LeanPool` so compiler inventories reflect the current
 source tree. A missing or malformed inventory conservatively hashes the entire
