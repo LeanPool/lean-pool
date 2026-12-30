@@ -529,7 +529,7 @@ jobs:
         test -s site/exposition/index.html
         test -s site/exposition/decls/index.html
         test -s site/exposition/assets/landing.js
-        test -s site/exposition/data/decls.json
+        gzip --test site/exposition/data/decls-{0..7}.json.gz
         jq -e --arg commit "$GITHUB_SHA" '
           .commit == $commit
           and (.projects | length > 0)

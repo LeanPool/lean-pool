@@ -137,34 +137,41 @@
 
   /* Name-resolution index over the shard's exposed declaration names
    * (the pre-port "strict matcher" semantics):
-   *   exact[name]   -> ids with exactly that (display) name;
    *   strict[token] -> ids whose name the token denotes: the full name, or
    *                    a dotted suffix at a component boundary
    *                    (`DeMorgan.verum` ~ `LO.DeMorgan.verum`); bare
    *                    single-component tokens only match single-component
    *                    names, since matching them against last components
    *                    would misfire on Mathlib homonyms. Over-matching
-   *                    only grows the cone. */
+   *                    only grows the cone;
+   *   members[last] -> the names with that last component, each with the
+   *                    namespace in front of it. */
   function nameIndex(shard) {
-    var exact = {};
     var strict = {};
+    var members = new Map();
     function record(map, key, id) {
       (map[key] = map[key] || []).push(id);
     }
     for (var d = 0; d < shard.decls.length; d++) {
       var parts = shard.decls[d].name.split(".");
-      record(exact, shard.decls[d].name, d);
+      if (parts.length > 1) {
+        var last = parts[parts.length - 1];
+        if (!members.has(last)) members.set(last, []);
+        members.get(last).push(
+          { namespace: parts.slice(0, -1).join("."), id: d });
+      }
       for (var p = 0; p < parts.length; p++) {
         if (p === 0 || p < parts.length - 1) {
           record(strict, parts.slice(p).join("."), d);
         }
       }
     }
-    return { exact: exact, strict: strict };
+    return { strict: strict, members: members };
   }
 
   /* Shard ids an identifier token may refer to: strict-matcher hits plus
-   * exact hits after qualifying with each active namespace prefix. */
+   * exact hits after qualifying with each active namespace prefix (a map
+   * from the prefix to its position). */
   function resolveToken(token, names, activePrefixes) {
     var ids = matchToken(token, names, activePrefixes);
     if (ids.length > 0) return ids;
@@ -181,13 +188,15 @@
   }
 
   function matchToken(token, names, activePrefixes) {
-    var ids = (names.strict[token] || []).slice();
-    for (var p = 0; p < activePrefixes.length; p++) {
-      if (activePrefixes[p] === "") continue;
-      var qualified = names.exact[activePrefixes[p] + "." + token];
-      if (qualified) ids = ids.concat(qualified);
-    }
-    return ids;
+    var ids = names.strict[token] || [];
+    // Qualifying a dotted token only finds names that `strict` lists for it.
+    if (token.indexOf(".") !== -1) return ids;
+    var qualified = (names.members.get(token) || []).filter(
+      function (member) { return activePrefixes.has(member.namespace); });
+    qualified.sort(function (a, b) {
+      return activePrefixes.get(a.namespace) - activePrefixes.get(b.namespace);
+    });
+    return ids.concat(qualified.map(function (member) { return member.id; }));
   }
 
   /* Reverse instance index: declId -> instances whose dependencies include
@@ -854,9 +863,9 @@
     var resolved = new Map();
     var resolvedPrefixes = 0;
     function referenceIds(tokens, activePrefixes) {
-      if (activePrefixes.length !== resolvedPrefixes) {
+      if (activePrefixes.size !== resolvedPrefixes) {
         resolved.clear();
-        resolvedPrefixes = activePrefixes.length;
+        resolvedPrefixes = activePrefixes.size;
       }
       var refs = [];
       for (var t = 0; t < tokens.length; t++) {
@@ -939,15 +948,13 @@
     // Per-module tagged chunks (port of assembleTarget's items loop).
     // activePrefixes accumulates across modules and is never popped — an
     // over-approximation of scope used only for name resolution ("" is
-    // LML's Name.anonymous root). Every token is tried with every prefix, and
-    // modules repeat each other's namespaces, so each is listed once.
+    // LML's Name.anonymous root). Modules repeat each other's namespaces.
     var items = [];
-    var activePrefixes = [""];
-    var prefixSeen = { "": true };
+    var activePrefixes = new Map([["", 0]]);
     function addPrefix(prefix) {
-      if (prefixSeen[prefix] === true) return;
-      prefixSeen[prefix] = true;
-      activePrefixes.push(prefix);
+      if (!activePrefixes.has(prefix)) {
+        activePrefixes.set(prefix, activePrefixes.size);
+      }
     }
     var emittedModules = 0;
     for (i = 0; i < order.length; i++) {
