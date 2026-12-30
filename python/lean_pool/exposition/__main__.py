@@ -19,13 +19,16 @@ except ImportError:  # Windows has no `resource`; the site is generated all the 
 
 
 def peak_memory_gibibytes() -> float | None:
-    """Return this process's peak resident memory, where the platform reports it.
+    """Return the most memory that one process held, where the platform reports it.
 
-    Linux counts kibibytes and macOS bytes.
+    The projects are built in child processes. Linux counts kibibytes and macOS bytes.
     """
     if resource is None:
         return None
-    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    peak = max(
+        resource.getrusage(whose).ru_maxrss
+        for whose in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)
+    )
     return peak / (1024**3 if sys.platform == "darwin" else 1024**2)
 
 
@@ -88,7 +91,7 @@ def cli(
     # dies without a message: the trend has to be readable before that.
     peak = peak_memory_gibibytes()
     if peak is not None:
-        click.echo(f"Peak memory: {peak:.1f} GiB")
+        click.echo(f"Peak memory of the largest process: {peak:.1f} GiB")
 
 
 if __name__ == "__main__":

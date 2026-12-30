@@ -13,6 +13,7 @@ belong to another deployment than they do.
 
 from __future__ import annotations
 
+import argparse
 import gzip
 import json
 import logging
@@ -184,3 +185,19 @@ def publish_search_data(site: Path) -> None:
         after / 1e9,
         time.monotonic() - started,
     )
+
+
+def main() -> None:
+    """Check that the changes fit a copy of doc-gen's script."""
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("script", type=Path)
+    try:
+        patch_loader(parser.parse_args().script.read_text())
+    except ValueError as error:
+        message = str(error).replace("\n", "%0A")
+        print(f"::error title=doc-gen changed its search script::{message}")
+        raise SystemExit(1) from error
+
+
+if __name__ == "__main__":
+    main()

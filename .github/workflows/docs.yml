@@ -62,7 +62,7 @@ jobs:
               files=$(git diff --name-only --no-renames "$BASE"..HEAD)
             fi
             # Git may quote names containing Unicode or control characters.
-            if grep -Eq '^"?(docbuild/|lean-toolchain$|lakefile\.toml$|lake-manifest\.json$|python/lean_pool/(exposition/|documentation\.py$|indexes\.py$|quality\.py$|validation_cache\.py$|ci_artifacts\.py$|ci_cache\.py$|rebase_fastpath\.py$)|python/(pyproject\.toml|uv\.lock)$|scripts/exposition/|\.github/workflows/docs[^/]*\.yml$)' <<< "$files"; then
+            if grep -Eq '^"?(docbuild/|lean-toolchain$|lakefile\.toml$|lake-manifest\.json$|python/lean_pool/(exposition/|documentation(_[a-z]+)?\.py$|indexes\.py$|quality\.py$|validation_cache\.py$|ci_artifacts\.py$|ci_cache\.py$|rebase_fastpath\.py$)|python/(pyproject\.toml|uv\.lock)$|scripts/exposition/|\.github/workflows/docs[^/]*\.yml$)' <<< "$files"; then
               applicable=true
             fi
           fi
@@ -90,7 +90,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       - name: Install Python tooling runtime
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
@@ -162,6 +162,19 @@ jobs:
             echo "::error::Root Mathlib revision $root_mathlib does not match docbuild ($docs_mathlib)."
             exit 1
           fi
+
+      # Rendering changes doc-gen's search script, and would otherwise be the
+      # first to notice a doc-gen update that the change does not fit.
+      - name: Check doc-gen's search script
+        if: steps.scope.outputs.readme_only != 'true'
+        run: |
+          set -euo pipefail
+          package=$(jq -er '.packages[] | select(.name == "«doc-gen4»" or .name == "doc-gen4")
+            | (.url | ltrimstr("https://github.com/") | rtrimstr(".git")) + "/" + .rev' docbuild/lake-manifest.json)
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 30 \
+            --output "$RUNNER_TEMP/declaration-data.js" \
+            "https://raw.githubusercontent.com/${package}/static/declaration-data.js"
+          PYTHONPATH=python python3 -m lean_pool.documentation_search "$RUNNER_TEMP/declaration-data.js"
 
       # Preflight needs the toolchain and dependencies, not the pool build.
       # Stable dependencies are shared with CI without a new copy per commit.

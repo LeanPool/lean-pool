@@ -5,6 +5,7 @@ from __future__ import annotations
 import functools
 import gzip
 import json
+import os
 import shutil
 import subprocess
 import threading
@@ -12,6 +13,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
+import yaml
 
 from lean_pool import documentation_search
 from lean_pool.documentation_search import (
@@ -24,6 +26,7 @@ from lean_pool.documentation_search import (
     remove_prefetch,
 )
 
+REPOSITORY = Path(__file__).resolve().parents[2]
 # The part of doc-gen's script that fetches the data, as pinned in `docbuild`.
 SCRIPT = """\
 export class DeclarationDataCenter {
@@ -218,3 +221,38 @@ def test_other_use_of_the_old_file_is_refused() -> None:
     assert remove_prefetch(text) == text
     with pytest.raises(ValueError, match="unknown use of the search data: <img"):
         remove_prefetch(f'<img src="{SEARCH_DATA}">')
+
+
+@pytest.mark.parametrize("known", [True, False])
+def test_preflight_checks_the_pinned_script(tmp_path: Path, known: bool) -> None:
+    """A doc-gen update that the changes do not fit fails in its pull request."""
+    workflow = yaml.safe_load((REPOSITORY / ".github/workflows/docs.yml").read_text())
+    steps = workflow["jobs"]["preflight"]["steps"]
+    (step,) = [
+        step for step in steps if step.get("name") == ("Check doc-gen's search script")
+    ]
+    script = SCRIPT if known else SCRIPT.replace("await fetch(", "await load(")
+    (tmp_path / "script.js").write_text(script)
+    # Stands in for the download: the last argument is the address.
+    curl = tmp_path / "curl"
+    curl.write_text(
+        '#!/bin/sh\nfor address; do :; done\necho "$address" > "$RUNNER_TEMP/address"\n'
+        'cp "$RUNNER_TEMP/script.js" "$RUNNER_TEMP/declaration-data.js"\n'
+    )
+    curl.chmod(0o755)
+    result = subprocess.run(
+        ["bash", "-c", step["run"]],
+        cwd=REPOSITORY,
+        env=os.environ
+        | {"PATH": f"{tmp_path}:{os.environ['PATH']}", "RUNNER_TEMP": str(tmp_path)},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == (0 if known else 1), result.stderr
+    assert ("::error title=doc-gen changed" in result.stdout) is not known
+    manifest = json.loads((REPOSITORY / "docbuild/lake-manifest.json").read_text())
+    (package,) = [item for item in manifest["packages"] if "doc-gen" in item["name"]]
+    address = (tmp_path / "address").read_text().strip()
+    assert address.startswith("https://raw.githubusercontent.com/")
+    assert address.endswith(f"/doc-gen4/{package['rev']}/static/declaration-data.js")

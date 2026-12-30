@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gc
+import gzip
 import json
 import weakref
 from pathlib import Path
@@ -17,7 +18,6 @@ from lean_pool.exposition.__main__ import cli
 from lean_pool.exposition.generate import (
     CommandTables,
     SiteSummary,
-    build_index,
     build_project_shard,
     generate_site,
     index_dump,
@@ -226,8 +226,9 @@ def site(tmp_path: Path) -> tuple[Path, SiteSummary]:
 
 
 def _load(out: Path, relative: str) -> dict:
-    """Load one generated JSON file."""
-    return json.loads((out / relative).read_text())
+    """Load one generated JSON file, compressed or not."""
+    content = (out / relative).read_bytes()
+    return json.loads(gzip.decompress(content) if relative.endswith(".gz") else content)
 
 
 def test_summary_totals(site: tuple[Path, SiteSummary]) -> None:
@@ -239,7 +240,7 @@ def test_summary_totals(site: tuple[Path, SiteSummary]) -> None:
 def test_project_shard_schema_and_stats(site: tuple[Path, SiteSummary]) -> None:
     """The Alpha shard has schema key order, stats, layout, and remapped deps."""
     out, _ = site
-    shard = _load(out, "data/projects/Alpha.json")
+    shard = _load(out, "data/projects/Alpha.json.gz")
     assert list(shard) == [
         "schema",
         "project",
@@ -282,7 +283,7 @@ def test_project_shard_schema_and_stats(site: tuple[Path, SiteSummary]) -> None:
 def test_command_tables_remapped(site: tuple[Path, SiteSummary]) -> None:
     """ModuleData carries command entries with names remapped to shard ids."""
     out, _ = site
-    shard = _load(out, "data/projects/Alpha.json")
+    shard = _load(out, "data/projects/Alpha.json.gz")
     module_data = shard["moduleData"]
     assert [set(row) for row in module_data] == [
         {"imports", "uses", "commands"} for _ in module_data
@@ -305,7 +306,7 @@ def test_command_tables_remapped(site: tuple[Path, SiteSummary]) -> None:
 def test_card_and_main_results(site: tuple[Path, SiteSummary]) -> None:
     """Shards carry the registry card and resolved main results (schema 1.1)."""
     out, _ = site
-    shard = _load(out, "data/projects/Alpha.json")
+    shard = _load(out, "data/projects/Alpha.json.gz")
     assert shard["card"] == {
         "authors": ["Ada Lovelace"],
         "license": "Apache-2.0",
@@ -331,7 +332,7 @@ def test_card_and_main_results(site: tuple[Path, SiteSummary]) -> None:
     assert decls[1].get("main") is True
     assert decls[2].get("main") is True
     assert "main" not in decls[0]
-    beta = _load(out, "data/projects/Beta.json")
+    beta = _load(out, "data/projects/Beta.json.gz")
     assert beta["card"] is None
     assert beta["mainResults"] == []
 
@@ -339,7 +340,7 @@ def test_card_and_main_results(site: tuple[Path, SiteSummary]) -> None:
 def test_declaration_nodes(site: tuple[Path, SiteSummary]) -> None:
     """Node rows carry refined kinds, statements, docs, and privacy flags."""
     out, _ = site
-    alpha = _load(out, "data/projects/Alpha.json")["decls"]
+    alpha = _load(out, "data/projects/Alpha.json.gz")["decls"]
     assert alpha[0]["kind"] == "lemma"
     assert alpha[0]["statement"] == "lemma a1 : True"
     assert alpha[2]["doc"] == "Third."
@@ -362,7 +363,7 @@ def test_declaration_nodes(site: tuple[Path, SiteSummary]) -> None:
     ]
     # a1 is a lemma: it carries statement-only deps for the minimal builder.
     assert alpha[0]["tdeps"] == []
-    beta = _load(out, "data/projects/Beta.json")["decls"]
+    beta = _load(out, "data/projects/Beta.json.gz")["decls"]
     b3 = beta[2]
     assert b3["full"] == "_private.LeanPool.Beta.0.b3"
     assert b3["private"] is True
@@ -423,19 +424,21 @@ def test_index_json(site: tuple[Path, SiteSummary]) -> None:
     assert beta_row["mainResults"] == 0
 
 
-def test_decls_json(site: tuple[Path, SiteSummary]) -> None:
-    """decls.json rows carry the viewer columns and per-node graph metrics.
+def test_declaration_index(site: tuple[Path, SiteSummary]) -> None:
+    """Index rows carry the viewer columns and per-node graph metrics.
 
     Row layout: [name, kindIdx, projectIdx, declId, main, deps, dependents,
     depCone, dependentCone]. In Alpha the chain is a4 -> a2 -> a1, so a1 has
     two transitive dependents and a4 a two-node dependency cone.
     """
     out, _ = site
-    declarations = _load(out, "data/decls.json")
-    assert declarations["schema"] == 1
-    assert declarations["kinds"] == ["theorem", "def", "lemma"]
-    assert declarations["projects"] == ["Alpha", "Beta"]
-    assert declarations["decls"] == [
+    parts = [_load(out, f"data/decls-{part}.json.gz") for part in range(8)]
+    for part in parts:
+        assert part["schema"] == 1
+        assert part["commit"] == _load(out, "data/index.json")["commit"]
+        assert part["kinds"] == ["theorem", "def", "lemma"]
+        assert part["projects"] == ["Alpha", "Beta"]
+    assert [row for part in parts for row in part["decls"]] == [
         ["a1", 2, 0, 0, 0, 0, 1, 0, 2],
         ["a2", 0, 0, 1, 1, 1, 1, 1, 1],
         ["a3", 1, 0, 2, 1, 0, 0, 0, 0],
@@ -506,7 +509,7 @@ def test_command_line_reports_totals_and_peak_memory(
     assert result.exit_code == 0, result.output
     totals, peak = result.output.splitlines()[-2:]
     assert totals.startswith("Wrote 2 projects (")
-    assert peak == "Peak memory: 2.4 GiB"
+    assert peak == "Peak memory of the largest process: 2.4 GiB"
 
 
 def test_dump_is_indexed_by_project_without_keeping_records(tmp_path: Path) -> None:
@@ -552,10 +555,13 @@ def test_command_tables_are_parsed_on_demand(tmp_path: Path) -> None:
 def test_peak_memory_reads_each_platform_unit(
     monkeypatch: pytest.MonkeyPatch, platform: str, reported: int
 ) -> None:
-    """Linux reports the peak in KiB and macOS in bytes."""
-    usage = SimpleNamespace(ru_maxrss=reported)
+    """Linux reports the peak in KiB and macOS in bytes; the larger process counts."""
+    peaks = {"self": SimpleNamespace(ru_maxrss=1)}
+    peaks["children"] = SimpleNamespace(ru_maxrss=reported)
     # A stand-in for the module, which is absent where these tests may also run.
-    module = SimpleNamespace(RUSAGE_SELF=0, getrusage=lambda _: usage)
+    module = SimpleNamespace(
+        RUSAGE_SELF="self", RUSAGE_CHILDREN="children", getrusage=peaks.get
+    )
     monkeypatch.setattr(command_line.sys, "platform", platform)
     monkeypatch.setattr(command_line, "resource", module)
     assert command_line.peak_memory_gibibytes() == 3.0
@@ -578,7 +584,7 @@ def test_generation_runs_where_peak_memory_is_not_reported(
 def test_each_shard_is_released_before_the_next_is_built(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The pool-wide files are built from summaries, with no full shard alive."""
+    """A process keeps a project's summary and rows, but not its full shard."""
 
     class Shard(dict):
         """A shard that can be weakly referenced."""
@@ -595,19 +601,29 @@ def test_each_shard_is_released_before_the_next_is_built(
         built.append(weakref.ref(shard))
         return shard
 
-    def tracked_index(*arguments: object, **options: object) -> dict:
-        assert alive() == []
-        return build_index(*arguments, **options)
-
     monkeypatch.setattr(generate, "build_project_shard", tracked_shard)
-    monkeypatch.setattr(generate, "build_index", tracked_index)
-    repo, static, templates, dump, commands = _write_inputs(tmp_path)
-    summary = generate_site(
-        dump,
-        repo,
-        tmp_path / "out",
-        commands_path=commands,
-        static_dir=static,
-        templates_dir=templates,
+    repo, _, _, dump, commands = _write_inputs(tmp_path)
+    writer = generate.ShardWriter(
+        dump, repo, tmp_path / "out", "main", {}, CommandTables(commands)
     )
-    assert summary.projects == len(built) == 2
+    kept = [writer.write(slug, at) for slug, at in index_dump(dump).items()]
+    assert alive() == []
+    assert len(kept) == len(built) == 2
+
+
+def test_a_project_that_cannot_be_built_fails_the_site(tmp_path: Path) -> None:
+    """An error in a worker process must not leave a site without the project."""
+    repo, static, templates, dump, commands = _write_inputs(tmp_path)
+    lines = dump.read_text().splitlines()
+    record = json.loads(lines[-1])
+    del record["k"]
+    dump.write_text("\n".join([*lines[:-1], json.dumps(record)]) + "\n")
+    with pytest.raises(KeyError):
+        generate_site(
+            dump,
+            repo,
+            tmp_path / "out",
+            commands_path=commands,
+            static_dir=static,
+            templates_dir=templates,
+        )

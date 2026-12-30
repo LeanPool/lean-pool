@@ -1,0 +1,256 @@
+name: Source profile
+
+# Records what every file of the pool costs to compile: time, CPU instructions
+# and heartbeats. https://vilin97.github.io/lean-source-profiler/pool/ shows the
+# newest recording; that site's repository fetches it from here every hour.
+#
+# It runs on ARM because GitHub's ARM runners have a hardware instruction
+# counter and most of its x86 runners do not.
+#
+# `plan` picks the newest commit of main whose build Lean Action CI has saved
+# and divides its files. Each `capture` job restores that build, so nothing in
+# the pool is compiled except the small linter plugin, which is native code.
+# `merge` checks that every file was recorded once and prepares the website's
+# data. All of it is informational: no check depends on this workflow.
+
+on:
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: Record only these projects, separated by commas. The website ignores such a recording.
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: source-profile-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PROFILER: https://github.com/Vilin97/lean-source-profiler.git
+  PUBLISHED: https://vilin97.github.io/lean-source-profiler/pool/manifest.json
+  PROJECTS: ${{ inputs.projects }}
+  SHARDS: ${{ inputs.projects && 4 || 120 }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    outputs:
+      commit: ${{ steps.build.outputs.commit }}
+      artifact: ${{ steps.copy.outputs.artifact-id }}
+      profiler: ${{ steps.plan.outputs.profiler }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 40
+      - name: Find the newest commit with a saved build
+        id: build
+        env:
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/caches?per_page=100&key=LeanPoolBuild-v2-&ref=refs/heads/main" \
+            --jq '.actions_caches[].key' > "$RUNNER_TEMP/builds.txt"
+          cat "$RUNNER_TEMP/builds.txt"
+          for commit in $(git rev-list --first-parent -n 40 HEAD); do
+            revision=$(PYTHONPATH=python python3 -m lean_pool.ci_cache revision --ref "$commit")
+            if grep -q -- "-$revision\$" "$RUNNER_TEMP/builds.txt"; then
+              git log -1 --format='Newest saved build: %H, %s (%cI)' "$commit"
+              echo "commit=$commit" >> "$GITHUB_OUTPUT"
+              echo "revision=$revision" >> "$GITHUB_OUTPUT"
+              recorded=$(curl -fsSL "$PUBLISHED" | jq -r .commit || true)
+              if [ "$EVENT" = schedule ] && [ "$recorded" = "$commit" ]; then
+                echo "The website already shows this commit."
+              else
+                echo "needed=true" >> "$GITHUB_OUTPUT"
+              fi
+              exit 0
+            fi
+          done
+          echo "::error::None of the last 40 commits has a saved build."
+          exit 1
+      # The captures set up the runner from this workflow's commit, so the build
+      # must also have been made with this commit's toolchain and dependencies.
+      - name: Look up that build
+        id: saved
+        if: steps.build.outputs.needed == 'true'
+        uses: ./.github/actions/restore-pool-build
+        with:
+          revision: ${{ steps.build.outputs.revision }}
+          lookup-only: 'true'
+      - uses: ./.github/actions/free-disk-space
+        if: steps.build.outputs.needed == 'true'
+      - name: Download that build
+        if: steps.build.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HIT: ${{ steps.saved.outputs.image-hit }}
+          KEY: ${{ steps.saved.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          if [ "$HIT" != true ]; then
+            echo "::error::Main has not saved a build with the current toolchain and dependencies yet."
+            exit 1
+          fi
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100&name=$KEY" \
+            --jq '[.artifacts[] | select(.expired | not)] | max_by(.created_at) | .id')
+          python3 .github/actions/restore-pool-build/fetch.py fetch "$artifact" "$RUNNER_TEMP/lean-pool-build.btrfs"
+      # Main deletes a saved build half an hour after it saves a newer one, and
+      # some captures wait longer than that for a runner. This copy is theirs.
+      - name: Keep a copy of the build for this run
+        id: copy
+        if: steps.build.outputs.needed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-profile-build
+          path: ${{ runner.temp }}/lean-pool-build.btrfs
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+      - name: Divide the files
+        id: plan
+        if: steps.build.outputs.needed == 'true'
+        env:
+          COMMIT: ${{ steps.build.outputs.commit }}
+          LEAN_POOL_PROFILE_WORK: '1'
+          LEAN_POOL_PROFILE_COUNTS: '1'
+        run: |
+          set -euo pipefail
+          git checkout -q "$COMMIT"
+          git clone -q --depth 1 "$PROFILER" "$RUNNER_TEMP/profiler"
+          echo "profiler=$(git -C "$RUNNER_TEMP/profiler" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          (cd "$RUNNER_TEMP/profiler" && npm ci --silent && npm run build)
+          node "$RUNNER_TEMP/profiler/scripts/pool-shard.cjs" plan . "$RUNNER_TEMP/plan" "$SHARDS" "$PROJECTS"
+          echo "shards=$(jq -c '[range(length)]' "$RUNNER_TEMP/plan/shards.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.build.outputs.needed == 'true'
+        with:
+          name: source-profile-plan
+          path: ${{ runner.temp }}/plan
+          retention-days: 7
+
+  capture:
+    needs: plan
+    if: needs.plan.outputs.shards
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      # The organization runs 60 jobs at once. The rest stay free for CI.
+      max-parallel: 40
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: ./.github/actions/free-disk-space
+      - name: Restore pool build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/actions/restore-pool-build/fetch.py fetch ${{ needs.plan.outputs.artifact }} "$RUNNER_TEMP/lean-pool-build.btrfs"
+          bash .github/actions/restore-pool-build/mount.sh
+      - name: Restore Lean dependencies
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: |
+            ~/.elan
+            .lake/packages
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+          restore-keys: |
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+      # The dependencies were saved on x86. Compiled Lean modules work on both,
+      # but the toolchain and the linter plugin are native code.
+      - name: Remove the x86 toolchain and plugin
+        run: rm -rf ~/.elan .lake/build/lib/*.so .lake/build/lib/*.so.*
+      - uses: ./.github/actions/install-lean
+      - name: Switch to the profiled commit
+        env:
+          COMMIT: ${{ needs.plan.outputs.commit }}
+        run: |
+          git fetch -q --depth 1 origin "$COMMIT"
+          git checkout -q "$COMMIT"
+      - name: Build the linter plugin
+        run: lake build LeanPoolLinters:shared
+      - name: Build the profiler
+        run: |
+          set -euo pipefail
+          sudo sysctl -q kernel.perf_event_paranoid=1
+          git init -q "$RUNNER_TEMP/profiler"
+          git -C "$RUNNER_TEMP/profiler" fetch -q --depth 1 "$PROFILER" "${{ needs.plan.outputs.profiler }}"
+          git -C "$RUNNER_TEMP/profiler" checkout -q FETCH_HEAD
+          cd "$RUNNER_TEMP/profiler" && npm ci --silent && npm run build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: source-profile-plan
+          path: ${{ runner.temp }}/plan
+      - name: Capture this share of the files
+        env:
+          LEAN_POOL_PROFILE_JOBS: '4'
+          LEAN_POOL_PROFILE_FILE_MEMORY_GIB: '12'
+          LEAN_NUM_THREADS: '4'
+        run: |
+          # Should memory run out, let it cost a capture, which is repeated, and not the runner.
+          echo 500 > /proc/self/oom_score_adj
+          lscpu | grep 'Model name'
+          node "$RUNNER_TEMP/profiler/scripts/pool-shard.cjs" capture . "$RUNNER_TEMP/plan" "$RUNNER_TEMP/part" ${{ matrix.shard }}
+          tar -C "$RUNNER_TEMP/part" -cf - shard.json full/summaries | zstd -q -10 -T0 -o "$RUNNER_TEMP/part.tar.zst"
+          ls -l "$RUNNER_TEMP/part.tar.zst"; df -h / .lake; free -m
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-profile-part-${{ matrix.shard }}
+          path: ${{ runner.temp }}/part.tar.zst
+          compression-level: 0
+          retention-days: 7
+
+  merge:
+    needs: [plan, capture]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - name: Checkout the profiled commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: source-profile-plan
+          path: ${{ runner.temp }}/plan
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: source-profile-part-*
+          path: ${{ runner.temp }}/downloads
+      - name: Merge and export
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/profiler"
+          git -C "$RUNNER_TEMP/profiler" fetch -q --depth 1 "$PROFILER" "${{ needs.plan.outputs.profiler }}"
+          git -C "$RUNNER_TEMP/profiler" checkout -q FETCH_HEAD
+          (cd "$RUNNER_TEMP/profiler" && npm ci --silent && npm run build)
+          for part in "$RUNNER_TEMP"/downloads/*/; do
+            number=${part%/}; number=${number##*-}
+            mkdir -p "$RUNNER_TEMP/parts/$number"
+            tar -C "$RUNNER_TEMP/parts/$number" --zstd -xf "$part/part.tar.zst"
+          done
+          node "$RUNNER_TEMP/profiler/scripts/pool-shard.cjs" merge "$RUNNER_TEMP/plan" "$RUNNER_TEMP/parts" "$RUNNER_TEMP/recording"
+          python3 "$RUNNER_TEMP/profiler/scripts/export-whole-pool.py" "$RUNNER_TEMP/recording" "$RUNNER_TEMP/export" \
+            --sources "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/${{ needs.plan.outputs.commit }}/"
+          mkdir "$RUNNER_TEMP/export/shards"
+          for part in "$RUNNER_TEMP"/parts/*/; do cp "$part/shard.json" "$RUNNER_TEMP/export/shards/$(basename "$part").json"; done
+          du -sh "$RUNNER_TEMP/export"
+          tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/export.tar" export
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          # The website takes only `source-profile-export`.
+          name: ${{ inputs.projects && 'source-profile-partial' || 'source-profile-export' }}
+          path: ${{ runner.temp }}/export.tar
+          compression-level: 0
+          retention-days: 14
