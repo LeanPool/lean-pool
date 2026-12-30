@@ -15,7 +15,7 @@ name: Source profile
 
 on:
   schedule:
-    - cron: '37 8 * * *'
+    - cron: '37 6 * * *'
   workflow_dispatch:
     inputs:
       projects:
