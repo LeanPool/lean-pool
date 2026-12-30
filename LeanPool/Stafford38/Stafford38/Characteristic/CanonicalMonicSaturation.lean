@@ -217,7 +217,7 @@ theorem pderiv_eq_one_of_order_one_fibreOnly
         rw [MvPolynomial.coeff_X]
         simp [hm]
       dsimp [Q] at hmQne
-      simp [hPzero, hXzero] at hmQne
+      simp only [sub_apply, hPzero, hXzero, sub_self, not_true_eq_false] at hmQne
   have hQderiv : MvPolynomial.pderiv (.inr t : PhaseVar n) Q = 0 :=
     MvPolynomial.pderiv_eq_zero_of_notMem_vars hQt
   have hdecomp : P = Q + MvPolynomial.X (.inr t) := by
