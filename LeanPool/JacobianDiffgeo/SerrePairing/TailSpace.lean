@@ -106,9 +106,9 @@ theorem Tail.single_boundedBy {p : X} {n : ℤ} {c : ℂ} {D : RS.Divisor X}
     rw [Finsupp.mem_support_iff, Finsupp.single_apply] at hk
     by_cases hnk : n = k
     · subst k
-      exact h (by simpa using hk)
+      exact h (by simpa only [ne_eq, ↓reduceIte] using hk)
     · have hkn : k ≠ n := Ne.symm hnk
-      simp [hkn] at hk
+      simp only [hkn, ↓reduceIte, ne_eq, not_true_eq_false] at hk
   · simp [hxp] at hx
 
 end RS.SerrePairing
