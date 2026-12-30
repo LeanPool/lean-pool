@@ -321,6 +321,11 @@ class PoolSources(dict[str, list[Path]]):
         }
 
     @functools.cached_property
+    def module_imports(self) -> dict[str, list[str]]:
+        """The same by module name; naming the whole pool takes a while."""
+        return {module_name(path): names for path, names in self.imports.items()}
+
+    @functools.cached_property
     def costs(self) -> "PoolCosts":
         """The predicted build time of each source."""
         return PoolCosts(self)
@@ -652,13 +657,16 @@ def planned_shards(files: int, costs: list[float], in_seconds: bool) -> int:
 
 
 def job_items(
-    sources: PoolSources, targets: set[str], seconds: dict[Path, float], limits: dict
+    sources: PoolSources, targets: set[str], seconds: dict[str, float], limits: dict
 ) -> tuple[list[Item], float]:
-    """Divide these units into items that a job can build within its share."""
+    """Divide these units into items that a job can build within its share.
+
+    `seconds` holds the build time of every module of the pool, by name.
+    """
     return build_items(
         {name: [module_name(path) for path in sources[name]] for name in targets},
-        {module_name(path): names for path, names in sources.imports.items()},
-        {module_name(path): cost for path, cost in seconds.items()},
+        sources.module_imports,
+        seconds,
         limits,
     )
 
@@ -690,7 +698,8 @@ def sharded_plan(
     items, tail = None, 0.0
     if limits and costs.in_seconds and os.environ.get("SHARD_MODULES"):
         try:
-            items, tail = job_items(sources, targets, seconds, limits)
+            named = {module_name(path): cost for path, cost in seconds.items()}
+            items, tail = job_items(sources, targets, named, limits)
         except IMPORT_ERRORS as error:
             print(f"warning: dividing no project: {error}", file=sys.stderr)
     if items is None:
@@ -757,31 +766,37 @@ def trial_plan(sources: PoolSources) -> dict:
     """Try an edited workflow's shard jobs on cheap projects, one of them divided."""
     costs = predicted_costs(sources)
     cheap = sorted(costs, key=lambda name: (costs[name], name))
-    limits: dict[str, float] = {}
+    # The two cheapest stay whole; an item never costs more than this.
+    limits = dict.fromkeys(cheap[:2], math.inf)
     if os.environ.get("SHARD_MODULES"):
         try:
-            limits = divisible(sources, costs, cheap[2:])
+            limits |= divisible(sources, costs, cheap[2:], limits)
         except IMPORT_ERRORS as error:
             print(f"warning: trying no divided project: {error}", file=sys.stderr)
-    # The two cheapest stay whole; an item never costs more than this.
-    limits |= dict.fromkeys(cheap[:2], math.inf)
     return sharded_plan(
         sources, set(limits), "try the edited workflow's jobs", limits=limits
     )
 
 
 def divisible(
-    sources: PoolSources, costs: dict[str, float], names: list[str]
+    sources: PoolSources,
+    costs: dict[str, float],
+    names: list[str],
+    whole: dict[str, float],
 ) -> dict[str, float]:
-    """The first project here that can be divided, with the limit that does it.
+    """The first project here that is divided next to `whole`, with its limit.
 
-    Most cheap projects are one chain of imports, so this may try a hundred.
+    Divisions are chosen for all projects of a plan together, so one that would be
+    divided alone may stay whole beside others. Most cheap projects are one chain of
+    imports, so this may try a hundred.
     """
+    seconds = {module_name(path): cost for path, cost in sources.costs.sources.items()}
     for name in names:
-        limit = 0.75 * costs[name]
-        items, _ = job_items(sources, {name}, sources.costs.sources, {name: limit})
-        if len(items) > 1:
-            return {name: limit}
+        limits = whole | {name: 0.75 * costs[name]}
+        items, _ = job_items(sources, set(limits), seconds, limits)
+        if any(item.part for item in items):
+            return {name: limits[name]}
+    print("warning: trying no divided project: none can be divided", file=sys.stderr)
     return {}
 
 

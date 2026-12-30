@@ -946,6 +946,42 @@ def test_an_edited_workflow_tries_a_divided_project(
     assert sum(len(entry["projects"].split()) for entry in include) == 2
 
 
+def test_the_trial_passes_over_a_project_that_stays_whole_beside_others(
+    giant_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """CategoryTheoryToolkit: divided alone, but not next to the two whole ones."""
+    recorded = Path(os.environ["BUILD_TIMES"])
+    document = json.loads(recorded.read_text())
+    # The two whole projects take 120 seconds, three quarters of this one. Beside
+    # them, dividing it saves less than its index costs in the job after them.
+    leaves = [f"Leaf{index:02d}" for index in range(29)]
+    seconds = dict.fromkeys(leaves, 5.0) | {"Index": 15.0}
+    for name, duration in seconds.items():
+        path = giant_pool / f"LeanPool/Decoy/{name}.lean"
+        path.parent.mkdir(exist_ok=True)
+        imports = leaves if name == "Index" else ()
+        path.write_text("".join(f"import LeanPool.Decoy.{leaf}\n" for leaf in imports))
+        document["seconds"][f"LeanPool.Decoy.{name}"] = duration
+    recorded.write_text(json.dumps(document))
+    monkeypatch.chdir(giant_pool)
+    alone, _ = PLANNER["job_items"](
+        PLANNER["unit_sources"](), {"Decoy"}, document["seconds"], {"Decoy": 120.0}
+    )
+    assert len(alone) == 2
+    plan = _plan(
+        monkeypatch,
+        capsys,
+        [PLANNER["LEAN_WORKFLOW"]],
+        root=giant_pool,
+        EVENT_NAME="pull_request",
+        CHANGED_FILES_PATH=str(giant_pool.parent / "changed.txt"),
+    )
+    parts = [entry["parts"] for entry in plan["matrix"]["include"]]
+    assert sorted(parts) == ["Giant (part 1 of 2)", "Giant (part 2 of 2)"]
+
+
 def test_recorded_times_replace_the_checked_in_cost(
     giant_pool: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
