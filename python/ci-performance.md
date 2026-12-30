@@ -234,8 +234,10 @@ ones has the same inputs there, and passed. The argument has three conditions:
   project, so such a group builds or replays the pool as before. So does a cold
   group, because main takes over its build.
 
-Of the 186 merges between December 19 and 29 that changed only pool content, 150
-would have qualified. The others need imports that cost over 2400 CPU seconds.
+Between December 19 and 29, 235 merges changed only pool content. Of these, 50
+touched projects that have since been removed, so their cost is unknown. Of the
+other 185, 150 would have qualified, and the rest need imports that cost over 2400
+CPU seconds.
 
 Merges now arrive faster than main can check them, and a new push replaces main's
 waiting run. A run of main therefore picks up the compiled projects and the results
@@ -291,14 +293,28 @@ to 502 seconds, and a squashfs image was not finished after 100 minutes.
 saved no image. The last archive is kept until `exposition-verify.yml` reads images
 too. The archives and the fallback, there and in `proof-profile.yml`, can then go.
 
+The Lean dependencies stay in an archive. A read-only squashfs image of the same
+files restored in 13 to 76 seconds instead of 73 to 91, depending on how far the
+runner is from the artifact storage. But the first build then reads Mathlib from the
+compressed image. Counting that build, the image took 91 to 123 seconds and the
+archive 112 to 159, about 30 seconds less on average, which does not pay for a second
+format.
+
 ### Packing and checkout
 
 Packing the projects of a pull request walked the whole build output, for 80 to
 96 seconds. It now visits only those projects.
 
-Fetching less Git history does not help. On the same day a full fetch took 40 to
-54 seconds, a fetch of one commit 43 to 70, and a fetch without old file contents
-90 once the files were written.
+`actions/checkout` fetches every branch when it is asked for all history, and the
+repository has over 1,100. The jobs that need history ask for a depth that no
+history reaches, `2147483647`, which Git reads as "all". They get the complete
+history of the commit under test and no other branch. On December 29, 2026, on an
+Azure machine, that took 33 to 38 seconds instead of 64 to 67. Older commits that a
+step compares with are in that history, or the step fetches them by their ID.
+
+Fetching less history than that does not help: one commit took 37 to 39 seconds,
+because GitHub then has to pack its files anew. A fetch without old file contents
+took one second, and writing the files then 63 to 69 instead of 15.
 
 Documentation retains its separate, integrity-checked SQLite checkpoints. They
 still depend on available cache capacity; this change reduces duplicate data

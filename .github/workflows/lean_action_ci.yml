@@ -46,27 +46,16 @@ on:
       - 'LeanPool/projects/**'
       - 'LeanPool/projects.yml'
       - 'LeanPool/*/formalization.yaml'
-      - 'python/lean_pool/formalization.py'
+      - 'python/lean_pool/*.py'
       - 'python/lean_pool/schemas/formalization-v0.4.schema.json'
-      - 'python/lean_pool/build_time_limits.py'
-      - 'python/lean_pool/quality.py'
-      - 'python/lean_pool/challenges.py'
-      - 'python/lean_pool/main_status.py'
-      - 'python/lean_pool/registry.py'
-      - 'python/lean_pool/indexes.py'
-      - 'python/lean_pool/queue_build.py'
-      - 'python/lean_pool/validation_cache.py'
-      - 'python/lean_pool/shard_validation.py'
-      - 'python/lean_pool/ci_artifacts.py'
-      - 'python/lean_pool/ci_cache.py'
-      - 'python/lean_pool/ci_pr_build.py'
-      - 'python/lean_pool/ci_validation_artifacts.py'
-      - 'python/lean_pool/rebase_fastpath.py'
+      - 'python/lean_pool/exposition/__init__.py'
+      - 'python/lean_pool/exposition/source_text.py'
       - 'python/pyproject.toml'
       - 'python/uv.lock'
       - 'scripts/nolints-style.txt'
       - 'scripts/nolints.json'
       - 'scripts/ci/**'
+      - '.github/actions/**'
       - '.github/workflows/lean_action_ci.yml'
   pull_request:
     branches:
@@ -120,7 +109,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       # A push to main outside the queue (such as the generated-metadata
       # commit) makes GitHub rebuild every queued group, but the discarded
@@ -184,7 +173,9 @@ jobs:
           # PRs in that group count here too, so look back to main itself.
           receipts_base="$BASE_SHA"
           if [ -n "$BASE_SHA" ]; then
-            receipts_base=$(git merge-base origin/main HEAD || echo "$BASE_SHA")
+            if git fetch --quiet --no-tags origin main; then
+              receipts_base=$(git merge-base FETCH_HEAD HEAD || echo "$BASE_SHA")
+            fi
           elif [ "$GITHUB_EVENT_NAME" = push ]; then
             # A newer push replaces a waiting run, so this run may be the first
             # for several merges. It picks up the results of all of them.
@@ -373,7 +364,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       # No disk cleanup: without the pool build, a runner that starts with about
       # 85 GiB free ends this job with 65.
@@ -588,7 +579,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       - name: Free runner disk space
         id: disk-preparation
@@ -982,7 +973,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       - name: Free runner disk space
         id: disk-preparation
@@ -1220,7 +1211,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       - name: Free runner disk space
         id: disk-preparation
@@ -1592,7 +1583,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       - name: Free runner disk space
         id: disk-preparation

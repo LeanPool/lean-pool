@@ -155,12 +155,23 @@ def merge_recovered(destination: Path, recovered: dict, prefer: bool) -> None:
 def restore_receipts(
     root: Path, repository: str, event: str, head: str, *, previous_run: int = 0
 ) -> bool:
-    """Missing artifacts leave normal validation intact; reuse never marks a pass."""
-    current = saved_receipts(root / DIRECTORY / PASSES)
+    """Missing artifacts leave normal validation intact; reuse never marks a pass.
+
+    The lint and quality results and those of the challenge pairs are separate
+    files, and a run may have saved only the first. So this reads one run after
+    another until this checkout has both.
+    """
+
+    def complete() -> bool:
+        return all(
+            saved_receipts(root / DIRECTORY / name) for name in (PASSES, PAIR_PASSES)
+        )
+
+    restored = False
     candidates = (
         [(previous_run, True)]
         if previous_run
-        else source_runs(repository, event, head, bool(current))
+        else source_runs(repository, event, head, complete())
     )
     for run, prefer in candidates:
         try:
@@ -174,7 +185,9 @@ def restore_receipts(
                 sum(map(len, files.values())),
                 run,
             )
-            return True
+            restored = True
+            if complete():
+                break
         except (
             OSError,
             ValueError,
@@ -185,7 +198,7 @@ def restore_receipts(
             LOGGER.exception(
                 "Could not read receipts from %s; regular checks remain", run
             )
-    return False
+    return restored
 
 
 def main() -> None:
