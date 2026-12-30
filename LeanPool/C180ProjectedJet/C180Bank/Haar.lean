@@ -61,7 +61,7 @@ theorem physical_mean {G ι : Type*} [AddMonoid G] [Fintype ι] (L : G →+ Latt
     rw [physical_single, one_smul]
     change (∫ x, monomial (L k) x ∂haar ι) = _
     rw [monomial_integral, coeff_single, Finsupp.single_apply]
-    simp [map_eq_zero_iff _ h, eq_comm]
+    simp only [map_eq_zero_iff _ h, eq_comm]
   | add P Q p q => rw [map_add, map_add, map_add, p, q]
   | smul c P p =>
     rw [map_smul, map_smul, p]
