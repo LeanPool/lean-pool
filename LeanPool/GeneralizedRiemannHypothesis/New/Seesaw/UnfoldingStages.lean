@@ -66,11 +66,12 @@ private lemma unfoldStage_pair_of_previous i (h : 2 * i < 2 * D.ϱ + 1) {X q s}
     exact isThetaLift_thetaKernel (by simp)
   refine .imp (fun _ H o φ y b g ↦
     .trans ?_ (H o ..)) (integral_theta_eq_lift₂ (@L (2 * i)) L (z • ?v) t)
-  on_goal 1 => simp_rw [evaluatedDatum, e, R.arrowTensor_finEval]
-  conv =>
-    simp +instances [unfoldStage, Grading.unfoldStep, hu, hz, isGeneric_unfoldStage, constTermAtT,
-      ← integral_mul_const, ← mk_mul_mk, arrowProduct,
-      pairWeil_integrated_all (ξ _), Std.map_integrated, boxProd_integrated]
+  on_goal 1 =>
+    simp_rw [evaluatedDatum, e, R.arrowTensor_finEval]
+    conv =>
+      simp +instances [unfoldStage, Grading.unfoldStep, hu, hz, isGeneric_unfoldStage,
+        constTermAtT, ← integral_mul_const, ← mk_mul_mk, arrowProduct,
+        pairWeil_integrated_all (ξ _), Std.map_integrated, boxProd_integrated]
   refine .trans congr(∫ g, $(previous o φ y b g) * _ ∂_) (by rfl)
 
 /-- Let i ≤ ϱ, R a pair of steps with evaluation `Data.pairEvalY` i, and ξ, x real points. Some
@@ -117,7 +118,7 @@ private lemma multiplicity_prod_Q (ϑ : D.TameChar)
     multiplicity w.asIdeal (∏ i ∈ ϑ.Q, i.asIdeal) =
       Multiset.count w.asIdeal (ϑ.Q.val.map fun i ↦ i.asIdeal) := by
   rw [← Ideal.count_normalizedFactors_eq_multiplicity]
-  simp only [ϑ.Q.prod_coe_sort, Finset.prod]
+  simp only [Finset.prod]
   rw [normalizedFactors_prod_of_prime]
   · intro p hp
     rw [Multiset.mem_map] at hp
@@ -146,8 +147,9 @@ lemma hasNearLines_of_unfoldStage_ne_zero (φ : D.ramifiedColumns) (y₀ :
         ← Ideal.count_normalizedFactors_eq_multiplicity,
         ϑ.Q.prod_coe_sort,
         Finset.prod]
-      simp [ideleA, chosenIdele, valued_generator, prime, normalizedFactors_prod_of_prime,
-        count_map_eq_count', asIdeal_injective, count_eq_of_nodup ϑ.Q.nodup]
+      simp only [star_div, pow_one, Ideal.count_normalizedFactors_eq_multiplicity, ↓reduceIte,
+        Finset.prod_map_val, Nat.cast_add, neg_add_rev, WithZero.exp_add, ne_eq,
+        WithZero.exp_ne_zero, not_false_eq_true, WithZero.log_mul, WithZero.log_exp]
       rw [multiplicity_prod_Q ϑ w]
       have hnodup : (ϑ.Q.val.map fun i ↦ i.asIdeal).Nodup :=
         ϑ.Q.nodup.map (fun _ _ h ↦ asIdeal_injective h)
@@ -155,13 +157,13 @@ lemma hasNearLines_of_unfoldStage_ne_zero (φ : D.ramifiedColumns) (y₀ :
       by_cases hw : w ∈ ϑ.Q
       · have hmem : w.asIdeal ∈ ϑ.Q.val.map (fun i ↦ i.asIdeal) :=
           Multiset.mem_map.mpr ⟨w, hw, rfl⟩
-        simp [hmem, hw]
+        simp [ideleA, chosenIdele, valued_generator, hmem, hw]
       · have hnot : w.asIdeal ∉ ϑ.Q.val.map (fun i ↦ i.asIdeal) := by
           intro hmem
           obtain ⟨x, hx, hEq⟩ := Multiset.mem_map.mp hmem
           apply hw
           exact asIdeal_injective hEq ▸ hx
-        simp [hnot, hw]
+        simp [ideleA, chosenIdele, valued_generator, hnot, hw]
     · obtain ⟨z, a, d⟩ : IsAdmissibleComb _ _ 1 _ _ 0 (upsilonY ϑ k).val :=
         isAdmissibleComb_name _ _ (g := 0) (by simp) (by simp
         [ite_mem]) id (projOn_vacElem _) ⟨⟨_, 𝔪.generator_spec.1⟩, by simp [𝔪, generator_spec]⟩
