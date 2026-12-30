@@ -144,8 +144,9 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      # The organization runs 60 jobs at once. The rest stay free for CI.
-      max-parallel: 40
+      # The organization runs 60 jobs at once. A full rebuild in CI takes 22,
+      # and other pull requests need runners at the same time.
+      max-parallel: 20
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
