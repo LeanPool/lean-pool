@@ -159,6 +159,13 @@ runners would not make it faster.
 | Freely290 | 210 min | 121 min | 14% |
 | TernaryGoldbach | 199 min | 104 min | 0% |
 
+What all divided projects leave over is compiled in the one `finalize` job, after the
+slowest shard, so it adds up. The planner therefore chooses the divisions together
+(`_worth_dividing`): it minimizes the slowest job plus everything left over, and keeps
+a project whole when the build waits that long for another job anyway. Judged one by
+one, the v4.37.0 bump's projects would have left 201 minutes of compiling to
+`finalize` when only their totals were known; chosen together they leave 25.
+
 Projects that import each other had a hidden cost too. A shard compiles what its
 projects import from other shards, and the planner did not count that:
 TernaryGoldbachCompletion has 6 hours of files, but imports another 12 hours' worth.

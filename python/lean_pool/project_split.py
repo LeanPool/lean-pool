@@ -42,12 +42,18 @@ class Item:
 
 @dataclass(frozen=True)
 class Split:
-    """Modules of each part, the modules left over, and predicted seconds of each."""
+    """Modules of each part, the modules left over, and predicted seconds of each.
+
+    `whole`, `slowest` and `elapsed` are times on a runner: of a job with the whole
+    project, of the slowest part, and of that part followed by the tail.
+    """
 
     parts: tuple[tuple[str, ...], ...]
     tail: tuple[str, ...]
     part_seconds: tuple[float, ...]
     tail_seconds: float
+    whole: float
+    slowest: float
     elapsed: float
 
 
@@ -97,6 +103,7 @@ class _Project:
                 closure |= self.closures[name]
             self.closures.append(closure)
         self.closure_seconds = [self.total(closure) for closure in self.closures]
+        self.whole = self.elapsed((1 << len(self.order)) - 1)
 
     def total(self, modules: int) -> float:
         """The summed build time of a set of modules."""
@@ -137,6 +144,8 @@ class _Project:
             tail=self.names(tail),
             part_seconds=tuple(self.total(part) for part in parts),
             tail_seconds=self.total(tail),
+            whole=self.whole,
+            slowest=slowest,
             elapsed=slowest + self.elapsed(tail),
         )
 
@@ -160,13 +169,16 @@ def split_project(
         seconds: The build time of each of the project's modules.
         limit: The summed build seconds one job should carry.
     """
-    project = _Project(imports, seconds)
-    whole = (1 << len(project.order)) - 1
-    total = project.total(whole)
+    return _best_split(_Project(imports, seconds), limit)
+
+
+def _best_split(project: _Project, limit: float) -> Split | None:
+    """Divide a project as `split_project` describes."""
+    total = sum(project.seconds)
     if total <= limit:
         return None
     best: Split | None = None
-    shortest = project.elapsed(whole)
+    shortest = project.whole
     for count in range(2, int(total // limit) + 3):
         tries = [project.split(count, share) for share in TAIL_SHARES]
         found = min(
@@ -225,6 +237,30 @@ def _groups(
     return list(groups.values())
 
 
+def _worth_dividing(splits: Sequence[Split], ordinary: float) -> list[bool]:
+    """Choose the divisions that together make the whole build shortest.
+
+    The tails of all divided projects are compiled in one job after the slowest
+    part. A project that takes no longer than a job the build waits for anyway
+    therefore stays whole, so only the length below which none is divided is open.
+
+    Args:
+        splits: The best division of each project that is too large for a job.
+        ordinary: The seconds that the slowest job without any of them takes.
+    """
+
+    def elapsed(longest_whole: float) -> float:
+        divided = [split for split in splits if split.whole > longest_whole]
+        tails = [split.elapsed - split.slowest for split in divided]
+        summed = sum(split.tail_seconds for split in divided) / BUILD_RATE
+        slowest = max((split.slowest for split in divided), default=0.0)
+        return max(ordinary, longest_whole, slowest) + max(summed, *tails, 0.0)
+
+    lengths = [0.0, *sorted(split.whole for split in splits)]
+    longest_whole = min(lengths, key=lambda length: (elapsed(length), length))
+    return [split.whole > longest_whole for split in splits]
+
+
 def build_items(
     projects: Mapping[str, Sequence[str]],
     imports: Mapping[str, Sequence[str]],
@@ -244,24 +280,35 @@ def build_items(
     """
     owners = {name: project for project, names in projects.items() for name in names}
     closures = {name: _with_imports(m, imports) for name, m in projects.items()}
-    items: list[Item] = []
-    tail = 0.0
+    whole: list[Item] = []
+    large: list[tuple[Item, Split]] = []
+    longest = 0.0
     for group in _groups(projects, owners, closures, seconds):
-        names = tuple(group)
         needed = set().union(*(closures[name] for name in group))
         graph = {module: imports[module] for module in needed}
         limit = min(limits[name] for name in group)
-        split = split_project(graph, {m: seconds[m] for m in needed}, limit)
+        project = _Project(graph, seconds)
+        split = _best_split(project, limit)
+        modules = tuple(module for name in group for module in projects[name])
+        item = Item(tuple(group), modules, sum(seconds[module] for module in needed))
         if split is None:
-            modules = tuple(module for name in group for module in projects[name])
-            total = sum(seconds[module] for module in needed)
-            items.append(Item(names, modules, total))
+            whole.append(item)
+            longest = max(longest, project.whole)
+        else:
+            large.append((item, split))
+    # The projects that stay whole fill jobs up to the limit, if they are enough.
+    filled = min(sum(item.seconds for item in whole), *limits.values()) / BUILD_RATE
+    chosen = _worth_dividing([split for _, split in large], max(filled, longest))
+    items, tail = whole, 0.0
+    for (item, split), divide in zip(large, chosen, strict=True):
+        if not divide:
+            items.append(item)
             continue
-        own = {module for name in group for module in projects[name]}
         tail += split.tail_seconds
+        own = set(item.modules)
         items.extend(
             Item(
-                names,
+                item.projects,
                 tuple(module for module in part if module in own),
                 cost,
                 index,

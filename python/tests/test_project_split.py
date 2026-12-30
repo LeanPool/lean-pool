@@ -120,3 +120,44 @@ def test_a_large_group_is_divided_across_its_projects() -> None:
     assert {module for item in items for module in item.modules} == set(imports)
     # Nothing is compiled twice: each reader is with the certificate it imports.
     assert sum(item.seconds for item in items) == pytest.approx(30 * HOUR)
+
+
+def _chained(name: str, wide: int, chain: int) -> dict[str, list[str]]:
+    """`wide` independent modules, then a chain of `chain` that needs them all."""
+    leaves = {f"{name}.Leaf{index:02d}": [] for index in range(wide)}
+    steps = {f"{name}.Step00": list(leaves)}
+    steps |= {
+        f"{name}.Step{i:02d}": [f"{name}.Step{i - 1:02d}"] for i in range(1, chain)
+    }
+    return leaves | steps
+
+
+def _divided(names: list[str], graph: dict[str, list[str]], hours: float) -> set[str]:
+    """The projects that are divided when every module takes `hours`."""
+    projects = {n: [m for m in graph if m.startswith(f"{n}.")] for n in names}
+    limits = dict.fromkeys(projects, 12 * HOUR)
+    items, tail = build_items(
+        projects, graph, dict.fromkeys(graph, hours * HOUR), limits
+    )
+    built = {module for item in items for module in item.modules}
+    assert tail == pytest.approx(hours * HOUR * len(set(graph) - built))
+    return {name for item in items if item.part for name in item.projects}
+
+
+def test_leftovers_of_all_projects_count_together() -> None:
+    """One job compiles every tail, after the slowest part: they add up."""
+    one = _chained("P0", wide=60, chain=6)
+    assert _divided(["P0"], one, 0.25) == {"P0"}
+    names = [f"P{index}" for index in range(8)]
+    many = {k: v for name in names for k, v in _chained(name, 60, 6).items()}
+    # Eight tails would take longer than the division of their projects saves.
+    assert _divided(names, many, 0.25) == set()
+
+
+def test_a_project_no_longer_than_an_unavoidable_job_stays_whole() -> None:
+    """A long chain sets the length of the build, so dividing others is no use."""
+    wide = _chained("Wide", wide=56, chain=1)
+    chain = {f"Chain.S{i:02d}": [f"Chain.S{i - 1:02d}"] for i in range(1, 60)}
+    chain |= {"Chain.S00": []}
+    assert _divided(["Wide"], wide, 0.25) == {"Wide"}
+    assert _divided(["Wide", "Chain"], wide | chain, 0.25) == set()
