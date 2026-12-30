@@ -57,7 +57,7 @@ lemma formsOfLevel_le_levelSpace : D.formsOfLevel L ≤ levelSpace (V.formTransl
 /-- For a function t from systems to QBar_ℓ, a chosen endomorphism of the space of forms acting on
 the isotypic space of each system x by the scalar ι⁻¹(t(x)). -/
 @[irreducible] noncomputable def diagOp : End ℂ (V.forms κ) := DFinsupp.lsum ℕ
-    (fun x ↦ ιℓ.symm (t x) • x.val.val.subtype) ∘ₗ (DFinsupp.lsum ℕ (·.1.1.subtype)).leftInverse
+    (fun x ↦ ιℓ.symm (t x) • x.val.val.subtype) ∘ₗ (DFinsupp.lsum ℕ (·.val.val.subtype)).leftInverse
 
 omit [Finite J] in
 lemma diagOp_apply x {f} (m : f ∈ x.val.val) : diagOp t f =
@@ -79,17 +79,40 @@ lemma formEnd_ext {a b : D.FormEnd L} (H : ∀ (x : D.Eigensystem L) y, ↑y ∈
   b := a.ext fun y ↦ by simpa using formsOfLevel_le_of_eigensystem (N :=
   (eqLocus ..).map (formsOfLevel L).subtype) (fun x _ ⟨p, q⟩ ↦ ⟨_, H x ⟨_, q⟩ p, rfl⟩) y.property
 
+/-- The scalar operator of a function on systems preserves `BaseLevel.formsOfLevel`. -/
+lemma diagOp_mem_formsOfLevel : ∀ f ∈ D.formsOfLevel L, diagOp t f ∈ D.formsOfLevel L :=
+  formsOfLevel_le_of_eigensystem fun x _ ⟨p, q⟩ ↦
+    mem_comap.2 (diagOp_apply t x p ▸ smul_mem _ _ q)
+
+/-- Restricted scalar operators are multiplicative in the function on systems. -/
+lemma restrict_diagOp_mul (a b : D.Eigensystem L → PadicAlgCl ℓ) :
+    ((diagOp (a * b)).restrict (diagOp_mem_formsOfLevel (a * b)) : D.FormEnd L) =
+      (diagOp a).restrict (diagOp_mem_formsOfLevel a) *
+        (diagOp b).restrict (diagOp_mem_formsOfLevel b) :=
+  formEnd_ext fun x f m ↦ by
+    ext
+    simp [diagOp_apply _ x m, mul_left_comm, mul_assoc]
+
+/-- Restricted scalar operators are linear over O in the function on systems. -/
+lemma restrict_diagOp_smul (r : EllAdicIntegers) (a : D.Eigensystem L → PadicAlgCl ℓ) :
+    ((diagOp (r • a)).restrict (diagOp_mem_formsOfLevel (r • a)) : D.FormEnd L) =
+      r • (diagOp a).restrict (diagOp_mem_formsOfLevel a) :=
+  formEnd_ext fun x f m ↦ by
+    ext
+    simp [diagOp_apply _ x m, ← iota_ell_algebraMap, Algebra.smul_def, mul_assoc]
+
 /-- The O-algebra map sending a function t from systems to QBar_ℓ to the operator on
 `BaseLevel.formsOfLevel` L that multiplies forms of the system x by ι⁻¹(t(x)). -/
 noncomputable def systemAction : (D.Eigensystem L → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] D.FormEnd
   L := by
-  use! fun t ↦ (diagOp t).restrict (formsOfLevel_le_of_eigensystem fun x f ⟨p, q⟩ ↦
-    mem_comap.2 (diagOp_apply t x p ▸ smul_mem _ _ q))
+  use! fun t ↦ (diagOp t).restrict (diagOp_mem_formsOfLevel t)
+  case map_mul' => exact restrict_diagOp_mul
+  case map_smul' => exact restrict_diagOp_smul
   all_goals
     intros
     exact formEnd_ext fun x f m ↦ by
       ext
-      simp [diagOp_apply _ x m, ← iota_ell_algebraMap, add_mul, mul_left_comm, mul_assoc]
+      simp [diagOp_apply _ x m, ← iota_ell_algebraMap, add_mul]
 
 /-- The Hecke algebra: functions t from systems to QBar_ℓ such that scaling the x-component by
 ι⁻¹(t(x)), for each system x, keeps integral forms of `BaseLevel.formsOfLevel` integral. -/
@@ -98,7 +121,7 @@ noncomputable def heckeAlgebra L := (D.integralEnd (J := J) L).comap systemActio
 /-- The O-algebra homomorphism sending t in the Hecke algebra to the lattice-preserving operator
 that multiplies forms of the system x by ι⁻¹(t(x)). -/
 noncomputable def heckeAction : D.heckeAlgebra L →ₐ[EllAdicIntegers] D.integralEnd L :=
-  (systemAction.comp (heckeAlgebra L).val).codRestrict _ (·.2)
+  (systemAction.comp (heckeAlgebra L).val).codRestrict _ (·.property)
 
 /-- The Hecke algebra is closed in the space of QBar_ℓ-valued functions on systems. -/
 lemma isClosed_heckeAlgebra :

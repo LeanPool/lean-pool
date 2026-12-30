@@ -64,7 +64,7 @@ lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field 
   have ⟨S, h, h₂⟩ := exists_inf_trivialOn_le V.isOpen'
   let K := .comap _ (continuous_atPlace v) ⟨localCongruence _ v 0,
     isOpen_localCongruence⟩ ⊓ offPartComap l.star_ne V ⊓ ⟨_, isOpen_Kf⟩
-  let χ : K.toSubgroup →* _ := ϑ.comp (.mk' (⟨_, ·.2.1.1⟩) (by simp [Subtype.ext_iff]))
+  let χ : K.toSubgroup →* _ := ϑ.comp (.mk' (⟨_, ·.property.1.1⟩) (by simp [Subtype.ext_iff]))
   have localContinuous : Continuous (fun x : K.toSubgroup ↦ atPlace v x.val) :=
     (continuous_atPlace v).comp continuous_subtypeVal
   have quiet : χ =ᶠ[nhds (1 : K.toSubgroup)] 1 := by
@@ -89,14 +89,15 @@ lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field 
     ((h x (inf_le_of_right_le (by simp [V, LE.le, ← range_atSplit n₂.star_ne]))).rec (by
     clear * - B C; grind)) hθ (fun d h _ a _ b e ↦ q _ n d h a b (by simp [Finsupp.weight_eq_sum,
     Finsupp.degree_eq_sum, mul_sub, mul_add, ← sum_mul, ← cast_sum] at *; grind only))
-    (List.mem_map_of_mem <| mem_range.2 ·.2) u (by simp +contextual [*])).rec (⟨·, P, μ, M, g, w, e,
+    (List.mem_map_of_mem <| mem_range.2 ·.isLt) u (by simp +contextual [*])).rec (⟨·, P, μ, M, g, w,
+        e,
     N, j, ·⟩)) (have := (stdSpace ..).finite_formTranslation_levelSpace μ K.isOpen' χ
     (fun _ o ⟨k, a, b⟩ ↦ by simp at b; simp [χ, *, o ⟨k, by simpa [b] using h₂ ⟨a, mem_trivialOn.2
       b.2⟩, a⟩]) |> fun J ↦ le_span_isSphericalOff (levelSpace _ _ χ) J (fun _ _ a b _ _ h ↦
       heckeSplit_mem_levelSpace _ _ (levelSpace_le_sphericalAt a b (J h)) inf_le_right h) g)),
     eventually_mostFrobenii (.and (eventually_notMem_star_notMem ℓ
     (insert v S)) he.2) fun y ↦ And.imp_right (· y.prime_q), exists_padic_field_of_form_values hf
-  choose r Q μ M g w q k J hr hU hw using (y · |>.2)
+  choose r Q μ M g w q k J hr hU hw using (y · |>.property)
   choose b hb c T using exists_padicModel_hecke_contraction κ
   choose! d m using fun x h X j o o' (l : _ → x = u) e ↦ CanLift.prf (β := N) _ (m (_, _)
     ((T x h j).imp fun _ ↦ .imp_right fun T ↦ ⟨T 1 X e (by simp [← map_mul]), fun i ↦ w i ▸ T _ _
@@ -107,7 +108,7 @@ lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field 
        simp (maxDischargeDepth := 3) [*, eq_div_of_mul_eq F congr($(t _) _ _).symm, mul_mem,
          heckeSplit, heckeGL_eq_sum ((mem_sphericalAt_iff _).1 c), div_mem,
          _root_.sum_mem, -Int.cast_mul])) hr fun g i ↦ tendsto_map' ((tendsto_mostFrobeniiAt (r
-    i · |>.1.trace)).congr' (mem_inf_of_left ((hU i).mp (O.mono (by simp +contextual [*,
+    i · |>.val.trace)).congr' (mem_inf_of_left ((hU i).mp (O.mono (by simp +contextual [*,
     trace_eq_neg_charpoly_coeff])))))).rec fun R ⟨hR, hN, hT⟩ ↦ ⟨hR, hN, .id, fun η k ↦
     ((Iic a).eventually_all.2 fun i _ ↦ tendstoUniformly_iff.1 ((H.tendstoUniformly_eval (.C
     ((-1) ^ (a - i) / (a - i)!) * newtonPoly (a - i) 1) (⟨_, hT <| FrobeniusDatum.frob · ^ ·⟩)).add
@@ -129,8 +130,10 @@ lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field 
     exact (local_clauses_of_trace_limit c.1 c.2.1 _ _ _ _ (⟨r ⟨·, ·⟩⟩) (hr ⟨·, ·⟩) g j (.inr j) (by
     simpa [e] using! H.2.comp (⟨_, hT ·⟩)) fun _ _ _ _ h ↦ cast_inj.1 ∘ tendsto_nhds_unique
     (by simpa [← h, sum_mul] using (H.2.tendsto_at 1).mul_const _)).imp_right (.imp_right
-    fun Y k Q hQ s hs ↦ Y .refl (⟨by simp [(hQ.isMonicOfDegree he.1).1, (((q _).2.2 _ k M.1
-      M.2).isMonicOfDegree (q _).1).1], p · · s hs⟩) fun j ↦ by simpa [mul_assoc, *] using
+    fun Y k Q hQ s hs ↦ Y .refl (⟨by simp [(hQ.isMonicOfDegree he.1).natDegree_eq,
+                                       (((q _).2.2 _ k M.1
+      M.2).isMonicOfDegree (q _).1).natDegree_eq], p · · s hs⟩) fun j ↦ by simpa [mul_assoc, *]
+                                                                             using
       (H.tendstoUniformly_eval ((b u k j)⁻¹ • .X 0 * .X 1) (![d u Q j, ⟨_, hT ·⟩])))) ⟨c.trace_eq e,
     (h u fun g b ↦ by simpa [V, mem_supportedOn.1 b.2 x, C, funext_iff] using k ⟨g,
     b⟩).elim (by clear * - B; aesop)⟩⟩
@@ -213,7 +216,8 @@ lemma avatarCompatAt_of_stablyUnram {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Fie
         local_clauses_of_retract 1 _ (by simp) (by tauto) c Filter.univ_mem ?_ (one_mul 1)
       (this θ.baseChange hu (S u (k ▸ u.asIdeal.absNorm_mem)).star_ne).imp T.1 (.imp (T.2.1 (by
           simp))
-        fun c s m l t ↦ (c (.ofCommutes _ (·.2 ⟨_, a (inv_mem t.1)⟩)) m l (by rwa [k])).elim fun y
+        fun c s m l t ↦ (c (.ofCommutes _ (·.property ⟨_,
+            a (inv_mem t.1)⟩)) m l (by rwa [k])).elim fun y
         ⟨o, e, p⟩ ↦ ⟨_, by simp [v_localNorm (f := 1), *], (hu.localArtin_adeleNorm j).1 e,
       by simpa [← adeleNorm_locIdele] using! T.2.2 _ ⟨⟩ p⟩)
     simp only [Set.mem_univ, MonoidHom.coe_comp, Function.comp_apply,

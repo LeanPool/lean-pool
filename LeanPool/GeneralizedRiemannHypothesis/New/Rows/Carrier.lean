@@ -79,7 +79,7 @@ lemma explicit_matching_of_sum {s t} (V : Space E b t) {𝔪} (U : Space E n s) 
     χ.apply_eq_zero_iff]⟩) P h).integrable c) fun x : Kf E b ↦ V.integral_comp_mul_right x
     (pairThetaKer ..).theta_rat_mul c) (by fun_prop [modKernel])
   specialize hK _ (∑ i : GL b 𝔫.ResRing, (χ (𝔪.reductionK₀ (liftMod i)).det)⁻¹ •
-    (Ψ <| · * (𝔪.reductionK₀ (liftMod i)).1)) ((funext (fromRows_toRows · ▸ by
+    (Ψ <| · * (𝔪.reductionK₀ (liftMod i)).val)) ((funext (fromRows_toRows · ▸ by
     simp only [inv_inv, Equiv.coe_refl, submatrix_id_id, toRows₁_fromRows, toRows₂_fromRows,
       Finset.sum_apply, GeneralLinearGroup.val_det_apply, Pi.smul_apply, fromRows_mul, det_mul,
       map_mul, Matrix.map_mul, Modulus.factor_reductionK₀, reductionK₀_liftMod, smul_eq_mul,
@@ -88,7 +88,7 @@ lemma explicit_matching_of_sum {s t} (V : Space E b t) {𝔪} (U : Space E n s) 
       ← Finset.mul_sum, mul_eq_mul_left_iff, Ψ]
     use (em _).imp_left fun h ↦ Finset.sum_equiv (.mulLeft (.map (factor φ) (-.mk'' _ h)⁻¹))
       (by simp) (by simp [Matrix.map_neg]))).subst
-    (partner_block _ _ (∑ g : GL b 𝔫.ResRing, (f <| ·.map (factor φ) * g.1))))
+    (partner_block _ _ (∑ g : GL b 𝔫.ResRing, (f <| ·.map (factor φ) * g.val))))
   simp_all only [← hF, implies_true, inv_inv, Equiv.coe_refl, submatrix_id_id, Finset.sum_apply,
     Matrix.map_mul, Matrix.mul_assoc, GeneralLinearGroup.val_det_apply, modKernel_mul_Kf_left,
     ↓hχ.apply_det, Subtype.forall, Prod.forall, mul_assoc, mul_left_comm κ', ← mul_classSum,
@@ -170,7 +170,7 @@ lemma explicit_matching {E} [Field E] [CMType E] [WeilData E] {n m a b p l} [Fin
     change ∀ f g, thetaIntegral .. = _ at hL; specialize hκ x
       ((L · ∘L .flip (integrated _) _) ∘ (g * ⟨·, 1⟩)) (c • ⟨⟨(∫ x, modKernelBilin V' W α α 𝔪 x g
       Ψ · ∂V'.quotMeasure), by simp [integral_add, map_add, (isRapid_modKernel V' W α α
-      o (hP.2 · · |>.elim (by grind [invFirstRows_mul_firstCols σ ·])) _ g).integrable
+      o (hP.supp_right · · |>.elim (by grind [invFirstRows_mul_firstCols σ ·])) _ g).integrable
       (by fun_prop [modKernel])]⟩, by simp⟩) (by simp [← hL, ← pairWeil_integrated _ _ α 1,
       thetaIntegral_pairWeil, mul_assoc]) (fun x Q h ↦ (hL .. ▸ hc _ _ hP _).trans
       (by simp [modKernel, modDatum, ← h, ← pairWeil_integrated_right α α, ← pairTheta_mul])) η

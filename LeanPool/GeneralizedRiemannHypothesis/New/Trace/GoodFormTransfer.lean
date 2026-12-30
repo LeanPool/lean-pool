@@ -47,7 +47,7 @@ lemma exists_common_hecke_rallis ϑ j {a a'} {B B' : _ → _ → ℂ} (h : ∀ z
   refine ((h.prodMk h').tsum_eq ▸ tsum_mem (((proj V ∘ₗ proj s).prod (proj V' ∘ₗ proj s') ∘ₗ
     D.heckeAlgebra.val.toLinearMap).range.map ((a • Φ V).prodMap
     (a' • Φ V'))).isClosed_of_finiteDimensional fun i ↦ ?_).elim (by rintro _ ⟨⟨p, ⟨⟩⟩, ⟨⟩⟩; tauto)
-  have f {s V} (y : @D.principalForms _ s V) := by simpa using (y.2 ·)
+  have f {s V} (y : @D.principalForms _ s V) := by simpa using (y.property ·)
   let r := cosetRep i
   let H := (D.chosenLevel.comap (MulAut.conj r.val⁻¹).toMonoidHom).subgroupOf D.chosenLevel
   have := H.fintypeOfIndexNeZero (IsLevel.isCompact.relIndex_ne_zero
@@ -75,7 +75,7 @@ Good forms on different unitary groups have equal traces. -/
 lemma trace_heckeOnGood_eq p : trace ℂ _ (D.heckeOnGood V p) = trace ℂ _ (D.heckeOnGood V' p) := by
   let F := ((D.finite_eigenPart V ⊤).union (D.finite_eigenPart V' ⊤)).toFinset
   choose π hb using (D.exists_hecke_proj_eigenPart · F)
-  choose b e using (p * π · |>.2)
+  choose b e using (p * π · |>.property)
   choose Q l c using fun q w ↦ (exists_labelIdem_eq_off_irreducible (D.card_rowIndex.trans
     D.r_pow.choose_spec) (D.dvd_card_resField_sub_one w).1 · (o q w) (o' q w))
   have E {s} W [Module.Finite ℂ (@D.principalForms _ s W)] (m : D.occurringLabels W ≤

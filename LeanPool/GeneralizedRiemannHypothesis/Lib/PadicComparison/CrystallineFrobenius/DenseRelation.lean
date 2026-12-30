@@ -34,7 +34,7 @@ lemma ellAdicCohom.transfer {R} [Algebra R.carrier Ω] {W Y c Δ a} [IsProper W.
   (⇑(V.map c.op)).Injective ∧
     ∀ y, (∀ g, V.map (a g).asHom.op y = y) → y ∈ range (V.map c.op) := by
   obtain ⟨_, m, l, ν, e, _, _, k⟩ :=
-    exists_transfer_map (h.1 · ▸ ((geomPoints _ Ω ⋙ onTests).map_comp ..).symm)
+    exists_transfer_map (h.comp_eq · ▸ ((geomPoints _ Ω ⋙ onTests).map_comp ..).symm)
   dsimp [ellAdicCohom] at *
   let N := (card Δ : ℚ)⁻¹ • ellAdicPull n ν
   refine (k _ (((isProperOver_pointsToBase _).baseChange _).hasCohomDenseImage_of_surjective

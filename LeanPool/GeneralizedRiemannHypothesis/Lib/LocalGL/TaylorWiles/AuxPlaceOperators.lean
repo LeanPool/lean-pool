@@ -64,7 +64,7 @@ lemma mem_baseLevel_iff_residueRep_fixed {y} : ↑y ∈ D.formsOfLevel ![] ↔ �
   (D.residueRep Q g).val y = y := ⟨fun h g ↦ Subtype.ext ((h.2
   ⟨_, _, funext nofun, rfl⟩).trans (by simp)),
   (⟨y.property.1, fun ⟨_, k, _, rfl⟩ ↦ apply_liftResidue_eq
-  (χ := 1) ⟨_, y.property.2⟩ k ((reindexAux Q).right_inv _).symm ▸ congr($(· _).1).trans (by
+  (χ := 1) ⟨_, y.property.2⟩ k ((reindexAux Q).right_inv _).symm ▸ congr($(· _).val).trans (by
   simp)⟩)⟩
 
 omit [Fintype J] in
@@ -101,7 +101,7 @@ lemma exists_localOps_aeval_hecke {a} (ha : a ∈ D.localOps Q j) g (G : EllAdic
   generalize aeval (heckeCoset ρ.ρ proIwahori g) G = T at *
   use ⟨(T ∘ₗ _ ∘ₗ a.val).codRestrict _ fun y ↦
     ⟨D.map_mem_Y _ (fun _ ↦ commute_of_mem_localGroupAlgebra c (by simp [*])) (a.val
-    y).property.1, fun k ↦ ?_⟩, (localGroupAlgebra_le_endPreserving l c _ <| a.2 · ·)⟩,
+    y).property.1, fun k ↦ ?_⟩, (localGroupAlgebra_le_endPreserving l c _ <| a.property · ·)⟩,
     ha.imp' (⟨T, c⟩ * ·) fun _ e y ↦ congr(T $(e y)), fun _ ↦ rfl
   -- `k` is an element of the Iwahori subgroup at `w j` times an element off `w j`
   have e := commute_of_mem_localGroupAlgebra c (y :=
@@ -148,9 +148,10 @@ lemma exists_higman_operator {Δ} [Group Δ] [Fintype Δ] (φ : Δ →* _) (hφ 
     ⟨(rightStab _ ⊓ levelOf ..).isOpen_mono (fun x m g ↦ congr($(b ↑g⁻¹ x m.2) • $(m.1 g)))
     (.and m.1 isOpen_levelOf), by simp [m.2 _, -nsmul_eq_mul]⟩
   have C k m : Commute (V.formTranslation κ k) T :=
-    LinearMap.ext (Subtype.ext <| funext fun g ↦ congr($(b ↑g⁻¹ k m) • ·.1 _))
+    LinearMap.ext (Subtype.ext <| funext fun g ↦ congr($(b ↑g⁻¹ k m) • ·.val _))
   use! T.restrict fun f m ↦ ⟨D.map_mem_Y T (C _ <| inf_trivialOn_le_levelOf
-    ⟨componentOn_mem_Kf ·.2, by simp_all [IsOffLevel]⟩) m.1, map_mem_levelSpace_of_commute m.2
+    ⟨componentOn_mem_Kf ·.property,
+        by simp_all [IsOffLevel]⟩) m.1, map_mem_levelSpace_of_commute m.2
     fun ⟨_, x, e, rfl⟩ ↦ C _ ⟨_, (r x).trans e, rfl⟩⟩, fun _ ↦ (nsmul_mem · _ ·)
   ext y g i
   conv_lhs => simp [-map_inv, -nsmul_eq_mul]

@@ -277,7 +277,7 @@ lemma eq_zero_of_petersson_restrict_eq_zero {P : Parameters} {D : Data P} (n : T
   have J := J.trans powerBound
   refine ⟨ω, fun ⟨y, hy⟩ hK h0 ↦ have k a (h : _ ∣ a) :=
       (mem_levelSpace_formRep_iff.1 hK · <| D.principalLevel_le_chosenLevel h ·)
-    funext (norm_le_zero_iff.1 <| le_of_halving hy.2.choose_spec le_rfl (fun S _ hS x ↦ .inl
+    funext (norm_le_zero_iff.1 <| le_of_halving hy.bounded.choose_spec le_rfl (fun S _ hS x ↦ .inl
     ((le_or_gt ..).elim (fun z ↦ ?_)
       (IsForm.norm_le_of_firstMinimum_lt hy ke P.cycloConductor_mem_different NeZero.out (k _ ⟨_,
     D.piGBar_mul_star.symm⟩) (δ := m⁻¹ ^ 2) (by bound) (by bound) · fun u h ↦ ?_))) ·)⟩

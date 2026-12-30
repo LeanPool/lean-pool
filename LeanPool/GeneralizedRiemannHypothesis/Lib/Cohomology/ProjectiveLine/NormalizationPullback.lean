@@ -385,11 +385,11 @@ private lemma tilt_line_of_squares M [Algebra A ℂ_[ℓ]] ac
     (κ : freeAb twoDiscs ⟶ (kummerSeq (genericTestOver A)).X₁)
     (generator : origin ⟨true⟩ ≫ κ = tateGen (genericTestOver A))
     (originZero : origin ⟨true⟩ ≫
-      oneSub (charTwist χ <| cond ·.1 (NNRat.coeHom : ℚ≥0 →+ ℚ) (-NNRat.coeHom)) = 0)
+      oneSub (charTwist χ <| cond ·.down (NNRat.coeHom : ℚ≥0 →+ ℚ) (-NNRat.coeHom)) = 0)
     (torusSquare : (α ≫ (kummerSeq (genericTestOver A)).g) ≫
       (cocycle (genericTestOver A)).extension.f = gluing ≫ f)
     (discSquare :
-      oneSub (charTwist χ <| cond ·.1 (NNRat.coeHom : ℚ≥0 →+ ℚ) (-NNRat.coeHom)) ≫ f = 0)
+      oneSub (charTwist χ <| cond ·.down (NNRat.coeHom : ℚ≥0 →+ ℚ) (-NNRat.coeHom)) ≫ f = 0)
     (kummerSquare : oneSub (fun ⟨b⟩ ↦ b.rec (𝟙 _) (charTwist χ (.id _))) ≫ α =
       gluing ≫ κ ≫ (kummerSeq (genericTestOver A)).f) : (tiltTheory A M ac).HasLineFormula := by
   let Θ := tiltTheory A M ac
@@ -523,7 +523,7 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
     projFirst ≫ powerHom
   let κ := tiltedTate (A := A)
   let disc : freeAb twoDiscs ⟶ freeAb twoDiscs :=
-    oneSub (charTwist χ <| cond ·.1 (NNRat.coeHom : ℚ≥0 →+ ℚ) (-NNRat.coeHom))
+    oneSub (charTwist χ <| cond ·.down (NNRat.coeHom : ℚ≥0 →+ ℚ) (-NNRat.coeHom))
   let torus : freeAb (tiltPointsSum pointOrTorus) ⟶ freeAb (tiltPointsSum pointOrTorus) :=
     oneSub (fun ⟨b⟩ ↦ b.rec (𝟙 _) (charTwist χ (.id _)))
   have originZero : origin ⟨true⟩ ≫ disc = 0 := by
@@ -531,7 +531,8 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
     intro c y
     change (disc.app c).hom (((origin ⟨true⟩).app c).hom (FreeAddCommGroup.of y)) = 0
     erw [freeAb.desc_of]
-    change ((oneSub (charTwist χ <| cond ·.1 (NNRat.coeHom : ℚ≥0 →+ ℚ) (-NNRat.coeHom))).app c).hom
+    change ((oneSub (charTwist χ <| cond ·.down (NNRat.coeHom : ℚ≥0 →+
+        ℚ) (-NNRat.coeHom))).app c).hom
       (.of ⟨⟨true⟩, ⟨evalZero _⟩⟩) = 0
     erw [freeAb.desc_of]
     simp only [charTwist_comp_evalZero]
@@ -755,7 +756,7 @@ variable (A) (k : Type) [Field k] [Algebra A k]
 /-- For an A-algebra k that is a field, the restriction of scalars functor from test k-algebras to
 test A-algebras. -/
 def TestOver.resScalars : TestOver k ⥤ TestOver A :=
-  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ restrictAlg ..) (·.2)
+  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ restrictAlg ..) (·.property)
 
 /-- On test k-algebras B, the map from the point to the functor B ↦ Hom_A(k, B) that picks the
 structure map k → B. -/
@@ -1052,7 +1053,7 @@ lemma isGood_of_prod_projLine : D.IsGood (relFreeAb (V.preimage (fst ..) ⊔ (af
   have ⟨ξ, liftEta⟩ : ∃ ξ : TotalH (relFreeAb chart) (tateModule (𝟭 _)),
       pullbackAlong (relFreeAb.π chart) ξ = (etaClass (𝟭 _)).toTotalH :=
     ((TotalH.exact_triangle (shortExact chart).2 _).1 _).1
-      (comp_etaClass_eq_zero_of_isUnit chart.ι fun _ ↦ (·.2))
+      (comp_etaClass_eq_zero_of_isUnit chart.ι fun _ ↦ (·.property))
   let restrict : NaturalOp 1 (relFreeAb product) (relFreeAb V) :=
     ⟨fun t ↦ pullbackAlong (map (U := product.whisker t.g) (U' := V.whisker t.g)
       (CartesianMonoidalCategory.lift (𝟙 _)
@@ -1112,7 +1113,7 @@ lemma exists_notMem_of_rootPairs {P : StandardEtalePair R} {c : TestOver A} {t �
 private def principalIdeal (a : T) (J : Ideal A) :
     IdealFamily (elementsProj (projLinePow (Fin d) ⊗ reprBy (.of A))) :=
   ⟨fun x ↦ multihomIdeal (e.symm a) J x.val.2.down.hom' (unimodularRow ∘ x.val.1),
-    (·.2 ▸ map_multihomIdeal _ _ fun _ ↦ unimodularRow_map ..)⟩
+    (·.map_val ▸ map_multihomIdeal _ _ fun _ ↦ unimodularRow_map ..)⟩
 
 private lemma principalOpen_le (a : T) :
     .range ((testUnitLocus a).ι ≫ affineToLines e) ⊔ offClosedFibre _ ≤
@@ -1211,7 +1212,7 @@ lemma isGood_principal_open a :
       refine t (homOfLe (le_sup_left.trans (principalOpen_le e a)))
         (fun c k ↦ ⟨injective_of_mono _, ?_⟩) ?_
       · exact (⟨⟨_, (multihomIdeal_eq_top_iff e).1 <|
-          eq_top_mono (sup_le_sup_left (k.le.trans bot_le) _) ·.2⟩, rfl⟩)
+          eq_top_mono (sup_le_sup_left (k.le.trans bot_le) _) ·.property⟩, rfl⟩)
       · obtain ⟨iso⟩ := testUnitLocus.nonempty_iso_away (A := A) a
         exact (isClosedClass_lerayHirsch.iff_of_isIso (freeAb.map (iso.hom ≫ toRange _))).1
           (R (isAffinelyCovered_reprBy _))
@@ -1342,7 +1343,7 @@ lemma CutsOutLocus.IsNoetherNormalization.pullback_injective {p k ι F} [Field k
   choose G B _ f b N i₁ i₂ M using h.exists_galois_closure
   let W := genericOver ⋙ .mk (fun A ↦ {x : (G → _) × (B ⟶ A) // (∀ σ,
     IsUnimodCoords L (x.1 σ) (x.2 ∘ b σ)) ∧ span (.range (x.2 ∘ f ∘ X)) = ⊤}) fun φ ↦ ↾fun x ↦
-    ⟨(_, _ ≫ φ), (x.2.1 · |>.comp φ), unimodular.map φ (a := ⟨_⟩) x.property.2⟩
+    ⟨(_, _ ≫ φ), (x.property.1 · |>.comp φ), unimodular.map φ (a := ⟨_⟩) x.property.2⟩
   let t σ : W ⟶ genericOver ⋙ O.toFunctor := .mk fun _ ↦ ↾fun x ↦ ⟨_, show ∃ a, ⟨(x.val.1 σ,
     projSpace.mk _ x.property.2), a⟩ ∈ _ by
     convert E ((N _).1.map _) (x.property.1 σ) <;> simp [*, x.property].2⟩

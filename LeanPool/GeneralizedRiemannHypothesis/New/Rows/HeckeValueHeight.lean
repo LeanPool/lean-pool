@@ -275,16 +275,17 @@ private lemma rankOnePointForm_orthogonal (H : q.IsFlat (Fin (2 * p.z - 20)))
   repeat right
   refine finsum_eq_zero_of_forall_eq_zero fun g ↦
     smul_eq_zero_of_right _ (stdClassSum_period_eq_zero X.fitsParams_auxPair (by simpa [X, ψ_eq_one,
-    hG] using! (ϑ.psi_ne_one _ ·.2)) (fun i _ v ↦ hy.1.1.choose_spec ▸ ?_) hy.2
+    hG] using! (ϑ.psi_ne_one _ ·.property)) (fun i _ v ↦ hy.1.1.choose_spec ▸ ?_) hy.2
     hy.1.2 (by simp; grind [IsRankOne, le_m]) (.refl _) _ (.toSpanSingleton .. ∘ₛₗ gramForm (κ :=
     (lValueData H.2 u).auxPair.κ).flip 1) (fun _ _ _ f ↦ ?_) ?_ (one_mem _) (fun _ ↦ by
     simp [kernelForm_of_jetDeg_eq_zero, kernelVector, nablaBasis_eq_one, H.1, funext_iff,
       gramForm_apply, ← apply_eq_evalForm, dot_mulVec_eq_sum_sum,
-    ← mul_sum, ← sum_mul, AuxPair.a]; ring!) rfl fun j hj ↦ ?_)
+    ← mul_sum, ← sum_mul, AuxPair.a, inner_smul_left]; ring!) rfl fun j hj ↦ ?_)
   · erw [← mul_apply_eq_comp, ← map_mul,
       piTensorElem_mul_eq_zero i (reflectionSum_mul_labelIdem ((isApt_rank_one _
       hE).isLabel_twistedLabel (O := X.auxPair) i ∘ by simp +contextual [twistedLabel]) v)]; simp
-  conv => simp [conjWeylRep, hr, f]
+  on_goal 1 =>
+    conv => simp [conjWeylRep, hr, f]
   iterate 2 simp [weylRep, schur_eq_one, H.1, places_levelModulus, X, u, levelPlaces,
     twist_one_spec]
   have J i := mem_stabilizer_col_iff.1 ((mem_levelOf.1 hj).2 (.inl i) ⟨⟩)
@@ -489,7 +490,8 @@ private lemma exists_test_form_height_bound (j : D.LiftIndex) (p : D.Pair)
   obtain ⟨α, x₀, hα, hd⟩ :=
     hd (D.𝔪 ϑ 1 false) (pow_one D.piGBar ▸ D.ideal_untwistedModulus_eq_span) _
   obtain ⟨z, ψ, hr⟩ := exists_twisted_classSum_ge (D.levelPlaces ϑ).chosenPlace _
-    (D.finite_isChosen.mem_toFinset.2 ·.2.2.1) ιₚ (modKernel (stdSpace ..) (stdSpace ..) 1 b _
+    (D.finite_isChosen.mem_toFinset.2 ·.2.property.1) ιₚ (modKernel (stdSpace ..)
+        (stdSpace ..) 1 b _
     (Pi.single x₀ 1) (.monomial α 1) ⟨1, ·⟩ 1) le_rfl le_rfl A
   obtain ⟨ψ₃, ψ₁, hψ, h⟩ := exists_factorisation_le ιₚ e ψ
   refine (exists_test_form_inner_kernelForm (H₁ ψ₁) H₂ (H₃ ψ₃) (b := b / ψ.val.1) hE ϑ hl x₀ hα
@@ -552,21 +554,28 @@ lemma heightLe_inv_ratio {θ} (o : D.IsFitFamily θ) (j : D.LiftIndex) (p : D.Pa
       N ^ 3) ⟨V * star V, _, fun l ↦
       γ l + 2 • (D.forcedPart l * log l), by simpa [prod_eq_zero_iff, t0] using congr($e = 0),
       fun σ ↦
-      exp_add .. ▸ map_mul σ .. ▸ norm_mul_le_of_le (hV σ) (hV (.trans starRingAut σ)), fun ι ↦ by
+      by
+        rw [map_mul]
+        exact (norm_mul_le_of_le (hV σ) (hV (.trans starRingAut σ))).trans_eq
+          (exp_add ..).symm, fun ι ↦ by
       choose Ξ b h using (@K ι ⟨(complexToCp ι.2).comp ·⟩)
       have := mul_le_mul (h 1) (h starRingAut.toRingHom) (by bound) (by bound)
-      grw [exp_add, exp_nsmul, ← show ‖ι.2 (N * _)‖ ≤
+      grw [exp_add, Real.exp_nsmul, ← show ‖ι.2 (N * _)‖ ≤
         _ from ((G ι).2 p hE).rank_one_bound _ A (b 1) (b _)]
-      conv at this =>
-        simp [rpow_def_of_pos, ι.1.property.pos, exp_neg, ratio_ne_zero_and_real, field,
-            -map_natCast, N,
-          ← span_singleton_smul_eq (left_ne_zero_of_smul (trivialLift_ne_zero H .one)).isUnit
-            (LValueData.trivialLift _), starProjection_singleton, ↓← Pair.trivialLift.eq_1]
-      conv =>
-        simp [rpow_def_of_pos, ι.1.property.pos, exp_neg, ratio_ne_zero_and_real, field,
-            -map_natCast, N,
-          ← span_singleton_smul_eq (left_ne_zero_of_smul (trivialLift_ne_zero H .one)).isUnit
-            (LValueData.trivialLift _), starProjection_singleton, ↓← Pair.trivialLift.eq_1]
+      on_goal 1 =>
+        conv at this =>
+          simp [rpow_def_of_pos, ι.1.property.pos, exp_neg, ratio_ne_zero_and_real, field,
+              -map_natCast, N,
+            ← span_singleton_smul_eq (left_ne_zero_of_smul (trivialLift_ne_zero H .one)).isUnit
+              (LValueData.trivialLift _), starProjection_singleton, inner_smul_right,
+            ↓← Pair.trivialLift.eq_1]
+      on_goal 1 =>
+        conv =>
+          simp [rpow_def_of_pos, ι.1.property.pos, exp_neg, ratio_ne_zero_and_real, field,
+              -map_natCast, N,
+            ← span_singleton_smul_eq (left_ne_zero_of_smul (trivialLift_ne_zero H .one)).isUnit
+              (LValueData.trivialLift _), starProjection_singleton, inner_smul_right,
+            ↓← Pair.trivialLift.eq_1]
       on_goal 1 => grw [this]; ring_nf; rfl, Filter.eventually_atTop.2 ⟨⌈D.x₁⌉₊, fun U hU ↦ by
       conv =>
         simp [dirCost, forcedPart, sum_mul, mul_sum, (filter ..).sum_comm, mul_assoc,

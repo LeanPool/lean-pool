@@ -52,6 +52,49 @@ private lemma hasIntegrableTerms_of_isRapid {E n n' n₀ p : Type} [Field E] [CM
     _ ≤ ENNReal.ofReal (|C| * ‖f‖ * B) :=
       ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (decay h) (by positivity))
 
+private lemma mat_blockEmb_mul_inclMatrix {E n n₁ n₂} [Field E] [CMType E] [Fintype n]
+    [Fintype n₁] [Fintype n₂] {o : n₁ ⊕ n₂ ≃ n}
+    (hs : (1 : n → ℤˣ) ∘ o = (1 : n₁ → ℤˣ) ⊕ᵥ (1 : n₂ → ℤˣ))
+    (g : G E (1 : n₁ → ℤˣ) × G E (1 : n₂ → ℤˣ)) :
+    let y := (inclMatrix E (o ∘ .inl)).map toAdele
+    HMul.hMul (blockEmb hs g).mat y = HMul.hMul y g.1.mat := by
+  simp [reindex_equiv o, blockEmb]
+
+private lemma exists_blockEmb_eq {E n n₁ n₂} [Field E] [CMType E] [Fintype n]
+    [Fintype n₁] [Fintype n₂] {o : n₁ ⊕ n₂ ≃ n}
+    (hs : (1 : n → ℤˣ) ∘ o = (1 : n₁ → ℤˣ) ⊕ᵥ (1 : n₂ → ℤˣ)) {g : G E (1 : n → ℤˣ)}
+    (h : let y := (inclMatrix E (o ∘ .inl)).map toAdele; HMul.hMul g.mat y = y) :
+    ∃ a : G E (1 : n₂ → ℤˣ), blockEmb hs ((1 : G E (1 : n₁ → ℤˣ)), a) = g := by
+  have columns : (reindex o.symm hs g).toUnitary.val.val.toCols₁ = fromRows 1 0 := by
+    change (g.mat.submatrix o o).toCols₁ = _
+    have frame : (inclMatrix E (o ∘ .inl)).map toAdele = inclMatrix (𝔸 E) (o ∘ .inl) := by
+      refine Matrix.ext fun i j ↦ ?_
+      change toAdele ((1 : Matrix n n E) i (o (.inl j))) = (1 : Matrix n n (𝔸 E)) i (o (.inl j))
+      rw [Matrix.one_apply, Matrix.one_apply, apply_ite toAdele, map_one, map_zero]
+    dsimp only at h
+    rw [frame, mul_inclMatrix] at h
+    refine Matrix.ext fun i j ↦ ?_
+    have entry := congrFun (congrFun h (o i)) j
+    rcases i with i | i <;> simpa [inclMatrix, Matrix.one_apply] using entry
+  obtain ⟨a, e⟩ := ((U.mem_range_sum stdForm_sum).2 isUnit_stdForm).2 columns
+  have block : fromBlocks 1 0 0 a.val.val = g.mat.submatrix o o := congr(($e).val.val)
+  have coordinate : (toUnitary.symm a).mat = a.val.val :=
+    congr(($(toUnitary.apply_symm_apply a)).val.val)
+  refine ⟨toUnitary.symm a, ext_mat ?_⟩
+  change (G.sum ((1 : G E (1 : n₁ → ℤˣ)), toUnitary.symm a)).mat.submatrix o.symm o.symm = _
+  rw [mat_sum, coordinate, show (1 : G E (1 : n₁ → ℤˣ)).mat = 1 by simp, block]
+  simp
+
+private lemma mem_range_blockEmb_iff {E n n₁ n₂} [Field E] [CMType E] [Fintype n]
+    [Fintype n₁] [Fintype n₂] {o : n₁ ⊕ n₂ ≃ n}
+    (hs : (1 : n → ℤˣ) ∘ o = (1 : n₁ → ℤˣ) ⊕ᵥ (1 : n₂ → ℤˣ)) {g : G E (1 : n → ℤˣ)} :
+    let y := (inclMatrix E (o ∘ .inl)).map toAdele
+    g ∈ ((blockEmb hs).comp (.inr (G E (1 : n₁ → ℤˣ)) (G E (1 : n₂ → ℤˣ)))).range ↔
+      HMul.hMul g.mat y = y := by
+  refine ⟨?_, exists_blockEmb_eq hs⟩
+  rintro ⟨a, rfl⟩
+  exact (mat_blockEmb_mul_inclMatrix hs (1, a)).trans (by simp)
+
 private lemma descent_character_integral {E n n₁ n₂} [Field E] [CMType E] [WeilData E]
     [Fintype n] [Fintype n₁] [Fintype n₂] {T Y} (c : Continuous Y)
     (hY : (stdSpace E n).Γ.FixesLeft Y) (o : n₁ ⊕ n₂ ≃ n)
@@ -74,12 +117,8 @@ private lemma descent_character_integral {E n n₁ n₂} [Field E] [CMType E] [W
   have hr := isRapid_of_isCocompact c hY V.exists_isCompact_of_definite
   have iΓ : (stdSpace E n₂).Γ = V.Γ.comap i := Subgroup.ext (by simp [i, V])
   have hm (g : G E (1 : n₁ → ℤˣ) × G E (1 : n₂ → ℤˣ)) :
-      mat (E := E) (blockEmb hs g) * y = y * g.1.mat := by
-    simp [reindex_equiv o, blockEmb, y]
-  have fy {g} : g ∈ i.range ↔ g.mat * y = y := ⟨(·.choose_spec ▸ by simp [i, hm]), fun h ↦
-    ((U.mem_range_sum stdForm_sum (g := (reindex o.symm hs g).toUnitary).2 (by simp)).2 (by
-    simpa [reindex_equiv o, y] using! h)).imp' toUnitary.symm fun a e ↦
-    (reindex _ hs).symm_apply_eq.2 (ext_mat (by simpa using! congr(($e).val.val)))⟩
+      HMul.hMul (blockEmb hs g).mat y = HMul.hMul y g.1.mat := mat_blockEmb_mul_inclMatrix hs g
+  have fy {g} : g ∈ i.range ↔ HMul.hMul g.mat y = y := mem_range_blockEmb_iff hs
   let A := hyperbolicSplitting E n₁
   have ⟨c', c0, hc⟩ := isAdapted_homSource A V (h :=
     ⟨isOrthoIntegral_hypSpace.2.of_eq_submatrix_mul (id ⊕ᵥ Empty.elim) .one (by
@@ -115,12 +154,9 @@ lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [WeilData E] [Fintype 
   have : Continuous i := j.continuous.comp (.prodMk_right 1)
   have iΓ : (stdSpace ..).Γ = V.Γ.comap i := Subgroup.ext (by simp [i, V])
   let y := (inclMatrix E (o ∘ .inl)).map toAdele
-  have hm g : mat (E := E) (blockEmb hs g) * y =
-    y * g.1.mat := by simp [reindex_equiv o, blockEmb, y]
-  have fy {g} : g ∈ i.range ↔ g.mat * y = y := ⟨(·.choose_spec ▸ by simp [i, hm]), fun h ↦
-    ((U.mem_range_sum stdForm_sum (g := (reindex o.symm hs g).toUnitary).2 (by simp)).2 (by
-    simpa [reindex_equiv o, y] using! h)).imp' toUnitary.symm fun a e ↦
-    (reindex _ hs).symm_apply_eq.2 (ext_mat (by simpa using! congr(($e).val.val)))⟩
+  have hm (g : G E (1 : n₁ → ℤˣ) × G E (1 : n₂ → ℤˣ)) :
+      HMul.hMul (blockEmb hs g).mat y = HMul.hMul y g.1.mat := mat_blockEmb_mul_inclMatrix hs g
+  have fy {g} : g ∈ i.range ↔ HMul.hMul g.mat y = y := mem_range_blockEmb_iff hs
   let η (d : G E (1 : n → _)) := d.mat * y
   let Φ h := ‖vacuumFn ((scaleIdele E).val • matToVec (η h))‖ ^ 2
   let e g u :=

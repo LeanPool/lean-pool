@@ -298,7 +298,7 @@ private lemma triangle_square
       Bool.false_eq_true, ↓reduceIte, coe_conjForm, inv_mul_cancel, Prod.mk_one_one, formRep_apply,
       u] at K M ⊢
     erw [K, (eq_inv_mul_iff_mul_eq₀ (by simpa using left_ne_zero_of_mul_eq_one (n₁ ..))).2 (M ..)]
-    simp [← mul_assoc]; rfl⟩⟩
+    simp [← mul_assoc, inner_smul_right]; rfl⟩⟩
   apply_rules (transparency := .instances) [CostsSquares.mul _ _ (zero_add 0).le] <;> first
     | exact .of_norm_sq_eq_mul_card_zpow 1 _ 0 (by simp [*, lValueProd, div_pow]; rfl)
     | exact .of_norm_sq_eq_mul_card_zpow 1 1 (-.ofNat _) (by simp [field]; tauto)

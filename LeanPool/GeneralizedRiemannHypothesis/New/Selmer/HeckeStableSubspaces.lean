@@ -35,7 +35,7 @@ twist. -/
 lemma isApt_auxPair (j : D'.LiftIndex) {c} (h : c ∈ D'.goodTupleFamilies) :
   IsApt (D'.auxPair ϑ' j) c ϑ' := have h i := (mem_filter.1
     (mem_piFinset.1 (Finset.mem_map_equiv.1 h) i)).2; by refine ⟨rfl, by bound, ?_, ?_, ((h _).1 ·.2
-    |>.1), (h · |>.2.elim fun w h ↦ ⟨⟨_, w⟩, w.2.2, .inl ⟨D'.card_rowIndex, h⟩⟩), fun i ↦ by
+    |>.1), (h · |>.2.elim fun w h ↦ ⟨⟨_, w⟩, w.property.2, .inl ⟨D'.card_rowIndex, h⟩⟩), fun i ↦ by
     erw [IsRoot.def, ← Units.mul_inv, scaleRoots_eval_mul]
     simp only [map_inv, Units.val_inv_eq_inv_val, inv_pow, inv_inv, mul_eq_zero, inv_eq_zero,
       pow_eq_zero_iff', Units.ne_zero, ne_eq, false_and, false_or]
@@ -47,7 +47,7 @@ lemma isApt_auxPair (j : D'.LiftIndex) {c} (h : c ∈ D'.goodTupleFamilies) :
 U(1) to U(2z), with every label equal to X − 1, is apt for ϑ (`IsApt`). -/
 lemma isApt_rank_one : IsApt (p.lValueData H.1 ϑ).auxPair (fun _ ↦ X - 1) ϑ := by cases id H; refine
   ⟨rfl, ?_, ?_, ?_, by simp [IsLabel, ← C_1, Monic, -map_one, separable_X_sub_C.squarefree],
-  (⟨⟨·, _⟩, (D.chosenEquiv _ 1).2.2, by simp⟩), by simp [twistedLabel,
+  (⟨⟨·, _⟩, (D.chosenEquiv _ 1).property.2, by simp⟩), by simp [twistedLabel,
   ← C_1, *, -map_one, -map_pow, isChosen_chosenPlace
   rfl, by simpa using D.omega_zpow_ne_one j (by grind)]⟩ <;> grind [card_unique]
 

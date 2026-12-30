@@ -158,7 +158,8 @@ lemma reproducing_formula_modKernel [WeilData E] {𝔪 N} [Fact (N ≠ 0)] (hN :
   let T := stdSpace E n'
   refine ((mem_span_range_iff_exists_fun _).1 (mem_span_of_iInf_ker_le_ker (L := fun i ↦ .proj
     (1, i.1.out) ∘ₗ (pairThetaKer S T ..).liftBilin _ ∘ₗ inclusion (p := rapidOfLevel S N)
-    inf_le_left) (K := ⟨⟨(realConv (holMinorsPi s u) ·.1 x), ?_⟩, ?_⟩) fun ψ hψ ↦ ?_)).imp fun a e ψ
+    inf_le_left) (K := ⟨⟨(realConv (holMinorsPi s u) ·.val x), ?_⟩,
+        ?_⟩) fun ψ hψ ↦ ?_)).imp fun a e ψ
     l ↦ by simpa [mul_comm (ψ _)] using! congr($e.symm ⟨ψ, l⟩)
   rotate_left 2
   · have' convolutionZero := congrFun (realConv_eq_zero_of_lift_eq_zero

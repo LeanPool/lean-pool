@@ -43,7 +43,7 @@ lemma IsIwahoriEigen.char_pow_q_sub_one_eq_one y (h : v y.val = 1) : normAbsChar
 
 private lemma local_global_at_norm_generator [Nonempty n] [WeilData E] [EmbeddedNumberField E]
     {r : GalRep ℓ E n} {A : ClosurePlace} (he : IsEigenform f.val P) (hr : Attached P r)
-    {x : (LocField w)ˣ} (hs : Antitone (‖ξ · x |>.1‖)) (hA : IsPlaceOver A w)
+    {x : (LocField w)ˣ} (hs : Antitone (‖ξ · x |>.val‖)) (hA : IsPlaceOver A w)
     (s : decompGroup Gal(Ω/E) A) (hQ : IsFrob A (w.q ^ 1) s.val⁻¹) (hv : v x.val = .exp (-1))
     (G : ∀ y : (LocField w)ˣ, ∃ k : ℤ, -k = (v y.val).log ∧
       ∀ i : Fin (card n), (ξ i x).val ^ k = (ξ i y).val) :
@@ -52,8 +52,8 @@ private lemma local_global_at_norm_generator [Nonempty n] [WeilData E] [Embedded
   have qNe : (w.q : ℂ) ≠ 0 := Nat.cast_ne_zero.2 w.one_lt_q.pos.ne'
   exact isUnitary_localFormRep |> fun b ↦ (H.exists_isExponent b self_mem_cyclicSpan).elim fun u
     ⟨h, o, l⟩ ↦ hasHeckePolyAt_iff_localFormRep.2 ⟨compactMean_mem_levelSpace u, fun
-    j ↦ Multiset.esymm (List.ofFn (ξ · x |>.1)) j / w.q ^ j.choose 2,
-    (Multiset.prod_X_sub_X_eq_sum_esymm (List.ofFn (ξ · x |>.1))).trans (by
+    j ↦ Multiset.esymm (List.ofFn (ξ · x |>.val)) j / w.q ^ j.choose 2,
+    (Multiset.prod_X_sub_X_eq_sum_esymm (List.ofFn (ξ · x |>.val))).trans (by
       simp only [heckePoly, Multiset.coe_card, List.length_ofFn]
       refine Finset.sum_congr rfl fun j _ ↦ ?_
       rw [mul_assoc ((-1 : ℂ) ^ j), mul_comm ((w.q : ℂ) ^ j.choose 2),
@@ -81,7 +81,7 @@ Known result: Local-global compatibility at tame level, away from and at l. -/
 lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
     [EmbeddedNumberField E] {r : GalRep ℓ E n} {A :
   ClosurePlace} (he : IsEigenform f.val P) (hr : Attached P r) (hs : Antitone (‖ξ · (uniformizer
-  w) |>.1‖)) (hA : IsPlaceOver A w) (s : decompGroup _ A) x (k : ℕ) (hQ : IsFrob A (w.q ^ k)
+  w) |>.val‖)) (hA : IsPlaceOver A w) (s : decompGroup _ A) x (k : ℕ) (hQ : IsFrob A (w.q ^ k)
   s.val⁻¹)
   (hx : localArtin Gal(Ω/E) A w x = s) (hv : v x.val = .exp (-k)) : IsFiniteTypeAt r A ∧
   HasJumpsAt r A (jumps κ (card n)) ∧ PolyKillsAt r A s.val (∏ i, (X - C (ιℓ (ξ i x)))) := by
@@ -100,7 +100,7 @@ lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
       forall_mem_range.2
       (commute_coefEnd_linearFrob p W)⟩ (z.2 W).2 (by simp) fun n h ↦ linearFrob_pow p W _ ▸
       linearFrob_mul p c (W.pow _) ▸ by simpa using! ((G n h).2 (c.mul (W.pow _))).2
-  replace hs : Antitone (‖ξ · x |>.1‖) := fun i j c ↦ le_of_pow_le_pow_left₀ w.q_bounds.1.ne'
+  replace hs : Antitone (‖ξ · x |>.val‖) := fun i j c ↦ le_of_pow_le_pow_left₀ w.q_bounds.1.ne'
     (by simp) (by simpa [← norm_pow, by simpa [div_pow, div_eq_iff, ← pow_mul]
     using (H.char_pow_q_sub_one_eq_one (x / uniformizer w ^ k) (by simp [*]))] using
     pow_le_pow_left₀ (by simp) (hs c) _)
@@ -138,7 +138,7 @@ lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
     rw [pow_mul, absNorm_pow_inertiaDeg] at hQ
     simp only [hA.artinAt_eq_of_localArtin_eq hx] at X Y
     obtain ⟨⟨y, o, d⟩, a, b, c⟩ := B.exists_localArtin_eq (g := (stepField μ).fixingSubgroupEquiv
-      ⟨s, (·.2 ⟨s, X⟩)⟩) hQ n, (hS.exists_attached_descent hr' he' he).2.1 hr A
+      ⟨s, (·.property ⟨s, X⟩)⟩) hQ n, (hS.exists_attached_descent hr' he' he).2.1 hr A
     let restrictHom : Gal(Ω/↥(stepField μ)) →* Gal(Ω/E) := AlgEquiv.restrictScalarsHom E
     have normArtin : localArtin Gal(Ω/E) A (u.below E) (localNorm E u y) = s :=
       (B.localArtin_adeleNorm restrictHom (hψ := fun _ _ ↦ rfl)).1 d

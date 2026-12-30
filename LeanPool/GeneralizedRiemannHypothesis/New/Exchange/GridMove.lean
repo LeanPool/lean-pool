@@ -280,7 +280,7 @@ lemma IsTidy.exists_square_move {P} {D : Data P} {ϑ z a b n w} {Λ : GridDatum 
   let G (d : _ → ℂ) := Λ.bind (fun S M ↦ d (y S) * graphKernel χ ε (M.2.fromCols (M.1.submatrix ρ
     τ).toRows₁) (y S) * ψ ((M.1 * S (Q, U)).submatrix (ρ ∘ .inr) (σ ∘ .inr)).trace) t
   have I g (hg : IsAdmissibleFamily g) (k : GL (D.NodeIndex p) (gridModulus ϑ).ResRing) d f :
-    G (d <| (blockGL (g v, reindexGL τ.symm (g U)))⁻¹.1 * · * k.1) (f <| tupleAction g ·) =
+    G (d <| (blockGL (g v, reindexGL τ.symm (g U)))⁻¹.val * · * k.val) (f <| tupleAction g ·) =
     edgeCharProd g (insert (U, R) (insert (v, r) w)) * G d f := by
     erw [(?_ : edgeCharProd .. = _ / _ * _), mul_assoc, ← H.equivariant _ ((hQ g hg).2 k).1]
     · simp only [mul_assoc, LinearMap.coe_comp, Function.comp_apply, hΛ, LinearMap.pi_apply,

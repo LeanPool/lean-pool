@@ -69,8 +69,8 @@ lemma obeyingCocycles.mem_selmerModule [Finite Y] {u : Y → AbsGal D →* Matri
 (`IsConjSelfDual`). If `IsTraceIdeal` holds for u, ℓ^ν, τ, φ, it still holds after
 adding τ_j^{−c}, φ_j^{−c}, with the same variable for both copies of j. -/
 lemma isTraceIdeal_withConjInv (hw : IsNewPlaces ν w τ φ) {S 𝒥 e} (hu : ∀ x, IsConjSelfDual t (u x))
-  (h : IsTraceIdeal (S := S) (L := PadicAlgCl ℓ) 𝒥 (u · · |>.1) (ℓ ^ ν : ↑O) τ φ id e) :
-  IsTraceIdeal 𝒥 (u · · |>.1) (ℓ ^ ν) (withConjInv τ) (withConjInv φ) (·.1) e :=
+  (h : IsTraceIdeal (S := S) (L := PadicAlgCl ℓ) 𝒥 (u · · |>.val) (ℓ ^ ν : ↑O) τ φ id e) :
+  IsTraceIdeal 𝒥 (u · · |>.val) (ℓ ^ ν) (withConjInv τ) (withConjInv φ) (·.1) e :=
   h.imp_right (.imp_right fun k g ↦ (k g).imp_right fun a (j, b) ↦ b.rec (by
   have H h i x : (u x (withConjInv h (j, false) ^ i * g)).val.trace =
       cycInv ℓ _ O (withConjInv h (j,
@@ -106,7 +106,8 @@ lemma sum_blockLoss_le (hc : IsApt V c ϑ) {τ τ' S R} {R' : Y → _} (hT : IsR
   ∑ i, O.normLength (blockLoss (blockRep T i) u (M i)) ≤ 4 * card r * D.f * loss D ℓ := by
   let := Fintype.ofFinite Y
   have he v := (localChart ℓ D.E v).inducesPlace.2
-  filter_upwards [Eventually.all (block_defect_le_at_place hT.2 <| he ·)] with O h T _ u M hπ Z Y H
+  filter_upwards [Eventually.all (block_defect_le_at_place hT.toIsRowType <| he ·)] with O h T _ u M
+      hπ Z Y H
   simp_rw [blockLoss, obeying_crysRels]
   let L H i := matrixLattice ((blockRep (t := t) T i).comp (Subgroup.subtype H))
   let f := .funCongrLeft O O coordinateEquivalence ≪≫ₗ .piCurry _ fun _ _ ↦ _
@@ -126,7 +127,8 @@ lemma sum_blockLoss_le (hc : IsApt V c ϑ) {τ τ' S R} {R' : Y → _} (hT : IsR
       isTameType_of_roots (by grw [H.1, hc.rank_le.1, hT.t_le]) (H.2.1 · · |>.2.2) fun _ _ ↦
       ⟨⟨k, b⟩, fun _ N ↦ ⟨_, (H.2.2 N).1, by simpa [eval_multiset_prod]⟩⟩) (by simp [·,
     funext_iff])) (fun g a this ↦ exists_jump_of_jointly_injective (S v · |>.isPotCrys) (.proj · ∘ₗ
-    f.1) (hf _) (by simp [← funext_iff, ← Pi.zero_def]) (surjInv_eq coeffEmb_surjective g ▸
+    f.toLinearMap) (hf _) (by simp [← funext_iff,
+                                ← Pi.zero_def]) (surjInv_eq coeffEmb_surjective g ▸
     ((hu v π).1 ..).trans_ne (by
     simpa))) (Option.rec (H v ▸ inClass_of_isLatticeIn v hT.toIsColumn hT Y).1
     fun c _ _ ↦ by rw [hasJumps_of_cyclotomicGp_zpow _ (tateTwist_smul _), finrank_pi]; simp!)
@@ -199,7 +201,7 @@ private lemma traceIdeal_of_column_lattices (O' : CoeffRing ℓ)
     (F : Y → Matrix n n O' →ₐ[O'] Matrix n n (PadicAlgCl ℓ))
     (f : ∀ x g, F x (u' x g) = (u x g).val)
     (tr : ∀ x A, (F x A).trace = A.trace.val)
-    (traceIdeal : IsTraceIdeal 𝒥 (u · · |>.1) (ℓ ^ ν)
+    (traceIdeal : IsTraceIdeal 𝒥 (u · · |>.val) (ℓ ^ ν)
       (withConjInv τ) (withConjInv φ) Prod.fst η) :
     IsTraceIdeal 𝒥 (u' · ·) (ℓ ^ ν) (withConjInv τ) (withConjInv φ) Prod.fst η := by
   simpa [IsTraceIdeal, ↓(hL _).charpoly_eq_map, ← f, aeval_algHom_apply (F _), ← map_mul, sub_mul,
@@ -216,7 +218,7 @@ private lemma traceIdeal_of_tied_columns (O' : CoeffRing ℓ)
     (hε : ∀ j, (η j).map (algebraMap (↑O') (PadicAlgCl ℓ)) = (e j).map (intQpBar ℓ).subtype)
     {place : K → FinPlace D.E} (places : IsNewPlaces ν place τ φ)
     (conjugateDual : ∀ x, IsConjSelfDual t (u x))
-    (traceIdeal : IsTraceIdeal 𝒥 (u · · |>.1) (ℓ ^ ν) τ φ id e) :
+    (traceIdeal : IsTraceIdeal 𝒥 (u · · |>.val) (ℓ ^ ν) τ φ id e) :
     let scalars : Subalgebra O' (Y → MvPolynomial K (PadicAlgCl ℓ)) :=
       ⟨S.toSubsemiring, fun x ↦ S.algebraMap_mem' ⟨x, norm_le_one _⟩⟩
     IsTraceIdeal (S := scalars) 𝒥 (u' · ·) (ℓ ^ ν) (withConjInv τ) (withConjInv φ) Prod.fst η := by
@@ -240,7 +242,7 @@ private lemma exists_column_block_lattice (O' : CoeffRing ℓ) (x : Y) {d : ℕ}
       ∀ g, v g = reindex coordinates coordinates (blockDiagonal' (blockRep T · g)) := by
   let Φ R [CommRing R] :=
     (reindexAlgEquiv R R coordinates).toAlgHom.comp blockDiagonalAlgHom
-  let ρ := MonoidHom.pi (O'.val.val.mapMatrix.1.1.comp <| blockRep (t := d) T ·)
+  let ρ := MonoidHom.pi (O'.val.val.mapMatrix.toRingHom.toMonoidHom.comp <| blockRep (t := d) T ·)
   obtain ⟨Z, c⟩ := nondegenerate.exists_conj_of_trace_eq ρ (Φ _) (fun y _ H ↦ by
     ext (_ | e) a b
     · have entry := congrFun₂ (LinearMap.congr_fun
@@ -270,7 +272,8 @@ lemma ribet_columns (hc : IsApt V c ϑ) {J' ψ Q} (hq : IsAuxTwist (badPlaces D 
   ψ g *
   (R x g).val.trace + ∑ e ∈ range V.rankDiff, cycInv ℓ _ _ g ^ e) {𝒥 e} (h𝒥 : IsTraceIdeal (S :=
   S) 𝒥
-  (u · · |>.1) (ℓ ^ ν) τ φ id e) (he' : ∀ j, (e j).eval 1 = 1) π θ : ∃ d, IsRibetElement 𝒥 (fun x ↦
+  (u · · |>.val) (ℓ ^ ν) τ φ id e) (he' : ∀ j, (e j).eval 1 = 1) π θ : ∃ d, IsRibetElement 𝒥
+      (fun x ↦
   ((ribetNormaliser (γ π) a (y π) (ℓ ^ (m₀ + D.h₂ * h)) θ).linearCombination (intQpBar ℓ) fun g ↦
   (u x g).val - 1).det) π d ∧ @ellVal ℓ _ (D.chosenGroupOrder ^ 3 * d) ≤ card r *
       rowBudget D ℓ := by
@@ -286,7 +289,7 @@ lemma ribet_columns (hc : IsApt V c ϑ) {J' ψ Q} (hq : IsAuxTwist (badPlaces D 
     equivOfCardEq (by simp! [V.rank_lt.le])
   let z := σ ⊕ᵥ fun v : hG.toFinset ↦ v.val.isPlaceOver_placeOver.tameGenerator
   have N : IsNewPlaces 0 (_ ⊕ᵥ _) z 1 :=
-    Sum.rec hq.1 (⟨hG.mem_toFinset.1 ·.2 |>.2, map_one _, _, _, rfl⟩)
+    Sum.rec hq.1 (⟨hG.mem_toFinset.1 ·.property |>.2, map_one _, _, _, rfl⟩)
   have M k {S} h : withConjInv z k ∈ inertiaAbove S := (N k.1).2.2.elim fun _ ⟨a, e⟩ ↦
     idOrConjInv_mem_inertiaAbove a (e ▸ a.tameGenerator.property) h _
   let extra : Set (FinPlace D.E) := Set.range
@@ -346,7 +349,8 @@ lemma ribet_columns (hc : IsApt V c ϑ) {J' ψ Q} (hq : IsAuxTwist (badPlaces D 
     ⟨S.toSubsemiring, fun x ↦ S.algebraMap_mem' ⟨x, norm_le_one _⟩⟩
   have traceLattices : IsTraceIdeal (S := traceScalars) 𝒥 (u' · ·) (ℓ ^ ν)
       (withConjInv τ) (withConjInv φ) Prod.fst η :=
-    traceIdeal_of_tied_columns O' u' hL F f tr η e hε tri.isNewPlaces (hu · |>.1.1.1) h𝒥
+    traceIdeal_of_tied_columns O' u' hL F f tr η e hε tri.isNewPlaces
+        (hu · |>.1.toIsColumn.toIsConjSelfDual) h𝒥
   let determinant (x : Y) := (Finsupp.linearCombination (intQpBar ℓ)
     (fun g : AbsGal D ↦ (u x g).val - 1)
     (ribetNormaliser (γ π) a (y π) (ℓ ^ (m₀ + D.h₂ * h)) θ)).det
@@ -410,7 +414,8 @@ lemma ribet_columns (hc : IsApt V c ϑ) {J' ψ Q} (hq : IsAuxTwist (badPlaces D 
     O'.normLength (blockLoss (blockRep (T π) i) u' (i.elim m₀ fun _ ↦ ν))
   have blockBound : ∑ i, defects i ≤ 4 * card r * D.f * loss D ℓ :=
     l _ u' (·.elim m₀ fun _ ↦ ν) (hB _ _) hL (hl π) fun v ↦
-      MonoidHom.ext (p1 <| hψ.eq_one_of_mem_decompGroup v.property v.val.isPlaceOver_placeOver ·.2)
+      MonoidHom.ext (p1 <| hψ.eq_one_of_mem_decompGroup v.property v.val.isPlaceOver_placeOver
+          ·.property)
   have countBound : #hG.toFinset ≤ 4 * D.f := card_le_of_subset_placesAboveG D (by simp)
   have hVal : (h : ℝ≥0∞) ≤ padicValNat ℓ D.chosenGroupOrder := by exact_mod_cast hh
   have vBound : (padicValNat ℓ D.chosenGroupOrder : ℝ≥0∞) ≤ crudeUnit ℓ D := by simp [crudeUnit]

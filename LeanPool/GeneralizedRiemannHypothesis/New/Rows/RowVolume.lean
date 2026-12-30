@@ -78,7 +78,7 @@ lemma Data.volume_iota_eq_prod_liftVolume : ∃ c, D.CostsSquares (D.m * D.m) c 
   obtain ⟨A, n, C, p, e, e'⟩ := Data.exists_row_heckeOperators D
   choose _ k _ t K using (exists_isTriangle ..).choose_spec.inner_weightedChain_eq rfl (fun ϑ i ↦
     C i • D.heckeOnGood _ _)
-    (fun i h ϑ x ↦ (e ϑ i h x ·.1 |>.trans (inner_smul_right ..).symm)) _ _ (zero_add _)
+    (fun i h ϑ x ↦ (e ϑ i h x ·.val |>.trans (inner_smul_right ..).symm)) _ _ (zero_add _)
   refine D.stdLevelIndex_lastResLevel_eq.elim fun γ ⟨l, H⟩ ↦
     ⟨_, k.mul (.of_norm_sq_eq_mul_card_zpow (c := fun ϑ ↦ (∏ i : Fin D.m, C i /
     A i.succ) * Nat.card (WeylIndex (D.Y D.m) D.columnsY) * γ * Nat.card (D.𝔪 ϑ 0).ResRing ^ l) 0 _

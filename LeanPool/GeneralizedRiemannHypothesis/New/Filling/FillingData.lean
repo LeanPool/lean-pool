@@ -69,6 +69,11 @@ noncomputable instance Data.unitarySignFrameY : Frame _ (D.signsY 0 ·) := Nonem
     ⟨(.mkOfMulEqOne _ _ (b rfl))⁻¹, by convert! a; simp [← ext_iff, gradedGram,
     Shape.besselIndexEquiv, splitGram, middleGram, Fin.rev]; lia⟩ ⟨b rfl, Units.inv_mul _⟩⟩
 
+open scoped ComplexOrder in
+private lemma exists_isUnit_eq_star_mul_self {n : Type*} [Fintype n] [DecidableEq n]
+    {M : Matrix n n ℂ} (hM : M.PosDef) : ∃ B : Matrix n n ℂ, IsUnit B ∧ M = star B * B :=
+  CStarAlgebra.isStrictlyPositive_iff_eq_star_mul_self.mp hM.isStrictlyPositive
+
 /-- For every infinite place v there is a Bessel system on G₁ with the formal degree and the
 reproducing property of the parameter ς(v) (doubled: `Data.paramW` v) and the U(X₀)-type with column
 numbers `Data.κ` v, in the sense of `Filling.IsBessel`.
@@ -89,9 +94,8 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
     diagramWeight_apply, sum_eq_ite 1, Pi.zero_apply] at * <;> grind [κ, (h ()).1, decrPosition]
   obtain ⟨d1, ⟨p, q⟩, ⟨_, ⟨B, rfl⟩, hG⟩, K, ⟨dq⟩, _, _, x, hR, T⟩ := _root_.GRH.formalDegree_pos hg,
     exists_equiv_decrPosition (h ()).1,
-    CStarAlgebra.isStrictlyPositive_iff_eq_star_mul_self.1 (weylGram_posDef.isStrictlyPositive
-    (n := WeylIndex D.shape.κ w)), isIdempotentKernel_psiInFrame (p :=
-    D.unitarySignFrameY.toSignFrame) hg,
+    exists_isUnit_eq_star_mul_self (weylGram_posDef (n := D.shape.κ) (κ := w)),
+    isIdempotentKernel_psiInFrame (p := D.unitarySignFrameY.toSignFrame) hg,
     Orbital.harish_chandra_degree_and_orbital (hg.mono D.le_of_hasLogBound),
     D.shape.besselGraphMeasure_isMulRightInvariant, D.shape.besselGraphMeasure_finiteOnCompacts,
     ((D.exists_isSteep false).choose_spec v).exists_isTwoFactor_besselPairHom (b :=

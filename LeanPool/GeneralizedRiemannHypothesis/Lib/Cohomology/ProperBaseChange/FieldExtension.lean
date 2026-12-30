@@ -58,19 +58,24 @@ lemma IsProperOver.isCohomEquiv_field_extension {a b} {φ : S ⟶ T} (e : a ≫ 
     (f := .adjoin_of_finite (R := S) t.finite_toSet) bot_ne_top).choose
   let b t : fibreProd s (reprMap a) ⟶ _ :=
     (baseChangeFunctor s).map ((Under.map a).map (β t).toUnder).op
-  refine (h.isCohomContinuous.isFilteredColimit_adjoin s T a n).imp (fun p ↦ .of_ker _ fun x g ↦
-    (p ∅ _ ((map_comp _ (baseChangeTransition s _ rfl) _).symm.trans g)).elim fun t ⟨_,
-    e⟩ ↦ by simpa [HV.map] using! map_eq_zero_of_factors (by ext; exact baseChangeOf.ext rfl (
-    congrArg _ <| (β t).commutes' ·) : b t ≫ _ = 𝟙 _) ((map_comp ..).trans e))
-    (· · |>.elim fun t ⟨x, e⟩ ↦
-    .elim (image_subset_nonunits_valuationSubring (A := (adjoin ..).toSubring) _
-    (ker_ne_top (β t))) fun V W ↦ let i := ofHom (R := adjoin S _) (Subring.inclusion W.1)
-    ⟨map _ (b t) n x, e ▸ (map_comp (baseChangeTransition s (ofHom V.subtype) rfl)
+  have hc := h.isCohomContinuous.isFilteredColimit_adjoin (Λ := ⟨ZMod ℓ⟩) s T a n
+  refine hc.imp ?_ ?_
+  · intro p
+    exact Function.Injective.of_ker _ fun x g ↦
+      (p ∅ _ ((map_comp _ (baseChangeTransition s _ rfl) _).symm.trans g)).elim fun t ⟨_,
+      e⟩ ↦ by simpa [HV.map] using! map_eq_zero_of_factors (by ext; exact baseChangeOf.ext rfl (
+      congrArg _ <| (β t).commutes' ·) : b t ≫ _ = 𝟙 _) ((map_comp ..).trans e)
+  · intro p x
+    obtain ⟨t, x, e⟩ := p x
+    obtain ⟨V, hV, hnon⟩ := image_subset_nonunits_valuationSubring
+      (A := (adjoin ..).toSubring) _ (ker_ne_top (β t).toRingHom)
+    let i := ofHom (R := adjoin S _) (Subring.inclusion hV)
+    refine ⟨map _ (b t) n x, e ▸ (map_comp (baseChangeTransition s (ofHom V.subtype) rfl)
       (baseChangeTransition s (ofHom (algebraMap S _) ≫ i) rfl) _).trans ((congrArg _
-      (h.injective_map_residue u ?_)).trans (map_comp _ (baseChangeTransition s i rfl) x).symm)⟩)
-  repeat erw [← map_comp]
-  congr 2 with; exact baseChangeOf.ext rfl fun _ ↦ congrArg _ (Ideal.Quotient.eq.2 (
-    V.coe_mem_nonunits_iff.1 (W.2 ⟨_, (sub_mem_ker_iff _).2 ((β t).commutes' _), rfl⟩)))
+      (h.injective_map_residue u ?_)).trans (map_comp _ (baseChangeTransition s i rfl) x).symm)⟩
+    repeat erw [← map_comp]
+    congr 2 with; exact baseChangeOf.ext rfl fun _ ↦ congrArg _ (Ideal.Quotient.eq.2 (
+      V.coe_mem_nonunits_iff.1 (hnon ⟨_, (sub_mem_ker_iff _).2 ((β t).commutes' _), rfl⟩)))
 
 /-- Let W be proper over R, ℓ invertible in R, T a test R-algebra, x ∈ H^n(W_T, ℤ/ℓ). The primes
 P of T with x zero on the fibre over κ(P) form an open set; if it is all of Spec T, then x =

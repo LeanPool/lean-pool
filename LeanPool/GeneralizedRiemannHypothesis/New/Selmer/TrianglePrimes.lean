@@ -87,7 +87,7 @@ private lemma exists_triangle_law_family {ℓ E} [ThePrime ℓ] [Field E]
     choose h₁ hz _ _ h₃ _ using (SetCoe.forall' (s := .Iio j)).1 p
     -- the next relation `r`, and a point `u` where the earlier ones vanish and it does not
     let B := Module.finBasis ℤ (H.map (.funLeft _ _ fun i : I j ↦ (↑j.1, (f i).2.2)))
-    choose v hv hb using (B · |>.2); choose y hy k using id hv
+    choose v hv hb using (B · |>.property); choose y hy k using id hv
     choose _ T₀ r hk w U hw using exists_isLaw j.1 hν hf (I := I j) (.trans
       (Submodule.finrank_le _) (by simp)) (h₁ ·) (.of_lt_imp_ne (by simp +contextual [h₃])) y
     have n : (·.2 w |>.cast) ∈ H := ⟨w, by simpa⟩

@@ -122,10 +122,11 @@ lemma exists_isotypic_of_isSphericalOff {P} (h : IsSphericalOff S f.val P) : ∃
     _ ↦ a.out.mp (.mono b (by bound)), t, by tauto⟩, (eventually_notMem_star_notMem 1 S).mono
     (by simp_all [eigenformsAt, -mem_levelSpace])
 
-lemma Isotypic.iSupIndep_val {s : Set (Isotypic V κ)} : iSupIndep (·.1.1 : s → _) :=
+lemma Isotypic.iSupIndep_val {s : Set (Isotypic V κ)} : iSupIndep (·.val.val : s → _) :=
   let I := iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero; (I _).2 fun s v h ↦ (I _).1 (.comp (.iInf _
-  fun w : Subtype _ ↦ .iInf _ (heckeSplit (V.formTranslation κ) w.2.1 · |>.eigenspaces_iSupIndep))
-    (f := (·.1.heckeEigenvalues ·.1)) fun x y e ↦
+  fun w : Subtype _ ↦ .iInf _ (heckeSplit (V.formTranslation κ) w.property.1 ·
+      |>.eigenspaces_iSupIndep))
+    (f := (·.val.heckeEigenvalues ·.val)) fun x y e ↦
     x.ext (x.val.ext (ext fun _ ↦ (mem_iff_eventually.iff mem_iff_eventually).2 (eventually_congr
   ((s.eventually_all.2 (mem_iff_eventually.1 ∘ h ·)).mono fun w h ↦ congr(_ ∈ $(iInf_congr
     (congrFun e ⟨w, And.intro · h⟩ ▸ rfl)))))))) s v (by simp_all [eigenformsAt])

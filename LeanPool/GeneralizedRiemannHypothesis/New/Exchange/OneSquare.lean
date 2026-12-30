@@ -115,7 +115,7 @@ lemma one_square {k₁ k₂ d k Φ₁ Φ₂ k' Φ₁' Φ₂' I} {a b ν 𝔪 χ 
       (pairTheta_decay_of_onto _ A (rankTwist (ν j.2.1)⁻¹ (n₁ ⊕ n₂)) 1
         (evalAt _) (𝔪 j.2.1).disjoint_places_star ((𝔪 _).isSchwartzBruhat_liftFn
         (Pi.single j.2.2.val 1 ∘ vecToMat)) (fun _ c ↦ (isPrimitiveMatrix_of_liftFn_ne_zero _ (by
-        simpa using fun _ ↦ (· ▸ j.2.2.2)) (ht _).1.some.property c).2.imp (by tauto)) 0)
+        simpa using fun _ ↦ (· ▸ j.2.2.property)) (ht _).1.some.property c).2.imp (by tauto)) 0)
   choose N D hi hF using kernelBounds
   obtain ⟨⟨P, hP⟩, hp, S⟩ := exists_tendsto_weightedNorm h₀, (hi · _ <|
     weightedNorm_polyVector_ne_top _ ·), mem_rename_range_mul _ _
