@@ -144,10 +144,11 @@ theorem Matrix.includeBlock_apply_block {R k : Type*} [CommSemiring R] [Decidabl
     {s : k → Type*} {i : k} (x : Matrix (s i) (s i) R) (j : k) :
     (Matrix.includeBlock x : PiMat R k s) j =
       dite (i = j) (fun h => Eq.mp (by rw [h]) x) fun _ => 0 := by
-  ext a b
-  simp only [Matrix.includeBlock, LinearMap.coe_single, Pi.single, Function.update, eq_comm,
-    Pi.zero_apply]
-  split_ifs with h <;> aesop
+  simp only [Matrix.includeBlock, LinearMap.coe_single]
+  by_cases h : i = j
+  · subst h
+    simp only [Pi.single_eq_same, dite_true, eq_mp_eq_cast, cast_eq]
+  · rw [Pi.single_eq_of_ne (Ne.symm h), dite_eq_right h]
 
 theorem EuclideanSpace.sum_apply {n : Type*} {𝕜 : Type*} [RCLike 𝕜]
   {ι : Type*} (s : Finset ι)
