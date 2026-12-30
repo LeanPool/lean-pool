@@ -124,6 +124,28 @@ def test_retention_preserves_other_cache_kinds_platforms_and_prs() -> None:
     assert obsolete_caches(caches, "LeanPoolBuild-v1-Linux-current") == [0]
 
 
+def test_an_image_does_not_retire_the_last_archive_of_the_old_format() -> None:
+    """The exposition check still restores it; losing it would rebuild the pool."""
+    keys = [
+        ("LeanPoolBuild-v1-Linux-a", "2026-12-29T01:00:00Z"),
+        ("LeanPoolBuild-v1-Linux-b", "2026-12-29T02:00:00Z"),
+        ("LeanPoolBuild-v2-Linux-b", "2026-12-29T03:00:00Z"),
+        ("LeanPoolBuild-v2-Linux-c", "2026-12-29T04:00:00Z"),
+    ]
+    caches = [
+        {
+            "id": index,
+            "key": key,
+            "ref": "refs/heads/main",
+            "created_at": created,
+            "size_in_bytes": 1024,
+        }
+        for index, (key, created) in enumerate(keys)
+    ]
+    assert obsolete_main_caches(caches) == [0, 2]
+    assert obsolete_caches(caches, "LeanPoolBuild-v2-Linux-c") == [2]
+
+
 def test_prune_reads_all_pages_and_only_deletes_obsolete_main_entries(
     monkeypatch,
 ) -> None:
@@ -161,6 +183,45 @@ def test_prune_reads_all_pages_and_only_deletes_obsolete_main_entries(
     assert calls == [
         ["gh", "api", "--method", "DELETE", "repos/owner/repo/actions/caches/7"]
     ]
+
+
+def test_pruning_deletes_the_image_that_a_removed_entry_named(monkeypatch) -> None:
+    """The entry is a few bytes; the artifact it names is the 34 GB file."""
+    builds = [
+        {
+            "id": index,
+            "key": f"LeanPoolBuild-v2-Linux-pins-{revision}",
+            "ref": "refs/heads/main",
+        }
+        for index, revision in ((1, "old"), (2, "new"))
+    ]
+    listings = {
+        "repos/owner/repo/actions/caches?per_page=100": {"actions_caches": builds},
+        "repos/owner/repo/actions/artifacts?per_page=100"
+        "&name=LeanPoolBuild-v2-Linux-pins-old": {
+            "artifacts": [{"id": 71}, {"id": 72}]
+        },
+    }
+    monkeypatch.setattr(
+        subprocess,
+        "check_output",
+        lambda command, **kwargs: json.dumps([listings[command[-1]]]),
+    )
+    deleted = []
+    monkeypatch.setattr(
+        subprocess, "run", lambda command, **kwargs: deleted.append(command[-1])
+    )
+    prune_cache("owner/repo", "LeanPoolBuild-v2-Linux-pins-new")
+    assert deleted == [
+        "repos/owner/repo/actions/caches/1",
+        "repos/owner/repo/actions/artifacts/71",
+        "repos/owner/repo/actions/artifacts/72",
+    ]
+    # A second entry with the same key still names the artifact.
+    builds.append({**builds[0], "id": 3, "ref": "refs/heads/other"})
+    deleted.clear()
+    prune_cache("owner/repo", "LeanPoolBuild-v2-Linux-pins-new")
+    assert deleted == ["repos/owner/repo/actions/caches/1"]
 
 
 def test_failed_or_missing_replacement_preserves_previous_copy() -> None:

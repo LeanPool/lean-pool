@@ -31,11 +31,9 @@ jobs:
         echo "revision=$revision" >> "$GITHUB_OUTPUT"
     - name: Look up the exact pool build
       id: exact-pool-build
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      uses: ./.github/actions/restore-pool-build
       with:
-        path: .lake/build
-        key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml')
-          }}-${{ steps.identity.outputs.revision }}
+        revision: ${{ steps.identity.outputs.revision }}
         lookup-only: true
     # The build jobs can use their full budgets even if this wait runs to its limit.
     - name: Wait for main to save this commit's pool build
@@ -140,13 +138,9 @@ jobs:
       uses: ./.github/actions/free-disk-space
     - name: Restore pool build
       id: pool-build
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      uses: ./.github/actions/restore-pool-build
       with:
-        path: .lake/build
-        key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml')
-          }}-${{ needs.prepare.outputs.build_revision }}
-        restore-keys: |
-          LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+        revision: ${{ needs.prepare.outputs.build_revision }}
     - name: Restore Lean dependencies
       id: dependency-cache
       uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
@@ -532,6 +526,12 @@ jobs:
       # Deploy Pages sets page_url before its polling has confirmed publication.
       url: ${{ steps.deployment.outcome == 'success' && steps.deployment.outputs.page_url || '' }}
     steps:
+    # Before the downloads: a checkout empties the workspace.
+    - name: Checkout the size check
+      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      with:
+        persist-credentials: false
+        sparse-checkout: python/lean_pool
     - name: Download documentation artifact
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
@@ -561,11 +561,16 @@ jobs:
         mkdir -p site/deployments
         printf '%s\n' "$GITHUB_SHA" > "site/deployments/${GITHUB_SHA}.txt"
         test "$(cat site/SOURCE_SHA)" = "$GITHUB_SHA"
+    - name: Check site size
+      run: PYTHONPATH=python python3 -m lean_pool.pages_site --site site
     - name: Configure Pages
       uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
     - name: Upload Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
+        # A re-run keeps the artifacts of earlier attempts, and Deploy Pages
+        # refuses a name that two artifacts share.
+        name: github-pages-${{ github.run_attempt }}
         path: site
     - name: Recheck deployment freshness
       id: final-freshness
@@ -576,6 +581,8 @@ jobs:
       id: deployment
       if: steps.final-freshness.outputs.deploy == 'true'
       uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128
+      with:
+        artifact_name: github-pages-${{ github.run_attempt }}
     - name: Verify deployed site
       if: steps.final-freshness.outputs.deploy == 'true'
       env:

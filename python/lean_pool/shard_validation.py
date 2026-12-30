@@ -25,7 +25,8 @@ def validate_shard(root: Path, cache: ValidationCache) -> bool:
     failed = lint_pool(root, cache)
     for error in failed:
         print(error)
-    errors = _check_projects(root, cache) + _cached_pool_audits(root, cache)
+    errors = _check_projects(root, cache)
+    errors += _cached_pool_audits(root, cache)
     for error in errors:
         print(error.format(root))
     cache.save()
