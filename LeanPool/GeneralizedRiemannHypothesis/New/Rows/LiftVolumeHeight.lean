@@ -102,7 +102,7 @@ lemma norm_det_compressedGramOp_arch_le (e : L = (D.goodLift ϑ j).range) (S : �
     simp [compressedGramOp, ← adjoint_inner_right gl _ z, ← le_div_iff₀', inner_smul_right]
   conv at S =>
     simp [compressedGramOp, ← adjoint_inner_right gl _ z, ← le_div_iff₀']
-  grw [show σ (inner ..) = ∑ i, weylNormSq (σ <| ζ i ·) by simp [ζ, inner, PiLp.inner_apply,
+  grw [show σ (inner ..) = ∑ i, weylNormSq (σ <| ζ i ·) by simp [ζ, inner,
     coe_weylNormSq, dotProduct, mulVec, mul_comm (conj _)], norm_map_inner_le,
     normSqAt_starProjection_le _ hw t
     D.isCentralProj_e₀ (e ▸ D.range_goodLift_le fun _ _ a _ k m ↦ ⟨D.range_tupleIdem_le k m,
