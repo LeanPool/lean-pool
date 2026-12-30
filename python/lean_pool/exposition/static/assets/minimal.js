@@ -712,7 +712,8 @@
     var refs = [];
     for (var t = 0; t < top.length; t++) {
       text += top[t].text;
-      if (top[t].refs) refs = refs.concat(top[t].refs);
+      var chunkRefs = top[t].refs || [];
+      for (var r = 0; r < chunkRefs.length; r++) refs.push(chunkRefs[r]);
     }
     return { text: text, refs: refs };
   }
@@ -848,12 +849,23 @@
     var target = decls[targetId];
     var importList = externalImports(shard, info.moduleSet);
 
-    // Candidate reference ids for a list of identifier tokens.
+    // Candidate reference ids for a list of identifier tokens. The prefixes
+    // only grow, so a token names the same ids until the next one is added.
+    var resolved = new Map();
+    var resolvedPrefixes = 0;
     function referenceIds(tokens, activePrefixes) {
+      if (activePrefixes.length !== resolvedPrefixes) {
+        resolved.clear();
+        resolvedPrefixes = activePrefixes.length;
+      }
       var refs = [];
       for (var t = 0; t < tokens.length; t++) {
         if (boundVars[tokens[t]]) continue;
-        refs = refs.concat(resolveToken(tokens[t], names, activePrefixes));
+        if (!resolved.has(tokens[t])) {
+          resolved.set(
+            tokens[t], resolveToken(tokens[t], names, activePrefixes));
+        }
+        refs = refs.concat(resolved.get(tokens[t]));
       }
       return refs;
     }
@@ -927,9 +939,16 @@
     // Per-module tagged chunks (port of assembleTarget's items loop).
     // activePrefixes accumulates across modules and is never popped — an
     // over-approximation of scope used only for name resolution ("" is
-    // LML's Name.anonymous root).
+    // LML's Name.anonymous root). Every token is tried with every prefix, and
+    // modules repeat each other's namespaces, so each is listed once.
     var items = [];
     var activePrefixes = [""];
+    var prefixSeen = { "": true };
+    function addPrefix(prefix) {
+      if (prefixSeen[prefix] === true) return;
+      prefixSeen[prefix] = true;
+      activePrefixes.push(prefix);
+    }
     var emittedModules = 0;
     for (i = 0; i < order.length; i++) {
       var moduleIndex = order[i];
@@ -971,8 +990,8 @@
           // component so every scope has a self-contained open/close pair
           // no matter which inner scopes stripEmptyScopes later drops.
           if (entry.ns) {
-            activePrefixes.push(entry.ns);
-            if (entry.q && entry.q !== entry.ns) activePrefixes.push(entry.q);
+            addPrefix(entry.ns);
+            if (entry.q && entry.q !== entry.ns) addPrefix(entry.q);
             var nsComponents = entry.ns.split(".");
             for (var nc = 0; nc < nsComponents.length; nc++) {
               scopeStack.push({ section: false, name: nsComponents[nc] });
@@ -984,7 +1003,7 @@
               .filter(function (fr) { return !fr.section && fr.name; })
               .map(function (fr) { return fr.name; })
               .join(".");
-            if (nestingJoin !== entry.ns) activePrefixes.push(nestingJoin);
+            if (nestingJoin !== entry.ns) addPrefix(nestingJoin);
           } else {
             scopeStack.push({ section: false, name: null });
             items.push({ tag: "openNamespace",
@@ -1041,7 +1060,7 @@
           // over-approximation, as in LML: only exact-name matches use it).
           var tokens = effective.replace(/\n/g, " ").split(" ");
           for (var t = 0; t < tokens.length; t++) {
-            if (tokens[t] !== "") activePrefixes.push(tokens[t]);
+            if (tokens[t] !== "") addPrefix(tokens[t]);
           }
           // `open NS hiding a b` / `renaming a -> b` name declarations that
           // must exist: resolve and pull them like binder references.
