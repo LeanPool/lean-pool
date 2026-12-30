@@ -7,12 +7,13 @@ name: Lean Action CI
 # - `skip`: a change that no step below reads, such as documentation, another
 #   workflow or the review tooling. It still reports the protected
 #   `Build project` check, in the two minutes that planning takes.
-# - `projects`: the common case, a PR that adds or edits a project or three.
-#   It compiles and checks those projects, and all that import them, without
-#   restoring the pool build. The merge queue still checks the whole pool.
+# - `projects`: the common case, a PR or queue group that adds or edits a
+#   project or three. It compiles and checks those projects, and all that
+#   import them, without restoring the pool build. The other projects passed
+#   on main with the same inputs; main's run after the merge checks them all.
 # - `single`: the classic one-job pipeline, on top of the restored pool build.
 #   For small changes whose projects would take long to compile again, and for
-#   the merge queue and main.
+#   main.
 # - `rebase`: reuse an earlier green PR build after the automatic merge of
 #   independent pool content, then build the combined root and check metadata.
 # - `sharded`: for the runs that take hours serially (cold cache,
@@ -50,6 +51,7 @@ on:
       - 'python/lean_pool/build_time_limits.py'
       - 'python/lean_pool/quality.py'
       - 'python/lean_pool/challenges.py'
+      - 'python/lean_pool/main_status.py'
       - 'python/lean_pool/registry.py'
       - 'python/lean_pool/indexes.py'
       - 'python/lean_pool/queue_build.py'
@@ -158,7 +160,7 @@ jobs:
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
           base_revision=$(PYTHONPATH=python python3 -m lean_pool.ci_cache revision --ref "$BASE_REF")
           echo "base_revision=$base_revision" >> "$GITHUB_OUTPUT"
-          if [ "$GITHUB_EVENT_NAME" = pull_request ] &&
+          if [[ "$GITHUB_EVENT_NAME" =~ ^(pull_request|merge_group)$ ]] &&
              ! git diff --quiet "$BASE_REF"...HEAD -- LeanPool/; then
             echo "project-inputs=true" >> "$GITHUB_OUTPUT"
           fi
@@ -171,7 +173,9 @@ jobs:
       - name: Identify the checkers
         id: checkers
         env:
+          GH_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
           revision=$(PYTHONPATH=python python3 -m lean_pool.validation_cache checkers)
@@ -181,6 +185,11 @@ jobs:
           receipts_base="$BASE_SHA"
           if [ -n "$BASE_SHA" ]; then
             receipts_base=$(git merge-base origin/main HEAD || echo "$BASE_SHA")
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            # A newer push replaces a waiting run, so this run may be the first
+            # for several merges. It picks up the results of all of them.
+            receipts_base=$(PYTHONPATH=python python3 -m lean_pool.main_status last-passed) \
+              || receipts_base="$BEFORE_SHA"
           fi
           echo "receipts_base=$receipts_base" >> "$GITHUB_OUTPUT"
 
@@ -204,16 +213,17 @@ jobs:
           PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts
           --event "$BUILD_EVENT" --head "$BUILD_HEAD"
 
-      - name: Reuse successful queued PR validation
-        if: github.event_name == 'merge_group'
+      - name: Reuse successful queued validation
+        if: github.event_name == 'merge_group' || github.event_name == 'push'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          BUILD_EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ steps.checkers.outputs.receipts_base }}
-          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+          HEAD_SHA: ${{ github.sha }}
         run: >-
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
-          --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
+          --event "$BUILD_EVENT" --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
 
       # A cold build cache is when whole-pool sharding pays off most.
       - name: Check for a warm build cache
@@ -300,8 +310,16 @@ jobs:
           echo "dependency_tests=$dependency_tests" >> "$GITHUB_OUTPUT"
           cold=false
           if [ -z "$CACHE_MATCHED" ]; then cold=true; fi
+          # A queue group may check its own projects alone only while main's
+          # last check of the whole pool stands.
+          main_passed=false
+          if [ "$EVENT_NAME" = merge_group ] \
+             && PYTHONPATH=python python3 -m lean_pool.main_status passed; then
+            main_passed=true
+          fi
           plan=$(CHANGED_FILES_PATH="$changed_files" DIFF_AVAILABLE="$diff_available" \
                  COLD="$cold" FORCE_FULL="$FORCE_FULL" MINIMAL_BUILD="$minimal_build" \
+                 MAIN_PASSED="$main_passed" \
                  SAVED_RECEIPTS=.lake/validation-cache/v1/passes.json \
                  PYTHONPATH=python uv run --project python --locked \
                  python scripts/ci/plan-build-shards.py)
@@ -341,10 +359,11 @@ jobs:
             echo "previous_head=$previous_head"
           } >> "$GITHUB_OUTPUT"
 
-  # The fast path for ordinary content PRs: compile the changed projects, what
-  # they import and what imports them, instead of restoring the pool build.
-  # Checks of the repository as a whole read every source here too; the merge
-  # queue builds and checks the whole pool before anything reaches main.
+  # The fast path for ordinary content PRs and their queue groups: compile the
+  # changed projects, what they import and what imports them, instead of
+  # restoring the pool build. Checks of the repository as a whole read every
+  # source here too. All other projects have the inputs with which they passed
+  # on main (`checks_projects_alone` in the planner).
   projects:
     needs: plan
     if: needs.plan.outputs.mode == 'projects'
@@ -395,6 +414,7 @@ jobs:
           fi
 
       - name: Reuse compiled files from this PR's successful runs
+        if: github.event_name == 'pull_request'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -408,6 +428,17 @@ jobs:
           --number "$PR_NUMBER" --branch "$PR_BRANCH"
           --head "$PR_HEAD" --base "$PR_BASE" --current-run "$CURRENT_RUN"
           --only-this-pr
+
+      - name: Reuse successful queued PR builds
+        if: github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
+          --base "$BASE_SHA" --head "$HEAD_SHA"
 
       - name: Build the affected projects
         env:
@@ -474,6 +505,17 @@ jobs:
       - name: Install validation dependencies
         run: cd python && uv sync --locked
 
+      - name: Reuse successful queued validation
+        if: github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ needs.plan.outputs.receipts_base }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
+          --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
+
       - name: Lint
         env:
           PROJECTS: ${{ needs.plan.outputs.projects }}
@@ -502,7 +544,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lean-validation-receipts
-          path: .lake/validation-cache/v1/passes.json
+          path: |
+            .lake/validation-cache/v1/passes.json
+            .lake/validation-cache/v1/challenges/passes.json
           include-hidden-files: true
           if-no-files-found: error
           compression-level: 1
@@ -511,8 +555,8 @@ jobs:
       - name: Package PR project build
         continue-on-error: true
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
         run: PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath pack --base "$BASE_SHA" --head "$HEAD_SHA"
 
       - name: Retain PR project build
@@ -650,14 +694,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
-          BEFORE_SHA: ${{ github.event.before }}
+          BASE_SHA: ${{ needs.plan.outputs.receipts_base }}
         run: |
           if PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build \
-            --repository "$REPOSITORY" --base "$BEFORE_SHA" --head "$GITHUB_SHA" --merged; then
-            echo 'Restored the successfully merged queue build.'
-          elif git cat-file -e "$BEFORE_SHA" 2>/dev/null; then
+            --repository "$REPOSITORY" --event push --base "$BASE_SHA" --head "$GITHUB_SHA"; then
+            echo 'Restored the builds of the merged queue groups.'
+          elif git cat-file -e "$BASE_SHA" 2>/dev/null; then
             PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath restore-main \
-              --repository "$REPOSITORY" --head "$BEFORE_SHA" --base "$GITHUB_SHA"
+              --repository "$REPOSITORY" --head "$BASE_SHA" --base "$GITHUB_SHA"
           fi
 
       - name: Reuse compiled files from this PR's successful runs
@@ -785,16 +829,17 @@ jobs:
       - name: Install validation dependencies
         run: cd python && uv sync --locked
 
-      - name: Reuse successful queued PR validation
-        if: github.event_name == 'merge_group'
+      - name: Reuse successful queued validation
+        if: github.event_name == 'merge_group' || github.event_name == 'push'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          BUILD_EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ needs.plan.outputs.receipts_base }}
-          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+          HEAD_SHA: ${{ github.sha }}
         run: >-
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
-          --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
+          --event "$BUILD_EVENT" --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
 
       - name: Lint
         run: |
@@ -819,7 +864,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lean-validation-receipts
-          path: .lake/validation-cache/v1/passes.json
+          path: |
+            .lake/validation-cache/v1/passes.json
+            .lake/validation-cache/v1/challenges/passes.json
           include-hidden-files: true
           if-no-files-found: error
           compression-level: 1
@@ -894,7 +941,7 @@ jobs:
       # so the toolchain and the compiled dependencies (about 15 GiB) go first.
       - name: Remove Lean dependencies before saving the pool build
         id: remove-lean-dependencies
-        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.image-hit != 'true'
         run: rm -rf .lake/packages ~/.elan
 
       - name: Save pool build
@@ -903,7 +950,7 @@ jobs:
           always() && steps.remove-build-archive.outcome == 'success'
           && steps.remove-lean-dependencies.outcome == 'success'
           && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success'
-          && steps.cache.outputs.cache-hit != 'true'
+          && steps.cache.outputs.image-hit != 'true'
         uses: ./.github/actions/save-pool-build
         with:
           revision: ${{ needs.plan.outputs.build_revision }}
@@ -1413,16 +1460,17 @@ jobs:
       - name: Install validation dependencies
         run: cd python && uv sync --locked
 
-      - name: Reuse successful queued PR validation
-        if: github.event_name == 'merge_group'
+      - name: Reuse successful queued validation
+        if: github.event_name == 'merge_group' || github.event_name == 'push'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          BUILD_EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ needs.plan.outputs.receipts_base }}
-          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+          HEAD_SHA: ${{ github.sha }}
         run: >-
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
-          --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
+          --event "$BUILD_EVENT" --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
 
       - name: Download shard validation passes
         continue-on-error: true
@@ -1462,7 +1510,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lean-validation-receipts
-          path: .lake/validation-cache/v1/passes.json
+          path: |
+            .lake/validation-cache/v1/passes.json
+            .lake/validation-cache/v1/challenges/passes.json
           include-hidden-files: true
           if-no-files-found: error
           compression-level: 1
@@ -1537,7 +1587,7 @@ jobs:
       # so the toolchain and the compiled dependencies (about 15 GiB) go first.
       - name: Remove Lean dependencies before saving the pool build
         id: remove-lean-dependencies
-        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.image-hit != 'true'
         run: rm -rf .lake/packages ~/.elan
 
       - name: Save pool build
@@ -1546,7 +1596,7 @@ jobs:
           always() && steps.remove-build-archive.outcome == 'success'
           && steps.remove-lean-dependencies.outcome == 'success'
           && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success'
-          && steps.cache.outputs.cache-hit != 'true'
+          && steps.cache.outputs.image-hit != 'true'
         uses: ./.github/actions/save-pool-build
         with:
           revision: ${{ needs.plan.outputs.build_revision }}
@@ -1721,7 +1771,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lean-validation-receipts
-          path: .lake/validation-cache/v1/passes.json
+          path: |
+            .lake/validation-cache/v1/passes.json
+            .lake/validation-cache/v1/challenges/passes.json
           include-hidden-files: true
           if-no-files-found: warn
           compression-level: 1
