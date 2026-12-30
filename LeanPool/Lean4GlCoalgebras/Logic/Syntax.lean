@@ -242,9 +242,8 @@ def neg (Γ : Sequent) : Finset Formula := Finset.biUnion Γ (fun φ ↦ {Formul
 
 /-- The fresh variables of the formulas of a nonempty sequent form a nonempty set. -/
 theorem image_freshVar_nonempty {Γ : Finset Formula} (h : ¬ Γ = {}) :
-    (Γ.image Formula.freshVar).Nonempty := by
-  by_contra con
-  simp_all
+    (Γ.image Formula.freshVar).Nonempty :=
+  (Finset.ne_empty_iff_nonempty.1 h).image _
 
 /- Given a sequent `Γ`, finds a variable not in `Γ`-/
 /-- Auxiliary declaration used in the GL coalgebra development. -/
@@ -474,13 +473,13 @@ noncomputable def filterRight : SplitSequent → SplitSequent := @Finset.filter 
 
 /-- `Sum.getLeft?` is injective where it is defined. -/
 theorem getLeft?_injective (φ ψ : SplitFormula) (χ : Formula) (h₁ : χ ∈ Sum.getLeft? φ)
-    (h₂ : χ ∈ Sum.getLeft? ψ) : φ = ψ := by
-  aesop
+    (h₂ : χ ∈ Sum.getLeft? ψ) : φ = ψ :=
+  (Sum.getLeft?_eq_some_iff.1 h₁).trans (Sum.getLeft?_eq_some_iff.1 h₂).symm
 
 /-- `Sum.getRight?` is injective where it is defined. -/
 theorem getRight?_injective (φ ψ : SplitFormula) (χ : Formula) (h₁ : χ ∈ Sum.getRight? φ)
-    (h₂ : χ ∈ Sum.getRight? ψ) : φ = ψ := by
-  aesop
+    (h₂ : χ ∈ Sum.getRight? ψ) : φ = ψ :=
+  (Sum.getRight?_eq_some_iff.1 h₁).trans (Sum.getRight?_eq_some_iff.1 h₂).symm
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 def left (Γ : SplitSequent) : Sequent := Γ.filterMap (Sum.getLeft?) getLeft?_injective
