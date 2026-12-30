@@ -374,7 +374,7 @@ def matrixEquivMatrixMopAlgebra (n : ℕ) :
   map_add' x y := by aesop
   map_smul' k M := unop_injective <| by
     ext i j
-    simp [map_apply, transpose_apply, Matrix.smul_apply]
+    simp only [transpose_smul, unop_op, map_apply, Matrix.smul_apply, transpose_apply, unop_smul]
 
 lemma inv_eqv (A B : CSA K) (hAB : IsBrauerEquivalent A B) :
     IsBrauerEquivalent (inv (K := K) A) (inv (K := K) B) := by
