@@ -353,6 +353,29 @@ def test_a_file_too_large_to_compile_fails_without_a_shard(
         assert not file.shard
         assert file.message == "0 MB is too large to compile"
         assert not Path(file.path).exists()
+    # Beta has one target, which is built alone.
+    monkeypatch.setattr(minimal_files, "MAXIMUM_FILE_BYTES", 1)
+    stages = [file.stage for file in _prepare().files]
+    assert stages == ["build", "build", "resolve", "build"]
+
+
+def test_the_project_with_the_most_data_is_assembled_first(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Repetitive data compresses to less than a shorter file of other data."""
+    contents = {"Short": os.urandom(5_000).hex(), "Long": "a" * 1_000_000}
+    for project, content in contents.items():
+        path = minimal_files.project_data(tmp_path, project)
+        generate._write_json(path, {"content": content})
+    started = []
+    monkeypatch.setattr(
+        minimal_files,
+        "_assemble_project",
+        lambda root, site, project, files: started.append(project) or {},
+    )
+    files = [(Target(project, "one"), tmp_path / project) for project in contents]
+    minimal_files.assemble(tmp_path, tmp_path, files, 1)
+    assert started == ["Long", "Short"]
 
 
 @needs_node
