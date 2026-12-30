@@ -63,34 +63,28 @@ jobs:
     # A direct push to main makes GitHub rebuild every queued group, so this
     # commits only while nothing is queued. A gap between two groups can be
     # short. After three hours without one, the next day's run catches up.
-    - name: Wait for an empty merge queue
-      id: queue
+    - name: Commit generated metadata
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
         owner=${GITHUB_REPOSITORY%/*}
         name=${GITHUB_REPOSITORY#*/}
         query="{ repository(owner: \"$owner\", name: \"$name\") {
           mergeQueue(branch: \"main\") { entries(first: 1) { totalCount } } } }"
-        for _ in {1..360}; do
+        queue_is_empty() {
           queued=$(gh api graphql -f query="$query" \
-            --jq '.data.repository.mergeQueue.entries.totalCount // 0') || queued=unknown
-          if [ "$queued" = 0 ]; then
-            echo 'Merge queue is empty.'
-            echo 'empty=true' >> "$GITHUB_OUTPUT"
-            exit 0
+            --jq '.data.repository.mergeQueue.entries.totalCount // 0') && [ "$queued" = 0 ]
+        }
+        rejected=0
+        deadline=$((SECONDS + 10800))
+        while [ "$SECONDS" -lt "$deadline" ]; do
+          if ! queue_is_empty; then
+            sleep 30
+            continue
           fi
-          sleep 30
-        done
-        echo '::warning::Merge queue stayed busy for three hours; the next daily run refreshes the metadata.'
-    - name: Commit generated metadata
-      if: steps.queue.outputs.empty == 'true'
-      run: |
-        set -euo pipefail
-        git config user.name 'github-actions[bot]'
-        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-        for attempt in {1..5}; do
           git fetch origin main
           git reset --hard origin/main
           (cd python && uv run python -m lean_pool.stats --repo ..)
@@ -108,6 +102,10 @@ jobs:
           fi
           git add README.md NOTICE AGENTS.md CLAUDE.md
           git commit -m 'Refresh generated project statistics and attribution'
+          # A pull request can enter the queue while the generators run.
+          if ! queue_is_empty; then
+            continue
+          fi
           if git push origin HEAD:main; then
             exit 0
           fi
@@ -116,10 +114,14 @@ jobs:
             echo '::error::Metadata push rejected; check REBASE_TOKEN permissions and ruleset bypass.'
             exit 1
           fi
-          echo "Main advanced during attempt $attempt; regenerating metadata."
+          rejected=$((rejected + 1))
+          if [ "$rejected" = 5 ]; then
+            echo '::error::Main kept advancing; metadata refresh exhausted five attempts.'
+            exit 1
+          fi
+          echo "Main advanced during attempt $rejected; regenerating metadata."
         done
-        echo '::error::Main kept advancing; metadata refresh exhausted five attempts.'
-        exit 1
+        echo '::warning::Merge queue stayed busy for three hours; the next daily run refreshes the metadata.'
   exposition:
     needs: prepare
     runs-on: ubuntu-latest
