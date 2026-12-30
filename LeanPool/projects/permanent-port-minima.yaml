@@ -1,0 +1,44 @@
+slug: permanent-port-minima
+title: Sharp support bounds for integer two-port permanent junctions
+summary: >-
+  Fix an integer square matrix and prescribe a common nonzero permanent c
+  for its two crossed single port deletions. The full permanent, the two
+  single principal port deletions and the double principal port deletion
+  must vanish. For every feasible order n, port pair and c, the minimum
+  number of nonzero positions is n + 6. In order four the same matrix can
+  minimize the support and the number of entries of magnitude above one.
+  A transfer-two construction already appears in work by akiezun.
+branch: combinatorics
+entry_module: LeanPool.PermanentPortMinima
+authors:
+- Ran Baixin
+source:
+  title: Sharp support bounds for integer two-port permanent junctions
+  url: https://github.com/Ranbaixin/permanent-port-minima/tree/4da3a9c855e84a651bfd07e597d0fe818e2c762a
+  github_repo: Ranbaixin/permanent-port-minima
+  commit: 4da3a9c855e84a651bfd07e597d0fe818e2c762a
+  provenance_url: https://github.com/Ranbaixin/permanent-port-minima/blob/4da3a9c855e84a651bfd07e597d0fe818e2c762a/README.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ran Baixin (Ranbaixin) directed and managed the research. OpenAI Codex
+  (GPT-6) and its native agents derived the proofs and wrote the Lean code.
+  No human peer review or determination of priority is claimed.
+main_declarations:
+- PortGlobal.classification
+- PortFour.classification
+main_results:
+- declaration: PortGlobal.classification
+  informal: "Require an integer square matrix to have a nonzero common permanent c for its two crossed port deletions, with zero permanent for the full matrix, both single principal port deletions and the double principal port deletion. Feasibility at prescribed ports is equivalent to distinct ports, n at least four and c nonzero and even. The support minimum is n + 6 in every feasible case."
+  source_ref: https://github.com/Ranbaixin/permanent-port-minima/blob/4da3a9c855e84a651bfd07e597d0fe818e2c762a/PortGlobal.lean (PortGlobal.classification)
+- declaration: PortFour.classification
+  informal: "In order four, the two-port conditions are feasible for distinct ports and nonzero even c. The minimum support is ten and the least number of entries of magnitude greater than one is zero when the absolute value of c is two, and two otherwise. Each minimum holds among all feasible integer matrices with the given ports and c. One matrix attains both."
+  source_ref: https://github.com/Ranbaixin/permanent-port-minima/blob/4da3a9c855e84a651bfd07e597d0fe818e2c762a/PortFour.lean (PortFour.classification)
+tags:
+- permanents
+- integer-matrices
+- extremal-combinatorics
+msc:
+- 15A15
+- 05A05
