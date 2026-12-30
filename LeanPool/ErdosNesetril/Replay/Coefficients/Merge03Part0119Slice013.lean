@@ -5059,7 +5059,8 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge00Part0965Slice042.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge00Part0965Slice043.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge00Part0965Slice044.prefixPageLength))
-  simp only [schedule, ReplayPlan000325.slices, List.drop_drop, Nat.reduceAdd,
+  simp only [schedule, scheduleChunk0, scheduleChunk1, List.cons_append, List.nil_append,
+    ReplayPlan000325.slices, List.drop_drop, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Merge01Part0482Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0482Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0482Slice002.checked,
@@ -5876,7 +5877,8 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge00Part0973Slice029.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge00Part0973Slice030.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge00Part0973Slice031.prefixPageLength))
-  simp only [schedule, ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
+  simp only [schedule, scheduleChunk0, scheduleChunk1, List.cons_append, List.nil_append,
+    ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
     Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge01Part0486Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0486Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0486Slice002.checked,
@@ -6466,7 +6468,8 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge00Part0975Slice049.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge00Part0975Slice050.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge00Part0975Slice051.prefixPageLength))
-  simp only [schedule, ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
+  simp only [schedule, scheduleChunk0, scheduleChunk1, List.cons_append, List.nil_append,
+    ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
     Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge01Part0487Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0487Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0487Slice002.checked,
@@ -6937,7 +6940,8 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge06Part0011Slice034.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge06Part0011Slice035.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge06Part0011Slice036.prefixPageLength))
-  simp only [schedule, ReplayPlan000325.slices, List.drop_drop, Nat.reduceAdd,
+  simp only [schedule, scheduleChunk0, scheduleChunk1, List.cons_append, List.nil_append,
+    ReplayPlan000325.slices, List.drop_drop, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Merge07Part0005Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge07Part0005Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge07Part0005Slice002.checked,

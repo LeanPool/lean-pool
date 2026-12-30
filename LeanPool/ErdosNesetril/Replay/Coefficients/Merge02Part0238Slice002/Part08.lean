@@ -442,7 +442,8 @@ private theorem rightEnd :
 theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.BlockSource345.rows
     EN.Certificate.ReplayResidualRows.BlockSource346Upper.rows = rows := by
-  simp only [schedule, ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
+  simp only [schedule, scheduleChunk0, scheduleChunk1, List.cons_append, List.nil_append,
+    ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
     Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge00Part0975Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge00Part0975Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge00Part0975Slice002.checked,
