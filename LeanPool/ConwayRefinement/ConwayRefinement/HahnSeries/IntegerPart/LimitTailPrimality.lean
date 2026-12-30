@@ -111,7 +111,7 @@ theorem isPrimal_of_finite_classes_and_limit_tail_conditions
             hT₀pwo.exists_gt_of_isSuccLimit_orderType hT₀limit hc
           have hxclasses : ArchimedeanClass.mk '' (x : HahnSeries G R).support = T₀ ∪ T₁ := by
             simpa only [xN, toN, coe_toNonpositiveRingHom] using hclasses
-          let T : Set (FiniteArchimedeanClass G) := {c | c.1 ∈ T₀}
+          let T : Set (FiniteArchimedeanClass G) := {c | c.val ∈ T₀}
           have hTne : T.Nonempty := by
             have hT₀ne : T₀.Nonempty := by
               by_contra hne
@@ -124,7 +124,7 @@ theorem isPrimal_of_finite_classes_and_limit_tail_conditions
             ⟨⟨Classical.choose hTne, Classical.choose_spec hTne⟩⟩
           have hTgt : ∀ c ∈ T, ∃ d ∈ T, c < d := by
             intro c hc
-            obtain ⟨d, hd, hcd⟩ := hT₀gt c.1 hc
+            obtain ⟨d, hd, hcd⟩ := hT₀gt c.val hc
             obtain ⟨e, _he, hde⟩ := hT₀gt d hd
             exact ⟨⟨d, ne_top_of_lt hde⟩, hd, hcd⟩
           have hTcard : #T < κ := by
@@ -138,7 +138,7 @@ theorem isPrimal_of_finite_classes_and_limit_tail_conditions
                   rw [hxclasses]
                   exact Or.inl hc
               _ ≤ #(x : HahnSeries G R).support := Cardinal.mk_image_le
-              _ < κ := x.1.2
+              _ < κ := x.val.property
           let : CompleteSpace (FiniteArchimedeanClass.TailQuotient T) :=
             Classical.choice (hcomplete T hTne hTgt hTcard)
           let P := FiniteArchimedeanClass.tailSubmodule ℚ T
@@ -149,7 +149,7 @@ theorem isPrimal_of_finite_classes_and_limit_tail_conditions
             exists_closed_class_refinement_at_support_class Z hfinite
               T₀ T₁ hT₀gt hT₁finite x d b c heq hxclasses
               (htailfrac T hTne hTgt hTcard)
-          have hqocc' : q.1 ∈ ArchimedeanClass.mk ''
+          have hqocc' : q.val ∈ ArchimedeanClass.mk ''
               (Submodule.Quotient.mk (p := P) '' (x : HahnSeries G R).support) := by
             obtain ⟨z, hz, hzq⟩ := hqocc
             have hsupp := HahnSeries.support_convexQuotientSplitRingEquiv P
@@ -168,7 +168,7 @@ theorem isPrimal_of_finite_classes_and_limit_tail_conditions
             · change P.mkQ r ∈ FiniteArchimedeanClass.closedBallAddSubgroup q
               apply FiniteArchimedeanClass.mem_closedBallAddSubgroup_iff.mpr
               intro _hr0
-              change q.1 ≤ ArchimedeanClass.mk (P.mkQ r)
+              change q.val ≤ ArchimedeanClass.mk (P.mkQ r)
               change P.mkQ r = z at hqr
               rw [hqr, hzq]
           obtain ⟨t, w, ht, hfac, hrank⟩ :=

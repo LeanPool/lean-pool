@@ -508,11 +508,11 @@ theorem exists_lintegral_rpow_step3SecondTerm_slot (d : ℕ) [NeZero d] (cstar :
   have hsg : Real.sqrt M.gamma * Real.sqrt M.gamma = M.gamma :=
     Real.mul_self_sqrt hgam0.le
   have hsig0 : (0 : ℝ) ≤ ((Annealed.sigmaBar M m : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M m).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M m).property.le
   have hsigA0 : (0 : ℝ) < (Annealed.sigmaBar M (R.scale - 2) : ℝ) :=
-    (Annealed.sigmaBar M (R.scale - 2)).2
+    (Annealed.sigmaBar M (R.scale - 2)).property
   have hsigB0 : (0 : ℝ) ≤ ((Annealed.sigmaBar M (R.scale - 1) : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M (R.scale - 1)).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M (R.scale - 1)).property.le
   have hlam0 : (0 : ℝ) ≤
       lambdaSlotMajorant d M (CL * (Disorder.cstar M)⁻¹) R.scale (2 * q) :=
     lambdaSlotMajorant_nonneg d M _ R.scale h2q0

@@ -174,7 +174,7 @@ theorem equivariantSupportTripleKZeroPullback_id :
         (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X)) =
       (AddMonoidHom.id (EquivariantSupportTripleKZero G X)).comp
         (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X)) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     change equivariantSupportTripleKZeroPullback (ContinuousMap.id X)
       (fun _ _ ↦ rfl) isProperMap_id a.kZeroClass = a.kZeroClass
@@ -218,7 +218,7 @@ theorem equivariantSupportTripleKZeroPullback_comp (f : C(Y, X)) (k : C(Z, Y))
       ((equivariantSupportTripleKZeroPullback k hkeq hk).comp
         (equivariantSupportTripleKZeroPullback f heq hf)).comp
         (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X)) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact hgen
   apply AddMonoidHom.ext
   intro z
@@ -243,7 +243,7 @@ theorem equivariantSupportTripleKZeroForget_pullback (f : C(Y, X))
       ((supportTripleKZeroPullback f hf).comp
         (equivariantSupportTripleKZeroForget (G := G) (X := X))).comp
         (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X)) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     change equivariantSupportTripleKZeroForget
         (equivariantSupportTripleKZeroPullback f heq hf a.kZeroClass) =
@@ -360,7 +360,7 @@ theorem equivariantSupportTripleKZeroRestrict_pullback (φ : H →ₜ* G) (f : C
       ((equivariantSupportTripleKZeroPullback f (fun h y ↦ heq (φ h) y) hf).comp
         (equivariantSupportTripleKZeroRestrict (X := X) φ)).comp
         (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X)) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     change equivariantSupportTripleKZeroRestrict φ
         (equivariantSupportTripleKZeroPullback f heq hf a.kZeroClass) =

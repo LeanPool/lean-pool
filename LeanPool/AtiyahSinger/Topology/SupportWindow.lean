@@ -59,7 +59,7 @@ def supportWindowBoundary (L : Set X) : Set L :=
 theorem isClosed_supportWindowBoundary (L : Set X) : IsClosed (supportWindowBoundary L) := by
   /- It is the inverse image of the closed complement of the ambient interior under the
   continuous subtype inclusion. -/
-  exact isOpen_interior.isClosed_compl.preimage continuous_subtype_val
+  exact isOpen_interior.isClosed_compl.preimage continuous_subtypeVal
 
 /-- A window boundary lies outside every control contained in its interior. -/
 theorem supportWindowBoundary_subset (K L : Set X) (h : K ⊆ interior L) :
@@ -99,7 +99,7 @@ def SupportBundleTriple.windowBoundary (a : SupportBundleTriple X) (L : Set X)
     (h : a.datum.control ⊆ interior L) :
     RelativeTriple (a.source.restrict L).Fiber (a.target.restrict L).Fiber
       (supportWindowBoundary L) :=
-  (a.datum.boundary.pullback ⟨Subtype.val, continuous_subtype_val⟩).restrict
+  (a.datum.boundary.pullback ⟨Subtype.val, continuous_subtypeVal⟩).restrict
     (supportWindowBoundary_subset a.datum.control L h)
 
 /-- The window boundary map has exactly the original fiber action. -/
@@ -112,7 +112,7 @@ theorem SupportBundleTriple.windowBoundary_apply (a : SupportBundleTriple X) (L 
   /- Both the inverse-image pullback and the subsequent subset restriction are defined using
   the original fiber map. Their coordinate formulas give the same vector under the original
   boundary isomorphism. -/
-  let f : C(L, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(L, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   exact (Iso.restrictTo_apply (a.datum.boundary.pullback f)
     (supportWindowBoundary_subset a.datum.control L h) x v).trans
     (RelativeTriple.pullback_apply a.datum.boundary f

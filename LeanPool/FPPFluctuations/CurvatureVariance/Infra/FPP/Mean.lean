@@ -108,9 +108,9 @@ theorem integral_passageTime_le_timeConstant_add_of_cheapPaths {F : Measure ℝ�
     (ha : 0 < a) (hc : 0 < c) (hcheap : CheapPaths P a c) {C₁ c₁ : ℝ} (hC₁ : 0 ≤ C₁)
     (hc₁ : 0 < c₁) (hlow : MinCostLowerTail P C₁ c₁) :
     ∃ C : ℝ, 0 < C ∧ ∀ μ : PtNorm m, IsTimeConstant P μ → ∀ x : Vertex m, 1 < ‖point x‖ →
-      μ.1 (point x) ≤ ∫ ω, (passageTime ω 0 x : ℝ) ∂P ∧
+      μ.val (point x) ≤ ∫ ω, (passageTime ω 0 x : ℝ) ∂P ∧
         ∫ ω, (passageTime ω 0 x : ℝ) ∂P ≤
-          μ.1 (point x) + C * √(‖point x‖ * Real.log ‖point x‖) := by
+          μ.val (point x) + C * √(‖point x‖ * Real.log ‖point x‖) := by
   by_cases hex : ∃ μ₀ : PtNorm m, IsTimeConstant P μ₀
   swap
   · exact ⟨1, one_pos, fun μ hμ => absurd ⟨μ, hμ⟩ hex⟩
@@ -133,12 +133,12 @@ theorem integral_passageTime_le_timeConstant_add_of_cheapPaths {F : Measure ℝ�
   obtain rfl := isTimeConstant_unique hμ₀ hμ
   refine ⟨le_meanTime hT hI hμ₀ x, ?_⟩
   have hrate := meanRate_le_sqrt_mul (sqrt_two_le_norm_point hx)
-  calc ∫ ω, (passageTime ω 0 x : ℝ) ∂P ≤ μ₀.1 (point x) + C * meanRate ‖point x‖ :=
+  calc ∫ ω, (passageTime ω 0 x : ℝ) ∂P ≤ μ₀.val (point x) + C * meanRate ‖point x‖ :=
         h x hx.le
-    _ ≤ μ₀.1 (point x) + C * (Real.sqrt (1 + 2 * Real.log 3 / Real.log 2) *
+    _ ≤ μ₀.val (point x) + C * (Real.sqrt (1 + 2 * Real.log 3 / Real.log 2) *
           Real.sqrt (‖point x‖ * Real.log ‖point x‖)) := by
         gcongr
-    _ = μ₀.1 (point x) + C * Real.sqrt (1 + 2 * Real.log 3 / Real.log 2) *
+    _ = μ₀.val (point x) + C * Real.sqrt (1 + 2 * Real.log 3 / Real.log 2) *
           √(‖point x‖ * Real.log ‖point x‖) := by
         ring
 

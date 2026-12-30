@@ -451,6 +451,17 @@ private theorem mulLenTM_outer_loop :
           simp only [List.length_cons]; ring
         rwa [this] at hout'
 
+private theorem mulLenTM_scan_idle_work (c : Cfg 1 mulLenTM.Q) (k : ℕ)
+    (hcells : (c.work 0).cells = regCells k) (hhead : (c.work 0).head = k + 1) :
+    (fun i => (c.work i).writeAndMove (readBackWrite ((c.work i).read)).toΓ
+      (idleDir ((c.work i).read))) = c.work := by
+  funext i
+  have hi : i = 0 := Subsingleton.elim i 0
+  subst i
+  apply idle_eq
+  rw [Tape.read, hcells, hhead]
+  exact regCells_ne_start (by omega)
+
 /-- The scan pass: from `scanA`, with `k` payload bits already counted as marks on
 the work tape and `w` still unread, the machine runs the rest of the computation
 and halts with `mulAux k w` on the output tape. The parameter `N` is a fuel bound
@@ -472,15 +483,8 @@ private theorem mulLenTM_scan_loop :
       intro w k hN c hstate hcells hhead hsuf hpre
       have hwnil : w = [] := List.length_eq_zero_iff.mp (by omega)
       subst hwnil
-      have hwne : (c.work 0).read ≠ Γ.start := by
-        rw [Tape.read, hcells, hhead]; exact regCells_ne_start (by omega)
       have houtne : c.output.read ≠ Γ.start := by rw [hpre.read_blank]; decide
-      have hwork : (fun i => (c.work i).writeAndMove (readBackWrite ((c.work i).read)).toΓ
-          (idleDir ((c.work i).read))) = c.work := by
-        funext i
-        have hi : i = 0 := Subsingleton.elim i 0
-        subst hi
-        exact idle_eq hwne
+      have hwork := mulLenTM_scan_idle_work c k hcells hhead
       have hread : c.input.read = Γ.blank := hsuf.read_nil
       have hinp_eq : c.input.move (idleDir Γ.blank) = c.input := by
         rw [idleDir, ite_eq_right (by decide), Tape.move]
@@ -493,15 +497,8 @@ private theorem mulLenTM_scan_loop :
       rw [hwork, idle_eq houtne]
   | succ N ih =>
       intro w k hN c hstate hcells hhead hsuf hpre
-      have hwne : (c.work 0).read ≠ Γ.start := by
-        rw [Tape.read, hcells, hhead]; exact regCells_ne_start (by omega)
       have houtne : c.output.read ≠ Γ.start := by rw [hpre.read_blank]; decide
-      have hwork : (fun i => (c.work i).writeAndMove (readBackWrite ((c.work i).read)).toΓ
-          (idleDir ((c.work i).read))) = c.work := by
-        funext i
-        have hi : i = 0 := Subsingleton.elim i 0
-        subst hi
-        exact idle_eq hwne
+      have hwork := mulLenTM_scan_idle_work c k hcells hhead
       have hidleB : ∀ t : Tape, t.move (idleDir Γ.blank) = t := by
         intro t; rw [idleDir, ite_eq_right (by decide)]; rfl
       have hidleZ : ∀ t : Tape, t.move (idleDir Γ.zero) = t := by

@@ -47,7 +47,7 @@ theorem contDiff_schwartzMap_of_coordinate_derivatives
   have hd (a : List (Fin n)) : Continuous (d a) := by
     apply continuous_finsetSum
     intro i _
-    exact (ContinuousLinearMap.smulRightL ℝ (Fin n → ℝ) V
+    exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Fin n → ℝ) V
       (ContinuousLinearMap.proj i)).continuous.comp (L.continuous.comp (hF (i :: a)))
   have hD (a : List (Fin n)) (x : Fin n → ℝ) :
       HasFDerivAt (fun z ↦ L (F a z)) (d a x) x := by
@@ -79,7 +79,7 @@ theorem contDiff_schwartzMap_of_coordinate_derivatives
       rw [heq]
       apply ContDiff.sum
       intro i _
-      exact (ContinuousLinearMap.smulRightL ℝ (Fin n → ℝ) V
+      exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Fin n → ℝ) V
         (ContinuousLinearMap.proj i)).contDiff.comp (ih (i :: a))
   exact contDiff_infty.mpr (fun k ↦ hfinite k [])
 

@@ -148,6 +148,6 @@ theorem extPoissonMeasure_Ici_two_le (r : ℝ≥0) :
     simp
     ring
   rw [h01, ← ENNReal.ofReal_one, ← ENNReal.ofReal_sub _ (by positivity)]
-  exact ENNReal.ofReal_le_ofReal (real_poisson_tail_bound r r.2)
+  exact ENNReal.ofReal_le_ofReal (real_poisson_tail_bound r r.val_nonneg)
 
 end ElboimSly

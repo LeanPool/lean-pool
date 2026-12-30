@@ -131,12 +131,12 @@ theorem KQstar_shift (L γ δ : ℝ) (F : Mom d → ℝ) (LG : LayeredGarden 2) 
   congr 1
   refine tsum_congr fun κ => ?_
   congr 2
-  have hpair : ∀ ℓ : GLeaf LG.garden.tree, cosetDecoration LG.garden L k κ.1 ℓ.toNode =
-      cosetDecoration LG.garden L k κ.1 (LG.garden.pair ℓ).toNode := fun ℓ => by
-    simp only [cosetDecoration, κ.2.1.2 ℓ]
-  have hroot : cosetDecoration LG.garden L k κ.1 (GNode.root LG.garden.tree 0) =
-      cosetDecoration LG.garden L k κ.1 (GNode.root LG.garden.tree 1) := by
-    simp only [cosetDecoration, κ.2.2.1 0, κ.2.2.1 1]
+  have hpair : ∀ ℓ : GLeaf LG.garden.tree, cosetDecoration LG.garden L k κ.val ℓ.toNode =
+      cosetDecoration LG.garden L k κ.val (LG.garden.pair ℓ).toNode := fun ℓ => by
+    simp only [cosetDecoration, κ.property.1.2 ℓ]
+  have hroot : cosetDecoration LG.garden L k κ.val (GNode.root LG.garden.tree 0) =
+      cosetDecoration LG.garden L k κ.val (GNode.root LG.garden.tree 1) := by
+    simp only [cosetDecoration, κ.property.2.1 0, κ.property.2.1 1]
   rw [phaseIntegral_shift L γ δ LG hG.1 r hr _ _
     (sum_sign_omega_couple LG.garden hG _ hpair hroot)]
   congr 2

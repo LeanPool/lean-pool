@@ -34,7 +34,7 @@ theorem no_ties_at_jump_directions
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∀ᵐ ω ∂weightLaw μ,
       ∀ ξ ∈ jumpDirections (fun η => B⁻[P, η] ω) (fun η => B⁺[P, η] ω),

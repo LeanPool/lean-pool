@@ -458,9 +458,7 @@ theorem upperPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
     (hξ_one : 1 ≤ ξ) (hξ_two : 2 ≤ ξ)
     (hBlock0 :
       Integrable (Ch04.coarseFullBlockMatrixAtCube (originCube d (0 : ℤ))) P)
-    (hUpperSourceInt :
-      Integrable
-        (fun a : RegCoeffField d =>
+    (hUpperSourceInt : Integrable (fun a : RegCoeffField d =>
           (Ch04.LambdaSqCoeffField (originCube d 0) s (.finite 1) a) ^ ξ) P) :
     let D := descendantsAtScale (originCube d (m : ℤ)) 0
     Integrable
@@ -469,9 +467,7 @@ theorem upperPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
             (Ch04.LambdaSqCoeffField (originCube d (m : ℤ)) r (.finite 1) a -
               hP.barSigmaAtScale hStruct 0)
             0) ^ ξ) P ∧
-      LambdaPositiveExcessMomentAtScale P (m : ℤ) r ξ
-          hP hStruct ≤
-        ((((25 * s⁻¹ * (r - s)⁻¹ *
+      LambdaPositiveExcessMomentAtScale P (m : ℤ) r ξ hP hStruct ≤ ((((25 * s⁻¹ * (r - s)⁻¹ *
               Real.rpow (3 : ℝ) (-r * (m : ℝ))) ^ 2 /
             section52SmallTailWeight r m) *
             (D.card : ℝ) ^ (1 / (ξ : ℝ))) +
@@ -486,9 +482,7 @@ theorem upperPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
   let : IsProbabilityMeasure P := hP.isProbability
   let scalarization := Ch04.Internal.annealedScalarizationTheory_of_structuralLaw hP hStruct
   let initial : ℝ := Ch04.LambdaMomentAtScale P 0 s ξ
-  let c0 : ℝ :=
-    (25 * s⁻¹ * (r - s)⁻¹ *
-        Real.rpow (3 : ℝ) (-r * (m : ℝ))) ^ 2 /
+  let c0 : ℝ := (25 * s⁻¹ * (r - s)⁻¹ * Real.rpow (3 : ℝ) (-r * (m : ℝ))) ^ 2 /
       section52SmallTailWeight r m
   let S : RegCoeffField d → ℝ :=
     fun a => D.sup' hD (fun U => Ch04.LambdaSqCoeffField U s (.finite 1) a)
@@ -564,15 +558,10 @@ theorem upperPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
         hP hStruct (sSource := s) (r := r) (ξ := ξ)
         hs hξ_one hξ_two hUpperSourceInt hn
     simpa only [G, scalarization, Real.norm_eq_abs, hn, dite_eq_left] using! hInt
-  have hX_aemeas :
-      AEMeasurable
-        (fun a : RegCoeffField d =>
+  have hX_aemeas : AEMeasurable (fun a : RegCoeffField d =>
           Ch04.LambdaSqCoeffField (originCube d (m : ℤ)) r (.finite 1) a) P :=
     hP.aemeasurable_LambdaSqCoeffField_finite_one (originCube d (m : ℤ)) hr_pos
-  have hPoint :
-      ∀ᵐ a ∂P,
-        max
-          (Ch04.LambdaSqCoeffField (originCube d (m : ℤ)) r (.finite 1) a -
+  have hPoint : ∀ᵐ a ∂P, max (Ch04.LambdaSqCoeffField (originCube d (m : ℤ)) r (.finite 1) a -
             scalarization.barSigma 0)
           0 ≤ G0 a + ∑ n ∈ section52LargeScaleSet m, G n a := by
     filter_upwards with a
@@ -587,7 +576,7 @@ theorem upperPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
       (section52LargeScaleSet m) _ (fun n => G n a) hsplit hsmall ?_
     intro n
     dsimp [G]
-    rw [dite_eq_left n.2]
+    rw [dite_eq_left n.property]
   have hRoot0 :
       Ch04.annealedMomentRoot P ξ G0 ≤ coeff0 * initial := by
     exact upper_descendant_scaled_moment_bound
@@ -697,9 +686,7 @@ theorem lowerPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
     (hξ_one : 1 ≤ ξ) (hξ_two : 2 ≤ ξ)
     (hBlock0 :
       Integrable (Ch04.coarseFullBlockMatrixAtCube (originCube d (0 : ℤ))) P)
-    (hLowerSourceInt :
-      Integrable
-        (fun a : RegCoeffField d =>
+    (hLowerSourceInt : Integrable (fun a : RegCoeffField d =>
           ((Ch04.lambdaSqCoeffField (originCube d 0) s (.finite 1) a)⁻¹) ^ ξ) P) :
     let D := descendantsAtScale (originCube d (m : ℤ)) 0
     Integrable
@@ -708,9 +695,7 @@ theorem lowerPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
             ((Ch04.lambdaSqCoeffField (originCube d (m : ℤ)) r (.finite 1) a)⁻¹ -
               (hP.barSigmaStarAtScale hStruct 0)⁻¹)
             0) ^ ξ) P ∧
-      lambdaInvPositiveExcessMomentAtScale P (m : ℤ) r ξ
-          hP hStruct ≤
-        ((((25 * s⁻¹ * (r - s)⁻¹ *
+      lambdaInvPositiveExcessMomentAtScale P (m : ℤ) r ξ hP hStruct ≤ ((((25 * s⁻¹ * (r - s)⁻¹ *
               Real.rpow (3 : ℝ) (-r * (m : ℝ))) ^ 2 /
             section52SmallTailWeight r m) *
             (D.card : ℝ) ^ (1 / (ξ : ℝ))) +
@@ -725,9 +710,7 @@ theorem lowerPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
   let : IsProbabilityMeasure P := hP.isProbability
   let scalarization := Ch04.Internal.annealedScalarizationTheory_of_structuralLaw hP hStruct
   let initial : ℝ := Ch04.lambdaInvMomentAtScale P 0 s ξ
-  let c0 : ℝ :=
-    (25 * s⁻¹ * (r - s)⁻¹ *
-        Real.rpow (3 : ℝ) (-r * (m : ℝ))) ^ 2 /
+  let c0 : ℝ := (25 * s⁻¹ * (r - s)⁻¹ * Real.rpow (3 : ℝ) (-r * (m : ℝ))) ^ 2 /
       section52SmallTailWeight r m
   let S : RegCoeffField d → ℝ :=
     fun a => D.sup' hD (fun U => (Ch04.lambdaSqCoeffField U s (.finite 1) a)⁻¹)
@@ -802,15 +785,10 @@ theorem lowerPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
         hP hStruct (sSource := s) (r := r) (ξ := ξ)
         hs hξ_one hξ_two hLowerSourceInt hn
     simpa only [G, scalarization, Real.norm_eq_abs, hn, dite_eq_left] using! hInt
-  have hX_aemeas :
-      AEMeasurable
-        (fun a : RegCoeffField d =>
+  have hX_aemeas : AEMeasurable (fun a : RegCoeffField d =>
           (Ch04.lambdaSqCoeffField (originCube d (m : ℤ)) r (.finite 1) a)⁻¹) P :=
     hP.aemeasurable_lambdaSqCoeffField_finite_one_inv (originCube d (m : ℤ)) hr_pos
-  have hPoint :
-      ∀ᵐ a ∂P,
-        max
-          ((Ch04.lambdaSqCoeffField (originCube d (m : ℤ)) r (.finite 1) a)⁻¹ -
+  have hPoint : ∀ᵐ a ∂P, max ((Ch04.lambdaSqCoeffField (originCube d (m : ℤ)) r (.finite 1) a)⁻¹ -
             (scalarization.barSigmaStar 0)⁻¹)
           0 ≤ G0 a + ∑ n ∈ section52LargeScaleSet m, G n a := by
     filter_upwards with a
@@ -825,7 +803,7 @@ theorem lowerPositiveExcessMomentAtScale_integrable_and_le_raw_twoExponentCoeff
       (section52LargeScaleSet m) _ (fun n => G n a) hsplit hsmall ?_
     intro n
     dsimp [G]
-    rw [dite_eq_left n.2]
+    rw [dite_eq_left n.property]
   have hRoot0 :
       Ch04.annealedMomentRoot P ξ G0 ≤ coeff0 * initial := by
     exact lower_descendant_scaled_moment_bound

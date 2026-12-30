@@ -43,24 +43,24 @@ abbrev UDisc : Type u := ULift.{u} (closedBall (0 : ℂ) 1)
 noncomputable def toU (z : ℂ) : UDisc.{u} :=
   open Classical in if h : z ∈ closedBall (0 : ℂ) 1 then ⟨⟨z, h⟩⟩ else ⟨⟨0, by simp⟩⟩
 
-theorem toU_val {z : ℂ} (h : z ∈ closedBall (0 : ℂ) 1) : (toU.{u} z).down.1 = z := by
+theorem toU_val {z : ℂ} (h : z ∈ closedBall (0 : ℂ) 1) : (toU.{u} z).down.val = z := by
   simp [toU, h]
 
-theorem toU_down (x : UDisc.{u}) : toU.{u} x.down.1 = x := by
-  have h := x.down.2
+theorem toU_down (x : UDisc.{u}) : toU.{u} x.down.val = x := by
+  have h := x.down.property
   simp only [toU, h, dite_true]
 
 theorem continuousOn_toU : ContinuousOn toU.{u} (closedBall (0 : ℂ) 1) := by
   rw [continuousOn_iff_continuous_domRestrict]
   have h : (closedBall (0 : ℂ) 1).domRestrict toU.{u} = ULift.up := by
     funext x
-    have hx := x.2
+    have hx := x.property
     simp only [domRestrict_apply, toU, hx, dite_true]
   rw [h]
   exact continuous_uliftUp
 
-theorem continuous_val : Continuous fun x : UDisc.{u} => x.down.1 :=
-  continuous_subtype_val.comp continuous_uliftDown
+theorem continuous_val : Continuous fun x : UDisc.{u} => x.down.val :=
+  continuous_subtypeVal.comp continuous_uliftDown
 
 /-- The homeomorphism from the closed disc of the paper to `UDisc`. -/
 noncomputable def discHomeo : ClosedUnitDisc ≃ₜ UDisc.{u} :=
@@ -108,13 +108,13 @@ theorem presents_freeW {n : ℕ} (hn : 0 < n) : Presents (sW (freeW n)) (fun a =
     omega
   refine ⟨continuousOn_toU.comp continuous_snd.continuousOn fun a ha => (mem_dsk_sW ha).2, ?_,
     fun a ha b hb => ?_⟩
-  · refine eq_univ_of_forall fun x => ⟨(0, x.down.1), dsk_sW_mk hne x.down.2, toU_down x⟩
+  · refine eq_univ_of_forall fun x => ⟨(0, x.down.val), dsk_sW_mk hne x.down.property, toU_down x⟩
   · obtain ⟨h1, h2⟩ := mem_dsk_sW ha
     obtain ⟨h3, h4⟩ := mem_dsk_sW hb
     constructor
     · intro he
       have : a.2 = b.2 := by
-        have h5 := congrArg (fun x : UDisc.{u} => x.down.1) he
+        have h5 := congrArg (fun x : UDisc.{u} => x.down.val) he
         simpa only [toU_val h2, toU_val h4] using h5
       rw [show a = b from Prod.ext (h1.trans h3.symm) this]
       exact .refl _
@@ -162,24 +162,24 @@ theorem unique_freeW2 (p q k : ℕ) (e e' : Bool) (h5 : (freeW 2)[p]? = some (k,
     omega
   · rfl
 
-theorem bd_uDisc : bd UDisc.{u} = {x | ‖x.down.1‖ = 1} := by
+theorem bd_uDisc : bd UDisc.{u} = {x | ‖x.down.val‖ = 1} := by
   have hf := presents_freeW.{u} (n := 2) (by norm_num)
   rw [(surface_of_presents (finW_sW _) (isPaired_sW good_freeW2) hf).2]
   ext x
   constructor
   · rintro ⟨a, ⟨i, p, u, -, -, -, rfl⟩, rfl⟩
     have hz : per (sW (freeW 2) i).length (p + u) ∈ closedBall (0 : ℂ) 1 := by simp [norm_per]
-    change ‖(toU.{u} (per (sW (freeW 2) i).length (p + u))).down.1‖ = 1
+    change ‖(toU.{u} (per (sW (freeW 2) i).length (p + u))).down.val‖ = 1
     rw [toU_val hz, norm_per]
   · intro hx
-    have hx' : ‖x.down.1‖ = 1 := hx
+    have hx' : ‖x.down.val‖ = 1 := hx
     obtain ⟨p, hp, t, ht, he⟩ := exists_side_of_sphere (n := 2) (by norm_num) (fun _ => true) hx'
     refine ⟨spt (sW (freeW 2)) 0 p t, ⟨0, p, t, by simpa [sW_zero, freeW_length] using hp,
       fun j q k e e' h1 h2 => ?_, ht, rfl⟩, ?_⟩
     · obtain ⟨-, h1'⟩ := sW_get h1
       obtain ⟨hj, h2'⟩ := sW_get h2
       rw [unique_freeW2 _ _ _ _ _ h1' h2', hj]
-    · have e1 : spt (sW (freeW 2)) 0 p t = (0, x.down.1) := by
+    · have e1 : spt (sW (freeW 2)) 0 p t = (0, x.down.val) := by
         rw [← he]
         simp [spt, sW_zero, freeW_length, sdPt]
       rw [e1]
@@ -244,7 +244,7 @@ noncomputable def sideC (n p : ℕ) (ε : Bool) : Curve UDisc.{u} :=
       cases ε <;> simp only [ofs, Bool.false_eq_true, ↓reduceIte] <;> fun_prop
     · simp [sdPt, norm_per]⟩
 
-theorem sideC_val (n p : ℕ) (ε : Bool) (t : 𝕀) : (sideC.{u} n p ε t).down.1 = sdPt n p ε t :=
+theorem sideC_val (n p : ℕ) (ε : Bool) (t : 𝕀) : (sideC.{u} n p ε t).down.val = sdPt n p ε t :=
   toU_val (by simp [sdPt, norm_per])
 
 private theorem side_pairs_generate_surface_identifications
@@ -357,8 +357,9 @@ theorem exists_net_of_word {S : Type u} [TopologicalSpace S] (hS : IsSurface S) 
   set n := w.length with hn
   have hsl : (sW w 0).length = n := by rw [sW_zero]
   have hP := isPaired_sW hG
-  have hm : ∀ x : UDisc.{u}, ((0 : ℕ), x.down.1) ∈ Dsk (sW w) := fun x => dsk_sW_mk hne x.down.2
-  let φ : UDisc.{u} → S := fun x => g (0, x.down.1)
+  have hm : ∀ x : UDisc.{u}, ((0 : ℕ), x.down.val) ∈ Dsk (sW w) :=
+      fun x => dsk_sW_mk hne x.down.property
+  let φ : UDisc.{u} → S := fun x => g (0, x.down.val)
   have hφc : Continuous φ := by
     refine continuousOn_univ.mp (hg.1.comp (t := Dsk (sW w)) ?_ fun x _ => hm x)
     exact (continuous_const.prodMk continuous_val).continuousOn
@@ -376,8 +377,8 @@ theorem exists_net_of_word {S : Type u} [TopologicalSpace S] (hS : IsSurface S) 
     exact ⟨(c, ε), List.mem_of_getElem? h1, rfl⟩
   have := hPf.to_subtype
   let e := Finite.equivFin Ps
-  have hsel : ∀ c : Ps, ∃ x : ℕ × ℕ × Bool × Bool, x.1 < x.2.1 ∧ w[x.1]? = some (c.1, x.2.2.1)
-    ∧ w[x.2.1]? = some (c.1, x.2.2.2) := by
+  have hsel : ∀ c : Ps, ∃ x : ℕ × ℕ × Bool × Bool, x.1 < x.2.1 ∧ w[x.1]? = some (c.val, x.2.2.1)
+    ∧ w[x.2.1]? = some (c.val, x.2.2.2) := by
     rintro ⟨c, p, q, ε, ε', h1, h2, h3⟩
     exact ⟨(p, q, ε, ε'), h1, h2, h3⟩
   choose x hx1 hx2 hx3 using hsel
@@ -398,11 +399,11 @@ theorem exists_net_of_word {S : Type u} [TopologicalSpace S] (hS : IsSurface S) 
     intro p ε hp s t hst
     have h1 : sdPt n p ε s = sdPt n p ε t := by
       rw [← sideC_val.{u}, ← sideC_val.{u}, hst]
-    exact Subtype.ext (sdPt_inj hlen hp ε s.2 t.2 h1)
+    exact Subtype.ext (sdPt_inj hlen hp ε s.property t.property h1)
   have hbd : ∀ (p : ℕ) (ε : Bool) (t : 𝕀), sideC.{u} n p ε t ∈ bd UDisc.{u} := by
     intro p ε t
     rw [bd_uDisc]
-    change ‖(sideC.{u} n p ε t).down.1‖ = 1
+    change ‖(sideC.{u} n p ε t).down.val‖ = 1
     rw [sideC_val, sdPt_eq, norm_per]
   have hdis : ∀ {p p' : ℕ} (ε ε' : Bool), p < n → p' < n → ∀ t ∈ Ioo (0 : 𝕀) 1, sideC.{u} n p ε t ∈
     range (sideC.{u} n p' ε') → p = p' := by
@@ -411,22 +412,22 @@ theorem exists_net_of_word {S : Type u} [TopologicalSpace S] (hS : IsSurface S) 
       rw [← sideC_val.{u}, ← sideC_val.{u}, ht']
     rw [sdPt_eq, sdPt_eq] at h2
     have ht : (t : ℝ) ∈ Ioo (0 : ℝ) 1 := ⟨h0, h1⟩
-    exact (side_unique hp hp' (ofs_Ioo ε ht) (ofs_mem t'.2) h2.symm).1
+    exact (side_unique hp hp' (ofs_Ioo ε ht) (ofs_mem t'.property) h2.symm).1
   have hsw : ∀ {p : ℕ} {l : Letter}, w[p]? = some l → (sW w 0)[p]? = some l := fun {p l} hp
     => by rwa [sW_zero]
   have hstep : ∀ (c : Ps) (t : ℝ), t ∈ Icc (0 : ℝ) 1 → Stp (sW w) (0, sdPt n (x c).1 (x c).2.2.1 t)
     (0, sdPt n (x c).2.1 (x c).2.2.2 t) := by
     intro c t ht
-    refine ⟨0, 0, _, _, c.1, _, _, t, hsw (hx2 c), hsw (hx3 c), fun he => ?_, ht, by rw [hsl],
+    refine ⟨0, 0, _, _, c.val, _, _, t, hsw (hx2 c), hsw (hx3 c), fun he => ?_, ht, by rw [hsl],
       by rw [hsl]⟩
     have := congrArg Prod.snd he
     exact (hx1 c).ne this
   have hpast : ∀ (i : Fin (Nat.card Ps)) (t : 𝕀), φ (f i t) = φ (h i t) := by
     intro i t
     have h1 := (hg.2.2 _ (hm (f i t)) _ (hm (h i t))).mpr (by
-      change PRel (sW w) (0, (sideC.{u} n _ _ t).down.1) (0, (sideC.{u} n _ _ t).down.1)
+      change PRel (sW w) (0, (sideC.{u} n _ _ t).down.val) (0, (sideC.{u} n _ _ t).down.val)
       rw [sideC_val, sideC_val]
-      exact .rel _ _ (hstep (e.symm i) t t.2))
+      exact .rel _ _ (hstep (e.symm i) t t.property))
     exact h1
   have hforth : ∀ a b, PRel (sW w) a b → a ∈ Dsk (sW w) → Relation.EqvGen (fun a b : UDisc.{u} => ∃
     (i : Fin (Nat.card Ps)) (t : 𝕀), a = f i t ∧ b = h i t) (toU a.2) (toU b.2) := by
@@ -435,10 +436,10 @@ theorem exists_net_of_word {S : Type u} [TopologicalSpace S] (hS : IsSurface S) 
   have hback : ∀ a b : UDisc.{u}, Relation.EqvGen (fun a b : UDisc.{u} => ∃ (i : Fin (Nat.card Ps))
     (t : 𝕀), a = f i t ∧ b = h i t) a b → φ a = φ b := by
     exact side_path_identifications_have_same_image (S := S) φ Ps f h hpast
-  have hunit : ∀ x : UDisc.{u}, x ∉ bd UDisc.{u} → ‖x.down.1‖ < 1 := by
+  have hunit : ∀ x : UDisc.{u}, x ∉ bd UDisc.{u} → ‖x.down.val‖ < 1 := by
     intro x hx
     rw [bd_uDisc] at hx
-    exact lt_of_le_of_ne (mem_closedBall_zero_iff.mp x.down.2) hx
+    exact lt_of_le_of_ne (mem_closedBall_zero_iff.mp x.down.property) hx
   have hr : 0 < Nat.card Ps := by
     by_contra hr0
     have hemp : IsEmpty Ps := by
@@ -532,13 +533,13 @@ theorem exists_net_of_word {S : Type u} [TopologicalSpace S] (hS : IsSurface S) 
             interior_inj := fun a ha b hab => by
               have h1 := (hg.2.2 _ (hm a) _ (hm b)).mp hab
               have h2 := h1.eq_of_lt (hunit a ha)
-              have h3 : b.down.1 = a.down.1 := congrArg Prod.snd h2
+              have h3 : b.down.val = a.down.val := congrArg Prod.snd h2
               exact (ULift.ext (Subtype.ext h3)).symm
             bd_eq_iff := fun a b => ⟨fun hab => by
               have h1 := hforth _ _ ((hg.2.2 _ (hm a) _ (hm b)).mp hab) (hm a)
               simpa only [toU_down] using h1, hback a b⟩ }, hr, ?_⟩
   rintro _ ⟨a, ha, rfl⟩
-  have ha' : ‖(a : UDisc.{u}).down.1‖ = 1 := (Set.ext_iff.mp bd_uDisc.{u} a).mp ha
-  exact ⟨(a : UDisc.{u}).down.1, by simpa using ha', rfl⟩
+  have ha' : ‖(a : UDisc.{u}).down.val‖ = 1 := (Set.ext_iff.mp bd_uDisc.{u} a).mp ha
+  exact ⟨(a : UDisc.{u}).down.val, by simpa using ha', rfl⟩
 
 end GraphMinor.GM07

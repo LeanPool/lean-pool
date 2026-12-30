@@ -22,6 +22,10 @@ Adapted from Wesley Pegden’s Trellis formalization at
 
 namespace GoldbergSeymour
 
+private theorem eq_of_connecting_edge_singletons {E : Type*} {x y : E} {a b : Finset E}
+    (ha : a = {x}) (hab : a = b) (hb : b = {y}) : x = y :=
+  Finset.singleton_inj.mp (ha.symm.trans (hab.trans hb))
+
 theorem CorrespondingTerminalClosureEq
     {V E : Type*} [Fintype V] [Fintype E]
      [DecidableEq E]
@@ -98,11 +102,7 @@ theorem CorrespondingTerminalClosureEq
         currentColoring currentStored currentEdges currentKind currentVertex
         currentOutside currentDelta currentGamma adjoined adjoinedExactly
         closedExtension orderedExtension strictExtension =>
-      have hi : i = q := by
-        apply Fin.ext
-        have hv := congrArg Fin.val finalIndex
-        simp [q] at hv ⊢
-        omega
+      have hi : i = q := Fin.succ_inj.mp (finalIndex.symm.trans hq.symm)
       subst i
       have newKind : replacementSeries.data.kind (Fin.last ett.rounds) =
           some TashkinovExtensionKind.SE := by
@@ -118,13 +118,8 @@ theorem CorrespondingTerminalClosureEq
             _ = some TashkinovExtensionKind.PE := hPE.1
         cases this
       · rcases hSER with ⟨oldKind, f, oldEdges, oldAdjoined⟩
-        have edgeSingleton : ({choice.edge} : Finset E) = {f} := by
-          calc
-            {choice.edge} = replacementSeries.data.connectingEdges
-                (Fin.last ett.rounds) := by rw [← hq, currentEdges]
-            _ = ett.series.data.connectingEdges (Fin.last ett.rounds) := edgesEq
-            _ = {f} := oldEdges
-        have edgeEq : choice.edge = f := by simpa using edgeSingleton
+        have edgeEq : choice.edge = f :=
+          eq_of_connecting_edge_singletons (by rw [← hq, currentEdges]) edgesEq oldEdges
         have newAdjoined : TreeSequenceAdjoinEdge
             (ett.series.data.tree (Fin.last ett.rounds).castSucc) f adjoined := by
           rw [← ladderEq, ← edgeEq, ← hq]
@@ -148,11 +143,7 @@ theorem CorrespondingTerminalClosureEq
         currentOneUncolored currentStored currentEdges currentKind currentVertex
         currentOutside currentDelta currentGamma closedExtension orderedExtension
         strictExtension =>
-      have hi : i = q := by
-        apply Fin.ext
-        have hv := congrArg Fin.val finalIndex
-        simp [q] at hv ⊢
-        omega
+      have hi : i = q := Fin.succ_inj.mp (finalIndex.symm.trans hq.symm)
       subst i
       have newKind : replacementSeries.data.kind (Fin.last ett.rounds) =
           some TashkinovExtensionKind.PE := by
@@ -194,11 +185,7 @@ theorem CorrespondingTerminalClosureEq
         currentEdges currentKind currentVertex currentOutside currentDelta
         currentGamma adjoined adjoinedExactly closedExtension orderedExtension
         strictExtension =>
-      have hi : i = q := by
-        apply Fin.ext
-        have hv := congrArg Fin.val finalIndex
-        simp [q] at hv ⊢
-        omega
+      have hi : i = q := Fin.succ_inj.mp (finalIndex.symm.trans hq.symm)
       subst i
       have newKind : replacementSeries.data.kind (Fin.last ett.rounds) =
           some TashkinovExtensionKind.RE := by
@@ -214,13 +201,8 @@ theorem CorrespondingTerminalClosureEq
             _ = some TashkinovExtensionKind.PE := hPE.1
         cases this
       · rcases hSER with ⟨oldKind, f, oldEdges, oldAdjoined⟩
-        have edgeSingleton : ({available.edge} : Finset E) = {f} := by
-          calc
-            {available.edge} = replacementSeries.data.connectingEdges
-                (Fin.last ett.rounds) := by rw [← hq, currentEdges]
-            _ = ett.series.data.connectingEdges (Fin.last ett.rounds) := edgesEq
-            _ = {f} := oldEdges
-        have edgeEq : available.edge = f := by simpa using edgeSingleton
+        have edgeEq : available.edge = f :=
+          eq_of_connecting_edge_singletons (by rw [← hq, currentEdges]) edgesEq oldEdges
         have newAdjoined : TreeSequenceAdjoinEdge
             (ett.series.data.tree (Fin.last ett.rounds).castSucc) f adjoined := by
           rw [← ladderEq, ← edgeEq, ← hq]

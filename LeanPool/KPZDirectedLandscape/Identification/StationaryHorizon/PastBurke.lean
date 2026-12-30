@@ -39,7 +39,7 @@ private theorem fsup_reflect (W h : C(ℝ, ℝ)) (hd : FutureDecay (reflectPath 
   rw [fsup_apply hd]
   congr 1
   ext y
-  simp only [mem_image, mem_Ici, mem_Iic, ContinuousMap.sub_apply, reflectPath_apply]
+  simp only [mem_image, mem_Ici, mem_Iic, sub_apply, reflectPath_apply]
   constructor
   · rintro ⟨s, hs, rfl⟩
     exact ⟨-s, by linarith, by ring⟩

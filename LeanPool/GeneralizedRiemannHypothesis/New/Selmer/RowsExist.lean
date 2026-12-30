@@ -40,14 +40,15 @@ every twist ϑ: forms lifting b with character μϑ satisfy `HasRow`.
 Galois representations of theta lifts: irreducible block plus string. -/
 lemma exists_row_for_all_twists {c} (hO : IsApt O c 1) b J R (h :
   IsLabelledColumn (m := r) O (card r) J c ∅ R) (s : ∀ g, (mostFrobeniiAt _ g).Tendsto (ιℓ <|
-  b ·.w 1) (nhds (R g).1.trace)) (hJ : IsRowType D (card r) O.rankDiff fun σ ↦
+  b ·.w 1) (nhds (R g).val.trace)) (hJ : IsRowType D (card r) O.rankDiff fun σ ↦
   (J σ).map (· - ((card r - O.rankDiff) / 2 - cmSign σ * O.weight (.mk σ)))) : ∃ T, HasRow O b T :=
   have ⟨N', a, ha⟩ : 2 ∣ card n ∧ 2 ∣ (card r - O.rankDiff : ℤ) := by grind [IsApt]
   ⟨_, ⟨_, (h.twist_avatar O.hasWeight.inv 0 a (by grind [IsApt]) hO (hO.tame_part_eq.rec
     (by aesop))).isRow hO (by simpa [HasWeight.toAlgebraic, IsHeckeOfType.toAlgebraic, cmSign,
     apply_ite, ha, sub_eq_add_neg] using hJ)⟩, @fun ϑ V _ _ S h₃ hy f U σ ↦ by
   conv =>
-    simp [trace_eq_neg_charpoly_nextCoeff (S _).1, nextCoeff, O.rank_lt.ne_zero, TameChar.invAvatar]
+    simp [trace_eq_neg_charpoly_nextCoeff (S _).val, nextCoeff, O.rank_lt.ne_zero,
+        TameChar.invAvatar]
   apply tendsto_nhds_unique (.congr' (mem_inf_of_left _)
     (.neg (.mul _ (U.tendsto_charpoly_coeff ..)))) (.add (.mul _ (.mul _ (s σ))) _)
   any_goals apply tendsto_mostFrobeniiAt (g := σ) _
@@ -96,11 +97,12 @@ lemma exists_hasRow_auxPair {p} (H : D.goodForms (D.spaceW D.m) ⊓ D.eigenPart 
   D.LiftIndex) : ∃ T, HasRow (D.auxPair .one j) (p ⟨·, ·⟩) T := by
   obtain ⟨⟨z, ⟨hz, hp⟩, z0⟩, d, κ, hκ⟩ := (Submodule.ne_bot_iff _).1 H,
     exists_isHCParam_of_hasGap D.hasGap_signsY_paramW
-  let L := (AlgForm ..).subtype ∘ₗ ((D.spaceW D.m).toAlgForm hκ).1
-  have ρ g y : L _ = rightRegular ℂ _ _ g (L y) := congr($(toAlgForm_formRep hκ ..).1)
+  let L := (AlgForm ..).subtype ∘ₗ ((D.spaceW D.m).toAlgForm hκ).toLinearMap
+  have ρ g y : L _ = rightRegular ℂ _ _ g (L y) := congr($(toAlgForm_formRep hκ ..).val)
   obtain ⟨K : L z ∈ levelSpace (rightRegular ℂ ..) D.chosenLevel, hf : _ ∈ forms _ (d, κ), c : ∀ x,
-    (ResField ((auxPair ..).chosenPlace x))[X], hc, hl⟩ := by simp [← ρ, mem_levelSpace.1 z.2],
-    (toAlgForm _ hκ z.1).2, D.goodTupleFamilies.exists_ne_zero_of_sum_ne_zero
+    (ResField ((auxPair ..).chosenPlace x))[X], hc, hl⟩ := by
+    simp [← ρ, mem_levelSpace.1 z.property],
+    (toAlgForm _ hκ z.val).property, D.goodTupleFamilies.exists_ne_zero_of_sum_ne_zero
     (by simpa [e₀] using ((D.isCentralProj_e₀.1.map _).mem_range_iff.1 hz).trans_ne z0)
   have E := D.isEigenform_of_hasHeckePolyAt (by simpa [L]) fun w a ↦ ⟨levelSpace_anti
     (maxCompactAt_le_levelOf a.2) K, (p ⟨w, ·⟩), rfl, fun i ↦ map_heckeSplit _ i L ▸ by
@@ -119,7 +121,7 @@ lemma exists_hasRow_auxPair {p} (H : D.goodForms (D.spaceW D.m) ⊓ D.eigenPart 
     simpa [Nat.sub_sub_self D.r_odd.pos, trace_eq_neg_charpoly_coeff, ↓card_rowIndex] using
       (h.tendsto_charpoly_coeff · D.r.pred |>.neg)
   conv => simp [↓card_rowIndex, auxPair, AuxPair.rankDiff, jumps]
-  convert isRowType_auxPair j.2 using 3 with σ q i
+  convert isRowType_auxPair j.property using 3 with σ q i
   have := hκ.eq_hcParameter (.mk σ) (D.basisVec q)
   conv at this => simp [cmSign, apply_ite, hcParameter, diagramWeight_apply, ↓card_rowIndex]
   conv => simp [cmSign, apply_ite, hcParameter, diagramWeight_apply, ↓card_rowIndex]

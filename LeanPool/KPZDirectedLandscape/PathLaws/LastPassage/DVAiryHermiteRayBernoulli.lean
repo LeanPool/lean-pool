@@ -37,10 +37,10 @@ theorem brownianChamberEntranceHistoryLaw_normalized_ray_count_pgf (n : ℕ)
     (t : ℕ → ℝ≥0) (ht : 0 < t 0) (b z : ℝ) :
     (∀ i j : Fin n, IntegrableOn (fun x => hermiteMode i x * hermiteMode j x) (Set.Ioi b)) ∧
     Integrable (fun Y : Fin 1 → BrownianChamber n => z ^
-      (Finset.univ.filter (fun i : Fin n => b < (Y 0).1 i / Real.sqrt (t 0 : ℝ))).card)
+      (Finset.univ.filter (fun i : Fin n => b < (Y 0).val i / Real.sqrt (t 0 : ℝ))).card)
       (brownianChamberEntranceHistoryLaw n t 1) ∧
     (∫ Y : Fin 1 → BrownianChamber n, z ^
-      (Finset.univ.filter (fun i : Fin n => b < (Y 0).1 i / Real.sqrt (t 0 : ℝ))).card
+      (Finset.univ.filter (fun i : Fin n => b < (Y 0).val i / Real.sqrt (t 0 : ℝ))).card
       ∂brownianChamberEntranceHistoryLaw n t 1) =
       (Matrix.of fun i j : Fin n => (if i = j then 1 else 0) +
         (z - 1) * ∫ x in Set.Ioi b, hermiteMode i x * hermiteMode j x).det := by
@@ -59,8 +59,8 @@ theorem brownianChamberEntranceHistoryLaw_normalized_ray_count_pgf (n : ℕ)
     brownianChamberEntranceHistoryLaw_hermite_multitime_bounded_multiplier n 0 t ht hs
       (max 1 |z|) (le_max_left _ _) q hq hbound
   have hprod (Y : Fin 1 → BrownianChamber n) :
-      (∏ l : Fin 1, ∏ i : Fin n, q l ((Y l).1 i / Real.sqrt (t l : ℝ))) =
-        z ^ (Finset.univ.filter (fun i : Fin n => b < (Y 0).1 i / Real.sqrt (t 0 : ℝ))).card := by
+      (∏ l : Fin 1, ∏ i : Fin n, q l ((Y l).val i / Real.sqrt (t l : ℝ))) =
+        z ^ (Finset.univ.filter (fun i : Fin n => b < (Y 0).val i / Real.sqrt (t 0 : ℝ))).card := by
     simp only [Fin.prod_univ_one, q, Set.mem_Ioi]
     rw [← Finset.prod_filter]
     simp
@@ -106,13 +106,13 @@ theorem brownianMelonLaw_normalized_ray_count_pgf (n : ℕ)
         (z - 1) * ∫ x in Set.Ioi b, hermiteMode i x * hermiteMode j x).det := by
   classical
   let E (w : Fin n → NonnegativePath) (l : Fin 1) (i : Fin n) := w (Fin.rev i) (t l)
-  let V (Y : Fin 1 → BrownianChamber n) (l : Fin 1) := (Y l).1
+  let V (Y : Fin 1 → BrownianChamber n) (l : Fin 1) := (Y l).val
   let Q (v : Fin 1 → Fin n → ℝ) := (Finset.univ.filter (fun i : Fin n =>
     b < v 0 i / Real.sqrt (t 0 : ℝ))).card
   have hE : Measurable E := Measurable.of_eval fun _ => Measurable.of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply (Fin.rev i))
   have hV : Measurable V := Measurable.of_eval fun l =>
-    measurable_subtype_coe.comp (measurable_pi_apply l)
+    measurable_subtypeVal.comp (measurable_pi_apply l)
   have hQ : Measurable Q := by
     have hi (i : Fin n) : MeasurableSet {v : Fin 1 → Fin n → ℝ |
         b < v 0 i / Real.sqrt (t 0 : ℝ)} :=
@@ -406,7 +406,7 @@ private theorem map_eq_of_bounded_count_pgfs {α β : Type*} [MeasurableSpace α
   by_cases hk : k ∈ Finset.range (n + 1)
   · have hc := congrArg (fun q : Polynomial ℝ => q.coeff k) he
     simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply,
-      Finset.sum_ite_eq', hk, ite_true] at hc
+      Finset.sum_ite_eq, hk, ite_true] at hc
     exact (ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _) (measure_ne_top _ _)).mp hc
   · rw [Measure.map_apply hC (measurableSet_singleton k),
       Measure.map_apply hD (measurableSet_singleton k)]

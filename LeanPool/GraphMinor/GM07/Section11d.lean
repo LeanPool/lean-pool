@@ -52,9 +52,9 @@ theorem isFlat_of_forall_isNullHomotopicOArc (hS : IsSurface S) {Z : Set S}
 theorem isNullHomotopicOArc_of_isFlat {Y F : Set S} (hY : IsFlat Y) (hFY : F ⊆ Y)
     (hF : IsOArc F) : IsNullHomotopicOArc F := by
   obtain ⟨φ⟩ := hF
-  refine ⟨φ, hY ⟨fun x => (φ x).1, continuous_subtype_val.comp φ.continuous⟩ ?_⟩
+  refine ⟨φ, hY ⟨fun x => (φ x).val, continuous_subtypeVal.comp φ.continuous⟩ ?_⟩
   rintro _ ⟨x, rfl⟩
-  exact hFY (φ x).2
+  exact hFY (φ x).property
 
 /-- `arcComponentsIn Z` is the image of `Z` under `pathComponentIn Z`. -/
 theorem arcComponentsIn_eq_image_pathComponentIn (Z : Set S) :
@@ -177,17 +177,17 @@ theorem isSolid_of_isLineWithEnds (hS : IsSurface S) {T : Set S} {a b : S}
     (hT : IsLineWithEnds T a b) : IsSolid T := by
   have : T2Space S := hS.2.1
   obtain ⟨f, _, _⟩ := hT
-  let e : unitInterval → S := fun t => (f t).1
-  have he_cont : Continuous e := continuous_subtype_val.comp f.continuous
+  let e : unitInterval → S := fun t => (f t).val
+  have he_cont : Continuous e := continuous_subtypeVal.comp f.continuous
   have hT_range : T = range e := by
     ext x
-    exact ⟨fun hx => ⟨f.symm ⟨x, hx⟩, by simp [e]⟩, by rintro ⟨t, rfl⟩; exact (f t).2⟩
+    exact ⟨fun hx => ⟨f.symm ⟨x, hx⟩, by simp [e]⟩, by rintro ⟨t, rfl⟩; exact (f t).property⟩
   have hT_closed : IsClosed T := hT_range ▸ (isCompact_range he_cont).isClosed
   refine ⟨?_, hT_closed⟩
   intro z hz A hA_open hzA
   let t₀ : unitInterval := f.symm ⟨z, hz⟩
   have ht₀_mem : t₀ ∈ e ⁻¹' A := by
-    change (f (f.symm ⟨z, hz⟩)).1 ∈ A
+    change (f (f.symm ⟨z, hz⟩)).val ∈ A
     simpa using hzA
   obtain ⟨r, hr_pos, hr_sub⟩ := Metric.isOpen_iff.mp (hA_open.preimage he_cont) t₀ ht₀_mem
   have hball_open_T : IsOpen (f '' Metric.ball t₀ r) :=
@@ -205,12 +205,12 @@ theorem isSolid_of_isLineWithEnds (hS : IsSurface S) {T : Set S} {a b : S}
     · rintro ⟨t, ht, rfl⟩
       have hft_mem : f t ∈ f '' Metric.ball t₀ r := mem_image_of_mem f ht
       rw [← hW₀_eq] at hft_mem
-      exact ⟨(f t).2, hft_mem, hr_sub ht⟩
+      exact ⟨(f t).property, hft_mem, hr_sub ht⟩
   have hzA' : z ∈ A' := by
     have : z ∈ T ∩ A' := by
       rw [hT_inter]
       refine ⟨t₀, Metric.mem_ball_self hr_pos, ?_⟩
-      change (f (f.symm ⟨z, hz⟩)).1 = z
+      change (f (f.symm ⟨z, hz⟩)).val = z
       simp
     exact this.2
   have hball_pc : IsPathConnected (Metric.ball t₀ r) := by
@@ -246,29 +246,29 @@ private theorem isNullHomotopicOArc_of_subset_line {T F : Set S} {a b : S}
     IsNullHomotopicOArc F := by
   obtain ⟨f, _, _⟩ := hT
   obtain ⟨φ⟩ := hF
-  let lift : Circle → unitInterval := fun z => f.symm ⟨(φ z).1, hFT (φ z).2⟩
+  let lift : Circle → unitInterval := fun z => f.symm ⟨(φ z).val, hFT (φ z).property⟩
   have hlift_cont : Continuous lift := by
     dsimp [lift]
     fun_prop
   let H : Circle × unitInterval → unitInterval := fun p =>
     ⟨(1 - (p.2 : ℝ)) * (lift p.1 : ℝ),
-      mul_nonneg (sub_nonneg.mpr p.2.2.2) (lift p.1).2.1,
-      by nlinarith [p.2.2.1, p.2.2.2, (lift p.1).2.1, (lift p.1).2.2]⟩
+      mul_nonneg (sub_nonneg.mpr p.2.property.2) (lift p.1).property.1,
+      by nlinarith [p.2.property.1, p.2.property.2, (lift p.1).property.1, (lift p.1).property.2]⟩
   have hH_cont : Continuous H := by
     refine Continuous.subtype_mk ?_ _
-    exact (continuous_const.sub (continuous_subtype_val.comp continuous_snd)).mul
-      (continuous_subtype_val.comp (hlift_cont.comp continuous_fst))
-  refine ⟨φ, (f 0).1, mem_univ _, ⟨⟨fun p => (f (H p)).1,
-    continuous_subtype_val.comp (f.continuous.comp hH_cont)⟩, fun _ => mem_univ _, ?_, ?_⟩⟩
+    exact (continuous_const.sub (continuous_subtypeVal.comp continuous_snd)).mul
+      (continuous_subtypeVal.comp (hlift_cont.comp continuous_fst))
+  refine ⟨φ, (f 0).val, mem_univ _, ⟨⟨fun p => (f (H p)).val,
+    continuous_subtypeVal.comp (f.continuous.comp hH_cont)⟩, fun _ => mem_univ _, ?_, ?_⟩⟩
   · intro z
     have h0 : H (z, 0) = lift z := by ext; simp [H]
-    change (f (H (z, 0))).1 = (φ z).1
+    change (f (H (z, 0))).val = (φ z).val
     rw [h0]
-    change (f (f.symm ⟨(φ z).1, hFT (φ z).2⟩)).1 = (φ z).1
+    change (f (f.symm ⟨(φ z).val, hFT (φ z).property⟩)).val = (φ z).val
     simp
   · intro z
     have h1 : H (z, 1) = 0 := by ext; simp [H]
-    change (f (H (z, 1))).1 = (f 0).1
+    change (f (H (z, 1))).val = (f 0).val
     rw [h1]
 
 /-! ## Proof of (11.7): Bridge Arc (`solid_bridge_arc`) -/
@@ -332,11 +332,11 @@ private theorem flat_union_of_bridge_arc (hS : IsSurface S) {Z A : Set S}
       · rintro ⟨hxF, hxne⟩
         refine ⟨φ.symm ⟨x, hxF⟩, ?_, by simp⟩
         intro hzeq
-        have h1 : (φ (φ.symm ⟨x, hxF⟩)).1 = (φ z_t).1 := congrArg (fun z => (φ z).1) hzeq
+        have h1 : (φ (φ.symm ⟨x, hxF⟩)).val = (φ z_t).val := congrArg (fun z => (φ z).val) hzeq
         simp only [z_t, Homeomorph.apply_symm_apply] at h1
         exact hxne h1
       · rintro ⟨z, hzne, rfl⟩
-        refine ⟨(φ z).2, ?_⟩
+        refine ⟨(φ z).property, ?_⟩
         intro hxeq
         apply hzne
         change z = φ.symm ⟨e t, hetF⟩
@@ -344,7 +344,7 @@ private theorem flat_union_of_bridge_arc (hS : IsSurface S) {Z A : Set S}
         rw [← this, φ.symm_apply_apply]
     have hF_minus_pre : IsPreconnected (F \ {e t}) := by
       rw [hF_minus_eq]
-      exact (hcompl_pc.image (continuous_subtype_val.comp φ.continuous)).isConnected.isPreconnected
+      exact (hcompl_pc.image (continuous_subtypeVal.comp φ.continuous)).isConnected.isPreconnected
     let V₁ : Set S := (K₂ t)ᶜ
     let V₂ : Set S := (K₁ t)ᶜ
     have hsub_V : F \ {e t} ⊆ V₁ ∪ V₂ := by
@@ -381,14 +381,14 @@ private theorem flat_union_of_bridge_arc (hS : IsSurface S) {Z A : Set S}
   · exact isNullHomotopicOArc_of_isFlat hZ_flat hFZ hF_oarc
   · obtain ⟨x₁, hx₁F, hx₁Z⟩ := not_subset.mp hFZ
     obtain ⟨φ⟩ := id hF_oarc
-    let W : Set Circle := {z : Circle | (φ z).1 ∉ Z}
+    let W : Set Circle := {z : Circle | (φ z).val ∉ Z}
     have hW_open : IsOpen W :=
-      hZ_closed.isOpen_compl.preimage (continuous_subtype_val.comp φ.continuous)
+      hZ_closed.isOpen_compl.preimage (continuous_subtypeVal.comp φ.continuous)
     let z₁ : Circle := φ.symm ⟨x₁, hx₁F⟩
-    have hz₁W : z₁ ∈ W := by change (φ (φ.symm ⟨x₁, hx₁F⟩)).1 ∉ Z; simpa using hx₁Z
+    have hz₁W : z₁ ∈ W := by change (φ (φ.symm ⟨x₁, hx₁F⟩)).val ∉ Z; simpa using hx₁Z
     obtain ⟨z₂, hz₂W, hz_ne⟩ := exists_ne_of_isOpen_circle hW_open hz₁W
-    let x₂ : S := (φ z₂).1
-    have hx₂F : x₂ ∈ F := (φ z₂).2
+    let x₂ : S := (φ z₂).val
+    have hx₂F : x₂ ∈ F := (φ z₂).property
     have hx₂Z : x₂ ∉ Z := hz₂W
     have hx_ne : x₁ ≠ x₂ := by
       intro heq
@@ -401,11 +401,11 @@ private theorem flat_union_of_bridge_arc (hS : IsSurface S) {Z A : Set S}
     obtain ⟨t₁', ht₁'⟩ := hx₁T
     obtain ⟨t₂', ht₂'⟩ := hx₂T
     have ht₁'_Ioo : t₁' ∈ Ioo (0 : unitInterval) 1 := by
-      refine ⟨lt_of_le_of_ne t₁'.2.1 ?_, lt_of_le_of_ne t₁'.2.2 ?_⟩
+      refine ⟨lt_of_le_of_ne t₁'.property.1 ?_, lt_of_le_of_ne t₁'.property.2 ?_⟩
       · intro h0; exact hx₁Z (ht₁' ▸ h0 ▸ he0 ▸ hA_sub ha_A)
       · intro h1; exact hx₁Z (ht₁' ▸ h1 ▸ he1 ▸ hb_B.1)
     have ht₂'_Ioo : t₂' ∈ Ioo (0 : unitInterval) 1 := by
-      refine ⟨lt_of_le_of_ne t₂'.2.1 ?_, lt_of_le_of_ne t₂'.2.2 ?_⟩
+      refine ⟨lt_of_le_of_ne t₂'.property.1 ?_, lt_of_le_of_ne t₂'.property.2 ?_⟩
       · intro h0; exact hx₂Z (ht₂' ▸ h0 ▸ he0 ▸ hA_sub ha_A)
       · intro h1; exact hx₂Z (ht₂' ▸ h1 ▸ he1 ▸ hb_B.1)
     have ht'_ne : t₁' ≠ t₂' := fun h => hx_ne (ht₁' ▸ ht₂' ▸ congrArg e h)
@@ -473,7 +473,7 @@ theorem solid_bridge_arc (hS : IsSurface S) [ConnectedSpace S] {Z : Set S}
   have ht₁_mem : γ₀ t₁ ∈ B := hPreB_closed.csInf_mem ⟨1, h1_PreB⟩ (OrderBot.bddBelow PreB)
   have ht₁_le : ∀ t ∈ PreB, t₁ ≤ t := fun t ht => csInf_le (OrderBot.bddBelow PreB) ht
   have ht₁_pos : 0 < (t₁ : ℝ) := by
-    refine lt_of_le_of_ne t₁.2.1 ?_
+    refine lt_of_le_of_ne t₁.property.1 ?_
     intro heq
     have ht₁0 : t₁ = 0 := Subtype.ext heq.symm
     rw [ht₁0, hγ₀_0] at ht₁_mem
@@ -485,13 +485,14 @@ theorem solid_bridge_arc (hS : IsSurface S) [ConnectedSpace S] {Z : Set S}
     intro t htB
     have hmem : (⟨(1 - (t : ℝ)) * (0 : ℝ) + (t : ℝ) * (t₁ : ℝ), by
         rw [mul_zero, zero_add]
-        exact ⟨mul_nonneg t.2.1 t₁.2.1,
-          (mul_le_of_le_one_left t₁.2.1 t.2.2).trans t₁.2.2⟩⟩ : unitInterval) ∈ PreB := htB
+        exact ⟨mul_nonneg t.property.1 t₁.property.1,
+          (mul_le_of_le_one_left t₁.property.1 t.property.2).trans t₁.property.2⟩⟩ : unitInterval) ∈
+              PreB := htB
     have hle := ht₁_le _ hmem
     change (t₁ : ℝ) ≤ (1 - (t : ℝ)) * 0 + (t : ℝ) * (t₁ : ℝ) at hle
     ext
     change (t : ℝ) = 1
-    nlinarith [t.2.2, ht₁_pos]
+    nlinarith [t.property.2, ht₁_pos]
   let PreA : Set unitInterval := γ₁ ⁻¹' A
   have hPreA_closed : IsClosed PreA := hA_closed.preimage γ₁.continuous
   have h0_PreA : (0 : unitInterval) ∈ PreA := by change γ₁ 0 ∈ A; rw [hγ₁_0]; exact hz₀A
@@ -499,7 +500,7 @@ theorem solid_bridge_arc (hS : IsSurface S) [ConnectedSpace S] {Z : Set S}
   have hs₀_mem : γ₁ s₀ ∈ A := hPreA_closed.csSup_mem ⟨0, h0_PreA⟩ (OrderTop.bddAbove PreA)
   have hs₀_ge : ∀ s ∈ PreA, s ≤ s₀ := fun s hs => le_csSup (OrderTop.bddAbove PreA) hs
   have hs₀_lt1 : (s₀ : ℝ) < 1 := by
-    refine lt_of_le_of_ne s₀.2.2 ?_
+    refine lt_of_le_of_ne s₀.property.2 ?_
     intro heq
     have hs₀1 : s₀ = 1 := Subtype.ext heq
     rw [hs₀1, hγ₁_1] at hs₀_mem
@@ -513,21 +514,23 @@ theorem solid_bridge_arc (hS : IsSurface S) [ConnectedSpace S] {Z : Set S}
   have hγ₂_A : ∀ t : unitInterval, γ₂ t ∈ A → t = 0 := by
     intro t htA
     let u : unitInterval := ⟨(1 - (t : ℝ)) * (s₀ : ℝ) + (t : ℝ) * 1,
-      by nlinarith [t.2.1, t.2.2, s₀.2.1], by nlinarith [t.2.1, t.2.2, s₀.2.2]⟩
+      by nlinarith [t.property.1, t.property.2, s₀.property.1], by nlinarith [t.property.1,
+          t.property.2, s₀.property.2]⟩
     have hle : (u : ℝ) ≤ (s₀ : ℝ) := hs₀_ge u htA
     change (1 - (t : ℝ)) * (s₀ : ℝ) + (t : ℝ) * 1 ≤ (s₀ : ℝ) at hle
     ext
     change (t : ℝ) = 0
-    nlinarith [t.2.1, hs₀_lt1]
+    nlinarith [t.property.1, hs₀_lt1]
   have hγ₂_B : ∀ t : unitInterval, γ₂ t ∈ B → t = 1 := by
     intro t htB
     let u : unitInterval := ⟨(1 - (t : ℝ)) * (s₀ : ℝ) + (t : ℝ) * 1,
-      by nlinarith [t.2.1, t.2.2, s₀.2.1], by nlinarith [t.2.1, t.2.2, s₀.2.2]⟩
+      by nlinarith [t.property.1, t.property.2, s₀.property.1], by nlinarith [t.property.1,
+          t.property.2, s₀.property.2]⟩
     have hu1 : u = 1 := hγ₁_B u htB
     have hu1' : (1 - (t : ℝ)) * (s₀ : ℝ) + (t : ℝ) * 1 = 1 := congrArg Subtype.val hu1
     ext
     change (t : ℝ) = 1
-    nlinarith [t.2.2, hs₀_lt1]
+    nlinarith [t.property.2, hs₀_lt1]
   obtain ⟨e, he_cont, he_inj, he0, he1, he_sub⟩ := exists_arc_of_path γ₂.continuous hab_ne
   let T : Set S := range e
   have he_emb : IsEmbedding e := (he_cont.isClosedEmbedding he_inj).isEmbedding

@@ -75,7 +75,7 @@ theorem compactZeroKeysOfMask_eq {n : Fin 6} (m : ActiveMask n) (actions : List 
     have hf : ((leafList n).filterMap f).filter (fun key => key.leaves.toList.all (· == 0)) =
         ((leafList n).filter leavesAreZero).filterMap f := by
       rw [List.filter_filterMap, List.filterMap_filter]
-      apply List.filterMap_congr
+      apply List.filterMap_congr rfl
       intro l _
       unfold f
       dsimp only
@@ -240,7 +240,7 @@ theorem compactKeysOfMask_grouped {n : Fin 6} (m : ActiveMask n) (actions : List
       else []
     split
     · rename_i he
-      apply List.filterMap_congr
+      apply List.filterMap_congr rfl
       intro l _
       simp only [h]
       simp only [and_iff_right he]

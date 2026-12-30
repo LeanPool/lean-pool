@@ -44,8 +44,8 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 theorem ae_cut_vertices_mem_box (π : RoadPair P g n) (c : RoadCopy Λ) (t : ℝ) :
     letI := π.U.sampleMeasurable
     ∃ N : ℕ, ∀ᵐ q ∂(P.prod (Measure.infinitePi π.U.law)),
-      (copyRule π c q).1.1 ⌊cutParameter (copyRule π c q) t⌋ ∈ Calibration.vertexBox N ∧
-      (copyRule π c q).1.1 (⌊cutParameter (copyRule π c q) t⌋ + 1) ∈ Calibration.vertexBox N := by
+      (copyRule π c q).val.1 ⌊cutParameter (copyRule π c q) t⌋ ∈ Calibration.vertexBox N ∧
+      (copyRule π c q).val.1 (⌊cutParameter (copyRule π c q) t⌋ + 1) ∈ Calibration.vertexBox N := by
   let := π.U.sampleMeasurable
   unfold copyRule
   cases hb : c.isB
@@ -80,7 +80,7 @@ theorem measurable_cutPotential (π : RoadPair P g n) (c : RoadCopy Λ) (t : ℝ
 vertices.
 -/
 theorem occurrencePotential_le (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (R : ParametrizedWalk)
-    (s : ℤ × ℤ) (u : ℝ) (S : Finset (ℤ × ℤ)) (h0 : R.1.1 ⌊u⌋ ∈ S) (h1 : R.1.1 (⌊u⌋ + 1) ∈ S) :
+    (s : ℤ × ℤ) (u : ℝ) (S : Finset (ℤ × ℤ)) (h0 : R.val.1 ⌊u⌋ ∈ S) (h1 : R.val.1 (⌊u⌋ + 1) ∈ S) :
     occurrencePotential h n ω (translateWalk R s) u ≤
       ∑ y ∈ S, potential h n ω (y + s) + ∑ y ∈ S, potential h n ω (y + s) := by
   have ha : ENNReal.ofReal (1 - (u - ⌊u⌋)) ≤ 1 := by
@@ -89,13 +89,13 @@ theorem occurrencePotential_le (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config
   have hb : ENNReal.ofReal (u - ⌊u⌋) ≤ 1 := by
     rw [← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal (by linarith only [Int.lt_floor_add_one u])
-  have p0 : potential h n ω (R.1.1 ⌊u⌋ + s) ≤ ∑ y ∈ S, potential h n ω (y + s) :=
+  have p0 : potential h n ω (R.val.1 ⌊u⌋ + s) ≤ ∑ y ∈ S, potential h n ω (y + s) :=
     Finset.single_le_sum (f := fun y => potential h n ω (y + s)) (fun _ _ => zero_le) h0
-  have p1 : potential h n ω (R.1.1 (⌊u⌋ + 1) + s) ≤ ∑ y ∈ S, potential h n ω (y + s) :=
+  have p1 : potential h n ω (R.val.1 (⌊u⌋ + 1) + s) ≤ ∑ y ∈ S, potential h n ω (y + s) :=
     Finset.single_le_sum (f := fun y => potential h n ω (y + s)) (fun _ _ => zero_le) h1
   unfold occurrencePotential
   simp only [translateWalk_vertex]
-  calc _ ≤ 1 * potential h n ω (R.1.1 ⌊u⌋ + s) + 1 * potential h n ω (R.1.1 (⌊u⌋ + 1) + s) := by
+  calc _ ≤ 1 * potential h n ω (R.val.1 ⌊u⌋ + s) + 1 * potential h n ω (R.val.1 (⌊u⌋ + 1) + s) := by
         gcongr
     _ ≤ _ := by
         rw [one_mul, one_mul]

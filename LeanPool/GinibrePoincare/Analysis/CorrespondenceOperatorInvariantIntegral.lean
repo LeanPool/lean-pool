@@ -70,7 +70,7 @@ theorem correspondenceOperator_invariant_observable_integral
       with z hz
     simpa using hz (t : ℝ)
   rw [(ginibreInitialCollisionEmbedding n).integral_map]
-  have heν := ae_of_ae_map measurable_subtype_coe.aemeasurable he
+  have heν := ae_of_ae_map measurable_subtypeVal.aemeasurable he
   calc
     _ = ∫z, ∫y, v y∂κ z∂ν := by
       apply integral_congr_ae

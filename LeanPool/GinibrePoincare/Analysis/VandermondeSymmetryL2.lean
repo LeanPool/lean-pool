@@ -106,23 +106,23 @@ theorem normalizedVandermondeL2_intertwines {n : ℕ} (hn : 0 < n)
 to AE-alternating Gaussian functions. -/
 theorem normalizedVandermondeL2_mem_gaussianAlternating {n : ℕ} (hn : 0 < n)
     (u : ginibreSymmetricL2 n) :
-    normalizedVandermondeL2 n hn u.1 ∈ gaussianAlternatingL2 n := by
+    normalizedVandermondeL2 n hn u.val ∈ gaussianAlternatingL2 n := by
   intro σ
-  rw [normalizedVandermondeL2_intertwines hn σ u.1, u.2 σ]
+  rw [normalizedVandermondeL2_intertwines hn σ u.val, u.property σ]
 
 /-- Restriction of the normalized Vandermonde isometry from the symmetric
 Ginibre subspace to the alternating Gaussian subspace. -/
 def normalizedVandermondeSymmetricL2 (n : ℕ) (hn : 0 < n) :
     ginibreSymmetricL2 n →ₗᵢ[ℂ] gaussianAlternatingL2 n where
-  toFun u := ⟨normalizedVandermondeL2 n hn u.1,
+  toFun u := ⟨normalizedVandermondeL2 n hn u.val,
     normalizedVandermondeL2_mem_gaussianAlternating hn u⟩
   map_add' u v := by
     apply Subtype.ext
-    exact map_add (normalizedVandermondeL2 n hn) u.1 v.1
+    exact map_add (normalizedVandermondeL2 n hn) u.val v.val
   map_smul' c u := by
     apply Subtype.ext
-    exact map_smul (normalizedVandermondeL2 n hn) c u.1
-  norm_map' u := (normalizedVandermondeL2 n hn).norm_map u.1
+    exact map_smul (normalizedVandermondeL2 n hn) c u.val
+  norm_map' u := (normalizedVandermondeL2 n hn).norm_map u.val
 
 /-- Isometric equivalence of the symmetric Ginibre subspace with the range of
 normalized Vandermonde multiplication inside the alternating Gaussian

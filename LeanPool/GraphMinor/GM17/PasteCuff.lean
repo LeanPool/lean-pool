@@ -76,12 +76,12 @@ theorem lineEnds_image (hι : IsEmbedding ι) {L : Set S} : lineEnds (ι '' L) =
   constructor
   · rintro ⟨y, f, h1, h2⟩
     let f' := f.trans (hι.homeomorphImage L).symm
-    have hf : ∀ t, ι (f' t).1 = (f t).1 := fun t => by
+    have hf : ∀ t, ι (f' t).val = (f t).val := fun t => by
       have h3 := (hι.homeomorphImage L).apply_symm_apply (f t)
       exact congrArg Subtype.val h3
-    exact ⟨(f' 0).1, ⟨(f' 1).1, f', rfl, rfl⟩, (hf 0).trans h1⟩
+    exact ⟨(f' 0).val, ⟨(f' 1).val, f', rfl, rfl⟩, (hf 0).trans h1⟩
   · rintro ⟨_, ⟨y, f, rfl, rfl⟩, rfl⟩
-    exact ⟨ι (f 1).1, f.trans (hι.homeomorphImage L), rfl, rfl⟩
+    exact ⟨ι (f 1).val, f.trans (hι.homeomorphImage L), rfl, rfl⟩
 
 /-- A painting moves along a closed embedding, if the boundary of the new surface lies in the image
 of `U(Γ)` and the border cells of the

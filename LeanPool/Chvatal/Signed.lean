@@ -169,7 +169,7 @@ theorem spectralWeights_eq_signed (g : Finset ι → ℝ) (select : Finset ι �
   apply Finset.sum_congr rfl
   intro S hS
   rw [fourier_signLift_of_nonempty g
-    (Finset.nonempty_iff_ne_empty.mpr (Finset.mem_erase.mp hS).1)]
+    (Finset.ne_empty_iff_nonempty.mp (Finset.mem_erase.mp hS).1)]
   split_ifs <;> ring
 
 /-- Nonnegativity of the signed coefficients in the closing Section 5 formulation. -/

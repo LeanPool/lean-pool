@@ -60,7 +60,8 @@ def heightOneSpectrumResidueFieldAlgEquiv (e : A ≃ₐ[C] B)
   Ideal.residueFieldAlgEquiv q.asIdeal
     (heightOneSpectrumEquivOfAlgEquiv e q).asIdeal e
     (by
-      change q.asIdeal = (q.asIdeal.comap e.symm).comap e
+      change q.asIdeal =
+        (q.asIdeal.comap e.symm.toRingEquiv.toRingHom).comap e.toRingEquiv.toRingHom
       exact (Ideal.comap_of_equiv e.toRingEquiv).symm)
 
 /-- Corresponding residue fields have the same degree over the common

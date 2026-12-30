@@ -165,7 +165,7 @@ theorem LinearMap.rTensor_lid_symm_comp_eq_assoc_symm_comp_lTensor_comp_lid_symm
   obtain ⟨S, hS⟩ := TensorProduct.exists_finset (R := R) (f (a ⊗ₜ[R] b))
   simp only [TensorProduct.AlgebraTensorModule.curry_apply, restrictScalars_self,
     TensorProduct.curry_apply, coe_comp, Function.comp_apply, hS, map_sum, rTensor_tmul,
-    LinearEquiv.coe_coe, TensorProduct.lid_symm_apply, lTensor_tmul, TensorProduct.tmul_sum,
+    LinearEquiv.coe_toLinearMap, TensorProduct.lid_symm_apply, lTensor_tmul, TensorProduct.tmul_sum,
     TensorProduct.assoc_symm_tmul]
 
 theorem LinearMap.rTensor_tensor_eq_assoc_comp_rTensor_rTensor_comp_assoc_symm
@@ -187,7 +187,8 @@ theorem LinearMap.rTensor_rTensor_eq_assoc_symm_comp_rTensor_comp_assoc
   rw [rTensor_tensor_eq_assoc_comp_rTensor_rTensor_comp_assoc_symm]
   ext
   simp only [TensorProduct.AlgebraTensorModule.curry_apply, restrictScalars_self,
-    TensorProduct.curry_apply, rTensor_tmul, coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    TensorProduct.curry_apply, rTensor_tmul, coe_comp, LinearEquiv.coe_toLinearMap,
+        Function.comp_apply,
     TensorProduct.assoc_tmul, TensorProduct.assoc_symm_tmul]
 
 theorem TensorProduct.lTensor_lTensor_comp_assoc {A B C D : Type*}
@@ -218,7 +219,7 @@ theorem FrobeniusAlgebra.snake_equation_2 {A : Type*} [Semiring A] [FrobeniusAlg
   nth_rw 2 [LinearMap.comp_assoc]
   rw [lTensor_counit_mul_comp_rTensor_comul_unit]
   ext
-  simp only [LinearEquiv.comp_coe, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+  simp only [LinearEquiv.comp_coe, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
     TensorProduct.lid_symm_apply, TensorProduct.comm_tmul, TensorProduct.rid_tmul, one_smul,
     one_apply_eq_self]
 
@@ -254,13 +255,13 @@ theorem QFun.self_comp_adjoint_eq_id_of_map_comul
   simp only [LinearMap.comp_assoc, ← LinearMap.rTensor_comp]
   simp only [← LinearMap.comp_assoc] at h ⊢
   rw [h]
-  simp only [LinearMap.comp_assoc, hp.1]
+  simp only [LinearMap.comp_assoc, hp.map_unit]
   rw [← LinearMap.comp_assoc _ _ (lT (H ⊗[ℂ] B₂) _),
     ← LinearMap.lTensor_comp, ← LinearMap.comp_assoc _ _ (lT H _),
     ← LinearMap.lTensor_comp, ← LinearMap.comp_assoc _ _ (lT _ _)]
   ext a b
   simp only [TensorProduct.AlgebraTensorModule.curry_apply, LinearMap.restrictScalars_self,
-    TensorProduct.curry_apply, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    TensorProduct.curry_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.rTensor_tmul, TensorProduct.rid_symm_apply, LinearMap.lTensor_tmul,
     Algebra.linearMap_apply, map_one, one_apply_eq_self]
   obtain ⟨S, hS⟩ := TensorProduct.exists_finset (R := ℂ) (Coalgebra.comul (1 : B₂))
@@ -278,10 +279,10 @@ theorem QFun.self_comp_adjoint_eq_id_of_map_comul
   have := @FrobeniusAlgebra.lTensor_counit_mul_comp_rTensor_comul_unit (R := ℂ) (A := B₂)
     _ _ (QuantumSet.isFrobeniusAlgebra (A := B₂))
   simp only [TensorProduct.ext_iff', LinearMap.comp_apply, LinearMap.rTensor_tmul,
-    LinearEquiv.coe_coe, TensorProduct.comm_tmul, Algebra.linearMap_apply,
+    LinearEquiv.coe_toLinearMap, TensorProduct.comm_tmul, Algebra.linearMap_apply,
     Algebra.algebraMap_eq_smul_one] at this
   specialize this 1
-  simp_all only [one_smul, LinearEquiv.coe_coe, TensorProduct.rid_tmul]
+  simp_all only [one_smul, LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul]
 
 theorem QFun.adjoint_comp_self_eq_id_of_map_counit
   {P : (B₁ ⊗[ℂ] H) →ₗ[ℂ] (H ⊗[ℂ] B₂)} (hp : QFun H P)
@@ -306,7 +307,7 @@ theorem QFun.adjoint_comp_self_eq_id_of_map_counit
         ∘ₗ (ϰ (B₁ ⊗[ℂ] B₁) H B₂).symm.toLinearMap
     = lT _ (ϰ _ _ _).symm.toLinearMap ∘ₗ (ϰ _ _ _).toLinearMap := by
     apply TensorProduct.ext_fourfold'
-    simp_all only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp_all only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       TensorProduct.assoc_symm_tmul, LinearMap.rTensor_tmul, TensorProduct.assoc_tmul,
       LinearMap.lTensor_tmul, implies_true]
   calc (τ' (B₁ ⊗[ℂ] H)).toLinearMap ∘ₗ lT (B₁ ⊗[ℂ] H) Coalgebra.counit
@@ -381,12 +382,13 @@ theorem QFun.adjoint_comp_self_eq_id_of_map_counit
         ext
         obtain ⟨S, hS⟩ := TensorProduct.exists_finset (R := ℂ) (Coalgebra.comul (1 : B₁))
         simp only [TensorProduct.AlgebraTensorModule.curry_apply, LinearMap.restrictScalars_self,
-          TensorProduct.curry_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+          TensorProduct.curry_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
           Function.comp_apply, TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul,
           Algebra.linearMap_apply, map_one]
         rw [hS]
         simp only [TensorProduct.sum_tmul, map_sum, TensorProduct.assoc_tmul,
-          LinearMap.lTensor_tmul, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+          LinearMap.lTensor_tmul, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+              Function.comp_apply,
           TensorProduct.assoc_symm_tmul, LinearMap.rTensor_tmul, LinearMap.mul'_apply,
           TensorProduct.lid_tmul, TensorProduct.tmul_smul, TensorProduct.rid_tmul,
           TensorProduct.smul_tmul]
@@ -458,8 +460,8 @@ theorem QFun.map_comul_of_inv_eq_adjoint
 theorem QFun.qBijective_iff_inv_eq_adjoint
   {P : (B₁ ⊗[ℂ] H) →ₗ[ℂ] (H ⊗[ℂ] B₂)} (hp : QFun H P) :
   hp.qBijective ↔ P ∘ₗ LinearMap.adjoint P = 1 ∧ LinearMap.adjoint P ∘ₗ P = 1 :=
-⟨fun h => ⟨hp.self_comp_adjoint_eq_id_of_map_comul h.2,
-  hp.adjoint_comp_self_eq_id_of_map_counit h.1⟩,
+⟨fun h => ⟨hp.self_comp_adjoint_eq_id_of_map_comul h.map_comul,
+  hp.adjoint_comp_self_eq_id_of_map_counit h.map_counit⟩,
   fun ⟨h1, h2⟩ => ⟨hp.map_counit_of_adjoint_comp_self_eq_id h2,
   hp.map_comul_of_inv_eq_adjoint h1 h2⟩⟩
 
@@ -496,7 +498,8 @@ theorem QFun.qBijective_iso_id
   ext
   simp only [LinearMap.rTensor_one, TensorProduct.AlgebraTensorModule.curry_apply,
     LinearMap.restrictScalars_self, TensorProduct.curry_apply, LinearMap.coe_comp,
-    LinearEquiv.coe_coe, Function.comp_apply, one_apply_eq_self, LinearEquiv.apply_symm_apply,
+    LinearEquiv.coe_toLinearMap, Function.comp_apply, one_apply_eq_self,
+        LinearEquiv.apply_symm_apply,
     LinearMap.lTensor_one]
 
 theorem rankOne_one_one_eq :

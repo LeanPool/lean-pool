@@ -438,15 +438,15 @@ theorem liftPair_of_maps {a : ℝ → S} {r r' : ℝ → S'} (hr : ContinuousOn 
     have harc : IsArcMap fun t : 𝕀 => q t := by
       refine ⟨continuousOn_iff_continuous_domRestrict.mp hq, fun s t he => ?_⟩
       have h2 : a s = a t := by
-        rw [← hψq s s.2, ← hψq t t.2]
+        rw [← hψq s s.property, ← hψq t t.property]
         exact congrArg ψ he
-      exact Subtype.ext (ha s.2 t.2 h2)
+      exact Subtype.ext (ha s.property t.property h2)
     have := harc.isLineWithEnds
     have e : range (fun t : 𝕀 => q t) = q '' Icc 0 1 := by
       ext z
       constructor
       · rintro ⟨t, rfl⟩
-        exact ⟨t, t.2, rfl⟩
+        exact ⟨t, t.property, rfl⟩
       · rintro ⟨t, ht, rfl⟩
         exact ⟨⟨t, ht⟩, rfl⟩
     rw [e] at this

@@ -6,6 +6,7 @@ Authors: Wesley Pegden
 module
 
 public import Mathlib.Init
+public import Mathlib.Data.Set.Finite.Lemmas
 public import LeanPool.ApollonianSuperharmonic.GaussianLatticeFiniteness
 public import Mathlib.Tactic.Positivity
 

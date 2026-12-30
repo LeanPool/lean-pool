@@ -25,7 +25,7 @@ namespace FPPLattice
 theorem minWeight_mul_lt_slopeCost_of_gap (F : Measure ℝ≥0)
     (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b))
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b))
     (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) :
     (minWeight F : ℝ) * (1 + |t₀|) < slopeCost μ t₀ := by

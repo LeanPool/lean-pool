@@ -51,15 +51,15 @@ theorem infra_12_2_act_unionmap {K : AbstractElementaryClass.{u}} (SD : StableDi
   have hls : ls K ≤ ls K + aleph0 := le_add_right le_rfl
   -- the joint diagram of a finite part of the family with a finite occurrence list
   have hS : ∀ (F : Set ι) (hF : F.Finite) {γ : Type u} [Finite γ]
-      (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
+      (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier),
       ∃ hc : #(↥F ⊕ γ) ≤ ls K + aleph0,
         SD.same hc (X.inK Finset.univ) (Y.inK Finset.univ) hXc hYc
           (Sum.elim (fun i : F => a i) (fun i => X.le (Finset.subset_univ _) (occ i).2))
           (Sum.elim (fun i : F => b i) (fun i => Y.le (Finset.subset_univ _)
-            (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))) := by
+            (h.onFace (occ i).1.val (occ i).1.property (occ i).2))) := by
     intro F hF γ _ occ
     have := hF.to_subtype
-    have hfin : #(↥F ⊕ γ) < aleph0 := Cardinal.mk_lt_aleph0
+    have hfin : #(↥F ⊕ γ) < aleph0 := Cardinal.mk_lt_aleph0 (↥F ⊕ γ)
     exact ⟨hfin.le.trans hσ0, hm F hF occ (hfin.trans_le (hσ0.trans hμ.le)) _ _ hσ0 hXc hYc⟩
   -- equality tests in (15)
   have heq : ∀ i j, a i = a j ↔ b i = b j := by

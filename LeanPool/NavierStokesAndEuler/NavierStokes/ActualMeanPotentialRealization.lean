@@ -145,7 +145,7 @@ theorem componentPotential_realCurl (G : ScaledGraph) (hl : 0 < G.radialScale) {
       G.velocityScale * meridional G Ψ (PhysicalResidualTZ.graphMapTZ G z) i := by
   have h0 (k : Fin 3) : along (LinearWaveResidual.spaceDirection k) (fun _ : SpaceTime => (0 : ℝ))
       z = 0 := by
-    simp only [along, fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [along, fderiv_fun_const, zero_apply]
   have hR := scalar_radial G hl hr hΨ
   have hZ := scalar_axial G hl hr hΨ
   fin_cases i <;> simp only [PhysicalCurlCovariance.realCurl, LinearWaveResidual.coordinateRadius,

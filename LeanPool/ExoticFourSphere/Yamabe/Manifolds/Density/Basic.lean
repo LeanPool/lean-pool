@@ -226,12 +226,12 @@ lemma integral_subset (ht : MeasurableSet t) (hs : s ⊆ t) (hz : EqOn ρ 0 (t \
 
 lemma volume_restrict_congr (hs : MeasurableSet s) (h : EqOn d d' s) :
     d.volume.restrict s = d'.volume.restrict s := by
-  rw [volume, volume, restrict_withDensity hs, restrict_withDensity hs]
+  rw [volume_def, volume_def, restrict_withDensity hs, restrict_withDensity hs]
   apply withDensity_congr_ae
   exact (ae_restrict_mem hs).mono fun _ hx => congrArg ENNReal.ofReal (ratio_congr (h hx) rfl)
 
 lemma volume_ac (d : Density X n ℝ) : d.volume ≪ referenceMeasure X n := by
-  rw [volume]; exact withDensity_absolutelyContinuous _ _
+  rw [volume_def]; exact withDensity_absolutelyContinuous _ _
 
 end Density
 

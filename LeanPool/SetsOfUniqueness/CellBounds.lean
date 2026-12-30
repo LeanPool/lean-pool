@@ -31,7 +31,7 @@ theorem cell_core (c : ℤ → ℂ) (y₀ y₁ M d : ℝ) (hy : y₀ < y₁) (hd
     (v : ℝ) (hv : |v| ≤ 1) (ν : ℕ) (hν : ν = 1 ∨ ν = 2) :
     ‖∑ n ∈ Finset.Icc p q, (Complex.I * ((n * d - 2 * Real.pi * j : ℝ) : ℂ)) ^ ν *
       Complex.exp (Complex.I * (((n * d - 2 * Real.pi * j : ℝ) : ℂ) * v)) *
-        (c n * fourier n (y₀ : 𝕋))‖ ≤ 1216 * M := by
+        (c n * AddCircle.fourier n (y₀ : 𝕋))‖ ≤ 1216 * M := by
   have hM : 0 ≤ M := (norm_nonneg _).trans (h₀ 0)
   have hd0 : 0 < d := by rw [hd]; linarith
   by_cases hpq : p ≤ q
@@ -81,9 +81,9 @@ theorem cell_core (c : ℤ → ℂ) (y₀ y₁ M d : ℝ) (hy : y₀ < y₁) (hd
   -- the sum in `abel_shift` is the sum over the cell
   have e : ∑ n ∈ Finset.Icc p q, (Complex.I * ((n * d - 2 * Real.pi * j : ℝ) : ℂ)) ^ ν *
       Complex.exp (Complex.I * (((n * d - 2 * Real.pi * j : ℝ) : ℂ) * v)) *
-        (c n * fourier n (y₀ : 𝕋)) =
+        (c n * AddCircle.fourier n (y₀ : 𝕋)) =
       ∑ n ∈ Finset.Icc (-(L : ℤ)) L, θ n * (Complex.exp (n * (2 * (y₁ - y₀)) * Complex.I) - 1) *
-        (c n * fourier n (y₀ : 𝕋)) := by
+        (c n * AddCircle.fourier n (y₀ : 𝕋)) := by
     have hsub : Finset.Icc p q ⊆ Finset.Icc (-(L : ℤ)) L := by
       intro n hn
       rw [Finset.mem_Icc] at hn ⊢
@@ -119,7 +119,7 @@ theorem cell_core (c : ℤ → ℂ) (y₀ y₁ M d : ℝ) (hy : y₀ < y₁) (hd
 /-- The demodulated cell `b_j`: the sum of `c(n) exp (i n x)` over `p ≤ n ≤ q`, divided by
 `exp (2π i j (x - y₀) / d)`. -/
 noncomputable def bb (c : ℤ → ℂ) (y₀ d : ℝ) (j p q : ℤ) (x : ℝ) : ℂ :=
-  ∑ n ∈ Finset.Icc p q, (c n * fourier n (y₀ : 𝕋)) *
+  ∑ n ∈ Finset.Icc p q, (c n * AddCircle.fourier n (y₀ : 𝕋)) *
     Complex.exp ((Complex.I * ((n * d - 2 * Real.pi * j : ℝ) : ℂ) / d) * ((x - y₀ : ℝ) : ℂ))
 
 /-- The demodulated cell is a `C²` function. -/

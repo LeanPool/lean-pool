@@ -1266,7 +1266,7 @@ theorem repeated_block_survival (k s m : ℕ) (a p d h : ℝ)
       exact mul_le_mul_of_nonneg_left (by linarith only [hb.2]) (Nat.cast_nonneg _)
     have he : B ^ m = Real.exp (-h) ^ s * Real.exp (-x) := by
       unfold B x
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       push_cast
       ring

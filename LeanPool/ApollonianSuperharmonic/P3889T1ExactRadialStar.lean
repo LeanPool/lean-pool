@@ -111,7 +111,7 @@ private theorem hlocal :
   let tail : Set (Set.Icc (0 : Real) 1) := {s | σ ≤ (s : Real)}
   have htailclosed : IsClosed tail := by
     dsimp [tail]
-    exact isClosed_Ici.preimage continuous_subtype_val
+    exact isClosed_Ici.preimage continuous_subtypeVal
   have htailparam : IsCompact tail :=
     isCompact_univ.of_isClosed_subset htailclosed (by intro s hs; trivial)
   have htail : IsCompact (g '' tail) := htailparam.image hcont

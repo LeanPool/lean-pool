@@ -46,17 +46,17 @@ def tensorBall (p q : Exponent) (n : ℕ) : Set (Fin n → Free p E) :=
 
 private theorem scalarPSum_rpow (p : Exponent) (hp : p.IsFinite)
     {n : ℕ} (a : Fin n → ℝ) :
-    (scalarPSum p a) ^ p.1.toReal = ∑ i, |a i| ^ p.1.toReal := by
+    (scalarPSum p a) ^ p.val.toReal = ∑ i, |a i| ^ p.val.toReal := by
   rw [scalarPSum, ite_eq_right (ne_of_lt hp), one_div]
   exact Real.rpow_inv_rpow (Finset.sum_nonneg (fun _ _ => Real.rpow_nonneg (abs_nonneg _) _))
-    (ENNReal.toReal_pos_iff.mpr ⟨zero_lt_one.trans_le p.2, hp⟩).ne'
+    (ENNReal.toReal_pos_iff.mpr ⟨zero_lt_one.trans_le p.property, hp⟩).ne'
 
 private theorem scalarPSum_exchange (p : Exponent) (hp : p.IsFinite)
     {m n : ℕ} (a : Fin m → Fin n → ℝ) :
     scalarPSum p (fun i => scalarPSum p (a i)) =
       scalarPSum p (fun j => scalarPSum p (fun i => a i j)) := by
   apply (Real.rpow_left_inj (scalarPSum_nonneg _ _) (scalarPSum_nonneg _ _)
-    (ENNReal.toReal_pos_iff.mpr ⟨zero_lt_one.trans_le p.2, hp⟩).ne').mp
+    (ENNReal.toReal_pos_iff.mpr ⟨zero_lt_one.trans_le p.property, hp⟩).ne').mp
   simp_rw [scalarPSum_rpow p hp, abs_of_nonneg (scalarPSum_nonneg _ _),
     scalarPSum_rpow p hp]
   exact Finset.sum_comm
@@ -64,62 +64,62 @@ private theorem scalarPSum_exchange (p : Exponent) (hp : p.IsFinite)
 private theorem scalarPSum_weighted_two (p : Exponent) (hp : p.IsFinite)
     {a b t s : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1)
     (ht : 0 ≤ t) (hs : 0 ≤ s) (hts : t + s = 1) :
-    scalarPSum p ![t ^ (1 / p.1.toReal) * a, s ^ (1 / p.1.toReal) * b] ≤ 1 := by
-  have hp0 : 0 < p.1.toReal :=
-    ENNReal.toReal_pos_iff.mpr ⟨zero_lt_one.trans_le p.2, hp⟩
+    scalarPSum p ![t ^ (1 / p.val.toReal) * a, s ^ (1 / p.val.toReal) * b] ≤ 1 := by
+  have hp0 : 0 < p.val.toReal :=
+    ENNReal.toReal_pos_iff.mpr ⟨zero_lt_one.trans_le p.property, hp⟩
   apply (Real.rpow_le_rpow_iff (scalarPSum_nonneg _ _) zero_le_one hp0).mp
   rw [scalarPSum_rpow p hp, Real.one_rpow]
   have hpow (r : ℝ) (hr : 0 ≤ r) :
-      (r ^ (1 / p.1.toReal)) ^ p.1.toReal = r := by
+      (r ^ (1 / p.val.toReal)) ^ p.val.toReal = r := by
     simpa only [one_div] using Real.rpow_inv_rpow hr hp0.ne'
   simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
     abs_mul, abs_of_nonneg (Real.rpow_nonneg ht _),
     abs_of_nonneg (Real.rpow_nonneg hs _),
     Real.mul_rpow (Real.rpow_nonneg ht _) (abs_nonneg a),
     Real.mul_rpow (Real.rpow_nonneg hs _) (abs_nonneg b), hpow t ht, hpow s hs]
-  have hap : |a| ^ p.1.toReal ≤ 1 := by
+  have hap : |a| ^ p.val.toReal ≤ 1 := by
     simpa only [Real.one_rpow] using Real.rpow_le_rpow (abs_nonneg a) ha hp0.le
-  have hbp : |b| ^ p.1.toReal ≤ 1 := by
+  have hbp : |b| ^ p.val.toReal ≤ 1 := by
     simpa only [Real.one_rpow] using Real.rpow_le_rpow (abs_nonneg b) hb hp0.le
   nlinarith [mul_le_mul_of_nonneg_left hap ht, mul_le_mul_of_nonneg_left hbp hs]
 
 private theorem weighted_holder (p q : Exponent) (hp : p.IsFinite) (hq : q.IsFinite)
-    (hpq : p.1.toReal.HolderConjugate q.1.toReal)
+    (hpq : p.val.toReal.HolderConjugate q.val.toReal)
     {t s a b c d : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s) :
     t * a * c + s * b * d ≤
-      scalarPSum q ![t ^ (1 / q.1.toReal) * a, s ^ (1 / q.1.toReal) * b] *
-      scalarPSum p ![t ^ (1 / p.1.toReal) * c, s ^ (1 / p.1.toReal) * d] := by
-  have hinv : 1 / q.1.toReal + 1 / p.1.toReal = 1 := by
+      scalarPSum q ![t ^ (1 / q.val.toReal) * a, s ^ (1 / q.val.toReal) * b] *
+      scalarPSum p ![t ^ (1 / p.val.toReal) * c, s ^ (1 / p.val.toReal) * d] := by
+  have hinv : 1 / q.val.toReal + 1 / p.val.toReal = 1 := by
     simpa only [one_div] using hpq.symm.inv_add_inv_eq_one
   have hprod (r : ℝ) (hr : 0 ≤ r) :
-      r ^ (1 / q.1.toReal) * r ^ (1 / p.1.toReal) = r := by
+      r ^ (1 / q.val.toReal) * r ^ (1 / p.val.toReal) = r := by
     rw [← Real.rpow_add' hr (by rw [hinv]; exact one_ne_zero), hinv, Real.rpow_one]
   have h := Real.inner_le_Lp_mul_Lq Finset.univ
-    ![t ^ (1 / q.1.toReal) * a, s ^ (1 / q.1.toReal) * b]
-    ![t ^ (1 / p.1.toReal) * c, s ^ (1 / p.1.toReal) * d] hpq.symm
+    ![t ^ (1 / q.val.toReal) * a, s ^ (1 / q.val.toReal) * b]
+    ![t ^ (1 / p.val.toReal) * c, s ^ (1 / p.val.toReal) * d] hpq.symm
   have hpair (r : ℝ) (hr : 0 ≤ r) (a b : ℝ) :
-      (r ^ (1 / q.1.toReal) * a) * (r ^ (1 / p.1.toReal) * b) = r * a * b := by
+      (r ^ (1 / q.val.toReal) * a) * (r ^ (1 / p.val.toReal) * b) = r * a * b := by
     calc
-      _ = (r ^ (1 / q.1.toReal) * r ^ (1 / p.1.toReal)) * (a * b) := by ring
+      _ = (r ^ (1 / q.val.toReal) * r ^ (1 / p.val.toReal)) * (a * b) := by ring
       _ = r * a * b := by rw [hprod r hr]; ring
   simpa only [scalarPSum, ite_eq_right (ne_of_lt hp), ite_eq_right (ne_of_lt hq),
     Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, hpair t ht, hpair s hs] using h
 
 private theorem tensorBall_convex_finite (p q : Exponent) (hp : p.IsFinite)
-    (hq : q.IsFinite) (hpq : p.1.toReal.HolderConjugate q.1.toReal) (n : ℕ) :
+    (hq : q.IsFinite) (hpq : p.val.toReal.HolderConjugate q.val.toReal) (n : ℕ) :
     Convex ℝ (tensorBall (E := E) p q n) := by
   rintro x ⟨a, ha, hanorm, z, hz, hznorm, hx⟩
     y ⟨b, hb, hbnorm, w, hw, hwnorm, hy⟩ t s ht hs hts
   let c (i : Fin n) := scalarPSum q
-    ![t ^ (1 / q.1.toReal) * a i, s ^ (1 / q.1.toReal) * b i]
+    ![t ^ (1 / q.val.toReal) * a i, s ^ (1 / q.val.toReal) * b i]
   let v : Free p E := latticePSum p
-    ![t ^ (1 / p.1.toReal) • z, s ^ (1 / p.1.toReal) • w]
+    ![t ^ (1 / p.val.toReal) • z, s ^ (1 / p.val.toReal) • w]
   refine ⟨c, fun i => scalarPSum_nonneg _ _, ?_, v, ?_, ?_, ?_⟩
   · have heq : scalarPSum q c = scalarPSum q
-        ![t ^ (1 / q.1.toReal) * scalarPSum q a,
-          s ^ (1 / q.1.toReal) * scalarPSum q b] := by
+        ![t ^ (1 / q.val.toReal) * scalarPSum q a,
+          s ^ (1 / q.val.toReal) * scalarPSum q b] := by
       refine (scalarPSum_exchange q hq (fun i =>
-        ![t ^ (1 / q.1.toReal) * a i, s ^ (1 / q.1.toReal) * b i])).trans ?_
+        ![t ^ (1 / q.val.toReal) * a i, s ^ (1 / q.val.toReal) * b i])).trans ?_
       congr 1
       funext j
       fin_cases j <;> simp [scalarPSum_smul, abs_of_nonneg (Real.rpow_nonneg ht _),
@@ -132,10 +132,10 @@ private theorem tensorBall_convex_finite (p q : Exponent) (hp : p.IsFinite)
     change 0 ≤ v φ
     exact (latticePSum_apply p p _ φ).symm ▸ scalarPSum_nonneg _ _
   · have h := (free_pConvex (E := E) p).2 2
-      ![t ^ (1 / p.1.toReal) • z, s ^ (1 / p.1.toReal) • w]
-    have heq : (fun i => ‖![t ^ (1 / p.1.toReal) • z,
-        s ^ (1 / p.1.toReal) • w] i‖) =
-        ![t ^ (1 / p.1.toReal) * ‖z‖, s ^ (1 / p.1.toReal) * ‖w‖] := by
+      ![t ^ (1 / p.val.toReal) • z, s ^ (1 / p.val.toReal) • w]
+    have heq : (fun i => ‖![t ^ (1 / p.val.toReal) • z,
+        s ^ (1 / p.val.toReal) • w] i‖) =
+        ![t ^ (1 / p.val.toReal) * ‖z‖, s ^ (1 / p.val.toReal) * ‖w‖] := by
       funext i
       fin_cases i <;> simp [norm_smul, Real.norm_eq_abs,
         abs_of_nonneg (Real.rpow_nonneg ht _), abs_of_nonneg (Real.rpow_nonneg hs _)]
@@ -157,7 +157,7 @@ private theorem tensorBall_convex_finite (p q : Exponent) (hp : p.IsFinite)
         have hh := weighted_holder p q hp hq hpq (a := a i) (b := b i)
           (c := z φ) (d := w φ) ht hs
         have hv : v φ = scalarPSum p
-            ![t ^ (1 / p.1.toReal) * z φ, s ^ (1 / p.1.toReal) * w φ] := by
+            ![t ^ (1 / p.val.toReal) * z φ, s ^ (1 / p.val.toReal) * w φ] := by
           exact (latticePSum_apply p p _ φ).trans
             (congrArg (scalarPSum p) (by funext j; fin_cases j <;> rfl))
         calc
@@ -169,7 +169,7 @@ private theorem tensorBall_convex_finite (p q : Exponent) (hp : p.IsFinite)
 private theorem scalarPSum_coord_le (p : Exponent) {n : ℕ} (a : Fin n → ℝ) (i : Fin n) :
     |a i| ≤ scalarPSum p a := by
   rw [scalarPSum_eq_piLp_norm]
-  exact PiLp.norm_apply_le (WithLp.toLp p.1 a) i
+  exact PiLp.norm_apply_le (WithLp.toLp p.val a) i
 
 private theorem scalarPSum_infinity_one_le (n : ℕ) :
     scalarPSum Exponent.infinity (fun _ : Fin n => (1 : ℝ)) ≤ 1 := by
@@ -325,18 +325,18 @@ private theorem extend_tensorGauge (p q : Exponent) {n : ℕ}
 /-- Hölder conjugacy of convexity exponents, including the pair one and infinity. -/
 def Conjugate (p q : Exponent) : Prop :=
   (p = Exponent.one ∧ q = Exponent.infinity) ∨
-    (p.IsFinite ∧ q.IsFinite ∧ p.1.toReal.HolderConjugate q.1.toReal)
+    (p.IsFinite ∧ q.IsFinite ∧ p.val.toReal.HolderConjugate q.val.toReal)
 
 private theorem exists_conjugate (p : Exponent) (hp : p.IsFinite) :
     ∃ q, Conjugate p q := by
   by_cases h : p = Exponent.one
   · exact ⟨Exponent.infinity, Or.inl ⟨h, rfl⟩⟩
-  have hp1 : 1 < p.1 := lt_of_le_of_ne p.2 (fun heq => h (Subtype.ext heq.symm))
-  have hp1' : 1 < p.1.toReal := by
+  have hp1 : 1 < p.val := lt_of_le_of_ne p.property (fun heq => h (Subtype.ext heq.symm))
+  have hp1' : 1 < p.val.toReal := by
     simpa only [ENNReal.toReal_one] using
       (ENNReal.toReal_lt_toReal ENNReal.one_ne_top (ne_of_lt hp)).mpr hp1
   have hc := Real.HolderConjugate.conjExponent hp1'
-  let q : Exponent := ⟨ENNReal.ofReal p.1.toReal.conjExponent,
+  let q : Exponent := ⟨ENNReal.ofReal p.val.toReal.conjExponent,
     ENNReal.one_le_ofReal.mpr (Real.holderConjugate_iff.mp hc.symm).1.le⟩
   refine ⟨q, Or.inr ⟨hp, ENNReal.ofReal_lt_top, ?_⟩⟩
   simpa only [q, ENNReal.toReal_ofReal hc.symm.nonneg] using hc
@@ -405,7 +405,7 @@ variable {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
 private theorem sum_lift_le_of_mem_tensorBall (p q : Exponent) (hpq : Conjugate p q)
     (J : LatticeOperator (Free p F) (Free p E)) (hJ : Function.Injective J)
     {C : ℝ} (hC : 0 ≤ C) (hbound : ∀ f, ‖f‖ ≤ C * ‖J f‖)
-    {n : ℕ} (T : LatticeOperator (Free p F) (PiLp p.1 (fun _ : Fin (n + 1) => ℝ)))
+    {n : ℕ} (T : LatticeOperator (Free p F) (PiLp p.val (fun _ : Fin (n + 1) => ℝ)))
     (f : Fin (n + 1) → Free p F)
     (hf : (fun i => J (f i)) ∈ tensorBall p q (n + 1)) :
     ∑ i, T (f i) i ≤ C * ‖T.toContinuousLinearMap‖ := by
@@ -465,8 +465,8 @@ private theorem sum_lift_le_of_mem_tensorBall (p q : Exponent) (hpq : Conjugate 
 private theorem extend_latticeOperator_succ (p q : Exponent) (hpq : Conjugate p q)
     (J : LatticeOperator (Free p F) (Free p E)) (hJ : Function.Injective J)
     {C : ℝ} (hC : 0 < C) (hbound : ∀ f, ‖f‖ ≤ C * ‖J f‖)
-    {n : ℕ} (T : LatticeOperator (Free p F) (PiLp p.1 (fun _ : Fin (n + 1) => ℝ))) :
-    ∃ S : Free p E →L[ℝ] PiLp p.1 (fun _ : Fin (n + 1) => ℝ),
+    {n : ℕ} (T : LatticeOperator (Free p F) (PiLp p.val (fun _ : Fin (n + 1) => ℝ))) :
+    ∃ S : Free p E →L[ℝ] PiLp p.val (fun _ : Fin (n + 1) => ℝ),
       S.comp J.toContinuousLinearMap = T.toContinuousLinearMap ∧
         ‖S‖ ≤ C * ‖T.toContinuousLinearMap‖ := by
   classical
@@ -480,7 +480,7 @@ private theorem extend_latticeOperator_succ (p q : Exponent) (hpq : Conjugate p 
     exact hJ (congrFun hfg i)
   let e := LinearEquiv.ofInjective B hB
   let τ : (Fin (n + 1) → Free p F) →ₗ[ℝ] ℝ :=
-    ∑ i, (PiLp.proj p.1 (fun _ : Fin (n + 1) => ℝ) i).toLinearMap.comp
+    ∑ i, (PiLp.proj p.val (fun _ : Fin (n + 1) => ℝ) i).toLinearMap.comp
       (T.toContinuousLinearMap.toLinearMap.comp (LinearMap.proj i))
   have hτ (f : Fin (n + 1) → Free p F) : τ f = ∑ i, T (f i) i := by
     simp [τ]
@@ -498,8 +498,8 @@ private theorem extend_latticeOperator_succ (p q : Exponent) (hpq : Conjugate p 
       change τ (e.symm x) ≤ _
       rw [hτ]
       exact sum_lift_le_of_mem_tensorBall p q hpq J hJ hC.le hbound T (e.symm x) hmem)
-  let S₀ : Free p E →ₗ[ℝ] PiLp p.1 (fun _ : Fin (n + 1) => ℝ) :=
-    (WithLp.linearEquiv p.1 ℝ (Fin (n + 1) → ℝ)).symm.toLinearMap.comp
+  let S₀ : Free p E →ₗ[ℝ] PiLp p.val (fun _ : Fin (n + 1) => ℝ) :=
+    (WithLp.linearEquiv p.val ℝ (Fin (n + 1) → ℝ)).symm.toLinearMap.comp
       (LinearMap.pi (fun i => G.comp (LinearMap.single ℝ (fun _ : Fin (n + 1) => Free p E) i)))
   have hsum (a : Fin (n + 1) → ℝ) (x : Free p E) :
       ∑ i, a i * G (Pi.single i x) = G (fun i => a i • x) := by
@@ -551,8 +551,8 @@ this for every finite p, including p = 1. -/
 theorem extend_latticeOperator (p : Exponent) (hp : p.IsFinite)
     (J : LatticeOperator (Free p F) (Free p E))
     {C : ℝ} (hC : 0 < C) (hbound : ∀ f, ‖f‖ ≤ C * ‖J f‖)
-    (n : ℕ) (T : LatticeOperator (Free p F) (PiLp p.1 (fun _ : Fin n => ℝ))) :
-    ∃ S : Free p E →L[ℝ] PiLp p.1 (fun _ : Fin n => ℝ),
+    (n : ℕ) (T : LatticeOperator (Free p F) (PiLp p.val (fun _ : Fin n => ℝ))) :
+    ∃ S : Free p E →L[ℝ] PiLp p.val (fun _ : Fin n => ℝ),
       S.comp J.toContinuousLinearMap = T.toContinuousLinearMap ∧
         ‖S‖ ≤ C * ‖T.toContinuousLinearMap‖ := by
   have hJ : Function.Injective J :=
@@ -576,19 +576,19 @@ restrict to the evaluation generators. The same constant works for every dimensi
 theorem extend_of_free_norm_bound (p : Exponent) (hp : p.IsFinite) (M : Submodule ℝ E)
     {C : ℝ} (hC : 0 < C)
     (hbound : ∀ f : Free p M, ‖f‖ ≤ C * ‖induced p M.subtypeL f‖)
-    (n : ℕ) (R : M →L[ℝ] PiLp p.1 (fun _ : Fin n => ℝ)) :
-    ∃ S : E →L[ℝ] PiLp p.1 (fun _ : Fin n => ℝ),
+    (n : ℕ) (R : M →L[ℝ] PiLp p.val (fun _ : Fin n => ℝ)) :
+    ∃ S : E →L[ℝ] PiLp p.val (fun _ : Fin n => ℝ),
       S.comp M.subtypeL = R ∧ ‖S‖ ≤ C * ‖R‖ := by
   obtain ⟨T, hT, hTnorm, _⟩ := universal_property_piLp p n R
   obtain ⟨A, hA, hAnorm⟩ := extend_latticeOperator p hp (induced p M.subtypeL) hC hbound n T
-  let S : E →L[ℝ] PiLp p.1 (fun _ : Fin n => ℝ) :=
+  let S : E →L[ℝ] PiLp p.val (fun _ : Fin n => ℝ) :=
     A.comp (delta p).toContinuousLinearMap
   refine ⟨S, ?_, ?_⟩
   · apply ContinuousLinearMap.ext
     intro x
     change A (delta p (M.subtypeL x)) = R x
     rw [← (induced_norm_generators p M.subtypeL).2 x]
-    exact (congrArg (fun L : Free p M →L[ℝ] PiLp p.1 (fun _ : Fin n => ℝ) =>
+    exact (congrArg (fun L : Free p M →L[ℝ] PiLp p.val (fun _ : Fin n => ℝ) =>
       L (delta p x)) hA).trans (hT x)
   · apply S.opNorm_le_bound (mul_nonneg hC.le (norm_nonneg R))
     intro x

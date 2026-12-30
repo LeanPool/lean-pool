@@ -35,7 +35,7 @@ theorem detour_replacement_of_useful
     ∃ D cstar : ℝ, 1 ≤ D ∧ 0 < cstar ∧ ∃ η S₀ D₀ : ℝ, 0 < η ∧ 1 ≤ S₀ ∧ 1 ≤ D₀ ∧
     ∀ S : ℝ, S₀ ≤ S →
     ∀ (n : ℕ) (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p lag : ℝ) (ψ : ℤ → ℝ),
-      2 ≤ n → |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      2 ≤ n → |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       let f := fun y : ℤ => -p * y + ψ y
       PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →

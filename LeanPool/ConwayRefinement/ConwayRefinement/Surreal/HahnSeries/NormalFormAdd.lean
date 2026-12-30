@@ -43,7 +43,7 @@ def ofAdd (x y : Surreal) (h : x.support ⊆ Ioi y.wlog) : PartialSum (x + y) wh
       ← wlog_lt_wlog_iff hy' (wpow_ne_zero _), wlog_wpow]
     apply h
     rw [← support_toHahnSeries]
-    exact (x.toHahnSeries.exp ⟨j, hj⟩).2
+    exact (x.toHahnSeries.exp ⟨j, hj⟩).property
 
 @[simp]
 theorem carrier_ofAdd : (ofAdd x y h).carrier = x.toHahnSeries :=
@@ -207,7 +207,7 @@ private theorem sub_trunc_vle_wpow (x i : Surreal) : x - x.trunc i ≤ᵥ ω^ i 
       have hiExp : i < ↑(s.exp ⟨j, hjlen⟩) := lt_of_not_ge hle
       have hmem : ↑(s.exp ⟨j, hjlen⟩) ∈ (s.trunc i).support := by
         rw [SurrealHahnSeries.support_trunc]
-        exact ⟨(s.exp ⟨j, hjlen⟩).2, hiExp⟩
+        exact ⟨(s.exp ⟨j, hjlen⟩).property, hiExp⟩
       rw [← hj, SurrealHahnSeries.support_truncIdx, dite_eq_left hjlen] at hmem
       have hfalse : ↑(s.exp ⟨j, hjlen⟩) < ↑(s.exp ⟨j, hjlen⟩) := by
         simpa using hmem.2
@@ -247,7 +247,7 @@ theorem support_subset_of_round_eq {x y : Surreal} (hx : x.round y = x) (hy : 0 
   have H : ArchimedeanClass.mk y < .mk (x - x.toHahnSeries.truncIdx i) := by
     nth_rw 1 [← toSurreal_toHahnSeries x]
     conv_rhs => rw [← mk_leadingTerm, SurrealHahnSeries.leadingTerm_sub_truncIdx,
-      SurrealHahnSeries.mk_term i.2]
+      SurrealHahnSeries.mk_term i.property]
     rw [← vlt_def, ← wlog_lt_wlog_iff (by simp) hy.ne']
     simpa
   refine (@birthday_round_le x (x.toHahnSeries.truncIdx i) y ⟨?_, ?_⟩).not_gt ?_
@@ -256,7 +256,7 @@ theorem support_subset_of_round_eq {x y : Surreal} (hx : x.round y = x) (hy : 0 
   · rw [← sub_lt_iff_lt_add']
     apply lt_of_mk_lt_mk_of_nonneg _ hy.le
     rwa [mk_sub_comm]
-  · apply (SurrealHahnSeries.birthday_truncIdx_lt i.2).trans_eq
+  · apply (SurrealHahnSeries.birthday_truncIdx_lt i.property).trans_eq
     simp [hx]
 
 theorem support_subset_of_round_wpow_eq {x y : Surreal} (h : x.round (ω^ y) = x) :

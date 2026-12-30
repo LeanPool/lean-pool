@@ -112,7 +112,7 @@ theorem AlgebraicCurve.isSeparable_of_finrank_fieldRange_frobenius_eq
         simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [map_add, ha, hb, add_zero]
       zero_mem' := map_zero D
-      algebraMap_mem' := fun s => hDS _ s.2
+      algebraMap_mem' := fun s => hDS _ s.property
       inv_mem' := by
         intro z hz
         simp only [Set.mem_ofPred_eq] at hz ⊢
@@ -128,7 +128,7 @@ theorem AlgebraicCurve.isSeparable_of_finrank_fieldRange_frobenius_eq
         h ▸ IntermediateField.mem_adjoin_simple_self S (algebraMap E F y)
       obtain ⟨s, hs⟩ := IntermediateField.mem_bot.mp hmem
       rw [← hs]
-      exact s.2
+      exact s.property
     · rw [h] at hyZ
       exact top_le_iff.mp hyZ
   have hD0 : ∀ z : F, D z = 0 := fun z => by
@@ -161,7 +161,7 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 theorem finrank_toSubfield (E : IntermediateField K F) :
     Module.finrank E.toSubfield F = Module.finrank E F :=
   Algebra.finrank_eq_of_equiv_equiv
-    (⟨⟨fun x => ⟨x.1, x.2⟩, fun x => ⟨x.1, x.2⟩, fun _ => rfl, fun _ => rfl⟩,
+    (⟨⟨fun x => ⟨x.val, x.property⟩, fun x => ⟨x.val, x.property⟩, fun _ => rfl, fun _ => rfl⟩,
       fun _ _ => rfl, fun _ _ => rfl⟩ : E.toSubfield ≃+* E)
     (RingEquiv.refl F) (by ext x; rfl)
 
@@ -410,7 +410,7 @@ theorem AlgebraicCurve.Place.exists_ord_neg_of_transcendental_of_isSeparable
     | zero => exact Submodule.zero_mem _
     | add g h _ _ hg hh => exact Submodule.add_mem _ hg hh
     | smul e g _ hg =>
-      obtain ⟨r, hr⟩ := hEle e.2
+      obtain ⟨r, hr⟩ := hEle e.property
       have hsm : e • g = r • g := by
         rw [Algebra.smul_def, Algebra.smul_def, RingHom.algebraMap_toAlgebra]
         have he' : algebraMap (IntermediateField.adjoin K ({x} : Set F)) F e = (e : F) := rfl

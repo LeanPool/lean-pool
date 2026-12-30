@@ -151,13 +151,13 @@ theorem not_oArc_subset {E F : Set S} (hE : IsOArc E) (hF : IsOArc F) (hEF : E �
   obtain ⟨ψ⟩ := hE
   obtain ⟨φ⟩ := hF
   let z₀ : Circle := φ.symm ⟨w, hw⟩
-  let u : Circle → Circle := fun t ↦ φ.symm ⟨(ψ t).1, hEF (ψ t).2⟩
+  let u : Circle → Circle := fun t ↦ φ.symm ⟨(ψ t).val, hEF (ψ t).property⟩
   have hu : Continuous u :=
-    φ.symm.continuous.comp ((continuous_subtype_val.comp ψ.continuous).subtype_mk _)
+    φ.symm.continuous.comp ((continuous_subtypeVal.comp ψ.continuous).subtype_mk _)
   have hne : ∀ t, u t ≠ z₀ := fun t he ↦ by
-    have : (⟨(ψ t).1, hEF (ψ t).2⟩ : F) = ⟨w, hw⟩ := φ.symm.injective he
-    have h : (ψ t).1 = w := congrArg Subtype.val this
-    exact hwE (h ▸ (ψ t).2)
+    have : (⟨(ψ t).val, hEF (ψ t).property⟩ : F) = ⟨w, hw⟩ := φ.symm.injective he
+    have h : (ψ t).val = w := congrArg Subtype.val this
+    exact hwE (h ▸ (ψ t).property)
   let v : Circle → Circle := fun t ↦ Circle.exp Real.pi * (u t * z₀⁻¹)
   have hv : Continuous v := by fun_prop
   have hvne : ∀ t, v t ≠ Circle.exp Real.pi := fun t he ↦ by
@@ -166,7 +166,7 @@ theorem not_oArc_subset {E F : Set S} (hE : IsOArc E) (hF : IsOArc F) (hEF : E �
   have hvi : Function.Injective v := fun a b he ↦ by
     have h1 : u a = u b := mul_right_cancel (mul_left_cancel he)
     have h2 := φ.symm.injective h1
-    have h3 : (ψ a).1 = (ψ b).1 := Subtype.mk.inj h2
+    have h3 : (ψ a).val = (ψ b).val := Subtype.mk.inj h2
     exact ψ.injective (Subtype.ext h3)
   refine not_injective_circle_real (f := fun t ↦ Complex.arg (v t)) ?_
     (Circle.injective_arg.comp hvi)
@@ -176,7 +176,7 @@ theorem not_oArc_subset {E F : Set S} (hE : IsOArc E) (hF : IsOArc F) (hEF : E �
     refine ⟨fun h ↦ hvne t ?_, (v t).coe_ne_zero⟩
     rw [← Circle.exp_arg (v t), h]
   exact ContinuousAt.comp (f := fun t ↦ (v t : ℂ)) (Complex.continuousAt_arg hslit)
-    (continuous_subtype_val.comp hv).continuousAt
+    (continuous_subtypeVal.comp hv).continuousAt
 
 /-! ### The 1-skeleton -/
 

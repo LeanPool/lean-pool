@@ -217,7 +217,7 @@ theorem eq_coordinateRangeProjector_mulVecLin_of_isSymmetricProjection
     T = (coordinateRangeProjector S).mulVecLin := by
   classical
   let P : Matrix ι ι ℂ := LinearMap.toMatrix' T
-  have hP_mulVecLin : P.mulVecLin = T := Matrix.toLin'_toMatrix' T
+  have hP_mulVecLin : P.mulVecLin = T := LinearMap.mulVecLin_toMatrix' T
   have hP_euc : Matrix.toEuclideanLin P =
       (WithLp.linearEquiv 2 ℂ (ι → ℂ)).symm.toLinearMap.comp
         (T.comp (WithLp.linearEquiv 2 ℂ (ι → ℂ)).toLinearMap) := by

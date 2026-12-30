@@ -9,6 +9,7 @@ module
 
 public import LeanPool.EllipticCurveModularity.RankCircuits.LT.Outer.Band
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Seed.Load
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-! # Coefficient sequences from bands -/
 

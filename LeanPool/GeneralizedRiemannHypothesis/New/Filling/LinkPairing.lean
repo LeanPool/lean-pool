@@ -55,46 +55,46 @@ private lemma HasLevel.abs_norm_padded_frameDet (h : S.HasLevel j γ) :
     ring
 
 private lemma frame_inverse_entries :
-    (∀ a b : Fin 𝔰.ϱ, γ⁻¹.1.1 (eStar a) (.inl b) = star (γ.1.1 (eStar b) (.inl a))) ∧
-    (∀ a : Fin 𝔰.ϱ, -(↑S.N * γ⁻¹.1.1 𝔰.z (inl a)) = star (γ.1.1 (eStar a) 𝔰.z)) ∧
-    (∀ a : Fin 𝔰.ϱ, γ⁻¹.1.1 (eStar a) 𝔰.z = -(↑S.N * star (γ.1.1 𝔰.z (inl a)))) ∧
-    ↑S.N * γ⁻¹.1.1 𝔰.z 𝔰.z = ↑S.N * star (γ.1.1 𝔰.z 𝔰.z) := by
+    (∀ a b : Fin 𝔰.ϱ, γ⁻¹.val.val (eStar a) (.inl b) = star (γ.val.val (eStar b) (.inl a))) ∧
+    (∀ a : Fin 𝔰.ϱ, -(↑S.N * γ⁻¹.val.val 𝔰.z (inl a)) = star (γ.val.val (eStar a) 𝔰.z)) ∧
+    (∀ a : Fin 𝔰.ϱ, γ⁻¹.val.val (eStar a) 𝔰.z = -(↑S.N * star (γ.val.val 𝔰.z (inl a)))) ∧
+    ↑S.N * γ⁻¹.val.val 𝔰.z 𝔰.z = ↑S.N * star (γ.val.val 𝔰.z 𝔰.z) := by
   have gram : S.frameProducts γ⁻¹ = (S.frameProducts γ)ᴴ := by
     simpa only [← Matrix.coe_units_inv, ← InvMemClass.coe_inv] using
       (Filling.frameGram_inv (T := S.ratMiddle E) (γ := γ))
   have reverse (a b : Fin 𝔰.ϱ) :
-      γ⁻¹.1.1 (eStar a) (.inl b) = star (γ.1.1 (eStar b) (.inl a)) := by
+      γ⁻¹.val.val (eStar a) (.inl b) = star (γ.val.val (eStar b) (.inl a)) := by
     simpa [frameGram, splitGram, hyperbolicGram, middleGram, entrywise] using
       congrFun₂ gram a.castSucc b.castSucc
   have zRow (a : Fin 𝔰.ϱ) :
-      -(↑S.N * γ⁻¹.1.1 𝔰.z (inl a)) = star (γ.1.1 (eStar a) 𝔰.z) := by
+      -(↑S.N * γ⁻¹.val.val 𝔰.z (inl a)) = star (γ.val.val (eStar a) 𝔰.z) := by
     simpa [frameGram, splitGram, hyperbolicGram, middleGram, entrywise] using
       congrFun₂ gram 𝔰.top a.castSucc
   have zCol (a : Fin 𝔰.ϱ) :
-      γ⁻¹.1.1 (eStar a) 𝔰.z = -(↑S.N * star (γ.1.1 𝔰.z (inl a))) := by
+      γ⁻¹.val.val (eStar a) 𝔰.z = -(↑S.N * star (γ.val.val 𝔰.z (inl a))) := by
     simpa [frameGram, splitGram, hyperbolicGram, middleGram, entrywise] using
       congrFun₂ gram a.castSucc 𝔰.top
   have zDiagonal :
-      ↑S.N * γ⁻¹.1.1 𝔰.z 𝔰.z = ↑S.N * star (γ.1.1 𝔰.z 𝔰.z) := by
+      ↑S.N * γ⁻¹.val.val 𝔰.z 𝔰.z = ↑S.N * star (γ.val.val 𝔰.z 𝔰.z) := by
     simpa [frameGram, splitGram, hyperbolicGram, middleGram, entrywise] using
       congrFun₂ gram 𝔰.top 𝔰.top
   exact ⟨reverse, zRow, zCol, zDiagonal⟩
 
 private lemma frame_inverse_entry (a b : 𝔰.BesselIndex) :
-    (γ.1.1 : Matrix _ _ E)⁻¹ a b = γ⁻¹.1.1 a b :=
-  congrFun₂ (Matrix.coe_units_inv γ.1).symm a b
+    (γ.val.val : Matrix _ _ E)⁻¹ a b = γ⁻¹.val.val a b :=
+  congrFun₂ (Matrix.coe_units_inv γ.val).symm a b
 
 private lemma frame_last_row (a : Fin 𝔰.ϱ) :
-    γ.1.1 (eStar a) 𝔰.z = -(star (γ⁻¹.1.1 𝔰.z (inl a)) * ↑S.N) := by
+    γ.val.val (eStar a) 𝔰.z = -(star (γ⁻¹.val.val 𝔰.z (inl a)) * ↑S.N) := by
   simpa only [star_mul, star_neg, star_natCast, star_star] using
     (congrArg star ((frame_inverse_entries (S := S) (γ := γ)).2.1 a)).symm
 
 private lemma frame_last_column (a : Fin 𝔰.ϱ) :
-    star (γ⁻¹.1.1 (eStar a) 𝔰.z) = -(↑S.N * γ.1.1 𝔰.z (inl a)) := by
+    star (γ⁻¹.val.val (eStar a) 𝔰.z) = -(↑S.N * γ.val.val 𝔰.z (inl a)) := by
   simpa only [star_mul', star_neg, star_natCast, star_star] using
     congrArg star ((frame_inverse_entries (S := S) (γ := γ)).2.2.1 a)
 
-private lemma frame_last_diagonal : γ.1.1 𝔰.z 𝔰.z = star (γ⁻¹.1.1 𝔰.z 𝔰.z) := by
+private lemma frame_last_diagonal : γ.val.val 𝔰.z 𝔰.z = star (γ⁻¹.val.val 𝔰.z 𝔰.z) := by
   apply mul_left_cancel₀ (a := (S.N : E)) (by exact_mod_cast S.N_prime.ne_zero)
   simpa only [star_mul', star_natCast, star_star] using
     (congrArg star (frame_inverse_entries (S := S) (γ := γ)).2.2.2).symm
@@ -254,8 +254,6 @@ private lemma borderedGram_right_before_after
   simp +contextual (disch := omega) only [frame_inverse_entry (γ := γ), reverse,
       eq_comm,
       ite_eq_right]
-  simp +contextual (disch := omega)
-
 
 private lemma borderedGram_right_before_last
     (a : {a : Fin 𝔰.ϱ // a.val < j.val}) (b : Unit) :
@@ -285,7 +283,6 @@ private lemma borderedGram_right_after_after
   simp +contextual (disch := omega) only [frame_inverse_entry (γ := γ), reverse,
       eq_comm,
       ite_eq_right]
-  split <;> simp only [star_one, star_zero]
 
 private lemma borderedGram_right_after_last
     (a : {a : Fin 𝔰.ϱ // ¬a.val < j.val}) (b : Unit) :
@@ -315,8 +312,7 @@ private lemma borderedGram_right_last_after
   obtain ⟨reverse, zRow, zCol, zDiagonal⟩ := frame_inverse_entries (S := S) (γ := γ)
   simp +zetaDelta [borderedGramReordered, borderedBlock, splitGram, middleGram, frameGram]
   simp +contextual (disch := omega) only [frame_inverse_entry (γ := γ),
-      zCol, mul_comm (↑S.N : E),
-      ite_eq_right]
+      zCol, mul_comm (↑S.N : E)]
   simp +contextual (disch := omega)
 
 
@@ -386,7 +382,7 @@ lemma HasLevel.abs_norm_bordered_det (h :
 private lemma exists_isotropic_inter_vector (hj : S.HasLevel j γ) (d : Fin 𝔰.ϱ → E) :
     ∃ x y : Fin (𝔰.ϱ + 1) → E, x 𝔰.top = 0 ∧ y 𝔰.top = 0 ∧
       (∀ a : Fin 𝔰.ϱ, j.val ≤ a.val → x a.castSucc = d a) ∧
-      γ⁻¹.1.1 *ᵥ frameImage 1 *ᵥ x = frameImage 1 *ᵥ y := by
+      γ⁻¹.val.val *ᵥ frameImage 1 *ᵥ x = frameImage 1 *ᵥ y := by
   by_cases h : j.val ≤ 𝔰.ϱ
   · obtain ⟨y, x, hx, pair⟩ := exists_frameImage_eq_of_isNormalForm hj.1.inv (snoc d 0)
     have xzero : x 𝔰.top = 0 := (hx 𝔰.top h).trans (snoc_last ..)
@@ -445,7 +441,7 @@ private lemma exists_rational_frame_lifts [Fintype τ] (hj : S.HasLevel j γ)
     have dual : (sᴴ * S.ratGram) *ᵥ (t + frameImage 1 *ᵥ x) =
         (fromCols (diagonal 1) 0).col b := by
       funext a
-      have sub := hx a.1 (not_lt.1 a.2)
+      have sub := hx a.val (not_lt.1 a.property)
       simpa [s, r, target, frameImage_one_mulVec, init, mulVec, dotProduct,
         Matrix.mul_apply, Matrix.one_apply, eq_sub_iff_add_eq'] using sub
     change left.mulVecLin _ = right.col b
@@ -544,7 +540,8 @@ lemma exists_lifts_linkDiscSq_le [StablyUnram E] [Fintype τ]
     {t} (hk : γ ∈ S.termsOver c t c') (hj : S.HasLevel j γ) {v :
   Matrix _ τ E} (hv : HasLeftInv v) (hL : colSpan v = link γ) : let k := S.termPosition c c' γ
   let w : ℝ := S.xRowsIndex j k * S.xRowsIndex j k⁻¹ * S.saturationIndex k
-  ∃ e, HasIntegralLifts c γ (finAdeleMat v * e.1) ∧ S.linkDiscSq v e * w ^ 2 ≤ S.minorNorm j γ ^ 2 ∧
+  ∃ e, HasIntegralLifts c γ (finAdeleMat v * e.val) ∧ S.linkDiscSq v e * w ^ 2 ≤
+      S.minorNorm j γ ^ 2 ∧
     w ≠ 0 := by
   intro k; obtain ⟨hD, D, _, l, _⟩ := hj.abs_norm_bordered_det, hj.minorNorm_pos.ne',
     isIntMatrix_framePair (termsOver.isIntMatrix_termPosition hk), id hv
@@ -552,10 +549,10 @@ lemma exists_lifts_linkDiscSq_le [StablyUnram E] [Fintype τ]
   obtain ⟨u, ⟨h₇, h₈⟩, h₉⟩ := exists_rational_frame_lifts hj hL
   choose a e z hn using exists_isPrimitiveMatrix_mul_fromBlocks (S.classCoord c * finAdeleMat u)
     ⟨finAdeleMat ((sᴴ * S.ratGram).fromRows
-    (l * linkMatrix γ)) * (classBasis c).1, by
+    (l * linkMatrix γ)) * (classBasis c).val, by
       as_aux_lemma =>
-        have cancel : (classBasis c).1 *
-            (((classBasis c)⁻¹).1 * finAdeleMat u) = finAdeleMat u := by
+        have cancel : (classBasis c).val *
+            (((classBasis c)⁻¹).val * finAdeleMat u) = finAdeleMat u := by
           rw [← Matrix.mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one]
           exact Matrix.one_mul _
         rw [classCoord, Matrix.mul_assoc, cancel, ← Matrix.map_mul]
@@ -566,7 +563,7 @@ lemma exists_lifts_linkDiscSq_le [StablyUnram E] [Fintype τ]
         simp⟩
   use e, ⟨_, _, _, of _, h₇, (hn.1 · <| inr ·), by ext; simp [*]⟩
   have g := frameGram_isotropicPair (S := S) k
-  have q := congr($(classCoord_gram c m u) * a.1.fromBlocks z 0 e.1)
+  have q := congr($(classCoord_gram c m u) * a.val.fromBlocks z 0 e.val)
   have o := xRows_conjTranspose_mul_eq (n := u.toCols₁) congr(toCols₁ $h₇)
     (by simpa using! congr(zFormPair (S.ratMiddle E) * toCols₁ $h₈))
   rw [Matrix.mul_assoc, h₇, classCoord_mul_isotropicFramePair] at q
@@ -624,7 +621,7 @@ lemma exists_lifts_linkDiscSq_le [StablyUnram E] [Fintype τ]
     a) fun b d ↦ by simpa [classCoord_eq_fromBlocks, h₉] using hn.1 (inl b) (inl d)
   obtain ⟨d₁, h₄⟩ := @ne_zero_and_le_of_dvd (S.xRowsIndex j k) _ (mod_cast I ▸ (genIndex_pos
     a.det).ne') (submoduleIndex_dvd_of_le (mulVecBilin
-    ℕ _ _ ∘ₗ mulVecBilin ℕ _ (-(finAdeleMat u).submatrix (inl ·.1) inl)) (colLattice_le (⟨_,
+    ℕ _ _ ∘ₗ mulVecBilin ℕ _ (-(finAdeleMat u).submatrix (inl ·.val) inl)) (colLattice_le (⟨_,
     fun _ ↦ by simpa [classCoord_eq_fromBlocks] using hn.1 (inl _) <| inl ·, rfl⟩)) (colLattice_le
     (r.surjective.forall.2 (Sum.rec (mem_sup_right <| col_mem_colLattice ·) fun b ↦ mem_sup_left ⟨_,
     single_mem_intVectors b, by simpa [k, r, *, funext_iff, frameGram_termPosition, ← r.sum_comp,
@@ -684,15 +681,17 @@ lifts, and the squared discriminants multiply: linkDiscSq(m,a)·linkDiscSq(y,v) 
 f). -/
 lemma HasIntegralLifts.exists_orthogonal_split {s} {y : Matrix _ (Fin s) E} {f} (o :
   mᴴ * S.linkMetric * y = 0) : HasIntegralLifts c γ (finAdeleMat (fromCols
-  m y) * f.1) → ∃ a, ∃ v, ∃ (z : Matrix τ _ (𝔸f E)), HasIntegralLifts c γ (finAdeleMat m * a.1) ∧
-  HasIntegralLifts c γ (finAdeleMat m * z + finAdeleMat y * v.1) ∧ S.linkDiscSq m a * S.linkDiscSq y
+  m y) * f.val) → ∃ a, ∃ v, ∃ (z : Matrix τ _ (𝔸f E)), HasIntegralLifts c γ (finAdeleMat m *
+  a.val) ∧
+  HasIntegralLifts c γ (finAdeleMat m * z + finAdeleMat y * v.val) ∧ S.linkDiscSq m a *
+      S.linkDiscSq y
   v = S.linkDiscSq (fromCols m y) f := fun ⟨_, _, t, u, p, q, k⟩ ↦ by
-  choose a v z h using exists_isPrimitiveMatrix_mul_fromBlocks _ ⟨_, f.3⟩
+  choose a v z h using exists_isPrimitiveMatrix_mul_fromBlocks _ ⟨_, f.val_inv⟩
   have T {ι} g : HasIntegralLifts (τ := ι) c γ _ := ⟨_, _, t, _, p, ((Matrix.mul_assoc _ u _ ▸ q.mul
     h.1) · <| g ·), congr(submatrix $(Matrix.mul_assoc ..) _ g).symm⟩
   have factor :
-      finAdeleMat (linkMatrix γ * t) * u * (f.inv * fromBlocks a.1 z 0 v.1) =
-        fromCols (finAdeleMat m * a.1) (finAdeleMat m * z + finAdeleMat y * v.1) := by
+      finAdeleMat (linkMatrix γ * t) * u * (f.inv * fromBlocks a.val z 0 v.val) =
+        fromCols (finAdeleMat m * a.val) (finAdeleMat m * z + finAdeleMat y * v.val) := by
     rw [← Matrix.mul_assoc, k]
     simp [finAdeleMat, fromCols_mul_fromBlocks]
   refine ⟨a, v, z, ?_, ?_, ?_⟩
@@ -732,7 +731,7 @@ lemma HasLevel.exists_mem_link_termDisc_eq (h : S.HasLevel j γ) : ∃ a y,
 lemma one_le_xRowsIndex_and_saturationIndex (h : γ ∈ S.termsOver c s c') (hc : S.HasLevel j γ) : 1 ≤
   S.xRowsIndex j (S.termPosition c c' γ) ∧ 1 ≤ S.saturationIndex (S.termPosition c c' γ) ∧ 0 <
   S.classGauge j c c' γ := (exists_basis_matrix _).choose_spec.elim (exists_lifts_linkDiscSq_le h
-  hc) |>.elim (by simp_all [classGauge, hc.minorNorm_pos, ← not_lt, zero_lt_iff])
+  hc) |>.elim (by simp_all [classGauge, hc.minorNorm_pos, ← not_lt, _root_.pos_iff_ne_zero])
 
 private noncomputable def linkVectorPairMatrix
     (a a' : 𝔰.κ → E) (u u' : Unit → E) :
@@ -796,7 +795,8 @@ x' = x if j > ϱ and the premise of hp (forcing r maximal) holds, else 1. -/
 lemma minorNorm_sq_le_linkDiscSq_mul {r i w} (y : Matrix _ (Fin r) E) v (hp : i = 0 → finrank
   E ↥(link γ ⊓ (zFormPair (S.ratMiddle E)).mulVecLin.ker) + r = finrank E (link γ)) (hy : colSpan
   y ≤ link γ) (hi : HasLeftInv (zFormPair (S.ratMiddle E) * y)) (hl : HasIntegralLifts c γ w) (o :
-  finAdeleMat (zFormPair (S.ratMiddle E)) * w = finAdeleMat (zFormPair (S.ratMiddle E) * y) * v.1) :
+  finAdeleMat (zFormPair (S.ratMiddle E)) * w = finAdeleMat (zFormPair (S.ratMiddle E) * y) *
+  v.val) :
   r ≤ 1 + (j - 𝔰.ϱ) ∧ ite (𝔰.ϱ < j ∧ i = 0) x 1 ^ 2 * S.minorNorm j γ ^ 2 ≤
   S.linkDiscSq y v * (S.termDiscNorm γ ⊔ S.N ^ numInfPlaces E * S.minorNorm j γ) ^ 2 := by
   obtain ⟨⟨⟨_, K⟩, rfl, rfl⟩, ⟨n, I, e, q, -⟩, D, ⟨ρ, hρ⟩, C, ⟨a, u, f, l⟩, a', u', ⟨t⟩, -⟩ :=
@@ -907,7 +907,8 @@ lemma exists_link_split_le_classGauge γ' : (0 < S.latticeDisc c (commonLink γ 
     ∃ z : Matrix ρ _ (𝔸f E), let L := link γ ⊓ link γ'; i =
     𝔰.k + 1 - finrank E L ∧ 𝔰.k ≤ finrank E (commonLink γ γ') + i + (j - 𝔰.ϱ) ∧ (i = 0 → L =
     link γ) ∧ colSpan m = L ∧ colSpan y ≤ link γ ∧ (∀ t, y *ᵥ t ∈ L → t = 0) ∧ colSpan (fromCols
-  m y) = link γ ∧ HasIntegralLifts c γ (finAdeleMat m * z + finAdeleMat y * v.1) ∧ (S.pairInvariant
+  m y) = link γ ∧ HasIntegralLifts c γ (finAdeleMat m * z + finAdeleMat y * v.val) ∧
+  (S.pairInvariant
     c c' γ γ' * ite (𝔰.ϱ < j ∧ i = 0) x 1) ^ 2 * S.linkDiscSq y v ≤ S.classGauge j c c' γ ^ 2 := by
   choose m b e using
     exists_basis_matrix (link γ ⊓ link γ' ⊓ (zFormPair (S.ratMiddle E)).mulVecLin.ker)
@@ -930,13 +931,13 @@ lemma exists_link_split_le_classGauge γ' : (0 < S.latticeDisc c (commonLink γ 
     k ▸ card_eq_finrank_colSpan i, k' ▸ card_eq_finrank_colSpan i', finrank_link γ
   have row : m.toRows₁ = fromRows p 0 := by
     rw [← fromRows_toRows m.toRows₁, toRows₁_toRows₂_eq_zero_of_zFormPair (S := S) (m := m) hl]
-  specialize e' (finAdeleMat p * a.1) (by
-    have matrixRows := congrArg (fun m ↦ finAdeleMat m * a.1) row
-    have firstRows : (finAdeleMat m * a.1).toRows₁ = finAdeleMat m.toRows₁ * a.1 :=
+  specialize e' (finAdeleMat p * a.val) (by
+    have matrixRows := congrArg (fun m ↦ finAdeleMat m * a.val) row
+    have firstRows : (finAdeleMat m * a.val).toRows₁ = finAdeleMat m.toRows₁ * a.val :=
       rfl
     erw [firstRows, matrixRows]
-    change ((fromRows p (0 : Matrix Unit _ E)).map (algebraMap E (𝔸f E))) * a.1 =
-      fromRows (finAdeleMat p * a.1) 0
+    change ((fromRows p (0 : Matrix Unit _ E)).map (algebraMap E (𝔸f E))) * a.val =
+      fromRows (finAdeleMat p * a.val) 0
     rw [fromRows_map, fromRows_mul, Matrix.map_zero, Matrix.zero_mul]
     exact map_zero _)
   simp only [card_fin, card_sum] at n n₁ n₂
@@ -1033,7 +1034,7 @@ lemma pairInvariant_mul_le (h' : γ' ∈ S.termsOver c s c') (hd : S.HasLevel j 
     simp only [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc S.linkMetric Q,
       metricQ, ← Matrix.mul_assoc Qᴴ S.linkForm, adjointQ, Matrix.smul_mul, Matrix.mul_smul]
   have L (ne : (leftᴴ * S.linkForm * y').det ≠ 0)
-      (integral : IsIntMatrix (Ô E) (vᴴ * (finAdeleMat (leftᴴ * S.linkForm * y') * v'.1))) :=
+      (integral : IsIntMatrix (Ô E) (vᴴ * (finAdeleMat (leftᴴ * S.linkForm * y') * v'.val))) :=
     liouville_gram S.linkMetric_posDef left (Q * y') v v'
       (cross.symm ▸ ne) zero_le_one
       (fun unit ↦ one_le_genIndex (IsIntMatrix.det_mem (cross.symm ▸ integral)) unit)

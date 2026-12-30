@@ -57,8 +57,8 @@ theorem pseudoArc_indecomposable :
       (Subtype.val '' A) ∪ (Subtype.val '' B) := by
     rw [← image_union, hcov, image_univ, Subtype.range_coe]
   have h := PseudoArcConstruction.hereditarily_indecomposable hS Subset.rfl
-    (hAc.image continuous_subtype_val) (hA.image _ continuous_subtype_val.continuousOn)
-    (hBc.image continuous_subtype_val) (hB.image _ continuous_subtype_val.continuousOn) himg
+    (hAc.image continuous_subtypeVal) (hA.image _ continuous_subtypeVal.continuousOn)
+    (hBc.image continuous_subtypeVal) (hB.image _ continuous_subtypeVal.continuousOn) himg
   rcases h with hAeq | hBeq
   · left
     ext x
@@ -178,7 +178,7 @@ private def stageChain (n : ℕ) : TautCoverChain PseudoArcConstruction.Space :=
     { length := S.chain.length
       length_pos := S.chain.length_pos
       link := fun i ↦ Subtype.val ⁻¹' S.chain.link i
-      isOpen_link := fun i ↦ (S.chain.isOpen_link i).preimage continuous_subtype_val
+      isOpen_link := fun i ↦ (S.chain.isOpen_link i).preimage continuous_subtypeVal
       inter_nonempty := fun i j ↦ ?_
       cover := fun x _ ↦ by
         obtain ⟨i, hi⟩ := mem_iUnion.mp (hcov x.property)
@@ -237,9 +237,9 @@ private def stageChain (n : ℕ) : TautCoverChain PseudoArcConstruction.Space :=
         exact hempty ⟨⟨z, hzC⟩, ha ▸ hza, hb ▸ hzb⟩
   · rcases hij with ⟨x, hxi, hxj⟩
     have hxi' : x.val ∈ closure (S.chain.link i) :=
-      (continuous_subtype_val.closure_preimage_subset _) hxi
+      (continuous_subtypeVal.closure_preimage_subset _) hxi
     have hxj' : x.val ∈ closure (S.chain.link j) :=
-      (continuous_subtype_val.closure_preimage_subset _) hxj
+      (continuous_subtypeVal.closure_preimage_subset _) hxj
     have hδ : 0 < 1 / (S.intervals : ℝ) := by have := S.intervals_pos; positivity
     change x.val ∈ closure (S.chart '' rectangleLink (1 / (S.intervals : ℝ)) S.height i.val) at hxi'
     change x.val ∈ closure (S.chart '' rectangleLink (1 / (S.intervals : ℝ)) S.height j.val) at hxj'
@@ -274,7 +274,7 @@ private theorem exists_clopen_separation_of_component_subset {X : Type*} [Topolo
       H₁ ∪ H₂ = F ∧ connectedComponentIn F x ⊆ H₁ ∧ H₁ ⊆ U := by
   have _ : CompactSpace F := isCompact_iff_compactSpace.mp hFc.isCompact
   let T : Set F := (↑) ⁻¹' Uᶜ
-  have hTc : IsClosed T := hUo.isClosed_compl.preimage continuous_subtype_val
+  have hTc : IsClosed T := hUo.isClosed_compl.preimage continuous_subtypeVal
   let ι := {s : Set F // IsClopen s ∧ (⟨x, hxF⟩ : F) ∈ s}
   have hdisj : Disjoint T (⋂ s : ι, s.val) := by
     rw [← connectedComponent_eq_iInter_isClopen, Set.disjoint_left]
@@ -289,8 +289,8 @@ private theorem exists_clopen_separation_of_component_subset {X : Type*} [Topolo
   have hWcl : IsClopen W := isClopen_biInter_finset fun s _ ↦ s.property.1
   have hxW : (⟨x, hxF⟩ : F) ∈ W := mem_iInter₂.mpr fun s _ ↦ s.property.2
   refine ⟨Subtype.val '' W, Subtype.val '' Wᶜ,
-    (hWcl.isClosed.isCompact.image continuous_subtype_val).isClosed,
-    (hWcl.compl.isClosed.isCompact.image continuous_subtype_val).isClosed,
+    (hWcl.isClosed.isCompact.image continuous_subtypeVal).isClosed,
+    (hWcl.compl.isClosed.isCompact.image continuous_subtypeVal).isClosed,
     disjoint_image_of_injective Subtype.val_injective disjoint_compl_right, ?_, ?_, ?_⟩
   · rw [← image_union, union_compl_self, image_univ, Subtype.range_coe]
   · intro y hy

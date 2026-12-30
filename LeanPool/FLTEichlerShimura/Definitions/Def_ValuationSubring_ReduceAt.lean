@@ -283,7 +283,7 @@ theorem reduceAt_of_notMem {a : L} (h : a ∉ A) : reduceAt A hA a = 0 :=
 @[simp]
 theorem reduceAt_coe (a : A) :
     reduceAt A hA (a : L) = residueFieldEquivAlgebraicClosure A hA (residue A a) :=
-  reduceAt_of_mem a.2
+  reduceAt_of_mem a.property
 
 @[simp]
 theorem reduceAt_zero : reduceAt A hA (0 : L) = 0 := by

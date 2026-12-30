@@ -33,7 +33,7 @@ theorem associatedPressure_memLp_two_of_lintegral_lt_top
     (hf : AEStronglyMeasurable f μ)
     (hfin : (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂μ) < ⊤) :
     MemLp f 2 μ := by
-  rw [memLp_iff,
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hf]
   simp only [ENNReal.toReal_ofNat]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hfin.ne
@@ -70,7 +70,7 @@ private theorem associatedPressure_memLp_four_of_memLp_two_six
       ((Real.continuous_rpow_const (q := (3 : ℝ)) (by norm_num)).aemeasurable.comp_aemeasurable
         hf2.aestronglyMeasurable.aemeasurable.norm).aestronglyMeasurable
   have hg2 : MemLp g 2 μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     have hnorm := eLpNorm_norm_rpow f hf2.aestronglyMeasurable
       (q := (3 : ℝ)) (by norm_num) (p := (2 : ℝ≥0∞))
     have hexp : (2 : ℝ≥0∞) * ENNReal.ofReal (3 : ℝ) =
@@ -184,7 +184,7 @@ private theorem associatedPressureTensor_slice_memLp_two
         Measure.restrict_univ] using (memLp_pi_iff.mp hDui2) k
   have h6 : MemLp (fun x : Vec3 => u (x, t) i)
       (ENNReal.ofReal (6 : ℝ)) volume := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     have hSob := (Classical.choose_spec CKN.sobolev_L6_global).2 hH1
     have hGrad : MemLp hH1.grad 2 volume := by
       apply memLp_pi_iff.mpr
@@ -216,7 +216,7 @@ private theorem associatedPressureTensor_slice_memLp_two
       · intro k
         simpa [CKN.GradMemL2On, CKN.MemL2On, CKN.MemLpOn, CKN.volumeOn,
           Measure.restrict_univ] using (memLp_pi_iff.mp hDuj2) k
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     have hSob := (Classical.choose_spec CKN.sobolev_L6_global).2 hH1j
     have hGrad : MemLp hH1j.grad 2 volume := by
       apply memLp_pi_iff.mpr
@@ -260,7 +260,7 @@ private theorem associatedPressure_memLp_three_of_lintegral_lt_top
     (hf : AEStronglyMeasurable f μ)
     (hfin : (∫⁻ x, ‖f x‖ₑ ^ (3 : ℝ) ∂μ) < ⊤) :
     MemLp f (ENNReal.ofReal (3 : ℝ)) μ := by
-  rw [memLp_iff,
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
     eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (by norm_num) ENNReal.ofReal_ne_top hf,
     ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 3)]
@@ -570,17 +570,9 @@ private theorem associatedPressure_rieszPressure_l3_mixed_bound
     (volume.restrict (Ioo 0 T))
   have hStop : S < ⊤ := by simpa [S] using hL3
   let N : ℝ≥0∞ := S ^ (1 / 3 : ℝ)
-  have hNtop : N < ⊤ := by
-    dsimp [N]
-    exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hStop.ne
-  have hF5 : ∀ i j, MemLp (associatedPressureTensor T u i j)
-      (ENNReal.ofReal (5 / 3 : ℝ)) (volume : Measure (Vec3 × ℝ)) := by
-    intro i j
-    exact associatedPressureTensor_memLp_fiveThirds hLH i j
-  have hF3 : ∀ i j, MemLp (associatedPressureTensor T u i j)
-      (ENNReal.ofReal (3 / 2 : ℝ)) (volume : Measure (Vec3 × ℝ)) := by
-    intro i j
-    exact associatedPressureTensor_memLp_threeHalves hLH i j
+  have hNtop : N < ⊤ := ENNReal.rpow_lt_top_of_nonneg (by norm_num) hStop.ne
+  have hF5 := associatedPressureTensor_memLp_fiveThirds hLH
+  have hF3 := associatedPressureTensor_memLp_threeHalves hLH
   have hTensor2 := associatedPressureTensor_slice_memLp_two hLH
   have hCross := associatedPressure_riesz_pressure_slice_cross_exponent
     hF5 hF3 hTensor2
@@ -612,10 +604,7 @@ private theorem associatedPressure_rieszPressure_l3_mixed_bound
   let K : ℝ≥0∞ :=
     (ENNReal.ofReal (rieszPressureOperatorBound (3 / 2 : ℝ) (by norm_num) *
       9 * N.toReal ^ 2)) ^ (3 / 2 : ℝ)
-  have hKtop : K < ⊤ := by
-    dsimp [K]
-    exact ENNReal.rpow_lt_top_of_nonneg (by norm_num)
-      ENNReal.ofReal_lt_top.ne
+  have hKtop : K < ⊤ := ENNReal.rpow_lt_top_of_nonneg (by norm_num) ENNReal.ofReal_lt_top.ne
   have hIntegralBound : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)),
       (∫⁻ x : Vec3,
         ‖rieszPressureSpaceTime (5 / 3 : ℝ) (by norm_num)
@@ -649,7 +638,7 @@ private theorem associatedPressure_rieszPressure_l3_mixed_bound
         _ ≤ N := hNBound
     have hCoord3 (i : Fin 3) : MemLp (fun x : Vec3 => u (x, t) i)
         (ENNReal.ofReal (3 : ℝ)) volume := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
       exact lt_of_le_of_lt (hCoordBound i) hNtop
     have hInputEquality (i j : Fin 3) :
         (fun x : Vec3 => associatedPressureTensor T u i j (x, t)) =ᵐ[volume]

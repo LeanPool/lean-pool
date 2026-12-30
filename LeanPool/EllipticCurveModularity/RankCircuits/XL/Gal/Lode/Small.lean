@@ -159,8 +159,8 @@ lemma five_match (hp : p.val = 5) (Y Z : Lifting r) (hy : Y.Solid) (hz : Z.Solid
   by_cases h : Y.FinIn
   · have k := five_conflict hq hm hs hp Y Z hy h
     have hh : 3 ≤ p.val := by omega
-    exact funext fun i => (solid_aligned hh hq Y hy h i.2).five
-      (solid_aligned hh hq Z hz k i.2) hp (hy.tr _)
+    exact funext fun i => (solid_aligned hh hq Y hy h i.property).five
+      (solid_aligned hh hq Z hz k i.property) hp (hy.tr _)
   · rw [infinite_profile hq Y hm h,
       infinite_profile hq Z hm (mt (five_conflict hq hm hs hp Z Y hz) h)]
 
@@ -168,7 +168,7 @@ lemma mismatch (hp : p.val = 3) (Y Z : Lifting r) (hy : Y.Solid) (hz : Z.Solid)
     (hf : Y.FinIn) (hne : Y.profile ≠ Z.profile) :
     r.Tame ∧ Y.tr (tau q) = -1 ∧ Z.tr (tau q) = 2 := by
   have h : ¬Z.FinIn := fun k => hne (funext fun i =>
-    (solid_aligned hp.ge hq Y hy hf i.2).three (solid_aligned hp.ge hq Z hz k i.2) hp)
+    (solid_aligned hp.ge hq Y hy hf i.property).three (solid_aligned hp.ge hq Z hz k i.property) hp)
   obtain ⟨ht,t,u,hn⟩ := tau_conflict hq hm hs Z h
   exact ⟨ht,(solid_aligned hp.ge hq Y hy hf (tau_mem q)).cubic (u.trans (three_two hp)) hn,t⟩
 

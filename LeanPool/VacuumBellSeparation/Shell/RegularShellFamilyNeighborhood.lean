@@ -70,7 +70,7 @@ theorem isOpen_regularShellFamilyNeighborhood (m : ℝ)
 theorem regularShellFamilyNeighborhood_fiber {m t δ ε : ℝ}
     (Λ : Spacetime ≃L[ℝ] Spacetime) (w : Fin 3 → ℂ)
     (ht : |t - m| < min δ ε) :
-    {z : complexShell t | (t, z.1) ∈ regularShellFamilyNeighborhood m Λ w δ ε} =
+    {z : complexShell t | (t, z.val) ∈ regularShellFamilyNeighborhood m Λ w δ ε} =
       regularShellCoordinatePatch t Λ (localShellCoordinateSet t w δ ε) := by
   ext z
   simp only [regularShellFamilyNeighborhood, mem_ofPred_eq, ht, true_and,
@@ -81,7 +81,7 @@ theorem regularShellFamilyNeighborhood_fiber {m t δ ε : ℝ}
 theorem regularShellFamilyNeighborhood_fiber_empty {m t δ ε : ℝ}
     (Λ : Spacetime ≃L[ℝ] Spacetime) (w : Fin 3 → ℂ)
     (ht : ¬ |t - m| < min δ ε) :
-    {z : complexShell t | (t, z.1) ∈ regularShellFamilyNeighborhood m Λ w δ ε} = ∅ := by
+    {z : complexShell t | (t, z.val) ∈ regularShellFamilyNeighborhood m Λ w δ ε} = ∅ := by
   ext z
   simp only [regularShellFamilyNeighborhood, mem_ofPred_eq, ht, false_and, mem_empty_iff_false]
 

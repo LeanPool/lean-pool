@@ -75,12 +75,12 @@ private theorem ae_composer (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P)
     (G : DyadicLandscape → C(X, ℝ)) (hG : Measurable G)
     (hAgree : ∀ᵐ f ∂P.toMeasure, ∀ I : DyadicInterval,
-      continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f) = f I) :
+      continuumLandscapeSlab I.val.1.val I.val.2.val I.property (G f) = f I) :
     ∀ᵐ g ∂(P.map G).toMeasure, ∀ (t r s : DyadicClock)
-      (htr : t.1 < r.1) (hrs : r.1 < s.1),
-      airySheetRealSeamComposition (continuumLandscapeSlab t.1 r.1 htr g,
-        continuumLandscapeSlab r.1 s.1 hrs g) =
-        continuumLandscapeSlab t.1 s.1 (htr.trans hrs) g := by
+      (htr : t.val < r.val) (hrs : r.val < s.val),
+      airySheetRealSeamComposition (continuumLandscapeSlab t.val r.val htr g,
+        continuumLandscapeSlab r.val s.val hrs g) =
+        continuumLandscapeSlab t.val s.val (htr.trans hrs) g := by
   -- Intersect the measurable whole-sheet equalities over all dyadic clocks.
   let : Countable DyadicClock := countable_dyadicClock
   apply ae_all_iff.mpr
@@ -89,19 +89,19 @@ private theorem ae_composer (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
   intro r
   apply ae_all_iff.mpr
   intro s
-  by_cases htr : t.1 < r.1
-  · by_cases hrs : r.1 < s.1
+  by_cases htr : t.val < r.val
+  · by_cases hrs : r.val < s.val
     · have hm : MeasurableSet {g : C(X, ℝ) |
-          airySheetRealSeamComposition (continuumLandscapeSlab t.1 r.1 htr g,
-            continuumLandscapeSlab r.1 s.1 hrs g) =
-            continuumLandscapeSlab t.1 s.1 (htr.trans hrs) g} :=
+          airySheetRealSeamComposition (continuumLandscapeSlab t.val r.val htr g,
+            continuumLandscapeSlab r.val s.val hrs g) =
+            continuumLandscapeSlab t.val s.val (htr.trans hrs) g} :=
         measurableSet_eq_fun (measurable_airySheetRealSeamComposition.comp
           ((measurable_slab _ _ _).prodMk (measurable_slab _ _ _)))
           (measurable_slab _ _ _)
       have ha : ∀ᵐ g ∂(P.map G).toMeasure,
-          airySheetRealSeamComposition (continuumLandscapeSlab t.1 r.1 htr g,
-            continuumLandscapeSlab r.1 s.1 hrs g) =
-            continuumLandscapeSlab t.1 s.1 (htr.trans hrs) g := by
+          airySheetRealSeamComposition (continuumLandscapeSlab t.val r.val htr g,
+            continuumLandscapeSlab r.val s.val hrs g) =
+            continuumLandscapeSlab t.val s.val (htr.trans hrs) g := by
         apply (ae_map_iff hG.aemeasurable hm).2
         -- DOV line 2888 supplies attained dyadic composition. The measurable
         -- countable equality is pushed through the extension, and agreement
@@ -129,7 +129,7 @@ theorem continuumLandscapeLaw_of_dyadicExtension
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P)
     (G : DyadicLandscape → C(X, ℝ)) (hG : Measurable G)
     (hAgree : ∀ᵐ f ∂P.toMeasure, ∀ I : DyadicInterval,
-      continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f) = f I)
+      continuumLandscapeSlab I.val.1.val I.val.2.val I.property (G f) = f I)
     (hDecay : ∀ᵐ g ∂(P.map G).toMeasure, ∀ (R a b A : ℝ), ∃ Z : ℝ,
       ∀ (x z t u : ℝ), |x| ≤ R → Z ≤ |z| → a ≤ t → u ≤ b →
       ∀ htu : t < u, g ⟨![x,z,t,u],htu⟩ ≤ A ∧ g ⟨![z,x,t,u],htu⟩ ≤ A) :
@@ -199,7 +199,7 @@ theorem continuumLandscapeLaw_existsUnique_of_dyadicExtension
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P)
     (G : DyadicLandscape → C(X, ℝ)) (hG : Measurable G)
     (hAgree : ∀ᵐ f ∂P.toMeasure, ∀ I : DyadicInterval,
-      continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f) = f I)
+      continuumLandscapeSlab I.val.1.val I.val.2.val I.property (G f) = f I)
     (hDecay : ∀ᵐ g ∂(P.map G).toMeasure, ∀ (R a b A : ℝ), ∃ Z : ℝ,
       ∀ (x z t u : ℝ), |x| ≤ R → Z ≤ |z| → a ≤ t → u ≤ b →
       ∀ htu : t < u, g ⟨![x,z,t,u],htu⟩ ≤ A ∧ g ⟨![z,x,t,u],htu⟩ ≤ A) :

@@ -411,9 +411,9 @@ theorem orbitKeys_eq (i : ℕ) :
 /-- Read the route for a cell in the upper-triangular flag calculation. -/
 def upperRoute (i j : Fin 228) : Route 2 := routeAt i j
 
-/-- Each field is the representative at a single column of the original route row. -/
-def orbitCodes (i : ℕ) : ℕ :=
-  (if i < 16 then (if i < 8 then (if i < 4 then (if i < 2 then (if i < 1 then
+/-- A subtree of the decision tree for orbitCodes. -/
+def orbitCodesChunk0 (i : ℕ) : ℕ :=
+  (if i < 8 then (if i < 4 then (if i < 2 then (if i < 1 then
     (certificateNumeral% "0x4a004a004a004900480047004700470046004500450045004400430043004300420\
     041004100410040003f003f003f003e003d003d003d003c003c003c003b003a003a003900380036003600370\
     0350034003400330031003100320030002f002f002e002c002c002d002b002a002a0028002800290027003a0\
@@ -590,7 +590,13 @@ def orbitCodes (i : ℕ) : ℕ :=
     048c048b048a0489048804870486048504840483048204810479043803d503c904230480047f047e047d047c\
     047b047a04790478043703d4042203c803980367032c02c8031203110290024e01d5015d011b023401bb0233\
     01ba047704760475047404740473047204710470")
-    )))) else (if i < 24 then (if i < 20 then (if i < 18 then (if i < 17 then
+    ))))
+
+/-- Each field is the representative at a single column of the original route row. -/
+def orbitCodes (i : ℕ) : ℕ :=
+  (if i < 16 then (
+    orbitCodesChunk0 i
+    ) else (if i < 24 then (if i < 20 then (if i < 18 then (if i < 17 then
     (certificateNumeral% "0x50a050a050905080507050605060505050405030503050205010500050004ff04fe\
     04fd04fd04fc04fb04fa04fa04f904f804f704f704f604f504f504f404f304f204f204f104f004ef04ef04ee\
     04ed04ec04ec04eb04ea04ea04e904e804e704e704e604e504e504e404e3049b049b03f203f20450044f04e2\

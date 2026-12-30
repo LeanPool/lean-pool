@@ -89,8 +89,8 @@ theorem infra_12_3_tree_succ (K : AbstractElementaryClass.{u}) (D : MinimalData 
     intro k h η c
     obtain rfl := Order.succ_injective h
     refine Prod.ext (funext fun x => ?_) ?_
-    · change branchSnoc η c ⟨x.1, _⟩ = η ⟨x.1, _⟩
-      exact dite_eq_left (show (x : Ordinal.{u}) < k from x.2)
+    · change branchSnoc η c ⟨x.val, _⟩ = η ⟨x.val, _⟩
+      exact dite_eq_left (show (x : Ordinal.{u}) < k from x.property)
     · change branchSnoc η c ⟨k, _⟩ = c
       simp [branchSnoc]
   have trb : ∀ (p q : (Set.Iio i → Bool) × Bool) (E' : q = p) (s : Finset (Fin m))
@@ -107,11 +107,11 @@ theorem infra_12_3_tree_succ (K : AbstractElementaryClass.{u}) (D : MinimalData 
       TopListsDiffer SD ((chs pf.1).child pf.2) ((chs pt.1).child pt.2)
         (topTestList _ (fun a => ((chs pf.1).inc pf.2).onVertex Finset.univ (T.copyF i hi pf.1 a))
           (chs ρ).testFace (fun j => cast (congrArg (fun p : (Set.Iio i → Bool) × Bool =>
-            (((chs p.1).child p.2).vertex ((chs ρ).testFace j).1).carrier) Ef)
+            (((chs p.1).child p.2).vertex ((chs ρ).testFace j).val).carrier) Ef)
               ((chs ρ).test false j)))
         (topTestList _ (fun a => ((chs pt.1).inc pt.2).onVertex Finset.univ (T.copyF i hi pt.1 a))
           (chs ρ).testFace (fun j => cast (congrArg (fun p : (Set.Iio i → Bool) × Bool =>
-            (((chs p.1).child p.2).vertex ((chs ρ).testFace j).1).carrier) Et)
+            (((chs p.1).child p.2).vertex ((chs ρ).testFace j).val).carrier) Et)
               ((chs ρ).test true j))) := by
     intro ρ pf pt Ef Et
     subst Ef Et
@@ -156,7 +156,7 @@ theorem infra_12_3_tree_succ (K : AbstractElementaryClass.{u}) (D : MinimalData 
     testFace := fun k h η j => (chs (nodeCast (Order.succ_injective h) η)).testFace j
     test := fun k h η c j => cast (congrArg (fun p : (Set.Iio i → Bool) × Bool =>
         (((chs p.1).child p.2).vertex ((chs (nodeCast (Order.succ_injective h) η)).testFace
-          j).1).carrier)
+          j).val).carrier)
         (E h η c).symm) ((chs (nodeCast (Order.succ_injective h) η)).test c j)
     test_same := fun k h η j => by
       refine (trb _ _ (E h η false).symm _ _ _).trans ?_

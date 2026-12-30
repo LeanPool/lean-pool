@@ -120,7 +120,7 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : Opens (Fin n → ℝ))
     infer_instance
   let M := (eLpNorm (w : SobolevSpace Ω p).value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))).toReal
   have hmeas (j : ℕ) : AEStronglyMeasurable (fun x : ↥(P.carrier Ω) => φ (k j) x.val) μ.variation :=
-    ((hsc (k j)).comp continuous_subtype_val).aestronglyMeasurable
+    ((hsc (k j)).comp continuous_subtypeVal).aestronglyMeasurable
   have hbound (j : ℕ) : ∀ᵐ x : ↥(P.carrier Ω) ∂μ.variation, ‖φ (k j) x.val‖ ≤ M :=
     Eventually.of_forall fun x => (Real.norm_eq_abs _).trans_le ((hφ (k j)).2.1 x)
   refine ⟨Integrable.of_bound (aestronglyMeasurable_of_tendsto_ae atTop hmeas hlim) M ?_, ?_⟩

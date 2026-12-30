@@ -140,7 +140,7 @@ theorem isProduct_or_exists_two_schmidt (ψ : m × n → ℂ) :
     -- the eigenvector expansion `Ψ = E (Eᴴ Ψ)`
     set E : Matrix m m ℂ := (hH.eigenvectorUnitary : Matrix m m ℂ)
     have hE : E * Eᴴ = 1 := by
-      have := Matrix.mem_unitaryGroup_iff.1 hH.eigenvectorUnitary.2
+      have := Matrix.mem_unitaryGroup_iff.1 hH.eigenvectorUnitary.property
       rwa [star_eq_conjTranspose] at this
     let r : m → n → ℂ := fun k => star ⇑(e k) ᵥ* Ψ
     have hr : ∀ k, lam k = 0 → r k = 0 := fun k hk =>

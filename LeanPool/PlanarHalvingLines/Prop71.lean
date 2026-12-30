@@ -296,102 +296,31 @@ private theorem covering_discarded_level_bound
   exact (Nat.cast_le.2 (Finset.card_le_card hsub)).trans hζ1
 
 open Classical in
-private theorem covering_good_pairs
-    (α γ g κx : ℝ) (hκ0 : 0 < κx) (A Λ : ℝ)
-    (r0 : ℕ)
-    (hα0 : 0 < α)
-    (hα1 : α ≤ 1 / 2)
-    (hA : 1 ≤ A)
-    (hΛ : 1 ≤ Λ)
-    (cs : ℝ) (hcs_def : cs = cstar α)
-    (hcs : 0 < cs)
-    (ν : ℝ)
-    (hν0 : 0 < ν)
-    (hνg : cs * g = 8 * ν)
-    (hΛ0 : 0 ≤ Λ)
-    (η : ℝ) (hη0 : 0 < η)
-    (hηΛ : (Λ + cs) * η = ν / 2)
-    (hη1 : η ≤ 1 / 16)
-    (ω : ℝ)
-    (ε₀ : ℝ)
-    (hε₀_def : ε₀ = η / 256)
-    (hε₀0 : 0 < ε₀)
-    (m : ℕ)
-    (c : ℕ) (hc_def : c = 2 * m)
-    (hm1 : 6 / (2 : ℝ) ^ m + 2 * ((2 ^ m + 2) / 2 ^ (2 * m)) ≤ η / 256)
-    (hm2 : 2 * ((A + 2) / 2 ^ (2 * m)) ≤ 1 / 16)
-    (hc2 : c / 2 = m)
-    (C12 : ℝ)
-    (L : ℝ) (hL : L = Real.logb 2 C12)
-    (B : ℕ)
-    (hB1' : ↑B / 2 ≤ ↑B - L - 10 * Real.logb 2 ↑B)
-    (hB2' : 2 * (Λ + 4 * ν) * (|L| + cs + Λ + 1) * (1 + 14 * Real.logb 2 ↑B) ≤ ν * ↑B)
-    (hB4' : A + 4 < ε₀ * 2 ^ B)
-    (hcB : c ≤ B)
-    (hB1n : 1 ≤ B) (hlogB : 0 ≤ Real.logb 2 (B : ℝ))
-    (χ : ℝ)
-    (r : ℕ)
-    (hr : 4 / 2 ^ r ≤ κx / 2)
-    (hL8 : ∀ (Ω : Type) [Fintype Ω], Eq713Concl Ω c ε₀ γ (κx / 2) ω χ C12 B r)
-    (K : ℕ)
-    (hK0 : (0 : ℝ) < K)
-    (hKB : ↑B ≤ η * ↑K / 16)
-    {Ω ρ : Type}
-    [Fintype Ω]
-    (σ : Ω → ℝ)
-    (P : Ω → ρ)
-    (x y S : Ω → ℝ)
-    (n : Ω → ℕ)
-    (balanced : ℕ → ℤ → Prop)
-    (hHyp : Hyp σ P x y S n balanced K)
-    (hσ : ∀ (f : Ω), 0 ≤ σ f)
-    (Jmax : ℕ)
-    (hJsep : ∀ (f f' : Ω), x f ≠ x f' → 1 / 2 ^ Jmax ≤ |x f - x f'|)
-    (Imax : ℕ)
-    (hnI : ∀ (f : Ω), n f < Imax)
-    (q : ℕ)
-    (p : ℕ)
-    (hp_def : p = B + c)
-    (hqI : Imax + Jmax ≤ q)
-    (hcp : c ≤ p)
-    (hdisc : 8 * 2 ^ (Imax + Jmax) / 2 ^ q ≤ η / 256)
-    (hpG1 : ∑ _ : Grid Jmax Imax q p, pG Jmax Imax q p = 1)
-    (hpG0 : 0 ≤ pG Jmax Imax q p) :
-    ∀ (f : Ω),
-      σ f ≠ 0 →
-        f ∉ {f | η * ↑K / 16 < ∑ ζ : Grid Jmax Imax q p,
-            pG Jmax Imax q p * fail75 σ P x y S balanced α γ ω r0 B c Jmax Imax ζ f} →
-          g * ↑K ≤ ↑(#(Gset σ P S n balanced α γ r0 f)) →
-            ∀ (a : ℝ),
-              0 ≤ a →
-                a ≤ Λ * ↑K →
-                  Cover σ P S n balanced α γ r0 B ν Λ K f a →
-                    ∀ (j : ℕ),
-                      Admissible σ x Λ K j f →
-                        ∀ (f' : Ω),
-                          σ f' ≠ 0 →
-                            f' ∈ Rset x y S n A j f →
-                              κx / 2 ^ j ≤ |x f - x f'| →
-                                j ∉
-                                    (fun f ↦
-                                        {j ∈ range Jmax |
-                                          Admissible σ x Λ K j f ∧
-                                            η * ↑K / 16 <
-                                              ∑ ζ : Grid Jmax Imax q p,
-                                                  pG Jmax Imax q p * Dcnt σ x y S balanced χ B r
-                                                      Jmax Imax ζ j f})
-                                      f →
-                                  j ∉
-                                      (fun f ↦
-                                          {j ∈ range Jmax |
-                                            Admissible σ x Λ K j f ∧
-                                              η * ↑K / 16 <
-                                                ∑ ζ : Grid Jmax Imax q p,
-                                                    pG Jmax Imax q p * Dcnt σ x y S balanced χ B
-                                                        r Jmax Imax ζ j f})
-                                        f' →
-                                    a + 4 * ν * ↑K ≤ -Real.logb 2 (Covariance.mass σ
-                                        (Rset x y S n A j f)) := by
+private theorem covering_good_pairs (α γ g κx : ℝ) (hκ0 : 0 < κx) (A Λ : ℝ) (r0 : ℕ) (hα0 : 0 < α)
+    (hα1 : α ≤ 1 / 2) (hA : 1 ≤ A) (hΛ : 1 ≤ Λ) (cs : ℝ) (hcs_def : cs = cstar α) (hcs : 0 < cs)
+    (ν : ℝ) (hν0 : 0 < ν) (hνg : cs * g = 8 * ν) (hΛ0 : 0 ≤ Λ) (η : ℝ) (hη0 : 0 < η) (hηΛ : (Λ +
+    cs) * η = ν / 2) (hη1 : η ≤ 1 / 16) (ω : ℝ) (ε₀ : ℝ) (hε₀_def : ε₀ = η / 256) (hε₀0 : 0 < ε₀)
+    (m : ℕ) (c : ℕ) (hc_def : c = 2 * m) (hm1 : 6 / (2 : ℝ) ^ m + 2 * ((2 ^ m + 2) / 2 ^ (2 * m))
+    ≤ η / 256) (hm2 : 2 * ((A + 2) / 2 ^ (2 * m)) ≤ 1 / 16) (hc2 : c / 2 = m) (C12 : ℝ) (L : ℝ)
+    (hL : L = Real.logb 2 C12) (B : ℕ) (hB1' : ↑B / 2 ≤ ↑B - L - 10 * Real.logb 2 ↑B) (hB2' : 2 *
+    (Λ + 4 * ν) * (|L| + cs + Λ + 1) * (1 + 14 * Real.logb 2 ↑B) ≤ ν * ↑B) (hB4' : A + 4 < ε₀ * 2
+    ^ B) (hcB : c ≤ B) (hB1n : 1 ≤ B) (hlogB : 0 ≤ Real.logb 2 (B : ℝ)) (χ : ℝ) (r : ℕ) (hr : 4 /
+    2 ^ r ≤ κx / 2) (hL8 : ∀ (Ω : Type) [Fintype Ω], Eq713Concl Ω c ε₀ γ (κx / 2) ω χ C12 B r) (K
+    : ℕ) (hK0 : (0 : ℝ) < K) (hKB : ↑B ≤ η * ↑K / 16) {Ω ρ : Type} [Fintype Ω] (σ : Ω → ℝ) (P : Ω
+    → ρ) (x y S : Ω → ℝ) (n : Ω → ℕ) (balanced : ℕ → ℤ → Prop) (hHyp : Hyp σ P x y S n balanced K)
+    (hσ : ∀ (f : Ω), 0 ≤ σ f) (Jmax : ℕ) (hJsep : ∀ (f f' : Ω), x f ≠ x f' → 1 / 2 ^ Jmax ≤ |x f -
+    x f'|) (Imax : ℕ) (hnI : ∀ (f : Ω), n f < Imax) (q : ℕ) (p : ℕ) (hp_def : p = B + c) (hqI :
+    Imax + Jmax ≤ q) (hcp : c ≤ p) (hdisc : 8 * 2 ^ (Imax + Jmax) / 2 ^ q ≤ η / 256) (hpG1 : ∑ _ :
+    Grid Jmax Imax q p, pG Jmax Imax q p = 1) (hpG0 : 0 ≤ pG Jmax Imax q p) : ∀ (f : Ω), σ f ≠ 0 →
+    f ∉ {f | η * ↑K / 16 < ∑ ζ : Grid Jmax Imax q p, pG Jmax Imax q p * fail75 σ P x y S balanced
+    α γ ω r0 B c Jmax Imax ζ f} → g * ↑K ≤ ↑(#(Gset σ P S n balanced α γ r0 f)) → ∀ (a : ℝ), 0 ≤ a
+    → a ≤ Λ * ↑K → Cover σ P S n balanced α γ r0 B ν Λ K f a → ∀ (j : ℕ), Admissible σ x Λ K j f →
+    ∀ (f' : Ω), σ f' ≠ 0 → f' ∈ Rset x y S n A j f → κx / 2 ^ j ≤ |x f - x f'| → j ∉ (fun f ↦ {j ∈
+    range Jmax | Admissible σ x Λ K j f ∧ η * ↑K / 16 < ∑ ζ : Grid Jmax Imax q p, pG Jmax Imax q p
+    * Dcnt σ x y S balanced χ B r Jmax Imax ζ j f}) f → j ∉ (fun f ↦ {j ∈ range Jmax | Admissible
+    σ x Λ K j f ∧ η * ↑K / 16 < ∑ ζ : Grid Jmax Imax q p, pG Jmax Imax q p * Dcnt σ x y S balanced
+    χ B r Jmax Imax ζ j f}) f' → a + 4 * ν * ↑K ≤ -Real.logb 2 (Covariance.mass σ (Rset x y S n A
+    j f)) := by
   intro f hf hfE hG a ha0 haΛ hcov j hadm f' hf' hR hsepx hjX hjX'
   have hxne : x f ≠ x f' := by
     intro h
@@ -482,8 +411,7 @@ private theorem covering_good_pairs
   have hEFl : ∑ ζ : Grid Jmax Imax q p, pG Jmax Imax q p * ((Fl ζ).card : ℝ) ≤
       5 * (η * K) / 16 := by
     exact covering_bad_level_average (fun _ : Grid Jmax Imax q p => pG Jmax Imax q p)
-      (fun ζ => (Fl ζ).card)
-      (fun ζ => Dcnt σ x y S balanced χ B r Jmax Imax ζ j f)
+      (fun ζ => (Fl ζ).card) (fun ζ => Dcnt σ x y S balanced χ B r Jmax Imax ζ j f)
       (fun ζ => Dcnt σ x y S balanced χ B r Jmax Imax ζ j f')
       (fun ζ => fail75 σ P x y S balanced α γ ω r0 B c Jmax Imax ζ f) NI (fun _ => hpG0)
       hpG1 (mul_nonneg hη0.le hK0.le) hKB hFlb hEf hEf' hE75 hENI
@@ -535,8 +463,7 @@ private theorem covering_good_pairs
     exact covering_discarded_level_bound α γ κx A r0 hα0 hα1 hA cs hcs_def η ω ε₀ c C12 B
       hB4' hcB hB1n χ r hr hL8 K σ P x y S n balanced hHyp Jmax Imax q p f hf j f' hf'
       hR hsepx hjJ G hGdef Fl hFl ζ hζ1 F hFdef Sg hSg
-  have hcov' : ∀ E : Finset ℕ, (∀ p ∈ E, p + B ≤ n f) →
-      (∀ p ∈ E, ∀ p' ∈ E, p < p' → p + B ≤ p') →
+  have hcov' : ∀ E : Finset ℕ, (∀ p ∈ E, p + B ≤ n f) → (∀ p ∈ E, ∀ p' ∈ E, p < p' → p + B ≤ p') →
       a ≤ E.card * ((B : ℝ) + 4 * Real.logb 2 B) + ν * K +
         Λ * ((G.filter (fun i => ∀ p ∈ E, ¬ (p ≤ i ∧ i < p + B))).card) := hcov
   have hB2'' : 2 * (Λ + 4 * ν) * (|L| + cs + Λ + 14 * Real.logb 2 B) ≤ ν * B := by
@@ -557,13 +484,10 @@ private theorem covering_good_pairs
       _ ≤ ν * B := hB2'
   have hfin := cover_arith G Sg (n f) B hGn F
     (fun i i' hii' _ => fij_mono hσ x y S (θW ζ j) c j hf hii')
-    (fij_nonneg hσ hHyp.total x y S (θW ζ j) c j 0 f) hcs.le hΛ0 hν0.le
-    hK0.le
+    (fij_nonneg hσ hHyp.total x y S (θW ζ j) c j 0 f) hcs.le hΛ0 hν0.le hK0.le
     (fun s hs => (Finset.mem_filter.1 hs).2) hbad hG hcov' haΛ hνg (le_of_eq hηΛ)
-    (by simpa only [hL] using hB1')
-    (by simpa only [hL] using hB2'') hB1n
-  exact hfin.trans (fij_le_R hσ x y S n (by linarith only [hA]) (θW ζ j)
-    c j hf hζ2)
+    (by simpa only [hL] using hB1') (by simpa only [hL] using hB2'') hB1n
+  exact hfin.trans (fij_le_R hσ x y S n (by linarith only [hA]) (θW ζ j) c j hf hζ2)
 
 theorem prop7_1 {α γ g κx A Λ ε : ℝ} {r0 : ℕ} (hα0 : 0 < α) (hα1 : α ≤ 1 / 2)
     (hγ : γ ∈ Set.Ioo (0 : ℝ) 1) (hg : g ∈ Set.Ioo (0 : ℝ) 1) (hκ : κx ∈ Set.Ioo (0 : ℝ) 1)

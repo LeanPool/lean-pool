@@ -996,7 +996,7 @@ theorem bigbeta_ge_square (big : BigRed53 B.μ B.l) : 1 / (B.k : ℝ) ^ 2 ≤ B.
   split_ifs with h
   · exact hkmu
   · have hne : B.finite_dboostStar.toFinset.Nonempty :=
-      B.finite_dboostStar.toFinset_nonempty.mpr (Set.nonempty_iff_ne_empty.mpr h)
+      B.finite_dboostStar.toFinset_nonempty.mpr (Set.ne_empty_iff_nonempty.mp h)
     have hRk : ∀ i ∈ B.finite_dboostStar.toFinset, 1 / (B.k : ℝ) ^ 2 ≤ B.beta i := by
       intro i hi
       rw [B.finite_dboostStar.mem_toFinset] at hi

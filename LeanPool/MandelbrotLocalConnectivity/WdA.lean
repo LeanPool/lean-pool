@@ -188,7 +188,7 @@ theorem ac_img {U 𝒦 K₀ : Set ℂ} {h : ℝ} {P : ℂ → ℂ} (C : Height.A
     obtain ⟨e, he, heq⟩ := cov.isLocalHomeomorph ⟨z, hz⟩
     refine
       ⟨(↑) '' e.source, (isOpen_S h).isOpenEmbedding_subtypeVal.isOpenMap _ e.open_source,
-        ⟨_, he, rfl⟩, by rintro _ ⟨y, -, rfl⟩; exact y.2, ?_⟩
+        ⟨_, he, rfl⟩, by rintro _ ⟨y, -, rfl⟩; exact y.property, ?_⟩
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
     exact congrArg _ (e.injOn hx hy (by rw [← heq]; exact Subtype.ext hxy))
   refine
@@ -207,7 +207,7 @@ theorem ac_img {U 𝒦 K₀ : Set ℂ} {h : ℝ} {P : ℂ → ℂ} (C : Height.A
     have : LocallyPathConnectedSpace D := hD.locallyPathConnectedSpace
     obtain ⟨L, ⟨h1, h2⟩, -⟩ :=
       cov.existsUnique_continuousMap_lifts
-        (⟨fun y : D => (⟨g y, hgm y.2⟩ : ↥(U \ 𝒦)),
+        (⟨fun y : D => (⟨g y, hgm y.property⟩ : ↥(U \ 𝒦)),
             (continuousOn_iff_continuous_domRestrict.1 hg).subtype_mk _⟩ :
           C(D, ↥(U \ 𝒦)))
         (⟨y₀, hy⟩ : D) ⟨a, ha⟩ (Subtype.ext hPa)
@@ -219,8 +219,8 @@ theorem ac_img {U 𝒦 K₀ : Set ℂ} {h : ℝ} {P : ℂ → ℂ} (C : Height.A
         (D.domRestrict fun y => if h : y ∈ D then (L ⟨y, h⟩ : ℂ) else 0) = fun y =>
           (L y : ℂ) :=
         by ext y; simp [Set.domRestrict]
-      rw [this]; exact continuous_subtype_val.comp L.continuous
-    · simp only [hy, dite_true]; exact (L ⟨y, hy⟩).2
+      rw [this]; exact continuous_subtypeVal.comp L.continuous
+    · simp only [hy, dite_true]; exact (L ⟨y, hy⟩).property
     · simp only [hy, dite_true]; rw [h2]
     · simp only [hy, dite_true]; rw [h1]
   · obtain ⟨ε, hε, k⟩ := C.collar.low O hO hKO
@@ -245,7 +245,7 @@ lemma cov_range_closed {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {
   obtain ⟨-, W, hyW, hWo, -, H, -⟩ := hf y
   refine ⟨W, fun x hx ⟨e, he⟩ => ?_, hWo, hyW⟩
   have := (H ⟨e, by rw [mem_preimage, he]; exact hx⟩).2
-  exact hy ⟨this.1, this.2⟩
+  exact hy ⟨this.val, this.property⟩
 
 /--
 **The image of an annular cover is a union of components**: a preconnected set in `U ∖ 𝒦` that
@@ -486,7 +486,7 @@ lemma cov_lift {X Y : Set ℂ} {F : ℂ → ℂ} (hm : MapsTo F X Y)
   have : LocallyPathConnectedSpace C := hC.locallyPathConnectedSpace
   obtain ⟨L, ⟨h1, h2⟩, -⟩ :=
     cov.existsUnique_continuousMap_lifts
-      (⟨fun y : C => (⟨g y, hgm y.2⟩ : ↥Y),
+      (⟨fun y : C => (⟨g y, hgm y.property⟩ : ↥Y),
           (continuousOn_iff_continuous_domRestrict.1 hg).subtype_mk _⟩ :
         C(C, ↥Y))
       (⟨y₀, hy⟩ : C) ⟨a, ha⟩ (Subtype.ext hPa)
@@ -498,8 +498,8 @@ lemma cov_lift {X Y : Set ℂ} {F : ℂ → ℂ} (hm : MapsTo F X Y)
       (C.domRestrict fun y => if h : y ∈ C then (L ⟨y, h⟩ : ℂ) else 0) = fun y =>
         (L y : ℂ) :=
       by ext y; simp [Set.domRestrict]
-    rw [this]; exact continuous_subtype_val.comp L.continuous
-  · simp only [hy, dite_true]; exact (L ⟨y, hy⟩).2
+    rw [this]; exact continuous_subtypeVal.comp L.continuous
+  · simp only [hy, dite_true]; exact (L ⟨y, hy⟩).property
   · simp only [hy, dite_true]; rw [h2]
   · simp only [hy, dite_true]; rw [h1]
 
@@ -511,10 +511,10 @@ lemma cov_uniq {X Y : Set ℂ} {F : ℂ → ℂ} (hm : MapsTo F X Y)
   by
   have : PreconnectedSpace C := isPreconnected_iff_preconnectedSpace.1 hC
   have :=
-    cov.eq_of_comp_eq (g₁ := fun y : C => (⟨f y, hfm y.2⟩ : ↥X)) (g₂ := fun y : C =>
-      (⟨g y, hgm y.2⟩ : ↥X)) ((continuousOn_iff_continuous_domRestrict.1 hf).subtype_mk _)
+    cov.eq_of_comp_eq (g₁ := fun y : C => (⟨f y, hfm y.property⟩ : ↥X)) (g₂ := fun y : C =>
+      (⟨g y, hgm y.property⟩ : ↥X)) ((continuousOn_iff_continuous_domRestrict.1 hf).subtype_mk _)
       ((continuousOn_iff_continuous_domRestrict.1 hg).subtype_mk _)
-      (funext fun y => Subtype.ext (he y y.2)) ⟨y₀, hy₀⟩ (Subtype.ext h0)
+      (funext fun y => Subtype.ext (he y y.property)) ⟨y₀, hy₀⟩ (Subtype.ext h0)
   intro y hy
   exact congrArg Subtype.val (congrFun this ⟨y, hy⟩)
 

@@ -87,7 +87,7 @@ theorem ae_tracking_copyRule (π : RoadPair P g n) (c : RoadCopy Λ) :
     letI := π.U.sampleMeasurable
     ∀ᵐ q ∂(P.prod (Measure.infinitePi π.U.law)), ∀ u : ℝ,
       ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyRule π c q) u -
-        (copyRule π c q).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000 := by
+        (copyRule π c q).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000 := by
   let := π.U.sampleMeasurable
   unfold copyRule
   cases hb : c.isB
@@ -103,7 +103,8 @@ theorem ae_mem_stripEdges
     (hμ : IsShapeNorm P μ) (π : RoadPair P g n) (c : RoadCopy Λ) :
     letI := worldMeasurableSpace π.U Λ
     ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ k : ℤ,
-      (⟨s((copyWalk π c x).1.1 k, (copyWalk π c x).1.1 (k + 1)), (copyWalk π c x).2.1 k⟩ : Edge) ∈
+      (⟨s((copyWalk π c x).val.1 k, (copyWalk π c x).val.1 (k + 1)),
+          (copyWalk π c x).property.1 k⟩ : Edge) ∈
         stripEdges g n (copyDirection g c) c.shift := by
   let := worldMeasurableSpace π.U Λ
   let := π.U.sampleMeasurable
@@ -116,7 +117,8 @@ theorem ae_mem_stripEdges
 /-- The forward excess only reads the weights of the edges of the walk. -/
 theorem forwardExcess_congr_edges (h : Plane →L[ℝ] ℝ) (n : ℕ+) {ω₁ ω₂ : Config} (p :
 ParametrizedWalk)
-    (hω : ∀ k : ℤ, ω₁ ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ = ω₂ ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1
+    (hω : ∀ k : ℤ, ω₁ ⟨s(p.val.1 k, p.val.1 (k + 1)),
+        p.property.1 k⟩ = ω₂ ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1
     k⟩)
     (a b : ℝ) : forwardExcess h n ω₁ p a b = forwardExcess h n ω₂ p a b := by
   unfold forwardExcess fractionalOccurrenceCost
@@ -197,7 +199,7 @@ nominal one.
 -/
 theorem abs_apply_displacement_le (h : Plane →L[ℝ] ℝ) (n : ℕ+) (frame : Plane ≃L[ℝ] (Fin 2 → ℝ))
     (d : Plane) (r : ℝ) (R : ParametrizedWalk)
-    (hR : ∀ u : ℝ, ‖frame ((1 / (n : ℝ)) • walkPoint R u - R.1.2 u • d)‖ ≤ r) (a b : ℝ) :
+    (hR : ∀ u : ℝ, ‖frame ((1 / (n : ℝ)) • walkPoint R u - R.val.2 u • d)‖ ≤ r) (a b : ℝ) :
     |h (walkPoint R (cutParameter R b) - walkPoint R (cutParameter R a))| ≤
       (n : ℝ) * ‖h.comp (frame.symm : (Fin 2 → ℝ) →L[ℝ] Plane)‖ * (2 * r + |b - a| * ‖frame d‖) :=
       by
@@ -248,7 +250,7 @@ noncomputable def displacementBound (_π : RoadPair P g n) (c : RoadCopy Λ) (i 
 theorem abs_refForward_le (π : RoadPair P g n) (c : RoadCopy Λ) (i : ℤ) (j : ℕ)
     (q : Config × (π.U.Index → π.U.Sample))
     (hq : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyRule π c q) u -
-        (copyRule π c q).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000) :
+        (copyRule π c q).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000) :
     |refForward π c i j q| ≤
       ∑ m ∈ Finset.range j, roadPeriodCost q.1 (copyRule π c q) (i + m) + displacementBound π c i j
       := by
@@ -278,7 +280,7 @@ theorem integrable_refForward (π : RoadPair P g n) (c : RoadCopy Λ) (i : ℤ) 
     Integrable (refForward π c i j) (P.prod (Measure.infinitePi π.U.law)) := by
   let := π.U.sampleMeasurable
   have : ∀ i, IsProbabilityMeasure (π.U.law i) := π.U.probability
-  have hR : Measurable (fun q : Config × (π.U.Index → π.U.Sample) => (copyRule π c q).1) := by
+  have hR : Measurable (fun q : Config × (π.U.Index → π.U.Sample) => (copyRule π c q).val) := by
     unfold copyRule
     cases c.isB
     · exact π.roadA.measurable_rule

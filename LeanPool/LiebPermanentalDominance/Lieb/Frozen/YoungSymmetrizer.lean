@@ -33,9 +33,9 @@ noncomputable def youngSymmetrizer {n : ℕ} (p : Nat.Partition n) :
   let e : Fin n ≃o cellsLex :=
     cellsLex.orderIsoOfFin ((Finset.card_map _).trans (YoungDiagram.card_ofPartition p))
   let P : Finset (Equiv.Perm (Fin n)) :=
-    Finset.univ.filter fun σ => ∀ i : Fin n, (ofLex (e (σ i)).1).1 = (ofLex (e i).1).1
+    Finset.univ.filter fun σ => ∀ i : Fin n, (ofLex (e (σ i)).val).1 = (ofLex (e i).val).1
   let Q : Finset (Equiv.Perm (Fin n)) :=
-    Finset.univ.filter fun σ => ∀ i : Fin n, (ofLex (e (σ i)).1).2 = (ofLex (e i).1).2
+    Finset.univ.filter fun σ => ∀ i : Fin n, (ofLex (e (σ i)).val).2 = (ofLex (e i).val).2
   let a : MonoidAlgebra ℂ (Equiv.Perm (Fin n)) :=
     ∑ σ ∈ P, MonoidAlgebra.single σ (1 : ℂ)
   let b : MonoidAlgebra ℂ (Equiv.Perm (Fin n)) :=

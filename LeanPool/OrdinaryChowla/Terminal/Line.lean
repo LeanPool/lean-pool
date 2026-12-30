@@ -86,7 +86,7 @@ theorem line (e : Basis (Fin d) ℚ L) {p : ℝ} (hp : 1 ≤ p) {r : ℕ} (hr : 
     have hM (i : Fin r) : RationalHeightLE (m i : ℚ) ⌈exp p⌉₊ := by
       simpa using int_height (m i) (p:=p) (by simpa using hm' i)
     rw [eq, map_add, map_smul, map_smul, map_smul, map_smul]
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+    simp only [add_apply, smul_apply, smul_eq_mul]
     exact rationalLogHeight_le_of_height
       (((int_height a ha).mul ((hM i).mul (rationalHeightLE_ceil_exp (hv i t)))).add
         ((int_height b hb).mul ((hM j).mul (rationalHeightLE_ceil_exp (hv j t)))))

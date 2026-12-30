@@ -83,12 +83,12 @@ theorem squarefreeSupport_eq_span (P : SquarefreeIndex ι → Prop) :
   constructor
   · intro hx j hj
     have hz : F.squarefreeAlgebraEquiv π x j.1 = 0 := Subtype.ext (hx j.1 hj)
-    rw [F.squarefreeBasis_repr, hz, map_zero, Finsupp.zero_apply]
+    rw [F.squarefreeBasis_repr, hz, map_zero, zero_apply]
   · intro hx a ha
     have hz : F.squarefreeAlgebraEquiv π x a = 0 := by
       apply (b a).repr.injective
       ext j
-      simpa only [F.squarefreeBasis_repr, map_zero, Finsupp.zero_apply] using hx ⟨a, j⟩ ha
+      simpa only [F.squarefreeBasis_repr, map_zero, zero_apply] using hx ⟨a, j⟩ ha
     exact congrArg Subtype.val hz
 
 /-- Basis of the squarefree subspace supported on indices satisfying `P`. -/

@@ -67,7 +67,7 @@ private lemma reducible_countTerm_sum_zero {E n} [Field E] [Ψ : CMBase E] [Fint
     finsum (countTerm ε f (fun P ↦ ite (Irreducible P) 0 (w P))) = 0 := by
   let u P := ite (Irreducible P) 0 (w P)
   change finsum (countTerm ε f u) = 0
-  choose q hq using fun P : (LocField w₀.1)[X] ↦ exists_polynomial_projector P
+  choose q hq using fun P : (LocField w₀.val)[X] ↦ exists_polynomial_projector P
   let e g := (q (charpoly (n := n) g)).aeval g
   have he g : IsIdempotentElem (e g) := by simpa using! aeval_dvd g (hq g.charpoly).1
   let A g := MonoidHom.toHomUnits ⟨⟨(1 + e g * toAdd · * (1 - e g)), by simp⟩,
@@ -82,10 +82,10 @@ private lemma reducible_countTerm_sum_zero {E n} [Field E] [Ψ : CMBase E] [Fint
     conv in A (G q) _ => erw [map_mul, fun b g Y ↦ (by ext1; unfold A e; simp [↓aeval_smul,
      charpoly_mul_comm] : A g (ofAdd (toConjAct b • Y.toAdd)) = b * A (toConjAct b⁻¹ • g) Y * b⁻¹)]
     simp [G, hk, show (z • r q m).2.1 = _ * q.2.1 * _ by rfl,
-      ← by simpa using conj_conjAtSplit (w := w₀) k.2.1]) fun s l ↦ ?_
+      ← by simpa using conj_conjAtSplit (w := w₀) k.property.1]) fun s l ↦ ?_
   let g := G s; rw [← s.eta, ← s.1.out_eq, countTerm_mk, ite_ne_right_iff, mul_ne_zero_iff] at l
   have ⟨j, Y, hj, c⟩ := And.elim (hχ _ (he g)) (by
-    apply ((hq g.1.charpoly).2 _).imp
+    apply ((hq g.val.charpoly).2 _).imp
     all_goals simp +contextual only [ne_eq, ← isUnit_aeval_iff_isCoprime, aeval_sub, map_one,
       not_imp_not, sub_zero, isUnit_one, implies_true, e]
     simp only [map_mul, ne_eq, map_inv, Units.val_mul, coe_units_inv, charpoly_units_conj',
@@ -103,11 +103,11 @@ private lemma reducible_countTerm_sum_zero {E n} [Field E] [Ψ : CMBase E] [Fint
   have R : .ker (r s) = leftRel (K.comap ((conjAtSplit _).comp (A g))) := by
     ext; simp [r, MarkedTriple, QuotientGroup.eq, ↓leftRel_apply, g]
   refine ⟨fun z e ↦ hN.2 l.1 (by simpa [← QuotientGroup.eq] using ((Quotient.mk_smul_out
-    ..).trans congr($e.1)).symm)
-      ((ratConj_eigenReflection _).trans congr(eigenReflection _ $e.2.1 _)),
+    ..).trans congr($(e).1)).symm)
+      ((ratConj_eigenReflection _).trans congr(eigenReflection _ $(e).2.1 _)),
     ((finite_quotient_image_of_isCompact
     ((isOpen_comap_conjAtSplit hN.1).preimage (.of_coeHom_comp (.const_add (by fun_prop) 1)))
-    ((isCompact_LocInt _).matrix.image_auto (ofAdd <| aeval · (q g.1.charpoly)))
+    ((isCompact_LocInt _).matrix.image_auto (ofAdd <| aeval · (q g.val.charpoly)))
     ).image (Quot.lift _ R.ge)).subset fun | _, ⟨⟨m, rfl⟩, h⟩ => ⟨_, ⟨_, ⟨_, (fun a k i j ↦
     mem_Ô.1 (k.2 j i) _ : ∀ a ∈ GUPlus E n, ↑(dualComponent w₀ a) ∈ _) _
     (heckeAlgebra.mem_GUPlus_of_ne_zero (left_ne_zero_of_mul (h ∘ hF.trans))), rfl⟩, rfl⟩,
@@ -116,11 +116,12 @@ private lemma reducible_countTerm_sum_zero {E n} [Field E] [Ψ : CMBase E] [Fint
       inv_mul_cancel, mul_one, Units.val_mul, MonoidHom.coe_toHomUnits, MonoidHom.coe_mk,
       OneHom.coe_mk, toAdd_ofAdd, add_right_inj, A]
     erw [aeval_smul _ (toConjAct (A g m)⁻¹)]; simp +zetaDelta [he, ← map_inv]
-  · let a := (q g.1.charpoly).aeval (j * g).1
+  · let a := (q g.val.charpoly).aeval (j * g).val
     have hj' : SemiconjBy (A g (ofAdd a)) (j * g) g := Units.ext (by
       have c : Commute _ (e g) := aeval_semiconj rfl _
       have ⟨s, t, d⟩ : SemiconjBy (e g) (e g) a ∧ SemiconjBy (1 - e g) a (e g) ∧
-        Commute (j.1 * g.1) a := by and_intros <;> apply aeval_semiconj <;> simp [← hj, he, c.eq]
+        Commute (j.val * g.val) a := by
+        and_intros <;> apply aeval_semiconj <;> simp [← hj, he, c.eq]
       simp [he] at s t; simp [A, ← s, ← d.eq]
       simp [← hj, he, c.eq, c.symm.left_comm, ← t]; abel)
     erw [Function.comp, mk_surjective.range_comp (Quot.lift _ R.ge), finsum_mem_range

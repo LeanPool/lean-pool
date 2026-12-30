@@ -61,7 +61,7 @@ theorem positiveFunctional_compression_apply_error_le (φ : C →ₚ[ℂ] ℂ)
     rw [he.isSelfAdjoint.star_eq, he.isIdempotentElem.eq] at h
     have hn : ‖q * x‖ ≤ ‖x‖ := calc
       ‖q * x‖ ≤ ‖q‖ * ‖x‖ := norm_mul_le _ _
-      _ ≤ 1 * ‖x‖ := mul_le_mul_of_nonneg_right (IsStarProjection.norm_le q hq) (norm_nonneg x)
+      _ ≤ 1 * ‖x‖ := mul_le_mul_of_nonneg_right hq.norm_le (norm_nonneg x)
       _ = ‖x‖ := one_mul _
     exact h.trans (mul_le_mul_of_nonneg_right
       ((functional_sqrt_mul_star_le φ (q * x)).trans

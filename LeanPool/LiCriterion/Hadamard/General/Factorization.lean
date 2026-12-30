@@ -1005,7 +1005,7 @@ theorem analyticOrderNatAt_canonicalProductZeroSetMultiplicityRank
       (m := fun ρ' => Z.mult ρ'.val) (p := p)
       (fun ρ' => h_z_ne_zero ρ'.val)
       (hsum.comp_injective Subtype.val_injective) (Z.z ρ)
-      (fun ρ' hEq => ρ'.2 (h_inj hEq).symm)
+      (fun ρ' hEq => ρ'.property (h_inj hEq).symm)
   -- `Q` is analytic at `Z.z ρ` (from the power-form differentiability on the complement subtype).
   have hQ_analytic : AnalyticAt ℂ Q (Z.z ρ) := by
     change ∃ _, _
@@ -1976,25 +1976,16 @@ private theorem dyadic_rpow_upper_bound (n : ℕ) (R αnear : ℝ)
     (show ((2 : ℝ) ^ (n + 1)) ^ αnear ≤ (4 * R) ^ αnear from this).trans_eq (by
       rw [Real.mul_rpow (by positivity : (0 : ℝ) ≤ 4) hR_pos.le])
 
-private theorem canonicalProduct_circle_lower_bound
-    {f : ℂ → ℂ} (hf_entire : Differentiable ℂ f)
-    (hf_finite : hasFiniteOrder f)
-    {lam : ℝ} (hlam : 0 ≤ lam) (hf_order_le : order f ≤ lam)
-    (Z : ZeroSetMultiplicity f)
-    {p : ℕ} (hp : p = Nat.floor lam)
-    (h_z_ne_zero : ∀ ρ : Z.Zero, Z.z ρ ≠ 0)
-    (h_inj : Function.Injective Z.z)
-    (hsum : Summable (fun ρ : Z.Zero => (Z.mult ρ : ℝ) / ‖Z.z ρ‖ ^ (p + 1)))
-    (h_mult : ∀ ρ : Z.Zero, analyticOrderNatAt f (Z.z ρ) = Z.mult ρ)
-    (h_zeros_only : ∀ s : ℂ, f s = 0 ↔ ∃ ρ : Z.Zero, s = Z.z ρ)
-    (ε : ℝ) (hε : 0 < ε) (C_n : ℝ) (hCn_pos : 0 < C_n) :
-    ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ R_c : ℝ, ∀ r : ℝ, R_c ≤ r →
-      ∀ R δ₀ : ℝ, r ≤ R → R ≤ 2 * r → 0 < δ₀ → δ₀ ≤ r →
-      r / (2 * (C_n * (3 * r) ^ (lam + ε / 9) + 2)) ≤ δ₀ →
-      (∀ ρ : Z.Zero, δ₀ ≤ |‖Z.z ρ‖ - R|) →
-      ∀ z : ℂ, ‖z‖ = R →
-        Real.exp (-(C₀ * R ^ (lam + ε / 3))) ≤
-          ‖canonicalProductZeroSetMultiplicityRank Z p z‖ := by
+private theorem canonicalProduct_circle_lower_bound {f : ℂ → ℂ} (hf_entire : Differentiable ℂ f)
+    (hf_finite : hasFiniteOrder f) {lam : ℝ} (hlam : 0 ≤ lam) (hf_order_le : order f ≤ lam) (Z :
+    ZeroSetMultiplicity f) {p : ℕ} (hp : p = Nat.floor lam) (h_z_ne_zero : ∀ ρ : Z.Zero, Z.z ρ ≠
+    0) (h_inj : Function.Injective Z.z) (hsum : Summable (fun ρ : Z.Zero => (Z.mult ρ : ℝ) / ‖Z.z
+    ρ‖ ^ (p + 1))) (h_mult : ∀ ρ : Z.Zero, analyticOrderNatAt f (Z.z ρ) = Z.mult ρ) (h_zeros_only
+    : ∀ s : ℂ, f s = 0 ↔ ∃ ρ : Z.Zero, s = Z.z ρ) (ε : ℝ) (hε : 0 < ε) (C_n : ℝ) (hCn_pos : 0 <
+    C_n) : ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ R_c : ℝ, ∀ r : ℝ, R_c ≤ r → ∀ R δ₀ : ℝ, r ≤ R → R ≤ 2 * r → 0 < δ₀
+    → δ₀ ≤ r → r / (2 * (C_n * (3 * r) ^ (lam + ε / 9) + 2)) ≤ δ₀ → (∀ ρ : Z.Zero, δ₀ ≤ |‖Z.z ρ‖ -
+    R|) → ∀ z : ℂ, ‖z‖ = R → Real.exp (-(C₀ * R ^ (lam + ε / 3))) ≤
+    ‖canonicalProductZeroSetMultiplicityRank Z p z‖ := by
   let P := canonicalProductZeroSetMultiplicityRank Z p
   set ZWM := Z.ZeroWithMultiplicity
   set zw := Z.zWithMultiplicity
@@ -2019,13 +2010,11 @@ private theorem canonicalProduct_circle_lower_bound
     have hδcount_le_gap : δcount ≤ (((p : ℝ) + 1 - lam) / 2) := min_le_right _ _
     linarith
   obtain ⟨n_ball, C_ball, hCball_nonneg, hball_weighted⟩ :=
-    sum_mult_div_norm_pow_le_rpow_of_two_pow
-      (f := f) hf_entire hf_finite hlam hf_order_le Z h_zeros_only h_inj
-      h_z_ne_zero h_mult hp_le_lam hδcount_pos
+    sum_mult_div_norm_pow_le_rpow_of_two_pow (f := f) hf_entire hf_finite hlam hf_order_le Z
+    h_zeros_only h_inj h_z_ne_zero h_mult hp_le_lam hδcount_pos
   obtain ⟨n_tail, C_tail, hCtail_nonneg, htail_weighted⟩ :=
-    tsum_mult_div_norm_pow_tail_le_rpow_of_two_pow
-      (f := f) hf_entire hf_finite hlam hf_order_le Z h_zeros_only h_inj
-      h_z_ne_zero h_mult hδcount_pos hlamδ_lt_p1
+    tsum_mult_div_norm_pow_tail_le_rpow_of_two_pow (f := f) hf_entire hf_finite hlam hf_order_le Z
+    h_zeros_only h_inj h_z_ne_zero h_mult hδcount_pos hlamδ_lt_p1
   set s_exp : ℝ := lam + ε / 9
   set αnear : ℝ := lam + δcount - p
   set qtail : ℝ := (2 : ℝ) ^ (lam + δcount - ((p : ℝ) + 1))
@@ -2039,8 +2028,7 @@ private theorem canonicalProduct_circle_lower_bound
     have hpow_nonneg : 0 ≤ (3 : ℝ) ^ s_exp := by
       positivity
     nlinarith [hCn_pos.le, hpow_nonneg]
-  set KnearBase : ℝ :=
-    (2 : ℝ) ^ p * (((p : ℝ) + Real.log K0) + s_exp / (ε / 9))
+  set KnearBase : ℝ := (2 : ℝ) ^ p * (((p : ℝ) + Real.log K0) + s_exp / (ε / 9))
   set Knear : ℝ := KnearBase * C_ball * 4 ^ αnear
   set Kfar : ℝ := C_far' * C_tail * qtail⁻¹
   set Ksum : ℝ := Knear + Kfar
@@ -2048,9 +2036,7 @@ private theorem canonicalProduct_circle_lower_bound
   obtain ⟨Rabs, hRabs⟩ := Filter.eventually_atTop.mp
     (Filter.Tendsto.eventually_ge_atTop (tendsto_rpow_atTop hε9) Ksum)
   set R_c : ℝ := max 2 (max Rdyad_ball (max Rdyad_tail Rabs))
-  refine
-    ⟨1, one_pos, R_c,
-      fun r hr R δ₀ hrR hR2r hδ₀_pos hδ₀_le_r hδ₀_lb hsep z hz => ?_⟩
+  refine ⟨1, one_pos, R_c, fun r hr R δ₀ hrR hR2r hδ₀_pos hδ₀_le_r hδ₀_lb hsep z hz => ?_⟩
   have hr_pos : 0 < r := by linarith
   have hR_pos : 0 < R := by linarith
   have hmul : Multipliable (fun i : ZWM => weierstrassE p (z / zw i)) :=
@@ -2094,8 +2080,7 @@ private theorem canonicalProduct_circle_lower_bound
     exp_neg_tsum_le_norm_tprod a _ ha_nn ha_sum hmul hfac_bound
   have hsum_tight : ∑' i, a i ≤ 1 * R ^ (lam + ε / 3) := by
     have hRc_ge2 : (2 : ℝ) ≤ R_c := le_max_left _ _
-    have hRc_ge_inner :
-        max Rdyad_ball (max Rdyad_tail Rabs) ≤ R_c := le_max_right _ _
+    have hRc_ge_inner : max Rdyad_ball (max Rdyad_tail Rabs) ≤ R_c := le_max_right _ _
     have hRc_ge_ball : Rdyad_ball ≤ R_c := le_trans (le_max_left _ _) hRc_ge_inner
     have hRc_ge_tail : Rdyad_tail ≤ R_c := by
       exact le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hRc_ge_inner
@@ -2143,39 +2128,32 @@ private theorem canonicalProduct_circle_lower_bound
       if (2 : ℝ) ^ n < ‖zw i‖ then (1 : ℝ) / ‖zw i‖ ^ (p + 1) else 0
     let nearBall : ZWM → ℝ := fun i => (C_near * R ^ p) * nearBase i
     let farTail : ZWM → ℝ := fun i => (C_far' * R ^ (p + 1)) * farBase i
-    have hsum_major :
-        ∑' i, a i ≤ (∑' i, nearBall i) + (∑' i, farTail i) :=
+    have hsum_major : ∑' i, a i ≤ (∑' i, nearBall i) + (∑' i, farTail i) :=
       nearFar_tsum_le_dyadic_majorant zw p n hzw_ne hsum_zwm R hR_pos z hz
         hr_lt hn_le C_near C_far' hCn_nn hCf_nn
-    have hnearBase_bound :
-        (∑' i : ZWM, nearBase i) ≤ C_ball * ((2 : ℝ) ^ (n + 1)) ^ αnear :=
+    have hnearBase_bound : (∑' i : ZWM, nearBase i) ≤ C_ball * ((2 : ℝ) ^ (n + 1)) ^ αnear :=
       near_exponent_sum_bound hf_entire Z h_zeros_only h_inj h_z_ne_zero
         p (n + 1) C_ball αnear (hball_weighted (n + 1) hn_ball_succ)
     have hδratio_le_one : δ₀ / (4 * r) ≤ 1 := by
       have : δ₀ ≤ 4 * r := by linarith [hδ₀_le_r]
       have h' : δ₀ ≤ 1 * (4 * r) := by simpa using this
       exact (div_le_iff₀ (by positivity : (0 : ℝ) < 4 * r)).2 h'
-    have hδratio_lower :
-        1 / (K0 * r ^ s_exp) ≤ δ₀ / (4 * r) :=
+    have hδratio_lower : 1 / (K0 * r ^ s_exp) ≤ δ₀ / (4 * r) :=
       separated_ratio_lower_bound hlam hε hCn_pos hr_ge2 hδ₀_lb
     have hCnear_bound : C_near ≤ KnearBase * R ^ (ε / 9) :=
       near_factor_log_bound p hK0_gt1 (by dsimp [s_exp]; linarith)
         hε9 hr_pos hR_ge1 hrR hδ₁_pos hδratio_le_one hδratio_lower
-    have hpow_n1_le :
-        ((2 : ℝ) ^ (n + 1)) ^ αnear ≤ (4 : ℝ) ^ αnear * R ^ αnear :=
+    have hpow_n1_le : ((2 : ℝ) ^ (n + 1)) ^ αnear ≤ (4 : ℝ) ^ αnear * R ^ αnear :=
       dyadic_rpow_upper_bound n R αnear hR_pos hn_le hαnear_nonneg
-    have hnearBound :
-        (∑' i : ZWM, nearBall i) ≤ Knear * R ^ (lam + 2 * ε / 9) :=
+    have hnearBound : (∑' i : ZWM, nearBall i) ≤ Knear * R ^ (lam + 2 * ε / 9) :=
       near_weighted_tsum_bound nearBase p n R lam δcount ε C_near C_ball KnearBase
         hR_ge1 hCn_nn hCball_nonneg hKnearBase_nonneg hδcount_le_eps9
         hnearBase_bound hCnear_bound hpow_n1_le
-    have hfarBase_bound :
-        (∑' i : ZWM, farBase i) ≤
+    have hfarBase_bound : (∑' i : ZWM, farBase i) ≤
           (C_tail * qtail⁻¹) * ((2 : ℝ) ^ n) ^ (lam + δcount - ((p : ℝ) + 1)) :=
       far_exponent_sum_bound Z p hsum n_tail C_tail (lam + δcount - ((p : ℝ) + 1))
         htail_weighted n hn_pos hn_tail_lt
-    have hfarBound :
-        (∑' i : ZWM, farTail i) ≤ Kfar * R ^ (lam + 2 * ε / 9) :=
+    have hfarBound : (∑' i : ZWM, farTail i) ≤ Kfar * R ^ (lam + 2 * ε / 9) :=
       far_weighted_tsum_bound farBase p n R lam δcount ε C_far' C_tail hR_ge1 hr_lt
         hCf_nn hCtail_nonneg hlamδ_lt_p1 (by linarith [hδcount_le_eps9]) hfarBase_bound
     calc

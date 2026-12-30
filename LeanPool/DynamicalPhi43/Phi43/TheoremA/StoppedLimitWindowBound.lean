@@ -33,7 +33,7 @@ theorem assemblyStoppedLimit_windowLimit_bound
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ)))
     (hwindow : ∀ ω T, 0 ≤ T → ENNReal.ofReal T < τ ω →
       CauchySeq (fun n =>
-        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.1)
+        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.val)
           (continuousOn_iff_continuous_domRestrict.mp
             ((hcont n ω).mono Icc_subset_Ici_self))))
     {ω : Ω} {s : ℝ} (hs : 0 ≤ s)
@@ -46,29 +46,29 @@ theorem assemblyStoppedLimit_windowLimit_bound
         (fun n => hcont n ω)
         (hwindow ω s hs hτ) t‖ ≤ L := by
   intro t
-  have htτ : ENNReal.ofReal t.1 < τ ω :=
-    (ENNReal.ofReal_mono t.2.2).trans_lt hτ
-  have hstop : Tendsto (fun n => x n ω t.1) atTop
-      (𝓝 (assemblyStoppedLimit x τ hCauchy ω t.1)) := by
-    have hvalue : assemblyStoppedLimit x τ hCauchy ω t.1 =
+  have htτ : ENNReal.ofReal t.val < τ ω :=
+    (ENNReal.ofReal_mono t.property.2).trans_lt hτ
+  have hstop : Tendsto (fun n => x n ω t.val) atTop
+      (𝓝 (assemblyStoppedLimit x τ hCauchy ω t.val)) := by
+    have hvalue : assemblyStoppedLimit x τ hCauchy ω t.val =
         Classical.choose (cauchySeq_tendsto_of_complete
-          (hCauchy ω t.1 t.2.1 htτ)) := by
+          (hCauchy ω t.val t.property.1 htτ)) := by
       dsimp [assemblyStoppedLimit]
       split
       · rfl
       · rename_i h
-        exact False.elim (h ⟨t.2.1, htτ⟩)
+        exact False.elim (h ⟨t.property.1, htτ⟩)
     rw [hvalue]
     exact Classical.choose_spec
-      (cauchySeq_tendsto_of_complete (hCauchy ω t.1 t.2.1 htτ))
+      (cauchySeq_tendsto_of_complete (hCauchy ω t.val t.property.1 htτ))
   have hpath := assembly_path_limit_pointwise
     (fun n => x n ω) (fun n => hcont n ω) (hwindow ω s hs hτ) t
-  have heq : assemblyStoppedLimit x τ hCauchy ω t.1 =
+  have heq : assemblyStoppedLimit x τ hCauchy ω t.val =
       assemblyPathLimit (fun n => x n ω)
         (fun n => hcont n ω) (hwindow ω s hs hτ) t :=
     tendsto_nhds_unique hstop hpath
   rw [← heq]
-  exact hv t.1 t.2
+  exact hv t.val t.property
 
 end RegularityStructures.Phi43
 

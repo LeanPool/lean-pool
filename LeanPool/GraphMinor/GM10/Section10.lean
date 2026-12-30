@@ -276,12 +276,12 @@ theorem edge_mem_path_iff_not_reachable_deleteEdges {T : SimpleGraph ι} (hT : T
   · intro he ⟨q⟩
     let q_path := q.toPath
     have hemb : T.deleteEdges {e} ≤ T := SimpleGraph.deleteEdges_le {e}
-    let q' : T.Walk x y := q_path.1.map (Hom.ofLE hemb)
-    have hq'_path : q'.IsPath := q_path.2.map (fun _ _ h ↦ h)
+    let q' : T.Walk x y := q_path.val.map (Hom.ofLE hemb)
+    have hq'_path : q'.IsPath := q_path.property.map (fun _ _ h ↦ h)
     obtain ⟨_, _, huniq⟩ := hT.existsUnique_path x y
     have hpq : p = q' := (huniq p hp).trans (huniq q' hq'_path).symm
     rw [hpq] at he
-    have he_sub : e ∈ q_path.1.edges := by
+    have he_sub : e ∈ q_path.val.edges := by
       simpa [q', Walk.edges_map] using he
     have he_q : e ∈ q.edges := Walk.edges_toPath_subset_edges q he_sub
     have hnot : ∀ {u v : ι} (r : (T.deleteEdges {e}).Walk u v), e ∉ r.edges := by
@@ -1505,10 +1505,10 @@ theorem theorem_10_4_proof (G : Hypergraph α β) :
   have hcard : Fintype.card hfin.toFinset = n := by
     rw [Fintype.card_coe, ← Set.ncard_eq_toFinset_card (maximalTangles G) hfin]
   let e : Fin n ≃ hfin.toFinset := (Fintype.equivFinOfCardEq hcard).symm
-  let 𝒯 : Fin n → Set (Hypergraph α β × Hypergraph α β) := fun i ↦ (e i).1
+  let 𝒯 : Fin n → Set (Hypergraph α β × Hypergraph α β) := fun i ↦ (e i).val
   have hmax : ∀ i : Fin n, IsMaximalTangle G (𝒯 i) := by
     intro i
-    exact (hfin.mem_toFinset).1 (e i).2
+    exact (hfin.mem_toFinset).1 (e i).property
   choose θ h𝒯 using fun i ↦ (hmax i).1
   have hdist : ∀ i j : Fin n, i ≠ j → AreDistinguishable (𝒯 i) (𝒯 j) := by
     intro i j hij

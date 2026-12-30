@@ -30,10 +30,10 @@ open RegularityStructures.IntExt
 namespace RegularityStructures.Phi43.Persistence
 
 /-- Below the level `κ`, a non-noise symbol is the unit, a source or a plant source. -/
-theorem old_symbol_below_kappa (κ : Kappa) {τ : Symbol} (h : homogeneity κ τ < κ.1)
+theorem old_symbol_below_kappa (κ : Kappa) {τ : Symbol} (h : homogeneity κ τ < κ.val)
     (hn : τ ≠ .noise) : τ = .one ∨ τ ∈ phi43SourceSector ∨ τ ∈ phi43PlantD := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   cases τ with
   | one => exact Or.inl rfl
   | noise => exact absurd rfl hn
@@ -110,14 +110,14 @@ theorem enlargedModel_realisesKernelP (hN : 3 ≤ N) :
       (gamma κ + phi43Alpha κ + phi43Alpha κ) phi43IntegrationF (blockSpan phi43XiFreeF) := by
   rw [Restart.gamma_add_alpha_add_alpha]
   intro x i hi hV t ht z
-  have hk : 0 < κ.1 := κ.2.1
+  have hk : 0 < κ.val := κ.property.1
   have hXi : i ∈ phi43XiFreeF := mem_of_single_mem_blockSpan hV
   cases i with
   | planted p =>
       exfalso
       have h1 := phi43DegreeF_planted_ge κ p
-      have hk' : κ.1 < 1 / 16 := κ.2.2
-      change phi43DegreeF κ (.planted p) < κ.1 at hi
+      have hk' : κ.val < 1 / 16 := κ.property.2
+      change phi43DegreeF κ (.planted p) < κ.val at hi
       linarith
   | old τ =>
       have hn : τ ≠ .noise := fun h => by subst h; simp [phi43XiFreeF] at hXi
@@ -126,12 +126,12 @@ theorem enlargedModel_realisesKernelP (hN : 3 ≤ N) :
       · refine (phi43EnlargedRenormalisedModel_isRealising N κ noise Cg q hg C).realises x _
           ?_ (single_old_mem_liftedSector (Or.inl hs)) t ht z
         change homogeneity κ τ < gamma κ
-        have : κ.1 < gamma κ := by simp only [gamma]; linarith
+        have : κ.val < gamma κ := by simp only [gamma]; linarith
         exact lt_trans hi this
       · refine (phi43EnlargedRenormalisedModel_isRealising N κ noise Cg q hg C).realises x _
           ?_ (single_old_mem_liftedSector (Or.inr hs)) t ht z
         change homogeneity κ τ < gamma κ
-        have : κ.1 < gamma κ := by simp only [gamma]; linarith
+        have : κ.val < gamma κ := by simp only [gamma]; linarith
         exact lt_trans hi this
 
 /-- **The enlarged restarted model realises the kernel at level `κ` on the `Ξ`-free block**

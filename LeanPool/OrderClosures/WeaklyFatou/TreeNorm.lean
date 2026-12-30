@@ -69,7 +69,7 @@ theorem treeRho_smul (n : ℕ) (a : ℝ) (w : TreeCoefficients n) :
   classical
   unfold treeRho
   rw [Finsupp.sum_of_support_subset (a • w) Finsupp.support_smul _ (by simp)]
-  simp only [Finsupp.sum, Finsupp.smul_apply, smul_eq_mul, abs_mul, Finset.mul_sum]
+  simp only [Finsupp.sum, smul_apply, smul_eq_mul, abs_mul, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro t _
   ring
@@ -85,7 +85,7 @@ theorem treeRho_add_le (n : ℕ) (u v : TreeCoefficients n) :
     (show u.support ⊆ u.support ∪ v.support from Finset.subset_union_left) _ (by simp)]
   rw [Finsupp.sum_of_support_subset v
     (show v.support ⊆ u.support ∪ v.support from Finset.subset_union_right) _ (by simp)]
-  simp only [Finsupp.add_apply, ← Finset.sum_add_distrib]
+  simp only [add_apply, ← Finset.sum_add_distrib]
   apply Finset.sum_le_sum
   intro t _
   simpa [mul_add] using
@@ -176,8 +176,9 @@ the universal positive order majorant. -/
 theorem treeFunction_root (n : ℕ) :
     treeFunction n (TreeNode.root n) = 1 := by
   ext α
-  simp [treeFunction, BoundedContinuousFunction.indicator, treeCylinder,
-    TreeNode.root, TreeNode.level]
+  exact treeFunction_apply_of_mem n (TreeNode.root n) (by
+    intro j
+    exact Fin.elim0 j)
 
 /-- Dominates any continuous function by its uniform norm times the root;
 used to prove that the admissible-majorant set is nonempty. -/
@@ -319,7 +320,7 @@ theorem treeRho_controls_sum (n : ℕ) (w : TreeCoefficients n) :
       (2 : ℝ) ^ n * (2 : ℝ) ^ (-(TreeNode.level t : ℤ)) := by
     rw [← zpow_natCast, ← zpow_add₀ (by norm_num)]
     apply one_le_zpow₀ (by norm_num)
-    exact sub_nonneg.mpr (by exact_mod_cast t.2)
+    exact sub_nonneg.mpr (by exact_mod_cast t.property)
   nlinarith [abs_nonneg (w t)]
 
 /-- Combines the preceding estimates into the main operator norm bound; used
@@ -409,7 +410,8 @@ theorem treeSeminorm_norm_comparison
       exact abs_le_norm_smul_root n x
     calc
       treeSeminorm n x ≤ treeRho n w := treeSeminorm_le_of_majorant n x w hw hxw
-      _ = ‖x‖ := by simp [w, treeRho, TreeNode.root, TreeNode.level]
+      _ = ‖x‖ := by
+        simp [w, treeRho, show TreeNode.level (TreeNode.root n) = 0 from rfl]
   · apply le_of_forall_pos_le_add
     intro ε hε
     have hpow : 0 < (2 : ℝ) ^ n := pow_pos (by norm_num) n
@@ -424,8 +426,8 @@ theorem treeSeminorm_norm_comparison
 tree cylinders in the exact-basis proof. -/
 theorem level_strictPrefix {n : ℕ} (t : TreeNode n)
     (j : Fin (TreeNode.level t)) :
-    TreeNode.level (strictPrefix t j).1 = j := by
-  simp [strictPrefix, TreeNode.restrict, TreeNode.level]
+    TreeNode.level (strictPrefix t j).val = j := by
+  exact List.length_take_of_le j.isLt.le
 
 /-- Shows that inclusion of nonempty tree cylinders forces the corresponding
 level inequality; used to isolate the maximal-weight basis term. -/
@@ -437,14 +439,14 @@ theorem level_le_of_treeCylinder_subset {n : ℕ} {t u : TreeNode n}
   have hlt : TreeNode.level t < TreeNode.level u := Nat.lt_of_not_ge h
   let j : Fin (TreeNode.level u) := ⟨TreeNode.level t, hlt⟩
   let q : TreeNonterminal n := strictPrefix u j
-  let α : TreeProduct n := fun r ↦ if r = q then u.1.get j + 1 else 0
+  let α : TreeProduct n := fun r ↦ if r = q then u.val.get j + 1 else 0
   have hαt : α ∈ treeCylinder n t := by
     intro k
     have hne : strictPrefix t k ≠ q := by
       intro heq
-      have hlevel := congrArg (fun r : TreeNonterminal n ↦ TreeNode.level r.1) heq
-      change TreeNode.level (strictPrefix t k).1 = TreeNode.level q.1 at hlevel
-      rw [level_strictPrefix t k, show TreeNode.level q.1 = j by
+      have hlevel := congrArg (fun r : TreeNonterminal n ↦ TreeNode.level r.val) heq
+      change TreeNode.level (strictPrefix t k).val = TreeNode.level q.val at hlevel
+      rw [level_strictPrefix t k, show TreeNode.level q.val = j by
         exact level_strictPrefix u j] at hlevel
       exact (Nat.ne_of_lt k.isLt) hlevel
     simp [α, hne]
@@ -559,15 +561,15 @@ abbrev TreeComponent (n : ℕ) := ↥(treeSublattice n).toSubmodule
 
 /-- Pointwise lattice operations on the component subspace. -/
 noncomputable instance treeComponentLattice (n : ℕ) : Lattice (TreeComponent n) where
-  le := fun x y ↦ x.1 ≤ y.1
+  le := fun x y ↦ x.val ≤ y.val
   le_refl := fun _ ↦ le_rfl
   le_trans := fun _ _ _ hxy hyz ↦ hxy.trans hyz
   le_antisymm := fun x y hxy hyx ↦ Subtype.ext (le_antisymm hxy hyx)
-  sup := fun x y ↦ ⟨x.1 ⊔ y.1, (treeSublattice n).sup_mem x.2 y.2⟩
+  sup := fun x y ↦ ⟨x.val ⊔ y.val, (treeSublattice n).sup_mem x.property y.property⟩
   le_sup_left := fun _ _ ↦ le_sup_left
   le_sup_right := fun _ _ ↦ le_sup_right
   sup_le := fun _ _ _ hx hz ↦ sup_le hx hz
-  inf := fun x y ↦ ⟨x.1 ⊓ y.1, (treeSublattice n).inf_mem x.2 y.2⟩
+  inf := fun x y ↦ ⟨x.val ⊓ y.val, (treeSublattice n).inf_mem x.property y.property⟩
   inf_le_left := fun _ _ ↦ inf_le_left
   inf_le_right := fun _ _ ↦ inf_le_right
   le_inf := fun _ _ _ hx hz ↦ le_inf hx hz
@@ -577,7 +579,7 @@ instance treeComponentIsOrderedAddMonoid (n : ℕ) :
     IsOrderedAddMonoid (TreeComponent n) where
   add_le_add_left a b hab c := by
     intro p
-    simpa [add_comm] using add_le_add_right (hab p) (c.1 p)
+    simpa [add_comm] using add_le_add_right (hab p) (c.val p)
 
 /-- The component subspace is a real vector lattice. -/
 noncomputable instance treeComponentVectorLattice (n : ℕ) :
@@ -588,28 +590,28 @@ noncomputable instance treeComponentVectorLattice (n : ℕ) :
 
 /-- The norm `p_n` restricted to `X_n`. -/
 noncomputable def componentLatticeNorm (n : ℕ) : PaperLatticeNorm (TreeComponent n) where
-  toFun := fun x ↦ treeSeminorm n x.1
+  toFun := fun x ↦ treeSeminorm n x.val
   nonneg := by
     intro x
-    exact apply_nonneg (treeLatticeSeminorm n).toSeminorm x.1
+    exact apply_nonneg (treeLatticeSeminorm n).toSeminorm x.val
   eq_zero_iff := by
     intro x
     constructor
     · intro hx
       apply Subtype.ext
       apply norm_eq_zero.mp
-      have hle := (treeSeminorm_norm_comparison n x.1).2
+      have hle := (treeSeminorm_norm_comparison n x.val).2
       rw [hx, mul_zero] at hle
       exact le_antisymm hle (norm_nonneg _)
     · rintro rfl
       exact map_zero (treeLatticeSeminorm n).toSeminorm
   add_le := by
     intro x y
-    exact map_add_le_add (treeLatticeSeminorm n).toSeminorm x.1 y.1
+    exact map_add_le_add (treeLatticeSeminorm n).toSeminorm x.val y.val
   smul := by
     intro a x
     rw [← Real.norm_eq_abs]
-    exact map_smul_eq_mul (treeLatticeSeminorm n).toSeminorm a x.1
+    exact map_smul_eq_mul (treeLatticeSeminorm n).toSeminorm a x.val
   solid := by
     intro x y hxy
     exact (treeLatticeSeminorm n).monotone_abs' hxy
@@ -651,37 +653,37 @@ theorem component_basic (n : ℕ) :
     exact TopologicalSpace.isSeparable_univ_iff.mpr inferInstance
   have hcomplete : IsCompleteFor (componentLatticeNorm n) := by
     intro f hf
-    have hnormCauchy : CauchySeq (fun m ↦ (f m).1) := by
+    have hnormCauchy : CauchySeq (fun m ↦ (f m).val) := by
       rw [Metric.cauchySeq_iff]
       intro ε hε
       have hpow : 0 < (2 : ℝ) ^ n := pow_pos (by norm_num) n
       obtain ⟨N, hN⟩ := hf (ε / (2 : ℝ) ^ n) (div_pos hε hpow)
       refine ⟨N, fun m hm k hk ↦ ?_⟩
       have hp := hN m hm k hk
-      have hnorm := (treeSeminorm_norm_comparison n ((f m).1 - (f k).1)).2
+      have hnorm := (treeSeminorm_norm_comparison n ((f m).val - (f k).val)).2
       rw [dist_eq_norm_sub]
-      change treeSeminorm n ((f m).1 - (f k).1) < ε / (2 : ℝ) ^ n at hp
+      change treeSeminorm n ((f m).val - (f k).val) < ε / (2 : ℝ) ^ n at hp
       have hscaled := mul_lt_mul_of_pos_left hp hpow
       rw [mul_div_cancel₀ _ hpow.ne'] at hscaled
       exact hnorm.trans_lt hscaled
     obtain ⟨y, hy⟩ := cauchySeq_tendsto_of_complete hnormCauchy
     have hymem : y ∈ treeSublattice n := by
       apply isClosed_closure.mem_of_tendsto hy
-      exact Eventually.of_forall fun m ↦ (f m).2
+      exact Eventually.of_forall fun m ↦ (f m).property
     let z : TreeComponent n := ⟨y, hymem⟩
     refine ⟨z, ?_⟩
     rw [Metric.tendsto_atTop] at hy
     intro ε hε
     obtain ⟨N, hN⟩ := hy ε hε
     refine ⟨N, fun m hm ↦ ?_⟩
-    have hp := (treeSeminorm_norm_comparison n ((f m).1 - y)).1
+    have hp := (treeSeminorm_norm_comparison n ((f m).val - y)).1
     have hdist := hN m hm
     rw [dist_eq_norm_sub] at hdist
-    change treeSeminorm n ((f m).1 - y) < ε
+    change treeSeminorm n ((f m).val - y) < ε
     exact hp.trans_lt hdist
   refine ⟨hseparable, hcomplete, ?_, ?_⟩
   · change treeSeminorm n (treeFunction n (TreeNode.root n)) = 1
-    simpa [TreeNode.root, TreeNode.level] using
+    simpa [show TreeNode.level (TreeNode.root n) = 0 from rfl] using
       (treeSeminorm_exact_basis n (TreeNode.root n)).2
   · intro t ht
     change treeSeminorm n (treeFunction n t) = (2 : ℝ) ^ (-(n : ℤ))

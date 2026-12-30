@@ -100,7 +100,8 @@ theorem eLpNorm_le_rpow_mul_eLpNorm_rpow (hf : AEStronglyMeasurable f μ) {M : �
 `r = ∞`. -/
 theorem MemLp.mono_exponent_of_enorm_le (hf : MemLp f p μ) {M : ℝ≥0∞}
     (hM : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ M) (hMtop : M ≠ ∞) (hp0 : p ≠ 0) (hpr : p ≤ r) : MemLp f r μ := by
-  refine memLp_iff.2 ?_
+  have hr0 : r ≠ 0 := (lt_of_lt_of_le (pos_iff_ne_zero.2 hp0) hpr).ne'
+  refine (memLp_iff_eLpNorm_of_ne_zero hr0).2 ?_
   rcases eq_or_ne r ∞ with rfl | hr
   · rw [eLpNorm_exponent_top hf.aestronglyMeasurable]
     exact (eLpNormEssSup_le_of_ae_eNorm_bound hM).trans_lt hMtop.lt_top

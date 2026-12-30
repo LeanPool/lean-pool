@@ -149,7 +149,7 @@ theorem arakelovMulHeight_eq_of_forall_eq_or_eq_neg {x y : ι → K}
   have hinf (v : InfinitePlace K) (i : ι) : v (y i) = v (x i) := by
     rcases h i with hi | hi
     · rw [hi]
-    · rw [hi]; exact v.1.map_neg _
+    · rw [hi]; exact v.val.map_neg _
   have hfin (v : FinitePlace K) (i : ι) : v (y i) = v (x i) := by
     rcases h i with hi | hi
     · rw [hi]

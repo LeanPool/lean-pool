@@ -156,7 +156,7 @@ theorem algebraicallyClosedCanonicalSupportVanishing_of_three_inputs
         k n N (hunit k n N d hN hd)
   by_contra hsupp
   have hnonempty : (orderCharacteristicSupport k I).Nonempty :=
-    Set.nonempty_iff_ne_empty.mpr hsupp
+    Set.ne_empty_iff_nonempty.mp hsupp
   rcases hcontrol k n N d hN hd with ⟨P, hP, hvanishes⟩
   rcases hasymptotic k n N d hN hd hdisjoint hnonempty with
     ⟨y, xi, hgeneric, hresidue⟩

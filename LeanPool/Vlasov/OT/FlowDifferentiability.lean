@@ -1049,7 +1049,7 @@ theorem charFlow_hasFDerivAt_joint
         (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
       have hc : Continuous (fun v : PhaseSpace d =>
           (ContinuousLinearMap.fst ℝ ℝ (PhaseSpace d)).smulRight v) :=
-        (ContinuousLinearMap.smulRightL ℝ (ℝ × PhaseSpace d) (PhaseSpace d)
+        (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × PhaseSpace d) (PhaseSpace d)
           (ContinuousLinearMap.fst ℝ ℝ (PhaseSpace d))).continuous
       exact hc.comp_continuousOn (hb_cont.mono hU_sub)
     have hT2 : ContinuousOn (fun p : ℝ × PhaseSpace d =>

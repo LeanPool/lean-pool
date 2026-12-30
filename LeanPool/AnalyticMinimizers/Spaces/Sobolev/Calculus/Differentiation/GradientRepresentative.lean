@@ -85,7 +85,7 @@ almost everywhere on the domain. The domain is any set, since the coordinates of
 are the classical derivatives by construction. -/
 theorem wkpGradientCLM_testFunctionToWkp_ae (φ : TestFunctionOn n Ω) :
     (wkpGradientCLM (testFunctionToWkp (k := 1) (p := p) φ) : ℝ^n → ℝ^n)
-      =ᵐ[domainMeasure n Ω] gradient φ.1.toFun := by
+      =ᵐ[domainMeasure n Ω] gradient φ.val.toFun := by
   filter_upwards [wkpGradientCLM_apply_ae (testFunctionToWkp (k := 1) (p := p) φ),
     ae_all_iff.mpr (fun i : Fin n ↦
       testFunctionToWkp_coordinate_ae (k := 1) (p := p) φ (singleDerivIndex n i))] with x hx hd

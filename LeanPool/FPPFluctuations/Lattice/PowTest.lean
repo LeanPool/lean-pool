@@ -69,9 +69,9 @@ theorem pow_measure_localTest_fail_of_exp
       (∀ r : ℕ, r₀ ≤ r → ∀ δ : ℝ, (r : ℝ) ^ (-1 / 10 : ℝ) ≤ δ → δ ≤ δ₀ →
         ∀ n : ℕ, 2 ≤ n → ∀ x : Vertex 1, ∀ ω : Config 1, PowLocalTest μ n x r K A δ ω →
           ∀ u ∈ stripCompareBox x r, ∀ v ∈ stripCompareBox x r,
-            |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤ A * δ * r ∧
+            |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤ A * δ * r ∧
             (InStrip 0 n u → InStrip 0 n v → 10 * δ * r ≤ n →
-              |(stripTime 0 n ω u v).toReal - μ.1 (point v - point u)| ≤ A * δ * r)) := by
+              |(stripTime 0 n ω u v).toReal - μ.val (point v - point u)| ≤ A * δ * r)) := by
   obtain ⟨cf, R₀, hcf, _, hF⟩ := pow_measure_free_pair_bad F hW
   obtain ⟨a, ck, Bk, ha, hck, hBk, hKesten⟩ :=
     measure_exists_isPath_walkCost_le_mul_length_le F hW.2
@@ -79,7 +79,7 @@ theorem pow_measure_localTest_fail_of_exp
   obtain ⟨B₀, hB₀, hnorm⟩ := locTest_timeConstant_le F hW
   let B := 2 * B₀
   have hB : 0 < B := by dsimp [B]; positivity
-  have hnorm' : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖ :=
+  have hnorm' : ∀ w : Pt 1, μ.val w ≤ B * ‖w‖ :=
     locTest_norm_le_of_lattice hB₀.le (hnorm P hP μ hμ)
   let L := 1 + (B + 1) / a
   have hL : 1 ≤ L := le_add_of_nonneg_right (by positivity)
@@ -167,7 +167,7 @@ theorem pow_measure_localTest_fail_of_exp
       nlinarith only [mul_le_mul_of_nonneg_right hδsq (show 0 ≤ δ ^ 2 * (r : ℝ) by positivity)]
     have hcount := hT r ((le_max_right R₀ T).trans ((le_max_right 16 _).trans hrall))
     let BadF (u v : Vertex 1) : Set (Config 1) :=
-      {ω | s < |(passageTime ω u v : ℝ) - μ.1 (point v - point u)|}
+      {ω | s < |(passageTime ω u v : ℝ) - μ.val (point v - point u)|}
     let BadK (u : Vertex 1) : Set (Config 1) :=
       {ω | ∃ (v : Vertex 1) (γ : (latticeGraph 1).Walk u v), γ.IsPath ∧
         ⌈s⌉₊ ≤ γ.length ∧ (walkCost ω γ : ℝ) ≤ a * γ.length}

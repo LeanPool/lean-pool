@@ -195,7 +195,7 @@ theorem effectiveDegreeOneTwistResidues_ncard_le_two_of_nonRecurrent
   · change S.ncard ≤ 2
     rw [hEmpty]
     simp
-  obtain ⟨c, hcS⟩ := Set.nonempty_iff_ne_empty.mpr hEmpty
+  obtain ⟨c, hcS⟩ := Set.ne_empty_iff_nonempty.mp hEmpty
   have hRankC : rank B.graph (degreeTwistInt M D 1 c.val) = 0 := by
     dsimp [M, S] at hcS ⊢
     exact rank_effectiveDegreeOneTwistResidue_eq_zero B u v D k c hcS

@@ -219,7 +219,7 @@ theorem game_adj_iff_fill (hr : Function.Injective r) {k : ℕ} {u w : V}
 /-- For the natural order on `Fin n`, the final graph of the elimination game is `fill`. -/
 theorem game_eq_fill {n : ℕ} (G : SimpleGraph (Fin n)) : game G Fin.val n = fill G Fin.val := by
   ext u w
-  exact game_adj_iff_fill Fin.val_injective (by have := u.2; omega)
+  exact game_adj_iff_fill Fin.val_injective (by have := u.isLt; omega)
 
 /-! ### Relabeling -/
 
@@ -270,7 +270,7 @@ theorem sum_card_laterNbrs [Fintype V] (hr : Function.Injective r)
     · exact absurd hp.2 (by have := hp'.2; dsimp only at this ⊢; omega)
   · intro e he
     induction e using Sym2.ind with
-    | h v w =>
+    | mk v w =>
       rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at he
       have hne : r v ≠ r w := fun h => H.ne_of_adj he (hr h)
       rcases Nat.lt_or_gt_of_ne hne with h | h

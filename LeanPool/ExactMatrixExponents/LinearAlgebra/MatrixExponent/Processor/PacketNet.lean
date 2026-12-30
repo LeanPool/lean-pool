@@ -853,7 +853,7 @@ theorem symbol_iff (e : MemberOrder A hn R c p) (x : Inputs A p w t → Bool) :
         rw [← hz]
         exact selector_encode A _ _ _ _
       rw [tally, hf]
-      exact (multiplicity_equiv e.toEquiv _ _).trans (z.1.2 s)
+      exact (multiplicity_equiv e.toEquiv _ _).trans (z.1.property s)
 
 end MatrixMultiplicationAllFields.MatrixExponent.Processor.PacketKernel
 end

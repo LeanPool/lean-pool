@@ -211,47 +211,47 @@ theorem exists_closedDisc_of_isCompact [T2Space S] {A C : Set S} (hA : IsOpenDis
     refine IsCompact.image ?_ ψ.symm.continuous
     exact (IsInducing.subtypeVal.isCompact_preimage_iff (by simpa using hCA)).mpr hC
   -- A radius below `1` that bounds `K`.
-  obtain ⟨ρ, hρ0, hρ1, hρ⟩ : ∃ ρ : ℝ, 0 < ρ ∧ ρ < 1 ∧ ∀ x ∈ K, ‖x.1‖ ≤ ρ := by
+  obtain ⟨ρ, hρ0, hρ1, hρ⟩ : ∃ ρ : ℝ, 0 < ρ ∧ ρ < 1 ∧ ∀ x ∈ K, ‖x.val‖ ≤ ρ := by
     by_cases hne : K.Nonempty
-    · obtain ⟨x, hx, hmax⟩ := hK.exists_isMaxOn hne (f := fun x : OpenUnitDisc => ‖x.1‖)
+    · obtain ⟨x, hx, hmax⟩ := hK.exists_isMaxOn hne (f := fun x : OpenUnitDisc => ‖x.val‖)
         (by fun_prop)
-      have hlt : ‖x.1‖ < 1 := by simpa [OpenUnitDisc] using x.2
-      exact ⟨max (1 / 2) ‖x.1‖, by positivity, max_lt (by norm_num) hlt,
+      have hlt : ‖x.val‖ < 1 := by simpa [OpenUnitDisc] using x.property
+      exact ⟨max (1 / 2) ‖x.val‖, by positivity, max_lt (by norm_num) hlt,
         fun y hy => (hmax hy).trans (le_max_right _ _)⟩
     · exact ⟨1 / 2, by norm_num, by norm_num, fun x hx => absurd ⟨x, hx⟩ hne⟩
-  have hin : ∀ x : ClosedUnitDisc, ρ • x.1 ∈ OpenUnitDisc := by
+  have hin : ∀ x : ClosedUnitDisc, ρ • x.val ∈ OpenUnitDisc := by
     intro x
-    have hx : ‖x.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.2
+    have hx : ‖x.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.property
     simp only [OpenUnitDisc, Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs,
       abs_of_pos hρ0]
-    nlinarith [norm_nonneg x.1]
-  let G : ClosedUnitDisc → S := fun x => (ψ ⟨ρ • x.1, hin x⟩).1
+    nlinarith [norm_nonneg x.val]
+  let G : ClosedUnitDisc → S := fun x => (ψ ⟨ρ • x.val, hin x⟩).val
   have hG : Continuous G := by
-    refine continuous_subtype_val.comp (ψ.continuous.comp (Continuous.subtype_mk ?_ _))
+    refine continuous_subtypeVal.comp (ψ.continuous.comp (Continuous.subtype_mk ?_ _))
     fun_prop
   have hGi : Function.Injective G := by
     intro x y h
     have h₁ := ψ.injective (Subtype.ext h)
-    have h₂ : ρ • x.1 = ρ • y.1 := congrArg Subtype.val h₁
+    have h₂ : ρ • x.val = ρ • y.val := congrArg Subtype.val h₁
     exact Subtype.ext (smul_right_injective _ hρ0.ne' h₂)
   have : CompactSpace ClosedUnitDisc := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
   have hemb := hG.isClosedEmbedding hGi
   refine ⟨range G, ⟨hemb.isEmbedding.toHomeomorph⟩, ?_, ?_⟩
   · rintro _ ⟨x, rfl⟩
-    exact (ψ _).2
+    exact (ψ _).property
   · intro c hc
     let z : OpenUnitDisc := ψ.symm ⟨c, hCA hc⟩
     have hz : z ∈ K := ⟨⟨c, hCA hc⟩, hc, rfl⟩
     have hn := hρ z hz
-    have hmem : ρ⁻¹ • z.1 ∈ ClosedUnitDisc := by
+    have hmem : ρ⁻¹ • z.val ∈ ClosedUnitDisc := by
       simp only [ClosedUnitDisc, Metric.mem_closedBall, dist_zero_right, norm_smul, norm_inv,
         Real.norm_eq_abs, abs_of_pos hρ0]
       rw [inv_mul_le_iff₀ hρ0]
       linarith
     refine ⟨⟨_, hmem⟩, ?_⟩
-    have he : (⟨ρ • (ρ⁻¹ • z.1), hin ⟨_, hmem⟩⟩ : OpenUnitDisc) = z :=
+    have he : (⟨ρ • (ρ⁻¹ • z.val), hin ⟨_, hmem⟩⟩ : OpenUnitDisc) = z :=
       Subtype.ext (by simp [smul_smul, hρ0.ne'])
-    change (ψ ⟨ρ • (ρ⁻¹ • z.1), hin ⟨_, hmem⟩⟩).1 = c
+    change (ψ ⟨ρ • (ρ⁻¹ • z.val), hin ⟨_, hmem⟩⟩).val = c
     rw [he]
     simp [z]
 
@@ -273,26 +273,27 @@ theorem exists_path_from_point (hS : IsClosedSurface S) {O : Set S} (hO : IsOpen
       have := congrArg Subtype.val (h'.trans h.symm)
       simp at this
     · exact ⟨_, h⟩
-  have hmem : ∀ t : I, (1 - t.1) • q.1 + t.1 • u.1 ∈ ClosedUnitDisc := by
+  have hmem : ∀ t : I, (1 - t.val) • q.val + t.val • u.val ∈ ClosedUnitDisc := by
     intro t
-    exact (convex_closedBall (0 : EuclideanPlane) 1) q.2 u.2 (by linarith [t.2.2]) t.2.1 (by ring)
-  let g : I → S := fun t => (φ ⟨_, hmem t⟩).1
+    exact (convex_closedBall (0 : EuclideanPlane) 1) q.property u.property
+        (by linarith [t.property.2]) t.property.1 (by ring)
+  let g : I → S := fun t => (φ ⟨_, hmem t⟩).val
   refine ⟨g, ?_, ?_, ?_⟩
-  · refine continuous_subtype_val.comp (φ.continuous.comp (Continuous.subtype_mk ?_ _))
+  · refine continuous_subtypeVal.comp (φ.continuous.comp (Continuous.subtype_mk ?_ _))
     fun_prop
   · have : (⟨_, hmem 0⟩ : ClosedUnitDisc) = q := Subtype.ext (by simp)
-    change (φ ⟨_, hmem 0⟩).1 = a
+    change (φ ⟨_, hmem 0⟩).val = a
     rw [this]
     simp [q]
   · intro t ht
-    refine ⟨hDO (φ _).2, fun h => hu ?_⟩
+    refine ⟨hDO (φ _).property, fun h => hu ?_⟩
     have h₁ : φ ⟨_, hmem t⟩ = φ q := Subtype.ext (by simpa [q] using h)
-    have h₂ : (1 - t.1) • q.1 + t.1 • u.1 = q.1 := congrArg Subtype.val (φ.injective h₁)
-    have ht' : t.1 ≠ 0 := (show (0 : ℝ) < t.1 from ht).ne'
-    have h₃ : t.1 • (u.1 - q.1) = 0 := by
+    have h₂ : (1 - t.val) • q.val + t.val • u.val = q.val := congrArg Subtype.val (φ.injective h₁)
+    have ht' : t.val ≠ 0 := (show (0 : ℝ) < t.val from ht).ne'
+    have h₃ : t.val • (u.val - q.val) = 0 := by
       rw [smul_sub]
       rw [sub_smul, one_smul] at h₂
-      have : q.1 - t.1 • q.1 + t.1 • u.1 - q.1 = 0 := by rw [h₂, sub_self]
+      have : q.val - t.val • q.val + t.val • u.val - q.val = 0 := by rw [h₂, sub_self]
       rw [← this]
       abel
     exact Subtype.ext (sub_eq_zero.mp ((smul_eq_zero.mp h₃).resolve_left ht'))
@@ -468,7 +469,7 @@ theorem exists_bridge (hS : IsClosedSurface S) {N : Drawing S} {X₁ X₂ Y : Se
     obtain ⟨g, hg, h0, ht⟩ := exists_path_into_region hS N hxV hq hxq
     obtain ⟨u, hu, -, hs⟩ := exists_pos_le hg hY.isClosed.isOpen_compl (h0 ▸ hxY) one_pos
     refine ⟨fun t => g (t * u), hg.comp (by fun_prop), by simpa using h0, fun t ht₀ => ?_⟩
-    have hp : 0 < t * u := show (0 : ℝ) < t.1 * u.1 from mul_pos ht₀ hu
+    have hp : 0 < t * u := show (0 : ℝ) < t.val * u.val from mul_pos ht₀ hu
     exact ⟨ht _ hp, hs _ (unitInterval.mul_le_right)⟩
   obtain ⟨g₁, hg₁, h₁0, ht₁⟩ := hinto haV haq (disjoint_left.mp hXY (Or.inl haX))
   obtain ⟨g₂, hg₂, h₂0, ht₂⟩ := hinto hbV hbq (disjoint_left.mp hXY (Or.inr hbX))
@@ -514,8 +515,8 @@ theorem isPathConnected_of_locallyArc {X : Set S} (hl : IsLocallyArcConnected X)
     · exact hyz ▸ JoinedIn.refl hz
     obtain ⟨L, hL, hline⟩ := harc z ⟨hz, hzA⟩ y hy hyz
     obtain ⟨f, h0, h1⟩ := hline
-    have hc : Continuous fun t => (f t).1 := continuous_subtype_val.comp f.continuous
-    exact ⟨⟨⟨fun t => (f t).1, hc⟩, h0, h1⟩, fun t => (hL (f t).2).1⟩
+    have hc : Continuous fun t => (f t).val := continuous_subtypeVal.comp f.continuous
+    exact ⟨⟨⟨fun t => (f t).val, hc⟩, h0, h1⟩, fun t => (hL (f t).property).1⟩
   let J : Set S := {y | y ∈ X ∧ JoinedIn X x y}
   choose! B hBo hBm hBj using hstep
   have hsub : X ⊆ J := by

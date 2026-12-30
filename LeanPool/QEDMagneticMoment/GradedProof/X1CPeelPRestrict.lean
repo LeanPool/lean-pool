@@ -82,13 +82,13 @@ with cut side `T`, the right image of `e`. -/
 structure PeelPCutData (C : Contraction 1 1 κ) (e : Fin N₁ ⊕ Fin N₂ ≃ Fin N)
     (p' : Wick.PhotonSlot (leftKinds κ e)) (q' : Wick.PhotonSlot (rightKinds κ e))
     (T : Fin N → Prop) : Prop where
-  pq : C.1.2 (.inr (psSplit κ e (.inl p'))) = .inr (psSplit κ e (.inr q'))
-  fermion : ∀ v t, C.1.1 (.inr v) = .inr t → (T v.1 ↔ T t.1)
-  photon : ∀ s t, C.1.2 (.inr s) = .inr t → s ≠ psSplit κ e (.inl p') →
+  pq : C.val.2 (.inr (psSplit κ e (.inl p'))) = .inr (psSplit κ e (.inr q'))
+  fermion : ∀ v t, C.val.1 (.inr v) = .inr t → (T v.val ↔ T t.val)
+  photon : ∀ s t, C.val.2 (.inr s) = .inr t → s ≠ psSplit κ e (.inl p') →
     s ≠ psSplit κ e (.inr q') → (T s.1 ↔ T t.1)
-  out : ∀ x, C.1.1 (.inl 0) = .inr x → ¬ T x.1
-  inV : ∀ y, C.1.1 (.inr y) = .inl 0 → ¬ T y.1
-  ext : ∀ a, C.1.2 (.inl 0) = .inr a → T a.1
+  out : ∀ x, C.val.1 (.inl 0) = .inr x → ¬ T x.val
+  inV : ∀ y, C.val.1 (.inr y) = .inl 0 → ¬ T y.val
+  ext : ∀ a, C.val.2 (.inl 0) = .inr a → T a.1
   left : ∀ s, ¬ T (e (.inl s))
   right : ∀ r, T (e (.inr r))
 
@@ -98,16 +98,16 @@ variable {C : Contraction 1 1 κ} {p' : Wick.PhotonSlot (leftKinds κ e)}
   {q' : Wick.PhotonSlot (rightKinds κ e)} {T : Fin N → Prop} (H : PeelPCutData C e p' q' T)
 include H
 
-theorem fv_left {t : Wick.FermionVertex κ} (ht : ¬ T t.1) : ∃ s, t = fvSplit κ e (.inl s) := by
+theorem fv_left {t : Wick.FermionVertex κ} (ht : ¬ T t.val) : ∃ s, t = fvSplit κ e (.inl s) := by
   obtain ⟨x, rfl⟩ := (fvSplit κ e).surjective t
   rcases x with s | r
   · exact ⟨s, rfl⟩
-  · exact absurd (H.right r.1) ht
+  · exact absurd (H.right r.val) ht
 
-theorem fv_right {t : Wick.FermionVertex κ} (ht : T t.1) : ∃ r, t = fvSplit κ e (.inr r) := by
+theorem fv_right {t : Wick.FermionVertex κ} (ht : T t.val) : ∃ r, t = fvSplit κ e (.inr r) := by
   obtain ⟨x, rfl⟩ := (fvSplit κ e).surjective t
   rcases x with s | r
-  · exact absurd ht (H.left s.1)
+  · exact absurd ht (H.left s.val)
   · exact ⟨r, rfl⟩
 
 theorem ps_left {a : Wick.PhotonSlot κ} (ha : ¬ T a.1) : ∃ s, a = psSplit κ e (.inl s) := by
@@ -122,52 +122,52 @@ theorem ps_right {a : Wick.PhotonSlot κ} (ha : T a.1) : ∃ r, a = psSplit κ e
   · exact absurd ha (H.left s.1)
   · exact ⟨r, rfl⟩
 
-theorem qp : C.1.2 (.inr (psSplit κ e (.inr q'))) = .inr (psSplit κ e (.inl p')) := by
-  rw [← H.pq, (C.2 _).1]
+theorem qp : C.val.2 (.inr (psSplit κ e (.inr q'))) = .inr (psSplit κ e (.inl p')) := by
+  rw [← H.pq, (C.property _).1]
 
 omit H in
-theorem ext_eq : ∃ a, C.1.2 (.inl 0) = .inr a := by
-  rcases h : C.1.2 (.inl 0) with j | a
-  · refine absurd ?_ (C.2 (.inl 0)).2
+theorem ext_eq : ∃ a, C.val.2 (.inl 0) = .inr a := by
+  rcases h : C.val.2 (.inl 0) with j | a
+  · refine absurd ?_ (C.property (.inl 0)).2
     rw [h, Subsingleton.elim j 0]
   · exact ⟨a, rfl⟩
 
 /-! ### Closedness of the fields of the pieces -/
 
 theorem closF₁ (z : Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e)) :
-    ∃ z', C.1.1 (fL κ e 1 (.inl z)) = fL κ e 1 (.inl z') := by
+    ∃ z', C.val.1 (fL κ e 1 (.inl z)) = fL κ e 1 (.inl z') := by
   rcases z with i | t
   · rw [Subsingleton.elim i 0, fL_inl_inl]
-    rcases h : C.1.1 (.inl 0) with j | x
+    rcases h : C.val.1 (.inl 0) with j | x
     · exact ⟨.inl j, rfl⟩
     · obtain ⟨s, rfl⟩ := H.fv_left (H.out x h)
       exact ⟨.inr s, rfl⟩
   · rw [fL_inl_inr]
-    rcases h : C.1.1 (.inr (fvSplit κ e (.inl t))) with j | x
+    rcases h : C.val.1 (.inr (fvSplit κ e (.inl t))) with j | x
     · exact ⟨.inl j, rfl⟩
-    · obtain ⟨s, rfl⟩ := H.fv_left fun hx => H.left t.1 ((H.fermion _ _ h).2 hx)
+    · obtain ⟨s, rfl⟩ := H.fv_left fun hx => H.left t.val ((H.fermion _ _ h).2 hx)
       exact ⟨.inr s, rfl⟩
 
 theorem closF₂ (z : Fin 0 ⊕ Wick.FermionVertex (rightKinds κ e)) :
-    ∃ z', C.1.1 (fL κ e 1 (.inr z)) = fL κ e 1 (.inr z') := by
+    ∃ z', C.val.1 (fL κ e 1 (.inr z)) = fL κ e 1 (.inr z') := by
   rcases z with i | t
   · exact i.elim0
   · rw [fL_inr_inr]
-    rcases h : C.1.1 (.inr (fvSplit κ e (.inr t))) with j | x
-    · exact absurd (H.right t.1) (H.inV _ (by rw [h, Subsingleton.elim j 0]))
-    · obtain ⟨s, rfl⟩ := H.fv_right ((H.fermion _ _ h).1 (H.right t.1))
+    rcases h : C.val.1 (.inr (fvSplit κ e (.inr t))) with j | x
+    · exact absurd (H.right t.val) (H.inV _ (by rw [h, Subsingleton.elim j 0]))
+    · obtain ⟨s, rfl⟩ := H.fv_right ((H.fermion _ _ h).1 (H.right t.val))
       exact ⟨.inr s, rfl⟩
 
 theorem closP₁ (z : Fin 1 ⊕ Wick.PhotonSlot (leftKinds κ e)) :
-    ∃ z', C.1.2 (peelPEnc₁ e q' z) = peelPEnc₁ e q' z' := by
+    ∃ z', C.val.2 (peelPEnc₁ e q' z) = peelPEnc₁ e q' z' := by
   rcases z with i | s
   · exact ⟨.inr p', H.qp⟩
   · simp only [peelPEnc₁, Sum.elim_inr]
     by_cases hs : s = p'
     · subst hs
       exact ⟨.inl 0, H.pq⟩
-    · rcases h : C.1.2 (.inr (psSplit κ e (.inl s))) with j | t
-      · have h' : C.1.2 (.inl j) = .inr (psSplit κ e (.inl s)) := by rw [← h, (C.2 _).1]
+    · rcases h : C.val.2 (.inr (psSplit κ e (.inl s))) with j | t
+      · have h' : C.val.2 (.inl j) = .inr (psSplit κ e (.inl s)) := by rw [← h, (C.property _).1]
         rw [Subsingleton.elim j 0] at h'
         exact absurd (H.ext _ h') (H.left s.1)
       · have hne₁ : psSplit κ e (.inl s) ≠ psSplit κ e (.inl p') := fun h' =>
@@ -191,7 +191,7 @@ theorem liftR_inr (s : Wick.PhotonSlot (rightKinds κ e)) :
     pModelEquiv e (liftR e p' (.inr s)) = .inr (psSplit κ e (.inr s)) := rfl
 
 theorem closP₂ (y : Fin 2 ⊕ Wick.PhotonSlot (rightKinds κ e)) :
-    ∃ y', C.1.2 (pModelEquiv e (liftR e p' y)) = pModelEquiv e (liftR e p' y') := by
+    ∃ y', C.val.2 (pModelEquiv e (liftR e p' y)) = pModelEquiv e (liftR e p' y') := by
   rcases y with i | s
   · fin_cases i
     · rw [show ((⟨0, by omega⟩ : Fin 2)) = 0 from rfl, liftR_inl_zero]
@@ -204,7 +204,7 @@ theorem closP₂ (y : Fin 2 ⊕ Wick.PhotonSlot (rightKinds κ e)) :
     by_cases hs : s = q'
     · subst hs
       exact ⟨.inl 1, by rw [liftR_inl_one, H.qp]⟩
-    · rcases h : C.1.2 (.inr (psSplit κ e (.inr s))) with j | t
+    · rcases h : C.val.2 (.inr (psSplit κ e (.inr s))) with j | t
       · exact ⟨.inl 0, by rw [liftR_inl_zero, Subsingleton.elim j 0]⟩
       · have hne₁ : psSplit κ e (.inr s) ≠ psSplit κ e (.inl p') := fun h' =>
           Sum.inr_ne_inl ((psSplit κ e).injective h')
@@ -218,25 +218,25 @@ theorem closP₂ (y : Fin 2 ⊕ Wick.PhotonSlot (rightKinds κ e)) :
 /-- **The pieces of the cut glue back to `C`.** -/
 theorem exists_glueP : ∃ (C₁ : Contraction 1 1 (leftKinds κ e))
     (C₂ : Contraction 0 2 (rightKinds κ e)) (w₁ : Wick.PhotonSlot (rightKinds κ e)),
-    glueP e C₁ C₂ = C ∧ extSlot C₁ = p' ∧ C₂.1.2 (.inl 0) = .inr w₁ ∧
-      C₂.1.2 (.inl 1) = .inr q' := by
+    glueP e C₁ C₂ = C ∧ extSlot C₁ = p' ∧ C₂.val.2 (.inl 0) = .inr w₁ ∧
+      C₂.val.2 (.inl 1) = .inr q' := by
   obtain ⟨σ₁, hσ₁⟩ := peelP_perm_restrict (fun z => fL κ e 1 (.inl z))
-    (fun z z' h => Sum.inl_injective ((fL κ e 1).injective h)) C.1.1 H.closF₁
+    (fun z z' h => Sum.inl_injective ((fL κ e 1).injective h)) C.val.1 H.closF₁
   obtain ⟨σ₂, hσ₂⟩ := peelP_perm_restrict (fun z => fL κ e 1 (.inr z))
-    (fun z z' h => Sum.inr_injective ((fL κ e 1).injective h)) C.1.1 H.closF₂
+    (fun z z' h => Sum.inr_injective ((fL κ e 1).injective h)) C.val.1 H.closF₂
   obtain ⟨τ₁, hτ₁, hτ₁'⟩ := peelP_invol_restrict (peelPEnc₁ e q') (peelPEnc₁_injective q')
-    C.1.2 C.2 H.closP₁
+    C.val.2 C.property H.closP₁
   obtain ⟨τ₂, hτ₂, hτ₂'⟩ := peelP_invol_restrict (fun y => pModelEquiv e (liftR e p' y))
-    (fun y y' h => liftR_injective e p' ((pModelEquiv e).injective h)) C.1.2 C.2 H.closP₂
+    (fun y y' h => liftR_injective e p' ((pModelEquiv e).injective h)) C.val.2 C.property H.closP₂
   set C₁ : Contraction 1 1 (leftKinds κ e) := ⟨(σ₁, τ₁), hτ₁'⟩
   set C₂ : Contraction 0 2 (rightKinds κ e) := ⟨(σ₂, τ₂), hτ₂'⟩
-  have h₁ : C₁.1.2 (.inl 0) = .inr p' := peelPEnc₁_injective q' ((hτ₁ _).trans H.qp)
+  have h₁ : C₁.val.2 (.inl 0) = .inr p' := peelPEnc₁_injective q' ((hτ₁ _).trans H.qp)
   have hext : extSlot C₁ = p' := Sum.inr_injective ((extSlot_spec C₁).symm.trans h₁)
   obtain ⟨a, ha⟩ := ext_eq (C := C)
   obtain ⟨a', rfl⟩ := H.ps_right (H.ext a ha)
-  have hw₁ : C₂.1.2 (.inl 0) = .inr a' := liftR_injective e p' ((pModelEquiv e).injective
+  have hw₁ : C₂.val.2 (.inl 0) = .inr a' := liftR_injective e p' ((pModelEquiv e).injective
     ((hτ₂ _).trans (by rw [liftR_inl_zero]; exact ha)))
-  have hw₂ : C₂.1.2 (.inl 1) = .inr q' := liftR_injective e p' ((pModelEquiv e).injective
+  have hw₂ : C₂.val.2 (.inl 1) = .inr q' := liftR_injective e p' ((pModelEquiv e).injective
     ((hτ₂ _).trans (by rw [liftR_inl_one]; exact H.pq)))
   refine ⟨C₁, C₂, a', Subtype.ext (Prod.ext (Equiv.ext fun x => ?_) (Equiv.ext fun x => ?_)),
     hext, hw₁, hw₂⟩
@@ -273,16 +273,16 @@ and a set `T` holding `q` and not `p`, closed under the other pairs, holding the
 and none of the fermion externals, there are a split `e`, increasing on each piece and with right
 image `T`, and pieces that glue back to `C`. -/
 theorem peelP_exists_glueP (C : Contraction 1 1 κ) {p q : Wick.PhotonSlot κ} (T : Fin N → Prop)
-    (hpq : C.1.2 (.inr p) = .inr q) (hp : ¬ T p.1) (hq : T q.1)
-    (hferm : ∀ v t, C.1.1 (.inr v) = .inr t → (T v.1 ↔ T t.1))
-    (hph : ∀ s t, C.1.2 (.inr s) = .inr t → s ≠ p → s ≠ q → (T s.1 ↔ T t.1))
-    (hout : ∀ x, C.1.1 (.inl 0) = .inr x → ¬ T x.1)
-    (hin : ∀ y, C.1.1 (.inr y) = .inl 0 → ¬ T y.1)
-    (hext : ∀ a, C.1.2 (.inl 0) = .inr a → T a.1) :
+    (hpq : C.val.2 (.inr p) = .inr q) (hp : ¬ T p.1) (hq : T q.1)
+    (hferm : ∀ v t, C.val.1 (.inr v) = .inr t → (T v.val ↔ T t.val))
+    (hph : ∀ s t, C.val.2 (.inr s) = .inr t → s ≠ p → s ≠ q → (T s.1 ↔ T t.1))
+    (hout : ∀ x, C.val.1 (.inl 0) = .inr x → ¬ T x.val)
+    (hin : ∀ y, C.val.1 (.inr y) = .inl 0 → ¬ T y.val)
+    (hext : ∀ a, C.val.2 (.inl 0) = .inr a → T a.1) :
     ∃ (N₁ N₂ : ℕ) (e : Fin N₁ ⊕ Fin N₂ ≃ Fin N) (C₁ : Contraction 1 1 (leftKinds κ e))
       (C₂ : Contraction 0 2 (rightKinds κ e)) (w₁ w₂ : Wick.PhotonSlot (rightKinds κ e)),
-      N₁ + N₂ = N ∧ IsShuffle e ∧ glueP e C₁ C₂ = C ∧ C₂.1.2 (.inl 0) = .inr w₁ ∧
-      C₂.1.2 (.inl 1) = .inr w₂ ∧ p = psSplit κ e (.inl (extSlot C₁)) ∧
+      N₁ + N₂ = N ∧ IsShuffle e ∧ glueP e C₁ C₂ = C ∧ C₂.val.2 (.inl 0) = .inr w₁ ∧
+      C₂.val.2 (.inl 1) = .inr w₂ ∧ p = psSplit κ e (.inl (extSlot C₁)) ∧
       q = psSplit κ e (.inr w₂) ∧ ∀ v, T v ↔ ∃ r, e (.inr r) = v := by
   classical
   set s : Finset (Fin N) := univ.filter fun v => ¬ T v

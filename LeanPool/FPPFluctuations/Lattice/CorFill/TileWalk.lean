@@ -183,19 +183,19 @@ theorem corFill_tile_walk_count (u : ℤ × ℤ) (n : ℕ) :
   let Step := (Finset.Icc (-1 : ℤ) 1 ×ˢ Finset.Icc (-1 : ℤ) 1 : Finset (ℤ × ℤ))
   let W := {p : Σ v, corFillTileGraph.Walk u v // p.2.length = n}
   let code (p : W) (i : Fin n) : Step := by
-    have hi : (i : ℕ) < p.1.2.length := by rw [p.2]; exact i.isLt
-    obtain ⟨_, h₁, h₂⟩ := p.1.2.adj_getVert_succ hi
-    refine ⟨p.1.2.getVert (i + 1) - p.1.2.getVert i, Finset.mem_product.mpr ⟨?_, ?_⟩⟩
+    have hi : (i : ℕ) < p.val.2.length := by rw [p.property]; exact i.isLt
+    obtain ⟨_, h₁, h₂⟩ := p.val.2.adj_getVert_succ hi
+    refine ⟨p.val.2.getVert (i + 1) - p.val.2.getVert i, Finset.mem_product.mpr ⟨?_, ?_⟩⟩
     exacts [Finset.mem_Icc.mpr (abs_le.mp h₁), Finset.mem_Icc.mpr (abs_le.mp h₂)]
   have hinj : Function.Injective code := by
     intro p q hpq
-    have hverts (i : ℕ) (hi : i ≤ n) : p.1.2.getVert i = q.1.2.getVert i := by
+    have hverts (i : ℕ) (hi : i ≤ n) : p.val.2.getVert i = q.val.2.getVert i := by
       induction i with
       | zero => simp
       | succ i ih =>
         have h := congrArg Subtype.val (congrFun hpq ⟨i, by omega⟩)
-        change p.1.2.getVert (i + 1) - p.1.2.getVert i =
-          q.1.2.getVert (i + 1) - q.1.2.getVert i at h
+        change p.val.2.getVert (i + 1) - p.val.2.getVert i =
+          q.val.2.getVert (i + 1) - q.val.2.getVert i at h
         rwa [ih (by omega), sub_left_inj] at h
     obtain ⟨⟨v, γ⟩, hγ⟩ := p
     obtain ⟨⟨w, η⟩, hη⟩ := q

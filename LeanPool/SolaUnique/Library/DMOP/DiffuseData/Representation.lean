@@ -56,18 +56,18 @@ treats the Jordan parts `ν⁺`, `ν⁻` separately (each is diffuse since `|ν|
 subtracts the two representations.
 
 1. A nonzero dual piece (`DD3_exists_density`). For a finite diffuse `μ ≥ 0` on `Ω`, let
-   `J(u) = ‖u‖ + ∫ Ψ(ũ) dμ` on `W^{1,p}_0(Ω)`, with the softplus penalty `Ψ(s) = log (1 + e^{-s})`
-   (`dd3Pen`) and `ũ` a quasi continuous representative of the zero extension of `u`.
+   `J(u) = ‖u‖ + ∫ Ψ(u~) dμ` on `W^{1,p}_0(Ω)`, with the softplus penalty `Ψ(s) = log (1 + e^{-s})`
+   (`dd3Pen`) and `u~` a quasi continuous representative of the zero extension of `u`.
    `J` is lower semicontinuous (`DD3_lsc`: take a quasi-everywhere convergent subsequence,
    integration against diffuse measures makes it `μ`-a.e., then Fatou) and finite at `0`
-   (quasi-everywhere uniqueness: `0̃ = 0` q.e.). Ekeland's principle
+   (quasi-everywhere uniqueness: `0~ = 0` q.e.). Ekeland's principle
    (`DD3_ekeland`, proved here; completeness of the Sobolev graph) gives `v` with `J v ≤ J u + ‖u
    - v‖` for all `u`.
    Along `u = v + t w_φ`, `t ↓ 0`, for a smooth test `φ` with class `w_φ` (the representative of
-   `v + t w_φ` is `ṽ + t φ`, `DD3_rep_add` with quasi-everywhere uniqueness and integration
+   `v + t w_φ` is `v~ + t φ`, `DD3_rep_add` with quasi-everywhere uniqueness and integration
    against diffuse measures), dominated convergence of the
-   difference quotients of the `1`-Lipschitz `Ψ` gives `|∫ σ(ṽ) φ dμ| ≤ 2 ‖w_φ‖` with
-   `σ = -Ψ' ∈ (0, 1]` (`DD3_integral_sig_le`). So `σ(ṽ) μ ≤ μ` acts boundedly on smooth tests,
+   difference quotients of the `1`-Lipschitz `Ψ` gives `|∫ σ(v~) φ dμ| ≤ 2 ‖w_φ‖` with
+   `σ = -Ψ' ∈ (0, 1]` (`DD3_integral_sig_le`). So `σ(v~) μ ≤ μ` acts boundedly on smooth tests,
    and it is nonzero whenever `μ` is, since `σ > 0`. This replaces the convex direct method of
    convex minimization route.
 2. The exhaustion (`DD3_exhaustion`). Greedily choose densities `e_k ≤ g_k` with bounded test
@@ -348,7 +348,7 @@ theorem DD3_rep_zero {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   rw [hx]
   rfl
 
-/-- The penalty integral `v ↦ ∫ Ψ(ṽ) dμ` is lower semicontinuous on `W^{1,p}_0(Ω)` for a diffuse
+/-- The penalty integral `v ↦ ∫ Ψ(v~) dμ` is lower semicontinuous on `W^{1,p}_0(Ω)` for a diffuse
 finite `μ` (strong convergence, a quasi-everywhere convergent subsequence, Fatou). -/
 theorem DD3_lsc {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {μ : Measure Ω}
@@ -366,7 +366,7 @@ theorem DD3_lsc {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   have hae := DD3_ae_of_qe hp Ω hμ hqe
   have hmeas : ∀ w, Measurable fun x : Ω => ENNReal.ofReal (dd3Pen (r w (x : Fin n → ℝ))) :=
     fun w => ENNReal.measurable_ofReal.comp
-      (DD3_continuous_pen.measurable.comp ((hrm w).comp measurable_subtype_coe))
+      (DD3_continuous_pen.measurable.comp ((hrm w).comp measurable_subtypeVal))
   have hfat : ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v (x : Fin n → ℝ))) ∂μ ≤
       liminf (fun j => ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r (u (k j)) (x : Fin n → ℝ))) ∂μ)
         atTop := by
@@ -448,8 +448,8 @@ theorem DD3_integral_sig_le_of {X : Type*} [MeasurableSpace X] {μ : Measure X}
       linarith
   exact le_of_tendsto' hlim hquot
 
-/-- The first variation at an Ekeland point `v` of `J(u) = ‖u‖ + ∫ Ψ(ũ) dμ`: for a smooth test `φ`
-with class `w`, `∫ σ(ṽ) φ dμ ≤ 2 ‖w‖`. -/
+/-- The first variation at an Ekeland point `v` of `J(u) = ‖u‖ + ∫ Ψ(u~) dμ`: for a smooth test `φ`
+with class `w`, `∫ σ(v~) φ dμ ≤ 2 ‖w‖`. -/
 theorem DD3_integral_sig_le {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {μ : Measure Ω} [IsFiniteMeasure μ]
     (hμ : ∀ E : Set Ω, MeasurableSet E → IsPolar p (Subtype.val '' E) → μ E = 0)
@@ -469,8 +469,8 @@ theorem DD3_integral_sig_le {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     ∫ x : Ω, dd3Sig (r v x) * φ x ∂μ ≤ 2 * ‖w‖ := by
   obtain ⟨M, hM⟩ := hφc.exists_bound_of_continuous hφ.continuous
   have hM' : ∀ x : Ω, |φ x| ≤ M := fun x => by simpa [Real.norm_eq_abs] using hM x
-  have ham : Measurable fun x : Ω => r v x := (hrm v).comp measurable_subtype_coe
-  have hφm : Measurable fun x : Ω => φ x := hφ.continuous.measurable.comp measurable_subtype_coe
+  have ham : Measurable fun x : Ω => r v x := (hrm v).comp measurable_subtypeVal
+  have hφm : Measurable fun x : Ω => φ x := hφ.continuous.measurable.comp measurable_subtypeVal
   have hpen0 : Integrable (fun x : Ω => dd3Pen (r v x)) μ := by
     refine ⟨(DD3_continuous_pen.measurable.comp ham).aestronglyMeasurable, ?_⟩
     rw [hasFiniteIntegral_iff_ofReal (Eventually.of_forall fun x => DD3_pen_nonneg _)]
@@ -497,7 +497,7 @@ theorem DD3_integral_sig_le {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
 
 /-- Below a finite diffuse measure `μ` on `Ω` lies a measure `h μ` with density `0 < h ≤ 1` and
 bounded action on smooth tests: `|∫ h φ dμ| ≤ 2 ‖w‖` for every test `φ` with class `w`
-(Ekeland's principle for `J(u) = ‖u‖ + ∫ Ψ(ũ) dμ`, then `h = σ(ṽ)`). -/
+(Ekeland's principle for `J(u) = ‖u‖ + ∫ Ψ(u~) dμ`, then `h = σ(v~)`). -/
 theorem DD3_exists_density {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (μ : Measure Ω) [IsFiniteMeasure μ]
     (hμ : ∀ E : Set Ω, MeasurableSet E → IsPolar p (Subtype.val '' E) → μ E = 0) :
@@ -531,7 +531,7 @@ theorem DD3_exists_density {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp
   have hfin : ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v x)) ∂μ ≠ ⊤ :=
     ne_top_of_le_ne_top hJ0 (le_add_self.trans hvJ)
   refine ⟨fun x => dd3Sig (r v x),
-    DD3_continuous_sig.measurable.comp ((hrm v).comp measurable_subtype_coe),
+    DD3_continuous_sig.measurable.comp ((hrm v).comp measurable_subtypeVal),
     fun x => ⟨DD3_sig_pos _, DD3_sig_le_one _⟩, fun φ w hφ hφc hφs hwv => ?_⟩
   have h1 := DD3_integral_sig_le hp hμ Z hZv r hrm hrq v hfin hv hφ hφc hφs hwv
   have hnegv : ((-w : zeroTraceSubspace Ω p) : SobolevSpace Ω p).value
@@ -763,7 +763,7 @@ theorem DD3_exists_class {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
 /-- The gradient norm of a zero-trace element is at most its graph norm. -/
 theorem DD3_norm_grad_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : zeroTraceSubspace Ω p) : ‖(w : SobolevSpace Ω p).grad‖ ≤ ‖w‖ :=
-  WithLp.norm_snd_le _ (w : SobolevSpace Ω p).1
+  WithLp.norm_snd_le _ (w : SobolevSpace Ω p).val
 
 /-- A series of functions with summable `L¹` norms has an integrable pointwise sum. -/
 theorem DD3_integrable_tsum {α : Type*} [MeasurableSpace α] {μ : Measure α} {F : ℕ → α → ℝ}
@@ -958,7 +958,7 @@ theorem DD3_positive {n : ℕ} [NeZero n] (Ω : TopologicalSpace.Opens (Fin n �
     ring
   have hid := DD3_tsum_identity (ψ := fun y : Ω => φ y) hsum hfs_int hfs1
     hφ.continuous.aestronglyMeasurable
-    (hφ.continuous.comp continuous_subtype_val).aestronglyMeasurable
+    (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable
     ((norm_nonneg _).trans (hM 0)) hM (fun y => hM y) (hsEw w) hpiece
   rw [hid, ← hS w, hG w]
 
@@ -1098,7 +1098,7 @@ theorem exists_representsLoad_of_diffuse {n : ℕ} (hn : 2 ≤ n)
     exact congrArg (dot _) hx
   have hTV : Integrable (fun x : ↥(Problem.dirichlet.carrier Ω) => φ (x : Fin n → ℝ))
       ν.totalVariation :=
-    Integrable.of_bound (hφ.continuous.comp continuous_subtype_val).aestronglyMeasurable M
+    Integrable.of_bound (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable M
       (Eventually.of_forall fun x => hM x)
   have hi₁ := DD3_integrable_dot hΩfin hp (DD3_memLp_ofLp G₁) hφ hφc
   have hi₂ := DD3_integrable_dot hΩfin hp (DD3_memLp_ofLp G₂) hφ hφc

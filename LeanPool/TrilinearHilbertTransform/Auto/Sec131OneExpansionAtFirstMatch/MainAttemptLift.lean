@@ -531,7 +531,7 @@ private theorem mainAttemptLift_conclusion_8 : MainAttemptLiftConclusion8Stateme
       have := hdv k; have := hdim z
       exact_mod_cast (by omega : dv k + (bf.vtag z).dim ≤ 2 * dB)
     nlinarith only [le_max_left (1 : ℝ) (4 * B / δc), h1]
-  refine ⟨fun m => m.1.1.2, fun m => lam m.1, fun m => γ m.1 m.2, fun m => ⟨hmodeK m,
+  refine ⟨fun m => m.1.val.2, fun m => lam m.1, fun m => γ m.1 m.2, fun m => ⟨hmodeK m,
     fun y => ?_, hlam m.1, fun y => rfl⟩, hcellcount, {k // k ∈ K}, fun m => m.1,
     dv, θv, β, fun m => σ m.1 m.2, fun m m' hown hcell => ?_, fun m m' hk => ?_, hdv,
     fun m i => hσB m.1 m.2 i, fun m => hγ m.1 m.2, fun m m' hk => ?_, fun m m' hk => ?_⟩
@@ -540,8 +540,8 @@ private theorem mainAttemptLift_conclusion_8 : MainAttemptLiftConclusion8Stateme
     simp only [am, Set.indicator_of_mem hl]
   · exact Subtype.ext (Sigma.ext hown (heq_of_eq hcell))
   · exact congrArg lam hk
-  · exact ⟨congrArg (fun k : {k // k ∈ K} => k.1.1) hk,
-      congrArg (fun k : {k // k ∈ K} => k.1.2) hk⟩
+  · exact ⟨congrArg (fun k : {k // k ∈ K} => k.val.1) hk,
+      congrArg (fun k : {k // k ∈ K} => k.val.2) hk⟩
   · obtain ⟨k, i⟩ := m
     obtain ⟨k', i'⟩ := m'
     simp only at hk
@@ -557,7 +557,7 @@ private theorem mainAttemptLift_hcellcount : MainAttemptLiftHcellcountStatement 
   classical
   intro κ c₀ D A bf fp l s d cs G j g dB H δc N FM X K Ny hNy B cell E hmodeK hmatched bnd hbnd0
     hNk y
-  rw [Finset.card_eq_sum_card_fiberwise (f := fun m => m.1.1.1) (t := Finset.univ)
+  rw [Finset.card_eq_sum_card_fiberwise (f := fun m => m.1.val.1) (t := Finset.univ)
     (fun _ _ => Finset.mem_univ _)]
   push_cast
   set! Mt := Finset.univ.filter fun Φ => y ∈ E Φ
@@ -566,21 +566,21 @@ private theorem mainAttemptLift_hcellcount : MainAttemptLiftHcellcountStatement 
     rw [Nat.cast_eq_zero, Finset.card_eq_zero]
     refine Finset.eq_empty_of_forall_notMem fun m hm => ?_
     obtain ⟨hm1, hm2⟩ := Finset.mem_filter.mp hm
-    exact hy (Set.mem_iUnion₂.mpr ⟨m.1.1.2, hm2 ▸ hmodeK m, (Finset.mem_filter.mp hm1).2⟩))]
+    exact hy (Set.mem_iUnion₂.mpr ⟨m.1.val.2, hm2 ▸ hmodeK m, (Finset.mem_filter.mp hm1).2⟩))]
   have! hfib : ∀ Φ ∈ Mt, (((Finset.univ.filter fun m : (Σ k : {k // k ∈ K}, Ny k) =>
-      y ∈ cell m.1).filter fun m => m.1.1.1 = Φ).card : ℝ) ≤ bnd := by
+      y ∈ cell m.1).filter fun m => m.1.val.1 = Φ).card : ℝ) ≤ bnd := by
     intro Φ hΦ
     obtain ⟨I₀, hI₀, hyI⟩ := Set.mem_iUnion₂.mp (Finset.mem_filter.mp hΦ).2
     set! k₀ : {k // k ∈ K} := ⟨⟨Φ, I₀⟩, Finset.mem_sigma.mpr ⟨Finset.mem_univ _, hI₀⟩⟩
     have! hsub : ((Finset.univ.filter fun m : (Σ k : {k // k ∈ K}, Ny k) =>
-        y ∈ cell m.1).filter fun m => m.1.1.1 = Φ) ⊆
+        y ∈ cell m.1).filter fun m => m.1.val.1 = Φ) ⊆
         (Finset.univ : Finset (Ny k₀)).map ⟨fun i => (⟨k₀, i⟩ : Σ k : {k // k ∈ K}, Ny k),
           fun i i' h => by simpa using h⟩ := by
       intro m hm
       obtain ⟨hm1, hm2⟩ := Finset.mem_filter.mp hm
       have! hyc := (Finset.mem_filter.mp hm1).2
-      have! hkI : m.1.1.2 ∈ FM Φ := hm2 ▸ hmodeK m
-      have! heq : m.1.1.2 = I₀ := fp.firstCell_unique cs l s G j d hkI hI₀ hyc hyI
+      have! hkI : m.1.val.2 ∈ FM Φ := hm2 ▸ hmodeK m
+      have! heq : m.1.val.2 = I₀ := fp.firstCell_unique cs l s G j d hkI hI₀ hyc hyI
       have! hk : m.1 = k₀ := Subtype.ext (Sigma.ext hm2 (heq_of_eq heq))
       rcases m with ⟨k, i⟩
       simp only at hk
@@ -599,13 +599,13 @@ private theorem mainAttemptLift_stage_2 : MainAttemptLiftStage2Statement := by
     hγ hdv B hσh hlam hB0 ζ cell a₀ φ w hw ψ am E sf qf hψm ham hsfm hsf1 hqm hmodeK ham0 hoff
     hqle hqsum εM hεMpos hεMinv hεMle hweights hcoefsum bnd hcellcount
   have! hqform : ∀ Φ y, (∃ I ∈ FM Φ, y ∈ dyadicGridCell A.G I.1 I.2) →
-      qf Φ y = ∑ m ∈ Finset.univ.filter (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.1.1 = Φ),
+      qf Φ y = ∑ m ∈ Finset.univ.filter (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.val.1 = Φ),
         am m y * ψ m y - sf y * φ Φ y := fun Φ y hy => by
     simp only [qf]
     obtain ⟨I, hI, hyI⟩ := hy
     rw [Set.indicator_of_mem (Set.mem_iUnion₂.mpr ⟨I, hI, hyI⟩)]
   refine ⟨Σ k : {k // k ∈ K}, Ny k, inferInstance,
-    { own := fun m => m.1.1.1
+    { own := fun m => m.1.val.1
       s := sf
       q := qf
       a := am
@@ -633,7 +633,7 @@ private theorem mainAttemptLift_stage_2 : MainAttemptLiftStage2Statement := by
     simp only [qf]; rw [Set.indicator_of_notMem hy']
   · intro y β hβ
     let _ : DecidableEq (Σ k : {k // k ∈ K}, Ny k) := fun a b => Classical.propDecidable (a = b)
-    exact modeLift_synthesis_supp (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.1.1) (sf y)
+    exact modeLift_synthesis_supp (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.val.1) (sf y)
       (fun Φ => φ Φ y) (fun m => am m y) (fun m => ψ m y) w hw εM (fun Φ => qf Φ y) β
       fun Φ hΦ => hqform Φ y (hβ Φ hΦ)
   · expose_names
@@ -676,9 +676,9 @@ private theorem mainAttemptLift_stage_1 : MainAttemptLiftStage1Statement := by
     nlinarith only [this, h0]
   -- local mode weights
   set! εM : (Σ k : {k // k ∈ K}, Ny k) → ℝ := fun m =>
-    w m.1.1.1 * (∑ i, ‖coef m.1 i‖ ^ 2 + 1)⁻¹
+    w m.1.val.1 * (∑ i, ‖coef m.1 i‖ ^ 2 + 1)⁻¹
   have! hεMpos : ∀ m, 0 < εM m := fun m => by
-    have := hw m.1.1.1; simp only [εM]; positivity
+    have := hw m.1.val.1; simp only [εM]; positivity
   have! hcoef2 : ∀ k, ∑ i, ‖coef k i‖ ^ 2 ≤ B ^ 2 := fun k =>
     (Finset.sum_sq_le_sq_sum_of_nonneg fun i _ => norm_nonneg _).trans
       (pow_le_pow_left₀ (Finset.sum_nonneg fun i _ => norm_nonneg _) (hsum k) 2)
@@ -686,13 +686,13 @@ private theorem mainAttemptLift_stage_1 : MainAttemptLiftStage1Statement := by
     simp only [εM]
     rw [mul_inv, inv_inv]
     exact mul_le_mul (hwinv _) (by linarith [hcoef2 m.1]) (by positivity) (by positivity)
-  have! hεMle : ∀ m, εM m ≤ w m.1.1.1 := fun m => by
+  have! hεMle : ∀ m, εM m ≤ w m.1.val.1 := fun m => by
     simp only [εM]
     refine mul_le_of_le_one_right (hw _).le (inv_le_one_of_one_le₀ ?_)
     have := Finset.sum_nonneg (fun i (_ : i ∈ Finset.univ) => sq_nonneg ‖coef m.1 i‖)
     linarith
   have! hweights : ∀ Φ y, ∑ m ∈ Finset.univ.filter
-      (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.1.1 = Φ), εM m * ‖am m y‖ ^ 2 ≤ w Φ := by
+      (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.val.1 = Φ), εM m * ‖am m y‖ ^ 2 ≤ w Φ := by
     intro Φ y
     by_cases hy : y ∈ E Φ
     · obtain ⟨I₀, hI₀, hyI⟩ := Set.mem_iUnion₂.mp hy
@@ -718,7 +718,7 @@ private theorem mainAttemptLift_stage_1 : MainAttemptLiftStage1Statement := by
       exact (hw Φ).le
   -- the absolute coefficient sum of the modes of `Φ` at `y`
   have! hcoefsum : ∀ Φ y, ∑ m ∈ Finset.univ.filter
-      (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.1.1 = Φ), ‖am m y‖ ≤ B := by
+      (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.val.1 = Φ), ‖am m y‖ ≤ B := by
     intro Φ y
     by_cases hy : y ∈ E Φ
     · obtain ⟨I₀, hI₀, hyI⟩ := Set.mem_iUnion₂.mp hy
@@ -768,7 +768,7 @@ theorem mainAttemptLift (κ : LocalKernelClass) (c₀ : ℕ) :
       (l : Fin 4) (s : List (CatCol bf.Vtx))
       (_hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
         e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-      (_htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx)
+      (_htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx)
       (cs : Finset (ℤ × ℤ)) (_hcs : cs ⊆ A.cells) {G : bf.Grp} {j : ℕ}
       {ρ₀ : Fin fp.K.d0} {z : bf.Vtx} {g : ℤ} (_hG : G.2.1 = some (ρ₀, z, g))
       (_hHed : 2 ≤ fp.Hed) {dB : ℕ} (_hdim : ∀ w : bf.Vtx, (bf.vtag w).dim ≤ dB)
@@ -839,8 +839,8 @@ theorem mainAttemptLift (κ : LocalKernelClass) (c₀ : ℕ) :
   intro A bf fp l s hT htag d cs hcs G j ρ₀ z g hG hHed dB hdim hC δ hδ hδ' ρ hρ H hHs hdz hCz
     hHδ δc hδc N hN0 hN hδcN FM X
   set! K : Finset (Σ _ : bf.Lab ⊕ Fin fp.Mc, ℤ × ℤ) := Finset.univ.sigma FM
-  have! hK : ∀ k : {k // k ∈ K}, k.1.2 ∈ FM k.1.1 := fun k => (Finset.mem_sigma.mp k.2).2
-  have! hK' : ∀ k : {k // k ∈ K}, k.1.2 ∈ A.cells ∧ k.1.1 ∈ fp.primaries l s G j d k.1.2 :=
+  have! hK : ∀ k : {k // k ∈ K}, k.val.2 ∈ FM k.val.1 := fun k => (Finset.mem_sigma.mp k.property).2
+  have! hK' : ∀ k : {k // k ∈ K}, k.val.2 ∈ A.cells ∧ k.val.1 ∈ fp.primaries l s G j d k.val.2 :=
     fun k => by
       have! h := Finset.mem_filter.mp (mem_maxCells.mp (hK k)).1
       exact ⟨hcs h.1, h.2⟩
@@ -850,8 +850,8 @@ theorem mainAttemptLift (κ : LocalKernelClass) (c₀ : ℕ) :
   set B : ℝ := Real.exp (D * X ^ D)
   have! hB0 : 0 ≤ B := (Real.exp_pos _).le
   set ζ : ℝ → ℝ := centerCut (bf.vtag z) δ ρ
-  set! cell : {k // k ∈ K} → Set ℝ := fun k => dyadicGridCell A.G k.1.2.1 k.1.2.2
-  set! a₀ : {k // k ∈ K} → ℝ := fun k => dyadicGridLeft A.G k.1.2.1 k.1.2.2
+  set! cell : {k // k ∈ K} → Set ℝ := fun k => dyadicGridCell A.G k.val.2.1 k.val.2.2
+  set! a₀ : {k // k ∈ K} → ℝ := fun k => dyadicGridLeft A.G k.val.2.1 k.val.2.2
   set φ : bf.Lab ⊕ Fin fp.Mc → ℝ → ℂ := mainScalar fp.Mc (bf.origCols l) s
   set w : bf.Lab ⊕ Fin fp.Mc → ℝ := mainWeight fp.Mc (bf.origCols l)
   have! hw : ∀ Φ, 0 < w Φ := fun Φ => by
@@ -871,7 +871,7 @@ theorem mainAttemptLift (κ : LocalKernelClass) (c₀ : ℕ) :
   set! E : bf.Lab ⊕ Fin fp.Mc → Set ℝ := fun Φ => ⋃ I ∈ FM Φ, dyadicGridCell A.G I.1 I.2
   set! sf : ℝ → ℂ := fun y => ((ζ y : ℝ) : ℂ) ^ 2
   set! qf : bf.Lab ⊕ Fin fp.Mc → ℝ → ℂ := fun Φ => (E Φ).indicator fun y =>
-    ∑ m ∈ Finset.univ.filter (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.1.1 = Φ),
+    ∑ m ∈ Finset.univ.filter (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.val.1 = Φ),
       am m y * ψ m y - sf y * φ Φ y
   have! hζm : Measurable ζ := centerCut_measurable _ _ _
   have! hζ1 : ∀ y, ‖(ζ y : ℂ)‖ ≤ 1 := fun y => by
@@ -893,14 +893,14 @@ theorem mainAttemptLift (κ : LocalKernelClass) (c₀ : ℕ) :
     refine Measurable.indicator ?_ (hEm Φ)
     exact (Finset.measurable_sum _ fun m _ => (ham m).mul (hψm m)).sub (hsfm.mul (hφm Φ))
   -- a mode of `Φ` lives on a first-match cell of `Φ`
-  have! hmodeK : ∀ m : (Σ k : {k // k ∈ K}, Ny k), m.1.1.2 ∈ FM m.1.1.1 := fun m => hK m.1
+  have! hmodeK : ∀ m : (Σ k : {k // k ∈ K}, Ny k), m.1.val.2 ∈ FM m.1.val.1 := fun m => hK m.1
   have! ham0 : ∀ m y, y ∉ cell m.1 → am m y = 0 := fun m y hy => by
     simp only [am]; rw [Set.indicator_of_notMem hy]
   -- the sum over the modes of `Φ` at `y` reduces to the first-match branch of `Φ` at `y`
   have! hsred : ∀ {R : Type} [AddCommMonoid R] (Φ : bf.Lab ⊕ Fin fp.Mc) (y : ℝ) (I₀ : ℤ × ℤ)
       (hI₀ : I₀ ∈ FM Φ) (_hy : y ∈ dyadicGridCell A.G I₀.1 I₀.2)
       (F : (Σ k : {k // k ∈ K}, Ny k) → R), (∀ m, y ∉ cell m.1 → F m = 0) →
-      ∑ m ∈ Finset.univ.filter (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.1.1 = Φ), F m =
+      ∑ m ∈ Finset.univ.filter (fun m : (Σ k : {k // k ∈ K}, Ny k) => m.1.val.1 = Φ), F m =
         ∑ i, F ⟨⟨⟨Φ, I₀⟩, Finset.mem_sigma.mpr ⟨Finset.mem_univ _, hI₀⟩⟩, i⟩ := by
     intro R _ Φ y I₀ hI₀ hy F hF
     set k₀ : {k // k ∈ K} := ⟨⟨Φ, I₀⟩, Finset.mem_sigma.mpr ⟨Finset.mem_univ _, hI₀⟩⟩
@@ -909,15 +909,15 @@ theorem mainAttemptLift (κ : LocalKernelClass) (c₀ : ℕ) :
     · intro k _ hk
       refine Finset.sum_eq_zero fun i _ => ?_
       split_ifs with h
-      · have! hkI : k.1.2 ∈ FM Φ := h ▸ hK k
+      · have! hkI : k.val.2 ∈ FM Φ := h ▸ hK k
         have! hyk : y ∉ cell k := fun hyk => hk (Subtype.ext (Sigma.ext h (heq_of_eq
           (fp.firstCell_unique cs l s G j d hkI hI₀ hyk hy))))
         exact hF _ hyk
       · rfl
     · intro h; exact absurd (Finset.mem_univ k₀) h
   -- off the first-match branches of `Φ`, the modes of `Φ` vanish
-  have! hoff : ∀ Φ y, y ∉ E Φ → ∀ m, m.1.1.1 = Φ → am m y = 0 := fun Φ y hy m hm => by
-    refine ham0 m y fun hyc => hy (Set.mem_iUnion₂.mpr ⟨m.1.1.2, hm ▸ hmodeK m, hyc⟩)
+  have! hoff : ∀ Φ y, y ∉ E Φ → ∀ m, m.1.val.1 = Φ → am m y = 0 := fun Φ y hy m hm => by
+    refine ham0 m y fun hyc => hy (Set.mem_iUnion₂.mpr ⟨m.1.val.2, hm ▸ hmodeK m, hyc⟩)
   have! hqle : ∀ Φ y, ‖qf Φ y‖ ≤ δc := fun Φ y => by
     by_cases hy : y ∈ E Φ
     · simp only [qf]; rw [Set.indicator_of_mem hy]
@@ -1861,18 +1861,18 @@ theorem gaugeMultNorm_le_exp {dB : ℕ} {Hed δ E : ℝ} (hE : 1 ≤ E) (hdB : (
     calc b ^ (dB + dB + 1) ≤ Real.exp (E ^ 3 + κ + 514 * E + 523) ^ (dB + dB + 1) :=
           pow_le_pow_left₀ hb0 hb _
       _ = Real.exp ((dB + dB + 1 : ℕ) * (E ^ 3 + κ + 514 * E + 523)) := by
-          rw [← Real.exp_nat_mul]
+          rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp ((2 * E + 1) * (E ^ 3 + κ + 514 * E + 523)) := by
           refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right ?_ (by positivity))
           push_cast; linarith
   have! h3 : (3 : ℝ) ^ (4 * dB) ≤ Real.exp (8 * E) := by
     calc (3 : ℝ) ^ (4 * dB) ≤ Real.exp 2 ^ (4 * dB) :=
           pow_le_pow_left₀ (by norm_num) (by linarith) _
-      _ = Real.exp ((4 * dB : ℕ) * 2) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp ((4 * dB : ℕ) * 2) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp (8 * E) := Real.exp_le_exp.mpr (by push_cast; linarith only [hdB])
   have! h7 : (7 : ℝ) ^ (dB + dB) ≤ Real.exp (4 * E) := by
     calc (7 : ℝ) ^ (dB + dB) ≤ Real.exp 2 ^ (dB + dB) := pow_le_pow_left₀ (by norm_num) he2 _
-      _ = Real.exp ((dB + dB : ℕ) * 2) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp ((dB + dB : ℕ) * 2) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp (4 * E) := Real.exp_le_exp.mpr (by push_cast; linarith only [hdB])
   have! h5 : (5 : ℝ) ^ (dB + dB) ≤ Real.exp (4 * E) :=
     (pow_le_pow_left₀ (by norm_num) (by norm_num : (5 : ℝ) ≤ 7) (dB + dB)).trans h7
@@ -1888,7 +1888,7 @@ theorem gaugeMultNorm_le_exp {dB : ℕ} {Hed δ E : ℝ} (hE : 1 ≤ E) (hdB : (
       push_cast; linarith
     calc Real.sqrt (dB + dB : ℕ) ^ (dB + dB + 1) ≤ Real.exp (2 * E) ^ (dB + dB + 1) :=
           pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 _
-      _ = Real.exp ((dB + dB + 1 : ℕ) * (2 * E)) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp ((dB + dB + 1 : ℕ) * (2 * E)) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp (2 * E * (2 * E + 1)) := by
           refine Real.exp_le_exp.mpr ?_
           push_cast; nlinarith only [hdB]
@@ -1928,13 +1928,13 @@ theorem gaugeSqNorm_le_exp {dB : ℕ} {δ E : ℝ} (hE : 1 ≤ E) (hdB : (dB : �
   have! hpow : (2 * ((dB : ℝ) * (2 * profR δ (dB + 1)))) ^ (dB + 1) ≤
       Real.exp ((E + 1) * (κ + 258 * E + 515)) := by
     calc _ ≤ Real.exp (κ + 258 * E + 515) ^ (dB + 1) := pow_le_pow_left₀ hb0 hbase _
-      _ = Real.exp ((dB + 1 : ℕ) * (κ + 258 * E + 515)) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp ((dB + 1 : ℕ) * (κ + 258 * E + 515)) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp ((E + 1) * (κ + 258 * E + 515)) := by
           refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right ?_ (by positivity))
           push_cast; linarith
   have! h7 : (7 : ℝ) ^ dB ≤ Real.exp (2 * E) := by
     calc (7 : ℝ) ^ dB ≤ Real.exp 2 ^ dB := pow_le_pow_left₀ (by norm_num) he2 _
-      _ = Real.exp (dB * 2) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp (dB * 2) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp (2 * E) := Real.exp_le_exp.mpr (by linarith only [hdB])
   have! h5 : (5 : ℝ) ^ dB ≤ Real.exp (2 * E) :=
     (pow_le_pow_left₀ (by norm_num) (by norm_num : (5 : ℝ) ≤ 7) dB).trans h7
@@ -1945,7 +1945,7 @@ theorem gaugeSqNorm_le_exp {dB : ℕ} {δ E : ℝ} (hE : 1 ≤ E) (hdB : (dB : �
       exact this.trans ((Real.add_one_le_exp _).trans (Real.exp_le_exp.mpr hdB))
     calc Real.sqrt dB ^ (dB + 1) ≤ Real.exp E ^ (dB + 1) :=
           pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 _
-      _ = Real.exp ((dB + 1 : ℕ) * E) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp ((dB + 1 : ℕ) * E) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp (E * (E + 1)) := by
           refine Real.exp_le_exp.mpr ?_
           push_cast; nlinarith only [hdB]
@@ -2158,7 +2158,7 @@ theorem log_modeStarG_poly (c D : ℕ) :
       linarith only [hsq, hone]
     have! he : M1 ^ 10 ≤ Real.exp (10 * TM + 10) := by
       calc M1 ^ 10 ≤ Real.exp (TM + 1) ^ 10 := pow_le_pow_left₀ hM10 hM1e 10
-        _ = Real.exp (10 * TM + 10) := by rw [← Real.exp_nat_mul]; push_cast; ring_nf
+        _ = Real.exp (10 * TM + 10) := by rw [← Real.exp_natCast_mul]; push_cast; ring_nf
     have! h19 : (19 : ℝ) ≤ Real.exp 3 := (by norm_num : (19 : ℝ) ≤ 20).trans exp_bounds_small.2.2.1
     calc fp.hgtStar D dB H δc ≤ 19 * M1 ^ 10 := hstep
       _ ≤ Real.exp 3 * Real.exp (10 * TM + 10) :=
@@ -2266,15 +2266,15 @@ inherited projections are retained). -/
 theorem ballMaskT_labels_primaries (l : Fin 4) (s : List (CatCol bf.Vtx))
     (mb : bf.MainBudget s) (G : bf.Grp) (j : ℕ) (p : Fin fp.P) (d : bf.Vtx) {U a : ℤ × ℤ}
     (hUa : deepAnc (A := A) U = some a) {v : bf.RLab fp.Mc s}
-    (hv : v ∈ (fp.ballMaskT l s mb G j p).labels U) : v.1 ∈ fp.primaries l s G j d a := by
+    (hv : v ∈ (fp.ballMaskT l s mb G j p).labels U) : v.val ∈ fp.primaries l s G j d a := by
   have haC := (deepAnc_spec hUa).1
   have h1 : v ∈ (fp.ballMaskT l s mb G j p).labels a := by
     unfold ballMaskT at hv ⊢
     rwa [bf.mainMaskT_labels_retain l fp.Mc s mb _ _ _ hUa] at hv
-  have h2 : bf.mainPred l s a (fp.brank j) (fp.bmask a G j (p + 1)) v.1 := by
+  have h2 : bf.mainPred l s a (fp.brank j) (fp.bmask a G j (p + 1)) v.val := by
     unfold ballMaskT at h1
     exact (bf.mainMaskT_labels_self l fp.Mc s mb _ _ _ haC v).mp h1
-  refine fp.ballLabels_subset_primaries l s G j d a (p := p + 1) (by have := p.2; omega) ?_
+  refine fp.ballLabels_subset_primaries l s G j d a (p := p + 1) (by have := p.isLt; omega) ?_
   obtain ⟨x | n, hrel⟩ := v
   · obtain ⟨hav, hM⟩ := h2
     exact mem_mainLabelsM.mpr ⟨mem_mainLabels.mpr hav, hM⟩
@@ -2308,7 +2308,7 @@ theorem gBall_cell_rep (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudge
     obtain ⟨haC, hUa, -⟩ := deepAnc_spec ha
     set S := fp.primaries l s G j d a
     set! M := Submodule.span ℂ (Set.range fun Φ : {Φ // Φ ∈ S} =>
-      mainCol A.G fp.Mc (bf.origCols l) s U Φ.1)
+      mainCol A.G fp.Mc (bf.origCols l) s U Φ.val)
     have! hmemS : ∀ Φ ∈ S, MemLp (cU.indicator (privateColumnValue
         (mainScalar fp.Mc (bf.origCols l) s) (mainWeight fp.Mc (bf.origCols l)) Φ)) 2 volume := by
       intro Φ hΦ
@@ -2334,7 +2334,7 @@ theorem gBall_cell_rep (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudge
       refine (Submodule.span_le.mpr ?_) hin
       rintro _ ⟨⟨v, hv⟩, -, rfl⟩
       exact Submodule.subset_span
-        ⟨⟨v.1, fp.ballMaskT_labels_primaries l s mb G j p d ha hv⟩, rfl⟩
+        ⟨⟨v.val, fp.ballMaskT_labels_primaries l s mb G j p d ha hv⟩, rfl⟩
     have! hmem : columnL2Restriction cU hmU
         (colRelabel (bf.rv fp.Mc s) (fp.gBall l s mb G j u z)) ∈ M := by
       rw [← colRelabel_restrict]
@@ -2349,7 +2349,7 @@ theorem gBall_cell_rep (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudge
     obtain ⟨cS, hcS⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp hmem
     refine ⟨fun Φ => if h : Φ ∈ S then cS ⟨Φ, h⟩ else 0, ?_⟩
     rw [← hcS, ← Finset.sum_coe_sort S]
-    exact Finset.sum_congr rfl fun Φ _ => by simp [Φ.2]
+    exact Finset.sum_congr rfl fun Φ _ => by simp [Φ.property]
 
 open Classical in
 /-- The same representation for the basic coarse output `Z_{l,G,u}` (blueprint lines 1859, 1967). -/
@@ -2685,7 +2685,7 @@ theorem exists_mainModeSystem (κ : LocalKernelClass) (c₀ : ℕ) :
       (l : Fin 4) (s : List (CatCol bf.Vtx))
       (_hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
         e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-      (_htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx)
+      (_htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx)
       {G : bf.Grp} {j : ℕ} {ρ₀ : Fin fp.K.d0} {z : bf.Vtx} {g : ℤ} (_hG : G.2.1 = some (ρ₀, z, g))
       (_hg : 0 ≤ g) (_hHed : 2 ≤ fp.Hed) {dB : ℕ} (_hdim : ∀ w : bf.Vtx, (bf.vtag w).dim ≤ dB)
       (_hC : ∀ (w : bf.Vtx) a c, (rationalHeight ((bf.vtag w).C a c) : ℝ) ≤ fp.Hed)

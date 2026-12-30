@@ -67,7 +67,7 @@ lemma R_A (hU : Uniformization) {y : ℂ} (hy : y ∈ Hr) : G.D.R 1 (G.A y) = G.
   have hF : ∀ y ∈ Hr, (ArmLoop.f G.c)^[G.n] (G.pr (G.D.R 1 (G.A y))) = G.β 1 (exp (-y)) :=
     fun y hy => by rw [G.pr_R _ (G.A_lt hy), G.A_pr hy]
   have hexp : ∀ y : ℂ, exp (-(y / 2)) ^ 2 = exp (-y) := fun y => by
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -117,7 +117,7 @@ lemma end_step (hU : Uniformization) {φ γ γ' s : ℝ} {m : ℤ} (hγ : 2 ^ G.
   have hgc : Continuous g := by fun_prop
   have hge : ∀ y, exp (g y) = exp y ^ 2 ^ G.n := fun y => by
     rw [hg]; simp only
-    rw [exp_sub, exp_int_mul_two_pi_mul_I, div_one, ← exp_nat_mul]; push_cast; rfl
+    rw [exp_sub, exp_int_mul_two_pi_mul_I, div_one, ← exp_natCast_mul]; push_cast; rfl
   have hg0 : ∀ t : ℂ, g (t / 2 ^ G.n + 2 * π * γ' * I) = t + 2 * π * γ * I := fun t =>
     by
     rw [hg]; simp only
@@ -264,7 +264,7 @@ lemma turns_in (hC : 1 ≤ C) {a : ℝ} (ha : 1 ≤ a) :
   have h4 : Pick.E u ≤ Real.exp X := by rw [← exp_dd_zero hu]; exact Real.exp_le_exp.2 hd
   have h5 : q ^ j * Real.exp X < 1 :=
     by
-    rw [show q ^ j = Real.exp (j * Real.log q) by rw [Real.exp_nat_mul, Real.exp_log hq0], ←
+    rw [show q ^ j = Real.exp (j * Real.log q) by rw [Real.exp_natCast_mul, Real.exp_log hq0], ←
       Real.exp_add, Real.exp_lt_one_iff]
     have h6 : 1 / -Real.log q * (X + 1) ≤ j :=
       (mul_le_mul_of_nonneg_right (le_max_right _ _) (by linarith)).trans hj

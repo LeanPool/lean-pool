@@ -80,7 +80,9 @@ theorem kuramotoVectorField_locallyLipschitz (K : ℝ) (N : ℕ) (W : Fin N → 
       simpa [ lipschitzOnWith_iff_norm_sub_le ] using fun x hx y hy =>
         le_trans ( hL x hx y hy )
           ( mul_le_mul_of_nonneg_right ( le_max_left _ _ ) ( norm_nonneg _ ) ) ⟩ ⟩;
-  grind +qlia
+  intro θ₀
+  obtain ⟨ε, hε, L, hL⟩ := h_lipschitz θ₀
+  exact ⟨ε, hε, L, hL⟩
 
 /-
 ODE existence for the Kuramoto system.

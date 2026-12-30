@@ -28,9 +28,9 @@ namespace FPPCurvature.Provider
 
 /-- The first coordinate of the slope vector is one, so its norm is positive. -/
 private theorem curve_slopeCost_pos (μ : PtNorm 1) (t : ℝ) : 0 < slopeCost μ t := by
-  apply lt_of_le_of_ne (apply_nonneg μ.1 _)
+  apply lt_of_le_of_ne (apply_nonneg μ.val _)
   intro h
-  have hz := congrArg (fun p : Pt 1 => (WithLp.ofLp p).1) (μ.2 _ h.symm)
+  have hz := congrArg (fun p : Pt 1 => (WithLp.ofLp p).1) (μ.property _ h.symm)
   exact one_ne_zero hz
 
 /-- **A-P4** (the curvature sentence of `th:main`): in the chart `t ↦ (1, t) / g(t)`, `|t| ≤ 1`,

@@ -36,7 +36,7 @@ theorem measure_all_bad_natural_sites_le_real_power
     (hSeparatedIndep : ∀ T : Finset (ℕ × ℕ),
       (∀ u ∈ T, ∀ v ∈ T, u ≠ v →
         k < Nat.dist u.1 v.1 ∨ k < Nat.dist u.2 v.2) →
-      iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.1) P)
+      iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.val) P)
     (S : Finset (ℕ × ℕ)) (hm : m ≤ 8 * S.card) :
     P.real {ω : Ω | ∀ v ∈ S, ω ∉ G v} ≤
       Real.rpow ζ ((m : ℝ) / (8 * (((2 * k + 1) ^ 2 : ℕ) : ℝ))) := by

@@ -200,7 +200,7 @@ theorem IsConservative.killedProcess_map_exitTime (hUV : U ⊆ V) (hU : IsOpen U
     (IsConservative.killedProcess P hP V hV (Set.inclusion hUV x)).map
         (LifetimePath.exitTime (Subtype.val ⁻¹' U : Set V)) =
       (IsConservative.killedProcess P hP U hU x).map LifetimePath.lifetime := by
-  have hW : IsOpen (Subtype.val ⁻¹' U : Set V) := hU.preimage continuous_subtype_val
+  have hW : IsOpen (Subtype.val ⁻¹' U : Set V) := hU.preimage continuous_subtypeVal
   have hfun : LifetimePath.exitTime (Subtype.val ⁻¹' U : Set V) ∘
       ContinuousPath.killAtExit V = ContinuousPath.exitTime U :=
     funext fun omega ↦ ContinuousPath.lifetimePath_exitTime_killAtExit hUV omega
@@ -220,7 +220,7 @@ theorem IsConservative.killedProcess_map_killedCoordinates (hUV : U ⊆ V) (hU :
       (IsConservative.killedProcess P hP U hU x).map
         (fun omega ↦ fun i ↦
           Sum.map (Set.inclusion hUV) id (LifetimePath.coordinate (tau i) omega)) := by
-  have hW : IsOpen (Subtype.val ⁻¹' U : Set V) := hU.preimage continuous_subtype_val
+  have hW : IsOpen (Subtype.val ⁻¹' U : Set V) := hU.preimage continuous_subtypeVal
   have hm1 : Measurable fun eta : LifetimePath V ↦ fun i ↦
       LifetimePath.killedCoordinate (Subtype.val ⁻¹' U : Set V) (tau i) eta :=
     Measurable.of_eval fun i ↦

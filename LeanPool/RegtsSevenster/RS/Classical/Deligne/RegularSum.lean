@@ -200,8 +200,8 @@ theorem eval_hSub_univ {k : ℕ} (x : Fin k → ℂ) (m : ℕ) :
     (fun w _ => fun i _ => Finset.mem_univ i)]
   rw [map_sum]
   refine Finset.sum_congr rfl fun w _ => ?_
-  rw [show (eval x) (w.1.map X).prod =
-    ((w.1.map X).map (eval x)).prod from
+  rw [show (eval x) (w.val.map X).prod =
+    ((w.val.map X).map (eval x)).prod from
       (map_multiset_prod (eval x) _)]
   rw [Multiset.map_map]
   congr 1
@@ -583,9 +583,9 @@ theorem cycExp_eq_iff {n : ℕ} (π π' : Equiv.Perm (Fin n)) :
             have := Equiv.Perm.two_le_of_mem_cycleType hmem
             omega)]
       · have happ := congrArg (fun f : ℕ →₀ ℕ => f c) h
-        simp only [cycExp, Finsupp.add_apply,
+        simp only [cycExp, _root_.add_apply,
           Multiset.toFinsupp_apply, Finsupp.single_apply] at happ
-        simp only [ite_eq_right (fun h1 : (1 : ℕ) = c => hc h1.symm),
+        simp only [ite_eq_right (fun h1 : c = (1 : ℕ) => hc h1),
           add_zero] at happ
         exact happ
     exact Multiset.ext.mpr hcount
@@ -620,15 +620,15 @@ theorem classFun_eq_zero_of_cycleProd {n : ℕ}
   rw [Finset.sum_congr rfl (fun π _ => coeff_monomial
     (cycExp π₀) (cycExp π) (δ π))] at hcoeff
   rw [Finset.sum_congr rfl (fun π _ => show
-      (if cycExp π = cycExp π₀ then δ π else 0) =
+      (if cycExp π₀ = cycExp π then δ π else 0) =
       (if cycExp π = cycExp π₀ then δ π₀ else 0) from by
     by_cases hπ : cycExp π = cycExp π₀
-    · rw [ite_eq_left hπ, ite_eq_left hπ]
+    · rw [ite_eq_left hπ.symm, ite_eq_left hπ]
       have hct := (cycExp_eq_iff π π₀).mp hπ
       obtain ⟨c, hc⟩ := isConj_iff.mp
         (Equiv.Perm.isConj_of_cycleType_eq hct.symm)
       rw [← hc, hconj]
-    · rw [ite_eq_right hπ, ite_eq_right hπ])] at hcoeff
+    · rw [ite_eq_right (Ne.symm hπ), ite_eq_right hπ])] at hcoeff
   rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul] at hcoeff
   have hmem : π₀ ∈ Finset.univ.filter
       (fun π : Equiv.Perm (Fin n) => cycExp π = cycExp π₀) :=
@@ -890,8 +890,8 @@ noncomputable def fullPartition {n : ℕ} (π : Equiv.Perm (Fin n)) :
   parts_sum := by
     rw [Multiset.sum_add, Equiv.Perm.sum_cycleType,
       Multiset.sum_replicate, smul_eq_mul, mul_one]
-    have hle : π.support.card ≤ n := by
-      have hcard := Finset.card_le_univ π.support
+    have hle : π.supportFinset.card ≤ n := by
+      have hcard := Finset.card_le_univ π.supportFinset
       rwa [Fintype.card_fin] at hcard
     omega
 
@@ -974,8 +974,8 @@ theorem one_eq_classElem_ite (n : ℕ) :
     MonoidAlgebra.single 1 1 from MonoidAlgebra.one_def]
   rw [show (MonoidAlgebra.single (1 : Equiv.Perm (Fin n))
       (1 : ℂ)).coeff k =
-    (if (1 : Equiv.Perm (Fin n)) = k then (1 : ℂ) else 0) from
-      Finsupp.single_apply]
+    (if (1 : Equiv.Perm (Fin n)) = k then (1 : ℂ) else 0) from by
+      simp [Finsupp.single_apply, eq_comm]]
   by_cases hk : k = 1
   · subst hk
     rw [ite_eq_left rfl]
@@ -1149,7 +1149,7 @@ theorem SchurPackage.sum_dim_sq_eq (P : SchurPackage.{u}) (n : ℕ) :
   rw [show (∑ μ : Shape n, Shape.e P μ).coeff 1 =
       ∑ μ : Shape n, (Shape.e P μ).coeff 1 from by
     rw [MonoidAlgebra.coeff_sum]
-    exact Finsupp.finsetSum_apply _ _ _] at hsum
+    exact _root_.sum_apply _ _ _] at hsum
   rw [show ((1 : SymGroupAlgebra n)).coeff 1 = 1 from by
     rw [show (1 : SymGroupAlgebra n) =
       MonoidAlgebra.single 1 1 from MonoidAlgebra.one_def]

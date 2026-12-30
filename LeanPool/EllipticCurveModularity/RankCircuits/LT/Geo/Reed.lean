@@ -96,7 +96,7 @@ theorem mem {x} : x ∈ p.torus ↔ Commute x p.mat := Iff.rfl
 
 instance : CommGroup p.torus :=
   { (inferInstance : Group p.torus) with
-    mul_comm := fun x y => Subtype.ext (p.commute x.2 y.2).eq }
+    mul_comm := fun x y => Subtype.ext (p.commute x.property y.property).eq }
 
 /-- The homomorphism from the torus into `GL2 S` induced by a ring homomorphism `j`. -/
 def inc (j : R →+* S) : p.torus →* GL2 S :=

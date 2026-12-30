@@ -1,6 +1,7 @@
 /* Lean Pool exposition — per-project dependency-graph viewer.
    Vanilla JS, Canvas 2D. Loaded by p/<Project>/index.html, which carries the
-   project slug in <body data-slug>. Fetches ../../data/projects/<slug>.json.
+   project slug in <body data-slug>. Fetches
+   ../../data/projects/<slug>.json.gz.
    Hash routing: #d<id> selects declaration <id>, #cone=<id> shows its
    dependency cone. */
 (() => {
@@ -1407,17 +1408,20 @@
 
   function loadShard() {
     showMessage('Loading…');
-    fetch('../../data/projects/' + encodeURIComponent(slug) + '.json')
+    fetch('../../data/projects/' + encodeURIComponent(slug) + '.json.gz')
       .then((response) => {
         if (!response.ok) throw new Error('HTTP ' + response.status);
-        return response.json();
+        // GitHub Pages sends a .gz file without a Content-Encoding, so the
+        // browser does not decompress it.
+        const json = response.body.pipeThrough(new DecompressionStream('gzip'));
+        return new Response(json).json();
       })
       .then((json) => {
         initData(json);
       })
       .catch((error) => {
         showMessage('Could not load the dependency graph for “' + slug
-          + '” — data/projects/' + slug + '.json failed to load ('
+          + '” — data/projects/' + slug + '.json.gz failed to load ('
           + error.message + ').');
       });
   }

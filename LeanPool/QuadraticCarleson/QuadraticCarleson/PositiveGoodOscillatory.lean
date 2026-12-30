@@ -71,8 +71,9 @@ theorem allHeightMajorant_eLpNorm_le {b : ℝ → ℂ} (hb : MemLp b 2) :
     (fun r ↦ measurable_paperFixedHeightQuadraticMaximal r hb)).trans hs
 
 theorem memLp_allHeightMajorant {b : ℝ → ℂ} (hb : MemLp b 2) :
-    MemLp (allHeightMajorant b) 2 :=
-  (allHeightMajorant_eLpNorm_le hb).trans_lt
+    MemLp (allHeightMajorant b) (2 : ℝ≥0∞) :=
+  (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)).mpr <|
+    (allHeightMajorant_eLpNorm_le hb).trans_lt
     (ENNReal.mul_lt_top allHeightL2Constant_lt_top hb.eLpNorm_lt_top)
 
 theorem paperOscillatoryMaximal_le_majorant (b : ℝ → ℂ) (x : ℝ) :
@@ -83,7 +84,7 @@ theorem paperOscillatoryMaximal_le_majorant (b : ℝ → ℂ) (x : ℝ) :
   apply tsum_le_tsum
   intro r
   exact le_iSup (fun μ : {μ : ℝ // μ ≠ 0} ↦ ‖∫ t, b (x - t) *
-    (dyadicPsi (oscillatoryScaleIndex μ.1 r μ.2) t : ℂ) * phase (μ.1 * t ^ 2)‖ₑ) lam
+    (dyadicPsi (oscillatoryScaleIndex μ.val r μ.property) t : ℂ) * phase (μ.val * t ^ 2)‖ₑ) lam
 
 /-- The complete oscillatory series is continuous for each fixed nonzero modulation. -/
 theorem continuous_paperOscillatoryAction (lam : ℝ) (hlam : lam ≠ 0)
@@ -119,8 +120,8 @@ theorem paperOscillatoryMaximal_eLpNorm_le {b : ℝ → ℂ} (hb : MemLp b 2) :
 /-- One null set works simultaneously for every nonzero real modulation. -/
 theorem ae_summable_norm_oscillatoryIntegrals {b : ℝ → ℂ} (hb : MemLp b 2) :
     ∀ᵐ x, ∀ lam : {lam : ℝ // lam ≠ 0}, Summable (fun r : ℕ ↦
-      ‖∫ t, b (x - t) * (dyadicPsi (oscillatoryScaleIndex lam.1 r lam.2) t : ℂ) *
-        phase (lam.1 * t ^ 2)‖) := by
+      ‖∫ t, b (x - t) * (dyadicPsi (oscillatoryScaleIndex lam.val r lam.property) t : ℂ) *
+        phase (lam.val * t ^ 2)‖) := by
   filter_upwards [ae_summable_norm_highHeightIntegrals 0 hb] with x hx
   intro lam
   apply (summable_nat_add_iff 1).mp
@@ -155,7 +156,8 @@ theorem paperLacunaryOscillatoryMaximal_le_full (b : ℝ → ℂ) (x : ℝ) :
     paperLacunaryOscillatoryMaximal b x ≤ paperOscillatoryMaximal b x := by
   apply iSup_le
   intro m
-  exact le_iSup (fun lam : {lam : ℝ // lam ≠ 0} ↦ ‖paperOscillatoryAction lam.1 lam.2 b x‖ₑ)
+  exact le_iSup (fun lam : {lam : ℝ // lam ≠ 0} ↦ ‖paperOscillatoryAction lam.val lam.property b
+      x‖ₑ)
     ⟨dyadicModulation m, (dyadicModulation_pos m).ne'⟩
 
 /-- The dyadic modulation supremum of the continuous oscillatory series is measurable. -/

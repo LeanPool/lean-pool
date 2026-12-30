@@ -45,8 +45,8 @@ theorem oneParticleSpatialTranslation_symm (m : ℝ) (a : EuclideanSpace ℝ (Fi
 
 theorem spatialTestTranslate_support_subset {a : EuclideanSpace ℝ (Fin 3)}
     {U V : Set (EuclideanSpace ℝ (Fin 3))} (hUV : ∀ x ∈ U, x + a ∈ V)
-    (f : SpatialTestFunction) (hf : tsupport f.1 ⊆ U) :
-    tsupport (spatialTestTranslate a f).1 ⊆ V := by
+    (f : SpatialTestFunction) (hf : tsupport f.val ⊆ U) :
+    tsupport (spatialTestTranslate a f).val ⊆ V := by
   rw [tsupport_spatialTestTranslate]
   intro x hx
   have h := hUV (x - a) (hf hx)
@@ -60,13 +60,13 @@ theorem oneParticleSpatialTranslation_mem_sourceRealSpace {m : ℝ} (hm : 0 < m)
   have hs : Set.range (sourceTestMap hm U) ⊆
       (oneParticleSpatialTranslation m a) ⁻¹' (sourceRealSpace hm V : Set _) := by
     rintro _ ⟨u, rfl⟩
-    let v : SourceTestSpace hm V := ⟨timeZeroTranslate a u.1,
-      spatialTestTranslate_support_subset hUV u.1.1 u.2.1,
-      spatialTestTranslate_support_subset hUV u.1.2 u.2.2⟩
+    let v : SourceTestSpace hm V := ⟨timeZeroTranslate a u.val,
+      spatialTestTranslate_support_subset hUV u.val.1 u.property.1,
+      spatialTestTranslate_support_subset hUV u.val.2 u.property.2⟩
     refine ⟨(v : SourceHilbert hm V), ?_⟩
     change sourceEmbedding hm V (v : SourceHilbert hm V) = _
     rw [sourceEmbedding_coe]
-    exact timeZeroL2_translate hm a u.1
+    exact timeZeroL2_translate hm a u.val
   have hc := closure_minimal hs
     ((sourceRealSpace hm V).isClosed.preimage (oneParticleSpatialTranslation m a).continuous)
   change ψ ∈ Set.range (sourceEmbedding hm U) at hψ

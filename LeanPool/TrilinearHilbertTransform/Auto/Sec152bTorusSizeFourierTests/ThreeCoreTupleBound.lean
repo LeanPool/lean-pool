@@ -342,14 +342,14 @@ theorem three_core_tuple_bound {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid
     (a : Fin 4 → ℝ)
     {xs : ℝ} (hxs : xs ∈ dyadicGridCell A.G I.1 I.2)
     (hform : ∀ j, j ≠ l → ∀ y ∈ dyadicGridCell A.G I.1 I.2,
-      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 * (D.Ms j G).wave x.1 y -
+      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val * (D.Ms j G).wave x.val y -
         (Real.fourierChar (((D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j G).ρ y) : ℂ) *
           (Real.fourierChar (a j * (y - xs)) : ℂ) *
           (D.Ms j G).torusG D.S (h - D.SP.Δ) xs (Fsel j)
-            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j)
+            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j)
             (fun i => (D.Ms j G).torusξ D.S (h - D.SP.Δ) i * (y - xs))‖ ≤
         (D.S.Dstar ^ 150)⁻¹ *
-          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖)
+          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖)
     (X : ColumnL2 (bf.Lab ⊕ Fin fp.Mc))
     (Aw Iw : ℕ) (hAw : 1 ≤ Aw) (hIw : D.U0 ≤ 2 ^ (Iw + 1)) :
     ‖fp.Λc I (Function.update (fun j => D.compSub j G I
@@ -587,18 +587,18 @@ open Classical in
 /-- The modes of a core component are core. -/
 theorem isCoreAt_of_mem_coreComps {b : ℤ} {J : ℤ × ℤ} {K : Finset Ms.Md}
     (hK : K ∈ Ms.coreComps S hA SP b J) {z : Ms.alive (ancAt Gd J (b - 4 * S.K))}
-    (hz : z.1 ∈ K) : Ms.IsCoreAt S hA SP b J z.1 := by
+    (hz : z.val ∈ K) : Ms.IsCoreAt S hA SP b J z.val := by
   obtain ⟨x, rfl, hx⟩ := Ms.coreComps_rep S hA SP hK
   obtain ⟨y, hy, hyz⟩ := Finset.mem_map.mp hz
   have : y = z := Subtype.val_injective hyz
   subst this
-  exact ⟨y.2, ((Ms.blockComps S hA b J).core_iff_of_minimal_pre SP.Δ (Ms.goodP S SP b) SP.Jst
+  exact ⟨y.property, ((Ms.blockComps S hA b J).core_iff_of_minimal_pre SP.Δ (Ms.goodP S SP b) SP.Jst
     SP.δs hy).mp hx⟩
 
 open Classical in
 /-- A minimal component lies in the minimal CURRENT component of any of its modes. -/
 theorem subset_F_zero_of_mem {b : ℤ} {J : ℤ × ℤ} {K : Finset Ms.Md}
-    (hK : K ∈ Ms.allComps S hA b J) {y : Ms.alive (ancAt Gd J (b - 4 * S.K))} (hy : y.1 ∈ K) :
+    (hK : K ∈ Ms.allComps S hA b J) {y : Ms.alive (ancAt Gd J (b - 4 * S.K))} (hy : y.val ∈ K) :
     K ⊆ ((Ms.blockComps S hA b J).F 0 y).map ⟨Subtype.val, Subtype.val_injective⟩ := by
   set C := Ms.blockComps S hA b J
   obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp hK
@@ -621,7 +621,7 @@ theorem compClass_zero_of_subset {b : ℤ} {J : ℤ × ℤ} {K : Finset Ms.Md}
       ((Ms.blockComps S hA b J).F 0 y).map ⟨Subtype.val, Subtype.val_injective⟩ := by
   set C := Ms.blockComps S hA b J
   obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp hK
-  have hx : x.1 ∈ (C.E 0 x).map ⟨Subtype.val, Subtype.val_injective⟩ :=
+  have hx : x.val ∈ (C.E 0 x).map ⟨Subtype.val, Subtype.val_injective⟩ :=
     Finset.mem_map_of_mem _ (C.E_self 0 x)
   obtain ⟨x', hx', hxx'⟩ := Finset.mem_map.mp (hKU hx)
   have : x' = x := Subtype.val_injective hxx'
@@ -636,7 +636,7 @@ sum of the summands of `eq:component-size` over the minimal CURRENT components s
 theorem selComps_sum_le_filter {b : ℤ} {J : ℤ × ℤ} (I : ℤ × ℤ) {h : ℕ}
     {x : Ms.alive (ancAt Gd J (b - 4 * S.K))} (F : Finset (Ms.alive (ancAt Gd J (b - 4 * S.K))))
     (P : Finset Ms.Md → Prop) [DecidablePred P] (hFh : ∀ y ∈ F, y ∈ (Ms.blockComps S hA b J).F h x)
-    (hunit : ∀ y ∈ F, ∀ z ∈ (Ms.blockComps S hA b J).F 0 y, z ∈ F ↔ Ms.IsCoreAt S hA SP b J z.1)
+    (hunit : ∀ y ∈ F, ∀ z ∈ (Ms.blockComps S hA b J).F 0 y, z ∈ F ↔ Ms.IsCoreAt S hA SP b J z.val)
     (hP : ∀ y ∈ F, P (((Ms.blockComps S hA b J).F 0 y).map ⟨Subtype.val, Subtype.val_injective⟩))
     (c : Ms.Md → ℂ) :
     ∑ E ∈ Ms.selComps S hA b J F,
@@ -715,7 +715,7 @@ of its masked components. -/
 noncomputable def maskSel (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4) {n : ℕ} (asg : Fin n → Fin 4)
     (w : Fin n → ℕ) (h : ℕ) (F : Finset (D.Ms j G).Md) :
     Finset ((D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))) :=
-  Finset.univ.filter fun x => ∃ K ∈ D.maskComps G I j asg w h F, x.1 ∈ K
+  Finset.univ.filter fun x => ∃ K ∈ D.maskComps G I j asg w h F, x.val ∈ K
 
 open Classical in
 /-- The goodness at a height `t` of a minimal CURRENT component `U` of a core role: every core
@@ -745,13 +745,13 @@ def TorusFormAt (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4) (h' : ℕ) (xs : ℝ)
     (a : (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))) : Prop :=
   (∀ x ∈ F, ∀ i, |(n x i : ℝ)| ≤ D.S.Dstar * D.S.Eh h') ∧
     ∀ y ∈ dyadicGridCell A.G I.1 I.2,
-      ‖∑ x ∈ F, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 * (D.Ms j G).wave x.1 y -
+      ‖∑ x ∈ F, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val * (D.Ms j G).wave x.val y -
         (Real.fourierChar (((D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j G).ρ y) : ℂ) *
-          (Real.fourierChar ((D.Ms j G).slope a.1 xs * (y - xs)) : ℂ) *
+          (Real.fourierChar ((D.Ms j G).slope a.val xs * (y - xs)) : ℂ) *
           (D.Ms j G).torusG D.S h' xs F
-            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) n
+            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) n
             (fun i => (D.Ms j G).torusξ D.S h' i * (y - xs))‖ ≤
-        (D.S.Dstar ^ 150)⁻¹ * ∑ x ∈ F, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖
+        (D.S.Dstar ^ 150)⁻¹ * ∑ x ∈ F, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖
 
 open Classical in
 /-- Blueprint lines 2466-2467 and 2569 for the masked selection: the selected modes of a core role
@@ -768,10 +768,10 @@ theorem maskSel_units (hstab : D.Stab) (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4)
     ∀ y ∈ D.maskSel G I j asg w h (D.finCls G I j h m),
       ∀ z ∈ ((D.Ms j G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)).F 0 y,
         z ∈ D.maskSel G I j asg w h (D.finCls G I j h m) ↔
-          (D.Ms j G).IsCoreAt D.S D.hA D.SP (A.blkStart D.S.K I.1) (D.preAt I) z.1 := by
+          (D.Ms j G).IsCoreAt D.S D.hA D.SP (A.blkStart D.S.K I.1) (D.preAt I) z.val := by
   set C := (D.Ms j G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I) with hC
   have hsel : ∀ y ∈ D.maskSel G I j asg w h (D.finCls G I j h m),
-      ∃ K ∈ D.maskComps G I j asg w h (D.finCls G I j h m), y.1 ∈ K :=
+      ∃ K ∈ D.maskComps G I j asg w h (D.finCls G I j h m), y.val ∈ K :=
     fun y hy => (Finset.mem_filter.mp hy).2
   refine ⟨fun y hy => ?_, fun y hy z hz => ?_⟩
   · obtain ⟨K, hK, hyK⟩ := hsel y hy
@@ -970,7 +970,7 @@ open Classical in
 noncomputable def clsUnits (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4) (F : Finset (D.Ms j G).Md) :
     Finset (Finset (D.Ms j G).Md) :=
   (Finset.univ.filter fun y : (D.Ms j G).alive (ancAt A.G (D.preAt I)
-      (A.blkStart D.S.K I.1 - 4 * D.S.K)) => y.1 ∈ F).image fun y =>
+      (A.blkStart D.S.K I.1 - 4 * D.S.K)) => y.val ∈ F).image fun y =>
     (((D.Ms j G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)).F 0 y).map
       ⟨Subtype.val, Subtype.val_injective⟩
 
@@ -1058,7 +1058,7 @@ theorem maskSel_torus_form_of (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4) {h : ℕ
   have hb := blkStart_bounds D.hK I.1 (A := A)
   obtain ⟨ns, hn, hform⟩ := (D.Ms j G).cell_torus_form D.S D.hA (b := A.blkStart D.S.K I.1)
     (J := D.preAt I) rfl (D.subset_preAt I) hb.1 a (D.maskSel G I j asg w h F)
-    (fun x hx => hF x hx) (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) hxs hQ hD
+    (fun x hx => hF x hx) (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) hxs hQ hD
     hcard hΛ hK
   refine ⟨ns, fun x hx i => (hn x hx i).trans ?_, hform⟩
   have hE : 0 ≤ D.S.Eh (h - D.SP.Δ) := by
@@ -1203,7 +1203,7 @@ def AnchorOK (G : bf.Grp) (I : ℤ × ℤ)
       (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))) : Prop :=
   ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs, ∀ j, ∀ K ∈ D.compsAt j G I,
     (D.Ms j G).compGood D.S D.hA D.SP (A.blkStart D.S.K I.1) (D.preAt I) h K →
-    ∀ x : (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)), x.1 ∈ K →
+    ∀ x : (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)), x.val ∈ K →
       x ∈ ((D.Ms j G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)).E (h - D.SP.Δ)
         (anc h j ((D.Ms j G).compClass D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I) h K))
 
@@ -1831,7 +1831,7 @@ def AnchorOKAt (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4)
       (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))) : Prop :=
   ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs, ∀ K ∈ D.compsAt j G I,
     (D.Ms j G).compGood D.S D.hA D.SP (A.blkStart D.S.K I.1) (D.preAt I) h K →
-    ∀ x : (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)), x.1 ∈ K →
+    ∀ x : (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)), x.val ∈ K →
       x ∈ ((D.Ms j G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)).E (h - D.SP.Δ)
         (anc h ((D.Ms j G).compClass D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I) h K))
 
@@ -1859,7 +1859,7 @@ noncomputable def slopes3 (G : bf.Grp) (I : ℤ × ℤ) (xs : ℝ) (l : Fin 4)
     (anc : ℕ → ∀ j, j ≠ l → Finset (D.Ms j G).Md →
       (D.Ms j G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K))) (h : ℕ)
     (p : ∀ j, Finset (D.Ms j G).Md) : Fin 4 → ℝ :=
-  fun j => if hj : j = l then 0 else (D.Ms j G).slope (anc h j hj (p j)).1 xs
+  fun j => if hj : j = l then 0 else (D.Ms j G).slope (anc h j hj (p j)).val xs
 
 
 

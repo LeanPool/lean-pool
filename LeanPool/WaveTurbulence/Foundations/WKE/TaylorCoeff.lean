@@ -129,14 +129,14 @@ theorem multBound_collisionOpSchwartz (hd : 2 ≤ d) {R W : ℕ} {s₀ Y : ℝ}
 /-- The time-Taylor coefficients of the solution of (WKE) with data `φ₀`. -/
 @[expose] noncomputable def taylorCoeff (hd : 2 ≤ d) (φ₀ : 𝓢(Mom d, ℝ)) : ℕ → 𝓢(Mom d, ℝ)
   | 0 => φ₀
-  | n + 1 => ((n : ℝ) + 1)⁻¹ • ∑ p ∈ (antidiagonal n).attach, ∑ q ∈ (antidiagonal p.1.2).attach,
-      collisionOpSchwartz hd (taylorCoeff hd φ₀ p.1.1) (taylorCoeff hd φ₀ q.1.1)
-        (taylorCoeff hd φ₀ q.1.2)
+  | n + 1 => ((n : ℝ) + 1)⁻¹ • ∑ p ∈ (antidiagonal n).attach, ∑ q ∈ (antidiagonal p.val.2).attach,
+      collisionOpSchwartz hd (taylorCoeff hd φ₀ p.val.1) (taylorCoeff hd φ₀ q.val.1)
+        (taylorCoeff hd φ₀ q.val.2)
   decreasing_by
     all_goals
       first
-      | (have := mem_antidiagonal.mp p.2; omega)
-      | (have := mem_antidiagonal.mp p.2; have := mem_antidiagonal.mp q.2; omega)
+      | (have := mem_antidiagonal.mp p.property; omega)
+      | (have := mem_antidiagonal.mp p.property; have := mem_antidiagonal.mp q.property; omega)
 
 theorem taylorCoeff_zero (hd : 2 ≤ d) (φ₀ : 𝓢(Mom d, ℝ)) : taylorCoeff hd φ₀ 0 = φ₀ := by
   rw [taylorCoeff]
@@ -149,8 +149,8 @@ theorem taylorCoeff_succ (hd : 2 ≤ d) (φ₀ : 𝓢(Mom d, ℝ)) (n : ℕ) :
   congr 1
   rw [← Finset.sum_attach (antidiagonal n)]
   refine Finset.sum_congr rfl fun p _ => ?_
-  exact (Finset.sum_attach (antidiagonal p.1.2) (fun q =>
-    collisionOpSchwartz hd (taylorCoeff hd φ₀ p.1.1) (taylorCoeff hd φ₀ q.1)
+  exact (Finset.sum_attach (antidiagonal p.val.2) (fun q =>
+    collisionOpSchwartz hd (taylorCoeff hd φ₀ p.val.1) (taylorCoeff hd φ₀ q.1)
       (taylorCoeff hd φ₀ q.2)))
 
 /-! ### The scalar recursion -/

@@ -97,10 +97,7 @@ theorem two_mul_integral_relativeStarredDescendantOperatorNormSq_le
     Integrable
         (starredDescendantsAverageFluctuationOperatorNormSq B Cn Q j) P ∧
       2 * ∫ a, starredDescendantsAverageFluctuationOperatorNormSq B Cn Q j a ∂P ≤
-        2 * card ^ (2 : ℕ) *
-          (card *
-            ∑ alpha : BlockCoord d, card *
-              ∑ beta : BlockCoord d, 3 *
+        2 * card ^ (2 : ℕ) * (card * ∑ alpha : BlockCoord d, card * ∑ beta : BlockCoord d, 3 *
                 (probeRhs (fullBlockCoordinateProbe alpha) +
                   probeRhs (fullBlockPlusProbe alpha beta) +
                   probeRhs (fullBlockMinusProbe alpha beta))) := by
@@ -222,10 +219,7 @@ theorem two_mul_integral_relativeStarredDescendantOperatorNormSq_le
     refine Finset.sum_le_sum fun alpha _ => ?_
     refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
     refine Finset.sum_le_sum fun beta _ => ?_
-    exact mul_le_mul_of_nonneg_left
-      (add_le_add
-        (add_le_add
-          (hbd (fullBlockCoordinateProbe alpha))
+    exact mul_le_mul_of_nonneg_left (add_le_add (add_le_add (hbd (fullBlockCoordinateProbe alpha))
           (hbd (fullBlockPlusProbe alpha beta)))
         (hbd (fullBlockMinusProbe alpha beta)))
       (by norm_num)

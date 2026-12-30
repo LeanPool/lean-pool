@@ -55,14 +55,14 @@ lemma lipschitzWith_of_support {k : Set E} (hk : IsClosed k) {f : E → E}
     have hz0 : f z = 0 := not_ne_iff.mp fun hz' => hzi (h hz')
     rw [hzero y hy, ← hz0]
     exact (hf.dist_le_mul x hx z hzk).trans
-      (mul_le_mul_of_nonneg_left (Metric.mem_closedBall'.mp hz) C.2)
+      (mul_le_mul_of_nonneg_left (Metric.mem_closedBall'.mp hz) C.val_nonneg)
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
   by_cases hx : x ∈ k <;> by_cases hy : y ∈ k
   · exact hf.dist_le_mul x hx y hy
   · exact cross x hx y hy
   · rw [dist_comm, dist_comm x]; exact cross y hy x hx
   · rw [hzero x hx, hzero y hy, dist_self]
-    exact mul_nonneg C.2 dist_nonneg
+    exact mul_nonneg C.val_nonneg dist_nonneg
 
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
 variable (μ : Measure E) [μ.IsAddHaarMeasure]

@@ -78,12 +78,12 @@ lemma mem_CuspFormSubmodule (Γ : Subgroup SL(2, ℤ)) (k : ℤ) (f : ModularFor
   aesop
 
 instance (priority := 100) CuspFormSubmodule.funLike : FunLike (CuspFormSubmodule Γ k) ℍ ℂ where
-  coe f := f.1.toFun
+  coe f := f.val.toFun
   coe_injective f g h := by cases f; cases g; congr; exact DFunLike.ext' h
 
 instance (Γ : Subgroup SL(2, ℤ)) (k : ℤ) : CuspFormClass (CuspFormSubmodule Γ k) Γ k where
-  slash_action_eq f := f.1.slash_action_eq'
-  holo f := f.1.holo'
+  slash_action_eq f := f.val.slash_action_eq'
+  holo f := f.val.holo'
   zero_at_cusps := by
     rintro ⟨_, ⟨g, rfl⟩⟩ c hc
     exact g.zero_at_cusps' hc

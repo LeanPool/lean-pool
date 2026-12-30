@@ -193,7 +193,7 @@ def Closed.subalgebra (h : M.Closed) : Subalgebra L.int (X → L.K) where
   carrier := M.space
   add_mem' := M.space.add_mem
   mul_mem' := h.mul_mem
-  algebraMap_mem' a := M.const_mem a.val a.2
+  algebraMap_mem' a := M.const_mem a.val a.property
 
 open scoped Classical in
 /-- The subring for the determinant degree bound, given by `h.subalgebra.toSubring`. -/

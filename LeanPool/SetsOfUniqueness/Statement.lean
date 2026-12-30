@@ -27,7 +27,7 @@ abbrev 𝕋 : Type := AddCircle (2 * Real.pi)
 /-- The `N`-th symmetric partial sum `∑_{|n| ≤ N} c n * exp (i n x)` of the trigonometric series
 with the coefficients `c`. -/
 noncomputable def partialSum (c : ℤ → ℂ) (N : ℕ) (x : 𝕋) : ℂ :=
-  ∑ n ∈ Finset.Icc (-(N : ℤ)) N, c n * fourier n x
+  ∑ n ∈ Finset.Icc (-(N : ℤ)) N, c n * AddCircle.fourier n x
 
 /-- `P` is a *set of uniqueness*: a trigonometric series whose symmetric partial sums converge to
 `0` at every point outside `P` has only zero coefficients. -/

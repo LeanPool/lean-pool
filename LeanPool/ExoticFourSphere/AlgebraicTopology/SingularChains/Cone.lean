@@ -30,7 +30,7 @@ lemma mem_simplexSet (t : I) (x : DomainSimplex n) :
     (Fin.cons (t : ℝ) (fun i => (1-(t : ℝ))* x i) : Fin (n+2) → ℝ) ∈ simplexSet (Fin (n+2)) := by
  refine ⟨?_,?_⟩
  · intro i; induction i using Fin.cases with
-   | zero => exact t.2.1
+   | zero => exact t.property.1
    | succ i =>
      simp only [Fin.cons_succ]
      exact mul_nonneg (unitInterval.one_sub_nonneg t) (simplexSet.zero_le x _)
@@ -40,10 +40,10 @@ def coneMap (n) : C(I× DomainSimplex n, DomainSimplex (n + 1)) where
  toFun p := ⟨_, mem_simplexSet p.1 p.2⟩
  continuous_toFun := by
    apply Continuous.subtype_mk; apply Continuous.finCons
-   · exact continuous_subtype_val.comp continuous_fst
+   · exact continuous_subtypeVal.comp continuous_fst
    apply continuous_pi; intro i; refine Continuous.mul (continuous_const.sub
-     (continuous_subtype_val.comp continuous_fst)) ((continuous_apply i).comp ?_); exact
-     continuous_subtype_val.comp continuous_snd
+     (continuous_subtypeVal.comp continuous_fst)) ((continuous_apply i).comp ?_); exact
+     continuous_subtypeVal.comp continuous_snd
 lemma coneMap_zero_coord (t x) : coneMap n (t, x) 0 = (t : ℝ) := rfl
 lemma coneMap_succ_coord (t x j) : coneMap n (t, x) j.succ = (1-(t : ℝ))*x j
   := by change Fin.cons (t : ℝ) (α := fun _ => ℝ) (fun i => (1-(t : ℝ))*x i) j.succ = _; simp

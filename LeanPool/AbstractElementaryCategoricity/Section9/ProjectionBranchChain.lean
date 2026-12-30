@@ -44,13 +44,13 @@ variable {hμ : μ ∈ C.eligible} {hl : l ∈ C.eligible} {N : C.Object l hl}
 /-- `s` sits in `t` over `N`. -/
 def Le (s t : Over hμ N) : Prop :=
   ∃ f : SystemArrow K S (C.asSystem hμ s.1) (C.asSystem hμ t.1),
-    C.permitted (X := s.1) (Y := t.1) f ∧ SystemArrow.comp f t.2.1 = s.2.1
+    C.permitted (X := s.1) (Y := t.1) f ∧ SystemArrow.comp f t.2.val = s.2.val
 
 theorem arrow_eq (t : Over hμ N) {ν : Cardinal.{u}} {hν : ν ∈ C.eligible}
     {X : C.Object ν hν} (f f' : SystemArrow K S (C.asSystem hν X) (C.asSystem hμ t.1))
-    (h : SystemArrow.comp f t.2.1 = SystemArrow.comp f' t.2.1) : f = f' := by
+    (h : SystemArrow.comp f t.2.val = SystemArrow.comp f' t.2.val) : f = f' := by
   apply SystemArrow.ext; intro v; ext x
-  exact (t.2.1.onVertex v).injective (DFunLike.congr_fun (congrArg (fun e => e.onVertex v) h) x)
+  exact (t.2.val.onVertex v).injective (DFunLike.congr_fun (congrArg (fun e => e.onVertex v) h) x)
 
 theorem le_refl' (s : Over hμ N) : Le s s :=
   ⟨SystemArrow.refl _, C.structural_iso _ _ _ (C.isStructIso_refl _),
@@ -68,7 +68,7 @@ def lmap {s t : Over hμ N} (h : Le s t) :
 theorem lmap_arrow {s t : Over hμ N} (h : Le s t) : C.permitted (X := s.1) (Y := t.1) (lmap h) :=
   (Classical.choose_spec h).1
 
-theorem lmap_spec {s t : Over hμ N} (h : Le s t) : SystemArrow.comp (lmap h) t.2.1 = s.2.1 :=
+theorem lmap_spec {s t : Over hμ N} (h : Le s t) : SystemArrow.comp (lmap h) t.2.val = s.2.val :=
   (Classical.choose_spec h).2
 
 theorem lmap_trans {s t r : Over hμ N} (h1 : Le s t) (h2 : Le t r) (h3 : Le s r) :
@@ -76,7 +76,7 @@ theorem lmap_trans {s t r : Over hμ N} (h1 : Le s t) (h2 : Le t r) (h3 : Le s r
   arrow_eq r _ _ (by rw [General.WtRec.comp_assoc', lmap_spec, lmap_spec, lmap_spec])
 
 theorem lmap_apply {s t : Over hμ N} (h : Le s t) (v : S.Vertex) (x) :
-    t.2.1.onVertex v ((lmap h).onVertex v x) = s.2.1.onVertex v x :=
+    t.2.val.onVertex v ((lmap h).onVertex v x) = s.2.val.onVertex v x :=
   DFunLike.congr_fun (congrArg (fun e => e.onVertex v) (lmap_spec h)) x
 
 /-- The output of one limit step. -/
@@ -91,7 +91,7 @@ structure LimOut {ι : Type u} [LinearOrder ι] (cf : ι → Over hμ N)
   h : SystemArrow K S (C.asSystem hμ U) (C.asSystem hl N)
   hh : C.permitted (X := U) (Y := N) h
   cov : ∀ v (x : ((C.asSystem hμ U).obj v).carrier), ∃ i y, (u i).onVertex v y = x
-  fac : ∀ i, SystemArrow.comp (u i) h = (cf i).2.1
+  fac : ∀ i, SystemArrow.comp (u i) h = (cf i).2.val
 
 theorem limOut_nonempty (hC : IsWorkingPackage C) (hμl : μ ≤ l) {ι : Type u} [LinearOrder ι]
     [Nonempty ι] (hι : #ι ≤ μ) (cf : ι → Over hμ N) (hch : ∀ i j, i ≤ j → Le (cf i) (cf j)) :
@@ -116,7 +116,7 @@ theorem limOut_nonempty (hC : IsWorkingPackage C) (hμl : μ ≤ l) {ι : Type u
       _ = μ := mul_eq_self hμ0
   obtain ⟨U, u, hu, huc, hcovU, univ⟩ := General.general_54_directed_union C hC hμ ι
     (fun j => (cf j).1) (fun i j h => lmap (hch i j h)) (fun i j h => lmap_arrow _) hid htr hcov
-  obtain ⟨h, hh, hhc⟩ := univ hl N (fun i => (cf i).2.1) (fun i => (cf i).2.2)
+  obtain ⟨h, hh, hhc⟩ := univ hl N (fun i => (cf i).2.val) (fun i => (cf i).2.property)
     (fun i j hij => lmap_spec _) hμl
   exact ⟨⟨U, u, hu, h, hh, hcovU, hhc⟩⟩
 
@@ -158,7 +158,7 @@ theorem lim_cover (hC : IsWorkingPackage C) (hμl : μ ≤ l) (s0 : Over hμ N) 
     (hch : ∀ i j, i ≤ j → Le (cf i) (cf j)) (v : S.Vertex)
     (x : ((C.asSystem hμ t.1).obj v).carrier) :
     ∃ i y, ∀ f : SystemArrow K S (C.asSystem hμ (cf i).1) (C.asSystem hμ t.1),
-      SystemArrow.comp f t.2.1 = (cf i).2.1 → f.onVertex v y = x := by
+      SystemArrow.comp f t.2.val = (cf i).2.val → f.onVertex v y = x := by
   rw [limStage_eq hC hμl s0 k cf hne hι hch] at ht
   subst ht
   obtain ⟨i, y, hy⟩ := (limOutOf hC hμl k cf hne hι hch).cov v x
@@ -170,7 +170,7 @@ theorem lim_cover (hC : IsWorkingPackage C) (hμl : μ ≤ l) (s0 : Over hμ N) 
 /-- Same-object maps over `N` that factor the base map are vertexwise bijective. -/
 theorem bij_of_eq (s t : Over hμ N) (ht : t = s)
     (f : SystemArrow K S (C.asSystem hμ s.1) (C.asSystem hμ t.1))
-    (hf : SystemArrow.comp f t.2.1 = s.2.1) (v : S.Vertex) :
+    (hf : SystemArrow.comp f t.2.val = s.2.val) (v : S.Vertex) :
     Function.Bijective (f.onVertex v) := by
   subst ht
   rw [arrow_eq _ f (SystemArrow.refl _) (hf.trans (General.WtRec.comp_refl_left _).symm)]
@@ -230,7 +230,7 @@ def SuccHyp (N : C.Object l hl) : Prop :=
       (hf : C.permitted (X := s.1) (Y := Y) f) (b : P.Retained Y α)
       (h : SystemArrow K S (C.asSystem hμ Y) (C.asSystem hl N))
       (_hh : C.permitted (X := Y) (Y := N) h),
-      SystemArrow.comp f h = s.2.1 ∧ Good P T E i g hg f hf b
+      SystemArrow.comp f h = s.2.val ∧ Good P T E i g hg f hf b
 
 /-- The output of one successor step. -/
 structure SuccOut (s : Over hμ N) (i : I)
@@ -246,7 +246,7 @@ structure SuccOut (s : Over hμ N) (i : I)
   /-- The arrow comparing the new branch stage with the prescribed target. -/
   h : SystemArrow K S (C.asSystem hμ Y) (C.asSystem hl N)
   hh : C.permitted (X := Y) (Y := N) h
-  comp : SystemArrow.comp f h = s.2.1
+  comp : SystemArrow.comp f h = s.2.val
   good : Good P T E i g hg f hf b
 
 variable {T E} (hS : SuccHyp P T E N)
@@ -275,8 +275,8 @@ theorem succ_good (s : Over hμ N) (i : I)
     (g : SystemArrow K S (C.asSystem hμ X) (C.asSystem hμ s.1))
     (hg : C.permitted (X := X) (Y := s.1) g) (t : Over hμ N) (ht : t = succStage P hS s i g hg)
     (f : SystemArrow K S (C.asSystem hμ s.1) (C.asSystem hμ t.1))
-    (hf : C.permitted (X := s.1) (Y := t.1) f) (hfc : SystemArrow.comp f t.2.1 = s.2.1)
-    (b : P.Retained t.1 α) (hb : P.push t.2.1 b = markOf P hS s i g hg) :
+    (hf : C.permitted (X := s.1) (Y := t.1) f) (hfc : SystemArrow.comp f t.2.val = s.2.val)
+    (b : P.Retained t.1 α) (hb : P.push t.2.val b = markOf P hS s i g hg) :
     Good P T E i g hg f hf b := by
   subst ht
   have h1 : f = (succOut P hS s i g hg).f :=
@@ -288,7 +288,7 @@ theorem succ_good (s : Over hμ N) (i : I)
 theorem succ_val (s : Over hμ N) (i : I)
     (g : SystemArrow K S (C.asSystem hμ X) (C.asSystem hμ s.1))
     (hg : C.permitted (X := X) (Y := s.1) g) (t : Over hμ N) (ht : t = succStage P hS s i g hg)
-    (a : α) : ∃ y, t.2.1.onVertex _ y = (markOf P hS s i g hg a).2 := by
+    (a : α) : ∃ y, t.2.val.onVertex _ y = (markOf P hS s i g hg a).2 := by
   subst ht
   exact ⟨((succOut P hS s i g hg).b a).2, rfl⟩
 
@@ -377,7 +377,7 @@ theorem exists_covBy (i : I) : ∃ k : WithTop I, (i : WithTop I) ⋖ k ∧
     fun j h => not_lt.1 ((wellFounded_lt (α := WithTop I)).not_lt_min _ h)⟩
 
 theorem val_mem (i : I) (j : WithTop I) (h : (i : WithTop I) < j) (a : α) :
-    ∃ y, (c P hC hμl x0 hx0 hS j).2.1.onVertex _ y = (markN P hC hμl hI x0 hx0 hS i a).2 := by
+    ∃ y, (c P hC hμl x0 hx0 hS j).2.val.onVertex _ y = (markN P hC hμl hI x0 hx0 hS i a).2 := by
   obtain ⟨k1, hcov, hmin⟩ := exists_covBy i
   have hk1j := hmin j h
   obtain ⟨y, hy⟩ := succ_val P hS (c P hC hμl x0 hx0 hS i) i _ _ (c P hC hμl x0 hx0 hS k1)
@@ -392,7 +392,7 @@ def mark (i : I) (j : WithTop I) (h : (i : WithTop I) < j) : P.Retained (c P hC 
     Classical.choose (val_mem P hC hμl hI x0 hx0 hS i j h a)⟩
 
 theorem push_mark (i : I) (j : WithTop I) (h : (i : WithTop I) < j) :
-    P.push (c P hC hμl x0 hx0 hS j).2.1 (mark P hC hμl hI x0 hx0 hS i j h) =
+    P.push (c P hC hμl x0 hx0 hS j).2.val (mark P hC hμl hI x0 hx0 hS i j h) =
       markN P hC hμl hI x0 hx0 hS i := by
   funext a
   exact Sigma.ext rfl (heq_of_eq (Classical.choose_spec (val_mem P hC hμl hI x0 hx0 hS i j h a)))
@@ -400,7 +400,7 @@ theorem push_mark (i : I) (j : WithTop I) (h : (i : WithTop I) < j) :
 theorem mark_step (i : I) {j k : WithTop I} (hj : (i : WithTop I) < j) (hjk : j ≤ k) :
     P.push (lmap (c_le P hC hμl hI x0 hx0 hS j k hjk)) (mark P hC hμl hI x0 hx0 hS i j hj) =
       mark P hC hμl hI x0 hx0 hS i k (lt_of_lt_of_le hj hjk) := by
-  apply P.push_injective (c P hC hμl x0 hx0 hS k).2.1
+  apply P.push_injective (c P hC hμl x0 hx0 hS k).2.val
   rw [push_mark]
   funext a
   refine Sigma.ext rfl (heq_of_eq ?_)
@@ -424,7 +424,7 @@ theorem continuous (j : WithTop I) (hno : ∀ i, ¬ i ⋖ j) (hex : ∃ i, i < j
     ∃ i, ∃ h : i < j, ∃ y, (lmap (c_le P hC hμl hI x0 hx0 hS i j h.le)).onVertex v y = x := by
   have hk : ¬ IsMin j := not_isMin_iff.2 hex
   have hs : ¬ ∃ β, β ⋖ j := fun ⟨β, hβ⟩ => hno β hβ
-  obtain ⟨⟨i, hi⟩, y, hy⟩ := lim_cover hC hμl (s0 x0 hx0) j (fun j' => c P hC hμl x0 hx0 hS j'.1)
+  obtain ⟨⟨i, hi⟩, y, hy⟩ := lim_cover hC hμl (s0 x0 hx0) j (fun j' => c P hC hμl x0 hx0 hS j'.val)
     (c P hC hμl x0 hx0 hS j)
     (infra_78_engine_lim_eq (s0 x0 hx0) () (fun _ _ => ()) (sopF P x0 hx0 hS)
       (lopF hC hμl x0 hx0) hk hs).1

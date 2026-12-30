@@ -65,7 +65,7 @@ private theorem vectorSpectralMeasure_exp_integral {H : Type*} [NormedAddCommGro
       (inner ℂ u (resolventCfcEvolution R t u)).re := by
     let φ : C_c(spectrum ℝ R, ℝ) :=
       ⟨⟨fun r => resolventEvolutionMultiplier (t : ℝ) r.val,
-        (resolventEvolutionMultiplier_continuous _).comp continuous_subtype_val⟩,
+        (resolventEvolutionMultiplier_continuous _).comp continuous_subtypeVal⟩,
         HasCompactSupport.of_compactSpace _⟩
     have h := integral_vectorSpectralMeasure R hR u φ
     have hc : (cfcHom hR) φ.toContinuousMap = resolventCfcEvolution R t := by
@@ -73,12 +73,12 @@ private theorem vectorSpectralMeasure_exp_integral {H : Type*} [NormedAddCommGro
       exact (cfc_apply _ R hR (resolventEvolutionMultiplier_continuous _).continuousOn).symm
     rw [hc] at h
     exact h
-  rw [Measure.map_map measurable_inverseResolventSpectralCoordinate measurable_subtype_coe]
+  rw [Measure.map_map measurable_inverseResolventSpectralCoordinate measurable_subtypeVal]
   have hf : AEStronglyMeasurable (fun lam : ℝ => Real.exp ((t : ℝ)*lam))
       (Measure.map (inverseResolventSpectralCoordinate ∘ Subtype.val) μ) :=
     (show Continuous (fun lam : ℝ => Real.exp ((t : ℝ)*lam)) by fun_prop).aestronglyMeasurable
   rw [integral_map (measurable_inverseResolventSpectralCoordinate.comp
-      measurable_subtype_coe).aemeasurable hf]
+      measurable_subtypeVal).aemeasurable hf]
   change (∫ r : spectrum ℝ R, Real.exp ((t : ℝ)*inverseResolventSpectralCoordinate r.val) ∂μ) = _
   rw [← hmult]
   apply integral_congr_ae

@@ -28,7 +28,7 @@ theorem tendsto_spaced_doob_compact {n : ℕ} (s : ℝ≥0) (hs : 0 < s)
         brownianChamberEntranceWindow n a q) :
     let P : {ε : ℝ // 0 < ε} → ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) := fun ε =>
       (⟨brownianChamberDoobPathLaw s
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩,
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩,
         ⟨brownianChamberDoobPathLaw_mass s _⟩⟩ :
           ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)))
     Tendsto P

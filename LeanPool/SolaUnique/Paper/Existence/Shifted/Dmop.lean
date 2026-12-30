@@ -100,7 +100,8 @@ theorem lem_shifted.dmop (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (Λ : ℝ) :
       exact (hcont.comp (continuous_const.add continuous_id)).sub continuous_const
   have hκ : MemLp κ (ENNReal.ofReal (p / (p - 1))) ρ := by
     let : IsFiniteMeasure ρ := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
-    have hpow := (Lp.memLp u₀.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have hpow := (Lp.memLp u₀.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hr.le, ← ENNReal.ofReal_div_of_pos hr] at hpow
     have hsum : MemLp (fun x => 1 + ‖u₀.grad x‖ ^ (p - 1))
         (ENNReal.ofReal (p / (p - 1))) ρ := (memLp_const (1 : ℝ)).add hpow

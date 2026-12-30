@@ -38,9 +38,9 @@ theorem regE_eq (hν : CycGood ν) (k : ℕ) :
       (regionData d k, (envPath ν (regionData d k)).cut (ElboimSly.cycTreg (cycSlice k ν))) := by
   set P := regPlan d β with hP
   set path : PathRule ℕ d := rule P ν with hpath
-  have hfn : (path k (P.ideal path k)).1.fn = fun s : ℝ≥0 =>
+  have hfn : (path k (P.ideal path k)).val.fn = fun s : ℝ≥0 =>
       ElboimSly.cycWalk (cycSlice k ν) 0 0 (s : ℝ) := by
-    change (envPath ν (regionData d k)).1.fn = _
+    change (envPath ν (regionData d k)).val.fn = _
     rw [(envPath_len (δ := regionData d k) (hν k)).2]
     funext s
     exact envFn_regionData ν k s
@@ -57,7 +57,7 @@ theorem regE_data (hν : CycGood ν) (k : ℕ) :
   rw [regE_eq hν]; rfl
 
 theorem envPath_fn_regionData (hν : CycGood ν) (k : ℕ) (r : ℝ≥0) :
-    (envPath ν (regionData d k)).1.fn r = ElboimSly.cycWalk (cycSlice k ν) 0 0 (r : ℝ) := by
+    (envPath ν (regionData d k)).val.fn r = ElboimSly.cycWalk (cycSlice k ν) 0 0 (r : ℝ) := by
   rw [(envPath_len (δ := regionData d k) (hν k)).2]
   exact envFn_regionData ν k r
 
@@ -71,7 +71,7 @@ theorem region_cut_regE (hν : CycGood ν) (k : ℕ) {L : ℝ≥0}
     (hL : (L : ℝ≥0∞) ≤ ElboimSly.cycTreg (cycSlice k ν)) :
     (((regPlan d β).E (rule (regPlan d β) ν) k).cut (L : ℝ≥0∞)).region β =
       {k} ×ˢ cycRegion β (fun s => ElboimSly.cycWalk (cycSlice k ν) 0 0 s) 0 (L : ℝ) := by
-  set q := (envPath ν (regionData d k)).1 with hq
+  set q := (envPath ν (regionData d k)).val with hq
   have hLL := fun {r : ℝ≥0} (hr : 0 < r) (z : Fin d → ℤ) =>
     isLeftLimitAbove_walk_iff (hν k) q (envPath_fn_regionData hν k) hr z
   have hleft : ∀ {r : ℝ≥0}, 0 < r → (r : ℝ≥0∞) ≤ L →

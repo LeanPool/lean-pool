@@ -2644,16 +2644,11 @@ private theorem exists_rooted_word_radius_sparse_cut_of_boundary
     (hsymmetric : ∀ g ∈ S, g⁻¹ ∈ S)
     (w : G → List ↥S)
     (γ α : ℝ) (_hγ : 0 < γ) (hα : 0 < α)
-    (hγsmall :
-      216 * γ <
-        (S.card : ℝ) *
-          (1 - kazhdanMarkovContractionFactor P S) ^ 2) :
+    (hγsmall : 216 * γ < (S.card : ℝ) * (1 - kazhdanMarkovContractionFactor P S) ^ 2) :
     ∃ (k r : ℕ), ∀ X : RootedIndicatorMarkovModel G ↥S,
       X.IsGenerated (fun i : ↥S => (i : G)) w →
       X.IsRootedAtRadius w r →
-      ∀ T : Finset X.carrier,
-        T.Nonempty →
-        (∀ x : X.carrier,
+      ∀ T : Finset X.carrier, T.Nonempty → (∀ x : X.carrier,
           X.indicator x = if x ∈ T then (1 : ℝ) else 0) →
         (boundary X.generator T : ℝ) <
           γ * (T.card : ℝ) →
@@ -2721,10 +2716,7 @@ private theorem exists_rooted_word_radius_sparse_cut_of_boundary
     simpa only using hnear X hgenerated hrootnear T hindicator
   have hstep := hfinal X hgenerated hrootfinal
   rw [hχ] at hstep
-  have hresidual :
-      Real.sqrt
-        (∑ x : X.carrier,
-          (KunActualFinalRestrictedVariation.realMarkov
+  have hresidual : Real.sqrt (∑ x : X.carrier, (KunActualFinalRestrictedVariation.realMarkov
             X.generator f x - f x) ^ 2) ≤ η * b := by
     calc
       Real.sqrt
@@ -2755,10 +2747,7 @@ private theorem exists_rooted_word_radius_sparse_cut_of_boundary
   have hmass : (∑ x : X.carrier, f x) = (T.card : ℝ) :=
     KunFinitePermutationMarkovMass.sum_realPermutationMarkov_iterate_indicator
       X.generator T k
-  have hjensen :
-      b ^ 2 ≤
-        2 * (boundary X.generator T : ℝ) /
-          (S.card : ℝ) := by
+  have hjensen : b ^ 2 ≤ 2 * (boundary X.generator T : ℝ) / (S.card : ℝ) := by
     simpa only [Fintype.card_coe] using rooted_indicator_defect_sq_le_boundary X.generator T
   have hgaple : 1 - q ≤ 1 := by linarith
   have hgapzero : 0 ≤ 1 - q := hgap.le

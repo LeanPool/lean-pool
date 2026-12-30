@@ -242,7 +242,7 @@ theorem tsum_simplexPartition_cutoff_two_leg_le_ofReal_payload_assembled_ae (hd 
     ∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
       (Percolation.hsepSet M m (E : ℝ) b omega).Nonempty →
       (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) m (whitneyScale M m (E : ℝ) b k₀ omega) n,
-          cubeSupBound Q Q.scale L omega.1 ≤
+          cubeSupBound Q Q.scale L omega.val ≤
             whitneyWaveLayerScale M m (whitneyScale M m (E : ℝ) b k₀ omega) n L * t) →
       ∀ Fv Gv : KuhnCell d → Vec d,
         (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) m (whitneyScale M m (E : ℝ) b k₀ omega) n,

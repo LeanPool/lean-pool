@@ -146,7 +146,7 @@ theorem HasWindingNumber.zpow (hf : HasWindingNumber F a f m) (n : ℤ) :
   obtain ⟨l, hl⟩ := hf
   refine ⟨fun w => n * l w, hl.mono fun w h1 => ⟨continuousAt_const.mul h1.1, ?_⟩⟩
   beta_reduce
-  rw [h1.2, mul_zpow, ← zpow_mul, exp_int_mul]
+  rw [h1.2, mul_zpow, ← zpow_mul, exp_intCast_mul]
 
 theorem hasWindingNumber_exp {l : ℂ → ℂ} (hl : ∀ᶠ w in F, ContinuousAt l w) :
     HasWindingNumber F a (fun w => exp (l w)) 0 :=
@@ -191,8 +191,8 @@ theorem HasWindingNumber.unique (hF : IsCircularFilter F a) (h : HasWindingNumbe
         ContinuousAt.comp (hs (hc' t)).2.1 hc.continuousAt
   have h1 : ∀ t, exp (d t) = 1 := fun t => by
     have h2 := (hs (hc' t)).1.2.symm.trans (hs (hc' t)).2.2
-    rw [show c t - a = exp (Real.log r + t * I) from add_sub_cancel_left _ _, ← exp_int_mul,
-      ← exp_int_mul, ← exp_add, ← exp_add] at h2
+    rw [show c t - a = exp (Real.log r + t * I) from add_sub_cancel_left _ _, ← exp_intCast_mul,
+      ← exp_intCast_mul, ← exp_add, ← exp_add] at h2
     rw [show d t = (m * (Real.log r + t * I) + l (c t)) - (n * (Real.log r + t * I) + k (c t)) by
       simp only [d]; ring, exp_sub, h2, div_self (exp_ne_zero _)]
   have h3 : d 0 = d (2 * π) := eq_of_exp_eq_const isPreconnected_univ hd.continuousOn
@@ -220,7 +220,7 @@ theorem HasWindingNumber.comp (hf : HasWindingNumber G b f m)
       (ContinuousAt.comp h2.1 h3), ?_⟩⟩
   have h4 : g w - b = (w - a) ^ n * exp (k w) := h1.2
   beta_reduce
-  rw [h2.2, h4, mul_zpow, ← zpow_mul, exp_add, exp_int_mul, mul_assoc]
+  rw [h2.2, h4, mul_zpow, ← zpow_mul, exp_add, exp_intCast_mul, mul_assoc]
 
 /-- The winding number is the degree of the loop of the directions of `f` on the circles with
 centre `a` which are in a certain set of `F`. -/
@@ -243,7 +243,7 @@ theorem HasWindingNumber.exists_mem_forall_degree_eq (h : HasWindingNumber F a f
   refine Circle.degree_eq_of_sub_eq γ hθ (fun t => ?_) ?_
   · have h1 : f (c t) = (r ^ n * Real.exp (l (c t)).re : ℝ) * exp (θ t * I) := by
       have h2 : c t - a = r * exp ((2 * π * t : ℝ) * I) := by simp [c, circleMap]
-      rw [(hs (hcs t)).2, h2, mul_zpow, ← exp_int_mul]
+      rw [(hs (hcs t)).2, h2, mul_zpow, ← exp_intCast_mul]
       conv_lhs => rw [← re_add_im (l (c t)), exp_add]
       simp only [θ]
       push_cast
@@ -341,7 +341,7 @@ theorem exists_zpow_mul_exp_annulus {J : Set ℝ} (hJ : IsOpen J) (hc : OrdConne
     have h2 := hL' (log (w - a)) (by simpa [S, log_re] using hw')
     simp only [exp_log h1, add_sub_cancel] at h2
     simp only [M]
-    rw [h2, exp_sub, exp_int_mul, exp_log h1, mul_div_cancel₀ _ (zpow_ne_zero _ h1)]
+    rw [h2, exp_sub, exp_intCast_mul, exp_log h1, mul_div_cancel₀ _ (zpow_ne_zero _ h1)]
 
 /-- The case of the plane without the point `a`. -/
 theorem exists_zpow_mul_exp_compl (a : ℂ) (hf : ContinuousOn f {a}ᶜ) (h0 : ∀ w ≠ a, f w ≠ 0) :

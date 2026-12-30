@@ -58,7 +58,7 @@ theorem sphereWallGridVertex_row_edges (θ : ℕ) (j : Fin θ) :
         simpa only [sphereWallGridVertex, Fin.val_castLE] using congrArg (Fin.val : Fin θ → ℕ) hy
   · intro he
     induction e with
-    | h x y =>
+    | mk x y =>
       have hAdj : (pathGraph (2 * θ + 1) □ pathGraph (2 * θ + 1)).Adj x y := he.1
       have hx := he.2 x (gridHypergraph_inc_sym2.mpr ⟨hAdj, Or.inl rfl⟩)
       have hy := he.2 y (gridHypergraph_inc_sym2.mpr ⟨hAdj, Or.inr rfl⟩)

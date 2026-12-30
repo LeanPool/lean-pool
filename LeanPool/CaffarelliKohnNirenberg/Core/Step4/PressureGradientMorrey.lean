@@ -138,7 +138,7 @@ theorem routeA_morreyNorm_add_le
   unfold morreyNorm
   refine iSup_le fun z => iSup_le fun r => ?_
   let μ : Measure ParabolicPoint :=
-    volume.restrict (parabolicCylinder z.1 z.2 r.1)
+    volume.restrict (parabolicCylinder z.1 z.2 r.val)
   have hsum := MeasureTheory.eLpNorm_add_le (μ := μ)
     (f := f) (g := g) (p := ENNReal.ofReal (3 : ℝ)) (by norm_num)
   have hfμ : AEStronglyMeasurable f μ := hf.aestronglyMeasurable.restrict
@@ -148,37 +148,37 @@ theorem routeA_morreyNorm_add_le
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hfμ,
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hgμ] at hsum
   have hsum' :
-      (cylinderPowerIntegral 3 (fun z => f z + g z) z r.1) ^
+      (cylinderPowerIntegral 3 (fun z => f z + g z) z r.val) ^
           (1 / (3 : ℝ)) ≤
-        (cylinderPowerIntegral 3 f z r.1) ^ (1 / (3 : ℝ)) +
-          (cylinderPowerIntegral 3 g z r.1) ^ (1 / (3 : ℝ)) := by
+        (cylinderPowerIntegral 3 f z r.val) ^ (1 / (3 : ℝ)) +
+          (cylinderPowerIntegral 3 g z r.val) ^ (1 / (3 : ℝ)) := by
     simp only [Pi.add_apply, ENNReal.ofReal_ofNat, ENNReal.toReal_ofNat, ENNReal.rpow_ofNat,
       one_div,
     cylinderPowerIntegral, μ] at hsum ⊢
     simp_rw [Real.eNorm_eq_ofReal_abs] at hsum
     exact hsum
-  have hcell : morreyCell 3 25 (fun z => f z + g z) z r.1 ≤
-      morreyCell 3 25 f z r.1 + morreyCell 3 25 g z r.1 := by
+  have hcell : morreyCell 3 25 (fun z => f z + g z) z r.val ≤
+      morreyCell 3 25 f z r.val + morreyCell 3 25 g z r.val := by
     unfold morreyCell
-    change (ENNReal.ofReal r.1) ^
+    change (ENNReal.ofReal r.val) ^
         (-((5 : ℝ) * (1 - (3 : ℝ) / 25) / 3)) *
-        (cylinderPowerIntegral 3 (fun z => f z + g z) z r.1) ^
+        (cylinderPowerIntegral 3 (fun z => f z + g z) z r.val) ^
           (1 / (3 : ℝ)) ≤ _
     calc
-      _ ≤ (ENNReal.ofReal r.1) ^
+      _ ≤ (ENNReal.ofReal r.val) ^
           (-((5 : ℝ) * (1 - (3 : ℝ) / 25) / 3)) *
-          ((cylinderPowerIntegral 3 f z r.1) ^ (1 / (3 : ℝ)) +
-            (cylinderPowerIntegral 3 g z r.1) ^ (1 / (3 : ℝ))) :=
+          ((cylinderPowerIntegral 3 f z r.val) ^ (1 / (3 : ℝ)) +
+            (cylinderPowerIntegral 3 g z r.val) ^ (1 / (3 : ℝ))) :=
         mul_le_mul_of_nonneg_left hsum' (by positivity)
-      _ = morreyCell 3 25 f z r.1 + morreyCell 3 25 g z r.1 := by
+      _ = morreyCell 3 25 f z r.val + morreyCell 3 25 g z r.val := by
         simp only [morreyCell]
         norm_num
         rw [mul_add]
   exact hcell.trans (add_le_add
     (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} =>
-      morreyCell 3 25 f z s.1) r))
+      morreyCell 3 25 f z s.val) r))
     (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} =>
-      morreyCell 3 25 g z s.1) r)))
+      morreyCell 3 25 g z s.val) r)))
 
 theorem routeA_morreyNorm_const_mul_finite
     {c : ℝ} (hc : 0 < c) {f : ParabolicPoint → ℝ}
@@ -186,15 +186,15 @@ theorem routeA_morreyNorm_const_mul_finite
     morreyNorm 3 25 (fun z => c * f z) < ∞ := by
   have hc0 : 0 < ENNReal.ofReal c := ENNReal.ofReal_pos.mpr hc
   have hcell : ∀ z : ParabolicPoint, ∀ r : {r : ℝ // 0 < r},
-      morreyCell 3 25 (fun z => c * f z) z r.1 ≤
+      morreyCell 3 25 (fun z => c * f z) z r.val ≤
         ENNReal.ofReal c * morreyNorm 3 25 f := by
     intro z r
     unfold morreyCell
-    have hI : cylinderPowerIntegral 3 (fun z => c * f z) z r.1 =
-        (ENNReal.ofReal c) ^ (3 : ℝ) * cylinderPowerIntegral 3 f z r.1 := by
+    have hI : cylinderPowerIntegral 3 (fun z => c * f z) z r.val =
+        (ENNReal.ofReal c) ^ (3 : ℝ) * cylinderPowerIntegral 3 f z r.val := by
       unfold cylinderPowerIntegral
       calc
-        _ = ∫⁻ w in parabolicCylinder z.1 z.2 r.1,
+        _ = ∫⁻ w in parabolicCylinder z.1 z.2 r.val,
             (ENNReal.ofReal c) ^ (3 : ℝ) *
               (ENNReal.ofReal |f w|) ^ (3 : ℝ) := by
           apply lintegral_congr_ae
@@ -202,26 +202,26 @@ theorem routeA_morreyNorm_const_mul_finite
           rw [abs_mul, abs_of_pos hc, ENNReal.ofReal_mul hc.le,
             ENNReal.mul_rpow_of_nonneg _ _ (by norm_num)]
         _ = (ENNReal.ofReal c) ^ (3 : ℝ) *
-            ∫⁻ w in parabolicCylinder z.1 z.2 r.1,
+            ∫⁻ w in parabolicCylinder z.1 z.2 r.val,
               (ENNReal.ofReal |f w|) ^ (3 : ℝ) := by
           exact lintegral_const_mul' (ENNReal.ofReal c ^ (3 : ℝ)) _
             (by finiteness)
     rw [hI]
     have hroot :
-        ((ENNReal.ofReal c) ^ (3 : ℝ) * cylinderPowerIntegral 3 f z r.1) ^
+        ((ENNReal.ofReal c) ^ (3 : ℝ) * cylinderPowerIntegral 3 f z r.val) ^
             (1 / (3 : ℝ)) =
-          ENNReal.ofReal c * (cylinderPowerIntegral 3 f z r.1) ^
+          ENNReal.ofReal c * (cylinderPowerIntegral 3 f z r.val) ^
             (1 / (3 : ℝ)) := by
       rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
         ← ENNReal.rpow_mul]
       rw [show (3 : ℝ) * (1 / 3) = 1 by norm_num, ENNReal.rpow_one]
     rw [hroot]
-    have hfcell : morreyCell 3 25 f z r.1 ≤ morreyNorm 3 25 f := by
+    have hfcell : morreyCell 3 25 f z r.val ≤ morreyNorm 3 25 f := by
       unfold morreyNorm
       exact le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} =>
-        morreyCell 3 25 f z s.1) r)
+        morreyCell 3 25 f z s.val) r)
     calc
-      _ = ENNReal.ofReal c * morreyCell 3 25 f z r.1 := by
+      _ = ENNReal.ofReal c * morreyCell 3 25 f z r.val := by
         ac_rfl
       _ ≤ _ := mul_le_mul_of_nonneg_left hfcell hc0.le
   have hle : morreyNorm 3 25 (fun z => c * f z) ≤
@@ -237,7 +237,7 @@ theorem routeA_morreyNorm_mono_ae
     morreyNorm p q f ≤ morreyNorm p q g := by
   unfold morreyNorm
   refine iSup_le fun z => iSup_le fun r => ?_
-  have hcell : morreyCell p q f z r.1 ≤ morreyCell p q g z r.1 := by
+  have hcell : morreyCell p q f z r.val ≤ morreyCell p q g z r.val := by
     unfold morreyCell
     apply mul_le_mul_right
     apply ENNReal.rpow_le_rpow (by
@@ -246,7 +246,7 @@ theorem routeA_morreyNorm_mono_ae
       filter_upwards [ae_restrict_of_ae hfg] with w hw
       exact ENNReal.rpow_le_rpow (ENNReal.ofReal_le_ofReal hw) hp) (by positivity)
   exact hcell.trans (le_iSup_of_le z
-    (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q g z s.1) r))
+    (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q g z s.val) r))
 
 
 end CKN.Core.Step4

@@ -63,7 +63,7 @@ theorem support_mvL {m : B →₀ ℕ} (hm : m ∈ (mvL z i).support) :
   classical
   by_contra! h
   rw [mem_support_iff] at hm
-  exact hm (by simp [mvL, coeff_monomial, h])
+  exact hm (by simp [mvL, coeff_monomial, fun e => (h e).symm])
 
 theorem degreeOf_mvL (b : B) : degreeOf b (mvL z i) < n := by
   have hn : 0 < n := Fintype.card_pos_iff.mpr ⟨i b⟩
@@ -149,7 +149,7 @@ theorem norm_coeff_mvL [NormedField K] {h : ℝ} {z : B → ι → K}
   by_cases h0 : coeff m (mvL z i) = 0
   · rw [h0, norm_zero]; exact (Real.exp_pos _).le
   obtain ⟨e, rfl⟩ := support_mvL z i (mem_support_iff.mpr h0)
-  rw [coeff_toExp_mvL, norm_prod, Real.exp_nat_mul,
+  rw [coeff_toExp_mvL, norm_prod, Real.exp_natCast_mul,
     ← Finset.card_univ (α := B), ← Finset.prod_const]
   exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun b _ => (hz b).small_lagrange ..
 

@@ -10,6 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Common.Flux
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+public import Mathlib.Analysis.Convex.Cone.Extension
 
 /-!
 # Smooth test spaces, their positive cone, and flux measures
@@ -57,7 +58,7 @@ theorem hasCompactSupport_comp_val {n : ℕ} {Q : TopologicalSpace.Opens (Fin n 
     refine CompactlySupportedContinuousMap.le_def.2 fun z => ?_
     have h := CompactlySupportedContinuousMap.le_def.1 hg z
     simp only [CompactlySupportedContinuousMap.coe_zero, Pi.zero_apply] at h ⊢
-    exact smul_nonneg c.2 h
+    exact smul_nonneg c.val_nonneg h
 
 /-- Membership in the test submodule is smoothness and compact support inside the domain. -/
 theorem mem_smoothCompactTests {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
@@ -76,9 +77,9 @@ theorem mem_nonnegSmoothTestCone {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
 @[expose] def restrictSmoothTest {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) :
     smoothCompactTests Q →ₗ[ℝ] C_c(Q, ℝ) where
   toFun φ := ⟨⟨fun y => (φ : (Fin n → ℝ) → ℝ) y,
-      (mem_smoothCompactTests.1 φ.2).1.continuous.comp continuous_subtype_val⟩,
-    hasCompactSupport_comp_val (mem_smoothCompactTests.1 φ.2).2.1 (mem_smoothCompactTests.1
-        φ.2).2.2⟩
+      (mem_smoothCompactTests.1 φ.property).1.continuous.comp continuous_subtypeVal⟩,
+    hasCompactSupport_comp_val (mem_smoothCompactTests.1 φ.property).2.1 (mem_smoothCompactTests.1
+        φ.property).2.2⟩
   map_add' φ ψ := by ext y; rfl
   map_smul' c φ := by ext y; rfl
 
@@ -89,8 +90,8 @@ theorem mem_nonnegSmoothTestCone {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
   toFun φ := ∫ x in (Q : Set (Fin n → ℝ)),
     dot (F x) (fun i => fderiv ℝ (φ : (Fin n → ℝ) → ℝ) x (Pi.single i 1))
   map_add' φ ψ := by
-    have hφ := mem_smoothCompactTests.1 φ.2
-    have hψ := mem_smoothCompactTests.1 ψ.2
+    have hφ := mem_smoothCompactTests.1 φ.property
+    have hψ := mem_smoothCompactTests.1 ψ.property
     rw [← integral_add (PLaplace.integrable_flux hF hφ.1 hφ.2.1 hφ.2.2)
       (PLaplace.integrable_flux hF hψ.1 hψ.2.1 hψ.2.2)]
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
@@ -99,7 +100,7 @@ theorem mem_nonnegSmoothTestCone {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
       fderiv_add (hφ.1.differentiable (by simp) x) (hψ.1.differentiable (by simp) x)
     simp only [e, add_apply, dot, mul_add, Finset.sum_add_distrib]
   map_smul' c φ := by
-    have hφ := mem_smoothCompactTests.1 φ.2
+    have hφ := mem_smoothCompactTests.1 φ.property
     simp only [RingHom.id_apply, smul_eq_mul]
     rw [← integral_const_mul]
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
@@ -115,10 +116,10 @@ theorem exists_nonneg_smoothTest_dominating {n : ℕ} {Q : TopologicalSpace.Open
     (y : C_c(Q, ℝ)) :
     ∃ φ : (Fin n → ℝ) → ℝ, φ ∈ smoothCompactTests Q ∧ ∀ z : Q, 0 ≤ φ z + y z := by
   have hK : IsCompact (Subtype.val '' tsupport y) :=
-    y.hasCompactSupport.isCompact.image continuous_subtype_val
+    y.hasCompactSupport.isCompact.image continuous_subtypeVal
   have hKQ : Subtype.val '' tsupport y ⊆ (Q : Set (Fin n → ℝ)) := by
     rintro _ ⟨z, -, rfl⟩
-    exact z.2
+    exact z.property
   obtain ⟨V, hKV, hVc, hVQ⟩ := PLaplace.exists_open_between_compact_and_open hK hKQ
   obtain ⟨χ, hχ, hχr, hχs, hχ1⟩ :=
     exists_contDiff_support_eq_eq_one_iff (n := ⊤) V.isOpen hK.isClosed hKV
@@ -174,8 +175,10 @@ theorem exists_measure_of_nonneg_flux {n : ℕ} (Q : TopologicalSpace.Opens (Fin
     funext x
     by_cases hx : x ∈ (Q : Set (Fin n → ℝ))
     · exact DFunLike.congr_fun h ⟨x, hx⟩
-    · rw [image_eq_zero_of_notMem_tsupport fun h' => hx ((mem_smoothCompactTests.1 φ.2).2.2 h'),
-        image_eq_zero_of_notMem_tsupport fun h' => hx ((mem_smoothCompactTests.1 ψ.2).2.2 h')]
+    · rw [image_eq_zero_of_notMem_tsupport fun h' => hx ((mem_smoothCompactTests.1 φ.property).2.2
+          h'),
+        image_eq_zero_of_notMem_tsupport fun h' => hx ((mem_smoothCompactTests.1 ψ.property).2.2
+            h')]
   let e := LinearEquiv.ofInjective (restrictSmoothTest Q) hR
   let f : C_c(Q, ℝ) →ₗ.[ℝ] ℝ :=
     ⟨LinearMap.range (restrictSmoothTest Q), (smoothTestFlux Q F hF).comp e.symm.toLinearMap⟩
@@ -184,7 +187,7 @@ theorem exists_measure_of_nonneg_flux {n : ℕ} (Q : TopologicalSpace.Opens (Fin
   have hnonneg : ∀ x : f.domain, (x : C_c(Q, ℝ)) ∈ nonnegSmoothTestCone Q → 0 ≤ f x := by
     intro x hx
     have hx' := CompactlySupportedContinuousMap.le_def.1 (mem_nonnegSmoothTestCone.1 hx)
-    have hψ := mem_smoothCompactTests.1 (e.symm x).2
+    have hψ := mem_smoothCompactTests.1 (e.symm x).property
     change 0 ≤ smoothTestFlux Q F hF (e.symm x)
     rw [smoothTestFlux_apply]
     refine hpos _ hψ.1 hψ.2.1 hψ.2.2 fun y => ?_

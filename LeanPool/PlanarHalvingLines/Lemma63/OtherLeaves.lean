@@ -75,11 +75,12 @@ theorem card_over_records (hH : π.Hyp) (hδ : 0 ≤ π.δK) (l : ℕ) (g0 : Φ)
   let T0 := π.tree (π.RecF l) l (π.hist l g0) (π.cOf l g0) (π.vOf l g0) (π.P g0) hg0
   let D := π.scale l (π.hist l g0)
   let X := {q // q ∈ π.locSet (π.hist l g0) (π.cOf l g0) (π.vOf l g0)}
-  have hgq : ∀ q : X, π.Good (π.hist l g0) (π.cOf l g0) (π.vOf l g0) q.1 := fun q => ⟨q.2, hg0.2⟩
+  have hgq : ∀ q : X, π.Good (π.hist l g0) (π.cOf l g0) (π.vOf l g0) q.val := fun q => ⟨q.property,
+      hg0.2⟩
   have hmemP : ∀ g ∈ π.atom l g0, π.P g ∈ π.locSet (π.hist l g0) (π.cOf l g0) (π.vOf l g0) :=
     fun g hg => Proc.atom_sub_loc hH l g0 g hg
   let cenX : X → X := fun q => T0.cen D (T0.leafLevel D q - 1) q
-  let SO : Finset X := univ.filter fun q => ∃ g ∈ π.atom l g0, Proc.Over hH l g ∧ π.P g = q.1
+  let SO : Finset X := univ.filter fun q => ∃ g ∈ π.atom l g0, Proc.Over hH l g ∧ π.P g = q.val
   have hlm : ∀ g (hg : g ∈ π.atom l g0), Proc.leafMass hH l g =
       T0.mass (T0.leafLevel D ⟨π.P g, hmemP g hg⟩) ⟨π.P g, hmemP g hg⟩ := by
     intro g hg
@@ -106,7 +107,7 @@ theorem card_over_records (hH : π.Hyp) (hδ : 0 ≤ π.δK) (l : ℕ) (g0 : Φ)
       linarith
   have hsub : ((π.atom l g0).filter (fun g => Proc.Over hH l g)).image (π.recOf l) ⊆
       ((SO.image cenX) ×ˢ (univ : Finset (Bool × Bool))).image
-        (fun a => π.recOver (π.hist l g0) (π.cOf l g0) (π.vOf l g0) (a.1.1, a.2)) := by
+        (fun a => π.recOver (π.hist l g0) (π.cOf l g0) (π.vOf l g0) (a.1.val, a.2)) := by
     intro r hr
     obtain ⟨g, hg, rfl⟩ := mem_image.1 hr
     obtain ⟨hgA, ho⟩ := mem_filter.1 hg
@@ -118,7 +119,7 @@ theorem card_over_records (hH : π.Hyp) (hδ : 0 ≤ π.δK) (l : ℕ) (g0 : Φ)
       mem_product.2 ⟨mem_image_of_mem _
         (mem_filter.2 ⟨mem_univ _, g, hgA, ho, rfl⟩), mem_univ _⟩, ?_⟩
     have hc : π.centre (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) (π.P g)
-        (Proc.good_of_flag hH l g) = (cenX q).1 := by
+        (Proc.good_of_flag hH l g) = (cenX q).val := by
       rw [centre_congr π _ l _ (hgq q) h1 h2 h3]
       rfl
     rw [Proc.recOf_over hH l g ho, hc]

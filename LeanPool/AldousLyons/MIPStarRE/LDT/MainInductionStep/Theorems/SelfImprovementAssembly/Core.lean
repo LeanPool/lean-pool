@@ -38,7 +38,7 @@ The answer-valued slice-transport constructors are separated into
 namespace MIPStarRE.LDT.MainInductionStep
 
 open MIPStarRE.LDT
-open scoped MatrixOrder
+open scoped ComplexOrder MatrixOrder
 
 universe uι
 

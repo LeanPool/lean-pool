@@ -52,7 +52,7 @@ omit [Fact (0 < β)] in
 theorem pairPlan_dl_hat (a b : Fin d → ℤ) (ra rb : ℝ) (L : ℝ≥0) (k : ℕ) (ρ : CycRecN Unit d k)
     (p : CycPath d) (n : ℕ) :
     (pairPlan d β a b ra rb L).dl k ((pairPlan d β a b ra rb L).hatRec k ρ p n) =
-      (L : ℝ≥0∞) - p.1.jt n := by
+      (L : ℝ≥0∞) - p.val.jt n := by
   simp [pairPlan, CycPlan.hatRec, CycRec.snoc, CycEntry.len, CycPath.cut]
 
 omit [Fact (0 < β)] in
@@ -62,12 +62,12 @@ theorem pairPlan_stopLen (a b : Fin d → ℤ) (ra rb : ℝ) (L : ℝ≥0) (k : 
     (pairPlan d β a b ra rb L).stopLen k ρ p = L := by
   unfold CycPlan.stopLen
   apply le_antisymm
-  · set n := p.1.cnt L with hn
-    have hja : p.1.jt n ≤ L := (p.1.jt_le_iff n L).2 le_rfl
-    have hjb : (L : ℝ≥0∞) < p.1.jt (n + 1) := by
+  · set n := p.val.cnt L with hn
+    have hja : p.val.jt n ≤ L := (p.val.jt_le_iff n L).2 le_rfl
+    have hjb : (L : ℝ≥0∞) < p.val.jt (n + 1) := by
       by_contra h
       rw [not_lt] at h
-      have := (p.1.jt_le_iff (n + 1) L).1 h
+      have := (p.val.jt_le_iff (n + 1) L).1 h
       omega
     refine sInf_le (Or.inr ⟨n, lt_of_le_of_lt hja ENNReal.coe_lt_top, ?_, ?_⟩)
     · rw [pairPlan_dl_hat]; exact (add_tsub_cancel_of_le hja).symm

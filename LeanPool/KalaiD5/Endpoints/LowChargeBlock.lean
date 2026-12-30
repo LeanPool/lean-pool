@@ -75,7 +75,7 @@ private def negFace (hc : CentralAt 0 X) (G : Face X) : Face X :=
 /-- The antipode of a facet. -/
 private def negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
     {G : Face X // G.rank = 5} :=
-  ⟨negFace hc G.1, (Face.rank_eq_of_coe_eq_neg rfl).trans G.2⟩
+  ⟨negFace hc G.val, (Face.rank_eq_of_coe_eq_neg rfl).trans G.property⟩
 
 private theorem mk_negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
     Quotient.mk (antipodalSetoid X 5) (negRk hc G) = Quotient.mk _ G :=
@@ -84,7 +84,7 @@ private theorem mk_negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
 /-- Two facets of one antipodal pair are equal or antipodal. -/
 private theorem coe_eq_or_eq_neg {G H : {G : Face X // G.rank = 5}}
     (h : Quotient.mk (antipodalSetoid X 5) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 /-- A finite sum of a constant over a set. -/
@@ -263,9 +263,9 @@ theorem CentralAt.mem_star_of_selectsK4 (hX : PolytopeSet X)
         rw [h, neg_neg]
     · obtain ⟨P, G, hP, hPF, hP6, hPG, hGF, hGH⟩ := (isPrismAdjacent_mk_iff hX hfull hc h5 hF _).1 h
       rcases coe_eq_or_eq_neg hGH with h | h
-      · have hGH' : G.1 = H := SetLike.coe_injective h
+      · have hGH' : G.val = H := SetLike.coe_injective h
         exact Or.inl (Or.inr ⟨P, hP, hPF, hP6, hGH' ▸ hPG, hGH' ▸ hGF⟩)
-      · have hGH' : G.1 = negFace hc H := SetLike.coe_injective h
+      · have hGH' : G.val = negFace hc H := SetLike.coe_injective h
         exact Or.inr (Or.inr ⟨P, hP, hPF, hP6, hGH' ▸ hPG, hGH' ▸ hGF⟩)
   rcases hcases with hHF | hHF
   · obtain ⟨Q, hQ, hQ4, hQF, hQR⟩ :=
@@ -277,8 +277,9 @@ theorem CentralAt.mem_star_of_selectsK4 (hX : PolytopeSet X)
       rw [extremePoints_neg, Set.ncard_neg]
       exact hR5
     obtain ⟨Q, hQ, hQ4, hQF, hQR⟩ := exists_square_le_of_le hX hfull hc h5 h18 hF hA hK4 hu hHF
-      (negRk hc ⟨H, hH⟩).2 hnR (fun x hx ↦ hRH hx) hnR5
-    have h := mk_mem_star_of_square_le hX hfull hc h5 hF hA hK4 hQ hQ4 hQF (negRk hc ⟨H', hH'⟩).2
+      (negRk hc ⟨H, hH⟩).property hnR (fun x hx ↦ hRH hx) hnR5
+    have h := mk_mem_star_of_square_le hX hfull hc h5 hF hA hK4 hQ hQ4 hQF (negRk hc ⟨H',
+        hH'⟩).property
       (hQR.trans fun x hx ↦ hRH' hx)
     rwa [Subtype.coe_eta, mk_negRk] at h
 
@@ -299,8 +300,8 @@ private theorem CentralAt.pairSignature_of_isPrismAdjacent
         pairLift flagDefect flagDefect_neg ν = 6 ∧ pairLift facetSurplus facetSurplus_neg ν = 4 ∧
         pairLift toricG2 toricG2_neg ν = 0) := by
   obtain ⟨R, G, hR, hRF, hR6, hRG, hGF, rfl⟩ := (isPrismAdjacent_mk_iff hX hfull hc h5 hF _).1 hν
-  exact signature_of_target_of_selectsK4 hX hfull hc h5 h18 hF hA hK4 hR hRF hR6 G.2 hRG hGF
-    (hu G.1 G.2)
+  exact signature_of_target_of_selectsK4 hX hfull hc h5 h18 hF hA hK4 hR hRF hR6 G.property hRG hGF
+    (hu G.val G.property)
 
 /-- **Low-charge block (c)**: let `F` be a source that selects a `K₄`, and let every facet
 have charge at most `3`. With `h` the number of prism neighbours of `mk F` with `v = 3` (the targets
@@ -443,8 +444,8 @@ theorem CentralAt.low_charge_block_totals (hX : PolytopeSet X)
       · rintro ⟨π, hπ, hνπ, h3⟩
         refine ⟨fun hs ↦ ?_, h3⟩
         obtain ⟨F, rfl, hA⟩ := h𝒜 π hπ
-        exact not_isPrismAdjacent_of_selectsK4 hX hfull hc h5 h18 F.2 hA
-          (selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.2 hA hV) hs
+        exact not_isPrismAdjacent_of_selectsK4 hX hfull hc h5 h18 F.property hA
+          (selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.property hA hV) hs
           (fun e ↦ hνπ.1 e.symm) (Or.inl rfl) hνπ.symm
     have h1 := finsum_mem_const_eq (toFinite (⋃ π ∈ 𝒜, {ν | IsPrismAdjacent π ν ∧
       pairLift vertexSurplus vertexSurplus_neg ν = 3})) 1
@@ -461,8 +462,8 @@ theorem CentralAt.low_charge_block_totals (hX : PolytopeSet X)
       ∑ᶠ ν ∈ star π, pairLift toricG2 toricG2_neg ν = 0 := by
     intro π hπ
     obtain ⟨F, rfl, hA⟩ := h𝒜 π hπ
-    exact low_charge_block_sums hX hfull hc h5 h18 F.2 hA
-      (selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.2 hA hV) hu
+    exact low_charge_block_sums hX hfull hc h5 h18 F.property hA
+      (selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.property hA hV) hu
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [hsum _ 11 1 fun π hπ ↦ by rw [(hblock π hπ).1]; ring, hH]
     ring

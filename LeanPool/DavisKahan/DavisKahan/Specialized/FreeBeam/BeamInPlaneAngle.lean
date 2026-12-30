@@ -176,7 +176,7 @@ theorem beam_ritz_coordinate_identity (ε : ℝ) {f : BeamL2} {lam : ℝ}
       = ((α : ℝ) : ℂ) * ⟪(v : BeamL2), (z : BeamL2)⟫_ℂ) :
     ((α - lam : ℝ) : ℂ) * ⟪(v : BeamL2), f⟫_ℂ
       = -⟪beamRitzColumnMap ε v, f - beamTrial.starProjection f⟫_ℂ := by
-  have hvmem : (v : BeamL2) ∈ beamTrial := v.2
+  have hvmem : (v : BeamL2) ∈ beamTrial := v.property
   have hvdom : (v : BeamL2) ∈ (beamPerturbed ε).domain := beamTrial_le_domain hvmem
   have hy : f - beamTrial.starProjection f ∈ beamTrialᗮ :=
     Submodule.sub_starProjection_mem_orthogonal f

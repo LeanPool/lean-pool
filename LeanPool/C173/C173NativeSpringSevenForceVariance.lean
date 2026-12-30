@@ -27,7 +27,7 @@ theorem native_spring_force_clock_to_interval {H : ℝ≥0} (f : Horizon (H : �
     ← integral_subtype_comap measurableSet_Icc]
   apply integral_congr_ae
   filter_upwards with t
-  rw [projIcc_of_mem H.coe_nonneg t.2]
+  rw [projIcc_of_mem H.coe_nonneg t.property]
 
 /-- This is the actual row 4 of the entire original 8T-scaled action,
 not a supplied square or changed plane clock. The factor 288T² is
@@ -70,7 +70,7 @@ theorem native_spring_seven_force_row_variance
       (m s) ^ 2 * nativeSpringDarkForce G α κ s z
     have hz : nativeSpringExtendedH G α κ z t = nativeSpringDarkForce G α κ s z := by
       have ez : extendPath H.coe_nonneg z (s : ℝ) = z s := by
-        simp only [extendPath, projIcc_of_mem H.coe_nonneg s.2]
+        simp only [extendPath, projIcc_of_mem H.coe_nonneg s.property]
       rw [← es]
       unfold nativeSpringExtendedH
       rw [et, ez]

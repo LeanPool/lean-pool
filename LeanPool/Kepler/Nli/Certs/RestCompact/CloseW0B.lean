@@ -461,6 +461,50 @@ theorem close_cube3_id_band_a56 (cfg : RestFormulaCfg) (ax1 ax2 ax3 : Fin 6)
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl | rfl <;> assumption))
 
+/-- A band symmetry is one of the `V4` permutations and keeps the three axes apart from the rest. -/
+private theorem close_cube3_z2_band_a56_perm {sym : SymGroupKind} {p : Fin 6 → Fin 6}
+    (hp_sym : (sym = .z2_12_45 ∧ p = cOxIdx1) ∨ (sym = .z2_14_25 ∧ p = cOxIdx2))
+    {ax1 ax2 ax3 : Fin 6} (hp_ax : p ax1 = ax2 ∧ p ax2 = ax1 ∧ p ax3 = ax3) :
+    (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) ∧
+      ∀ i : Fin 6, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → p i ≠ ax1 ∧ p i ≠ ax2 ∧ p i ≠ ax3 := by
+  have hp_v4 : p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3 := by
+    rcases hp_sym with ⟨_, rfl⟩ | ⟨_, rfl⟩
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+  have hp_invol : ∀ i : Fin 6, p (p i) = i := fun i => by rcases hp_sym with ⟨_, rfl⟩ | ⟨_, rfl⟩ <;>
+    fin_cases i <;> rfl
+  have hp_ne_ax : ∀ i : Fin 6, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → p i ≠ ax1 ∧ p i ≠ ax2 ∧ p i ≠ ax3 :=
+    fun i h1 h2 h3 =>
+    ⟨fun heq => h2 (by rw [← hp_invol i, heq, hp_ax.1]), fun heq => h1 (by rw [← hp_invol i, heq,
+        hp_ax.2.1]),
+     fun heq => h3 (by rw [← hp_invol i, heq, hp_ax.2.2])⟩
+  exact ⟨hp_v4, hp_ne_ax⟩
+
+/-- Evaluation of one checked tree on the face where the axes in `S` exceed `2`. -/
+private theorem close_cube3_z2_band_a56_eval (cfg : RestFormulaCfg)
+    (sym : SymGroupKind) (p : Fin 6 → Fin 6)
+    (hp_sym : (sym = .z2_12_45 ∧ p = cOxIdx1) ∨ (sym = .z2_14_25 ∧ p = cOxIdx2))
+    (hlm_p : ∀ i : Fin 6, cfg.lmMask (p i) = cfg.lmMask i)
+    (S : Finset (Fin 6)) (specs : List RestDagSpec) (b : CBox6) (t : RestTree)
+    (hok : checkRestTreeAnalytic56 (specs.map RestDagSpec.toAnalytic) [.rad2Gt2] [] sym b t = true)
+    (hpinS : ∀ k ∈ S, p k ∉ S → (qrToQ (b.hi (p k)) : ℝ) ≤ 2)
+    (hs : ∀ s ∈ specs, (∃ k ∈ S, s = .deriv k cfg) ∨ s = .gamma4 cfg)
+    (hb : BoxOK b) (hlm : BoxLmOK cfg b) :
+    ∀ x : Fin 6 → ℝ, (tBox b).mem x → RestCornerDom x → (∀ k ∈ S, 2 < x k) →
+      (0 < restGamma4F cfg x ∨
+       (∃ k ∈ S, 0 < restDerivTarget k cfg x) ∨
+       yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2) :=
+  fermat_sym_rad2_face_eval_a56 cfg S sym specs b t hok
+    (fun q hq => by
+      have hqp : q = p := by
+        rcases hp_sym with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+          rcases hq with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, _⟩ <;> cases h1 <;> exact h2
+      subst hqp; exact ⟨hlm_p, hpinS⟩)
+    hs hb.1 hb.2.1 hb.2.2.1 hb.2.2.2 (fun s hsm => by
+      rcases hs s hsm with ⟨_, _, rfl⟩ | rfl
+      · trivial
+      · exact hlm)
+
 /-- Universal 3-axis `Z2`-symmetric cube band closer (6 trees, `cgs = [.rad2Gt2]`). -/
 theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
     (sym : SymGroupKind) (p : Fin 6 → Fin 6)
@@ -527,33 +571,8 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
       2 ≤ x ax1 → x ax1 ≤ 2 * hminus → 2 ≤ x ax2 → x ax2 ≤ 2 * hminus →
       2 ≤ x ax3 → x ax3 ≤ 2 * hminus →
       0 < restGamma4F cfg x ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 := by
-  have hp_v4 : p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3 := by
-    rcases hp_sym with ⟨_, rfl⟩ | ⟨_, rfl⟩
-    · exact Or.inl rfl
-    · exact Or.inr (Or.inl rfl)
-  have hp_invol : ∀ i : Fin 6, p (p i) = i := fun i => by rcases hp_sym with ⟨_, rfl⟩ | ⟨_, rfl⟩ <;>
-    fin_cases i <;> rfl
-  have hp_ne_ax : ∀ i : Fin 6, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → p i ≠ ax1 ∧ p i ≠ ax2 ∧ p i ≠ ax3 :=
-    fun i h1 h2 h3 =>
-    ⟨fun heq => h2 (by rw [← hp_invol i, heq, hp_ax.1]), fun heq => h1 (by rw [← hp_invol i, heq,
-        hp_ax.2.1]),
-     fun heq => h3 (by rw [← hp_invol i, heq, hp_ax.2.2])⟩
-  have hev := fun (S : Finset (Fin 6)) (specs : List RestDagSpec) (b : CBox6) (t : RestTree)
-      (hok : checkRestTreeAnalytic56 (specs.map RestDagSpec.toAnalytic) [.rad2Gt2] [] sym b t =
-        true)
-      (hpinS : ∀ k ∈ S, p k ∉ S → (qrToQ (b.hi (p k)) : ℝ) ≤ 2)
-      (hs : ∀ s ∈ specs, (∃ k ∈ S, s = .deriv k cfg) ∨ s = .gamma4 cfg)
-      (hb : BoxOK b) (hlm : BoxLmOK cfg b) =>
-    fermat_sym_rad2_face_eval_a56 cfg S sym specs b t hok
-      (fun q hq => by
-        have hqp : q = p := by
-          rcases hp_sym with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
-            rcases hq with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, _⟩ <;> cases h1 <;> exact h2
-        subst hqp; exact ⟨hlm_p, hpinS⟩)
-      hs hb.1 hb.2.1 hb.2.2.1 hb.2.2.2 (fun s hsm => by
-        rcases hs s hsm with ⟨_, _, rfl⟩ | rfl
-        · trivial
-        · exact hlm)
+  obtain ⟨hp_v4, hp_ne_ax⟩ := close_cube3_z2_band_a56_perm hp_sym hp_ax
+  have hev := close_cube3_z2_band_a56_eval cfg sym p hp_sym hlm_p
   have h1s := fun {a : Fin 6} {x : Fin 6 → ℝ} (r : 0 < restGamma4F cfg x ∨ (∃ k ∈ ({a} : Finset (Fin
     6)), 0 < restDerivTarget k cfg x) ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2) =>
     r.imp id (Or.imp (fun ⟨_, hk, hD⟩ => by rw [Finset.mem_singleton.mp hk] at hD; exact hD) id)

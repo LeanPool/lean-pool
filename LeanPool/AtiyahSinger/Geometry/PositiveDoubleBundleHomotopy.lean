@@ -178,8 +178,8 @@ theorem exists_positiveDoubleBundle_scaledProperHomotopy
     · simp [a, ht]
     · exact add_pos_of_nonneg_of_pos (sub_nonneg.mpr t.property.2)
         (mul_pos (lt_of_le_of_ne t.property.1 (Ne.symm ht)) hc)
-  have hca : Continuous a := (continuous_const.sub continuous_subtype_val).add
-    (continuous_subtype_val.mul continuous_const)
+  have hca : Continuous a := (continuous_const.sub continuous_subtypeVal).add
+    (continuous_subtypeVal.mul continuous_const)
   have hcia : Continuous (fun t : I ↦ (a t)⁻¹) := hca.inv₀ (fun t ↦ (ha t).ne')
   -- Both scalar factors vary continuously in the same original product frame.
   have hscale (f g : I → ℝ) (hf : Continuous f) (hg : Continuous g) :

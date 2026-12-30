@@ -205,12 +205,12 @@ private theorem bad_family_bound (μ : Measure ℝ) [IsProbabilityMeasure μ] (T
     exact hζ
   have hindep : ∀ S : Finset (ℕ × ℕ), (∀ u ∈ S, ∀ v ∈ S, u ≠ v →
       0 < Nat.dist u.1 v.1 ∨ 0 < Nat.dist u.2 v.2) →
-      iIndepSet (fun v : {u // u ∈ S} => G v.1) (environmentLaw μ) := by
+      iIndepSet (fun v : {u // u ∈ S} => G v.val) (environmentLaw μ) := by
     intro S _
-    refine iIndepSet_environment_of_disjoint_supports μ _ (fun v => {φ v.1}) (fun v => hGm _)
+    refine iIndepSet_environment_of_disjoint_supports μ _ (fun v => {φ v.val}) (fun v => hGm _)
       (fun v ω ω' h => ?_) (fun v w hvw => ?_)
-    · change -T ≤ ω (φ v.1) ↔ -T ≤ ω' (φ v.1)
-      rw [h (φ v.1) (Finset.mem_singleton_self _)]
+    · change -T ≤ ω (φ v.val) ↔ -T ≤ ω' (φ v.val)
+      rw [h (φ v.val) (Finset.mem_singleton_self _)]
     · exact Finset.disjoint_singleton.mpr fun h => hvw (Subtype.ext (hφ h))
   have := (measurable_and_measureReal_exists_all_bad_natural_site_family_le (environmentLaw μ) G
     hGm 0 (n + 4) ζ hζ0 hζ1 hmarg hindep W L hL).2

@@ -48,7 +48,7 @@ theorem full_root {B : Type} [Field B] [CharZero B] [Algebra B ℂ]
     rw [←eq]
     change (((Real.cosh (a k/2):ℝ):ℂ) + ((Real.sinh (a k/2):ℝ):ℂ))^2 = _
     exact_mod_cast (show (Real.cosh (a k/2)+Real.sinh (a k/2))^2 = Real.exp (a k) by
-      rw [Real.cosh_add_sinh, ←Real.exp_nat_mul]; congr 1; push_cast; ring)
+      rw [Real.cosh_add_sinh, ←Real.exp_natCast_mul]; congr 1; push_cast; ring)
   have xn (k) : (X k:K) ≠0 := by
     intro eq
     apply Complex.ofReal_ne_zero.mpr (Real.exp_ne_zero (a k))
@@ -63,16 +63,21 @@ theorem full_root {B : Type} [Field B] [CharZero B] [Algebra B ℂ]
     obtain ⟨H,inc,ht,hl,hr⟩ := single_field F t tn tr a h l c cn fac hp two j
     have Hb (b : B) : algebraMap B ℂ b ∈ H := by
       have Fsub : (adjoin F {t}).toSubfield ≤ H := by
-        change Subfield.closure _ ≤ H
-        apply Subfield.closure_le.mpr
-        rintro _ (⟨i,rfl⟩|e)
-        · exact inc i.2
-        · simpa using (Set.mem_singleton_iff.mp e) ▸ ht
+        intro x hx
+        change x ∈ adjoin F {t} at hx
+        refine IntermediateField.adjoin_induction F (motive := fun y _ => y ∈ H) ?_ ?_
+          (fun _ _ _ _ h₁ h₂ => H.add_mem h₁ h₂)
+          (fun _ _ h => H.inv_mem h)
+          (fun _ _ _ _ h₁ h₂ => H.mul_mem h₁ h₂) hx
+        · rintro _ rfl
+          exact ht
+        · intro b
+          exact inc b.property
       exact Fsub (embed b)
     refine ⟨H,?_,?_⟩
     · intro b
       refine IntermediateField.adjoin_induction B (motive:=fun y _ => y∈H) ?_ Hb
-        (fun _ _ _ _ => H.add_mem) (fun _ _ => H.inv_mem) (fun _ _ _ _ => H.mul_mem) b.2
+        (fun _ _ _ _ => H.add_mem) (fun _ _ => H.inv_mem) (fun _ _ _ _ => H.mul_mem) b.property
       rintro _ ⟨i,rfl⟩; exact hl i
     · change Rigid H (f (X j)) p; rwa [xv]
   have main := odd_by_reciprocals (fun k => (X k:K)) K.val.toRingHom xn hp two

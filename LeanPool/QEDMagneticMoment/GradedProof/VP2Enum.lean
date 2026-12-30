@@ -67,13 +67,13 @@ instance {κ : Fin N → Wick.VertexKind} : DecidablePred (IsInvol2 (κ := κ)) 
 def withSigma2 {κ : Fin N → Wick.VertexKind}
     (invs : List (Equiv.Perm (Fin 2 ⊕ Wick.PhotonSlot κ))) (hinv : ∀ τ ∈ invs, IsInvol2 τ)
     (σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex κ)) : List (Contraction 0 2 κ) :=
-  invs.attach.map fun τ => ⟨(σ, τ.1), fun b => hinv τ.1 τ.2 b⟩
+  invs.attach.map fun τ => ⟨(σ, τ.val), fun b => hinv τ.val τ.property b⟩
 
 theorem mem_withSigma2 {κ : Fin N → Wick.VertexKind}
     {invs : List (Equiv.Perm (Fin 2 ⊕ Wick.PhotonSlot κ))} (hinv : ∀ τ ∈ invs, IsInvol2 τ)
     (hcomp : ∀ τ, IsInvol2 τ → τ ∈ invs) (C : Contraction 0 2 κ) :
-    C ∈ withSigma2 invs hinv C.1.1 :=
-  List.mem_map.mpr ⟨⟨C.1.2, hcomp _ C.2⟩, List.mem_attach _ _, rfl⟩
+    C ∈ withSigma2 invs hinv C.val.1 :=
+  List.mem_map.mpr ⟨⟨C.val.2, hcomp _ C.property⟩, List.mem_attach _ _, rfl⟩
 
 /-! ### `gC` -/
 
@@ -112,7 +112,7 @@ theorem classify2_gC : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsGC
 
 /-- A two-photon contraction of `gC` is 1PI iff it is one of the 2 listed. -/
 theorem isOnePI2_iff_gC (C : Contraction 0 2 kindsGC) : IsOnePI C ↔ C ∈ onePITwoGC :=
-  (classify2_gC C.1.1 C (mem_withSigma2 _ invs2_gC_complete C)).trans (by simp)
+  (classify2_gC C.val.1 C (mem_withSigma2 _ invs2_gC_complete C)).trans (by simp)
 
 /-! ### `Cg` -/
 
@@ -151,7 +151,7 @@ theorem classify2_Cg : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsCg
 
 /-- A two-photon contraction of `Cg` is 1PI iff it is one of the 2 listed. -/
 theorem isOnePI2_iff_Cg (C : Contraction 0 2 kindsCg) : IsOnePI C ↔ C ∈ onePITwoCg :=
-  (classify2_Cg C.1.1 C (mem_withSigma2 _ invs2_Cg_complete C)).trans (by simp)
+  (classify2_Cg C.val.1 C (mem_withSigma2 _ invs2_Cg_complete C)).trans (by simp)
 
 /-! ### `ff` -/
 
@@ -176,7 +176,7 @@ theorem classify2_ff : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsFf
 
 /-- A two-photon contraction of `ff` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI2_iff_ff (C : Contraction 0 2 kindsFf) : IsOnePI C ↔ C ∈ onePITwoFf :=
-  (classify2_ff C.1.1 C (mem_withSigma2 _ invs2_ff_complete C)).trans (by simp)
+  (classify2_ff C.val.1 C (mem_withSigma2 _ invs2_ff_complete C)).trans (by simp)
 
 /-! ### `fp` -/
 
@@ -208,7 +208,7 @@ theorem classify2_fp : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsFp
 
 /-- A two-photon contraction of `fp` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI2_iff_fp (C : Contraction 0 2 kindsFp) : IsOnePI C ↔ C ∈ onePITwoFp :=
-  (classify2_fp C.1.1 C (mem_withSigma2 _ invs2_fp_complete C)).trans (by simp)
+  (classify2_fp C.val.1 C (mem_withSigma2 _ invs2_fp_complete C)).trans (by simp)
 
 /-! ### `pf` -/
 
@@ -240,7 +240,7 @@ theorem classify2_pf : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsPf
 
 /-- A two-photon contraction of `pf` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI2_iff_pf (C : Contraction 0 2 kindsPf) : IsOnePI C ↔ C ∈ onePITwoPf :=
-  (classify2_pf C.1.1 C (mem_withSigma2 _ invs2_pf_complete C)).trans (by simp)
+  (classify2_pf C.val.1 C (mem_withSigma2 _ invs2_pf_complete C)).trans (by simp)
 
 /-! ### `pp` -/
 
@@ -323,7 +323,7 @@ theorem classify2_pp : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsPp
 
 /-- A two-photon contraction of `pp` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI2_iff_pp (C : Contraction 0 2 kindsPp) : IsOnePI C ↔ C ∈ onePITwoPp :=
-  (classify2_pp C.1.1 C (mem_withSigma2 _ invs2_pp_complete C)).trans (by simp)
+  (classify2_pp C.val.1 C (mem_withSigma2 _ invs2_pp_complete C)).trans (by simp)
 
 /-! ### `ggf` -/
 
@@ -370,7 +370,7 @@ theorem classify2_ggf : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsG
 
 /-- A two-photon contraction of `ggf` is 1PI iff it is one of the 4 listed. -/
 theorem isOnePI2_iff_ggf (C : Contraction 0 2 kindsGgf) : IsOnePI C ↔ C ∈ onePITwoGgf :=
-  (classify2_ggf C.1.1 C (mem_withSigma2 _ invs2_ggf_complete C)).trans (by simp)
+  (classify2_ggf C.val.1 C (mem_withSigma2 _ invs2_ggf_complete C)).trans (by simp)
 
 /-! ### `ggp` -/
 
@@ -453,7 +453,7 @@ theorem classify2_ggp : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsG
 
 /-- A two-photon contraction of `ggp` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI2_iff_ggp (C : Contraction 0 2 kindsGgp) : IsOnePI C ↔ C ∈ onePITwoGgp :=
-  (classify2_ggp C.1.1 C (mem_withSigma2 _ invs2_ggp_complete C)).trans (by simp)
+  (classify2_ggp C.val.1 C (mem_withSigma2 _ invs2_ggp_complete C)).trans (by simp)
 
 /-! ### `gfg` -/
 
@@ -500,7 +500,7 @@ theorem classify2_gfg : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsG
 
 /-- A two-photon contraction of `gfg` is 1PI iff it is one of the 4 listed. -/
 theorem isOnePI2_iff_gfg (C : Contraction 0 2 kindsGfg) : IsOnePI C ↔ C ∈ onePITwoGfg :=
-  (classify2_gfg C.1.1 C (mem_withSigma2 _ invs2_gfg_complete C)).trans (by simp)
+  (classify2_gfg C.val.1 C (mem_withSigma2 _ invs2_gfg_complete C)).trans (by simp)
 
 /-! ### `gpg` -/
 
@@ -583,7 +583,7 @@ theorem classify2_gpg : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsG
 
 /-- A two-photon contraction of `gpg` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI2_iff_gpg (C : Contraction 0 2 kindsGpg) : IsOnePI C ↔ C ∈ onePITwoGpg :=
-  (classify2_gpg C.1.1 C (mem_withSigma2 _ invs2_gpg_complete C)).trans (by simp)
+  (classify2_gpg C.val.1 C (mem_withSigma2 _ invs2_gpg_complete C)).trans (by simp)
 
 /-! ### `fgg` -/
 
@@ -630,7 +630,7 @@ theorem classify2_fgg : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsF
 
 /-- A two-photon contraction of `fgg` is 1PI iff it is one of the 4 listed. -/
 theorem isOnePI2_iff_fgg (C : Contraction 0 2 kindsFgg) : IsOnePI C ↔ C ∈ onePITwoFgg :=
-  (classify2_fgg C.1.1 C (mem_withSigma2 _ invs2_fgg_complete C)).trans (by simp)
+  (classify2_fgg C.val.1 C (mem_withSigma2 _ invs2_fgg_complete C)).trans (by simp)
 
 /-! ### `pgg` -/
 
@@ -713,7 +713,7 @@ theorem classify2_pgg : ∀ σ : Equiv.Perm (Fin 0 ⊕ Wick.FermionVertex kindsP
 
 /-- A two-photon contraction of `pgg` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI2_iff_pgg (C : Contraction 0 2 kindsPgg) : IsOnePI C ↔ C ∈ onePITwoPgg :=
-  (classify2_pgg C.1.1 C (mem_withSigma2 _ invs2_pgg_complete C)).trans (by simp)
+  (classify2_pgg C.val.1 C (mem_withSigma2 _ invs2_pgg_complete C)).trans (by simp)
 
 
 end QED.GradedProof.VP2

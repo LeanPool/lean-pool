@@ -37,10 +37,10 @@ variable {T : Set S} {Da Db : TangleDatum cap χ}
 
 /-- The wheel of the second cover on the cuff of a wheel of the first. -/
 noncomputable def wmap (sa : Slice T Da) (sb : Slice T Db) (W : ↥sa.𝒲) : ↥sb.𝒲 :=
-  (sb.exists_wheel ⟨sa.cf W, sa.cf_mem W.2⟩).choose
+  (sb.exists_wheel ⟨sa.cf W, sa.cf_mem W.property⟩).choose
 
 theorem cf_wmap (sa : Slice T Da) (sb : Slice T Db) (W : ↥sa.𝒲) : sa.cf W = sb.cf (sa.wmap sb W) :=
-  (sb.exists_wheel ⟨sa.cf W, sa.cf_mem W.2⟩).choose_spec
+  (sb.exists_wheel ⟨sa.cf W, sa.cf_mem W.property⟩).choose_spec
 
 theorem cf_nonempty (s : Slice T Da) (W : ↥s.𝒲) : (s.cf W).Nonempty := ⟨_, s.vx_cf W 0⟩
 
@@ -53,7 +53,7 @@ theorem wmap_bij (sa : Slice T Da) (sb : Slice T Db) : Function.Bijective (sa.wm
       exact hx
     exact sa.wheel_eq hx h₂
   · intro W'
-    obtain ⟨W, hW⟩ := sa.exists_wheel ⟨sb.cf W', sb.cf_mem W'.2⟩
+    obtain ⟨W, hW⟩ := sa.exists_wheel ⟨sb.cf W', sb.cf_mem W'.property⟩
     refine ⟨W, ?_⟩
     obtain ⟨x, hx⟩ := sb.cf_nonempty W'
     have h₁ : x ∈ sa.cf W := hW ▸ hx
@@ -249,10 +249,10 @@ theorem exists_pre (W : ↥sa.𝒲) {q : ℕ} {e₀ : Set ↥Tᶜ} (he₀ : e₀
       (sa.wmap sb W) (q + 1) ∈ σv (sa.vx W (p₀ + 1)) := by
   obtain ⟨z, hz, -⟩ := sb.arc_reg (sa.wmap sb W) q
   have hzc : z ∈ sb.cf (sa.wmap sb W) := sb.arc_cf _ q hz
-  have hmem : sa.cf W ∈ cuffs ↥Tᶜ := sa.cf_mem W.2
+  have hmem : sa.cf W ∈ cuffs ↥Tᶜ := sa.cf_mem W.property
   have hne : (σe e₀ ∩ sa.cf W).Nonempty := ⟨z, he ▸ hz, by rw [sa.cf_wmap sb]; exact hzc⟩
   obtain ⟨y, hy, hyc⟩ := (h.infl.borders_iff e₀ he₀ _ hmem).mpr hne
-  have hb : Painting.IsBorder e₀ := ⟨y, hy, sa.cf_sub_bd W.2 hyc⟩
+  have hb : Painting.IsBorder e₀ := ⟨y, hy, sa.cf_sub_bd W.property hyc⟩
   obtain ⟨p₀, hp₀, rfl⟩ := sa.arc_cover W (sa.border_arc ε he₀ hb) hy hyc
   have hγ : ∀ (i : ℕ) (hi : i < ((sa.paint ε).γ (sa.arc W p₀)).length) (hi' : i < ((sb.paint ε).γ
     (σe (sa.arc W p₀))).length), ((sb.paint ε).γ (σe (sa.arc W p₀)))[i] ∈ σv ((sa.paint ε).γ

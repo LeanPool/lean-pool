@@ -133,7 +133,7 @@ private lemma hasSum_oddCutoff (J : Finset ℕ) (hJ : ∀ k ∈ J, 1 ≤ k) (Z :
 /-- Factor the common phase of a frequency cell out of its finite Fourier sum. -/
 private lemma cellSum_eq (S : PF) (y₀ d : ℝ) (hdc : (d : ℂ) ≠ 0)
     (j p q : ℤ) (x : ℝ) :
-    (∑ n ∈ Finset.Icc p q, S n * fourier n (x : 𝕋)) =
+    (∑ n ∈ Finset.Icc p q, S n * AddCircle.fourier n (x : 𝕋)) =
       Complex.exp ((2 * Real.pi * j / d * (x - y₀) : ℝ) * Complex.I) * bb S y₀ d j p q x := by
   simp only [bb]
   rw [Finset.mul_sum]
@@ -150,14 +150,12 @@ private lemma cellSum_eq (S : PF) (y₀ d : ℝ) (hdc : (d : ℂ) ≠ 0)
 /-- (5) The estimate for one window if `F` meets the window in at least two points, of which `y₀` is
 the smallest and `y₁` the largest: some `Φ` vanishes off the window, equals `φ` near `F`, and has
 `‖Φ • S‖ ≤ C B M ℓ`, with `C` absolute. -/
-theorem two_point : ∃ C : ℝ, 0 < C ∧ ∀ (S : PF) (F : Set 𝕋) (M : ℝ) (φ : ℝ → ℂ)
-    (a ℓ B y₀ y₁ : ℝ), 0 < M → (∀ x ∈ F, ∀ N : ℕ, ‖partialSum S N x‖ ≤ M) → 0 < ℓ → ℓ ≤ 1 →
-    IsWindow φ a ℓ B → y₀ ∈ Icc a (a + ℓ) → y₁ ∈ Icc a (a + ℓ) → y₀ < y₁ →
-    (y₀ : 𝕋) ∈ F → (y₁ : 𝕋) ∈ F →
+theorem two_point : ∃ C : ℝ, 0 < C ∧ ∀ (S : PF) (F : Set 𝕋) (M : ℝ) (φ : ℝ → ℂ) (a ℓ B y₀ y₁ : ℝ),
+    0 < M → (∀ x ∈ F, ∀ N : ℕ, ‖partialSum S N x‖ ≤ M) → 0 < ℓ → ℓ ≤ 1 → IsWindow φ a ℓ B → y₀ ∈
+    Icc a (a + ℓ) → y₁ ∈ Icc a (a + ℓ) → y₀ < y₁ → (y₀ : 𝕋) ∈ F → (y₁ : 𝕋) ∈ F →
     (∀ y ∈ Icc a (a + ℓ), (y : 𝕋) ∈ F → y₀ ≤ y ∧ y ≤ y₁) → ∃ Φ : Wiener,
-      (∀ x : ℝ, x ∈ Ico a (a + 2 * Real.pi) → x ∉ Icc a (a + ℓ) → ev Φ (x : 𝕋) = 0) ∧
-      (∀ᶠ x in 𝓝ˢ F, ev Φ x = AddCircle.liftIco (2 * Real.pi) a φ x) ∧
-      ‖Φ • S‖ ≤ C * B * M * ℓ := by
+    (∀ x : ℝ, x ∈ Ico a (a + 2 * Real.pi) → x ∉ Icc a (a + ℓ) → ev Φ (x : 𝕋) = 0) ∧
+    (∀ᶠ x in 𝓝ˢ F, ev Φ x = AddCircle.liftIco (2 * Real.pi) a φ x) ∧ ‖Φ • S‖ ≤ C * B * M * ℓ := by
   classical
   obtain ⟨CΘ, hCΘ, mult⟩ := multiplier
   obtain ⟨β, Bβ, hBβ, hβ, hβ1⟩ := exists_bump (-(1 / 2)) 1 (1 / 4) (by norm_num) (by norm_num)
@@ -175,12 +173,11 @@ theorem two_point : ∃ C : ℝ, 0 < C ∧ ∀ (S : PF) (F : Set 𝕋) (M : ℝ)
     intro j n hp hq
     have := cell_bound d n
     rwa [(h1 j n).mpr ⟨hp, hq⟩] at this
-  let W : ℤ → ℝ → ℂ := fun j x => ∑ n ∈ Finset.Icc (p j) (q j), S n * fourier n (x : 𝕋)
+  let W : ℤ → ℝ → ℂ := fun j x => ∑ n ∈ Finset.Icc (p j) (q j), S n * AddCircle.fourier n (x : 𝕋)
   let Z : ℤ → ℂ := fun j => W j y₀
   let b : ℤ → ℝ → ℂ := fun j => bb S y₀ d j (p j) (q j)
-  have hW : ∀ j x, W j x =
-      Complex.exp ((2 * Real.pi * j / d * (x - y₀) : ℝ) * Complex.I) * b j x :=
-    fun j x ↦ cellSum_eq S y₀ d hdc j (p j) (q j) x
+  have hW : ∀ j x, W j x = Complex.exp ((2 * Real.pi * j / d * (x - y₀) : ℝ) * Complex.I) * b j x
+    := fun j x ↦ cellSum_eq S y₀ d hdc j (p j) (q j) x
   have hbZ : ∀ j, b j y₀ = Z j := fun j => by have := hW j y₀; simp at this; exact this.symm
   have bbd := fun j x hx => bb_bounds S y₀ y₁ M d hlt hd hd2 (hF _ hy0F) (hF _ hy1F) j (p j) (q j)
     (hb j) x hx
@@ -278,8 +275,7 @@ theorem two_point : ∃ C : ℝ, 0 < C ∧ ∀ (S : PF) (F : Set 𝕋) (M : ℝ)
     simp only [Λ, mul_add]
     exact integral_add (Λi g hg) (Λi h hh)
   let Y := oddCutoff J Z
-  have hY : ∀ j, ‖Z j - Y j‖ ≤ 12182 * M :=
-    norm_sub_oddCutoff_le hM J Z hJ (h53 y₀ hy0F) h50
+  have hY : ∀ j, ‖Z j - Y j‖ ≤ 12182 * M := norm_sub_oddCutoff_le hM J Z hJ (h53 y₀ hy0F) h50
   let Ex : ℤ → ℝ → ℂ := fun j x => Complex.exp ((2 * Real.pi * j / d * (x - y₀) : ℝ) * Complex.I)
   have Exc : ∀ j, Continuous (Ex j) := fun j => by simp only [Ex]; fun_prop
   have bc : ∀ j, ContDiff ℝ 2 (b j) := fun j => bb_contDiff S y₀ d j (p j) (q j)
@@ -316,8 +312,7 @@ theorem two_point : ∃ C : ℝ, 0 < C ∧ ∀ (S : PF) (F : Set 𝕋) (M : ℝ)
       exact integral_finsetSum _ fun k hk ↦ Λi _ (hg k hk)
   have LB : ‖Λ G‖ ≤ Bf * (2 * (1218 * M)) * (d / (2 * Real.pi) * (2 * CΘ)) := by
     refine large_part Θ CΘ J α (fun k hk => (hα k hk).2.1) t3 y₀ d hd0 f Bf hBf0
-      hf.eq_zero hf.bound₀
-      (fun k => Z k) (1218 * M) (by positivity) (fun k hk => ?_)
+      hf.eq_zero hf.bound₀ (fun k => Z k) (1218 * M) (by positivity) (fun k hk => ?_)
       (fun x => Complex.exp (-(n * x * Complex.I))) (fun x => ?_)
     · have hz := hZpos k hk
       simp only [α]

@@ -48,7 +48,7 @@ theorem affine_slow_cost (s : ℕ) (p : ℝ) :
       have hs := Real.add_one_le_exp s
       gcongr
     _ = Real.exp (s + (s * (p + 1) + p)) := by
-      rw [Real.exp_add, Real.exp_add, Real.exp_nat_mul, Real.exp_add]
+      rw [Real.exp_add, Real.exp_add, Real.exp_natCast_mul, Real.exp_add]
     _ ≤ _ := Real.exp_le_exp.mpr (by linarith)
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℚ L] {s d : ℕ}
@@ -81,7 +81,7 @@ theorem Split.back {g : PolyGroup D.filtration.realification} {K : LieSubalgebra
   · rw [Nat.cast_mul, Nat.cast_pow]
     calc
       _ ≤ Real.exp p ^ s * Real.exp p := by gcongr
-      _ = Real.exp (s * p + p) := by rw [Real.exp_add, Real.exp_nat_mul]
+      _ = Real.exp (s * p + p) := by rw [Real.exp_add, Real.exp_natCast_mul]
       _ ≤ _ := Real.exp_le_exp.mpr (by linarith [Nat.cast_nonneg (α := ℝ) s])
   · exact pull_mem _ _ _ _ ((realificationLieSubalgebra K).toSubmodule.restrictScalars ℚ) hb
 

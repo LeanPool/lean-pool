@@ -71,10 +71,10 @@ theorem ginibreConfigurationTestCompensator_continuous {Ω : Type*} (n : ℕ) (�
       ((hX ω).comp continuous_real_toNNReal) (fun s => hXU _)
   have hiD := (intervalIntegral.continuous_primitive (μ := volume) (fun a b => hd.intervalIntegrable
       a b) 0).comp
-    (continuous_subtype_val : Continuous (fun t : ℝ≥0 => (t : ℝ)))
+    (NNReal.continuous_coe : Continuous (fun t : ℝ≥0 => (t : ℝ)))
   have hiL := (intervalIntegral.continuous_primitive (μ := volume) (fun a b => hl.intervalIntegrable
       a b) 0).comp
-    (continuous_subtype_val : Continuous (fun t : ℝ≥0 => (t : ℝ)))
+    (NNReal.continuous_coe : Continuous (fun t : ℝ≥0 => (t : ℝ)))
   exact ((hval.sub continuous_const).sub hiD).sub (continuous_const.mul hiL)
 end
 end GinibrePoincare

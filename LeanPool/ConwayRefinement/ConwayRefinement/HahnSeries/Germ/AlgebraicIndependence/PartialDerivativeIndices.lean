@@ -41,7 +41,7 @@ theorem componentsGE_mem_span_subtype {ι : Type w} [Finite ι]
     {τ h : NatOrdinal} (hP : componentsGE wt τ P ∈ Ideal.span (Set.range q))
     (hdeg : ∀ d ∈ P.support, Finsupp.weight wt d < h) (A : ι → Prop)
     (hdrop : ∀ j, ¬ A j → ∀ e, τ ≤ e → e < h → ¬ ∃ β, β + c j = e) :
-    componentsGE wt τ P ∈ Ideal.span (Set.range fun j : {j // A j} ↦ q j.1) := by
+    componentsGE wt τ P ∈ Ideal.span (Set.range fun j : {j // A j} ↦ q j.val) := by
   classical
   cases nonempty_fintype ι
   let := weightedGradedAlgebra K wt

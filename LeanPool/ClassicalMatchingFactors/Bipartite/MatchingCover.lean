@@ -110,7 +110,7 @@ theorem exists_matching_card_eq_vertexCover {V : Type*} [Finite V] (G : SimpleGr
       intro x hx
       rw [hT, Finset.mem_map] at hx
       obtain ⟨x', -, rfl⟩ := hx
-      exact x'.2
+      exact x'.property
     have h1 := hmax' T hTL
     have hTc : T.card = s.card := Finset.card_map _
     have h2 : (N T).disjSum (Finset.univ : Finset (Fin d)) ⊆ s.biUnion t := by

@@ -51,11 +51,12 @@ include h
 
 /-- `Σ'` and the complement of the insides of the discs are the same. -/
 noncomputable def homeo : ↥(cutT e 𝒲)ᶜ ≃ₜ ↥(⋃ W ∈ 𝒲, discInt W)ᶜ :=
-  IsEmbedding.toHomeomorphOfSurjective (f := fun x : ↥(cutT e 𝒲)ᶜ ↦ (⟨e x.1, x.2⟩ : ↥(⋃ W ∈ 𝒲,
+  IsEmbedding.toHomeomorphOfSurjective (f := fun x : ↥(cutT e 𝒲)ᶜ ↦ (⟨e x.val,
+      x.property⟩ : ↥(⋃ W ∈ 𝒲,
     discInt W)ᶜ))
     (by
       refine IsEmbedding.of_comp (Continuous.subtype_mk (h.emb.continuous.comp
-        continuous_subtype_val) _) continuous_subtype_val ?_
+        continuous_subtypeVal) _) continuous_subtypeVal ?_
       exact h.emb.isEmbedding.comp IsEmbedding.subtypeVal)
     (by
       rintro ⟨y, hy⟩
@@ -63,7 +64,7 @@ noncomputable def homeo : ↥(cutT e 𝒲)ᶜ ≃ₜ ↥(⋃ W ∈ 𝒲, discInt
       exact ⟨⟨x, hy⟩, rfl⟩)
 
 omit [T2Space S] [T2Space Shat] in
-theorem homeo_val (x : ↥(cutT e 𝒲)ᶜ) : (h.homeo x).1 = e x.1 := rfl
+theorem homeo_val (x : ↥(cutT e 𝒲)ᶜ) : (h.homeo x).val = e x.val := rfl
 
 omit [T2Space S] [T2Space Shat] in
 theorem bd_subset_T : bd S ⊆ cutT e 𝒲 := fun x hx ↦ by
@@ -75,10 +76,10 @@ omit [T2Space S] in
 theorem isClosed_bd' {W : Set Shat} (hW : W ∈ 𝒲) : IsClosed (discBd W) := by
   obtain ⟨f⟩ := (h.disc W hW).isOArc_discBd
   have hc : IsCompact (discBd W) := by
-    have := isCompact_range (f := fun x : Circle ↦ (f x).1) (by fun_prop)
-    rwa [show range (fun x : Circle ↦ (f x).1) = discBd W by
+    have := isCompact_range (f := fun x : Circle ↦ (f x).val) (by fun_prop)
+    rwa [show range (fun x : Circle ↦ (f x).val) = discBd W by
       ext y
-      exact ⟨by rintro ⟨x, rfl⟩; exact (f x).2, fun hy ↦ ⟨f.symm ⟨y, hy⟩, by simp⟩⟩] at this
+      exact ⟨by rintro ⟨x, rfl⟩; exact (f x).property, fun hy ↦ ⟨f.symm ⟨y, hy⟩, by simp⟩⟩] at this
   exact hc.isClosed
 
 variable {Shat' : Type} [TopologicalSpace Shat']
@@ -123,7 +124,7 @@ def cuffAt (e : S → Shat) (𝒲 : Set (Set Shat)) (W : Set Shat) : Set ↥(cut
   (e ⁻¹' discBd W)
 
 omit [T2Space S] [T2Space Shat] in
-theorem image_cuffAt {W : Set Shat} (hW : W ∈ 𝒲) : (fun x : ↥(cutT e 𝒲)ᶜ ↦ e x.1) '' cuffAt e 𝒲 W
+theorem image_cuffAt {W : Set Shat} (hW : W ∈ 𝒲) : (fun x : ↥(cutT e 𝒲)ᶜ ↦ e x.val) '' cuffAt e 𝒲 W
   = discBd W := by
   ext y
   constructor
@@ -140,7 +141,7 @@ theorem image_cuffAt {W : Set Shat} (hW : W ∈ 𝒲) : (fun x : ↥(cutT e 𝒲
 
 omit [T2Space S] [T2Space Shat] in
 theorem isPreconnected_cuffAt {W : Set Shat} (hW : W ∈ 𝒲) : IsPreconnected (cuffAt e 𝒲 W) := by
-  have hem : IsEmbedding (fun x : ↥(cutT e 𝒲)ᶜ ↦ e x.1) := h.emb.isEmbedding.comp
+  have hem : IsEmbedding (fun x : ↥(cutT e 𝒲)ᶜ ↦ e x.val) := h.emb.isEmbedding.comp
     IsEmbedding.subtypeVal
   rw [hem.isInducing.isPreconnected_image.symm, h.image_cuffAt hW]
   exact (h.disc W hW).isOArc_discBd.isPreconnected
@@ -151,7 +152,7 @@ theorem cuffs_eq (hR : IsSurface Shat) [ConnectedSpace Shat] (hbd : bd Shat
   classical
   have hb := (h.surface_facts hR hbd).2.2.1
   have hcl : ∀ W ∈ 𝒲, IsClosed (cuffAt e 𝒲 W) := fun W hW ↦ ((h.isClosed_bd' hW).preimage
-    h.emb.continuous).preimage continuous_subtype_val
+    h.emb.continuous).preimage continuous_subtypeVal
   have key : ∀ W ∈ 𝒲, ∀ x ∈ cuffAt e 𝒲 W, connectedComponentIn (bd ↥(cutT e 𝒲)ᶜ) x = cuffAt e 𝒲 W
     := by
     intro W hW x hx
@@ -215,7 +216,7 @@ theorem nonempty_capped (hR : IsSurface Shat) [ConnectedSpace Shat] (hbd : bd Sh
   classical
   have hcu := h.cuffs_eq hR hbd
   obtain ⟨h₁, h₂, h₃, h₄⟩ := h.surface_facts hR hbd
-  have hem : IsEmbedding (fun x : ↥(cutT e 𝒲)ᶜ ↦ e x.1) := h.emb.isEmbedding.comp
+  have hem : IsEmbedding (fun x : ↥(cutT e 𝒲)ᶜ ↦ e x.val) := h.emb.isEmbedding.comp
     IsEmbedding.subtypeVal
   have hex : ∀ Θ ∈ cuffs ↥(cutT e 𝒲)ᶜ, ∃ W ∈ 𝒲, cuffAt e 𝒲 W = Θ := fun Θ hΘ ↦ by
     rw [hcu] at hΘ
@@ -232,7 +233,8 @@ theorem nonempty_capped (hR : IsSurface Shat) [ConnectedSpace Shat] (hbd : bd Sh
     simp only [pick, dite_eq_left hΘ]
     exact (hex Θ hΘ).choose_spec
   refine ⟨{ isSurface := hR, connected := inferInstance, bd_empty := hbd, emb
-    := fun x ↦ e x.1, isEmbedding := hem, cuffDisc := fun Θ ↦ discInt (pick Θ), cuffDisc_closedDisc
+    := fun x ↦ e x.val, isEmbedding := hem, cuffDisc :=
+        fun Θ ↦ discInt (pick Θ), cuffDisc_closedDisc
       := ?_, cuffDisc_bd := ?_, cuffDisc_disjoint := ?_, compl_eq := ?_ }⟩
   · intro Θ hΘ
     rw [h.closure_discInt (hpick Θ hΘ).1]
@@ -262,7 +264,7 @@ theorem nonempty_capped (hR : IsSurface Shat) [ConnectedSpace Shat] (hbd : bd Sh
     · intro hy
       obtain ⟨Θ, hΘ, hyΘ⟩ := mem_iUnion₂.mp hy
       rintro ⟨x, rfl⟩
-      exact x.2 (mem_iUnion₂.mpr ⟨_, (hpick Θ hΘ).1, hyΘ⟩)
+      exact x.property (mem_iUnion₂.mpr ⟨_, (hpick Θ hΘ).1, hyΘ⟩)
 
 end IsCutData
 

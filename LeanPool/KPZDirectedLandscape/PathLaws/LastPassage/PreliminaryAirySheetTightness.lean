@@ -52,8 +52,8 @@ theorem preliminary_sheet_square_laws_tight {Ω : Type*} [MeasurableSpace Ω]
     (R : ℝ) (hR : 0 < R) :
     let W := {u : (Set.univ : Set ℝ) // |(u : ℝ)| ≤ R}
     let e : C(W × W, ℝ × ℝ) := ⟨fun u => (u.1.val.val, u.2.val.val),
-      (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst)).prodMk
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))⟩
+      (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_fst)).prodMk
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))⟩
     IsTightMeasureSet (Set.range fun n : ℕ => μ.map (fun ω =>
       (preliminaryAirySheet (fun i : Fin (n+1) => B (-(i.val : ℤ)) ω)).comp e)) := by
   intro W e

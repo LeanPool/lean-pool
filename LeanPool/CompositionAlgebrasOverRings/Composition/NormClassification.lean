@@ -335,12 +335,12 @@ noncomputable def adjoinElementLinearEquivOfMapOne (C : ConicAlgebra k A)
     (D : ConicAlgebra k B) (e : A ≃ₗ[k] B) (h1 : e (1 : A) = 1) (u : A) :
     C.adjoinElement u ≃ₗ[k] D.adjoinElement (e u) where
   toFun x := ⟨e x, by
-    obtain ⟨a, b, hx⟩ := (C.mem_adjoinElement_iff u x).mp x.2
+    obtain ⟨a, b, hx⟩ := (C.mem_adjoinElement_iff u x).mp x.property
     apply (D.mem_adjoinElement_iff (e u) (e x)).mpr
     refine ⟨a, b, ?_⟩
     rw [← h1, ← map_smul, ← map_smul, ← map_add, hx]⟩
   invFun y := ⟨e.symm y, by
-    obtain ⟨a, b, hy⟩ := (D.mem_adjoinElement_iff (e u) y).mp y.2
+    obtain ⟨a, b, hy⟩ := (D.mem_adjoinElement_iff (e u) y).mp y.property
     apply (C.mem_adjoinElement_iff u (e.symm y)).mpr
     refine ⟨a, b, ?_⟩
     rw [← hy, map_add, map_smul, map_smul,
@@ -370,8 +370,8 @@ theorem adjoinElementLinearEquivOfIsometryEquiv_map_mul
         adjoinElementLinearEquivOfMapOne C D e.toLinearEquiv h1 u y := by
   apply Subtype.ext
   change e ((x : A) * (y : A)) = e (x : A) * e (y : A)
-  obtain ⟨a, b, hx⟩ := (C.mem_adjoinElement_iff u x).mp x.2
-  obtain ⟨c, d, hy⟩ := (C.mem_adjoinElement_iff u y).mp y.2
+  obtain ⟨a, b, hx⟩ := (C.mem_adjoinElement_iff u x).mp x.property
+  obtain ⟨c, d, hy⟩ := (C.mem_adjoinElement_iff u y).mp y.property
   rw [← hx, ← hy]
   simp only [map_add, map_smul, h1]
   change e (spanOne k u (a, b) * spanOne k u (c, d)) =
@@ -754,7 +754,7 @@ theorem IsComposition.exists_matched_isUnit_norm_orthogonal [Module.Finite k B]
   let vS : C.norm.polarOrthogonal S.toNonUnitalSubalgebra.toSubmodule :=
     ⟨v, fun s hs ↦ hSv s hs⟩
   refine ⟨v, (g vS : B), hv, hSv, ?_, g.map_app vS⟩
-  exact fun t ht ↦ (g vS).2 t ht
+  exact fun t ht ↦ (g vS).property t ht
 
 /-- **One complete induction step for Layer 9.** Matched regular subalgebras with a proper source
 complement can be enlarged simultaneously: unit representation and Witt cancellation choose

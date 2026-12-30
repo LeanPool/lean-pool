@@ -176,7 +176,7 @@ theorem isSquare_div_of_close_padic_two {a₀ a : ℚ_[2]} (h₀ : a₀ ≠ 0)
 -- Theorem: a prime bundled as `Nat.Primes` is prime, as an instance (needed to form `ℚ_[p]`
 -- for `p` ranging over a finite set of primes).
 local instance factPrimeOfPrimesHighRank (p : Nat.Primes) : Fact (Nat.Prime (p : ℕ)) :=
-  ⟨p.2⟩
+  ⟨p.property⟩
 
 -- Theorem (vector weak approximation for `ℚ`): given local vectors `x p ∈ ℚ_p²` at the
 -- finitely many places `p ∈ S`, there is a rational vector `q ∈ ℚ²` whose coordinates are
@@ -410,7 +410,7 @@ noncomputable def smallPrimes {ι : Type*} [Fintype ι] (w : ι → ℚ) : Finse
   let m : ℕ := ∏ i, (w i).num.natAbs * (w i).den
   insert ⟨2, Nat.prime_two⟩
     (((m.divisors.filter Nat.Prime).attach).image
-      (fun x => (⟨x.1, (Finset.mem_filter.mp x.2).2⟩ : Nat.Primes)))
+      (fun x => (⟨x.val, (Finset.mem_filter.mp x.property).2⟩ : Nat.Primes)))
 
 -- Theorem: a prime outside `smallPrimes w` divides no numerator and no denominator.
 theorem notMem_smallPrimes {ι : Type*} [Fintype ι] {w : ι → ℚ} (hw : ∀ i, w i ≠ 0)
@@ -430,7 +430,7 @@ theorem notMem_smallPrimes {ι : Type*} [Fintype ι] {w : ι → ℚ} (hw : ∀ 
     simp only [smallPrimes]
     refine Finset.mem_insert.mpr (Or.inr ?_)
     refine Finset.mem_image.mpr ⟨⟨(p : ℕ), ?_⟩, Finset.mem_attach _ _, rfl⟩
-    exact Finset.mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨hd, hm0⟩, p.2⟩
+    exact Finset.mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨hd, hm0⟩, p.property⟩
   constructor
   · intro hnum
     exact hpdvd (dvd_trans (dvd_mul_of_dvd_left hnum _)

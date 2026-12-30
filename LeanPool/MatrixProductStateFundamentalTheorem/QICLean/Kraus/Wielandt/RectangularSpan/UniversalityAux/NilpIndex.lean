@@ -97,10 +97,10 @@ noncomputable def rectSpanNilpIndexLeftStep
     (K : ι → Matrix (Fin D) (Fin D) ℂ) (i₀ : ι) (n : ℕ) :
     (rectSpan ((K i₀) ^ nilpIndex (toLin' (K i₀))) K n) →ₗ[ℂ]
       (rectSpan ((K i₀) ^ nilpIndex (toLin' (K i₀))) K (n + 1)) where
-  toFun x := ⟨(K i₀) * x.1,
-    mulLeft_mem_rectSpan_nilpIndex_succ K i₀ n x.2⟩
-  map_add' x y := by ext; simp [Matrix.mul_add]
-  map_smul' a x := by ext; simp
+  toFun x := ⟨(K i₀) * x.val,
+    mulLeft_mem_rectSpan_nilpIndex_succ K i₀ n x.property⟩
+  map_add' x y := Subtype.ext (Matrix.mul_add (K i₀) x.val y.val)
+  map_smul' a x := Subtype.ext (Matrix.mul_smul (K i₀) a x.val)
 
 /-- **The nilpIndex left-step is injective**: multiplication by `K i₀` is injective on
 `rectSpan ((K i₀)^r) K n`, by Fitting disjointness. -/
@@ -108,20 +108,20 @@ private theorem rectSpan_nilpIndex_leftStep_injective
     (K : ι → Matrix (Fin D) (Fin D) ℂ) (i₀ : ι) (n : ℕ) :
     Function.Injective (rectSpanNilpIndexLeftStep K i₀ n) := by
   intro x y hxy
-  have hmat : (K i₀) * x.1 = (K i₀) * y.1 := congrArg Subtype.val hxy
-  have hz : (K i₀) * (x.1 - y.1) = 0 := by
+  have hmat : (K i₀) * x.val = (K i₀) * y.val := congrArg Subtype.val hxy
+  have hz : (K i₀) * (x.val - y.val) = 0 := by
     simpa [Matrix.mul_sub, sub_eq_zero] using hmat
   have hrect_le_range : rectSpan ((K i₀) ^ nilpIndex (toLin' (K i₀))) K n ≤
       LinearMap.range (LinearMap.mulLeft ℂ
         ((K i₀) ^ nilpIndex (toLin' (K i₀)))) := by
     rw [rectSpan]
     exact LinearMap.map_le_range
-  have hzRange : (x.1 - y.1) ∈ LinearMap.range (LinearMap.mulLeft ℂ
+  have hzRange : (x.val - y.val) ∈ LinearMap.range (LinearMap.mulLeft ℂ
       ((K i₀) ^ nilpIndex (toLin' (K i₀)))) :=
     Submodule.sub_mem _
-      (hrect_le_range x.2)
-      (hrect_le_range y.2)
-  have hzero : x.1 - y.1 = 0 :=
+      (hrect_le_range x.property)
+      (hrect_le_range y.property)
+  have hzero : x.val - y.val = 0 :=
     matrix_eq_zero_of_mul_nilpIndex K i₀ hzRange hz
   exact Subtype.ext (by simpa [sub_eq_zero] using hzero)
 

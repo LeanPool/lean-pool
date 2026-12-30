@@ -742,7 +742,7 @@ private theorem red_5_6_ramsey {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1 / 32) {l k :
   -- `r ^ m ≤ exp (m · c · l^(3/4) · log k)`
   have hr : ∀ m : ℕ, (r : ℝ) ^ m ≤
       Real.exp (m * (c * (l : ℝ) ^ ((3 : ℝ) / 4) * Real.log k)) := fun m => by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (Nat.cast_nonneg _) (Nat.floor_le (Real.exp_nonneg _)) m
   have hleft : (r : ℝ) ^ s * p ^ ((s : ℝ) ^ 2 / 4) < 1 / 2 := by
     have hB : p ^ ((s : ℝ) ^ 2 / 4) = Real.exp (-(s : ℝ) ^ 2 / 32 * Real.log k) := by

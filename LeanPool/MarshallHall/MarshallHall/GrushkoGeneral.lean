@@ -107,23 +107,23 @@ def rightIndex {n : ℕ} (s : Fin n → Sum G H) :=
 
 /-- Extracts the left-factor value at an index known to carry a left label. -/
 def leftValue {n : ℕ} (s : Fin n → Sum G H) (i : leftIndex s) : G :=
-  match s i.1 with
+  match s i.val with
   | Sum.inl g => g
   | Sum.inr _ => 1
 
 /-- Extracts the right-factor value at an index known to carry a right label. -/
 def rightValue {n : ℕ} (s : Fin n → Sum G H) (i : rightIndex s) : H :=
-  match s i.1 with
+  match s i.val with
   | Sum.inl _ => 1
   | Sum.inr h => h
 
 noncomputable instance leftIndexFinite {n : ℕ} (s : Fin n → Sum G H) :
     Finite (leftIndex s) :=
-  Finite.of_injective (β := Fin n) (fun i : leftIndex s => i.1) Subtype.coe_injective
+  Finite.of_injective (β := Fin n) (fun i : leftIndex s => i.val) Subtype.coe_injective
 
 noncomputable instance rightIndexFinite {n : ℕ} (s : Fin n → Sum G H) :
     Finite (rightIndex s) :=
-  Finite.of_injective (β := Fin n) (fun i : rightIndex s => i.1) Subtype.coe_injective
+  Finite.of_injective (β := Fin n) (fun i : rightIndex s => i.val) Subtype.coe_injective
 
 noncomputable instance leftIndexFintype {n : ℕ} (s : Fin n → Sum G H) :
     Fintype (leftIndex s) := Fintype.ofFinite _

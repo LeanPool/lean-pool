@@ -33,7 +33,7 @@ def ExteriorIndex (k m : ℕ) (a b : ℝ) :=
 
 /-- All exterior evaluations, as in Aggarwal–Huang, Definition 2.2. -/
 def exteriorObservation (k m : ℕ) (a b : ℝ) (L : LineEnsemble) :
-    ExteriorIndex k m a b → ℝ := fun p => L p.1.1 p.1.2
+    ExteriorIndex k m a b → ℝ := fun p => L p.val.1 p.val.2
 
 /-- The exterior field is the field induced by the full exterior observation
 of Aggarwal–Huang, Definition 2.2. -/

@@ -25,8 +25,10 @@ namespace Freely290
 
 private def candidate12UpgradeOldFamily44DenseC : CompactQuaternaryCoefficients :=
   ⟨1, 2, 3, 10, 1, -1, 0, -1, -5, -2⟩
-private def candidate12UpgradeOldFamily44DenseB : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+
+/-- Chunk 0 of the table `candidate12UpgradeOldFamily44DenseB`. -/
+private def candidate12UpgradeOldFamily44DenseBChunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0xaa2ec2668aaae2a6ea,
       0xa86eaeaaa6ac2ea02aa0228a26aeaa8eaaea64eea86e2aa822e0caa0a8a0eaa2,
       0xa2eaa66eca28ee6c8826aa22e82ae00aaaaaaeaa2ec8a28eaa68e2ea8caa2a6e,
@@ -125,8 +127,11 @@ private def candidate12UpgradeOldFamily44DenseB : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x8000000000000000000000000000000000000000000000,
               5 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12UpgradeOldFamily44DenseB`. -/
+private def candidate12UpgradeOldFamily44DenseBChunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x400004204400064440,
           0x0400460400606044240000000040004444002004440024200040004440000000,
           0x0400404000000400400000040004004400442000400440424000042480604000,
@@ -232,8 +237,11 @@ private def candidate12UpgradeOldFamily44DenseB : BitPlane.InitialBatch :=
               0x0000000000000000000000010000000000000000000000000000000000000000,
               0x0000000000000000040000000000000000000000000000000000000000000000,
               4 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[],
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12UpgradeOldFamily44DenseB`. -/
+private def candidate12UpgradeOldFamily44DenseBChunk2 : BitPlane.Signed :=
+  ⟨[],
         [freelyPackedNat%[
             0x44e80caa64ac8e688c,
             0x46aa42246aa2e04ea04e8eac8ce0c4e206aea80c6e8264668c2e262eea6686cc,
@@ -281,8 +289,11 @@ private def candidate12UpgradeOldFamily44DenseB : BitPlane.InitialBatch :=
               0x0000000100000000000120000001000000000000000000000800000000000000,
               0x0000000000001000000000000000000000000008000000000000000040000001,
               3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[],
+            ]]⟩
+
+/-- Chunk 3 of the table `candidate12UpgradeOldFamily44DenseB`. -/
+private def candidate12UpgradeOldFamily44DenseBChunk3 : BitPlane.Signed :=
+  ⟨[],
         [freelyPackedNat%[
             0x400008000000000000,
             0x0400000000000002000040000c00000000000004000000000000000000000008,
@@ -320,7 +331,12 @@ private def candidate12UpgradeOldFamily44DenseB : BitPlane.InitialBatch :=
               0x0000010000000000000000000000000000000000000000000000040000000000,
               0x0000000000000000000000000000000100000000000000000000000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩⟩,
+            ]]⟩
+
+private def candidate12UpgradeOldFamily44DenseB : BitPlane.InitialBatch :=
+  ⟨
+   ⟨candidate12UpgradeOldFamily44DenseBChunk0, candidate12UpgradeOldFamily44DenseBChunk1,
+    candidate12UpgradeOldFamily44DenseBChunk2, candidate12UpgradeOldFamily44DenseBChunk3⟩,
     [freelyPackedNat%[
         0xaaaaaaaaaaaaaaaaaa,
         7 × 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

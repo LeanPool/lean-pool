@@ -340,7 +340,7 @@ private noncomputable def postTwo
 /-- Principal symbol map, from coefficient to its symbol. -/
 noncomputable def principal :
     ((E →L[ℝ] V) →L[ℝ] W) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] V →L[ℝ] W :=
-  postTwo (smulRightL ℝ E V)
+  postTwo (smulRightL ℝ ℝ ℝ E V)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
 theorem principal_apply (A : (E →L[ℝ] V) →L[ℝ] W) (ξ : E →L[ℝ] ℝ) (v : V) :

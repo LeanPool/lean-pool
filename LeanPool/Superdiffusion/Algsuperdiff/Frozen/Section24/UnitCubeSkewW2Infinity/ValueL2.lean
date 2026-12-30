@@ -27,6 +27,6 @@ open scoped ENNReal
 noncomputable def Algsuperdiff.Frozen.Section24.UnitCubeSkewW2Infinity.valueL2
     {d : ℕ} (h : Algsuperdiff.Frozen.Section24.UnitCubeSkewW2Infinity d) : ℝ :=
   ENNReal.toReal
-    (eLpNorm (fun x => matrixNorm (h.toLInfSkewMatrixFieldOn.1.1 x)) 2
+    (eLpNorm (fun x => matrixNorm (h.toLInfSkewMatrixFieldOn.val.val x)) 2
       (volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))))
 -- FROZEN-STATEMENT-END

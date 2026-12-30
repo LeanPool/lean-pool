@@ -122,16 +122,16 @@ theorem localCubeControl_mono {q q' : ℤ} (hq : q ≤ q') (j : ShellField d) :
   cases o with
   | none => exact localCubeControl_nonneg q' j
   | some x =>
-    have hmem : cubeScaleFactor (originCube d q) • x.1 ∈
+    have hmem : cubeScaleFactor (originCube d q) • x.val ∈
         openCubeSet (originCube d q) := by
       rw [openCubeSet_originCube_eq_smul_originCube_zero (d := d) q, Set.mem_smul_set]
-      exact ⟨x.1, x.2, rfl⟩
-    have hmem' : cubeScaleFactor (originCube d q) • x.1 ∈
+      exact ⟨x.val, x.property, rfl⟩
+    have hmem' : cubeScaleFactor (originCube d q) • x.val ∈
         openCubeSet (originCube d q') :=
       openCubeSet_originCube_subset_of_le hq hmem
     have hstep := matrixOperatorNorm_le_localCubeControl q' j hmem'
     change matrixOperatorNorm
-      ((ShellField.spatialScale (cubeScaleFactor (originCube d q)) j) x.1) ≤ _
+      ((ShellField.spatialScale (cubeScaleFactor (originCube d q)) j) x.val) ≤ _
     rwa [ShellField.spatialScale_apply]
 
 /-- **The lower-tail local-control series is monotone in the cube scale.**

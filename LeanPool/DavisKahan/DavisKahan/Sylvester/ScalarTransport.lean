@@ -76,7 +76,7 @@ theorem semiboundedAbove_pmap_iff {A : E →ₗ.[𝕜] E} {c : ℝ} :
   constructor
   · intro h x
     have h2 : RCLike.re (e (inner 𝕜 (A x) ((x : E)))) ≤ c * ‖(x : E)‖ ^ 2 :=
-      h ⟨of (e := e) (x : E), x.2⟩
+      h ⟨of (e := e) (x : E), x.property⟩
     rwa [e.re_map] at h2
   · intro h x
     have h2 := h (domainOut (e := e) A x)
@@ -92,7 +92,7 @@ theorem semiboundedBelow_pmap_iff {A : E →ₗ.[𝕜] E} {c : ℝ} :
   constructor
   · intro h x
     have h2 : c * ‖(x : E)‖ ^ 2 ≤ RCLike.re (e (inner 𝕜 (A x) ((x : E)))) :=
-      h ⟨of (e := e) (x : E), x.2⟩
+      h ⟨of (e := e) (x : E), x.property⟩
     rwa [e.re_map] at h2
   · intro h x
     have h2 := h (domainOut (e := e) A x)
@@ -110,7 +110,7 @@ theorem realResolventSet_pmap (A : E →ₗ.[𝕜] E) :
   constructor
   · rintro ⟨R, hleft, hright⟩
     refine ⟨(clmEquiv (e := e)).symm R, fun x => ?_, fun y => ?_⟩
-    · have h2 := hleft ⟨of (e := e) (x : E), x.2⟩
+    · have h2 := hleft ⟨of (e := e) (x : E), x.property⟩
       rwa [show (((lam : ℝ) : 𝕂)) • (of (e := e) (x : E)) =
         of (e := e) ((((lam : ℝ)) : 𝕜) • (x : E)) from ofReal_smul_of _ _] at h2
     · obtain ⟨h, hh⟩ := hright (of (e := e) y)

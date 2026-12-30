@@ -30,9 +30,9 @@ namespace GRH
 /-- If a complex number x satisfies |ι(x)|₂ ≤ c, with one bound c, for every field isomorphism ι
 from ℂ onto the algebraic closure of ℚ₂, then x is algebraic over ℚ. -/
 lemma isAlgebraic_of_padic {x c} (h : ∀ ι, ‖complexToCp (p := 2) ι x‖ ≤ c) : IsAlgebraic ℚ x := by
-  obtain ⟨_, _, ⟨k⟩⟩ := (Polynomial.basisMonomials ℚ).1.injective.countable,
+  obtain ⟨_, _, ⟨k⟩⟩ := (Polynomial.basisMonomials ℚ).repr.injective.countable,
     ((Algebraic.countable ℚ (PadicAlgCl 2)).dense_compl ℚ_[2]).exists_mem_open
-    (continuous_norm.1 _ isOpen_Ioi) (NormedField.exists_lt_norm _ c)
+    (continuous_norm.isOpen_preimage _ isOpen_Ioi) (NormedField.exists_lt_norm _ c)
   simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, Function.comp_apply,
     norm_algebraMap', isAlgebraic_iff_not_injective, Set.mem_compl_iff, Set.mem_ofPred_eq,
     Decidable.not_not, Set.mem_preimage, Set.mem_Ioi] at *
@@ -101,9 +101,9 @@ lemma eulerProd_one_eq_zeta_mul {s} (h : 1 < s) : eulerProd (K := QuadField d) 1
     obtain ⟨_, ⟨⟩, ⟨⟨⟨⟩⟩⟩ | ⟨_, ⟨⟩⟩, ⟨⟩⟩ :=
       exists_eq_pow_of_mul_eq_pow_of_coprime (n := 2) (c := span {sqrtNegDInt d}) ∘
         w.isCoprime_of_ne J, h, chiK_cases d p, em (w = J) <;>
-      simp_all [@sq ℕ, ↓chiK_eq_legendreSym, natCast_mul_natCast_cpow] <;>
+      simp_all [@sq ℕ, ↓chiK_eq_legendreSym, natCast_mul_cpow] <;>
       grind [→ q_eq_iff_legendreSym_ne_neg_one, chiK_eq_legendreSym, not_prime_mul, hp.ne_one,
-        eq_d_of_span_eq_sq f w.1, sq]
+        eq_d_of_span_eq_sq f w.asIdeal, sq]
   · simp only [Subtype.mk.injEq, ringChar.eq_iff, charP_iff_prime_eq_zero hp, Finset.coe_insert,
       Finset.coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff, ← F,
       ← algebraMap_ResField_eq_zero, map_natCast, implies_true]

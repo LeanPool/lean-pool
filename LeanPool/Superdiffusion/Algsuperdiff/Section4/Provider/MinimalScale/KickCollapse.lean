@@ -297,21 +297,16 @@ obeys `X_j ≤ 𝒪_{Γ₂}(C c⋆^{−1}s^{−5/2}√γ)` and `E[X_j] ≤ C c�
 **Hypotheses.**  Exactly the premises of `l.minimal.scale.sep` as printed: `γ ≤
 C^{−10}c⋆^{10}` and `s ∈ [8γ, 1/2]`.  The positivity of `s` is the typing datum
 of the observable's index and is implied by the window. -/
-theorem exists_kickCollapse (d : ℕ) :
-    ∃ C : ℝ, 0 < C ∧
+theorem exists_kickCollapse (d : ℕ) : ∃ C : ℝ, 0 < C ∧
       ∀ M : ABKModel d, M.gamma ≤ C⁻¹ ^ 10 * (Disorder.cstar M) ^ 10 →
-        ∀ s : {s : ℝ // 0 < s}, 8 * M.gamma ≤ (s : ℝ) → (s : ℝ) ≤ 1 / 2 →
-          ∃ lam : ℝ, 0 ≤ lam ∧
+        ∀ s : {s : ℝ // 0 < s}, 8 * M.gamma ≤ (s : ℝ) → (s : ℝ) ≤ 1 / 2 → ∃ lam : ℝ, 0 ≤ lam ∧
             (∀ (j : ℤ) (omega : Cutoff.CutoffSample d),
               kickLegLow M s lam j omega + kickLegHigh M s lam j omega
                 = annularKick M s j omega) ∧
-            (∀ j : ℤ,
-              IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
+            (∀ j : ℤ, IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
                 (kickCollapsed M s lam (C * ((Real.sqrt (s : ℝ)) ^ 9)⁻¹) j)
-                (C * (Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ 5)⁻¹ *
-                  Real.sqrt M.gamma)) ∧
-            (∀ j : ℤ,
-              ∫ omega, kickCollapsed M s lam (C * ((Real.sqrt (s : ℝ)) ^ 9)⁻¹) j omega
+                (C * (Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ 5)⁻¹ * Real.sqrt M.gamma)) ∧
+            (∀ j : ℤ, ∫ omega, kickCollapsed M s lam (C * ((Real.sqrt (s : ℝ)) ^ 9)⁻¹) j omega
                   ∂(Cutoff.cutoffSampleLaw M).toMeasure
                 ≤ C * (Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ 5)⁻¹ *
                   Real.sqrt M.gamma) := by
@@ -326,13 +321,11 @@ theorem exists_kickCollapse (d : ℕ) :
     have h3 : (0 : ℝ) ≤ 256 * (1 + gammaMomentConst 2) * C2 *
         (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2 := mul_nonneg h2 hQ40
     linarith only [h1, h3]
-  refine ⟨(1 + 4 * C2 + 256 * (1 + gammaMomentConst 2) * C2 *
-      (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2) +
+  refine ⟨(1 + 4 * C2 + 256 * (1 + gammaMomentConst 2) * C2 * (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2) +
     gammaMomentConst 2 * (1 + 4 * C2 + 256 * (1 + gammaMomentConst 2) * C2 *
       (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2), ?_, ?_⟩
   · have h := mul_nonneg hG.le (by linarith only [hMc1] :
-      (0 : ℝ) ≤ 1 + 4 * C2 + 256 * (1 + gammaMomentConst 2) * C2 *
-        (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2)
+      (0 : ℝ) ≤ 1 + 4 * C2 + 256 * (1 + gammaMomentConst 2) * C2 * (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2)
     linarith only [hMc1, h]
   intro M hreg s hs8 hs2
   set Q4 : ℝ := (4 * C2 + 64 * C2⁻¹ ^ 8) ^ 2 with hQ4def
@@ -367,7 +360,7 @@ theorem exists_kickCollapse (d : ℕ) :
   -- the standing quantities
   have hgam : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcs : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   have hsq1 : Real.sqrt (s : ℝ) ≤ 1 := by
     have h := Real.sqrt_le_sqrt (show (s : ℝ) ≤ 1 from by linarith only [hs2])
@@ -418,7 +411,7 @@ theorem exists_kickCollapse (d : ℕ) :
             ((Disorder.cstar M)⁻¹ * Real.sqrt M.gamma)) ^ 4 :=
       pow_le_pow_left₀ (Real.exp_pos _).le habs 4
     have hL : Real.exp (-(bb / 8)) ^ 4 = Real.exp (-(bb / 2)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring

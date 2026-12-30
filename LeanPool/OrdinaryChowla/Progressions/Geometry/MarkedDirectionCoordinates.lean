@@ -60,7 +60,7 @@ theorem markedShiftDirection_ambient_height (i : Fin t)
   · rw [F.associatedDegree.polynomialShiftBasis_repr_inl]
     change RationalHeightLE (b.repr (coefficients (0 : VectorPolynomial (Fin t) ℚ L) z.val.1)
       z.val.2) 1
-    simp only [map_zero, Finsupp.zero_apply]
+    simp only [map_zero, zero_apply]
     exact rationalHeightLE_zero le_rfl
   · rw [F.associatedDegree.polynomialShiftBasis_repr_inr]
     exact basis_repr_height_one (RationalTorus.basis t) i j

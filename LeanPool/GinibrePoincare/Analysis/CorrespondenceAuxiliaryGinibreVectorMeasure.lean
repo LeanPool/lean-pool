@@ -64,7 +64,7 @@ theorem ginibreResolventVectorSpectralMeasure_mass (n : ℕ) (hn : 0 < n)
     (u : ginibreSymmetricL2 n) :
     ginibreResolventVectorSpectralMeasure n hn u univ = ENNReal.ofReal (‖u‖^2) := by
   unfold ginibreResolventVectorSpectralMeasure
-  rw [Measure.map_apply measurable_subtype_coe MeasurableSet.univ]
+  rw [Measure.map_apply measurable_subtypeVal MeasurableSet.univ]
   simp only [preimage_univ]
   exact vectorSpectralMeasure_mass _ _ _
 
@@ -74,7 +74,7 @@ theorem ginibreResolventVectorSpectralMeasure_support (n : ℕ) (hn : 0 < n)
     (u : ginibreSymmetricL2 n) :
     ginibreResolventVectorSpectralMeasure n hn u (Icc (0 : ℝ) (1/3) ∪ {1})ᶜ = 0 := by
   unfold ginibreResolventVectorSpectralMeasure
-  rw [Measure.map_apply measurable_subtype_coe
+  rw [Measure.map_apply measurable_subtypeVal
     (measurableSet_Icc.union (measurableSet_singleton 1)).compl]
   have he : (Subtype.val : spectrum ℝ (ginibreFullComplexResolvent n hn) → ℝ) ⁻¹'
       (Icc (0 : ℝ) (1/3) ∪ {1})ᶜ = ∅ := by

@@ -188,7 +188,7 @@ private lemma exists_finiteApproxBlock
   have hvNonempty : Set.Nonempty {k | v k ≠ 0} := by
     by_contra hempty
     have hvZero : v = 0 := by
-      apply Subtype.ext
+      apply lp.ext
       funext k
       by_contra hvk
       exact hempty ⟨k, hvk⟩
@@ -304,7 +304,7 @@ theorem exists_summable_successiveBlock_approximation
     have heq :
         canonicalL2BlockEmbedding w hw (lp.single 2 n 1) =
           blockVec M hM n := by
-      apply Subtype.ext
+      apply lp.ext
       funext k
       exact canonicalL2BlockEmbedding_single_apply w hw n k
     rw [heq]
@@ -464,7 +464,7 @@ private theorem exists_weakNullBlockStep
     by_contra h
     rw [Set.not_nonempty_iff_eq_empty] at h
     have hvzero : v = 0 := by
-      apply Subtype.ext
+      apply lp.ext
       funext k
       by_contra hvk
       have hk : k ∈ {k | v k ≠ 0} := hvk
@@ -671,7 +671,7 @@ theorem exists_summable_successiveBlock_subsequence_approximation
   have heq :
       canonicalL2BlockEmbedding v hv (lp.single 2 n (1 : ℝ)) =
         (weakNullBlockState u huNorm hu n).vec := by
-    apply Subtype.ext
+    apply lp.ext
     funext k
     exact canonicalL2BlockEmbedding_single_apply v hv n k
   rw [heq]

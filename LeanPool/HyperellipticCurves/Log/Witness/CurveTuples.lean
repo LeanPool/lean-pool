@@ -382,7 +382,7 @@ theorem aeval_eq_zero_of_mem_curveIdeal {A : Type*} [CommRing A] [Algebra κ A]
     {F : MvPolynomial (Fin g × Fin 2) κ} (hF : F ∈ curveIdeal f g) :
     MvPolynomial.aeval (tupleCoords P) F = 0 := by
   have hle : curveIdeal f g
-      ≤ RingHom.ker (MvPolynomial.aeval (R := κ) (S₁ := A) (tupleCoords P)) := by
+      ≤ RingHom.ker (MvPolynomial.aeval (R := κ) (S₁ := A) (tupleCoords P)).toRingHom := by
     rw [curveIdeal, Ideal.span_le]
     rintro x ⟨i, rfl⟩
     rw [SetLike.mem_coe, RingHom.mem_ker]
@@ -390,7 +390,8 @@ theorem aeval_eq_zero_of_mem_curveIdeal {A : Type*} [CommRing A] [Algebra κ A]
         (Polynomial.aeval (MvPolynomial.X (i, 0) : MvPolynomial (Fin g × Fin 2) κ) f)
           = Polynomial.aeval (tupleCoords P (i, 0)) f := by
       rw [← Polynomial.aeval_algHom_apply, MvPolynomial.aeval_X]
-    simp only [map_sub, map_pow, MvPolynomial.aeval_X, hcomp]
+    simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_sub, map_pow,
+      MvPolynomial.aeval_X, hcomp]
     rw [tupleCoords_zero, tupleCoords_one, hP i, sub_self]
   exact hle hF
 

@@ -169,6 +169,6 @@ theorem blowupRescale_eventually_tenThirds_of_gradient_bound
       (ENNReal.ofReal (10 / 3 : ℝ))
       (volume.restrict (vec3Ball 0 R ×ˢ Ioo a 0)) ≤ B :=
     hnorm.trans (Finset.sum_le_sum (fun i _ => (hk i).2))
-  exact ⟨(memLp_iff.mpr (lt_of_le_of_lt hle hB)), hle⟩
+  exact ⟨((memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt hle hB)), hle⟩
 
 end ESS

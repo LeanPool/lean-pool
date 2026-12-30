@@ -124,7 +124,7 @@ theorem rowMain (v : Place K F) :
       have hbf : (b : F) = f := by
         have := congrArg (fun z => f * z) hb'
         simpa [← mul_assoc, mul_inv_cancel₀ hf0] using this
-      exact hfA (hbf ▸ b.2)
+      exact hfA (hbf ▸ b.property)
     have hP' : algebraMap A C ⟨f⁻¹, hinvA⟩ ∈ P := by
       rw [← Ideal.mem_comap, ← Ideal.under_def, hP]
       exact hnu
@@ -135,7 +135,7 @@ theorem rowMain (v : Place K F) :
     rw [map_inv₀, map_inv₀] at hlt
     have hx0 : w₀.valuation F' (algebraMap F F' f) ≠ 0 :=
       (Valuation.ne_zero_iff _).mpr ((map_ne_zero _).mpr hf0)
-    have : 1 < w₀.valuation F' (algebraMap F F' f) := (inv_lt_one₀ (zero_lt_iff.mpr hx0)).mp hlt
+    have : 1 < w₀.valuation F' (algebraMap F F' f) := (inv_lt_one₀ (pos_iff_ne_zero.mpr hx0)).mp hlt
     exact absurd hle (not_le.mpr this)
   · intro hfA
     rw [show algebraMap F F' f = algebraMap C F' (algebraMap A C ⟨f, hfA⟩) from (hAC ⟨f, hfA⟩).symm]

@@ -70,7 +70,7 @@ theorem DT3_lower {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (Lp.memLp w.value).mono_exponent hle
   have hg : MemLp (⇑w.grad) (ENNReal.ofReal s) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (Lp.memLp w.grad).mono_exponent hle
-  have hw : HasWeakGradient Ω (⇑w.value) (fun x i => w.grad x i) := w.2
+  have hw : HasWeakGradient Ω (⇑w.value) (fun x i => w.grad x i) := w.property
   have hW : HasWeakGradient Ω (⇑(hv.toLp _)) (fun x i => (hg.toLp _) x i) := by
     refine hasWeakGradient_congr_components hv.coeFn_toLp.symm (fun i => ?_) hw
     filter_upwards [hg.coeFn_toLp] with x hx
@@ -121,14 +121,14 @@ theorem DT3_tendsto_value {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)
     [Fact (1 ≤ s)] {w : ℕ → SobolevSpace Ω s} {w₀ : SobolevSpace Ω s}
     (h : Tendsto w atTop (𝓝 w₀)) : Tendsto (fun j => (w j).value) atTop (𝓝 w₀.value) :=
   ((continuous_fst.comp (WithLp.prod_continuous_ofLp _ _ _)).comp
-    continuous_subtype_val).continuousAt.tendsto.comp h
+    continuous_subtypeVal).continuousAt.tendsto.comp h
 
 /-- Convergence in `W^{1,s}(Ω)` gives convergence of the gradients. -/
 theorem DT3_tendsto_grad {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     [Fact (1 ≤ s)] {w : ℕ → SobolevSpace Ω s} {w₀ : SobolevSpace Ω s}
     (h : Tendsto w atTop (𝓝 w₀)) : Tendsto (fun j => (w j).grad) atTop (𝓝 w₀.grad) :=
   ((continuous_snd.comp (WithLp.prod_continuous_ofLp _ _ _)).comp
-    continuous_subtype_val).continuousAt.tendsto.comp h
+    continuous_subtypeVal).continuousAt.tendsto.comp h
 
 /-- Classes at two exponents with a.e. equal values have a.e. equal gradients. -/
 theorem DT3_grad_ae_eq {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
@@ -139,8 +139,8 @@ theorem DT3_grad_ae_eq {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   have := DT3_finite hb
   have hs : (1 : ℝ≥0∞) ≤ ENNReal.ofReal s := Fact.out
   have ht : (1 : ℝ≥0∞) ≤ ENNReal.ofReal t := Fact.out
-  have hu : HasWeakGradient Ω (⇑u.value) (fun x i => u.grad x i) := u.2
-  have hv : HasWeakGradient Ω (⇑v.value) (fun x i => v.grad x i) := v.2
+  have hu : HasWeakGradient Ω (⇑u.value) (fun x i => u.grad x i) := u.property
+  have hv : HasWeakGradient Ω (⇑v.value) (fun x i => v.grad x i) := v.property
   have hug : ∀ i, MemLp (fun x => u.grad x i) (ENNReal.ofReal s)
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     fun i => (EuclideanSpace.proj (𝕜 := ℝ) i).comp_memLp' (Lp.memLp u.grad)

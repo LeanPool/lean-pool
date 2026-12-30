@@ -460,6 +460,15 @@ theorem denseInputStepTM_reachesIn_frame_internal {n : ℕ}
         exact hwork i
     let inner := TM.branchWorkBlankTM counter
       (capturePreviousInputBitTM result) (denseInputIdleTM (n := n))
+    have hpredInputRead : predDone.input.read ≠ Γ.start := by
+      rw [hpredInput]
+      exact hinput.read_ne_start (by omega)
+    have hpredOutputRead : predDone.output.read ≠ Γ.start := by
+      rw [hpredOutput]
+      exact houtput.read_ne_start
+    have htransition := TM.phaseTransition_eq_self_of_reads_ne_start
+      hpredInputRead (fun i => (hpredWorkParked i).read_ne_start)
+      hpredOutputRead
     by_cases hpredZero : predecessor = 0
     · subst predecessor
       have hinnerBlank : (predDone.work counter).read = Γ.blank :=
@@ -484,15 +493,6 @@ theorem denseInputStepTM_reachesIn_frame_internal {n : ℕ}
           (fun i => (hpredWorkParked i).read_ne_start)
           (by simpa [hpredOutput] using houtput.read_ne_start)
           hcaptureReach hcaptureHalt
-      have hpredInputRead : predDone.input.read ≠ Γ.start := by
-        rw [hpredInput]
-        exact hinput.read_ne_start (by omega)
-      have hpredOutputRead : predDone.output.read ≠ Γ.start := by
-        rw [hpredOutput]
-        exact houtput.read_ne_start
-      have htransition := TM.phaseTransition_eq_self_of_reads_ne_start
-        hpredInputRead (fun i => (hpredWorkParked i).read_ne_start)
-        hpredOutputRead
       have hinnerReach' : inner.reachesIn 3
           { state := inner.qstart
             input := TM.transitionInput predDone.input
@@ -502,10 +502,6 @@ theorem denseInputStepTM_reachesIn_frame_internal {n : ℕ}
           hinnerReach
       have hseqReach := TM.seqTM_reachesIn_of_reachesIn
         (TM.binaryPredTM counter) inner hpredReach hpredHalt hinnerReach'
-      have hseqHalt :
-          (TM.seqTM (TM.binaryPredTM counter) inner).halted
-            (TM.phase2Wrap (TM.binaryPredTM counter) inner innerDone) :=
-        (TM.phase2Wrap_halted_iff _ _ _).mpr hinnerHalt
       obtain ⟨done, hreach, hhalt, hdoneInput, hdoneWork, hdoneOutput⟩ :=
         TM.branchWorkBlankTM_reachesIn_nonblank_frame counter
           (denseInputIdleTM (n := n))
@@ -513,7 +509,7 @@ theorem denseInputStepTM_reachesIn_frame_internal {n : ℕ}
           inp₀ work₀ out₀ hnonblank
           (hinput.read_ne_start (by omega))
           (fun i => (hwork i).read_ne_start) houtput.read_ne_start
-          hseqReach hseqHalt
+          hseqReach ((TM.phase2Wrap_halted_iff _ _ _).mpr hinnerHalt)
       simp only [TM.phase2Wrap] at hdoneInput hdoneWork hdoneOutput
       refine ⟨done, ?_, hhalt, ?_, ?_, ?_, ?_, ?_⟩
       · simpa [denseInputStepTM, denseInputStepTime, inner]
@@ -549,15 +545,6 @@ theorem denseInputStepTM_reachesIn_frame_internal {n : ℕ}
           (fun i => (hpredWorkParked i).read_ne_start)
           (by simpa [hpredOutput] using houtput.read_ne_start)
           hidleReach hidleHalt
-      have hpredInputRead : predDone.input.read ≠ Γ.start := by
-        rw [hpredInput]
-        exact hinput.read_ne_start (by omega)
-      have hpredOutputRead : predDone.output.read ≠ Γ.start := by
-        rw [hpredOutput]
-        exact houtput.read_ne_start
-      have htransition := TM.phaseTransition_eq_self_of_reads_ne_start
-        hpredInputRead (fun i => (hpredWorkParked i).read_ne_start)
-        hpredOutputRead
       have hinnerReach' : inner.reachesIn 2
           { state := inner.qstart
             input := TM.transitionInput predDone.input
@@ -567,10 +554,6 @@ theorem denseInputStepTM_reachesIn_frame_internal {n : ℕ}
           hinnerReach
       have hseqReach := TM.seqTM_reachesIn_of_reachesIn
         (TM.binaryPredTM counter) inner hpredReach hpredHalt hinnerReach'
-      have hseqHalt :
-          (TM.seqTM (TM.binaryPredTM counter) inner).halted
-            (TM.phase2Wrap (TM.binaryPredTM counter) inner innerDone) :=
-        (TM.phase2Wrap_halted_iff _ _ _).mpr hinnerHalt
       obtain ⟨done, hreach, hhalt, hdoneInput, hdoneWork, hdoneOutput⟩ :=
         TM.branchWorkBlankTM_reachesIn_nonblank_frame counter
           (denseInputIdleTM (n := n))
@@ -578,7 +561,7 @@ theorem denseInputStepTM_reachesIn_frame_internal {n : ℕ}
           inp₀ work₀ out₀ hnonblank
           (hinput.read_ne_start (by omega))
           (fun i => (hwork i).read_ne_start) houtput.read_ne_start
-          hseqReach hseqHalt
+          hseqReach ((TM.phase2Wrap_halted_iff _ _ _).mpr hinnerHalt)
       simp only [TM.phase2Wrap] at hdoneInput hdoneWork hdoneOutput
       refine ⟨done, ?_, hhalt, ?_, ?_, ?_, ?_, ?_⟩
       · have hnotOne : predecessor + 1 ≠ 1 := by omega
@@ -1045,10 +1028,8 @@ theorem denseInputLookupTM_hoareTime_internal {n : ℕ}
     intro inp work out hrewound
     rcases hrewound with ⟨hhead, hcells, hcounter, hresult,
       hother, hparked, hout⟩
-    have hinp : inp = inp₀ := by
-      apply Tape.ext
-      · simpa [inp₀, Tape.move] using hhead
-      · exact hcells
+    have hinp : inp = inp₀ :=
+      Tape.ext (by simpa [inp₀, Tape.move] using hhead) hcells
     have hrun := TM.resetBinaryWorkTM_hoareTime_frame counter
       (address - input.length).bits 1 inp work out
       hcounter.2.hasBinaryContent hcounter.1
@@ -1095,14 +1076,8 @@ theorem denseInputLookupTM_hoareTime_internal {n : ℕ}
       (TM.transitionInput inp = inp₀ ∧
         (fun i => TM.transitionTape (work i)) = copiedWork ∧
         TM.transitionTape out = out₀) := by
-    intro inp work out ⟨hinp, hwork, hout⟩
-    subst inp
-    subst work
-    subst out
-    obtain ⟨hi, hw, ho⟩ := TM.phaseTransition_eq_self_of_reads_ne_start
-      hinput.read_ne_start (fun i => (hcopiedParked i).read_ne_start)
-      houtput.read_ne_start
-    exact ⟨hi, hw, ho⟩
+    rintro inp work out ⟨rfl, rfl, rfl⟩
+    exact TM.phaseTransition_of_parked hinput hcopiedParked houtput
   have hall := TM.seqTM_hoareTime
     (TM.binaryCopyIntoTM query counter scratch)
     (TM.seqTM (denseInputScanTM counter result)

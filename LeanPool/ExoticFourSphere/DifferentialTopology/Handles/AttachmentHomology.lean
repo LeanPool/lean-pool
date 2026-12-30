@@ -72,12 +72,12 @@ theorem CompactPushout.kernel_supported_on_attachment (p : CompactPushout a b i 
  have : CompactSpace V := isCompact_iff_compactSpace.mp v
  obtain ⟨F, c, l, r'⟩ := g.paste (p := id) (q := a ∘ r ∘ Subtype.val) continuous_id
       (p.leftInterface.continuous.comp (continuous_iff_continuousAt.mpr
-         fun y => (h _ y.prop).comp continuous_subtype_val.continuousAt))
+         fun y => (h _ y.prop).comp continuous_subtypeVal.continuousAt))
       (fun z => congr_arg a (d z).symm)
  obtain ⟨s, k⟩ := lift_kernel_class_to_overlap (X :=↥K) IsEmbedding.subtypeVal (B := range j)
       (by simpa [Subtype.range_val (s := K)] using u)
       (x := inducedMapH₂ m x) ((inducedMapH₂_comp g.leftInjection.continuous
-        continuous_subtype_val x).trans e)
+        continuous_subtypeVal x).trans e)
  let B : Set K := Subtype.val ⁻¹' range j
  have q (z : B) : z.val ∈ range n := by
     obtain ⟨x, y⟩|w := g.cover z.val
@@ -87,15 +87,15 @@ theorem CompactPushout.kernel_supported_on_attachment (p : CompactPushout a b i 
     exact w
  choose A H using q
  have hc : Continuous A := g.rightInjection.isClosedEmbedding.isEmbedding.continuous_iff.mpr
-   (by rw [show n ∘ A = Subtype.val from funext H]; exact continuous_subtype_val)
+   (by rw [show n ∘ A = Subtype.val from funext H]; exact continuous_subtypeVal)
  let t := r ∘ Subtype.val ∘ A
  have t' : Continuous t := continuous_iff_continuousAt.mpr fun z =>
-   (h _ (A z).prop).comp (f := Subtype.val ∘ A) (continuous_subtype_val.comp hc).continuousAt
+   (h _ (A z).prop).comp (f := Subtype.val ∘ A) (continuous_subtypeVal.comp hc).continuousAt
  have y : a ∘ t = F ∘ Subtype.val := funext fun b =>
    (r' (A b)).symm.trans (congr_arg F (H b))
  refine ⟨inducedMapH₂ t s,?_⟩
  rw [inducedMapH₂_comp t' p.leftInterface.continuous, y,← inducedMapH₂_comp
-   continuous_subtype_val c, k, inducedMapH₂_comp g.leftInjection.continuous c,
+   continuous_subtypeVal c, k, inducedMapH₂_comp g.leftInjection.continuous c,
      show F ∘ m = id from funext l, inducedMapH₂_id x]
 
 end DifferentialTopology.Handles

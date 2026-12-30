@@ -213,7 +213,7 @@ def relGuard {m l : ℕ} (r : L.Relations l)
 assignment and a context tuple. -/
 def blockAtom (μ : B.Assignment A) {m l : ℕ} (r : B.lang.Relations l)
     (ts : Fin l → (L.sum B.lang).Term (Empty ⊕ Fin m)) (w : Fin m → A) : Prop :=
-  μ r.1 fun k => (stripTerm (ts (Fin.cast r.2 k))).realize (Sum.elim isEmptyElim w)
+  μ r.val fun k => (stripTerm (ts (Fin.cast r.property k))).realize (Sum.elim isEmptyElim w)
 
 /-- The truth value of an arbitrary atom of the kernel. -/
 def atomHolds (μ : B.Assignment A) {m l : ℕ} (R : (L.sum B.lang).Relations l)
@@ -298,7 +298,7 @@ private theorem realizeWith_rel {n l : ℕ} (R : (L.sum B.lang).Relations l)
       rw [relGuard]
       simp only [realize_stripTerm]
   | inr r =>
-      change μ r.1 (fun j => (ts (Fin.cast r.2 j)).realize (Sum.elim isEmptyElim w)) ↔
+      change μ r.val (fun j => (ts (Fin.cast r.property j)).realize (Sum.elim isEmptyElim w)) ↔
         blockAtom μ r ts w
       rw [blockAtom]
       simp only [realize_stripTerm]
@@ -425,7 +425,7 @@ def LitSem (s : Bool) :
        | Sum.inr r =>
            (v = Sum.inr ⟨n, ⟨rfl⟩⟩ ∧ x = u ∧
               ((s = false ∧ k = 0) ∨ (s = true ∧ k = 1))) ∨
-           (v = Sum.inl r.1 ∧
+           (v = Sum.inl r.val ∧
               atomLit ts (pref ((le_contextBound _).trans h) u) x ∧
               ((s = true ∧ k = 0) ∨ (s = false ∧ k = 1))))
   | n, .imp f₁ f₂, h, _, p, k, u, v, x =>
@@ -500,31 +500,56 @@ def padVal (a₀ : A) {n : ℕ} {f : (L.sum B.lang).BoundedFormula Empty n}
     (tv : (B.ι ⊕ Σ m, NodeAt f m) → (Fin D → A) → Prop) : NodeVal A f :=
   fun m q w => tv (Sum.inr ⟨m, q⟩) (pad a₀ w)
 
-/-- **Clause satisfaction is gate satisfaction**: a valuation of the
-propositional variables makes every clause of the Tseitin encoding true iff
-the valuation it induces on positions (through canonical padding) satisfies
-every gate, with the block variables read off the atom variables. -/
-theorem satCond_iff_gates {a₀ : A} (h₀ : IsBot a₀) (harity : ∀ i : B.ι, B.arity i ≤ D) :
-    ∀ {n : ℕ} (f : (L.sum B.lang).BoundedFormula Empty n) (hctx : contextBound f ≤ D)
-      (tv : (B.ι ⊕ Σ m, NodeAt f m) → (Fin D → A) → Prop),
-      SatCond f hctx tv ↔ Gates (padAssign a₀ tv) f (padVal a₀ tv)
-  | n, .falsum, hctx, tv => by
-      have hn : n ≤ D := (le_contextBound _).trans hctx
-      constructor
-      · intro hsat w
-        obtain ⟨v, x, ⟨hlit, -⟩ | ⟨hlit, hv⟩⟩ :=
-          hsat n ⟨rfl⟩ 0 (pad a₀ w) ⟨rfl, canon_pad h₀ n w⟩
-        · exact absurd hlit.1 (by decide)
-        · obtain ⟨-, -, rfl, rfl⟩ := hlit
-          exact hv
-      · intro hg m p k u hcl
-        obtain ⟨rfl⟩ := p
-        obtain ⟨rfl, hu⟩ := hcl
-        refine ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u, Or.inr ⟨⟨rfl, rfl, rfl, rfl⟩, ?_⟩⟩
-        rw [← pad_pref_of_canon h₀ hn hu]
-        exact hg (pref hn u)
-  | n, .equal t₁ t₂, hctx, tv => by
-      have hn : n ≤ D := (le_contextBound _).trans hctx
+private theorem satCond_iff_gates_equal {a₀ : A} (h₀ : IsBot a₀) {n : ℕ}
+    (t₁ t₂ : (L.sum B.lang).Term (Empty ⊕ Fin n))
+    (hctx : contextBound (BoundedFormula.equal t₁ t₂) ≤ D)
+    (tv : (B.ι ⊕ Σ m, NodeAt (BoundedFormula.equal t₁ t₂) m) → (Fin D → A) → Prop) :
+    SatCond (BoundedFormula.equal t₁ t₂) hctx tv ↔
+      Gates (padAssign a₀ tv) (BoundedFormula.equal t₁ t₂) (padVal a₀ tv) := by
+  have hn : n ≤ D := (le_contextBound _).trans hctx
+  constructor
+  · intro hsat w
+    constructor
+    · intro hv
+      by_contra hguard
+      obtain ⟨v, x, ⟨hlit, -⟩ | ⟨hlit, hx⟩⟩ :=
+        hsat n ⟨rfl⟩ 1 (pad a₀ w)
+          ⟨canon_pad h₀ n w, Or.inr ⟨rfl, by rwa [pref_pad]⟩⟩
+      · obtain ⟨-, -, htk | hfk⟩ := hlit
+        · exact absurd htk.2 (by decide)
+        · exact absurd hfk.1 (by decide)
+      · obtain ⟨rfl, rfl, -⟩ := hlit
+        exact hx hv
+    · intro hguard
+      obtain ⟨v, x, ⟨hlit, hx⟩ | ⟨hlit, hx⟩⟩ :=
+        hsat n ⟨rfl⟩ 0 (pad a₀ w)
+          ⟨canon_pad h₀ n w, Or.inl ⟨rfl, by rwa [pref_pad]⟩⟩
+      · obtain ⟨rfl, rfl, -⟩ := hlit
+        exact hx
+      · obtain ⟨-, -, htk | hfk⟩ := hlit
+        · exact absurd htk.1 (by decide)
+        · exact absurd hfk.2 (by decide)
+  · intro hg m p k u hcl
+    obtain ⟨rfl⟩ := p
+    obtain ⟨hu, ⟨rfl, hguard⟩ | ⟨rfl, hguard⟩⟩ := hcl
+    · refine ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u, Or.inl ⟨⟨rfl, rfl, Or.inl ⟨rfl, rfl⟩⟩, ?_⟩⟩
+      have hv : tv (Sum.inr ⟨n, ⟨rfl⟩⟩) (pad a₀ (pref hn u)) :=
+        (hg (pref hn u)).mpr hguard
+      rwa [pad_pref_of_canon h₀ hn hu] at hv
+    · refine ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u, Or.inr ⟨⟨rfl, rfl, Or.inr ⟨rfl, rfl⟩⟩, ?_⟩⟩
+      intro hv
+      rw [← pad_pref_of_canon h₀ hn hu] at hv
+      exact hguard ((hg (pref hn u)).mp hv)
+
+private theorem satCond_iff_gates_rel {a₀ : A} (h₀ : IsBot a₀) {n l : ℕ}
+    (R : (L.sum B.lang).Relations l) (ts : Fin l → (L.sum B.lang).Term (Empty ⊕ Fin n))
+    (hctx : contextBound (BoundedFormula.rel R ts) ≤ D)
+    (tv : (B.ι ⊕ Σ m, NodeAt (BoundedFormula.rel R ts) m) → (Fin D → A) → Prop) :
+    SatCond (BoundedFormula.rel R ts) hctx tv ↔
+      Gates (padAssign a₀ tv) (BoundedFormula.rel R ts) (padVal a₀ tv) := by
+  have hn : n ≤ D := (le_contextBound _).trans hctx
+  cases R with
+  | inl r =>
       constructor
       · intro hsat w
         constructor
@@ -550,125 +575,218 @@ theorem satCond_iff_gates {a₀ : A} (h₀ : IsBot a₀) (harity : ∀ i : B.ι,
       · intro hg m p k u hcl
         obtain ⟨rfl⟩ := p
         obtain ⟨hu, ⟨rfl, hguard⟩ | ⟨rfl, hguard⟩⟩ := hcl
-        · refine ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u, Or.inl ⟨⟨rfl, rfl, Or.inl ⟨rfl, rfl⟩⟩, ?_⟩⟩
+        · refine ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u,
+            Or.inl ⟨⟨rfl, rfl, Or.inl ⟨rfl, rfl⟩⟩, ?_⟩⟩
           have hv : tv (Sum.inr ⟨n, ⟨rfl⟩⟩) (pad a₀ (pref hn u)) :=
             (hg (pref hn u)).mpr hguard
           rwa [pad_pref_of_canon h₀ hn hu] at hv
-        · refine ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u, Or.inr ⟨⟨rfl, rfl, Or.inr ⟨rfl, rfl⟩⟩, ?_⟩⟩
+        · refine ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u,
+            Or.inr ⟨⟨rfl, rfl, Or.inr ⟨rfl, rfl⟩⟩, ?_⟩⟩
           intro hv
           rw [← pad_pref_of_canon h₀ hn hu] at hv
           exact hguard ((hg (pref hn u)).mp hv)
-  | n, .rel R ts, hctx, tv => by
+  | inr r =>
+      obtain ⟨i, hi⟩ := r
+      subst hi
+      have hAL : ∀ (w : Fin n → A) (x : Fin D → A),
+          atomLit (D := D) ts w x ↔
+            x = pad a₀
+              (fun k => (stripTerm (ts k)).realize (Sum.elim isEmptyElim w)) := by
+        intro w x
+        constructor
+        · rintro ⟨hcx, hval⟩
+          funext j
+          rw [pad]
+          split_ifs with hj
+          · exact hval j hj
+          · exact ((h₀ (x j)).antisymm (hcx j (not_lt.mp hj) a₀)).symm
+        · rintro rfl
+          refine ⟨canon_pad h₀ _ _, fun j hj => ?_⟩
+          rw [pad, dite_eq_left hj]
+      constructor
+      · intro hsat w
+        constructor
+        · intro hv
+          obtain ⟨v, x, ⟨hlit, hx⟩ | ⟨hlit, hx⟩⟩ :=
+            hsat n ⟨rfl⟩ 0 (pad a₀ w) ⟨canon_pad h₀ n w, Or.inl rfl⟩
+          · rcases hlit with ⟨-, -, hsk⟩ | ⟨rfl, hal, -⟩
+            · rcases hsk with ⟨hf, -⟩ | ⟨-, hk⟩
+              · exact absurd hf (by decide)
+              · exact absurd hk (by decide)
+            · rw [pref_pad, hAL w x] at hal
+              subst hal
+              exact hx
+          · rcases hlit with ⟨rfl, rfl, -⟩ | ⟨-, -, hsk⟩
+            · exact absurd hv hx
+            · rcases hsk with ⟨hf, -⟩ | ⟨-, hk⟩
+              · exact absurd hf (by decide)
+              · exact absurd hk (by decide)
+        · intro hatom
+          obtain ⟨v, x, ⟨hlit, hx⟩ | ⟨hlit, hx⟩⟩ :=
+            hsat n ⟨rfl⟩ 1 (pad a₀ w) ⟨canon_pad h₀ n w, Or.inr rfl⟩
+          · rcases hlit with ⟨rfl, rfl, -⟩ | ⟨-, -, hsk⟩
+            · exact hx
+            · rcases hsk with ⟨-, hk⟩ | ⟨hf, -⟩
+              · exact absurd hk (by decide)
+              · exact absurd hf (by decide)
+          · rcases hlit with ⟨-, -, hsk⟩ | ⟨rfl, hal, -⟩
+            · rcases hsk with ⟨-, hk⟩ | ⟨hf, -⟩
+              · exact absurd hk (by decide)
+              · exact absurd hf (by decide)
+            · rw [pref_pad, hAL w x] at hal
+              subst hal
+              exact absurd hatom hx
+      · intro hg m p k u hcl
+        obtain ⟨rfl⟩ := p
+        obtain ⟨hu, hk⟩ := hcl
+        have hgu : tv (Sum.inr ⟨n, ⟨rfl⟩⟩) (pad a₀ (pref hn u)) ↔
+            tv (Sum.inl i) (pad a₀ (fun k =>
+              (stripTerm (ts k)).realize (Sum.elim isEmptyElim (pref hn u)))) :=
+          hg (pref hn u)
+        rw [pad_pref_of_canon h₀ hn hu] at hgu
+        rcases hk with rfl | rfl
+        · by_cases hv : tv (Sum.inr ⟨n, ⟨rfl⟩⟩) u
+          · refine ⟨Sum.inl i, _,
+              Or.inl ⟨Or.inr ⟨rfl, (hAL (pref hn u) _).mpr rfl,
+                Or.inl ⟨rfl, rfl⟩⟩, hgu.mp hv⟩⟩
+          · exact ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u,
+              Or.inr ⟨Or.inl ⟨rfl, rfl, Or.inl ⟨rfl, rfl⟩⟩, hv⟩⟩
+        · by_cases hv : tv (Sum.inr ⟨n, ⟨rfl⟩⟩) u
+          · exact ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u,
+              Or.inl ⟨Or.inl ⟨rfl, rfl, Or.inr ⟨rfl, rfl⟩⟩, hv⟩⟩
+          · refine ⟨Sum.inl i, _,
+              Or.inr ⟨Or.inr ⟨rfl, (hAL (pref hn u) _).mpr rfl,
+                Or.inr ⟨rfl, rfl⟩⟩, fun h => hv (hgu.mpr h)⟩⟩
+
+private theorem satCond_iff_gates_all {a₀ : A} (h₀ : IsBot a₀) {n : ℕ}
+    (f : (L.sum B.lang).BoundedFormula Empty (n + 1)) (hctx : contextBound f.all ≤ D)
+    (tv : (B.ι ⊕ Σ m, NodeAt f.all m) → (Fin D → A) → Prop)
+    (ih : ∀ (tv' : (B.ι ⊕ Σ m, NodeAt f m) → (Fin D → A) → Prop),
+      SatCond f hctx tv' ↔ Gates (padAssign a₀ tv') f (padVal a₀ tv')) :
+    SatCond f.all hctx tv ↔ Gates (padAssign a₀ tv) f.all (padVal a₀ tv) := by
+  have hn : n ≤ D := (le_contextBound f.all).trans hctx
+  have hn1 : n + 1 ≤ D := (le_contextBound f).trans hctx
+  have hnD : n < D := Nat.lt_of_lt_of_le (Nat.lt_succ_self n) hn1
+  constructor
+  · intro hsat
+    refine ⟨fun w => ⟨?_, ?_⟩, ?_⟩
+    · -- from the per-element clauses
+      intro hg a
+      obtain ⟨v, x, ⟨hlit, hx⟩ | ⟨hlit, hx⟩⟩ :=
+        hsat n (Sum.inl ⟨rfl⟩) 0 (pad a₀ (Fin.snoc w a))
+          (Or.inl ⟨rfl, canon_pad h₀ (n + 1) (Fin.snoc w a)⟩)
+      · rcases hlit with ⟨-, ⟨hf, -⟩ | ⟨-, rfl, rfl⟩⟩ | ⟨hk, -⟩
+        · exact absurd hf (by decide)
+        · exact hx
+        · exact absurd hk (by decide)
+      · rcases hlit with ⟨-, ⟨-, rfl, hag, hcx⟩ | ⟨hf, -⟩⟩ | ⟨hk, -⟩
+        · have h' := eq_pad_of_canon_agree h₀ hn hcx hag
+          rw [pref_pad_snoc] at h'
+          subst h'
+          exact absurd hg hx
+        · exact absurd hf (by decide)
+        · exact absurd hk (by decide)
+    · -- from the wide clause
+      intro hall
+      obtain ⟨v, x, ⟨hlit, hx⟩ | ⟨hlit, hx⟩⟩ :=
+        hsat n (Sum.inl ⟨rfl⟩) 1 (pad a₀ w) (Or.inr ⟨rfl, canon_pad h₀ n w⟩)
+      · rcases hlit with ⟨hk, -⟩ | ⟨-, ⟨-, rfl, rfl⟩ | ⟨hf, -⟩⟩
+        · exact absurd hk (by decide)
+        · exact hx
+        · exact absurd hf (by decide)
+      · rcases hlit with ⟨hk, -⟩ | ⟨-, ⟨hf, -⟩ | ⟨-, rfl, hag, hcx⟩⟩
+        · exact absurd hk (by decide)
+        · exact absurd hf (by decide)
+        · have hx' : x = pad a₀ (Fin.snoc (pref hnD.le (pad a₀ w)) (x ⟨n, hnD⟩)) :=
+            eq_pad_snoc_of_canon_agree h₀ hnD hcx hag
+          rw [pref_pad] at hx'
+          rw [hx'] at hx
+          exact absurd (hall (x ⟨n, hnD⟩)) hx
+    · refine (ih
+        (fun v x => tv (match v with
+          | Sum.inl i => Sum.inl i
+          | Sum.inr σ => Sum.inr ⟨σ.1, Sum.inr σ.2⟩) x)).mp ?_
+      intro m q k u hcl
+      obtain ⟨v, x, hor⟩ := hsat m (Sum.inr q) k u hcl
+      rcases v with i | ⟨m', p'⟩
+      · exact ⟨Sum.inl i, x, hor⟩
+      · rcases p' with ⟨h'⟩ | q'
+        · rcases hor with ⟨h, -⟩ | ⟨h, -⟩ <;> exact h.elim
+        · exact ⟨Sum.inr ⟨m', q'⟩, x, hor⟩
+  · rintro ⟨hroot, hgf⟩ m p k u hcl
+    obtain ⟨⟨rfl⟩⟩ | q := p
+    · rcases hcl with ⟨rfl, hu⟩ | ⟨rfl, hu⟩
+      · -- per-element clause, `u` canonical at `n + 1`
+        have hu' : u = pad a₀
+            (Fin.snoc (Fin.init (pref hn1 u)) (pref hn1 u (Fin.last n))) := by
+          rw [Fin.snoc_init_self]
+          exact (pad_pref_of_canon h₀ hn1 hu).symm
+        set w := Fin.init (pref hn1 u) with hw
+        set a := pref hn1 u (Fin.last n) with ha
+        have hgw : tv (Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩) (pad a₀ w) ↔
+            ∀ a', tv (Sum.inr ⟨n + 1, Sum.inr (rootAt f)⟩)
+              (pad a₀ (Fin.snoc w a')) :=
+          hroot w
+        by_cases hg : tv (Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩) (pad a₀ w)
+        · refine ⟨Sum.inr ⟨n + 1, Sum.inr (rootAt f)⟩, u,
+            Or.inl ⟨Or.inl ⟨rfl, Or.inr ⟨rfl, rfl, rfl⟩⟩, ?_⟩⟩
+          have hchild := hgw.mp hg a
+          rwa [← hu'] at hchild
+        · refine ⟨Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩, pad a₀ w,
+            Or.inr ⟨Or.inl ⟨rfl, Or.inl ⟨rfl, rfl, ?_, canon_pad h₀ n w⟩⟩, hg⟩⟩
+          rw [hu']
+          exact agree_pad_pad a₀ w a
+      · -- wide clause, `u` canonical at `n`
+        have hu' : pad a₀ (pref hn u) = u := pad_pref_of_canon h₀ hn hu
+        have hgw : tv (Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩) (pad a₀ (pref hn u)) ↔
+            ∀ a', tv (Sum.inr ⟨n + 1, Sum.inr (rootAt f)⟩)
+              (pad a₀ (Fin.snoc (pref hn u) a')) :=
+          hroot (pref hn u)
+        rw [hu'] at hgw
+        by_cases hg : tv (Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩) u
+        · exact ⟨Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩, u,
+            Or.inl ⟨Or.inr ⟨rfl, Or.inl ⟨rfl, rfl, rfl⟩⟩, hg⟩⟩
+        · obtain ⟨a', hna⟩ := not_forall.mp fun hall => hg (hgw.mpr hall)
+          refine ⟨Sum.inr ⟨n + 1, Sum.inr (rootAt f)⟩,
+            pad a₀ (Fin.snoc (pref hn u) a'),
+            Or.inr ⟨Or.inr ⟨rfl, Or.inr ⟨rfl, rfl, ?_,
+              canon_pad h₀ (n + 1) _⟩⟩, hna⟩⟩
+          exact agree_pad_snoc_pref a₀ a' hn u
+    · obtain ⟨v₁, x, hor⟩ :=
+        (ih
+          (fun v x => tv (match v with
+            | Sum.inl i => Sum.inl i
+            | Sum.inr σ => Sum.inr ⟨σ.1, Sum.inr σ.2⟩) x)).mpr
+          hgf m q k u hcl
+      rcases v₁ with i | ⟨m', q'⟩
+      · exact ⟨Sum.inl i, x, hor⟩
+      · exact ⟨Sum.inr ⟨m', Sum.inr q'⟩, x, hor⟩
+
+/-- **Clause satisfaction is gate satisfaction**: a valuation of the
+propositional variables makes every clause of the Tseitin encoding true iff
+the valuation it induces on positions (through canonical padding) satisfies
+every gate, with the block variables read off the atom variables. -/
+theorem satCond_iff_gates {a₀ : A} (h₀ : IsBot a₀) (harity : ∀ i : B.ι, B.arity i ≤ D) :
+    ∀ {n : ℕ} (f : (L.sum B.lang).BoundedFormula Empty n) (hctx : contextBound f ≤ D)
+      (tv : (B.ι ⊕ Σ m, NodeAt f m) → (Fin D → A) → Prop),
+      SatCond f hctx tv ↔ Gates (padAssign a₀ tv) f (padVal a₀ tv)
+  | n, .falsum, hctx, tv => by
       have hn : n ≤ D := (le_contextBound _).trans hctx
-      cases R with
-      | inl r =>
-          constructor
-          · intro hsat w
-            constructor
-            · intro hv
-              by_contra hguard
-              obtain ⟨v, x, ⟨hlit, -⟩ | ⟨hlit, hx⟩⟩ :=
-                hsat n ⟨rfl⟩ 1 (pad a₀ w)
-                  ⟨canon_pad h₀ n w, Or.inr ⟨rfl, by rwa [pref_pad]⟩⟩
-              · obtain ⟨-, -, htk | hfk⟩ := hlit
-                · exact absurd htk.2 (by decide)
-                · exact absurd hfk.1 (by decide)
-              · obtain ⟨rfl, rfl, -⟩ := hlit
-                exact hx hv
-            · intro hguard
-              obtain ⟨v, x, ⟨hlit, hx⟩ | ⟨hlit, hx⟩⟩ :=
-                hsat n ⟨rfl⟩ 0 (pad a₀ w)
-                  ⟨canon_pad h₀ n w, Or.inl ⟨rfl, by rwa [pref_pad]⟩⟩
-              · obtain ⟨rfl, rfl, -⟩ := hlit
-                exact hx
-              · obtain ⟨-, -, htk | hfk⟩ := hlit
-                · exact absurd htk.1 (by decide)
-                · exact absurd hfk.2 (by decide)
-          · intro hg m p k u hcl
-            obtain ⟨rfl⟩ := p
-            obtain ⟨hu, ⟨rfl, hguard⟩ | ⟨rfl, hguard⟩⟩ := hcl
-            · refine ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u,
-                Or.inl ⟨⟨rfl, rfl, Or.inl ⟨rfl, rfl⟩⟩, ?_⟩⟩
-              have hv : tv (Sum.inr ⟨n, ⟨rfl⟩⟩) (pad a₀ (pref hn u)) :=
-                (hg (pref hn u)).mpr hguard
-              rwa [pad_pref_of_canon h₀ hn hu] at hv
-            · refine ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u,
-                Or.inr ⟨⟨rfl, rfl, Or.inr ⟨rfl, rfl⟩⟩, ?_⟩⟩
-              intro hv
-              rw [← pad_pref_of_canon h₀ hn hu] at hv
-              exact hguard ((hg (pref hn u)).mp hv)
-      | inr r =>
-          obtain ⟨i, hi⟩ := r
-          subst hi
-          have hAL : ∀ (w : Fin n → A) (x : Fin D → A),
-              atomLit (D := D) ts w x ↔
-                x = pad a₀
-                  (fun k => (stripTerm (ts k)).realize (Sum.elim isEmptyElim w)) := by
-            intro w x
-            constructor
-            · rintro ⟨hcx, hval⟩
-              funext j
-              rw [pad]
-              split_ifs with hj
-              · exact hval j hj
-              · exact ((h₀ (x j)).antisymm (hcx j (not_lt.mp hj) a₀)).symm
-            · rintro rfl
-              refine ⟨canon_pad h₀ _ _, fun j hj => ?_⟩
-              rw [pad, dite_eq_left hj]
-          constructor
-          · intro hsat w
-            constructor
-            · intro hv
-              obtain ⟨v, x, ⟨hlit, hx⟩ | ⟨hlit, hx⟩⟩ :=
-                hsat n ⟨rfl⟩ 0 (pad a₀ w) ⟨canon_pad h₀ n w, Or.inl rfl⟩
-              · rcases hlit with ⟨-, -, hsk⟩ | ⟨rfl, hal, -⟩
-                · rcases hsk with ⟨hf, -⟩ | ⟨-, hk⟩
-                  · exact absurd hf (by decide)
-                  · exact absurd hk (by decide)
-                · rw [pref_pad, hAL w x] at hal
-                  subst hal
-                  exact hx
-              · rcases hlit with ⟨rfl, rfl, -⟩ | ⟨-, -, hsk⟩
-                · exact absurd hv hx
-                · rcases hsk with ⟨hf, -⟩ | ⟨-, hk⟩
-                  · exact absurd hf (by decide)
-                  · exact absurd hk (by decide)
-            · intro hatom
-              obtain ⟨v, x, ⟨hlit, hx⟩ | ⟨hlit, hx⟩⟩ :=
-                hsat n ⟨rfl⟩ 1 (pad a₀ w) ⟨canon_pad h₀ n w, Or.inr rfl⟩
-              · rcases hlit with ⟨rfl, rfl, -⟩ | ⟨-, -, hsk⟩
-                · exact hx
-                · rcases hsk with ⟨-, hk⟩ | ⟨hf, -⟩
-                  · exact absurd hk (by decide)
-                  · exact absurd hf (by decide)
-              · rcases hlit with ⟨-, -, hsk⟩ | ⟨rfl, hal, -⟩
-                · rcases hsk with ⟨-, hk⟩ | ⟨hf, -⟩
-                  · exact absurd hk (by decide)
-                  · exact absurd hf (by decide)
-                · rw [pref_pad, hAL w x] at hal
-                  subst hal
-                  exact absurd hatom hx
-          · intro hg m p k u hcl
-            obtain ⟨rfl⟩ := p
-            obtain ⟨hu, hk⟩ := hcl
-            have hgu : tv (Sum.inr ⟨n, ⟨rfl⟩⟩) (pad a₀ (pref hn u)) ↔
-                tv (Sum.inl i) (pad a₀ (fun k =>
-                  (stripTerm (ts k)).realize (Sum.elim isEmptyElim (pref hn u)))) :=
-              hg (pref hn u)
-            rw [pad_pref_of_canon h₀ hn hu] at hgu
-            rcases hk with rfl | rfl
-            · by_cases hv : tv (Sum.inr ⟨n, ⟨rfl⟩⟩) u
-              · refine ⟨Sum.inl i, _,
-                  Or.inl ⟨Or.inr ⟨rfl, (hAL (pref hn u) _).mpr rfl,
-                    Or.inl ⟨rfl, rfl⟩⟩, hgu.mp hv⟩⟩
-              · exact ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u,
-                  Or.inr ⟨Or.inl ⟨rfl, rfl, Or.inl ⟨rfl, rfl⟩⟩, hv⟩⟩
-            · by_cases hv : tv (Sum.inr ⟨n, ⟨rfl⟩⟩) u
-              · exact ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u,
-                  Or.inl ⟨Or.inl ⟨rfl, rfl, Or.inr ⟨rfl, rfl⟩⟩, hv⟩⟩
-              · refine ⟨Sum.inl i, _,
-                  Or.inr ⟨Or.inr ⟨rfl, (hAL (pref hn u) _).mpr rfl,
-                    Or.inr ⟨rfl, rfl⟩⟩, fun h => hv (hgu.mpr h)⟩⟩
+      constructor
+      · intro hsat w
+        obtain ⟨v, x, ⟨hlit, -⟩ | ⟨hlit, hv⟩⟩ :=
+          hsat n ⟨rfl⟩ 0 (pad a₀ w) ⟨rfl, canon_pad h₀ n w⟩
+        · exact absurd hlit.1 (by decide)
+        · obtain ⟨-, -, rfl, rfl⟩ := hlit
+          exact hv
+      · intro hg m p k u hcl
+        obtain ⟨rfl⟩ := p
+        obtain ⟨rfl, hu⟩ := hcl
+        refine ⟨Sum.inr ⟨n, ⟨rfl⟩⟩, u, Or.inr ⟨⟨rfl, rfl, rfl, rfl⟩, ?_⟩⟩
+        rw [← pad_pref_of_canon h₀ hn hu]
+        exact hg (pref hn u)
+  | _, .equal t₁ t₂, hctx, tv => satCond_iff_gates_equal h₀ t₁ t₂ hctx tv
+  | _, .rel R ts, hctx, tv => satCond_iff_gates_rel h₀ R ts hctx tv
   | n, .imp f₁ f₂, hctx, tv => by
       have hn : n ≤ D := (le_contextBound (f₁.imp f₂)).trans hctx
       have h₁ : contextBound f₁ ≤ D := (le_max_left _ _).trans hctx
@@ -829,104 +947,8 @@ theorem satCond_iff_gates {a₀ : A} (h₀ : IsBot a₀) (harity : ∀ i : B.ι,
           rcases v₂ with i | ⟨m', q'⟩
           · exact ⟨Sum.inl i, x, hor⟩
           · exact ⟨Sum.inr ⟨m', Sum.inr (Sum.inr q')⟩, x, hor⟩
-  | n, .all f, hctx, tv => by
-      have hn : n ≤ D := (le_contextBound f.all).trans hctx
-      have hn1 : n + 1 ≤ D := (le_contextBound f).trans hctx
-      have hnD : n < D := Nat.lt_of_lt_of_le (Nat.lt_succ_self n) hn1
-      constructor
-      · intro hsat
-        refine ⟨fun w => ⟨?_, ?_⟩, ?_⟩
-        · -- from the per-element clauses
-          intro hg a
-          obtain ⟨v, x, ⟨hlit, hx⟩ | ⟨hlit, hx⟩⟩ :=
-            hsat n (Sum.inl ⟨rfl⟩) 0 (pad a₀ (Fin.snoc w a))
-              (Or.inl ⟨rfl, canon_pad h₀ (n + 1) (Fin.snoc w a)⟩)
-          · rcases hlit with ⟨-, ⟨hf, -⟩ | ⟨-, rfl, rfl⟩⟩ | ⟨hk, -⟩
-            · exact absurd hf (by decide)
-            · exact hx
-            · exact absurd hk (by decide)
-          · rcases hlit with ⟨-, ⟨-, rfl, hag, hcx⟩ | ⟨hf, -⟩⟩ | ⟨hk, -⟩
-            · have h' := eq_pad_of_canon_agree h₀ hn hcx hag
-              rw [pref_pad_snoc] at h'
-              subst h'
-              exact absurd hg hx
-            · exact absurd hf (by decide)
-            · exact absurd hk (by decide)
-        · -- from the wide clause
-          intro hall
-          obtain ⟨v, x, ⟨hlit, hx⟩ | ⟨hlit, hx⟩⟩ :=
-            hsat n (Sum.inl ⟨rfl⟩) 1 (pad a₀ w) (Or.inr ⟨rfl, canon_pad h₀ n w⟩)
-          · rcases hlit with ⟨hk, -⟩ | ⟨-, ⟨-, rfl, rfl⟩ | ⟨hf, -⟩⟩
-            · exact absurd hk (by decide)
-            · exact hx
-            · exact absurd hf (by decide)
-          · rcases hlit with ⟨hk, -⟩ | ⟨-, ⟨hf, -⟩ | ⟨-, rfl, hag, hcx⟩⟩
-            · exact absurd hk (by decide)
-            · exact absurd hf (by decide)
-            · have hx' : x = pad a₀ (Fin.snoc (pref hnD.le (pad a₀ w)) (x ⟨n, hnD⟩)) :=
-                eq_pad_snoc_of_canon_agree h₀ hnD hcx hag
-              rw [pref_pad] at hx'
-              rw [hx'] at hx
-              exact absurd (hall (x ⟨n, hnD⟩)) hx
-        · refine (satCond_iff_gates h₀ harity f hctx
-            (fun v x => tv (match v with
-              | Sum.inl i => Sum.inl i
-              | Sum.inr σ => Sum.inr ⟨σ.1, Sum.inr σ.2⟩) x)).mp ?_
-          intro m q k u hcl
-          obtain ⟨v, x, hor⟩ := hsat m (Sum.inr q) k u hcl
-          rcases v with i | ⟨m', p'⟩
-          · exact ⟨Sum.inl i, x, hor⟩
-          · rcases p' with ⟨h'⟩ | q'
-            · rcases hor with ⟨h, -⟩ | ⟨h, -⟩ <;> exact h.elim
-            · exact ⟨Sum.inr ⟨m', q'⟩, x, hor⟩
-      · rintro ⟨hroot, hgf⟩ m p k u hcl
-        obtain ⟨⟨rfl⟩⟩ | q := p
-        · rcases hcl with ⟨rfl, hu⟩ | ⟨rfl, hu⟩
-          · -- per-element clause, `u` canonical at `n + 1`
-            have hu' : u = pad a₀
-                (Fin.snoc (Fin.init (pref hn1 u)) (pref hn1 u (Fin.last n))) := by
-              rw [Fin.snoc_init_self]
-              exact (pad_pref_of_canon h₀ hn1 hu).symm
-            set w := Fin.init (pref hn1 u) with hw
-            set a := pref hn1 u (Fin.last n) with ha
-            have hgw : tv (Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩) (pad a₀ w) ↔
-                ∀ a', tv (Sum.inr ⟨n + 1, Sum.inr (rootAt f)⟩)
-                  (pad a₀ (Fin.snoc w a')) :=
-              hroot w
-            by_cases hg : tv (Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩) (pad a₀ w)
-            · refine ⟨Sum.inr ⟨n + 1, Sum.inr (rootAt f)⟩, u,
-                Or.inl ⟨Or.inl ⟨rfl, Or.inr ⟨rfl, rfl, rfl⟩⟩, ?_⟩⟩
-              have hchild := hgw.mp hg a
-              rwa [← hu'] at hchild
-            · refine ⟨Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩, pad a₀ w,
-                Or.inr ⟨Or.inl ⟨rfl, Or.inl ⟨rfl, rfl, ?_, canon_pad h₀ n w⟩⟩, hg⟩⟩
-              rw [hu']
-              exact agree_pad_pad a₀ w a
-          · -- wide clause, `u` canonical at `n`
-            have hu' : pad a₀ (pref hn u) = u := pad_pref_of_canon h₀ hn hu
-            have hgw : tv (Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩) (pad a₀ (pref hn u)) ↔
-                ∀ a', tv (Sum.inr ⟨n + 1, Sum.inr (rootAt f)⟩)
-                  (pad a₀ (Fin.snoc (pref hn u) a')) :=
-              hroot (pref hn u)
-            rw [hu'] at hgw
-            by_cases hg : tv (Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩) u
-            · exact ⟨Sum.inr ⟨n, Sum.inl ⟨rfl⟩⟩, u,
-                Or.inl ⟨Or.inr ⟨rfl, Or.inl ⟨rfl, rfl, rfl⟩⟩, hg⟩⟩
-            · obtain ⟨a', hna⟩ := not_forall.mp fun hall => hg (hgw.mpr hall)
-              refine ⟨Sum.inr ⟨n + 1, Sum.inr (rootAt f)⟩,
-                pad a₀ (Fin.snoc (pref hn u) a'),
-                Or.inr ⟨Or.inr ⟨rfl, Or.inr ⟨rfl, rfl, ?_,
-                  canon_pad h₀ (n + 1) _⟩⟩, hna⟩⟩
-              exact agree_pad_snoc_pref a₀ a' hn u
-        · obtain ⟨v₁, x, hor⟩ :=
-            (satCond_iff_gates h₀ harity f hctx
-              (fun v x => tv (match v with
-                | Sum.inl i => Sum.inl i
-                | Sum.inr σ => Sum.inr ⟨σ.1, Sum.inr σ.2⟩) x)).mpr
-              hgf m q k u hcl
-          rcases v₁ with i | ⟨m', q'⟩
-          · exact ⟨Sum.inl i, x, hor⟩
-          · exact ⟨Sum.inr ⟨m', Sum.inr q'⟩, x, hor⟩
+  | _, .all f, hctx, tv =>
+      satCond_iff_gates_all h₀ f hctx tv (fun tv' => satCond_iff_gates h₀ harity f hctx tv')
 
 end Correctness
 

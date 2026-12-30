@@ -23,7 +23,8 @@ private def Canon (a : F p) (u : ℤ_[p]) :=
   𝔯 p u = a ∧ (u = 0 ∨ u ^ ((p : ℕ)-1) = 1)
 
 private lemma nd (p : Nat.Primes) : ¬ (p : ℕ) ∣ (p : ℕ)-1 :=
-  Nat.not_dvd_of_pos_of_lt (Nat.sub_pos_of_lt p.2.one_lt) (Nat.sub_lt p.2.pos Nat.zero_lt_one)
+  Nat.not_dvd_of_pos_of_lt (Nat.sub_pos_of_lt p.property.one_lt)
+      (Nat.sub_lt p.property.pos Nat.zero_lt_one)
 
 private lemma exists_canon (a : F p) : ∃ u, Canon a u := by
   by_cases ha : a = 0
@@ -33,7 +34,7 @@ private lemma exists_canon (a : F p) : ∃ u, Canon a u := by
   have fix (g : G p) : g x = x := eq_root p
     (by rw [← map_pow,e,map_one]) e (nd p) (by rw [← air_small,hx,AlgEquiv.commutes])
   obtain ⟨u,rfl⟩ := gloc_fixed_int p fix
-    (norm_of_root p (Nat.sub_pos_of_lt p.2.one_lt).ne' e).le
+    (norm_of_root p (Nat.sub_pos_of_lt p.property.one_lt).ne' e).le
   rw [small_int] at hx
   exact ⟨u,(algebraMap _ _).injective hx,
     Or.inr (ink_injective p (by rw [map_pow,map_one]; exact e))⟩
@@ -45,7 +46,7 @@ private lemma canon_unique {a : F p} {x y} (hx : Canon a x) (hy : Canon a y) : x
       intro e
       apply zero_ne_one' (F p)
       have := congrArg (𝔯 p) e
-      rwa [map_pow,h.1,ha,zero_pow (Nat.sub_pos_of_lt p.2.one_lt).ne',map_one] at this
+      rwa [map_pow,h.1,ha,zero_pow (Nat.sub_pos_of_lt p.property.one_lt).ne',map_one] at this
     exact (eq hx).trans (eq hy).symm
   have root {x} (h : Canon a x) : ink p x ^ ((p : ℕ)-1) = 1 := by
     rw [← map_pow,h.2.resolve_left _,map_one]
@@ -114,7 +115,7 @@ lemma tilt_eq (g : G p) : tiltChar p g = 1 + 𝔭 p * bias p g := by
   rw [add_comm, ← sub_eq_iff_eq_add]
   exact (tiltDiv g).choose_spec
 
-lemma p_nonzero (p : Nat.Primes) : 𝔭 p ≠ 0 := Nat.cast_ne_zero.mpr p.2.ne_zero
+lemma p_nonzero (p : Nat.Primes) : 𝔭 p ≠ 0 := Nat.cast_ne_zero.mpr p.property.ne_zero
 
 lemma bias_cont (p : Nat.Primes) : Continuous (bias p) := by
   let f (x : ℤ_[p]) := 1 + 𝔭 p*x

@@ -96,7 +96,6 @@ theorem finTwoToIteratedPolynomial_splitTraceCoverPolynomial_general_natDegree
       (splitTraceCoverPolynomial alpha beta e d)).natDegree = 2 * e := by
   rw [finTwoToIteratedPolynomial_splitTraceCoverPolynomial_general]
   have htwoNe : 2 * e ≠ e := by omega
-  have heTwoNe : e ≠ 2 * e := by omega
   have heNe : e ≠ 0 := by omega
   have htwoZero : 2 * e ≠ 0 := by omega
   have hcoeff :
@@ -104,7 +103,7 @@ theorem finTwoToIteratedPolynomial_splitTraceCoverPolynomial_general_natDegree
           monomial e (C alpha * X ^ (2 * d) + C beta) + C (-(X ^ d))).coeff
           (2 * e) = -(X ^ d) := by
     rw [coeff_add, coeff_add, coeff_monomial_apply, ite_eq_left rfl,
-      coeff_monomial_apply, ite_eq_right heTwoNe, Polynomial.coeff_C_of_ne_zero htwoZero]
+      coeff_monomial_apply, ite_eq_right htwoNe, Polynomial.coeff_C_of_ne_zero htwoZero]
     simp
   have hnonzero : -(X ^ d : Polynomial K) ≠ 0 := neg_ne_zero.mpr (pow_ne_zero d X_ne_zero)
   apply le_antisymm
@@ -123,13 +122,13 @@ theorem descendedIteratedPolynomial_isPrimitive_of_isCoprime
   intro g hg
   have hall := (C_dvd_iff_dvd_coeff g _).mp hg
   have heNe : e ≠ 0 := he.ne'
-  have htwoNe : 2 * e ≠ e := by omega
+  have heTwoNe : e ≠ 2 * e := by omega
   have hcoeffZero :
       (monomial (2 * e) (-Q) + monomial e N + C (-Q)).coeff 0 = -Q := by
     simp [heNe]
   have hcoeffE :
       (monomial (2 * e) (-Q) + monomial e N + C (-Q)).coeff e = N := by
-    rw [coeff_add, coeff_add, coeff_monomial_apply, ite_eq_right htwoNe,
+    rw [coeff_add, coeff_add, coeff_monomial_apply, ite_eq_right heTwoNe,
       coeff_monomial_apply, ite_eq_left rfl, Polynomial.coeff_C_of_ne_zero heNe]
     simp
   have hgQ : g ∣ Q := by

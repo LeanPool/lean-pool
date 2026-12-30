@@ -142,7 +142,7 @@ private theorem exists_edgeCoords (hX : PolytopeSet X) (hw : w ∈ extremePoints
       ∀ x, φ x = φ w - ∑ u, L (x - w) u := by
   set W := vectorSpan ℝ X with hW
   have hmem : ∀ u : {u // IsEdge X w u}, (u : E) - w ∈ W := fun u ↦
-    vsub_mem_vectorSpan ℝ (extremePoints_subset u.2.mem_extremePoints_right)
+    vsub_mem_vectorSpan ℝ (extremePoints_subset u.property.mem_extremePoints_right)
       (extremePoints_subset hw)
   let b : {u // IsEdge X w u} → W := fun u ↦ ⟨(u : E) - w, hmem u⟩
   have hspan : Submodule.span ℝ (range fun u : {u // IsEdge X w u} ↦ (u : E) - w) = W := by
@@ -168,6 +168,7 @@ private theorem exists_edgeCoords (hX : PolytopeSet X) (hw : w ∈ extremePoints
   refine ⟨g, -∑ u, (LinearMap.proj u).comp g, fun u v ↦ ?_, fun x hx ↦ ?_, fun x ↦ ?_⟩
   · have h : (u : E) - w = (B u : W) := (hB u).symm
     rw [h, hgW, B.repr_self, Finsupp.single_apply]
+    simp only [eq_comm]
   · calc x = ((∑ u, B.repr ⟨x, hx⟩ u • B u : W) : E) := by rw [B.sum_repr]
       _ = ∑ u, g x u • ((u : E) - w) := by
         rw [Submodule.coe_sum]
@@ -363,7 +364,7 @@ include hns in
 /-- `w` has a neighbour: otherwise `X = {w}` has `0 + 1` vertices. -/
 private theorem setOf_isEdge_nonempty : {u | IsEdge X w u}.Nonempty := by
   obtain ⟨v, hv, hvw, -⟩ := exists_far_vertex hX hns hw hsimple
-  exact nonempty_iff_ne_empty.2 fun h ↦ hvw (eq_of_setOf_isEdge_eq_empty hX hw h hv)
+  exact ne_empty_iff_nonempty.1 fun h ↦ hvw (eq_of_setOf_isEdge_eq_empty hX hw h hv)
 
 /-- `N ∪ {w}` is affinely independent: it has `d + 1` points and affinely spans `aff X`. -/
 private theorem affineIndependent_insert_setOf_isEdge :
@@ -449,7 +450,7 @@ theorem exists_simplex_convexHull_setOf_isEdge (hX : PolytopeSet X)
   ext x
   refine ⟨fun hx ↦ ⟨e.symm ⟨x, hx⟩, by simp⟩, ?_⟩
   rintro ⟨i, rfl⟩
-  exact (e i).2
+  exact (e i).property
 
 /-- Step (5) of the unstacking lemma, the beyond condition (the field `IsStacking.beyond`), with
 the actual neighbour functional `φ` of `PolytopeSet.exists_unstack_coords`: `φ = c` on `N`, `φ < c`
@@ -481,7 +482,7 @@ theorem exists_beyond_convexHull_setOf_isEdge (hX : PolytopeSet X) (hw : w ∈ e
     by_contra hvN
     have hlt := one_lt_sum_edgeCoords hX hw hL hrepr hv.1 hv.2 hvN
     obtain ⟨u, hu⟩ : {u | IsEdge X w u}.Nonempty :=
-      nonempty_iff_ne_empty.2 fun h ↦ hv.2 (eq_of_setOf_isEdge_eq_empty hX hw h hv.1)
+      ne_empty_iff_nonempty.1 fun h ↦ hv.2 (eq_of_setOf_isEdge_eq_empty hX hw h hv.1)
     have hle := hvmax u (subset_convexHull ℝ _ (setOf_isEdge_subset_diff hu))
     rw [show φ u = φ w - 1 from hφN u hu, hφ v] at hle
     linarith

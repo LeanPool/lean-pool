@@ -48,7 +48,7 @@ theorem regLow_measure_direct (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hW : AssumptionW 1 F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (hd : Differentiable ℝ (slopeCost μ))
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (N : ℝ) (hN : 1 ≤ N) :
     ∃ c A δ K : ℝ, 0 < c ∧ 0 < A ∧ 0 < δ ∧ 0 < K ∧
       ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℕ, 1 ≤ s → ∀ h v : ℝ, 1 ≤ v → (s : ℝ) ≤ N * v →
@@ -60,7 +60,7 @@ theorem regLow_measure_direct (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   have hε : 0 < ε := by dsimp [ε]; positivity
   obtain ⟨B, K, δ, hB, hK, hδ, htail⟩ :=
     pow_measure_exists_lower_failure F hW P hP μ hμ ε hε
-  let M := μ.1 (pt2 1 0) + μ.1 (pt2 0 1)
+  let M := μ.val (pt2 1 0) + μ.val (pt2 0 1)
   have hM : 0 ≤ M := add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)
   let A := (2 * M + 2 * ε) * N + 2 * B
   have hA : 0 < A := by dsimp [A]; positivity
@@ -75,15 +75,15 @@ theorem regLow_measure_direct (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   have hg : slopeCost μ t ≤ M := by
     have hh := (le_abs_self (slopeCost μ t - slopeCost μ 0)).trans
       (abs_slopeCost_sub_le μ t 0)
-    have hh' := mul_le_mul_of_nonneg_left ht (apply_nonneg μ.1 (pt2 0 1))
+    have hh' := mul_le_mul_of_nonneg_left ht (apply_nonneg μ.val (pt2 0 1))
     rw [sub_zero] at hh
-    change slopeCost μ t - μ.1 (pt2 1 0) ≤ μ.1 (pt2 0 1) * |t| at hh
+    change slopeCost μ t - μ.val (pt2 1 0) ≤ μ.val (pt2 0 1) * |t| at hh
     dsimp [M]
     linarith only [hh, hh']
   let I := Finset.Icc ⌊h⌋ ⌊h + scaleR μ s t ^ 2⌋
   let E (x : ℤ) := {ω : Config 1 | ∃ z : ℤ × ℤ,
     (passageTime ω (vtx 0 x) (vtx z.1 (x + z.2)) : ℝ) <
-      μ.1 (pt2 (z.1 : ℝ) (z.2 : ℝ)) - ε * (|(z.1 : ℝ)| + |(z.2 : ℝ)|) - B * (1 + v)}
+      μ.val (pt2 (z.1 : ℝ) (z.2 : ℝ)) - ε * (|(z.1 : ℝ)| + |(z.2 : ℝ)|) - B * (1 + v)}
   have hsub : regLowFailure μ t b s h (r * ε / scaleR μ s t) (A * v) ⊆
       ⋃ x : I, E x := by
     rintro ω ⟨x, y, p, hx, hp⟩
@@ -115,7 +115,7 @@ theorem regLow_measure_direct (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       nlinarith only [mul_le_mul_of_nonneg_left hsv
         (show 0 ≤ 2 * M + 2 * ε by positivity), mul_le_mul_of_nonneg_left hv hB.le]
     have hbound : (passageTime ω (vtx 0 x) (vtx s y) : ℝ) <
-        μ.1 (pt2 s z) - ε * (s + |z|) - B * (1 + v) := by
+        μ.val (pt2 s z) - ε * (s + |z|) - B * (1 + v) := by
       rw [hu, hlin] at hp
       have hκε : κ * |u| = 4 * ε * |u| := by dsimp [ε]; ring
       dsimp [M] at hg hlarge
@@ -123,7 +123,7 @@ theorem regLow_measure_direct (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         mul_le_mul_of_nonneg_right hb (abs_nonneg u),
         mul_le_mul_of_nonneg_right hγ (abs_nonneg u),
         mul_le_mul_of_nonneg_right hg hs₀,
-        mul_le_mul_of_nonneg_left hz (apply_nonneg μ.1 (pt2 0 1)),
+        mul_le_mul_of_nonneg_left hz (apply_nonneg μ.val (pt2 0 1)),
         mul_le_mul_of_nonneg_left hzu hε.le,
         mul_nonneg hε.le (abs_nonneg u), hκε]
     have hxI : x ∈ I := Finset.mem_Icc.mpr

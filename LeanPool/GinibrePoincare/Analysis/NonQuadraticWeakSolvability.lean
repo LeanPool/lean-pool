@@ -80,7 +80,7 @@ theorem exists_weak_solution_of_adjoint_bound
       rw [LinearEquiv.apply_symm_apply]
       apply Subtype.ext
       exact (LinearMap.quotKerEquivRange_apply_mk A φ).symm
-    simp only [L, LinearMap.comp_apply, LinearEquiv.coe_coe, he, Submodule.liftQ_apply]
+    simp only [L, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, he, Submodule.liftQ_apply]
     rfl
   have hrangeFunctional_bound (x : A.range) : ‖L x‖ ≤ (‖h‖ * C) * ‖x‖ := by
     obtain ⟨φ, hφ⟩ := x.property

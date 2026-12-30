@@ -42,7 +42,7 @@ noncomputable def segmentPath {e : OpenPartialHomeomorph X ℂ} {c : ℂ} {r : �
   continuous_toFun := by
     apply ContinuousOn.comp_continuous (e.continuousOn_symm) (by fun_prop)
     intro t
-    exact hballsub ((convex_ball c r).lineMap_mem hp hq t.2)
+    exact hballsub ((convex_ball c r).lineMap_mem hp hq t.property)
   source' := by
     show e.symm (AffineMap.lineMap (e p) (e q) ((0 : I) : ℝ)) = p
     have : ((0 : I) : ℝ) = 0 := rfl
@@ -68,7 +68,7 @@ theorem pathIntegral_segmentPath {η : Form1 X} {e : OpenPartialHomeomorph X ℂ
     apply isPrimitiveAlongMap_of_ball he hg
     intro a _
     set t : I := projIcc 0 1 zero_le_one a with ht_def
-    have htIcc : (t : ℝ) ∈ Icc (0 : ℝ) 1 := t.2
+    have htIcc : (t : ℝ) ∈ Icc (0 : ℝ) 1 := t.property
     have hballmem : AffineMap.lineMap (e p) (e q) (t : ℝ) ∈ ball c r :=
       (convex_ball c r).lineMap_mem hp hq htIcc
     have hextend : (segmentPath hballsub hp_src hq_src hp hq).extend a

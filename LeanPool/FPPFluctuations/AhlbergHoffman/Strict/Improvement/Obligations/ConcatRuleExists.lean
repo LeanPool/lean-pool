@@ -61,9 +61,9 @@ theorem concatRule_exists (m : ℕ) (hm : 1 ≤ m) (z : ℤ × ℤ) (hz : z ≠ 
     ∀ ω : Config, ∃ S : ℤ → ℤ, S 0 = 0 ∧
       (∀ k : ℤ, S (k + 1) = S k + ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℤ)) ∧
       (∀ (k : ℤ) (j : ℕ), j ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length →
-        (rule ω).1.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
+        (rule ω).val.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
       (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-        (rule ω).1.2 u =
+        (rule ω).val.2 u =
           ((k : ℝ) + (u - S k) / ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℝ)) / m) := by
   choose rule hrule using fun ω : Config =>
     ConcatRuleExistsAux.exists_walk m z (fun k : ℤ => γ (ω ∘ Bridge.edgeShift (k • z))) hm hz

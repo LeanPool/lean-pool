@@ -143,20 +143,20 @@ private theorem measure_biUnion_le_lintegral
     exact hsubset hzi
   have henlarged_measure (i : u) :
       volume (enlarged i) ≤
-        ENNReal.ofReal (5 ^ 3) * volume (hardyLittlewoodMetricBall i.1.1 i.1.2) := by
+        ENNReal.ofReal (5 ^ 3) * volume (hardyLittlewoodMetricBall i.val.1 i.val.2) := by
     exact volume_metricBall_five_mul_le (hpos i (huT i.property))
   have hdisj_subtype : Pairwise (Function.onFun Disjoint
-      (fun i : u ↦ hardyLittlewoodMetricBall i.1.1 i.1.2)) := by
+      (fun i : u ↦ hardyLittlewoodMetricBall i.val.1 i.val.2)) := by
     intro i j hij
     exact hdisj i.property j.property (Subtype.coe_ne_coe.mpr hij)
   have hsum_integral :
-      (∑' i : u, ∫⁻ y in hardyLittlewoodMetricBall i.1.1 i.1.2, f y) ≤ ∫⁻ y, f y := by
+      (∑' i : u, ∫⁻ y in hardyLittlewoodMetricBall i.val.1 i.val.2, f y) ≤ ∫⁻ y, f y := by
     calc
-      (∑' i : u, ∫⁻ y in hardyLittlewoodMetricBall i.1.1 i.1.2, f y) =
-          ∫⁻ y in ⋃ i : u, hardyLittlewoodMetricBall i.1.1 i.1.2, f y := by
+      (∑' i : u, ∫⁻ y in hardyLittlewoodMetricBall i.val.1 i.val.2, f y) =
+          ∫⁻ y in ⋃ i : u, hardyLittlewoodMetricBall i.val.1 i.val.2, f y := by
             symm
             apply lintegral_iUnion
-            · exact fun i ↦ metricBall_measurable i.1.1 i.1.2
+            · exact fun i ↦ metricBall_measurable i.val.1 i.val.2
             · exact hdisj_subtype
       _ ≤ ∫⁻ y, f y := by
         gcongr
@@ -169,17 +169,17 @@ private theorem measure_biUnion_le_lintegral
       gcongr
       exact measure_biUnion_le volume hu_countable enlarged
     _ ≤ l * ∑' i : u,
-        ENNReal.ofReal (5 ^ 3) * volume (hardyLittlewoodMetricBall i.1.1 i.1.2) := by
+        ENNReal.ofReal (5 ^ 3) * volume (hardyLittlewoodMetricBall i.val.1 i.val.2) := by
       gcongr with i
       exact henlarged_measure i
     _ = ENNReal.ofReal (5 ^ 3) *
-        ∑' i : u, l * volume (hardyLittlewoodMetricBall i.1.1 i.1.2) := by
+        ∑' i : u, l * volume (hardyLittlewoodMetricBall i.val.1 i.val.2) := by
       rw [ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
       ac_rfl
     _ ≤ ENNReal.ofReal (5 ^ 3) *
-        ∑' i : u, ∫⁻ y in hardyLittlewoodMetricBall i.1.1 i.1.2, f y := by
+        ∑' i : u, ∫⁻ y in hardyLittlewoodMetricBall i.val.1 i.val.2, f y := by
       gcongr with i
-      exact hcondition i.1 (huT i.2)
+      exact hcondition i.val (huT i.property)
     _ ≤ ENNReal.ofReal (5 ^ 3) * ∫⁻ y, f y := by
       gcongr
 

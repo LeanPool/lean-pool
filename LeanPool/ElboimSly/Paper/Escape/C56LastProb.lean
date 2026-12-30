@@ -286,8 +286,8 @@ theorem last_prob (S : Es4Setting (k + 2) β n₀ n t₀ 𝒢₀ Pr N N') {j : �
   refine ⟨hωA, ?_⟩
   obtain ⟨hEz, hEs⟩ := hωE1
   exact last_pointwise hωN hgeom hβ hβj ht1 ht2 hm3 (hωc (escZt N t m (2 * m) ω) rfl) hωA
-    hEz (fun s hs => by simpa [Real.toNNReal_coe] using (hEs (s : ℝ) s.2 hs).1)
-    (fun s hs => by simpa [Real.toNNReal_coe] using (hEs (s : ℝ) s.2 hs).2)
+    hEz (fun s hs => by simpa [Real.toNNReal_coe] using (hEs (s : ℝ) s.val_nonneg hs).1)
+    (fun s hs => by simpa [Real.toNNReal_coe] using (hEs (s : ℝ) s.val_nonneg hs).2)
 
 end Prob
 

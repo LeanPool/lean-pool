@@ -70,7 +70,7 @@ theorem lps_regR12PressureHighModel_ae_eq
       CKN.Leray.regularisedBesselSobolevToL2CLM
         ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v t) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha t.1))
+          (CKN.Leray.regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Icc 0 T) :
     (fun x : Vec3 => lpsRegR12PressureHighModel ρ ε hε n T hT v (x, t)) =ᵐ[volume]
       fun x : Vec3 => CKN.Leray.forcedQuadPressure ρ ε hε
@@ -127,7 +127,7 @@ theorem lps_regR12Pressure_slice_continuous
         CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * 2 : ℕ) : ℝ) (by positivity) (v s) =
           CKN.Leray.complexifyVectorL2
-            (CKN.Leray.regR12Curve ρ ε hε a ha s.1) := by
+            (CKN.Leray.regR12Curve ρ ε hε a ha s.val) := by
     intro T hT
     obtain ⟨v, hv⟩ := CKN.Leray.regUniformMollifiedInitial_global_bessel_path
       ρ ε hε a ha 2 T hT
@@ -162,7 +162,7 @@ theorem lps_regR12PressureHighModel_eq
       CKN.Leray.regularisedBesselSobolevToL2CLM
         ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v t) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha t.1))
+          (CKN.Leray.regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Icc 0 T) (htpos : 0 < t) :
     (fun x : Vec3 => lpsRegR12PressureHighModel ρ ε hε n T hT v (x, t)) =
       fun x : Vec3 => CKN.Leray.forcedQuadPressure ρ ε hε

@@ -812,7 +812,7 @@ private theorem paperVariableArityPhysicalFormulaInstance_gapNO400_of_unsatisfia
 
 private theorem paperVariableArityPhysicalCanonicalYes_mem :
     gapCVP400Promise.yes SourceMachineRouting.canonicalYesWord := by
-  simp only [GapCVP.gapCVP400Promise, decide_eq_true_eq]
+  apply (@decide_eq_true_iff _ (Classical.propDecidable _)).mpr
   refine ⟨SourceMachineRouting.canonicalYesInstance, rfl, ?_⟩
   exact (gapYES400_iff_gapYES
     SourceMachineRouting.canonicalYesInstance).mpr
@@ -976,7 +976,7 @@ private theorem paperVariableArityPhysicalSourceMap_completeness
   · have consistent :=
       physicalFormulaSystem_consistent_of_satisfiable
         input.length formula assignment
-    simp only [GapCVP.gapCVP400Promise, decide_eq_true_eq]
+    apply (@decide_eq_true_iff _ (Classical.propDecidable _)).mpr
     refine ⟨physicalFormulaInstance
       input.length formula, ?_, ?_⟩
     · change
@@ -1030,7 +1030,7 @@ private theorem paperVariableArityPhysicalSourceMap_soundness
                       clauseSatisfied assignment clause := by
                 intro assignment
                 exact unsatisfiable ⟨formula, canonical, assignment⟩
-              simp only [GapCVP.gapCVP400Promise, decide_eq_true_eq]
+              apply (@decide_eq_true_iff _ (Classical.propDecidable _)).mpr
               refine ⟨physicalFormulaInstance
                 input.length formula, ?_, ?_⟩
               · change

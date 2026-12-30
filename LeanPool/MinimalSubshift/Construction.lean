@@ -37,11 +37,11 @@ lemma continuous_shiftLeft {H A : Type*} [Group H] [TopologicalSpace A] (g : H) 
 lemma isOpen_cylinder {H A : Type*} [TopologicalSpace A] [DiscreteTopology A]
     (F : Finset H) (p : F → A) :
     IsOpen (cylinder F p) := by
-  have heq : cylinder F p = ⋂ f : F, (fun x : H → A => x f.1) ⁻¹' {p f} := by
+  have heq : cylinder F p = ⋂ f : F, (fun x : H → A => x f.val) ⁻¹' {p f} := by
     ext x
     simp [cylinder]
   rw [heq]
-  exact isOpen_iInter_of_finite fun f => (isOpen_discrete {p f}).preimage (continuous_apply f.1)
+  exact isOpen_iInter_of_finite fun f => (isOpen_discrete {p f}).preimage (continuous_apply f.val)
 
 lemma isSFT_shiftInvariant {H A : Type*} [Group H] {X : Set (H → A)} (hSFT : IsSFT X) :
     ∀ (g : H), ∀ x ∈ X, shiftLeft g x ∈ X := by
@@ -90,15 +90,15 @@ lemma mem_FK_of_S_N1 {n : ↥K} (hn : n ∈ kernelGenerators) : n ∈ pullbackWi
   simp only [pullbackWindow, Finset.mem_union, List.mem_toFinset]
   exact Or.inl (Or.inr hn)
 
-lemma secK_mem_FK (f : thompsonWindow) : secK f.1 ∈ pullbackWindow := by
+lemma secK_mem_FK (f : thompsonWindow) : secK f.val ∈ pullbackWindow := by
   classical
   simp only [pullbackWindow, Finset.mem_union, Finset.mem_image]
-  exact Or.inr ⟨f.1, f.2, rfl⟩
+  exact Or.inr ⟨f.val, f.property, rfl⟩
 
 /-- The equality constraints on kernel generators and the inherited rules from `V`. -/
 def PullbackPatternValid (q : pullbackWindow → Bool) : Prop :=
   (∀ (n : ↥K) (hn : n ∈ kernelGenerators), q ⟨n, mem_FK_of_S_N1 hn⟩ = q ⟨1, one_mem_FK⟩) ∧
-  ThompsonPatternValid (fun f : thompsonWindow => q ⟨secK f.1, secK_mem_FK f⟩)
+  ThompsonPatternValid (fun f : thompsonWindow => q ⟨secK f.val, secK_mem_FK f⟩)
 
 /-- The local patterns rejected by the pullback constraints. -/
 noncomputable def pullbackForbidden : Set (pullbackWindow → Bool) := {q | ¬ PullbackPatternValid q}
@@ -114,7 +114,7 @@ theorem mem_X_K_iff (y : ↥K → Bool) :
     y ∈ pullbackSubshift ↔ ∃ ξ : Cantor, y = fun k => Φ ξ (evalOne k) := by
   constructor
   · intro hy
-    have hv : ∀ k : ↥K, PullbackPatternValid (fun u : pullbackWindow => y (k * u.1)) :=
+    have hv : ∀ k : ↥K, PullbackPatternValid (fun u : pullbackWindow => y (k * u.val)) :=
       (mem_sft_valid_iff pullbackWindow PullbackPatternValid y).mp hy
     have hy_N1 : ∀ (k n : ↥K), evalOne n = 1 → y (k * n) = y k := by
       intro k n hn
@@ -145,8 +145,8 @@ theorem mem_X_K_iff (y : ↥K → Bool) :
       rw [mem_sft_valid_iff]
       intro v
       have hv_sec := (hv (secK v)).2
-      have hfun : (fun f : thompsonWindow => x (v * f.1)) =
-          (fun f : thompsonWindow => y (secK v * secK f.1)) := by
+      have hfun : (fun f : thompsonWindow => x (v * f.val)) =
+          (fun f : thompsonWindow => y (secK v * secK f.val)) := by
         funext f
         simp [x, map_mul]
       rwa [hfun]
@@ -165,8 +165,8 @@ theorem mem_X_K_iff (y : ↥K → Bool) :
       simp [evalOne_mem_S_N1List hn]
     · have hV := (mem_sft_valid_iff thompsonWindow ThompsonPatternValid (Φ ξ)).mp
         (phi_mem_X_V ξ) (evalOne k)
-      have hfun : (fun f : thompsonWindow => Φ ξ (evalOne (k * secK f.1))) =
-          (fun f : thompsonWindow => Φ ξ (evalOne k * f.1)) := by
+      have hfun : (fun f : thompsonWindow => Φ ξ (evalOne (k * secK f.val))) =
+          (fun f : thompsonWindow => Φ ξ (evalOne k * f.val)) := by
         funext f
         simp
       rwa [hfun]
@@ -181,12 +181,12 @@ def embK : ↥K ↪ G :=
 noncomputable def coinducedWindow : Finset G :=
   pullbackWindow.map embK
 
-lemma embK_mem_FG (u : pullbackWindow) : embK u.1 ∈ coinducedWindow :=
-  Finset.mem_map.mpr ⟨u.1, u.2, rfl⟩
+lemma embK_mem_FG (u : pullbackWindow) : embK u.val ∈ coinducedWindow :=
+  Finset.mem_map.mpr ⟨u.val, u.property, rfl⟩
 
 /-- The patterns whose restriction to the embedded window violates the pullback rules. -/
 noncomputable def coinducedForbidden : Set (coinducedWindow → Bool) :=
-  {r | (fun u : pullbackWindow => r ⟨embK u.1, embK_mem_FG u⟩) ∈ pullbackForbidden}
+  {r | (fun u : pullbackWindow => r ⟨embK u.val, embK_mem_FG u⟩) ∈ pullbackForbidden}
 
 /-- The co-induced subshift on the semidirect product. -/
 noncomputable def coinducedSubshift : Set (G → Bool) :=
@@ -205,35 +205,35 @@ lemma mem_X_G_iff_slices (z : G → Bool) :
   constructor
   · intro hz d k₀ q hq hcyl
     let r : coinducedWindow → Bool := fun w =>
-      let hw := Finset.mem_map.mp w.2
-      q ⟨w.1.left, by
+      let hw := Finset.mem_map.mp w.property
+      q ⟨w.val.left, by
         obtain ⟨u, hu, hueq⟩ := hw
-        have hl : u = w.1.left := congrArg SemidirectProduct.left hueq
+        have hl : u = w.val.left := congrArg SemidirectProduct.left hueq
         exact hl ▸ hu⟩
     have hr : r ∈ coinducedForbidden := by
-      change (fun u : pullbackWindow => r ⟨embK u.1, embK_mem_FG u⟩) ∈ pullbackForbidden
-      have heq : (fun u : pullbackWindow => r ⟨embK u.1, embK_mem_FG u⟩) = q := by
+      change (fun u : pullbackWindow => r ⟨embK u.val, embK_mem_FG u⟩) ∈ pullbackForbidden
+      have heq : (fun u : pullbackWindow => r ⟨embK u.val, embK_mem_FG u⟩) = q := by
         funext u
         rfl
       rwa [heq]
     refine hz ⟨k₀, d⁻¹⟩ r hr ?_
     intro w
-    obtain ⟨u, hu, hueq⟩ := Finset.mem_map.mp w.2
-    have hw_eq : w.1 = embK u := hueq.symm
+    obtain ⟨u, hu, hueq⟩ := Finset.mem_map.mp w.property
+    have hw_eq : w.val = embK u := hueq.symm
     have hc := hcyl ⟨u, hu⟩
     dsimp only [shiftLeft] at hc ⊢
     rw [hw_eq, inv_mul_embK]
     simpa [r, hw_eq, embK] using hc
   · intro hslices g r hr hcyl
-    have hy := hslices g.right⁻¹ g.left (fun u : pullbackWindow => r ⟨embK u.1, embK_mem_FG u⟩) hr
+    have hy := hslices g.right⁻¹ g.left (fun u : pullbackWindow => r ⟨embK u.val, embK_mem_FG u⟩) hr
     refine hy fun u => ?_
-    have hc := hcyl ⟨embK u.1, embK_mem_FG u⟩
+    have hc := hcyl ⟨embK u.val, embK_mem_FG u⟩
     dsimp only [shiftLeft] at hc ⊢
     rwa [inv_mul_embK] at hc
 
 /-- The co-induced configuration associated with a Cantor point in each coordinate of `D`. -/
 def coinducedConfiguration (ξ : ↥D → Cantor) (g : G) : Bool :=
-  Φ (ξ g.right) (g.left.1 g.right)
+  Φ (ξ g.right) (g.left.val g.right)
 
 lemma z_cfg_mem_X_G (ξ : ↥D → Cantor) : coinducedConfiguration ξ ∈ coinducedSubshift := by
   rw [mem_X_G_iff_slices]
@@ -263,7 +263,7 @@ theorem mem_X_G_iff (z : G → Bool) :
     have hval := congrFun (hξ d) k
     conv_lhs => rw [hg_eq]
     rw [hval]
-    change Φ (ξ d) (((shiftProduct d⁻¹) g.left).1 1) = Φ (ξ d) (g.left.1 d)
+    change Φ (ξ d) (((shiftProduct d⁻¹) g.left).val 1) = Φ (ξ d) (g.left.val d)
     rw [sigma_K_apply, inv_inv, mul_one]
   · rintro ⟨ξ, rfl⟩
     exact z_cfg_mem_X_G ξ
@@ -287,15 +287,15 @@ lemma X_G_isSFT : IsSFT coinducedSubshift :=
 
 lemma shiftLeft_inl_z_cfg (k₀ : ↥K) (ξ : ↥D → Cantor) :
     shiftLeft (SemidirectProduct.inl k₀) (coinducedConfiguration ξ) =
-      coinducedConfiguration (fun d => (k₀.1 d).1 (ξ d)) := by
+      coinducedConfiguration (fun d => (k₀.val d).val (ξ d)) := by
   funext g
   have hprod : (SemidirectProduct.inl k₀ : G)⁻¹ * g = ⟨k₀⁻¹ * g.left, g.right⟩ := by
     ext <;> simp
   dsimp only [shiftLeft]
   rw [hprod]
   dsimp only [coinducedConfiguration, Φ]
-  have hinv : ((k₀⁻¹ * g.left).1 g.right)⁻¹ = (g.left.1 g.right)⁻¹ * (k₀.1 g.right) := by
-    change ((k₀.1 g.right)⁻¹ * g.left.1 g.right)⁻¹ = _
+  have hinv : ((k₀⁻¹ * g.left).val g.right)⁻¹ = (g.left.val g.right)⁻¹ * (k₀.val g.right) := by
+    change ((k₀.val g.right)⁻¹ * g.left.val g.right)⁻¹ = _
     simp [mul_inv_rev]
   rw [hinv, V_mul_apply]
 
@@ -305,20 +305,20 @@ noncomputable def prodSingleK (f : ↥D → ↥V) : List ↥D → ↥K
   | d :: tl => ⟨singleDV d (f d), singleDV_mem_K d (f d)⟩ * prodSingleK f tl
 
 lemma prodSingleK_not_mem (f : ↥D → ↥V) :
-    ∀ (L : List ↥D) {e : ↥D}, e ∉ L → (prodSingleK f L).1 e = 1
+    ∀ (L : List ↥D) {e : ↥D}, e ∉ L → (prodSingleK f L).val e = 1
   | [], _, _ => rfl
   | d :: tl, e, hnot => by
       have hne : e ≠ d := fun h => hnot (by simp [h])
       have hnot_tl : e ∉ tl := fun h => hnot (List.mem_cons_of_mem d h)
-      change singleDV d (f d) e * (prodSingleK f tl).1 e = 1
+      change singleDV d (f d) e * (prodSingleK f tl).val e = 1
       rw [singleDV_of_ne (f d) hne, prodSingleK_not_mem f tl hnot_tl, mul_one]
 
 lemma prodSingleK_mem (f : ↥D → ↥V) :
-    ∀ {L : List ↥D} (_hnd : L.Nodup) {e : ↥D} (_he : e ∈ L), (prodSingleK f L).1 e = f e
+    ∀ {L : List ↥D} (_hnd : L.Nodup) {e : ↥D} (_he : e ∈ L), (prodSingleK f L).val e = f e
   | [], _, _, he => by cases he
   | d :: tl, hnd, e, he => by
       obtain ⟨hd_not, htl_nd⟩ := List.nodup_cons.mp hnd
-      change singleDV d (f d) e * (prodSingleK f tl).1 e = f e
+      change singleDV d (f d) e * (prodSingleK f tl).val e = f e
       by_cases hed : e = d
       · subst hed
         rw [singleDV_same, prodSingleK_not_mem f tl hd_not, mul_one]
@@ -333,12 +333,12 @@ lemma prepend_zero_eq_of_pos {u : List Bool} (hu : 1 ≤ u.length) (θ₁ θ₂ 
 
 /-- A prefix depth at which a given Thompson permutation acts by prefix substitution. -/
 noncomputable def depthV (u : ↥V) : ℕ :=
-  Classical.choose u.2
+  Classical.choose u.property
 
 lemma depthV_spec (u : ↥V) :
     ∀ w : List Bool, w.length = depthV u →
-      ∃ v : List Bool, ∀ ζ : Cantor, u.1 (prepend w ζ) = prepend v ζ :=
-  Classical.choose_spec u.2
+      ∃ v : List Bool, ∀ ζ : Cantor, u.val (prepend w ζ) = prepend v ζ :=
+  Classical.choose_spec u.property
 
 lemma z_cfg_mem_closure_orbit (ξ η : ↥D → Cantor) :
     coinducedConfiguration η ∈
@@ -349,7 +349,7 @@ lemma z_cfg_mem_closure_orbit (ξ η : ↥D → Cantor) :
   classical
   let D_I : Finset ↥D := I.image SemidirectProduct.right
   let L : List ↥D := D_I.toList
-  let N_d : ↥D → ℕ := fun d => 1 + I.sup (fun g => depthV (g.left.1 d)⁻¹)
+  let N_d : ↥D → ℕ := fun d => 1 + I.sup (fun g => depthV (g.left.val d)⁻¹)
   let f : ↥D → ↥V := fun d =>
     swapWords (takePrefix (N_d d) (ξ d)) (takePrefix (N_d d) (η d)) (by simp)
   let k₀ : ↥K := prodSingleK f L
@@ -361,20 +361,20 @@ lemma z_cfg_mem_closure_orbit (ξ η : ↥D → Cantor) :
     let d := g.right
     have hd_mem : d ∈ L :=
       Finset.mem_toList.mpr (Finset.mem_image.mpr ⟨g, hg, rfl⟩)
-    have hk₀_d : k₀.1 d = f d :=
+    have hk₀_d : k₀.val d = f d :=
       prodSingleK_mem f (Finset.nodup_toList D_I) hd_mem
     dsimp only [coinducedConfiguration, Φ]
     rw [hk₀_d]
-    let a : ↥V := g.left.1 d
+    let a : ↥V := g.left.val d
     let Na : ℕ := depthV a⁻¹
     have hNa_lt : Na + 1 ≤ N_d d := by
-      have hle : Na ≤ I.sup (fun g' => depthV (g'.left.1 d)⁻¹) :=
-        Finset.le_sup (f := fun g' : G => depthV (g'.left.1 d)⁻¹) hg
+      have hle : Na ≤ I.sup (fun g' => depthV (g'.left.val d)⁻¹) :=
+        Finset.le_sup (f := fun g' : G => depthV (g'.left.val d)⁻¹) hg
       dsimp only [N_d]
       omega
     let w : List Bool := takePrefix (N_d d) (η d)
     have hw_len : w.length = N_d d := length_takePrefix _ _
-    have hζ₁ : (f d).1 (ξ d) = prepend w (dropPrefixN (N_d d) (ξ d)) := by
+    have hζ₁ : (f d).val (ξ d) = prepend w (dropPrefixN (N_d d) (ξ d)) := by
       have hξ_eq := (prepend_takePrefix_dropPrefixN (N_d d) (ξ d)).symm
       conv_lhs => arg 2; rw [hξ_eq]
       exact swapWords_prepend_left _ _ _ _
@@ -383,14 +383,14 @@ lemma z_cfg_mem_closure_orbit (ξ η : ↥D → Cantor) :
     have htake_len : (w.take Na).length = Na := by simp [hw_len]; omega
     obtain ⟨v_out, hv_out⟩ := depthV_spec a⁻¹ (w.take Na) htake_len
     have happ : ∀ θ : Cantor,
-        a⁻¹.1 (prepend w θ) = prepend (v_out ++ w.drop Na) θ := by
+        a⁻¹.val (prepend w θ) = prepend (v_out ++ w.drop Na) θ := by
       intro θ
       conv_lhs => rw [← List.take_append_drop Na w, prepend_append]
       rw [hv_out, prepend_append]
     have hpos : 1 ≤ (v_out ++ w.drop Na).length := by
       simp [hw_len]
       omega
-    have hbit0 : (a⁻¹.1 ((f d).1 (ξ d))) 0 = (a⁻¹.1 (η d)) 0 := by
+    have hbit0 : (a⁻¹.val ((f d).val (ξ d))) 0 = (a⁻¹.val (η d)) 0 := by
       rw [hζ₁]
       conv_rhs => rw [hζ₂]
       rw [happ, happ]

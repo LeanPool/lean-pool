@@ -283,7 +283,7 @@ lemma prod_shift (g : ZMod p → ℂ) (i : ZMod p) :
   rw [Fintype.bijective_iff_injective_and_card]
   refine ⟨fun x y h => ?_, by simp [ZMod.card]⟩
   have := add_left_cancel h
-  rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt x.2, Nat.mod_eq_of_lt y.2] at this
+  rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt x.isLt, Nat.mod_eq_of_lt y.isLt] at this
   exact Fin.ext this
 
 lemma iterate_period (i : ZMod p) : (f c)^[p] (B.b i) = B.b i := by
@@ -1322,12 +1322,12 @@ lemma Branch.eqOn (hI : Branch c m V I) (hJ : Branch c m V J) (hV : NoCritVal c 
     have hz : I z = J z := hz
     have hs : HasStrictDerivAt (f c)^[m] (deriv (f c)^[m] (I z)) (I z) :=
       ((differentiable_iterate c m).analyticAt (I z)).hasStrictDerivAt
-    have hs' := hs.hasStrictFDerivAt_equiv (hI.deriv_ne hV z.2)
+    have hs' := hs.hasStrictFDerivAt_equiv (hI.deriv_ne hV z.property)
     set e := hs'.toOpenPartialHomeomorph _
     have he : e.source ∈ 𝓝 (I z) := e.open_source.mem_nhds hs'.mem_toOpenPartialHomeomorph_source
     filter_upwards [cI.continuousAt.preimage_mem_nhds he,
       cJ.continuousAt.preimage_mem_nhds (hz ▸ he)] with y h3 h4
-    exact e.injOn h3 h4 ((hI.right y y.2).trans (hJ.right y y.2).symm)
+    exact e.injOn h3 h4 ((hI.right y y.property).trans (hJ.right y y.property).symm)
   have := IsClopen.eq_univ ⟨h1, h2⟩ ⟨⟨z₀, hz₀⟩, h⟩
   intro z hz
   exact (this ▸ mem_univ _ : (⟨z, hz⟩ : V) ∈ S)
@@ -2230,7 +2230,7 @@ lemma S_split (hh : 0 < h) (A : Adm h₀ h C d) {R : ℝ} (hR : 0 < R) :
     ∀ (k : { k : Cell // k ∉ hF.toFinset }) (x : ℂ),
       x ∈ Metric.ball (0 : ℂ) R → ‖trm d k x‖ ≤ K * (1 / ‖(k : Cell)‖ ^ 3) :=
     fun k x hx =>
-    A.trm_le hh hR (not_lt.1 fun h' => k.2 (hF.mem_toFinset.2 h'))
+    A.trm_le hh hR (not_lt.1 fun h' => k.property (hF.mem_toFinset.2 h'))
       (by simpa using (mem_ball_zero_iff.1 hx).le)
   have hfar :
     ∀ (k : { k : Cell // k ∉ hF.toFinset }),
@@ -2241,7 +2241,7 @@ lemma S_split (hh : 0 < h) (A : Adm h₀ h C d) {R : ℝ} (hR : 0 < R) :
     unfold trm
     split_ifs with h0
     · exact differentiableAt_const _
-    · have hk : M ≤ ‖(k : Cell)‖ := not_lt.1 fun h' => k.2 (hF.mem_toFinset.2 h')
+    · have hk : M ≤ ‖(k : Cell)‖ := not_lt.1 fun h' => k.property (hF.mem_toFinset.2 h')
       have k2 : 2 ≤ ‖(k : Cell)‖ := (le_max_left _ _).trans hk
       have k4 : 4 * R ≤ ‖(k : Cell)‖ * h := (div_le_iff₀ hh).1 ((le_max_right _ _).trans hk)
       have he := A.norm_loc hh k
@@ -2593,7 +2593,7 @@ theorem lemma_6_4 {h₀ C : ℝ} (hh₀ : 0 < h₀) {E : ℕ → Finset ℂ} {w 
   have hzero : (0 : ℂ) ∈ poles d := ⟨0, hAd.zero.1, hAd.zero.2⟩
   have hcl : IsClosed (poles d) := Metric.isClosed_of_pairwise_le_dist hh₀ (poles_sep hAd)
   have hdis : IsDiscrete (poles d) := ⟨DiscreteTopology.of_forall_le_dist hh₀ fun x y hxy =>
-    poles_sep hAd x.2 y.2 fun h => hxy (Subtype.ext h)⟩
+    poles_sep hAd x.property y.property fun h => hxy (Subtype.ext h)⟩
   have hcount : (poles d).Countable := (HereditarilyLindelofSpace.isLindelof
       _).countable_of_isDiscrete hdis
   have hNc : ∀ n, ((N₀ (φ n) : ℂ))⁻¹ = (((N₀ (φ n))⁻¹ : ℝ) : ℂ) := fun n => by push_cast; rfl

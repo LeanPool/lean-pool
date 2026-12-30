@@ -49,15 +49,15 @@ theorem hasDerivAt_doubledMu_perturbCoeffOn {U : Domain d} (a : CoeffOn U)
     (h : LInfSkewMatrixFieldOn U) (p q : Vec d) {X0 : DoubledField d}
     (hX0 : IsDoubledMuMinimizer U a (-p, q) X0) :
     HasDerivAt (fun t => doubledMu U (perturbCoeffOn U a h t) (-p, q))
-      (pathLinearTerm a h.1.1 X0) 0 := by
+      (pathLinearTerm a h.val.val X0) 0 := by
   set F : ℝ → ℝ := fun t => doubledMu U (perturbCoeffOn U a h t) (-p, q) with hF
-  set L : ℝ := pathLinearTerm a h.1.1 X0 with hL
-  set K : ℝ := pathQuadraticTerm a h.1.1 X0 with hK
-  set t0 : ℝ := pathSmallParam a h.1 with ht0def
-  set C : ℝ := pathContConst a h.1 (-p, q) with hCdef
-  have hKnonneg : 0 ≤ K := pathQuadraticTerm_nonneg a h.1.1 X0
-  have hCnonneg : 0 ≤ C := pathContConst_nonneg a h.1 (-p, q)
-  have ht0pos : 0 < t0 := pathSmallParam_pos a h.1
+  set L : ℝ := pathLinearTerm a h.val.val X0 with hL
+  set K : ℝ := pathQuadraticTerm a h.val.val X0 with hK
+  set t0 : ℝ := pathSmallParam a h.val with ht0def
+  set C : ℝ := pathContConst a h.val (-p, q) with hCdef
+  have hKnonneg : 0 ≤ K := pathQuadraticTerm_nonneg a h.val.val X0
+  have hCnonneg : 0 ≤ C := pathContConst_nonneg a h.val (-p, q)
+  have ht0pos : 0 < t0 := pathSmallParam_pos a h.val
   have hF0 : F 0 = doubledMu U a (-p, q) := doubledMu_perturbCoeffOn_zero a h (-p, q)
   set e : ℝ → ℝ := fun t =>
     if |t| ≤ t0 then C * Real.sqrt |t| else |F t - F 0 - t * L| / |t| with hedef
@@ -90,18 +90,18 @@ theorem hasDerivAt_doubledMu_perturbCoeffOn {U : Domain d} (a : CoeffOn U)
           (doubledMuTheory U (perturbCoeffOn U a h t)).minimizer_exists (-p, q)
         have hupper := doubledMu_perturbCoeffOn_expansion_upper a h t (-p, q) hX0
         have hlower := doubledMu_perturbCoeffOn_expansion_lower a h t (-p, q) hXt
-        have hqt : 0 ≤ pathQuadraticTerm a h.1.1 Xt :=
-          pathQuadraticTerm_nonneg a h.1.1 Xt
+        have hqt : 0 ≤ pathQuadraticTerm a h.val.val Xt :=
+          pathQuadraticTerm_nonneg a h.val.val Xt
         have hcont := abs_pathLinearTerm_sub_le a h (-p, q) hcase htz hX0 hXt
         have hsq : 0 ≤ Real.sqrt |t| := Real.sqrt_nonneg _
         have habs : 0 ≤ |t| := abs_nonneg t
         have hprod : -(|t| * (C * Real.sqrt |t|)) ≤
-            t * (pathLinearTerm a h.1.1 Xt - L) := by
-          have h1 : -(|t * (pathLinearTerm a h.1.1 Xt - L)|) ≤
-              t * (pathLinearTerm a h.1.1 Xt - L) := neg_abs_le _
-          have h2 : |t * (pathLinearTerm a h.1.1 Xt - L)| =
-              |t| * |pathLinearTerm a h.1.1 Xt - L| := abs_mul _ _
-          have h3 : |t| * |pathLinearTerm a h.1.1 Xt - L| ≤
+            t * (pathLinearTerm a h.val.val Xt - L) := by
+          have h1 : -(|t * (pathLinearTerm a h.val.val Xt - L)|) ≤
+              t * (pathLinearTerm a h.val.val Xt - L) := neg_abs_le _
+          have h2 : |t * (pathLinearTerm a h.val.val Xt - L)| =
+              |t| * |pathLinearTerm a h.val.val Xt - L| := abs_mul _ _
+          have h3 : |t| * |pathLinearTerm a h.val.val Xt - L| ≤
               |t| * (C * Real.sqrt |t|) :=
             mul_le_mul_of_nonneg_left hcont habs
           linarith
@@ -128,11 +128,11 @@ theorem responseJ_derivative {d : ℕ} (_dimension : 2 ≤ d) (U : Domain d)
     HasDerivAt
       (fun t => responseJ U (perturbCoeffOn U a h t) p q)
       ((1 / 2 : ℝ) * blockVecDot (p, -q)
-        (blockMatVecMul (coarseMatrixDerivative U a h.1) (p, -q))) 0 := by
+        (blockMatVecMul (coarseMatrixDerivative U a h.val) (p, -q))) 0 := by
   obtain ⟨X0, hX0⟩ := (doubledMuTheory U a).minimizer_exists (-p, q)
-  have hslope : pathLinearTerm a h.1.1 X0 =
+  have hslope : pathLinearTerm a h.val.val X0 =
       (1 / 2 : ℝ) * blockVecDot (p, -q)
-        (blockMatVecMul (coarseMatrixDerivative U a h.1) (p, -q)) :=
+        (blockMatVecMul (coarseMatrixDerivative U a h.val) (p, -q)) :=
     pathLinearTerm_isDoubledMuMinimizer_eq a h p q hX0
   have hmu := hasDerivAt_doubledMu_perturbCoeffOn a h p q hX0
   rw [hslope] at hmu

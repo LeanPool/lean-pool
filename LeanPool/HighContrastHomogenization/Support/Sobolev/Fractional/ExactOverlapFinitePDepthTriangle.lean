@@ -204,29 +204,29 @@ theorem cubeEuclideanPositiveBesovOverlapDepthENorm_add_rpow_le {d : ℕ}
   calc
     ((D.card : ℝ≥0∞)⁻¹) * D.attach.sum (fun S =>
         (eLpNorm (fun x => HilbertVec.ofVec
-          ((F x + G x) - ScalarOverlap.cubeAverageVec S.1 (fun y => F y + G y)))
-          p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ r) ≤
+          ((F x + G x) - ScalarOverlap.cubeAverageVec S.val (fun y => F y + G y)))
+          p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ r) ≤
       ((D.card : ℝ≥0∞)⁻¹) * D.attach.sum (fun S =>
         exactOverlapDepthTriangleConstant p *
           ((eLpNorm (fun x => HilbertVec.ofVec
-            (F x - ScalarOverlap.cubeAverageVec S.1 F))
-            p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ r +
+            (F x - ScalarOverlap.cubeAverageVec S.val F))
+            p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ r +
             (eLpNorm (fun x => HilbertVec.ofVec
-              (G x - ScalarOverlap.cubeAverageVec S.1 G))
-              p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ r)) := by
+              (G x - ScalarOverlap.cubeAverageVec S.val G))
+              p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ r)) := by
         refine mul_le_mul_right ?_ _
         apply Finset.sum_le_sum
         intro S _
-        exact hlocal_power S.1 S.2
+        exact hlocal_power S.val S.property
     _ = exactOverlapDepthTriangleConstant p *
         (((D.card : ℝ≥0∞)⁻¹) * D.attach.sum (fun S =>
           (eLpNorm (fun x => HilbertVec.ofVec
-            (F x - ScalarOverlap.cubeAverageVec S.1 F))
-            p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ r) +
+            (F x - ScalarOverlap.cubeAverageVec S.val F))
+            p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ r) +
           ((D.card : ℝ≥0∞)⁻¹) * D.attach.sum (fun S =>
             (eLpNorm (fun x => HilbertVec.ofVec
-              (G x - ScalarOverlap.cubeAverageVec S.1 G))
-              p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ r)) := by
+              (G x - ScalarOverlap.cubeAverageVec S.val G))
+              p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ r)) := by
         simp_rw [mul_add]
         rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
         ring

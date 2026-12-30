@@ -33,8 +33,12 @@ instance : CommSemiring ConvolutionRing where
   right_distrib := conv_add_left
   mul_comm := conv_comm
   natCast n := n • atom 0
-  natCast_zero := zero_nsmul _
-  natCast_succ n := succ_nsmul _ _
+  natCast_zero := by
+    change (0 : ℕ) • (atom 0 : Mass) = 0
+    exact zero_nsmul _
+  natCast_succ n := by
+    change (n + 1) • (atom 0 : Mass) = n • atom 0 + atom 0
+    exact succ_nsmul _ _
 
 /-- Type alias introduction, with no change to the underlying mass. -/
 def asRing (f : Mass) : ConvolutionRing := f

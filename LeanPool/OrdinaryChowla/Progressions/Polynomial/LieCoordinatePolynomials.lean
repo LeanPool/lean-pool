@@ -35,7 +35,7 @@ theorem lie_coordinate_formula (e : Basis ι ℚ L) (a b : L) (k : ι) :
   classical
   conv_lhs => rw [← e.sum_repr a, ← e.sum_repr b]
   simp only [sum_lie, lie_sum, smul_lie, lie_smul, map_sum, map_smul,
-    Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul, Fintype.sum_prod_type,
+    FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul, Fintype.sum_prod_type,
     lieStructureConstants, Finset.mul_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
@@ -135,8 +135,8 @@ theorem bchCoordinatePolynomial_eval (e : Basis ι ℚ L) (s : ℕ) (a b : L) (k
   rw [lieBCH_bracket_formula]
   simp only [bchCoordinatePolynomial, map_sum, map_mul, aeval_C,
     Algebra.algebraMap_self, RingHom.id_apply,
-    dynkinCoordinatePolynomial_eval, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply,
-    Finsupp.smul_apply,
+    dynkinCoordinatePolynomial_eval, map_smul, FunLike.coe_sum, Finset.sum_apply,
+    smul_apply,
     smul_eq_mul]
 
 theorem bchCoordinatePolynomial_totalDegree (c : ι → ι → ι → ℚ) (s : ℕ) (k : ι) :

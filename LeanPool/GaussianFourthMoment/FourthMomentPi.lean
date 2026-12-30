@@ -129,7 +129,8 @@ private lemma memLp_four_pi_gaussianReal_of_hasPolynomialGrowth {ι : Type*} [Fi
     integrable_pi_gaussianReal_of_hasPolynomialGrowth ((hg_cont.pow 2).pow 2) hg_poly.sq.sq
   have hfin := hint4.hasFiniteIntegral
   rw [hasFiniteIntegral_iff_eNorm] at hfin
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
     hg_cont.aestronglyMeasurable]
   convert hfin using 1
   refine lintegral_congr fun x ↦ ?_
@@ -610,21 +611,21 @@ theorem wienerChaosSubmodule_fourthMoment_steinWeight_variance_le
       filter_upwards [Lp.coeFn_sub C0 Θ, Lp.coeFn_const 2 γ^[ι] μ2, hθ_lp2.coeFn_toLp]
         with x hsub hc hθx
       rw [hsub, Pi.sub_apply, hc, Function.const_apply, hθx, Real.norm_eq_abs, sq_abs]
-    rw [hnorm, ← (B.hasSum_norm_sq_inner (C0 - Θ)).tsum_eq,
+    rw [hnorm, ← (B.hasSum_norm_inner_sq (C0 - Θ)).tsum_eq,
       tsum_eq_sum (s := S2) fun a ha ↦ ?_]
     · rw [← Finset.add_sum_erase S2 _ h0_mem]
       have h0_term : ‖inner ℝ (B 0) (C0 - Θ)‖ ^ 2 = 0 := by
-        rw [← B.repr_apply_apply, map_sub, lp.coeFn_sub, Pi.sub_apply,
+        rw [← B.repr_apply_apply, map_sub, FunLike.coe_sub, Pi.sub_apply,
           gaussianHermitePiBasis_repr_const, ite_eq_left_iff.mpr fun h ↦ absurd rfl h,
           hΘ_zero_eval, sub_self, norm_zero, zero_pow two_ne_zero]
       rw [h0_term, zero_add]
       refine Finset.sum_congr rfl fun a ha ↦ ?_
       have ha0 : a ≠ 0 := Finset.ne_of_mem_erase ha
-      rw [← B.repr_apply_apply, map_sub, lp.coeFn_sub, Pi.sub_apply,
+      rw [← B.repr_apply_apply, map_sub, FunLike.coe_sub, Pi.sub_apply,
         gaussianHermitePiBasis_repr_const, ite_eq_right_iff.mpr fun h ↦ absurd h ha0,
         zero_sub, norm_neg, Real.norm_eq_abs, sq_abs, hrepr_Θ a, mul_pow]
     · have ha0 : a ≠ 0 := fun h ↦ ha (h ▸ h0_mem)
-      rw [← B.repr_apply_apply, map_sub, lp.coeFn_sub, Pi.sub_apply,
+      rw [← B.repr_apply_apply, map_sub, FunLike.coe_sub, Pi.sub_apply,
         gaussianHermitePiBasis_repr_const, ite_eq_right_iff.mpr fun h ↦ absurd h ha0,
         zero_sub, hrepr_Θ a, hF2_zero_of_notMem a ha, mul_zero, neg_zero, norm_zero,
         zero_pow two_ne_zero]
@@ -673,8 +674,10 @@ private lemma hermite_ode_poly (q : ℕ) :
   cases q with
   | zero => simp [Polynomial.hermite_zero]
   | succ n =>
-    rw [Polynomial.derivative_hermite_succ, map_nsmul, Polynomial.hermite_succ]
-    simp only [nsmul_eq_mul, Nat.cast_succ]; ring
+    rw [Polynomial.derivative_hermite_add_one, Polynomial.derivative_mul, Polynomial.hermite_succ]
+    simp only [Polynomial.derivative_add, Polynomial.derivative_natCast, Polynomial.derivative_one,
+      Nat.cast_succ]
+    ring
 
 private lemma hasPolynomialGrowth_eval_linear {m : ℕ} (v : Fin m → ℝ) (p : ℝ[X]) :
     HasPolynomialGrowth (fun x : Fin m → ℝ ↦ p.eval (∑ i : Fin m, v i * x i)) := by
@@ -842,7 +845,7 @@ theorem span_isonormalWienerChaos_fourthMoment_steinWeight_variance_le
   rw [Submodule.mem_span_set] at hG
   obtain ⟨c, hc_supp, hc_sum⟩ := hG
   let s : Finset (Lp ℝ 2 P) := c.support
-  choose h hh_norm hk_ae using fun k : s ↦ hc_supp k.2
+  choose h hh_norm hk_ae using fun k : s ↦ hc_supp k.property
   -- 2. Orthonormal basis `e : Fin m → H` spanning `{h k | k : s}`
   let K : Submodule ℝ H := Submodule.span ℝ (Set.range h)
   have hK_fin : FiniteDimensional ℝ K := FiniteDimensional.span_of_finite ℝ (Set.finite_range h)

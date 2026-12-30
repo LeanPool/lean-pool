@@ -83,7 +83,7 @@ theorem log_S_le (n : ℕ) (hn : 0 < n) :
   have hlog40 : 3 ≤ Real.log (40 * (n : ℝ)) := by
     have hexp : Real.exp 3 < 40 := by
       have h := Real.exp_one_lt_d9
-      have h3 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+      have h3 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [h3]
       calc
         Real.exp 1 ^ 3 < 2.7182818286 ^ 3 := by gcongr

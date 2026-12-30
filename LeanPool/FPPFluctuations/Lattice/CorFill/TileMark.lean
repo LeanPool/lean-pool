@@ -191,7 +191,7 @@ theorem corFill_measure_tile_path_le (F : Measure ℝ≥0) [IsProbabilityMeasure
   refine (Finset.prod_le_prod (fun z _ => hmark z.val)).trans ?_
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_coe, ← ENNReal.ofReal_pow (Real.exp_nonneg
     _),
-    ← Real.exp_nat_mul]
+    ← Real.exp_natCast_mul]
   apply ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr ?_)
   have hNat : γ.length + 1 ≤ D ^ 2 * W.card := by
     have h₁ : γ.length < (q + 1) * D ^ 2 :=

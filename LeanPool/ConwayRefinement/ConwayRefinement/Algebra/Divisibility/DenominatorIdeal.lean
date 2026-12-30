@@ -45,7 +45,7 @@ def denominatorIdeal (R : Subring K) (ξ : K) : Ideal R where
   add_mem' {x y} hx hy := by
     simpa [mul_add] using R.add_mem hx hy
   smul_mem' c x hx := by
-    simpa [mul_assoc, mul_left_comm, mul_comm] using R.mul_mem c.2 hx
+    simpa [mul_assoc, mul_left_comm, mul_comm] using R.mul_mem c.property hx
 
 @[simp]
 theorem mem_denominatorIdeal_iff (R : Subring K) (ξ : K) (x : R) :
@@ -55,7 +55,7 @@ theorem mem_denominatorIdeal_iff (R : Subring K) (ξ : K) (x : R) :
 /-- Multiplication by the fraction defining a denominator ideal, with codomain restricted back to
 the subring. -/
 def denominatorNumerator (R : Subring K) (ξ : K) (x : denominatorIdeal R ξ) : R :=
-  ⟨ξ * (x : R), x.2⟩
+  ⟨ξ * (x : R), x.property⟩
 
 @[simp]
 theorem coe_denominatorNumerator (R : Subring K) (ξ : K)
@@ -103,7 +103,7 @@ theorem exists_common_divisor_denominatorIdeal_iff_exists_fourFactorRefinement
         _ = (f : K) * h := hxhK
         _ = (h : K) * f := by ac_rfl
     let s : denominatorIdeal R ξ :=
-      ⟨e, (mem_denominatorIdeal_iff R ξ e).2 (by rw [hξe]; exact h.2)⟩
+      ⟨e, (mem_denominatorIdeal_iff R ξ e).2 (by rw [hξe]; exact h.property)⟩
     exact ⟨s, ⟨f, hxf⟩, ⟨g, hyg⟩⟩
 
 /-- A subring of a field has four-factor refinement exactly when every pair in every denominator
@@ -145,9 +145,9 @@ theorem hasFourFactorRefinement_iff_forall_denominatorIdeal_exists_common_diviso
         field_simp
         simpa [mul_comm] using habcdK.symm
       let x : denominatorIdeal R ξ :=
-        ⟨b, (mem_denominatorIdeal_iff R ξ b).2 (by rw [hξb]; exact d.2)⟩
+        ⟨b, (mem_denominatorIdeal_iff R ξ b).2 (by rw [hξb]; exact d.property)⟩
       let y : denominatorIdeal R ξ :=
-        ⟨c, (mem_denominatorIdeal_iff R ξ c).2 (by rw [hξc]; exact a.2)⟩
+        ⟨c, (mem_denominatorIdeal_iff R ξ c).2 (by rw [hξc]; exact a.property)⟩
       obtain ⟨s, hsx, hsy⟩ := h ξ x y
       obtain ⟨e, f, g, k, hxef, hykg, hyeg, hxhk⟩ :=
         (exists_common_divisor_denominatorIdeal_iff_exists_fourFactorRefinement

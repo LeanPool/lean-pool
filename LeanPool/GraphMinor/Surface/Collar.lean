@@ -133,9 +133,9 @@ theorem exists_angle_chart {D Q : Set S} {s t : S} (hD : IsClosedDisc D)
     obtain ⟨φ⟩ := hD.isOArc_discBd
     obtain ⟨f, -, -⟩ := id hQ
     refine not_injective_circle_real
-      (f := fun w => ((f.symm ⟨(φ w).1, hcon _ (φ w).2⟩ : 𝕀) : ℝ))
-      (continuous_subtype_val.comp (f.symm.continuous.comp
-        (Continuous.subtype_mk (continuous_subtype_val.comp φ.continuous) _))) fun w w' he => ?_
+      (f := fun w => ((f.symm ⟨(φ w).val, hcon _ (φ w).property⟩ : 𝕀) : ℝ))
+      (continuous_subtypeVal.comp (f.symm.continuous.comp
+        (Continuous.subtype_mk (continuous_subtypeVal.comp φ.continuous) _))) fun w w' he => ?_
     have h1 := f.symm.injective (Subtype.ext he)
     exact φ.injective (Subtype.ext (congrArg (Subtype.val : Q → S) h1))
   obtain ⟨h₀, g₀, c₀⟩ := hD.exists_isChart
@@ -395,8 +395,7 @@ private theorem add_odd_boundary_caps [T2Space S] (hman : ∀ x : S, IsManifoldP
 /-- **A closed disc around a closed disc.** See the module docstring. -/
 theorem exists_disc_around [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Δ W : Set S}
     (hΔ : IsClosedDisc Δ) (hint : ∀ x ∈ discBd Δ, IsInteriorPoint x) (hW : IsOpen W)
-    (hsub : discBd Δ ⊆ W) :
-    ∃ Δ', IsClosedDisc Δ' ∧ Δ ⊆ Δ' \ discBd Δ' ∧ Δ' ⊆ Δ ∪ W := by
+    (hsub : discBd Δ ⊆ W) : ∃ Δ', IsClosedDisc Δ' ∧ Δ ⊆ Δ' \ discBd Δ' ∧ Δ' ⊆ Δ ∪ W := by
   classical
   obtain ⟨h, g, c⟩ := hΔ.exists_isChart
   let P : ℝ → S := fun θ => g (cis' θ)
@@ -440,8 +439,7 @@ theorem exists_disc_around [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Δ
   have hAb : ∀ j, A j ⊆ discBd Δ := fun j => c.angleArc_subset _ _
   have hAU : ∀ j : ℕ, j < 2 * n → ∃ θ, A j ⊆ U θ := fun j hj => by
     have hj' : (j : ℝ) + 1 ≤ 2 * n := by exact_mod_cast hj
-    have hm : (j : ℝ) * τ ∈ Icc 0 (2 * Real.pi) :=
-      ⟨by positivity, by nlinarith⟩
+    have hm : (j : ℝ) * τ ∈ Icc 0 (2 * Real.pi) := ⟨by positivity, by nlinarith⟩
     obtain ⟨θ, hθ⟩ := hleb _ hm
     refine ⟨θ, ?_⟩
     rintro _ ⟨x, hx, rfl⟩
@@ -469,8 +467,7 @@ theorem exists_disc_around [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Δ
   have hAo : ∀ j z, z ∈ Ao j → ∃ θ, (j : ℝ) * τ < θ ∧ θ < ((j : ℝ) + 1) * τ ∧ P θ = z := by
     rintro j _ ⟨⟨θ, hθ, rfl⟩, hne⟩
     refine ⟨θ, lt_of_le_of_ne hθ.1 fun he => hne (.inl ?_), lt_of_le_of_ne hθ.2 fun he => hne
-      (.inr ?_),
-      rfl⟩
+      (.inr ?_), rfl⟩
     · change P θ = P _
       rw [he]
     · change P θ = P _
@@ -520,8 +517,7 @@ theorem exists_disc_around [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Δ
   have hodd : ∀ i < n, A (2 * i + 1) ⊆ discBd D₁ := fun i hi z hz => h5 z (hAb _ hz) fun i' hi' hz'
     =>
     Set.disjoint_left.mp (hsep (2 * i + 1) (2 * i') (by omega) (by omega) (by omega)) hz hz'
-  obtain ⟨D₂, f1, f2, f3, f4, -⟩ :=
-    add_odd_boundary_caps hman h1 hW hsub hc hAU hline hAb
+  obtain ⟨D₂, f1, f2, f3, f4, -⟩ := add_odd_boundary_caps hman h1 hW hsub hc hAU hline hAb
       (fun _ => (isCompact_Icc.image hPc).isClosed) hodd hsep2 n le_rfl
   refine ⟨D₂, f1, ?_, f3.trans (union_subset h3 subset_union_right)⟩
   have hD₁D₂ : D₁ \ discBd D₁ ⊆ D₂ \ discBd D₂ := discInt_mono hman h1 f2
@@ -602,7 +598,7 @@ theorem exists_disc_around [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Δ
     exact hD₁D₂ (discInt_mono hman hΔ h2 h6)
 
 /-- The circle is the unit sphere of the plane. -/
-theorem exists_circle_sphere : ∃ o : Circle ≃ₜ sphere (0 : ℂ) 1, ∀ w : Circle, (o w).1 = w := by
+theorem exists_circle_sphere : ∃ o : Circle ≃ₜ sphere (0 : ℂ) 1, ∀ w : Circle, (o w).val = w := by
   have hemb : IsEmbedding fun w : Circle => (w : ℂ) := IsEmbedding.subtypeVal
   have hr : range (fun w : Circle => (w : ℂ)) = sphere 0 1 := by
     ext z
@@ -620,7 +616,7 @@ theorem exists_disc_collar {Δ Δ' : Set S} (hΔ : IsClosedDisc Δ) (hΔ' : IsCl
     ∃ (c : ℂ → S) (c' : S → ℂ), ContinuousOn c (closedBall 0 2) ∧ ContinuousOn c' Δ' ∧
       MapsTo c (closedBall 0 2) Δ' ∧ MapsTo c' Δ' (closedBall 0 2) ∧
       LeftInvOn c' c (closedBall 0 2) ∧ RightInvOn c' c Δ' ∧ c '' closedBall 0 1 = Δ ∧
-      c '' sphere 0 2 = discBd Δ' ∧ ∀ w : Circle, c w = (p w).1 := by
+      c '' sphere 0 2 = discBd Δ' ∧ ∀ w : Circle, c w = (p w).val := by
   classical
   obtain ⟨h', g', cD⟩ := hΔ'.exists_isChart
   have hsubD : Δ ⊆ Δ' := fun x hx => (hin hx).1
@@ -638,7 +634,7 @@ theorem exists_disc_collar {Δ Δ' : Set S} (hΔ : IsClosedDisc Δ) (hΔ' : IsCl
   have hoS : Nonempty (Circle ≃ₜ sphere (0 : ℂ) 1) := ⟨o⟩
   obtain ⟨Ψ, hΨ, hΨi⟩ := exists_plane_homeomorph hoS hFo m₀
   rw [closedInner_sphere, ← hEeq] at hΨi
-  have hh₀ : ∀ w : Circle, h₀ w = h' (p w).1 := fun w => by
+  have hh₀ : ∀ w : Circle, h₀ w = h' (p w).val := fun w => by
     have h1 := hv₀ (o w)
     rw [ho w] at h1
     rw [h1]
@@ -723,6 +719,6 @@ theorem exists_disc_collar {Δ Δ' : Set S} (hΔ : IsClosedDisc Δ) (hΔ' : IsCl
     change g' (Ψ (Θ w)) = _
     rw [hid hw']
     change g' (Ψ w) = _
-    rw [hΨ hw, hh₀, cD.gh (hsubD (hbdΔ (p w).2))]
+    rw [hΨ hw, hh₀, cD.gh (hsubD (hbdΔ (p w).property))]
 
 end GraphMinor.Surface

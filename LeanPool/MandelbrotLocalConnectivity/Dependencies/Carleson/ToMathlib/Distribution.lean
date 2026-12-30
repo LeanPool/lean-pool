@@ -199,7 +199,7 @@ lemma distribution_pow (ε : Type*) [SeminormedRing ε] [NormOneClass ε] [NormM
     distribution (f ^ n) (t ^ n) μ = distribution f t μ := by
   simp_rw [distribution, Pi.pow_apply]
   refine congrArg μ <| ext fun x ↦ ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
-  · rw [mem_ofPred_eq, eNorm_pow (f x) n] at hx; simpa using lt_of_pow_lt_pow_left' n hx
+  · rw [mem_ofPred_eq, eNorm_pow (f x) n] at hx; simpa using lt_of_pow_lt_pow_left n hx
   · rw [mem_ofPred_eq, eNorm_pow (f x) n]; exact ENNReal.pow_right_strictMono hn hx
 
 

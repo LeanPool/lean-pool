@@ -30,14 +30,14 @@ namespace FPPLattice
 open CurvatureVariance CurvatureVariance.Infra.FPP SimpleGraph
 
 private theorem corActivate_norm_sub_shift (μ : PtNorm 1) (a b e : Vertex 1) :
-    μ.1 (point (a + e - b)) ≤ μ.1 (point (a - b)) + μ.1 (point e) := by
+    μ.val (point (a + e - b)) ≤ μ.val (point (a - b)) + μ.val (point e) := by
   simpa only [add_sub_right_comm a e b, point_add] using
-    (map_add_le_add μ.1 (point (a - b)) (point e))
+    (map_add_le_add μ.val (point (a - b)) (point e))
 
 private theorem corActivate_norm_shift_sub (μ : PtNorm 1) (a b e : Vertex 1) :
-    μ.1 (point (a - (b + e))) ≤ μ.1 (point (a - b)) + μ.1 (point e) := by
+    μ.val (point (a - (b + e))) ≤ μ.val (point (a - b)) + μ.val (point e) := by
   rw [← sub_sub, sub_eq_add_neg (a - b), point_add, point_neg]
-  exact (map_add_le_add μ.1 _ _).trans_eq (by rw [map_neg_eq_map])
+  exact (map_add_le_add μ.val _ _).trans_eq (by rw [map_neg_eq_map])
 
 theorem corActivate_tail_gain {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1)
     {x y p t e : Vertex 1} {r s : ℕ} (hrs : r ≤ s) {h u saving : ℝ} (hh : 0 ≤ h)
@@ -52,10 +52,10 @@ theorem corActivate_tail_gain {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1)
     (δ : (latticeGraph 1).Walk y t) (hα : corWalkIn (corStripEdges k 0 N) α)
     (hβ : corWalkIn (corStripEdges k 0 N) β) (hδ : corWalkIn (corStripEdges k 0 N) δ)
     {fast : (latticeGraph 1).Walk (x + e) (y + e)} (hf : corWalkIn (corStripEdges k 0 N) fast)
-    (hfCost : (walkCost ξ fast : ℝ) ≤ μ.1 (point (y - x)) - saving + h) :
+    (hfCost : (walkCost ξ fast : ℝ) ≤ μ.val (point (y - x)) - saving + h) :
     ∃ γ : (latticeGraph 1).Walk p t, corWalkIn (corStripEdges k 0 N) γ ∧
       (walkCost ξ γ : ℝ) ≤ (walkCost ω ((α.append β).append δ) : ℝ) -
-        saving + (4 * h + 2 * u + 2 * μ.1 (point e)) := by
+        saving + (4 * h + 2 * u + 2 * μ.val (point e)) := by
   let B := corBox k x r
   obtain ⟨a, ha, pre, amid, hαeq, hpre⟩ :=
     corActivate_exists_first_visit B α ⟨x, α.end_mem_support, hbx⟩

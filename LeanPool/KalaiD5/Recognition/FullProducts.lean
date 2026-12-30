@@ -113,8 +113,8 @@ private theorem facetNormal_lt_one_iff (hF : PolytopeSet F)
     (h0 : ∀ x : W, ∃ t : ℝ, 0 < t ∧ t • x ∈ F) {x : W} (hx : x ∈ F) (k : Fin (p + 1) ⊕ Fin
       (q + 1)) :
     x ∉ ((e k : Face F) : Set W) ↔ facetNormal F ((e k : Face F) : Set W) x < 1 := by
-  have hG := coe_eq_setOf_facetNormal hF h0 (e k).2
-  have hle := facetNormal_le_one hF h0 (e k).2 x hx
+  have hG := coe_eq_setOf_facetNormal hF h0 (e k).property
+  have hle := facetNormal_le_one hF h0 (e k).property x hx
   rw [lt_iff_le_and_ne, and_iff_right hle]
   constructor
   · intro h h1
@@ -132,7 +132,7 @@ private theorem exists_ne_zero_mem_depDir (hF : PolytopeSet F)
   classical
   have hfin : finrank ℝ (vectorSpan ℝ F) = finrank ℝ W := by
     rw [vectorSpan_eq_top_of_core h0, finrank_top]
-  have h1 := hF.finrank_le_natCard_facets_mem (ω (0, 0)).2
+  have h1 := hF.finrank_le_natCard_facets_mem (ω (0, 0)).property
   rw [hfin] at h1
   have hcount : Nat.card {G : Face F // G.rank = finrank ℝ W ∧ (ω (0, 0) : W) ∈ (G : Set W)} =
       p + q := by
@@ -175,7 +175,7 @@ private theorem exists_pos_mul_add_mul_eq_zero (hF : PolytopeSet F)
   classical
   set ν : Fin (p + 1) ⊕ Fin (q + 1) → Module.Dual ℝ W :=
     fun k ↦ facetNormal F ((e k : Face F) : Set W) with hν
-  have hv : (ω (i, j) : W) ∈ F := extremePoints_subset (ω (i, j)).2
+  have hv : (ω (i, j) : W) ∈ F := extremePoints_subset (ω (i, j)).property
   have hdep : ∑ k, (1 - ν k (ω (i, j) : W)) • depCoord ν k = 0 :=
     (sum_smul_depCoord_eq_zero_iff ν _).2 ⟨-(ω (i, j) : W), 1, fun k ↦ by simp [sub_eq_add_neg]⟩
   have hsum : ∑ k, (1 - ν k (ω (i, j) : W)) * τ k = 0 := by
@@ -189,7 +189,7 @@ private theorem exists_pos_mul_add_mul_eq_zero (hF : PolytopeSet F)
     have hmem : (ω (i, j) : W) ∈ ((e k : Face F) : Set W) := by
       by_contra h
       rcases (hρω i j k).1 h with rfl | rfl <;> simp at hk
-    have h1 := (coe_eq_setOf_facetNormal hF h0 (e k).2).subset hmem
+    have h1 := (coe_eq_setOf_facetNormal hF h0 (e k).property).subset hmem
     simp [hν, h1.2]
 
 /-- A real-number sign argument: if `s i * t j < 0` for all `i, j`, then after possibly replacing
@@ -323,7 +323,7 @@ open Finset (univ)
 neither). -/
 private def disjointPairsEquiv (α : Type*) [Fintype α] [DecidableEq α] :
     {IJ : Finset α × Finset α // Disjoint IJ.1 IJ.2} ≃ (α → Fin 3) where
-  toFun IJ a := if a ∈ IJ.1.1 then 1 else if a ∈ IJ.1.2 then 2 else 0
+  toFun IJ a := if a ∈ IJ.val.1 then 1 else if a ∈ IJ.val.2 then 2 else 0
   invFun f := ⟨(univ.filter (f · = 1), univ.filter (f · = 2)), by
     rw [Finset.disjoint_filter]; intro a _ h; rw [h]; decide⟩
   left_inv := by
@@ -411,9 +411,9 @@ def productPairIndices {m n : ℕ} (S : Finset (Fin m)) (S' : Finset (Fin n)) :
     (DisjointNonemptyPairs m × DisjointNonemptyPairs n) ⊕
         (DisjointNonemptyPairs n ⊕ DisjointNonemptyPairs m) →
       (Finset (Fin m) × Finset (Fin n)) × (Finset (Fin m) × Finset (Fin n))
-  | .inl (a, b) => ((a.1.1, b.1.1), (a.1.2, b.1.2))
-  | .inr (.inl b) => ((S, b.1.1), (S, b.1.2))
-  | .inr (.inr a) => ((a.1.1, S'), (a.1.2, S'))
+  | .inl (a, b) => ((a.val.1, b.val.1), (a.val.2, b.val.2))
+  | .inr (.inl b) => ((S, b.val.1), (S, b.val.2))
+  | .inr (.inr a) => ((a.val.1, S'), (a.val.2, S'))
 
 /-- The three families are injective with pairwise disjoint images, since `S` and `S'` are
 nonempty and so not disjoint from themselves. -/
@@ -526,7 +526,7 @@ theorem le_faceCount_sub_self_of_combEquiv_simplexModel_prod {W : Type*} [AddCom
       by_contra h
       exact hk (by rw [← (hA IJ h1 h2).2]; exact h)
     rw [hAF] at hsub
-    have := (coe_eq_setOf_facetNormal hF h0 (e k).2).subset (hsub (zero_mem_of_core h0))
+    have := (coe_eq_setOf_facetNormal hF h0 (e k).property).subset (hsub (zero_mem_of_core h0))
     simp at this
   -- the zero sets `∅`, `R_S` and `C_{S'}`
   obtain ⟨z0, hz0, hpos⟩ := exists_pos_mem_depBody e hF h0
@@ -590,7 +590,7 @@ theorem CentralAt.le_faceCount_of_isFullFacet_of_combEquiv_simplexModel_prod
       (faceCount Q : ℤ) := by
   have hFp : PolytopeSet (F : Set E) := F.isFaceOf.polytopeSet hQ
   obtain ⟨-, -, ω, -⟩ := hFp.exists_facetEquiv_of_combEquiv_simplexModel_prod hp hq hT
-  have hne : (F : Set E).Nonempty := ⟨_, extremePoints_subset (ω (0, 0)).2⟩
+  have hne : (F : Set E).Nonempty := ⟨_, extremePoints_subset (ω (0, 0)).property⟩
   obtain ⟨T, hTinj, himage, hF', h0⟩ := hFp.exists_injective_core_preimage hne
   have hT' : CombEquiv (T ⁻¹' (F : Set E)) (simplexModel p ×ˢ simplexModel q) := by
     have := combEquiv_image_of_injective T hTinj (T ⁻¹' (F : Set E))

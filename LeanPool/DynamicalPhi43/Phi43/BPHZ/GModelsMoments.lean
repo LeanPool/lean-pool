@@ -54,7 +54,7 @@ theorem gModels_bphzCauchy_moments (hG1 : RenormalisedCanonicalModelStatement) (
     (hin : ∀ (N : ℕ) (κ : RegularityStructures.Phi43.Kappa),
       RegularityStructures.Phi43.ShiftedBphzInputs.{u} N κ)
     (κ : RegularityStructures.Phi43.Kappa)
-    (hκE : κ.1 ∉ RegularityStructures.Phi43.Statements.excludedKappa) (N : ℕ) (hN : 5 ≤ N)
+    (hκE : κ.val ∉ RegularityStructures.Phi43.Statements.excludedKappa) (N : ℕ) (hN : 5 ≤ N)
     (ρ ρ' : RegularityStructures.ParabolicSpace → ℝ)
     (hρ : RegularityStructures.Phi43.IsMollifier ρ)
     (hρ' : RegularityStructures.Phi43.IsMollifier ρ')

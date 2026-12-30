@@ -432,7 +432,7 @@ theorem placeAlong_subtype (D : Finset V) (K : Matrix (RegionConfig X D) (Region
   ext σ τ
   refine (placeAlong_apply (Function.Embedding.subtype (· ∈ D)) K σ τ).trans ?_
   rw [place_apply]
-  refine if_congr ⟨fun h v hv ↦ h v fun u hu ↦ hv (hu ▸ u.2), fun h v hv ↦ h v fun hvD ↦
+  refine if_congr ⟨fun h v hv ↦ h v fun u hu ↦ hv (hu ▸ u.property), fun h v hv ↦ h v fun hvD ↦
     hv ⟨v, hvD⟩ rfl⟩ rfl rfl
 
 /-- Placing along a bijection of the sites relabels the configurations. -/

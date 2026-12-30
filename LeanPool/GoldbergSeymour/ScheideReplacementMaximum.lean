@@ -261,17 +261,17 @@ private theorem ScheideReplacementMaximum_branch_56_branch_173.{u_1, u_2} :
     have hvbase : T.vertex ⟨a.val, by omega⟩ = D.v0 d := by
       rw [C.base_vertex_position a]
       exact hva
-    have hmiss : d.1 ∈ MissingColors G phiD (D.v0 d) := by
+    have hmiss : d.val ∈ MissingColors G phiD (D.v0 d) := by
       rw [heffect.2.2.2.1]
       simp
-    have hfirst : phiD (R.f1) = d.1 := by
+    have hfirst : phiD (R.f1) = d.val := by
       have hp := ScheideReplacementPairFixed G k e0 phi T C D d R R.f1
         (Or.inl (by
           change R.u1 ∈ G.ends R.f1
           rw [R.f1_ends]
           simp []))
       simpa [phiD] using hp.trans R.f1_color
-    have hsecond : phiD (R.f2) = d.1 := by
+    have hsecond : phiD (R.f2) = d.val := by
       have hp := ScheideReplacementPairFixed G k e0 phi T C D d R R.f2
         (Or.inr (by
           change R.u2 ∈ G.ends R.f2
@@ -284,7 +284,7 @@ private theorem ScheideReplacementMaximum_branch_56_branch_173.{u_1, u_2} :
     · have haearly : a.val < j.val + 1 := by
         have hc := C.length_eq
         omega
-      refine ⟨⟨a.val, haearly⟩, d.1, ?_, ?_⟩
+      refine ⟨⟨a.val, haearly⟩, d.val, ?_, ?_⟩
       · rw [show R.replacementTree.edge j =
             R.replacementTree.edge ⟨T.length - 2, by rw [← hlen]; omega⟩ by
               apply congrArg R.replacementTree.edge
@@ -305,7 +305,7 @@ private theorem ScheideReplacementMaximum_branch_56_branch_173.{u_1, u_2} :
     · have haearly : a.val < j.val + 1 := by
         have hc := C.length_eq
         omega
-      refine ⟨⟨a.val, haearly⟩, d.1, ?_, ?_⟩
+      refine ⟨⟨a.val, haearly⟩, d.val, ?_, ?_⟩
       · rw [show R.replacementTree.edge j =
             R.replacementTree.edge ⟨T.length - 1, by rw [← hlen]; omega⟩ by
               apply congrArg R.replacementTree.edge
@@ -389,12 +389,12 @@ theorem ScheideReplacementMaximum {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (R : ScheideReplacementData G k e0 phi T C D d) :
     let phiD := TwoColorComponentSwap G phi
-      (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+      (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
     IsProperEdgeColoring G phiD ∧ IsOneEdgeUncolored phiD e0 ∧
       GlobalMaximumTriple G k e0 phiD R.replacementTree := by
   dsimp
   let phiD := TwoColorComponentSwap G phi
-    (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+    (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
   have heffect := ScheideDefectiveSwitchEffect G k e0 phi T C D d
   dsimp at heffect
   have htriple := C.globally_maximum

@@ -36,9 +36,9 @@ namespace ConvexityBound
 /-- For a nonempty family of n ones, the scalar p-sum is `n^(p.toReal⁻¹)`.
 At ∞, `ENNReal.toReal ∞ = 0` makes the exponent zero and the value is one. -/
 private theorem scalarPSum_ones (p : Exponent) {n : ℕ} (hn : 0 < n) :
-    scalarPSum p (fun _ : Fin n => (1 : ℝ)) = (n : ℝ) ^ p.1.toReal⁻¹ := by
+    scalarPSum p (fun _ : Fin n => (1 : ℝ)) = (n : ℝ) ^ p.val.toReal⁻¹ := by
   let : NeZero n := ⟨Nat.ne_of_gt hn⟩
-  by_cases ht : p.1 = ⊤
+  by_cases ht : p.val = ⊤
   · simp only [scalarPSum, ht, ↓reduceIte, abs_one, ENNReal.toReal_top, inv_zero, Real.rpow_zero]
     change ((Finset.univ.sup (fun _ : Fin n => (1 : ℝ≥0)) : ℝ≥0) : ℝ) = 1
     rw [Finset.sup_const Finset.univ_nonempty]
@@ -52,7 +52,7 @@ bound and use q-convexity for the upper bound. -/
 private theorem convexity_growth_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hE : ¬ FiniteDimensional ℝ E) (p q : Exponent) (h2p : Exponent.two ≤ p)
     {C : ℝ} (hC : ConvexWith q C (Free p E)) (n : ℕ) (hn : 0 < n) :
-    (n : ℝ) ^ p.1.toReal⁻¹ ≤ 4 * C * (n : ℝ) ^ q.1.toReal⁻¹ := by
+    (n : ℝ) ^ p.val.toReal⁻¹ ≤ 4 * C * (n : ℝ) ^ q.val.toReal⁻¹ := by
   obtain ⟨φ, hφ, hnormφ⟩ := EuclideanFamilies.dual_euclidean_family hE n
   have hφp : NormAdmissible p φ := fun x hx =>
     (scalarPSum_mono_exponent h2p _).trans (hφ x hx)
@@ -61,7 +61,7 @@ private theorem convexity_growth_bound {E : Type*} [NormedAddCommGroup E] [Norme
   have hf (i : Fin n) : (1 / 4 : ℝ) ≤ |f (φ i)| := by
     have hcoord : |φ i (x i)| ≤ scalarPSum q (fun j => φ i (x j)) := by
       rw [scalarPSum_eq_piLp_norm]
-      exact PiLp.norm_apply_le (WithLp.toLp q.1 (fun j => φ i (x j))) i
+      exact PiLp.norm_apply_le (WithLp.toLp q.val (fun j => φ i (x j))) i
     have heq : f (φ i) = scalarPSum q (fun j => φ i (x j)) := by
       rw [show f = latticePSum q (fun j => delta p (x j)) from rfl, latticePSum_apply]
       simp only [(model_evaluation p (x _) (0 : FVL E) (φ i)).1]
@@ -69,10 +69,10 @@ private theorem convexity_growth_bound {E : Type*} [NormedAddCommGroup E] [Norme
     exact (show (1 / 4 : ℝ) < |φ i (x i)| by
       simpa only [Real.norm_eq_abs] using hxφ i).le.trans hcoord
   have hconst : scalarPSum p (fun _ : Fin n => (1 / 4 : ℝ)) =
-      (1 / 4 : ℝ) * (n : ℝ) ^ p.1.toReal⁻¹ := by
+      (1 / 4 : ℝ) * (n : ℝ) ^ p.val.toReal⁻¹ := by
     simpa only [mul_one, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 4), scalarPSum_ones p hn] using
       scalarPSum_smul p (1 / 4 : ℝ) (fun _ : Fin n => (1 : ℝ))
-  have hlower : (1 / 4 : ℝ) * (n : ℝ) ^ p.1.toReal⁻¹ ≤ ‖f‖ := by
+  have hlower : (1 / 4 : ℝ) * (n : ℝ) ^ p.val.toReal⁻¹ ≤ ‖f‖ := by
     rw [← hconst]
     exact (scalarPSum_mono_abs p _ _ (fun i => by
       simpa only [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 4)] using hf i)).trans
@@ -82,7 +82,7 @@ private theorem convexity_growth_bound {E : Type*} [NormedAddCommGroup E] [Norme
     apply scalarPSum_mono_abs
     intro i
     simpa only [abs_norm, abs_one, LinearIsometry.norm_map] using (hx i).le
-  have hupper : ‖f‖ ≤ C * (n : ℝ) ^ q.1.toReal⁻¹ := by
+  have hupper : ‖f‖ ≤ C * (n : ℝ) ^ q.val.toReal⁻¹ := by
     rw [← scalarPSum_ones q hn]
     exact (hC.2 n (fun i => delta p (x i))).trans
       (mul_le_mul_of_nonneg_left hscalar (zero_le_one.trans hC.1))
@@ -97,18 +97,18 @@ theorem parameter_bound_ge_two {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     (h2p : Exponent.two ≤ p) (h : IsPConvex q (Free p E)) : q ≤ p := by
   by_contra! hpq
   obtain ⟨C, hC⟩ := h
-  have hp0 : 0 < p.1.toReal :=
-    ENNReal.toReal_pos_iff.mpr ⟨lt_of_lt_of_le zero_lt_one p.2, hp⟩
-  have hinv : q.1.toReal⁻¹ < p.1.toReal⁻¹ := by
-    by_cases hq : q.1 = ⊤
+  have hp0 : 0 < p.val.toReal :=
+    ENNReal.toReal_pos_iff.mpr ⟨lt_of_lt_of_le zero_lt_one p.property, hp⟩
+  have hinv : q.val.toReal⁻¹ < p.val.toReal⁻¹ := by
+    by_cases hq : q.val = ⊤
     · simpa only [hq, ENNReal.toReal_top, inv_zero] using inv_pos.mpr hp0
-    · have hq0 : 0 < q.1.toReal :=
-        ENNReal.toReal_pos_iff.mpr ⟨lt_of_lt_of_le zero_lt_one q.2, lt_top_iff_ne_top.mpr hq⟩
+    · have hq0 : 0 < q.val.toReal :=
+        ENNReal.toReal_pos_iff.mpr ⟨lt_of_lt_of_le zero_lt_one q.property, lt_top_iff_ne_top.mpr hq⟩
       exact (inv_lt_inv₀ hq0 hp0).mpr ((ENNReal.toReal_lt_toReal hp.ne hq).mpr hpq)
-  have ht : Tendsto (fun n : ℕ => (n : ℝ) ^ (p.1.toReal⁻¹ - q.1.toReal⁻¹)) atTop atTop :=
+  have ht : Tendsto (fun n : ℕ => (n : ℝ) ^ (p.val.toReal⁻¹ - q.val.toReal⁻¹)) atTop atTop :=
     (tendsto_rpow_atTop (sub_pos.mpr hinv)).comp tendsto_natCast_atTop_atTop
   have hbound (n : ℕ) (hn : 0 < n) :
-      (n : ℝ) ^ (p.1.toReal⁻¹ - q.1.toReal⁻¹) ≤ 4 * C := by
+      (n : ℝ) ^ (p.val.toReal⁻¹ - q.val.toReal⁻¹) ≤ 4 * C := by
     have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
     rw [Real.rpow_sub hn']
     exact (div_le_iff₀ (Real.rpow_pos_of_pos hn' _)).mpr

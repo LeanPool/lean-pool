@@ -32,29 +32,29 @@ namespace Point
 
 variable (φ : Point K S)
 
-lemma res {x y} (h : x.Res y) : φ y ≤ φ x := φ.2.res h
+lemma res {x y} (h : x.Res y) : φ y ≤ φ x := φ.property.res h
 
 /-- View the tensor evaluation as a multiplicative map preserving zero. -/
 def toMonoid : Obj K S →*₀ ℝ where
   toFun := φ
-  map_mul' := φ.2.mul
-  map_zero' := φ.2.zero
-  map_one' := φ.2.one
+  map_mul' := φ.property.mul
+  map_zero' := φ.property.zero
+  map_one' := φ.property.one
 
-lemma mul (x y) : φ (x*y) = φ x * φ y := φ.2.mul x y
+lemma mul (x y) : φ (x*y) = φ x * φ y := φ.property.mul x y
 
 lemma pow (x) (n : ℕ) : φ (x^n) = φ x ^ n := map_pow φ.toMonoid x n
 
-lemma nonneg (x) : 0 ≤ φ x := φ.2.nonneg x
+lemma nonneg (x) : 0 ≤ φ x := φ.property.nonneg x
 
-lemma one_le {x} (h : x ≠ 0) : 1 ≤ φ x := by rw [← φ.2.one]; exact φ.res (.one h)
+lemma one_le {x} (h : x ≠ 0) : 1 ≤ φ x := by rw [← φ.property.one]; exact φ.res (.one h)
 
 lemma pos {x} (h : x ≠ 0) : 0 < φ x := lt_of_lt_of_le zero_lt_one (φ.one_le h)
 
 variable [Finite S] [Nonempty S]
 
 lemma exists_value : ∃ f : TensorClass K S →+* ℝ, (∀ x, f (tensorClass x) = φ x) := by
-  obtain ⟨g,h,_⟩ := (point_iff TensorClass.ops _).mp φ.2
+  obtain ⟨g,h,_⟩ := (point_iff TensorClass.ops _).mp φ.property
   exact ⟨NNReal.toRealHom.comp g, fun x => (h x).symm⟩
 
 /-- Semiring homomorphism induced by the point on tensor classes. -/

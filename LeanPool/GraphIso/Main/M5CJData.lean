@@ -69,15 +69,15 @@ variable {m : ℕ}
 def permIdx (σ : Perm (Fin m)) (v : ℕ) : ℕ := if h : v < m then (σ ⟨v, h⟩).val else v
 
 theorem permIdx_fin (σ : Perm (Fin m)) (x : Fin m) : permIdx σ x.val = (σ x).val := by
-  simp [permIdx, x.2]
+  simp [permIdx, x.isLt]
 
 theorem permIdx_injective (σ : Perm (Fin m)) : Function.Injective (permIdx σ) := by
   intro u v h
   unfold permIdx at h
   by_cases hu : u < m <;> by_cases hv : v < m <;> simp only [hu, hv, dite_true, dite_false] at h
   · exact congrArg Fin.val (σ.injective (Fin.ext h))
-  · exact absurd (h ▸ (σ ⟨u, hu⟩).2) hv
-  · exact absurd (h.symm ▸ (σ ⟨v, hv⟩).2) hu
+  · exact absurd (h ▸ (σ ⟨u, hu⟩).isLt) hv
+  · exact absurd (h.symm ▸ (σ ⟨v, hv⟩).isLt) hu
   · exact h
 
 theorem idxOf_map_injective {f : ℕ → ℕ} (hf : Function.Injective f) (l : List ℕ) (v : ℕ) :
@@ -242,7 +242,7 @@ a tuple `S` of `x` to that of `σ(S)`. -/
 theorem get_q2bD_smul {m : ℕ} (σ : Perm (Fin m)) {Φx Φy S : List ℕ} (hS : S.Nodup)
     (hΦ : σ • setOf m Φx = setOf m Φy) (x : Fin m) :
     get (q2bD m Φy (S.map (permIdx σ))) (σ x).val = get (q2bD m Φx S) x.val := by
-  rw [get_q2bD (hS.map (permIdx_injective σ)) (σ x).2, get_q2bD hS x.2, ← permIdx_fin]
+  rw [get_q2bD (hS.map (permIdx_injective σ)) (σ x).isLt, get_q2bD hS x.isLt, ← permIdx_fin]
   have hΦx : permIdx σ x.val ∈ Φy ↔ x.val ∈ Φx := by
     rw [permIdx_fin, ← mem_setOf, ← mem_setOf, ← hΦ, show σ x = σ • x from rfl,
       Finset.smul_mem_smul_finset_iff]
@@ -356,7 +356,7 @@ theorem cj2b_reach (hO : MeetsContractOn DV choiceOps O) {N n : ℕ} {fxs fys : 
     (Sum.inr_injective (Option.some_injective _ hYe)).symm
   refine ⟨(Y.2.2, q2bD (N - n) Φy ((firstTupleD Φx j).map (permIdx σ))),
     mem_cjLeaves2bD.2 ⟨_, hS₁, (a'.val, b'.val),
-      Case2b.mem_pairsD.2 ⟨a'.2, b'.2, fun h => hab' (Fin.ext h)⟩, Y, hY, hY2, rfl⟩, ?_⟩
+      Case2b.mem_pairsD.2 ⟨a'.isLt, b'.isLt, fun h => hab' (Fin.ext h)⟩, Y, hY, hY2, rfl⟩, ?_⟩
   exact cj_smul_of hJ fun x _ => get_q2bD_smul σ ((mem_tuplesD Φx j).1 hS₀).2.1 hΦ x
 
 /-- **The colour bound of Case 2b**: every colour class of a listed coloured Johnson leaf off
@@ -382,13 +382,13 @@ theorem cj2b_hq (hO : MeetsContractOn DV choiceOps O) {N n : ℕ} {gs : GensData
     simpa using card_le_univ (setOf (N - n) Φ)
   refine cj_hq_of_along hal (c₁ := 1) (fun v hv => ?_) (fun v hv => ?_) (fun c' => ?_) c
   · obtain ⟨-, h1, h3⟩ := mem_phiSD.1 hv
-    rw [get_q2bD hSnd v.2]
+    rw [get_q2bD hSnd v.isLt]
     simp [h1, h3]
-  · rw [get_q2bD hSnd v.2]
+  · rw [get_q2bD hSnd v.isLt]
     rw [mem_phiSD] at hv
     split_ifs with h1 h3
     · omega
-    · exact absurd ⟨v.2, h3, h1⟩ hv
+    · exact absurd ⟨v.isLt, h3, h1⟩ hv
     · omega
   · by_cases hc0 : c' = 0
     · subst hc0
@@ -397,7 +397,7 @@ theorem cj2b_hq (hO : MeetsContractOn DV choiceOps O) {N n : ℕ} {gs : GensData
           univ \ setOf (N - n) Φ := by
         intro v hv
         obtain ⟨-, -, hq⟩ := mem_filter.1 hv
-        rw [get_q2bD hSnd v.2] at hq
+        rw [get_q2bD hSnd v.isLt] at hq
         refine mem_sdiff.2 ⟨mem_univ _, fun hΦv => ?_⟩
         rw [mem_setOf] at hΦv
         by_cases hvS : v.val ∈ S <;> simp [hvS, hΦv] at hq
@@ -410,8 +410,8 @@ theorem cj2b_hq (hO : MeetsContractOn DV choiceOps O) {N n : ℕ} {gs : GensData
         refine Finset.card_le_one.2 fun u hu w hw => ?_
         obtain ⟨-, hu₁, hu₂⟩ := mem_filter.1 hu
         obtain ⟨-, hw₁, hw₂⟩ := mem_filter.1 hw
-        rw [get_q2bD hSnd u.2] at hu₂
-        rw [get_q2bD hSnd w.2] at hw₂
+        rw [get_q2bD hSnd u.isLt] at hu₂
+        rw [get_q2bD hSnd w.isLt] at hw₂
         rw [mem_phiSD] at hu₁ hw₁
         by_cases huS : u.val ∈ S
         · by_cases hwS : w.val ∈ S
@@ -421,11 +421,11 @@ theorem cj2b_hq (hO : MeetsContractOn DV choiceOps O) {N n : ℕ} {gs : GensData
           · simp only [huS, ↓reduceIte] at hu₂
             simp only [hwS, ↓reduceIte] at hw₂
             split_ifs at hw₂ with h
-            · exact absurd ⟨w.2, h, hwS⟩ hw₁
+            · exact absurd ⟨w.isLt, h, hwS⟩ hw₁
             · omega
         · simp only [huS, ↓reduceIte] at hu₂
           split_ifs at hu₂ with h
-          · exact absurd ⟨u.2, h, huS⟩ hu₁
+          · exact absurd ⟨u.isLt, h, huS⟩ hu₁
           · omega
       omega
 
@@ -644,7 +644,7 @@ theorem cj3_reach {M k : ℕ} {Vx Vy : List ℕ} (hVx : ∀ v ∈ Vx, v < M) (hV
   unfold cjFirst3D
   rw [hz₀e]
   refine cj_smul_of hJ fun v _ => ?_
-  rw [get_q3D (σ v).2, get_q3D v.2]
+  rw [get_q3D (σ v).isLt, get_q3D v.isLt]
   simp only [hcls, hσ]
 
 /-- **The colour bound of Case 3**: every colour class of a listed coloured Johnson structure
@@ -669,9 +669,9 @@ theorem cj3_hq {M k : ℕ} {V : List ℕ} (hV : ∀ v ∈ V, v < M) (hnd : V.Nod
   have hCsub : setOf M C ⊆ setOf M V := fun v hv => mem_setOf.2 (hCV _ (mem_setOf.1 hv))
   have hClt : ∀ v ∈ C, v < M := fun v hv => hV v (hCV v hv)
   refine cj_hq_of_along hal (c₁ := 1) (fun v hv => ?_) (fun v hv => ?_) (fun c' => ?_) c
-  · rw [get_q3D v.2]
+  · rw [get_q3D v.isLt]
     simp [hv]
-  · rw [get_q3D v.2]
+  · rw [get_q3D v.isLt]
     simp only [hv, ↓reduceIte]
     split_ifs <;> omega
   · by_cases hc0 : c' = 0
@@ -680,7 +680,7 @@ theorem cj3_hq {M k : ℕ} {V : List ℕ} (hV : ∀ v ∈ V, v < M) (hnd : V.Nod
           univ \ setOf M V := by
         intro v hv
         obtain ⟨-, hvC, hq⟩ := mem_filter.1 hv
-        rw [get_q3D v.2] at hq
+        rw [get_q3D v.isLt] at hq
         refine mem_sdiff.2 ⟨mem_univ _, fun hVv => ?_⟩
         rw [mem_setOf] at hVv
         simp [hvC, hVv] at hq
@@ -694,7 +694,7 @@ theorem cj3_hq {M k : ℕ} {V : List ℕ} (hV : ∀ v ∈ V, v < M) (hnd : V.Nod
             setOf M V \ setOf M C := by
           intro v hv
           obtain ⟨-, hvC, hq⟩ := mem_filter.1 hv
-          rw [get_q3D v.2] at hq
+          rw [get_q3D v.isLt] at hq
           refine mem_sdiff.2 ⟨mem_setOf.2 ?_, fun h => hvC (mem_setOf.1 h)⟩
           by_contra hVv
           simp [hvC, hVv] at hq
@@ -705,7 +705,7 @@ theorem cj3_hq {M k : ℕ} {V : List ℕ} (hV : ∀ v ∈ V, v < M) (hnd : V.Nod
       · have hemp : (univ.filter fun v : Fin M => v.val ∉ C ∧ get (q3D M V C) v.val = c') =
             ∅ := by
           refine Finset.filter_eq_empty_iff.2 fun v _ ⟨hvC, hq⟩ => ?_
-          rw [get_q3D v.2] at hq
+          rw [get_q3D v.isLt] at hq
           simp only [hvC, ↓reduceIte] at hq
           split_ifs at hq <;> omega
         rw [hemp, card_empty]

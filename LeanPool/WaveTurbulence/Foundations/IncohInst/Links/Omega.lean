@@ -82,8 +82,8 @@ theorem mem_pairEndpoints_links_iff {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes 
 
 /-- **The links divide the branching nodes into two-element subsets** (TARGET Prop `deflink`). -/
 theorem exists_unique_link {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes G) (b : GBranch G.tree) :
-    ∃! l, l ∈ Q.links ∧ (b.1 = l.1 ∨ b.1 = l.2) := by
-  have hx : b.1 ∈ pairEndpoints Q.links := (mem_pairEndpoints_links_iff hQ b.1).2 b.2
+    ∃! l, l ∈ Q.links ∧ (b.val = l.1 ∨ b.val = l.2) := by
+  have hx : b.val ∈ pairEndpoints Q.links := (mem_pairEndpoints_links_iff hQ b.val).2 b.property
   obtain ⟨l, hl, hxl⟩ := (mem_pairEndpoints_iff _ _).1 hx
   exact ⟨l, ⟨hl, hxl⟩, fun l' ⟨hl', hxl'⟩ =>
     (eq_of_flat_nodup (couple_links_flat_nodup Q) hl hl' hxl hxl').symm⟩
@@ -107,13 +107,13 @@ def xNode (κ : GNode G.tree → V) (b : GBranch G.tree) : V := κ (b.child 0) -
 def yNode (κ : GNode G.tree → V) (b : GBranch G.tree) : V := κ b.toNode - κ (b.child 2)
 
 theorem xv_extend (κ : GNode G.tree → V) (b : GBranch G.tree) :
-    xv (extend κ) b.1 = xNode κ b := by
+    xv (extend κ) b.val = xNode κ b := by
   simp only [xv, xNode]
   rw [← extend_node κ (b.child 0), ← extend_node κ b.toNode]
   rfl
 
 theorem yv_extend (κ : GNode G.tree → V) (b : GBranch G.tree) :
-    yv (extend κ) b.1 = yNode κ b := by
+    yv (extend κ) b.val = yNode κ b := by
   simp only [yv, yNode]
   rw [← extend_node κ (b.child 2), ← extend_node κ b.toNode]
   rfl
@@ -122,7 +122,7 @@ theorem yv_extend (κ : GNode G.tree → V) (b : GBranch G.tree) :
 `{x_{𝔫'}, y_{𝔫'}} = {s₁ x_𝔫, s₂ y_𝔫}` and `ζ_{𝔫'} = -s₁ s₂ ζ_𝔫`. -/
 theorem xy_link {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes G) (hG : IsCouple G)
     {κ : GNode G.tree → V} (hκ : IsDecoration G κ) {l : (Fin 2 × Path) × (Fin 2 × Path)}
-    (hl : l ∈ Q.links) (b b' : GBranch G.tree) (hb : b.1 = l.1) (hb' : b'.1 = l.2) :
+    (hl : l ∈ Q.links) (b b' : GBranch G.tree) (hb : b.val = l.1) (hb' : b'.val = l.2) :
     ∃ s₁ s₂ : ℤˣ,
       ((xNode κ b' = (s₁ : ℤ) • xNode κ b ∧ yNode κ b' = (s₂ : ℤ) • yNode κ b) ∨
         (xNode κ b' = (s₁ : ℤ) • yNode κ b ∧ yNode κ b' = (s₂ : ℤ) • xNode κ b)) ∧
@@ -154,7 +154,7 @@ theorem inner_smul_units {d : ℕ} (s : ℤˣ) (x y : Mom d) :
 Prop `deflink`). -/
 theorem zeta_omega_link {d : ℕ} {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes G) (hG : IsCouple G)
     {κ : GNode G.tree → Mom d} (hκ : IsDecoration G κ) {l : (Fin 2 × Path) × (Fin 2 × Path)}
-    (hl : l ∈ Q.links) (b b' : GBranch G.tree) (hb : b.1 = l.1) (hb' : b'.1 = l.2) :
+    (hl : l ∈ Q.links) (b b' : GBranch G.tree) (hb : b.val = l.1) (hb' : b'.val = l.2) :
     ((G.sign b'.toNode : ℤ) : ℝ) * omegaNode G κ b' =
       -(((G.sign b.toNode : ℤ) : ℝ) * omegaNode G κ b) := by
   obtain ⟨s₁, s₂, hxy, hs⟩ := xy_link hQ hG hκ hl b b' hb hb'
@@ -200,7 +200,7 @@ theorem epsXY_swap {d : ℕ} (x y : Fin d → ℤ) : epsXY y x = epsXY x y := by
 TARGET (incohproof2): `ε` depends only on `(x_𝔫, y_𝔫)`). -/
 theorem epsCoef_link {d : ℕ} {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes G) (hG : IsCouple G)
     {κ : GNode G.tree → (Fin d → ℤ)} (hκ : IsDecoration G κ) {l : (Fin 2 × Path) × (Fin 2 × Path)}
-    (hl : l ∈ Q.links) (b b' : GBranch G.tree) (hb : b.1 = l.1) (hb' : b'.1 = l.2) :
+    (hl : l ∈ Q.links) (b b' : GBranch G.tree) (hb : b.val = l.1) (hb' : b'.val = l.2) :
     epsCoef (κ (b'.child 0)) (κ (b'.child 1)) (κ (b'.child 2)) =
       epsCoef (κ (b.child 0)) (κ (b.child 1)) (κ (b.child 2)) := by
   obtain ⟨s₁, s₂, hxy, -⟩ := xy_link hQ hG hκ hl b b' hb hb'

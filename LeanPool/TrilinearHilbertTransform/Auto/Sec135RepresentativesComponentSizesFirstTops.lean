@@ -239,7 +239,7 @@ theorem ancAt_block_subset {b b' : ℤ} {J J' : ℤ × ℤ} (hJ : J.1 = b - 2 * 
   exact ancAt_subset (hsub.trans hJU) (by simp only [ancAt]; omega)
 
 theorem blockComps_π (b : ℤ) (J : ℤ × ℤ) (x : Ms.alive (ancAt Gd J (b - 4 * S.K))) :
-    (Ms.blockComps S hA b J).π x = Ms.keyOf x.1 := by
+    (Ms.blockComps S hA b J).π x = Ms.keyOf x.val := by
   unfold blockComps; split_ifs <;> rfl
 
 end ModeSystem
@@ -303,20 +303,20 @@ curvature difference obeys `eq:slope-variation`; on actual cells `I, I'` of leng
 theorem representative_separation {b' : ℤ} {J' : ℤ × ℤ} (hJ' : J'.1 = b' - 2 * S.K) {h : ℕ}
     {z z' : Ms.alive (ancAt Gd J' (b' - 4 * S.K))}
     (hzF : z ∉ (Ms.blockComps S hA b' J').F h z')
-    (hvar : 2 * |Ms.lamOf z'.1 - Ms.lamOf z.1| * dyadicGridLength Gd J'.1 ≤
+    (hvar : 2 * |Ms.lamOf z'.val - Ms.lamOf z.val| * dyadicGridLength Gd J'.1 ≤
       S.Ξ / dyadicGridLength Gd (b' + S.K) / 2)
     (n : Fin Ms.zc.dim → ℤ) (hn : ∀ i, |(n i : ℝ)| ≤ S.Eh h) {rI rI' : ℝ}
     (hrI : dyadicGridLength Gd (b' + S.K) ≤ rI) (hrI' : dyadicGridLength Gd (b' + S.K) ≤ rI') :
     ∀ x ∈ Set.Icc (dyadicGridLeft Gd J'.1 J'.2) (dyadicGridLeft Gd J'.1 J'.2 +
         dyadicGridLength Gd J'.1),
-      S.Ξ / 2 * max rI⁻¹ rI'⁻¹ < |Ms.slope z'.1 x - Ms.slope z.1 x +
+      S.Ξ / 2 * max rI⁻¹ rI'⁻¹ < |Ms.slope z'.val x - Ms.slope z.val x +
         (∑ i, (n i : ℝ) * (Ms.zc.θ i / S.Q0)) / ModeSchedule.Lh h| := by
   have! hK : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
   have! h1 : J'.1 ≤ b' + S.K := by rw [hJ']; omega
   have! hrt := dyadicGridLength_pos Gd (b' + S.K)
   -- no CURRENT edge between the two modes
   have! hne : ¬ S.gapEdge
-      (fun (x : Ms.alive (ancAt Gd J' (b' - 4 * S.K))) (y : ℝ) => Ms.slope x.1 y)
+      (fun (x : Ms.alive (ancAt Gd J' (b' - 4 * S.K))) (y : ℝ) => Ms.slope x.val y)
       (fun l => Ms.zc.θ l / S.Q0)
       (dyadicGridLeft Gd J'.1 J'.2) (dyadicGridLength Gd J'.1)
       (S.Ξ / dyadicGridLength Gd (b' + S.K)) h z' z := by
@@ -326,13 +326,14 @@ theorem representative_separation {b' : ℤ} {J' : ℤ × ℤ} (hJ' : J'.1 = b' 
     unfold preComps ModeSchedule.preCurrent
     exact ModeComponents.ofEdges_F_of_cur _ _ _ _ _ _ hedge
   have! hsep := S.sep_of_not_gapEdge
-    (fun (x : Ms.alive (ancAt Gd J' (b' - 4 * S.K))) (y : ℝ) => Ms.slope x.1 y)
+    (fun (x : Ms.alive (ancAt Gd J' (b' - 4 * S.K))) (y : ℝ) => Ms.slope x.val y)
     (fun l => Ms.zc.θ l / S.Q0)
     (dyadicGridLeft Gd J'.1 J'.2) (dyadicGridLength Gd J'.1)
-    (S.Ξ / dyadicGridLength Gd (b' + S.K)) hne (lam := Ms.lamOf z'.1 - Ms.lamOf z.1)
-    (γ := -2 * Ms.lamOf z'.1 * dyadicGridLeft Gd (Ms.cellOf z'.1).1 (Ms.cellOf z'.1).2 +
-      Ms.γOf z'.1 + 2 * Ms.lamOf z.1 * dyadicGridLeft Gd (Ms.cellOf z.1).1 (Ms.cellOf z.1).2 -
-      Ms.γOf z.1) (fun x : ℝ => by simp only [slope]; ring) hvar n hn
+    (S.Ξ / dyadicGridLength Gd (b' + S.K)) hne (lam := Ms.lamOf z'.val - Ms.lamOf z.val)
+    (γ := -2 * Ms.lamOf z'.val * dyadicGridLeft Gd (Ms.cellOf z'.val).1 (Ms.cellOf z'.val).2 +
+      Ms.γOf z'.val + 2 * Ms.lamOf z.val * dyadicGridLeft Gd (Ms.cellOf z.val).1
+          (Ms.cellOf z.val).2 -
+      Ms.γOf z.val) (fun x : ℝ => by simp only [slope]; ring) hvar n hn
   intro x hx
   refine lt_of_le_of_lt ?_ (hsep x hx)
   have! hΞ := Ξ_nonneg S
@@ -509,26 +510,27 @@ decision cell of a pre-cell `J'` of block `b'` have curvature difference with
 `2 |λ' - λ| r_{J'} ≤ Ξ / (2 r_{t_{b'}})` once `8 Λ ≤ Ξ`. -/
 theorem alive_curvature_gap {b' : ℤ} {J' : ℤ × ℤ} (hJ' : J'.1 = b' - 2 * S.K)
     (hΛ : 8 * Ms.Λ ≤ S.Ξ) (z z' : Ms.alive (ancAt Gd J' (b' - 4 * S.K))) :
-    2 * |Ms.lamOf z'.1 - Ms.lamOf z.1| * dyadicGridLength Gd J'.1 ≤
+    2 * |Ms.lamOf z'.val - Ms.lamOf z.val| * dyadicGridLength Gd J'.1 ≤
       S.Ξ / dyadicGridLength Gd (b' + S.K) / 2 := by
   set ru := dyadicGridLength Gd (b' - 4 * S.K)
   have! hru := dyadicGridLength_pos Gd (b' - 4 * S.K)
-  have! hlen : ∀ m : Ms.alive (ancAt Gd J' (b' - 4 * S.K)), |Ms.lamOf m.1| ≤ Ms.Λ / ru ^ 2 := by
+  have! hlen : ∀ m : Ms.alive (ancAt Gd J' (b' - 4 * S.K)), |Ms.lamOf m.val| ≤ Ms.Λ / ru ^ 2 := by
     intro m
-    have! hsub := (Ms.mem_alive).mp m.2
+    have! hsub := (Ms.mem_alive).mp m.property
     have! hR := dyadicGridLength_le_of_subset Gd hsub
-    have! hRpos := dyadicGridLength_pos Gd (Ms.cellOf m.1).1
-    have! hlam := Ms.lam_le m.1
+    have! hRpos := dyadicGridLength_pos Gd (Ms.cellOf m.val).1
+    have! hlam := Ms.lam_le m.val
     have! hΛ0 : 0 ≤ Ms.Λ := le_trans (by positivity) hlam
     have! hu : (ancAt Gd J' (b' - 4 * S.K)).1 = b' - 4 * S.K := rfl
     rw [hu] at hR
     rw [le_div_iff₀ (by positivity)]
-    calc |Ms.lamOf m.1| * ru ^ 2 ≤ |Ms.lamOf m.1| * dyadicGridLength Gd (Ms.cellOf m.1).1 ^ 2 :=
+    calc |Ms.lamOf m.val| * ru ^ 2 ≤
+          |Ms.lamOf m.val| * dyadicGridLength Gd (Ms.cellOf m.val).1 ^ 2 :=
           mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hru.le hR 2) (abs_nonneg _)
       _ ≤ Ms.Λ := hlam
-  have! hΛ0 : 0 ≤ Ms.Λ := le_trans (by positivity) (Ms.lam_le z.1)
-  have! hd : |Ms.lamOf z'.1 - Ms.lamOf z.1| ≤ 2 * (Ms.Λ / ru ^ 2) := by
-    have := abs_sub (Ms.lamOf z'.1) (Ms.lamOf z.1)
+  have! hΛ0 : 0 ≤ Ms.Λ := le_trans (by positivity) (Ms.lam_le z.val)
+  have! hd : |Ms.lamOf z'.val - Ms.lamOf z.val| ≤ 2 * (Ms.Λ / ru ^ 2) := by
+    have := abs_sub (Ms.lamOf z'.val) (Ms.lamOf z.val)
     linarith [hlen z, hlen z']
   set q : ℝ := (2 : ℝ)⁻¹ ^ S.K
   have! hq0 : 0 < q := by positivity
@@ -543,7 +545,7 @@ theorem alive_curvature_gap {b' : ℤ} {J' : ℤ × ℤ} (hJ' : J'.1 = b' - 2 * 
   have! hq2 : q ^ 2 ≤ 1 := pow_le_one₀ hq0.le hq1
   have! hq5 : q ^ 5 ≤ 1 := pow_le_one₀ hq0.le hq1
   have! hq5p : 0 < q ^ 5 := by positivity
-  calc 2 * |Ms.lamOf z'.1 - Ms.lamOf z.1| * (ru * q ^ 2)
+  calc 2 * |Ms.lamOf z'.val - Ms.lamOf z.val| * (ru * q ^ 2)
       ≤ 2 * (2 * (Ms.Λ / ru ^ 2)) * (ru * 1) := by
         gcongr
     _ = 4 * Ms.Λ / ru := by field_simp; ring
@@ -565,7 +567,7 @@ theorem alive_representative_separation {b' : ℤ} {J' : ℤ × ℤ} (hJ' : J'.1
     (hrI : dyadicGridLength Gd (b' + S.K) ≤ rI) (hrI' : dyadicGridLength Gd (b' + S.K) ≤ rI') :
     ∀ x ∈ Set.Icc (dyadicGridLeft Gd J'.1 J'.2) (dyadicGridLeft Gd J'.1 J'.2 +
         dyadicGridLength Gd J'.1),
-      S.Ξ / 2 * max rI⁻¹ rI'⁻¹ < |Ms.slope z'.1 x - Ms.slope z.1 x +
+      S.Ξ / 2 * max rI⁻¹ rI'⁻¹ < |Ms.slope z'.val x - Ms.slope z.val x +
         (∑ i, (n i : ℝ) * (Ms.zc.θ i / S.Q0)) / ModeSchedule.Lh h| :=
   Ms.representative_separation S hA hJ' hzF (Ms.alive_curvature_gap S hJ' hΛ z z') n hn hrI hrI'
 
@@ -652,7 +654,7 @@ theorem hereditaryRep_disjoint' [DecidableEq α]
   rw [Finset.disjoint_iff_inter_eq_empty]
   by_contra h
   exact hne (hereditaryRep_inherit' E lt d hd dflt hpath hnest hmaj c c' hcc'
-    (hnest c c' hcc' (Finset.nonempty_iff_ne_empty.mpr h))).symm
+    (hnest c c' hcc' (Finset.ne_empty_iff_nonempty.mp h))).symm
 
 end HereditaryRepresentatives2
 
@@ -684,8 +686,8 @@ theorem blockComps_stab (S : ModeSchedule) {Cj CA CT CK : ℕ} {δs W : ℝ}
   have hK0 : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
   have hKJ : J.1 ≤ b + S.K := by rw [hJ]; omega
   -- the frozen mode graphs are the block graphs of lem:stabilize
-  have e : Ms.blockComps S hA b J = S.blockGraphs hA (fun x y => Ms.slope x.1 y)
-      (fun l => Ms.zc.θ l / S.Q0) (fun x => Ms.keyOf x.1) Gd.baseLength_pos b
+  have e : Ms.blockComps S hA b J = S.blockGraphs hA (fun x y => Ms.slope x.val y)
+      (fun l => Ms.zc.θ l / S.Q0) (fun x => Ms.keyOf x.val) Gd.baseLength_pos b
       (dyadicGridLeft Gd J.1 J.2) := by
     rw [Ms.blockComps_eq S hA hKJ]
     unfold preComps ModeSchedule.blockGraphs
@@ -695,16 +697,16 @@ theorem blockComps_stab (S : ModeSchedule) {Cj CA CT CK : ℕ} {δs W : ℝ}
     congr 1
   rw [e] at hg hπ hF ⊢
   have hg' : S.stabGood Ms.dvOf (fun p => Fin.append (Ms.θvOf p) fun l => Ms.zc.θ l / S.Q0)
-      Gd.baseLength b h (Ms.keyOf z.1) := hg
+      Gd.baseLength b h (Ms.keyOf z.val) := hg
   have hQ0 : 0 < S.Q0 := by omega
-  have hsame := Ms.hsame hQ0 hBσ (fun x : Ms.alive (ancAt Gd J (b - 4 * S.K)) => x.1)
+  have hsame := Ms.hsame hQ0 hBσ (fun x : Ms.alive (ancAt Gd J (b - 4 * S.K)) => x.val)
     (Set.Icc (dyadicGridLeft Gd J.1 J.2)
       (dyadicGridLeft Gd J.1 J.2 + Gd.baseLength * (2 : ℝ) ^ (-(b - 2 * S.K))))
   have hcard' : (Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) : ℝ) ≤ S.Dstar := by
     rw [Fintype.card_coe]; exact hcard
   have hDf : (⌊S.Dstar⌋₊ : ℝ) ≤ S.Dstar := Nat.floor_le (by linarith)
-  refine hV.stabGood_mem_E hCA hCT hd2 hD hB hQ hcard' (fun x y => Ms.slope x.1 y)
-    (fun l => Ms.zc.θ l / S.Q0) (fun x => Ms.keyOf x.1) Ms.dvOf Ms.θvOf hdim Gd.baseLength_pos b
+  refine hV.stabGood_mem_E hCA hCT hd2 hD hB hQ hcard' (fun x y => Ms.slope x.val y)
+    (fun l => Ms.zc.θ l / S.Q0) (fun x => Ms.keyOf x.val) Ms.dvOf Ms.θvOf hdim Gd.baseLength_pos b
     (dyadicGridLeft Gd J.1 J.2) (fun x x' hk => ?_) hJh hg' hπ hF
   obtain ⟨a, ha, hy⟩ := hsame x x' hk
   exact ⟨a, (Nat.cast_le.mpr ha).trans hDf, hy⟩
@@ -765,8 +767,8 @@ theorem attempt_representatives3 (Nd : Finset (ℤ × (ℤ × ℤ) × Ms.Md))
       (∀ c c', nodeLt3 (Gd := Gd) Ms Nd c c' → rep c ≠ rep c' →
         Disjoint (Ms.predOfMode S hA Δ h c) (Ms.predOfMode S hA Δ h c')) ∧
       (∀ c c', nodeLt3 (Gd := Gd) Ms Nd c c' → rep c ≠ rep c' →
-        ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.1 ∈ Ms.predOfMode S hA Δ h c →
-          z'.1 ∈ Ms.predOfMode S hA Δ h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z') := by
+        ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.val ∈ Ms.predOfMode S hA Δ h c →
+          z'.val ∈ Ms.predOfMode S hA Δ h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z') := by
   set lt := nodeLt3 (Gd := Gd) Ms Nd
   set! d : ℤ × (ℤ × ℤ) × Ms.Md → ℕ := fun c => (c.1 - Bmin).toNat
   have! hd : ∀ c c', lt c c' → d c < d c' := by
@@ -787,7 +789,7 @@ theorem attempt_representatives3 (Nd : Finset (ℤ × (ℤ × ℤ) × Ms.Md))
       exact Finset.singleton_nonempty _
   -- linked predecessors along a path are nested
   have! hlinked : ∀ c c', lt c c' → ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)),
-      z.1 ∈ E c → z'.1 ∈ E c' → z ∈ (Ms.blockComps S hA c'.1 c'.2.1).F h z' → E c ⊆ E c' := by
+      z.val ∈ E c → z'.val ∈ E c' → z ∈ (Ms.blockComps S hA c'.1 c'.2.1).F h z' → E c ⊆ E c' := by
     intro c c' hcc' z z' hz hz' hzF
     obtain ⟨hc, hc', hsub, hlt⟩ := hcc'
     have! hUU := ancAt_block_subset S (hNd c hc) hlt.le hsub
@@ -938,8 +940,8 @@ theorem typed_representatives (Nd : Finset (ℤ × (ℤ × ℤ) × Ms.Md))
       (∀ c c', nodeLt3 (Gd := Gd) Ms Nk c c' → rep k₁ k₂ c ≠ rep k₁ k₂ c' →
         Disjoint (Ms.predOfMode S hA Δ h c) (Ms.predOfMode S hA Δ h c')) ∧
       (∀ c c', nodeLt3 (Gd := Gd) Ms Nk c c' → rep k₁ k₂ c ≠ rep k₁ k₂ c' →
-        ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.1 ∈ Ms.predOfMode S hA Δ h c →
-          z'.1 ∈ Ms.predOfMode S hA Δ h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z') := by
+        ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.val ∈ Ms.predOfMode S hA Δ h c →
+          z'.val ∈ Ms.predOfMode S hA Δ h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z') := by
   have key : ∀ k₁ k₂ : ℕ, ∃ rep : ℤ × (ℤ × ℤ) × Ms.Md → Ms.Md,
       let Nk := Nd.filter fun c => Ms.nodeType1 S hA Δ h c = k₁ ∧ Ms.nodeType2 S hA Δ h c = k₂
       (∀ c, rep c ∈ Ms.predOfMode S hA Δ h c) ∧
@@ -948,8 +950,8 @@ theorem typed_representatives (Nd : Finset (ℤ × (ℤ × ℤ) × Ms.Md))
       (∀ c c', nodeLt3 (Gd := Gd) Ms Nk c c' → rep c ≠ rep c' →
         Disjoint (Ms.predOfMode S hA Δ h c) (Ms.predOfMode S hA Δ h c')) ∧
       (∀ c c', nodeLt3 (Gd := Gd) Ms Nk c c' → rep c ≠ rep c' →
-        ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.1 ∈ Ms.predOfMode S hA Δ h c →
-          z'.1 ∈ Ms.predOfMode S hA Δ h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z') := by
+        ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.val ∈ Ms.predOfMode S hA Δ h c →
+          z'.val ∈ Ms.predOfMode S hA Δ h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z') := by
     intro k₁ k₂
     have! hsub : ∀ c ∈ Nd.filter (fun c => Ms.nodeType1 S hA Δ h c = k₁ ∧
         Ms.nodeType2 S hA Δ h c = k₂), c ∈ Nd := fun c hc => (Finset.mem_filter.mp hc).1
@@ -1000,8 +1002,8 @@ theorem typed_representatives_sched {Cj CA CT CK : ℕ} {δs W : ℝ}
       (∀ c c', nodeLt3 (Gd := Gd) Ms Nk c c' → rep k₁ k₂ c ≠ rep k₁ k₂ c' →
         Disjoint (Ms.predOfMode S hA 10 h c) (Ms.predOfMode S hA 10 h c')) ∧
       (∀ c c', nodeLt3 (Gd := Gd) Ms Nk c c' → rep k₁ k₂ c ≠ rep k₁ k₂ c' →
-        ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.1 ∈ Ms.predOfMode S hA 10 h c →
-          z'.1 ∈ Ms.predOfMode S hA 10 h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z') :=
+        ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.val ∈ Ms.predOfMode S hA 10 h c →
+          z'.val ∈ Ms.predOfMode S hA 10 h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z') :=
   Ms.typed_representatives S hA (S.sideParams δs) Nd hNd hBmin 10 h halive hgood
     (fun c hc z z' hg hπ hF => Ms.blockComps_stab S hV hCA hCT hd2 hD hB hQ hA hdim hBσ
       (hNd c hc) (hcard c hc) hJh z z' hg hπ hF) hdist dflt
@@ -1018,7 +1020,7 @@ theorem mem_alive_of_mem_predOfMode (Δ h : ℕ) {c : ℤ × (ℤ × ℤ) × Ms.
     (hy : y ∈ Ms.predOfMode S hA Δ h c) : y ∈ Ms.alive (ancAt Gd c.2.1 (c.1 - 4 * S.K)) := by
   rw [Ms.predOfMode_eq S hA Δ h hm] at hy
   obtain ⟨z, -, rfl⟩ := Finset.mem_map.mp hy
-  exact z.2
+  exact z.property
 
 /-- Blueprint `eq:representative-separation` at a path point for the representatives of
 `attempt_representatives3`: different representatives on mode nodes whose pre-cells contain `x*`
@@ -1033,8 +1035,8 @@ theorem role_label_separation3 (Nd : Finset (ℤ × (ℤ × ℤ) × Ms.Md))
         (Ms.blockComps S hA c.1 c.2.1).F h ⟨c.2.2, halive c hc⟩)
     (rep : ℤ × (ℤ × ℤ) × Ms.Md → Ms.Md) (hrep : ∀ c, rep c ∈ Ms.predOfMode S hA Δ h c)
     (hsepF : ∀ c c', nodeLt3 (Gd := Gd) Ms Nd c c' → rep c ≠ rep c' →
-      ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.1 ∈ Ms.predOfMode S hA Δ h c →
-        z'.1 ∈ Ms.predOfMode S hA Δ h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z')
+      ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.val ∈ Ms.predOfMode S hA Δ h c →
+        z'.val ∈ Ms.predOfMode S hA Δ h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z')
     (hΛ : 8 * Ms.Λ ≤ S.Ξ) {xs : ℝ} (hxs : ∀ c ∈ Nd, xs ∈ dyadicGridCell Gd c.2.1.1 c.2.1.2)
     {c c' : ℤ × (ℤ × ℤ) × Ms.Md} (hc : c ∈ Nd) (hc' : c' ∈ Nd) (hne : rep c ≠ rep c')
     (n : Fin Ms.zc.dim → ℤ) (hn : ∀ i, |(n i : ℝ)| ≤ S.Eh h) {rI rI' : ℝ}
@@ -1272,20 +1274,21 @@ theorem actualCell_inner_le {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K
     (hδ : 0 < Ms.δc) (hΛ : 16 * Ms.Λ ≤ S.Ξ) (hΞ : 0 < S.Ξ) (hQ0 : 0 < S.Q0) (Kf : ℕ)
     (hbox : (S.Q0 : ℝ) * 2 ^ (Kf + 1) ≤ S.Eh 0) {z z' : Ms.alive (ancAt Gd J (b - 4 * S.K))}
     (hzF : z ∉ (Ms.blockComps S hA b J).F 0 z') :
-    ‖inner ℂ (Ms.cellMode I z'.1) (Ms.cellMode I z.1)‖ ≤
+    ‖inner ℂ (Ms.cellMode I z'.val) (Ms.cellMode I z.val)‖ ≤
       pairConst Ms.zc.dim Ms.δc (S.Ξ / 2) Kf * dyadicGridLength Gd I.1 := by
   have hK : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
-  have hΛ0 : 0 ≤ Ms.Λ := le_trans (by positivity) (Ms.lam_le z.1)
+  have hΛ0 : 0 ≤ Ms.Λ := le_trans (by positivity) (Ms.lam_le z.val)
   have hI := dyadicGridLength_pos Gd I.1
   have hIr : dyadicGridLength Gd (b + S.K) ≤ dyadicGridLength Gd I.1 :=
     (dyadicGridLength_strictAnti Gd).antitone hIt
   have hU : dyadicGridCell Gd I.1 I.2 ⊆ dyadicGridCell Gd (ancAt Gd J (b - 4 * S.K)).1
       (ancAt Gd J (b - 4 * S.K)).2 := hIJ.trans (subset_ancAt Gd J (by rw [hJ]; omega))
-  have hz' : z'.1 ≠ z.1 := fun h => hzF (by
+  have hz' : z'.val ≠ z.val := fun h => hzF (by
     rw [show z = z' from Subtype.ext h.symm]
     exact (Ms.blockComps S hA b J).E_le_F 0 z' ((Ms.blockComps S hA b J).E_self 0 z'))
   refine Ms.cellMode_inner_le_of_sep S hδ (by linarith) (by linarith) hQ0 Kf hbox
-    (hU.trans ((Ms.mem_alive).mp z'.2)) (hU.trans ((Ms.mem_alive).mp z.2)) hz' (fun n hn => ?_)
+    (hU.trans ((Ms.mem_alive).mp z'.property)) (hU.trans ((Ms.mem_alive).mp z.property)) hz'
+        (fun n hn => ?_)
   have hsep := Ms.alive_representative_separation S hA hJ (by linarith) hzF n hn hIr hIr
   have hxI : dyadicGridLeft Gd I.1 I.2 ∈ Set.Icc (dyadicGridLeft Gd I.1 I.2)
       (dyadicGridLeft Gd I.1 I.2 + dyadicGridLength Gd I.1) := ⟨le_rfl, by linarith⟩
@@ -1309,7 +1312,7 @@ noncomputable def minComps (b : ℤ) (J : ℤ × ℤ) (h : ℕ)
 
 theorem mem_compModes {b : ℤ} {J : ℤ × ℤ} {h : ℕ} {x : Ms.alive (ancAt Gd J (b - 4 * S.K))}
     {m : Ms.Md} :
-    m ∈ Ms.compModes S hA b J h x ↔ ∃ y ∈ (Ms.blockComps S hA b J).F h x, y.1 = m := by
+    m ∈ Ms.compModes S hA b J h x ↔ ∃ y ∈ (Ms.blockComps S hA b J).F h x, y.val = m := by
   unfold compModes
   simp only [Finset.mem_map, Function.Embedding.coeFn_mk]
 
@@ -1318,7 +1321,7 @@ theorem compModes_subset_alive (b : ℤ) (J : ℤ × ℤ) (h : ℕ)
     Ms.compModes S hA b J h x ⊆ Ms.alive (ancAt Gd J (b - 4 * S.K)) := by
   intro m hm
   obtain ⟨y, -, rfl⟩ := (Ms.mem_compModes S hA).mp hm
-  exact y.2
+  exact y.property
 
 /-- Two CURRENT components at one height are equal or disjoint. -/
 theorem comp_eq_or_disjoint (b : ℤ) (J : ℤ × ℤ) (h : ℕ)
@@ -1391,7 +1394,7 @@ theorem minComps_subset_alive {b : ℤ} {J : ℤ × ℤ} {h : ℕ}
   obtain ⟨y, -, rfl⟩ := (Ms.mem_minComps S hA).mp hD
   intro m hm
   obtain ⟨a, -, rfl⟩ := Finset.mem_map.mp hm
-  exact a.2
+  exact a.property
 
 end ModeSystem
 
@@ -1541,7 +1544,7 @@ theorem size_comparison {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K)
   -- pairings of modes in different minimal CURRENT components
   have! hpairA : ∀ a a' : Ms.alive (ancAt Gd J (b - 4 * S.K)),
       a' ∉ (Ms.blockComps S hA b J).F 0 a →
-      ‖inner ℂ (Ms.cellMode I a.1) (Ms.cellMode I a'.1)‖ ≤ η * dyadicGridLength Gd I.1 :=
+      ‖inner ℂ (Ms.cellMode I a.val) (Ms.cellMode I a'.val)‖ ≤ η * dyadicGridLength Gd I.1 :=
     fun a a' h0 => by
       rw [hηe]; exact Ms.actualCell_inner_le S hA hJ hIJ hIt hδ hΛ16 hΞ hQ0 Kf hbox h0
   -- the projected frozen evaluation on `I`
@@ -1739,7 +1742,7 @@ theorem side_comparison {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K)
     · rintro ⟨F, hF, hmF⟩
       obtain ⟨y, -, rfl⟩ := Finset.mem_image.mp hF
       obtain ⟨a, -, rfl⟩ := Finset.mem_map.mp hmF
-      exact a.2
+      exact a.property
     · intro hm
       refine ⟨_, Finset.mem_image_of_mem _ (Finset.mem_univ ⟨m, hm⟩), Finset.mem_map.mpr
         ⟨⟨m, hm⟩, (Ms.blockComps S hA b J).E_le_F h _ ((Ms.blockComps S hA b J).E_self h _), rfl⟩⟩
@@ -1764,7 +1767,7 @@ theorem side_comparison {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K)
       obtain ⟨y, -, rfl⟩ := Finset.mem_image.mp hF
       intro m hm
       obtain ⟨a, -, rfl⟩ := Finset.mem_map.mp hm
-      exact a.2
+      exact a.property
     have! hsub : F.filter (fun m => ¬ Ms.IsCoreAt S hA SP b J m) ⊆
         Ms.alive (ancAt Gd J (b - 4 * S.K)) := (Finset.filter_subset _ _).trans hFal
     have! hc1 : ((F.filter (fun m => ¬ Ms.IsCoreAt S hA SP b J m)).card : ℝ) ≤ S.Dstar :=
@@ -1799,7 +1802,7 @@ theorem sum_sideEvents_eq {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 ≤ b + S.K) {M :
   · rintro ⟨E, hE, hmE⟩
     obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hE
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hmE
-    refine ⟨y.2, fun ⟨hm, hcore⟩ => ?_⟩
+    refine ⟨y.property, fun ⟨hm, hcore⟩ => ?_⟩
     have hx' : ¬ (Ms.blockComps S hA b J).Core SP.Δ (Ms.goodP S SP b) SP.Jst SP.δs x := by
       unfold sideModes at hx
       exact (Finset.mem_filter.mp hx).2
@@ -1828,7 +1831,7 @@ theorem restrict_blockSide_actual {b : ℤ} {cells : Finset (ℤ × ℤ)}
     rw [Function.onFun, Set.disjoint_iff_inter_eq_empty]
     by_contra hov
     exact hne (dyadicGridCell_eq_of_meet Gd ((hdepth J hJ).trans (hdepth J' hJ').symm)
-      (Set.nonempty_iff_ne_empty.mpr hov))
+      (Set.ne_empty_iff_nonempty.mp hov))
   have h1 : columnL2Restriction (dyadicGridCell Gd I.1 I.2) (dyadicGridCell_measurable Gd I.1 I.2)
         (Ms.blockSide S hA SP b cells c) =
       columnL2Restriction (dyadicGridCell Gd I.1 I.2) (dyadicGridCell_measurable Gd I.1 I.2)
@@ -1951,7 +1954,7 @@ theorem comp_cross_sep (Nd : Finset (ℤ × (ℤ × ℤ) × Ms.Md))
       Ms.predOfMode S hA Δ h c ⊆ Ms.predOfMode S hA Δ h c' → rep c' = rep c)
     {c c' : ℤ × (ℤ × ℤ) × Ms.Md} (hcc' : nodeLt3 (Gd := Gd) Ms Nd c c') (hne : rep c ≠ rep c')
     (z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)))
-    (hz : z.1 ∈ ((Ms.blockComps S hA c.1 c.2.1).F h ⟨c.2.2, halive c hcc'.1⟩).map
+    (hz : z.val ∈ ((Ms.blockComps S hA c.1 c.2.1).F h ⟨c.2.2, halive c hcc'.1⟩).map
       ⟨Subtype.val, Subtype.val_injective⟩)
     (hz' : z' ∈ (Ms.blockComps S hA c'.1 c'.2.1).F h ⟨c'.2.2, halive c' hcc'.2.1⟩) :
     z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z' := by
@@ -2130,8 +2133,8 @@ theorem alive_sep_at_cell {b : ℤ} {J I : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K)
     (hΛ : 8 * Ms.Λ ≤ S.Ξ) {z z' : Ms.alive (ancAt Gd J (b - 4 * S.K))}
     (hzF : z ∉ (Ms.blockComps S hA b J).F 0 z') (n : Fin Ms.zc.dim → ℤ)
     (hn : ∀ i, |(n i : ℝ)| ≤ S.Eh 0) :
-    S.Ξ / 2 / dyadicGridLength Gd I.1 < |Ms.slope z'.1 (dyadicGridLeft Gd I.1 I.2) -
-      Ms.slope z.1 (dyadicGridLeft Gd I.1 I.2) + ∑ i, (n i : ℝ) * (Ms.zc.θ i / S.Q0)| := by
+    S.Ξ / 2 / dyadicGridLength Gd I.1 < |Ms.slope z'.val (dyadicGridLeft Gd I.1 I.2) -
+      Ms.slope z.val (dyadicGridLeft Gd I.1 I.2) + ∑ i, (n i : ℝ) * (Ms.zc.θ i / S.Q0)| := by
   have hI := dyadicGridLength_pos Gd I.1
   have hIr : dyadicGridLength Gd (b + S.K) ≤ dyadicGridLength Gd I.1 :=
     (dyadicGridLength_strictAnti Gd).antitone hIt
@@ -2216,9 +2219,9 @@ theorem firstTops_pair_sep (Nd : Finset (ℤ × (ℤ × ℤ) × Ms.Md))
   -- the separation for modes of the later component against modes in other later components
   have! hsepF : ∀ z z' : Ms.alive (ancAt Gd c.2.1 (c.1 - 4 * S.K)),
       z ∉ (Ms.blockComps S hA c.1 c.2.1).F h z' →
-      z.1 ≠ z'.1 ∧ ∀ n : Fin Ms.zc.dim → ℤ, (∀ i, |(n i : ℝ)| ≤ S.Eh 0) →
-        S.Ξ / 2 / dyadicGridLength Gd I.1 < |Ms.slope z'.1 (dyadicGridLeft Gd I.1 I.2) -
-          Ms.slope z.1 (dyadicGridLeft Gd I.1 I.2) + ∑ i, (n i : ℝ) * (Ms.zc.θ i / S.Q0)| := by
+      z.val ≠ z'.val ∧ ∀ n : Fin Ms.zc.dim → ℤ, (∀ i, |(n i : ℝ)| ≤ S.Eh 0) →
+        S.Ξ / 2 / dyadicGridLength Gd I.1 < |Ms.slope z'.val (dyadicGridLeft Gd I.1 I.2) -
+          Ms.slope z.val (dyadicGridLeft Gd I.1 I.2) + ∑ i, (n i : ℝ) * (Ms.zc.θ i / S.Q0)| := by
     intro z z' hzF
     refine ⟨fun he => hzF ?_, fun n hn => Ms.alive_sep_at_cell S hA (hNd c hc) hIJ (by omega) hΛ
       (fun h0 => hzF ((Ms.blockComps S hA c.1 c.2.1).F_mono 0 h z' (Nat.zero_le _) h0)) n hn⟩
@@ -2244,14 +2247,16 @@ theorem firstTops_pair_sep (Nd : Finset (ℤ × (ℤ × ℤ) × Ms.Md))
     rw [Ms.nodeComp_eq S hA h (halive c' hc')] at h2
     obtain ⟨y1, hy1, hy1e⟩ := Finset.mem_map.mp h1
     obtain ⟨y2, hy2, hy2e⟩ := Finset.mem_map.mp h2
-    have hy2' : (⟨y2.1, by rw [hbe, hJe]; exact y2.2⟩ : Ms.alive (ancAt Gd c.2.1 (c.1 - 4 * S.K)))
+    have hy2' : (⟨y2.val, by rw [hbe, hJe]; exact y2.property⟩ :
+        Ms.alive (ancAt Gd c.2.1 (c.1 - 4 * S.K)))
         ∈ (Ms.blockComps S hA c.1 c.2.1).F h ⟨c'.2.2, by rw [hbe, hJe]; exact halive c' hc'⟩ := by
       obtain ⟨b1, J1, m1⟩ := c
       obtain ⟨b2, J2, m2⟩ := c'
       simp only at hbe hJe y2 hy2 ⊢
       subst hbe hJe
       exact hy2
-    have! he : (⟨y2.1, by rw [hbe, hJe]; exact y2.2⟩ : Ms.alive (ancAt Gd c.2.1 (c.1 - 4 * S.K))) =
+    have! he : (⟨y2.val, by rw [hbe, hJe]; exact y2.property⟩ :
+        Ms.alive (ancAt Gd c.2.1 (c.1 - 4 * S.K))) =
         y1 := Subtype.ext ((hy2e.trans hreq.symm).trans hy1e.symm)
     rw [he] at hy2'
     apply hd
@@ -2260,7 +2265,7 @@ theorem firstTops_pair_sep (Nd : Finset (ℤ × (ℤ × ℤ) × Ms.Md))
     exact (Ms.blockComps S hA c.1 c.2.1).E_le_F _ _ ((Ms.blockComps S hA c.1 c.2.1).E_self _ _)
   -- every outer mode, transported, is not CURRENT-joined to an inner mode
   have! hkey : ∀ m ∈ Ms.nodeComp S hA h c, ∀ m' ∈ Ms.nodeComp S hA h c',
-      ∃ (z z' : Ms.alive (ancAt Gd c.2.1 (c.1 - 4 * S.K))), z'.1 = m ∧ z.1 = m' ∧
+      ∃ (z z' : Ms.alive (ancAt Gd c.2.1 (c.1 - 4 * S.K))), z'.val = m ∧ z.val = m' ∧
         z ∉ (Ms.blockComps S hA c.1 c.2.1).F h z' := by
     intro m hm m' hm'
     rw [Ms.nodeComp_eq S hA h (halive c hc)] at hm
@@ -2332,8 +2337,8 @@ structure RepClass (Δ h : ℕ) where
   hinh : ∀ c c', nodeLt3 (Gd := Gd) Ms Nd c c' →
     Ms.predOfMode S hA Δ h c ⊆ Ms.predOfMode S hA Δ h c' → rep c' = rep c
   hsepP : ∀ c c', nodeLt3 (Gd := Gd) Ms Nd c c' → rep c ≠ rep c' →
-    ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.1 ∈ Ms.predOfMode S hA Δ h c →
-      z'.1 ∈ Ms.predOfMode S hA Δ h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z'
+    ∀ z z' : Ms.alive (ancAt Gd c'.2.1 (c'.1 - 4 * S.K)), z.val ∈ Ms.predOfMode S hA Δ h c →
+      z'.val ∈ Ms.predOfMode S hA Δ h c' → z ∉ (Ms.blockComps S hA c'.1 c'.2.1).F h z'
   hsp : ∀ c ∈ Nd, ∀ c' ∈ Nd, c.1 ≠ c'.1 → c.1 + S.K ≤ c'.1 ∨ c'.1 + S.K ≤ c.1
 
 variable {Ms S hA SP}
@@ -2456,7 +2461,7 @@ theorem RepClass.firstTops_rows {Δ h : ℕ} (R : Ms.RepClass S hA SP Δ h)
     obtain ⟨a, -, rfl⟩ := Finset.mem_map.mp hm
     have! hJU := subset_ancAt Gd p.2.2.1 (show p.2.1 - 4 * S.K ≤ p.2.2.1.1 by
       rw [R.hNd _ hc]; omega)
-    exact hIJ.trans (hJU.trans ((Ms.mem_alive).mp a.2))
+    exact hIJ.trans (hJU.trans ((Ms.mem_alive).mp a.property))
   · -- overlapping rows
     intro e he e' he' hne hov
     obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp he
@@ -2643,7 +2648,7 @@ theorem RepClass.tops_side {Δ h : ℕ} (R : Ms.RepClass S hA SP Δ h)
         rw [Function.onFun, Set.disjoint_iff_inter_eq_empty]
         by_contra hov
         exact hne (dyadicGridCell_eq_of_meet Gd ((hΦ k hk).2.trans (hΦ k' hk').2.symm)
-          (Set.nonempty_iff_ne_empty.mpr hov))
+          (Set.ne_empty_iff_nonempty.mp hov))
     · obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hbd
       exact hkey k hk
   have! hg0 : ∀ k, 0 ≤ g k := fun k => sq_nonneg _
@@ -2821,7 +2826,7 @@ inside retained pre-cells of blocks in `Bs`. -/
 theorem tops_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hne : A.cells.Nonempty) (hanc : A.AncClosed)
     {ι : Type*} [Fintype ι] (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k : ℕ)
     (hcol : ∀ G, (grp G).1 = k) (j : ℕ) (hPH : fp.bbase j + fp.P ≤ fp.Hmax)
@@ -3154,7 +3159,7 @@ retained first top above its use (`card_reps_le_firstTops`). -/
 theorem first_top_count (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hne : A.cells.Nonempty) (hanc : A.AncClosed)
     {ι : Type*} [Fintype ι] (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k : ℕ)
     (hcol : ∀ G, (grp G).1 = k) (j : ℕ) (hPH : fp.bbase j + fp.P ≤ fp.Hmax)
@@ -3442,18 +3447,18 @@ noncomputable def succModes (SP : SideParams) (b : ℤ) (J : ℤ × ℤ) (h : �
       (Ms.blockComps S hA b J).Core SP.Δ (Ms.goodP S SP b) SP.Jst SP.δs y ∧
         (Ms.blockComps S hA b J).Good SP.Δ (Ms.goodP S SP b) h y) ∧
     ∀ y ∈ (Ms.blockComps S hA b J).F h x,
-      (Ms.blockComps S hA b J).Good SP.Δ (Ms.goodP S SP b) h y → Ms.modeIdx x.1 ≤ Ms.modeIdx y.1
+      (Ms.blockComps S hA b J).Good SP.Δ (Ms.goodP S SP b) h y → Ms.modeIdx x.val ≤ Ms.modeIdx y.val
 
 open Classical in
 /-- The nodes `(b, J, m)` of the successful components over a set `P` of pairs (block, pre-cell). -/
 noncomputable def succNodes (SP : SideParams) (P : Finset (ℤ × (ℤ × ℤ))) (h : ℕ) :
     Finset (ℤ × (ℤ × ℤ) × Ms.Md) :=
-  P.biUnion fun bJ => (Ms.succModes S hA SP bJ.1 bJ.2 h).image fun x => (bJ.1, bJ.2, x.1)
+  P.biUnion fun bJ => (Ms.succModes S hA SP bJ.1 bJ.2 h).image fun x => (bJ.1, bJ.2, x.val)
 
 theorem mem_succNodes {SP : SideParams} {P : Finset (ℤ × (ℤ × ℤ))} {h : ℕ}
     {c : ℤ × (ℤ × ℤ) × Ms.Md} :
     c ∈ Ms.succNodes S hA SP P h ↔
-      ∃ bJ ∈ P, ∃ x ∈ Ms.succModes S hA SP bJ.1 bJ.2 h, c = (bJ.1, bJ.2, x.1) := by
+      ∃ bJ ∈ P, ∃ x ∈ Ms.succModes S hA SP bJ.1 bJ.2 h, c = (bJ.1, bJ.2, x.val) := by
   classical
   unfold succNodes
   simp only [Finset.mem_biUnion, Finset.mem_image]
@@ -3479,7 +3484,7 @@ theorem succNodes_props (SP : SideParams) (P : Finset (ℤ × (ℤ × ℤ)))
       c.2.2 ∈ Ms.alive (ancAt Gd c.2.1 (c.1 - 4 * S.K)) := by
     intro c hc
     obtain ⟨bJ, -, x, -, rfl⟩ := (Ms.mem_succNodes S hA).mp hc
-    exact x.2
+    exact x.property
   refine ⟨halive, ?_, ?_, ?_⟩
   · intro c hc
     obtain ⟨bJ, hbJ, x, -, rfl⟩ := (Ms.mem_succNodes S hA).mp hc
@@ -3502,7 +3507,7 @@ theorem succNodes_props (SP : SideParams) (P : Finset (ℤ × (ℤ × ℤ)))
     have i1 := hxmin x' hmem' hx'g
     have i2 := hx'min x (by
       rw [hF]; exact (Ms.blockComps S hA b J).E_le_F _ _ ((Ms.blockComps S hA b J).E_self _ _)) hxg
-    have! he : x.1 = x'.1 := Ms.modeIdx_injective (le_antisymm i1 i2)
+    have! he : x.val = x'.val := Ms.modeIdx_injective (le_antisymm i1 i2)
     exact hne (by rw [he])
 
 end ModeSystem
@@ -3576,7 +3581,7 @@ of height, type and threshold. The schedule hypotheses are those of `linear_ener
 theorem first_top_count_main (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hne : A.cells.Nonempty) (hanc : A.AncClosed)
     {ι : Type*} [Fintype ι] (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k : ℕ)
     (hcol : ∀ G, (grp G).1 = k) {j : ℕ} (hj : j ≤ 4) (hPH : fp.bbase j + fp.P ≤ fp.Hmax)

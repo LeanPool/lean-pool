@@ -25,9 +25,9 @@ namespace ApollonianSuperharmonic
 
 theorem P4261T2DiamondBoundary
     (K : DiamondParameter) (C : BandCircle)
-    (hC : DiamondRecursiveQuadruple K 0 = C.1.1)
+    (hC : DiamondRecursiveQuadruple K 0 = C.val.val)
     (i : Fin 3) (T U : ProtoTile) (h k : PartialOdometer)
-    (hh : TileOdometer C.1.1 T h) (hk : TileOdometer C.1.1 U k)
+    (hh : TileOdometer C.val.val T h) (hk : TileOdometer C.val.val U k)
     (p r : Real × Real)
     (hp : PartialOdometerSlope h = some p) (hr : PartialOdometerSlope k = some r)
     (hc : TileCentroid U - TileCentroid T =
@@ -61,15 +61,15 @@ theorem P4261T2DiamondBoundary
     simp only [PartialOdometerAffineTranslate, PartialOdometer.mk.injEq]
     exact ⟨hh, vv⟩
   obtain ⟨u, ⟨hcells, hanchor, a, b, hdom, hval⟩, _⟩ :=
-    TileOdometerTranslationUniqueness C.1.1 T (DiamondTile K.1) h H C.2 hh
+    TileOdometerTranslationUniqueness C.val.val T (DiamondTile K.val) h H C.property hh
       (by simpa only [hC] using hH)
   obtain ⟨u', ⟨hcells', hanchor', a', b', hdom', hval'⟩, _⟩ :=
-    TileOdometerTranslationUniqueness C.1.1 U (DiamondTile K.1) k H C.2 hk
+    TileOdometerTranslationUniqueness C.val.val U (DiamondTile K.val) k H C.property hk
       (by simpa only [hC] using hH)
   have hcentT := (ProtoTileObservableExtensionality T _ hcells hanchor).2.2.2.2
   have hcentU := (ProtoTileObservableExtensionality U _ hcells' hanchor').2.2.2.2
-  rw [(TileTranslationFormulas (DiamondTile K.1) u).2.2.2.2.1] at hcentT
-  rw [(TileTranslationFormulas (DiamondTile K.1) u').2.2.2.2.1] at hcentU
+  rw [(TileTranslationFormulas (DiamondTile K.val) u).2.2.2.2.1] at hcentT
+  rw [(TileTranslationFormulas (DiamondTile K.val) u').2.2.2.2.1] at hcentU
   let d := BandVectors.1 (DiamondRecursiveQuadruple K i.succ) (DiamondRecursiveQuadruple K 0)
   let A := BandVectors.2 (DiamondRecursiveQuadruple K i.succ) (DiamondRecursiveQuadruple K 0)
   have hshift : u' - u = d := by
@@ -83,13 +83,13 @@ theorem P4261T2DiamondBoundary
     · have he : (u'.im : Real) - (u.im : Real) = (d.im : Real) := by
         simpa [d, GaussianRealPoint] using hc1
       exact_mod_cast he
-  have hpeq : p = ((K.1 : Real) / 2 + (a.re : Real),
-      -((K.1 : Real) / 2) + (a.im : Real)) := by
+  have hpeq : p = ((K.val : Real) / 2 + (a.re : Real),
+      -((K.val : Real) / 2) + (a.im : Real)) := by
     have hf := congrArg PartialOdometerSlope (affine_eq h H u a b hdom hval)
     rw [hp, (PartialOdometerAffineTranslateFormulas H u a b).2.2.2.2.2, hslopeH] at hf
     exact Option.some.inj hf
-  have hreq : r = ((K.1 : Real) / 2 + (a'.re : Real),
-      -((K.1 : Real) / 2) + (a'.im : Real)) := by
+  have hreq : r = ((K.val : Real) / 2 + (a'.re : Real),
+      -((K.val : Real) / 2) + (a'.im : Real)) := by
     have hf := congrArg PartialOdometerSlope (affine_eq k H u' a' b' hdom' hval')
     rw [hr, (PartialOdometerAffineTranslateFormulas H u' a' b').2.2.2.2.2, hslopeH] at hf
     exact Option.some.inj hf
@@ -97,24 +97,24 @@ theorem P4261T2DiamondBoundary
     have he := congrArg Prod.fst hs
     rw [hpeq, hreq] at he
     have he' : (a'.re : Real) - (a.re : Real) = (A.re : Real) := by
-      change ((K.1 : Real) / 2 + (a'.re : Real)) -
-        ((K.1 : Real) / 2 + (a.re : Real)) = (A.re : Real) at he
+      change ((K.val : Real) / 2 + (a'.re : Real)) -
+        ((K.val : Real) / 2 + (a.re : Real)) = (A.re : Real) at he
       linarith
     exact_mod_cast (show (a'.re : Real) = (a.re : Real) + (A.re : Real) by linarith)
   have haim : a'.im = a.im + A.im := by
     have he := congrArg Prod.snd hs
     rw [hpeq, hreq] at he
     have he' : (a'.im : Real) - (a.im : Real) = (A.im : Real) := by
-      change (-((K.1 : Real) / 2) + (a'.im : Real)) -
-        (-((K.1 : Real) / 2) + (a.im : Real)) = (A.im : Real) at he
+      change (-((K.val : Real) / 2) + (a'.im : Real)) -
+        (-((K.val : Real) / 2) + (a.im : Real)) = (A.im : Real) at he
       linarith
     exact_mod_cast (show (a'.im : Real) = (a.im : Real) + (A.im : Real) by linarith)
-  let c : Int := ![(K.1 : Int) * (K.1 + 1) / 2,
-    -((K.1 : Int) * (K.1 + 1) / 2), -((K.1 : Int) * (K.1 - 2))] i
+  let c : Int := ![(K.val : Int) * (K.val + 1) / 2,
+    -((K.val : Int) * (K.val + 1) / 2), -((K.val : Int) * (K.val - 2))] i
   have hcocycle : ∀ z, DiamondOdometer K (z + d) = DiamondOdometer K z +
       A.re * z.re + A.im * z.im + c := by
     have hG := (Classical.choose_spec (DiamondOdometerExistsUnique K)).1
-    change (∀ z, DiamondOdometer K (z + ⟨0, -(2 * K.1 : Int)⟩) = _) ∧ _ at hG
+    change (∀ z, DiamondOdometer K (z + ⟨0, -(2 * K.val : Int)⟩) = _) ∧ _ at hG
     obtain ⟨_, _, hv1, hv2, hv3, ha1, ha2, ha3, _⟩ := DiamondCoordinateConfiguration K
     intro z
     fin_cases i

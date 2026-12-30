@@ -52,16 +52,17 @@ def light (r : Dance G A) : Dance G (e.lit r) := r.sub (e.lit_stable r)
 
 open scoped Classical in
 lemma bright (x : e.lit r) : e.light r e.z x = x :=
-  Subtype.ext ((e.mem_lit _).mp x.2)
+  Subtype.ext ((e.mem_lit _).mp x.property)
 
 open scoped Classical in
 lemma light_size (r : Dance G A) :
     logSize (e.light r).still = logSize r.still := by
   let f : (e.light r).still → r.still := fun x ↦ ⟨x.val.val,
-    fun g h ↦ congrArg (e.lit r).subtype (x.2 g h)⟩
+    fun g h ↦ congrArg (e.lit r).subtype (x.property g h)⟩
   have bij : Bijective f :=
     ⟨fun _ _ h ↦ Subtype.ext (Subtype.ext (congrArg r.still.subtype h)),
-      fun x ↦ ⟨⟨⟨x.val,fun g _ ↦ still_mem.mp x.2 g⟩,fun g h ↦ Subtype.ext (x.2 g h)⟩,rfl⟩⟩
+      fun x ↦ ⟨⟨⟨x.val,fun g _ ↦ still_mem.mp x.property g⟩,fun g h ↦ Subtype.ext
+          (x.property g h)⟩,rfl⟩⟩
   rw [logSize,logSize,Nat.card_congr (.ofBijective _ bij)]
 
 open scoped Classical in
@@ -72,7 +73,7 @@ lemma lit_cop : Nat.Coprime (Nat.card (Subgroup.zpowers e.z)) p := by
 open scoped Classical in
 /-- The map between `z`-fixed subgroups induced by an equivariant map. -/
 def litMap (u : r.Sync s i) : e.lit r →+ e.lit s :=
-  (i.comp (e.lit r).subtype).codRestrict _ (fun x ↦ u.map_fixed x.2)
+  (i.comp (e.lit r).subtype).codRestrict _ (fun x ↦ u.map_fixed x.property)
 
 open scoped Classical in
 lemma light_map (u : r.Sync s i) :
@@ -86,12 +87,12 @@ lemma light_cost [Finite G] (h : Short r s t i j) (pale : Pale p C) :
   right := e.light_map _
   inj _ _ eq := Subtype.ext (h.inj (congrArg (e.lit s).subtype eq))
   surj x := by
-    obtain ⟨b,hb,y⟩ := h.right.reach_fixed _ e.lit_cop x.2 (pale.kills _) (h.surj _)
+    obtain ⟨b,hb,y⟩ := h.right.reach_fixed _ e.lit_cop x.property (pale.kills _) (h.surj _)
     exact ⟨⟨_,hb⟩,Subtype.ext y⟩
   exact b :=
     ⟨fun eq ↦ by
       obtain ⟨x,hx⟩ := (h.exact _).mp (congrArg (e.lit t).subtype eq)
-      exact ⟨⟨_,(h.left.fixed_iff h.inj _ _).mp (hx.symm ▸ b.2)⟩,Subtype.ext hx⟩,
+      exact ⟨⟨_,(h.left.fixed_iff h.inj _ _).mp (hx.symm ▸ b.property)⟩,Subtype.ext hx⟩,
       by rintro ⟨a,rfl⟩; exact Subtype.ext (h.vanish _)⟩
 
 open scoped Classical in
@@ -110,9 +111,9 @@ lemma light_airy [Finite G] {Q : Subgroup G}
       rw [r.sweep_apply U,r.sweep_apply U,map_sum]
       refine Finset.sum_congr rfl fun g _ ↦ (r.central_sweep Q (z := g.val) ?_ a).symm
       intro k _
-      obtain ⟨i,hi⟩ := g.2
+      obtain ⟨i,hi⟩ := g.property
       exact hi ▸ (e.central k).zpow_left i
-    exact cx.trans (ha.symm ▸ r.sweep_card U x.2)
+    exact cx.trans (ha.symm ▸ r.sweep_card U x.property)
   · rw [(pale.sub _).kills]
     exact zero_mem _
 
@@ -194,7 +195,7 @@ lemma Lucid.shadow_airy {e : Eye p G} (l : e.Lucid r Q)
     change (r.sweep Q) (e.blot r a) = _
     rw [← (e.blot_sync r).map_sweep,ha,e.blot_eq (e.blot_dusk _)]
     change _ • (e.blot r x.val) = _
-    rw [e.blot_eq x.2,mul_smul]; rfl
+    rw [e.blot_eq x.property,mul_smul]; rfl
   · rw [(h.sub _).kills]; exact zero_mem _
 
 open scoped Classical in
@@ -208,7 +209,7 @@ lemma Lucid.duet {e : Eye p G} (neg : ∀ x, r e.z x = -x)
     rw [mem_lit,duet_fix]
     intro x
     rw [neg,map_neg]
-    exact ((e.dusk_mem _).mp (f x).2).symm
+    exact ((e.dusk_mem _).mp (f x).property).symm
   have u : (r.duet (e.shadow s)).Sync (e.light (r.duet s)) (k.codRestrict _ image) :=
     fun g f ↦ Subtype.ext (wk g f)
   refine ((l.shadow_airy h).duet_right ord (h.sub _) r).push u ⟨?_,?_⟩
@@ -268,7 +269,7 @@ lemma Lucid.kernel {e : Eye p G} (l : e.Lucid r Q)
   obtain ⟨y,hy⟩ := l _ (u.in_ker.map_fixed hx)
   obtain ⟨a,ha⟩ := v (i y) (by
     rw [← u.map_sweep,hy,e.blot_map u,
-      show i (i.ker.subtype x) = 0 from x.2,map_zero])
+      show i (i.ker.subtype x) = 0 from x.property,map_zero])
   obtain ⟨b,hb⟩ := (QuotientAddGroup.eq_zero_iff (N := i.range) (e.blot s a)).mp
     ((e.blot_map u.out _).trans (off _))
   have hk : e.blot r (e.blot r y) - r.delta g b ∈ i.ker := by

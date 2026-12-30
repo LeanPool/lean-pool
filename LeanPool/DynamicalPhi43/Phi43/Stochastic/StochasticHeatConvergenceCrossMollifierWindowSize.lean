@@ -76,7 +76,7 @@ private theorem window_even_moment_bound
     rw [eDist_eq_eNorm_sub, ← toHolderBesov_sub, enorm_toHolderBesov]
   have hZcont (ω : Ω) : Continuous (Z · ω) := by
     exact (toHolderBesov_lipschitzWith η).continuous.comp
-      ((X ω).continuous.comp ((continuous_const.mul continuous_subtype_val).sub continuous_const))
+      ((X ω).continuous.comp ((continuous_const.mul continuous_subtypeVal).sub continuous_const))
   have hZmeas (u v : UnitInterval) : AEMeasurable (fun ω => edist (Z u ω) (Z v ω)) P := by
     simp_rw [hedist]
     exact ((continuous_holderBesovENorm_negative η).measurable.comp (hdiffm u v)).aemeasurable

@@ -28,7 +28,7 @@ theorem existsUnique_brownianIntegralL2
     ∃! I : (elementaryIntegralDomain ℱ T P) →L[ℝ] Lp ℝ 2 P,
       ∀ (H : PredictableElementary ℱ T P)
         (f : elementaryIntegralDomain ℱ T P),
-        (∀ᵐ z ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2) →
+        (∀ᵐ z ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2) →
         (I f : Ω → ℝ) =ᵐ[P] H.brownianSum B i u :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
 by exact PathLaws.existsUnique_brownianIntegralL2_provider hB i u

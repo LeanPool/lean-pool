@@ -191,15 +191,11 @@ private theorem cubeSobolevEmbedding_fourthPowerBound :
   · push_cast; ring
 
 /-- **Cube Sobolev embedding.**  Full statement. -/
-theorem cubeSobolevEmbedding {d : ℕ} (hd : 3 ≤ d) :
-    ∃ C : ℝ≥0, 0 < C ∧
+theorem cubeSobolevEmbedding {d : ℕ} (hd : 3 ≤ d) : ∃ C : ℝ≥0, 0 < C ∧
       ∀ (z : Vec d) (L : ℝ), 0 < L → ∀ u : H1Function (axisCube z L),
-        eLpNorm u.toFun (twoStar d) (volumeMeasureOn (axisCube z L))
-          ≤ (C : ℝ≥0∞) *
-              ((∑ i : Fin d,
+        eLpNorm u.toFun (twoStar d) (volumeMeasureOn (axisCube z L)) ≤ (C : ℝ≥0∞) * ((∑ i : Fin d,
                     eLpNorm (fun x => u.grad x i) 2 (volumeMeasureOn (axisCube z L)))
-                + ENNReal.ofReal L⁻¹
-                    * eLpNorm u.toFun 2 (volumeMeasureOn (axisCube z L))) := by
+                + ENNReal.ofReal L⁻¹ * eLpNorm u.toFun 2 (volumeMeasureOn (axisCube z L))) := by
   obtain ⟨m, rfl⟩ : ∃ m, d = m + 1 := ⟨d - 1, by omega⟩
   have hd3 : 3 ≤ m + 1 := hd
   set Cgns : ℝ≥0∞ := (SNormLESNormFDerivOfEqConst ℝ (volume : Measure (Vec (m + 1))) 2 : ℝ≥0∞)
@@ -336,8 +332,7 @@ theorem cubeSobolevEmbedding {d : ℕ} (hd : 3 ≤ d) :
     exact ⟨by have := this.1; linarith [hlt k], by have := this.2; linarith [hlt k]⟩
   -- L1 : restrict to the base cube where χ = 1 and Eu = u
   have hwu : (fun x => χ x * Eu.toFun x) =ᵐ[volume.restrict (Box z hi)] u.toFun := by
-    filter_upwards [ae_restrict_mem (isOpen_Box z hi).measurableSet, Ext.toFun_ae]
-      with x hxU hEux
+    filter_upwards [ae_restrict_mem (isOpen_Box z hi).measurableSet, Ext.toFun_ae] with x hxU hEux
     rw [hχ_one x hxU, one_mul, hEux]
   have hL1 : eLpNorm u.toFun (twoStar (m + 1)) (volume.restrict (Box z hi))
       ≤ eLpNorm w.toFun (twoStar (m + 1)) (volume.restrict (Box3 z hi)) := by

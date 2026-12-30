@@ -103,7 +103,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg' {f : F} (hf : f �
   obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
   rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
     zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+  exact mul_mem (u : v.toValuationSubring).property (pow_mem (π : v.toValuationSubring).property _)
 
 p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg'"
 end SinglePlace
@@ -127,7 +127,7 @@ theorem rowMain (w : Place K F') (v : Place K F)
   have hπF : (π : F) ≠ 0 := by
     simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hπF' : algebraMap F F' (π : F) ≠ 0 := by simpa using hπF
-  have he0 : 0 ≤ w.ord (algebraMap F F' (π : F)) := w.ord_nonneg_of_mem' (hmem π.2)
+  have he0 : 0 ≤ w.ord (algebraMap F F' (π : F)) := w.ord_nonneg_of_mem' (hmem π.property)
   have hepos : 0 < w.ord (algebraMap F F' (π : F)) := by
     rcases eq_or_lt_of_le he0 with h0 | h
     · exfalso
@@ -142,9 +142,9 @@ theorem rowMain (w : Place K F') (v : Place K F)
       w.ord (algebraMap F F' ((u : v.toValuationSubring) : F)) = 0 := by
     intro u
     have h1 : 0 ≤ w.ord (algebraMap F F' ((u : v.toValuationSubring) : F)) :=
-      w.ord_nonneg_of_mem' (hmem (u : v.toValuationSubring).2)
+      w.ord_nonneg_of_mem' (hmem (u : v.toValuationSubring).property)
     have h2 : 0 ≤ w.ord (algebraMap F F' ((↑(u⁻¹) : v.toValuationSubring) : F)) :=
-      w.ord_nonneg_of_mem' (hmem (↑(u⁻¹) : v.toValuationSubring).2)
+      w.ord_nonneg_of_mem' (hmem (↑(u⁻¹) : v.toValuationSubring).property)
     have hu0 : ((u : v.toValuationSubring) : F) ≠ 0 := by
       simp [ne_eq, ZeroMemClass.coe_eq_zero]
     have hu0' : ((↑(u⁻¹) : v.toValuationSubring) : F) ≠ 0 := by

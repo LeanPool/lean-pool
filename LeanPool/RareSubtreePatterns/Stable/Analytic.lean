@@ -11,6 +11,8 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import Mathlib.MeasureTheory.Integral.Gamma
 
+import Mathlib.Analysis.Analytic.IsolatedZeros
+
 /-!
 # Analytic helpers for the stable toolbox
 

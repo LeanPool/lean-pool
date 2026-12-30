@@ -123,7 +123,7 @@ private theorem exists_measurableSet_relIndependent_superset
       hA.measurablySeparable (analyticSet_relNbhd hG hA) hAind.disjoint_relNbhd
     exact ⟨u, hum, hAu, hdis.symm⟩
   -- The refinement step, separating A from the neighborhood of the current stage
-  have hstep : ∀ t : T, ∃ t' : T, t'.1 ⊆ t.1 ∧ Disjoint t'.1 (relNbhd G t.1) := by
+  have hstep : ∀ t : T, ∃ t' : T, t'.val ⊆ t.val ∧ Disjoint t'.val (relNbhd G t.val) := by
     rintro ⟨C, hCm, hAC, hCd⟩
     have hdisj : Disjoint A (relNbhd G C) := by
       rw [Set.disjoint_left]
@@ -137,16 +137,16 @@ private theorem exists_measurableSet_relIndependent_superset
       hdis.symm.mono_left inter_subset_left⟩
   -- The tower of stages
   let seq : ℕ → T := fun n => Nat.rec ⟨_, h0.choose_spec⟩ (fun _ t => (hstep t).choose) n
-  have hseq : ∀ n, (seq (n + 1)).1 ⊆ (seq n).1 ∧
-      Disjoint (seq (n + 1)).1 (relNbhd G (seq n).1) :=
+  have hseq : ∀ n, (seq (n + 1)).val ⊆ (seq n).val ∧
+      Disjoint (seq (n + 1)).val (relNbhd G (seq n).val) :=
     fun n => (hstep (seq n)).choose_spec
-  refine ⟨⋂ n, (seq n).1, MeasurableSet.iInter fun n => (seq n).2.1,
-    subset_iInter fun n => (seq n).2.2.1, ?_⟩
+  refine ⟨⋂ n, (seq n).val, MeasurableSet.iInter fun n => (seq n).property.1,
+    subset_iInter fun n => (seq n).property.2.1, ?_⟩
   -- Independence of the intersection
   rintro a ha b hb hab
-  have haB : a ∈ (seq 0).1 := mem_iInter.mp ha 0
-  have hbB : b ∈ (seq 1).1 := mem_iInter.mp hb 1
-  have hbn : b ∈ relNbhd G (seq 0).1 := ⟨a, haB, Or.inr hab⟩
+  have haB : a ∈ (seq 0).val := mem_iInter.mp ha 0
+  have hbB : b ∈ (seq 1).val := mem_iInter.mp hb 1
+  have hbn : b ∈ relNbhd G (seq 0).val := ⟨a, haB, Or.inr hab⟩
   exact Set.disjoint_left.mp (hseq 0).2 hbB hbn
 
 end Separation

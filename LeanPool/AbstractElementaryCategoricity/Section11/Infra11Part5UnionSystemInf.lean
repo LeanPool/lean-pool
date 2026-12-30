@@ -73,13 +73,12 @@ theorem infra_11_5_union_system_inf (K : AbstractElementaryClass.{u})
   classical
   have hLV : ∀ i, (X i).LargeVertices D := fun i t => by
     rw [← D.card_eq]; exact Cardinal.mk_le_of_injective ((P i).copy t).injective
-  have hid := fun i t x => PointedSystemMap.chain_self f hf i t x
   let S : Finset (Fin n) → DirectedSystem K.τ := fun t =>
     { ι := I, nonempty := inferInstance, rel := (· ≤ ·), refl := le_refl,
       trans := fun hij hjk => le_trans hij hjk,
       directed := fun i j => ⟨max i j, le_max_left _ _, le_max_right _ _⟩,
       obj := fun i => (X i).vertex t, map := fun hij => (f hij).onVertex t,
-      map_refl := fun i => Language.Embedding.ext fun x => hid i t x,
+      map_refl := fun i => Language.Embedding.ext (PointedSystemMap.chain_self f hf i t),
       map_trans := fun hij hjk => hf hij hjk t }
   have hlim : ∀ t, ∃ Lm : DirectLimit (S t), IsLimitInClass K Lm := fun t =>
     directLimit_in_class K (S t) (fun i => (X i).inK t) (fun hij => (f hij).onVertex_strong t)
@@ -124,9 +123,7 @@ theorem infra_11_5_union_system_inf (K : AbstractElementaryClass.{u})
     pointMatroid_comap K D hD hls0 _ _ _ _ (c t i) ((X i).inK t) (hVm t) ((P i).copy_strong t)
       (hcopyS t) (hcs t i) (hcopy t i) (hLV i t) (hcard t)
   have hcE : ∀ t i y, y ∈ ((P i).mat hD hls0 (hLV i) t).E → c t i y ∈ (Mt t).E := by
-    intro t i y hy
-    rw [hcomap t i, Matroid.comap_ground_eq] at hy
-    exact hy
+    intro t i y hy; rw [hcomap t i, Matroid.comap_ground_eq] at hy; exact hy
   -- the union pieces
   let piece : ∀ s, s ∈ L → Set (V s).carrier := fun s hs => ⋃ i, c s i '' R i s hs
   have hRcard : ∀ i s (hs : s ∈ L), #(R i s hs) = μ := by
@@ -136,8 +133,7 @@ theorem infra_11_5_union_system_inf (K : AbstractElementaryClass.{u})
       (infra_11_4_piece_relbasis K D hD hls0 (X i) (P i) (hLV i) _ (P i).piece_witnessing s hs),
       (X i).piece_card s hs, (hX i).2 s hs]
   have hpcard : ∀ s (hs : s ∈ L), #(piece s hs) = μ := by
-    intro s hs
-    refine le_antisymm ?_ ?_
+    intro s hs; refine le_antisymm ?_ ?_
     · rcases hsize with hI | hcover
       · refine ((Cardinal.mk_iUnion_le _).trans ?_)
         calc #I * ⨆ i, #(c s i '' R i s hs) ≤ μ * μ := by
@@ -147,25 +143,21 @@ theorem infra_11_5_union_system_inf (K : AbstractElementaryClass.{u})
       · obtain ⟨A, hA, hAcover⟩ := hcover s
         let toV : A → (V s).carrier := fun p => c s p.val.1 p.val.2
         have hsurj : Function.Surjective toV := by
-          intro y
-          obtain ⟨i, x, rfl⟩ := hjoint s y
+          intro y; obtain ⟨i, x, rfl⟩ := hjoint s y
           obtain ⟨p, hp, k, hik, hpk, hEq⟩ := hAcover i x
-          refine ⟨⟨p, hp⟩, ?_⟩
-          dsimp [toV]
+          refine ⟨⟨p, hp⟩, ?_⟩; dsimp [toV]
           calc
             c s p.1 p.2 = c s k ((f hpk).onVertex s p.2) := (hcc s hpk p.2).symm
             _ = c s k ((f hik).onVertex s x) := congrArg (c s k) hEq.symm
             _ = c s i x := hcc s hik x
-        have hVcard : #(V s).carrier ≤ μ :=
-          (Cardinal.mk_le_of_surjective hsurj).trans hA
+        have hVcard : #(V s).carrier ≤ μ := (Cardinal.mk_le_of_surjective hsurj).trans hA
         exact (Cardinal.mk_subtype_le (fun x : (V s).carrier => x ∈ piece s hs)).trans hVcard
     · rw [← hRcard i0 s hs, ← Cardinal.mk_image_eq (c s i0).injective]
       exact Cardinal.mk_le_mk_of_subset (Set.subset_iUnion (fun i => c s i '' R i s hs) i0)
   have hPcs : ∀ t, {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ piece s hs ∧ le s t hst z = y}
       ⊆ (Mt t).E := by
     rintro t _ ⟨s, hs, hst, _, ⟨_, ⟨i, rfl⟩, z, hz, rfl⟩, rfl⟩
-    rw [hle_ap]
-    exact hcE t i _ ((P i).piece_le_mem_E hD hls0 (hLV i) (hR i) hs hst hz)
+    rw [hle_ap]; exact hcE t i _ ((P i).piece_le_mem_E hD hls0 (hLV i) (hR i) hs hst hz)
   let U : GeometricSystem K n L :=
     { admissible := hL
       level := μ
@@ -174,10 +166,9 @@ theorem infra_11_5_union_system_inf (K : AbstractElementaryClass.{u})
       le := fun {s t} hst => le s t hst
       le_strong := fun {s t} hst => hle_strong s t hst
       le_refl := fun s => hext s _ _ fun i x => by
-        change le s s _ (c s i x) = c s i x
-        rw [hle_ap, (X i).le_refl]; rfl
+        change le s s _ (c s i x) = c s i x; rw [hle_ap, (X i).le_refl]; rfl
       le_trans := fun {s t u} hst htu => hext s _ _ fun i x => by
-        change le s u _ (c s i x) = le t u htu (le s t hst (c s i x))
+        change le s u _ (c s i x) = le t u htu (le s t hst (c s i x));
         rw [hle_ap, hle_ap, hle_ap, (X i).le_trans hst htu]; rfl
       indep := fun t => pointIndep D (V t) (copy t)
       inP := fun t => {x | InPointSet D (V t) (copy t) x}
@@ -201,11 +192,9 @@ theorem infra_11_5_union_system_inf (K : AbstractElementaryClass.{u})
       z ∈ R i s hs → c Finset.univ i ((X i).le (Finset.subset_univ s) z) =
         c Finset.univ k ((X k).le (Finset.subset_univ s) ((f hik).onVertex s z)) ∧
         (f hik).onVertex s z ∈ R k s hs := by
-    intro i k hik s hs z hz
-    refine ⟨?_, hRf hik s hs ⟨z, hz, rfl⟩⟩
+    intro i k hik s hs z hz; refine ⟨?_, hRf hik s hs ⟨z, hz, rfl⟩⟩
     have h1 := DFunLike.congr_fun ((f hik).comm (Finset.subset_univ s)) z
-    simp only [Language.Embedding.comp_apply] at h1
-    rw [← h1, hcc]
+    simp only [Language.Embedding.comp_apply] at h1; rw [← h1, hcc]
   let PU : U.IsPointed D :=
     { copy := copy
       copy_strong := hcopyS
@@ -225,15 +214,13 @@ theorem infra_11_5_union_system_inf (K : AbstractElementaryClass.{u})
         rw [hle_ap, hle_ap] at he
         obtain ⟨e1, m1⟩ := htop (le_max_left i j) s hs z hz
         obtain ⟨e2, m2⟩ := htop (le_max_right i j) t ht z' hz'
-        rw [e1, e2] at he
-        exact Set.disjoint_left.1 ((hR (max i j)).1 s hs t ht hne) ⟨_, m1, rfl⟩
+        rw [e1, e2] at he; exact Set.disjoint_left.1 ((hR (max i j)).1 s hs t ht hne) ⟨_, m1, rfl⟩
           ⟨_, m2, (c _ _).injective he⟩
       piece_indep := fun F hF hsub => by
         let T : I → Set (V Finset.univ).carrier := fun k => c Finset.univ k ''
           {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ R k s hs ∧ (X k).le (Finset.subset_univ s) z = y}
         have hdir : Directed (· ⊆ ·) T := by
-          intro i j
-          refine ⟨max i j, ?_, ?_⟩ <;>
+          intro i j; refine ⟨max i j, ?_, ?_⟩ <;>
           · rintro _ ⟨_, ⟨s, hs, z, hz, rfl⟩, rfl⟩
             obtain ⟨e1, m1⟩ := htop (by first | exact le_max_left i j | exact le_max_right i j)
               s hs z hz
@@ -248,13 +235,11 @@ theorem infra_11_5_union_system_inf (K : AbstractElementaryClass.{u})
         set F' := c Finset.univ k ⁻¹' F ∩
           {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ R k s hs ∧ (X k).le (Finset.subset_univ s) z = y}
         have hFF' : c Finset.univ k '' F' = F := by
-          ext y; constructor
-          · rintro ⟨x, hx, rfl⟩; exact hx.1
+          ext y; constructor; · rintro ⟨x, hx, rfl⟩; exact hx.1
           · intro hy; obtain ⟨x, hx, rfl⟩ := hk hy; exact ⟨x, ⟨hy, hx⟩, rfl⟩
         have hF'fin : F'.Finite :=
           (hF.preimage (c _ k).injective.injOn).subset Set.inter_subset_left
-        have hind : pointIndep D ((X k).vertex Finset.univ) ((P k).copy Finset.univ) F' :=
-          ((P k).indep_eq _ _).1 ((hR k).2.1 F' hF'fin Set.inter_subset_right)
+        have hind := ((P k).indep_eq _ _).1 ((hR k).2.1 F' hF'fin Set.inter_subset_right)
         rw [← hFF']
         exact (pointIndep_map_iff K D hD _ (V Finset.univ) _ (copy Finset.univ) (c Finset.univ k)
           ((X k).inK _) (hVm _) ((P k).copy_strong _) (hcs _ k) (hcopy _ k) (hLV k _) hls0 F').1

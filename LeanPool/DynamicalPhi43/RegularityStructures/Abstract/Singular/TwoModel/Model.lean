@@ -64,7 +64,7 @@ theorem piSum_gammaSum (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.IsPolyCompa
 
 theorem coe_piSum_single_inl (x : ParabolicSpace) (j : NonPoly P) (t : ℝ) (z : ParabolicSpace) :
     (piSum P lam M₁ M₂ x (Pi.single (Sum.inl j) 1) : ℝ → ParabolicSpace → ℝ) t z =
-      lam⁻¹ * (M₁.regPi x (Pi.single j.1 1) t z - M₂.regPi x (Pi.single j.1 1) t z) := by
+      lam⁻¹ * (M₁.regPi x (Pi.single j.val 1) t z - M₂.regPi x (Pi.single j.val 1) t z) := by
   rw [single_inl, piSum_pairVec, extendNP_single]
   simp [Model.regPi]
 
@@ -82,7 +82,7 @@ theorem measurable_diag_piSum (hd₁ : ∀ i ⦃t : ℝ⦄, 0 < t →
     Measurable fun x => (piSum P lam M₁ M₂ x (Pi.single s 1) : ℝ → ParabolicSpace → ℝ) t x := by
   rcases s with j | j
   · simp only [coe_piSum_single_inl]
-    exact ((hd₁ j.1 ht).sub (hd₂ j.1 ht)).const_mul _
+    exact ((hd₁ j.val ht).sub (hd₂ j.val ht)).const_mul _
   · simp only [coe_piSum_single_inr]
     exact hd₂ j ht
 
@@ -94,10 +94,11 @@ theorem measurable_piSum (hm₁ : ∀ x i ⦃t : ℝ⦄, 0 < t →
     Measurable ((piSum P lam M₁ M₂ x (Pi.single s 1) : ℝ → ParabolicSpace → ℝ) t) := by
   rcases s with j | j
   · have : (piSum P lam M₁ M₂ x (Pi.single (Sum.inl j) 1) : ℝ → ParabolicSpace → ℝ) t =
-        fun z => lam⁻¹ * (M₁.regPi x (Pi.single j.1 1) t z - M₂.regPi x (Pi.single j.1 1) t z) :=
+        fun z => lam⁻¹ *
+          (M₁.regPi x (Pi.single j.val 1) t z - M₂.regPi x (Pi.single j.val 1) t z) :=
       funext fun z => coe_piSum_single_inl x j t z
     rw [this]
-    exact ((hm₁ x j.1 ht).sub (hm₂ x j.1 ht)).const_mul _
+    exact ((hm₁ x j.val ht).sub (hm₂ x j.val ht)).const_mul _
   · have : (piSum P lam M₁ M₂ x (Pi.single (Sum.inr j) 1) : ℝ → ParabolicSpace → ℝ) t =
         fun z => M₂.regPi x (Pi.single j 1) t z :=
       funext fun z => coe_piSum_single_inr x j t z

@@ -59,15 +59,15 @@ theorem ae_calibrated_endpoints_approach_support_face_of_weak_moments
     (hRec : recoversWeightMapAE P processEnvironment B)
     (g : Quadrant → ℝ) (hShape : LPPStatements.IsShapeFunction μ g)
     (η : InteriorDirection) (h : SupportTilt g)
-    (hh : SupportsAt g η h.1)
-    (hext : (∀ k : SupportTilt g, SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨
-      (∀ k : SupportTilt g, SupportsAt g η k.1 → k.1.1 ≤ h.1.1))
+    (hh : SupportsAt g η h.val)
+    (hext : (∀ k : SupportTilt g, SupportsAt g η k.val → h.val.1 ≤ k.val.1) ∨
+      (∀ k : SupportTilt g, SupportsAt g η k.val → k.val.1 ≤ h.val.1))
     (hMean : ∀ i : Fin 2,
-      (∫ s, B 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.1 i) :
+      (∫ s, B 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.val i) :
     ∃ left right : InteriorDirection,
       left ∈ supportFace g h ∧ right ∈ supportFace g h ∧
-      (∀ ζ ∈ supportFace g h, (left.1.1 : ℝ) ≤ (ζ.1.1 : ℝ)) ∧
-      (∀ ζ ∈ supportFace g h, (ζ.1.1 : ℝ) ≤ (right.1.1 : ℝ)) ∧
+      (∀ ζ ∈ supportFace g h, (left.val.1 : ℝ) ≤ (ζ.val.1 : ℝ)) ∧
+      (∀ ζ ∈ supportFace g h, (ζ.val.1 : ℝ) ≤ (right.val.1 : ℝ)) ∧
       ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ,
         (∀ n, (d n).1 + (d n).2 = n) →
         ∀ p : (n : ℕ) → LPPDifferentiability.Path x (d n),
@@ -85,12 +85,12 @@ theorem ae_calibrated_endpoints_approach_support_face_of_weak_moments
   have hEdgeMean := recovering_cocycle_edge_mean_gt_weight_mean
     μ hμ P processShift processEnvironment measurable_fst hMarginal hShift B hB
     (fun x i => hInt x (x + finiteEdgeStep i)) hRec
-  have hGapEast : g (1, 0) < -h.1.1 := by
+  have hGapEast : g (1, 0) < -h.val.1 := by
     have hEast := hEdgeMean (0 : Fin 2)
     rw [hMean 0] at hEast
     rw [hAxes.1]
     exact hEast
-  have hGapNorth : g (0, 1) < -h.1.2 := by
+  have hGapNorth : g (0, 1) < -h.val.2 := by
     have hNorth := hEdgeMean (1 : Fin 2)
     rw [hMean 1] at hNorth
     rw [hAxes.2]

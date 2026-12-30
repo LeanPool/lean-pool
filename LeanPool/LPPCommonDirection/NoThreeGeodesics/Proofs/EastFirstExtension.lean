@@ -416,15 +416,15 @@ theorem eastFirstExtension_after_prefix {u : Lattice} {d : ℕ × ℕ}
     (σ : Path u d) (ω : ExtendableEnvironment σ) (n : ℕ)
     (hn : ¬ n < d.1 + d.2 + 1) :
     eastFirstExtension σ ω n =
-      (((greedyPathStep ω.1)^[n - (d.1 + d.2)] ⟨d, σ⟩).2).vertex
-        (Fin.last (((greedyPathStep ω.1)^[n - (d.1 + d.2)] ⟨d, σ⟩).1.1 +
-          ((greedyPathStep ω.1)^[n - (d.1 + d.2)] ⟨d, σ⟩).1.2)) := by
+      (((greedyPathStep ω.val)^[n - (d.1 + d.2)] ⟨d, σ⟩).2).vertex
+        (Fin.last (((greedyPathStep ω.val)^[n - (d.1 + d.2)] ⟨d, σ⟩).1.1 +
+          ((greedyPathStep ω.val)^[n - (d.1 + d.2)] ⟨d, σ⟩).1.2)) := by
   classical
   unfold eastFirstExtension
   dsimp only
   rw [dite_eq_right hn]
   exact congrArg Prod.fst
-    (recursiveStateIter_pathStateOf ω.1 ⟨d, σ⟩ (n - (d.1 + d.2)))
+    (recursiveStateIter_pathStateOf ω.val ⟨d, σ⟩ (n - (d.1 + d.2)))
 
 private theorem greedyPathStep_trace {u : Lattice} (ω : WeightEnvironment)
     (p : ExtensionPath u) :
@@ -474,23 +474,23 @@ theorem eastFirstExtension_trace {u : Lattice} {d : ℕ × ℕ}
     (σ : Path u d) (ω : ExtendableEnvironment σ) (j k : ℕ)
     (hk : k < d.1 + d.2 + 1 + j) :
     eastFirstExtension σ ω k =
-      (((greedyPathStep ω.1)^[j] ⟨d, σ⟩).2).vertex ⟨k, by
-        have h := greedyPathIter_trace_length ω.1 (⟨d, σ⟩ : ExtensionPath u) j
+      (((greedyPathStep ω.val)^[j] ⟨d, σ⟩).2).vertex ⟨k, by
+        have h := greedyPathIter_trace_length ω.val (⟨d, σ⟩ : ExtensionPath u) j
         simp only [List.length_ofFn] at h
         omega⟩ := by
   classical
   let p : ExtensionPath u := ⟨d, σ⟩
-  let q := (greedyPathStep ω.1)^[j] p
+  let q := (greedyPathStep ω.val)^[j] p
   have hlen (t : ℕ) :
-      ((greedyPathStep ω.1)^[t] p).1.1 +
-          ((greedyPathStep ω.1)^[t] p).1.2 + 1 = d.1 + d.2 + 1 + t := by
-    have h := greedyPathIter_trace_length ω.1 p t
+      ((greedyPathStep ω.val)^[t] p).1.1 +
+          ((greedyPathStep ω.val)^[t] p).1.2 + 1 = d.1 + d.2 + 1 + t := by
+    have h := greedyPathIter_trace_length ω.val p t
     simpa only [List.length_ofFn] using h
   by_cases hbase : k < d.1 + d.2 + 1
-  · have hpref := greedyPathIter_trace_prefix ω.1 p (Nat.zero_le j)
+  · have hpref := greedyPathIter_trace_prefix ω.val p (Nat.zero_le j)
     have heq := hpref.getElem (by simpa only [Function.iterate_zero_apply,
       List.length_ofFn] using hbase : k <
-        (List.ofFn (((greedyPathStep ω.1)^[0] p).2).vertex).length)
+        (List.ofFn (((greedyPathStep ω.val)^[0] p).2).vertex).length)
     have hvertex : σ.vertex ⟨k, hbase⟩ = q.2.vertex ⟨k, by
         dsimp [q]
         have h := hlen j
@@ -502,20 +502,20 @@ theorem eastFirstExtension_trace {u : Lattice} {d : ℕ × ℕ}
       _ = q.2.vertex ⟨k, by dsimp [q]; have h := hlen j; omega⟩ := hvertex
   · let i := k - (d.1 + d.2)
     have hij : i ≤ j := by dsimp [i]; omega
-    have hindex : k < (List.ofFn (((greedyPathStep ω.1)^[i] p).2).vertex).length := by
+    have hindex : k < (List.ofFn (((greedyPathStep ω.val)^[i] p).2).vertex).length := by
       rw [List.length_ofFn, hlen i]
       dsimp [i]
       omega
-    have hpref := greedyPathIter_trace_prefix ω.1 p hij
+    have hpref := greedyPathIter_trace_prefix ω.val p hij
     have heq := hpref.getElem hindex
-    have hvertex : (((greedyPathStep ω.1)^[i] p).2).vertex
-        (Fin.last (((greedyPathStep ω.1)^[i] p).1.1 +
-          ((greedyPathStep ω.1)^[i] p).1.2)) = q.2.vertex ⟨k, by
+    have hvertex : (((greedyPathStep ω.val)^[i] p).2).vertex
+        (Fin.last (((greedyPathStep ω.val)^[i] p).1.1 +
+          ((greedyPathStep ω.val)^[i] p).1.2)) = q.2.vertex ⟨k, by
             dsimp [q]
             have h := hlen j
             omega⟩ := by
-      have hlast : (((greedyPathStep ω.1)^[i] p).1.1 +
-          ((greedyPathStep ω.1)^[i] p).1.2) = k := by
+      have hlast : (((greedyPathStep ω.val)^[i] p).1.1 +
+          ((greedyPathStep ω.val)^[i] p).1.2) = k := by
         have h := hlen i
         dsimp [i] at h ⊢
         omega

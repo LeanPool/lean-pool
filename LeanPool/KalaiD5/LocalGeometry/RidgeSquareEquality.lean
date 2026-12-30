@@ -108,7 +108,7 @@ private theorem ncard_sub_three_le_polygonExcess (hY : PolytopeSet Y) {C : Face 
   rw [polygonExcess, finsum_eq_sum_of_fintype]
   refine le_trans ?_ (Finset.single_le_sum (fun D _ ↦ ?_) (Finset.mem_univ ⟨C, hC, h5⟩))
   · exact le_rfl
-  · have := D.2.2; omega
+  · have := D.property.2; omega
 
 /-- At `λ = 2`, some `2`-face is a pentagon: a `2`-face with at least five vertices exists since
 `λ ≠ 0`, and it contributes `f₀ - 3 ≤ λ = 2`. -/

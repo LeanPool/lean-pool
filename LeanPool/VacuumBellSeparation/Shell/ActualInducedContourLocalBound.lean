@@ -76,8 +76,8 @@ theorem actualContour_induced_local_bound {Λ : Spacetime ≃L[ℝ] Spacetime}
         (m, complexifiedSpacetimeMap Λ (radialShellContour m B θ 0)) ∈ V ∧
         ∃ k : ℝ≥0∞, 0 < k ∧ k < ∞ ∧
           ∀ t : ℝ, ∀ F : ComplexSpacetime → ℝ≥0∞, Measurable F →
-            k * (∫⁻ z in {z : complexShell t | (t, z.1) ∈ V},
-              F z.1 ∂inducedRegularShellVolume t) ≤
+            k * (∫⁻ z in {z : complexShell t | (t, z.val) ∈ V},
+              F z.val ∂inducedRegularShellVolume t) ≤
               ∫⁻ y, physicalContourCutoffWeight t θ R Λ F y
                 ∂(smoothBallProbability (Fin 6 → ℝ) ρ hρ).prod (oneParticleMeasure t) := by
   obtain ⟨ρ, hρ, hnorm, C, δ, d, hC, hδ, hd, hbound⟩ :=
@@ -134,8 +134,8 @@ theorem actualContour_induced_local_bound {Λ : Spacetime ≃L[ℝ] Spacetime}
     by_cases ht : |t - m| < min δ ε
     · have hpatch := regularShellFamilyNeighborhood_fiber Λ w ht
       change k * (∫⁻ z in {z : complexShell t |
-          (t, z.1) ∈ regularShellFamilyNeighborhood m Λ w δ ε},
-          F z.1 ∂inducedRegularShellVolume t) ≤ _
+          (t, z.val) ∈ regularShellFamilyNeighborhood m Λ w δ ε},
+          F z.val ∂inducedRegularShellVolume t) ≤ _
       rw [hpatch]
       have hs := (isOpen_localShellCoordinateSet t w δ ε).measurableSet
       have hflat := inducedRegularShellVolume_coordinatePatch_le_flat Λ hΛ hs
@@ -148,8 +148,8 @@ theorem actualContour_induced_local_bound {Λ : Spacetime ≃L[ℝ] Spacetime}
       exact normalize_ENNReal_domination hb.ne' hbt hCJe.ne' ENNReal.ofReal_ne_top hflat hphys
     · have he := regularShellFamilyNeighborhood_fiber_empty Λ w ht
       change k * (∫⁻ z in {z : complexShell t |
-          (t, z.1) ∈ regularShellFamilyNeighborhood m Λ w δ ε},
-          F z.1 ∂inducedRegularShellVolume t) ≤ _
+          (t, z.val) ∈ regularShellFamilyNeighborhood m Λ w δ ε},
+          F z.val ∂inducedRegularShellVolume t) ≤ _
       rw [he, setLIntegral_empty, mul_zero]
       exact bot_le
 

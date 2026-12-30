@@ -32,7 +32,7 @@ include hbounded hopen hne
 theorem sourceFock_eq_zero_of_coherent_orthogonal
     (x : SymmetricFockSpace (Lp ℂ 2 (oneParticleMeasure m)))
     (hx : ∀ u : SourceTestSpace hm U,
-      inner ℂ x (coherentVector _ (timeZeroL2 hm u.1)) = 0) : x = 0 := by
+      inner ℂ x (coherentVector _ (timeZeroL2 hm u.val)) = 0) : x = 0 := by
   apply fock_eq_zero_of_realLinear_coherent_orthogonal (sourceTestMap hm U)
     (physicalSourceStandardSubspace hm U hbounded hopen hne) ?_ x hx
   intro v
@@ -41,7 +41,7 @@ theorem sourceFock_eq_zero_of_coherent_orthogonal
 theorem source_coherentVector_dense_span :
     (Submodule.span ℂ (Set.range fun u : SourceTestSpace hm U =>
       coherentVector (Lp ℂ 2 (oneParticleMeasure m))
-        (timeZeroL2 hm u.1))).topologicalClosure = ⊤ := by
+        (timeZeroL2 hm u.val))).topologicalClosure = ⊤ := by
   apply realLinear_coherentVector_dense_span (sourceTestMap hm U)
     (physicalSourceStandardSubspace hm U hbounded hopen hne)
   intro v

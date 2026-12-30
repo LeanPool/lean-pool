@@ -110,7 +110,7 @@ theorem chartPoint_contDiff (d : TailData) (y0 : ℝ) : ContDiff ℝ ∞ (chartP
 theorem radius_square (d : TailData) (y0 : ℝ) (y : EdgeParam × ℝ) :
     radius d y0 y ^ 2 = 2 * chartQ d y.1 * Real.exp (y0 + 3 - y.2) := by
   have hq := chartQ_pos d y.1
-  rw [radius, mul_pow, outerRadius, Real.sq_sqrt (by positivity), ← Real.exp_nat_mul]
+  rw [radius, mul_pow, outerRadius, Real.sq_sqrt (by positivity), ← Real.exp_natCast_mul]
   rw [mul_assoc, ← Real.exp_add]
   congr 2
   norm_num
@@ -820,7 +820,7 @@ theorem profileRadius_contDiff (y0 : ℝ) : ContDiff ℝ ∞ (profileRadius y0) 
 theorem profileRadius_square (y0 x : ℝ) :
     profileRadius y0 x ^ 2 = 2 * profileS y0 x := by
   unfold profileRadius profileS
-  rw [mul_pow, Real.sq_sqrt (by positivity), ← Real.exp_nat_mul, mul_assoc, ← Real.exp_add]
+  rw [mul_pow, Real.sq_sqrt (by positivity), ← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add]
   congr 2
   norm_num
   ring

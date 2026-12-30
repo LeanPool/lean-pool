@@ -515,14 +515,14 @@ theorem exists_boundary_drawing {K : Graph α β} (hV : V(K).Finite) (hE : E(K).
     refine ⟨Γ, Δ, hΔ, fun x hx => (hU hx).1, ?_⟩
     intro x hx
     let v := Γ.iso.vertexEquiv.symm ⟨x, hx⟩
-    have hv : v.1 ∈ N.Ω.bar := by
+    have hv : v.val ∈ N.Ω.bar := by
       rw [hΩ]
-      change v.1 ∈ {x | x ∈ L}
+      change v.val ∈ {x | x ∈ L}
       rw [hL]
-      exact v.2
-    have hsub := (hbd v.1 v.2).mpr hv
+      exact v.property
+    have hsub := (hbd v.val v.property).mpr hv
     apply hsub
-    refine ⟨v.2, ?_⟩
+    refine ⟨v.property, ?_⟩
     simp [v]
   · have hVe : V(K) = ∅ := not_nonempty_iff_eq_empty.mp hne
     have hEe : E(K) = ∅ := by

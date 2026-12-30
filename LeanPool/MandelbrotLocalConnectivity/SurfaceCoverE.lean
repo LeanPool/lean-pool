@@ -325,7 +325,7 @@ lemma Hits.term_S {f : Λ} {j : ℕ} (hj : 1 ≤ j) (hf : Z.Hits f j) (s : unitI
     w.free_last (cut_mem' hlt hs) J
   refine A.mem_S.2 ⟨w.mem_W _ (hsub (cut_mem hlt.le s)), fun J _ hJ => ?_⟩
   have h2 : s ∈ closure (Ioo (0 : unitInterval) 1) := by
-    rw [closure_Ioo (by exact zero_ne_one)]; exact ⟨s.2.1, s.2.2⟩
+    rw [closure_Ioo (by exact zero_ne_one)]; exact ⟨s.property.1, s.property.2⟩
   obtain ⟨s', h3, h4⟩ := mem_closure_iff.1 h2 _ ((A.io J).preimage hc) hJ
   exact h1 s' h4 J (A.sub J h3)
 

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.RemovableSingularity.Cauchy
+import Mathlib.Analysis.Analytic.Uniqueness
 
 /-!
 # Hartogs continuation over an arbitrary connected base

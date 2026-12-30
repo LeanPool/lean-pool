@@ -243,7 +243,7 @@ theorem radilem.step1 {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν Λ : �
       (Set.image_preimage_subset (Subtype.val : Q → Fin n → ℝ) H)).trans_eq hH) bot_le
   have hae : ∀ᵐ x : Q ∂m.pos, u (x : Fin n → ℝ) = ⊤ :=
     hsing 0 m.pos (zero_add _).symm (fun _ _ _ => rfl)
-      ⟨Hrel, hHmeas.preimage measurable_subtype_coe, hHpol, hHmass⟩
+      ⟨Hrel, hHmeas.preimage measurable_subtypeVal, hHpol, hHmass⟩
   obtain ⟨cW, hcW, hpot⟩ := thm_potential n p hp hpn ν Λ
   have hup := (hpot Q b hb).2.2.2.1
   rw [hm₀, add_zero]

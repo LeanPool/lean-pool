@@ -134,7 +134,7 @@ theorem hasDerivAt_of_isMildSolution {G : C(ℝ × Torus3 × E, E)}
   have hval : heatOp t (torusLap D2u₀) x + (H t x + duhamel (fun s => torusLap (D2H s)) t x) =
       torusLap (w2 t) x + G (t, x, u t x) := by
     rw [hlap]
-    simp only [ContinuousMap.add_apply, hHdef, nemytskii_apply]
+    simp only [add_apply, hHdef, nemytskii_apply]
     abel
   rw [hval] at hsum
   refine hsum.congr_of_eventuallyEq ?_

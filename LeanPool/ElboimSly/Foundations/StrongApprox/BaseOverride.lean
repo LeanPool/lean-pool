@@ -68,7 +68,7 @@ theorem map_overrideAt_eq_infinitePi (P : ι → Measure X) [∀ i, IsProbabilit
   have hΘ : Measurable fun ω => overrideAt j (Z ω) (W ω) :=
     (measurable_overrideAt hj).comp (hZ.prodMk hW)
   refine Measure.eq_infinitePi _ fun s t ht => ?_
-  rw [Measure.map_apply hΘ (MeasurableSet.pi s.countable_toSet fun i _ => ht i)]
+  rw [Measure.map_apply hΘ (MeasurableSet.pi s.countable_toSet ht)]
   set sA : Finset J := Finset.univ.filter fun a => j a ∈ s with hsA
   set sR : Finset ι := s.filter fun i => i ∉ Set.range j with hsR
   have hset : (fun ω => overrideAt j (Z ω) (W ω)) ⁻¹' (Set.pi (↑s) t) =
@@ -92,12 +92,14 @@ theorem map_overrideAt_eq_infinitePi (P : ι → Measure X) [∀ i, IsProbabilit
         exact h2 i (Finset.mem_filter.2 ⟨hi, hri⟩)
   rw [hset]
   have hZm : MeasurableSet (Set.pi (↑sA) fun a => t (j a)) :=
-    MeasurableSet.pi sA.countable_toSet fun a _ => ht _
+    MeasurableSet.pi sA.countable_toSet fun a ha => ht (j a) (by simpa [hsA] using ha)
+  have htR : ∀ i ∈ sR, MeasurableSet (t i) :=
+    fun i hi => ht i (Finset.mem_filter.1 hi).1
   have hWm : MeasurableSet (Set.pi (↑sR) t) :=
-    MeasurableSet.pi sR.countable_toSet fun i _ => ht i
+    MeasurableSet.pi sR.countable_toSet htR
   rw [hind.measure_inter_preimage_eq_mul _ _ hZm hWm]
   rw [← Measure.map_apply hZ hZm, ← Measure.map_apply hW hWm, hZlaw, hWlaw,
-    Measure.infinitePi_pi P (fun i _ => ht i)]
+    Measure.infinitePi_pi P htR]
   have hZpi : (Set.pi (↑sA) fun a => t (j a)) =
       Set.pi Set.univ (fun a => if a ∈ sA then t (j a) else Set.univ) := by
     ext z; simp only [Set.mem_pi, Finset.mem_coe, Set.mem_univ, true_implies]

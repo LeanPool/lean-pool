@@ -336,10 +336,10 @@ namespace AVRegularity.CycleComparison.Lift
 /-! Conjugate symmetry of the literal Fourier coefficients of real profiles. -/
 
 theorem fourierCoeff_conj_unit (f : AddCircle (1 : ℝ) → ℂ) (n : ℤ) :
-    fourierCoeff (fun x => conj (f x)) n = conj (fourierCoeff f (-n)) := by
-  unfold fourierCoeff
+    AddCircle.fourierCoeff (fun x => conj (f x)) n = conj (AddCircle.fourierCoeff f (-n)) := by
+  unfold AddCircle.fourierCoeff
   rw [neg_neg, ← integral_conj]
-  simp only [smul_eq_mul, map_mul, fourier_neg]
+  simp only [smul_eq_mul, map_mul, AddCircle.fourier_neg]
 
 theorem unitProfileFourierCoeff_conj (f : ℝ → ℂ) (hp : Function.Periodic f 1) (n : ℤ) :
     unitProfileFourierCoeff (fun x => conj (f x)) n = conj (unitProfileFourierCoeff f (-n)) := by
@@ -561,17 +561,18 @@ theorem smoothFourierCoeff_transverse_profile (par : Fin 2) (f : ℝ → ℂ)
   unfold smoothFourierCoeff
   rw [integral_unitCell_eq_unitCube]
   have he : (fun z : Vec 2 => torusCharacter k z * f (z par.rev)) =
-      fun z => (fourier (-(k par.rev)) (z par.rev : AddCircle (1 : ℝ))) * f (z par.rev) := by
+      fun z => (AddCircle.fourier (-(k par.rev)) (z par.rev : AddCircle (1 : ℝ)))
+        * f (z par.rev) := by
     funext z
     rw [torusCharacter_eq_transverse_fourier par k hk z]
   rw [he]
   have hc := integral_coordinate_eq_intervalIntegral par.rev
-    (fun s => fourier (-(k par.rev)) (s : AddCircle (1 : ℝ)) * f s)
-    (((fourier (-(k par.rev))).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))).mul hf)
-  trans ∫ s in (0 : ℝ)..1, fourier (-(k par.rev)) (s : AddCircle (1 : ℝ)) * f s
+    (fun s => AddCircle.fourier (-(k par.rev)) (s : AddCircle (1 : ℝ)) * f s)
+    (((AddCircle.fourier (-(k par.rev))).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))).mul hf)
+  trans ∫ s in (0 : ℝ)..1, AddCircle.fourier (-(k par.rev)) (s : AddCircle (1 : ℝ)) * f s
   · exact hc
   · rw [unitProfileFourierCoeff_eq_lift_coeff f hp,
-      fourierCoeff_eq_intervalIntegral _ _ (0 : ℝ)]
+      AddCircle.fourierCoeff_eq_intervalIntegral _ _ (0 : ℝ)]
     simp only [one_div, inv_one, one_smul, zero_add, smul_eq_mul, Function.Periodic.lift_coe]
 
 end AVRegularity.CycleComparison.Lift
@@ -831,7 +832,7 @@ theorem fieldEnergyNorm_le_pointwise_bounds (I : Set ℝ) (hI : MeasurableSet I)
       _ ≤ ∫⁻ _ in Icc a (a + 1) ∩ I, (ENNReal.ofReal B₁) ^ 2 := by
         apply lintegral_mono_ae
         filter_upwards [ae_restrict_mem hwindow] with t ht
-        exact pow_le_pow_left' (cellL2Norm_le_pointwise_bound _ (hg t ht.2) B₁ (hb₁ t ht.2)) 2
+        exact pow_le_pow_left (cellL2Norm_le_pointwise_bound _ (hg t ht.2) B₁ (hb₁ t ht.2)) 2
       _ ≤ (ENNReal.ofReal B₁) ^ 2 := by
         rw [lintegral_const, Measure.restrict_apply_univ]
         simpa only [mul_one] using mul_le_mul' (le_refl ((ENNReal.ofReal B₁) ^ 2)) hmeasure

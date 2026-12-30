@@ -156,7 +156,7 @@ def Class5.sign : Class5 → ℤ
 
 /-- Equality of contractions of five gauge vertices is decidable. -/
 scoped instance : DecidableEq (Contraction 1 1 (gauges 5)) := fun a b =>
-  decidable_of_iff (a.1.1 = b.1.1 ∧ a.1.2 = b.1.2) (by rw [← Prod.ext_iff, Subtype.ext_iff])
+  decidable_of_iff (a.val.1 = b.val.1 ∧ a.val.2 = b.val.2) (by rw [← Prod.ext_iff, Subtype.ext_iff])
 
 /-! ### Finite checks on the representatives -/
 
@@ -207,10 +207,10 @@ theorem invList_isInvol : ∀ τ ∈ invList, IsInvol τ := by decide +kernel
 /-- The fifteen contractions with fermion pairing `σ`. -/
 def withSigma (σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex (gauges 5))) :
     List (Contraction 1 1 (gauges 5)) :=
-  invList.attach.map fun τ => ⟨(σ, τ.1), fun b => invList_isInvol τ.1 τ.2 b⟩
+  invList.attach.map fun τ => ⟨(σ, τ.val), fun b => invList_isInvol τ.val τ.property b⟩
 
-theorem mem_withSigma (C : Contraction 1 1 (gauges 5)) : C ∈ withSigma C.1.1 :=
-  List.mem_map.mpr ⟨⟨C.1.2, inv_mem _ C.2⟩, List.mem_attach _ _, rfl⟩
+theorem mem_withSigma (C : Contraction 1 1 (gauges 5)) : C ∈ withSigma C.val.1 :=
+  List.mem_map.mpr ⟨⟨C.val.2, inv_mem _ C.property⟩, List.mem_attach _ _, rfl⟩
 
 /-! ### Fermion pairings in normal form -/
 
@@ -272,7 +272,7 @@ def chainFrom (σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex (gauges 5)))
     match σ.symm x with
     | .inl _ => []
     | .inr t => if (Sum.inr t : Fin 1 ⊕ Wick.FermionVertex (gauges 5)) = stop then []
-      else t.1 :: chainFrom σ stop (.inr t) n
+      else t.val :: chainFrom σ stop (.inr t) n
 
 /-- The vertices in the order of the open line, then of the closed loops, each loop started at
 its smallest vertex, the loops ordered by their smallest vertex. -/
@@ -332,7 +332,7 @@ theorem exists_std (σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex (gauges 5))) :
   have key : StdWitness σ := by
     rcases hσ : σ (.inl 0) with i | t
     · exact exists_std_inl σ (by rw [hσ, Subsingleton.elim i 0])
-    · exact hv t.1 (by rw [hσ]; rfl)
+    · exact hv t.val (by rw [hσ]; rfl)
   obtain ⟨h, hmem⟩ := key
   exact ⟨_, hmem⟩
 
@@ -369,7 +369,7 @@ theorem classify_std : ∀ σ ∈ stdList, ∀ C ∈ withSigma σ, IsOnePI C →
 /-- **Every 1PI contraction of five gauge vertices is a relabelling of a representative.** -/
 theorem exists_rep_of_isOnePI {C : Contraction 1 1 (gauges 5)} (hC : IsOnePI C) :
     ∃ c : Class5, ∃ π : Equiv.Perm (Fin 5), C = relabel π c.rep := by
-  obtain ⟨ρ, hρ⟩ := exists_std C.1.1
+  obtain ⟨ρ, hρ⟩ := exists_std C.val.1
   have h0 : IsOnePI (relabel ρ C) := (isOnePI_relabel_iff ρ C).mpr hC
   obtain ⟨c, π, hπ⟩ := classify_std _ hρ (relabel ρ C) (mem_withSigma _) h0
   refine ⟨c, ρ⁻¹ * π, ?_⟩

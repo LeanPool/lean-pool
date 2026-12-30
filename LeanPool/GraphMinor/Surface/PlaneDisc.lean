@@ -39,15 +39,16 @@ universe u v
 /-- A map with a continuous inverse on its image is a homeomorphism onto the image. -/
 theorem exists_homeomorph_image {S : Type u} {T : Type v} [TopologicalSpace S] [TopologicalSpace T]
     {Δ : Set S} {f : S → T} {f' : T → S} (hf : ContinuousOn f Δ) (hf' : ContinuousOn f' (f '' Δ))
-    (hl : LeftInvOn f' f Δ) : ∃ e : Δ ≃ₜ f '' Δ, ∀ x, (e x).1 = f x.1 := by
-  have hmem : ∀ y : f '' Δ, f' y.1 ∈ Δ := by
+    (hl : LeftInvOn f' f Δ) : ∃ e : Δ ≃ₜ f '' Δ, ∀ x, (e x).val = f x.val := by
+  have hmem : ∀ y : f '' Δ, f' y.val ∈ Δ := by
     rintro ⟨_, x, hx, rfl⟩
     change f' (f x) ∈ Δ
     rw [hl hx]
     exact hx
-  refine ⟨⟨⟨fun x => ⟨f x.1, mem_image_of_mem f x.2⟩, fun y => ⟨f' y.1, hmem y⟩, fun x => ?_,
+  refine ⟨⟨⟨fun x => ⟨f x.val, mem_image_of_mem f x.property⟩, fun y => ⟨f' y.val, hmem y⟩,
+      fun x => ?_,
     ?_⟩, ?_, ?_⟩, fun _ => rfl⟩
-  · exact Subtype.ext (hl x.2)
+  · exact Subtype.ext (hl x.property)
   · rintro ⟨_, x, hx, rfl⟩
     refine Subtype.ext ?_
     change f (f' (f x)) = f x
@@ -303,7 +304,7 @@ theorem eq_closedInner_of_discBd {Δ G : Set ℂ} (hG : Nonempty (Circle ≃ₜ 
   have hgs : g '' sphere 0 1 = G := by
     rw [← hbdh, hgh.image_image' ?_, hb]
     rintro _ ⟨x, -, rfl⟩
-    exact x.2
+    exact x.property
   let W := g '' ball 0 1
   have hsplit : ball (0 : ℂ) 1 ∪ sphere 0 1 = closedBall 0 1 := ball_union_sphere
   have hW : IsOpen W := isOpen_image_of_injOn isOpen_ball

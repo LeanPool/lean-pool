@@ -116,7 +116,7 @@ private lemma hausdorffContent_le_cover_cost {K : Set ℂ} {scale : ℝ≥0∞}
       rw [tsum_eq_sum (s := Finset.range (l.map h).length) ?_]
       · rw [← Fin.sum_univ_getElem (l.map h), Finset.sum_range fun n => (l.map h).getD n 0]
         refine Finset.sum_congr rfl fun i _ => ?_
-        rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem i.2, Option.getD_some]
+        rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem i.isLt, Option.getD_some]
       · intro b hb; simp only [Finset.mem_range, not_lt] at hb
         rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none hb, Option.getD_none]
     rw [htsum, hscost, hl, ← List.sum_toFinset h S.nodup_toList, Finset.toList_toFinset]
@@ -958,7 +958,7 @@ theorem ae_nnnorm_fderiv_sub_le_of_approximatesLinearOn {γ : ℝ → ℂ}
   filter_upwards [Besicovitch.ae_tendsto_measure_inter_div (volume : Measure ℝ) s,
     ae_restrict_mem hs]
   intro x hx xs
-  apply ContinuousLinearMap.opNorm_le_bound _ δ.2 fun z => ?_
+  apply ContinuousLinearMap.opNorm_le_bound _ δ.val_nonneg fun z => ?_
   suffices H : ∀ ε, 0 < ε → ‖(f' x - A) z‖ ≤ (δ + ε) * (‖z‖ + ε) + ‖f' x - A‖ * ε by
     have hT : Tendsto (fun ε : ℝ => ((δ : ℝ) + ε) * (‖z‖ + ε) + ‖f' x - A‖ * ε) (𝓝[>] 0)
         (𝓝 ((δ + 0) * (‖z‖ + 0) + ‖f' x - A‖ * 0)) :=

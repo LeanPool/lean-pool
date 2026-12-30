@@ -27,7 +27,7 @@ open Filter Topology
 namespace ElboimSly.Paper
 
 theorem pow_eq_exp (b : ℝ) (hb : 0 < b) (n : ℕ) : b ^ n = Real.exp (Real.log b * n) := by
-  rw [mul_comm, Real.exp_nat_mul, Real.exp_log hb]
+  rw [mul_comm, Real.exp_natCast_mul, Real.exp_log hb]
 
 theorem nK_F1 (A : ℝ) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → A * Real.exp (-(4 : ℝ) ^ n / 12) ≤ Real.exp (-(n : ℝ) ^ 3) / 2 := by
@@ -102,7 +102,7 @@ theorem nK_F2 (c P Q : ℝ) (hc0 : 0 < c) (hc1 : c < 1) (hP : 0 ≤ P) (hQ : 0 �
   calc (1 - c) ^ es8K n ≤ (Real.exp (-c)) ^ es8K n := by
         refine pow_le_pow_left₀ (by linarith) ?_ _
         have := Real.add_one_le_exp (-c); linarith
-    _ = Real.exp (-(c * es8K n)) := by rw [← Real.exp_nat_mul]; congr 1; ring
+    _ = Real.exp (-(c * es8K n)) := by rw [← Real.exp_natCast_mul]; congr 1; ring
     _ ≤ Real.exp (-w) := Real.exp_le_exp.2 (by linarith)
 
 theorem nK_F3 (S P Q : ℝ) :
@@ -169,7 +169,7 @@ theorem exists_nK (d : ℕ) :
   have hpre : ((2 : ℝ) * 4 ^ n) ^ d = Real.exp (d * (Real.log 2 + n * Real.log 4)) := by
     calc ((2 : ℝ) * 4 ^ n) ^ d = (Real.exp (Real.log (2 * 4 ^ n))) ^ d := by
           rw [Real.exp_log (by positivity)]
-      _ = Real.exp (d * Real.log (2 * 4 ^ n)) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp (d * Real.log (2 * 4 ^ n)) := (Real.exp_natCast_mul _ _).symm
       _ = _ := by
           rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow]
   have hew : Real.exp (-w) * ((2 : ℝ) * 4 ^ n) ^ d = Real.exp (-(n : ℝ) ^ 3) / 8 := by

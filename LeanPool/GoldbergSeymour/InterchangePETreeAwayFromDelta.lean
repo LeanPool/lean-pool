@@ -915,7 +915,7 @@ private theorem helper_hstableRev_920.{u_1, u_2} :
       IsProperEdgeColoring G psi ∧ IsOneEdgeUncolored psi e0} :=
     ⟨sigma, hproper, hone⟩
   have forward : StableColoring Tn
-      (TashkinovStoredColors ett.series.data n) left.1 right.1 := by
+      (TashkinovStoredColors ett.series.data n) left.val right.val := by
     simpa [left, right] using hstableTree
   have reverse := (sc2 G e0 Tn
     (TashkinovStoredColors ett.series.data n)).symm forward

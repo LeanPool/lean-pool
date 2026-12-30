@@ -264,6 +264,28 @@ private theorem d3_d1_tail_slot_empty
     rw [hkSlot.2.2, hpz] at hsquared
     exact (not_lt_of_gt S.classes.2.1) hsquared
 
+private theorem d2_d1_tail_slot_empty
+    {n : ℕ} [NeZero n] {P : Fin n → Point ℝ} {d₁ d₂ : ℝ}
+    {x u : Fin n} {uoff : ℕ} {slot : Finset (Fin n)}
+    (hConvex : CyclicStrictConvex P) (huoffpos : 1 < uoff)
+    (huIndex : u = cyclicAdvance x uoff)
+    (hxu : sqDist (P x) (P u) = d₂)
+    (hpu : sqDist (P (cyclicAdvance x 1)) (P u) = d₁)
+    (hslot : ∀ k ∈ slot, uoff < k.val ∧
+      sqDist (P x) (P (cyclicAdvance x k.val)) = d₂ ∧
+      sqDist (P (cyclicAdvance x 1)) (P (cyclicAdvance x k.val)) = d₁) : slot = ∅ := by
+  apply Finset.eq_empty_iff_forall_notMem.mpr
+  intro k hk
+  obtain ⟨hkLower, hkx, hkp⟩ := hslot k hk
+  have hquad := cyclic_strict_convex_quad_zero_offsets hConvex x
+    (b := 1) (c := uoff) (d := k.val) (by omega) huoffpos hkLower k.isLt
+  have hed := edge_diagonal_inequality_rotated hquad
+  rw [← huIndex] at hed
+  have hd₁eq := euclideanDist_eq_of_sqDist_eq (hpu.trans hkp.symm)
+  have hd₂eq := euclideanDist_eq_of_sqDist_eq (hkx.trans hxu.symm)
+  rw [hd₁eq, hd₂eq] at hed
+  exact (lt_irrefl _ hed)
+
 /-- **Maximal-gap tail lemma (project proof-draft Lemma 4.1).**  Suppose `p = x + 1`,
 `u` is the first counterclockwise neighbor of `x + 3`, and `z` is the first
 clockwise neighbor of `x`.  Under the three displayed ladder colors, an
@@ -449,26 +471,10 @@ theorem maximal_gap_tail_degree_bounds
       rw [hxu, hpu]
       exact le_of_lt S.classes.2.1
     have hslot21Empty : slot21 = ∅ := by
-      apply Finset.eq_empty_iff_forall_notMem.mpr
+      apply d2_d1_tail_slot_empty S.convex huoffpos huIndex hxu hpu
       intro k hk
       have hkSlot := Finset.mem_filter.mp hk
-      have hkTail := Finset.mem_filter.mp hkSlot.1
-      have hquad := cyclic_strict_convex_quad_zero_offsets S.convex S.x
-        (b := 1) (c := uoff) (d := k.val) (by omega) huoffpos hkTail.2 k.isLt
-      have hed := edge_diagonal_inequality_rotated hquad
-      rw [← huIndex] at hed
-      have hed' : euclideanDist (P p) (P u) +
-          euclideanDist (P S.x) (P (cyclicAdvance S.x k.val)) <
-          euclideanDist (P p) (P (cyclicAdvance S.x k.val)) +
-            euclideanDist (P S.x) (P u) := by
-        simpa [p] using hed
-      have hd₁eq : euclideanDist (P p) (P u) =
-          euclideanDist (P p) (P (cyclicAdvance S.x k.val)) :=
-        euclideanDist_eq_of_sqDist_eq (hpu.trans hkSlot.2.2.symm)
-      have hd₂eq : euclideanDist (P S.x) (P (cyclicAdvance S.x k.val)) =
-          euclideanDist (P S.x) (P u) :=
-        euclideanDist_eq_of_sqDist_eq (hkSlot.2.1.trans hxu.symm)
-      linarith
+      exact ⟨(Finset.mem_filter.mp hkSlot.1).2, hkSlot.2⟩
     have htailSub' := htailSub hanchor
     rw [hslot21Empty, hslot31Empty] at htailSub'
     simp only [Finset.empty_union] at htailSub'

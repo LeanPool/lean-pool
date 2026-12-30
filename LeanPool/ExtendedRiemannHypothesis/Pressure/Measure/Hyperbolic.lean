@@ -57,7 +57,7 @@ public theorem hasDerivAt_neg_tail (ht : 0 < t) (hx : 0 < x) :
   unfold axis
   field_simp
   rw [sinh_eq, exp_neg, show exp (x / t) = exp (x / (2 * t)) ^ 2 by
-    rw [← exp_nat_mul]; congr 1; ring]
+    rw [← exp_natCast_mul]; congr 1; ring]
   field_simp
   ring
 

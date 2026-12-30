@@ -190,9 +190,11 @@ of s, and 0 unless a is integral off SBar and a, ϖā are units at S. -/
 lemma exists_lineTerm_localDatum X [IsBaseAdapted A] [IsBaseAdapted X] : ∃ l : _ → ℂˣ,
   ∀ {F} [SemilocalField F] {S π} {χ : MulChar F _} (r : ReadsAt S π) (h : TameLocalChar χ),
   ∃ γ, ‖γ‖ ^ 2 = (Nat.card h.ResidueRing : ℝ)⁻¹ ∧ ∀ s β v x, let a := x * (scaleIdele
-    E)⁻¹.1; lineTerm A X β x (localDatum _ V' v (stdRowDatum σ' χ (s * (adaptedFrame r A).I')) r) =
+    E)⁻¹.val; lineTerm A X β x (localDatum _ V' v (stdRowDatum σ' χ (s * (adaptedFrame r A).I')) r)
+    =
   (l β * γ * ite (idem S.conjClosureᶜ * a.2 ∈ Ô E) (invOnUnits χ (π a.2) / invOnUnits χ
-    (π (star a.2) * ϖ.1)) 0) • localDatum W V (lineTermReal A X β a.1 v) (stdRowDatum σ χ s) r := by
+    (π (star a.2) * ϖ.val)) 0) • localDatum W V (lineTermReal A X β a.1 v) (stdRowDatum σ χ s)
+    r := by
   let := Fintype.ofFinite b
   choose e d l using (tsum_lineTerm A X · |>.2.choose_spec.choose_spec)
   use (vacuumFactor <| d ·)

@@ -57,8 +57,9 @@ lemma smul_baseCoset (f : H →* G) (g : G) :
 
 /-- The projection of `k[G ⧸ f(H)]` onto the line spanned by the base coset. -/
 noncomputable def proj (f : H →* G) : (cosetRep (k := k) f).V →ₗ[k] (cosetRep (k := k) f).V :=
-  (MonoidAlgebra.lsingle (baseCoset f)) ∘ₗ
-    (Finsupp.lapply (baseCoset f)) ∘ₗ (MonoidAlgebra.coeffLinearEquiv k).toLinearMap
+  MonoidAlgebra.lsingle (baseCoset f) ∘ₗ
+    FunLike.evalLinearMap k (ULift.{v₂} (G ⧸ f.range) →₀ k) (baseCoset f) ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv k).toLinearMap
 
 lemma proj_apply (f : H →* G) (x : (cosetRep (k := k) f).V) :
     proj f x = MonoidAlgebra.single (baseCoset f) (x.coeff (baseCoset f)) := rfl

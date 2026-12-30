@@ -35,7 +35,7 @@ private theorem square (a : Alternating E ℝ 2) (v : Fin 4 → E) :
     areaVolume a v =
       a ![v 0, v 1] * a ![v 2, v 3] - a ![v 0, v 2] * a ![v 1, v 3] +
       a ![v 0, v 3] * a ![v 1, v 2] := by
-  rw [areaVolume, ContinuousAlternatingMap.smul_apply, Alternating.scalarWedge_two_two]
+  rw [areaVolume, smul_apply, Alternating.scalarWedge_two_two]
   simp only [smul_eq_mul]
   ring
 

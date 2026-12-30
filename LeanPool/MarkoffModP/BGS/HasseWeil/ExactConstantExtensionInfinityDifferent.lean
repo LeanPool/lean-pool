@@ -129,17 +129,17 @@ noncomputable def exactConstantExtensionInfinityDifferentNormalizationRingHom :
       (RatFuncInfinityIntegers S) L :=
     IsScalarTower.of_algebraMap_eq' (by
       ext z
-      change algebraMap (RatFunc C) L z.1 =
+      change algebraMap (RatFunc C) L z.val =
         algebraMap (RatFunc S) L
-          (ratFuncCoefficientAlgHom C S z.1)
+          (ratFuncCoefficientAlgHom C S z.val)
       exact DFunLike.congr_fun
-        (rationalBase_algebraMap_eq C S N hExact) z.1)
+        (rationalBase_algebraMap_eq C S N hExact) z.val)
   let : IsScalarTower (RatFuncInfinityIntegers C) N L :=
     IsScalarTower.of_algebraMap_eq' (by
       ext z
-      change algebraMap (RatFunc C) L z.1 =
-        algebraMap N L (algebraMap (RatFunc C) N z.1)
-      exact IsScalarTower.algebraMap_apply (RatFunc C) N L z.1)
+      change algebraMap (RatFunc C) L z.val =
+        algebraMap N L (algebraMap (RatFunc C) N z.val)
+      exact IsScalarTower.algebraMap_apply (RatFunc C) N L z.val)
   let f : N →ₐ[RatFuncInfinityIntegers C] L :=
     IsScalarTower.toAlgHom (RatFuncInfinityIntegers C) N L
   let e : integralClosure (RatFuncInfinityIntegers C) L ≃+*
@@ -214,7 +214,7 @@ theorem exactConstantExtensionInfinityNormalizationAlgebra_coe
     ((algebraMap (RatFuncInfinityIntegralClosure C N)
         (RatFuncInfinityIntegralClosure S L) x :
       RatFuncInfinityIntegralClosure S L) : L) =
-      algebraMap N L x.1 := by
+      algebraMap N L x.val := by
   rfl
 
 /-- Changing the infinity coefficient valuation ring from `C` to `S` does
@@ -263,10 +263,10 @@ noncomputable def exactConstantExtensionInfinityNormalizationBaseChangeRingEquiv
   let : IsScalarTower A R₁ L :=
     IsScalarTower.of_algebraMap_eq' (by
       ext z
-      change algebraMap (RatFunc C) L z.1 =
-        algebraMap (RatFunc S) L (ratFuncCoefficientAlgHom C S z.1)
+      change algebraMap (RatFunc C) L z.val =
+        algebraMap (RatFunc S) L (ratFuncCoefficientAlgHom C S z.val)
       exact DFunLike.congr_fun
-        (rationalBase_algebraMap_eq C S N hExact) z.1)
+        (rationalBase_algebraMap_eq C S N hExact) z.val)
   exact integralClosureRingEquivOfIntegralTower A R₁ L
 
 omit [FiniteDimensional (RatFunc C) N] [Algebra.IsSeparable (RatFunc C) N] in
@@ -392,10 +392,10 @@ theorem exactConstantExtension_infinityDifferent_eq_map :
   let : IsScalarTower A R₁ L :=
     IsScalarTower.of_algebraMap_eq' (by
       ext z
-      change algebraMap (RatFunc C) L z.1 =
-        algebraMap (RatFunc S) L (ratFuncCoefficientAlgHom C S z.1)
+      change algebraMap (RatFunc C) L z.val =
+        algebraMap (RatFunc S) L (ratFuncCoefficientAlgHom C S z.val)
       exact DFunLike.congr_fun
-        (rationalBase_algebraMap_eq C S N hExact) z.1)
+        (rationalBase_algebraMap_eq C S N hExact) z.val)
   let : Algebra R₂ N := Algebra.ofSubsemiring R₂
   let : SMul R₂ N := Algebra.toSMul
   let : Module R₂ N := Algebra.toModule
@@ -426,9 +426,9 @@ theorem exactConstantExtension_infinityDifferent_eq_map :
   let : Module R₂ L := Algebra.toModule
   let : IsScalarTower R₂ N L := IsScalarTower.of_algebraMap_eq' rfl
   let : IsScalarTower A N L := IsScalarTower.of_algebraMap_eq (fun z => by
-    change algebraMap (RatFunc C) L z.1 =
-      algebraMap N L (algebraMap (RatFunc C) N z.1)
-    exact IsScalarTower.algebraMap_apply (RatFunc C) N L z.1)
+    change algebraMap (RatFunc C) L z.val =
+      algebraMap N L (algebraMap (RatFunc C) N z.val)
+    exact IsScalarTower.algebraMap_apply (RatFunc C) N L z.val)
   let : IsScalarTower A R₂ L := IsScalarTower.of_algebraMap_eq (fun z => by
     change algebraMap A L z = algebraMap N L (algebraMap R₂ N (algebraMap A R₂ z))
     rw [← IsScalarTower.algebraMap_apply A R₂ N,

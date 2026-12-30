@@ -109,7 +109,7 @@ lemma exists_disjoint_towers [Finite I]
    exact union_subset ((si.trans (g.subset_ambient m j)).trans sdiff_subset)
        ((G.outlet_subset j).trans G.support_subset_ambient)
  intro v
- obtain ⟨p, t, z⟩ := u v.1
+ obtain ⟨p, t, z⟩ := u v.val
  obtain ⟨b, i, rfl⟩ := y t
  rw[c _ i] at z
  have r : range (w.outletCircle v).circle ⊆ g.regions b := by

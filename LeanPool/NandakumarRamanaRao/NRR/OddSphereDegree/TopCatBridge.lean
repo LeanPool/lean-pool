@@ -86,7 +86,7 @@ the homeomorphism at the level of `TopCat` morphisms. -/
 theorem topCatSphereIso_hom_eq {n : ℕ} :
     (topCatSphereIso n).hom
       = TopCat.ofHom (X := TopCat.sphere.{0} n) (Y := TopCat.of (Sphere n))
-          (topCatSphereHomeomorph n : C((TopCat.sphere.{0} n : Type), Sphere n)) :=
+          (topCatSphereHomeomorph n).toContinuousMap :=
   rfl
 
 /-- The `inv` of `topCatSphereIso` is `TopCat.ofHom` of the inverse homeomorphism
@@ -94,7 +94,7 @@ theorem topCatSphereIso_hom_eq {n : ℕ} :
 theorem topCatSphereIso_inv_eq {n : ℕ} :
     (topCatSphereIso n).inv
       = TopCat.ofHom (X := TopCat.of (Sphere n)) (Y := TopCat.sphere.{0} n)
-          ((topCatSphereHomeomorph n).symm : C(Sphere n, (TopCat.sphere.{0} n : Type))) :=
+          (topCatSphereHomeomorph n).symm.toContinuousMap :=
   rfl
 
 /-! ## Model transport of continuous maps to `TopCat.sphere`

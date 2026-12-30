@@ -38,12 +38,12 @@ namespace FPPLattice
 /-- The edge has weight at least `v` and belongs to a self-avoiding geodesic from zero to `z`. -/
 @[expose] def scHeavyGeodesicEdge (v : ℝ≥0) (z : Vertex 1) (e : Edge 1) : Set (Config 1) :=
   {ω | v ≤ ω e ∧ ∃ γ : (latticeGraph 1).Walk 0 z, γ.IsPath ∧
-    walkCost ω γ = passageTime ω 0 z ∧ e.1 ∈ γ.edges}
+    walkCost ω γ = passageTime ω 0 z ∧ e.val ∈ γ.edges}
 
 private theorem sc_measurableSet_heavyGeodesicEdge (v : ℝ≥0) (z : Vertex 1) (e : Edge 1) :
     MeasurableSet (scHeavyGeodesicEdge v z e) := by
   let paths (γ : (latticeGraph 1).Walk 0 z) : Set (Config 1) :=
-    {ω | γ.IsPath} ∩ {ω | walkCost ω γ = passageTime ω 0 z} ∩ {ω | e.1 ∈ γ.edges}
+    {ω | γ.IsPath} ∩ {ω | walkCost ω γ = passageTime ω 0 z} ∩ {ω | e.val ∈ γ.edges}
   have heq : scHeavyGeodesicEdge v z e = {ω | v ≤ ω e} ∩ ⋃ γ, paths γ := by
     ext ω
     simp only [scHeavyGeodesicEdge, mem_ofPred_eq, mem_inter_iff, mem_iUnion, paths, and_assoc]
@@ -117,7 +117,7 @@ private theorem sc_passageTime_drop {v : ℝ≥0} {z : Vertex 1} {e : Edge 1}
   classical
   obtain ⟨_, γ, hγ, hcost, he⟩ := hω
   have hmem : e ∈ walkEdgeFinset γ := by
-    change e.1 ∈ γ.darts.map (fun d => d.edge) at he
+    change e.val ∈ γ.darts.map (fun d => d.edge) at he
     obtain ⟨d, hd, heq⟩ := List.mem_map.mp he
     exact List.mem_toFinset.mpr (List.mem_map.mpr ⟨d, hd, Subtype.ext heq⟩)
   let ξ := resample ({e}ᶜ : Set (Edge 1)) ω η

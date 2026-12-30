@@ -186,13 +186,13 @@ theorem Piecewise.lift {f : C(P, B.carrier)} (h : Piecewise s B f)
     isPreconnected_iff_preconnectedSpace.mp (s.connected i).isPreconnected
   let F : C(s.part i,B.cell l) := ⟨fun z => ⟨f z.val, show f z.val ∈ B.part ⟨n,l⟩ from hk ▸
     Set.mem_image_of_mem f z.property⟩,
-    (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let G : C(s.part i,A.carrier) :=
-    ⟨fun z => (e.symm (F z)).val, continuous_subtype_val.comp (e.symm.continuous.comp F.continuous)⟩
+    ⟨fun z => (e.symm (F z)).val, continuous_subtypeVal.comp (e.symm.continuous.comp F.continuous)⟩
   have hG (z : s.part i) : p (G z) = f z.val :=
     (he (e.symm (F z))).symm.trans (congrArg Subtype.val (e.apply_symm_apply _))
   have hgG : (fun z : s.part i => g z.val) = G := by
-    refine hp.1.eq_of_comp_eq (g.continuous.comp continuous_subtype_val) G.continuous
+    refine hp.1.eq_of_comp_eq (g.continuous.comp continuous_subtypeVal) G.continuous
       (funext fun z => (hf _).trans (hG z).symm) ⟨x,hx⟩ ?_
     have he' : e ⟨g x,hj⟩ = F ⟨x,hx⟩ := Subtype.ext ((he _).trans (hf _))
     exact congrArg Subtype.val (e.eq_symm_apply.mpr he')
@@ -226,7 +226,7 @@ theorem Piecewise.image [CompactSpace P] {g : C(P, A.carrier)} (h : Piecewise s 
   let S : CWComplex.Subcomplex A.carrier :=
     { carrier := R
       I := J
-      closed' := (isCompact_range (continuous_subtype_val.comp g.continuous)).isClosed
+      closed' := (isCompact_range (continuous_subtypeVal.comp g.continuous)).isClosed
       union' := by
         rw [Set.empty_union]
         refine Set.Subset.antisymm (Set.iUnion_subset fun _ => Set.iUnion_subset fun j =>
@@ -238,7 +238,7 @@ theorem Piecewise.image [CompactSpace P] {g : C(P, A.carrier)} (h : Piecewise s 
         exact Set.mem_iUnion.mpr ⟨j.1, Set.mem_iUnion.mpr ⟨⟨j.2,inside hj⟩,hm⟩⟩ }
   let r : C(P,(A.sub S).carrier) :=
     ⟨fun z => ⟨(g z).val, show (g z).val ∈ R from ⟨z,rfl⟩⟩,
-      (continuous_subtype_val.comp g.continuous).subtype_mk _⟩
+      (continuous_subtypeVal.comp g.continuous).subtype_mk _⟩
   refine ⟨S, r, ?_, ?_, rfl⟩
   · rintro ⟨y, ⟨z,hz⟩⟩
     exact ⟨z, Subtype.ext hz⟩

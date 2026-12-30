@@ -861,7 +861,7 @@ theorem toGameForm_hasStride (s : R) (p : Player) :
       rw [← h_stride_eq]
       exact ih_push m p hm_ne
     · intro hne
-      have ⟨g', hg'⟩ := Set.nonempty_iff_ne_empty.mpr hne
+      have ⟨g', hg'⟩ := Set.ne_empty_iff_nonempty.mp hne
       obtain ⟨m, hm_neg, rfl⟩ := (mem_moves_toGameForm_iff s (-p) g').mp hg'
       have hm_lt : m < k := neg_push_below_rightmost hrm hm_neg
       have hm_ne : board s m ≠ .none := by rw [hm_neg]; exact Piece.ofPlayer_ne_none (-p)

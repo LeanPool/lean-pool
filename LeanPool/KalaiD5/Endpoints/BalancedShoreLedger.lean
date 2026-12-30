@@ -218,7 +218,7 @@ theorem balanced_shore_ledger {X : Set E}
       | h G =>
         rw [pairCharge_eq_pairLift, pairLift_mk] at hu
         rw [pairCharge_eq_pairLift, pairLift_mk, pairLift_mk]
-        have := charged_facet_prices hX hfull hc h5 h18 (by omega) hred hpyr G.2 hu
+        have := charged_facet_prices hX hfull hc h5 h18 (by omega) hred hpyr G.property hu
         omega
     · exact le_rfl
   -- Step 2: the envelope and the stress gap

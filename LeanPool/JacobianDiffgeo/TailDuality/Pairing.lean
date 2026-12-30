@@ -51,7 +51,7 @@ variable {X : Type*} [TopologicalSpace X] [T2Space X] [ChartedSpace ℂ X] [IsMa
 noncomputable def readAt (p : X) :
     RS.MeroGermOn X (chartAt ℂ p).source →ₗ[ℂ]
       Filter.Germ (𝓝[≠] (chartAt ℂ p p)) ℂ where
-  toFun ψ := ψ.1.liftOn (fun f => (f ∘ (chartAt ℂ p).symm : Filter.Germ (𝓝[≠] (chartAt ℂ p p)) ℂ))
+  toFun ψ := ψ.val.liftOn (fun f => (f ∘ (chartAt ℂ p).symm : Filter.Germ (𝓝[≠] (chartAt ℂ p p)) ℂ))
     (fun f g hfg => Filter.Germ.coe_eq.2 (eventuallyEq_nhdsNE_comp_chart_iff.mp
       ((eventuallyEq_codiscreteWithin_iff_of_isOpen (chartAt ℂ p).open_source).1 hfg p
         (mem_chart_source ℂ p))))
@@ -112,7 +112,7 @@ theorem readAt_tailGerm (p : X) (m : ℤ) :
 transport, the same bridge `readAt` uses). -/
 noncomputable def pairAtData (θ : MFormData X) (p : X) :
     RS.MeroGermOn X (chartAt ℂ p).source →ₗ[ℂ] ℂ where
-  toFun ψ := ψ.1.liftOn
+  toFun ψ := ψ.val.liftOn
     (fun f => RS.resAt (fun z => f ((chartAt ℂ p).symm z) * θ.coeffAt p z) (chartAt ℂ p p))
     (fun f g hfg => by
       apply RS.resAt_congr
@@ -534,24 +534,25 @@ theorem pairT_ne_zero [ConnectedSpace X] {D : RS.Divisor X} {θ : MForm X} (hθ0
 /-- The residue pairing, descended to `H1Tail D` (Miranda's `Res : L⁽¹⁾(-D) → H¹(D)^*`). -/
 noncomputable def resMap (D : RS.Divisor X) :
     ↥(MForm.OmegaSpace (-D)) →ₗ[ℂ] Module.Dual ℂ (H1Tail D) where
-  toFun θ := Submodule.liftQ (LinearMap.range (alphaL D)) (pairT θ.1 θ.2)
-    (by rintro τ ⟨g, rfl⟩; exact pairT_alpha θ.1 θ.2 g)
+  toFun θ := Submodule.liftQ (LinearMap.range (alphaL D)) (pairT θ.val θ.property)
+    (by rintro τ ⟨g, rfl⟩; exact pairT_alpha θ.val θ.property g)
   map_add' θ₁ θ₂ := by
     apply LinearMap.ext
     intro x
     obtain ⟨τ, rfl⟩ := H1Tail.mk_surjective D x
-    change pairT (θ₁ + θ₂).1 (θ₁ + θ₂).2 τ = pairT θ₁.1 θ₁.2 τ + pairT θ₂.1 θ₂.2 τ
-    exact DFunLike.congr_fun (pairT_add θ₁.1 θ₂.1 θ₁.2 θ₂.2 (θ₁ + θ₂).2) τ
+    change pairT (θ₁ + θ₂).val (θ₁ + θ₂).property τ = pairT θ₁.val θ₁.property τ +
+        pairT θ₂.val θ₂.property τ
+    exact DFunLike.congr_fun (pairT_add θ₁.val θ₂.val θ₁.property θ₂.property (θ₁ + θ₂).property) τ
   map_smul' c θ := by
     apply LinearMap.ext
     intro x
     obtain ⟨τ, rfl⟩ := H1Tail.mk_surjective D x
-    change pairT (c • θ).1 (c • θ).2 τ = (RingHom.id ℂ) c • pairT θ.1 θ.2 τ
+    change pairT (c • θ).val (c • θ).property τ = (RingHom.id ℂ) c • pairT θ.val θ.property τ
     rw [RingHom.id_apply]
-    exact DFunLike.congr_fun (pairT_smul c θ.1 θ.2 (c • θ).2) τ
+    exact DFunLike.congr_fun (pairT_smul c θ.val θ.property (c • θ).property) τ
 
 theorem resMap_mk (D : RS.Divisor X) (θ : ↥(MForm.OmegaSpace (-D))) (τ : T D) :
-    resMap D θ (H1Tail.mk D τ) = pairT θ.1 θ.2 τ :=
+    resMap D θ (H1Tail.mk D τ) = pairT θ.val θ.property τ :=
   Submodule.liftQ_apply _ _ τ
 
 omit [ConnectedSpace X] in
@@ -560,13 +561,14 @@ theorem resMap_injective [ConnectedSpace X] (D : RS.Divisor X) :
   intro θ₁ θ₂ heq
   apply Subtype.ext
   by_contra hne
-  have hsub0 : θ₁.1 - θ₂.1 ≠ 0 := sub_ne_zero.2 hne
-  have hmem : θ₁.1 - θ₂.1 ∈ MForm.OmegaSpace (-D) := Submodule.sub_mem _ θ₁.2 θ₂.2
+  have hsub0 : θ₁.val - θ₂.val ≠ 0 := sub_ne_zero.2 hne
+  have hmem : θ₁.val - θ₂.val ∈ MForm.OmegaSpace (-D) := Submodule.sub_mem _ θ₁.property θ₂.property
   apply pairT_ne_zero hsub0 hmem
   apply LinearMap.ext
   intro τ
-  change pairT (θ₁.1 - θ₂.1) hmem τ = (0 : T D →ₗ[ℂ] ℂ) τ
-  rw [LinearMap.zero_apply, pairT_sub θ₁.1 θ₂.1 θ₁.2 θ₂.2 hmem, LinearMap.sub_apply]
+  change pairT (θ₁.val - θ₂.val) hmem τ = (0 : T D →ₗ[ℂ] ℂ) τ
+  rw [LinearMap.zero_apply, pairT_sub θ₁.val θ₂.val θ₁.property θ₂.property hmem,
+      LinearMap.sub_apply]
   have h1 := resMap_mk D θ₁ τ
   have h2 := resMap_mk D θ₂ τ
   rw [← h1, ← h2, heq, sub_self]

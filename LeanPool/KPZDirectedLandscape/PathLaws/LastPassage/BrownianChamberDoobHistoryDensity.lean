@@ -23,7 +23,7 @@ namespace PathLaws
 /-- The empty ambient entrance history is a point mass, by
 `brownianChamberEntranceHistoryLaw`. -/
 theorem brownianChamberEntranceHistoryLaw_ambient_empty (n : ℕ) (t : ℕ → ℝ≥0) :
-    (brownianChamberEntranceHistoryLaw n t 0).map (fun Y j => (Y j).1) =
+    (brownianChamberEntranceHistoryLaw n t 0).map (fun Y j => (Y j).val) =
       Measure.dirac (Fin.elim0 : Fin 0 → Fin n → ℝ) := by
   -- The unique empty history remains the unique empty ambient history.
   rw [brownianChamberEntranceHistoryLaw, Measure.map_dirac]
@@ -35,7 +35,7 @@ theorem brownianChamberEntranceHistoryLaw_ambient_empty (n : ℕ) (t : ℕ → �
 `brownianChamberEntranceHistoryLaw_one` and `brownianChamberEntranceMeasure_map`. -/
 theorem brownianChamberEntranceHistoryLaw_ambient_one (n : ℕ) (t : ℕ → ℝ≥0)
     (ht : 0 < t 0) :
-    (brownianChamberEntranceHistoryLaw n t 1).map (fun Y j => (Y j).1) =
+    (brownianChamberEntranceHistoryLaw n t 1).map (fun Y j => (Y j).val) =
       (((volume : Measure (Fin n → ℝ)).withDensity (fun y =>
         ENNReal.ofReal ((∏ j : Fin n, gaussianPDFReal 0 (t 0) (y j)) *
           (Matrix.vandermonde y).det * (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
@@ -45,13 +45,13 @@ theorem brownianChamberEntranceHistoryLaw_ambient_one (n : ℕ) (t : ℕ → ℝ
   rw [brownianChamberEntranceHistoryLaw_one n t ht]
   have hc : Measurable (fun y : BrownianChamber n => fun _ : Fin 1 => y) :=
     Measurable.of_eval (fun _ => measurable_id)
-  have ha : Measurable (fun Y : Fin 1 → BrownianChamber n => fun j => (Y j).1) :=
-    Measurable.of_eval (fun j => measurable_subtype_coe.comp (measurable_pi_apply j))
+  have ha : Measurable (fun Y : Fin 1 → BrownianChamber n => fun j => (Y j).val) :=
+    Measurable.of_eval (fun j => measurable_subtypeVal.comp (measurable_pi_apply j))
   have hb : Measurable (fun y : Fin n → ℝ => fun _ : Fin 1 => y) :=
     Measurable.of_eval (fun _ => measurable_id)
   rw [Measure.map_map ha hc]
   change Measure.map ((fun y : Fin n → ℝ => fun _ : Fin 1 => y) ∘ Subtype.val) _ = _
-  rw [← Measure.map_map hb measurable_subtype_coe, brownianChamberEntranceMeasure_map]
+  rw [← Measure.map_map hb measurable_subtypeVal, brownianChamberEntranceMeasure_map]
 
 private theorem lintegral_ascending_observation_volume_rev {n k : ℕ}
     (F : (Fin k → Fin n → ℝ) → ℝ≥0∞) :
@@ -113,20 +113,20 @@ density, by `brownianChamberDoobKernel_map` and `Measure.lintegral_compProd`. -/
 theorem brownianChamberEntranceHistoryLaw_snoc_lintegral (n k : ℕ) (t : ℕ → ℝ≥0)
     (ht : 0 < t 0) (hgap : 0 < t (k + 1) - t k)
     (F : (Fin (k + 2) → Fin n → ℝ) → ℝ≥0∞) (hF : Measurable F) :
-    (∫⁻ Y, F (fun j => (Y j).1) ∂brownianChamberEntranceHistoryLaw n t (k + 2)) =
+    (∫⁻ Y, F (fun j => (Y j).val) ∂brownianChamberEntranceHistoryLaw n t (k + 2)) =
       ∫⁻ X, ∫⁻ y in {y : Fin n → ℝ | StrictMono y},
         ENNReal.ofReal (((Matrix.of fun i j : Fin n =>
-          gaussianPDFReal ((X (Fin.last k)).1 i) (t (k + 1) - t k) (y j)).det *
-          (Matrix.vandermonde y).det) / (Matrix.vandermonde (X (Fin.last k)).1).det) *
-          F (Fin.snoc (fun j => (X j).1) y) ∂volume
+          gaussianPDFReal ((X (Fin.last k)).val i) (t (k + 1) - t k) (y j)).det *
+          (Matrix.vandermonde y).det) / (Matrix.vandermonde (X (Fin.last k)).val).det) *
+          F (Fin.snoc (fun j => (X j).val) y) ∂volume
         ∂brownianChamberEntranceHistoryLaw n t (k + 1) := by
   let : IsProbabilityMeasure (brownianChamberEntranceHistoryLaw n t (k + 1)) :=
     brownianChamberEntranceHistoryLaw_isProbabilityMeasure n t ht _
   let : IsMarkovKernel (brownianChamberEntranceHistoryKernel n t (k + 1)) :=
     brownianChamberEntranceHistoryKernel_isMarkov n t ht _
-  let G : (Fin (k + 2) → BrownianChamber n) → ℝ≥0∞ := fun Y => F (fun j => (Y j).1)
+  let G : (Fin (k + 2) → BrownianChamber n) → ℝ≥0∞ := fun Y => F (fun j => (Y j).val)
   have hG : Measurable G := hF.comp (Measurable.of_eval (fun j =>
-    measurable_subtype_coe.comp (measurable_pi_apply j)))
+    measurable_subtypeVal.comp (measurable_pi_apply j)))
   -- Unpack the actual snoc history and its kernel product.
   change (∫⁻ Y, G Y ∂brownianChamberEntranceHistoryLaw n t (k + 2)) = _
   rw [brownianChamberEntranceHistoryLaw, lintegral_map hG (measurable_snoc_history n (k + 1))]
@@ -138,7 +138,7 @@ theorem brownianChamberEntranceHistoryLaw_snoc_lintegral (n k : ℕ) (t : ℕ �
   apply lintegral_congr
   intro X
   -- Map the endpoint to ambient coordinates and insert the Doob density.
-  have htest : Measurable (fun y : Fin n → ℝ => F (Fin.snoc (fun j => (X j).1) y)) := by
+  have htest : Measurable (fun y : Fin n → ℝ => F (Fin.snoc (fun j => (X j).val) y)) := by
     apply hF.comp
     apply Measurable.of_eval
     intro j
@@ -146,9 +146,9 @@ theorem brownianChamberEntranceHistoryLaw_snoc_lintegral (n k : ℕ) (t : ℕ �
     · simp only [Fin.snoc_last]
       exact measurable_id
     · simpa only [Fin.snoc_castSucc] using (measurable_const : Measurable (fun _ : Fin n → ℝ => (X
-      i).1))
+      i).val))
   have hco : (fun y : BrownianChamber n => G (Fin.snoc X y)) =
-      (fun y : Fin n → ℝ => F (Fin.snoc (fun j => (X j).1) y)) ∘ Subtype.val := by
+      (fun y : Fin n → ℝ => F (Fin.snoc (fun j => (X j).val) y)) ∘ Subtype.val := by
     funext y
     dsimp only [G, Function.comp_def]
     congr 1
@@ -156,9 +156,10 @@ theorem brownianChamberEntranceHistoryLaw_snoc_lintegral (n k : ℕ) (t : ℕ �
     refine Fin.lastCases ?_ (fun i => ?_) j <;> simp only [Fin.snoc_last, Fin.snoc_castSucc]
   change (∫⁻ y, G (Fin.snoc X y) ∂brownianChamberDoobKernel (t (k + 1) - t k) (X (Fin.last k))) = _
   rw [hco]
-  change (∫⁻ y, F (Fin.snoc (fun j => (X j).1) y.1) ∂brownianChamberDoobKernel (t (k + 1) - t k) (X
+  change (∫⁻ y, F (Fin.snoc (fun j => (X j).val) y.val) ∂brownianChamberDoobKernel (t (k + 1) - t k)
+      (X
     (Fin.last k))) = _
-  rw [← lintegral_map htest measurable_subtype_coe, brownianChamberDoobKernel_map _ hgap]
+  rw [← lintegral_map htest measurable_subtypeVal, brownianChamberDoobKernel_map _ hgap]
   rw [setLIntegral_withDensity_eq_lintegral_mul₀' ?_ htest.aemeasurable
     (measurableSet_brownian_chamber n)]
   · rfl
@@ -170,7 +171,7 @@ restricted ambient history volume, by `brownianChamberEntranceHistoryLaw_ambient
 and `volume_preserving_funUnique`. -/
 theorem brownianChamberEntranceHistoryLaw_ambient_one_density (n : ℕ) (t : ℕ → ℝ≥0)
     (ht : 0 < t 0) :
-    (brownianChamberEntranceHistoryLaw n t 1).map (fun Y j => (Y j).1) =
+    (brownianChamberEntranceHistoryLaw n t 1).map (fun Y j => (Y j).val) =
       (volume.restrict {z : Fin 1 → Fin n → ℝ | ∀ j, StrictMono (z j)}).withDensity
         (fun z => ENNReal.ofReal ((∏ j : Fin n, gaussianPDFReal 0 (t 0) (z 0 j)) *
           (Matrix.vandermonde (z 0)).det * (∏ i : Fin n, ∏ j ∈ Finset.Ioi i,
@@ -249,7 +250,7 @@ entrance and Doob transition density on the strictly ordered observations
 (DOV SS:brownian, `brownianChamberEntranceHistoryLaw`). -/
 theorem brownianChamberEntranceHistoryLaw_ambient_density (n k : ℕ) (t : ℕ → ℝ≥0)
     (ht : 0 < t 0) (hs : StrictMono (fun i : Fin (k + 1) => t i)) :
-    (brownianChamberEntranceHistoryLaw n t (k + 1)).map (fun Y j => (Y j).1) =
+    (brownianChamberEntranceHistoryLaw n t (k + 1)).map (fun Y j => (Y j).val) =
       (volume.restrict {z : Fin (k + 1) → Fin n → ℝ | ∀ j, StrictMono (z j)}).withDensity
         (fun z => ENNReal.ofReal
           (((∏ i : Fin n, gaussianPDFReal 0 (t 0) (z 0 i)) *
@@ -337,12 +338,12 @@ theorem brownianChamberEntranceHistoryLaw_ambient_density (n k : ℕ) (t : ℕ �
       measurable_weighted_snoc _ (hD (t (k + 1) - t k)).ennreal_ofReal F hF
     have htest : Measurable (fun a => ∫⁻ b in C, G a b ∂volume) :=
       hG.lintegral_prod_right
-    have hcoe (m : ℕ) : Measurable (fun Y : Fin m → BrownianChamber n => fun j => (Y j).1) :=
-      Measurable.of_eval (fun j => measurable_subtype_coe.comp (measurable_pi_apply j))
+    have hcoe (m : ℕ) : Measurable (fun Y : Fin m → BrownianChamber n => fun j => (Y j).val) :=
+      Measurable.of_eval (fun j => measurable_subtypeVal.comp (measurable_pi_apply j))
     -- Expand the actual history kernel, then transfer its prefix by the induction hypothesis.
     rw [lintegral_map hF (hcoe _),
       brownianChamberEntranceHistoryLaw_snoc_lintegral n k t ht hgap F hF]
-    change (∫⁻ X, (∫⁻ b in C, G (fun j => (X j).1) b ∂volume)
+    change (∫⁻ X, (∫⁻ b in C, G (fun j => (X j).val) b ∂volume)
       ∂brownianChamberEntranceHistoryLaw n t (k + 1)) = _
     rw [← lintegral_map htest (hcoe _), ih hp,
       lintegral_withDensity_eq_lintegral_mul _ (hW k) htest,

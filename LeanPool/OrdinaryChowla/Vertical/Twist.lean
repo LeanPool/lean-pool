@@ -22,8 +22,8 @@ open scoped TensorProduct
 
 theorem half_turn {k : ℤ} (hk : k ≠ 0) :
     character (k • ((1 / 2 / (k : ℝ) : ℝ) : Angle)) = -1 := by
-  have h := fourier_add_half_inv_index hk (by norm_num : (0 : ℝ) < 1) (0 : Angle)
-  simpa [fourier_apply, character] using h
+  have h := AddCircle.fourier_add_half_inv_index hk (by norm_num : (0 : ℝ) < 1) (0 : Angle)
+  simpa [AddCircle.fourier_apply, character] using h
 
 theorem exists_twist {L : Type*} [LieRing L] [LieAlgebra ℚ L] {s d : ℕ}
     [TopologicalSpace (ℝ ⊗[ℚ] L)] [IsTopologicalAddGroup (ℝ ⊗[ℚ] L)]

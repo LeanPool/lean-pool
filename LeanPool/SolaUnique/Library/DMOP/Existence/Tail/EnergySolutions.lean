@@ -209,7 +209,8 @@ theorem DE1_memLp_grad_pow {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n �
     linarith
   have hpow : MemLp (fun x => ‖w.grad x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    have h := (Lp.memLp w.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (Lp.memLp w.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hp1.le, ← ENNReal.ofReal_div_of_pos hp1] at h
     exact h
   have hqp : q ≤ p / (p - 1) := by
@@ -399,8 +400,8 @@ theorem DE1_exists_approxSolution {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (F
     obtain ⟨hI, hE'⟩ := hW ⟨z, hz⟩
     refine ⟨hI, ?_⟩
     rw [hE', add_apply, ← (hℓ₁ ⟨z, hz⟩).2, ← (hℓ₂ ⟨z, hz⟩).2]
-  exact ⟨W, W.2, heq,
-    DE1_isTail_of_energy (hn := hn) hΩ hp hpn hf hg h W W.2 fun z hz _ => heq z hz⟩
+  exact ⟨W, W.property, heq,
+    DE1_isTail_of_energy (hn := hn) hΩ hp hpn hf hg h W W.property fun z hz _ => heq z hz⟩
 
 end PLaplace.DMOP
 

@@ -63,7 +63,7 @@ theorem RegComp.const (r c : ℕ) : RegComp r (fun _ => c) := by
       ∃ s', RRun C (RCmd.inc (Fin.last r)) s1 s' ∧
         (s' (Fin.last r) = t.val + 1 ∧ ∀ j, s' j < C) := by
     intro t s1 ⟨h1, h2⟩
-    have hlt : s1 (Fin.last r) + 1 < C := by rw [h1]; have := t.2; omega
+    have hlt : s1 (Fin.last r) + 1 < C := by rw [h1]; have := t.isLt; omega
     refine ⟨_, RRun.inc _ _ hlt, by simp [h1], ?_⟩
     exact uniformRegWrite_lt h2 _ hlt
   obtain ⟨s1, r1, hinv⟩ := rSeqOfFn_run (C := C)

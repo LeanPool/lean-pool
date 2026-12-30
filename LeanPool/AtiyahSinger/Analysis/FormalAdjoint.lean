@@ -172,7 +172,7 @@ private theorem exists_derivative_differentialOperator (hU : IsOpen U)
       DifferentiableAt ℝ (P.coefficient k α) x :=
     ((P.smooth_coefficient k α).contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)
   let B₀ := (ContinuousLinearMap.id ℂ
-    (EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin q))).bilinearRestrictScalars ℝ
+    (EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin q))).bilinearRestrictScalars ℝ ℝ
   have ht (k : Fin (m + 1)) (α : Fin k.val → Fin n) :=
     B₀.hasFDerivAt_of_bilinear (hc k α).hasFDerivAt
       ((hJ k α).differentiable (by simp) x).hasFDerivAt

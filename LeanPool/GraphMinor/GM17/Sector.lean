@@ -111,12 +111,10 @@ private theorem filled_sector_meets_disc_in_joining_arc
 
 /-- Two sides of a region at a node lie on the boundary of a closed disc that meets the paint only
 in these sides. -/
-theorem sector [ConnectedSpace S] (hS : IsSurface S) (hΓ : Γ.Tame) {c₁ c₂ L₁ L₂ r : Set S} {a b₁ b₂
-  : S} (hr : r ∈ Γ.regions) (h₁ : Γ.IsSide c₁ L₁ a b₁) (h₂ : Γ.IsSide c₂ L₂ a b₂)
-    (hcl₁ : L₁ ⊆ closure r)
-    (hcl₂ : L₂ ⊆ closure r)
-    (hi : L₁ ∩ L₂ ⊆ {a, b₂}) : ∃ Y, IsClosedDisc Y ∧ L₁ ⊆ discBd Y ∧ L₂ ⊆ discBd Y
-      ∧ Y ∩ Γ.U ⊆ L₁ ∪ L₂ := by
+theorem sector [ConnectedSpace S] (hS : IsSurface S) (hΓ : Γ.Tame) {c₁ c₂ L₁ L₂ r : Set S}
+  {a b₁ b₂ : S} (hr : r ∈ Γ.regions) (h₁ : Γ.IsSide c₁ L₁ a b₁) (h₂ : Γ.IsSide c₂ L₂ a b₂) (hcl₁ :
+  L₁ ⊆ closure r) (hcl₂ : L₂ ⊆ closure r) (hi : L₁ ∩ L₂ ⊆ {a, b₂}) : ∃ Y, IsClosedDisc Y ∧ L₁ ⊆
+  discBd Y ∧ L₂ ⊆ discBd Y ∧ Y ∩ Γ.U ⊆ L₁ ∪ L₂ := by
   have hcS : CompactSpace S := hS.1
   have hman := hS.2.2
   have hU₁ := h₁.1.subset_U
@@ -132,10 +130,9 @@ theorem sector [ConnectedSpace S] (hS : IsSurface S) (hΓ : Γ.Tame) {c₁ c₂ 
   have hAL₂ : St₁ ∩ L₂ ⊆ {a, b₂} := fun z hz => hi ⟨hU'₁ ⟨hz.1, hU₂ hz.2⟩, hz.2⟩
   obtain ⟨St₂, γ₂, hSt₂, hγ₂, hb₂, hi₂, -, hin, hU'₂, hr₂, -⟩ := side_strip' hS hΓ hr h₂ hcl₂
     hSt₁.isClosed hAL₂
-  obtain ⟨A₁, A₂, x, y, β, hA₁, hA₂, hiA, hxr, hA₁s, hβ, hβr, hβA, hyγ, hβ₂, hβ₁, ⟨A', R₁, R₂, hA',
-    hA's, rfl, hR₁, hR₂, hu₁, hi'₁, hu₂, hi'₂⟩, hA₁r, hA₂r⟩ :=
-    exists_loop hS hΓ hr haN hb₁N hb₂N hSt₁ hSt₂ hγ₁ hγ₂ hb₁ hb₂ hr₁ hr₂
-      (hdr hU₁) (hdr hU₂) hi₁ hi₂ hin
+  obtain ⟨A₁, A₂, x, y, β, hA₁, hA₂, hiA, hxr, hA₁s, hβ, hβr, hβA, hyγ, hβ₂, hβ₁, ⟨A', R₁, R₂,
+    hA', hA's, rfl, hR₁, hR₂, hu₁, hi'₁, hu₂, hi'₂⟩, hA₁r, hA₂r⟩ := exists_loop hS hΓ hr haN hb₁N
+    hb₂N hSt₁ hSt₂ hγ₁ hγ₂ hb₁ hb₂ hr₁ hr₂ (hdr hU₁) (hdr hU₂) hi₁ hi₂ hin
   have hγ₁St : γ₁ ⊆ St₁ := (hb₁ ▸ subset_union_right).trans (discBd_subset St₁)
   have hγ₂St : γ₂ ⊆ St₂ := (hb₂ ▸ subset_union_right).trans (discBd_subset St₂)
   have hF : IsOArc (A₁ ∪ (A' ∪ β)) := oArc_of_lines hA₁ hA₂ hiA
@@ -216,9 +213,8 @@ theorem sector [ConnectedSpace S] (hS : IsSurface S) (hΓ : Γ.Tame) {c₁ c₂ 
     obtain ⟨hD, hbD⟩ := disc_union _ _ _ _ _ hΔ hΔ₂ hβ hm hβΔ hβΔ₂
     have hγ₁D : γ₁ ⊆ discBd (Δ ∪ Δ₂) := by
       rw [hbD]
-      exact subset_union_sdiff_of_inter_subset
-        (hu₁ ▸ union_subset_union hA₁Δ (hbΔ₂ ▸ subset_union_left))
-        (fun z hz => Or.inr (hβ₁.le ⟨hz.2, hγ₁St hz.1⟩))
+      exact subset_union_sdiff_of_inter_subset (hu₁ ▸ union_subset_union hA₁Δ (hbΔ₂ ▸
+        subset_union_left)) (fun z hz => Or.inr (hβ₁.le ⟨hz.2, hγ₁St hz.1⟩))
     have hγ₂D : γ₂ ⊆ discBd (Δ ∪ Δ₂) := by
       rw [hbD]
       exact subset_union_sdiff_of_inter_subset (hu₂ ▸ union_subset_union hA'Δ
@@ -260,9 +256,8 @@ theorem sector [ConnectedSpace S] (hS : IsSurface S) (hΓ : Γ.Tame) {c₁ c₂ 
         · exact hA's (hS₂Δ ⟨hz, h⟩)
         · exact hR₂γ (hS₂Δ₂ ⟨hz, h⟩)
       · exact fun z hz => ⟨.inr (discBd_subset _ (hγ₂D hz)), hγ₂St hz⟩
-    have hγ₂Y : γ₂ ⊆ discBd (St₁ ∪ (Δ ∪ Δ₂)) := hbY₁ ▸
-      subset_union_sdiff_of_inter_subset (hγ₂D.trans subset_union_right)
-        (fun _ hz => hin ⟨hγ₂St hz.1, hγ₁St hz.2⟩)
+    have hγ₂Y : γ₂ ⊆ discBd (St₁ ∪ (Δ ∪ Δ₂)) := hbY₁ ▸ subset_union_sdiff_of_inter_subset
+      (hγ₂D.trans subset_union_right) (fun _ hz => hin ⟨hγ₂St hz.1, hγ₁St hz.2⟩)
     obtain ⟨hY, hbY⟩ := disc_union _ _ _ _ _ hY₁ hSt₂ hγ₂ hm₂ hγ₂Y (hb₂ ▸ subset_union_right)
     refine ⟨_, hY, fun z hz => ?_, fun z hz => ?_, ?_⟩
     · rw [hbY, hbY₁]

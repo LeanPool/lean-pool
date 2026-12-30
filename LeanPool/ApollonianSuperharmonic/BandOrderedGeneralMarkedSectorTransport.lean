@@ -26,7 +26,8 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
-theorem BandOrderedGeneralMarkedSectorTransport
+/-- Footprint membership and tile agreements for transporting a selected contact row. -/
+abbrev MarkedSectorTransportConclusion
     (C D : BandCircle) (T N : ProtoTile) (h k : PartialOdometer)
     (x : GaussianInt)
     (bundle : BandOrderedGeneralNormalizedOccurrenceBundle C D T N h k x)
@@ -36,19 +37,10 @@ theorem BandOrderedGeneralMarkedSectorTransport
       bundle.normalizedFixedFunction bundle.normalizedPoint bundle.pieces
       bundle.functions bundle.selectedSlot bundle.selectedSign
       bundle.routedDirection)
-    (selectedEdge : Finset GaussianInt)
-    (hx : bundle.normalizedPoint ∈ selectedEdge)
-    (hedge : selectedEdge ∈
-      FootprintEdges
-          (SubtileOccurrenceInterpretation placement.layout.P placement.layout.u
-            placement.layout.v placement.exteriorIndex) ∩
-        FootprintEdges
-          (SubtileOccurrenceInterpretation placement.layout.P placement.layout.u
-            placement.layout.v placement.centralIndex))
     (row : BandOrderedGeneralSelectedContactRow
       bundle.normalizedPresentation bundle.configuration
       bundle.normalizedCircle bundle.normalizedFixed placement.layout
-      placement.exteriorIndex placement.centralIndex) :
+      placement.exteriorIndex placement.centralIndex) : Prop :=
     let q := bundle.normalizedPresentation
     let occurrence := SubtileOccurrenceInterpretation placement.layout.P
       placement.layout.u placement.layout.v
@@ -213,7 +205,32 @@ theorem BandOrderedGeneralMarkedSectorTransport
           bundle.selectedSlot = placement.rightSecondSlot ∧
           bundle.selectedSign = true →
             rowConclusion placement.exteriorIndex placement.centralIndex row
-              reflectedSecond) := by
+              reflectedSecond)
+
+theorem BandOrderedGeneralMarkedSectorTransport
+    (C D : BandCircle) (T N : ProtoTile) (h k : PartialOdometer)
+    (x : GaussianInt)
+    (bundle : BandOrderedGeneralNormalizedOccurrenceBundle C D T N h k x)
+    (placement : BandOrderedGeneralRightPlacement bundle.normalizedPresentation
+      bundle.configuration bundle.normalizedCircle bundle.normalizedRoot
+      bundle.normalizedFixed bundle.normalizedRootFunction
+      bundle.normalizedFixedFunction bundle.normalizedPoint bundle.pieces
+      bundle.functions bundle.selectedSlot bundle.selectedSign
+      bundle.routedDirection)
+    (selectedEdge : Finset GaussianInt)
+    (hx : bundle.normalizedPoint ∈ selectedEdge)
+    (hedge : selectedEdge ∈
+      FootprintEdges
+          (SubtileOccurrenceInterpretation placement.layout.P placement.layout.u
+            placement.layout.v placement.exteriorIndex) ∩
+        FootprintEdges
+          (SubtileOccurrenceInterpretation placement.layout.P placement.layout.u
+            placement.layout.v placement.centralIndex))
+    (row : BandOrderedGeneralSelectedContactRow
+      bundle.normalizedPresentation bundle.configuration
+      bundle.normalizedCircle bundle.normalizedFixed placement.layout
+      placement.exteriorIndex placement.centralIndex) :
+    MarkedSectorTransportConclusion C D T N h k x bundle placement row := by
 -- BODY
   classical
   let occurrence := SubtileOccurrenceInterpretation placement.layout.P
@@ -346,6 +363,7 @@ theorem BandOrderedGeneralMarkedSectorTransport
       simpa only [hxE, ← hp] using hg.1.2
   have hu := placement.layout.period_u.symm
   have hv := placement.layout.period_v.symm
+  unfold MarkedSectorTransportConclusion
   generalize hExt : placement.exteriorIndex = ext at row hL hsGeometry ⊢
   generalize hCentral : placement.centralIndex = central at row hL hsGeometry ⊢
   cases row <;> dsimp only at hsGeometry ⊢

@@ -45,7 +45,7 @@ theorem ControlDistance.subgroup_uniform (d : ControlDistance V)
   rw [nhds_subtype] at w
   obtain ⟨O,o,l⟩ := Filter.mem_comap.mp w
   have j := d.uniform_family b (show O ∈ 𝓝 (1:X) from o)
-  filter_upwards [(continuous_subtype_val.tendsto (1:Z)).eventually j] with x i y
+  filter_upwards [(continuous_subtypeVal.tendsto (1:Z)).eventually j] with x i y
   exact l (show (y*x*y⁻¹) ∈ Subtype.val ⁻¹' O from i _ y.property)
 
 theorem ControlDistance.rotation_net (d : ControlDistance V) {ι' : Type*}

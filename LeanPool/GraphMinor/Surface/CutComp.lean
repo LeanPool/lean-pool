@@ -87,13 +87,15 @@ theorem isManifoldPoint_of_embed {x : S} {U : Set S} (hU : IsOpen U) (hx : x ∈
 variable {W : Set S}
 
 /-- A point of an open part is a manifold point of this part. -/
-theorem isManifoldPoint_sub (hW : IsOpen W) {x : W} (hx : IsManifoldPoint x.1) : IsManifoldPoint x
+theorem isManifoldPoint_sub (hW : IsOpen W) {x : W} (hx : IsManifoldPoint x.val) : IsManifoldPoint x
   := by
   obtain ⟨U, V, hU, hV, hxU, ⟨e⟩⟩ := hx
-  have hU' : IsOpen (Subtype.val ⁻¹' U : Set W) := hU.preimage continuous_subtype_val
-  let f : (Subtype.val ⁻¹' U : Set W) → EuclideanHalfSpace 2 := fun z => (e ⟨z.1.1, z.2⟩).1
+  have hU' : IsOpen (Subtype.val ⁻¹' U : Set W) := hU.preimage continuous_subtypeVal
+  let f : (Subtype.val ⁻¹' U : Set W) → EuclideanHalfSpace 2 := fun z => (e ⟨z.val.val,
+      z.property⟩).val
   refine isManifoldPoint_of_embed hU' hxU (f := f) ?_
-  have h1 : IsOpenEmbedding (fun z : (Subtype.val ⁻¹' U : Set W) => (⟨z.1.1, z.2⟩ : U)) := by
+  have h1 : IsOpenEmbedding (fun z : (Subtype.val ⁻¹' U : Set W) => (⟨z.val.val,
+      z.property⟩ : U)) := by
     refine IsOpenEmbedding.of_continuous_injective_isOpenMap (by fun_prop) ?_ ?_
     · rintro ⟨a, ha⟩ ⟨b, hb⟩ h
       simpa [Subtype.ext_iff] using h
@@ -123,22 +125,23 @@ theorem exists_homeo_sub (U : Set S) (hU : U ⊆ W) : Nonempty ((Subtype.val ⁻
     (Homeomorph.setCongr ?_)⟩
   rw [Subtype.image_preimage_coe, inter_eq_right.mpr hU]
 
-theorem isInteriorPoint_sub (hW : IsOpen W) {x : W} : IsInteriorPoint x ↔ IsInteriorPoint x.1 := by
+theorem isInteriorPoint_sub (hW : IsOpen W) {x : W} : IsInteriorPoint x ↔ IsInteriorPoint x.val :=
+    by
   constructor
   · rintro ⟨U, hU, hx, ⟨e⟩⟩
     have h1 : Subtype.val ⁻¹' (Subtype.val '' U) = U := preimage_image_eq _ Subtype.val_injective
     have h2 : Subtype.val '' U ⊆ W := by
       rintro _ ⟨y, -, rfl⟩
-      exact y.2
+      exact y.property
     obtain ⟨e'⟩ := exists_homeo_sub (Subtype.val '' U) h2
-    refine ⟨Subtype.val '' U, hW.isOpenMap_subtype_val _ hU, ⟨x, hx, rfl⟩,
+    refine ⟨Subtype.val '' U, hW.isOpenMap_subtypeVal _ hU, ⟨x, hx, rfl⟩,
       ⟨e'.symm.trans ((Homeomorph.setCongr h1).trans e)⟩⟩
   · intro h
-    obtain ⟨U, hU, hx, hsub, ⟨e⟩⟩ := h.exists_subset hW x.2
+    obtain ⟨U, hU, hx, hsub, ⟨e⟩⟩ := h.exists_subset hW x.property
     obtain ⟨e'⟩ := exists_homeo_sub U hsub
-    exact ⟨_, hU.preimage continuous_subtype_val, hx, ⟨e'.trans e⟩⟩
+    exact ⟨_, hU.preimage continuous_subtypeVal, hx, ⟨e'.trans e⟩⟩
 
-theorem mem_bd_sub (hW : IsOpen W) {x : W} : x ∈ bd W ↔ x.1 ∈ bd S :=
+theorem mem_bd_sub (hW : IsOpen W) {x : W} : x ∈ bd W ↔ x.val ∈ bd S :=
   not_congr (isInteriorPoint_sub hW)
 
 theorem spaceComponents_eq : spaceComponents S = range connectedComponent := by

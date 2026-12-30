@@ -83,16 +83,16 @@ theorem exists_native_countable_future_seed
           let U : ProcessSample →
               (Sum {x : Lattice // x ∈ I} (ℕ × {x : Lattice // x ∈ J} × Fin 2) → ℝ) :=
             fun s a => match a with
-              | .inl x => s.1 x.1
-              | .inr (j, x, i) => s.2 j x.1 i
+              | .inl x => s.1 x.val
+              | .inr (j, x, i) => s.2 j x.val i
           IndepFun U (pastVariables I) (P : Measure ProcessSample)) ∧
         ∀ I : Set Lattice,
           let W : ProcessSample →
               (Sum {x : Lattice // x ∈ I}
                 (ℕ × {p : Lattice × Lattice // p.1 ∈ I ∧ p.1 ≤ p.2}) → ℝ) :=
             fun s a => match a with
-              | .inl x => s.1 x.1
-              | .inr (j, p) => R j p.1.1 p.1.2 s
+              | .inl x => s.1 x.val
+              | .inr (j, p) => R j p.val.1 p.val.2 s
           IndepFun W (pastVariables I) (P : Measure ProcessSample) := by
   classical
   let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>

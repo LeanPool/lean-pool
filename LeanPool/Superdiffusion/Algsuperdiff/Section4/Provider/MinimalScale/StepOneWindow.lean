@@ -92,14 +92,14 @@ theorem iSup_ofReal_annularErrorObservable_eq (M : ABKModel d) (s : {s : ℝ // 
     (⨆ v : ↥(latticeAnnulusSet d n j (j - 1)),
         ENNReal.ofReal
           (annularErrorObservable M n s
-            (Cutoff.translateCutoffSample (triadicLatticePoint n v.1) omega)))
+            (Cutoff.translateCutoffSample (triadicLatticePoint n v.val) omega)))
       = ENNReal.ofReal (kickAnnMax M s j n omega) := by
   classical
   refine le_antisymm (iSup_le fun v => ?_) ?_
   · refine ENNReal.ofReal_le_ofReal ?_
     exact le_fmax (S := latticeAnnulusFinset d n j (j - 1))
       (f := fun w : Fin d → ℤ => kickAtom M n s (triadicLatticePoint n w) omega)
-      ((mem_latticeAnnulusFinset_iff (d := d) hn).2 v.2)
+      ((mem_latticeAnnulusFinset_iff (d := d) hn).2 v.property)
   · rcases Finset.eq_empty_or_nonempty (latticeAnnulusFinset d n j (j - 1)) with hE | hE
     · rw [kickAnnMax, hE, fmax_empty, ENNReal.ofReal_zero]
       exact zero_le
@@ -115,14 +115,14 @@ theorem iSup_ofReal_annularErrorObservable_eq (M : ABKModel d) (s : {s : ℝ // 
 /-- The outer scales `j ≤ k`, enumerated by the offset `p = k − j`. -/
 def outerScaleEquiv (k : ℤ) : ℕ ≃ {j : ℤ // j ≤ k} where
   toFun p := ⟨k - (p : ℤ), by omega⟩
-  invFun j := (k - j.1).toNat
+  invFun j := (k - j.val).toNat
   left_inv p := by
     change (k - (k - (p : ℤ))).toNat = p
     omega
   right_inv j := by
     refine Subtype.ext ?_
-    change k - (((k - j.1).toNat : ℕ) : ℤ) = j.1
-    have h := j.2
+    change k - (((k - j.val).toNat : ℕ) : ℤ) = j.val
+    have h := j.property
     omega
 
 /-! ## 3. The weight-bridging identity -/
@@ -151,37 +151,37 @@ theorem annularHalfSum_eq_tsum (M : ABKModel d) (s : {s : ℝ // 0 < s}) (k : �
   have hinner : ∀ j : ℤ, j ≤ k →
       (∑' n : {n : ℤ // n ≤ j - 1},
           ENNReal.ofReal
-              (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-            ⨆ v : ↥(latticeAnnulusSet d n.1 j (j - 1)),
+              (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+            ⨆ v : ↥(latticeAnnulusSet d n.val j (j - 1)),
               ENNReal.ofReal
-                (annularErrorObservable M n.1 s
-                  (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega)))
+                (annularErrorObservable M n.val s
+                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val) omega)))
         = ENNReal.ofReal (weightThird ((s : ℝ) / 2) (k - j).toNat) *
             annularKickE M s j omega := by
     intro j hj
     have hstep : ∀ n : {n : ℤ // n ≤ j - 1},
         ENNReal.ofReal
-              (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-            (⨆ v : ↥(latticeAnnulusSet d n.1 j (j - 1)),
+              (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+            (⨆ v : ↥(latticeAnnulusSet d n.val j (j - 1)),
               ENNReal.ofReal
-                (annularErrorObservable M n.1 s
-                  (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega)))
+                (annularErrorObservable M n.val s
+                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val) omega)))
           = ENNReal.ofReal (weightThird ((s : ℝ) / 2) (k - j).toNat) *
               ENNReal.ofReal
-                (weightThird ((s : ℝ) / 2) (j - n.1).toNat * kickAnnMax M s j n.1 omega) := by
+                (weightThird ((s : ℝ) / 2) (j - n.val).toNat * kickAnnMax M s j n.val omega) := by
       intro n
-      have hnj : n.1 ≤ j := by have := n.2; omega
-      have hkn : (0 : ℤ) ≤ k - n.1 := by have := n.2; omega
+      have hnj : n.val ≤ j := by have := n.property; omega
+      have hkn : (0 : ℤ) ≤ k - n.val := by have := n.property; omega
       have hkj : (0 : ℤ) ≤ k - j := by omega
-      have hjn : (0 : ℤ) ≤ j - n.1 := by have := n.2; omega
-      have hsplit : Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))
+      have hjn : (0 : ℤ) ≤ j - n.val := by have := n.property; omega
+      have hsplit : Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))
           = weightThird ((s : ℝ) / 2) (k - j).toNat *
-            weightThird ((s : ℝ) / 2) (j - n.1).toNat := by
+            weightThird ((s : ℝ) / 2) (j - n.val).toNat := by
         rw [← three_rpow_half_eq_weightThird (s : ℝ) hkj,
           ← three_rpow_half_eq_weightThird (s : ℝ) hjn]
-        have hexp : -(1 / 2 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ)
+        have hexp : -(1 / 2 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ)
             = -(1 / 2 : ℝ) * (s : ℝ) * ((k - j : ℤ) : ℝ) +
-              -(1 / 2 : ℝ) * (s : ℝ) * ((j - n.1 : ℤ) : ℝ) := by
+              -(1 / 2 : ℝ) * (s : ℝ) * ((j - n.val : ℤ) : ℝ) := by
           push_cast
           ring
         rw [hexp]
@@ -191,13 +191,13 @@ theorem annularHalfSum_eq_tsum (M : ABKModel d) (s : {s : ℝ // 0 < s}) (k : �
         ENNReal.ofReal_mul (weightThird_pos _).le, mul_assoc]
     rw [tsum_congr hstep, ENNReal.tsum_mul_left, annularKickE]
   rw [annularHalfSum, ← (outerScaleEquiv k).tsum_eq
-    (fun j : {j : ℤ // j ≤ k} => ∑' n : {n : ℤ // n ≤ j.1 - 1},
+    (fun j : {j : ℤ // j ≤ k} => ∑' n : {n : ℤ // n ≤ j.val - 1},
       ENNReal.ofReal
-          (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.1 : ℤ) : ℝ))) *
-        ⨆ v : ↥(latticeAnnulusSet d n.1 j.1 (j.1 - 1)),
+          (Real.rpow (3 : ℝ) (-(1 / 2 : ℝ) * (s : ℝ) * ((k - n.val : ℤ) : ℝ))) *
+        ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
           ENNReal.ofReal
-            (annularErrorObservable M n.1 s
-              (Cutoff.translateCutoffSample (triadicLatticePoint n.1 v.1) omega)))]
+            (annularErrorObservable M n.val s
+              (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val) omega)))]
   refine tsum_congr fun p => ?_
   have hoff : (k - (k - (p : ℤ))).toNat = p := by omega
   have h := hinner (k - (p : ℤ)) (by omega)
@@ -250,7 +250,7 @@ theorem summable_windowKick_of_mem_eventG2 (M : ABKModel d) (s : {s : ℝ // 0 <
     {omega : Cutoff.CutoffSample d} (hmem : omega ∈ eventG2 M k s 1) :
     Summable fun p : ℕ =>
       weightThird ((s : ℝ) / 4) p * kickCollapsed M s lam K (k - (p : ℤ)) omega := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   set Gc : ℝ := 6 * K * ((Real.sqrt (s : ℝ)) ^ 3)⁻¹ with hGcdef
   have hGc0 : (0 : ℝ) ≤ Gc :=
@@ -318,7 +318,7 @@ theorem dOne_le_ofReal_windowKickSum (M : ABKModel d) (s : {s : ℝ // 0 < s}) (
     (hK : 216 * ((Real.sqrt (s : ℝ)) ^ 9)⁻¹ ≤ K) (omega : Cutoff.CutoffSample d) :
     dOne M Ccg s k omega
       ≤ ENNReal.ofReal (Real.sqrt (s : ℝ) * windowKickSum M s lam K k omega) := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   have hK0 : (0 : ℝ) ≤ K :=
     le_trans (mul_nonneg (by norm_num) (inv_pos.2 (pow_pos hsq0 9)).le) hK
@@ -360,7 +360,7 @@ and `ℝ`. -/
 theorem dOne_ne_top (M : ABKModel d) (s : {s : ℝ // 0 < s}) (Ccg : ℝ) {k : ℤ}
     (hs1 : (s : ℝ) ≤ 1) (omega : Cutoff.CutoffSample d) :
     dOne M Ccg s k omega ≠ (⊤ : ℝ≥0∞) := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   refine ne_top_of_le_ne_top ENNReal.ofReal_ne_top
     (dOne_le_ofReal_windowKickSum M s Ccg (lam := 0) (K := 216 * ((Real.sqrt (s : ℝ)) ^ 9)⁻¹)

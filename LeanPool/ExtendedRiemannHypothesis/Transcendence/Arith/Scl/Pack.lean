@@ -9,6 +9,7 @@ module
 
 public import Mathlib.Basic.Real.Basic
 public meta import LeanPool.ExtendedRiemannHypothesis.Transcendence.Arith.Scl.Simplex
+public import Mathlib.Algebra.Ring.Divisibility.Basic
 
 /-!
 # Farkas certificates by Kronecker packing

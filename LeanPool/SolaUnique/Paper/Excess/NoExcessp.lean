@@ -26,11 +26,11 @@ Proposition `no-excessp`, in the setting of Section 7
 under Assumption (T).
 
 The data fixed before the proposition are arguments, in the form of `lem_trunc`: (T) with its
-constant `M₀`; the measures `m_k`; the real Borel representative `ū̃`;
+constant `M₀`; the measures `m_k`; the real Borel representative `ū~`;
 `Dū` (a field `G` with `DT_k ū = 1_{|ū| < k} G`); `m_*`
-(`m_k ⌞ {|ū̃| < k} = m_* ⌞ {|ū̃| < k}`, (ts2)); and `μ`, the measure of `(eq:T-mu)`
+(`m_k ⌞ {|ū~| < k} = m_* ⌞ {|ū~| < k}`, (ts2)); and `μ`, the measure of `(eq:T-mu)`
 (`∫_Ω a(x, Dū)·Dφ = ∫_𝓜 φ dμ` for admissible `φ`; this determines `μ`).
-`β_k^+ = m_k ⌞ {ū̃ ≥ k}` and `β_k^- = -m_k ⌞ {ū̃ ≤ -k}` (ts3).
+`β_k^+ = m_k ⌞ {ū~ ≥ k}` and `β_k^- = -m_k ⌞ {ū~ ≤ -k}` (ts3).
 
 The conclusion, in the manuscript's order:
 * `μ_d = m_*`, for the capacitary decomposition `μ = μ_d + μ_c⁺ - μ_c⁻` (`decdec`; unique, and
@@ -83,7 +83,7 @@ theorem no_excessp {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n �
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
-    -- `ū̃`
+    -- `ū~`
     (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →

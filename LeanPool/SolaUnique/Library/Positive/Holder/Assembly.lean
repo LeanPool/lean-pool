@@ -33,7 +33,7 @@ equation has finite essential extrema on every `B(x, t)`, `t < R`, the oscillati
 limit of the shrinking ball means at every point of `B(x, R)`.
 
 * The first two conclusions follow from `osc_le_rpow_mul_osc` at `(x, R)`.
-* For a closed ball `B̄(y, s) ⊆ B(x, R)`, a slightly larger `B(y, s')`, `s' > s`, still lies in
+* For a closed ball `B‾(y, s) ⊆ B(x, R)`, a slightly larger `B(y, s')`, `s' > s`, still lies in
   `B(x, R)` (`HD3_exists_larger_ball`, through a `cthickening` of the compact closed ball in
   `EuclideanSpace ℝ (Fin n)`); the solution restricts to `B(y, s')` (`HD3_isSubsolution_mono`,
   `PLaplace.isSupersolution_mono`), and the oscillation decay estimate at `(y, s')` gives the

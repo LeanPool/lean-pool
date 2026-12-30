@@ -108,7 +108,7 @@ theorem criticalProb_eq_sSup_theta_zero {V : Type*} [Countable V]
     criticalProb G x = sSup (Subtype.val '' {p : unitInterval | theta G x p = 0}) := by
   let Z : Set ℝ := Subtype.val '' {p : unitInterval | theta G x p = 0}
   have hzero : (0 : ℝ) ∈ Z := ⟨0, theta_bot G x, rfl⟩
-  have hbdd : BddAbove Z := ⟨1, by rintro q ⟨p, _, rfl⟩; exact p.2.2⟩
+  have hbdd : BddAbove Z := ⟨1, by rintro q ⟨p, _, rfl⟩; exact p.property.2⟩
   apply le_antisymm
   · by_contra h
     have hlt : sSup Z < criticalProb G x := lt_of_not_ge h
@@ -130,7 +130,7 @@ theorem criticalProb_eq_sSup_theta_zero {V : Type*} [Countable V]
       exact (not_lt_of_ge hmono) hpos
     · rw [Set.mem_singleton_iff] at ht
       rw [ht]
-      exact p.2.2
+      exact p.property.2
 
 /-- FPPVariance's planar threshold equals the threshold in Harris's theorem. -/
 theorem bondCriticalProb_eq_criticalProb :

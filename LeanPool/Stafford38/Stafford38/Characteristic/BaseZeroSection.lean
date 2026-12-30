@@ -53,7 +53,7 @@ local instance orderGradedAlgebraInstance :
 /-- Set all fibre variables to zero and retain the base variables. -/
 def fibreZeroSpecialization :
     SymbolRing k n →ₐ[k] MvPolynomial (Fin n) k :=
-  MvPolynomial.bind₁ (Sum.elim MvPolynomial.X (fun _ => 0))
+  MvPolynomial.aeval (Sum.elim MvPolynomial.X (fun _ => 0))
 
 @[simp]
 theorem fibreZeroSpecialization_X_base (i : Fin n) :
@@ -73,8 +73,8 @@ theorem eval_fibreZeroSpecialization
     MvPolynomial.eval y (fibreZeroSpecialization k P) =
       MvPolynomial.eval (zeroSectionPoint y) P := by
   change MvPolynomial.aeval y
-      (MvPolynomial.bind₁ (Sum.elim MvPolynomial.X (fun _ => 0)) P) = _
-  rw [MvPolynomial.aeval_bind₁]
+      (MvPolynomial.aeval (Sum.elim MvPolynomial.X (fun _ => 0)) P) = _
+  rw [MvPolynomial.comp_aeval_apply]
   apply MvPolynomial.eval₂_congr
   intro i c hi hc
   rcases i with i | i <;> simp [zeroSectionPoint]

@@ -36,9 +36,9 @@ over S. An S-morphism f : A → B with f^*c = m[N] for some c in Pic B and m ≠
 quasi-finite. -/
 lemma locallyQuasiFinite_of_pull_picClass [IsSeparated B.hom] {ι c m} {N : LineBundle _ ι} (h :
   N.IsProjEmbedding A.hom) {f : A ⟶ B} (hm : m ≠ 0) (hf : .pull f.left c = m • N.picClass) :
-  LocallyQuasiFinite f.1 := by
+  LocallyQuasiFinite f.left := by
   have H@⟨h, _, _⟩ := h.pow hm
-  refine locallyQuasiFinite_iff_isFinite_fiber.2 fun _ ↦ ((fun {p s} (w : IsPullback p s f.1 _)
+  refine locallyQuasiFinite_iff_isFinite_fiber.2 fun _ ↦ ((fun {p s} (w : IsPullback p s f.left _)
     [IsProper s] ↦ iff_isProper_and_isAffineHom.2 ⟨‹_›, ?_⟩) (.of_hasPullback ..) :)
   obtain ⟨u, hu⟩ := exists_isFrame_of_picClass_eq_zero (by
     simpa [c.pull_comp, ← picClass_pow, eq_zero_of_isLocalRing, *] using congr(c.pull $w.w))
@@ -81,8 +81,10 @@ instance [IsProper A.hom] [IsProper B.hom] : IsProper (A ⊗ B).hom := by simp; 
 
 noncomputable instance [i : IsAbelianScheme B] :
   IsAbelianScheme (pullback b B) := have h := isGroupBaseChange_counit b
-  @.mk _ _ _ (of_isPullback h.1 i.2) (of_isPullback h.1 i.3) (of_isPullback
-                          (.of_bot (by simp_rw [w, h.1]) (h.nsmul_id_comp _).symm h.1) <| i.4 · ·)
+  @.mk _ _ _ (of_isPullback h.isPullback i.toSmooth) (of_isPullback h.isPullback i.toIsProper)
+      (of_isPullback
+                          (.of_bot (by simp_rw [w, h.isPullback]) (h.nsmul_id_comp _).symm
+                          h.isPullback) <| i.nsmul_surjective · ·)
 
 variable {R} {A : Over (Spec R)} [IsLocalRing R] [AddObj A] {c : Pic A.left}
 
@@ -106,13 +108,13 @@ lemma pull_nsmul_eq_sq_smul (h : c.ParallelogramLaw) (m : ℕ) : .pull (m • �
 open PointFn Spec AddMonObj
 variable {R : _} {R' R''} [CommRing R] [CommRing R'] [CommRing R''] {X X' : Over _} {ι κ} (L' :
   LineBundle X'.left κ) (L : LineBundle _ ι) (f) (Φ : L.H0 R → L'.H0 R') {Y} (F : Y ⟶ X) (h :
-  L.IsLinearSystem) {N : LineBundle Y.1 κ}
+  L.IsLinearSystem) {N : LineBundle Y.left κ}
   (φ : R →+* R') (hf : f ≫ X.hom = X'.hom ≫ map (CommRingCat.ofHom φ)) {M} (e : M = L.pull f)
 
 /-- The condition that u is an isomorphism f^*L ≅ L' (a frame of L' ⊗ f^*L⁻¹) and that Φ on
 global sections is pull-back along f followed by u. -/
 @[simp] def IsPullbackVia u := (L'.mul (L.pull f).inv).IsFrame u ∧ ∀ s i a B t, LandsIn t (L'.opens
-  i) → LandsIn (t ≫ f) (L.opens a) → (Φ s).1 i B t = u (i, a) B t * s.1 a B (t ≫ f)
+  i) → LandsIn (t ≫ f) (L.opens a) → (Φ s).val i B t = u (i, a) B t * s.val a B (t ≫ f)
 
 /-- The condition that the map Φ : H⁰(L) → H⁰(L') is pull-back along f : X' → X followed by some
 isomorphism f^*L ≅ L'. -/
@@ -129,12 +131,13 @@ variable {L' L f Φ}
 the R-module H⁰(L) of global sections. -/
 def coordSection j := (⟨_, h.isSection j, (h.1 · j |>.2)⟩ : L.H0 R)
 
-lemma H0_ext {r s : L.H0 R} (h : ∀ {i}, (r.1 i).IsRegularOn (L.opens i) →
-  (s.1 i).IsRegularOn (L.opens i) → ∀ B t, LandsIn t (L.opens i) → r.1 i B t = s.1 i B t) : r =
-  s := by ext; grind [r.2.symm, s.2.symm, IsSection]
+lemma H0_ext {r s : L.H0 R} (h : ∀ {i}, (r.val i).IsRegularOn (L.opens i) →
+  (s.val i).IsRegularOn (L.opens i) → ∀ B t, LandsIn t (L.opens i) → r.val i B t =
+  s.val i B t) : r =
+  s := by ext; grind [r.property.symm, s.property.symm, IsSection]
 
 @[local simp] lemma H0_smul (a : R) (s : L.H0 R) i B t :
-    (a • s).1 i B t = (preimage (t ≫ X.hom)).hom a * s.1 i B t := rfl
+    (a • s).val i B t = (preimage (t ≫ X.hom)).hom a * s.val i B t := rfl
 
 lemma IsSectionLift.picClass_eq : IsSectionLift _ L f Φ → L'.picClass = L.picClass.pull f :=
   (picClass_eq_iff.2 ⟨_, ·.choose_spec.1⟩)
@@ -142,17 +145,20 @@ lemma IsSectionLift.picClass_eq : IsSectionLift _ L f Φ → L'.picClass = L.pic
 /-- For f : X' → X lying over the ring map φ : R → R' and M = f^*L, the φ-semilinear pull-back
 of global sections H⁰(L) → H⁰(M). -/
 @[simps! apply_coe] noncomputable def pullSections : L.H0 R →ₛₗ[φ] M.H0 R' := by
-  use! (⟨_, ·.2.imp (e ▸ ·.pull f) (e ▸ by tauto)⟩) <;> intros <;> ext <;>
+  use! (⟨_, ·.property.imp (e ▸ ·.pull f) (e ▸ by tauto)⟩) <;> intros <;> ext <;>
     simp_all; simp [← Category.assoc]
 
-lemma exists_isPullbackVia u (h : (N.mul (L.pull F.1).inv).IsFrame u) : ∃ Φ : _ →ₗ[R] _,
-  IsPullbackVia N L F.1 Φ u := by
-  choose r hr e _ using fun s : L.H0 R ↦ by simpa using exists_section_mul (𝟙 _) h.1 (s.2.1.pull _)
-  use! (⟨_, hr ·⟩), ?_, ?_, h, e <;> exact fun _ _ ↦ H0_ext (·.ext_of_dominant (𝟙 _) · (L.pull F.1)
+lemma exists_isPullbackVia u (h : (N.mul (L.pull F.left).inv).IsFrame u) : ∃ Φ : _ →ₗ[R] _,
+  IsPullbackVia N L F.left Φ u := by
+  choose r hr e _ using fun s : L.H0 R ↦ by
+      simpa using exists_section_mul (𝟙 _) h.1 (s.property.1.pull _)
+  use! (⟨_, hr ·⟩), ?_, ?_, h, e <;> exact fun _ _ ↦
+      H0_ext (·.ext_of_dominant (𝟙 _) · (L.pull F.left)
     fun a ↦ by simp +contextual [e _ _ a, mul_add, mul_left_comm])
 
-lemma exists_isSectionLift : N.picClass = L.picClass.pull F.1 → ∃ Φ : _ →ₗ[R] _,
-  IsSectionLift N L F.1 Φ := (exists_comm.1 <| picClass_eq_iff.1 · |>.imp (exists_isPullbackVia F))
+lemma exists_isSectionLift : N.picClass = L.picClass.pull F.left → ∃ Φ : _ →ₗ[R] _,
+  IsSectionLift N L F.left Φ :=
+      (exists_comm.1 <| picClass_eq_iff.1 · |>.imp (exists_isPullbackVia F))
 
 attribute [local simp] IsFrame IsSection IsRegularOn
 
@@ -166,12 +172,14 @@ lemma IsSectionLift.pull_eq_of_coordSection {L'} h' {Φ a} : IsSectionLift L' L 
 unit, proportional to the coordinates of F^*L. Then some R-linear lift Φ : H⁰(L) → H⁰(N) of F sends
 the j-th coordinate to s_j. -/
 lemma exists_isSectionLift_coordSection {s : ι → N.H0 R} (H : ∀ i a B t, LandsIn t (N.opens i) →
-  LandsIn (t ≫ F.1) (L.opens a) → (∃ j, IsUnit ((s j).1 i B t)) ∧ ∀ j, (s j).1 i B t =
-  (s a).1 i B t * L.transition a j B (t ≫ F.1)) : ∃ Φ : _ →ₗ[R] _, IsSectionLift N L F.1 Φ ∧ ∀ j,
-  Φ (_root_.GRH.coordSection h j) = s j := have := (s · |>.2.1)
-  (exists_isPullbackVia F (fun (i, a) ↦ (s a).1 i) (by simp_all; grind)).imp fun Φ E ↦
+  LandsIn (t ≫ F.left) (L.opens a) → (∃ j, IsUnit ((s j).val i B t)) ∧ ∀ j, (s j).val i B t =
+  (s a).val i B t * L.transition a j B (t ≫ F.left)) : ∃ Φ : _ →ₗ[R] _, IsSectionLift N L F.left Φ ∧
+  ∀ j,
+  Φ (_root_.GRH.coordSection h j) = s j := have := (s · |>.property.1)
+  (exists_isPullbackVia F (fun (i, a) ↦ (s a).val i) (by simp_all; grind)).imp fun Φ E ↦
                    ⟨⟨_, E⟩, fun j ↦
-    H0_ext (·.ext_of_dominant (𝟙 _) · (L.pull F.1) (by simp; grind [_root_.GRH.coordSection, E.2]))⟩
+    H0_ext (·.ext_of_dominant (𝟙 _) · (L.pull F.left) (by
+        simp; grind [_root_.GRH.coordSection, E.2]))⟩
 
 lemma isSectionLift_pullSections : IsSectionLift M L f (pullSections φ hf e) := by
   use M.transition.uncurry
@@ -195,9 +203,11 @@ lemma IsSectionLift.comp {X'' μ L'' g Θ} : @IsSectionLift _ R'' _ _ _ X'' _ μ
     landsIn_inf, landsIn_preimage, and_imp, Prod.forall, mul_transition, Pi.mul_apply,
     inv_transition, pull_transition, PointFn.pull, Subtype.forall] at hv hu
   refine (exists_section_mul (𝟙 _) (u := fun ((i, a), b) ↦ v (i, b) * (u (b, a)).pull g) (.left ?a)
-    (by simp : IsSection (mk _ 1 (L'.pull g).3) 1)).imp fun w H ↦ ⟨H.2.2 ?a (by simp), fun s i
-    a ↦ by simpa using ((Θ _).2.1.1 i).mono (by simp) |>.ext_of_dominant (𝟙 _) ((H.1.1.1 (i,
-    a)).mul ((s.2.1.1 a).pull (g ≫ f))) (L'.pull g) <| by replace H := H.2.1; simp at *; grind⟩
+    (by simp : IsSection (mk _ 1 (L'.pull g).cover) 1)).imp fun w H ↦ ⟨H.2.2 ?a (by simp), fun s i
+    a ↦ by
+      simpa using ((Θ _).property.1.1 i).mono (by simp) |>.ext_of_dominant (𝟙 _) ((H.1.1.1 (i,
+        a)).mul ((s.property.1.1 a).pull (g ≫ f))) (L'.pull g) <| by
+        replace H := H.2.1; simp at *; grind⟩
   simp only [IsSection, IsRegularOn, LineBundle.pull_comp, LineBundle.pull_id, mul_opens,
     inv_opens, pull_opens, landsIn_inf, landsIn_preimage, Category.assoc, Pi.mul_apply,
     PointFn.pull, map_mul, and_imp, Prod.forall, mul_transition, inv_transition,
@@ -223,7 +233,8 @@ lemma IsSectionLift.comp {X'' μ L'' g Θ} : @IsSectionLift _ R'' _ _ _ X'' _ μ
 
 lemma IsSectionLift.exists_eq_smul {Ψ} [AddObj X'] (hX : HasConstFunctions X'.hom) : IsSectionLift _
   L f Φ → IsSectionLift _ L f Ψ → ∃ c : R', ∀ s, Φ s = c • Ψ s := fun ⟨_, u, _⟩ ⟨_, v, _⟩ ↦
-  (v.exists_eq_mul u.1).imp' (PointFn.ofSection · _ ζ[X'].1) fun c _ s ↦ H0_ext (·.ext_of_dominant
+  (v.exists_eq_mul u.1).imp' (PointFn.ofSection · _ ζ[X'].left) fun c _ s ↦ H0_ext
+      (·.ext_of_dominant
   (𝟙 _) · (L.pull f) fun _ _ t ↦ by simp_all [← isRegularOn_ofSection _ _, hX c _ _ t]; grind)
 
 lemma IsSectionLift.injective [IsSchemeTheoreticallyDominant f] [QuasiCompact f] :

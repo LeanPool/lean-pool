@@ -428,7 +428,7 @@ theorem fullySurrounded_iff_card_fan80 {V : Set V3} {E : Set (Set V3)} (hfan : F
         have hlt := hfs (v, v) (Or.inl ⟨rfl, hv, hemp⟩)
         simp [azimDart] at hlt; linarith
       have hfin := remark_finite_fan1 v V E hfan.2.2.1.1
-      obtain ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.mpr hne_empty
+      obtain ⟨w, hw⟩ := Set.ne_empty_iff_nonempty.mp hne_empty
       have hne_one : (setOfEdge v V E).ncard ≠ 1 := fun hone => by
         have he := (properties_of_setOfEdge_fan 0 V E v w hfan).mpr hw
         have hlt := hfs (v, w) (Or.inr he)
@@ -455,7 +455,7 @@ theorem fullySurrounded_iff_card_fan80 {V : Set V3} {E : Set (Set V3)} (hfan : F
 theorem zero_mem_xfan_of_card {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hcard : ∀ v ∈ V, 1 < (setOfEdge v V E).ncard) :
     (0 : V3) ∈ xfan 0 V E := by
-  obtain ⟨v, hv⟩ := Set.nonempty_iff_ne_empty.mpr hfan.2.2.1.2
+  obtain ⟨v, hv⟩ := Set.ne_empty_iff_nonempty.mp hfan.2.2.1.2
   have hfin := remark_finite_fan1 v V E hfan.2.2.1.1
   obtain ⟨w, hw⟩ := (Set.ncard_pos hfin).mp (by have := hcard v hv; omega)
   have he := (properties_of_setOfEdge_fan 0 V E v w hfan).mpr hw

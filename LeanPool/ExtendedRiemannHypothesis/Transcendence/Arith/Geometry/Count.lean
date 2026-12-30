@@ -370,7 +370,7 @@ theorem lattice_basis_of_small_box {n : ℕ} (hn : finrank ℝ E = n)
     have he : (x : E) - y = 0 := by
       apply h _ (L.sub_mem x.prop y.prop)
       intro i
-      rw [map_sub, Finsupp.sub_apply, ey, a.repr_sum_self]
+      rw [map_sub, _root_.sub_apply, ey, a.repr_sum_self]
       exact abs_sub_round _
     rw [show x = y from Subtype.ext (sub_eq_zero.mp he)]
     exact Submodule.sum_mem _ (fun i _ =>
@@ -685,7 +685,7 @@ theorem basis (e : ι ≃ Fin (card ι)) :
   have h := det_short L e _ hj
   unfold a at h
   rw [← covol_mul_det L b, Gauge.det_update, mul_comm (gonError _),
-    mul_le_mul_iff_right₀ (ZLattice.covolume_pos L volume), map_smul, Finsupp.smul_apply,
+    mul_le_mul_iff_right₀ (ZLattice.covolume_pos L volume), map_smul, _root_.smul_apply,
     smul_eq_mul, abs_mul, abs_of_nonneg hc] at h
   exact (div_le_iff₀ hx').mp (by rwa [mul_div_right_comm])
 

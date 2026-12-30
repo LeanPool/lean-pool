@@ -616,7 +616,7 @@ theorem exists_stretched_arc_chart (hT : IsClosedSurface T) {a : 𝕀 → T}
     intro x
     constructor
     · rintro ⟨t, rfl⟩
-      have hin : θ t ∈ Icc α β := ⟨hθm.monotone t.2.1, hθm.monotone t.2.2⟩
+      have hin : θ t ∈ Icc α β := ⟨hθm.monotone t.property.1, hθm.monotone t.property.2⟩
       set z := A.symm (θ t) with hz
       have h1 : A z = θ t := A.apply_symm_apply _
       have h2 : z.im = 0 := by
@@ -716,19 +716,19 @@ theorem exists_collapse (hT : IsClosedSurface T) {a : 𝕀 → T} (ha : IsArcMap
   obtain ⟨c₀, hc₀, hc₀m, hc₀s, hc₀z, hc₀i, hc₀o⟩ := exists_ball_collapse ha₁
   simp only [inv_inv] at hc₀z
   have hBc : IsCompact (closedBall (0 : ℂ) 1) := isCompact_closedBall _ _
-  let Φ : 𝕀 × ℂ → ℂ := fun q => ((1 - q.1.1 : ℝ) : ℂ) * q.2 + (q.1.1 : ℂ) * c₀ q.2
+  let Φ : 𝕀 × ℂ → ℂ := fun q => ((1 - q.1.val : ℝ) : ℂ) * q.2 + (q.1.val : ℂ) * c₀ q.2
   have hΦc : ContinuousOn Φ (univ ×ˢ closedBall (0 : ℂ) 1) := by
-    have h1 : Continuous fun q : 𝕀 × ℂ => ((q.1.1 : ℝ) : ℂ) := continuous_ofReal.comp
-      (continuous_subtype_val.comp continuous_fst)
-    have h2 : Continuous fun q : 𝕀 × ℂ => ((1 - q.1.1 : ℝ) : ℂ) := continuous_ofReal.comp
+    have h1 : Continuous fun q : 𝕀 × ℂ => ((q.1.val : ℝ) : ℂ) := continuous_ofReal.comp
+      (continuous_subtypeVal.comp continuous_fst)
+    have h2 : Continuous fun q : 𝕀 × ℂ => ((1 - q.1.val : ℝ) : ℂ) := continuous_ofReal.comp
       (by fun_prop)
     have h3 : ContinuousOn (fun q : 𝕀 × ℂ => c₀ q.2) (univ ×ˢ closedBall (0 : ℂ) 1) :=
       hc₀.comp continuousOn_snd fun q hq => hq.2
     exact (h2.continuousOn.mul continuousOn_snd).add (h1.continuousOn.mul h3)
   have hΦm : ∀ p, ∀ z ∈ closedBall (0 : ℂ) 1, Φ (p, z) ∈ closedBall (0 : ℂ) 1 := by
     intro p z hz
-    have h1 := (convex_closedBall (0 : ℂ) 1) hz (hc₀m hz) (a := 1 - p.1) (b := p.1)
-      (by linarith [p.2.2]) p.2.1 (by ring)
+    have h1 := (convex_closedBall (0 : ℂ) 1) hz (hc₀m hz) (a := 1 - p.val) (b := p.val)
+      (by linarith [p.property.2]) p.property.1 (by ring)
     simpa [Φ, Complex.real_smul] using h1
   have hΦid : ∀ p, ∀ z ∈ frontier (closedBall (0 : ℂ) 1), Φ (p, z) = z := by
     intro p z hz

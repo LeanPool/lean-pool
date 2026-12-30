@@ -93,7 +93,7 @@ variable {k G n : Type} [Field k] [Group G] [Fintype n] (r : G →* GL n k)
 
 /-- Non-degeneracy of the trace form on the span of r(G): any x in that span with tr(x r(g)) = 0
 for all g is zero. -/
-def IsTraceNondeg := ∀ x ∈ span k (.range (r · |>.1)), (∀ g, (x * r g).trace = 0) → x = 0
+def IsTraceNondeg := ∀ x ∈ span k (.range (r · |>.val)), (∀ g, (x * r g).trace = 0) → x = 0
 
 /-- The integers e_i are free: vectors α, β of natural numbers with Σα_i = Σβ_i ≤ (n+1)² and
 Σα_i e_i = Σβ_i e_i are equal. -/

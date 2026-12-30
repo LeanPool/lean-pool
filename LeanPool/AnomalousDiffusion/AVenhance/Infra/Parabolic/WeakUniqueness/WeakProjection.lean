@@ -73,15 +73,15 @@ theorem weakProjection_realCellToTorus_memLp {f : Vec 2 → ℝ}
   let μCell : Measure Cell := volume.comap (Subtype.val : Cell → Vec 2)
   have hmpSub : MeasurePreserving (Subtype.val : Cell → Vec 2) μCell
       (volume.restrict (AVenhance.Infra.Torus.unitCell 2)) := by
-    refine ⟨measurable_subtype_coe, ?_⟩
-    rw [map_comap_subtype_coe (AVenhance.Infra.Torus.measurableSet_unitCell 2) volume]
-  have hsub : MemLp (fun x : Cell => f x.1) 2 μCell := by
+    refine ⟨measurable_subtypeVal, ?_⟩
+    rw [map_comap_subtypeVal (AVenhance.Infra.Torus.measurableSet_unitCell 2) volume]
+  have hsub : MemLp (fun x : Cell => f x.val) 2 μCell := by
     exact hcell.comp_measurePreserving hmpSub
   have hmp := UnitAddTorus.measurePreserving_equivPiIoc
     (fun _ : Fin 2 => (0 : ℝ))
   have htorus := hsub.comp_measurePreserving hmp
   have heq : AVenhance.Infra.Torus.periodicToTorus f =
-      fun y => (fun x : Cell => f x.1)
+      fun y => (fun x : Cell => f x.val)
         (UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 2 => (0 : ℝ)) y) := by
     funext y
     rfl

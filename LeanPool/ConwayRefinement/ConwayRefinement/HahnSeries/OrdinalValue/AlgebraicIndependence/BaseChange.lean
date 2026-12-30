@@ -219,7 +219,10 @@ private theorem nonpositiveLinearCoeffMap_C_mul [Algebra K E] {ι : Type*} [Deci
     smul_eq_mul, mul_comm, ← Algebra.smul_def, map_smul, Module.Basis.coord_apply,
     Module.Basis.repr_self,
     Finsupp.single_apply]
-  by_cases h : i = j <;> simp [h]
+  by_cases h : i = j
+  · simp [h]
+  · have h' : j ≠ i := Ne.symm h
+    simp [h, h']
 
 /-- A finite sum stays inside a principal filtration level. -/
 private theorem ordinalValue_finsetSum_lt {ι : Type*} {K' : Type*} [Field K']
@@ -331,7 +334,7 @@ theorem principalSubringBaseChangeLinear_tmul_of [Algebra K E]
         (e ⊗ₜ[K] DirectSum.of (PrincipalComponent K) alpha A) =
       e • DirectSum.of (PrincipalComponent E) alpha
         (principalComponentCoefficientExtend K E alpha A) := by
-  rw [principalSubringBaseChangeLinear, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [principalSubringBaseChangeLinear, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     ← DirectSum.lof_eq_of K, TensorProduct.directSumRight_tmul_lof, DirectSum.lmap_lof,
     principalComponentBaseChange_tmul, LinearMap.map_smul, DirectSum.lof_eq_of]
 

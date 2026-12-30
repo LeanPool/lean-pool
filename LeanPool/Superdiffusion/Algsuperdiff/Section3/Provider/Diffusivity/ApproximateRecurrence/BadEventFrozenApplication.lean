@@ -238,19 +238,15 @@ consumer derives it from its own window premise.
 
 : this statement holds only under the propositions supplied by its binders.  It
 is a provider A, not a source-facing frozen declaration. -/
-theorem exists_badEventEstimate_perCube_dimFloor_ofFrozen (d : ℕ) :
-    ∃ Cbase c Kgate : ℝ, 1 ≤ Cbase ∧ (d : ℝ) ^ 6 ≤ Cbase ∧ 0 < c ∧ 0 < Kgate ∧
-      ∀ (M : ABKModel d) (m0 : ℤ) (E : {E : ℝ // 1 ≤ E}),
-        Algsuperdiff.Frozen.Section3.inductionState M (m0 - 1) E →
-        c⁻¹ * (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
-        (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)) →
-        Kgate ≤ ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹ →
-        ∀ (R : TriadicCube d) (n : ℤ), n ≤ m0 - 1 → R.scale ≤ n →
-          (cutoffSampleLaw M).toMeasure.real (goodLocalEvent M (2 * Cbase) R n)ᶜ ≤
-            2 * (Real.exp (-(c * Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹ *
-                    (3 : ℝ) ^ (-5 * scaleGapPos n R.scale) *
-                    (3 : ℝ) ^ scaleGapPos R.scale n)) +
-                  Real.exp (-Real.exp (c * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) := by
+theorem exists_badEventEstimate_perCube_dimFloor_ofFrozen (d : ℕ) : ∃ Cbase c Kgate : ℝ, 1 ≤ Cbase
+    ∧ (d : ℝ) ^ 6 ≤ Cbase ∧ 0 < c ∧ 0 < Kgate ∧ ∀ (M : ABKModel d) (m0 : ℤ) (E : {E : ℝ // 1 ≤
+    E}), Algsuperdiff.Frozen.Section3.inductionState M (m0 - 1) E → c⁻¹ *
+    (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ) → (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)) →
+    Kgate ≤ ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹ → ∀ (R : TriadicCube d) (n : ℤ), n ≤ m0 - 1 → R.scale ≤ n
+    → (cutoffSampleLaw M).toMeasure.real (goodLocalEvent M (2 * Cbase) R n)ᶜ ≤ 2 * (Real.exp (-(c
+    * Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹ * (3 : ℝ) ^ (-5 * scaleGapPos n R.scale)
+    * (3 : ℝ) ^ scaleGapPos R.scale n)) + Real.exp (-Real.exp (c * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)))
+    := by
   classical
   obtain ⟨Ccg, c0, -, hCcg, hc0, hbody⟩ := Algsuperdiff.Frozen.Section3.bad_event_estimate d
   obtain ⟨k, hk6⟩ : ∃ k : ℕ, (d : ℝ) ^ 6 ≤ (3 : ℝ) ^ k :=
@@ -274,7 +270,7 @@ theorem exists_badEventEstimate_perCube_dimFloor_ofFrozen (d : ℕ) :
     (Algsuperdiff.Section3.Disorder.cstar_characterization M).1
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hginv0 : (0 : ℝ) < M.gamma⁻¹ := inv_pos.2 hgamma0
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one hE1
   have hd0 : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
   have hk0 : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
@@ -300,8 +296,7 @@ theorem exists_badEventEstimate_perCube_dimFloor_ofFrozen (d : ℕ) :
       calc (E : ℝ) = (E : ℝ) ^ (1 : ℕ) := (pow_one _).symm
         _ ≤ (E : ℝ) ^ (5 : ℕ) := pow_le_pow_right₀ hE1 (by norm_num)
     linarith
-  have hkey : (3 : ℝ) ^ (12 * k) ≤
-      c0 * (Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹) := by
+  have hkey : (3 : ℝ) ^ (12 * k) ≤ c0 * (Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹) := by
     have hinv : (c0 * ((3 : ℝ) ^ (12 * k))⁻¹)⁻¹ = (3 : ℝ) ^ (12 * k) * c0⁻¹ := by
       rw [mul_inv, inv_inv, mul_comm]
     rw [hinv] at hadm
@@ -313,8 +308,7 @@ theorem exists_badEventEstimate_perCube_dimFloor_ofFrozen (d : ℕ) :
       field_simp
     rw [h3] at h2
     have h4 := mul_le_mul_of_nonneg_left h2 hc0.le
-    have h5 : c0 * ((3 : ℝ) ^ (12 * k) * c0⁻¹) = (3 : ℝ) ^ (12 * k) := by
-      field_simp
+    have h5 : c0 * ((3 : ℝ) ^ (12 * k) * c0⁻¹) = (3 : ℝ) ^ (12 * k) := by field_simp
     calc (3 : ℝ) ^ (12 * k) = c0 * ((3 : ℝ) ^ (12 * k) * c0⁻¹) := h5.symm
       _ ≤ c0 * (M.gamma⁻¹ * Algsuperdiff.Section3.Disorder.cstar M) := h4
       _ = c0 * (Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹) := by ring
@@ -324,8 +318,7 @@ theorem exists_badEventEstimate_perCube_dimFloor_ofFrozen (d : ℕ) :
     ring
   have hRncast : ((R.scale : ℤ) : ℝ) ≤ (n : ℝ) := by exact_mod_cast hRn
   -- the frozen rate gate at the enlarged scale
-  have hG1 : n < R.scale + 2 * (k : ℤ) →
-      (3 : ℝ) ^ (5 * scaleGapPos n (R.scale + 2 * (k : ℤ))) ≤
+  have hG1 : n < R.scale + 2 * (k : ℤ) → (3 : ℝ) ^ (5 * scaleGapPos n (R.scale + 2 * (k : ℤ))) ≤
         c0 * Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹ := by
     intro hlt
     have hgap : scaleGapPos n (R.scale + 2 * (k : ℤ)) =
@@ -340,8 +333,7 @@ theorem exists_badEventEstimate_perCube_dimFloor_ofFrozen (d : ℕ) :
       ring
     rw [hgap]
     calc (3 : ℝ) ^ (5 * (((R.scale + 2 * (k : ℤ) : ℤ) : ℝ) - (n : ℝ)))
-        ≤ (3 : ℝ) ^ (12 * (k : ℝ)) :=
-          Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
+        ≤ (3 : ℝ) ^ (12 * (k : ℝ)) := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
       _ = (3 : ℝ) ^ (12 * k) := hcast
       _ ≤ c0 * Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹ := by
           rw [mul_assoc]
@@ -354,15 +346,13 @@ theorem exists_badEventEstimate_perCube_dimFloor_ofFrozen (d : ℕ) :
     intro hlt
     have hXge : 40 * ((d : ℝ) + (k : ℝ) + 1) ≤ Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹ := by
       have h := mul_le_mul_of_nonneg_left hKgate (inv_pos.2 hCcg0).le
-      calc 40 * ((d : ℝ) + (k : ℝ) + 1)
-          = Ccg⁻¹ * (40 * ((d : ℝ) + (k : ℝ) + 1) * Ccg) := by
+      calc 40 * ((d : ℝ) + (k : ℝ) + 1) = Ccg⁻¹ * (40 * ((d : ℝ) + (k : ℝ) + 1) * Ccg) := by
             field_simp
         _ ≤ Ccg⁻¹ * (((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹) := h
         _ = Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹ := by ring
     have hu5 : 5 * ((d : ℝ) + (k : ℝ) + 1) ≤
         (1 / 8 : ℝ) * (Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹) := by linarith
-    have hu0 : (0 : ℝ) ≤ (1 / 8 : ℝ) * (Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹) := by
-      linarith
+    have hu0 : (0 : ℝ) ≤ (1 / 8 : ℝ) * (Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹) := by linarith
     have hsq := sq_add_exp_le_exp_two_mul hu0
     have h2u : 2 * ((1 / 8 : ℝ) * (Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) =
         (1 / 4 : ℝ) * (Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹) := by ring
@@ -440,22 +430,18 @@ theorem exists_badEventEstimate_perCube_dimFloor_ofFrozen (d : ℕ) :
     exact max_eq_right (by linarith)
   have hg2 : scaleGapPos R.scale n = (n : ℝ) - (R.scale : ℝ) := scaleGapPos_of_le hRn
   simp only [hg1, hg2, mul_zero, Real.rpow_zero, mul_one] at hb1 ⊢
-  obtain ⟨hT1, hT2⟩ :=
-    (show (Real.exp (-(c0 * Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹ *
-          (3 : ℝ) ^ ((n : ℝ) - (R.scale : ℝ)))) +
-        Real.exp (-Real.exp (c0 * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) ≤
-      Real.exp (-(c0 * ((3 : ℝ) ^ (12 * k))⁻¹ * Algsuperdiff.Section3.Disorder.cstar M *
-          M.gamma⁻¹ * (3 : ℝ) ^ ((n : ℝ) - (R.scale : ℝ)))) +
-        Real.exp (-Real.exp (c0 * ((3 : ℝ) ^ (12 * k))⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) ∧
-          (Real.exp (-(c0 * Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹ *
-            (3 : ℝ) ^ (-5 * scaleGapPos n (R.scale + 2 * (k : ℤ))) *
-            (3 : ℝ) ^ (scaleGapPos (R.scale + 2 * (k : ℤ)) n))) +
-        Real.exp (-Real.exp (c0 * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) ≤
-      Real.exp (-(c0 * ((3 : ℝ) ^ (12 * k))⁻¹ * Algsuperdiff.Section3.Disorder.cstar M *
-          M.gamma⁻¹ * (3 : ℝ) ^ ((n : ℝ) - (R.scale : ℝ)))) +
-        Real.exp (-Real.exp (c0 * ((3 : ℝ) ^ (12 * k))⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) from
-      @badEventFrozenApplication_comparisonBounds1 (d) (c0) (hc0) (k) (M) (E) (R) (n) (hcstar0)
-        (hgamma0) (hginv0) (hE1) (hcle) (hm2cast) (hRncast))
+  obtain ⟨hT1, hT2⟩ := (show (Real.exp (-(c0 * Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹
+    * (3 : ℝ) ^ ((n : ℝ) - (R.scale : ℝ)))) + Real.exp (-Real.exp (c0 * ((E : ℝ)⁻¹) ^ 2 *
+    M.gamma⁻¹)) ≤ Real.exp (-(c0 * ((3 : ℝ) ^ (12 * k))⁻¹ * Algsuperdiff.Section3.Disorder.cstar M
+    * M.gamma⁻¹ * (3 : ℝ) ^ ((n : ℝ) - (R.scale : ℝ)))) + Real.exp (-Real.exp (c0 * ((3 : ℝ) ^ (12
+    * k))⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) ∧ (Real.exp (-(c0 *
+    Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹ * (3 : ℝ) ^ (-5 * scaleGapPos n (R.scale +
+    2 * (k : ℤ))) * (3 : ℝ) ^ (scaleGapPos (R.scale + 2 * (k : ℤ)) n))) + Real.exp (-Real.exp (c0
+    * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) ≤ Real.exp (-(c0 * ((3 : ℝ) ^ (12 * k))⁻¹ *
+    Algsuperdiff.Section3.Disorder.cstar M * M.gamma⁻¹ * (3 : ℝ) ^ ((n : ℝ) - (R.scale : ℝ)))) +
+    Real.exp (-Real.exp (c0 * ((3 : ℝ) ^ (12 * k))⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) from
+    @badEventFrozenApplication_comparisonBounds1 (d) (c0) (hc0) (k) (M) (E) (R) (n) (hcstar0)
+    (hgamma0) (hginv0) (hE1) (hcle) (hm2cast) (hRncast))
   linarith [hmeasure, le_trans hb1 hT1, le_trans hb2 hT2]
 
 end

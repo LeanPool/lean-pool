@@ -672,7 +672,7 @@ theorem relaxation_le_asymptoticLipschitz_of_lipschitzWith (ν : ProbabilityMeas
       fun _ ↦ ((K : ℝ≥0∞)) ^ 2 := by
     intro j
     refine ae_of_all _ fun x ↦ ?_
-    refine pow_le_pow_left' ?_ 2
+    refine pow_le_pow_left ?_ 2
     rw [← ofReal_norm, ← ENNReal.ofReal_coe_nnreal]
     exact ENNReal.ofReal_le_ofReal (norm_gradient_le_of_lipschitz (hlipj j) x)
   have hfin : ∫⁻ _, ((K : ℝ≥0∞)) ^ 2 ∂(ν : Measure V) ≠ ⊤ := by
@@ -685,14 +685,14 @@ theorem relaxation_le_asymptoticLipschitz_of_lipschitzWith (ν : ProbabilityMeas
         MeasureTheory.limsup_lintegral_le _ hmeas hbound hfin
     _ ≤ AsymptoticLipschitz.energy ν g := by
         refine lintegral_mono fun x ↦ ?_
-        have hmono : Monotone (fun a : ℝ≥0∞ ↦ a ^ 2) := fun a b hab ↦ pow_le_pow_left' hab 2
+        have hmono : Monotone (fun a : ℝ≥0∞ ↦ a ^ 2) := fun a b hab ↦ pow_le_pow_left hab 2
         have hmap : (limsup (fun j ↦ ‖gradient (gj j) x‖ₑ) atTop) ^ 2
             = limsup ((fun a : ℝ≥0∞ ↦ a ^ 2) ∘ fun j ↦ ‖gradient (gj j) x‖ₑ) atTop :=
           hmono.map_limsup_of_continuousAt (F := atTop) _
             ((ENNReal.continuous_pow 2).continuousAt)
         rw [show (fun j ↦ ‖gradient (gj j) x‖ₑ ^ 2) =
           (fun a : ℝ≥0∞ ↦ a ^ 2) ∘ (fun j ↦ ‖gradient (gj j) x‖ₑ) from rfl, ← hmap]
-        exact pow_le_pow_left' (limsup_enorm_gradient_mollify_le m hlip.continuous x) 2
+        exact pow_le_pow_left (limsup_enorm_gradient_mollify_le m hlip.continuous x) 2
 
 end Recovery
 

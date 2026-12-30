@@ -203,46 +203,46 @@ section QuotientBorel
 variable {R : Type*} [CommRing R]
 
 private theorem isUnimodularRow_firstCol (A : SpecialLinearGroup (Fin 2) R) :
-    IsUnimodularRow (A.1 0 0) (A.1 1 0) := by
-  refine ⟨A.1 1 1, -A.1 0 1, ?_⟩
-  have hdet : A.1 0 0 * A.1 1 1 - A.1 0 1 * A.1 1 0 = 1 := by
-    have h := A.2; rwa [Matrix.det_fin_two] at h
+    IsUnimodularRow (A.val 0 0) (A.val 1 0) := by
+  refine ⟨A.val 1 1, -A.val 0 1, ?_⟩
+  have hdet : A.val 0 0 * A.val 1 1 - A.val 0 1 * A.val 1 0 = 1 := by
+    have h := A.property; rwa [Matrix.det_fin_two] at h
   linear_combination hdet
 
 private def firstColumnClass (A : SpecialLinearGroup (Fin 2) R) : ProjectiveLine R :=
-  ⟦⟨(A.1 0 0, A.1 1 0), isUnimodularRow_firstCol A⟩⟧
+  ⟦⟨(A.val 0 0, A.val 1 0), isUnimodularRow_firstCol A⟩⟧
 
 private theorem firstColumnClass_eq_iff (A B : SpecialLinearGroup (Fin 2) R) :
     firstColumnClass A = firstColumnClass B ↔ A⁻¹ * B ∈ borel R := by
   constructor
   · intro hAB
     obtain ⟨u, h1, h2⟩ := Quotient.exact hAB
-    have h1' : (u : R) * A.1 0 0 = B.1 0 0 := h1
-    have h2' : (u : R) * A.1 1 0 = B.1 1 0 := h2
-    change (A⁻¹ * B).1 1 0 = 0
-    have h10 : (A⁻¹).1 1 0 = -A.1 1 0 :=
-      congrArg (fun C : SpecialLinearGroup (Fin 2) R => C.1 1 0)
+    have h1' : (u : R) * A.val 0 0 = B.val 0 0 := h1
+    have h2' : (u : R) * A.val 1 0 = B.val 1 0 := h2
+    change (A⁻¹ * B).val 1 0 = 0
+    have h10 : (A⁻¹).val 1 0 = -A.val 1 0 :=
+      congrArg (fun C : SpecialLinearGroup (Fin 2) R => C.val 1 0)
         (SpecialLinearGroup.SL2_inv_expl A)
-    have h11 : (A⁻¹).1 1 1 = A.1 0 0 :=
-      congrArg (fun C : SpecialLinearGroup (Fin 2) R => C.1 1 1)
+    have h11 : (A⁻¹).val 1 1 = A.val 0 0 :=
+      congrArg (fun C : SpecialLinearGroup (Fin 2) R => C.val 1 1)
         (SpecialLinearGroup.SL2_inv_expl A)
-    rw [SpecialLinearGroup.coe_mul, (Matrix.two_mul_expl _ B.1).2.2.1, h10, h11]
+    rw [SpecialLinearGroup.coe_mul, (Matrix.two_mul_expl _ B.val).2.2.1, h10, h11]
     rw [← h1', ← h2']; ring
   · intro hAB
     have hB : B = A * (A⁻¹ * B) := (mul_inv_cancel_left A B).symm
-    have hC10 : (A⁻¹ * B).1 1 0 = 0 := hAB
-    have hCdet : (A⁻¹ * B).1 0 0 * (A⁻¹ * B).1 1 1 = 1 := by
-      have h := (A⁻¹ * B).2; rw [Matrix.det_fin_two, hC10] at h; linear_combination h
-    have hB00 : B.1 0 0 = A.1 0 0 * (A⁻¹ * B).1 0 0 + A.1 0 1 * (A⁻¹ * B).1 1 0 := by
+    have hC10 : (A⁻¹ * B).val 1 0 = 0 := hAB
+    have hCdet : (A⁻¹ * B).val 0 0 * (A⁻¹ * B).val 1 1 = 1 := by
+      have h := (A⁻¹ * B).property; rw [Matrix.det_fin_two, hC10] at h; linear_combination h
+    have hB00 : B.val 0 0 = A.val 0 0 * (A⁻¹ * B).val 0 0 + A.val 0 1 * (A⁻¹ * B).val 1 0 := by
       conv_lhs => rw [hB, SpecialLinearGroup.coe_mul]
-      exact (Matrix.two_mul_expl A.1 (A⁻¹ * B).1).1
-    have hB10 : B.1 1 0 = A.1 1 0 * (A⁻¹ * B).1 0 0 + A.1 1 1 * (A⁻¹ * B).1 1 0 := by
+      exact (Matrix.two_mul_expl A.val (A⁻¹ * B).val).1
+    have hB10 : B.val 1 0 = A.val 1 0 * (A⁻¹ * B).val 0 0 + A.val 1 1 * (A⁻¹ * B).val 1 0 := by
       conv_lhs => rw [hB, SpecialLinearGroup.coe_mul]
-      exact (Matrix.two_mul_expl A.1 (A⁻¹ * B).1).2.2.1
-    refine Quotient.sound ⟨⟨(A⁻¹ * B).1 0 0, (A⁻¹ * B).1 1 1, hCdet,
+      exact (Matrix.two_mul_expl A.val (A⁻¹ * B).val).2.2.1
+    refine Quotient.sound ⟨⟨(A⁻¹ * B).val 0 0, (A⁻¹ * B).val 1 1, hCdet,
       (mul_comm _ _).trans hCdet⟩, ?_, ?_⟩
-    · change (A⁻¹ * B).1 0 0 * A.1 0 0 = B.1 0 0; rw [hB00, hC10]; ring
-    · change (A⁻¹ * B).1 0 0 * A.1 1 0 = B.1 1 0; rw [hB10, hC10]; ring
+    · change (A⁻¹ * B).val 0 0 * A.val 0 0 = B.val 0 0; rw [hB00, hC10]; ring
+    · change (A⁻¹ * B).val 0 0 * A.val 1 0 = B.val 1 0; rw [hB10, hC10]; ring
 
 private theorem card_quotient_borel (R : Type*) [CommRing R] :
     Nat.card (SpecialLinearGroup (Fin 2) R ⧸ borel R) = Nat.card (ProjectiveLine R) := by
@@ -253,19 +253,19 @@ private theorem card_quotient_borel (R : Type*) [CommRing R] :
     exact (firstColumnClass_eq_iff A B).mpr hAB
   refine Nat.card_eq_of_bijective (fun q => Quotient.liftOn' q firstColumnClass hwd) ⟨?_, ?_⟩
   · intro q q'
-    refine Quotient.inductionOn₂' q q' ?_
+    refine Quotient.inductionOn₂ q q' ?_
     intro A B hAB
     have hAB' : firstColumnClass A = firstColumnClass B := hAB
     exact (QuotientGroup.eq).mpr ((firstColumnClass_eq_iff A B).mp hAB')
   · intro q
     obtain ⟨v, rfl⟩ := Quotient.exists_rep q
-    obtain ⟨x, y, hxy⟩ := v.2
-    refine ⟨QuotientGroup.mk ⟨!![v.1.1, -y; v.1.2, x], by
+    obtain ⟨x, y, hxy⟩ := v.property
+    refine ⟨QuotientGroup.mk ⟨!![v.val.1, -y; v.val.2, x], by
       rw [Matrix.det_fin_two_of]; linear_combination hxy⟩, ?_⟩
     change firstColumnClass _ = ⟦v⟧
     refine Quotient.sound ⟨1, ?_, ?_⟩
-    · change (1 : R) * !![v.1.1, -y; v.1.2, x] 0 0 = v.1.1; simp
-    · change (1 : R) * !![v.1.1, -y; v.1.2, x] 1 0 = v.1.2; simp
+    · change (1 : R) * !![v.val.1, -y; v.val.2, x] 0 0 = v.val.1; simp
+    · change (1 : R) * !![v.val.1, -y; v.val.2, x] 1 0 = v.val.2; simp
 
 end QuotientBorel
 
@@ -276,9 +276,9 @@ private theorem Gamma0_eq_comap_borel (N : ℕ) :
   rw [Gamma0_mem, Subgroup.mem_comap, mem_borel_iff]
   constructor
   · intro hA
-    change (Int.castRingHom (ZMod N)).mapMatrix A.1 1 0 = 0; simpa using hA
+    change (Int.castRingHom (ZMod N)).mapMatrix A.val 1 0 = 0; simpa using hA
   · intro hA
-    have hA' : (Int.castRingHom (ZMod N)).mapMatrix A.1 1 0 = 0 := hA; simpa using hA'
+    have hA' : (Int.castRingHom (ZMod N)).mapMatrix A.val 1 0 = 0 := hA; simpa using hA'
 
 theorem solution (N : ℕ) [NeZero N] : (CongruenceSubgroup.Gamma0 N).index = dedekindPsi N := by
   have h1 : (Gamma0 N).index = (borel (ZMod N)).index := by

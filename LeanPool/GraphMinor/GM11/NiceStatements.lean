@@ -59,8 +59,8 @@ theorem discBd_subset_closure {Δ : Set S} (hΔ : IsClosedDisc Δ) {y : S} (hy :
   have hbd := disc_boundary Δ φ
   rw [hbd] at hy
   obtain ⟨z, hz, rfl⟩ := hy
-  have hz1 : ‖z.1‖ = 1 := by simpa [UnitCircle] using hz
-  let c : ℕ → ClosedUnitDisc := fun n => ⟨(1 - 1 / ((n : ℝ) + 2)) • z.1, by
+  have hz1 : ‖z.val‖ = 1 := by simpa [UnitCircle] using hz
+  let c : ℕ → ClosedUnitDisc := fun n => ⟨(1 - 1 / ((n : ℝ) + 2)) • z.val, by
     have h₁ : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
     have h₂ : 1 / ((n : ℝ) + 2) ≤ 1 / 2 := by
       apply one_div_le_one_div_of_le (by norm_num)
@@ -77,25 +77,25 @@ theorem discBd_subset_closure {Δ : Set S} (hΔ : IsClosedDisc Δ) {y : S} (hy :
       refine h₂.congr fun n => ?_
       push_cast
       ring_nf
-    have h₂ : Filter.Tendsto (fun n : ℕ => (1 - 1 / ((n : ℝ) + 2)) • z.1) Filter.atTop
-        (𝓝 ((1 - 0 : ℝ) • z.1)) := (tendsto_const_nhds.sub h₁).smul_const z.1
+    have h₂ : Filter.Tendsto (fun n : ℕ => (1 - 1 / ((n : ℝ) + 2)) • z.val) Filter.atTop
+        (𝓝 ((1 - 0 : ℝ) • z.val)) := (tendsto_const_nhds.sub h₁).smul_const z.val
     rw [sub_zero, one_smul] at h₂
     exact h₂
-  have hlim' := (continuous_subtype_val.comp φ.continuous).tendsto z |>.comp hlim
+  have hlim' := (continuous_subtypeVal.comp φ.continuous).tendsto z |>.comp hlim
   refine mem_closure_of_tendsto hlim' (Filter.Eventually.of_forall fun n => ?_)
-  refine ⟨(φ (c n)).2, ?_⟩
+  refine ⟨(φ (c n)).property, ?_⟩
   rw [hbd]
   rintro ⟨w, hw, hwc⟩
   have hw' := φ.injective (Subtype.ext hwc)
-  have hn : ‖(c n).1‖ = 1 := by
+  have hn : ‖(c n).val‖ = 1 := by
     rw [← hw']
     simpa [UnitCircle] using hw
   have h₁ : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
   have h₂ : 1 / ((n : ℝ) + 2) ≤ 1 / 2 := by
     apply one_div_le_one_div_of_le (by norm_num)
     linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-  have h₃ : ‖(c n).1‖ = 1 - 1 / ((n : ℝ) + 2) := by
-    change ‖(1 - 1 / ((n : ℝ) + 2)) • z.1‖ = _
+  have h₃ : ‖(c n).val‖ = 1 - 1 / ((n : ℝ) + 2) := by
+    change ‖(1 - 1 / ((n : ℝ) + 2)) • z.val‖ = _
     rw [norm_smul, hz1, mul_one, Real.norm_eq_abs, abs_of_nonneg (by linarith)]
   linarith
 
@@ -196,7 +196,7 @@ theorem isPathConnected_closure_edge [ConnectedSpace S] {e : Set S} (he : e ∈ 
     · rintro _ ⟨t, rfl⟩
       have ht : t ∈ closure (Ioo (0 : I) 1) := by
         rw [closure_Ioo (zero_ne_one' I)]
-        exact ⟨t.2.1, t.2.2⟩
+        exact ⟨t.property.1, t.property.2⟩
       have := image_closure_subset_closure_image (hγ.cont e he) (mem_image_of_mem _ ht)
       rwa [hγ.image e he] at this
   rw [hcl]

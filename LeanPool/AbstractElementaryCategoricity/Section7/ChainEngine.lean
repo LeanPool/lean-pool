@@ -46,7 +46,7 @@ noncomputable def infra78EngineStep (s0 : S) (idM : M) (compM : M → M → M)
     (r.1, fun i => if i < k then compM ((prev β hβ).2 i) r.2 else idM)
   else if IsMin k then (s0, fun _ => idM)
   else
-    let r := lop k (fun j => (prev j.1 j.2).1) (fun i j => (prev j.1 j.2).2 i.1)
+    let r := lop k (fun j => (prev j.val j.property).1) (fun i j => (prev j.val j.property).2 i.val)
     (r.1, fun i => if hi : i < k then r.2 ⟨i, hi⟩ else idM)
 
 /-- Build a transfinite chain from compatible successor steps and limit-stage constructions. -/
@@ -106,11 +106,11 @@ theorem infra_78_engine_min_eq {k : ι} (hk : IsMin k) :
 
 theorem infra_78_engine_lim_eq {k : ι} (hk : ¬ IsMin k) (hs : ¬ ∃ β, β ⋖ k) :
     infra78EngineObj s0 idM compM sop lop k =
-      (lop k (fun j => infra78EngineObj s0 idM compM sop lop j.1)
-        (fun i j => infra78EngineMap s0 idM compM sop lop i.1 j.1)).1 ∧
+      (lop k (fun j => infra78EngineObj s0 idM compM sop lop j.val)
+        (fun i j => infra78EngineMap s0 idM compM sop lop i.val j.val)).1 ∧
     ∀ i, infra78EngineMap s0 idM compM sop lop i k =
-      if hi : i < k then (lop k (fun j => infra78EngineObj s0 idM compM sop lop j.1)
-        (fun i j => infra78EngineMap s0 idM compM sop lop i.1 j.1)).2 ⟨i, hi⟩ else idM := by
+      if hi : i < k then (lop k (fun j => infra78EngineObj s0 idM compM sop lop j.val)
+        (fun i j => infra78EngineMap s0 idM compM sop lop i.val j.val)).2 ⟨i, hi⟩ else idM := by
   unfold infra78EngineObj infra78EngineMap
   rw [infra_78_engine_eq]
   simp only [infra78EngineStep, hs, hk, ↓reduceDIte, ↓reduceIte]
@@ -173,9 +173,9 @@ theorem infra_78_coherent_chain_engine (Arr : S → S → M → Prop)
     obtain ⟨hck, hmk⟩ := infra_78_engine_lim_eq s0 idM compM sop lop hmin hs
     simp only [← hc, ← hm] at hck hmk
     have hkk : m k k = idM := by rw [hmk]; simp
-    obtain ⟨hA, hC⟩ := hlop k hmin hs (fun j => c j.1) (fun i j => m i.1 j.1)
-      (fun i j hij => (IH j.1 j.2).1 i.1 hij) (fun i => (IH i.1 i.2).2.1)
-      (fun i j l hij hjl => (IH l.1 l.2).2.2 i.1 j.1 hij hjl)
+    obtain ⟨hA, hC⟩ := hlop k hmin hs (fun j => c j.val) (fun i j => m i.val j.val)
+      (fun i j hij => (IH j.val j.property).1 i.val hij) (fun i => (IH i.val i.property).2.1)
+      (fun i j l hij hjl => (IH l.val l.property).2.2 i.val j.val hij hjl)
     refine ⟨fun i hi => ?_, hkk, fun i j hij hjk => ?_⟩
     · rcases hi.lt_or_eq with hi | rfl
       · rw [hmk, dite_eq_left hi, hck]; exact hA ⟨i, hi⟩

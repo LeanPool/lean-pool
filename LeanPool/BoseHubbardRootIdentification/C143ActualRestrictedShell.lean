@@ -273,15 +273,15 @@ theorem shellOp_coeff (p : Poly V)
     (m : Option V →₀ ℕ) : (shellOp p).coeff m = if Shell m then p.coeff m else 0 := by
   rw [shellOp_sum p hp, MvPolynomial.coeff_sum]
   calc
-    _ = ∑ s ∈ p.support, if Shell s then (if s = m then p.coeff s else 0) else 0 := by
+    _ = ∑ s ∈ p.support, if Shell s then (if m = s then p.coeff s else 0) else 0 := by
       apply Finset.sum_congr rfl
       intro s _
-      split_ifs <;> simp_all
+      by_cases hs : Shell s <;> simp [hs]
     _ = if Shell m then p.coeff m else 0 := by
       rw [Finset.sum_eq_single m]
       · simp
       · intro s _ hsm
-        simp [hsm]
+        simp [Ne.symm hsm]
       · intro hm
         simp [MvPolynomial.notMem_support_iff.mp hm]
 

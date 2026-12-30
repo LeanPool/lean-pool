@@ -748,7 +748,7 @@ theorem sum_choose_le_exp_pow (d m : ℕ) (hd : 0 < d) (hdm : d ≤ m) :
     have h_pow : (1 + t) ^ m ≤ (Real.exp t) ^ m :=
       pow_le_pow_left₀ (by linarith) h1t_le m
     have h_exp_eq : (Real.exp t) ^ m = Real.exp (t * ↑m) := by
-      rw [← Real.exp_nat_mul]; congr 1; ring
+      rw [← Real.exp_natCast_mul]; congr 1; ring
     simp_all
   -- Step 1: ∑_{i=0}^d C(m,i) ≤ (m/d)^d · ∑_{i=0}^d C(m,i) · t^i
   -- For each i ≤ d: C(m,i) = C(m,i) · t^i · (1/t)^i
@@ -1267,7 +1267,7 @@ theorem rademacher_lower_bound_on_shattered (X : Type u) [MeasurableSpace X]
       (1 : ℝ) / 2 ≤ RademacherComplexity X C D m := by
   classical
   have hT_ne : T.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; intro h; simp [h] at hT_large
+    rw [← Finset.ne_empty_iff_nonempty]; intro h; simp [h] at hT_large
   have hT_card_pos : 0 < T.card := Finset.Nonempty.card_pos hT_ne
   -- Construct D = uniform on T via pushforward from ↥T.
   have : Fintype ↥T := T.fintypeCoeSort

@@ -506,23 +506,15 @@ private theorem cylinder_bound_exceeds_size {S : Type u} [TopologicalSpace S]
 $\Sigma', 0, 0, 3, t+4, 2t+4$, respectively; and we deduce that $(H, H^+, H^-)$ is a
 boundary-rooted minor of $(G, G^+, G^-)$ in $\Sigma'$, and therefore also in $\Sigma$, as
 required." -/
-theorem cylinderPunctureReduction :
-    ∀ (S : Type u) [TopologicalSpace S],
-      IsSurface S → Nonempty (S ≃ₜ SurfaceModel 0 0 2) →
-      ∀ C₁ C₂ : Set S, cuffs S = {C₁, C₂} → C₁ ≠ C₂ →
-      ∀ H G : SurfaceDigraph S, H.IsProper → G.IsProper →
-        G.G.V ∩ bd S = H.G.V ∩ bd S →
-        ∀ F₁ F₂ : Set S,
-          G.G.IsNormal F₁ → G.G.IsNormal F₂ →
-          CylinderOArcsInOrder C₁ F₂ F₁ C₂ →
-          (∀ x ∈ F₂, IsPointInsideSurroundingOArc C₁ F₁ x) →
-          Disjoint F₁ (bd S) → Disjoint F₂ (bd S) →
-          (∀ F : Set S, G.G.IsNormal F → IsLine F →
-            (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty →
-            2 * (rCylinderBound H.G * 5 ^ (H.G.V.ncard + H.G.E.ncard)) ≤ (G.G.V ∩ F).ncard) →
-          rCylinderBound H.G * 5 ^ (H.G.V.ncard + H.G.E.ncard) ≤ maxDisjointPaths G.G F₁ F₂ →
-          (G.G.V ∩ C₁).ncard ≤ maxDisjointPaths G.G F₁ C₁ →
-          (G.G.V ∩ C₂).ncard ≤ maxDisjointPaths G.G F₂ C₂ →
+theorem cylinderPunctureReduction : ∀ (S : Type u) [TopologicalSpace S], IsSurface S → Nonempty (S
+    ≃ₜ SurfaceModel 0 0 2) → ∀ C₁ C₂ : Set S, cuffs S = {C₁, C₂} → C₁ ≠ C₂ → ∀ H G :
+    SurfaceDigraph S, H.IsProper → G.IsProper → G.G.V ∩ bd S = H.G.V ∩ bd S → ∀ F₁ F₂ : Set S,
+    G.G.IsNormal F₁ → G.G.IsNormal F₂ → CylinderOArcsInOrder C₁ F₂ F₁ C₂ → (∀ x ∈ F₂,
+    IsPointInsideSurroundingOArc C₁ F₁ x) → Disjoint F₁ (bd S) → Disjoint F₂ (bd S) → (∀ F : Set
+    S, G.G.IsNormal F → IsLine F → (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty → 2 * (rCylinderBound H.G
+    * 5 ^ (H.G.V.ncard + H.G.E.ncard)) ≤ (G.G.V ∩ F).ncard) → rCylinderBound H.G * 5 ^
+    (H.G.V.ncard + H.G.E.ncard) ≤ maxDisjointPaths G.G F₁ F₂ → (G.G.V ∩ C₁).ncard ≤
+    maxDisjointPaths G.G F₁ C₁ → (G.G.V ∩ C₂).ncard ≤ maxDisjointPaths G.G F₂ C₂ →
           IsBoundaryRootedMinor H G := by
   intro S _ hS he C₁ C₂ hcuffs hne H G hH hG hbd_eq F₁ F₂ hF₁ hF₂ hOrd hInside₁₂ hbd₁ hbd₂
     hLine hk12 hkC₁ hkC₂
@@ -669,13 +661,11 @@ theorem cylinderPunctureReduction :
     (hbdS ▸ subset_union_left : C₁ ⊆ bd S) hbd_eq hsize
   have hC₂_lt_r := boundary_subset_card_lt_of_agreement
     (hbdS ▸ subset_union_right : C₂ ⊆ bd S) hbd_eq hsize
-  have hBL' : IsBoundaryLinked G'.G :=
-    lemma_9_3_claim_1 hCS_Z hSphZ hj G.G hDisj hbarI₁_norm hbarI₂_norm hbarI₁_ends hbarI₂_ends
-      hu hbarI₁_disj hv hbarI₂_disj h2r hbarI₁_ncard hbarI₂_ncard hmin
-      hD₁ hbD₁ hD₂ hbD₂ hD₃ hD₃_disj_GV hP_disj havoid_G hrange_eq
-      hE₁ hbE₁ hE₂ hbE₂ hE₁' hbE₁' hE₁'_compl hE₂' hE₂'_compl
-      hD₁_in_E₂ hE₂_in_E₁ hD₂_in_E₁' hE₁'_in_E₂' hbarI₁_in_E₁ hbarI₂_in_E₂' hjz_D₃
-      hC₁_lt_r hC₂_lt_r hkC₁ hkC₂
+  have hBL' : IsBoundaryLinked G'.G := lemma_9_3_claim_1 hCS_Z hSphZ hj G.G hDisj hbarI₁_norm
+    hbarI₂_norm hbarI₁_ends hbarI₂_ends hu hbarI₁_disj hv hbarI₂_disj h2r hbarI₁_ncard
+    hbarI₂_ncard hmin hD₁ hbD₁ hD₂ hbD₂ hD₃ hD₃_disj_GV hP_disj havoid_G hrange_eq hE₁ hbE₁ hE₂
+    hbE₂ hE₁' hbE₁' hE₁'_compl hE₂' hE₂'_compl hD₁_in_E₂ hE₂_in_E₁ hD₂_in_E₁' hE₁'_in_E₂'
+    hbarI₁_in_E₁ hbarI₂_in_E₂' hjz_D₃ hC₁_lt_r hC₂_lt_r hkC₁ hkC₂
   have halpha' : r ≤ alpha G'.G :=
     lemma_9_3_claim_2 hCS_Z hSphZ hj G.G hDisj hbarI₁_norm hbarI₂_norm hbarI₁_ends hbarI₂_ends
       hu hbarI₁_disj hv hbarI₂_disj h2r hbarI₁_ncard hbarI₂_ncard hmin
@@ -693,8 +683,7 @@ theorem cylinderPunctureReduction :
     have hdisj_diff : Disjoint (H'.G.V \ bd S') (H'.G.V ∩ bd S') :=
       disjoint_sdiff_left.mono_right inter_subset_right
     rw [← hH'_V_ncard, ← Set.ncard_union_eq hdisj_diff H'.G.finite_V.sdiff
-      (H'.G.finite_V.inter_of_left _),
-      sdiff_union_inter]
+      (H'.G.finite_V.inter_of_left _), sdiff_union_inter]
   have hg'_le_V : g' ≤ H.G.V.ncard := by omega
   have hk_bound : 2 * (2 * t + 4) ≥ 4 * H'.G.E.ncard + 4 * g' + (H'.G.V ∩ bd S').ncard + 2 * 3 + 2
     := by
@@ -708,11 +697,9 @@ theorem cylinderPunctureReduction :
     exact lifted_cylinder_alpha_bound H.G G'.G H'.G halpha' hH'_E_ncard hg'_le_V
   have hminor' : IsBoundaryRootedMinor H' G' :=
     gm07_theorem_9_1.{u} S' hS' 0 0 3 (by decide) heS' H' hH'_prop (2 * t + 4)
-      (t + 4) hk_bound hc₀_bound
-      G' hG'_prop hbd_eq' hBL' halpha_bound
+      (t + 4) hk_bound hc₀_bound G' hG'_prop hbd_eq' hBL' halpha_bound
   refine isBoundaryRootedMinor_of_lift hfH hj H G C_sub hUC_H hUC_G hbd_eq.symm
-    (fun x hx => congrArg j (hβ_fix x hx))
-    (fun v ⟨hvV, hv_bd⟩ => ?_) hminor'
+    (fun x hx => congrArg j (hβ_fix x hx)) (fun v ⟨hvV, hv_bd⟩ => ?_) hminor'
   rw [hbdS']
   change fH v ∈ discBd D₁ ∪ discBd D₂ ∪ discBd D₃
   have hfv : fH v = j v := congrArg j (hβ_fix v hv_bd)

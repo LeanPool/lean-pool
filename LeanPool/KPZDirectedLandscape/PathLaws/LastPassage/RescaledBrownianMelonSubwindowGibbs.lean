@@ -33,7 +33,7 @@ theorem rescaledMelonSubwindow_free_bridge (n : ℕ+) {A L R : ℝ}
       positivity
     (brownianBridgeLaw hab x z standardWienerPathLaw : Measure C(Set.Icc (a : ℝ) b, ℝ)).map
       (rescaledMelonPathEquiv _ _ (rescaledMelonSubwindowTime A L R c hc)
-        (rescaledMelonScale n / Real.sqrt 2) hk ⟨fun y => u + v * y.1, by fun_prop⟩) =
+        (rescaledMelonScale n / Real.sqrt 2) hk ⟨fun y => u + v * y.val, by fun_prop⟩) =
     (brownianBridgeLaw hLR (rescaledMelonScale n / Real.sqrt 2 * x + u + v * L)
       (rescaledMelonScale n / Real.sqrt 2 * z + u + v * R) standardWienerPathLaw :
         Measure C(Set.Icc L R, ℝ)) := by
@@ -45,7 +45,7 @@ theorem rescaledMelonSubwindow_free_bridge (n : ℕ+) {A L R : ℝ}
   have htransport (P Q : ℝ) (hPQ : P < Q) (hP : P = e + c * L) (hQ : Q = e + c * R) :
       (brownianBridgeLaw hPQ x z standardWienerPathLaw : Measure C(Set.Icc P Q, ℝ)).map
         (fun p => BrownianBridgeGibbs.affineBridgeRescale (a := L) (b := R) c e u v
-          (p.comp ⟨fun t => ⟨t.1, hP.symm ▸ hQ.symm ▸ t.2⟩, by fun_prop⟩)) =
+          (p.comp ⟨fun t => ⟨t.val, hP.symm ▸ hQ.symm ▸ t.property⟩, by fun_prop⟩)) =
       (brownianBridgeLaw hLR (rescaledMelonScale n / Real.sqrt 2 * x + u + v * L)
         (rescaledMelonScale n / Real.sqrt 2 * z + u + v * R) standardWienerPathLaw :
         Measure C(Set.Icc L R, ℝ)) := by
@@ -57,14 +57,14 @@ theorem rescaledMelonSubwindow_free_bridge (n : ℕ+) {A L R : ℝ}
   funext p
   ext y
   have ht : (rescaledMelonSubwindowTime A L R c hc y : Set.Icc (a : ℝ) b) =
-      ⟨e + (c : ℝ) * y, show e + (c : ℝ) * y.1 ∈ Set.Icc (a : ℝ) b from
-        ha.symm ▸ hb.symm ▸ (BrownianBridgeGibbs.affineIntervalTime c e y).2⟩ := by
+      ⟨e + (c : ℝ) * y, show e + (c : ℝ) * y.val ∈ Set.Icc (a : ℝ) b from
+        ha.symm ▸ hb.symm ▸ (BrownianBridgeGibbs.affineIntervalTime c e y).property⟩ := by
     apply Subtype.ext
-    change (c : ℝ) * (y.1 - A) = e + c * y.1
+    change (c : ℝ) * (y.val - A) = e + c * y.val
     dsimp [e]
     ring
   change rescaledMelonScale n / Real.sqrt 2 * p (rescaledMelonSubwindowTime A L R c hc y) +
-    (u + v * y.1) = (Real.sqrt c)⁻¹ * p _ + u + v * y.1
+    (u + v * y.val) = (Real.sqrt c)⁻¹ * p _ + u + v * y.val
   rw [rescaledMelon_normalized_scale n, ht, add_assoc]
   rfl
 
@@ -110,7 +110,7 @@ theorem rescaledMelonSubwindowRestrictedBridges (N : ℕ) (I : Finset (Fin (N + 
   change (Measure.pi _).map (fun z i =>
     rescaledMelonPathEquiv _ _ (rescaledMelonSubwindowTime A L R c hc)
       (rescaledMelonScale n / Real.sqrt 2) (by rw [rescaledMelon_normalized_scale n]; positivity)
-      ⟨fun y => u + v * y.1, by fun_prop⟩ (z i)) = _
+      ⟨fun y => u + v * y.val, by fun_prop⟩ (z i)) = _
   erw [Measure.pi_map_pi (hμ := fun i => @IsFiniteMeasure.toSigmaFinite _ _ _
     (@Measure.isFiniteMeasure_map _ _ _ _ _ ⟨(brownianBridgeLaw (show (a : ℝ) < b from hab)
       (Polymer.OCY.interiorBlockEndpoints hab hbt o i).1
@@ -119,7 +119,7 @@ theorem rescaledMelonSubwindowRestrictedBridges (N : ℕ) (I : Finset (Fin (N + 
         ENNReal.one_lt_top⟩ _))
     (fun _ => (rescaledMelonPathEquiv _ _ (rescaledMelonSubwindowTime A L R c hc)
       (rescaledMelonScale n / Real.sqrt 2) (by rw [rescaledMelon_normalized_scale n]; positivity)
-      ⟨fun y => u + v * y.1, by fun_prop⟩).measurable.aemeasurable)]
+      ⟨fun y => u + v * y.val, by fun_prop⟩).measurable.aemeasurable)]
   · congr 1
     funext i
     erw [rescaledMelonSubwindow_free_bridge n hAL hLR]

@@ -36,13 +36,13 @@ variable {N : ℕ} {κ : Fin N → VertexKind}
 /-- The ends of an internal fermion line: it runs from the vertex of the `Ψ_bar` contracted with its
 `Ψ` to the vertex of that `Ψ`. -/
 theorem Line.ends_inl {C : Contraction κ} (f : FermionLine C) {s : FermionVertex κ}
-    (h : C.1.1 (some f.1) = some s) : Line.ends (Sum.inl f : Line C) = (s.1, f.1.1) := by
+    (h : C.val.1 (some f.val) = some s) : Line.ends (Sum.inl f : Line C) = (s.val, f.val.val) := by
   simp [Line.ends, h]
 
 /-- The ends of an internal photon line: it runs from its indexing field to the field contracted
 with it. -/
 theorem Line.ends_inr {C : Contraction κ} (g : PhotonLine C) {y : PhotonSlot κ}
-    (h : C.1.2 (some g.1) = some y) : Line.ends (Sum.inr g : Line C) = (g.1.1, y.1) := by
+    (h : C.val.2 (some g.val) = some y) : Line.ends (Sum.inr g : Line C) = (g.val.1, y.1) := by
   simp [Line.ends, h]
 
 /-- The internal line `f` is not a self-loop and has an end at the vertex `v`, so it crosses the
@@ -52,14 +52,14 @@ def Line.Crosses {C : Contraction κ} (f : Line C) (v : Fin N) : Prop :=
 
 /-- A crossing condition for an internal fermion line in terms of its ends. -/
 theorem Line.crosses_inl_iff {C : Contraction κ} (f : FermionLine C) {s : FermionVertex κ}
-    (h : C.1.1 (some f.1) = some s) (v : Fin N) :
-    Line.Crosses (Sum.inl f : Line C) v ↔ s.1 ≠ f.1.1 ∧ (s.1 = v ∨ f.1.1 = v) := by
+    (h : C.val.1 (some f.val) = some s) (v : Fin N) :
+    Line.Crosses (Sum.inl f : Line C) v ↔ s.val ≠ f.val.val ∧ (s.val = v ∨ f.val.val = v) := by
   simp only [Line.Crosses, Line.ends_inl f h]
 
 /-- A crossing condition for an internal photon line in terms of its ends. -/
 theorem Line.crosses_inr_iff {C : Contraction κ} (g : PhotonLine C) {y : PhotonSlot κ}
-    (h : C.1.2 (some g.1) = some y) (v : Fin N) :
-    Line.Crosses (Sum.inr g : Line C) v ↔ g.1.1 ≠ y.1 ∧ (g.1.1 = v ∨ y.1 = v) := by
+    (h : C.val.2 (some g.val) = some y) (v : Fin N) :
+    Line.Crosses (Sum.inr g : Line C) v ↔ g.val.1 ≠ y.1 ∧ (g.val.1 = v ∨ y.1 = v) := by
   simp only [Line.Crosses, Line.ends_inr g h]
 
 /-- `Joined` is symmetric. -/
@@ -117,32 +117,32 @@ odd: a fixed-point-free involution needs a carrier of even cardinality. -/
 theorem isEmpty_contraction_of_not_two_dvd
     (h : ¬ 2 ∣ Fintype.card (Option (PhotonSlot κ))) : IsEmpty (Contraction κ) := by
   refine ⟨fun C => ?_⟩
-  have hsq : C.1.2 ^ 2 ^ 1 = 1 := Equiv.ext fun a => by simp [pow_two, (C.2 a).1]
+  have hsq : C.val.2 ^ 2 ^ 1 = 1 := Equiv.ext fun a => by simp [pow_two, (C.property a).1]
   obtain ⟨a, ha⟩ := Equiv.Perm.exists_fixed_point_of_prime h hsq
-  exact (C.2 a).2 ha
+  exact (C.property a).2 ha
 
 /-- Two internal photon lines through a common photon field are equal. -/
 theorem PhotonLine.eq_of_mem {C : Contraction κ} {g₁ g₂ : PhotonLine C} {z : PhotonSlot κ}
-    (h₁ : g₁.1 = z ∨ C.1.2 (some g₁.1) = some z)
-    (h₂ : g₂.1 = z ∨ C.1.2 (some g₂.1) = some z) : g₁ = g₂ := by
+    (h₁ : g₁.val = z ∨ C.val.2 (some g₁.val) = some z)
+    (h₂ : g₂.val = z ∨ C.val.2 (some g₂.val) = some z) : g₁ = g₂ := by
   obtain ⟨x₁, y₁, hy₁, hk₁⟩ := g₁
   obtain ⟨x₂, y₂, hy₂, hk₂⟩ := g₂
   simp only at h₁ h₂ ⊢
-  have hinv : ∀ a, C.1.2 (C.1.2 a) = a := fun a => (C.2 a).1
+  have hinv : ∀ a, C.val.2 (C.val.2 a) = a := fun a => (C.property a).1
   rcases h₁ with rfl | h₁ <;> rcases h₂ with h₂ | h₂
   · subst h₂; rfl
   · have hy : y₂ = x₁ := Option.some_injective _ (hy₂.symm.trans h₂)
-    have h' : C.1.2 (some x₁) = some x₂ := by rw [← h₂, hinv]
+    have h' : C.val.2 (some x₁) = some x₂ := by rw [← h₂, hinv]
     have hy' : y₁ = x₂ := Option.some_injective _ (hy₁.symm.trans h')
     subst hy hy'
     omega
   · subst h₂
     have hy : y₁ = x₂ := Option.some_injective _ (hy₁.symm.trans h₁)
-    have h' : C.1.2 (some x₂) = some x₁ := by rw [← h₁, hinv]
+    have h' : C.val.2 (some x₂) = some x₁ := by rw [← h₁, hinv]
     have hy' : y₂ = x₁ := Option.some_injective _ (hy₂.symm.trans h')
     subst hy hy'
     omega
-  · have : x₁ = x₂ := Option.some_injective _ (C.1.2.injective (h₁.trans h₂.symm))
+  · have : x₁ = x₂ := Option.some_injective _ (C.val.2.injective (h₁.trans h₂.symm))
     subst this
     rfl
 

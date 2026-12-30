@@ -58,19 +58,19 @@ theorem cdParentMem (plan : WeakPassagePlan) : CdParentMem plan := by
     intro x hx
     rw [hcomps', hlev] at hx
     exact hx
-  have hu := key u'.1 u'.2
+  have hu := key u'.val u'.property
   unfold weakExtComps at hu
   rcases Finset.mem_union.1 hu with hu | hu
-  · have h := (Construction.Preservation.FullLift.parent_word_succComp (m := i) (by omega) u'.1
-      (hbirth u'.1 hu) []).1
+  · have h := (Construction.Preservation.FullLift.parent_word_succComp (m := i) (by omega) u'.val
+      (hbirth u'.val hu) []).1
     simp only [succComp, ↓reduceDIte] at h
     rw [h]; exact hu
   · obtain ⟨⟨u, t⟩, hut, he⟩ := Finset.mem_image.1 hu
     have hu0 := (Finset.mem_product.1 hut).1
     have h := (Construction.Preservation.FullLift.parent_word_succComp (m := i) (by omega) u
       (hbirth u hu0) t).1
-    have he' : succComp i u t = u'.1 := he
-    have hp : compParent i u'.1 = u := by rw [← he']; exact h
+    have he' : succComp i u t = u'.val := he
+    have hp : compParent i u'.val = u := by rw [← he']; exact h
     rw [hp]
     exact hu0
 end
@@ -154,16 +154,16 @@ theorem cd_comp_decomp (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
 theorem cd_succComp_mem (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (a : CompIn (c.stage i).comps) (t : List WordLetter)
     (ht : t = [] ∨ t ∈ wordsUpTo (weakAlphabet A.Nw) A.Rw) :
-    succComp i a.1 t ∈ (c.stage (i - 1)).comps := by
+    succComp i a.val t ∈ (c.stage (i - 1)).comps := by
   rw [cd_comps_eq c i hi hit]
   unfold weakExtComps
   rcases ht with ht | ht
   · subst ht
-    have : succComp i a.1 [] = a.1 := by simp [succComp]
+    have : succComp i a.val [] = a.val := by simp [succComp]
     rw [this]
-    exact Finset.mem_union_left _ a.2
-  · exact Finset.mem_union_right _ (Finset.mem_image.2 ⟨⟨a.1, t⟩,
-      Finset.mem_product.2 ⟨a.2, ht⟩, rfl⟩)
+    exact Finset.mem_union_left _ a.property
+  · exact Finset.mem_union_right _ (Finset.mem_image.2 ⟨⟨a.val, t⟩,
+      Finset.mem_product.2 ⟨a.property, ht⟩, rfl⟩)
 
 /-- Appending an eddy letter to a word of length `< R`. -/
 theorem cd_append_mem (N R : ℕ) (w : List WordLetter) (n : ℕ)
@@ -188,24 +188,24 @@ theorem cd_append_mem (N R : ℕ) (w : List WordLetter) (n : ℕ)
 theorem cd_eddy_facts (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) {v' u' : CompIn (c.stage (i - 1)).comps}
     (γ : (c.stage (i - 1)).fam.Γ v' u') {a : CompIn (c.stage i).comps} {w : List WordLetter}
-    {n : ℕ} (h : (cdEdgeSource c i hi hit v' u' γ).1 = WeakSource.eddy a w n) :
-    compParent i u'.1 = a.1 ∧ compWord i u'.1 = w ∧ compParent i v'.1 = a.1 ∧
-      compWord i v'.1 = w ++ [WordLetter.eddy n] ∧
+    {n : ℕ} (h : (cdEdgeSource c i hi hit v' u' γ).val = WeakSource.eddy a w n) :
+    compParent i u'.val = a.val ∧ compWord i u'.val = w ∧ compParent i v'.val = a.val ∧
+      compWord i v'.val = w ++ [WordLetter.eddy n] ∧
       (w = [] ∨ w ∈ wordsUpTo (weakAlphabet A.Nw) A.Rw) ∧ w.length < A.Rw ∧ 2 ≤ n ∧
       n ≤ A.Nw + 1 := by
   obtain ⟨hlev, hb⟩ := cd_stage_inv c i hi hit
-  have p := (cdEdgeSource c i hi hit v' u' γ).2
+  have p := (cdEdgeSource c i hi hit v' u' γ).property
   rw [h] at p
   obtain ⟨hv, hs, ht⟩ := p
   obtain ⟨h1, h2, h3, h4⟩ := hv
-  have hs' : succComp i a.1 w = u'.1 := by
+  have hs' : succComp i a.val w = u'.val := by
     simpa only [WeakSource.srcComp, hlev] using hs
-  have ht' : succComp i a.1 (w ++ [WordLetter.eddy n]) = v'.1 := by
+  have ht' : succComp i a.val (w ++ [WordLetter.eddy n]) = v'.val := by
     simpa only [WeakSource.tgtComp, hlev] using ht
-  have e1 := Construction.Preservation.FullLift.parent_word_succComp (m := i) (by omega) a.1
-    (hb a.1 a.2) w
-  have e2 := Construction.Preservation.FullLift.parent_word_succComp (m := i) (by omega) a.1
-    (hb a.1 a.2) (w ++ [WordLetter.eddy n])
+  have e1 := Construction.Preservation.FullLift.parent_word_succComp (m := i) (by omega) a.val
+    (hb a.val a.property) w
+  have e2 := Construction.Preservation.FullLift.parent_word_succComp (m := i) (by omega) a.val
+    (hb a.val a.property) (w ++ [WordLetter.eddy n])
   rw [hs'] at e1
   rw [ht'] at e2
   exact ⟨e1.1, e1.2, e2.1, e2.2, h1, h2, h3, h4⟩
@@ -215,8 +215,8 @@ theorem cd_eddy_edge_unique (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M
     (hit : i ≤ c.M + A.Jw) {v' u' : CompIn (c.stage (i - 1)).comps}
     (γ₁ γ₂ : (c.stage (i - 1)).fam.Γ v' u') {a₁ a₂ : CompIn (c.stage i).comps}
     {w₁ w₂ : List WordLetter} {n₁ n₂ : ℕ}
-    (h₁ : (cdEdgeSource c i hi hit v' u' γ₁).1 = WeakSource.eddy a₁ w₁ n₁)
-    (h₂ : (cdEdgeSource c i hi hit v' u' γ₂).1 = WeakSource.eddy a₂ w₂ n₂) : γ₁ = γ₂ := by
+    (h₁ : (cdEdgeSource c i hi hit v' u' γ₁).val = WeakSource.eddy a₁ w₁ n₁)
+    (h₂ : (cdEdgeSource c i hi hit v' u' γ₂).val = WeakSource.eddy a₂ w₂ n₂) : γ₁ = γ₂ := by
   obtain ⟨p₁, q₁, r₁, s₁, -⟩ := cd_eddy_facts c i hi hit γ₁ h₁
   obtain ⟨p₂, q₂, r₂, s₂, -⟩ := cd_eddy_facts c i hi hit γ₂ h₂
   have ha : a₁ = a₂ := Subtype.ext (p₁.symm.trans p₂)
@@ -235,10 +235,10 @@ theorem cd_eddy_edge_exists (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M
     (hit : i ≤ c.M + A.Jw) (v' u' : CompIn (c.stage (i - 1)).comps)
     (a : CompIn (c.stage i).comps) (w : List WordLetter) (n : ℕ)
     (hw : w = [] ∨ w ∈ wordsUpTo (weakAlphabet A.Nw) A.Rw) (hl : w.length < A.Rw)
-    (hn2 : 2 ≤ n) (hn : n ≤ A.Nw + 1) (hu : succComp i a.1 w = u'.1)
-    (hv : succComp i a.1 (w ++ [WordLetter.eddy n]) = v'.1) :
+    (hn2 : 2 ≤ n) (hn : n ≤ A.Nw + 1) (hu : succComp i a.val w = u'.val)
+    (hv : succComp i a.val (w ++ [WordLetter.eddy n]) = v'.val) :
     ∃ γ : (c.stage (i - 1)).fam.Γ v' u',
-      (cdEdgeSource c i hi hit v' u' γ).1 = WeakSource.eddy a w n := by
+      (cdEdgeSource c i hi hit v' u' γ).val = WeakSource.eddy a w n := by
   have hlev := (cd_stage_inv c i hi hit).1
   refine ⟨(cdEdgeSource c i hi hit v' u').symm
     ⟨WeakSource.eddy a w n, ⟨hw, hl, hn2, hn⟩, ?_, ?_⟩, ?_⟩
@@ -252,27 +252,27 @@ theorem cd_stagePath_mem (c : WeakPassageInstance plan R) (i : ℕ) {h : ℕ}
   unfold StagePath.src StagePath.tgt
   have h0 : 0 < h := hh
   simp only [h0, ↓reduceDIte]
-  exact ⟨(π.step _).2.1.2, (π.step _).1.2⟩
+  exact ⟨(π.step _).2.1.property, (π.step _).1.property⟩
 
 /-- Everything an inherited edge `(π.src, w) → (π.tgt, w)` of the stage `i - 1` records. -/
 theorem cd_inh_facts (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) {v' u' : CompIn (c.stage (i - 1)).comps}
     (γ : (c.stage (i - 1)).fam.Γ v' u') {w : List WordLetter} {h : ℕ}
     {π : StagePath (c.stage i) h} {n : ℕ}
-    (hs : (cdEdgeSource c i hi hit v' u' γ).1 = WeakSource.inherited w h π n) :
-    compParent i u'.1 = π.src ∧ compWord i u'.1 = w ∧ compParent i v'.1 = π.tgt ∧
-      compWord i v'.1 = w ∧ π.src ∈ (c.stage i).comps ∧ π.tgt ∈ (c.stage i).comps ∧
+    (hs : (cdEdgeSource c i hi hit v' u' γ).val = WeakSource.inherited w h π n) :
+    compParent i u'.val = π.src ∧ compWord i u'.val = w ∧ compParent i v'.val = π.tgt ∧
+      compWord i v'.val = w ∧ π.src ∈ (c.stage i).comps ∧ π.tgt ∈ (c.stage i).comps ∧
       (w = [] ∨ w ∈ wordsUpTo (weakAlphabet A.Nw) A.Rw) ∧ 1 ≤ h ∧ 2 ≤ n ∧
       n ≤ A.Nw + (1 + (c.M + A.Jw - i) * A.Nw) := by
   obtain ⟨hlev, hb⟩ := cd_stage_inv c i hi hit
-  have p := (cdEdgeSource c i hi hit v' u' γ).2
+  have p := (cdEdgeSource c i hi hit v' u' γ).property
   rw [hs] at p
   obtain ⟨hv, hsr, ht⟩ := p
   obtain ⟨h1, h2, h3, h4⟩ := hv
   obtain ⟨m1, m2⟩ := cd_stagePath_mem c i π h2
-  have hs' : succComp i π.src w = u'.1 := by
+  have hs' : succComp i π.src w = u'.val := by
     simpa only [WeakSource.srcComp, hlev] using hsr
-  have ht' : succComp i π.tgt w = v'.1 := by
+  have ht' : succComp i π.tgt w = v'.val := by
     simpa only [WeakSource.tgtComp, hlev] using ht
   have e1 := Construction.Preservation.FullLift.parent_word_succComp (m := i) (by omega) π.src
     (hb _ m1) w
@@ -285,9 +285,9 @@ theorem cd_inh_facts (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
 /-- An inherited edge keeps the word. -/
 theorem cd_isInh_word (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) {v' u' : CompIn (c.stage (i - 1)).comps}
-    (γ : (c.stage (i - 1)).fam.Γ v' u') (h : cdIsInh (cdEdgeSource c i hi hit v' u' γ).1) :
-    compWord i v'.1 = compWord i u'.1 := by
-  generalize hs : (cdEdgeSource c i hi hit v' u' γ).1 = s at h
+    (γ : (c.stage (i - 1)).fam.Γ v' u') (h : cdIsInh (cdEdgeSource c i hi hit v' u' γ).val) :
+    compWord i v'.val = compWord i u'.val := by
+  generalize hs : (cdEdgeSource c i hi hit v' u' γ).val = s at h
   cases s with
   | inherited w h' π n =>
     obtain ⟨-, q1, -, q2, -⟩ := cd_inh_facts c i hi hit γ hs
@@ -298,21 +298,21 @@ theorem cd_isInh_word (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
 theorem cd_eddy_sum_single (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) {v' u' : CompIn (c.stage (i - 1)).comps}
     (γ₀ : (c.stage (i - 1)).fam.Γ v' u') {a : CompIn (c.stage i).comps} {w : List WordLetter}
-    {n : ℕ} (h₀ : (cdEdgeSource c i hi hit v' u' γ₀).1 = WeakSource.eddy a w n)
+    {n : ℕ} (h₀ : (cdEdgeSource c i hi hit v' u' γ₀).val = WeakSource.eddy a w n)
     {X : Type*} [AddCommMonoid X] (F : (c.stage (i - 1)).fam.Γ v' u' → X) :
     (∑ γ : (c.stage (i - 1)).fam.Γ v' u',
       open scoped Classical in
-      if cdIsInh (cdEdgeSource c i hi hit v' u' γ).1 then 0 else F γ) = F γ₀ := by
+      if cdIsInh (cdEdgeSource c i hi hit v' u' γ).val then 0 else F γ) = F γ₀ := by
   classical
   rw [Finset.sum_eq_single_of_mem γ₀ (Finset.mem_univ _)]
-  · have : ¬ cdIsInh (cdEdgeSource c i hi hit v' u' γ₀).1 := by rw [h₀]; exact id
+  · have : ¬ cdIsInh (cdEdgeSource c i hi hit v' u' γ₀).val := by rw [h₀]; exact id
     simp [this]
   · intro γ _ hne
-    by_cases hinh : cdIsInh (cdEdgeSource c i hi hit v' u' γ).1
+    by_cases hinh : cdIsInh (cdEdgeSource c i hi hit v' u' γ).val
     · simp [hinh]
     · exfalso
       apply hne
-      generalize hs : (cdEdgeSource c i hi hit v' u' γ).1 = s at hinh
+      generalize hs : (cdEdgeSource c i hi hit v' u' γ).val = s at hinh
       cases s with
       | inherited w' h' π' n' => exact (hinh trivial).elim
       | eddy a' w' n' => exact cd_eddy_edge_unique c i hi hit γ γ₀ hs h₀
@@ -345,16 +345,16 @@ theorem cd_zero_smul_clm (d : ℕ) (T : PiLp 2 (fun _ : DerivativeWord2 (d - 1) 
 /-- If the words of the endpoints differ, every edge is the single eddy edge. -/
 theorem cd_eddy_sum_all (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) {v' u' : CompIn (c.stage (i - 1)).comps}
-    (hne : compWord i v'.1 ≠ compWord i u'.1)
+    (hne : compWord i v'.val ≠ compWord i u'.val)
     (γ₀ : (c.stage (i - 1)).fam.Γ v' u') {a : CompIn (c.stage i).comps} {w : List WordLetter}
-    {n : ℕ} (h₀ : (cdEdgeSource c i hi hit v' u' γ₀).1 = WeakSource.eddy a w n)
+    {n : ℕ} (h₀ : (cdEdgeSource c i hi hit v' u' γ₀).val = WeakSource.eddy a w n)
     {X : Type*} [AddCommMonoid X] (F : (c.stage (i - 1)).fam.Γ v' u' → X) :
     (∑ γ : (c.stage (i - 1)).fam.Γ v' u', F γ) = F γ₀ := by
   rw [Finset.sum_eq_single_of_mem γ₀ (Finset.mem_univ _)]
   intro γ _ hγ
   exfalso
   apply hγ
-  generalize hs : (cdEdgeSource c i hi hit v' u' γ).1 = s' at *
+  generalize hs : (cdEdgeSource c i hi hit v' u' γ).val = s' at *
   cases s' with
   | inherited w' h' π' n' =>
     exact (hne (cd_isInh_word c i hi hit γ (by rw [hs]; trivial))).elim
@@ -364,20 +364,20 @@ theorem cd_eddy_sum_all (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i
 theorem cd_eddy_eq_zero (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (v' u' : CompIn (c.stage (i - 1)).comps) (d : ℕ) (s : ℝ)
     (x : Vec 2)
-    (h : ∀ n, ¬ (2 ≤ n ∧ n ≤ A.Nw + 1 ∧ (compWord i u'.1).length < A.Rw ∧
-      v'.1 = succComp i (compParent i u'.1) (compWord i u'.1 ++ [WordLetter.eddy n]))) :
+    (h : ∀ n, ¬ (2 ≤ n ∧ n ≤ A.Nw + 1 ∧ (compWord i u'.val).length < A.Rw ∧
+      v'.val = succComp i (compParent i u'.val) (compWord i u'.val ++ [WordLetter.eddy n]))) :
     cdEddy c i hi hit v' u' d s x = 0 := by
   unfold cdEddy
   apply Finset.sum_eq_zero
   intro γ _
-  generalize hs : (cdEdgeSource c i hi hit v' u' γ).1 = s'
+  generalize hs : (cdEdgeSource c i hi hit v' u' γ).val = s'
   cases s' with
   | inherited w h' π n => simp [cdIsInh]
   | eddy a w n =>
     exfalso
     obtain ⟨p1, q1, p2, q2, -, hl, h2, hn⟩ := cd_eddy_facts c i hi hit γ hs
     apply h n
-    have sw := Construction.Preservation.FullLift.succComp_parent_word i v'.1
+    have sw := Construction.Preservation.FullLift.succComp_parent_word i v'.val
     rw [p2, q2] at sw
     refine ⟨h2, hn, by rw [q1]; exact hl, ?_⟩
     rw [p1, q1]
@@ -388,23 +388,23 @@ theorem cdEddClass (plan : WeakPassagePlan) : CdEddClass plan := by
   intro B A R Dc c i hi hit v₀ v u' d s x
   classical
   obtain ⟨hlev, hb⟩ := cd_stage_inv c i hi hit
-  obtain ⟨hpar, hwd⟩ := cd_comp_decomp c i hi hit u'.1 u'.2
+  obtain ⟨hpar, hwd⟩ := cd_comp_decomp c i hi hit u'.val u'.property
   have hi1 : 1 ≤ i := by omega
-  have hwlen : (compWord i u'.1).length ≤ A.Rw := by
+  have hwlen : (compWord i u'.val).length ≤ A.Rw := by
     rcases hwd with h | h
     · rw [h]; exact Nat.zero_le _
     · exact (CascadeInvariants.length_of_mem_wordsUpTo h).2
-  by_cases hcond : compParent i u'.1 = v.1 ∧ (compWord i u'.1).length ≠ A.Rw
+  by_cases hcond : compParent i u'.val = v.val ∧ (compWord i u'.val).length ≠ A.Rw
   swap
   · split_ifs
     apply Finset.sum_eq_zero
     intro v' _
-    by_cases hp : compParent i v'.1 = v.1
-    · have h0 : cdEddy c i hi hit v' u' d.1 s x = 0 := by
+    by_cases hp : compParent i v'.val = v.val
+    · have h0 : cdEddy c i hi hit v' u' d.val s x = 0 := by
         apply cd_eddy_eq_zero
         rintro n ⟨h2, hn, hl, hv⟩
         have e := Construction.Preservation.FullLift.parent_word_succComp (m := i) hi1
-          (compParent i u'.1) (hb _ hpar) (compWord i u'.1 ++ [WordLetter.eddy n])
+          (compParent i u'.val) (hb _ hpar) (compWord i u'.val ++ [WordLetter.eddy n])
         rw [← hv] at e
         exact hcond ⟨e.1.symm.trans hp, hl.ne⟩
       rw [h0]
@@ -414,11 +414,11 @@ theorem cdEddClass (plan : WeakPassagePlan) : CdEddClass plan := by
       exact cd_zero_smul_clm _ _
   obtain ⟨hpv, hwne⟩ := hcond
   simp only [hpv, hwne, ne_eq, not_false_eq_true, and_self, ↓reduceIte]
-  have hwl : (compWord i u'.1).length < A.Rw := lt_of_le_of_ne hwlen hwne
+  have hwl : (compWord i u'.val).length < A.Rw := lt_of_le_of_ne hwlen hwne
   have hRw : 0 < A.Rw := lt_of_le_of_lt (Nat.zero_le _) hwl
-  have hu1 := Construction.Preservation.FullLift.succComp_parent_word i u'.1
-  set w := compWord i u'.1 with hw
-  set p := compParent i u'.1 with hp
+  have hu1 := Construction.Preservation.FullLift.succComp_parent_word i u'.val
+  set w := compWord i u'.val with hw
+  set p := compParent i u'.val with hp
   let a : CompIn (c.stage i).comps := ⟨p, hpar⟩
   have hmem : ∀ n ∈ Finset.Icc 2 (A.Nw + 1),
       succComp i p (w ++ [WordLetter.eddy n]) ∈ (c.stage (i - 1)).comps := by
@@ -427,7 +427,7 @@ theorem cdEddClass (plan : WeakPassagePlan) : CdEddClass plan := by
     exact cd_succComp_mem c i hi hit a _ (Or.inr (cd_append_mem A.Nw A.Rw w n hwd hwl h2 h3))
   let φ : ℕ → CompIn (c.stage (i - 1)).comps := fun n =>
     if h : succComp i p (w ++ [WordLetter.eddy n]) ∈ (c.stage (i - 1)).comps then ⟨_, h⟩ else u'
-  have hφ : ∀ n ∈ Finset.Icc 2 (A.Nw + 1), (φ n).1 = succComp i p (w ++ [WordLetter.eddy n]) := by
+  have hφ : ∀ n ∈ Finset.Icc 2 (A.Nw + 1), (φ n).val = succComp i p (w ++ [WordLetter.eddy n]) := by
     intro n hn
     simp only [φ, hmem n hn, ↓reduceDIte]
   have hinj : Set.InjOn φ ↑(Finset.Icc 2 (A.Nw + 1)) := by
@@ -438,14 +438,14 @@ theorem cdEddClass (plan : WeakPassagePlan) : CdEddClass plan := by
     have h3 := List.append_cancel_left h2
     simpa using h3
   have hsum1 : ∑ v' : CompIn (c.stage (i - 1)).comps,
-      cdLam c i v v' • cdEddy c i hi hit v' u' d.1 s x =
+      cdLam c i v v' • cdEddy c i hi hit v' u' d.val s x =
       ∑ n ∈ Finset.Icc 2 (A.Nw + 1),
-        cdLam c i v (φ n) • cdEddy c i hi hit (φ n) u' d.1 s x := by
-    rw [← Finset.sum_image (f := fun v' => cdLam c i v v' • cdEddy c i hi hit v' u' d.1 s x) hinj]
+        cdLam c i v (φ n) • cdEddy c i hi hit (φ n) u' d.val s x := by
+    rw [← Finset.sum_image (f := fun v' => cdLam c i v v' • cdEddy c i hi hit v' u' d.val s x) hinj]
     symm
     apply Finset.sum_subset (Finset.subset_univ _)
     intro v' _ hv'
-    have h0 : cdEddy c i hi hit v' u' d.1 s x = 0 := by
+    have h0 : cdEddy c i hi hit v' u' d.val s x = 0 := by
       apply cd_eddy_eq_zero
       rintro n ⟨h2, hn, hl, hv⟩
       apply hv'
@@ -465,32 +465,32 @@ theorem cdEddClass (plan : WeakPassagePlan) : CdEddClass plan := by
   -- the edge of the sum on the left
   obtain ⟨γn, hγn⟩ := cd_eddy_edge_exists c i hi hit (φ n) u' a w n hwd hwl h2 h3
     hu1 (hφ n hn).symm
-  have hL : cdEddy c i hi hit (φ n) u' d.1 s x =
-      (c.stage (i - 1)).physCoeff (φ n) u' γn d.1 s x := by
+  have hL : cdEddy c i hi hit (φ n) u' d.val s x =
+      (c.stage (i - 1)).physCoeff (φ n) u' γn d.val s x := by
     unfold cdEddy
     exact cd_eddy_sum_single c i hi hit γn hγn
-      (fun γ => (c.stage (i - 1)).physCoeff (φ n) u' γ d.1 s x)
-  have hlam : cdLam c i v (φ n) = cdWeight c i u'.1 * (c.D.eps (i - 1) ^ A.η₀) := by
+      (fun γ => (c.stage (i - 1)).physCoeff (φ n) u' γ d.val s x)
+  have hlam : cdLam c i v (φ n) = cdWeight c i u'.val * (c.D.eps (i - 1) ^ A.η₀) := by
     unfold cdLam cdWeight
-    have hq : compParent i (φ n).1 = v.1 := by rw [hφ n hn, hpn.1]; exact hpv
+    have hq : compParent i (φ n).val = v.val := by rw [hφ n hn, hpn.1]; exact hpv
     simp only [hq, ↓reduceIte]
     rw [hφ n hn, hpn.2, List.length_append, List.length_singleton, pow_succ]
   -- the edge on the right
-  have hv0 : v₀.1 ∈ (c.stage (i - 1)).comps ∧
-      succComp i v₀.1 [WordLetter.eddy n] ∈ (c.stage (i - 1)).comps := by
+  have hv0 : v₀.val ∈ (c.stage (i - 1)).comps ∧
+      succComp i v₀.val [WordLetter.eddy n] ∈ (c.stage (i - 1)).comps := by
     refine ⟨?_, cd_succComp_mem c i hi hit v₀ [WordLetter.eddy n]
       (Or.inr (cd_append_mem A.Nw A.Rw [] n (Or.inl rfl) hRw h2 h3))⟩
     have := cd_succComp_mem c i hi hit v₀ [] (Or.inl rfl)
     simpa [succComp] using this
-  obtain ⟨γa, hγa⟩ := cd_eddy_edge_exists c i hi hit ⟨succComp i v₀.1 [WordLetter.eddy n], hv0.2⟩
-    ⟨v₀.1, hv0.1⟩ v₀ [] n (Or.inl rfl) hRw h2 h3 (by simp [succComp]) rfl
-  have hwa := InitialValue.compParent_eq_self (m := i) hi1 (hb _ v₀.2)
-  have hne : compWord i (succComp i v₀.1 [WordLetter.eddy n]) ≠ compWord i v₀.1 := by
-    have hwn := (Construction.Preservation.FullLift.parent_word_succComp (m := i) hi1 v₀.1
-      (hb _ v₀.2) [WordLetter.eddy n]).2
+  obtain ⟨γa, hγa⟩ := cd_eddy_edge_exists c i hi hit ⟨succComp i v₀.val [WordLetter.eddy n], hv0.2⟩
+    ⟨v₀.val, hv0.1⟩ v₀ [] n (Or.inl rfl) hRw h2 h3 (by simp [succComp]) rfl
+  have hwa := InitialValue.compParent_eq_self (m := i) hi1 (hb _ v₀.property)
+  have hne : compWord i (succComp i v₀.val [WordLetter.eddy n]) ≠ compWord i v₀.val := by
+    have hwn := (Construction.Preservation.FullLift.parent_word_succComp (m := i) hi1 v₀.val
+      (hb _ v₀.property) [WordLetter.eddy n]).2
     rw [hwn, hwa.2]
     simp
-  have hcoef := cd_eddy_coeff_indep c i hi hit γn γa a v₀ w [] n hγn hγa d.1
+  have hcoef := cd_eddy_coeff_indep c i hi hit γn γa a v₀ w [] n hγn hγa d.val
   simp only [hv0, and_self, ↓reduceDIte]
   rw [cd_eddy_sum_all c i hi hit hne γa hγa, hL, hlam, hcoef, smul_smul]
 end
@@ -566,8 +566,8 @@ theorem cd_inh_coeff_indep (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M 
     (hcs : 0 ≤ c.D.cellScaleSq i) {v₁ u₁ v₂ u₂ : CompIn (c.stage (i - 1)).comps}
     (γ₁ : (c.stage (i - 1)).fam.Γ v₁ u₁) (γ₂ : (c.stage (i - 1)).fam.Γ v₂ u₂)
     (w₁ w₂ : List WordLetter) (h : ℕ) (π : StagePath (c.stage i) h) (n : ℕ)
-    (h₁ : (cdEdgeSource c i hi hit v₁ u₁ γ₁).1 = WeakSource.inherited w₁ h π n)
-    (h₂ : (cdEdgeSource c i hi hit v₂ u₂ γ₂).1 = WeakSource.inherited w₂ h π n) (d : ℕ) :
+    (h₁ : (cdEdgeSource c i hi hit v₁ u₁ γ₁).val = WeakSource.inherited w₁ h π n)
+    (h₂ : (cdEdgeSource c i hi hit v₂ u₂ γ₂).val = WeakSource.inherited w₂ h π n) (d : ℕ) :
     (c.stage (i - 1)).physCoeff v₁ u₁ γ₁ d = (c.stage (i - 1)).physCoeff v₂ u₂ γ₂ d := by
   have hlev := (cd_stage_inv c i hi hit).1
   have hex := (c.construction.2.2 i hi hit).1.2.2.2.2.2
@@ -576,16 +576,16 @@ theorem cd_inh_coeff_indep (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M 
   have hm₂ := cd_maxOrder_eq_degree c i hi hit v₂ u₂ γ₂
   rw [h₁] at hm₁
   rw [h₂] at hm₂
-  have h₁' : (Classical.choose hex v₁ u₁ γ₁).1 = WeakSource.inherited w₁ h π n := h₁
-  have h₂' : (Classical.choose hex v₂ u₂ γ₂).1 = WeakSource.inherited w₂ h π n := h₂
+  have h₁' : (Classical.choose hex v₁ u₁ γ₁).val = WeakSource.inherited w₁ h π n := h₁
+  have h₂' : (Classical.choose hex v₂ u₂ γ₂).val = WeakSource.inherited w₂ h π n := h₂
   refine cd_physCoeff_congr (c.stage (i - 1)) γ₁ γ₂ (hm₁.trans hm₂.symm) ?_ ?_ d
   · rw [cd_edge_map c i hi hit, cd_edge_map c i hi hit]
     obtain ⟨p₁, -, p₂, -, -⟩ := cd_inh_facts c i hi hit γ₁ h₁
     obtain ⟨p₃, -, p₄, -, -⟩ := cd_inh_facts c i hi hit γ₂ h₂
-    have ru₁ : u₁.1.root = π.src.root := by rw [← p₁, compParent_root]
-    have rv₁ : v₁.1.root = π.tgt.root := by rw [← p₂, compParent_root]
-    have ru₂ : u₂.1.root = π.src.root := by rw [← p₃, compParent_root]
-    have rv₂ : v₂.1.root = π.tgt.root := by rw [← p₄, compParent_root]
+    have ru₁ : u₁.val.root = π.src.root := by rw [← p₁, compParent_root]
+    have rv₁ : v₁.val.root = π.tgt.root := by rw [← p₂, compParent_root]
+    have ru₂ : u₂.val.root = π.src.root := by rw [← p₃, compParent_root]
+    have rv₂ : v₂.val.root = π.tgt.root := by rw [← p₄, compParent_root]
     rw [ru₁, rv₁, ru₂, rv₂]
   · intro p ctx d' I
     by_cases hd : 2 ≤ d'
@@ -644,7 +644,7 @@ theorem cdW_isClassicalRep (plan : WeakPassagePlan)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i)
     (htrunc : ∀ v : CompIn (c.stage (i - 1)).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
         r.Ur (i - 1) v t)
     (v : CompIn (c.stage i).comps) (t : ℝ) (ht : t ∈ Set.Icc (r.tq i) (r.a + A.T₀)) :
     IsClassicalRep
@@ -653,14 +653,14 @@ theorem cdW_isClassicalRep (plan : WeakPassagePlan)
   classical
   have hrep := weakCoarseFamilyRep plan kOf R m hm hkOf3 c r Uhi i hi hit h htrunc
   let cw : CompIn (c.stage (i - 1)).comps → ℝ := fun v' =>
-    if compParent i v'.1 = v.1 then (c.D.eps (i - 1) ^ A.η₀) ^ (compWord i v'.1).length else 0
+    if compParent i v'.val = v.val then (c.D.eps (i - 1) ^ A.η₀) ^ (compWord i v'.val).length else 0
   have hW : cdW c m K' (fun w => hK.trans (weakReductionReserve_kw R m w)) i Uhi v t =
       ∑ v' : CompIn (c.stage (i - 1)).comps, cw v' •
-        truncateTorusHk ((fun w => hK.trans (weakReductionReserve_kw R m w)) v'.1)
+        truncateTorusHk ((fun w => hK.trans (weakReductionReserve_kw R m w)) v'.val)
           (Uhi (i - 1) v' t) := by
     unfold cdW cdReadout
     refine Finset.sum_congr rfl fun v' _ => ?_
-    by_cases h1 : compParent i v'.1 = v.1
+    by_cases h1 : compParent i v'.val = v.val
     · simp only [cw, h1, and_self, ite_true, cdWeight]
     · simp only [cw, h1, false_and, ite_false, zero_smul]
   have hf : weakReadoutStep i A.η₀ (c.stage i) (c.stage (i - 1)) (h.aU t) v =
@@ -668,7 +668,7 @@ theorem cdW_isClassicalRep (plan : WeakPassagePlan)
     funext x
     unfold weakReadoutStep
     refine Finset.sum_congr rfl fun v' _ => ?_
-    by_cases h1 : compParent i v'.1 = v.1
+    by_cases h1 : compParent i v'.val = v.val
     · simp only [cw, h1, ite_true]
     · simp only [cw, h1, ite_false, zero_mul]
   have hdiff : ∀ v' : CompIn (c.stage (i - 1)).comps, ContDiff ℝ (ρ : ℕ) (h.aU t v') :=
@@ -681,17 +681,17 @@ theorem cdW_isClassicalRep (plan : WeakPassagePlan)
     simp only [(hrep _ t ht).2.2.1 z x]
   · rw [hW]
     have step1 := torusJetOrder_wsum_ae Finset.univ cw
-      (fun v' => truncateTorusHk ((fun w => hK.trans (weakReductionReserve_kw R m w)) v'.1)
+      (fun v' => truncateTorusHk ((fun w => hK.trans (weakReductionReserve_kw R m w)) v'.val)
         (Uhi (i - 1) v' t)) (hj.trans hρK) w
     have step2 : ∀ v' : CompIn (c.stage (i - 1)).comps,
         torusJetOrder (truncateTorusHk
-          ((fun w => hK.trans (weakReductionReserve_kw R m w)) v'.1)
+          ((fun w => hK.trans (weakReductionReserve_kw R m w)) v'.val)
           (Uhi (i - 1) v' t)) j w =ᵐ[volume.restrict unitCube]
           orderedDerivative w (h.aU t v') := by
       intro v'
       have hr := hrep v' t ht
-      have hKv : K' ≤ weakReductionReserve R m v'.1 :=
-        hK.trans (weakReductionReserve_kw R m v'.1)
+      have hKv : K' ≤ weakReductionReserve R m v'.val :=
+        hK.trans (weakReductionReserve_kw R m v'.val)
       have hr' : IsClassicalRep (Uhi (i - 1) v' t) (h.aU t v') ρ :=
         ⟨hρK.trans hKv, hr.2.1.of_le (by exact_mod_cast hρk), hr.2.2.1,
           fun m' hm' w' => hr.2.2.2 m' (hm'.trans hρk) w'⟩
@@ -742,18 +742,18 @@ abbrev CdSrcSet (c : WeakPassageInstance plan R) (i : ℕ) (q v : CompIn (c.stag
     (w : List WordLetter) : Type _ :=
   {s : WeakSource (c.stage i) //
     s.Valid A.Nw A.Rw (1 + (c.M + A.Jw - i) * A.Nw) ∧
-      s.srcComp (c.stage i).level = succComp i q.1 w ∧
-      s.tgtComp (c.stage i).level = succComp i v.1 w}
+      s.srcComp (c.stage i).level = succComp i q.val w ∧
+      s.tgtComp (c.stage i).level = succComp i v.val w}
 
 /-- A source from `(q, w)` to `(v, w)` is an inherited mean from `q` to `v` in the word `w`. -/
 theorem cd_inh_shape (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (q v : CompIn (c.stage i).comps) (w : List WordLetter)
     (s : WeakSource (c.stage i))
     (hs : s.Valid A.Nw A.Rw (1 + (c.M + A.Jw - i) * A.Nw) ∧
-      s.srcComp (c.stage i).level = succComp i q.1 w ∧
-      s.tgtComp (c.stage i).level = succComp i v.1 w) :
+      s.srcComp (c.stage i).level = succComp i q.val w ∧
+      s.tgtComp (c.stage i).level = succComp i v.val w) :
     ∃ (h : ℕ) (π : StagePath (c.stage i) h) (n : ℕ), s = WeakSource.inherited w h π n ∧
-      π.src = q.1 ∧ π.tgt = v.1 ∧ (w = [] ∨ w ∈ wordsUpTo (weakAlphabet A.Nw) A.Rw) ∧
+      π.src = q.val ∧ π.tgt = v.val ∧ (w = [] ∨ w ∈ wordsUpTo (weakAlphabet A.Nw) A.Rw) ∧
       1 ≤ h ∧ 2 ≤ n ∧ n ≤ A.Nw + (1 + (c.M + A.Jw - i) * A.Nw) := by
   obtain ⟨hlev, hb⟩ := cd_stage_inv c i hi hit
   have hi1 : 1 ≤ i := by omega
@@ -762,22 +762,22 @@ theorem cd_inh_shape (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
   | inherited w' h π n =>
     obtain ⟨h1, h2, h3, h4⟩ := hv
     obtain ⟨m1, m2⟩ := cd_stagePath_mem c i π h2
-    have hsr' : succComp i π.src w' = succComp i q.1 w := by
+    have hsr' : succComp i π.src w' = succComp i q.val w := by
       simpa only [WeakSource.srcComp, hlev] using hsr
-    have ht' : succComp i π.tgt w' = succComp i v.1 w := by
+    have ht' : succComp i π.tgt w' = succComp i v.val w := by
       simpa only [WeakSource.tgtComp, hlev] using ht
-    obtain ⟨e1, e2⟩ := Uniqueness.succComp_inj hi1 (hb _ m1) (hb _ q.2) hsr'
-    obtain ⟨e3, -⟩ := Uniqueness.succComp_inj hi1 (hb _ m2) (hb _ v.2) ht'
+    obtain ⟨e1, e2⟩ := Uniqueness.succComp_inj hi1 (hb _ m1) (hb _ q.property) hsr'
+    obtain ⟨e3, -⟩ := Uniqueness.succComp_inj hi1 (hb _ m2) (hb _ v.property) ht'
     subst e2
     exact ⟨h, π, n, rfl, e1, e3, h1, h2, h3, h4⟩
   | eddy a w' n =>
     exfalso
-    have hsr' : succComp i a.1 w' = succComp i q.1 w := by
+    have hsr' : succComp i a.val w' = succComp i q.val w := by
       simpa only [WeakSource.srcComp, hlev] using hsr
-    have ht' : succComp i a.1 (w' ++ [WordLetter.eddy n]) = succComp i v.1 w := by
+    have ht' : succComp i a.val (w' ++ [WordLetter.eddy n]) = succComp i v.val w := by
       simpa only [WeakSource.tgtComp, hlev] using ht
-    obtain ⟨-, e2⟩ := Uniqueness.succComp_inj hi1 (hb _ a.2) (hb _ q.2) hsr'
-    obtain ⟨-, e4⟩ := Uniqueness.succComp_inj hi1 (hb _ a.2) (hb _ v.2) ht'
+    obtain ⟨-, e2⟩ := Uniqueness.succComp_inj hi1 (hb _ a.property) (hb _ q.property) hsr'
+    obtain ⟨-, e4⟩ := Uniqueness.succComp_inj hi1 (hb _ a.property) (hb _ v.property) ht'
     subst e2
     have := congrArg List.length e4
     simp at this
@@ -787,10 +787,10 @@ theorem cd_inh_shape (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
 theorem cd_subst_mem (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (q v : CompIn (c.stage i).comps) (w₁ w₂ : List WordLetter)
     (hw₂ : w₂ = [] ∨ w₂ ∈ wordsUpTo (weakAlphabet A.Nw) A.Rw) (s : CdSrcSet c i q v w₁) :
-    (cdWordSub w₂ s.1).Valid A.Nw A.Rw (1 + (c.M + A.Jw - i) * A.Nw) ∧
-      (cdWordSub w₂ s.1).srcComp (c.stage i).level = succComp i q.1 w₂ ∧
-      (cdWordSub w₂ s.1).tgtComp (c.stage i).level = succComp i v.1 w₂ := by
-  obtain ⟨h, π, n, hs, hsrc, htgt, -, h1, h2, h3⟩ := cd_inh_shape c i hi hit q v w₁ s.1 s.2
+    (cdWordSub w₂ s.val).Valid A.Nw A.Rw (1 + (c.M + A.Jw - i) * A.Nw) ∧
+      (cdWordSub w₂ s.val).srcComp (c.stage i).level = succComp i q.val w₂ ∧
+      (cdWordSub w₂ s.val).tgtComp (c.stage i).level = succComp i v.val w₂ := by
+  obtain ⟨h, π, n, hs, hsrc, htgt, -, h1, h2, h3⟩ := cd_inh_shape c i hi hit q v w₁ s.val s.property
   have hlev := (cd_stage_inv c i hi hit).1
   rw [hs]
   refine ⟨⟨hw₂, h1, h2, h3⟩, ?_, ?_⟩
@@ -803,8 +803,8 @@ def cdWordEquiv (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hw₁ : w₁ = [] ∨ w₁ ∈ wordsUpTo (weakAlphabet A.Nw) A.Rw)
     (hw₂ : w₂ = [] ∨ w₂ ∈ wordsUpTo (weakAlphabet A.Nw) A.Rw) :
     CdSrcSet c i q v w₁ ≃ CdSrcSet c i q v w₂ where
-  toFun s := ⟨cdWordSub w₂ s.1, cd_subst_mem c i hi hit q v w₁ w₂ hw₂ s⟩
-  invFun s := ⟨cdWordSub w₁ s.1, cd_subst_mem c i hi hit q v w₂ w₁ hw₁ s⟩
+  toFun s := ⟨cdWordSub w₂ s.val, cd_subst_mem c i hi hit q v w₁ w₂ hw₂ s⟩
+  invFun s := ⟨cdWordSub w₁ s.val, cd_subst_mem c i hi hit q v w₂ w₁ hw₁ s⟩
   left_inv := by
     rintro ⟨s, hs⟩
     obtain ⟨h, π, n, rfl, -⟩ := cd_inh_shape c i hi hit q v w₁ s hs
@@ -862,34 +862,34 @@ theorem cd_grade_sum {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 -/
 theorem cd_inh_collapse (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (v : CompIn (c.stage i).comps) (u' : CompIn (c.stage (i - 1)).comps)
-    (V0 : CompIn (c.stage (i - 1)).comps) (hV0 : V0.1 = succComp i v.1 (compWord i u'.1))
+    (V0 : CompIn (c.stage (i - 1)).comps) (hV0 : V0.val = succComp i v.val (compWord i u'.val))
     (d : ℕ) (s : ℝ) (x : Vec 2) :
     ∑ v' : CompIn (c.stage (i - 1)).comps, cdLam c i v v' • cdInh c i hi hit v' u' d s x =
-      cdWeight c i u'.1 • cdInh c i hi hit V0 u' d s x := by
+      cdWeight c i u'.val • cdInh c i hi hit V0 u' d s x := by
   classical
   obtain ⟨hlev, hb⟩ := cd_stage_inv c i hi hit
   have hi1 : 1 ≤ i := by omega
-  have hpw := Construction.Preservation.FullLift.parent_word_succComp (m := i) hi1 v.1
-    (hb _ v.2) (compWord i u'.1)
+  have hpw := Construction.Preservation.FullLift.parent_word_succComp (m := i) hi1 v.val
+    (hb _ v.property) (compWord i u'.val)
   rw [Finset.sum_eq_single_of_mem V0 (Finset.mem_univ _)]
-  · have hq1 : compParent i V0.1 = v.1 := by rw [hV0]; exact hpw.1
-    have hlam : cdLam c i v V0 = cdWeight c i u'.1 := by
+  · have hq1 : compParent i V0.val = v.val := by rw [hV0]; exact hpw.1
+    have hlam : cdLam c i v V0 = cdWeight c i u'.val := by
       unfold cdLam
       simp only [hq1, ↓reduceIte]
       unfold cdWeight
       rw [hV0, hpw.2]
     rw [hlam]
   · intro v' _ hne
-    by_cases hp : compParent i v'.1 = v.1
+    by_cases hp : compParent i v'.val = v.val
     · have h0 : cdInh c i hi hit v' u' d s x = 0 := by
         unfold cdInh
         apply Finset.sum_eq_zero
         intro γ _
-        by_cases hinh : cdIsInh (cdEdgeSource c i hi hit v' u' γ).1
+        by_cases hinh : cdIsInh (cdEdgeSource c i hi hit v' u' γ).val
         · exfalso
           apply hne
           have hw' := cd_isInh_word c i hi hit γ hinh
-          have e := Construction.Preservation.FullLift.succComp_parent_word i v'.1
+          have e := Construction.Preservation.FullLift.succComp_parent_word i v'.val
           rw [hp, hw'] at e
           exact Subtype.ext (e.symm.trans hV0.symm)
         · simp only [hinh, ↓reduceIte]
@@ -904,53 +904,53 @@ same coefficients. -/
 theorem cd_inh_V0_sum (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (hζ : IsFastProfile c.D.ζ) (hτ : 0 < ocTau c.D.α c.D.q c.D.Λ i)
     (hcs : 0 ≤ c.D.cellScaleSq i) (v : CompIn (c.stage i).comps)
-    (u' : CompIn (c.stage (i - 1)).comps) (hu : compParent i u'.1 ∈ (c.stage i).comps)
-    (hvm : v.1 ∈ (c.stage (i - 1)).comps) (hqm : compParent i u'.1 ∈ (c.stage (i - 1)).comps)
-    (V0 : CompIn (c.stage (i - 1)).comps) (hV0 : V0.1 = succComp i v.1 (compWord i u'.1))
+    (u' : CompIn (c.stage (i - 1)).comps) (hu : compParent i u'.val ∈ (c.stage i).comps)
+    (hvm : v.val ∈ (c.stage (i - 1)).comps) (hqm : compParent i u'.val ∈ (c.stage (i - 1)).comps)
+    (V0 : CompIn (c.stage (i - 1)).comps) (hV0 : V0.val = succComp i v.val (compWord i u'.val))
     (d : ℕ) (s : ℝ) (x : Vec 2) :
     cdInh c i hi hit V0 u' d s x =
-      ∑ γ : (c.stage (i - 1)).fam.Γ ⟨v.1, hvm⟩ ⟨compParent i u'.1, hqm⟩,
-        (c.stage (i - 1)).physCoeff ⟨v.1, hvm⟩ ⟨compParent i u'.1, hqm⟩ γ d s x := by
+      ∑ γ : (c.stage (i - 1)).fam.Γ ⟨v.val, hvm⟩ ⟨compParent i u'.val, hqm⟩,
+        (c.stage (i - 1)).physCoeff ⟨v.val, hvm⟩ ⟨compParent i u'.val, hqm⟩ γ d s x := by
   classical
   obtain ⟨hlev, hb⟩ := cd_stage_inv c i hi hit
-  obtain ⟨-, hwd⟩ := cd_comp_decomp c i hi hit u'.1 u'.2
-  have hu1 : succComp i (compParent i u'.1) (compWord i u'.1) = u'.1 :=
-    Construction.Preservation.FullLift.succComp_parent_word i u'.1
-  let Q : CompIn (c.stage i).comps := ⟨compParent i u'.1, hu⟩
-  let E₁ : (c.stage (i - 1)).fam.Γ V0 u' ≃ CdSrcSet c i Q v (compWord i u'.1) :=
+  obtain ⟨-, hwd⟩ := cd_comp_decomp c i hi hit u'.val u'.property
+  have hu1 : succComp i (compParent i u'.val) (compWord i u'.val) = u'.val :=
+    Construction.Preservation.FullLift.succComp_parent_word i u'.val
+  let Q : CompIn (c.stage i).comps := ⟨compParent i u'.val, hu⟩
+  let E₁ : (c.stage (i - 1)).fam.Γ V0 u' ≃ CdSrcSet c i Q v (compWord i u'.val) :=
     (cdEdgeSource c i hi hit V0 u').trans (Equiv.subtypeEquivRight (fun s => by
       rw [hV0]; show _ ↔ _; rw [hu1]))
-  let E₂ : CdSrcSet c i Q v (compWord i u'.1) ≃ CdSrcSet c i Q v [] :=
+  let E₂ : CdSrcSet c i Q v (compWord i u'.val) ≃ CdSrcSet c i Q v [] :=
     cdWordEquiv c i hi hit Q v _ [] hwd (Or.inl rfl)
   let E₃ : CdSrcSet c i Q v [] ≃
-      (c.stage (i - 1)).fam.Γ ⟨v.1, hvm⟩ ⟨compParent i u'.1, hqm⟩ :=
+      (c.stage (i - 1)).fam.Γ ⟨v.val, hvm⟩ ⟨compParent i u'.val, hqm⟩ :=
     (Equiv.subtypeEquivRight (fun s => by simp only [succComp, ↓reduceDIte]; exact Iff.rfl)).trans
-      (cdEdgeSource c i hi hit ⟨v.1, hvm⟩ ⟨compParent i u'.1, hqm⟩).symm
+      (cdEdgeSource c i hi hit ⟨v.val, hvm⟩ ⟨compParent i u'.val, hqm⟩).symm
   let E := E₁.trans (E₂.trans E₃)
-  have hsrc : ∀ γ, (cdEdgeSource c i hi hit ⟨v.1, hvm⟩ ⟨compParent i u'.1, hqm⟩ (E γ)).1 =
-      cdWordSub [] (cdEdgeSource c i hi hit V0 u' γ).1 := by
+  have hsrc : ∀ γ, (cdEdgeSource c i hi hit ⟨v.val, hvm⟩ ⟨compParent i u'.val, hqm⟩ (E γ)).val =
+      cdWordSub [] (cdEdgeSource c i hi hit V0 u' γ).val := by
     intro γ
     exact congrArg Subtype.val (Equiv.apply_symm_apply
-      (cdEdgeSource c i hi hit ⟨v.1, hvm⟩ ⟨compParent i u'.1, hqm⟩) _)
+      (cdEdgeSource c i hi hit ⟨v.val, hvm⟩ ⟨compParent i u'.val, hqm⟩) _)
   have hterm : ∀ γ : (c.stage (i - 1)).fam.Γ V0 u',
-      (if cdIsInh (cdEdgeSource c i hi hit V0 u' γ).1 then
+      (if cdIsInh (cdEdgeSource c i hi hit V0 u' γ).val then
         (c.stage (i - 1)).physCoeff V0 u' γ d s x else 0) =
-      (c.stage (i - 1)).physCoeff ⟨v.1, hvm⟩ ⟨compParent i u'.1, hqm⟩ (E γ) d s x := by
+      (c.stage (i - 1)).physCoeff ⟨v.val, hvm⟩ ⟨compParent i u'.val, hqm⟩ (E γ) d s x := by
     intro γ
-    have hmem := (cdEdgeSource c i hi hit V0 u' γ).2
-    have hmem' : (cdEdgeSource c i hi hit V0 u' γ).1.Valid A.Nw A.Rw
+    have hmem := (cdEdgeSource c i hi hit V0 u' γ).property
+    have hmem' : (cdEdgeSource c i hi hit V0 u' γ).val.Valid A.Nw A.Rw
         (1 + (c.M + A.Jw - i) * A.Nw) ∧
-        (cdEdgeSource c i hi hit V0 u' γ).1.srcComp (c.stage i).level =
-          succComp i Q.1 (compWord i u'.1) ∧
-        (cdEdgeSource c i hi hit V0 u' γ).1.tgtComp (c.stage i).level =
-          succComp i v.1 (compWord i u'.1) := by
+        (cdEdgeSource c i hi hit V0 u' γ).val.srcComp (c.stage i).level =
+          succComp i Q.val (compWord i u'.val) ∧
+        (cdEdgeSource c i hi hit V0 u' γ).val.tgtComp (c.stage i).level =
+          succComp i v.val (compWord i u'.val) := by
       obtain ⟨m1, m2, m3⟩ := hmem
       exact ⟨m1, m2.trans hu1.symm, m3.trans hV0⟩
     obtain ⟨h, π, n, hs1, -⟩ := cd_inh_shape c i hi hit Q v _ _ hmem'
-    have hs2 : (cdEdgeSource c i hi hit ⟨v.1, hvm⟩ ⟨compParent i u'.1, hqm⟩ (E γ)).1 =
+    have hs2 : (cdEdgeSource c i hi hit ⟨v.val, hvm⟩ ⟨compParent i u'.val, hqm⟩ (E γ)).val =
         WeakSource.inherited [] h π n := by
       rw [hsrc γ, hs1]; rfl
-    have hinh : cdIsInh (cdEdgeSource c i hi hit V0 u' γ).1 := by rw [hs1]; trivial
+    have hinh : cdIsInh (cdEdgeSource c i hi hit V0 u' γ).val := by rw [hs1]; trivial
     simp only [hinh, ↓reduceIte]
     rw [cd_inh_coeff_indep c i hi hit hζ hτ hcs γ (E γ) _ [] h π n hs1 hs2 d]
   unfold cdInh
@@ -960,37 +960,38 @@ theorem cd_inh_V0_sum (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
 /-- **(b3)** The grade sum of the edges `q → v` is the sum of their coefficients. -/
 theorem cd_ce_sum (c : WeakPassageInstance plan R) (Dc i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (v : CompIn (c.stage i).comps) (q : Comp)
-    (hu : q ∈ (c.stage i).comps) (hvm : v.1 ∈ (c.stage (i - 1)).comps)
+    (hu : q ∈ (c.stage i).comps) (hvm : v.val ∈ (c.stage (i - 1)).comps)
     (hqm : q ∈ (c.stage (i - 1)).comps) (d : Finset.Icc 2 Dc) (s : ℝ) (x : Vec 2) :
     ∑ r ∈ Finset.Icc 1 (A.Jw * A.Rw), cdCE c Dc i hi hit r v ⟨q, hu⟩ d s x =
-      ∑ γ : (c.stage (i - 1)).fam.Γ ⟨v.1, hvm⟩ ⟨q, hqm⟩,
-        (c.stage (i - 1)).physCoeff ⟨v.1, hvm⟩ ⟨q, hqm⟩ γ d.1 s x := by
+      ∑ γ : (c.stage (i - 1)).fam.Γ ⟨v.val, hvm⟩ ⟨q, hqm⟩,
+        (c.stage (i - 1)).physCoeff ⟨v.val, hvm⟩ ⟨q, hqm⟩ γ d.val s x := by
   classical
   have hce : ∀ r, cdCE c Dc i hi hit r v ⟨q, hu⟩ d s x =
-      ∑ γ : (c.stage (i - 1)).fam.Γ ⟨v.1, hvm⟩ ⟨q, hqm⟩,
-        if cdIsGrade r (cdEdgeSource c i hi hit ⟨v.1, hvm⟩ ⟨q, hqm⟩ γ).1 then
-          (c.stage (i - 1)).physCoeff ⟨v.1, hvm⟩ ⟨q, hqm⟩ γ d.1 s x else 0 := by
+      ∑ γ : (c.stage (i - 1)).fam.Γ ⟨v.val, hvm⟩ ⟨q, hqm⟩,
+        if cdIsGrade r (cdEdgeSource c i hi hit ⟨v.val, hvm⟩ ⟨q, hqm⟩ γ).val then
+          (c.stage (i - 1)).physCoeff ⟨v.val, hvm⟩ ⟨q, hqm⟩ γ d.val s x else 0 := by
     intro r
     unfold cdCE
     simp only [hvm, hqm, and_self, ↓reduceDIte]
   simp only [hce]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun γ _ => ?_)
-  rw [cd_grade_sum _ (A.Jw * A.Rw) ?_ ((c.stage (i - 1)).physCoeff ⟨v.1, hvm⟩ ⟨q, hqm⟩ γ d.1 s x)]
-  · have hmem := (cdEdgeSource c i hi hit ⟨v.1, hvm⟩ ⟨q, hqm⟩ γ).2
+  rw [cd_grade_sum _ (A.Jw * A.Rw) ?_
+    ((c.stage (i - 1)).physCoeff ⟨v.val, hvm⟩ ⟨q, hqm⟩ γ d.val s x)]
+  · have hmem := (cdEdgeSource c i hi hit ⟨v.val, hvm⟩ ⟨q, hqm⟩ γ).property
     have hlev := (cd_stage_inv c i hi hit).1
-    have hmem' : (cdEdgeSource c i hi hit ⟨v.1, hvm⟩ ⟨q, hqm⟩ γ).1.Valid A.Nw A.Rw
+    have hmem' : (cdEdgeSource c i hi hit ⟨v.val, hvm⟩ ⟨q, hqm⟩ γ).val.Valid A.Nw A.Rw
         (1 + (c.M + A.Jw - i) * A.Nw) ∧
-        (cdEdgeSource c i hi hit ⟨v.1, hvm⟩ ⟨q, hqm⟩ γ).1.srcComp (c.stage i).level =
-          succComp i (⟨q, hu⟩ : CompIn (c.stage i).comps).1 [] ∧
-        (cdEdgeSource c i hi hit ⟨v.1, hvm⟩ ⟨q, hqm⟩ γ).1.tgtComp (c.stage i).level =
-          succComp i v.1 [] := by
+        (cdEdgeSource c i hi hit ⟨v.val, hvm⟩ ⟨q, hqm⟩ γ).val.srcComp (c.stage i).level =
+          succComp i (⟨q, hu⟩ : CompIn (c.stage i).comps).val [] ∧
+        (cdEdgeSource c i hi hit ⟨v.val, hvm⟩ ⟨q, hqm⟩ γ).val.tgtComp (c.stage i).level =
+          succComp i v.val [] := by
       obtain ⟨m1, m2, m3⟩ := hmem
       refine ⟨m1, ?_, ?_⟩
       · rw [m2]; simp [succComp]
       · rw [m3]; simp [succComp]
     obtain ⟨h, π, n, hs1, -⟩ := cd_inh_shape c i hi hit ⟨q, hu⟩ v _ _ hmem'
-    have hinh : cdIsInh (cdEdgeSource c i hi hit ⟨v.1, hvm⟩ ⟨q, hqm⟩ γ).1 := by
+    have hinh : cdIsInh (cdEdgeSource c i hi hit ⟨v.val, hvm⟩ ⟨q, hqm⟩ γ).val := by
       rw [hs1]; trivial
     simp only [hinh, ↓reduceIte]
   · intro w h π n hs1
@@ -1012,19 +1013,19 @@ theorem cdInhClass (plan : WeakPassagePlan) (hplan : WeakPassageCommonOK plan) :
   have hcs : 0 ≤ c.D.cellScaleSq i :=
     (EntryWeakProofs.weakData_cellScaleSq_pos c.D hΛ hζ hκb i).le
   have hτ : 0 < ocTau c.D.α c.D.q c.D.Λ i := Construction.Stream.ocTau_pos hΛ
-  obtain ⟨-, hwd⟩ := cd_comp_decomp c i hi hit u'.1 u'.2
-  have hvm : v.1 ∈ (c.stage (i - 1)).comps := by
+  obtain ⟨-, hwd⟩ := cd_comp_decomp c i hi hit u'.val u'.property
+  have hvm : v.val ∈ (c.stage (i - 1)).comps := by
     have := cd_succComp_mem c i hi hit v [] (Or.inl rfl)
     simpa [succComp] using this
-  have hqm : compParent i u'.1 ∈ (c.stage (i - 1)).comps := by
+  have hqm : compParent i u'.val ∈ (c.stage (i - 1)).comps := by
     have := cd_succComp_mem c i hi hit ⟨_, hu⟩ [] (Or.inl rfl)
     simpa [succComp] using this
   have hV0m := cd_succComp_mem c i hi hit v _ hwd
   obtain ⟨V0, hV0⟩ : ∃ V0 : CompIn (c.stage (i - 1)).comps,
-      V0.1 = succComp i v.1 (compWord i u'.1) := ⟨⟨_, hV0m⟩, rfl⟩
-  rw [cd_inh_collapse c i hi hit v u' V0 hV0 d.1 s x,
-    cd_inh_V0_sum c i hi hit hζ hτ hcs v u' hu hvm hqm V0 hV0 d.1 s x,
-    ← cd_ce_sum c Dc i hi hit v (compParent i u'.1) hu hvm hqm d s x]
+      V0.val = succComp i v.val (compWord i u'.val) := ⟨⟨_, hV0m⟩, rfl⟩
+  rw [cd_inh_collapse c i hi hit v u' V0 hV0 d.val s x,
+    cd_inh_V0_sum c i hi hit hζ hτ hcs v u' hu hvm hqm V0 hV0 d.val s x,
+    ← cd_ce_sum c Dc i hi hit v (compParent i u'.val) hu hvm hqm d s x]
 
 end AVRegularity.Providers.WeakGen.Residual.CoarseDefect
 end
@@ -1073,19 +1074,20 @@ theorem weakCoarseInitial (plan : WeakPassagePlan) : WeakCoarseInitialStatement 
     fun w hw => by
       have h0 := compWord_nil_of_old i (by omega) w (hb _ hw)
       exact ⟨h0, compParent_eq_of_compWord_nil i w h0⟩
-  have hmem : v.1 ∈ (c.stage (i - 1)).comps := by
+  have hmem : v.val ∈ (c.stage (i - 1)).comps := by
     rw [cd_comps_eq c i hi hit]
     unfold weakExtComps
-    exact Finset.mem_union_left _ v.2
+    exact Finset.mem_union_left _ v.property
   unfold cdF
   rw [cdReadout_truncate c m 0 N (Nat.zero_le N) _ i (fun _ => True)]
   unfold cdReadout
-  rw [Finset.sum_eq_single ⟨v.1, hmem⟩]
-  · have hp := (hold v.1 v.2).2
-    have hw := (hold v.1 v.2).1
+  rw [Finset.sum_eq_single ⟨v.val, hmem⟩]
+  · have hp := (hold v.val v.property).2
+    have hw := (hold v.val v.property).1
     rw [ite_eq_left_of_eq_true _ _ (eq_true (⟨hp, trivial⟩ : _ ∧ True))]
-    have hwt : cdWeight c i v.1 = 1 := by unfold cdWeight; rw [hw]; simp
-    rw [hwt, one_smul, weakStageTrace_old (weakPassageRawSetting c) m i (Uhi i) (r.tq i) _ v.2]
+    have hwt : cdWeight c i v.val = 1 := by unfold cdWeight; rw [hw]; simp
+    rw [hwt, one_smul,
+      weakStageTrace_old (weakPassageRawSetting c) m i (Uhi i) (r.tq i) _ v.property]
     have ht : r.tq i ∈ Set.Icc (r.tq (i + 1)) (r.a + A.T₀) :=
       ⟨(weakPassageRawClock r).tq_step i hi hit, hwin⟩
     have hz := weakCoarse_zero_values m c r Uhi hvr hval i hi hit v (r.tq i) ht
@@ -1093,11 +1095,11 @@ theorem weakCoarseInitial (plan : WeakPassagePlan) : WeakCoarseInitialStatement 
     exact hz
   · intro v' _ hne
     split_ifs with hc
-    · by_cases hv' : v'.1 ∈ (c.stage i).comps
+    · by_cases hv' : v'.val ∈ (c.stage i).comps
       · exfalso
         apply hne
         apply Subtype.ext
-        have := (hold v'.1 hv').2
+        have := (hold v'.val hv').2
         rw [this] at hc
         exact hc.1
       · rw [weakStageTrace_new (weakPassageRawSetting c) m i (Uhi i) (r.tq i) v' hv']

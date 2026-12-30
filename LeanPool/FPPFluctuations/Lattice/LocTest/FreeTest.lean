@@ -43,7 +43,7 @@ theorem locTest_timeConstant_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hW : AssumptionW 1 F) :
     ∃ B : ℝ, 0 < B ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ x y : Vertex 1,
-        μ.1 (point y - point x) ≤ B * ‖point y - point x‖ := by
+        μ.val (point y - point x) ≤ B * ‖point y - point x‖ := by
   obtain ⟨_, _, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
   obtain ⟨b, hb, hi⟩ := hW.1
   let B := 2 * weightMean F + 1
@@ -70,7 +70,7 @@ theorem locTest_measure_free_pair_le (F : Measure ℝ≥0) [IsProbabilityMeasure
     ∃ R₀ : ℝ, 1 ≤ R₀ ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P],
       IsIIDWeights P F → ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ (R : ℝ), R₀ ≤ R →
       ∀ x y : Vertex 1, ‖point y - point x‖ ≤ 4 * R →
-        P {ω | R ^ aS < |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|} ≤
+        P {ω | R ^ aS < |(passageTime ω x y : ℝ) - μ.val (point y - point x)|} ≤
           ENNReal.ofReal (Real.exp (-(R ^ q))) := by
   obtain ⟨K, hK, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨B, hB, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
@@ -84,7 +84,7 @@ theorem locTest_measure_free_pair_le (F : Measure ℝ≥0) [IsProbabilityMeasure
   by_cases hxy : x = y
   · subst y
     have hempty : {ω : Config 1 | R ^ aS <
-        |(passageTime ω x x : ℝ) - μ.1 (point x - point x)|} = ∅ := by
+        |(passageTime ω x x : ℝ) - μ.val (point x - point x)|} = ∅ := by
       ext ω
       simp only [mem_ofPred_eq, passageTime_self, NNReal.coe_zero, sub_self, map_zero, abs_zero,
         mem_empty_iff_false, iff_false, not_lt]
@@ -134,7 +134,7 @@ theorem locTest_measure_free_pair_le (F : Measure ℝ≥0) [IsProbabilityMeasure
       _ ≤ (6 * R ^ (q / 2)) / (q / 2) := div_le_div_of_nonneg_right hle (by positivity)
       _ = _ := by ring
   obtain ⟨hlo, hhi⟩ := hmean P hP μ hμ x y hxy
-  have hshift : |(∫ ω, (passageTime ω x y : ℝ) ∂P) - μ.1 (point y - point x)| ≤
+  have hshift : |(∫ ω, (passageTime ω x y : ℝ) ∂P) - μ.val (point y - point x)| ≤
       (24 * B / q) * R ^ t := by
     rw [abs_of_nonneg (sub_nonneg.mpr hlo)]
     have hh := mul_le_mul hroot' hlog
@@ -147,17 +147,17 @@ theorem locTest_measure_free_pair_le (F : Measure ℝ≥0) [IsProbabilityMeasure
       ring
     rw [ht] at hh
     have hBhh := mul_le_mul_of_nonneg_left hh hB.le
-    change _ ≤ μ.1 (point y - point x) + B * Real.sqrt d * Real.log (2 + d) at hhi
+    change _ ≤ μ.val (point y - point x) + B * Real.sqrt d * Real.log (2 + d) at hhi
     rw [mul_assoc] at hhi
     rw [show (24 * B / q) * R ^ t = B * ((24 / q) * R ^ t) by ring]
     linarith only [hhi, hBhh]
   refine (measure_mono ?_).trans (hconc P hP x y hxy (R ^ q) hq₁)
   intro ω hω
-  change R ^ aS < |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| at hω
+  change R ^ aS < |(passageTime ω x y : ℝ) - μ.val (point y - point x)| at hω
   change K * (Real.sqrt (d * R ^ q) + R ^ q) <
     |(passageTime ω x y : ℝ) - ∫ ω', (passageTime ω' x y : ℝ) ∂P|
   have htri := abs_sub_le (passageTime ω x y : ℝ)
-    (∫ ω', (passageTime ω' x y : ℝ) ∂P) (μ.1 (point y - point x))
+    (∫ ω', (passageTime ω' x y : ℝ) ∂P) (μ.val (point y - point x))
   have hthreshold := mul_le_mul_of_nonneg_left (add_le_add hroot hqle) hK.le
   nlinarith only [htri, hthreshold, hshift, hpow, hω]
 

@@ -279,7 +279,7 @@ private theorem esq_mul_gamma_le_rpow (M : ABKModel d) {E : {E : ℝ // 1 ≤ E}
     (hreg : M.gamma ≤ (((E : ℝ))⁻¹) ^ 10) :
     (E : ℝ) ^ 2 * M.gamma ≤ M.gamma ^ ((3 : ℝ) / 5) := by
   have hg0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
-  have hE0 : (0 : ℝ) ≤ (E : ℝ) := le_trans zero_le_one E.2
+  have hE0 : (0 : ℝ) ≤ (E : ℝ) := le_trans zero_le_one E.property
   have hE := GoodEvents.le_rpow_neg_fifth_of_regime M hreg
   have h1 : (E : ℝ) ^ 2 ≤ (M.gamma ^ (-(1 / 5 : ℝ))) ^ 2 := pow_le_pow_left₀ hE0 hE 2
   have h2 : (M.gamma ^ (-(1 / 5 : ℝ))) ^ (2 : ℕ) = M.gamma ^ (-(2 / 5 : ℝ)) := by

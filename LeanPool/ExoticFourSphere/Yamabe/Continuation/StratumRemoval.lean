@@ -54,7 +54,7 @@ private theorem weaklyLocallyCompactSpace_of_traceAtlas (t : TraceAtlas d X)
     obtain ⟨E, _, _, _, -, f, U, hU, hx, hf⟩ := t.locDim x
     have : LocallyCompactSpace U := hf.locallyCompactSpace
     obtain ⟨K, hc, h⟩ := exists_compact_mem_nhds (⟨x, hx⟩ : U)
-    exact ⟨_, hc.image continuous_subtype_val, hU.isOpenMap_subtype_val.image_mem_nhds h⟩
+    exact ⟨_, hc.image continuous_subtypeVal, hU.isOpenMap_subtypeVal.image_mem_nhds h⟩
 
 /-- Cup then trace, factored through a compactum. -/
 private theorem pair [MetrizableSpace X] (t : TraceAtlas d X) (a : cochainComplex X)
@@ -64,7 +64,7 @@ private theorem pair [MetrizableSpace X] (t : TraceAtlas d X) (a : cochainComple
       ∀ b, ℓ (cochainComplex.pull j b) = t.trace (b * a) := by
   have := weaklyLocallyCompactSpace_of_traceAtlas t
   obtain ⟨K, hK, ha, -⟩ := exists_compact_between hc isOpen_univ (subset_univ _)
-  let j : C(K, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(K, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hs := cochainComplex.pull_surjective j Subtype.val_injective
   obtain ⟨e, he⟩ := (cochainComplex.pull j).toLinearMap.exists_rightInverse_of_surjective
     (LinearMap.range_eq_top.mpr hs)
@@ -75,7 +75,7 @@ private theorem pair [MetrizableSpace X] (t : TraceAtlas d X) (a : cochainComple
     intro x hx
     let y : K := ⟨x, interior_subset (ha hx)⟩
     have hmap : Filter.map j (𝓝 y) = 𝓝 (j y) :=
-      (map_nhds_subtype_val y).trans
+      (map_nhds_subtypeVal y).trans
         (nhdsWithin_eq_nhds.mpr (mem_interior_iff_mem_nhds.mp (ha hx)))
     apply GermEq.of_pull (f := j) (y := y)
       (fun _ hh => hmap ▸ Filter.image_mem_map hh)
@@ -117,14 +117,14 @@ variable {gr : ℕ → ℤ} {s t : StratifiedSpace gr}
 /-- Insertion of the old stage, as continuous map on regular strata. -/
 @[expose] public def iMap (m : Stabilization s t) (k : ℕ) : C(s.regularStratum k,
   t.regularStratum k) :=
-  ⟨m.inc k, (m.embedding.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  ⟨m.inc k, (m.embedding.continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 private theorem injective (m : Stabilization s t) (k : ℕ) : Function.Injective (iMap m k) :=
   fun _ _ h => Subtype.ext (m.embedding.injective (congrArg Subtype.val h))
 
 /-- Added parameters, as continuous map on a regular stratum. -/
 @[expose] public def fMap (m : Stabilization s t) (k : ℕ) : C(t.regularStratum k, m.E) :=
-  ⟨fun x => m.f x.val, m.continuous.comp continuous_subtype_val⟩
+  ⟨fun x => m.f x.val, m.continuous.comp continuous_subtypeVal⟩
 
 private theorem select_move (G : InductionData) (s : StratifiedSpace G.grading) (hs
   : G.admissible s)

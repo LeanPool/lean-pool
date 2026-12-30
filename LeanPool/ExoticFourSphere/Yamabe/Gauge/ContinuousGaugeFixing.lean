@@ -135,8 +135,8 @@ private theorem continuousChoice_spec
     intro x
     obtain ⟨y, hy⟩ := x.property
     obtain ⟨f, hf⟩ := loc x y hy
-    exact ⟨_, (continuous_subtype_val.tendsto x).eventually hf, fun a => f a,
-      fun a ha => (ha.2.comp continuous_subtype_val.continuousAt).continuousWithinAt,
+    exact ⟨_, (continuous_subtypeVal.tendsto x).eventually hf, fun a => f a,
+      fun a ha => (ha.2.comp continuous_subtypeVal.continuousAt).continuousWithinAt,
       fun _ ha => ha.1⟩)
   let f x := if h : x ∈ U then g ⟨x,h⟩ else 0
   have hc : ContinuousOn f U := by

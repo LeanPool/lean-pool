@@ -185,7 +185,7 @@ lemma RegAt.eventuallyEq (hs : X.RegAt x s) (ht : X.RegAt x t) (h : s x = t x) :
 lemma RegOn.exists_section {U : X.Opens} (h : X.RegOn U s) :
     ∃ a : Γ(X, U), ∀ y hy, X.germOs U y hy a = s y := by
   choose V hx hV b hb using fun x : U ↦
-    (h x x.2).exists_mem (P := (· ∈ U)) (U.isOpen.mem_nhds x.2)
+    (h x x.property).exists_mem (P := (· ∈ U)) (U.isOpen.mem_nhds x.property)
   let i (x : U) : V x ⟶ U := homOfLE fun _ hy ↦ hV x _ hy
   have cov : U ≤ ⨆ x, V x := fun y hy ↦
     le_iSup V (⟨y,hy⟩ : U) (hx ⟨y,hy⟩)

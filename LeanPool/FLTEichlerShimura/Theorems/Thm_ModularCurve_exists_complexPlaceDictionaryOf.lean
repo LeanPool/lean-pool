@@ -321,10 +321,10 @@ theorem realize_smul_eventuallyEq {x : LaurentSeries ℂ} (P : Pres Γ x)
     simp
   have hh : (P.h : ℍ → ℂ) ((γ : SL(2, ℤ)) • ofComplex z) =
       denom (γ : SL(2, ℤ)) (ofComplex z) ^ P.k * (P.h : ℍ → ℂ) (ofComplex z) :=
-    SlashInvariantForm.slash_action_eqn_SL'' P.h γ.2 _
+    SlashInvariantForm.slash_action_eqn_SL'' P.h γ.property _
   have hg : (P.g : ℍ → ℂ) ((γ : SL(2, ℤ)) • ofComplex z) =
       denom (γ : SL(2, ℤ)) (ofComplex z) ^ P.k * (P.g : ℍ → ℂ) (ofComplex z) :=
-    SlashInvariantForm.slash_action_eqn_SL'' P.g γ.2 _
+    SlashInvariantForm.slash_action_eqn_SL'' P.g γ.property _
   have hd : (denom (γ : SL(2, ℤ)) (ofComplex z) : ℂ) ^ P.k ≠ 0 :=
     zpow_ne_zero _ (denom_ne_zero _ _)
   have hne : (P.h : ℍ → ℂ) ((γ : SL(2, ℤ)) • ofComplex z) ≠ 0 := by
@@ -339,7 +339,7 @@ abbrev CF (Γ : Subgroup SL(2, ℤ)) : Type :=
 
 def pres (x : CF Γ) : Pres Γ (x : LaurentSeries ℂ) :=
   let E := exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC_of_T_mem
-      Γ hT.out (x : LaurentSeries ℂ) x.2
+      Γ hT.out (x : LaurentSeries ℂ) x.property
   ⟨E.choose, E.choose_spec.choose, E.choose_spec.choose_spec.choose,
     E.choose_spec.choose_spec.choose_spec.1, E.choose_spec.choose_spec.choose_spec.2⟩
 

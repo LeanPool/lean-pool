@@ -72,18 +72,18 @@ theorem tendsto_iInf_of_monotone_on_compact {Y : Type*} [TopologicalSpace Y] (K 
     (hv : ∀ y ∈ K, Tendsto (fun j => f j y) atTop (𝓝 (v y))) :
     Tendsto (fun j => ⨅ y : K, f j y) atTop (𝓝 (⨅ y : K, v y)) := by
   have hmono : Monotone (fun j => ⨅ y : K, f j y) := fun i j hij =>
-    iInf_mono fun y => hm y y.2 hij
+    iInf_mono fun y => hm y y.property hij
   set a := ⨆ j, ⨅ y : K, f j y with ha
   suffices h : a = ⨅ y : K, v y by
     rw [← h]
     exact tendsto_atTop_iSup hmono
   refine le_antisymm (iSup_le fun j => le_iInf fun y => ?_) ?_
-  · exact (iInf_le _ y).trans ((hm y y.2).ge_of_tendsto (hv y y.2) j)
+  · exact (iInf_le _ y).trans ((hm y y.property).ge_of_tendsto (hv y y.property) j)
   · have hex : ∀ j, ∃ x ∈ K, f j x ≤ a := by
       intro j
       obtain ⟨x, hxK, hx⟩ := (hlsc j).exists_isMinOn hne hK
       refine ⟨x, hxK, le_trans ?_ (le_iSup (fun j => ⨅ y : K, f j y) j)⟩
-      exact le_iInf fun y => hx y.2
+      exact le_iInf fun y => hx y.property
     obtain ⟨y, hyK, hy⟩ := WU1_inter_iInter_nonempty K hK f a hlsc hm hex
     exact (iInf_le (fun y : K => v y) ⟨y, hyK⟩).trans
       (le_of_tendsto' (hv y hyK) hy)

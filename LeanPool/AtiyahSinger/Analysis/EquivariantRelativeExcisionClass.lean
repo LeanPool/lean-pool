@@ -82,7 +82,7 @@ private theorem exists_cotangentOpen_liftIso
   let pU : C(X, U) := cotangentProjection
   let i : C(U, M) := ContinuousMap.subtypeVal (U : Set M)
   let j : C(U, N) := (ContinuousMap.subtypeVal (V : Set N)).comp ⟨e, e.continuous⟩
-  let DU := D.pullback i contMDiff_subtype_val
+  let DU := D.pullback i contMDiff_subtypeVal
   have h := IsSmoothBundleMap.exists_iso_openEmbedding DU D' V ⟨e, e.continuous⟩ δ hδ
   let tP : TopologicalSpace (TotalSpace Unit ((i : U → M) *ᵖ D.Fiber)) :=
     @Pullback.TotalSpace.topologicalSpace M Unit D.Fiber U i _

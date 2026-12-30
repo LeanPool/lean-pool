@@ -113,8 +113,8 @@ theorem remainderEnergy_eq_rootRealAverage {m : ℕ} (hm : 0 < m) {ξ ζ : ℂ} 
     (R : Polynomial ℝ) (j : ℕ) :
     remainderEnergy R m η j = rootRealAverage m ξ ζ
       (fun z ↦ (‖z ^ 2 - 1‖ ^ 2 / 4) ^ j * ‖(complexify R).eval z‖ ^ 2) := by
-  rw [remainderEnergy, ← rootRealAverage_square_eq_remainder hm hζ hξ hη,
-    ← rootRealAverage_div]
+  simp only [remainderEnergy]
+  rw [← rootRealAverage_square_eq_remainder hm hζ hξ hη, ← rootRealAverage_div]
   congr 1
   funext z
   exact differenceFamily_square_div R j z

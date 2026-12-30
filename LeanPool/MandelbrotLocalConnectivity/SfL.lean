@@ -36,8 +36,8 @@ lemma sc_union {T : Type} [TopologicalSpace T] {A B : Set T} (hA : IsOpen A) (hB
   by
   let c : ↥(A ∪ B) → T := Subtype.val
   have e : ∀ {D : Set T}, D ⊆ A ∪ B → Nonempty (↥(c ⁻¹' D) ≃ₜ D) := fun {D} hD =>
-    ⟨{  toFun := fun x => ⟨x.1.1, x.2⟩
-        invFun := fun x => ⟨⟨x.1, hD x.2⟩, x.2⟩
+    ⟨{  toFun := fun x => ⟨x.val.val, x.property⟩
+        invFun := fun x => ⟨⟨x.val, hD x.property⟩, x.property⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl
         continuous_toFun := by fun_prop
@@ -47,9 +47,9 @@ lemma sc_union {T : Type} [TopologicalSpace T] {A B : Set T} (hA : IsOpen A) (hB
   have : SimplyConnectedSpace ↥(c ⁻¹' A) := eA.toHomotopyEquiv.simplyConnectedSpace
   have : SimplyConnectedSpace ↥(c ⁻¹' B) := eB.toHomotopyEquiv.simplyConnectedSpace
   refine TauCeti.simplyConnectedSpace_of_interior_union (A := c ⁻¹' A) (B := c ⁻¹' B) ?_ ?_
-  · rw [(hA.preimage continuous_subtype_val).interior_eq,
-      (hB.preimage continuous_subtype_val).interior_eq]
-    exact eq_univ_of_forall fun x => x.2
+  · rw [(hA.preimage continuous_subtypeVal).interior_eq,
+      (hB.preimage continuous_subtypeVal).interior_eq]
+    exact eq_univ_of_forall fun x => x.property
   · obtain ⟨x, hx, hx'⟩ := h
     refine ⟨⟨x, .inl hx.1⟩, hx, fun {y} hy => ?_⟩
     obtain ⟨q, hq⟩ := hx' (y := y) hy
@@ -78,14 +78,14 @@ lemma open_image {A : Set T} (hA : IsOpen A) (hAW : A ⊆ W) : IsOpen (s '' A) :
     refine
       Z.cov.isLocalHomeomorph.isOpenEmbedding_of_comp ?_
         (continuousOn_iff_continuous_domRestrict.1 Z.cont)
-    have : P ∘ W.domRestrict s = Subtype.val := funext fun x => Z.sec x x.2
+    have : P ∘ W.domRestrict s = Subtype.val := funext fun x => Z.sec x x.property
     rw [this]; exact Z.op.isOpenEmbedding_subtypeVal
   have h2 : s '' A = W.domRestrict s '' (Subtype.val ⁻¹' A) :=
     by
     ext z; constructor
     · rintro ⟨x, hx, rfl⟩; exact ⟨⟨x, hAW hx⟩, hx, rfl⟩
     · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, rfl⟩
-  rw [h2]; exact h1.isOpenMap _ (hA.preimage continuous_subtype_val)
+  rw [h2]; exact h1.isOpenMap _ (hA.preimage continuous_subtypeVal)
 
 lemma closed_image {F : Set T} (hF : IsClosed F) (hFW : F ⊆ W) : IsClosed (s '' F) :=
   by
@@ -166,7 +166,7 @@ lemma ln_emb (i : Fin N) : IsClosedEmbedding (X.ln i) := by
       · subst hj; exact ⟨x, rfl⟩
       · exact absurd (mem_iUnion.2 ⟨⟨j, hj⟩, X.ln_str j x⟩) h
   rw [h1]
-  exact X.closed.inter (isOpen_iUnion fun j : {j // j ≠ i} => X.str_open j.1).isClosed_compl
+  exact X.closed.inter (isOpen_iUnion fun j : {j // j ≠ i} => X.str_open j.val).isClosed_compl
 
 lemma ln_disj {i j : Fin N} (h : i ≠ j) : Disjoint (range (X.ln i)) (range (X.ln j)) := by
   rw [disjoint_left]; rintro _ ⟨x, rfl⟩ ⟨y, e⟩
@@ -189,15 +189,15 @@ lemma str_disj {i j : Fin N} (h : i ≠ j) : Disjoint (X.str i) (X.str j) := by
   exact h ((congrArg Prod.fst (X.emb.injective e)).symm.trans h')
 
 /-- the face in a strip -/
-lemma face_str (v : X.Face) (i : Fin N) {t : T} (ht : t ∈ v.1) (h : t ∈ X.str i) :
-    ∃ s, X.S i s ⊆ v.1 ∧ t ∈ X.S i s :=
+lemma face_str (v : X.Face) (i : Fin N) {t : T} (ht : t ∈ v.val) (h : t ∈ X.str i) :
+    ∃ s, X.S i s ⊆ v.val ∧ t ∈ X.S i s :=
   by
   obtain ⟨z, hz, rfl⟩ := h
   obtain ⟨s, hs⟩ := exists_sg (y := z.2.2) fun h0 => v.sub ht ⟨z, h0, rfl⟩
   exact ⟨s, X.S_face ⟨z, ⟨hz, hs⟩, rfl⟩ ht, z, ⟨hz, hs⟩, rfl⟩
 
-lemma ln_cl {v : X.Face} {i : Fin N} {s : Bool} (h : X.S i s ⊆ v.1) (x : ℝ) :
-    X.ln i x ∈ closure v.1 := by
+lemma ln_cl {v : X.Face} {i : Fin N} {s : Bool} (h : X.S i s ⊆ v.val) (x : ℝ) :
+    X.ln i x ∈ closure v.val := by
   refine closure_mono h ?_
   have h1 :
     Tendsto (fun y : ℝ => X.B (i, x, pm s * y)) (𝓝[>] 0) (𝓝 (X.B (i, x, pm s * 0))) :=
@@ -212,8 +212,8 @@ lemma ln_cl {v : X.Face} {i : Fin N} {s : Bool} (h : X.S i s ⊆ v.1) (x : ℝ) 
   refine ⟨_, ⟨rfl, ?_⟩, rfl⟩
   cases s <;> simp [Sg, pm, hy]
 
-lemma cl_face [LocallyPathConnectedSpace T] (v : X.Face) {t : T} (ht : t ∈ closure v.1) :
-    t ∈ v.1 ∨ ∃ i s x, X.S i s ⊆ v.1 ∧ t = X.ln i x :=
+lemma cl_face [LocallyPathConnectedSpace T] (v : X.Face) {t : T} (ht : t ∈ closure v.val) :
+    t ∈ v.val ∨ ∃ i s x, X.S i s ⊆ v.val ∧ t = X.ln i x :=
   by
   by_cases hL : t ∈ X.L
   · obtain ⟨⟨i, x, y⟩, rfl, rfl⟩ := hL
@@ -231,12 +231,12 @@ lemma sc_add {A : Set T} (hA : IsOpen A) (h : SimplyConnectedSpace A) {i : Fin N
 /-- **Faces with one side.** -/
 theorem one_side [T2Space T] [LocallyCompactSpace T] [LocallyPathConnectedSpace T]
     {P : ℂ → T} (hP : IsCoveringMap P) (hs : Surjective P) {v : X.Face}
-    (hv : SimplyConnectedSpace v.1) {i : Fin N} {s : Bool} (h : X.S i s ⊆ v.1)
-    (hu : ∀ j s', X.S j s' ⊆ v.1 → j = i ∧ s' = s) : PTriv fun t => X.ln i (lg t) :=
+    (hv : SimplyConnectedSpace v.val) {i : Fin N} {s : Bool} (h : X.S i s ⊆ v.val)
+    (hu : ∀ j s', X.S j s' ⊆ v.val → j = i ∧ s' = s) : PTriv fun t => X.ln i (lg t) :=
   by
-  let W := v.1 ∪ X.str i
+  let W := v.val ∪ X.str i
   have hW : IsOpen W := v.isOpen.union (X.str_open i)
-  have hi : v.1 ∩ X.str i = X.S i s :=
+  have hi : v.val ∩ X.str i = X.S i s :=
     by
     refine Subset.antisymm (fun t ht => ?_) (subset_inter h (X.S_str i s))
     obtain ⟨s', h1, h2⟩ := X.face_str v i ht.1 ht.2
@@ -247,7 +247,7 @@ theorem one_side [T2Space T] [LocallyCompactSpace T] [LocallyPathConnectedSpace 
   obtain ⟨e, he⟩ := hs (X.ln i 0)
   obtain ⟨σ, σ1, σ2, -⟩ := lift_on hP (f := id) (U := W) continuousOn_id h0 he
   have Z : Sec P W σ := ⟨hW, hP, σ1, σ2⟩
-  let F := v.1 ∪ range (X.ln i)
+  let F := v.val ∪ range (X.ln i)
   have hF : IsClosed F :=
     by
     refine isClosed_of_closure_subset fun t ht => ?_
@@ -290,12 +290,12 @@ theorem one_side [T2Space T] [LocallyCompactSpace T] [LocallyPathConnectedSpace 
         k.isClosedEmbedding.isProperMap.comp
           (h1.comp ((Homeomorph.refl _).prodCongr lg).isClosedEmbedding.isProperMap)
     · have h2 : (lg z.2 + (z.1 * R : ℝ) * I : ℂ).im = z.1 * R := by simp
-      rcases (mul_nonneg z.1.2.1 hR).eq_or_lt with h1 | h1
+      rcases (mul_nonneg z.1.property.1 hR).eq_or_lt with h1 | h1
       · refine ⟨X.ln i (lg z.2), .inr ⟨_, rfl⟩, ?_⟩
         have h3 := hk (lg z.2)
         rw [comp_apply] at h3
         rw [← h3]; congr 1; rw [← h1]; simp
-      · have h3 : k (lg z.2 + (z.1 * R : ℝ) * I) ∈ σ '' v.1 := by
+      · have h3 : k (lg z.2 + (z.1 * R : ℝ) * I) ∈ σ '' v.val := by
           rw [← hkV]
           exact ⟨_, show 0 < (lg z.2 + (z.1 * R : ℝ) * I : ℂ).im by rw [h2]; exact h1, rfl⟩
         exact image_mono subset_union_left h3
@@ -314,7 +314,7 @@ theorem one_side [T2Space T] [LocallyCompactSpace T] [LocallyPathConnectedSpace 
     rw [h0, zero_mul, ofReal_zero, zero_mul, add_zero, hk, comp_apply];
     exact σ2 _ (hlW ⟨_, rfl⟩)
   · rfl
-  · have h2 : k (lg t + (1 * R : ℝ) * I) ∈ σ '' v.1 := by rw [← hkV]; exact ⟨_, show 0 < (lg t +
+  · have h2 : k (lg t + (1 * R : ℝ) * I) ∈ σ '' v.val := by rw [← hkV]; exact ⟨_, show 0 < (lg t +
       (1 * R : ℝ) * I : ℂ).im by simpa using hR, rfl⟩
     obtain ⟨x, hx, e⟩ := h2
     have h3 : P (k (lg t + (1 * R : ℝ) * I)) = x := by rw [← e]; exact σ2 x (.inl hx)
@@ -327,22 +327,22 @@ theorem one_side [T2Space T] [LocallyCompactSpace T] [LocallyPathConnectedSpace 
 /-- **Faces with two sides.** -/
 theorem two_sides [T2Space T] [LocallyCompactSpace T] [LocallyPathConnectedSpace T]
     {P : ℂ → T} (hP : IsCoveringMap P) (hs : Surjective P) {v : X.Face}
-    (hv : SimplyConnectedSpace v.1) {i j : Fin N} (hij : i ≠ j) {s s' : Bool}
-    (h : X.S i s ⊆ v.1) (h' : X.S j s' ⊆ v.1)
-    (hu : ∀ l s₁, X.S l s₁ ⊆ v.1 → l = i ∧ s₁ = s ∨ l = j ∧ s₁ = s') :
+    (hv : SimplyConnectedSpace v.val) {i j : Fin N} (hij : i ≠ j) {s s' : Bool}
+    (h : X.S i s ⊆ v.val) (h' : X.S j s' ⊆ v.val)
+    (hu : ∀ l s₁, X.S l s₁ ⊆ v.val → l = i ∧ s₁ = s ∨ l = j ∧ s₁ = s') :
     PHom (fun t => X.ln i (lg t)) (fun t => X.ln j (lg t)) ∨
       PHom (fun t => X.ln i (lg t)) ((fun t => X.ln j (lg t)) ∘ rev) :=
   by
-  let W := (v.1 ∪ X.str i) ∪ X.str j
-  have hW₁ : IsOpen (v.1 ∪ X.str i) := v.isOpen.union (X.str_open i)
+  let W := (v.val ∪ X.str i) ∪ X.str j
+  have hW₁ : IsOpen (v.val ∪ X.str i) := v.isOpen.union (X.str_open i)
   have hW : IsOpen W := hW₁.union (X.str_open j)
-  have hi : v.1 ∩ X.str i = X.S i s :=
+  have hi : v.val ∩ X.str i = X.S i s :=
     by
     refine Subset.antisymm (fun t ht => ?_) (subset_inter h (X.S_str i s))
     obtain ⟨s₁, h1, h2⟩ := X.face_str v i ht.1 ht.2
     rcases hu _ _ h1 with ⟨-, h3⟩ | ⟨h3, -⟩
     exacts [h3 ▸ h2, absurd h3 hij]
-  have hj : (v.1 ∪ X.str i) ∩ X.str j = X.S j s' :=
+  have hj : (v.val ∪ X.str i) ∩ X.str j = X.S j s' :=
     by
     refine
       Subset.antisymm (fun t ht => ?_)
@@ -358,7 +358,7 @@ theorem two_sides [T2Space T] [LocallyCompactSpace T] [LocallyPathConnectedSpace
   obtain ⟨e, he⟩ := hs (X.ln i 0)
   obtain ⟨σ, σ1, σ2, -⟩ := lift_on hP (f := id) (U := W) continuousOn_id h0 he
   have Z : Sec P W σ := ⟨hW, hP, σ1, σ2⟩
-  let F := v.1 ∪ (range (X.ln i) ∪ range (X.ln j))
+  let F := v.val ∪ (range (X.ln i) ∪ range (X.ln j))
   have hF : IsClosed F :=
     by
     refine isClosed_of_closure_subset fun t ht => ?_
@@ -370,19 +370,19 @@ theorem two_sides [T2Space T] [LocallyCompactSpace T] [LocallyPathConnectedSpace
       · rcases hu _ _ h1 with ⟨rfl, -⟩ | ⟨rfl, -⟩
         exacts [.inr (.inl ⟨x, rfl⟩), .inr (.inr ⟨x, rfl⟩)]
     · exact .inr ht
-  have hvW : v.1 ⊆ W := subset_union_left.trans subset_union_left
+  have hvW : v.val ⊆ W := subset_union_left.trans subset_union_left
   have hlW : range (X.ln i) ⊆ W := by rintro _ ⟨x, rfl⟩; exact .inl (.inr (X.ln_str i x))
   have hlW' : range (X.ln j) ⊆ W := by rintro _ ⟨x, rfl⟩; exact .inr (X.ln_str j x)
   have hFW : F ⊆ W := union_subset hvW (union_subset hlW hlW')
   have hinj : InjOn σ W := fun x hx y hy e => by rw [← Z.sec x hx, ← Z.sec y hy, e]
-  have hoff : ∀ {l : Fin N}, range (X.ln l) ⊆ W → ∀ x, (σ ∘ X.ln l) x ∉ σ '' v.1 :=
+  have hoff : ∀ {l : Fin N}, range (X.ln l) ⊆ W → ∀ x, (σ ∘ X.ln l) x ∉ σ '' v.val :=
     fun {l} hl x => by
     rintro ⟨y, hy, e⟩
     rw [hinj (hvW hy) (hl ⟨x, rfl⟩) e] at hy
     exact v.sub hy (X.ln_L l x)
   have hcl :
     ∀ {l : Fin N} {s₁},
-      range (X.ln l) ⊆ W → X.S l s₁ ⊆ v.1 → ∀ x, (σ ∘ X.ln l) x ∈ closure (σ '' v.1) :=
+      range (X.ln l) ⊆ W → X.S l s₁ ⊆ v.val → ∀ x, (σ ∘ X.ln l) x ∈ closure (σ '' v.val) :=
     fun {l s₁} hl h1 x => ((σ1 _ (hl ⟨x, rfl⟩)).mono hvW).mem_closure_image (X.ln_cl h1 x)
   obtain ⟨x₀, y₀, ε, G, hε, h1, h2, h3, h4⟩ :=
     between (Z.line (X.ln_emb i) hlW) (Z.line (X.ln_emb j) hlW')

@@ -250,7 +250,7 @@ theorem cyc_inertia_surjective (u : ℤ_[p]ˣ) :
   have hc (n : ℕ) : IsClosed (s n) :=
     isClosed_eq (Units.continuous_val.comp
       ((continuous_modCyc _).comp
-        ((continuous_resQ i).comp continuous_subtype_val))) continuous_const
+        ((continuous_resQ i).comp continuous_subtypeVal))) continuous_const
   have hd (n : ℕ) : s (n + 1) ⊆ s n := by
     intro g hg
     simp only [s, Set.mem_ofPred] at hg ⊢
@@ -284,7 +284,7 @@ theorem isOpenMap_cycQ : IsOpenMap (cycQ p) :=
 
 theorem isOpenMap_cyc_inertia : IsOpenMap (fun g : inertia p => cyc p g) := by
   refine cyclo_isOpen (f := (cyc p).comp (inertia p).subtype)
-    ((continuous_cyc p).comp continuous_subtype_val) fun u => ?_
+    ((continuous_cyc p).comp continuous_subtypeVal) fun u => ?_
   obtain ⟨g, hg, he⟩ := cyc_inertia_surjective p u
   exact ⟨⟨g, hg⟩, he⟩
 

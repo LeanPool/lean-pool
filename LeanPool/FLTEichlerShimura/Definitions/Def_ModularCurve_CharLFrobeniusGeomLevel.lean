@@ -219,7 +219,7 @@ theorem exists_frobeniusGeomLevel_eq_iff (x : modularFunctionFieldC K N) :
   constructor
   · rintro ⟨y, rfl⟩
     rw [frobeniusGeomLevel_apply_coe]
-    exact ⟨(y : LaurentSeries K), y.2, rfl⟩
+    exact ⟨(y : LaurentSeries K), y.property, rfl⟩
   · rintro ⟨y, hy, hyx⟩
     refine ⟨⟨y, hy⟩, Subtype.ext ?_⟩
     rw [frobeniusGeomLevel_apply_coe]
@@ -266,7 +266,7 @@ theorem exists_frobeniusGeomLevel_eq_pow (x : modularFunctionFieldC K N) :
     ∃ y, frobeniusGeomLevel K N data hKr y = x ^ ℓ := by
   rw [exists_frobeniusGeomLevel_eq_iff]
   change (x : LaurentSeries K) ^ ℓ ∈ frobeniusGeomLevelImage K N (ℓ := ℓ)
-  exact pow_mem_frobeniusGeomLevelImage K N data hKr x.2
+  exact pow_mem_frobeniusGeomLevelImage K N data hKr x.property
 
 theorem _root_.ValuationSubring.mem_of_pow_mem' {F : Type*} [Field F]
     (A : ValuationSubring F) {x : F} {n : ℕ} (hn : n ≠ 0) (h : x ^ n ∈ A) : x ∈ A := by
@@ -314,7 +314,7 @@ theorem frobImageIsIntegral :
   let := frobImageAlgebra K N data hKr
   refine ⟨fun x => ?_⟩
   refine ⟨Polynomial.X ^ ℓ - Polynomial.C
-    ⟨(x : LaurentSeries K) ^ ℓ, pow_mem_frobeniusGeomLevelImage K N data hKr x.2⟩,
+    ⟨(x : LaurentSeries K) ^ ℓ, pow_mem_frobeniusGeomLevelImage K N data hKr x.property⟩,
     Polynomial.monic_X_pow_sub_C _ (Fact.out : ℓ.Prime).pos.ne', ?_⟩
   rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C, sub_eq_zero]
   exact Subtype.ext rfl
@@ -536,7 +536,7 @@ theorem exists_pow_eq_frobeniusGeomLevel (hperf : ∀ c : K, ∃ d : K, d ^ ℓ 
       refine ⟨w₁ * w₂, mul_mem hw₁ hw₂, ?_⟩
       rw [show qExpand K ℓ (y * z) = qExpandAlgC K ℓ (y * z) from rfl, map_mul,
         qExpandAlgC_apply, qExpandAlgC_apply, he₁, he₂, mul_pow]
-  obtain ⟨w, hw, he⟩ := key (y : LaurentSeries K) y.2
+  obtain ⟨w, hw, he⟩ := key (y : LaurentSeries K) y.property
   refine ⟨⟨w, hw⟩, Subtype.ext ?_⟩
   rw [frobeniusGeomLevel_apply_coe]
   push_cast
@@ -936,8 +936,8 @@ theorem frobeniusPullbackGeomLevel_apply
   induction D using Finsupp.induction with
   | zero => simp
   | single_add v n D _ _ ih =>
-    rw [map_add, Finsupp.add_apply, ih, frobeniusPullbackGeomLevel_single,
-      Finsupp.add_apply, add_mul]
+    rw [map_add, add_apply, ih, frobeniusPullbackGeomLevel_single,
+      add_apply, add_mul]
     congr 1
     by_cases hvw : v = frobOnPlacesGeomLevel K N data hKr w
     · subst hvw
@@ -994,7 +994,7 @@ theorem isPrincipal_heckeFibreGeomLevel'
   have key : heckeFibreGeomLevel K N data hKr D
       = frobeniusPushforwardGeomLevel K N data hKr D
         + frobeniusPullbackGeomLevel K N data hKr D := rfl
-  rw [key, Finsupp.add_apply, hDg v, hDh v, v.ord_mul hg hh]
+  rw [key, add_apply, hDg v, hDh v, v.ord_mul hg hh]
 
 end Principal
 
@@ -1087,7 +1087,7 @@ def frobeniusPushforwardGeomLevelDegZero :
       →+ Divisor.degZero (K := K) (F := modularFunctionFieldC K N) :=
   ((frobeniusPushforwardGeomLevel K N data hKr).domRestrict
     (Divisor.degZero (K := K) (F := modularFunctionFieldC K N))).codRestrict _
-    (fun D => frobeniusPushforwardGeomLevel_mem_degZero K N data hKr hdeg1 D.2)
+    (fun D => frobeniusPushforwardGeomLevel_mem_degZero K N data hKr hdeg1 D.property)
 
 @[simp]
 theorem coe_frobeniusPushforwardGeomLevelDegZero
@@ -1105,7 +1105,7 @@ def frobeniusPullbackGeomLevelDegZero :
       →+ Divisor.degZero (K := K) (F := modularFunctionFieldC K N) :=
   ((frobeniusPullbackGeomLevel K N data hKr).domRestrict
     (Divisor.degZero (K := K) (F := modularFunctionFieldC K N))).codRestrict _
-    (fun D => frobeniusPullbackGeomLevel_mem_degZero K N data hKr hdeg1 D.2)
+    (fun D => frobeniusPullbackGeomLevel_mem_degZero K N data hKr hdeg1 D.property)
 
 @[simp]
 theorem coe_frobeniusPullbackGeomLevelDegZero
@@ -1122,7 +1122,7 @@ def heckeFibreGeomLevelDegZero :
       →+ Divisor.degZero (K := K) (F := modularFunctionFieldC K N) :=
   ((heckeFibreGeomLevel K N data hKr).domRestrict
     (Divisor.degZero (K := K) (F := modularFunctionFieldC K N))).codRestrict _
-    (fun D => heckeFibreGeomLevel_mem_degZero K N data hKr hdeg1 D.2)
+    (fun D => heckeFibreGeomLevel_mem_degZero K N data hKr hdeg1 D.property)
 
 @[simp]
 theorem coe_heckeFibreGeomLevelDegZero

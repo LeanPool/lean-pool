@@ -100,7 +100,7 @@ theorem accelerationPath_neg (f : C(Icc (0 : ℝ) T, CylinderL2 P E)) (t : Icc (
     (adjoint (𝕜 := ℝ) (E := CylinderL2 P U) (F := CylinderL2 P E) (D.frame P t)
       (-f t-(2 : ℝ) • D.frameDerivative P t
         (D.velocityPath P (pathLp T D.time_pos.le (-f)) t))) = _
-  simp only [hn, map_neg, ContinuousMap.neg_apply, smul_neg, ← neg_sub']
+  simp only [hn, map_neg, neg_apply, smul_neg, ← neg_sub']
   rfl
 
 theorem velocityPath_odd (f : C(Icc (0 : ℝ) T, CylinderL2 P E))
@@ -114,7 +114,7 @@ theorem velocityPath_odd (f : C(Icc (0 : ℝ) T, CylinderL2 P E))
     (congrArg (fun g => D.velocityPath P (pathLp T D.time_pos.le g) t) he).trans <|
     (congrArg (fun g => D.velocityPath P g t) hn).trans <|
     (congrArg (fun F : C(Icc (0 : ℝ) T, CylinderL2 P U) => F t)
-      ((D.velocityPath P).map_neg _)).trans (ContinuousMap.neg_apply _ _)
+      ((D.velocityPath P).map_neg _)).trans (neg_apply _ _)
 
 theorem accelerationPath_odd (f : C(Icc (0 : ℝ) T, CylinderL2 P E))
     (hf : ∀ t, reflection (V := E) P (f t) = -f t) (t : Icc (0 : ℝ) T) :

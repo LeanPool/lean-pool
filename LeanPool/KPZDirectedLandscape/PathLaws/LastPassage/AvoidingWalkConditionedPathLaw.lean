@@ -150,7 +150,7 @@ theorem avoidingWalkCarrier_nonempty_of_path_acceptance
     simp [hempty] at hpos
   -- The checked mesh-to-path equivalence turns this word into a carrier member.
   rw [avoidingWalkCarrier_eq_endpoint_inter_path_preimage T hT n m wall l r p hp]
-  exact Set.nonempty_iff_ne_empty.mpr hne
+  exact Set.ne_empty_iff_nonempty.mp hne
 
 end PathLaws.DL
 

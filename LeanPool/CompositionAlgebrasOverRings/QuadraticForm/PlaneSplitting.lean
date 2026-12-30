@@ -143,7 +143,7 @@ theorem comp_planeEquiv :
     (Q.comp (planeSubmodule (R := R) u v).subtype).comp h.planeEquiv.toLinearMap =
       QuadraticForm.plane R := by
   refine QuadraticMap.ext fun x ↦ ?_
-  rw [QuadraticMap.comp_apply, QuadraticMap.comp_apply, LinearEquiv.coe_coe,
+  rw [QuadraticMap.comp_apply, QuadraticMap.comp_apply, LinearEquiv.coe_toLinearMap,
     Submodule.subtype_apply, planeEquiv_coe]
   exact h.apply_planeEmbedding x
 

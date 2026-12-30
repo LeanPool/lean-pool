@@ -249,10 +249,11 @@ theorem eLpNorm_le_of_mem_H01_of_isBounded (hΩm : MeasurableSet Ω)
   eLpNorm_le_of_mem_H01_of_forall_testFn
     (fun h => eLpNorm_testGraph_le_of_isBounded hΩm hΩb hd hq h) hU
 
-/-- An element of `H₀¹(Ω)` is `L^q(Ω)` at any exponent the estimate reaches. -/
+/-- The homogeneous `L^q` seminorm of an element of `H₀¹(Ω)` is finite at any exponent the
+estimate reaches, including `q = 0` on an unbounded domain. -/
 theorem memLp_of_mem_H01 {q : ℝ≥0∞} {C : ℝ≥0} {U : H1amb Ω}
     (hbound : eLpNorm (U 0) q (volume.restrict Ω) ≤ C * ∑ i : Fin d, ‖U i.succ‖ₑ) :
-    MemLp (U 0) q (volume.restrict Ω) := by
+    eLpNorm (U 0) q (volume.restrict Ω) < ∞ := by
   refine lt_of_le_of_lt hbound ?_
   refine ENNReal.mul_lt_top ENNReal.coe_lt_top ?_
   refine ENNReal.sum_lt_top.mpr (fun i _ => ?_)
@@ -264,6 +265,13 @@ theorem memLp_of_mem_H01 {q : ℝ≥0∞} {C : ℝ≥0} {U : H1amb Ω}
 section Bundled
 
 variable {q : ℝ≥0∞} [Fact (1 ≤ q)] {C : ℝ≥0}
+
+/-- For `1 ≤ q`, a Sobolev bound gives membership in `L^q(Ω)`. -/
+lemma memLp_of_sobolev_bound {U : H1amb Ω}
+    (hbound : eLpNorm (U 0) q (volume.restrict Ω) ≤ C * ∑ i : Fin d, ‖U i.succ‖ₑ) :
+    MemLp (U 0) q (volume.restrict Ω) := by
+  rw [memLp_iff, inhmgELpNorm_eq_eLpNorm (Fact.out : 1 ≤ q)]
+  exact memLp_of_mem_H01 hbound
 
 /-- The sum of the gradient coordinates of an element of `H₀¹(Ω)`, bounded through the ambient
 norm one coordinate at a time. -/
@@ -290,27 +298,29 @@ def sobolevEmbL (hbound : ∀ U : H1amb Ω, U ∈ H01 Ω →
       eLpNorm (U 0) q (volume.restrict Ω) ≤ C * ∑ i : Fin d, ‖U i.succ‖ₑ) :
     H01 Ω →L[ℝ] Lp ℝ q (volume.restrict Ω) :=
   LinearMap.mkContinuous
-    { toFun := fun U => (memLp_of_mem_H01 (hbound (U : H1amb Ω) U.2)).toLp ((U : H1amb Ω) 0)
+    { toFun := fun U =>
+        (memLp_of_sobolev_bound (hbound (U : H1amb Ω) U.property)).toLp ((U : H1amb Ω) 0)
       map_add' := fun U V => by
-        rw [MemLp.toLp_congr _ ((memLp_of_mem_H01 (hbound (U : H1amb Ω) U.2)).add
-              (memLp_of_mem_H01 (hbound (V : H1amb Ω) V.2)))
+        rw [MemLp.toLp_congr _ ((memLp_of_sobolev_bound (hbound (U : H1amb Ω) U.property)).add
+              (memLp_of_sobolev_bound (hbound (V : H1amb Ω) V.property)))
             (show ⇑(((U + V : H01 Ω) : H1amb Ω) 0)
               =ᵐ[volume.restrict Ω] ⇑((U : H1amb Ω) 0) + ⇑((V : H1amb Ω) 0) from
               Lp.coeFn_add _ _),
           MemLp.toLp_add]
       map_smul' := fun c U => by
-        rw [MemLp.toLp_congr _ ((memLp_of_mem_H01 (hbound (U : H1amb Ω) U.2)).const_smul c)
+        rw [MemLp.toLp_congr _
+            ((memLp_of_sobolev_bound (hbound (U : H1amb Ω) U.property)).const_smul c)
             (show ⇑(((c • U : H01 Ω) : H1amb Ω) 0)
               =ᵐ[volume.restrict Ω] c • ⇑((U : H1amb Ω) 0) from Lp.coeFn_smul _ _),
           MemLp.toLp_const_smul]
         rfl }
     (C * d) (fun U => by
-      change ‖(memLp_of_mem_H01 (hbound (U : H1amb Ω) U.2)).toLp ((U : H1amb Ω) 0)‖
+      change ‖(memLp_of_sobolev_bound (hbound (U : H1amb Ω) U.property)).toLp ((U : H1amb Ω) 0)‖
           ≤ (C * d) * ‖U‖
       rw [Lp.norm_toLp]
       refine ENNReal.toReal_le_of_le_ofReal (by positivity) ?_
       calc eLpNorm ((U : H1amb Ω) 0) q (volume.restrict Ω)
-          ≤ C * ∑ i : Fin d, ‖(U : H1amb Ω) i.succ‖ₑ := hbound (U : H1amb Ω) U.2
+          ≤ C * ∑ i : Fin d, ‖(U : H1amb Ω) i.succ‖ₑ := hbound (U : H1amb Ω) U.property
         _ ≤ (C : ℝ≥0∞) * ENNReal.ofReal (d * ‖U‖) := by
             gcongr
             exact sum_enorm_succ_le U
@@ -321,7 +331,7 @@ def sobolevEmbL (hbound : ∀ U : H1amb Ω, U ∈ H01 Ω →
     (hbound : ∀ U : H1amb Ω, U ∈ H01 Ω →
       eLpNorm (U 0) q (volume.restrict Ω) ≤ C * ∑ i : Fin d, ‖U i.succ‖ₑ) (U : H01 Ω) :
     ⇑(sobolevEmbL hbound U) =ᵐ[volume.restrict Ω] ⇑((U : H1amb Ω) 0) :=
-  MemLp.coeFn_toLp (memLp_of_mem_H01 (hbound (U : H1amb Ω) U.2))
+  MemLp.coeFn_toLp (memLp_of_sobolev_bound (hbound (U : H1amb Ω) U.property))
 
 /-- The embedding is bounded by the gradient coordinates alone, with no Poincaré inequality and
 no bound on the domain. -/
@@ -329,11 +339,11 @@ theorem norm_sobolevEmbL_le
     (hbound : ∀ U : H1amb Ω, U ∈ H01 Ω →
       eLpNorm (U 0) q (volume.restrict Ω) ≤ C * ∑ i : Fin d, ‖U i.succ‖ₑ) (U : H01 Ω) :
     ‖sobolevEmbL hbound U‖ ≤ C * ∑ i : Fin d, ‖(U : H1amb Ω) i.succ‖ := by
-  change ‖(memLp_of_mem_H01 (hbound (U : H1amb Ω) U.2)).toLp ((U : H1amb Ω) 0)‖
+  change ‖(memLp_of_sobolev_bound (hbound (U : H1amb Ω) U.property)).toLp ((U : H1amb Ω) 0)‖
       ≤ C * ∑ i : Fin d, ‖(U : H1amb Ω) i.succ‖
   rw [Lp.norm_toLp]
   refine ENNReal.toReal_le_of_le_ofReal (by positivity) ?_
-  refine (hbound (U : H1amb Ω) U.2).trans_eq ?_
+  refine (hbound (U : H1amb Ω) U.property).trans_eq ?_
   calc (C : ℝ≥0∞) * ∑ i : Fin d, ‖(U : H1amb Ω) i.succ‖ₑ
       = ENNReal.ofReal (C : ℝ)
           * ENNReal.ofReal (∑ i : Fin d, ‖(U : H1amb Ω) i.succ‖) := by

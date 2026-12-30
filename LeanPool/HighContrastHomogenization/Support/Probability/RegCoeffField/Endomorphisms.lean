@@ -112,7 +112,7 @@ theorem measurePreserving_matVecMul (R : Mat d) (hR : IsSignedPermutationMatrix 
   refine ⟨(continuous_matVecMul R).measurable, ?_⟩
   have hscale : ENNReal.ofReal |(Matrix.det R)⁻¹| = 1 := by
     rw [abs_inv, hR.abs_det_eq_one]; norm_num
-  change Measure.map (Matrix.toLin' R) volume = volume
+  change Measure.map (Matrix.mulVecLin R) volume = volume
   rw [Real.map_matrix_volume_pi_eq_smul_volume_pi hR.det_ne_zero, hscale, one_smul]
 
 /-! ## Translation -/

@@ -86,7 +86,8 @@ theorem singlePolarMap_eq_singleCoeffMap (i : Fin 8) :
   change c * (if s.vars ⊆ ∅ then 1 else 0) +
       c * (if s.vars ⊆ {i} then 1 else 0) =
         (MonoidAlgebra.single s c : ANF 8).coeff ⟨{i}⟩
-  rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
+  simp only [MonoidAlgebra.coeff_single, Finsupp.single_apply,
+    eq_comm (a := Monomial.mk {i}) (b := s)]
   have hid := subset_single_polar_identity s.vars i
   have heq : s = ⟨{i}⟩ ↔ s.vars = {i} := by
     constructor

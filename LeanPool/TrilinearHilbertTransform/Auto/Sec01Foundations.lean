@@ -175,7 +175,7 @@ open scoped ComplexConjugate FourierTransform
 noncomputable def fourierWave (ξ x : ℝ) : ℂ := Real.fourierChar (ξ * x)
 
 theorem fourierWave_continuous (ξ : ℝ) : Continuous (fourierWave ξ) :=
-  continuous_subtype_val.comp
+  continuous_subtypeVal.comp
     (Real.continuous_fourierChar.comp (continuous_const.mul continuous_id))
 
 theorem norm_fourierWave (ξ x : ℝ) : ‖fourierWave ξ x‖ = 1 := Circle.norm_coe _

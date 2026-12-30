@@ -57,8 +57,8 @@ theorem cast_half_add (m : ℤ) (S : ℕ) : ((m + ((S / 2 : ℕ) : ℤ) : ℤ) :
 /-- The clock errors of a canonical crossing at the nominal parameters. -/
 theorem crossingData_clocks (hex : ExactShifts g n) {π : RoadPair P g n} {i j : ℤ}
     {w : World π.U (Bool × ℤ)} {a b : ℤ} (h : CrossingData π i j w a b) :
-    |(copyWalk π (gridRoad g n 0 (false, j)) w).1.2 a - (i : ℝ)| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-      |(copyWalk π (gridRoad g n 0 (true, i)) w).1.2 b - (j : ℝ)| ≤ 6 * ((g.s : ℝ) / 1000) := by
+    |(copyWalk π (gridRoad g n 0 (false, j)) w).val.2 a - (i : ℝ)| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+      |(copyWalk π (gridRoad g n 0 (true, i)) w).val.2 b - (j : ℝ)| ≤ 6 * ((g.s : ℝ) / 1000) := by
   obtain ⟨-, -, hA, hB⟩ := h
   rw [copyParameterAt_A_eq g n i j (hex.1 j)] at hA
   rw [copyParameterAt_B_eq g n i j (hex.2 i)] at hB
@@ -68,14 +68,14 @@ theorem southWestCorner_eq {π : RoadPair P g n} {S : ℕ} {z : ℤ × ℤ} {w :
   : ℤ}
     (h : CrossingData π (z.1 - ((S / 2 : ℕ) : ℤ)) (z.2 - ((S / 2 : ℕ) : ℤ)) w a b) :
     southWestCorner π S z w =
-      some ((copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) w).1.1 a) := by
+      some ((copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) w).val.1 a) := by
   simp only [southWestCorner, gridCrossingVertex, h.1, Option.map_some]
 
 theorem northEastCorner_eq {π : RoadPair P g n} {S : ℕ} {z : ℤ × ℤ} {w : World π.U (Bool × ℤ)} {a b
   : ℤ}
     (h : CrossingData π (z.1 + ((S / 2 : ℕ) : ℤ)) (z.2 + ((S / 2 : ℕ) : ℤ)) w a b) :
     northEastCorner π S z w =
-      some ((copyWalk π (gridRoad g n 0 (false, z.2 + ((S / 2 : ℕ) : ℤ))) w).1.1 a) := by
+      some ((copyWalk π (gridRoad g n 0 (false, z.2 + ((S / 2 : ℕ) : ℤ))) w).val.1 a) := by
   simp only [northEastCorner, gridCrossingVertex, h.1, Option.map_some]
 
 theorem gridCrossing_of {π : RoadPair P g n} {i j : ℤ} {w : World π.U (Bool × ℤ)} {a b : ℤ}
@@ -136,10 +136,11 @@ theorem entry_side (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : E
     (hT : ∀ ℓ : Bool × ℤ, Tracks π w ℓ) (hX : ∀ i j : ℤ, ∃ a b : ℤ, CrossingData π i j w a b)
     (S K : ℕ) (hKS : 3 * K + 10 ≤ S / 2) (z : ℤ × ℤ) (ℓ : Bool × ℤ) (a : ℤ) (x₀ : ℝ)
     (hτ : |(ℓ.2 : ℝ) - (transverse ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1)
-    (hca : |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 a - (longitudinal ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1)
-    (hx₀ : |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) w).1.2 a| ≤ 3)
+    (hca : |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 a - (longitudinal ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1)
+    (hx₀ : |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) w).val.2 a|
+        ≤ 3)
     {pv : ℤ × ℤ} (hpv : southWestCorner π S z w = some pv) :
-    ∃ (e : ℤ) (γ : grid.Walk pv ((copyWalk π (gridRoad g n 0 ℓ) w).1.1 a)),
+    ∃ (e : ℤ) (γ : grid.Walk pv ((copyWalk π (gridRoad g n 0 ℓ) w).val.1 a)),
       (∀ d ∈ γ.darts, d.fst ∈ boxVertices g n S z ∧ d.snd ∈ boxVertices g n S z) ∧
       walkExcess f.h n w.1 γ = entryTerm π S z ℓ w + gaugeAt π (gridRoad g n 0 ℓ) w (e : ℝ) +
           signedExcess f.h n w.1 (copyWalk π (gridRoad g n 0 ℓ) w) (e : ℝ) (a : ℝ) ∧
@@ -158,7 +159,7 @@ theorem entry_side (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : E
     obtain ⟨a₁, b₁, h1⟩ := hX (z.1 - ((S / 2 : ℕ) : ℤ)) j
     have c1 := crossingData_clocks hex h1
     simp only [cast_half_sub] at c1
-    have hpvb : (copyWalk π (gridRoad g n 0 (true, z.1 - ((S / 2 : ℕ) : ℤ))) w).1.1 b₀ = pv := by
+    have hpvb : (copyWalk π (gridRoad g n 0 (true, z.1 - ((S / 2 : ℕ) : ℤ))) w).val.1 b₀ = pv := by
       rw [hpv', h0.2.1]
     obtain ⟨hk, hm, γ, hγ, hexc⟩ := entry_piece π w hex S K hKS z (false, j) (hT _) (hT _) hτ (kp :=
     b₀)
@@ -188,7 +189,7 @@ theorem entry_side (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : E
     obtain ⟨a₁, b₁, h1⟩ := hX j (z.2 - ((S / 2 : ℕ) : ℤ))
     have c1 := crossingData_clocks hex h1
     simp only [cast_half_sub] at c1
-    have hpva : (copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) w).1.1 a₀ = pv :=
+    have hpva : (copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) w).val.1 a₀ = pv :=
     hpv'.symm
     obtain ⟨hk, hm, γ, hγ, hexc⟩ := entry_piece π w hex S K hKS z (true, j) (hT _) (hT _) hτ (kp :=
     a₀)
@@ -223,10 +224,11 @@ theorem exit_side (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : Ex
     (hT : ∀ ℓ : Bool × ℤ, Tracks π w ℓ) (hX : ∀ i j : ℤ, ∃ a b : ℤ, CrossingData π i j w a b)
     (S K : ℕ) (hKS : 3 * K + 10 ≤ S / 2) (z : ℤ × ℤ) (ℓ : Bool × ℤ) (a : ℤ) (y₀ : ℝ)
     (hτ : |(ℓ.2 : ℝ) - (transverse ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1)
-    (hca : |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 a - (longitudinal ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1)
-    (hy₀ : |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ) w).1.2 a| ≤ 3)
+    (hca : |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 a - (longitudinal ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1)
+    (hy₀ : |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ) w).val.2 a|
+        ≤ 3)
     {qv : ℤ × ℤ} (hqv : northEastCorner π S z w = some qv) :
-    ∃ (e : ℤ) (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) w).1.1 a) qv),
+    ∃ (e : ℤ) (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) w).val.1 a) qv),
       (∀ d ∈ γ.darts, d.fst ∈ boxVertices g n S z ∧ d.snd ∈ boxVertices g n S z) ∧
       walkExcess f.h n w.1 γ = exitTerm π S z ℓ w - gaugeAt π (gridRoad g n 0 ℓ) w (e : ℝ) +
           signedExcess f.h n w.1 (copyWalk π (gridRoad g n 0 ℓ) w) (a : ℝ) (e : ℝ) ∧
@@ -245,7 +247,7 @@ theorem exit_side (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : Ex
     obtain ⟨a₁, b₁, h1⟩ := hX (z.1 + ((S / 2 : ℕ) : ℤ)) j
     have c1 := crossingData_clocks hex h1
     simp only [cast_half_add] at c1
-    have hqvb : (copyWalk π (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))) w).1.1 b₀ = qv := by
+    have hqvb : (copyWalk π (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))) w).val.1 b₀ = qv := by
       rw [hqv', h0.2.1]
     obtain ⟨hm, hk, γ, hγ, hexc⟩ := exit_piece π w hex S K hKS z (false, j) (hT _) (hT _) hτ (a :=
     a)

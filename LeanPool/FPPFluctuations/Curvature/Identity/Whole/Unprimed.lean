@@ -82,7 +82,7 @@ theorem whole_unprimed_holdsWOP_of_inputs
     (h_strictConvex_timeConstant_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-         StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+         StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_tangent_secondDiff_scaleR_powers_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -112,29 +112,29 @@ theorem whole_unprimed_holdsWOP_of_inputs
     (hζ : 0 < ζ) (hζ' : ζ < 1 / 100) :
        ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
       HoldsWOP P (fun q : {q : ℕ × ℝ × ℝ // 2 ≤ q.1 ∧ |q.2.1| ≤ 1 ∧
-          |q.2.2 - q.2.1| ≤ C₀ * scaleU μ ((q.1 : ℝ) ^ 20) q.2.1} => q.1.1 ^ 20) fun q =>
+          |q.2.2 - q.2.1| ≤ C₀ * scaleU μ ((q.1 : ℝ) ^ 20) q.2.1} => q.val.1 ^ 20) fun q =>
         {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
-          (b * (q.1.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.1.1 * (q.1.1 ^ 19) →
-          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 3 →
-          ∀ s₀ : ℝ, ((q.1.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.1.1 ^ 19) →
-          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-              (cutSite ((q.1.1 ^ 19)) b w)), IsLayeredWalk ((q.1.1 ^ 19)) a b π →
-            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-                (cutSite ((q.1.1 ^ 19)) b w')), IsLayeredWalk ((q.1.1 ^ 19)) a b π' →
-              reducedCost μ q.1.2.2 (deriv (slopeCost μ) q.1.2.2) ω π ≤
-                reducedCost μ q.1.2.2 (deriv (slopeCost μ) q.1.2.2) ω π' +
-                  Real.log ((q.1.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.1.2.2) →
+          (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+          ∀ s₀ : ℝ, ((q.val.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.val.1 ^ 19) →
+          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+              (cutSite ((q.val.1 ^ 19)) b w)), IsLayeredWalk ((q.val.1 ^ 19)) a b π →
+            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+                (cutSite ((q.val.1 ^ 19)) b w')), IsLayeredWalk ((q.val.1 ^ 19)) a b π' →
+              reducedCost μ q.val.2.2 (deriv (slopeCost μ) q.val.2.2) ω π ≤
+                reducedCost μ q.val.2.2 (deriv (slopeCost μ) q.val.2.2) ω π' +
+                  Real.log ((q.val.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.val.2.2) →
             ∀ i j : ℕ, i ≤ j → j ≤ π.length →
-              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
-              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
+              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
               s₀ ≤ ((π.getVert j).1 - (π.getVert i).1 : ℤ) →
-              (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) ≤ q.1.1 ^ 20 →
-                |lineOffset q.1.2.1 0 (π.getVert j - π.getVert i)| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2.1 ∧
-                |segmentReduced μ q.1.2.1 ω π i j| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2.1} := by
+              (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) ≤ q.val.1 ^ 20 →
+                |lineOffset q.val.2.1 0 (π.getVert j - π.getVert i)| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2.1 ∧
+                |segmentReduced μ q.val.2.1 ω π i j| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2.1} := by
   obtain ⟨_, p, _, _, c, C, u₀, _, _, _, _, _, hc, hC, hu₀, hpower⟩ :=
     h_tangent_secondDiff_scaleR_powers_of_useful F hU P hP μ hμ
   obtain ⟨_, _, _, _, _, _, _, _, _, _, hprofile⟩ :=
@@ -160,30 +160,31 @@ theorem whole_unprimed_holdsWOP_of_inputs
   let k₀ := ⌈R⌉₊
   let Q := {q : ℕ × ℝ × ℝ // 2 ≤ q.1 ∧ |q.2.1| ≤ 1 ∧
     |q.2.2 - q.2.1| ≤ C₀ * scaleU μ ((q.1 : ℝ) ^ 20) q.2.1}
-  have hwidth (q : Q) : (1 : ℝ) ≤ (q.1.1 : ℝ) ^ 19 :=
-    one_le_pow₀ (by exact_mod_cast (show 1 ≤ q.1.1 by have := q.2.1; omega))
-  have hsmall (q : Q) (hq : k₀ ≤ q.1.1) (s : ℝ) (hs : (q.1.1 : ℝ) ^ 19 ≤ s) :
-      (C₀ + 1) * scaleU μ s q.1.2.1 ≤ min u₀ (1 / 8) := by
+  have hwidth (q : Q) : (1 : ℝ) ≤ (q.val.1 : ℝ) ^ 19 :=
+    one_le_pow₀ (by exact_mod_cast (show 1 ≤ q.val.1 by have := q.property.1; omega))
+  have hsmall (q : Q) (hq : k₀ ≤ q.val.1) (s : ℝ) (hs : (q.val.1 : ℝ) ^ 19 ≤ s) :
+      (C₀ + 1) * scaleU μ s q.val.2.1 ≤ min u₀ (1 / 8) := by
     have hlen : R ≤ s := by
-      have hk : q.1.1 ≤ q.1.1 ^ 19 := Nat.le_self_pow (by decide) _
-      have hRk : R ≤ (q.1.1 : ℝ) := (Nat.le_ceil R).trans (by exact_mod_cast hq)
-      exact hRk.trans ((show (q.1.1 : ℝ) ≤ (q.1.1 : ℝ) ^ 19 by exact_mod_cast hk).trans hs)
-    have ht := q.2.2.1.trans (by norm_num : (1 : ℝ) ≤ 5 / 4)
+      have hk : q.val.1 ≤ q.val.1 ^ 19 := Nat.le_self_pow (by decide) _
+      have hRk : R ≤ (q.val.1 : ℝ) := (Nat.le_ceil R).trans (by exact_mod_cast hq)
+      exact hRk.trans ((show (q.val.1 : ℝ) ≤ (q.val.1 : ℝ) ^ 19 by exact_mod_cast hk).trans hs)
+    have ht := q.property.2.1.trans (by norm_num : (1 : ℝ) ≤ 5 / 4)
     refine (mul_le_mul_of_nonneg_left ((hscale _ ht).2 s ((hwidth q).trans hs))
       (by positivity)).trans ?_
     rw [← mul_assoc]
     exact hR s hlen
-  have hclose (q : Q) (s : ℝ) (hs : 0 < s) (hsn : s ≤ (q.1.1 : ℝ) ^ 20) :
-      |q.1.2.2 - q.1.2.1| ≤ C₀ * scaleU μ s q.1.2.1 :=
-    q.2.2.2.trans (mul_le_mul_of_nonneg_left (whole_scaleU_antitone μ hs hsn _) hC₀.le)
-  have htilt (q : Q) (hq : k₀ ≤ q.1.1) : |q.1.2.2| ≤ 5 / 4 := by
-    have hn : (q.1.1 : ℝ) ^ 19 ≤ (q.1.1 : ℝ) ^ 20 :=
-      pow_le_pow_right₀ (by exact_mod_cast (show 1 ≤ q.1.1 by have := q.2.1; omega)) (by decide)
+  have hclose (q : Q) (s : ℝ) (hs : 0 < s) (hsn : s ≤ (q.val.1 : ℝ) ^ 20) :
+      |q.val.2.2 - q.val.2.1| ≤ C₀ * scaleU μ s q.val.2.1 :=
+    q.property.2.2.trans (mul_le_mul_of_nonneg_left (whole_scaleU_antitone μ hs hsn _) hC₀.le)
+  have htilt (q : Q) (hq : k₀ ≤ q.val.1) : |q.val.2.2| ≤ 5 / 4 := by
+    have hn : (q.val.1 : ℝ) ^ 19 ≤ (q.val.1 : ℝ) ^ 20 :=
+      pow_le_pow_right₀ (by exact_mod_cast (show 1 ≤ q.val.1 by have := q.property.1; omega))
+          (by decide)
     have hn₀ := (zero_lt_one.trans_le (hwidth q)).trans_le hn
-    exact (hnear _ _ _ hn₀ q.2.2.1 (hsmall q hq _ hn) q.2.2.2).1
+    exact (hnear _ _ _ hn₀ q.property.2.1 (hsmall q hq _ hn) q.property.2.2).1
   let f (q : Q) : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} :=
-    ⟨(q.1.1, if k₀ ≤ q.1.1 then q.1.2.2 else 0), q.2.1, by
-      change |if k₀ ≤ q.1.1 then q.1.2.2 else 0| ≤ 5 / 4
+    ⟨(q.val.1, if k₀ ≤ q.val.1 then q.val.2.2 else 0), q.property.1, by
+      change |if k₀ ≤ q.val.1 then q.val.2.2 else 0| ≤ 5 / 4
       split_ifs with h
       · exact htilt q h
       · norm_num⟩
@@ -194,22 +195,23 @@ theorem whole_unprimed_holdsWOP_of_inputs
   let K := Cp * M ^ 2 + C₀ + (Cp * (M + M ^ 3) + M)
   have hM₀ := zero_lt_one.trans_le hM
   have hK : 0 < K := by dsimp [K]; positivity
-  refine ⟨K, Bp, hK, hBp, whole_holdsWOP_of_large (fun q : Q => q.2.1) k₀
+  refine ⟨K, Bp, hK, hBp, whole_holdsWOP_of_large (fun q : Q => q.property.1) k₀
     (whole_comap_wop hwhole f) ?_⟩
   intro q hq ω hω a b ha hab hb y hy s₀ hs₀ hs₀' w π hπ hslack i j hij hj hi' hj' hs hn
   simp only [f, ite_eq_left hq] at hω
   have h := (hω a b ha hab hb y hy s₀ hs₀ hs₀' w π hπ hslack).1 i j hij hj hi' hj' hs
   let s : ℝ := ((π.getVert j).1 - (π.getVert i).1 : ℤ)
-  let Lg := Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp
-  have hsL : (q.1.1 : ℝ) ^ 19 ≤ s := hs₀.trans hs
+  let Lg := Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp
+  have hsL : (q.val.1 : ℝ) ^ 19 ≤ s := hs₀.trans hs
   have hspos := (zero_lt_one.trans_le (hwidth q)).trans_le hsL
-  have hLg : 1 ≤ Lg := Real.one_le_rpow (ends_one_le_log q.2.1) hBp.le
+  have hLg : 1 ≤ Lg := Real.one_le_rpow (ends_one_le_log q.property.1) hBp.le
   have hLc : 0 ≤ Cp * Lg := by positivity
   have hδ := hclose q s hspos hn
-  obtain ⟨_, ⟨_, hscale'⟩, hrem, hder⟩ := hnear s q.1.2.1 q.1.2.2 hspos q.2.2.1 (hsmall q hq s hsL)
+  obtain ⟨_, ⟨_, hscale'⟩, hrem,
+      hder⟩ := hnear s q.val.2.1 q.val.2.2 hspos q.property.2.1 (hsmall q hq s hsL)
     hδ
   have hchange := whole_portion_change_units μ hspos hLc hM hδ hscale'
-    (hnon _ (q.2.2.1.trans (by norm_num)) _) hrem hder ω π i j rfl h.1 h.2
+    (hnon _ (q.property.2.1.trans (by norm_num)) _) hrem hder ω π i j rfl h.1 h.2
   have hW : Cp * Lg * M ^ 2 + C₀ ≤ K * Lg := by
     have hv := mul_le_mul_of_nonneg_left hLg hC₀.le
     have hh : 0 ≤ (Cp * (M + M ^ 3) + M) * Lg := by positivity

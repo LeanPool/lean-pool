@@ -5015,9 +5015,9 @@ theorem project_coeff (P : FreeMonoid α → Prop) [DecidablePred P] (p : A R α
     · have hvw : w ≠ v := fun h => hv (h ▸ hw)
       simp [hv, hw, Finsupp.single_eq_of_ne hvw]
     · simp [hv, hw]
-  | add p q hp hq => simp only [map_add,MonoidAlgebra.coeff_add,Finsupp.add_apply,hp,hq]; split_ifs
+  | add p q hp hq => simp only [map_add,MonoidAlgebra.coeff_add,add_apply,hp,hq]; split_ifs
       <;> simp
-  | smul c p hp => simp only [map_smul,MonoidAlgebra.coeff_smul,Finsupp.smul_apply,hp]; split_ifs
+  | smul c p hp => simp only [map_smul,MonoidAlgebra.coeff_smul,smul_apply,hp]; split_ifs
       <;> simp
 
 theorem project_mem (P : FreeMonoid α →

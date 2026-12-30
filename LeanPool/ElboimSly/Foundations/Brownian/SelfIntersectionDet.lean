@@ -38,7 +38,7 @@ lemma nnLebesgue_Icc_sub (x y : ℝ≥0) : nnLebesgue (Set.Icc x y) = ((y - x : 
     · rintro ⟨w, ⟨h1, h2⟩, rfl⟩
       exact ⟨by exact_mod_cast h1, by exact_mod_cast h2⟩
     · rintro ⟨h0, h1⟩
-      exact ⟨⟨z, x.2.trans h0⟩, ⟨by exact_mod_cast h0, by exact_mod_cast h1⟩, rfl⟩
+      exact ⟨⟨z, x.val_nonneg.trans h0⟩, ⟨by exact_mod_cast h0, by exact_mod_cast h1⟩, rfl⟩
   rw [this, Real.volume_Icc]
   rcases le_total x y with hxy | hxy
   · rw [← NNReal.coe_sub hxy, ENNReal.ofReal_coe_nnreal]
@@ -84,7 +84,7 @@ lemma blkE_of_mem {ω : Ω} {r2 K ρ : ℝ} (hr2 : 0 ≤ r2) (hK : 2 ≤ K) {L :
     have : (s' : ℝ) + r2 ≤ s := by rw [← hL]; exact_mod_cast hs'
     rw [← NNReal.coe_le_coe]; linarith
   set i : ℕ := ⌊(s : ℝ)⌋₊ with hi
-  have hi1 : (i : ℝ) ≤ s := Nat.floor_le s.2
+  have hi1 : (i : ℝ) ≤ s := Nat.floor_le s.val_nonneg
   have hi2 : (s : ℝ) < i + 1 := Nat.lt_floor_add_one _
   have hiI : i ∈ blkI r2 K j := by
     unfold blkI
@@ -131,7 +131,7 @@ theorem sepVol_le {ω : Ω} {r2 K ρ : ℝ} (hr2 : 0 ≤ r2) (hK : 2 ≤ K) {L t
         have := (NNReal.coe_lt_coe).2 hsJ
         rwa [blkT_coe hr2] at this
       set j : ℕ := ⌊(s : ℝ) / r2⌋₊ with hj
-      have hj1 : (j : ℝ) ≤ s / r2 := Nat.floor_le (div_nonneg s.2 hr2)
+      have hj1 : (j : ℝ) ≤ s / r2 := Nat.floor_le (div_nonneg s.val_nonneg hr2)
       have hj2 : (s : ℝ) / r2 < j + 1 := Nat.lt_floor_add_one _
       have hj1' : (j : ℝ) * r2 ≤ s := by
         rw [le_div_iff₀ hr] at hj1; exact hj1

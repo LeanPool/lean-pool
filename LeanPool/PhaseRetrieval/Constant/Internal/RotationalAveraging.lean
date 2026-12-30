@@ -105,9 +105,9 @@ private lemma rho_arc_lower_bound {r : ℝ} (hr : 0 ≤ r) {θ : ℝ} (hθ : |θ
 
 /-- `fourier 1 (↑θ)` equals `exp(i θ)` on `AddCircle (2π)`. -/
 private lemma fourier_mk_eq (θ : ℝ) :
-    (fourier 1 (QuotientAddGroup.mk θ : AddCircle T) : ℂ) =
+    (AddCircle.fourier 1 (QuotientAddGroup.mk θ : AddCircle T) : ℂ) =
     Complex.exp (Complex.I * ↑θ) := by
-  simp only [fourier_apply, one_zsmul, AddCircle.toCircle_apply_mk, Circle.coe_exp]
+  simp only [AddCircle.fourier_apply, one_zsmul, AddCircle.toCircle_apply_mk, Circle.coe_exp]
   congr 1
   have : 2 * Real.pi / T = 1 := by unfold T; field_simp
   rw [this, one_mul]; exact mul_comm _ _
@@ -115,11 +115,11 @@ private lemma fourier_mk_eq (θ : ℝ) :
 /-- The integrand `θ ↦ rho(r * fourier 1 (↑θ))²` is continuous on `ℝ`. -/
 private lemma integrand_continuous (r : ℝ) :
     Continuous fun θ : ℝ =>
-      (rho (↑r * (fourier 1 (↑θ : AddCircle T) : ℂ))) ^ 2 := by
+      (rho (↑r * (AddCircle.fourier 1 (↑θ : AddCircle T) : ℂ))) ^ 2 := by
   apply Continuous.pow; unfold rho
   exact ((Continuous.norm (Continuous.add continuous_const
     (Continuous.mul continuous_const
-      ((fourier 1 : C(AddCircle T, ℂ)).continuous.comp
+      ((AddCircle.fourier 1 : C(AddCircle T, ℂ)).continuous.comp
         continuous_quotient_mk')))).sub continuous_const).abs
 
 /-! ## Theorem 2.6: Rotational averaging bound
@@ -139,13 +139,13 @@ Convert to an interval integral on `ℝ` via `integral_haarAddCircle` and
 `integral_preimage`, then bound from below on `[-π/4, π/4]`.
 -/
 theorem rotational_averaging_bound {r : ℝ} (hr : 0 ≤ r) :
-    ∫ t : AddCircle T, (rho (↑r * (fourier 1 t : ℂ))) ^ 2 ∂AddCircle.haarAddCircle ≥
+    ∫ t : AddCircle T, (rho (↑r * (AddCircle.fourier 1 t : ℂ))) ^ 2 ∂AddCircle.haarAddCircle ≥
       r ^ 2 / 8 := by
   rw [ge_iff_le, AddCircle.integral_haarAddCircle,
     ← AddCircle.integral_preimage T (-Real.pi),
     show -Real.pi + T = Real.pi by (unfold T; ring)]
   set f := fun θ : ℝ =>
-    (rho (↑r * (fourier 1 (↑θ : AddCircle T) : ℂ))) ^ 2
+    (rho (↑r * (AddCircle.fourier 1 (↑θ : AddCircle T) : ℂ))) ^ 2
   -- Lower bound on Icc(-π/4, π/4)
   have h_Icc_bound :
       r ^ 2 / 2 * (Real.pi / 2) ≤

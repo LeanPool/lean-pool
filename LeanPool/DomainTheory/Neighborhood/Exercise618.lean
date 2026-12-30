@@ -529,7 +529,7 @@ def prodObj (Dom X : StrictDomainObj.{w}) : StrictDomainObj.{w} where
 /-- The morphism action `T(f) = id_𝒟 × f`, strict by `isStrict_prodMap`. -/
 def prodMapHom (Dom : StrictDomainObj.{w}) {X Y : StrictDomainObj.{w}} (f : Category.Hom X Y) :
     Category.Hom (prodObj Dom X) (prodObj Dom Y) :=
-  ⟨prodMap (idMap Dom.sys) f.1, isStrict_prodMap isStrict_idMap f.2⟩
+  ⟨prodMap (idMap Dom.sys) f.val, isStrict_prodMap isStrict_idMap f.property⟩
 
 /-- **The product endofunctor `T(X) = 𝒟 × X`** on `∅`-free domains and strict
 maps, for a fixed
@@ -541,9 +541,9 @@ def prodFunctor (Dom : StrictDomainObj.{w}) : Endofunctor StrictDomainObj.{w} wh
     change prodMap (idMap Dom.sys) (idMap X.sys) = idMap (prod Dom.sys X.sys)
     exact prodMap_id)
   map_comp {X Y Z} g f := Subtype.ext (by
-    change prodMap (idMap Dom.sys) (g.1.comp f.1)
-       = (prodMap (idMap Dom.sys) g.1).comp (prodMap (idMap Dom.sys) f.1)
-    have h := prodMap_comp (idMap Dom.sys) (idMap Dom.sys) g.1 f.1
+    change prodMap (idMap Dom.sys) (g.val.comp f.val)
+       = (prodMap (idMap Dom.sys) g.val).comp (prodMap (idMap Dom.sys) f.val)
+    have h := prodMap_comp (idMap Dom.sys) (idMap Dom.sys) g.val f.val
     rw [idMap_comp] at h
     exact h)
 
@@ -565,12 +565,12 @@ def iterAlg (Dom : StrictDomainObj.{w}) : TAlgebra (prodFunctor Dom) where
 with the homomorphism square supplied by `descMap_comm`. -/
 def descAlgHom (Dom : StrictDomainObj.{w}) (B : TAlgebra (prodFunctor Dom)) :
     AlgHom (iterAlg Dom) B where
-  hom := ⟨descMap B.str.1, descMap_strict B.str.1 B.str.2⟩
+  hom := ⟨descMap B.str.val, descMap_strict B.str.val B.str.property⟩
   comm := by
     apply Subtype.ext
-    change (descMap B.str.1).comp (imap Dom.sys)
-       = B.str.1.comp (prodMap (idMap Dom.sys) (descMap B.str.1))
-    exact descMap_comm B.str.1
+    change (descMap B.str.val).comp (imap Dom.sys)
+       = B.str.val.comp (prodMap (idMap Dom.sys) (descMap B.str.val))
+    exact descMap_comm B.str.val
 
 /-- **Exercise 6.18 (initial-algebra half) — `𝒟^∞` is the initial `T`-algebra for
 `T(X) = 𝒟 × X`.**
@@ -585,11 +585,12 @@ def iterIsInitial (Dom : StrictDomainObj.{w}) : IsInitial (iterAlg Dom) where
   desc := descAlgHom Dom
   uniq B h := by
     obtain ⟨hom, comm⟩ := h
-    have hcomm : hom.1.comp (imap Dom.sys)
-        = B.str.1.comp (prodMap (idMap Dom.sys) hom.1) := congrArg Subtype.val comm
-    have hg : hom.1 = descMap B.str.1 :=
-      comm_unique B.str.1 hom.2 (descMap_strict B.str.1 B.str.2) hcomm (descMap_comm B.str.1)
-    have hhom : hom = ⟨descMap B.str.1, descMap_strict B.str.1 B.str.2⟩ := Subtype.ext hg
+    have hcomm : hom.val.comp (imap Dom.sys)
+        = B.str.val.comp (prodMap (idMap Dom.sys) hom.val) := congrArg Subtype.val comm
+    have hg : hom.val = descMap B.str.val :=
+      comm_unique B.str.val hom.property (descMap_strict B.str.val B.str.property)
+        hcomm (descMap_comm B.str.val)
+    have hhom : hom = ⟨descMap B.str.val, descMap_strict B.str.val B.str.property⟩ := Subtype.ext hg
     subst hhom
     rfl
 

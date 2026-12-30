@@ -46,7 +46,7 @@ theorem bernoulli_no_points_prod_le_exp {n : ℕ} (p : Fin n → Set.Icc (0 : �
   rw [← Finset.sum_neg_distrib, Real.exp_sum]
   apply Finset.prod_le_prod₀
   · intro i _
-    exact sub_nonneg.mpr (p i).2.2
+    exact sub_nonneg.mpr (p i).property.2
   · intro i _
     simpa only [neg_add_eq_sub] using Real.add_one_le_exp (-(p i : ℝ))
 

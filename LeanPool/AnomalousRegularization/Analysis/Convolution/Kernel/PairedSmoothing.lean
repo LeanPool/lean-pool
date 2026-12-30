@@ -95,7 +95,7 @@ theorem projectionFourier_kernelConvolution {q p : Vec 2 → ℝ}
       t := by
   have hconv := hq.ofReal.convolution_integrand (ContinuousLinearMap.mul ℂ ℂ) hp.ofReal
   have hchar : Continuous fun x : Vec 2 × Vec 2 => (𝐞 (-L x.1 * t) : ℂ) :=
-    continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (((L.continuous.comp continuous_fst).neg).mul continuous_const))
   have hd := hconv.bdd_mul hchar.aestronglyMeasurable
     (Filter.Eventually.of_forall fun x : Vec 2 × Vec 2 => (Circle.norm_coe (𝐞 (-L x.1 * t))).le)
@@ -137,7 +137,7 @@ theorem projectionFourier_integrable {q : Vec 2 → ℝ} (hq : Integrable q)
     (L : Vec 2 →L[ℝ] ℝ) (t : ℝ) :
     Integrable (fun z : Vec 2 => (𝐞 (-L z*t) : ℂ)*(q z : ℂ)) := by
   apply hq.ofReal.bdd_mul
-  · exact (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+  · exact (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (L.continuous.neg.mul continuous_const))).aestronglyMeasurable
   · exact Filter.Eventually.of_forall fun z => (Circle.norm_coe (𝐞 (-L z*t))).le
 
@@ -265,12 +265,12 @@ theorem integral_coordinate_monomial_of_projection {q : Vec 2 → ℝ}
   have hcoeff := congrArg (fun p : ℝ[X] => p.coeff k) hP
   simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero,
     Finsupp.single_apply] at hcoeff
-  have hs : (∑ l ∈ Finset.range (m+1), if l=k then (m.choose l:ℝ)*a l else 0) =
+  have hs : (∑ l ∈ Finset.range (m+1), if k=l then (m.choose l:ℝ)*a l else 0) =
       (m.choose k:ℝ)*a k := by
     rw [Finset.sum_eq_single k]
     · simp
     · intro l _ hne
-      simp [hne]
+      simp [Ne.symm hne]
     · intro hnot
       exact False.elim (hnot (Finset.mem_range.mpr (Nat.lt_succ_of_le hk)))
   rw [hs] at hcoeff

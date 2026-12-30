@@ -366,21 +366,16 @@ theorem integral_abs_centeredDescendantMean_pow_rpow_inv_le_of_of_unitRangeLaw
     (hn : 0 ≤ n) (hnQ : n ≤ Q.scale)
     (hPstat : RestrictionStationaryLaw P) (hPdep : RestrictionUnitRangeDependentLaw P)
     (X : Set (Vec d) → RegCoeffField d → ℝ)
-    (hX_localRep :
-      ∀ R ∈ descendantsAtScale Q n,
-        ∃ Y : RegCoeffField d → ℝ,
+    (hX_localRep : ∀ R ∈ descendantsAtScale Q n, ∃ Y : RegCoeffField d → ℝ,
           IsRestrictionLocalRandomVariable (cubeSet R) (measurableSet_cubeSet R) Y ∧ X (cubeSet
             R) =ᵐ[P] Y)
     (hX_cov : IsRestrictionTranslationCovariant X)
     (hX0_aemeas : AEMeasurable (X (cubeSet (originCube d n))) P)
-    (hX_desc_aemeas :
-      ∀ R ∈ descendantsAtScale Q n, AEMeasurable (X (cubeSet R)) P)
+    (hX_desc_aemeas : ∀ R ∈ descendantsAtScale Q n, AEMeasurable (X (cubeSet R)) P)
     (hp : 2 ≤ p) (hK_nonneg : 0 ≤ K)
     (hX0Lp_int :
       Integrable (fun a => |restrictionCenteredOriginObservable P n X a| ^ p) P)
-    (hX0Lp :
-      (∫ a, |restrictionCenteredOriginObservable P n X a| ^ p ∂P) ^
-          (1 / (p : ℝ)) ≤ K) :
+    (hX0Lp : (∫ a, |restrictionCenteredOriginObservable P n X a| ^ p ∂P) ^ (1 / (p : ℝ)) ≤ K) :
     (∫ a, |restrictionCenteredDescendantAverageOnCube P Q n X a| ^ p ∂P) ^
         (1 / (p : ℝ)) ≤
       ((descendantsAtScale Q n).card : ℝ)⁻¹ *
@@ -417,9 +412,7 @@ theorem integral_abs_centeredDescendantMean_pow_rpow_inv_le_of_of_unitRangeLaw
   have hY0Lp_int :
       Integrable (fun a => |Y (cubeSet (originCube d n)) a| ^ p) P := by
     simpa [Y, μ0, restrictionCenteredOriginObservable] using hX0Lp_int
-  have hY0Lp :
-      (∫ a, |Y (cubeSet (originCube d n)) a| ^ p ∂P) ^
-          (1 / (p : ℝ)) ≤ K := by
+  have hY0Lp : (∫ a, |Y (cubeSet (originCube d n)) a| ^ p ∂P) ^ (1 / (p : ℝ)) ≤ K := by
     simpa [Y, μ0, restrictionCenteredOriginObservable] using hX0Lp
   have hY0_mean : ∫ a, Y (cubeSet (originCube d n)) a ∂P = 0 := by
     simpa [Y, μ0, restrictionCenteredOriginObservable] using
@@ -466,13 +459,9 @@ theorem integral_abs_centeredDescendantMean_pow_rpow_inv_le_of_of_unitRangeLaw
       ∀ R ∈ D, ∫ a, Zraw R a ∂P = 0 := by
     intro R hR
     have hshift := descendantCubeSet_eq_translate_origin hn hnQ (by simpa [D] using hR)
-    have hint :
-        ∫ a, Y (cubeSet R) a ∂P =
-          ∫ a, Y (cubeSet (originCube d n)) a ∂P := by
+    have hint : ∫ a, Y (cubeSet R) a ∂P = ∫ a, Y (cubeSet (originCube d n)) a ∂P := by
       calc
-        ∫ a, Y (cubeSet R) a ∂P =
-            ∫ a,
-              Y
+        ∫ a, Y (cubeSet R) a ∂P = ∫ a, Y
                 (translateSet (intVecToRealVec (scaleTranslationShift n R))
                   (cubeSet (originCube d n))) a ∂P := by
               rw [hshift]
@@ -499,13 +488,9 @@ theorem integral_abs_centeredDescendantMean_pow_rpow_inv_le_of_of_unitRangeLaw
       ∫ a, Z R a ∂P = ∫ a, Zraw R a ∂P :=
         integral_congr_ae (hZraw_eq_Z R hR).symm
       _ = 0 := hZraw_mean R hR
-  have hZ_bound :
-      ∀ R ∈ D,
-        (∫ a, |Z R a| ^ p ∂P) ^ (1 / (p : ℝ)) ≤ K := by
+  have hZ_bound : ∀ R ∈ D, (∫ a, |Z R a| ^ p ∂P) ^ (1 / (p : ℝ)) ≤ K := by
     intro R hR
-    have hint :
-        ∫ a, |Z R a| ^ p ∂P = ∫ a, |Zraw R a| ^ p ∂P :=
-      integral_congr_ae (by
+    have hint : ∫ a, |Z R a| ^ p ∂P = ∫ a, |Zraw R a| ^ p ∂P := integral_congr_ae (by
         filter_upwards [(hZraw_eq_Z R hR).symm] with a ha
         simp [ha])
     simpa [hint] using hZraw_bound R hR

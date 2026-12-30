@@ -52,8 +52,8 @@ end Carrier
 
 /-- An admissible order is at most one above the slot of the target component. -/
 theorem admissibleOrders_sub_one_le {ι : Type*} {K : ι → ℕ} {D : ℕ} {i i' : ι}
-    (d : admissibleOrders K D i i') : d.1 - 1 ≤ K i' + 1 := by
-  have h := Finset.mem_filter.1 d.2
+    (d : admissibleOrders K D i i') : d.val - 1 ≤ K i' + 1 := by
+  have h := Finset.mem_filter.1 d.property
   omega
 
 variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
@@ -64,11 +64,37 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 `∑_{i'} ∑_d A_{v i' d}(s, x) (∂^{d-1} U_{i'})(x)`. -/
 def edgeFluxOf {D : ℕ} (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (s : ℝ) (U : Vec 2 → ∀ i, h i) (v : ι) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => h v) :=
   ∑ i' : ι, ∑ d : admissibleOrders K D v i', A v i' d s x
-    (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       orderedDerivative word (fun y => U y i') x)
+
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)]
+  [∀ (i : ι), FiniteDimensional ℝ (h i)] in
+private theorem periodicHk_edgeFlux_ae {D : ℕ} (K : ι → ℕ)
+    (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+    (U : ℝ → Vec 2 → ∀ i, h i)
+    (hU : ∀ t v, ContDiff ℝ ((K v + 2 : ℕ) : ℕ∞) (fun x => U t x v))
+    (hUp : ∀ t v, AVenhance.IsZ2Periodic (fun x => U t x v)) (v : ι) (s : ℝ) :
+    (fun x => ∑ i' : ι, ∑ d : admissibleOrders K D v i',
+      A v i' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        (periodicHk (K i' + 1) (fun x => U s x i')
+          ((hU s i').of_le (by exact_mod_cast Nat.le_succ (K i' + 1))) (hUp s i')).toFunction.jet
+          ⟨⟨d.val - 1, by have := admissibleOrders_sub_one_le d; omega⟩, word⟩ x))
+        =ᵐ[volume.restrict AVenhance.unitCube] fun x => edgeFluxOf K A s (U s) v x := by
+  have hall : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ i' : ι,
+      ∀ d : admissibleOrders K D v i', ∀ word : DerivativeWord2 (d.val - 1),
+        (periodicHk (K i' + 1) (fun x => U s x i')
+          ((hU s i').of_le (by exact_mod_cast Nat.le_succ (K i' + 1))) (hUp s i')).toFunction.jet
+          ⟨⟨d.val - 1, by have := admissibleOrders_sub_one_le d; omega⟩, word⟩ x =
+        orderedDerivative word (fun y => U s y i') x := by
+    refine ae_all_iff.2 fun i' => ae_all_iff.2 fun d => ae_all_iff.2 fun word => ?_
+    exact periodicHk_toFunction_ae (K i' + 1) _ _ _
+      ⟨⟨d.val - 1, by have := admissibleOrders_sub_one_le d; omega⟩, word⟩
+  filter_upwards [hall] with x hx
+  simp only [edgeFluxOf, hx]
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The coupled weak solution of a limit of approximants.** -/
@@ -79,7 +105,7 @@ theorem isCoupledWeakSolutionTorus_of_approximants {ν tA tZ : ℝ} (htAZ : tA �
     (hb : ∀ s ∈ Set.Ioc tA tZ, ∀ x k, |b s x k| ≤ Vb)
     {D : ℕ} (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (U : ℝ → Vec 2 → ∀ i, h i)
     (hU : ∀ t v, ContDiff ℝ ((K v + 2 : ℕ) : ℕ∞) (fun x => U t x v))
     (hUp : ∀ t v, AVenhance.IsZ2Periodic (fun x => U t x v)) {CU : ℝ} (hCU : 0 ≤ CU)
@@ -152,14 +178,16 @@ theorem isCoupledWeakSolutionTorus_of_approximants {ν tA tZ : ℝ} (htAZ : tA �
     (hU t v).of_le (by exact_mod_cast (by omega : 1 ≤ K v + 2))
   have hmem : ∀ t v, MemLp (fun x => U t x v) 2 (volume.restrict AVenhance.unitCube) :=
     fun t v => Coarse.memLp_two_cell_of_continuous (hUc t v)
-  have hdcont : ∀ s v (k : Fin 2),
-      Continuous (fun x => fderiv ℝ (fun y => U s y v) x (basisVec k)) :=
-    fun s v k => ((hU1 s v).continuous_fderiv one_ne_zero).clm_apply continuous_const
-  have hdbound : ∀ s ∈ Set.Icc tA tZ, ∀ v (k : Fin 2) x,
-      ‖fderiv ℝ (fun y => U s y v) x (basisVec k)‖ ≤ CU := by
-    intro s hs v k x
-    have := hUb s hs v 1 (by omega) (fun _ => k) x
-    rwa [orderedDerivative_one_eq_fderiv] at this
+  have hDC (s : ℝ) (hs : s ∈ Set.Ioc tA tZ) (v : ι) (k : Fin 2) :
+      MemLp (fun x => fderiv ℝ (fun y => U s y v) x (basisVec k)) 2
+          (volume.restrict AVenhance.unitCube) ∧
+        cellL2 (fun x => fderiv ℝ (fun y => U s y v) x (basisVec k)) ≤ C s := by
+    have hcont : Continuous (fun x => fderiv ℝ (fun y => U s y v) x (basisVec k)) :=
+      ((hU1 s v).continuous_fderiv one_ne_zero).clm_apply continuous_const
+    refine ⟨Coarse.memLp_two_cell_of_continuous hcont,
+      (cellL2_le_of_bound hcont.aestronglyMeasurable hCU (fun x => ?_)).trans (hCU' s hs)⟩
+    have hbnd := hUb s (Set.Ioc_subset_Icc_self hs) v 1 (by omega) (fun _ => k) x
+    rwa [orderedDerivative_one_eq_fderiv] at hbnd
   -- the limit identity against first-order tests
   have hlim : ∀ v, ∀ t ∈ Set.Icc tA tZ, ∀ φ : TorusHk 1 (h v),
       CoupledWeakIdentity (volume.restrict AVenhance.unitCube) ν tA t b (fun x => U t x v)
@@ -175,9 +203,7 @@ theorem isCoupledWeakSolutionTorus_of_approximants {ν tA tZ : ℝ} (htAZ : tA �
       (fun s x => edgeFluxOf K A s (U s) v x)
       (fun s => (R v s).toFunction.jet (valueIndex2 (K v)))
       (fun s => (q v s).toFunction.jet (valueIndex2 (K v))) (fun t _ => hmem t v) C hC
-      (fun s hs k => ⟨Coarse.memLp_two_cell_of_continuous (hdcont s v k),
-        (cellL2_le_of_bound (hdcont s v k).aestronglyMeasurable hCU
-          (hdbound s (Set.Ioc_subset_Icc_self hs) v k)).trans (hCU' s hs)⟩)
+      (fun s hs k => hDC s hs v k)
       (fun s hs k => hEC s hs v k) (fun s hs k => hRC s hs v k) (fun s hs => hqC s hs v)
       (fun n t x => Un n t x v) (fun n s k x => fderiv ℝ (fun y => Un n s y v) x (basisVec k))
       (fun n s x => edgeFluxOf K A s (Un n s) v x) (fun n => Rn n v) (fun n => qn n v)
@@ -227,9 +253,7 @@ theorem isCoupledWeakSolutionTorus_of_approximants {ν tA tZ : ℝ} (htAZ : tA �
       (fun s x => edgeFluxOf K A s (U s) v x)
       (fun s => (R v s).toFunction.jet (valueIndex2 (K v)))
       (fun s => (q v s).toFunction.jet (valueIndex2 (K v))) C hC
-      (fun s hs k => ⟨Coarse.memLp_two_cell_of_continuous (hdcont s v k),
-        (cellL2_le_of_bound (hdcont s v k).aestronglyMeasurable hCU
-          (hdbound s (Set.Ioc_subset_Icc_self hs) v k)).trans (hCU' s hs)⟩)
+      (fun s hs k => hDC s hs v k)
       (fun s hs k => hEC s hs v k) (fun s hs k => hRC s hs v k) (fun s hs => hqC s hs v) hid'
     intro t ht
     refine (hC₁ t ht).congr fun s => ?_
@@ -262,25 +286,6 @@ theorem isCoupledWeakSolutionTorus_of_approximants {ν tA tZ : ℝ} (htAZ : tA �
         fun x => fderiv ℝ (fun y => U s y v) x (basisVec k) :=
       fun s k => (periodicHk_toFunction_ae (K v + 1) _ _ _ _).trans
         (Filter.EventuallyEq.of_eq (orderedDerivative_one_eq_fderiv _ _))
-    have hedge : ∀ s, (fun x => ∑ i' : ι, ∑ d : admissibleOrders K D v i',
-        A v i' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (periodicHk (K i' + 1) (fun x => U s x i')
-            ((hU s i').of_le (by exact_mod_cast Nat.le_succ (K i' + 1))) (hUp s i')).toFunction.jet
-            ⟨⟨d.1 - 1, by have := admissibleOrders_sub_one_le d; omega⟩, word⟩ x))
-          =ᵐ[volume.restrict AVenhance.unitCube] fun x => edgeFluxOf K A s (U s) v x := by
-      intro s
-      have hall : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ i' : ι,
-          ∀ d : admissibleOrders K D v i', ∀ word : DerivativeWord2 (d.1 - 1),
-            (periodicHk (K i' + 1) (fun x => U s x i')
-              ((hU s i').of_le (by exact_mod_cast Nat.le_succ (K i' + 1)))
-                (hUp s i')).toFunction.jet
-              ⟨⟨d.1 - 1, by have := admissibleOrders_sub_one_le d; omega⟩, word⟩ x =
-            orderedDerivative word (fun y => U s y i') x := by
-        refine ae_all_iff.2 fun i' => ae_all_iff.2 fun d => ae_all_iff.2 fun word => ?_
-        exact periodicHk_toFunction_ae (K i' + 1) _ _ _
-          ⟨⟨d.1 - 1, by have := admissibleOrders_sub_one_le d; omega⟩, word⟩
-      filter_upwards [hall] with x hx
-      simp only [edgeFluxOf, hx]
     have hall : ∀ s, ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ k : Fin 2,
         (periodicHk (K v + 1) (fun x => U s x v)
           ((hU s v).of_le (by exact_mod_cast Nat.le_succ (K v + 1))) (hUp s v)).toFunction.jet
@@ -293,7 +298,7 @@ theorem isCoupledWeakSolutionTorus_of_approximants {ν tA tZ : ℝ} (htAZ : tA �
       rw [hx]
     · filter_upwards [hval tA] with x hx
       rw [hx]
-    · filter_upwards [hall s, hedge s] with x hx he
+    · filter_upwards [hall s, periodicHk_edgeFlux_ae K A U hU hUp v s] with x hx he
       simp only [AVRegularity.Weighted.weakIdentityRhs, hx, he]
 
 end AVRegularity.CycleComparison.Reconstruction
@@ -363,7 +368,7 @@ theorem measurable_cellInner_tval_of_jointlyMeas {E : Type*} [NormedAddCommGroup
     Measurable fun s : Set.Icc t₀ t₁ => cellInner (tval (X s)) (A s) := by
   have : Fact ((2 : ℝ≥0∞) ≠ ⊤) := ⟨by simp⟩
   have hL : ∀ s : Set.Icc t₀ t₁, MemLp (A s) 2 (volume.restrict AVenhance.unitCube) :=
-    fun s => memLp_two_cell_of_continuous (hc s s.2)
+    fun s => memLp_two_cell_of_continuous (hc s s.property)
   -- the value classes are continuous in time
   have hu : StronglyMeasurable fun s : Set.Icc t₀ t₁ => tvalL2 (X s) :=
     (continuous_tvalL2.comp hX.domRestrict).stronglyMeasurable
@@ -436,7 +441,7 @@ theorem measurable_cellInner_familyValueSum {ι : Type*}
   refine measurable_of_pointwise_eq (measurable_cellInner_tval_of_jointlyMeas
     (X := fun t => respSum k J H L U S v t) (respSum_continuousOn hU hS v) hA.1
     fun s hs => hA.continuous hs) fun s => ?_
-  exact (cellInner_respSum U S hS v s (hA.continuous s.2)).symm
+  exact (cellInner_respSum U S hS v s (hA.continuous s.property)).symm
 
 /-! ### Joint measurability of the test fields of the retained flux -/
 
@@ -458,7 +463,7 @@ theorem jmf_coarseFluxAdjoint {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {t₀ t₁ : ℝ} {b : ℝ → Vec 2 → Vec 2} {D p N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {Hc : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     (hb : Measurable fun q : Set.Icc t₀ t₁ × Vec 2 => b q.1 q.2)
     (hbs : ∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (⊤ : ℕ∞) (b t))
@@ -506,7 +511,7 @@ theorem jmf_edgeFluxAdjoint {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
     [∀ i, CompleteSpace (h i)] {t₀ t₁ : ℝ} {D H N r : ℕ}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))} (u : ι)
     (hCE : ∀ ρ ∈ Finset.Icc 1 H, ∀ v d,
       Measurable fun q : Set.Icc t₀ t₁ × Vec 2 => CE ρ v u d q.1 q.2)
@@ -516,12 +521,12 @@ theorem jmf_edgeFluxAdjoint {ι : Type*} [Fintype ι] {h : ι → Type*}
     (hΦ : ∀ v, JMF t₀ t₁ (r + D) (Φ v)) :
     JMF t₀ t₁ r fun s => AVRegularity.edgeFluxAdjoint D H CE s (fun v => Φ v s) u := by
   have hE : JMF t₀ t₁ r fun s x => ∑ ρ ∈ Finset.Icc 1 H, ∑ v : ι, ∑ d : Finset.Icc 2 D,
-      AVRegularity.wordAdjoint (d.1 - 1) (fun y => ContinuousLinearMap.adjoint
+      AVRegularity.wordAdjoint (d.val - 1) (fun y => ContinuousLinearMap.adjoint
         (CE ρ v u d s y) (Φ v s y)) x := by
     refine JMF.sum _ fun ρ hρ => JMF.sum _ fun v _ => JMF.sum _ fun d _ => ?_
-    have hd : d.1 - 1 ≤ D := by have := (Finset.mem_Icc.mp d.2).2; omega
+    have hd : d.val - 1 ≤ D := by have := (Finset.mem_Icc.mp d.property).2; omega
     exact JMF.word_adjoint_adjoint ⟨hCE ρ hρ v d, fun s hs =>
-      (hCEs ρ hρ v d s hs).of_le (by exact_mod_cast (by omega : r + (d.1 - 1) ≤ N))⟩
+      (hCEs ρ hρ v d s hs).of_le (by exact_mod_cast (by omega : r + (d.val - 1) ≤ N))⟩
       ((hΦ v).mono (by omega))
   unfold AVRegularity.edgeFluxAdjoint
   exact hE
@@ -540,7 +545,7 @@ theorem jmf_taylorField {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
           fderiv ℝ (fun y => ψ y k') x (basisVec l)) := by
   have hc : ∀ k' l : Fin 2, Measurable fun s : Set.Icc t₀ t₁ =>
       Jm s k' l - B * (1 : Matrix (Fin 2) (Fin 2) ℝ) k' l := fun k' l =>
-    ((hJ k' l).comp measurable_subtype_coe).sub measurable_const
+    ((hJ k' l).comp measurable_subtypeVal).sub measurable_const
   have hd : ∀ n (k' l : Fin 2), JMF t₀ t₁ n fun _ x =>
       fderiv ℝ (fun y => ψ y k') x (basisVec l) :=
     fun n k' l => ((JMF.of_contDiff (t₀ := t₀) (t₁ := t₁) (r := n + 1) hψ).proj k').dbasis l
@@ -563,9 +568,9 @@ theorem coarseFc_pairing_measurable {ι : Type*} [Fintype ι] [DecidableEq ι] {
     {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
     (P : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)
@@ -663,7 +668,7 @@ theorem coarseFc_pairing_measurable {ι : Type*} [Fintype ι] [DecidableEq ι] {
   -- the witness identity on the window
   have hsub : Measurable fun s : Set.Icc t₀ t₁ => ∑ v, cellInner
       (fun x => (Fc v s).toFunction.jet (valueIndex2 k) x) (ψ v) := by
-    refine measurable_of_pointwise_eq ?_ fun s => hWit.2 s s.2 ψ hψ hp
+    refine measurable_of_pointwise_eq ?_ fun s => hWit.2 s s.property ψ hψ hp
     exact (((Finset.measurable_sum Finset.univ fun v _ => T1 v).sub
       (Finset.measurable_sum Finset.univ fun u _ => T2 u)).add
       ((Finset.measurable_sum Finset.univ fun v _ => T3 v).sub
@@ -680,9 +685,9 @@ theorem coarseFc_pairing_single_measurable {ι : Type*} [Fintype ι] [DecidableE
     {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
     (P : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)
@@ -738,9 +743,9 @@ theorem coarseFc_modeCoeff_measurable {ι : Type*} [Fintype ι] [DecidableEq ι]
     {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
     (P : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)
@@ -767,9 +772,9 @@ theorem coarseFc_aestronglyMeasurable {ι : Type*} [Fintype ι] [DecidableEq ι]
     {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
     (P : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)

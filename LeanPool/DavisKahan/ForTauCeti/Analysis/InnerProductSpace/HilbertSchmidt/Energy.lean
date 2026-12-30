@@ -78,7 +78,7 @@ namespace HilbertBasis
 
 /-- **Parseval's identity**, real form: the squared moduli of the coordinates of `v` in a
 Hilbert basis sum to `‖v‖ ^ 2`. -/
-theorem hasSum_norm_inner_sq (b : HilbertBasis ι 𝕜 E) (v : E) :
+theorem hasSum_sq_norm_inner (b : HilbertBasis ι 𝕜 E) (v : E) :
     HasSum (fun i => ‖⟪b i, v⟫_𝕜‖ ^ 2) (‖v‖ ^ 2) := by
   have key : (fun i => ‖⟪b i, v⟫_𝕜‖ ^ 2) = fun i => RCLike.re (⟪v, b i⟫_𝕜 * ⟪b i, v⟫_𝕜) := by
     funext i
@@ -97,7 +97,7 @@ theorem tsum_enorm_inner_sq (b : HilbertBasis ι 𝕜 E) (v : E) :
   have hnn : HasSum (fun i => ‖⟪b i, v⟫_𝕜‖₊ ^ 2) (‖v‖₊ ^ 2) := by
     rw [← NNReal.hasSum_coe]
     push_cast
-    exact b.hasSum_norm_inner_sq v
+    exact b.hasSum_sq_norm_inner v
   simp only [eNorm_eq_nnNorm, ← ENNReal.coe_pow]
   rw [← ENNReal.coe_tsum hnn.summable, hnn.tsum_eq]
 

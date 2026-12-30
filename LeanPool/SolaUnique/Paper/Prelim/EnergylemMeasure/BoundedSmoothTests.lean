@@ -47,8 +47,9 @@ private theorem memLp_mollifyAtLevel {n : ℕ} {p : ℝ} (hp : 1 ≤ p)
     {f : (Fin n → ℝ) → ℝ} (hf : MemLp f (ENNReal.ofReal p) volume) (j : ℕ) :
     MemLp (mollifyAtLevel j f) (ENNReal.ofReal p) volume := by
   have hp' := ENNReal.one_le_ofReal.2 hp
-  exact (eLpNorm_mollify_le hp' ENNReal.ofReal_ne_top (mollifierBumpAtLevel n j)
-    hf.aestronglyMeasurable).trans_lt hf.eLpNorm_lt_top
+  exact (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp')).2 <|
+    (eLpNorm_mollify_le hp' ENNReal.ofReal_ne_top (mollifierBumpAtLevel n j)
+      hf.aestronglyMeasurable).trans_lt hf.eLpNorm_lt_top
 
 /-- Mollification of any representative of a whole-space Sobolev element gives smooth graph
 elements converging in the whole-space graph norm. -/
@@ -149,7 +150,7 @@ private theorem zero_trace_smooth_sequence (w : W₀) :
     ∃ (ψ : ℕ → (Fin n → ℝ) → ℝ) (u : ℕ → W₀),
       (∀ i, ContDiff ℝ ∞ (ψ i) ∧ HasCompactSupport (ψ i) ∧ tsupport (ψ i) ⊆ Ω ∧
         (u i : SobolevSpace Ω p).value =ᵐ[μ] ψ i) ∧ Tendsto u atTop (𝓝 w) := by
-  have hw : w.val ∈ (Submodule.span ℝ (smoothSobolevTests Ω p)).topologicalClosure := w.2
+  have hw : w.val ∈ (Submodule.span ℝ (smoothSobolevTests Ω p)).topologicalClosure := w.property
   rw [← SetLike.mem_coe, Submodule.topologicalClosure_coe] at hw
   have hclosure : w.val ∈ closure (smoothSobolevTests Ω p) :=
     closure_mono span_smoothSobolevTests_subset hw

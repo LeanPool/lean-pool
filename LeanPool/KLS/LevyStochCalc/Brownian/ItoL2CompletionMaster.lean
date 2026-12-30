@@ -521,18 +521,19 @@ lemma masterApprox_evalNorm_tendsto {T : ℝ} (hT : 0 < T) :
     rw [eLpNorm_sq_eq_lintegral_nnnorm_sq f hf.aestronglyMeasurable,
         MeasureTheory.lintegral_prod _
           (((hf.nnNorm.coe_nnreal_ennreal).pow_const 2).aemeasurable)]
-  -- `eLpNorm < ⊤` from finiteness of the squared mass.
+  -- At exponent two, finite squared mass gives MemLp.
   have hfin : ∀ (f : Ω × ℝ → ℝ), Measurable f →
       (∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T, (‖f (ω, s)‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P ≠ ⊤) →
-      MeasureTheory.eLpNorm f 2 (P.prod ν) < ⊤ := by
+      MeasureTheory.MemLp f 2 (P.prod ν) := by
     intro f hf hfin
+    rw [MeasureTheory.memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
     refine lt_top_iff_ne_top.mpr (fun h => hfin ?_)
     rw [← hbridge f hf, h, ENNReal.top_rpow_of_pos (by norm_num)]
   have hHmemLp : MeasureTheory.MemLp Hp 2 (P.prod ν) :=
-    MeasureTheory.memLp_iff.mpr (hfin Hp hHp_meas (h_sq_int_global T hT).ne)
+    hfin Hp hHp_meas (h_sq_int_global T hT).ne
   have hGmemLp : ∀ n, MeasureTheory.MemLp (Gp n) 2 (P.prod ν) := fun n =>
-    MeasureTheory.memLp_iff.mpr (hfin (Gp n) (hGp_meas n)
-      (eval_lintegral_sq_finite (masterApprox ℱ H h_meas h_progMeas h_sq_int_global n) T).ne)
+    hfin (Gp n) (hGp_meas n)
+      (eval_lintegral_sq_finite (masterApprox ℱ H h_meas h_progMeas h_sq_int_global n) T).ne
   -- `Gp n → Hp` in `L²(P⊗ν)`.
   have hdiff : Filter.Tendsto (fun n => MeasureTheory.eLpNorm (Gp n - Hp) 2 (P.prod ν))
       Filter.atTop (nhds 0) := by

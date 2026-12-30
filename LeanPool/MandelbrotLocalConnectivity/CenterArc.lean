@@ -83,7 +83,7 @@ lemma x_eq_arm (i : ℤ) : D.x i = D.arm i (Real.log 2 / (2 * π)) :=
     have :
       (2 * π * Complex.I * (Complex.I * (Real.log 2 / (2 * π) : ℝ)) : ℂ) =
         ((-Real.log 2 : ℝ) : ℂ) :=
-      by push_cast; field_simp; rw [I_sq]; ring
+      by push_cast; field_simp; rw [I_sq]
     rw [this, ← ofReal_exp, Real.exp_neg, Real.exp_log (by norm_num)]; push_cast;
     norm_num
   have h2 := D.x_eq i

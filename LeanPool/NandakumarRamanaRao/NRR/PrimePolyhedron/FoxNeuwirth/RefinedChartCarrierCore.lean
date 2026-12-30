@@ -51,7 +51,7 @@ variable {p : Nat}
 theorem maximal_vertex_dualDimension_raw
     (hp : Nat.Prime p) (s : Simplex p (p - 1))
     (i : Fin (p - 1 + 1)) :
-    (s i).dualDimension = (stageIndex hp i).1 := by
+    (s i).dualDimension = (stageIndex hp i).val := by
   rw [← simplexIndex_stageIndex hp i]
   exact Simplex.maximal_dualDimension hp s (stageIndex hp i)
 

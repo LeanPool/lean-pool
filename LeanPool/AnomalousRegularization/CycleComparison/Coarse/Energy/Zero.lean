@@ -454,7 +454,7 @@ theorem integrable_factorialNormSq_torus {ρ : ℝ} {K : ℕ} {U : ℝ → Torus
   have hsq : Integrable (fun s => ‖U s‖ ^ 2) ν :=
     (memLp_two_iff_integrable_sq_norm hU.aestronglyMeasurable).1 hU
   refine (hsq.const_mul (factorialWeightMax ρ K)).mono'
-    (((continuous_factorialNormSq ρ K).comp continuous_subtype_val).comp_aestronglyMeasurable
+    (((continuous_factorialNormSq ρ K).comp continuous_subtypeVal).comp_aestronglyMeasurable
       hU.aestronglyMeasurable) ?_
   refine Filter.Eventually.of_forall fun s => ?_
   rw [Real.norm_eq_abs, abs_of_nonneg (factorialNormSq_nonneg ρ _)]
@@ -468,7 +468,7 @@ theorem integrable_gradFactorialNormSq_torus {ρ : ℝ} {K : ℕ} {U : ℝ → T
   have hsq : Integrable (fun s => ‖U s‖ ^ 2) ν :=
     (memLp_two_iff_integrable_sq_norm hU.aestronglyMeasurable).1 hU
   refine (hsq.const_mul (factorialWeightMax ρ K)).mono'
-    (((continuous_gradFactorialNormSq ρ K).comp continuous_subtype_val).comp_aestronglyMeasurable
+    (((continuous_gradFactorialNormSq ρ K).comp continuous_subtypeVal).comp_aestronglyMeasurable
       hU.aestronglyMeasurable) ?_
   refine Filter.Eventually.of_forall fun s => ?_
   rw [Real.norm_eq_abs, abs_of_nonneg (gradFactorialNormSq_nonneg ρ _)]
@@ -558,14 +558,14 @@ theorem commutatorAdjoint_zero_field (b : ℝ → Vec 2 → Vec 2) (Hc : Matrix 
 
 theorem diagonalFluxAdjoint_zero_field (D : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (t : ℝ) : diagonalFluxAdjoint D AD t (0 : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)) = 0 := by
   funext x
   simp [diagonalFluxAdjoint, wordAdjoint_zero_field]
 
 theorem coarseFluxAdjoint_zero_field (D : ℕ) (b : ℝ → Vec 2 → Vec 2)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (Hc : Matrix (Fin 2) (Fin 2) ℝ) (p : ℕ) (t : ℝ) :
     coarseFluxAdjoint D b AD Hc p t (0 : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)) = 0 := by
   unfold coarseFluxAdjoint

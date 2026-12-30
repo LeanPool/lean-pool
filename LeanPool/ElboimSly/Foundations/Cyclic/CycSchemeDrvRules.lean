@@ -49,8 +49,8 @@ omit [Fact (0 < β)] in
 theorem jump_iff_atom
     (hgood : relabel {x : Dir d × J | x.2 = gj P jx Ñ k} Prod.fst Ñ ∈ goodSet d) (t : ℝ≥0)
     (hpos : 0 < ga P jx Ñ k + (r + t)) :
-    (srwPath Ñ (gj P jx Ñ k)).1.left (ga P jx Ñ k + (r + t)) ≠
-        (srwPath Ñ (gj P jx Ñ k)).1.fn (ga P jx Ñ k + (r + t)) ↔
+    (srwPath Ñ (gj P jx Ñ k)).val.left (ga P jx Ñ k + (r + t)) ≠
+        (srwPath Ñ (gj P jx Ñ k)).val.fn (ga P jx Ñ k + (r + t)) ↔
       ∃ v : Dir d, AtomAt P jx Ñ k r v t := by
   rw [srw_jump_iff hgood hpos]
   simp only [AtomAt, qpt, Set.singleton_prod_singleton]
@@ -60,8 +60,8 @@ omit [Fact (0 < β)] in
 theorem jump_dir_of_atom
     (hgood : relabel {x : Dir d × J | x.2 = gj P jx Ñ k} Prod.fst Ñ ∈ goodSet d) {v : Dir d}
     {t : ℝ≥0} (hpos : 0 < ga P jx Ñ k + (r + t)) (hat : AtomAt P jx Ñ k r v t) :
-    (srwPath Ñ (gj P jx Ñ k)).1.fn (ga P jx Ñ k + (r + t)) -
-        (srwPath Ñ (gj P jx Ñ k)).1.left (ga P jx Ñ k + (r + t)) = v.vec := by
+    (srwPath Ñ (gj P jx Ñ k)).val.fn (ga P jx Ñ k + (r + t)) -
+        (srwPath Ñ (gj P jx Ñ k)).val.left (ga P jx Ñ k + (r + t)) = v.vec := by
   refine srw_jump_dir hgood hpos ?_
   simpa only [AtomAt, qpt, Set.singleton_prod_singleton] using hat
 
@@ -71,8 +71,8 @@ omit [Countable I] [MeasurableSingletonClass I] [Countable J] [MeasurableSinglet
 theorem drvRule_at (h : GAt P (drl P jx Ñ) k r ρ) {t : ℝ≥0} (ht : 0 < t) :
     DrvRule β (CycRec.region β (Sum.inl ⟨k, P.ideal (drl P jx Ñ) k⟩ : CycRec I d))
       (CycRec.ringSet β (Sum.inl ⟨k, P.ideal (drl P jx Ñ) k⟩ : CycRec I d))
-      (gdat P (drl P jx Ñ) k) (srwPath Ñ (gj P jx Ñ k)).1 (ga P jx Ñ k)
-      (gpth P (drl P jx Ñ) k).1 t :=
+      (gdat P (drl P jx Ñ) k) (srwPath Ñ (gj P jx Ñ k)).val (ga P jx Ñ k)
+      (gpth P (drl P jx Ñ) k).val t :=
   (isDriven_gpth h).2.2 t ht
 
 omit [Countable J] [MeasurableSingletonClass J] in
@@ -81,7 +81,7 @@ theorem mem_Q_iff_fp (h : GAt P (drl P jx Ñ) k r ρ) {t : ℝ≥0} (ht0 : 0 < t
     (e : Edge d) :
     ((gdat P (drl P jx Ñ) k).copy, (e, (gdat P (drl P jx Ñ) k).clock β (r + t))) ∈
         CycRec.ringSet β (Sum.inl ⟨k, P.ideal (drl P jx Ñ) k⟩ : CycRec I d) ∪
-        drvQown β (gdat P (drl P jx Ñ) k) (gpth P (drl P jx Ñ) k).1 (r + t) ↔
+        drvQown β (gdat P (drl P jx Ñ) k) (gpth P (drl P jx Ñ) k).val (r + t) ↔
       CycSchemeEnv.fp P ρ e t ∈ ρ.ringSet β := by
   have h1 : r < r + t := lt_add_of_pos_right r ht0
   have h2 : ((r + t : ℝ≥0) : ℝ) ≤ r + β := by push_cast; linarith
@@ -94,13 +94,13 @@ omit [Countable I] [MeasurableSingletonClass I] in
 /-- (D1′): the `edgeEnc`-least ringing edge at `w` is the edge crossed. -/
 theorem rule_ring_gAt (h : GAt P (drl P jx Ñ) k r ρ) {t : ℝ≥0} (ht0 : 0 < t)
     (htb : (t : ℝ) ≤ β)
-    (hleft : (gpth P (drl P jx Ñ) k).1.left (r + t) = (gpth P (drl P jx Ñ) k).1.fn r)
-    {e1 : Edge d} (he1 : Edge.Mem ((gpth P (drl P jx Ñ) k).1.fn r) e1)
+    (hleft : (gpth P (drl P jx Ñ) k).val.left (r + t) = (gpth P (drl P jx Ñ) k).val.fn r)
+    {e1 : Edge d} (he1 : Edge.Mem ((gpth P (drl P jx Ñ) k).val.fn r) e1)
     (hr : CycSchemeEnv.fp P ρ e1 t ∈ ρ.ringSet β)
-    (hmin : ∀ e' : Edge d, Edge.Mem ((gpth P (drl P jx Ñ) k).1.fn r) e' →
+    (hmin : ∀ e' : Edge d, Edge.Mem ((gpth P (drl P jx Ñ) k).val.fn r) e' →
       CycSchemeEnv.fp P ρ e' t ∈ ρ.ringSet β → edgeEnc e1 ≤ edgeEnc e') :
-    (gpth P (drl P jx Ñ) k).1.fn (r + t) =
-      edgeOther ((gpth P (drl P jx Ñ) k).1.fn r) e1 := by
+    (gpth P (drl P jx Ñ) k).val.fn (r + t) =
+      edgeOther ((gpth P (drl P jx Ñ) k).val.fn r) e1 := by
   have hpos : 0 < r + t := lt_of_le_of_lt bot_le (lt_add_of_pos_right r ht0)
   have hQ := fun e => mem_Q_iff_fp h ht0 htb e
   obtain ⟨d1, -, -⟩ := drvRule_at h hpos
@@ -119,7 +119,7 @@ theorem noRing_iff (h : GAt P (drl P jx Ñ) k r ρ) {t : ℝ≥0} (ht0 : 0 < t) 
     (¬ ∃ e : Edge d, Edge.Mem w e ∧ ((gdat P (drl P jx Ñ) k).copy,
       (e, (gdat P (drl P jx Ñ) k).clock β (r + t))) ∈ CycRec.ringSet β
         (Sum.inl ⟨k, P.ideal (drl P jx Ñ) k⟩ : CycRec I d) ∪
-        drvQown β (gdat P (drl P jx Ñ) k) (gpth P (drl P jx Ñ) k).1 (r + t)) ↔
+        drvQown β (gdat P (drl P jx Ñ) k) (gpth P (drl P jx Ñ) k).val (r + t)) ↔
       NoRing P ρ w t := by
   unfold NoRing
   constructor
@@ -134,7 +134,7 @@ theorem notMem_Z_iff (h : GAt P (drl P jx Ñ) k r ρ) {t : ℝ≥0} (ht0 : 0 < t
     (e : Edge d) :
     ((gdat P (drl P jx Ñ) k).copy, (e, (gdat P (drl P jx Ñ) k).clock β (r + t))) ∉
         CycRec.region β (Sum.inl ⟨k, P.ideal (drl P jx Ñ) k⟩ : CycRec I d) ∪
-        drvZown β (gdat P (drl P jx Ñ) k) (gpth P (drl P jx Ñ) k).1 (r + t) ↔
+        drvZown β (gdat P (drl P jx Ñ) k) (gpth P (drl P jx Ñ) k).val (r + t) ↔
       CycSchemeEnv.fp P ρ e t ∉ ρ.region β := by
   have h1 : r < r + t := lt_add_of_pos_right r ht0
   have h2 : ((r + t : ℝ≥0) : ℝ) ≤ r + β := by push_cast; linarith
@@ -146,24 +146,24 @@ omit [Countable I] [MeasurableSingletonClass I] in
 theorem rule_jump_gAt
     (hgood : relabel {x : Dir d × J | x.2 = gj P jx Ñ k} Prod.fst Ñ ∈ goodSet d)
     (h : GAt P (drl P jx Ñ) k r ρ) {t : ℝ≥0} (ht0 : 0 < t) (htb : (t : ℝ) ≤ β)
-    (hleft : (gpth P (drl P jx Ñ) k).1.left (r + t) = (gpth P (drl P jx Ñ) k).1.fn r)
-    (hnr : NoRing P ρ ((gpth P (drl P jx Ñ) k).1.fn r) t) {v : Dir d}
+    (hleft : (gpth P (drl P jx Ñ) k).val.left (r + t) = (gpth P (drl P jx Ñ) k).val.fn r)
+    (hnr : NoRing P ρ ((gpth P (drl P jx Ñ) k).val.fn r) t) {v : Dir d}
     (hat : AtomAt P jx Ñ k r v t)
-    (hfresh : CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) t ∉
+    (hfresh : CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) t ∉
       ρ.region β) :
-    (gpth P (drl P jx Ñ) k).1.fn (r + t) = (gpth P (drl P jx Ñ) k).1.fn r + v.vec := by
+    (gpth P (drl P jx Ñ) k).val.fn (r + t) = (gpth P (drl P jx Ñ) k).val.fn r + v.vec := by
   have hpos : 0 < r + t := lt_of_le_of_lt bot_le (lt_add_of_pos_right r ht0)
   have hposa : 0 < ga P jx Ñ k + (r + t) := lt_of_lt_of_le hpos le_add_self
   obtain ⟨-, d2, -⟩ := drvRule_at h hpos
   rw [hleft] at d2
   have hdir := jump_dir_of_atom hgood hposa hat
-  have hjmp : (srwPath Ñ (gj P jx Ñ k)).1.left (ga P jx Ñ k + (r + t)) ≠
-      (srwPath Ñ (gj P jx Ñ k)).1.fn (ga P jx Ñ k + (r + t)) :=
+  have hjmp : (srwPath Ñ (gj P jx Ñ k)).val.left (ga P jx Ñ k + (r + t)) ≠
+      (srwPath Ñ (gj P jx Ñ k)).val.fn (ga P jx Ñ k + (r + t)) :=
     (jump_iff_atom hgood t hposa).2 ⟨v, hat⟩
   rw [hdir] at d2
   refine d2 ((noRing_iff h ht0 htb _).2 hnr) hjmp ?_
   intro e he
-  have : e = stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v := Subtype.ext he
+  have : e = stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v := Subtype.ext he
   subst this
   exact (notMem_Z_iff h ht0 htb _).2 hfresh
 
@@ -172,11 +172,11 @@ omit [Countable I] [MeasurableSingletonClass I] in
 theorem rule_stay_gAt
     (hgood : relabel {x : Dir d × J | x.2 = gj P jx Ñ k} Prod.fst Ñ ∈ goodSet d)
     (h : GAt P (drl P jx Ñ) k r ρ) {t : ℝ≥0} (ht0 : 0 < t) (htb : (t : ℝ) ≤ β)
-    (hleft : (gpth P (drl P jx Ñ) k).1.left (r + t) = (gpth P (drl P jx Ñ) k).1.fn r)
-    (hnr : NoRing P ρ ((gpth P (drl P jx Ñ) k).1.fn r) t)
+    (hleft : (gpth P (drl P jx Ñ) k).val.left (r + t) = (gpth P (drl P jx Ñ) k).val.fn r)
+    (hnr : NoRing P ρ ((gpth P (drl P jx Ñ) k).val.fn r) t)
     (hno : ∀ v : Dir d, AtomAt P jx Ñ k r v t →
-      CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) t ∈ ρ.region β) :
-    (gpth P (drl P jx Ñ) k).1.fn (r + t) = (gpth P (drl P jx Ñ) k).1.fn r := by
+      CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) t ∈ ρ.region β) :
+    (gpth P (drl P jx Ñ) k).val.fn (r + t) = (gpth P (drl P jx Ñ) k).val.fn r := by
   have hpos : 0 < r + t := lt_of_le_of_lt bot_le (lt_add_of_pos_right r ht0)
   have hposa : 0 < ga P jx Ñ k + (r + t) := lt_of_lt_of_le hpos le_add_self
   obtain ⟨-, -, d3⟩ := drvRule_at h hpos
@@ -187,7 +187,7 @@ theorem rule_stay_gAt
   obtain ⟨v, hv⟩ := (jump_iff_atom hgood t hposa).1 hjmp
   have hdir := jump_dir_of_atom hgood hposa hv
   rw [hdir] at hfr
-  have := hfr (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) rfl
+  have := hfr (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) rfl
   exact ((notMem_Z_iff h ht0 htb _).1 this) (hno v hv)
 
 /-! ### Quiet intervals -/

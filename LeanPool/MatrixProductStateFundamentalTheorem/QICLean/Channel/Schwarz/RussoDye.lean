@@ -216,7 +216,7 @@ private theorem spectralRadius_eq_one_of_eigenvalue_bounds
     rw [spectralRadius_eq_of_unital]
     simpa using (@le_iSup₂ ENNReal ℂ
       (· ∈ spectrum ℂ (Module.End.toContinuousLinearMap V E)) _
-      (fun μ _ ↦ (‖μ‖₊ : ENNReal)) 1 hOneSpec)
+      (fun μ _ ↦ ‖μ‖ₑ) 1 hOneSpec)
 
 namespace IsPositiveMap
 

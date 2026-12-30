@@ -67,7 +67,8 @@ bound `Rd.IsCZFamily.lintegral_lqNorm_conv_sq_le`. -/
 theorem IsCZFamily.hasStrongType_lqNorm_conv_two (h : IsCZFamily θ B H) :
     HasStrongType (fun f x => lqNorm 2 fun j => ‖conv (θ j) f volume x‖ₑ) 2 2 volume volume
       (B ^ (1 / 2 : ℝ)) := by
-  intro f hf
+  intro f hfNorm
+  have hf : MemLp f 2 volume := (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 hfNorm
   have hm : AEMeasurable (fun x => lqNorm 2 fun j => ‖conv (θ j) f volume x‖ₑ) volume :=
     aemeasurable_lqNorm_comp (fun j =>
       (aestronglyMeasurable_conv (h.integrable j).1 hf.aestronglyMeasurable).eNorm) 2
@@ -84,7 +85,7 @@ theorem IsCZFamily.eLpNorm_lqNorm_conv_two_le (h : IsCZFamily θ B H) {f : V →
     (hf : MemLp f 2 volume) :
     eLpNorm (fun x => lqNorm 2 fun j => ‖conv (θ j) f volume x‖ₑ) 2 volume ≤
       B ^ (1 / 2 : ℝ) * eLpNorm f 2 volume :=
-  (h.hasStrongType_lqNorm_conv_two f hf).2
+  (h.hasStrongType_lqNorm_conv_two f hf.eLpNorm_lt_top).2
 
 /-- **The synthesis bound in `L_2`**: for every finite set `s` and all `g_j ∈ L_2(V)`,
 `‖∑_{j ∈ s} θ_j ⋆ g_j‖_2 ≤ B^{1/2} ‖ ‖(g_j(x))_j‖_{ℓ_2} ‖_2`, by the Plancherel bound
@@ -132,7 +133,8 @@ the terms of the Carleson project, in dimension `n ≥ 1`: the level-set bound
 theorem IsCZFamily.hasWeakType_lqNorm_conv [Nontrivial V] (h : IsCZFamily θ B H) :
     HasWeakType (fun f x => lqNorm 2 fun j => ‖conv (θ j) f volume x‖ₑ) 1 1 volume volume
       (vectorWeakConst V B H) := by
-  intro f hf
+  intro f hfNorm
+  have hf : MemLp f 1 volume := (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 hfNorm
   have hfi : Integrable f := memLp_one_iff_integrable.1 hf
   refine ⟨(aemeasurable_lqNorm_comp (fun j =>
     (aestronglyMeasurable_conv (h.integrable j).1 hf.aestronglyMeasurable).eNorm)
@@ -198,7 +200,7 @@ theorem IsCZFamily.eLpNorm_lqNorm_conv_le_of_lt [Nontrivial V] (h : IsCZFamily �
     {p : ℝ≥0∞} (hp1 : 1 < p) (hp2 : p < 2) {f : V → ℂ} (hf : MemLp f p volume) :
     eLpNorm (fun x => lqNorm 2 fun j => ‖conv (θ j) f volume x‖ₑ) p volume ≤
       czConstBelow V p B H * eLpNorm f p volume :=
-  (h.hasStrongType_lqNorm_conv_of_lt hp1 hp2 f hf).2
+  (h.hasStrongType_lqNorm_conv_of_lt hp1 hp2 f hf.eLpNorm_lt_top).2
 
 /-! ### The synthesis operators for `1 < p < 2` -/
 
@@ -220,24 +222,26 @@ theorem IsCZFamily.eLpNorm_sum_conv_le_of_lt_of_measurable [Nontrivial V] (h : I
   have hp0 : p ≠ 0 := (zero_lt_one.trans hp1).ne'
   let X := {g : ℕ → V → ℂ // ∀ j, Measurable (g j)}
   let res : X → Set V → X := fun g S =>
-    if hS : MeasurableSet S then ⟨fun j => S.indicator (g.1 j), fun j => (g.2 j).indicator hS⟩
+    if hS : MeasurableSet S then
+      ⟨fun j => S.indicator (g.val j), fun j => (g.property j).indicator hS⟩
     else g
-  have hres : ∀ (g : X) (S : Set V), MeasurableSet S → (res g S).1 = fun j => S.indicator (g.1 j) :=
+  have hres : ∀ (g : X) (S : Set V), MeasurableSet S →
+      (res g S).val = fun j => S.indicator (g.val j) :=
     fun g S hS => by simp only [res, hS, ↓reduceDIte]
   have h1 := eLpNorm_le_of_weak_one_strong_two (μ := volume) (ν := volume)
     (C₁ := vectorWeakConst V B H) (C₂ := B) (p := p)
-    (fun g : X => fun x => lqNorm 2 fun j => ‖g.1 j x‖ₑ)
-    (fun g : X => fun x => ‖∑ j ∈ s, conv (θ j) (g.1 j) volume x‖ₑ) res
-    (fun g => measurable_lqNorm_comp (fun j => (g.2 j).eNorm) 2)
+    (fun g : X => fun x => lqNorm 2 fun j => ‖g.val j x‖ₑ)
+    (fun g : X => fun x => ‖∑ j ∈ s, conv (θ j) (g.val j) volume x‖ₑ) res
+    (fun g => measurable_lqNorm_comp (fun j => (g.property j).eNorm) 2)
     (fun g => (Finset.aestronglyMeasurable_fun_sum s fun j _ => aestronglyMeasurable_conv
-      (h.integrable j).1 (g.2 j).aestronglyMeasurable).eNorm)
+      (h.integrable j).1 (g.property j).aestronglyMeasurable).eNorm)
     (fun g S hS => by
       funext x
       simp only [hres g S hS, eNorm_indicator_eq_indicator_eNorm]
-      exact ENNReal.lqNorm_indicator 2 S (fun j y => ‖g.1 j y‖ₑ) x)
+      exact ENNReal.lqNorm_indicator 2 S (fun j y => ‖g.val j y‖ₑ) x)
     (fun g S hS hfin => by
-      have hgp : ∀ j, MemLp (g.1 j) p volume := fun j =>
-        memLp_of_lintegral_lqNorm_rpow_ne_top hp0 hp (g.2 j).aestronglyMeasurable hfin
+      have hgp : ∀ j, MemLp (g.val j) p volume := fun j =>
+        memLp_of_lintegral_lqNorm_rpow_ne_top hp0 hp (g.property j).aestronglyMeasurable hfin
       filter_upwards [ae_all_iff.2 fun j => conv_add_ae hp1.le hp (h.integrable j)
         ((hgp j).indicator hS.nullMeasurableSet)
         ((hgp j).indicator hS.compl.nullMeasurableSet)] with x hx
@@ -245,13 +249,13 @@ theorem IsCZFamily.eLpNorm_sum_conv_le_of_lt_of_measurable [Nontrivial V] (h : I
       refine le_of_eq_of_le ?_ (eNorm_add_le _ _)
       rw [← Finset.sum_add_distrib]
       refine congrArg _ (Finset.sum_congr rfl fun j _ => ?_)
-      rw [← Pi.add_apply (conv (θ j) (S.indicator (g.1 j)) volume), ← hx j,
+      rw [← Pi.add_apply (conv (θ j) (S.indicator (g.val j)) volume), ← hx j,
         Set.indicator_self_add_compl])
     (fun g hfin t ht0 ht => h.volume_enorm_sum_conv_gt_le s
-      (fun j => (g.2 j).aestronglyMeasurable) hfin ht0 ht)
+      (fun j => (g.property j).aestronglyMeasurable) hfin ht0 ht)
     (fun g hfin => h.lintegral_enorm_sum_conv_sq_le s fun j =>
       memLp_of_lintegral_lqNorm_rpow_ne_top two_ne_zero ENNReal.ofNat_ne_top
-        (g.2 j).aestronglyMeasurable (by
+        (g.property j).aestronglyMeasurable (by
           simpa only [ENNReal.toReal_ofNat, ENNReal.rpow_two] using hfin))
     hp1 hp2 ⟨g, hg⟩ hG
   rwa [eLpNorm_eNorm _ (Finset.aestronglyMeasurable_fun_sum s fun j _ =>

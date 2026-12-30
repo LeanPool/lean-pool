@@ -35,7 +35,8 @@ private theorem candidate32Unit53WindowCover :
   by decide +kernel
 
 private theorem candidate32Unit53WindowBound :
-    ∀ r : Fin 2120, 483 * (candidate32Unit53Shift r) ^ 2 ≤ 156492 := by decide +kernel
+    ∀ r : Fin 2120, 483 * (candidate32Unit53Shift r) ^ 2 ≤ 156492 :=
+  forall_fin_of_balanced_decide 12 (by decide) (by decide +kernel)
 
 theorem candidate32Unit53WindowFromRows (rows : ∀ a : Fin 53, candidate32Unit53Row a)
     {M : Type*} [AddCommGroup M] {Q : QuadraticForm ℤ M} (hc : Checks Q critical)

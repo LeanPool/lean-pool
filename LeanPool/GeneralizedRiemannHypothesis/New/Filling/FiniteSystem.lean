@@ -29,18 +29,19 @@ a finite set s. Then some compactly supported Φ ≤ f, invariant under H and sm
 translations, has Φ(p_z) ≥ c_z on s. -/
 lemma Filling.exists_step_function {A n : Type} [SemilocalField A] [StarRing A] [P : IntegralPlace
   A] [Fintype n] {G H ι} {p : ι → _} {f : _ → ℝ≥0∞} {s : Finset ι} {c : ι → ℝ≥0} (hf : ∀ z ∈ s, ∀ᶠ
-  x in 𝓝 (p z), ∀ k ∈ H, ∀ y, k.1.1 *ᵥ y = x → c z ≤ f y) (i : H ≤ (intGL n P.R).subgroupOf G) :
+  x in 𝓝 (p z), ∀ k ∈ H, ∀ y, k.val.val *ᵥ y = x → c z ≤ f y) (i : H ≤ (intGL n P.R).subgroupOf G) :
   ∃ Φ : _ → ℝ≥0, HasCompactSupport Φ ∧ (∀ᶠ v in 𝓝 0, ∀ x, Φ (x + v) = Φ x) ∧
-  (∀ k ∈ H, ∀ x, Φ (k.1.1 *ᵥ x) = Φ x) ∧ (∀ x, Φ x ≤ f x) ∧ ∀ z ∈ s, c z ≤ Φ (p z) := by
+  (∀ k ∈ H, ∀ x, Φ (k.val.val *ᵥ x) = Φ x) ∧ (∀ x, Φ x ≤ f x) ∧ ∀ z ∈ s, c z ≤ Φ (p z) := by
   obtain ⟨_, e, u, rfl⟩ := mem_closure_iff_nhds.1 (Measure.dense_of_ae P.ae_isUnit 0) _
     (s.eventually_all.2 fun z k ↦ P.intVectors_open_compact_vol.2.1.eventually_forall_mem (fun b r ↦
     (_ + b • r, b • (p z + b • r))) _ fun _ _ ↦
     prod_mem_nhds (by simpa using! hf z k) (P.intVectors_open_compact_vol.1.mem_nhds (by simp)))
   replace e z k x := e z k (u⁻¹ • (x - p z))
-  have M (k : H) (b : Aˣ) x := k.1.1.1.mulVec_smul b x ▸ mulVec_mem_intVectors_iff (i k.2)
+  have M (k : H) (b : Aˣ) x := k.val.val.val.mulVec_smul b x ▸
+      mulVec_mem_intVectors_iff (i k.property)
   simp only [SetLike.mem_coe, ← Units.smul_def, smul_inv_smul, add_sub_cancel, Set.mem_prod,
     Set.mem_ofPred_eq, Subtype.forall] at e M
-  use fun x ↦ {z ∈ s | ∃ k : H, u⁻¹ • (k.1.1.1 *ᵥ x - p z) ∈ intVectors R n}.sup c, .intro
+  use fun x ↦ {z ∈ s | ∃ k : H, u⁻¹ • (k.val.val.val *ᵥ x - p z) ∈ intVectors R n}.sup c, .intro
     (P.intVectors_open_compact_vol.2.1.smul u⁻¹) ?_,
     ((P.intVectors_open_compact_vol.1.preimage (continuous_const_smul u⁻¹)).eventually_mem ?_).mono
     (by simp +contextual [add_sub_right_comm, add_mem_cancel_right, M]), fun k l x ↦ sup_congr
@@ -62,13 +63,13 @@ private lemma tendsto_codifferent_integral
     {F : selfAdjoint (𝔸f E) → ℂ} (integrable : Integrable F) :
     Tendsto (fun p : (𝔸f E) × LocProd T ↦
       ∫ z, (codifferent E p.1 : Set _).indicator
-        (fun z ↦ F z * ψf E ((2⁻¹ : E) * (z.1 * -adeleOfLocal T (b p.2)))) z)
+        (fun z ↦ F z * ψf E ((2⁻¹ : E) * (z.val * -adeleOfLocal T (b p.2)))) z)
       (𝓝 (0, point)) (𝓝 (∫ z, F z)) := by
   let χ (a : LocProd T) (z : selfAdjoint (𝔸f E)) : ℂ :=
-    ψf E ((2⁻¹ : E) * (z.1 * -adeleOfLocal T (b a)))
+    ψf E ((2⁻¹ : E) * (z.val * -adeleOfLocal T (b a)))
   have continuousχ (a : LocProd T) : Continuous (χ a) :=
-    continuous_ψf.subtype_val.comp
-      (continuous_const.mul (continuous_subtype_val.mul continuous_const))
+    continuous_ψf.subtypeVal.comp
+      (continuous_const.mul (continuous_subtypeVal.mul continuous_const))
   have χNorm (a : LocProd T) (z : selfAdjoint (𝔸f E)) : ‖χ a z‖ = 1 := Circle.norm_coe _
   refine tendsto_integral_filter_of_dominated_convergence (fun z ↦ ‖F z‖)
     (.of_forall fun p ↦ (integrable.1.mul (continuousχ p.2).aestronglyMeasurable).indicator
@@ -76,7 +77,7 @@ private lemma tendsto_codifferent_integral
     (.of_forall fun p ↦ .of_forall fun z ↦ (norm_indicator_le_norm_self ..).trans_eq
       (by erw [norm_mul, χNorm, mul_one])) integrable.norm (.of_forall fun z ↦ ?_)
   have χContinuous : Continuous fun p : (𝔸f E) × LocProd T ↦ χ p.2 z :=
-    continuous_ψf.subtype_val.comp (continuous_const.mul (continuous_const.mul
+    continuous_ψf.subtypeVal.comp (continuous_const.mul (continuous_const.mul
       (((continuous_adeleOfLocal T).comp continuousB).comp continuous_snd).neg))
   have limit : Tendsto (fun p : (𝔸f E) × LocProd T ↦ F z * χ p.2 z) (𝓝 (0, point))
       (𝓝 (F z)) :=
@@ -89,7 +90,7 @@ private lemma tendsto_codifferent_integral
       have mem : z ∈ codifferent E p.1 :=
         fun x hx ↦ ψf_of_mem (mul_mem membership hx)
       exact (Set.indicator_of_mem mem (fun y ↦ F y *
-        ψf E ((2⁻¹ : E) * (y.1 * -adeleOfLocal T (b p.2))))).symm
+        ψf E ((2⁻¹ : E) * (y.val * -adeleOfLocal T (b p.2))))).symm
 
 omit [WeilData E] ok [Fact (↑S.gIdele⁻¹ ∈ integralOff T)] hT hF in
 private lemma siegel_constant_normalization {t : E} (N0 : 0 < S.N) {w : ℕ}
@@ -122,7 +123,7 @@ N², h⁻¹y integral off T, have weights c bounding f below on H∩K(g)-orbits 
 small compact open L: ∑c·vol L ≤ (1+b⁻⁶)·#Cl·`Filling.siegelConst`·∏_v(|t|_v² −
 N²)^(|κ|−1)·∫_{h(z,e)∈t+L} f. -/
 lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ v t‖ ^ 2) {c :
-  _ → ℝ≥0} : let x (z : S.Classes × _) := z.1.out⁻¹.1.1 *ᵥ (↑) ∘ z.2
+  _ → ℝ≥0} : let x (z : S.Classes × _) := z.1.out⁻¹.val.val *ᵥ (↑) ∘ z.2
   (∀ z ∈ s, (S.N * star z.2 ⬝ᵥ z.2 = t * star t - S.N ^ 2 ∧ ∀ i, x z i ∈ integralOff T) ∧ ∀ᶠ e in 𝓝
     (evalPlaces T ∘ tailVector S.piBar t (x z)), ∀ k ∈ besselH ⊓ F.congGroup, ∀ y, k *ᵥ y = e →
     ↑(c z) ≤ f y) → ∀ᶠ L in (𝓝 0).smallSets, IsClopen L → (∑ z ∈ s, ↑(c z)) * volume L ≤ .ofReal
@@ -135,7 +136,7 @@ lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ
   set t' := evalPlaces T t
   let π : (LocProd T)ˣ := S.piBar.map (evalPlaces T)
   have sβ : star β = β := by simp [β, field]
-  obtain ⟨u, hN : π * star π.1 = _⟩ := P.md_evalPlaces_rpow_half (x := .mk0 _ (by simp)) ⟨by simp,
+  obtain ⟨u, hN : π * star π.val = _⟩ := P.md_evalPlaces_rpow_half (x := .mk0 _ (by simp)) ⟨by simp,
     hT.2⟩, by simpa using! congr(evalPlaces T $S.piBar_mul_star)
   have p v : 0 < (Φ v β).re := by simpa [β, mul_conj', sq, N0] using ht v
   obtain ⟨Ψ, cf, uf, hk, h2, hy⟩ := exists_step_function (hs · · |>.2) fun _ ↦ (·.2.1)
@@ -143,16 +144,16 @@ lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ
     .comp_continuous (isLocallyConstant_of_eventually_add uf) (by fun_prop)⟩ (isClopen
     ⟨(intVectors ..).toAddSubgroup, isOpen_intVectors (isOpen_integralOff T)⟩)
   have cs : HasCompactSupport n := .of_support_subset_isCompact ((cf.image (f := fun e i ↦
-    adeleOfLocal T (((besselLatticeBasis 𝔰 π).1 *ᵥ e) (𝔰.indexX₀ i))) (by fun_prop)).add
+    adeleOfLocal T (((besselLatticeBasis 𝔰 π).val *ᵥ e) (𝔰.indexX₀ i))) (by fun_prop)).add
     stdLattice.isCompact_stdLattice)
     (Set.support_indicator.trans_le fun x ⟨a, h⟩ ↦ ⟨_, ⟨_, subset_closure h, rfl⟩, _,
     (by simpa [tailVector, sub_adeleOfLocal_mem_iff] using a ·), add_sub_cancel ..⟩)
   obtain ⟨sm, key⟩ := classSum_norm_eq (by lia) S.columnLevel n (fun k l x ↦
     if_congr (mulVec_mem_intVectors_iff (by clear * - l; grind [mem_intGL,
-    mem_Ô_iff T, show k.1 ∈ intGL _ _ from S.hasFiniteType_columnLevel.1 l])) (.trans
+    mem_Ô_iff T, show k.val ∈ intGL _ _ from S.hasFiniteType_columnLevel.le l])) (.trans
     (congrArg Ψ (by rw [tailVector_evalPlaces,
     tailVector_evalPlaces]; ext1; erw [← RingHom.map_mulVec]; simp [tailVector, inclHFin,
-    toLatBasis, ← mulVec_mulVec, mulVec_mulVec _ (besselLatticeBasis ..).1, toBesselH,
+    toLatBasis, ← mulVec_mulVec, mulVec_mulVec _ (besselLatticeBasis ..).val, toBesselH,
     fromBlocks_mulVec])) (hk (S.toPlaces T _)
     ⟨Membership.mem.map_mem_unitriangularOn _ (inclHFin_mem_besselH k),
     (hF.mem_principalLevel_iff.1 (ok.columnLevel_eq.le l)).2⟩ _)) rfl) cs sβ p
@@ -171,7 +172,7 @@ lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ
   obtain ⟨nz, K0 : r * ‖C‖ₑ * (.ofReal (1 + 2⁻¹ ^ 𝔰.n) * volÔ E ^ 𝔰.k) * P.md π ≠ ∞⟩ := by
     simpa using hy.ne_zero, by simp [r, mul_eq_top]
   have iF := Integrable.of_integral_ne_zero nz.2.2
-  let b τ := (π * star π)⁻¹.1 * τ * star τ - S.N - ratToPlaces T β
+  let b τ := (π * star π)⁻¹.val * τ * star τ - S.N - ratToPlaces T β
   have atTarget : b t' = 0 := by
     rw [sub_eq_zero, sub_eq_iff_eq_add, mul_assoc, Units.inv_mul_eq_iff_eq_mul]
     simpa [t', hN] using congrArg (ratToPlaces T) (by field :
@@ -214,7 +215,7 @@ lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ
       on_goal 1 => grw [(h (ha 1 (by simp)) (hL _ l).1).le, eNorm_mul, mul_one]
       on_goal 1 =>
         erw [enorm_integral_codifferent i ?_
-          (by simpa using isFiniteMeasure_withDensity_ofReal ((n.2.comp
+          (by simpa using isFiniteMeasure_withDensity_ofReal ((n.isLocallyConstant.comp
           toReal).continuous.integrable_of_hasCompactSupport (cs.comp_left rfl)).2),
           withDensity_apply', funext (ENNReal.coe_indicator _ _), sp _ (Ψ <| tailVector π t' ·) (by
           fun_prop), add_sub_cancel, lintegral_congr fun y ↦ ?_]
@@ -226,7 +227,7 @@ lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ
         ring_nf
       on_goal 1 =>
         grw [← z, pow_one, ← hv]; simp; ring_nf; rfl
-      simp [r, mul_eq_top, o.1.ne, *]
+      simp [r, mul_eq_top, o.out.ne, *]
   exact siegel_constant_normalization N0 d u hN p C eC
 
 omit [WeilData E] ok [T.StarStable] P hT hF in
@@ -241,7 +242,7 @@ private lemma packet_mass_normalization (Z : F.IntermediateGroup) :
     ∃ D > 0, S.packetConst = D * Fintype.card S.Classes * S.siegelConst ∧ Z.massRatio ≤
     F.measureH F.congGroup * (F.groupMeasure F.congGroup ^ 2 * Fintype.card Z.Cosets) * .ofReal D :=
   ⟨_, S.of_size_bounds (by intros; positivity), rfl, div_le_of_le_mul (by
-    grw [measure_mono (t := ⋃ c : Z.Cosets, (· * c.out.1⁻¹) ⁻¹' F.congGroup) fun _ h ↦
+    grw [measure_mono (t := ⋃ c : Z.Cosets, (· * c.out.val⁻¹) ⁻¹' F.congGroup) fun _ h ↦
       (Z.exists_coset h).elim (by simp +contextual), measure_iUnion_fintype_le,
       ← mul_one (F.groupMeasure _), one_le_pow₀ hF.g_pow_mul_unipotentMass.ge,
       ← mul_one (_ * _ ^ 2), hF.box_eq.2.2.1.ge, hF.box_eq.2.1, ← hF.card_reducedImage_mul (B :=
@@ -261,14 +262,14 @@ cosetAmplitude(w_pγ)‖² ≤ (1+b⁻⁶)·packetConst·Re ∑R_pq·topKernel(p
 Phase sums are sharply dominated by local Bessel kernels. -/
 lemma sum_blocks_le_topKernel {T₀ : Finset _} {j} [Fintype j] {c c' : j → _} {γ : j → S.G E} {n :
   j → _} {t : Eˣ} (h : (fun i ↦ (c i, c' i, S.reduction (n i), γ i)).Injective) (hu : ∀ i, γ i ∈ GT
-  𝔰.ϱ) (hs : ∀ i, S.frameProducts (γ i) 𝔰.top 𝔰.top = t) (ht : ∀ v, S.N ^ 2 < ‖Φ v t.1‖ ^ 2) (hn :
-  ∀ i, S.toPlaces T (n i) ∈ Z.1) (ho : ∀ i, S.IsIntegralOff T (S.termPosition (c i) (c' i) (γ i)))
-  (i : j) {R : Matrix _ _ ℂ} {ρ : _ → ℝ} {r} : let a (p : Fin 𝔰.ϱ → T₀) := padTuple (p · |>.1) t
+  𝔰.ϱ) (hs : ∀ i, S.frameProducts (γ i) 𝔰.top 𝔰.top = t) (ht : ∀ v, S.N ^ 2 < ‖Φ v t.val‖ ^ 2) (hn :
+  ∀ i, S.toPlaces T (n i) ∈ Z.val) (ho : ∀ i, S.IsIntegralOff T (S.termPosition (c i) (c' i) (γ i)))
+  (i : j) {R : Matrix _ _ ℂ} {ρ : _ → ℝ} {r} : let a (p : Fin 𝔰.ϱ → T₀) := padTuple (p · |>.val) t
   let ω p := Units.map (ratToPlaces T) ∘ a p
   let y i := r ^ 2 * ‖∑ p,
     S.cosetAmplitude (σ := π) T (c i) (S.reduction (n i)) (c' i) (weylElem 𝔰.ϱ (a p) * γ i)‖
       ^ 2
-  let G := (∏ v, (‖Φ v t.1‖ ^ 2 - S.N ^ 2)) ^ (𝔰.k - 1)
+  let G := (∏ v, (‖Φ v t.val‖ ^ 2 - S.N ^ 2)) ^ (𝔰.k - 1)
   (∀ i, R = .gram ℂ fun p ↦ ρ p • besselCorrelation volume (.toLp 2 <| S.besselFn (σ := π)
     ·) (S.ratToInf
     (weylElem 𝔰.ϱ (a p) * γ i))) → (∀ p, ρ p * (F.headDensity 𝔰.ϱ (ω p) 1).toReal = r * √G) →
@@ -276,11 +277,11 @@ lemma sum_blocks_le_topKernel {T₀ : Finset _} {j} [Fintype j] {c c' : j → _}
     (𝓝 0).smallSets, IsOpen L ∧ IsCompact L ∧ 0 ∈ L → ∑ i, y i ≤ (1 + S.b⁻¹ ^ 6) * S.packetConst *
     (∑ p, ∑ q, R p q * (F.topKernel L Z (ω p) (ω q) / volume.real L / Z.massRatio.toReal)).re := by
   intro a ω y G hR w hw
-  choose A hA using fun i (b : Z.Cosets) ↦ Z.exists_coset (mul_mem (inv_mem (hn i)) b.out.2)
+  choose A hA using fun i (b : Z.Cosets) ↦ Z.exists_coset (mul_mem (inv_mem (hn i)) b.out.property)
   choose hL hv hN _ using fun i ↦ hs i ▸ termPosition_floorGroup_spec (hu i) (c i) (c' i)
   obtain ⟨D, _, eD, f⟩ := packet_mass_normalization hF Z
   have : 0 < G := by simp [G, *, prod_pos]
-  let g i := (c i, fun j ↦ (γ i).1.1 (𝔰.indexX₀ j) 𝔰.z)
+  let g i := (c i, fun j ↦ (γ i).val.val (𝔰.indexX₀ j) 𝔰.z)
   refine (hF.siegel_sum_le_lintegral_quadric hT ht (s := univ.image g) (c := fun z ↦
     (.ofReal G * (Z.massRatio / .ofReal D) * ∑ k with g k = z, .ofReal (y k)).toNNReal)
     (forall_mem_image.2 fun k₀ _ ↦ ⟨⟨hN _, ((mulVec_mem_intVectors_iff (inv_mem hT.1)).1
@@ -311,13 +312,13 @@ lemma sum_blocks_le_topKernel {T₀ : Finset _} {j} [Fintype j] {c c' : j → _}
       (hu k) (hw ..) ((hA ..).2 rfl), y, smul_smul (ρ _), w, ← smul_sum]
     simp (disch := positivity) [norm_smul, ← Complex.ofReal_pow, mul_pow, Measure.real,
       ofReal_toReal (hF.groupMeasure_ne_top unitaryLevel_le_unitaryLevel_one)]; ring
-  · simp_rw [← θ.1.2, g, ← hv]; simp [orbitPoint]; rfl
+  · simp_rw [← θ.1.property, g, ← hv]; simp [orbitPoint]; rfl
   rintro ⟨⟨i, q⟩, b⟩ ⟨⟨k, q'⟩⟩ l e
   obtain ⟨⟨rfl, f⟩, q, e⟩ := by simpa [g, funext_iff] using And.intro e (q.trans q'.symm)
   have localProduct (l : j) :
-      S.frameProducts (γ l) 𝔰.top 𝔰.top = -(S.N : E) * (γ l).1.1 𝔰.z 𝔰.z := by
+      S.frameProducts (γ l) 𝔰.top 𝔰.top = -(S.N : E) * (γ l).val.val 𝔰.z 𝔰.z := by
     simp [frameGram, splitGram, hyperbolicGram, middleGram, Matrix.mul_apply, Shape.z]
-  have entries : (γ i).1.1 𝔰.z 𝔰.z = (γ k).1.1 𝔰.z 𝔰.z := by
+  have entries : (γ i).val.val 𝔰.z 𝔰.z = (γ k).val.val 𝔰.z 𝔰.z := by
     apply mul_left_cancel₀ (neg_ne_zero.2 (Nat.cast_ne_zero.2 S.N_prime.ne_zero))
     exact (localProduct i).symm.trans ((hs i).trans ((hs k).symm.trans (localProduct k)))
   have x := unitriGroup_inf_floorGroup_last.le (inv_mul_mem_of_orbitPoint_eq (hu i) (hu k)
@@ -388,8 +389,9 @@ Phase sums are sharply dominated by local Bessel kernels. -/
 lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMType E] [WeilData E] {S :
   Filling E 𝔰} [S.IsAdmissible] {T : Finset _} [T.StarStable] {P : IntegralPlace (LocProd T)} {F}
   (hF : S.IsFillingLevel T F) Sg d [Fact (↑S.gIdele⁻¹ ∈ integralOff T)] : ∃ Z, (∀
-  k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.1) ∧ ∀ L : OpenAddSubgroup (LocProd T),
-  IsCompact L.carrier → SieveSystem unitOrOne (ratToPlaces T S.g⁻¹ * ·⁻¹.1) 𝔰.ϱ (fun j p q ↦ (if j ≤
+  k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.val) ∧ ∀ L : OpenAddSubgroup (LocProd T),
+  IsCompact L.carrier → SieveSystem unitOrOne (ratToPlaces T S.g⁻¹ *
+      ·⁻¹.val) 𝔰.ϱ (fun j p q ↦ (if j ≤
   𝔰.ϱ then F.floorForm j p q Z.besselVector 1 else F.topKernel L Z p q / volume.real L.carrier) /
   Z.massRatio.toReal) (S.charOnPlaces T) ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ #Sg) (finHeadWeight
   (𝔰.n ^ 6)) (S.frequencyGain T) := (hF.exists_intermediateGroup_lines Sg d).imp fun Z ⟨hm, hk⟩ ↦ by
@@ -405,13 +407,13 @@ lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMTyp
     grw [g_le_b_pow, (by linarith [S.thousand_le_b] : 2 ≤ S.b), pow_add _ 6 3, mul_assoc, pow_mul',
       ← pow_mul, ← pow_mul, ← pow_succ']
     gcongr; grw [Shape.n, ← S.ϱ_le]; omega) (N (by simp [denomIndex_ne_zero, mul_eq_top,
-    div_eq_top]) (IsStdLevel.enorm_floorForm_le (ξ := k.unit) Z _ hj (by omega) n.1 H))
+    div_eq_top_iff]) (IsStdLevel.enorm_floorForm_le (ξ := k.unit) Z _ hj (by omega) n.1 H))
   refine hF.psi_eq ▸ ⟨hm, fun L hl ↦ ⟨by simp, fun j p q ξ a ↦ ?_, by
     simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero, ↓reduceIte,
       div_eq_inv_mul, ← mul_assoc]
     exact fun a t e ↦ .smul (α := ℂ) ⟨.ext (by simp [topKernel, ← integral_conj, e]),
       fun x ↦ by simpa [x.sum_fintype, mul_right_comm] using!
-      (lintegral_energy_le_topKernel Z _ L.2 (Matrix.posSemidef_vecMulVec_star_self
+      (lintegral_energy_le_topKernel Z _ L.isOpen' (Matrix.posSemidef_vecMulVec_star_self
       x) e).1⟩ (by positivity), by simpa [div_div] using! (continuous_topKernel ..).div_const _,
     fun p q ↦ (N ofReal_ne_top (by
       rw [ite_eq_left (Nat.zero_le 𝔰.ϱ)]
@@ -423,10 +425,10 @@ lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMTyp
       (by omega))).rec fun i s ↦ s.symm ▸ ⟨i, (by simp [·, Pi.one_def]), (Er a · (.inl rfl))⟩
   as_aux_lemma =>
     -- the top floor is the integral of the top kernel, up to the mean of ψ over L
-    obtain ⟨rfl, ⟨i, e⟩, o⟩ := a.eq_of_not_lt' b, hF.1.floorForm_top_eq_integral Z p q ξ,
-      L.2.measurableSet
+    obtain ⟨rfl, ⟨i, e⟩, o⟩ := a.eq_of_not_lt' b, hF.toIsStdLevel.floorForm_top_eq_integral Z p q ξ,
+      L.isOpen'.measurableSet
     have ⟨I, s⟩ := integral_skew_product (volume.map_sub_left_eq_self <|
-      (S.latMiddle _).frameGram ·⁻¹.1 𝔰.top 𝔰.top) (i.mul_prod (((by fun_prop : ContinuousOn
+      (S.latMiddle _).frameGram ·⁻¹.val 𝔰.top 𝔰.top) (i.mul_prod (((by fun_prop : ContinuousOn
       (P.ψ <| -ξ * ·) L).integrableOn_compact hl).integrable_indicator o)) (by fun_prop [frameGram])
     refine (fun k ↦ ⟨((I.congr k).div_const _).div_const _, .symm ⟨fun u ↦ ?_, ?_⟩⟩)
       (P.ae_isUnit.mono fun | _, ⟨t, rfl⟩ => ?_)
@@ -435,7 +437,8 @@ lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMTyp
       grw [div_right_comm, mul_div_right_comm, norm_div, norm_mul, norm_integral_le_integral_norm,
         Er a u (by left; rfl)]
     iterate 2 simp +contextual [norm_indicator_eq_indicator_norm, o, Pi.one_def, finHeadWeight,
-      Measure.real, toReal_eq_zero_iff, hl.measure_ne_top, L.2.measure_ne_zero _ ⟨0, L.zero_mem⟩]
+      Measure.real, toReal_eq_zero_iff, hl.measure_ne_top, L.isOpen'.measure_ne_zero _ ⟨0,
+      L.zero_mem⟩]
     erw [topKernel, ← integral_indicator (o.preimage (by fun_prop [frameGram]))]
     simp [← integral_const_mul, Set.indicator, mul_sub, mul_right_comm _ _ (P.ψ _),
       ← P.ψ.map_add_eq_mul, correlation, Level.headDensity, prod_range, ne_of_lt]

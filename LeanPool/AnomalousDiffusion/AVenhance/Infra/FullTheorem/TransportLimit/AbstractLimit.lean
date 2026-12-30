@@ -116,6 +116,6 @@ theorem memLp_limit_of_bound {α : Type*} [MeasurableSpace α] {μ : Measure α}
     liminf_le_of_frequently_le' hb.frequently
   have h := hle.trans hle'
   have hlt : eLpNorm g 2 μ < ∞ := lt_of_le_of_lt h hc.lt_top
-  exact ⟨hlt, h⟩
+  exact ⟨(memLp_iff_eLpNorm_of_pos (by norm_num : 0 < (2 : ℝ≥0∞))).mpr hlt, h⟩
 
 end AVenhance.Infra.FullTheorem.TransportLimit

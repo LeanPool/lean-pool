@@ -34,11 +34,11 @@ namespace ApollonianSuperharmonic
 
 theorem BoundaryJoinChamberCertificate
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (C : BandCircle) (i : Fin 3) (hC : q i.succ = C.1.1)
+    (C : BandCircle) (i : Fin 3) (hC : q i.succ = C.val.val)
     (orientation : Bool)
     (horientation : (q i.succ).1 = 1 →
       UnitOccurrenceOrientation q i orientation)
-    (base : ProtoTile) (hbase : BandPrototile C.1.1 base)
+    (base : ProtoTile) (hbase : BandPrototile C.val.val base)
     (e f : GaussianInt)
     (hdet : 0 < e.re * f.im - e.im * f.re)
     (he : e ∈ TilingLattice C) (hf : f ∈ TilingLattice C)
@@ -46,7 +46,7 @@ theorem BoundaryJoinChamberCertificate
       (z.1 : GaussianInt) * e + (z.2 : GaussianInt) * f =
         (w : GaussianInt))
     (hadj : ∀ x y : Int × Int,
-      (if C.1.1.1 = 1 then
+      (if C.val.val.1 = 1 then
         ∃ t : GaussianInt,
           UnitTriangularStep orientation t ∧
           TileCentroid (TileTranslation base
@@ -97,8 +97,8 @@ theorem BoundaryJoinChamberCertificate
       exact (TilingLattice C).neg_mem hrev
   obtain ⟨p, hp, _⟩ := hcoord ⟨u, hu_mem⟩
   obtain ⟨r, hr, _⟩ := hcoord ⟨v, hv_mem⟩
-  have positive : 0 < (q i.succ).1 := by rw [hC]; exact C.2
-  have physical_det : u.re * v.im - u.im * v.re = -C.1.1.1 := by
+  have positive : 0 < (q i.succ).1 := by rw [hC]; exact C.property
+  have physical_det : u.re * v.im - u.im * v.re = -C.val.val.1 := by
     let s : Fin 4 → CircleCoordinates :=
       ![q 0, q i.succ, q ((i + 1).succ), q ((i + 2).succ)]
     have hs : SemiProperQuadruple s := by
@@ -132,7 +132,7 @@ theorem BoundaryJoinChamberCertificate
     rw [physical_det, covolume] at factor
     nlinarith
   have common_chamber : ∃ n, P4994T6Chamber n p ∧ P4994T6Chamber n r := by
-    by_cases hunit : C.1.1.1 = 1
+    by_cases hunit : C.val.val.1 = 1
     · have unit_occurrence : (q i.succ).1 = 1 := by rw [hC]; exact hunit
       obtain ⟨n, _, hpn, hrn⟩ := P4994T6UnitOccurrenceChamber q hq i
         unit_occurrence orientation (horientation unit_occurrence)

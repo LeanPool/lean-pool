@@ -44,12 +44,12 @@ theorem exists_localized_inputs_of_predictable_finite_energy
     (hHpredictable : IsStronglyPredictable ℱ H)
     (hHenergy : HasFiniteEnergyOn T P H) :
     ∃ ρ : ℕ → Ω → Set.Iic T,
-      (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).1 : WithTop ℝ≥0))) ∧
+      (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).val : WithTop ℝ≥0))) ∧
       (∀ ω, Monotone (fun n => ρ n ω)) ∧
       (∀ᵐ ω ∂P, ∀ᶠ n in atTop, ρ n ω = ⟨T, le_rfl⟩) ∧
       ∀ n, ∃ f : elementaryIntegralDomain ℱ T P,
         ∀ᵐ z ∂timeProbabilityMeasure T P,
-          f.1 z = if z.1 ≤ (ρ n z.2).1 then H z.1 z.2 else 0 := by
+          f.val z = if z.1 ≤ (ρ n z.2).val then H z.1 z.2 else 0 := by
   -- Finite pathwise energy gives the finite clock required for energy stopping.
   apply exists_localized_inputs_of_predictable_energy H hHpredictable
   filter_upwards [hHenergy] with ω hω
@@ -70,12 +70,12 @@ theorem exists_localBrownianIntegral_of_predictable_finite_energy_provider
     (hHpredictable : IsStronglyPredictable ℱ H)
     (hHenergy : HasFiniteEnergyOn T P H) :
     ∃ I : Set.Iic T → Ω → ℝ,
-      IsLocalBrownianIntegral hB i (fun u ω => H u.1 ω) I := by
+      IsLocalBrownianIntegral hB i (fun u ω => H u.val ω) I := by
   have : IsProbabilityMeasure P := hB.probability
   -- Stop the energy, then glue the consistent continuous L² integrals.
   obtain ⟨ρ, hρ, hmono, htop, hf⟩ :=
     exists_localized_inputs_of_predictable_finite_energy H hHpredictable hHenergy
-  apply exists_localBrownianIntegral_of_localized_inputs hB i (fun u ω => H u.1 ω)
+  apply exists_localBrownianIntegral_of_localized_inputs hB i (fun u ω => H u.val ω)
     ρ hρ hmono htop
   intro n
   obtain ⟨f, hfn⟩ := hf n
@@ -93,16 +93,16 @@ theorem IsLocalBrownianIntegral.stopped_interval_provider
     {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
     {hB : IsBrownianVectorOn ℱ a T B P} {i : ι}
     {H : ℝ≥0 → Ω → ℝ} {I : Set.Iic T → Ω → ℝ}
-    (hI : IsLocalBrownianIntegral hB i (fun u ω => H u.1 ω) I)
+    (hI : IsLocalBrownianIntegral hB i (fun u ω => H u.val ω) I)
     (hHpredictable : IsStronglyPredictable ℱ H)
     (hHenergy : HasFiniteEnergyOn T P H)
     (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
     (hστ : ∀ ω, σ ω ≤ τ ω) :
     ∃ J : Set.Iic T → Ω → ℝ,
       IsLocalBrownianIntegral hB i
-        (fun u ω => stoppedIntervalIntegrand H σ τ u.1 ω) J ∧
+        (fun u ω => stoppedIntervalIntegrand H σ τ u.val ω) J ∧
       ∀ᵐ ω ∂P, ∀ u : Set.Iic T,
         J u ω = I (min u (τ ω)) ω - I (min u (σ ω)) ω := by
   classical
@@ -113,28 +113,28 @@ theorem IsLocalBrownianIntegral.stopped_interval_provider
   choose f hf using hinput
   choose U hU using (fun n => exists_continuousBrownianIntegral_provider hB i (f n))
   have hfH (n : ℕ) : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ _ : z.1 ≤ T,
-      (f n).1 z = if z.1 ≤ (ρ n z.2).1 then H z.1 z.2 else 0 :=
+      (f n).val z = if z.1 ≤ (ρ n z.2).val then H z.1 z.2 else 0 :=
     (hf n).mono (fun _ hz _ => hz)
   obtain ⟨K, hK, hUK⟩ := exists_localBrownianIntegral_of_localized_versions hB i
-    (fun u ω => H u.1 ω) ρ hρ hmono htop f U hfH hU
+    (fun u ω => H u.val ω) ρ hρ hmono htop f U hfH hU
   -- Apply P14 to each localization, keeping the same input and interval stops.
   choose g V hg hV hinterval using
     (fun n => (hU n).stopped_interval_provider σ τ hσ hτ hστ)
   let Q := stoppedIntervalIntegrand H σ τ
   have hgQ (n : ℕ) : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ _ : z.1 ≤ T,
-      (g n).1 z = if z.1 ≤ (ρ n z.2).1 then Q z.1 z.2 else 0 := by
+      (g n).val z = if z.1 ≤ (ρ n z.2).val then Q z.1 z.2 else 0 := by
     filter_upwards [hg n, hf n] with z hgz hfz
     intro _
     rw [hgz]
     dsimp only [stoppedIntervalIntegrand]
     rw [hfz]
     dsimp only [Q, stoppedIntervalIntegrand]
-    by_cases hstop : z.1 ≤ (ρ n z.2).1 <;>
-      by_cases hmask : (σ z.2).1 < z.1 ∧ z.1 ≤ (τ z.2).1 <;>
+    by_cases hstop : z.1 ≤ (ρ n z.2).val <;>
+      by_cases hmask : (σ z.2).val < z.1 ∧ z.1 ≤ (τ z.2).val <;>
       simp only [hstop, hmask, true_and, ite_true, ite_false]
   -- Glue these masked versions along the original energy-localizing sequence.
   obtain ⟨J, hJ, hVJ⟩ := exists_localBrownianIntegral_of_localized_versions hB i
-    (fun u ω => Q u.1 ω) ρ hρ hmono htop g V hgQ hV
+    (fun u ω => Q u.val ω) ρ hρ hmono htop g V hgQ hV
   refine ⟨J, hJ, ?_⟩
   -- On a common event a localization reaches the horizon; identify the supplied I.
   filter_upwards [ae_all_iff.2 hUK, ae_all_iff.2 hVJ, ae_all_iff.2 hinterval,
@@ -142,11 +142,11 @@ theorem IsLocalBrownianIntegral.stopped_interval_provider
   obtain ⟨n, hn⟩ := ht.exists
   have hUI (u : Set.Iic T) : U n u ω = I u ω := by
     have he := hKω n u
-    rw [hn, min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.2)] at he
+    rw [hn, min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.property)] at he
     exact he.trans (hKI u)
   intro u
   have he := hJω n u
-  rw [hn, min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.2)] at he
+  rw [hn, min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.property)] at he
   exact he.symm.trans ((hint n u).trans (congrArg₂ (· - ·) (hUI _) (hUI _)))
 
 end PathLaws

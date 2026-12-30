@@ -963,11 +963,11 @@ private theorem integral_unitIncrement_sq (hB : IsPreBrownianReal B P) (k : ℕ)
         ∫ ω, (unitIncrement B k * unitIncrement B k) ω ∂P := rfl
     _ = cov[unitIncrement B k, unitIncrement B k; P] := hc.symm
     _ = Var[unitIncrement B k; P] := covariance_self hm.aemeasurable
-    _ = Var[id; gaussianReal 0 (nndist ((k + 1 : ℝ≥0) : ℝ) ((k : ℝ≥0) : ℝ))] :=
+    _ = Var[id; gaussianReal 0 (nnDist ((k + 1 : ℝ≥0) : ℝ) ((k : ℝ≥0) : ℝ))] :=
       (hB.hasLaw_sub (k + 1) k).variance_eq
     _ = 1 := by
       rw [variance_id_gaussianReal]
-      norm_num [nndist]
+      norm_num [nnDist]
       rfl
 
 private theorem iIndepFun_unitIncrement (hB : IsPreBrownianReal B P) :
@@ -1025,7 +1025,7 @@ noncomputable abbrev PositiveKernelSum :=
   lp (fun n : ℕ ↦ SimplexKernel (n + 1)) 2
 
 private def orderedBoxLeft {n : ℕ} (i : Fin (n + 1)) : ℝ≥0 :=
-  2 * (i.1 : ℝ≥0)
+  2 * (i.val : ℝ≥0)
 
 private def orderedUnitBox (n : ℕ) : Set (Fin (n + 1) → ℝ≥0) :=
   Set.univ.pi fun i ↦ Set.Ioc (orderedBoxLeft i) (orderedBoxLeft i + 1)
@@ -1041,14 +1041,14 @@ private theorem orderedUnitBox_subset_simplex (n : ℕ) :
   intro i j hij
   have hit := (Set.mem_pi.mp ht) i (Set.mem_univ i)
   have hjt := (Set.mem_pi.mp ht) j (Set.mem_univ j)
-  have hij' : i.1 + 1 ≤ j.1 := by omega
-  have hij'' : (i.1 : ℝ≥0) + 1 ≤ (j.1 : ℝ≥0) := by exact_mod_cast hij'
+  have hij' : i.val + 1 ≤ j.val := by omega
+  have hij'' : (i.val : ℝ≥0) + 1 ≤ (j.val : ℝ≥0) := by exact_mod_cast hij'
   have hsep : orderedBoxLeft i + 1 < orderedBoxLeft j := by
     dsimp only [orderedBoxLeft]
     calc
-      2 * (i.1 : ℝ≥0) + 1 < 2 * (i.1 : ℝ≥0) + 2 := by norm_num
-      _ = 2 * ((i.1 : ℝ≥0) + 1) := by ring
-      _ ≤ 2 * (j.1 : ℝ≥0) := by gcongr
+      2 * (i.val : ℝ≥0) + 1 < 2 * (i.val : ℝ≥0) + 2 := by norm_num
+      _ = 2 * ((i.val : ℝ≥0) + 1) := by ring
+      _ ≤ 2 * (j.val : ℝ≥0) := by gcongr
   exact lt_of_le_of_lt hit.2 (hsep.trans hjt.1)
 
 private theorem measure_orderedUnitBox (n : ℕ) :
@@ -1156,8 +1156,7 @@ private theorem globalBasisVector_orthogonal_eq_bot :
     (Submodule.subset_span ⟨⟨n, i⟩, rfl⟩)
   change inner ℝ x (lp.single 2 n (simplexBasis n i)) = 0 at hinner
   rw [lp.inner_single_right] at hinner
-  simpa only [real_inner_comm, Pi.zero_apply, map_zero, ZeroMemClass.coe_zero,
-    PreLp.zero_apply] using hinner
+  simpa only [real_inner_comm, Pi.zero_apply, map_zero, FunLike.coe_zero] using hinner
 
 /-- The Hilbert basis of the positive kernel sum obtained from the simplex bases. -/
 noncomputable def positiveKernelHilbertBasis :
@@ -1178,17 +1177,21 @@ private noncomputable def l2CongrLeft {ι κ : Type*} (e : ι ≃ κ) :
     rw [memℓp_gen_iff (p := (2 : ℝ≥0∞)) (by norm_num)]
     exact (e.summable_iff (f := fun j ↦ ‖g j‖ ^ (2 : ℝ≥0∞).toReal)).mpr
       ((memℓp_gen_iff (p := (2 : ℝ≥0∞)) (by norm_num)).mp (lp.memℓp g))⟩
-  left_inv f := by ext i; simp only [Equiv.symm_apply_apply]
-  right_inv g := by ext j; simp only [Equiv.apply_symm_apply]
+  left_inv f := by
+    ext i
+    change f (e.symm (e i)) = f i
+    rw [Equiv.symm_apply_apply]
+  right_inv g := by
+    ext j
+    change g (e (e.symm j)) = g j
+    rw [Equiv.apply_symm_apply]
   map_add' f g := by ext j; rfl
   map_smul' c f := by ext j; rfl
   norm_map' f := by
     rw [lp.norm_eq_tsum_rpow (p := (2 : ℝ≥0∞)) (by norm_num),
       lp.norm_eq_tsum_rpow (p := (2 : ℝ≥0∞)) (by norm_num)]
     congr 1
-    simpa only [LinearEquiv.coe_mk, LinearMap.coe_mk, AddHom.coe_mk, Real.norm_eq_abs,
-      ENNReal.toReal_ofNat, Real.rpow_ofNat, sq_abs] using
-      (e.symm.tsum_eq (fun i ↦ ‖f i‖ ^ (2 : ℝ≥0∞).toReal))
+    exact e.symm.tsum_eq (fun i ↦ ‖f i‖ ^ (2 : ℝ≥0∞).toReal)
 
 /-- The constant-one vector in `L²(P)` for the probability measure supplied by `hB`. -/
 noncomputable def probabilityOne (hB : IsPreBrownianReal B P) : RandomL2 P := by

@@ -78,13 +78,13 @@ theorem centered_mem_closure_compactSmoothDiffusionImage
   have horth : ∀ k : A.domain, A k = 0 →
       ⟪g, (k : Lp ℝ 2 (ν : Measure V))⟫ = 0 := by
     intro k hk
-    have hkT : T ⟨(k : Lp ℝ 2 (ν : Measure V)), k.2.2⟩ = 0 := by
+    have hkT : T ⟨(k : Lp ℝ 2 (ν : Measure V)), k.property.2⟩ = 0 := by
       exact (adjointComp_eq_zero_iff T hTd k).mp hk
     have hkconst : (k : Lp ℝ 2 (ν : Measure V)) =
         L2.const ν (L2.mean ν (k : Lp ℝ 2 (ν : Measure V))) := by
       simpa [T] using
         (eq_const_mean_of_closedWeightedOperator_eq_zero m hν hi hνU hU.continuous
-          ⟨(k : Lp ℝ 2 (ν : Measure V)), k.2.2⟩ (by simpa [T] using hkT))
+          ⟨(k : Lp ℝ 2 (ν : Measure V)), k.property.2⟩ (by simpa [T] using hkT))
     have hcs : L2.const ν (L2.mean ν (k : Lp ℝ 2 (ν : Measure V))) =
         (L2.mean ν (k : Lp ℝ 2 (ν : Measure V))) • L2.const ν 1 := by
       simpa using

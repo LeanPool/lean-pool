@@ -28,7 +28,7 @@ def futureVariables (g : Quadrant → ℝ) (I : Set Lattice)
     (s : ProcessSample) :
     Sum {x : Lattice // x ∈ I} (FutureCocycleIndex g I) → ℝ :=
   fun j => match j with
-  | .inl x => s.1 x.1
+  | .inl x => s.1 x.val
   | .inr q =>
       if q.right then Bplus q.tilt q.root q.target s
       else Bminus q.tilt q.root q.target s

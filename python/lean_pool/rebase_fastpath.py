@@ -13,17 +13,17 @@ import io
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
-import zipfile
+from collections.abc import Iterator
 from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import urlencode
 
 from lean_pool.challenges import PAIR_CACHE
+from lean_pool.ci_artifacts import compressed_stream, download_artifact
 from lean_pool.indexes import requires_project_roots, structure_errors
 from lean_pool.registry import card_path, read_revision
 from lean_pool.validation_cache import read_receipts, write_receipts
@@ -43,6 +43,10 @@ PINNED_INPUTS = (
 )
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 PROJECT = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
+POOL_IMPORT = re.compile(
+    r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?LeanPool\.(\w+)",
+    re.MULTILINE,
+)
 CARD = re.compile(r"^  - slug: ([A-Za-z0-9_-]+)[ \t]*$", re.MULTILINE)
 CHALLENGE_RECEIPT = re.compile(
     r"challenge:(LeanPool\.([A-Za-z][A-Za-z0-9_]*)\.Submission):([0-9a-f]{64})\Z"
@@ -278,18 +282,20 @@ def _projects(root: Path, base: str, head: str) -> list[str]:
     )
 
 
+def _project_sources(root: Path, project: str) -> list[Path]:
+    """Every Lean file of a project."""
+    return [
+        *sorted((root / "LeanPool").glob(f"{project}.lean")),
+        *sorted((root / "LeanPool" / project).rglob("*.lean")),
+    ]
+
+
 def _source_hashes(root: Path, projects: list[str]) -> dict[str, str]:
-    result = {}
-    for project in projects:
-        for path in sorted((root / "LeanPool").glob(f"{project}.lean")):
-            result[path.relative_to(root).as_posix()] = hashlib.sha256(
-                path.read_bytes()
-            ).hexdigest()
-        for path in sorted((root / "LeanPool" / project).rglob("*.lean")):
-            result[path.relative_to(root).as_posix()] = hashlib.sha256(
-                path.read_bytes()
-            ).hexdigest()
-    return result
+    return {
+        path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for project in projects
+        for path in _project_sources(root, project)
+    }
 
 
 def _build_file_for_project(relative: PurePosixPath, projects: set[str]) -> bool:
@@ -300,9 +306,23 @@ def _build_file_for_project(relative: PurePosixPath, projects: set[str]) -> bool
         module = parts[5:]
     else:
         return False
-    return bool(module) and any(
-        module[0] == name or module[0].startswith(name + ".") for name in projects
-    )
+    return bool(module) and module[0].partition(".")[0] in projects
+
+
+def project_build_files(root: Path, projects: set[str]) -> Iterator[Path]:
+    """Yield the projects' build files without walking the rest of the pool."""
+    for directory in (
+        root / ".lake/build/ir/LeanPool",
+        root / ".lake/build/lib/lean/LeanPool",
+    ):
+        if not directory.is_dir():
+            continue
+        for entry in sorted(directory.iterdir()):
+            relative = PurePosixPath(entry.relative_to(root).as_posix())
+            if not _build_file_for_project(relative, projects):
+                continue
+            files = sorted(entry.rglob("*")) if entry.is_dir() else [entry]
+            yield from (path for path in files if path.is_file())
 
 
 def _challenge_candidates(value: object) -> dict[str, dict[str, Any]]:
@@ -323,6 +343,7 @@ def _challenge_candidates(value: object) -> dict[str, dict[str, Any]]:
             "fingerprint": fingerprint,
             "modules": [module, f"LeanPool.{project}.Imports"],
             "passed": True,
+            "checker": receipt.get("checker"),
         }:
             candidates[key] = receipt
     return candidates
@@ -349,34 +370,9 @@ def pack(root: Path, base: str, head: str, output: Path) -> None:
         entry = tarfile.TarInfo(MANIFEST)
         entry.size = len(payload)
         archive.addfile(entry, io.BytesIO(payload))
-        for directory in (
-            root / ".lake/build/ir/LeanPool",
-            root / ".lake/build/lib/lean/LeanPool",
-        ):
-            if directory.is_dir():
-                for path in directory.rglob("*"):
-                    relative = PurePosixPath(path.relative_to(root).as_posix())
-                    if path.is_file() and _build_file_for_project(
-                        relative, set(projects)
-                    ):
-                        archive.add(path, arcname=relative.as_posix(), recursive=False)
-
-
-def _restore_build_files(
-    root: Path, archive: tarfile.TarFile, members: list[tarfile.TarInfo]
-) -> None:
-    build_parent = root / ".lake"
-    build_parent.mkdir(exist_ok=True)
-    # Stage on the destination filesystem, so publication uses atomic renames.
-    with tempfile.TemporaryDirectory(
-        prefix="lean-project-stage-", dir=build_parent
-    ) as name:
-        staging = Path(name)
-        archive.extractall(staging, members=members, filter="data")
-        for entry in members:
-            destination = root / entry.name
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            os.replace(staging / entry.name, destination)
+        for path in project_build_files(root, set(projects)):
+            name = path.relative_to(root).as_posix()
+            archive.add(path, arcname=name, recursive=False)
 
 
 def _member_source(relative: PurePosixPath) -> str:
@@ -385,24 +381,129 @@ def _member_source(relative: PurePosixPath) -> str:
     return "/".join((*relative.parts[skip:-1], relative.name.split(".")[0] + ".lean"))
 
 
-def _unchanged_members(
-    root: Path, members: list[tarfile.TarInfo], sources: dict[str, str]
-) -> list[tarfile.TarInfo]:
-    """Keep the outputs of modules whose own source is the one that was compiled."""
-    current = {}
-    kept = []
-    for entry in members:
-        source = _member_source(PurePosixPath(entry.name))
-        if source not in current:
-            path = root / source
-            current[source] = (
-                hashlib.sha256(path.read_bytes()).hexdigest()
-                if path.is_file()
-                else None
+class _Sources:
+    """Tell which packed files were compiled from the sources in this checkout."""
+
+    def __init__(self, root: Path, compiled: dict[str, str]) -> None:
+        """Remember the hashes of the compiled sources; read this checkout's later."""
+        self.root = root
+        self.compiled = compiled
+        self.unchanged: dict[str, bool] = {}
+
+    def produced(self, relative: PurePosixPath) -> bool:
+        """Whether the module's own source is the one that was compiled."""
+        source = _member_source(relative)
+        if source not in self.unchanged:
+            path = self.root / source
+            self.unchanged[source] = (
+                path.is_file()
+                and self.compiled.get(source)
+                == hashlib.sha256(path.read_bytes()).hexdigest()
             )
-        if current[source] is not None and sources.get(source) == current[source]:
-            kept.append(entry)
-    return kept
+        return self.unchanged[source]
+
+
+def needed_projects(root: Path, names: str) -> set[str]:
+    """The projects named, and all that they import, directly or through others."""
+    needed: set[str] = set()
+    waiting = set(names.split())
+    while waiting:
+        project = waiting.pop()
+        needed.add(project)
+        for source in _project_sources(root, project):
+            waiting |= set(POOL_IMPORT.findall(source.read_text())) - needed
+    return needed
+
+
+def _check_manifest(
+    root: Path, manifest: dict[str, Any], previous_head: str, changed_sources: bool
+) -> set[str]:
+    """Refuse a build of other inputs; return the projects it holds."""
+    projects = manifest.get("projects")
+    if not isinstance(projects, list) or not all(
+        isinstance(project, str) and PROJECT.fullmatch(project) for project in projects
+    ):
+        raise ValueError("invalid project build manifest")
+    sources = manifest.get("sources")
+    if (
+        manifest.get("version") != 1
+        or manifest.get("head") != previous_head
+        or not isinstance(sources, dict)
+        or (not changed_sources and sources != _source_hashes(root, projects))
+        or manifest.get("inputs")
+        != {
+            name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+            for name in PINNED_INPUTS
+        }
+    ):
+        raise ValueError("project build inputs changed")
+    return set(projects)
+
+
+def _unpack(
+    root: Path,
+    archive: tarfile.TarFile,
+    staging: Path,
+    previous_head: str,
+    changed_sources: bool,
+    wanted: set[str] | None,
+) -> tuple[dict[str, Any], list[str]]:
+    """Unpack the usable build files; return the manifest and the files' names."""
+    first = archive.next()
+    if first is None or first.name != MANIFEST or not first.isfile():
+        raise ValueError("missing project build manifest")
+    manifest = json.load(archive.extractfile(first))
+    projects = _check_manifest(root, manifest, previous_head, changed_sources)
+    sources = _Sources(root, manifest["sources"])
+    names = []
+    for entry in archive:
+        relative = PurePosixPath(entry.name)
+        if (
+            not entry.isfile()
+            or ".." in relative.parts
+            or not _build_file_for_project(relative, projects)
+        ):
+            raise ValueError(f"unexpected project artifact: {entry.name}")
+        if wanted is not None and not _build_file_for_project(relative, wanted):
+            continue
+        if changed_sources and not sources.produced(relative):
+            continue
+        archive.extract(entry, staging, filter="data")
+        names.append(entry.name)
+    return manifest, names
+
+
+def _install(
+    root: Path,
+    archive_path: Path,
+    previous_head: str,
+    changed_sources: bool,
+    wanted: set[str] | None,
+) -> dict[str, Any]:
+    """Put an archive's build files in place; return its manifest.
+
+    A toolchain bump packs more than 100 GB in over a million files, so the archive
+    is read only once. Its checksum comes last: nothing is installed before it matched.
+    """
+    build_parent = root / ".lake"
+    build_parent.mkdir(exist_ok=True)
+    # Stage on the destination filesystem, so publication uses atomic renames.
+    with tempfile.TemporaryDirectory(
+        prefix="lean-project-stage-", dir=build_parent
+    ) as name:
+        staging = Path(name)
+        with (
+            compressed_stream(archive_path) as stream,
+            tarfile.open(fileobj=stream, mode="r|", stream=True) as archive,
+        ):
+            manifest, names = _unpack(
+                root, archive, staging, previous_head, changed_sources, wanted
+            )
+        for file in names:
+            destination = root / file
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(staging / file, destination)
+    return manifest
 
 
 def restore(
@@ -412,6 +513,7 @@ def restore(
     previous_head: str,
     *,
     changed_sources: bool = False,
+    wanted_projects: set[str] | None = None,
 ) -> None:
     """Download a prior green run's project artifacts and validate before overlay.
 
@@ -420,6 +522,7 @@ def restore(
     still decide which of those are reusable after their imports changed.
     Challenge receipts remain candidates in either mode. Pair validation after
     the build matches them against the current compiled inputs.
+    ``wanted_projects`` limits what is unpacked to those projects.
     """
     endpoint = f"repos/{repository}/actions/runs/{run_id}/artifacts?per_page=100"
     artifacts = [
@@ -431,73 +534,25 @@ def restore(
         raise ValueError("prior PR build artifact unavailable")
     artifact_id = max(artifacts, key=lambda artifact: artifact["id"])["id"]
     with tempfile.TemporaryDirectory(prefix="lean-rebase-build-") as temporary:
-        zipped = Path(temporary) / "artifact.zip"
-        with zipped.open("wb") as output:
-            subprocess.run(
-                [
-                    "gh",
-                    "api",
-                    f"repos/{repository}/actions/artifacts/{artifact_id}/zip",
-                ],
-                stdout=output,
-                check=True,
-                timeout=600,
-            )
-        with zipfile.ZipFile(zipped) as wrapper:
-            if wrapper.namelist() != [ARCHIVE]:
-                raise ValueError("unexpected artifact contents")
-            with wrapper.open(ARCHIVE) as source:
-                archive_path = Path(temporary) / ARCHIVE
-                with archive_path.open("wb") as output:
-                    shutil.copyfileobj(source, output)
-        with tarfile.open(archive_path, "r:gz") as archive:
-            member = archive.extractfile(MANIFEST)
-            if member is None:
-                raise ValueError("missing project build manifest")
-            manifest = json.load(member)
-            projects = manifest.get("projects")
-            if not isinstance(projects, list) or not all(
-                isinstance(project, str) and PROJECT.fullmatch(project)
-                for project in projects
-            ):
-                raise ValueError("invalid project build manifest")
-            sources = manifest.get("sources")
-            if (
-                manifest.get("version") != 1
-                or manifest.get("head") != previous_head
-                or not isinstance(sources, dict)
-                or (not changed_sources and sources != _source_hashes(root, projects))
-                or manifest.get("inputs")
-                != {
-                    name: hashlib.sha256((root / name).read_bytes()).hexdigest()
-                    for name in PINNED_INPUTS
-                }
-            ):
-                raise ValueError("project build inputs changed")
-            members = [
-                member for member in archive.getmembers() if member.name != MANIFEST
-            ]
-            for entry in members:
-                relative = PurePosixPath(entry.name)
-                if (
-                    not entry.isfile()
-                    or ".." in relative.parts
-                    or not _build_file_for_project(relative, set(projects))
-                ):
-                    raise ValueError(f"unexpected project artifact: {entry.name}")
-            if changed_sources:
-                members = _unchanged_members(root, members, sources)
-            _restore_build_files(root, archive, members)
-            if receipts := _challenge_candidates(manifest.get("challenge_receipts")):
-                directory = root / PAIR_CACHE
-                existing = read_receipts(directory / "passes.json")
-                write_receipts(directory, existing | receipts)
+        archive_path = Path(temporary) / ARCHIVE
+        download_artifact(repository, artifact_id, archive_path)
+        manifest = _install(
+            root, archive_path, previous_head, changed_sources, wanted_projects
+        )
+    if receipts := _challenge_candidates(manifest.get("challenge_receipts")):
+        directory = root / PAIR_CACHE
+        existing = read_receipts(directory / "passes.json")
+        write_receipts(directory, existing | receipts)
 
 
 def restore_new_main_projects(
     root: Path, repository: str, previous: str, base: str, *, missing_only: bool = False
 ) -> None:
-    """Overlay merged PR artifacts before main's own large cache is published."""
+    """Overlay merged PR artifacts before main's own large cache is published.
+
+    With ``missing_only``, a merge counts if a Lean file it changed is here without
+    its compiled output. A file that is gone since never has one.
+    """
     old_base = git(root, "merge-base", previous, base)
     commits = git(
         root, "rev-list", "--first-parent", "--reverse", f"{old_base}..{base}"
@@ -510,7 +565,8 @@ def restore_new_main_projects(
             and path.endswith(".lean")
             and (
                 not missing_only
-                or not (root / ".lake/build/lib/lean" / path)
+                or (root / path).is_file()
+                and not (root / ".lake/build/lib/lean" / path)
                 .with_suffix(".olean")
                 .is_file()
             )

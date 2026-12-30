@@ -276,7 +276,8 @@ private noncomputable def H (n m step : ℕ) (hstep : m + step = n) :
       (X.skIncl n ≫ (F jcom_sk sq n).F).hom :=
   match step with
   | 0 =>
-      { toContinuousMap := ContinuousMap.Homotopy.refl (X.skIncl n ≫ (F jcom_sk sq n).F).hom
+      { toContinuousMap :=
+          (ContinuousMap.Homotopy.refl (X.skIncl n ≫ (F jcom_sk sq n).F).hom).toContinuousMap
         map_zero_left x := by subst hstep; rfl
         map_one_left x := by subst hstep; rfl }
       -- hstep ▸ ContinuousMap.Homotopy.refl (X.skIncl n ≫ (F jcom_sk sq n).F).hom

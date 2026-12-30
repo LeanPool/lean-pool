@@ -44,7 +44,7 @@ theorem cut_coe_fn {V : Type*} (q : CPath V) (ℓ r : ℝ≥0) :
 
 theorem regE_path (hν : CycGood ν) (k : ℕ) :
     ((regPlan d β).E (rule (regPlan d β) ν) k).path =
-      (envPath ν (regionData d k)).1.cut (ElboimSly.cycTreg (cycSlice k ν)) := by
+      (envPath ν (regionData d k)).val.cut (ElboimSly.cycTreg (cycSlice k ν)) := by
   rw [regE_eq hν k]; rfl
 
 /-- The path of a complete piece with finite closing time. -/

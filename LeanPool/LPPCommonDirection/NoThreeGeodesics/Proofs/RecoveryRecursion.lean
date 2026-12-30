@@ -36,14 +36,14 @@ cutoff (Lemma 7.1(a)–(b)).
 theorem Proof.recovering_cocycle_recursion
     (ω : WeightEnvironment) (B : RecoveringCocycle ω) :
     (∀ x : Lattice,
-      B.1 (x + e₁) (x + e₂) =
+      B.val (x + e₁) (x + e₂) =
         ω (x + e₁) - ω (x + e₂) +
-          max (B.1 (x + e₁ + e₁) (x + e₁ + e₂)) 0 -
-          max (-B.1 (x + e₁ + e₂) (x + e₂ + e₂)) 0) ∧
+          max (B.val (x + e₁ + e₁) (x + e₁ + e₂)) 0 -
+          max (-B.val (x + e₁ + e₂) (x + e₂ + e₂)) 0) ∧
     (∀ (B' : RecoveringCocycle ω) (m : ℤ),
       (∀ y : Lattice, m ≤ antidiagonalLevel y →
         ∀ east : Bool,
-          B.1 y (y + stepVector east) = B'.1 y (y + stepVector east)) →
+          B.val y (y + stepVector east) = B'.val y (y + stepVector east)) →
       B = B') := by
   constructor
   · intro x
@@ -53,7 +53,7 @@ theorem Proof.recovering_cocycle_recursion
     have hDown : ∀ n : ℕ, ∀ y : Lattice,
         m - (n : ℤ) ≤ antidiagonalLevel y →
         ∀ east : Bool,
-          B.1 y (y + stepVector east) = B'.1 y (y + stepVector east) := by
+          B.val y (y + stepVector east) = B'.val y (y + stepVector east) := by
       intro n
       induction n with
       | zero =>
@@ -73,36 +73,36 @@ theorem Proof.recovering_cocycle_recursion
               simp [antidiagonalLevel, latticeNorth]
               ring
             have hNorth :
-                B.1 (y + e₁) (y + e₁ + e₂) =
-                  B'.1 (y + e₁) (y + e₁ + e₂) := by
+                B.val (y + e₁) (y + e₁ + e₂) =
+                  B'.val (y + e₁) (y + e₁ + e₂) := by
               have h := ih (y + e₁) (by rw [hLevelEast, hyLevel]; omega) false
               simpa [stepVector, latticeNorth] using h
             have hEast :
-                B.1 (y + e₂) (y + e₁ + e₂) =
-                  B'.1 (y + e₂) (y + e₁ + e₂) := by
+                B.val (y + e₂) (y + e₁ + e₂) =
+                  B'.val (y + e₂) (y + e₁ + e₂) := by
               have h := ih (y + e₂) (by rw [hLevelNorth, hyLevel]; omega) true
               have hSwitch : (y + e₂) + e₁ = y + e₁ + e₂ := by
                 ext <;> simp [latticeEast, latticeNorth, add_comm, add_left_comm, add_assoc]
               simpa [stepVector, latticeEast, hSwitch] using h
             -- Additivity determines the diagonal increment from those two future edges.
-            have hAdd := B.2.1 (y + e₁) (y + e₂) (y + e₁ + e₂)
-            have hAdd' := B'.2.1 (y + e₁) (y + e₂) (y + e₁ + e₂)
+            have hAdd := B.property.1 (y + e₁) (y + e₂) (y + e₁ + e₂)
+            have hAdd' := B'.property.1 (y + e₁) (y + e₂) (y + e₁ + e₂)
             have hDiagonal :
-                B.1 (y + e₁) (y + e₂) = B'.1 (y + e₁) (y + e₂) := by
+                B.val (y + e₁) (y + e₂) = B'.val (y + e₁) (y + e₂) := by
               linarith only [hAdd, hAdd', hNorth, hEast]
             -- The two positive-part identities recover both outgoing edge types.
             have hOutgoing := recovering_cocycle_outgoing_positive_parts ω B y
             have hOutgoing' := recovering_cocycle_outgoing_positive_parts ω B' y
-            have hEastOut : B.1 y (y + e₁) = B'.1 y (y + e₁) := by
+            have hEastOut : B.val y (y + e₁) = B'.val y (y + e₁) := by
               rw [hOutgoing.1, hOutgoing'.1, hDiagonal]
-            have hNorthOut : B.1 y (y + e₂) = B'.1 y (y + e₂) := by
+            have hNorthOut : B.val y (y + e₂) = B'.val y (y + e₂) := by
               rw [hOutgoing.2, hOutgoing'.2, hDiagonal]
             cases east with
             | false => simpa [stepVector] using hNorthOut
             | true => simpa [stepVector] using hEastOut
     -- For any fixed vertex, a natural distance below the cutoff reaches its level.
     have hAllEdges : ∀ y : Lattice, ∀ east : Bool,
-        B.1 y (y + stepVector east) = B'.1 y (y + stepVector east) := by
+        B.val y (y + stepVector east) = B'.val y (y + stepVector east) := by
       intro y east
       by_cases hy : m ≤ antidiagonalLevel y
       · exact hAgreement y hy east
@@ -113,6 +113,7 @@ theorem Proof.recovering_cocycle_recursion
           exact Int.toNat_of_nonneg hDistanceNonneg
         exact hDown n y (by omega) east
     -- Edge determination now identifies the entire additive fields.
-    exact Subtype.ext (additiveField_eq_of_edges_eq B.1 B'.1 B.2.1 B'.2.1 hAllEdges)
+    exact Subtype.ext (additiveField_eq_of_edges_eq B.val B'.val B.property.1 B'.property.1
+        hAllEdges)
 
 end LPP.NoThreeGeodesics

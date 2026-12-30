@@ -78,9 +78,9 @@ private noncomputable def pairingTestIntegral {n : ℕ} {P : Problem}
     (μ : SignedMeasure ↥(P.carrier Ω))
     (hi : ∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ → μ.Integrable (fun x => φ (x : Fin n → ℝ))) :
     pairingTestPairs P Ω p →ₗ[ℝ] ℝ where
-  toFun x := ∫ᵛ y, x.1.1 (y : Fin n → ℝ) ∂<•μ
-  map_add' x y := VectorMeasure.integral_fun_add (hi _ x.2.1) (hi _ y.2.1)
-  map_smul' c x := VectorMeasure.integral_fun_smul μ _ c (fun y => x.1.1 (y : Fin n → ℝ))
+  toFun x := ∫ᵛ y, x.val.1 (y : Fin n → ℝ) ∂<•μ
+  map_add' x y := VectorMeasure.integral_fun_add (hi _ x.property.1) (hi _ y.property.1)
+  map_smul' c x := VectorMeasure.integral_fun_smul μ _ c (fun y => x.val.1 (y : Fin n → ℝ))
 
 private theorem exists_pairing_test_class {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -103,9 +103,9 @@ private theorem pairing_apply_testPair {n : ℕ} {P : Problem}
     {hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))}
     {μ : SignedMeasure ↥(P.carrier Ω)} {L : P.testSubmodule Ω p →L[ℝ] ℝ}
     (hL : IsEnergyPairing P Ω hΩb hΩL p μ L) (x : pairingTestPairs P Ω p) :
-    L (pairingTestProjection P Ω p x) = ∫ᵛ y, x.1.1 (y : Fin n → ℝ) ∂<•μ := by
-  obtain ⟨w, hw, _, heval⟩ := hL x.1.1 x.2.1
-  have heq : w = x.1.2 := Subtype.ext (DMOP.DL1_ext_of_value hΩb (hw.trans x.2.2.symm))
+    L (pairingTestProjection P Ω p x) = ∫ᵛ y, x.val.1 (y : Fin n → ℝ) ∂<•μ := by
+  obtain ⟨w, hw, _, heval⟩ := hL x.val.1 x.property.1
+  have heq : w = x.val.2 := Subtype.ext (DMOP.DL1_ext_of_value hΩb (hw.trans x.property.2.symm))
   exact (congrArg L heq.symm).trans heval
 
 public section
@@ -132,8 +132,9 @@ theorem ssol.extend_pairing {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens
     hi
   let f := pairingTestIntegral (p := p) μ hi
   have hnorm (x : S) : ‖f x‖ ≤ c * ‖e x‖ := by
-    obtain ⟨w, hw, _, hb⟩ := hc x.1.1 x.2.1
-    have heq : w = (x.1.2 : SobolevSpace Ω p) := DMOP.DL1_ext_of_value hΩb (hw.trans x.2.2.symm)
+    obtain ⟨w, hw, _, hb⟩ := hc x.val.1 x.property.1
+    have heq : w = (x.val.2 : SobolevSpace Ω p) :=
+        DMOP.DL1_ext_of_value hΩb (hw.trans x.property.2.symm)
     rw [heq] at hb
     exact (Real.norm_eq_abs _).trans_le hb
   have hdense : DenseRange (fun x : S => e x) := dense_pairingTestProjection P Ω hΩb hΩc hΩL p

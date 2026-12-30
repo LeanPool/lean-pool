@@ -76,15 +76,15 @@ theorem ae_tendsto_badFamilyPotentialApproximation
   have hI : badFamily M m hn omega ⊆ whitneyPartition m hn := fun _ hR => hR.1
   have hwin := badComponents_window_badFamily hb0 hb hk₀ hne
   have hUnionSub :
-      (⋃ T : ↑(simplexPartition (d := d) m hn), T.1.openCarrier) ⊆ U := by
+      (⋃ T : ↑(simplexPartition (d := d) m hn), T.val.openCarrier) ⊆ U := by
     intro x hx
     obtain ⟨T, hxT⟩ := Set.mem_iUnion.mp hx
-    have hxCarrier : x ∈ T.1.carrier := T.1.openCarrier_subset_carrier hxT
+    have hxCarrier : x ∈ T.val.carrier := T.val.openCarrier_subset_carrier hxT
     dsimp [U]
     rw [← iUnion_carrier_simplexPartition_eq_openCubeSet hstep]
-    exact Set.mem_iUnion.mpr ⟨T.1, Set.mem_iUnion.mpr ⟨T.2, hxCarrier⟩⟩
+    exact Set.mem_iUnion.mpr ⟨T.val, Set.mem_iUnion.mpr ⟨T.property, hxCarrier⟩⟩
   have haeSet : U =ᵐ[volume]
-      ⋃ T : ↑(simplexPartition (d := d) m hn), T.1.openCarrier := by
+      ⋃ T : ↑(simplexPartition (d := d) m hn), T.val.openCarrier := by
     apply MeasureTheory.ae_eq_set.mpr
     constructor
     · dsimp [U]
@@ -93,7 +93,7 @@ theorem ae_tendsto_badFamilyPotentialApproximation
     · rw [Set.sdiff_eq_empty.mpr hUnionSub]
       exact measure_empty
   have hcover : ∀ᵐ x ∂volumeMeasureOn U,
-      x ∈ ⋃ T : ↑(simplexPartition (d := d) m hn), T.1.openCarrier := by
+      x ∈ ⋃ T : ↑(simplexPartition (d := d) m hn), T.val.openCarrier := by
     filter_upwards
         [MeasureTheory.ae_restrict_of_ae haeSet,
          MeasureTheory.ae_restrict_mem (measurableSet_openCubeSet (originCube d m))]
@@ -101,21 +101,21 @@ theorem ae_tendsto_badFamilyPotentialApproximation
     exact hxEq.mp hxU
   filter_upwards [hcover] with x hx
   obtain ⟨T, hxT⟩ := Set.mem_iUnion.mp hx
-  obtain ⟨k, Q, hQ, hTQ⟩ := T.2
+  obtain ⟨k, Q, hQ, hTQ⟩ := T.property
   exact tendsto_const_nhds.congr' <| by
     filter_upwards [Filter.eventually_ge_atTop (k + 1)] with N hN
     have hkN : k < N := by omega
     have hfull := (superposedCompetitorSlope_eq_cellSlope
-      hmono hI hwin p T.2).1 x hxT
+      hmono hI hwin p T.property).1 x hxT
     have hpref := badFamilyPotentialApproximation_eq_cell
-      hb0 hb hk₀ hne (N := N) p T.2 x hxT
+      hb0 hb hk₀ hne (N := N) p T.property x hxT
     have hcell := superposedCompetitorCellSlope_sub_eq_activeComponentPrefix_sum
       hb0 hb hk₀ hne hkN p hQ hTQ
     calc
       superposedCompetitorSlope m hn (badFamily M m hn omega) p x - p =
-          superposedCompetitorCellSlope m hn (badFamily M m hn omega) p T.1 - p :=
+          superposedCompetitorCellSlope m hn (badFamily M m hn omega) p T.val - p :=
         congrArg (fun v => v - p) hfull
-      _ = badFamilyPotentialApproximationCell M m E b k₀ omega N p T.1 := by
+      _ = badFamilyPotentialApproximationCell M m E b k₀ omega N p T.val := by
         simpa only [hn, badFamilyPotentialApproximationCell] using hcell
       _ = badFamilyPotentialApproximation M m E b k₀ omega N p x := hpref.symm
 

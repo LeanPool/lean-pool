@@ -31,7 +31,7 @@ open FirstOrder Cardinal
 
 /-- An element of a proper projection of a face family (a boundary element). -/
 abbrev BoundaryElt {K : AbstractElementaryClass.{u}} {n : ℕ} (J : FaceFamily K n) : Type u :=
-  Σ s : {s : Set (Fin n) // IsProper s}, (J.obj s.1).carrier
+  Σ s : {s : Set (Fin n) // IsProper s}, (J.obj s.val).carrier
 
 /-- The induced function on occurrence-tagged boundary elements. -/
 def BoundaryMap.mapBoundary {K : AbstractElementaryClass.{u}} {n : ℕ}
@@ -128,7 +128,7 @@ theorem BoundaryMap.factor {K : AbstractElementaryClass.{u}} {n : ℕ} {X Y Z : 
 /-- Every proper face of the one-axis cube is its base face. -/
 theorem IsProper.fin_one_eq_empty {s : Set (Fin 1)} (hs : IsProper s) : s = ∅ := by
   by_contra hne
-  obtain ⟨i, hi⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  obtain ⟨i, hi⟩ := Set.ne_empty_iff_nonempty.mp hne
   apply hs
   ext j
   constructor
@@ -150,7 +150,7 @@ theorem IsProper.empty_fin_one : IsProper (∅ : Set (Fin 1)) := by
 /-- In dimension one, a tagged boundary element is canonically its base-face element. -/
 noncomputable def BoundaryElt.finOneEquiv {K : AbstractElementaryClass.{u}}
     (J : FaceFamily K 1) : BoundaryElt J ≃ (J.obj ∅).carrier where
-  toFun b := (IsProper.fin_one_eq_empty b.1.2) ▸ b.2
+  toFun b := (IsProper.fin_one_eq_empty b.1.property) ▸ b.2
   invFun x := ⟨⟨∅, IsProper.empty_fin_one⟩, x⟩
   left_inv b := by
     rcases b with ⟨⟨s, hs⟩, x⟩

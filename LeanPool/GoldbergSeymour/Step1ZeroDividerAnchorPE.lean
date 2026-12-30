@@ -33,6 +33,55 @@ Adapted from Wesley Pegden’s Trellis formalization at
 
 namespace GoldbergSeymour
 
+/-- Every edge on a tree exit path has an endpoint outside the tree. -/
+theorem TreeExitPath.exists_outside_incident {V E : Type*} [Fintype E]
+    {G : LooplessMultigraph V E} {k : ℕ} {e0 : E} {T : TreeSequence G e0}
+    {phi : PartialEdgeColoring E k} {alpha beta : Fin k} {u v : V}
+    {P : (TwoColorIncidenceGraph G phi alpha beta).Walk (Sum.inl u) (Sum.inl v)}
+    (hExit : TreeExitPath T phi alpha beta u v P) {f : E} (hf : Sum.inr f ∈ P.support) :
+    ∃ w : V, w ∉ TreeSequenceVertexSet T ∧ Incident G w f := by
+  obtain ⟨m, hm, hmle⟩ := SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hf
+  have hmpos : 0 < m := by
+    by_contra h
+    have hmzero : m = 0 := by omega
+    rw [hmzero] at hm
+    simp at hm
+  have hmlt : m < P.length := by
+    by_contra h
+    have hmlast : m = P.length := by omega
+    rw [hmlast] at hm
+    simp at hm
+  have hprev := P.adj_getVert_succ (i := m - 1) (by omega)
+  rw [show m - 1 + 1 = m by omega, hm] at hprev
+  obtain ⟨w, hw⟩ : ∃ w : V, P.getVert (m - 1) = Sum.inl w := by
+    cases hnode : P.getVert (m - 1) with
+    | inl w => exact ⟨w, rfl⟩
+    | inr e => rw [hnode] at hprev; exact False.elim hprev
+  have hnext := P.adj_getVert_succ (i := m) hmlt
+  rw [hm] at hnext
+  obtain ⟨z, hz⟩ : ∃ z : V, P.getVert (m + 1) = Sum.inl z := by
+    cases hnode : P.getVert (m + 1) with
+    | inl z => exact ⟨z, rfl⟩
+    | inr e => rw [hnode] at hnext; exact False.elim hnext
+  rw [hw] at hprev
+  rw [hz] at hnext
+  have hwP : Sum.inl w ∈ P.support := by
+    rw [← hw]
+    exact P.getVert_mem_support _
+  have hzP : Sum.inl z ∈ P.support := by
+    rw [← hz]
+    exact P.getVert_mem_support _
+  by_cases hwT : w ∈ TreeSequenceVertexSet T
+  · by_cases hzT : z ∈ TreeSequenceVertexSet T
+    · have hwv := (hExit.2.2.2.2.2 w hwT).mp hwP
+      have hzv := (hExit.2.2.2.2.2 z hzT).mp hzP
+      have hverts : P.getVert (m - 1) = P.getVert (m + 1) := by rw [hw, hz, hwv, hzv]
+      have hi := hExit.1.getVert_injOn
+        (show m - 1 ≤ P.length by omega) (show m + 1 ≤ P.length by omega) hverts
+      omega
+    · exact ⟨z, hzT, hnext.1⟩
+  · exact ⟨w, hwT, hprev.1⟩
+
 private theorem helper_hcClosedRho_796.{u_1, u_2} :
     open scoped Classical in
     ∀ {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E] (G :

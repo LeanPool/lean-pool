@@ -9,6 +9,7 @@ Authors: The-Anh Vu-Le
 module
 
 public import LeanPool.SmoothedOctagon.Basic.Analysis.Convex.CellDecomposition.Defs
+public import Mathlib.Analysis.Convex.Gauge
 public import Mathlib.Analysis.Convex.Join
 public import Mathlib.Analysis.Normed.Module.Connected
 

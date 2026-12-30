@@ -246,18 +246,18 @@ theorem wnorm_indicator_const {ε} [TopologicalSpace ε] [ESeminormedAddMonoid �
     apply le_iSup_of_le (c / (μ s ^ p.toReal⁻¹)).toNNReal
     have hc' : c / μ s ^ p.toReal⁻¹ ≠ ⊤ := by
       contrapose! hc
-      rw [div_eq_top] at hc
+      rw [div_eq_top_iff] at hc
       rcases hc with ⟨_, hc⟩ | hc
       · rw [ENNReal.rpow_eq_zero_iff_of_pos hp] at hc
         contradiction
       · rw [hc.1]
         exact le_top
     rw [indicator_apply, ite_eq_left_of_eq_true, ENNReal.coe_toNNReal hc', ENNReal.div_mul_cancel]
-    · simp only [ne_eq, ENNReal.rpow_eq_zero_iff, inv_pos, inv_neg'', not_or, not_and, not_lt,
+    · simp only [ne_eq, ENNReal.rpow_eq_zero_iff, inv_pos, inv_neg_iff, not_or, not_and, not_lt,
       toReal_nonneg, implies_true, and_true]
       intro h
       contradiction
-    · simp only [ne_eq, rpow_eq_top_iff, inv_neg'', inv_pos, not_or, not_and, not_lt,
+    · simp only [ne_eq, rpow_eq_top_iff, inv_neg_iff, inv_pos, not_or, not_and, not_lt,
       toReal_nonneg, implies_true, true_and]
       intro h
       contradiction
@@ -314,7 +314,8 @@ theorem MemWLp.ae_ne_top [TopologicalSpace ε] (hf : MemWLp f p μ) : ∀ᵐ x �
     simp_all only [ofPred_subset_ofPred, coe_lt_top, implies_true, A]
   set C := ⨆ t : ℝ≥0, t * distribution f t μ ^ p.toReal⁻¹
   by_cases hC_zero : C = 0
-  · simp only [ENNReal.iSup_eq_zero, mul_eq_zero, ENNReal.rpow_eq_zero_iff, inv_neg'', C] at hC_zero
+  · simp only [ENNReal.iSup_eq_zero, mul_eq_zero, ENNReal.rpow_eq_zero_iff, inv_neg_iff,
+        C] at hC_zero
     specialize hC_zero 1
     simp only [one_ne_zero, ENNReal.coe_one, toReal_nonneg.not_gt, and_false, or_false,
       false_or] at hC_zero
@@ -435,7 +436,7 @@ lemma aestronglyMeasurable_ennreal_toReal_iff {f : α → ℝ≥0∞}
     exact this.union hf
 
 lemma hasWeakType_toReal_iff {T : (α → ε₁) → (α' → ℝ≥0∞)}
-    (hT : ∀ f, MemLp f p μ → ∀ᵐ x ∂ν, T f x ≠ ⊤) :
+    (hT : ∀ f, eLpNorm f p μ < ∞ → ∀ᵐ x ∂ν, T f x ≠ ⊤) :
     HasWeakType (T · · |>.toReal) p p' μ ν c ↔ HasWeakType T p p' μ ν c := by
   refine ⟨fun h ↦ fun f hf ↦ ?_, (·.toReal)⟩
   obtain ⟨h1, h2⟩ := h f hf
@@ -474,7 +475,7 @@ lemma HasBoundedWeakType.memWLp (h : HasBoundedWeakType T p p' μ ν c)
 
 lemma HasWeakType.hasBoundedWeakType (h : HasWeakType T p p' μ ν c) :
     HasBoundedWeakType T p p' μ ν c :=
-  fun f hf ↦ h f (hf.memLp _)
+  fun f hf ↦ h f (hf.memLp p).eLpNorm_lt_top
 
 end HasBoundedWeakType
 
@@ -490,7 +491,7 @@ lemma HasStrongType.toReal {T : (α → ε₁) → (α' → ℝ≥0∞)} (h : Ha
   fun f hf ↦ ⟨(h f hf).1.ennreal_toReal, eLpNorm_toReal_le.trans (h f hf).2 ⟩
 
 lemma hasStrongType_toReal_iff {T : (α → ε₁) → (α' → ℝ≥0∞)}
-    (hT : ∀ f, MemLp f p μ → ∀ᵐ x ∂ν, T f x ≠ ⊤) :
+    (hT : ∀ f, eLpNorm f p μ < ∞ → ∀ᵐ x ∂ν, T f x ≠ ⊤) :
     HasStrongType (T · · |>.toReal) p p' μ ν c ↔ HasStrongType T p p' μ ν c := by
   refine ⟨fun h ↦ fun f hf ↦ ?_, (·.toReal)⟩
   obtain ⟨h1, h2⟩ := h f hf
@@ -527,12 +528,12 @@ variable [TopologicalSpace ε₁] [ESeminormedAddMonoid ε₁] [TopologicalSpace
 
 lemma HasBoundedStrongType.memLp (h : HasBoundedStrongType T p p' μ ν c)
     (hf₁ : BoundedFiniteSupport f₁ μ) (hc : c < ⊤ := by finiteness) :
-    MemLp (T f₁) p' ν :=
-  (h f₁ hf₁ |>.2.trans_lt <| mul_lt_top hc (hf₁.memLp _).eLpNorm_lt_top)
+    eLpNorm (T f₁) p' ν < ∞ :=
+  h f₁ hf₁ |>.2.trans_lt <| mul_lt_top hc (hf₁.memLp p).eLpNorm_lt_top
 
 lemma HasStrongType.hasBoundedStrongType (h : HasStrongType T p p' μ ν c) :
     HasBoundedStrongType T p p' μ ν c :=
-  fun f hf ↦ h f (hf.memLp _)
+  fun f hf ↦ h f (hf.memLp p).eLpNorm_lt_top
 
 lemma HasBoundedStrongType.hasBoundedWeakType (hp' : 0 < p')
     (h : HasBoundedStrongType T p p' μ ν c) :

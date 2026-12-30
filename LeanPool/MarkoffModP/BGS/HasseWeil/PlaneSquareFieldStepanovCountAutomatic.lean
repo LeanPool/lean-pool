@@ -96,7 +96,7 @@ theorem planeCurve_affinePoint_card_le_squareField
     K S hf hpartialFirst hpartialSecond hcard hlarge hconstants
   intro z
   exact affinePointExhaustiveFinitePlace_degree_eq_one_of_partialY
-    (K := S) hf hpartialFirst hpartialSecond z.1 z.2
+    (K := S) hf hpartialFirst hpartialSecond z.val z.property
 
 omit [DecidableEq (RatFunc S)] in
 /-- Explicit bidegree version of `planeCurve_affinePoint_card_le_squareField`.
@@ -160,7 +160,7 @@ theorem planeCurve_affinePoint_card_le_squareField_bidegree
     K S hdegree hf hpartialFirst hpartialSecond hcard hlarge hconstants
   intro z
   exact affinePointExhaustiveFinitePlace_degree_eq_one_of_partialY
-    (K := S) hf hpartialFirst hpartialSecond z.1 z.2
+    (K := S) hf hpartialFirst hpartialSecond z.val z.property
 
 end
 

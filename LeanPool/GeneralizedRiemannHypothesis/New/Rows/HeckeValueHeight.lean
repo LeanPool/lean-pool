@@ -41,15 +41,17 @@ the class number. Then for some z and some weight-zero χ tame on S, the class s
 lemma exists_twisted_classSum_ge [Field E] [CMType E] (w : κ → _) S (hS : ∀ i,
   w i ∈ S) (ι : ℂ →+* ℂ_[l]) (s : Gf E Unit → ℂ) {Γ K} (hΓ : stdRatPoints ≤ Γ) (hK : levelOf w ⊥ ≤
   K) [HasFiniteType Γ K] (a : ∀ g, classAut Γ K g = ⊥) : ∃ z, ∃ χ : tameChars S, ‖ι (s 1)‖ ≤ ‖ι
-  (classSum Γ K (fun g ↦ χ.1.1.1 (detFin 1 (g * z)) * s (g * z)) / classSum Γ K 1)‖ := by
-  have c u i j : (scalarFin (E := E) Unit u).1.1 i j = u := ite_eq_left rfl
-  have := @ofFinite _ ‹HasFiniteType ..›.1; unfold classSum DoubleCoset.Quotient at *
+  (classSum Γ K (fun g ↦ χ.val.1.val (detFin 1 (g * z)) * s (g * z)) / classSum Γ K 1)‖ := by
+  have c u i j : (scalarFin (E := E) Unit u).val.val i j = u := ite_eq_left rfl
+  have := @ofFinite _ ‹HasFiniteType ..›.finite_classes; unfold classSum DoubleCoset.Quotient at *
   rw [show setoid Γ K = leftRel (Γ ⊔ K) by ext a; simp only [rel_iff, eq_comm, leftRel_apply,
     Γ.mem_sup, mul_left_comm a, eq_inv_mul_iff_mul_eq, mul_assoc]] at *
   choose χ k using fun ψ : AddChar (Additive _) ℂ ↦ (AutChar.exists_mem_tameChars
-    (ψ.toMonoidHom.comp (map _ (Γ ⊔ K) ((scalarFin _).comp (Unitary.map ⟨.snd .., by simp⟩).1)
+    (ψ.toMonoidHom.comp (map _ (Γ ⊔ K) ((scalarFin _).comp (Unitary.map ⟨.snd .., by
+    simp⟩).toMonoidHom)
     (sup_le (fun _ ⟨_, h⟩ ↦ le_sup_of_le_left hΓ (mem_stdRatPoints_iff.2 fun _ _ ↦ ⟨_,
-    (c ..).substr congr($h.2)⟩)) fun _ h ↦ le_sup_of_le_right hK (mem_levelOf.2 ⟨mem_Kf.2 fun _ _ ↦
+    (c ..).substr congr($(h).2)⟩)) fun _ h ↦ le_sup_of_le_right hK
+      (mem_levelOf.2 ⟨mem_Kf.2 fun _ _ ↦
     (c ..).substr h.1, by
       ext
       simp only [MonoidHom.coe_comp, StarMonoidHom.coe_toMonoidHom, Function.comp_apply,
@@ -191,13 +193,13 @@ private lemma pointForm_mem_integralForms {r n : Type} [Fintype r] [Fintype n]
     {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (.inl i)))}
     (injective : ∀ i, (Y i).mulVec.Injective) (e : r ↪ n) (v : WeylIndex n O.κ → ℂ)
     (bound : weylGauge (ι := ι) O.κ O.detExp
-      (h * (exists_reduceAt_mul_incl_eq injective e).choose.1) v ≤ 1) :
+      (h * (exists_reduceAt_mul_incl_eq injective e).choose.val) v ≤ 1) :
     pointForm (O := O) h injective e v ∈ LevelForm.integralForms ι := by
   intro g
   let _ : PadicPlace l := ι
-  let x := h * (exists_reduceAt_mul_incl_eq injective e).choose.1
+  let x := h * (exists_reduceAt_mul_incl_eq injective e).choose.val
   change weylGauge (ι := ι) O.κ O.detExp g
-    ((deltaForm stdEmbFin (Space.weightRep O.κ O.detExp _) O.levelChar x v).1.1 g) ≤ 1
+    ((deltaForm stdEmbFin (Space.weightRep O.κ O.detExp _) O.levelChar x v).val.val g) ≤ 1
   exact (weylGauge_deltaForm_le (p := l) (x := x) (g := g) (v := v)
     (fun k ↦ isOfFinOrder_level_char k)).trans bound
 
@@ -208,9 +210,9 @@ private lemma weylGauge_intCast_le_one_of_fixedColumns {n m : Type} [Fintype n]
     (fixed : ∀ {R : Type} [CommRing R] [IsDomain R] [CharZero R]
       {g : NumberField.InfinitePlace D.E → GL n R} {w : WeylIndex n κ → R},
       w = Int.cast ∘ c →
-      (∀ i a b, (g i).1 b (e a) = if b = e a then 1 else 0) → weylRep κ detExp g *ᵥ w = w)
+      (∀ i a b, (g i).val b (e a) = if b = e a then 1 else 0) → weylRep κ detExp g *ᵥ w = w)
     (columns : ∀ (τ : NumberField.InfinitePlace D.E) a b,
-      (GeneralLinearGroup.map (adeleExtension (weightEmbedding ι.ιₚ τ)) (x⁻¹).1).1 b (e a) =
+      (GeneralLinearGroup.map (adeleExtension (weightEmbedding ι.ιₚ τ)) (x⁻¹).val).val b (e a) =
         if b = e a then 1 else 0) :
     weylGauge κ detExp (x * k) (Int.cast ∘ c) ≤ 1 := by
   rw [weylGauge_mul _ integral, weylGauge]
@@ -228,17 +230,17 @@ private lemma pointForm_intCast_mem_integralForms_of_fixedColumns
     (fixed : ∀ {R : Type} [CommRing R] [IsDomain R] [CharZero R]
       {g : NumberField.InfinitePlace D.E → GL n R} {w : WeylIndex n O.κ → R},
       w = Int.cast ∘ c →
-      (∀ i a b, (g i).1 b (columnsIndex a) = if b = columnsIndex a then 1 else 0) →
+      (∀ i a b, (g i).val b (columnsIndex a) = if b = columnsIndex a then 1 else 0) →
       weylRep O.κ O.detExp g *ᵥ w = w)
     (columns : ∀ (τ : NumberField.InfinitePlace D.E) a b,
-      (GeneralLinearGroup.map (adeleExtension (weightEmbedding ι.ιₚ τ)) (x⁻¹).1).1 b
+      (GeneralLinearGroup.map (adeleExtension (weightEmbedding ι.ιₚ τ)) (x⁻¹).val).val b
           (columnsIndex a) = if b = columnsIndex a then 1 else 0) :
     pointForm (O := O) x injective e (Int.cast ∘ c) ∈ LevelForm.integralForms ι := by
   let _ : PadicPlace l := ι
   let k := (exists_reduceAt_mul_incl_eq injective e).choose
   exact pointForm_mem_integralForms O ι x injective e (Int.cast ∘ c)
-    (weylGauge_intCast_le_one_of_fixedColumns O.κ O.detExp x k.1
-      (Kf_le_localLevel k.2) columnsIndex c (@fixed) columns)
+    (weylGauge_intCast_le_one_of_fixedColumns O.κ O.detExp x k.val
+      (Kf_le_localLevel k.property) columnsIndex c (@fixed) columns)
 
 seal Finset.univ Finset.sum Finset.prod in
 private lemma rankOnePointForm_orthogonal (H : q.IsFlat (Fin (2 * p.z - 20)))
@@ -250,7 +252,7 @@ private lemma rankOnePointForm_orthogonal (H : q.IsFlat (Fin (2 * p.z - 20)))
       {g : NumberField.InfinitePlace D.E → GL (RankOneIndex p.z) R}
       {w : WeylIndex (RankOneIndex p.z) X.auxPair.κ → R},
       w = Int.cast ∘ c →
-      (∀ i (a : Fin 12) b, (g i).1 b ((Function.Embedding.inl.trans Function.Embedding.inl) a) =
+      (∀ i (a : Fin 12) b, (g i).val b ((Function.Embedding.inl.trans Function.Embedding.inl) a) =
         if b = (Function.Embedding.inl.trans Function.Embedding.inl) a then 1 else 0) →
       weylRep X.auxPair.κ X.auxPair.detExp g *ᵥ w = w) →
     ∀ {w : FinPlace D.E} (hw : star w ≠ w) (hS : w ∉ X.auxPair.places.conjClosure)
@@ -263,7 +265,7 @@ private lemma rankOnePointForm_orthogonal (H : q.IsFlat (Fin (2 * p.z - 20)))
   let u : D.TameChar := .one
   have e : IsEmpty (D.levelPlaces u).TwistIndex := ⟨nofun⟩
   have hG i : ¬D.IsChosen (X.twistPlace i) :=
-    (D.levelNorm_mem_and_notMem_of_mem_Q ϑ (.inl i.2)).2.1
+    (D.levelNorm_mem_and_notMem_of_mem_Q ϑ (.inl i.property)).2.1
   let F := rankOnePointForm H hE ϑ x₀ c
   change inner ℂ (xiSum H u fun h₁ ↦ F h₁ h₂ h₃) y = 0
   unfold F rankOnePointForm
@@ -273,16 +275,17 @@ private lemma rankOnePointForm_orthogonal (H : q.IsFlat (Fin (2 * p.z - 20)))
   repeat right
   refine finsum_eq_zero_of_forall_eq_zero fun g ↦
     smul_eq_zero_of_right _ (stdClassSum_period_eq_zero X.fitsParams_auxPair (by simpa [X, ψ_eq_one,
-    hG] using! (ϑ.psi_ne_one _ ·.2)) (fun i _ v ↦ hy.1.1.choose_spec ▸ ?_) hy.2
+    hG] using! (ϑ.psi_ne_one _ ·.property)) (fun i _ v ↦ hy.1.1.choose_spec ▸ ?_) hy.2
     hy.1.2 (by simp; grind [IsRankOne, le_m]) (.refl _) _ (.toSpanSingleton .. ∘ₛₗ gramForm (κ :=
     (lValueData H.2 u).auxPair.κ).flip 1) (fun _ _ _ f ↦ ?_) ?_ (one_mem _) (fun _ ↦ by
     simp [kernelForm_of_jetDeg_eq_zero, kernelVector, nablaBasis_eq_one, H.1, funext_iff,
       gramForm_apply, ← apply_eq_evalForm, dot_mulVec_eq_sum_sum,
-    ← mul_sum, ← sum_mul, AuxPair.a]; ring!) rfl fun j hj ↦ ?_)
+    ← mul_sum, ← sum_mul, AuxPair.a, inner_smul_left]; ring!) rfl fun j hj ↦ ?_)
   · erw [← mul_apply_eq_comp, ← map_mul,
       piTensorElem_mul_eq_zero i (reflectionSum_mul_labelIdem ((isApt_rank_one _
       hE).isLabel_twistedLabel (O := X.auxPair) i ∘ by simp +contextual [twistedLabel]) v)]; simp
-  conv => simp [conjWeylRep, hr, f]
+  on_goal 1 =>
+    conv => simp [conjWeylRep, hr, f]
   iterate 2 simp [weylRep, schur_eq_one, H.1, places_levelModulus, X, u, levelPlaces,
     twist_one_spec]
   have J i := mem_stabilizer_col_iff.1 ((mem_levelOf.1 hj).2 (.inl i) ⟨⟩)
@@ -327,11 +330,11 @@ private lemma rankOneDatum (H : q.IsFlat (Fin (2 * p.z - 20))) (H₂ : q₂.IsFl
     else 0 := by
   intro X u Y Z quotient first third last
   have hG i : ¬D.IsChosen (X.twistPlace i) :=
-    (D.levelNorm_mem_and_notMem_of_mem_Q ϑ (.inl i.2)).2.1
+    (D.levelNorm_mem_and_notMem_of_mem_Q ϑ (.inl i.property)).2.1
   have e : IsEmpty (D.levelPlaces u).TwistIndex := ⟨nofun⟩
   with_unfolding_all
     conv =>
-      simp [(X.levelModulus 1 false).matrix_ext_modulusResidue X.isConjApart_chosenPlace.1,
+      simp [(X.levelModulus 1 false).matrix_ext_modulusResidue X.isConjApart_chosenPlace.injective,
       ← ext_iff, AuxPair.resDetDatum, X, Y, Z, quotient, ψ_eq_one, hG, univ_eq_empty, forall_and,
       ← ite_and]
   congr! 1
@@ -459,7 +462,7 @@ private lemma exists_test_form_height_bound (j : D.LiftIndex) (p : D.Pair)
     (A : ∀ g : Gf D.E Unit, classAut stdRatPoints D.chosenLevel g = ⊥)
     (H : p.HasLiftRank (RankOneIndex p.z))
     (a : tameChars D.finite_isChosen.toFinset → D.Pair)
-    (c₁ : ∀ χ, rankTwist (a χ).ν (Fin (2 * p.z - 20)) = χ.1.1 ∧ (a χ).ψ = χ.1.2)
+    (c₁ : ∀ χ, rankTwist (a χ).ν (Fin (2 * p.z - 20)) = χ.val.1 ∧ (a χ).ψ = χ.val.2)
     (H₁ : ∀ χ, (a χ).IsFlat (Fin (2 * p.z - 20))) {q₂ : D.Pair}
     (H₂ : q₂.IsFlat (Fin 4)) {t : ℂ} (t0 : t ≠ 0)
     (hd : ∀ (𝔪 : Modulus D.E), 𝔪.ideal = _root_.Ideal.span {D.piGBar} →
@@ -473,7 +476,7 @@ private lemma exists_test_form_height_bound (j : D.LiftIndex) (p : D.Pair)
                 (modDatum (stdSpace D.E Unit) (stdSpace D.E (Fin 12)) 𝔪 (Pi.single x₀ 1)
                   vacVector)))‖)
     (a' : tameChars D.finite_isChosen.toFinset → D.Pair)
-    (c₃ : ∀ χ, rankTwist (a' χ).ν (Fin 4) = χ.1.1 ∧ (a' χ).ψ = χ.1.2)
+    (c₃ : ∀ χ, rankTwist (a' χ).ν (Fin 4) = χ.val.1 ∧ (a' χ).ψ = χ.val.2)
     (H₃ : ∀ χ, (a' χ).IsFlat (Fin 4)) {V : ℂ}
     (e : V ^ Fintype.card ↥(tameChars D.finite_isChosen.toFinset) =
       ∏ χ, Pair.intAlgPart (H₃ χ).2 .one *
@@ -487,10 +490,11 @@ private lemma exists_test_form_height_bound (j : D.LiftIndex) (p : D.Pair)
   obtain ⟨α, x₀, hα, hd⟩ :=
     hd (D.𝔪 ϑ 1 false) (pow_one D.piGBar ▸ D.ideal_untwistedModulus_eq_span) _
   obtain ⟨z, ψ, hr⟩ := exists_twisted_classSum_ge (D.levelPlaces ϑ).chosenPlace _
-    (D.finite_isChosen.mem_toFinset.2 ·.2.2.1) ιₚ (modKernel (stdSpace ..) (stdSpace ..) 1 b _
+    (D.finite_isChosen.mem_toFinset.2 ·.2.property.1) ιₚ (modKernel (stdSpace ..)
+        (stdSpace ..) 1 b _
     (Pi.single x₀ 1) (.monomial α 1) ⟨1, ·⟩ 1) le_rfl le_rfl A
   obtain ⟨ψ₃, ψ₁, hψ, h⟩ := exists_factorisation_le ιₚ e ψ
-  refine (exists_test_form_inner_kernelForm (H₁ ψ₁) H₂ (H₃ ψ₃) (b := b / ψ.1.1) hE ϑ hl x₀ hα
+  refine (exists_test_form_inner_kernelForm (H₁ ψ₁) H₂ (H₃ ψ₃) (b := b / ψ.val.1) hE ϑ hl x₀ hα
     (by simp [b, AuxPair.b, ← hψ, c₁, c₃, twist_one_spec, div_div, mul_assoc])).imp fun Ξ ⟨E, T⟩ ↦
     ⟨T, ?_⟩
   have n : stdClassSum (lValueData H ϑ).chosenLevel 1 =
@@ -530,7 +534,8 @@ lemma heightLe_inv_ratio {θ} (o : D.IsFitFamily θ) (j : D.LiftIndex) (p : D.Pa
       grw [nominalWeight_le_w_sub _ j, ← @w_le_nominalWeight_add _ D j (by grind)]
       norm_cast; grind
   choose _ c₃ H₃ using Z
-  obtain ⟨⟨γ, g, G⟩, V, e⟩ := o.2 j, IsAlgClosed.exists_pow_nat_eq (∏ χ, Pair.intAlgPart (H₃ χ).2
+  obtain ⟨⟨γ, g, G⟩, V, e⟩ := o.denominator_le j, IsAlgClosed.exists_pow_nat_eq (∏ χ,
+      Pair.intAlgPart (H₃ χ).2
     .one * (Pair.intAlgPart (H₁ χ).2 .one * (t * q₂.intAlgPart H₂.2 .one))) f.card_pos
   let N := Nat.card (StdClasses (n := Unit) D.chosenLevel)
   have K (l : PrimePadicIso) [PadicPlace l.1] : let ϑ := (θ l).powTwist j; ∃ Ξ,
@@ -544,24 +549,33 @@ lemma heightLe_inv_ratio {θ} (o : D.IsFitFamily θ) (j : D.LiftIndex) (p : D.Pa
       on_goal 1 => use D.le_of_hasLogBound D.lt_of_hasLogBound
       all_goals apply_assumption
     refine (((heightLe_norm_trivialLift_sq hE).mul
-      ((o.3 j q₂ 1 (by simpa [Pair.IsRamified, c₂] using D.omega_zpow_ne_one 1)).pow 2)).mul
+      ((o.height_le j q₂ 1 (by simpa [Pair.IsRamified, c₂] using D.omega_zpow_ne_one 1)).pow 2)).mul
       (y' := fun ι ↦ (q₂.ratio ((θ ι).powTwist j) / ‖Pair.trivialLift H ((θ ι).powTwist j)‖) ^ 2 /
       N ^ 3) ⟨V * star V, _, fun l ↦
       γ l + 2 • (D.forcedPart l * log l), by simpa [prod_eq_zero_iff, t0] using congr($e = 0),
       fun σ ↦
-      exp_add .. ▸ map_mul σ .. ▸ norm_mul_le_of_le (hV σ) (hV (.trans starRingAut σ)), fun ι ↦ by
+      by
+        rw [map_mul]
+        exact (norm_mul_le_of_le (hV σ) (hV (.trans starRingAut σ))).trans_eq
+          (exp_add ..).symm, fun ι ↦ by
       choose Ξ b h using (@K ι ⟨(complexToCp ι.2).comp ·⟩)
       have := mul_le_mul (h 1) (h starRingAut.toRingHom) (by bound) (by bound)
-      grw [exp_add, exp_nsmul, ← show ‖ι.2 (N * _)‖ ≤
+      grw [exp_add, Real.exp_nsmul, ← show ‖ι.2 (N * _)‖ ≤
         _ from ((G ι).2 p hE).rank_one_bound _ A (b 1) (b _)]
-      conv at this =>
-        simp [rpow_def_of_pos, ι.1.2.pos, exp_neg, ratio_ne_zero_and_real, field, -map_natCast, N,
-          ← span_singleton_smul_eq (left_ne_zero_of_smul (trivialLift_ne_zero H .one)).isUnit
-            (LValueData.trivialLift _), starProjection_singleton, ↓← Pair.trivialLift.eq_1]
-      conv =>
-        simp [rpow_def_of_pos, ι.1.2.pos, exp_neg, ratio_ne_zero_and_real, field, -map_natCast, N,
-          ← span_singleton_smul_eq (left_ne_zero_of_smul (trivialLift_ne_zero H .one)).isUnit
-            (LValueData.trivialLift _), starProjection_singleton, ↓← Pair.trivialLift.eq_1]
+      on_goal 1 =>
+        conv at this =>
+          simp [rpow_def_of_pos, ι.1.property.pos, exp_neg, ratio_ne_zero_and_real, field,
+              -map_natCast, N,
+            ← span_singleton_smul_eq (left_ne_zero_of_smul (trivialLift_ne_zero H .one)).isUnit
+              (LValueData.trivialLift _), starProjection_singleton, inner_smul_right,
+            ↓← Pair.trivialLift.eq_1]
+      on_goal 1 =>
+        conv =>
+          simp [rpow_def_of_pos, ι.1.property.pos, exp_neg, ratio_ne_zero_and_real, field,
+              -map_natCast, N,
+            ← span_singleton_smul_eq (left_ne_zero_of_smul (trivialLift_ne_zero H .one)).isUnit
+              (LValueData.trivialLift _), starProjection_singleton, inner_smul_right,
+            ↓← Pair.trivialLift.eq_1]
       on_goal 1 => grw [this]; ring_nf; rfl, Filter.eventually_atTop.2 ⟨⌈D.x₁⌉₊, fun U hU ↦ by
       conv =>
         simp [dirCost, forcedPart, sum_mul, mul_sum, (filter ..).sum_comm, mul_assoc,
@@ -576,7 +590,7 @@ lemma heightLe_inv_ratio {θ} (o : D.IsFitFamily θ) (j : D.LiftIndex) (p : D.Pa
     repeat grw [norm_natCast_le_one]
     simp
   intro ϑ
-  exact exists_test_form_height_bound j p A H _ c₁ H₁ H₂ t0 hd _ c₃ H₃ e hE ϑ (o.1 l)
+  exact exists_test_form_height_bound j p A H _ c₁ H₁ H₂ t0 hd _ c₃ H₃ e hE ϑ (o.coprime l)
 
 /-- For m-fold twists θ(ι) satisfying `Data.IsFitFamily` and 1 ≤ j ≤ m, the numbers
 (Γ(θ(ι)^j)/Γ(1))⁻¹, Γ = `Data.heckeValueProd`, have height (`HeightLe`) at most
@@ -589,12 +603,13 @@ lemma heightLe_inv_heckeValueProd_div {θ} (hf : D.IsFitFamily θ) j :
   Ioc (7 * (D.m / 2)) D.heckeCount) fun z _ ↦ heightLe_inv_ratio hf j ((linePair j none).lowerPoint
   z) (by simp [IsRankOne, HasLiftRank, Pair.lowerPoint, linePair]; grind [heckeCount, le_m])).mul
   (.prod (s := univ.sigma (Ioc 0 <| Option.elim · (7 * (D.m / 2)) D.eSign)) fun x _ ↦
-  hf.3 j ((linePair j x.1).lowerPoint x.2) (x.1.getD 1)
+  hf.height_le j ((linePair j x.1).lowerPoint x.2) (x.1.getD 1)
   (by cases x.1 <;> exact omega_zpow_ne_one _ (by simp [Int.natAbs_mul]; grind)))).pow
   2) (by simp [eSign, heckeCount, Even.two_dvd, m_even, k_even]; grind) fun ι n ↦
   ⟨-∑ i, (linePair j i).z ^ 2, by
   simp [heckeValueProd,
-    twist_one_spec, ↓lValueProd_eq _ _ ((θ ι).powTwist j).1, ↓_root_.zpow_neg, ↓zpow_natCast,
+    twist_one_spec, ↓lValueProd_eq _ _ ((θ ι).powTwist j).toTameChar, ↓_root_.zpow_neg,
+    ↓zpow_natCast,
     Finset.prod_sigma, prod_pow, heckeCount, ← prod_Ioc_consecutive _ zero_le le_self_add, show ∀ s,
     Icc 1 (linePair j s).z = Ioc 0 (s.elim D.heckeCount D.eSign) by rintro ⟨⟩ <;> rfl] at n ⊢
   simp [*, field]; ring!⟩

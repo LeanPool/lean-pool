@@ -259,11 +259,11 @@ private theorem coarseBlockMatrix_respCoeffMinus_adaptedCellAtCenter_eq_blockCon
     (F : BlockMat d) (a : CoeffSpace d) :
     coarseBlockMatrix (adaptedCellAtCenter q j w) (respCoeffMinus F a)
       = blockCongr (respG F) (coarseBlock (adaptedCellAtCenter q j w) a) := by
-  have hquad : HasQuadraticMu (adaptedCellAtCenter q j w) (⇑a.1 : CoeffField d) := by
+  have hquad : HasQuadraticMu (adaptedCellAtCenter q j w) (⇑a.val : CoeffField d) := by
     simpa only [adaptedCellAtCenter] using
       hasQuadraticMu_adaptedCellTranslate q hq j (adaptedCellCenter q j w) a
   exact coarseBlockMatrix_sub_skew_eq_blockCongr (U := adaptedCellAtCenter q j w)
-    (a := (⇑a.1 : CoeffField d)) (g := respg F) (respg_isSkew F) hquad
+    (a := (⇑a.val : CoeffField d)) (g := respg F) (respg_isSkew F) hquad
 
 /-- The pathwise coarse block of `a_+ = aᵀ + g` on an aligned adapted cell is the constant
 congruence `D Gᵀ 𝐀(U; a) G D` of the sample's coarse block, with `D` the flux-sign block and `G`
@@ -275,7 +275,7 @@ private theorem coarseBlockMatrix_respCoeffPlus_adaptedCellAtCenter_eq_blockCong
     coarseBlockMatrix (adaptedCellAtCenter q j w) (respCoeffPlus F a)
       = blockCongr (ofFullBlockMat (toFullBlockMat (respG F) * toFullBlockMat (blockD d)))
           (coarseBlock (adaptedCellAtCenter q j w) a) := by
-  have hquad : HasQuadraticMu (adaptedCellAtCenter q j w) (⇑a.1 : CoeffField d) := by
+  have hquad : HasQuadraticMu (adaptedCellAtCenter q j w) (⇑a.val : CoeffField d) := by
     simpa only [adaptedCellAtCenter] using
       hasQuadraticMu_adaptedCellTranslate q hq j (adaptedCellCenter q j w) a
   have hgnskew : matTranspose (-(respg F)) = -(-(respg F)) := by
@@ -283,14 +283,14 @@ private theorem coarseBlockMatrix_respCoeffPlus_adaptedCellAtCenter_eq_blockCong
       simp only [matTranspose, Matrix.transpose_neg]
     rw [hT, respg_isSkew F]
   have h1 : respCoeffPlus F a
-      = fun y => (adjointCoeffField (⇑a.1 : CoeffField d)) y - (-(respg F)) := by
+      = fun y => (adjointCoeffField (⇑a.val : CoeffField d)) y - (-(respg F)) := by
     funext y
     simp only [respCoeffPlus, adjointCoeffField, sub_neg_eq_add]
   have h2 := coarseBlockMatrix_sub_skew_eq_blockCongr (U := adaptedCellAtCenter q j w)
-    (a := adjointCoeffField (⇑a.1 : CoeffField d)) hgnskew
+    (a := adjointCoeffField (⇑a.val : CoeffField d)) hgnskew
     (hasQuadraticMu_adjointCoeffField hquad)
   have h3 : coarseBlockMatrix (adaptedCellAtCenter q j w)
-        (adjointCoeffField (⇑a.1 : CoeffField d))
+        (adjointCoeffField (⇑a.val : CoeffField d))
       = blockCongr (blockD d) (coarseBlock (adaptedCellAtCenter q j w) a) := by
     rw [coarseBlockMatrix_adjointCoeffField_of_exists
       (exists_coarseBlockMatrix_of_hasQuadraticMu hquad), ← blockCongr_blockD]

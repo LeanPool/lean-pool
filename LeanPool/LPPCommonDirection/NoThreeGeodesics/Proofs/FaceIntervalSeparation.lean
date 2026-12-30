@@ -36,20 +36,20 @@ theorem Proof.gFace_interval_and_separation
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     ∃ left right : Direction → Direction,
       (∀ ξ : Direction,
         IsCompact (𝒰[g, ξ]) ∧
           𝒰[g, ξ] =
-            {ζ | (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1} ∧
-          (left ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (right ξ).1.1) ∧
+            {ζ | (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1} ∧
+          (left ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (right ξ).val.1) ∧
       (∀ ξ ζ : Direction,
         𝒰[g, ξ] = 𝒰[g, ζ] ∨ Disjoint (𝒰[g, ξ]) (𝒰[g, ζ])) ∧
       (∀ ξ ζ : Direction,
         (((directionTilt g ξ).1 ≤ (directionTilt g ζ).1 ∧
             (directionTilt g ζ).2 ≤ (directionTilt g ξ).2) ∧
           directionTilt g ξ ≠ directionTilt g ζ) ↔
-        (right ξ).1.1 < (left ζ).1.1) := by
+        (right ξ).val.1 < (left ζ).val.1) := by
   -- Transfer the positive and negative moment assumptions to compact face endpoints.
   have hMoment := has_absolute_moment_above_two_of_part_moments μ hneg hpos
   obtain ⟨faceLeft, faceRight, hCompact, hInterval⟩ :=
@@ -57,7 +57,7 @@ theorem Proof.gFace_interval_and_separation
   -- Use coordinate order and strictness for the shape gradient.
   have hTilt := Proof.directionTilt_continuous_and_ordered μ hμ hneg hpos g hShape
   have hBounds (ξ : Direction) :
-      (faceLeft ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (faceRight ξ).1.1 := by
+      (faceLeft ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (faceRight ξ).val.1 := by
     have hSelf : ξ ∈ 𝒰[g, ξ] := by
       change shapeGradient g ξ = shapeGradient g ξ
       rfl
@@ -119,7 +119,7 @@ theorem Proof.gFace_interval_and_separation
           _ = (directionTilt g ξ).1 := congrArg Prod.fst hRightTilt
       exact (not_le_of_gt hStrict.1) hReverseFirst
     · intro hSeparated
-      have hDirectionOrder : ξ.1.1 ≤ ζ.1.1 :=
+      have hDirectionOrder : ξ.val.1 ≤ ζ.val.1 :=
         le_trans (hBounds ξ).2 (le_trans (le_of_lt hSeparated) (hBounds ζ).1)
       have hOrderedTilt := hTilt.2.1 ξ ζ hDirectionOrder
       have hne : directionTilt g ξ ≠ directionTilt g ζ := by

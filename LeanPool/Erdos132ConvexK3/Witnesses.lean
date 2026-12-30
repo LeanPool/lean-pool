@@ -26,7 +26,7 @@ open LeanPool.Erdos132ConvexK3
 /-- A rational terminal-cage pentagon in the intended cyclic order
 `x, vertex, t, w, s`. -/
 def terminalWordPoints : Fin 5 → Point ℝ :=
-  fun i => match i.1 with
+  fun i => match i.val with
   | 0 => (0, 0)
   | 1 => (725, -29)
   | 2 => (2900, 0)
@@ -137,7 +137,7 @@ theorem row4_D32_realization_nonempty :
 /-- An integer-scaled rational shared-tip configuration in cyclic order
 `e, vertex, t, w, s, r`. -/
 def sharedTipPoints : Fin 6 → Point ℝ :=
-  fun i => match i.1 with
+  fun i => match i.val with
   | 0 => (0, 0)
   | 1 => (559, -13)
   | 2 => (1300, 0)
@@ -371,7 +371,7 @@ theorem row5_BB_DD_realization_nonempty :
 
 /-- A rational six-point four-edge cage with two distinct lower endpoints. -/
 def fourEdgePoints : Fin 6 → Point ℝ :=
-  fun i => match i.1 with
+  fun i => match i.val with
   | 0 => (0, 0)
   | 1 => (559, -13)
   | 2 => (741, -13)

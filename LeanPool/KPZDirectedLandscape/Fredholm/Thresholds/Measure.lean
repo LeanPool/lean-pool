@@ -49,11 +49,11 @@ theorem sigmaFinite_fredholmMeasure {m : ℕ} (b : Fin m → ℝ) :
 
 theorem map_thresholdMeasure {m : ℕ} (b : Fin m → ℝ) :
     (thresholdMeasure b).map Subtype.val = (Measure.count.prod volume).restrict (thresholdSet b) :=
-  map_comap_subtype_coe (measurableSet_thresholdSet b) _
+  map_comap_subtypeVal (measurableSet_thresholdSet b) _
 
 theorem sigmaFinite_thresholdMeasure {m : ℕ} (b : Fin m → ℝ) :
     SigmaFinite (thresholdMeasure b) := by
-  apply SigmaFinite.of_map (thresholdMeasure b) measurable_subtype_coe.aemeasurable
+  apply SigmaFinite.of_map (thresholdMeasure b) measurable_subtypeVal.aemeasurable
   rw [map_thresholdMeasure]
   exact sigmaFinite_fredholmMeasure b
 

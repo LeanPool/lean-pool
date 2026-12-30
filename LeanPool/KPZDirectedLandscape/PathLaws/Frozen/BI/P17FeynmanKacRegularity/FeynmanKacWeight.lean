@@ -27,7 +27,7 @@ open scoped NNReal ENNReal
 noncomputable def feynmanKacWeight {ι : Type*} [Fintype ι]
     (D : SmoothFeynmanKacData ι) (q : ℝ≥0) (x : EuclideanSpace ℝ ι)
     (w : ι → C(ℝ≥0, ℝ)) : ℝ :=
-  Real.exp ((∫ u : Iic q, D.potential (x + brownianVectorEval u.1 w)
+  Real.exp ((∫ u : Iic q, D.potential (x + brownianVectorEval u.val w)
     ∂occupationTimeMeasure q) + D.terminalLog (x + brownianVectorEval q w))
 
 end PathLaws

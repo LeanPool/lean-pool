@@ -72,8 +72,8 @@ theorem relativeSingularCochainCupMap_bijective_of_bundleTotalOver_generator
   let g : C(V, Y) :=
     ⟨fun y ↦ ⟨⟨y.val.proj, y.property⟩, y.val.snd⟩, by
       rw [(inducing_pullbackTotalSpaceEmbedding F E (j : S → X)).continuous_iff]
-      exact (((bundleProjection r E).continuous.comp continuous_subtype_val).subtype_mk _)
-        |>.prodMk continuous_subtype_val⟩
+      exact (((bundleProjection r E).continuous.comp continuous_subtypeVal).subtype_mk _)
+        |>.prodMk continuous_subtypeVal⟩
   have hgf : g.comp f = ContinuousMap.id Y := by
     apply ContinuousMap.ext
     rintro ⟨⟨x, hx⟩, v⟩

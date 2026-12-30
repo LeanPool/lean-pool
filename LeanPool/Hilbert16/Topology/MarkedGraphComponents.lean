@@ -177,6 +177,46 @@ private theorem markedGraphParameterization {a b c : ℝ} {m : ℕ} (r : ℝ →
       rw [show b - 2 * (b - a) * (τ j - 1 / 2) = x j from hsolve (x j)]
   exact ⟨htau0, htaum, htauanti, hbottomImage, harcImage, hmarks⟩
 
+private theorem markedGraphPiecesClopen {m : ℕ} {D B : Set (ℝ × ℝ)}
+    {A : Fin m → Set (ℝ × ℝ)}
+    (hpart : D = B ∪ ⋃ i, A i) (hdisB : Disjoint B (⋃ i, A i))
+    (hdisA : Pairwise (fun i j ↦ Disjoint (A i) (A j)))
+    (hBclosed : IsClosed {p : D | p.val ∈ B})
+    (hAclosed : ∀ i, IsClosed {p : D | p.val ∈ A i}) :
+    IsClopen {p : D | p.val ∈ B} ∧ (∀ i, IsClopen {p : D | p.val ∈ A i}) := by
+  classical
+  have hBopen : IsClopen {p : D | p.val ∈ B} := by
+    refine ⟨hBclosed, ?_⟩
+    have heq : {p : D | p.val ∈ B}ᶜ = ⋃ i, {p : D | p.val ∈ A i} := by
+      ext p
+      simp only [mem_compl_iff, mem_ofPred_eq, mem_iUnion]
+      constructor
+      · intro hn
+        have hp := hpart.subset p.property
+        exact mem_iUnion.mp (hp.resolve_left hn)
+      · rintro ⟨i, hi⟩ hb'
+        exact disjoint_left.mp hdisB hb' (mem_iUnion.mpr ⟨i, hi⟩)
+    exact isClosed_compl_iff.mp (heq ▸ isClosed_iUnion_of_finite hAclosed)
+  have hAopen (i : Fin m) : IsClopen {p : D | p.val ∈ A i} := by
+    refine ⟨hAclosed i, ?_⟩
+    have heq : {p : D | p.val ∈ A i}ᶜ =
+        {p : D | p.val ∈ B} ∪ ⋃ j : {j : Fin m // j ≠ i}, {p : D | p.val ∈ A j.val} := by
+      ext p
+      simp only [mem_compl_iff, mem_ofPred_eq, mem_union, mem_iUnion]
+      constructor
+      · intro hn
+        have hp := hpart.subset p.property
+        rcases hp with hp | hp
+        · exact Or.inl hp
+        · obtain ⟨j, hj⟩ := mem_iUnion.mp hp
+          exact Or.inr ⟨⟨j, by rintro rfl; exact hn hj⟩, hj⟩
+      · rintro (hp | ⟨j, hj⟩) hi
+        · exact disjoint_left.mp hdisB hp (mem_iUnion.mpr ⟨i, hi⟩)
+        · exact disjoint_left.mp (hdisA j.property) hj hi
+    exact isClosed_compl_iff.mp (heq ▸
+      hBclosed.union (isClosed_iUnion_of_finite fun j ↦ hAclosed j.val))
+  exact ⟨hBopen, hAopen⟩
+
 /-- Classify the actual connected components after deleting finitely many marked roof points.
 
 Source: §2.1, Lemma `lem:geom` (3), lines 186–191; §2.3, lines 217–222.
@@ -400,7 +440,7 @@ theorem markedGraphComponents (a b c : ℝ) (r : ℝ → ℝ) (hab : a < b)
         by_contra hn
         exact p.property.2 (hend ⟨hp, hn⟩)
     rw [heq]
-    exact isClosed_closure.preimage continuous_subtype_val
+    exact isClosed_closure.preimage continuous_subtypeVal
   have hBclosed : IsClosed {p : D | p.val ∈ B} := by
     apply hclosed
     rw [hBend]
@@ -421,36 +461,7 @@ theorem markedGraphComponents (a b c : ℝ) (r : ℝ → ℝ) (hab : a < b)
     · have he : p = (x i.succ, r (x i.succ)) := hp
       subst p
       exact ⟨i.succ, rfl⟩
-  have hBopen : IsClopen {p : D | p.val ∈ B} := by
-    refine ⟨hBclosed, ?_⟩
-    have heq : {p : D | p.val ∈ B}ᶜ = ⋃ i, {p : D | p.val ∈ A i} := by
-      ext p
-      simp only [mem_compl_iff, mem_ofPred_eq, mem_iUnion]
-      constructor
-      · intro hn
-        have hp := hpart.subset p.property
-        exact mem_iUnion.mp (hp.resolve_left hn)
-      · rintro ⟨i, hi⟩ hb'
-        exact disjoint_left.mp hdisB hb' (mem_iUnion.mpr ⟨i, hi⟩)
-    exact isClosed_compl_iff.mp (heq ▸ isClosed_iUnion_of_finite hAclosed)
-  have hAopen (i : Fin m) : IsClopen {p : D | p.val ∈ A i} := by
-    refine ⟨hAclosed i, ?_⟩
-    have heq : {p : D | p.val ∈ A i}ᶜ =
-        {p : D | p.val ∈ B} ∪ ⋃ j : {j : Fin m // j ≠ i}, {p : D | p.val ∈ A j.val} := by
-      ext p
-      simp only [mem_compl_iff, mem_ofPred_eq, mem_union, mem_iUnion]
-      constructor
-      · intro hn
-        have hp := hpart.subset p.property
-        rcases hp with hp | hp
-        · exact Or.inl hp
-        · obtain ⟨j, hj⟩ := mem_iUnion.mp hp
-          exact Or.inr ⟨⟨j, by rintro rfl; exact hn hj⟩, hj⟩
-      · rintro (hp | ⟨j, hj⟩) hi
-        · exact disjoint_left.mp hdisB hp (mem_iUnion.mpr ⟨i, hi⟩)
-        · exact disjoint_left.mp (hdisA j.property) hj hi
-    exact isClosed_compl_iff.mp (heq ▸
-      hBclosed.union (isClosed_iUnion_of_finite fun j ↦ hAclosed j.val))
+  obtain ⟨hBopen, hAopen⟩ := markedGraphPiecesClopen hpart hdisB hdisA hBclosed hAclosed
   have hBcomp (p) (hp : p ∈ B) : connectedComponentIn D p = B :=
     componentIn_eq_of_isConnected_isClopen hBD hBc hBopen hp
   have hAcomp (i) (p) (hp : p ∈ A i) : connectedComponentIn D p = A i :=

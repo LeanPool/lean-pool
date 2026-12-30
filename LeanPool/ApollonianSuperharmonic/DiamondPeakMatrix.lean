@@ -36,7 +36,7 @@ Positivity of $k$ makes both displayed denominators nonzero.
 noncomputable def DiamondPeakMatrix (K : DiamondParameter) :
     Matrix (Fin 2) (Fin 2) Real :=
 -- BODY
-  let k : Real := K.1
+  let k : Real := K.val
   (1 / 2 : Real) • ![![k / (k + 1), 1], ![1, (1 - k) / k]]
 
 end ApollonianSuperharmonic

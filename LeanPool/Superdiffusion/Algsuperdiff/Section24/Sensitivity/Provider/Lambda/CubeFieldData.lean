@@ -75,7 +75,7 @@ theorem hasWeakPartialDeriv_value_restrict (h : UnitCubeSkewW2Infinity d)
     (hsub : V ⊆ ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)))
     (k i j : Fin d) :
     HasWeakPartialDerivOn V k
-      (fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j)
+      (fun x => h.toLInfSkewMatrixFieldOn.val.val x i j)
       (fun x => unitCubeDerivData h k x i j) :=
   (h.hasWeakPartialDeriv_value k i j).restrict hV hsub
 

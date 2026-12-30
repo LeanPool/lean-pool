@@ -9,7 +9,6 @@ public import Aesop.BuiltinRules
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Tactic.ToDual
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Set.Image
 import Mathlib.Tactic.ApplyAt
 import Mathlib.Tactic.Attr.Core
@@ -402,7 +401,7 @@ theorem star_nempty_and_neq_imp_sing
   (nempty : star ell a b ∩ star ell c d ≠ ∅)
   (neq : star ell a b ≠ star ell c d) :
     ∃ y, star ell a b ∩ star ell c d = {y} := by
-  rw [<- nonempty_iff_ne_empty] at nempty
+  rw [ne_empty_iff_nonempty] at nempty
   rw [nonempty_def] at nempty
   match nempty with
   | ⟨x, x_in_ab, x_in_cd⟩ =>

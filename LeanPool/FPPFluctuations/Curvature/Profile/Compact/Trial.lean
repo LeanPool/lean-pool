@@ -96,7 +96,7 @@ private theorem trial_free_transfer (F : Measure ℝ≥0) [IsProbabilityMeasure 
     ((show Tendsto _ _ (𝓝 (0 : ℝ)) by simpa only [mul_zero] using hlim).eventually
       (eventually_le_nhds (show 0 < η / 4 by positivity)))
   let E := C * (2 * (R : ℝ) + 4) + max H 0
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   let J := slopeCost μ 0 + 4 * L
   have hL : 0 ≤ L := apply_nonneg _ _
   have hJ : 0 ≤ J := add_nonneg (apply_nonneg _ _) (mul_nonneg (by norm_num) hL)

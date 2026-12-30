@@ -90,16 +90,16 @@ namespace BVCurves
 
 /-- The literal rectifiable curve represented by a continuous BV map. -/
 noncomputable def curve (γ : BVCurves E) : RectifiableCurve E where
-  toFun t := γ.1 (projIcc 0 1 zero_le_one t)
-  continuousOn := (γ.1.continuous.comp continuous_projIcc).continuousOn
-  boundedVariationOn := γ.2
+  toFun t := γ.val (projIcc 0 1 zero_le_one t)
+  continuousOn := (γ.val.continuous.comp continuous_projIcc).continuousOn
+  boundedVariationOn := γ.property
 
 omit [MeasurableSpace E] [BorelSpace E] in
 lemma measurable_cumulativeLength (t : ℝ) :
     Measurable (fun γ : BVCurves E => γ.curve.cumulativeLength t) := by
   have h := ((measurable_variation (E := E)
-    (Icc (0 : ℝ) 1 ∩ Icc 0 (projIcc 0 1 zero_le_one t))).comp (measurable_subtype_coe : Measurable
-    (fun γ : BVCurves E => γ.1))).ennreal_toReal
+    (Icc (0 : ℝ) 1 ∩ Icc 0 (projIcc 0 1 zero_le_one t))).comp (measurable_subtypeVal : Measurable
+    (fun γ : BVCurves E => γ.val))).ennreal_toReal
   simpa only [RectifiableCurve.cumulativeLength, variationOnFromTo,
     (projIcc 0 1 zero_le_one t).property.1, ↓reduceIte, curve, Function.comp_def] using h
 
@@ -126,11 +126,11 @@ theorem measurable_cost {Ω : Type*} [MeasurableSpace Ω]
     Measurable (fun p : BVCurves E × Ω => p.1.curve.cost (fun x => ρ (p.2, x))) := by
   let κ : Kernel (BVCurves E × Ω) ℝ := arcKernel.comap Prod.fst measurable_fst
   have h_eval : Measurable (fun p : (BVCurves E × Ω) × ℝ =>
-      ρ (p.1.2, p.1.1.1 (projIcc 0 1 zero_le_one p.2))) := by
+      ρ (p.1.2, p.1.1.val (projIcc 0 1 zero_le_one p.2))) := by
     apply hρ.comp
     apply Measurable.prodMk (by fun_prop)
     exact continuous_eval.measurable.comp
-      ((measurable_subtype_coe.comp (measurable_fst.comp measurable_fst)).prodMk
+      ((measurable_subtypeVal.comp (measurable_fst.comp measurable_fst)).prodMk
         ((continuous_projIcc (a := (0 : ℝ)) (b := 1) (h := zero_le_one)).measurable.comp
         measurable_snd))
   exact measurable_lintegral_pointwiseFinite κ (fun p =>

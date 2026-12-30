@@ -138,7 +138,7 @@ theorem lps_sobolevFamily_middle_bound :
     rw [← hlim.liminf_eq]
     exact liminf_le_liminf (Eventually.of_forall fun k => hstep (φ k))
   have hmem : MemLp (fun x => D β x * E γ x) 2 volume :=
-    hbound.trans_lt ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (hbound.trans_lt ENNReal.ofReal_lt_top)
   refine ⟨hmem, ?_⟩
   have hND : 0 ≤ sobolevNormSqOn 2 univ D :=
     Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => sq_nonneg _

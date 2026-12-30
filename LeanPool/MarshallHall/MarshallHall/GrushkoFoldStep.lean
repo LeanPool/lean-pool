@@ -76,13 +76,13 @@ theorem deletedEdge_card_lt (E : Type v) [Fintype E]
     (e₀ e₀' : E) :
     Fintype.card (deletedEdge E e₀ e₀') < Fintype.card E := by
   classical
-  let f : deletedEdge E e₀ e₀' → E := fun e => e.1
+  let f : deletedEdge E e₀ e₀' → E := fun e => e.val
   have hinj : Function.Injective f := Subtype.coe_injective
   have hnot_surj : ¬ Function.Surjective f := by
     intro hsurj
     obtain ⟨e, he⟩ := hsurj e₀
-    change e.1 = e₀ at he
-    exact e.2.1 he
+    change e.val = e₀ at he
+    exact e.property.1 he
   exact Fintype.card_lt_of_injective_not_surjective f hinj hnot_surj
 
 theorem deletedEdge_card_add_two_le (E : Type v) [Fintype E]
@@ -91,7 +91,7 @@ theorem deletedEdge_card_add_two_le (E : Type v) [Fintype E]
   classical
   let f : deletedEdge E e₀ e₀' ⊕ Fin 2 → E := fun x =>
     match x with
-    | Sum.inl e => e.1
+    | Sum.inl e => e.val
     | Sum.inr i => if i = 0 then e₀ else e₀'
   have hinj : Function.Injective f := by
     intro x y h
@@ -99,18 +99,18 @@ theorem deletedEdge_card_add_two_le (E : Type v) [Fintype E]
     | inl x =>
         cases y with
         | inl y =>
-            change x.1 = y.1 at h
+            change x.val = y.val at h
             exact congrArg Sum.inl (Subtype.ext h)
         | inr j =>
             fin_cases j
-            · exact False.elim (x.2.1 h)
-            · exact False.elim (x.2.2 h)
+            · exact False.elim (x.property.1 h)
+            · exact False.elim (x.property.2 h)
     | inr i =>
         cases y with
         | inl y =>
             fin_cases i
-            · exact False.elim (y.2.1 h.symm)
-            · exact False.elim (y.2.2 h.symm)
+            · exact False.elim (y.property.1 h.symm)
+            · exact False.elim (y.property.2 h.symm)
         | inr j =>
             fin_cases i <;> fin_cases j
             · rfl
@@ -132,7 +132,7 @@ theorem deletedEdge_card_add_two_eq (E : Type v) [Fintype E]
   classical
   let f : deletedEdge E e₀ e₀' ⊕ Fin 2 → E := fun x =>
     match x with
-    | Sum.inl e => e.1
+    | Sum.inl e => e.val
     | Sum.inr i => if i = 0 then e₀ else e₀'
   have hsurj : Function.Surjective f := by
     intro z
@@ -266,12 +266,12 @@ theorem foldCode_eq_none_iff {a b v : V} :
 omit [Fintype V] [hV : Quiver.HasInvolutiveReverse V] [(a b : V) → Fintype (a ⟶ b)] in
 omit [qV : Quiver V] in
 theorem foldCode_eq_some_iff {a b v : V} (e : deletedEdge V a b) :
-    foldCode a b v = some e ↔ e.1 = v := by
+    foldCode a b v = some e ↔ e.val = v := by
   classical
   by_cases h : v = a ∨ v = b
   · rcases h with rfl | rfl
-    · simp [foldCode, e.2.1]
-    · simp [foldCode, e.2.2]
+    · simp [foldCode, e.property.1]
+    · simp [foldCode, e.property.2]
   · constructor
     · intro hev
       have hev' :
@@ -354,9 +354,9 @@ noncomputable def foldQuotientCodeEquivGeneral (a b : V) :
         rw [foldCodeQuotient_mk]
         exact (foldCode_eq_none_iff (a := a) (b := b) (v := a)).mpr (Or.inl rfl)
     | some e =>
-        refine ⟨Quotient.mk (foldSetoid a b) e.1, ?_⟩
+        refine ⟨Quotient.mk (foldSetoid a b) e.val, ?_⟩
         rw [foldCodeQuotient_mk]
-        exact (foldCode_eq_some_iff (a := a) (b := b) (v := e.1) e).mpr rfl
+        exact (foldCode_eq_some_iff (a := a) (b := b) (v := e.val) e).mpr rfl
 
 /-- Identifies the folded vertex set with the surviving vertices plus the identified vertex. -/
 noncomputable def foldQuotientCodeEquiv {a b : V} (_hab : a ≠ b) :
@@ -383,12 +383,12 @@ def foldVertexMk {a b : V} (v : V) : foldVertex a b :=
 /-- The source of a surviving arrow in the folded vertex quotient. -/
 def foldEdgeSource {a b : V} (e₀ : AllArrow (V := V))
     (e : FoldEdge e₀) : foldVertex a b :=
-  foldVertexMk (a := a) (b := b) (allArrowSource e.1)
+  foldVertexMk (a := a) (b := b) (allArrowSource e.val)
 
 /-- The target of a surviving arrow in the folded vertex quotient. -/
 def foldEdgeTarget {a b : V} (e₀ : AllArrow (V := V))
     (e : FoldEdge e₀) : foldVertex a b :=
-  foldVertexMk (a := a) (b := b) (allArrowTarget e.1)
+  foldVertexMk (a := a) (b := b) (allArrowTarget e.val)
 
 /-- The quiver on folded vertices whose arrows are the surviving original arrows. -/
 @[reducible]
@@ -421,26 +421,26 @@ noncomputable instance foldAllArrowFintype {a b : V}
 /-- Forgets the quotient endpoints of a folded arrow and recovers its original arrow. -/
 def foldAllArrowToAllArrow {a b : V} (e₀ : AllArrow (V := V)) :
     @AllArrow (foldVertex a b) (foldQuiver e₀) → AllArrow (V := V) :=
-  fun e => e.2.2.1.1
+  fun e => e.2.2.val.val
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem foldAllArrowToAllArrow_injective {a b : V}
     (e₀ : AllArrow (V := V)) :
     Function.Injective (foldAllArrowToAllArrow (a := a) (b := b) e₀) := by
   intro e₁ e₂ h
-  have hd : e₁.2.2.1 = e₂.2.2.1 := by
+  have hd : e₁.2.2.val = e₂.2.2.val := by
     apply Subtype.ext
     exact h
   have hx : e₁.1 = e₂.1 := by
     calc
-      e₁.1 = foldEdgeSource e₀ e₁.2.2.1 := e₁.2.2.2.1.symm
-      _ = foldEdgeSource e₀ e₂.2.2.1 := congrArg (foldEdgeSource e₀) hd
-      _ = e₂.1 := e₂.2.2.2.1
+      e₁.1 = foldEdgeSource e₀ e₁.2.2.val := e₁.2.2.property.1.symm
+      _ = foldEdgeSource e₀ e₂.2.2.val := congrArg (foldEdgeSource e₀) hd
+      _ = e₂.1 := e₂.2.2.property.1
   have hy : e₁.2.1 = e₂.2.1 := by
     calc
-      e₁.2.1 = foldEdgeTarget e₀ e₁.2.2.1 := e₁.2.2.2.2.symm
-      _ = foldEdgeTarget e₀ e₂.2.2.1 := congrArg (foldEdgeTarget e₀) hd
-      _ = e₂.2.1 := e₂.2.2.2.2
+      e₁.2.1 = foldEdgeTarget e₀ e₁.2.2.val := e₁.2.2.property.2.symm
+      _ = foldEdgeTarget e₀ e₂.2.2.val := congrArg (foldEdgeTarget e₀) hd
+      _ = e₂.2.1 := e₂.2.2.property.2
   cases e₁ with
   | mk x₁ be₁ =>
     cases be₁ with
@@ -462,7 +462,7 @@ theorem foldAllArrowToAllArrow_injective {a b : V}
 def foldAllArrowToDeletedEdge {a b : V} (e₀ : AllArrow (V := V)) :
     @AllArrow (foldVertex a b) (foldQuiver e₀) →
       deletedEdge (AllArrow (V := V)) e₀ (allArrowReverse e₀) :=
-  fun e => ⟨e.2.2.1.1, e.2.2.1.2.1, e.2.2.1.2.2⟩
+  fun e => ⟨e.2.2.val.val, e.2.2.val.property.1, e.2.2.val.property.2⟩
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem foldAllArrowToDeletedEdge_injective {a b : V}
@@ -500,24 +500,24 @@ theorem foldAllArrow_card_add_two_le {a b : V} (e₀ : AllArrow (V := V))
 def foldReverseArrow {a b : V} (e₀ : AllArrow (V := V)) {x y : foldVertex a b}
     (e : @Quiver.Hom (foldVertex a b) (foldQuiver e₀) x y) :
     @Quiver.Hom (foldVertex a b) (foldQuiver e₀) y x := by
-  have he0 : allArrowReverse e.1.1 ≠ e₀ := by
+  have he0 : allArrowReverse e.val.val ≠ e₀ := by
     intro h
-    apply e.1.2.2
+    apply e.val.property.2
     calc
-      e.1.1 = allArrowReverse (allArrowReverse e.1.1) :=
-        (allArrowReverse_reverse e.1.1).symm
+      e.val.val = allArrowReverse (allArrowReverse e.val.val) :=
+        (allArrowReverse_reverse e.val.val).symm
       _ = allArrowReverse e₀ := congrArg (allArrowReverse (V := V)) h
-  have her : allArrowReverse e.1.1 ≠ allArrowReverse e₀ := by
+  have her : allArrowReverse e.val.val ≠ allArrowReverse e₀ := by
     intro h
-    apply e.1.2.1
+    apply e.val.property.1
     simpa using congrArg (allArrowReverse (V := V)) h
-  refine ⟨⟨allArrowReverse e.1.1, he0, her⟩, ?_, ?_⟩
-  · change foldVertexMk (allArrowSource (allArrowReverse e.1.1)) = y
+  refine ⟨⟨allArrowReverse e.val.val, he0, her⟩, ?_, ?_⟩
+  · change foldVertexMk (allArrowSource (allArrowReverse e.val.val)) = y
     rw [allArrowSource_reverse]
-    exact e.2.2
-  · change foldVertexMk (allArrowTarget (allArrowReverse e.1.1)) = x
+    exact e.property.2
+  · change foldVertexMk (allArrowTarget (allArrowReverse e.val.val)) = x
     rw [allArrowTarget_reverse]
-    exact e.2.1
+    exact e.property.1
 
 /-- The involutive reversal operation inherited by the folded quiver. -/
 @[instance_reducible]
@@ -536,7 +536,7 @@ def foldHasReverse {a b : V} (e₀ : AllArrow (V := V)) :
       intro x y e
       apply Subtype.ext
       apply Subtype.ext
-      exact allArrowReverse_reverse e.1.1)
+      exact allArrowReverse_reverse e.val.val)
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem fold_allArrow_reverse_ne {a b : V} (e₀ : AllArrow (V := V))
@@ -627,12 +627,12 @@ def foldLabelling (L : BinaryLabelling (G := G) (H := H) (V := V))
   exact @BinaryLabelling.mk G H (foldVertex a b) _ _
     (foldQuiver (V := V) (a := a) (b := b) e₀)
     (foldHasReverse (a := a) (b := b) e₀)
-    (fun {x y} e => allArrowLabel L e.1.1)
+    (fun {x y} e => allArrowLabel L e.val.val)
     (by
       intro x y e
-      change L.label (Quiver.reverse (allArrowHom e.1.1)) =
-        factorWordInv (L.label (allArrowHom e.1.1))
-      exact L.reverse_label (allArrowHom e.1.1))
+      change L.label (Quiver.reverse (allArrowHom e.val.val)) =
+        factorWordInv (L.label (allArrowHom e.val.val))
+      exact L.reverse_label (allArrowHom e.val.val))
 
 /-! ### Substitution of the deleted edge by a complementary path -/
 

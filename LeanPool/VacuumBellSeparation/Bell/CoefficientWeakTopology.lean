@@ -32,22 +32,22 @@ def coefficientPairing (M : VonNeumannAlgebra H) :
   toFun a := (coefficientPredualEvaluation M a).toLinearMap
   map_add' a b := by
     ext f
-    exact f.1.map_add a b
+    exact f.val.map_add a b
   map_smul' c a := by
     ext f
-    exact f.1.map_smul c a
+    exact f.val.map_smul c a
 
 /-- Coefficient weak algebra with underlying type `WeakBilin (coefficientPairing M)`. -/
 abbrev CoefficientWeakAlgebra (M : VonNeumannAlgebra H) := WeakBilin (coefficientPairing M)
 
 @[simp] theorem coefficientPairing_apply (M : VonNeumannAlgebra H)
     (a : M.toStarSubalgebra) (f : coefficientPredual M) :
-    coefficientPairing M a f = f.1 a := rfl
+    coefficientPairing M a f = f.val a := rfl
 
 theorem continuous_coefficientWeak_of_mem (M : VonNeumannAlgebra H)
     (f : StrongDual ℂ M.toStarSubalgebra) (hf : f ∈ coefficientPredual M) :
     Continuous (fun a : CoefficientWeakAlgebra M => f a) :=
-  WeakBilin.eval_continuous (coefficientPairing M) ⟨f, hf⟩
+  LinearMap.IsWeak.continuous_eval (WeakBilin.pairing (coefficientPairing M)) ⟨f, hf⟩
 
 theorem mem_coefficientPredual_of_continuous_coefficientWeak
     (M : VonNeumannAlgebra H) (f : StrongDual ℂ M.toStarSubalgebra)
@@ -56,11 +56,12 @@ theorem mem_coefficientPredual_of_continuous_coefficientWeak
   let g : StrongDual ℂ (CoefficientWeakAlgebra M) :=
     { toLinearMap := f.toLinearMap
       cont := hf }
-  obtain ⟨p, hp⟩ := LinearMap.dualEmbedding_surjective (coefficientPairing M) g
-  have he : p.1 = f := by
+  obtain ⟨p, hp⟩ := LinearMap.IsCompatibleDual.toStrongDual_surjective
+    (WeakBilin.pairing (coefficientPairing M)) g
+  have he : p.val = f := by
     ext a
     exact congrArg (fun ℓ : StrongDual ℂ (CoefficientWeakAlgebra M) => ℓ a) hp
-  exact he ▸ p.2
+  exact he ▸ p.property
 
 theorem mem_coefficientPredual_iff_continuous_coefficientWeak
     (M : VonNeumannAlgebra H) (f : StrongDual ℂ M.toStarSubalgebra) :
@@ -81,6 +82,6 @@ theorem continuous_boundedWOT_to_coefficientWeak
       (fun T : vnaWOTBall M R => vnaWOTBallElement T) := by
   apply WeakBilin.continuous_of_continuous_eval (coefficientPairing M)
   intro f
-  exact continuous_vnaWOTBall_eval_of_mem_coefficientPredual M R f.1 f.2
+  exact continuous_vnaWOTBall_eval_of_mem_coefficientPredual M R f.val f.property
 
 end VacuumBellSeparation.Bipartite

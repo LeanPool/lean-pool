@@ -71,7 +71,7 @@ second
 argument's underlying multiset. Definitionally equal in content to `u ∪ v`, but —
 unlike
 mathlib's `(· ∪ ·)` — free of any `Classical.choice` dependency. -/
-def funion (u v : Finset α) : Finset α := Multiset.foldr insert u v.1
+def funion (u v : Finset α) : Finset α := Multiset.foldr insert u v.val
 
 @[inherit_doc] infixl:65 " ∪' " => funion
 
@@ -88,7 +88,7 @@ theorem mem_foldr_insert (a : α) (u : Finset α) (s : Multiset α) :
       exacts [Or.inr (Or.inl h), Or.inl h, Or.inr (Or.inr h)]
 
 @[simp] theorem mem_funion {a : α} {u v : Finset α} :
-    a ∈ u ∪' v ↔ a ∈ u ∨ a ∈ v := mem_foldr_insert a u v.1
+    a ∈ u ∪' v ↔ a ∈ u ∨ a ∈ v := mem_foldr_insert a u v.val
 
 /-- The coercion of `u ∪' v` to a `Set` is the (choice-free) set union of the
 coercions. -/

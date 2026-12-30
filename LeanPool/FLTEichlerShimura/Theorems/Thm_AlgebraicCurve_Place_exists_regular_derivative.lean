@@ -80,7 +80,7 @@ theorem isLocalization_valuationSubring {K Φ : Type*} [Field K] [Field Φ] [Alg
       hs0 (IsFractionRing.injective R Φ (by rw [h, map_zero]))
     have hordle : ¬ 0 < w.ord (algebraMap R Φ s) := fun h => hs ((hmem hs0).mpr h)
     have hmem' : algebraMap R Φ s ∈ w.toValuationSubring :=
-      halg s ▸ (algebraMap R w.toValuationSubring s).2
+      halg s ▸ (algebraMap R w.toValuationSubring s).property
     have hordge : 0 ≤ w.ord (algebraMap R Φ s) := w.ord_nonneg_of_mem hmem'
     have hord0 : w.ord (algebraMap R Φ s) = 0 := by omega
     have hinv : (algebraMap R Φ s)⁻¹ ∈ w.toValuationSubring :=
@@ -90,7 +90,7 @@ theorem isLocalization_valuationSubring {K Φ : Type*} [Field K] [Field Φ] [Alg
     change (algebraMap R w.toValuationSubring s : Φ) * (algebraMap R Φ s)⁻¹ = 1
     rw [halg, mul_inv_cancel₀ hsΦ]
   · intro z
-    have hz : (z : Φ) ∈ HeightOneSpectrum.valuationSubringAtPrime Φ P := heq ▸ z.2
+    have hz : (z : Φ) ∈ HeightOneSpectrum.valuationSubringAtPrime Φ P := heq ▸ z.property
     obtain ⟨⟨a, s⟩, hfrac⟩ := IsLocalization.surj
       (S := HeightOneSpectrum.valuationSubringAtPrime Φ P) P.asIdeal.primeCompl ⟨(z : Φ), hz⟩
     have hWcoe : ∀ r : R,
@@ -198,7 +198,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
   obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
   have hx : (x : F') ∈ HeightOneSpectrum.valuationSubringAtPrime F' (fiberCenter F' v hw) := by
     rw [← toValuationSubring_eq_of_restrict_eq hw]
-    exact x.2
+    exact x.property
   obtain ⟨a, s, hs, hxas⟩ := hx
   have hsP : s ∉ (fiberCenter F' v hw).asIdeal := hs
   have hs0 : s ≠ 0 := fun h => hsP (h ▸ (fiberCenter F' v hw).asIdeal.zero_mem)
@@ -308,7 +308,7 @@ theorem exists_regular_derivative_of_formallyUnramified
   have hgsmul : ((g : F)) • D K F t
       = g • D K F t := algebraMap_smul F g _
   rw [← hgsmul] at hpush
-  exact ⟨g, v.ord_nonneg_of_mem g.2, hpush.symm⟩
+  exact ⟨g, v.ord_nonneg_of_mem g.property, hpush.symm⟩
 
 theorem exists_regular_derivative_ratFunc {K : Type*} [Field K] [PerfectField K]
     {F : Type*} [Field F] [Algebra K F]
@@ -438,7 +438,7 @@ theorem exists_regular_derivative_ratFunc {K : Type*} [Field K] [PerfectField K]
     obtain ⟨c, hc⟩ := surjective_residueOfCenter hu y
     rw [← hc, residueOfCenter_apply]
     apply isAlgebraic_residue
-    obtain ⟨p, hpm, hpe⟩ := c.2
+    obtain ⟨p, hpm, hpe⟩ := c.property
     refine ⟨p, hpm, ?_⟩
     have hinj : Function.Injective (algebraMap v.toValuationSubring F) :=
       IsFractionRing.injective _ _

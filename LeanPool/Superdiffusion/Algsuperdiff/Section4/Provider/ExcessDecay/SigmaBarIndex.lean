@@ -83,7 +83,7 @@ theorem inv_sigmaBar_add_two_le_of_inductionState (M : ABKModel d) {m0 : ℤ}
   have hbase := Annular.sigmaBar_ratio_le_four M hS (m := n + 2) (n := n + 2)
     (by linarith only []) hn
   rw [hidx] at hbase
-  have hB : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hB : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hstep := mul_le_mul_of_nonneg_right hbase (inv_nonneg.2 hB.le)
   rw [mul_assoc, mul_inv_cancel₀ (ne_of_gt hB), mul_one] at hstep
   exact hstep

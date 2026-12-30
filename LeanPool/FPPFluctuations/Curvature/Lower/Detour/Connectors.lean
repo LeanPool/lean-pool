@@ -37,7 +37,7 @@ theorem detour_exists_local_connectors (μ : PtNorm 1) (K : ℕ) {A₀ a H ε : 
       ∃ p : (latticeGraph 1).Walk u w, p.IsPath ∧ IsStripWalk 0 n p ∧
         (∀ x ∈ p.support, ‖point x - point z‖ ≤ D * S) ∧
         (walkCost ω p : ℝ) ≤ (stripTime 0 n ω u w).toReal + ε * S ∧
-        (walkCost ω p : ℝ) ≤ μ.1 (point w - point u) + ε * S := by
+        (walkCost ω p : ℝ) ≤ μ.val (point w - point u) + ε * S := by
   let d := min (1 / 10) (ε / (4 * A₀))
   have hd : 0 < d := lt_min (by norm_num) (by positivity)
   have hHp : 0 < H := zero_lt_one.trans_le hH
@@ -82,10 +82,10 @@ theorem detour_exists_local_connectors (μ : PtNorm 1) (K : ℕ) {A₀ a H ε : 
   have hlow := ENNReal.toReal_mono hst.ne (passageTime_le_stripTime 0 n ω u w)
   rw [ENNReal.coe_toReal] at hlow
   have hcost : squareTime 1 z (K * r + 1) n true ω u w <
-      ENNReal.ofReal (μ.1 (point w - point u) + ε * S / 2) := by
+      ENNReal.ofReal (μ.val (point w - point u) + ε * S / 2) := by
     refine hupper.trans_lt (ENNReal.ofReal_lt_ofReal_iff'.mpr ⟨?_, ?_⟩)
     · linarith only [herror, mul_pos hε hSp]
-    · linarith only [apply_nonneg μ.1 (point w - point u), mul_pos hε hSp]
+    · linarith only [apply_nonneg μ.val (point w - point u), mul_pos hε hSp]
   simp only [squareTime, iInf_lt_iff] at hcost
   obtain ⟨p, hp, hc⟩ := hcost
   rw [← ENNReal.ofReal_coe_nnreal] at hc

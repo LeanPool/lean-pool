@@ -45,6 +45,33 @@ variable {VG G : Type*} [NormedAddCommGroup VG] [NormedSpace ℝ VG]
 
 attribute [local instance] sumTopology isFiniteRank_sum isFiniteRank_pullback
 
+private def EquivariantEllipticSymbolData.supportTriple
+    (a : EquivariantEllipticSymbolData (n := n) (M := M) (VG := VG) (G := G)) :
+    letI := smoothCotangentMulAction (n := n) (G := G) (M := M) 𝓘(ℝ, VG)
+    letI := contMDiffSMul_smoothCotangent (n := n) (G := G) (M := M) 𝓘(ℝ, VG)
+    letI : ContinuousSMul G (CotangentTotalSpace (n := n) (M := M)) :=
+      ContMDiffSMul.continuousSMul (I := 𝓘(ℝ, VG))
+        (I' := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)).prod 𝓘(ℝ, CotangentModel n)) ∞
+    EquivariantSupportBundleTriple G (CotangentTotalSpace (n := n) (M := M)) := by
+  let := smoothCotangentMulAction (n := n) (G := G) (M := M) 𝓘(ℝ, VG)
+  let := contMDiffSMul_smoothCotangent (n := n) (G := G) (M := M) 𝓘(ℝ, VG)
+  let : ContinuousSMul G (CotangentTotalSpace (n := n) (M := M)) :=
+    ContMDiffSMul.continuousSMul (I := 𝓘(ℝ, VG))
+      (I' := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)).prod 𝓘(ℝ, CotangentModel n)) ∞
+  let := modelTopology (EuclideanSpace ℂ (Fin a.source.rank)) a.source.Fiber
+  let := modelTopology (EuclideanSpace ℂ (Fin a.target.rank)) a.target.Fiber
+  let := isFiniteRank_model (EuclideanSpace ℂ (Fin a.source.rank)) a.source.Fiber
+  let := isFiniteRank_model (EuclideanSpace ℂ (Fin a.target.rank)) a.target.Fiber
+  let πM := cotangentProjection (n := n) (M := M)
+  exact EquivariantSupportBundleTriple.ofBoundary
+    (FiniteBundle.ofFamily ((πM : _ → M) *ᵖ a.source.Fiber))
+    (FiniteBundle.ofFamily ((πM : _ → M) *ᵖ a.target.Fiber))
+    (ellipticSymbolTriple a.symbol.val a.symbol.property.1.continuous a.elliptic)
+    (a.sourceAction.pullback πM (fun _ _ ↦ rfl))
+    (a.targetAction.pullback πM (fun _ _ ↦ rfl))
+    (ellipticSymbolTriple_isEquivariant 𝓘(ℝ, VG) a.sourceAction a.targetAction a.symbol.val
+      a.symbol.property.1.continuous a.elliptic a.equivariant)
+
 -- Retain the same six modeled bundles, four inclusions, and actual equivariant support square.
 /-- An actual direct-sum symbol adds both original K classes and full indices. -/
 theorem EquivariantEllipticSymbolData.exists_add
@@ -182,28 +209,9 @@ theorem EquivariantEllipticSymbolData.exists_add
     let := isFiniteRank_model (EuclideanSpace ℂ (Fin E.rank)) E.Fiber
     let := isFiniteRank_model (EuclideanSpace ℂ (Fin F.rank)) F.Fiber
     let πM := cotangentProjection (n := n) (M := M)
-    let A := EquivariantSupportBundleTriple.ofBoundary
-      (FiniteBundle.ofFamily ((πM : _ → M) *ᵖ E₁.Fiber))
-      (FiniteBundle.ofFamily ((πM : _ → M) *ᵖ F₁.Fiber))
-      (ellipticSymbolTriple a.symbol.val a.symbol.property.1.continuous a.elliptic)
-      (a.sourceAction.pullback πM (fun _ _ ↦ rfl))
-      (a.targetAction.pullback πM (fun _ _ ↦ rfl))
-      (ellipticSymbolTriple_isEquivariant IG a.sourceAction a.targetAction a.symbol.val
-        a.symbol.property.1.continuous a.elliptic a.equivariant)
-    let B := EquivariantSupportBundleTriple.ofBoundary
-      (FiniteBundle.ofFamily ((πM : _ → M) *ᵖ E₂.Fiber))
-      (FiniteBundle.ofFamily ((πM : _ → M) *ᵖ F₂.Fiber))
-      (ellipticSymbolTriple b.symbol.val b.symbol.property.1.continuous b.elliptic)
-      (b.sourceAction.pullback πM (fun _ _ ↦ rfl))
-      (b.targetAction.pullback πM (fun _ _ ↦ rfl))
-      (ellipticSymbolTriple_isEquivariant IG b.sourceAction b.targetAction b.symbol.val
-        b.symbol.property.1.continuous b.elliptic b.equivariant)
-    let C := EquivariantSupportBundleTriple.ofBoundary
-      (FiniteBundle.ofFamily ((πM : _ → M) *ᵖ E.Fiber))
-      (FiniteBundle.ofFamily ((πM : _ → M) *ᵖ F.Fiber))
-      (ellipticSymbolTriple S.val S.property.1.continuous hi)
-      (σE.pullback πM (fun _ _ ↦ rfl)) (σF.pullback πM (fun _ _ ↦ rfl))
-      (ellipticSymbolTriple_isEquivariant IG σE σF S.val S.property.1.continuous hi hs)
+    let A := a.supportTriple
+    let B := b.supportTriple
+    let C := c.supportTriple
     let jE := ((sumPullbackIso πM (FiniteBundle.ofFamily E₁.Fiber)
       (FiniteBundle.ofFamily E₂.Fiber)).symm).trans (e.pullback πM)
     let jF := ((sumPullbackIso πM (FiniteBundle.ofFamily F₁.Fiber)

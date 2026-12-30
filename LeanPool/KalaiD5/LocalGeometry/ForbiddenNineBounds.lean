@@ -277,12 +277,12 @@ theorem prism_bounds_of_nine (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan 
           (((extremePoints ℝ ((R : Face X) : Set E)).ncard : ℤ) - 4)) -
           ((f[((R : Face X) : Set E), 3] : ℤ) - 4))) := by
     refine Finset.sum_nonneg fun R _ ↦ ?_
-    have := (facet_moment_bounds hX h4 h0 h1 h3 R.1 R.2).1
+    have := (facet_moment_bounds hX h4 h0 h1 h3 R.val R.property).1
     linarith
   have hs2 : 0 ≤ ∑ R : {R : Face X // R.rank = 4},
       (twoFaceExcess ((R : Face X) : Set E) -
         3 * prismInd ((R : Face X) : Set E)) :=
-    Finset.sum_nonneg fun R _ ↦ sub_nonneg.2 (facet_moment_bounds hX h4 h0 h1 h3 R.1 R.2).2
+    Finset.sum_nonneg fun R _ ↦ sub_nonneg.2 (facet_moment_bounds hX h4 h0 h1 h3 R.val R.property).2
   rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, hp, hA, hB] at hs1
   rw [Finset.sum_sub_distrib, hC, ← Finset.mul_sum, hp] at hs2
   constructor <;> push_cast at * <;> linarith
@@ -294,8 +294,9 @@ faces of `X` of the same kind below `K` (`Face.ofFace`). -/
 private def squaresBelowEquiv (K : Face X) :
     {C : Face (K : Set E) // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4} ≃
       {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4 ∧ C ≤ K} where
-  toFun C := ⟨K.ofFace C.1, C.2.1, C.2.2, C.1.isFaceOf.isExtreme.subset⟩
-  invFun C := ⟨⟨(C.1 : Set E), C.1.isFaceOf.of_subset K.isFaceOf C.2.2.2⟩, C.2.1, C.2.2.1⟩
+  toFun C := ⟨K.ofFace C.val, C.property.1, C.property.2, C.val.isFaceOf.isExtreme.subset⟩
+  invFun C := ⟨⟨(C.val : Set E), C.val.isFaceOf.of_subset K.isFaceOf C.property.2.2⟩, C.property.1,
+      C.property.2.1⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -315,7 +316,7 @@ private theorem natCard_prisms_above_le (hX : PolytopeSet X) (h4 : finrank ℝ (
   have := hX.finite_face
   have h := natCard_facets_ge_ridge hX (k := 2) (by omega) C hC
   rw [← h]
-  exact Nat.card_le_card_of_injective (fun K ↦ ⟨K.1, K.2.2.1, K.2.1⟩)
+  exact Nat.card_le_card_of_injective (fun K ↦ ⟨K.val, K.property.2.1, K.property.1⟩)
     fun a b hab ↦ Subtype.ext (Subtype.mk.inj hab)
 
 /-- The number of squares (faces of rank `3` with four vertices) is at most `Δ₂(X)`: every face of

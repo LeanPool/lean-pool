@@ -153,8 +153,8 @@ theorem card_closure_le {X : Type*} [Finite X] {d n : ℕ} (S : Set (Equiv.Perm 
   -- the homomorphisms are determined on generators
   have : Finite S := hS
   have := Fintype.ofFinite S
-  let ev : Set.range φ → (S → Equiv.Perm (Fin d)) := fun F s => F.1 ⟨s.1, Subgroup.subset_closure
-      s.2⟩
+  let ev : Set.range φ → (S → Equiv.Perm (Fin d)) :=
+    fun F s => F.val ⟨s.val, Subgroup.subset_closure s.property⟩
   have hev : Function.Injective ev := by
     rintro ⟨F, hF⟩ ⟨F', hF'⟩ h
     refine Subtype.ext (MonoidHom.ext fun x => ?_)
@@ -177,7 +177,7 @@ theorem card_closure_le {X : Type*} [Finite X] {d n : ℕ} (S : Set (Equiv.Perm 
     rw [Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_perm, Fintype.card_fin,
       ← Nat.card_eq_fintype_card]
     exact Nat.pow_le_pow_right hd1 hn
-  let Ψ : H → (Set.range φ → Equiv.Perm (Fin d)) := fun h F => F.1 h
+  let Ψ : H → (Set.range φ → Equiv.Perm (Fin d)) := fun h F => F.val h
   have hΨ : Function.Injective Ψ := by
     intro h h' hh
     have : ∀ x, (h⁻¹ * h') • x = x := fun x => hφ x _ (by
@@ -283,7 +283,7 @@ theorem length_area {ρ : Y → ℝ≥0∞} (hρ : Measurable ρ) {S : Set Λ} {
       ≤ L ^ 2 * μ {ℓ | L ^ 2 ≤ ∫⁻ y in Ioo (0 : ℝ) 1, (ρ (F.pos (ℓ, y)) * F.speed (ℓ, y)) ^ 2} := by
         gcongr
         intro ℓ hℓ
-        exact (pow_le_pow_left' (h ℓ hℓ) 2).trans
+        exact (pow_le_pow_left (h ℓ hℓ) 2).trans
           (sq_lintegral_unit_le (hm.comp (measurable_const.prodMk measurable_id)))
     _ ≤ ∫⁻ ℓ, (∫⁻ y in Ioo (0 : ℝ) 1, (ρ (F.pos (ℓ, y)) * F.speed (ℓ, y)) ^ 2) ∂μ :=
         mul_meas_ge_le_lintegral hm2 _
@@ -834,7 +834,13 @@ end Comb
 /-! ## Constants -/
 
 /-- `d = 2 ^ 8`. -/
-irreducible_def dg : ℕ := 2 ^ 8
+@[no_expose] def dg : ℕ := 2 ^ 8
+
+theorem dg_def : dg = 2 ^ 8 := by
+  unfold dg
+  rfl
+
+attribute [irreducible] dg
 
 /-- Number of oriented arcs of weight at least `a w` that start at one end: at most `⌊2/a⌋`. -/
 def nb (a : ℝ) : ℕ := ⌊2 / a⌋₊

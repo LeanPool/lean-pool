@@ -42,9 +42,9 @@ theorem photonPropagator_swap (mγ Λ ε : ℝ) (k : Fin 4 → ℝ) (μ ν : Fin
   simp only [QED.OneLoop.photonPropagator, Minkowski.metric_symm μ ν]
 
 theorem extPh_iff {M nf' : ℕ} {κ' : Fin M → Wick.VertexKind} {C : Contraction nf' 1 κ'}
-    {w : Wick.PhotonSlot κ'} (hw : C.1.2 (.inl 0) = .inr w) (lor : Wick.PhotonSlot κ' → Fin 4)
+    {w : Wick.PhotonSlot κ'} (hw : C.val.2 (.inl 0) = .inr w) (lor : Wick.PhotonSlot κ' → Fin 4)
     (μ : Fin 1 → Fin 4) :
-    (∀ j s, C.1.2 (.inl j) = .inr s → lor s = μ j) ↔ lor w = μ 0 := by
+    (∀ j s, C.val.2 (.inl j) = .inr s → lor s = μ j) ↔ lor w = μ 0 := by
   constructor
   · exact fun h => h 0 w hw
   · intro h j s hs
@@ -56,9 +56,9 @@ theorem extPh_iff {M nf' : ℕ} {κ' : Fin M → Wick.VertexKind} {C : Contracti
 variable {N N₁ N₂ : ℕ} {F : Type} {κ : Fin N → Wick.VertexKind}
   {e : Fin N₁ ⊕ Fin N₂ ≃ Fin N} (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
   (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 0 2 (rightKinds κ e))
-  {w₁ w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.1.2 (.inl 0) = .inr w₁)
-  (hw : C₂.1.2 (.inl 1) = .inr w₂) (he : IsShuffle e) {b : PhotonLine (glueP e C₁ C₂)}
-  (hb : b.1 = psSplit κ e (.inl (extSlot C₁)) ∨ b.1 = psSplit κ e (.inr w₂))
+  {w₁ w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.val.2 (.inl 0) = .inr w₁)
+  (hw : C₂.val.2 (.inl 1) = .inr w₂) (he : IsShuffle e) {b : PhotonLine (glueP e C₁ C₂)}
+  (hb : b.val = psSplit κ e (.inl (extSlot C₁)) ∨ b.val = psSplit κ e (.inr w₂))
 
 /-! ### The lines and momenta of `glueP` -/
 
@@ -82,10 +82,10 @@ theorem lineSplitP_bridge : (lineSplitP C₁ C₂ hw he hb).equiv (.inr (.inr ()
 
 include hw in
 theorem bridgeP_cases {q Pm : Fin 4 → ℝ}
-    (hP : (b.1 = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
-      (b.1 = psSplit κ e (.inr w₂) ∧ Pm = q)) :
-    (b.1 = psSplit κ e (.inl (extSlot C₁)) ∧ b.head = psSplit κ e (.inr w₂) ∧ Pm = -q) ∨
-      (b.1 = psSplit κ e (.inr w₂) ∧ b.head = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = q) := by
+    (hP : (b.val = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
+      (b.val = psSplit κ e (.inr w₂) ∧ Pm = q)) :
+    (b.val = psSplit κ e (.inl (extSlot C₁)) ∧ b.head = psSplit κ e (.inr w₂) ∧ Pm = -q) ∨
+      (b.val = psSplit κ e (.inr w₂) ∧ b.head = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = q) := by
   rcases hP with ⟨h1, h2⟩ | ⟨h1, h2⟩
   · exact .inl ⟨h1, head_eq b (h1 ▸ glueP_ext_w₂ C₁ C₂ hw), h2⟩
   · exact .inr ⟨h1, head_eq b (h1 ▸ glueP_w₂_ext C₁ C₂ hw), h2⟩
@@ -96,11 +96,11 @@ theorem psiMomentum₂_glueP_left (pIn : Fin 1 → Fin 4 → ℝ)
     (s : Wick.FermionVertex (leftKinds κ e)) :
     psiMomentum₂ (glueP e C₁ C₂) pIn ((lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm)
         (fvSplit κ e (.inl s)) = psiMomentum₂ C₁ pIn k₁ s := by
-  rcases h : C₁.1.1 (.inr s) with i | s'
+  rcases h : C₁.val.1 (.inr s) with i | s'
   · rw [QED.TwoLoop.Relabel.psiMomentum₂_of_inl h,
       QED.TwoLoop.Relabel.psiMomentum₂_of_inl ((glueP_inl_iff C₁ C₂ s i).2 h)]
-  · have hf : (C₁.1.1 (.inr s)).isRight := by rw [h]; rfl
-    have hG : ((glueP e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl s)))).isRight := by
+  · have hf : (C₁.val.1 (.inr s)).isRight := by rw [h]; rfl
+    have hG : ((glueP e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl s)))).isRight := by
       rw [glueP_left' C₁ C₂ h]; rfl
     rw [QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hf,
       QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hG]
@@ -111,8 +111,8 @@ theorem psiMomentum₂_glueP_right (pIn : Fin 1 → Fin 4 → ℝ)
     psiMomentum₂ (glueP e C₁ C₂) pIn ((lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm)
         (fvSplit κ e (.inr s)) = psiMomentum₂ C₂ ![] k₂ s := by
   obtain ⟨s', h⟩ := exists_right_pair C₂ s
-  have hf : (C₂.1.1 (.inr s)).isRight := by rw [h]; rfl
-  have hG : ((glueP e C₁ C₂).1.1 (.inr (fvSplit κ e (.inr s)))).isRight := by
+  have hf : (C₂.val.1 (.inr s)).isRight := by rw [h]; rfl
+  have hG : ((glueP e C₁ C₂).val.1 (.inr (fvSplit κ e (.inr s)))).isRight := by
     rw [glueP_right' C₁ C₂ h]; rfl
   rw [QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hf,
     QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hG]
@@ -138,8 +138,8 @@ theorem sum_photonLineP (G : PhotonLine (glueP e C₁ C₂) → Fin 4 → ℝ) :
 
 include hw₁ hw in
 theorem photonMomentum₂_glueP_left {q : Fin 4 → ℝ}
-    (hP : (b.1 = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
-      (b.1 = psSplit κ e (.inr w₂) ∧ Pm = q)) (s : Wick.PhotonSlot (leftKinds κ e)) :
+    (hP : (b.val = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
+      (b.val = psSplit κ e (.inr w₂) ∧ Pm = q)) (s : Wick.PhotonSlot (leftKinds κ e)) :
     photonMomentum₂ (glueP e C₁ C₂) ![q] ((lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm)
         (psSplit κ e (.inl s)) = photonMomentum₂ C₁ ![q] k₁ s := by
   unfold photonMomentum₂
@@ -148,7 +148,7 @@ theorem photonMomentum₂_glueP_left {q : Fin 4 → ℝ}
       ((if (photonLineP C₁ C₂ he b (.inr (.inl g))).head = psSplit κ e (.inl s) then
         (lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm
           (.inr (photonLineP C₁ C₂ he b (.inr (.inl g)))) else 0) -
-      (if (photonLineP C₁ C₂ he b (.inr (.inl g))).1 = psSplit κ e (.inl s) then
+      (if (photonLineP C₁ C₂ he b (.inr (.inl g))).val = psSplit κ e (.inl s) then
         (lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm
           (.inr (photonLineP C₁ C₂ he b (.inr (.inl g)))) else 0)) = 0 := fun g => by
     rw [photonLineP_right_head]
@@ -158,10 +158,10 @@ theorem photonMomentum₂_glueP_left {q : Fin 4 → ℝ}
       ((if (photonLineP C₁ C₂ he b (.inl g)).head = psSplit κ e (.inl s) then
         (lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm
           (.inr (photonLineP C₁ C₂ he b (.inl g))) else 0) -
-      (if (photonLineP C₁ C₂ he b (.inl g)).1 = psSplit κ e (.inl s) then
+      (if (photonLineP C₁ C₂ he b (.inl g)).val = psSplit κ e (.inl s) then
         (lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm
           (.inr (photonLineP C₁ C₂ he b (.inl g))) else 0)) =
-      ((if g.head = s then k₁ (.inr g) else 0) - (if g.1 = s then k₁ (.inr g) else 0)) :=
+      ((if g.head = s then k₁ (.inr g) else 0) - (if g.val = s then k₁ (.inr g) else 0)) :=
     fun g => by
       have hk := (lineSplitP C₁ C₂ hw he hb).splitMom_left k₁ k₂ Pm (.inr g)
       rw [lineSplitP_left_photon] at hk
@@ -186,8 +186,8 @@ theorem photonMomentum₂_glueP_left {q : Fin 4 → ℝ}
 
 include hw₁ hw in
 theorem photonMomentum₂_glueP_right {q : Fin 4 → ℝ}
-    (hP : (b.1 = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
-      (b.1 = psSplit κ e (.inr w₂) ∧ Pm = q)) (s : Wick.PhotonSlot (rightKinds κ e)) :
+    (hP : (b.val = psSplit κ e (.inl (extSlot C₁)) ∧ Pm = -q) ∨
+      (b.val = psSplit κ e (.inr w₂) ∧ Pm = q)) (s : Wick.PhotonSlot (rightKinds κ e)) :
     photonMomentum₂ (glueP e C₁ C₂) ![q] ((lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm)
         (psSplit κ e (.inr s)) = photonMomentum₂ C₂ ![q, -q] k₂ s := by
   unfold photonMomentum₂
@@ -196,7 +196,7 @@ theorem photonMomentum₂_glueP_right {q : Fin 4 → ℝ}
       ((if (photonLineP C₁ C₂ he b (.inl g)).head = psSplit κ e (.inr s) then
         (lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm
           (.inr (photonLineP C₁ C₂ he b (.inl g))) else 0) -
-      (if (photonLineP C₁ C₂ he b (.inl g)).1 = psSplit κ e (.inr s) then
+      (if (photonLineP C₁ C₂ he b (.inl g)).val = psSplit κ e (.inr s) then
         (lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm
           (.inr (photonLineP C₁ C₂ he b (.inl g))) else 0)) = 0 := fun g => by
     rw [photonLineP_left_head]
@@ -206,10 +206,10 @@ theorem photonMomentum₂_glueP_right {q : Fin 4 → ℝ}
       ((if (photonLineP C₁ C₂ he b (.inr (.inl g))).head = psSplit κ e (.inr s) then
         (lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm
           (.inr (photonLineP C₁ C₂ he b (.inr (.inl g)))) else 0) -
-      (if (photonLineP C₁ C₂ he b (.inr (.inl g))).1 = psSplit κ e (.inr s) then
+      (if (photonLineP C₁ C₂ he b (.inr (.inl g))).val = psSplit κ e (.inr s) then
         (lineSplitP C₁ C₂ hw he hb).splitMom k₁ k₂ Pm
           (.inr (photonLineP C₁ C₂ he b (.inr (.inl g)))) else 0)) =
-      ((if g.head = s then k₂ (.inr g) else 0) - (if g.1 = s then k₂ (.inr g) else 0)) :=
+      ((if g.head = s then k₂ (.inr g) else 0) - (if g.val = s then k₂ (.inr g) else 0)) :=
     fun g => by
       have hk := (lineSplitP C₁ C₂ hw he hb).splitMom_right k₁ k₂ Pm (.inr g)
       rw [lineSplitP_right_photon] at hk

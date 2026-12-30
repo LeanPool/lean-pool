@@ -46,7 +46,7 @@ theorem measurable_oneSidedSupportTilt
     Measurable (fun ξ : InteriorDirection => oneSidedSupportTilt μ g hShape ξ right) := by
   let e := directionCoordinateHomeomorph
   let tilt := fun t : Ioo (0 : ℝ) 1 => oneSidedSupportTilt μ g hShape (e.symm t) right
-  have hCoord (t : Ioo (0 : ℝ) 1) : ((e.symm t).1.1 : ℝ) = t.val :=
+  have hCoord (t : Ioo (0 : ℝ) 1) : ((e.symm t).val.1 : ℝ) = t.val :=
     congrArg Subtype.val (e.apply_symm_apply t)
   have hSupport (t : Ioo (0 : ℝ) 1) : SupportsAt g (e.symm t) (tilt t).val := by
     have hs := oneSidedSupportTilt_supports_and_extreme μ g hShape (e.symm t)
@@ -120,7 +120,7 @@ theorem measurable_directionalTiltIndex
     (hmoment : HasAbsoluteMomentAbove μ 2)
     (g : Quadrant → ℝ) (hShape : IsShapeFunction μ g) (right : Bool) :
     Measurable (fun ξ => directionalTiltIndex μ hμ hmoment g hShape ξ right) :=
-  ((measurable_oneSidedSupportTilt μ g hShape right).subtype_val).subtype_mk
+  ((measurable_oneSidedSupportTilt μ g hShape right).subtypeVal).subtype_mk
 
 /-- The paired path's time is measurable as a function of direction, as
 needed to realize the joint measurability in Theorem A.1(3) of

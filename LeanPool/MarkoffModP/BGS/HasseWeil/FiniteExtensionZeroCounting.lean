@@ -72,7 +72,7 @@ theorem finiteExtensionPlaceDegree_pos
           (HeightOneSpectrum.under K[X] q)).property.1.irreducible.natDegree_pos)
   | inr P =>
       simpa [finiteExtensionPlaceDegree] using
-        Ideal.inertiaDeg_pos P.1 (RatFuncInfinityIntegers K)
+        Ideal.inertiaDeg_pos P.val (RatFuncInfinityIntegers K)
 
 /-- The finite set of places where `x` has positive order. -/
 def finiteExtensionZeroPlaces (x : L) :

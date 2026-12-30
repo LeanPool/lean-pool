@@ -53,7 +53,7 @@ noncomputable instance instCompactSpaceDualUnitBall : CompactSpace (dualUnitBall
 noncomputable def dualEval (x : E) : C(dualUnitBall E, ℝ) where
   toFun φ := (φ : WeakDual ℝ E) x
   continuous_toFun := by
-    exact (WeakDual.eval_continuous x).comp continuous_subtype_val
+    exact (WeakDual.continuous_eval continuous_id x).comp continuous_subtypeVal
 
 @[simp]
 theorem dualEval_apply (x : E) (φ : dualUnitBall E) :
@@ -76,17 +76,15 @@ namespace FVLv
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 noncomputable instance instCoeFun : CoeFun (FVLv E) (fun _ => dualUnitBall E → ℝ) where
-  coe f := f.1
+  coe f := f.val
 
 noncomputable instance instCoeContinuousMap : Coe (FVLv E) C(dualUnitBall E, ℝ) where
-  coe f := f.1
+  coe f := f.val
 
-@[simp]
 theorem add_apply (f g : FVLv E) (φ : dualUnitBall E) :
     (f + g : FVLv E) φ = f φ + g φ := by
   rfl
 
-@[simp]
 theorem smul_apply (r : ℝ) (f : FVLv E) (φ : dualUnitBall E) :
     (r • f : FVLv E) φ = r * f φ := by
   rfl
@@ -174,12 +172,12 @@ theorem exists_eval_of_eq (f : FVLv E) :
   have hf : (f : C(dualUnitBall E, ℝ)) ∈
       (VectorSublattice.generated
         (Set.range (dualEval E : E → C(dualUnitBall E, ℝ))) :
-        Set C(dualUnitBall E, ℝ)) := f.2
+        Set C(dualUnitBall E, ℝ)) := f.property
   rw [LLexpr.generated_eq_iUnion_combinations
     (Set.range (dualEval E : E → C(dualUnitBall E, ℝ)))] at hf
   simp only [Set.mem_iUnion, LLexpr.combinations, Set.mem_range] at hf
   obtain ⟨n, z, e, he⟩ := hf
-  choose x hx using fun i : Fin n => (z i).2
+  choose x hx using fun i : Fin n => (z i).property
   refine ⟨n, x, e, ?_⟩
   apply Subtype.ext
   calc
@@ -316,13 +314,9 @@ theorem latticeLinearIndependent_of_linearIndependent {n : ℕ} {x : Fin n → E
     have happly := congrArg (fun f : FVLv E => f ψ) hzero
     have happly' : LLexpr.eval (fun i : Fin m => (of (x (a i)) : FVLv E) ψ) e = 0 := by
       simpa [eval_apply] using happly
-    have hscaled :
-        (fun i : Fin m => (c⁻¹ • StrongDual.toWeakDual φ) (x (a i))) =
-          fun i : Fin m => c⁻¹ * r i := by
-      funext i
-      change c⁻¹ * (StrongDual.toWeakDual φ) (x (a i)) = c⁻¹ * r i
-      rw [StrongDual.toWeakDual_apply, hφ i]
-    simpa [ψ, hscaled] using happly'
+    have happly_scaled : LLexpr.eval (fun i : Fin m => c⁻¹ * φ (x (a i))) e = 0 := by
+      simpa [ψ] using happly'
+    simpa only [hφ] using happly_scaled
   have hscale :
       LLexpr.eval r e = c • LLexpr.eval (fun i : Fin m => c⁻¹ * r i) e := by
     have h :=

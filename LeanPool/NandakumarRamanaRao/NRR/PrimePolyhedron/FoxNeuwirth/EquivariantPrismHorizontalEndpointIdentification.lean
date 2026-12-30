@@ -220,10 +220,10 @@ theorem lowerHorizontalContribution_eq_occurrence_sum
         constructor <;> intro h i
         · have hi := h i
           rw [occurrenceFacetMap_vertex] at hi
-          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.1 = 0
+          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.val = 0
           exact hi
         · have hi := h i
-          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.1 = 0 at hi
+          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.val = 0 at hi
           rw [occurrenceFacetMap_vertex]
           exact hi
       unfold lowerHorizontalMapWeight
@@ -291,10 +291,10 @@ theorem upperHorizontalContribution_eq_occurrence_sum
         constructor <;> intro h i
         · have hi := h i
           rw [occurrenceFacetMap_vertex] at hi
-          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.1 = 1
+          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.val = 1
           exact hi
         · have hi := h i
-          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.1 = 1 at hi
+          change (SubdivisionPrismCharts.vertex hp N L o.1 (o.2.succAbove i)).2.val = 1 at hi
           rw [occurrenceFacetMap_vertex]
           exact hi
       unfold upperHorizontalMapWeight
@@ -389,23 +389,23 @@ theorem affineCompMap_succ_last_vertex_pos
 theorem genericStaircaseIntervalPoint_pos_lt_one
     (n : Nat) (k : Fin (n + 1)) (w : Delta (n + 1))
     (hw : ∀ i, 0 < w i) :
-    0 < (genericStaircaseIntervalPoint n k w).1 ∧
-      (genericStaircaseIntervalPoint n k w).1 < 1 := by
+    0 < (genericStaircaseIntervalPoint n k w).val ∧
+      (genericStaircaseIntervalPoint n k w).val < 1 := by
   let f : Fin (n + 2) → Real := fun j =>
     if genericStaircaseTime k j = 1 then w j else 0
   have hf_nonneg : ∀ j, 0 ≤ f j := by
     intro j
     dsimp [f]
     split_ifs
-    · exact w.2.1 j
+    · exact w.property.1 j
     · exact le_rfl
   have hlast : f (Fin.last (n + 1)) = w (Fin.last (n + 1)) := by
     dsimp [f, genericStaircaseTime]
-    have hnle : ¬ n + 1 ≤ k.1 := by omega
+    have hnle : ¬ n + 1 ≤ k.val := by omega
     simp [hnle]
   have hzero : f 0 = 0 := by
     simp [f, genericStaircaseTime]
-  have hsum : (genericStaircaseIntervalPoint n k w).1 = ∑ j, f j := rfl
+  have hsum : (genericStaircaseIntervalPoint n k w).val = ∑ j, f j := rfl
   constructor
   · rw [hsum]
     have hle : f (Fin.last (n + 1)) ≤ ∑ j, f j :=
@@ -418,7 +418,7 @@ theorem genericStaircaseIntervalPoint_pos_lt_one
       apply Finset.sum_congr rfl
       intro j hj
       ring
-    have htotal : (∑ j, w j) = 1 := w.2.2
+    have htotal : (∑ j, w j) = 1 := w.property.2
     have hcomp_nonneg : 0 ≤ ∑ j, (w j - f j) := by
       apply Finset.sum_nonneg
       intro j hj
@@ -461,7 +461,7 @@ theorem refinedSidePrismMap_not_lowerHorizontal
         genericStaircaseIntervalPoint, genericStaircaseTime, Pi.single_apply] at hi
       have hsum :
           (∑ x : Fin ((p - 1) + 2),
-            if h.1 < x.1 then
+            if h.val < x.val then
               if x = Fin.last ((p - 1) + 1) then (1 : Real) else 0
             else 0) = 1 := by
         rw [Finset.sum_eq_single (Fin.last ((p - 1) + 1))]
@@ -486,7 +486,7 @@ theorem refinedSidePrismMap_not_lowerHorizontal
         exact deltaCast_pos_of_forall_pos e x hw j
       have ht := genericStaircaseIntervalPoint_pos_lt_one (p - 1) h' w hw'
       simp only [sidePrismMap] at hi
-      change (genericStaircaseIntervalPoint (p - 1) h' w).1 = 0 at hi
+      change (genericStaircaseIntervalPoint (p - 1) h' w).val = 0 at hi
       exact (ne_of_gt ht.1) hi
 
 /-- A refined staircase side map is never upper-horizontal. -/
@@ -507,10 +507,10 @@ theorem refinedSidePrismMap_not_upperHorizontal
         genericStaircaseTime, Pi.single_apply] at hi
       have hzero :
           (∑ x : Fin ((p - 1) + 2),
-            if h.1 < x.1 then if x = 0 then (1 : Real) else 0 else 0) = 0 := by
+            if h.val < x.val then if x = 0 then (1 : Real) else 0 else 0) = 0 := by
         apply Finset.sum_eq_zero
         intro x hx
-        by_cases hlt : h.1 < x.1
+        by_cases hlt : h.val < x.val
         · have hx0 : x ≠ 0 := by
             intro heq
             subst x
@@ -534,7 +534,7 @@ theorem refinedSidePrismMap_not_upperHorizontal
       have hw' : ∀ j, 0 < w j := fun j => deltaCast_pos_of_forall_pos e x hw j
       have ht := genericStaircaseIntervalPoint_pos_lt_one (p - 1) h' w hw'
       simp only [sidePrismMap] at hi
-      change (genericStaircaseIntervalPoint (p - 1) h' w).1 = 1 at hi
+      change (genericStaircaseIntervalPoint (p - 1) h' w).val = 1 at hi
       exact (ne_of_lt ht.2) hi
 /-! ## Endpoint pairing for an arbitrary affine-facet weight -/
 
@@ -636,7 +636,7 @@ theorem weightedOccurrencePairing_lower
     conv_lhs =>
       enter [2, orbit, 2]
       rw [show
-        (∑ spatial : Fin (p + 1), ((-1 : ZMod (p + 1)) ^ spatial.1) *
+        (∑ spatial : Fin (p + 1), ((-1 : ZMod (p + 1)) ^ spatial.val) *
           ∑ j : Fin (p + 2), SimplicialChain.faceSign j *
             ∑ eta : Fin L → Equiv.Perm (Fin (p + 1)),
               iteratedSign (ZMod (p + 1)) L eta *
@@ -645,7 +645,7 @@ theorem weightedOccurrencePairing_lower
                     (staircasePrismMap p (RefinedAffineMap.chart hp N orbit) spatial) j eta)) =
         ∑ eta : Fin L → Equiv.Perm (Fin (p + 1)),
           iteratedSign (ZMod (p + 1)) L eta *
-            ∑ spatial : Fin (p + 1), ((-1 : ZMod (p + 1)) ^ spatial.1) *
+            ∑ spatial : Fin (p + 1), ((-1 : ZMod (p + 1)) ^ spatial.val) *
               ∑ j : Fin (p + 2), SimplicialChain.faceSign j *
                 weightedLowerMapWeight W
                   (fun x => staircasePrismMap p
@@ -729,7 +729,7 @@ theorem weightedOccurrencePairing_upper
     conv_lhs =>
       enter [2, orbit, 2]
       rw [show
-        (∑ spatial : Fin (p + 1), ((-1 : ZMod (p + 1)) ^ spatial.1) *
+        (∑ spatial : Fin (p + 1), ((-1 : ZMod (p + 1)) ^ spatial.val) *
           ∑ j : Fin (p + 2), SimplicialChain.faceSign j *
             ∑ eta : Fin L → Equiv.Perm (Fin (p + 1)),
               iteratedSign (ZMod (p + 1)) L eta *
@@ -738,7 +738,7 @@ theorem weightedOccurrencePairing_upper
                     (staircasePrismMap p (RefinedAffineMap.chart hp N orbit) spatial) j eta)) =
         ∑ eta : Fin L → Equiv.Perm (Fin (p + 1)),
           iteratedSign (ZMod (p + 1)) L eta *
-            ∑ spatial : Fin (p + 1), ((-1 : ZMod (p + 1)) ^ spatial.1) *
+            ∑ spatial : Fin (p + 1), ((-1 : ZMod (p + 1)) ^ spatial.val) *
               ∑ j : Fin (p + 2), SimplicialChain.faceSign j *
                 weightedUpperMapWeight W
                   (fun x => staircasePrismMap p

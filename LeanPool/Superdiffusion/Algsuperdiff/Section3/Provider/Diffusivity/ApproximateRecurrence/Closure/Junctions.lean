@@ -403,7 +403,7 @@ theorem switch_and_remainders_le_flatError (M : ABKModel d)
       recurrenceFlatError M closureConstant (Ec : ℝ) := by
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hgamma1 : M.gamma ≤ 1 := gamma_le_one_of_le_exp_neg_one hgamma
-  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.2
+  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.property
   -- `|log cgamma| >= 1`
   have hlog : Real.log M.gamma ≤ -1 := by
     have h := Real.log_le_log hgamma0 hgamma

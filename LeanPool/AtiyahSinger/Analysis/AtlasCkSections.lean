@@ -687,10 +687,10 @@ theorem completeSpace_ckSectionSpace (k : ℕ) : CompleteSpace (L.CkSectionSpace
           (A.chart i ((A.chart (L.frameIndex j)).toPartialEquiv.symm (y, Pi.single a 1))).2 := by
       change (A.chart i ⟨y, cast (congrArg E
         ((A.chart (L.frameIndex j)).proj_symm_apply' hyj))
-          ((A.chart (L.frameIndex j)).toOpenPartialHomeomorph.symm (y, Pi.single a 1)).2⟩).2 = _
+          ((A.chart (L.frameIndex j)).toOpenPartialHomeomorph.symm (y, Pi.single a 1)).snd⟩).2 = _
       have hpoint' := TotalSpace.mk_cast (F := Unit) (E := E)
         ((A.chart (L.frameIndex j)).proj_symm_apply' (x := Pi.single a 1) hyj)
-        ((A.chart (L.frameIndex j)).toOpenPartialHomeomorph.symm (y, Pi.single a 1)).2
+        ((A.chart (L.frameIndex j)).toOpenPartialHomeomorph.symm (y, Pi.single a 1)).snd
       exact congrArg (fun p : TotalSpace Unit E ↦ (A.chart i p).2) hpoint'
     simp only [hcolumn] at hexpand
     change (A.frameLinearEquiv i y hyi) (s y) = _

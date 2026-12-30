@@ -37,7 +37,7 @@ theorem poisson_hasSum_mgf (r : ℝ≥0) (θ : ℝ) :
   · funext n
     have : Real.exp (θ * ((n : ℝ) - r)) = Real.exp (n * θ) * Real.exp (-(θ * r)) := by
       rw [← Real.exp_add]; congr 1; ring
-    rw [this, Real.exp_nat_mul, show -(r : ℝ) - θ * r = -r + -(θ * r) by ring, Real.exp_add,
+    rw [this, Real.exp_natCast_mul, show -(r : ℝ) - θ * r = -r + -(θ * r) by ring, Real.exp_add,
       mul_pow]
     ring
   · rw [← Real.exp_add]; congr 1; ring
@@ -70,7 +70,7 @@ theorem poisson_mgf_le (hP : HasLaw P (poissonMeasure r) μ) {θ : ℝ} (hθ : |
   rw [poisson_integral_mgf hP]
   apply Real.exp_le_exp.2
   have := (abs_le.1 (abs_exp_sub_one_sub_le hθ)).2
-  have h0 : (0 : ℝ) ≤ r := r.2
+  have h0 : (0 : ℝ) ≤ r := r.val_nonneg
   nlinarith
 
 theorem poisson_upper_markov (hP : HasLaw P (poissonMeasure r) μ) {θ : ℝ} (hθ : 0 ≤ θ) (ε : ℝ) :
@@ -95,7 +95,7 @@ theorem exp_markov_le {θ : ℝ} (ε : ℝ) (hθ : |θ| ≤ 1) :
   rw [← Real.exp_add]
   apply Real.exp_le_exp.2
   have := (abs_le.1 (abs_exp_sub_one_sub_le hθ)).2
-  have h0 : (0 : ℝ) ≤ r := r.2
+  have h0 : (0 : ℝ) ≤ r := r.val_nonneg
   nlinarith
 
 theorem poisson_sqrt_upper (hP : HasLaw P (poissonMeasure r) μ) (hr : 1 ≤ (r : ℝ)) {t : ℝ}

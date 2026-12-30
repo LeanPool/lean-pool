@@ -793,15 +793,13 @@ private theorem fold_d2WingTail {cfg : OxDebtCfg} {bAlg c0 c2 c3 c4 c5 : Nat}
     (h_c2 : OxI.idxGetG accA c2 = some (oxDerivCoef cfg 2))
     (h_c3 : OxI.idxGetG accA c3 = some (oxDerivCoef cfg 3))
     (h_c4 : OxI.idxGetG accA c4 = some (oxDerivCoef cfg 4))
-    (h_c5 : OxI.idxGetG accA c5 = some (oxDerivCoef cfg 5))
-    (h_invUa : OxI.idxGetG accA (bAlg + 20 + 0) = some (fun x => (upsX (x 1 * x 1) (x 0 * x 0) (x 5
-      * x 5))⁻¹))
-    (h_invUb : OxI.idxGetG accA (bAlg + 20 + 1) = some (fun x => (upsX (x 1 * x 1) (x 2 * x 2) (x 3
-      * x 3))⁻¹))
-    (h_cd0 : OxI.idxGetG accA (bAlg + 20 + 8) = some (fun x => oxDerivCoef cfg 0 x * x 1 -
-      oxDerivCoef cfg 1 x * x 0))
-    (h_cd5 : OxI.idxGetG accA (bAlg + 20 + 13) = some (fun x => oxDerivCoef cfg 5 x * x 1 -
-      oxDerivCoef cfg 1 x * x 5))
+    (h_c5 : OxI.idxGetG accA c5 = some (oxDerivCoef cfg 5)) (h_invUa : OxI.idxGetG accA
+    (bAlg + 20 + 0) = some (fun x => (upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5))⁻¹)) (h_invUb :
+    OxI.idxGetG accA (bAlg + 20 + 1) = some
+    (fun x => (upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3))⁻¹)) (h_cd0 : OxI.idxGetG accA
+    (bAlg + 20 + 8) = some (fun x => oxDerivCoef cfg 0 x * x 1 - oxDerivCoef cfg 1 x * x 0))
+    (h_cd5 : OxI.idxGetG accA (bAlg + 20 + 13) = some
+    (fun x => oxDerivCoef cfg 5 x * x 1 - oxDerivCoef cfg 1 x * x 5))
     (h_termA : OxI.idxGetG accA (bAlg + 20 + 17) = some (fun x =>
       ((oxDerivCoef cfg 0 x * x 1 - oxDerivCoef cfg 1 x * x 0) * x 0 * dXPartY 2 x +
        (oxDerivCoef cfg 5 x * x 1 - oxDerivCoef cfg 1 x * x 5) * x 5 * dXPartY 3 x) *
@@ -915,96 +913,64 @@ private theorem fold_d2WingTail {cfg : OxDebtCfg} {bAlg c0 c2 c3 c4 c5 : Nat}
     := by
     unfold d2WingTailNodes; dsimp only
     rw [show accA = [] ++ accA from rfl]
-    refine
-      step_inv (g_old hlA (by omega) hdxA.pre.hD) hw0 <|
-      step_mul (g_old hlA (by omega) hdxA.pre.hGchi1) (g_old hlA (by omega) hngA) hw1 <|
-      step_mul (g_old hlA (by omega) hy1) (g_old hlA (by omega) hdxA.pre.hc2) hw2 <|
-      step_add (g_old hlA (by omega) hx3) (g_old hlA (by omega) hx4) hw3 <|
-      step_sub (g_new hlA) (g_old hlA (by omega) hx5) hw4 <|
-      step_mul (g_new hlA) (g_new hlA) hw5 <|
-      step_mul (g_old hlA (by omega) hy1) (g_old hlA (by omega) hx4) hw6 <|
-      step_c (by rw [hqM4]; exact hw7) <|
-      step_mul (g_new hlA) (g_new hlA) hw8 <|
-      step_add (g_old hlA (by omega) hx5) (g_old hlA (by omega) hx4) hw9 <|
-      step_sub (g_new hlA) (g_old hlA (by omega) hx3) hw10 <|
-      step_mul (g_new hlA) (g_new hlA) hw11 <|
-      step_add (g_old hlA (by omega) hx0) (g_old hlA (by omega) hx4) hw12 <|
-      step_sub (g_new hlA) (g_old hlA (by omega) hx2) hw13 <|
-      step_mul (g_new hlA) (g_new hlA) hw14 <|
-      step_add (g_old hlA (by omega) hx2) (g_old hlA (by omega) hx4) hw15 <|
-      step_sub (g_new hlA) (g_old hlA (by omega) hx0) hw16 <|
-      step_mul (g_new hlA) (g_new hlA) hw17 <|
-      step_mul (g_old hlA (by omega) hy1) (g_old hlA (by omega) hc4A) hw18 <|
-      step_add (g_old hlA (by omega) hx0) (g_old hlA (by omega) hx5) hw19 <|
-      step_sub (g_new hlA) (g_old hlA (by omega) hx1) hw20 <|
-      step_mul (g_new hlA) (g_new hlA) hw21 <|
-      step_add (g_old hlA (by omega) hx2) (g_old hlA (by omega) hx3) hw22 <|
-      step_sub (g_new hlA) (g_old hlA (by omega) hx1) hw23 <|
-      step_mul (g_new hlA) (g_new hlA) hw24 <|
-      step_mul (g_old hlA (by omega) hy4) (g_new hlA) hw25 <|
-      step_sub (g_old hlA (by omega) h_c4) (g_new hlA) hw26 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) hy4) hw27 <|
-      step_mul (g_old hlA (by omega) hy0) (g_new hlA) hw28 <|
-      step_sub (g_old hlA (by omega) h_c0) (g_new hlA) hw29 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) hy0) hw30 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) hdxA.hdx2) hw31 <|
-      step_mul (g_old hlA (by omega) h_cd0) (g_old hlA (by omega) hy0) hw32 <|
-      step_mul (g_new hlA) (g_new hlA) hw33 <|
-      step_add (g_new hlA) (g_new hlA) hw34 <|
-      step_mul (g_old hlA (by omega) hy5) (g_new hlA) hw35 <|
-      step_sub (g_old hlA (by omega) h_c5) (g_new hlA) hw36 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) hy5) hw37 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) hdxA.hdx3) hw38 <|
-      step_mul (g_old hlA (by omega) h_cd5) (g_old hlA (by omega) hy5) hw39 <|
-      step_mul (g_new hlA) (g_new hlA) hw40 <|
-      step_add (g_new hlA) (g_new hlA) hw41 <|
-      step_add (g_new hlA) (g_new hlA) hw42 <|
-      step_mul (g_old hlA (by omega) hy2) (g_new hlA) hw43 <|
-      step_sub (g_old hlA (by omega) h_c2) (g_new hlA) hw44 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) hy2) hw45 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) hdxA.hdx0) hw46 <|
-      step_mul (g_old hlA (by omega) h_cd2) (g_old hlA (by omega) hy2) hw47 <|
-      step_mul (g_new hlA) (g_new hlA) hw48 <|
-      step_add (g_new hlA) (g_new hlA) hw49 <|
-      step_mul (g_old hlA (by omega) hy3) (g_new hlA) hw50 <|
-      step_sub (g_old hlA (by omega) h_c3) (g_new hlA) hw51 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) hy3) hw52 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) hdxA.hdx5) hw53 <|
-      step_mul (g_old hlA (by omega) h_cd3) (g_old hlA (by omega) hy3) hw54 <|
-      step_mul (g_new hlA) (g_new hlA) hw55 <|
-      step_add (g_new hlA) (g_new hlA) hw56 <|
-      step_add (g_new hlA) (g_new hlA) hw57 <|
-      step_mul (g_old hlA (by omega) h_termA) (g_new hlA) hw58 <|
-      step_sub (g_new hlA) (g_new hlA) hw59 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) h_invUa) hw60 <|
-      step_mul (g_old hlA (by omega) h_termB) (g_new hlA) hw61 <|
-      step_sub (g_new hlA) (g_new hlA) hw62 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) h_invUb) hw63 <|
-      step_sub (g_new hlA) (g_new hlA) hw64 <|
-      step_sub (g_new hlA) (g_new hlA) hw65 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) hdxA.pre.hc2) hw66 <|
-      step_mul (g_old hlA (by omega) hy1) (g_new hlA) hw67 <|
-      step_add (g_old hlA (by omega) hdxA.hdx1) (g_new hlA) hw68 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) h_cVol) hw69 <|
-      step_add (g_new hlA) (g_new hlA) hw70 <|
-      step_mul (g_old hlA (by omega) hy1) (g_old hlA (by omega) hdxA.hdx1) hw71 <|
-      step_mul (g_new hlA) (g_new0 hlA) hw72 <|
-      step_mul (g_old hlA (by omega) h_alg1) (g_new hlA) hw73 <|
-      step_sub (g_new hlA) (g_new hlA) hw74 <|
-      step_c (by rw [hqM2]; exact hw75) <|
-      step_mul (g_new hlA) (g_new hlA) hw76 <|
-      step_mul (g_old hlA (by omega) hx0) (g_old hlA (by omega) hdxA.hdx2) hw77 <|
-      step_mul (g_old hlA (by omega) hx5) (g_old hlA (by omega) hdxA.hdx3) hw78 <|
-      step_add (g_new hlA) (g_new hlA) hw79 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) h_invUa) hw80 <|
-      step_mul (g_old hlA (by omega) hx2) (g_old hlA (by omega) hdxA.hdx0) hw81 <|
-      step_mul (g_old hlA (by omega) hx3) (g_old hlA (by omega) hdxA.hdx5) hw82 <|
-      step_add (g_new hlA) (g_new hlA) hw83 <|
-      step_mul (g_new hlA) (g_old hlA (by omega) h_invUb) hw84 <|
-      step_sub (g_old hlA (by omega) hx4) (g_new hlA) hw85 <|
-      step_sub (g_new hlA) (g_new hlA) hw86 <|
-      step_mul (g_new hlA) (g_new hlA) hw87 <|
-      step_add (g_new hlA) (g_new hlA) hw88 <|
+    refine step_inv (g_old hlA (by omega) hdxA.pre.hD) hw0 <| step_mul
+      (g_old hlA (by omega) hdxA.pre.hGchi1) (g_old hlA (by omega) hngA) hw1 <| step_mul
+      (g_old hlA (by omega) hy1) (g_old hlA (by omega) hdxA.pre.hc2) hw2 <| step_add
+      (g_old hlA (by omega) hx3) (g_old hlA (by omega) hx4) hw3 <| step_sub (g_new hlA)
+      (g_old hlA (by omega) hx5) hw4 <| step_mul (g_new hlA) (g_new hlA) hw5 <| step_mul
+      (g_old hlA (by omega) hy1) (g_old hlA (by omega) hx4) hw6 <| step_c
+      (by rw [hqM4]; exact hw7) <| step_mul (g_new hlA) (g_new hlA) hw8 <| step_add
+      (g_old hlA (by omega) hx5) (g_old hlA (by omega) hx4) hw9 <| step_sub (g_new hlA)
+      (g_old hlA (by omega) hx3) hw10 <| step_mul (g_new hlA) (g_new hlA) hw11 <| step_add
+      (g_old hlA (by omega) hx0) (g_old hlA (by omega) hx4) hw12 <| step_sub (g_new hlA)
+      (g_old hlA (by omega) hx2) hw13 <| step_mul (g_new hlA) (g_new hlA) hw14 <| step_add
+      (g_old hlA (by omega) hx2) (g_old hlA (by omega) hx4) hw15 <| step_sub (g_new hlA)
+      (g_old hlA (by omega) hx0) hw16 <| step_mul (g_new hlA) (g_new hlA) hw17 <| step_mul
+      (g_old hlA (by omega) hy1) (g_old hlA (by omega) hc4A) hw18 <| step_add
+      (g_old hlA (by omega) hx0) (g_old hlA (by omega) hx5) hw19 <| step_sub (g_new hlA)
+      (g_old hlA (by omega) hx1) hw20 <| step_mul (g_new hlA) (g_new hlA) hw21 <| step_add
+      (g_old hlA (by omega) hx2) (g_old hlA (by omega) hx3) hw22 <| step_sub (g_new hlA)
+      (g_old hlA (by omega) hx1) hw23 <| step_mul (g_new hlA) (g_new hlA) hw24 <| step_mul
+      (g_old hlA (by omega) hy4) (g_new hlA) hw25 <| step_sub (g_old hlA (by omega) h_c4)
+      (g_new hlA) hw26 <| step_mul (g_new hlA) (g_old hlA (by omega) hy4) hw27 <| step_mul
+      (g_old hlA (by omega) hy0) (g_new hlA) hw28 <| step_sub (g_old hlA (by omega) h_c0)
+      (g_new hlA) hw29 <| step_mul (g_new hlA) (g_old hlA (by omega) hy0) hw30 <| step_mul
+      (g_new hlA) (g_old hlA (by omega) hdxA.hdx2) hw31 <| step_mul (g_old hlA (by omega) h_cd0)
+      (g_old hlA (by omega) hy0) hw32 <| step_mul (g_new hlA) (g_new hlA) hw33 <| step_add
+      (g_new hlA) (g_new hlA) hw34 <| step_mul (g_old hlA (by omega) hy5) (g_new hlA) hw35 <|
+      step_sub (g_old hlA (by omega) h_c5) (g_new hlA) hw36 <| step_mul (g_new hlA)
+      (g_old hlA (by omega) hy5) hw37 <| step_mul (g_new hlA) (g_old hlA (by omega) hdxA.hdx3)
+      hw38 <| step_mul (g_old hlA (by omega) h_cd5) (g_old hlA (by omega) hy5) hw39 <| step_mul
+      (g_new hlA) (g_new hlA) hw40 <| step_add (g_new hlA) (g_new hlA) hw41 <| step_add
+      (g_new hlA) (g_new hlA) hw42 <| step_mul (g_old hlA (by omega) hy2) (g_new hlA) hw43 <|
+      step_sub (g_old hlA (by omega) h_c2) (g_new hlA) hw44 <| step_mul (g_new hlA)
+      (g_old hlA (by omega) hy2) hw45 <| step_mul (g_new hlA) (g_old hlA (by omega) hdxA.hdx0)
+      hw46 <| step_mul (g_old hlA (by omega) h_cd2) (g_old hlA (by omega) hy2) hw47 <| step_mul
+      (g_new hlA) (g_new hlA) hw48 <| step_add (g_new hlA) (g_new hlA) hw49 <| step_mul
+      (g_old hlA (by omega) hy3) (g_new hlA) hw50 <| step_sub (g_old hlA (by omega) h_c3)
+      (g_new hlA) hw51 <| step_mul (g_new hlA) (g_old hlA (by omega) hy3) hw52 <| step_mul
+      (g_new hlA) (g_old hlA (by omega) hdxA.hdx5) hw53 <| step_mul (g_old hlA (by omega) h_cd3)
+      (g_old hlA (by omega) hy3) hw54 <| step_mul (g_new hlA) (g_new hlA) hw55 <| step_add
+      (g_new hlA) (g_new hlA) hw56 <| step_add (g_new hlA) (g_new hlA) hw57 <| step_mul
+      (g_old hlA (by omega) h_termA) (g_new hlA) hw58 <| step_sub (g_new hlA) (g_new hlA) hw59 <|
+      step_mul (g_new hlA) (g_old hlA (by omega) h_invUa) hw60 <| step_mul
+      (g_old hlA (by omega) h_termB) (g_new hlA) hw61 <| step_sub (g_new hlA) (g_new hlA) hw62 <|
+      step_mul (g_new hlA) (g_old hlA (by omega) h_invUb) hw63 <| step_sub (g_new hlA) (g_new hlA)
+      hw64 <| step_sub (g_new hlA) (g_new hlA) hw65 <| step_mul (g_new hlA)
+      (g_old hlA (by omega) hdxA.pre.hc2) hw66 <| step_mul (g_old hlA (by omega) hy1) (g_new hlA)
+      hw67 <| step_add (g_old hlA (by omega) hdxA.hdx1) (g_new hlA) hw68 <| step_mul (g_new hlA)
+      (g_old hlA (by omega) h_cVol) hw69 <| step_add (g_new hlA) (g_new hlA) hw70 <| step_mul
+      (g_old hlA (by omega) hy1) (g_old hlA (by omega) hdxA.hdx1) hw71 <| step_mul (g_new hlA)
+      (g_new0 hlA) hw72 <| step_mul (g_old hlA (by omega) h_alg1) (g_new hlA) hw73 <| step_sub
+      (g_new hlA) (g_new hlA) hw74 <| step_c (by rw [hqM2]; exact hw75) <| step_mul (g_new hlA)
+      (g_new hlA) hw76 <| step_mul (g_old hlA (by omega) hx0) (g_old hlA (by omega) hdxA.hdx2)
+      hw77 <| step_mul (g_old hlA (by omega) hx5) (g_old hlA (by omega) hdxA.hdx3) hw78 <|
+      step_add (g_new hlA) (g_new hlA) hw79 <| step_mul (g_new hlA) (g_old hlA (by omega) h_invUa)
+      hw80 <| step_mul (g_old hlA (by omega) hx2) (g_old hlA (by omega) hdxA.hdx0) hw81 <|
+      step_mul (g_old hlA (by omega) hx3) (g_old hlA (by omega) hdxA.hdx5) hw82 <| step_add
+      (g_new hlA) (g_new hlA) hw83 <| step_mul (g_new hlA) (g_old hlA (by omega) h_invUb) hw84 <|
+      step_sub (g_old hlA (by omega) hx4) (g_new hlA) hw85 <| step_sub (g_new hlA) (g_new hlA)
+      hw86 <| step_mul (g_new hlA) (g_new hlA) hw87 <| step_add (g_new hlA) (g_new hlA) hw88 <|
       step_sub (g_old hlA (by omega) hc0A) (g_new hlA) hw89 rfl
   refine ⟨w89, _, hfold, fun x => ?_⟩
   unfold oxD2WingTarget; dsimp only

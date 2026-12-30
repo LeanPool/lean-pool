@@ -7,7 +7,6 @@ module
 
 public import LeanPool.Egrs75.Defs
 import Mathlib.Algebra.Order.SuccPred
-import Mathlib.Data.Finset.Attr
 
 /-!
 EGRS75 — the single-base density "Fact" (kernel-clean).

@@ -43,9 +43,9 @@ theorem infra_12_2_id_levels (K : AbstractElementaryClass.{u}) (SD : StableDiagr
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T, c < μ ∧
       (∀ σ, σ < μ → SD.t σ < μ) ∧ ∀ σ τ, σ < μ → τ < μ → g σ τ < μ := by
   classical
-  let rr : Cardinal.{u} → Cardinal.{u} := fun c' => ⨆ p : Set.Iic c' × Set.Iic c', g p.1.1 p.2.1
+  let rr : Cardinal.{u} → Cardinal.{u} := fun c' => ⨆ p : Set.Iic c' × Set.Iic c', g p.1.val p.2.val
   have hrr : ∀ {c' σ τ : Cardinal.{u}}, σ ≤ c' → τ ≤ c' → g σ τ ≤ rr c' := fun {c' σ τ} hσ hτ =>
-    le_ciSup (f := fun p : Set.Iic c' × Set.Iic c' => g p.1.1 p.2.1) bddAbove_of_small
+    le_ciSup (f := fun p : Set.Iic c' × Set.Iic c' => g p.1.val p.2.val) bddAbove_of_small
       (⟨σ, hσ⟩, ⟨τ, hτ⟩)
   refine ⟨{μ | c < μ ∧ (∀ σ, σ < μ → SD.t σ < μ) ∧ ∀ σ τ, σ < μ → τ < μ → g σ τ < μ},
     ⟨Set.subset_univ _, fun κ => ?_, ⟨fun f hf hmono => ?_⟩⟩, fun μ hμ => hμ⟩

@@ -48,7 +48,7 @@ theorem queueR_apply (Z B : C(ℝ, ℝ)) (t : ℝ) :
 
 theorem queueD_add_queueR (Z B : C(ℝ, ℝ)) : queueD Z B + queueR Z B = Z + B := by
   ext t
-  simp only [ContinuousMap.add_apply, queueD_apply, queueR_apply]
+  simp only [add_apply, queueD_apply, queueR_apply]
   ring
 
 theorem queueD_zero (Z B : C(ℝ, ℝ)) : queueD Z B 0 = B 0 := by
@@ -63,23 +63,23 @@ theorem queueR_zero (Z B : C(ℝ, ℝ)) : queueR Z B 0 = Z 0 := by
 theorem queueD_add_add (Z B ℓ : C(ℝ, ℝ)) : queueD (Z + ℓ) (B + ℓ) = queueD Z B + ℓ := by
   have h : B + ℓ - (Z + ℓ) = B - Z := by abel
   ext t
-  simp only [queueD_apply, h, ContinuousMap.add_apply]
+  simp only [queueD_apply, h, add_apply]
   ring
 
 theorem queueR_add_add (Z B ℓ : C(ℝ, ℝ)) : queueR (Z + ℓ) (B + ℓ) = queueR Z B + ℓ := by
   have h : B + ℓ - (Z + ℓ) = B - Z := by abel
   ext t
-  simp only [queueR_apply, h, ContinuousMap.add_apply]
+  simp only [queueR_apply, h, add_apply]
   ring
 
 /-- Shifting the arrivals by a constant does not change the departures. -/
 theorem queueD_add_const_left (Z B : C(ℝ, ℝ)) (c : ℝ) (h : FutureDecay (B - Z)) :
     queueD (Z + ContinuousMap.const ℝ c) B = queueD Z B := by
   have he : B - (Z + ContinuousMap.const ℝ c) = (B - Z) + ContinuousMap.const ℝ (-c) := by
-    ext t; simp only [ContinuousMap.sub_apply, ContinuousMap.add_apply,
+    ext t; simp only [sub_apply, add_apply,
       ContinuousMap.const_apply]; ring
   ext t
-  simp only [queueD_apply, he, fsup_add_const h, ContinuousMap.add_apply,
+  simp only [queueD_apply, he, fsup_add_const h, add_apply,
     ContinuousMap.const_apply]
   ring
 
@@ -88,7 +88,7 @@ theorem queueD_add_const_right (Z B : C(ℝ, ℝ)) (c : ℝ) (h : FutureDecay (B
     queueD Z (B + ContinuousMap.const ℝ c) = queueD Z B + ContinuousMap.const ℝ c := by
   have he : B + ContinuousMap.const ℝ c - Z = (B - Z) + ContinuousMap.const ℝ c := by abel
   ext t
-  simp only [queueD_apply, he, fsup_add_const h, ContinuousMap.add_apply,
+  simp only [queueD_apply, he, fsup_add_const h, add_apply,
     ContinuousMap.const_apply]
   ring
 
@@ -96,14 +96,14 @@ theorem queueD_smul (Z B : C(ℝ, ℝ)) {c : ℝ} (hc : 0 < c) (h : FutureDecay 
     queueD (c • Z) (c • B) = c • queueD Z B := by
   have he : c • B - c • Z = c • (B - Z) := (smul_sub c B Z).symm
   ext t
-  simp only [queueD_apply, he, fsup_smul h hc, ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [queueD_apply, he, fsup_smul h hc, smul_apply, smul_eq_mul]
   ring
 
 theorem queueR_smul (Z B : C(ℝ, ℝ)) {c : ℝ} (hc : 0 < c) (h : FutureDecay (B - Z)) :
     queueR (c • Z) (c • B) = c • queueR Z B := by
   have he : c • B - c • Z = c • (B - Z) := (smul_sub c B Z).symm
   ext t
-  simp only [queueR_apply, he, fsup_smul h hc, ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [queueR_apply, he, fsup_smul h hc, smul_apply, smul_eq_mul]
   ring
 
 /-! ### Asymptotic slopes -/
@@ -114,17 +114,17 @@ theorem queueR_smul (Z B : C(ℝ, ℝ)) {c : ℝ} (hc : 0 < c) (h : FutureDecay 
 theorem HasSlope.add {f g : C(ℝ, ℝ)} {a b : ℝ} (hf : HasSlope f a) (hg : HasSlope g b) :
     HasSlope (f + g) (a + b) := by
   unfold HasSlope at *
-  simpa only [ContinuousMap.add_apply, add_div] using hf.add hg
+  simpa only [add_apply, add_div] using hf.add hg
 
 theorem HasSlope.sub {f g : C(ℝ, ℝ)} {a b : ℝ} (hf : HasSlope f a) (hg : HasSlope g b) :
     HasSlope (f - g) (a - b) := by
   unfold HasSlope at *
-  simpa only [ContinuousMap.sub_apply, sub_div] using hf.sub hg
+  simpa only [sub_apply, sub_div] using hf.sub hg
 
 theorem HasSlope.smul {f : C(ℝ, ℝ)} {a : ℝ} (hf : HasSlope f a) (c : ℝ) :
     HasSlope (c • f) (c * a) := by
   unfold HasSlope at *
-  simpa only [ContinuousMap.smul_apply, smul_eq_mul, mul_div_assoc] using hf.const_mul c
+  simpa only [smul_apply, smul_eq_mul, mul_div_assoc] using hf.const_mul c
 
 theorem hasSlope_const (c : ℝ) : HasSlope (ContinuousMap.const ℝ c) 0 := by
   unfold HasSlope

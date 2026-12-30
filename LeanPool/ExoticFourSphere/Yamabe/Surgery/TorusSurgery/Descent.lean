@@ -165,7 +165,8 @@ public theorem descent_through_tube [Boundaryless Z] [ConnectedSpace Z]
         (localDiffeomorphismAt_image_mem (ds.new_localDiffeomorphismAt u (hs.axis_sub hu)) hv)
     · rw [Set.disjoint_left]
       rintro _ ⟨_,⟨u,hu,rfl⟩,rfl⟩ ⟨y,hy,hy'⟩
-      exact disj u (hs.axis_sub hu) (n.injective hy' ▸ hy)
+      have hy_core : y = m (S.tube u) := n.injective hy'
+      exact disj u (hs.axis_sub hu) (hy_core ▸ hy)
   have ce : ContinuousOn e ext := by
     rw [hext]
     intro x hx

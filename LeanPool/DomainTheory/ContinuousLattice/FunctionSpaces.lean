@@ -125,7 +125,7 @@ def ScottMap (D D' : Type*) [CompleteLattice D] [CompleteLattice D'] : Type _ :=
 namespace ScottMap
 
 instance : CoeFun (ScottMap D D') (fun _ => D → D') where
-  coe f := f.1
+  coe f := f.val
 
 @[ext]
 theorem ext {f g : ScottMap D D'} (h : ∀ x, f x = g x) : f = g :=
@@ -133,7 +133,7 @@ theorem ext {f g : ScottMap D D'} (h : ∀ x, f x = g x) : f = g :=
 
 theorem continuous (f : ScottMap D D') :
     @Continuous D D' scottTopologicalSpace scottTopologicalSpace f :=
-  f.2
+  f.property
 
 theorem preservesDirectedSup_coe (f : ScottMap D D') (S : Set D) (hS : S.Nonempty)
     (hSdir : DirectedOn (· ≤ ·) S) :

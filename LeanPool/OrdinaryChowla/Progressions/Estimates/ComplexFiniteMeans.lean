@@ -145,7 +145,7 @@ theorem axisProduct_le_exp {G : Type*} [Add G] {n : ℕ} {p : ℝ}
   calc
     _ ≤ ∏ _i : Fin n, Real.exp p :=
       Finset.prod_le_prod₀ (fun index _ => (hf index _).1) (fun index _ => (hf index _).2)
-    _ = _ := by simp [Real.exp_nat_mul]
+    _ = _ := by simp [Real.exp_natCast_mul]
 
 theorem axisSuffix_le_exp {G : Type*} [Add G] {n : ℕ} {p : ℝ} (hp : 0 ≤ p)
     (f : Fin n → G → ℝ) (hf : ∀ i y, 0 ≤ f i y ∧ f i y ≤ Real.exp p)
@@ -163,7 +163,7 @@ theorem axisSuffix_le_exp {G : Type*} [Add G] {n : ℕ} {p : ℝ} (hp : 0 ≤ p)
         split_ifs
         · exact (hf j _).2
         · exact h1
-    _ = _ := by simp [Real.exp_nat_mul]
+    _ = _ := by simp [Real.exp_natCast_mul]
 
 end Erdos3
 

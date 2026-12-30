@@ -61,7 +61,7 @@ theorem mem_support_norm_le {z : ℤ × ℤ} {L : ℕ} {p : grid.Walk 0 z} (hp :
 /-! ### The weights in the ball -/
 
 /-- The edges with both ends in the `ℓ¹`-ball of radius `L`. -/
-def ballEdges (L : ℕ) : Set Edge := {e | ∀ v ∈ e.1, v.1.natAbs + v.2.natAbs ≤ L}
+def ballEdges (L : ℕ) : Set Edge := {e | ∀ v ∈ e.val, v.1.natAbs + v.2.natAbs ≤ L}
 
 open Classical in
 /-- The cost of a walk computed from weights on the edges in the ball only (edges outside the ball
@@ -104,7 +104,7 @@ ball.
 -/
 theorem walkCost_eq_costOn {z : ℤ × ℤ} {L : ℕ} {p : grid.Walk 0 z} (hp : p.length ≤ L) (ω : Config)
   :
-    walkCost ω p = costOn L (fun e : ballEdges L => ω e.1) p := by
+    walkCost ω p = costOn L (fun e : ballEdges L => ω e.val) p := by
   classical
   unfold walkCost costOn
   congr 1

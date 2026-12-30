@@ -46,21 +46,21 @@ structure AdmissibleRoad (P : Measure Config) [IsProbabilityMeasure P] (n : ℕ+
   rule : Config × (U.Index → U.Sample) → ParametrizedWalk
   measurable_rule :
     letI := U.sampleMeasurable
-    Measurable (fun q => (rule q).1)
+    Measurable (fun q => (rule q).val)
   tracking :
     letI := U.sampleMeasurable
     ∀ᵐ q ∂(P.prod (Measure.infinitePi U.law)), ∀ u : ℝ,
-      ‖frame ((1 / (n : ℝ)) • walkPoint (rule q) u - (rule q).1.2 u • d)‖ ≤ r
+      ‖frame ((1 / (n : ℝ)) • walkPoint (rule q) u - (rule q).val.2 u • d)‖ ≤ r
   locality : ∀ a b : ℝ, ∀ hab : a ≤ b,
     letI := U.sampleMeasurable
     let tube : Set Plane := {x | ∃ t ∈ Icc a b, ‖frame (x - t • d)‖ ≤ 10}
-    let E : Set Edge := {e | ∃ x y : ℤ × ℤ, e.1 = s(x, y) ∧
+    let E : Set Edge := {e | ∃ x y : ℤ × ℤ, e.val = s(x, y) ∧
       ∃ t : unitInterval,
         (1 / (n : ℝ)) • ((1 - (t : ℝ)) • toPlane x + (t : ℝ) • toPlane y) ∈ tube}
     let J : Set U.Index := {i | (1 / (n : ℝ)) • U.location i ∈ tube}
     Measurable[MeasurableSpace.comap
       (fun q : Config × (U.Index → U.Sample) =>
-        ((fun e : E => q.1 e.1), fun i : J => q.2 i.1)) inferInstance, borel _]
+        ((fun e : E => q.1 e.val), fun i : J => q.2 i.val)) inferInstance, borel _]
       (fun q => roadRecord (rule q) a b hab)
   covariance :
     letI := U.sampleMeasurable
@@ -68,8 +68,8 @@ structure AdmissibleRoad (P : Measure Config) [IsProbabilityMeasure P] (n : ℕ+
       ∀ (i : ℤ) (z : ℤ × ℤ), toPlane z = (n : ℝ) • ((i : ℝ) • d) →
         let shifted := rule (q.1 ∘ Bridge.edgeShift z, q.2 ∘ U.shift z)
         ∃ k : ℤ,
-          (∀ j : ℤ, (rule q).1.1 (j + k) = shifted.1.1 j + z) ∧
-          ∀ t : ℝ, (rule q).1.2 (t + k) = shifted.1.2 t + i
+          (∀ j : ℤ, (rule q).val.1 (j + k) = shifted.val.1 j + z) ∧
+          ∀ t : ℝ, (rule q).val.2 (t + k) = shifted.val.2 t + i
   finite_period_mean : ∀ i : ℤ,
     letI := U.sampleMeasurable
     Integrable (fun q => roadPeriodCost q.1 (rule q) i) (P.prod (Measure.infinitePi U.law))

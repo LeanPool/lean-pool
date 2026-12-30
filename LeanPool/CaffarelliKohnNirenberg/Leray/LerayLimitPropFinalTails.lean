@@ -175,16 +175,16 @@ theorem lerayLimit_regularised_spatialTails_with_limit
     (hlocal : ∀ t : Set.Ioi (0 : ℝ), ∀ C : Set Vec3, IsCompact C →
       C ⊆ (Set.univ : Set Vec3) →
       ∃ hs : ∀ k, MemLp
-        (fun x : Vec3 => (WithLp.toLp 2 (G (σ k) (x, t.1)) : L2Vec3))
+        (fun x : Vec3 => (WithLp.toLp 2 (G (σ k) (x, t.val)) : L2Vec3))
         2 (volume.restrict C),
       ∃ hl : MemLp
-        (fun x : Vec3 => (WithLp.toLp 2 (v (x, t.1)) : L2Vec3))
+        (fun x : Vec3 => (WithLp.toLp 2 (v (x, t.val)) : L2Vec3))
         2 (volume.restrict C),
       ∀ w : Lp L2Vec3 2 (volume.restrict C),
         Tendsto (fun k => inner ℝ ((hs k).toLp
-          (fun x => (WithLp.toLp 2 (G (σ k) (x, t.1)) : L2Vec3))) w)
+          (fun x => (WithLp.toLp 2 (G (σ k) (x, t.val)) : L2Vec3))) w)
           atTop (nhds (inner ℝ (hl.toLp
-            (fun x => (WithLp.toLp 2 (v (x, t.1)) : L2Vec3))) w))) :
+            (fun x => (WithLp.toLp 2 (v (x, t.val)) : L2Vec3))) w))) :
     ∃ S : ℕ → ℝ≥0∞, Tendsto S atTop (𝓝 0) ∧
       (∀ (m n : ℕ) (t : ℝ), t ∈ Ioo 0 T →
         (∫⁻ x in {x : Vec3 | 2 * ((m : ℝ) + 1) < vec3EuclideanNorm x},

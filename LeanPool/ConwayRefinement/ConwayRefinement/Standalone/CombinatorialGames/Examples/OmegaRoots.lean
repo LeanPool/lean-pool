@@ -29,7 +29,7 @@ def monomial (x : Surreal.{u}) (hx : 0 ≤ x) : Oz.OmnificInteger.{u} :=
 def omega : Oz.OmnificInteger.{u} := monomial 1 zero_le_one
 
 /-- The normal form of `omega` is the coefficient-one monomial at exponent `1`. -/
-theorem coe_omega : omega.1 = SurrealHahnSeries.single 1 1 := (rfl)
+theorem coe_omega : omega.val = SurrealHahnSeries.single 1 1 := (rfl)
 
 /-- The Conway monomial `ω^(1/n)`. -/
 def nthRoot (n : ℕ) : Oz.OmnificInteger.{u} :=
@@ -37,7 +37,7 @@ def nthRoot (n : ℕ) : Oz.OmnificInteger.{u} :=
 
 /-- The normal form of `nthRoot n` is the coefficient-one monomial at exponent `1/n`. -/
 theorem coe_nthRoot (n : ℕ) :
-    (nthRoot.{u} n).1 = SurrealHahnSeries.single (n : Surreal)⁻¹ 1 := (rfl)
+    (nthRoot.{u} n).val = SurrealHahnSeries.single (n : Surreal)⁻¹ 1 := (rfl)
 
 /-- The omnific integer `ω` has a nonunit `n`th root for every positive integer `n`. -/
 abbrev OmegaHasRootsOfEveryPositiveOrder : Prop :=

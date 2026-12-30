@@ -36,17 +36,17 @@ with the same weight for every class. The within-class moments factor. -/
 theorem amp_lintegral_exp_colored {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {n b : ℕ} (hb : 0 < b) (color : Fin n → Fin b)
     (f : Fin n → Ω → ℝ) (hf : ∀ i, Measurable (f i))
-    (hind : ∀ r : Fin b, iIndepFun (fun i : {i // color i = r} => f i.1) P)
+    (hind : ∀ r : Fin b, iIndepFun (fun i : {i // color i = r} => f i.val) P)
     (hmom : ∀ i, ∫⁻ ω, ENNReal.ofReal (Real.exp ((b : ℝ) * f i ω)) ∂P ≤ 2) :
     ∫⁻ ω, ENNReal.ofReal (Real.exp (∑ i, f i ω)) ∂P ≤ (2 : ℝ≥0∞) ^ n := by
   classical
   have hb' : (0 : ℝ) < b := by exact_mod_cast hb
-  let g (r : Fin b) (ω : Ω) : ℝ := ∑ i : {i // color i = r}, (b : ℝ) * f i.1 ω
+  let g (r : Fin b) (ω : Ω) : ℝ := ∑ i : {i // color i = r}, (b : ℝ) * f i.val ω
   have hg (r : Fin b) : Measurable (fun ω => ENNReal.ofReal (Real.exp (g r ω))) :=
-    (Finset.measurable_fun_sum _ fun i _ => (hf i.1).const_mul _).exp.ennreal_ofReal
+    (Finset.measurable_fun_sum _ fun i _ => (hf i.val).const_mul _).exp.ennreal_ofReal
   have hgm (r : Fin b) : ∫⁻ ω, ENNReal.ofReal (Real.exp (g r ω)) ∂P ≤ (2 : ℝ≥0∞) ^ n := by
-    let h (i : {i // color i = r}) (ω : Ω) := ENNReal.ofReal (Real.exp ((b : ℝ) * f i.1 ω))
-    have hhm : ∀ i, Measurable (h i) := fun i => ((hf i.1).const_mul _).exp.ennreal_ofReal
+    let h (i : {i // color i = r}) (ω : Ω) := ENNReal.ofReal (Real.exp ((b : ℝ) * f i.val ω))
+    have hhm : ∀ i, Measurable (h i) := fun i => ((hf i.val).const_mul _).exp.ennreal_ofReal
     have hhi : iIndepFun h P := (hind r).comp
       (fun _ x => ENNReal.ofReal (Real.exp ((b : ℝ) * x)))
       (fun _ => (measurable_id.const_mul _).exp.ennreal_ofReal)
@@ -55,7 +55,7 @@ theorem amp_lintegral_exp_colored {Ω : Type*} [MeasurableSpace Ω] {P : Measure
     rw [lintegral_prod_eq_prod_lintegral_of_indepFun _ _ hhi hhm]
     calc
       _ ≤ ∏ _i : {i // color i = r}, (2 : ℝ≥0∞) :=
-        Finset.prod_le_prod fun i _ => hmom i.1
+        Finset.prod_le_prod fun i _ => hmom i.val
       _ ≤ _ := by
         rw [Finset.prod_const, Finset.card_univ]
         have hc : Fintype.card {i // color i = r} ≤ n := by

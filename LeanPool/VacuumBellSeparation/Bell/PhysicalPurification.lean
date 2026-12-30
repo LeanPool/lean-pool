@@ -67,7 +67,7 @@ theorem amplifiedPhysicalWeyl_mul (x y : Fin n × Fin 2 → ℝ) :
   have h := congrArg (fun A : MultiModeOscillatorSpace n →L[ℂ] MultiModeOscillatorSpace n =>
     A (u i)) (physicalOscillatorWeyl_mul x y)
   simpa only [mul_apply_eq_comp, smul_apply,
-    hilbertAmplification_apply, lp.coeFn_smul, Pi.smul_apply] using h
+    hilbertAmplification_apply, FunLike.coe_smul, Pi.smul_apply] using h
 
 theorem amplifiedPhysicalWeyl_star (x : Fin n × Fin 2 → ℝ) :
     star (hilbertAmplification (operatorEigenIndex ρ) (physicalOscillatorWeyl x)) =

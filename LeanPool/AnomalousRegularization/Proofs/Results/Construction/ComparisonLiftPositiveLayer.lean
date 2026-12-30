@@ -466,7 +466,7 @@ theorem successor_generated (α s : ℝ) (_hα₀ : 0 < α) (_hα₁ : α < 1 / 
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
       (∀ v' u' (γ' : G'.fam.Γ v' u') (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-        ∃ e : (p : OddSlot) → Gen .ctx G'.level p.1, G'.IsExprFor v' u' γ' d I c e) ∧
+        ∃ e : (p : OddSlot) → Gen .ctx G'.level p.val, G'.IsExprFor v' u' γ' d I c e) ∧
       G'.IsSlotTransverse := by
   refine ⟨128, le_refl _, fun Λ hΛ => ⟨1, one_pos, ?_⟩⟩
   intro _ _ _ _ _ _ bw hbw _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ p _ _ _ _ _ _ _ _ _ _ _ _ _ _

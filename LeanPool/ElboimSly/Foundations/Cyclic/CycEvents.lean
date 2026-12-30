@@ -29,7 +29,7 @@ namespace ElboimSly.Cyclic
 variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 
 theorem measurableSet_good_and {P : Measure (RingSpace d β) → Prop}
-    (h : MeasurableSet {ν : GoodSet d β | P ν.1}) :
+    (h : MeasurableSet {ν : GoodSet d β | P ν.val}) :
     MeasurableSet {ν : Measure (RingSpace d β) | Good ν ∧ P ν} := by
   obtain ⟨U, hU, hUe⟩ := (MeasurableSpace.measurableSet_comap).1 h
   have : {ν : Measure (RingSpace d β) | Good ν ∧ P ν} = {ν | Good ν} ∩ U := by
@@ -42,22 +42,23 @@ theorem measurableSet_good_and {P : Measure (RingSpace d β) → Prop}
   exact measurableSet_good.inter hU
 
 theorem measurable_interchangePi (s : ℝ≥0) :
-    Measurable (fun p : GoodSet d β × (Fin d → ℤ) => interchangePi p.1.1 s p.2) := by
+    Measurable (fun p : GoodSet d β × (Fin d → ℤ) => interchangePi p.1.val s p.2) := by
   refine measurable_from_prod_countable_left fun x => ?_
-  have e : (fun p : GoodSet d β => interchangePi p.1 s x) = fun p => fwdTraj p.2 x 0 (s : ℝ) :=
-    funext fun p => interchangePi_eq p.2 s x
-  change Measurable (fun p : GoodSet d β => interchangePi p.1 s x)
+  have e : (fun p : GoodSet d β => interchangePi p.val s x) =
+      fun p => fwdTraj p.property x 0 (s : ℝ) :=
+    funext fun p => interchangePi_eq p.property s x
+  change Measurable (fun p : GoodSet d β => interchangePi p.val s x)
   rw [e]
   exact (measurable_fwdTraj (β := β) x).comp
     (measurable_id.prodMk (measurable_const.prodMk measurable_const))
 
 theorem measurable_interchangePi_iterate (s : ℝ≥0) (k : ℕ) (x : Fin d → ℤ) :
-    Measurable (fun ν : GoodSet d β => (interchangePi ν.1 s)^[k] x) := by
+    Measurable (fun ν : GoodSet d β => (interchangePi ν.val s)^[k] x) := by
   induction k with
   | zero => exact measurable_const
   | succ k ih =>
-    have : (fun ν : GoodSet d β => (interchangePi ν.1 s)^[k + 1] x) =
-        fun ν => interchangePi ν.1 s ((interchangePi ν.1 s)^[k] x) :=
+    have : (fun ν : GoodSet d β => (interchangePi ν.val s)^[k + 1] x) =
+        fun ν => interchangePi ν.val s ((interchangePi ν.val s)^[k] x) :=
       funext fun ν => Function.iterate_succ_apply' _ _ _
     rw [this]
     exact (measurable_interchangePi s).comp (measurable_id.prodMk ih)
@@ -68,9 +69,9 @@ theorem measurableSet_finZeroEvent : MeasurableSet (finZeroEvent d β) := by
       (interchangePi ν (betaNN β))^[k] 0 = 0} := rfl
   rw [this]
   refine measurableSet_good_and ?_
-  have : {ν : GoodSet d β | ∃ k : ℕ, 1 ≤ k ∧ (interchangePi ν.1 (betaNN β))^[k] 0 = 0} =
+  have : {ν : GoodSet d β | ∃ k : ℕ, 1 ≤ k ∧ (interchangePi ν.val (betaNN β))^[k] 0 = 0} =
       ⋃ k : ℕ, ({_ν : GoodSet d β | 1 ≤ k} ∩
-        {ν | (interchangePi ν.1 (betaNN β))^[k] 0 = 0}) := by
+        {ν | (interchangePi ν.val (betaNN β))^[k] 0 = 0}) := by
     ext ν; simp
   rw [this]
   exact MeasurableSet.iUnion fun k => (MeasurableSet.const _).inter
@@ -83,9 +84,9 @@ theorem measurableSet_infEvent : MeasurableSet (infEvent d β) := by
   rw [this]
   refine measurableSet_good_and ?_
   have : {ν : GoodSet d β | ∃ x : Fin d → ℤ, ∀ k : ℕ, 1 ≤ k →
-      (interchangePi ν.1 (betaNN β))^[k] x ≠ x} =
+      (interchangePi ν.val (betaNN β))^[k] x ≠ x} =
       ⋃ x : Fin d → ℤ, ⋂ k : ℕ, ({_ν : GoodSet d β | k = 0} ∪
-        {ν | (interchangePi ν.1 (betaNN β))^[k] x = x}ᶜ) := by
+        {ν | (interchangePi ν.val (betaNN β))^[k] x = x}ᶜ) := by
     ext ν
     simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_iInter, Set.mem_union, Set.mem_compl_iff]
     refine exists_congr fun x => forall_congr' fun k => ?_
@@ -103,9 +104,9 @@ theorem measurableSet_infEvent : MeasurableSet (infEvent d β) := by
 
 /-- `W^ν_{u,q}(s)` for `s ≥ 0` is a measurable function of the good configuration. -/
 theorem measurable_cycWalk (u : Fin d → ℤ) (q : ℝ) {s : ℝ} (hs : 0 ≤ s) :
-    Measurable (fun ν : GoodSet d β => cycWalk ν.1 u q s) := by
-  have e : (fun ν : GoodSet d β => cycWalk ν.1 u q s) = fun ν => fwdTraj ν.2 u q (q + s) :=
-    funext fun ν => cycWalk_of_nonneg ν.2 u q hs
+    Measurable (fun ν : GoodSet d β => cycWalk ν.val u q s) := by
+  have e : (fun ν : GoodSet d β => cycWalk ν.val u q s) = fun ν => fwdTraj ν.property u q (q + s) :=
+    funext fun ν => cycWalk_of_nonneg ν.property u q hs
   rw [e]
   exact (measurable_fwdTraj (β := β) u).comp
     (measurable_id.prodMk (measurable_const.prodMk measurable_const))
@@ -151,9 +152,9 @@ theorem measurableSet_cycTreg_le (t : ℝ) :
   rw [this]
   refine measurableSet_good_and ?_
   have : {ν : GoodSet d β | ∃ n : ℕ, 1 ≤ n ∧ (n : ℝ) * β ≤ t ∧
-      cycWalk ν.1 0 0 ((n : ℝ) * β) = 0} =
+      cycWalk ν.val 0 0 ((n : ℝ) * β) = 0} =
       ⋃ n : ℕ, ({_ν : GoodSet d β | 1 ≤ n ∧ (n : ℝ) * β ≤ t} ∩
-        {ν | cycWalk ν.1 0 0 ((n : ℝ) * β) = 0}) := by
+        {ν | cycWalk ν.val 0 0 ((n : ℝ) * β) = 0}) := by
     ext ν; simp [and_assoc]
   rw [this]
   refine MeasurableSet.iUnion fun n => (MeasurableSet.const _).inter ?_
@@ -164,9 +165,9 @@ theorem measurableSet_cycClosesBy (u : Fin d → ℤ) (q t' : ℝ) :
     MeasurableSet {ν : Measure (RingSpace d β) | Good ν ∧ cycClosesBy ν u q t'} := by
   have hβ : 0 < β := Fact.out
   refine measurableSet_good_and ?_
-  have : {ν : GoodSet d β | cycClosesBy ν.1 u q t'} =
+  have : {ν : GoodSet d β | cycClosesBy ν.val u q t'} =
       ⋃ n : ℕ, ({_ν : GoodSet d β | 1 ≤ n ∧ (n : ℝ) * β ≤ t'} ∩
-        {ν | cycWalk ν.1 u q ((n : ℝ) * β) = u}) := by
+        {ν | cycWalk ν.val u q ((n : ℝ) * β) = u}) := by
     ext ν; simp [cycClosesBy, and_assoc]
   rw [this]
   refine MeasurableSet.iUnion fun n => (MeasurableSet.const _).inter ?_

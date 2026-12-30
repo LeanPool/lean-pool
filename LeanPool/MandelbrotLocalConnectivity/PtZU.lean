@@ -56,16 +56,17 @@ theorem holes {O : Set ℂ} (hO : IsOpen O) (hc : IsPreconnected O) {I : Set ℕ
     simp only [mem_ofPred_eq, Set.mem_sdiff, mem_iUnion, not_exists]
     exact
       and_congr_right fun _ =>
-        ⟨fun h j => h _ (e.symm j).2, fun h i hi => by simpa using h (e ⟨i, hi⟩)⟩
+        ⟨fun h j => h _ (e.symm j).property, fun h i hi => by simpa using h (e ⟨i, hi⟩)⟩
   refine ⟨?_, ?_, ?_⟩
   · rw [eq];
-    exact hO.sdiff (isClosed_iUnion_of_finite fun j => (h1 _ (e.symm j).2).1.isClosed)
+    exact hO.sdiff (isClosed_iUnion_of_finite fun j => (h1 _ (e.symm j).property).1.isClosed)
   · rw [eq]
     refine
       conn_sdiffs hO hc (fun j => ?_) fun i j hij =>
-        h2 _ (e.symm i).2 _ (e.symm j).2 fun h => hij (e.symm.injective (Subtype.ext h))
-    obtain ⟨a1, a2, a3, a4⟩ := h1 _ (e.symm j).2
-    exact ⟨a1, a2, a3, a4, hs _ (e.symm j).2⟩
+        h2 _ (e.symm i).property _ (e.symm j).property fun h => hij (e.symm.injective
+            (Subtype.ext h))
+    obtain ⟨a1, a2, a3, a4⟩ := h1 _ (e.symm j).property
+    exact ⟨a1, a2, a3, a4, hs _ (e.symm j).property⟩
   · obtain ⟨i, hi⟩ := hne
     exact (h1 i hi).2.2.2.mono fun z hz h => h.2 i hi hz
 

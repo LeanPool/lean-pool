@@ -48,13 +48,13 @@ structure P3776T1SectorMaps {ι : Type} (P : PeriodicTileCore ι)
   /-- The continuous map from each parameter simplex into its three incident tiles. -/
   faceMap : P.plane.Face → C(StandardSimplex (Fin 3), Real × Real)
   support : ∀ f s, ∃ i : Fin 3,
-    0 < s.1 i ∧ faceMap f s ∈ TileRealization (P.tile (P.plane.faceVertex f i))
+    0 < s.val i ∧ faceMap f s ∈ TileRealization (P.tile (P.plane.faceVertex f i))
   vertex : ∀ f i (s : StandardSimplex (Fin 3)),
-    (∀ j, s.1 j = if j = i then 1 else 0) →
+    (∀ j, s.val j = if j = i then 1 else 0) →
       faceMap f s = H.center (P.plane.faceVertex f i)
   edge : ∀ f (i j : Fin 3), i ≠ j → ∀ r : Set.Icc (0 : Real) 1,
     ∀ s : StandardSimplex (Fin 3),
-    (∀ k, s.1 k = if k = i then (r : Real) else if k = j then 1 - (r : Real) else 0) →
+    (∀ k, s.val k = if k = i then (r : Real) else if k = j then 1 - (r : Real) else 0) →
       faceMap f s =
         if (r : Real) ≤ 1 / 2 then
           H.homotopy (P.plane.faceVertex f j) (2 * (r : Real))

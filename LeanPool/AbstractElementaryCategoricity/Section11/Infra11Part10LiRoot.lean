@@ -123,16 +123,16 @@ theorem infra_11_10_li_root (K : AbstractElementaryClass.{u})
     exact hr
   have hm : ∀ s (hs : s ∈ restrictFamily ι0 L), ∃ e : CV s hs ≃ CU s hs,
       ∀ j : {j // lab j = s.map ι0.toEmbedding},
-        (e ⟨castCarrier (Y := Gb.G V) j.2 (mV j.1), mem_cast (Y := V)
-          (fun t ht => (Gb.G V).piece t ht \ gV.onVertex t '' (Gb.G X).piece t ht) j.2 _ hs _
-          (memC gV mV hfV j.1)⟩ : ((R U).vertex s).carrier) = castCarrier (Y :=
-            Gb.G U) j.2 (mU j.1) := by
+        (e ⟨castCarrier (Y := Gb.G V) j.property (mV j.val), mem_cast (Y := V)
+          (fun t ht => (Gb.G V).piece t ht \ gV.onVertex t '' (Gb.G X).piece t ht) j.property _ hs _
+          (memC gV mV hfV j.val)⟩ : ((R U).vertex s).carrier) = castCarrier (Y :=
+            Gb.G U) j.property (mU j.val) := by
     intro s hs
     refine infra_11_10_li_match hinf _ _ (hcardC gV hrV s hs) (hcardC gU hrU s hs)
-      ((mk_subtype_le _).trans_lt hι) (fun j => castCarrier (Y := Gb.G V) j.2 (mV j.1))
-      (fun j => castCarrier (Y := Gb.G U) j.2 (mU j.1)) _ (fun j => mem_cast (Y := U)
-          (fun t ht => (Gb.G U).piece t ht \ gU.onVertex t '' (Gb.G X).piece t ht) j.2 _ hs _
-          (memC gU mU hfU j.1)) ?_ ?_
+      ((mk_subtype_le _).trans_lt hι) (fun j => castCarrier (Y := Gb.G V) j.property (mV j.val))
+      (fun j => castCarrier (Y := Gb.G U) j.property (mU j.val)) _ (fun j => mem_cast (Y := U)
+          (fun t ht => (Gb.G U).piece t ht \ gU.onVertex t '' (Gb.G X).piece t ht) j.property _ hs _
+          (memC gU mU hfU j.val)) ?_ ?_
     · intro j k hjk
       apply Subtype.ext
       apply hfV.2

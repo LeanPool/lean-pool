@@ -67,7 +67,7 @@ theorem pkappaInner_smul_left
     rw [Finsupp.sum, Finsupp.sum, Finsupp.support_smul_eq hc, Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro alpha halpha
-    simp [Finsupp.smul_apply, mul_assoc]
+    simp [smul_apply, mul_assoc]
 
 theorem exists_phase_positivePhaseGauge
     {d : Nat} {kappa : MultiIndex d} (F Q : Pkappa d kappa) :
@@ -334,7 +334,7 @@ theorem realGaugeLocalStability
                 ‖(Submodule.subtypeₗᵢ S f0 : L2Tensor d) z‖)
             2 (gammaD d) := by
     intro g hg
-    rcases g.2 with ⟨G, hG⟩
+    rcases g.property with ⟨G, hG⟩
     have hinner_val :
         inner ℂ (evalPkappaL2 kappa G) (evalPkappaL2 kappa F) = 0 := by
       change inner ℂ (g : L2Tensor d) (f0 : L2Tensor d) = 0 at hg

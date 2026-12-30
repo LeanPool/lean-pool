@@ -77,9 +77,9 @@ lemma Cov.exists_injOn {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {u : �
     (hX : q u ∈ X) :
     ∃ V, IsOpen V ∧ u ∈ V ∧ V ⊆ U ∧ InjOn q V := by
   obtain ⟨e, he, hq⟩ := h.cover.isLocalHomeomorphOn ⟨u, hu⟩ hX
-  refine ⟨Subtype.val '' e.source, h.isOpen.isOpenMap_subtype_val _ e.open_source, ⟨_, he, rfl⟩,
+  refine ⟨Subtype.val '' e.source, h.isOpen.isOpenMap_subtypeVal _ e.open_source, ⟨_, he, rfl⟩,
       ?_, ?_⟩
-  · rintro _ ⟨x, -, rfl⟩; exact x.2
+  · rintro _ ⟨x, -, rfl⟩; exact x.property
   · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
     have : e x = e y := by rw [← hq]; exact hxy
     rw [e.injOn hx hy this]
@@ -103,11 +103,11 @@ lemma Cov.homotopy {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {A : Type*}
     (hf₀.subtype_mk _).subtype_mk _⟩
   have H0 : ∀ a, H' (0, a) = X.restrictPreimage (U.domRestrict q) (f' a) := fun a => Subtype.ext
       (h0 a)
-  have hl : ∀ x, q ((cov.liftHomotopy H' f' H0 x).1.1) = H x := fun x =>
+  have hl : ∀ x, q ((cov.liftHomotopy H' f' H0 x).val.val) = H x := fun x =>
     congrArg Subtype.val (congrFun (cov.liftHomotopy_lifts H' f' H0) x)
   have hz : ∀ a, (cov.liftHomotopy H' f' H0 (0, a)) = f' a := cov.liftHomotopy_zero H' f' H0
-  refine ⟨fun x => (cov.liftHomotopy H' f' H0 x).1.1, by fun_prop, fun x => (cov.liftHomotopy H'
-      f' H0 x).1.2,
+  refine ⟨fun x => (cov.liftHomotopy H' f' H0 x).val.val, by fun_prop, fun x => (cov.liftHomotopy H'
+      f' H0 x).val.property,
     hl, fun a => by simp only [hz]; rfl, fun a ha t => ?_⟩
   have h2 : (fun t : I => cov.liftHomotopy H' f' H0 (t, a)) = fun _ => f' a := by
     refine cov.eq_of_comp_eq (by fun_prop) continuous_const ?_ 0 (hz a)
@@ -128,7 +128,7 @@ theorem Cov.lift {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {Ω : Set ℂ
     (hqb : q b = f z₀) :
     ∃ F : ℂ → ℂ, DifferentiableOn ℂ F Ω ∧ MapsTo F Ω U ∧ (∀ z ∈ Ω, q (F z) = f z) ∧ F z₀ = b := by
   have hmem : ∀ x : I × Ω, z₀ + ((x.1 : ℝ) : ℂ) * (x.2 - z₀) ∈ Ω := fun x => by
-    have := hc hz₀ x.2.2 (sub_nonneg.2 x.1.2.2) x.1.2.1 (by ring)
+    have := hc hz₀ x.2.property (sub_nonneg.2 x.1.property.2) x.1.property.1 (by ring)
     convert this using 1
     simp only [Complex.real_smul]; push_cast; ring
   obtain ⟨K, hK, hKU, hqK, -, hKc⟩ := h.homotopy (A := Ω)
@@ -140,7 +140,7 @@ theorem Cov.lift {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {Ω : Set ℂ
   have hF : ∀ z (hz : z ∈ Ω), F z = K (1, ⟨z, hz⟩) := fun z hz => dite_eq_left hz
   have hFc : ContinuousOn F Ω := by
     rw [continuousOn_iff_continuous_domRestrict]
-    have : Ω.domRestrict F = fun z => K (1, z) := funext fun z => hF z z.2
+    have : Ω.domRestrict F = fun z => K (1, z) := funext fun z => hF z z.property
     rw [this]; fun_prop
   have hFq : ∀ z ∈ Ω, q (F z) = f z := fun z hz => by rw [hF z hz, hqK]; simp
   have hFU : MapsTo F Ω U := fun z hz => by rw [hF z hz]; exact hKU _
@@ -192,11 +192,11 @@ theorem Cov.lift_puncture {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {a :
     rw [← h5, h1]; exact hfX z h4 hz
   let A : Set ℂ := ball 0 R \ {0}
   let s : I × A → ℝ := fun x => (1 - x.1) * min 1 (ε / ‖(x.2 : ℂ)‖) + x.1
-  have hA : ∀ x : A, 0 < ‖(x : ℂ)‖ := fun x => norm_pos_iff.2 x.2.2
+  have hA : ∀ x : A, 0 < ‖(x : ℂ)‖ := fun x => norm_pos_iff.2 x.property.2
   have hs1 : ∀ x, 0 < s x ∧ s x ≤ 1 := fun x => by
     have h1 : 0 < min 1 (ε / ‖(x.2 : ℂ)‖) := lt_min one_pos (div_pos hε (hA _))
     have h2 : min 1 (ε / ‖(x.2 : ℂ)‖) ≤ 1 := min_le_left _ _
-    have h3 := x.1.2.1; have h4 := x.1.2.2
+    have h3 := x.1.property.1; have h4 := x.1.property.2
     simp only [s]
     constructor
     · rcases h3.eq_or_lt with h5 | h5
@@ -211,12 +211,12 @@ theorem Cov.lift_puncture {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {a :
       fun x => by
     have h1 := hs1 x
     constructor
-    · have h2 : ‖(x.2 : ℂ)‖ < R := by simpa using x.2.2.1
+    · have h2 : ‖(x.2 : ℂ)‖ < R := by simpa using x.2.property.1
       rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_real,
           Real.norm_of_nonneg h1.1.le]
       nlinarith [hA x.2]
     · simp only [ne_eq, add_eq_left, mul_eq_zero, Complex.ofReal_eq_zero, not_or]
-      exact ⟨h1.1.ne', x.2.2.2⟩
+      exact ⟨h1.1.ne', x.2.property.2⟩
   have hs0 : ∀ a : A, ‖(s (0, a) : ℂ) * a‖ ≤ ε := fun a => by
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (hs1 _).1.le]
     simp only [s, Icc.coe_zero, sub_zero, one_mul, add_zero]
@@ -260,8 +260,8 @@ theorem Cov.lift_puncture {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {a :
       (fun s hs => hFq s hs.1) fun s hs => ?_
     · rw [continuousOn_iff_continuous_domRestrict]
       have : (ball z₀ R \ {z₀}).domRestrict F = fun z : ↥(ball z₀ R \ {z₀}) =>
-          K (1, ⟨(z : ℂ) - z₀, hAm z z.2.1 z.2.2⟩) :=
-        funext fun z => hF z (hAm z z.2.1 z.2.2)
+          K (1, ⟨(z : ℂ) - z₀, hAm z z.property.1 z.property.2⟩) :=
+        funext fun z => hF z (hAm z z.property.1 z.property.2)
       rw [this]
       refine hK.comp (continuous_const.prodMk (Continuous.subtype_mk (by fun_prop) _))
     · have h1 : q (F s) ∈ X := by rw [hFq s hs.1]; exact hfX s hs.1 hs.2
@@ -642,13 +642,14 @@ lemma cuspChart_id : CuspChart ({0} ∪ (ball (0 : ℂ) 1)ᶜ) 0 id := by
   refine ⟨differentiableOn_id, rfl, by simp, fun t ht h0 => by simpa [h0] using ht, ?_⟩
   rw [hc]
   have hO' : IsOpen ((ball (0 : ℂ) 1 \ {0}).domRestrict id ⁻¹' (ball (0 : ℂ) 1 \ {0})) :=
-    hO.preimage continuous_subtype_val
+    hO.preimage continuous_subtypeVal
   refine IsCoveringMapOn.of_isCoveringMap_restrictPreimage _ hO hO' ?_
   have : IsCoveringMap (fun x : (((ball (0 : ℂ) 1 \ {0}).domRestrict id) ⁻¹' (ball (0 : ℂ)
-      1 \ {0})) => x.1) := by
+      1 \ {0})) => x.val) := by
     let ψ : (((ball (0 : ℂ) 1 \ {0}).domRestrict id) ⁻¹' (ball (0 : ℂ) 1 \ {0})) ≃ₜ (ball (0 : ℂ)
         1 \ {0} : Set ℂ) :=
-      ⟨⟨fun x => x.1, fun x => ⟨x, x.2⟩, fun _ => rfl, fun _ => rfl⟩, by fun_prop, by fun_prop⟩
+      ⟨⟨fun x => x.val, fun x => ⟨x, x.property⟩, fun _ => rfl, fun _ => rfl⟩, by fun_prop,
+          by fun_prop⟩
     exact (IsCoveringMap.comp_homeomorph_iff (f := id) ψ).2 isCov_id
   exact this
 
@@ -1367,7 +1368,7 @@ lemma GoodY.two_lt {Y : ℝ} (h : GoodY Y) : 2 < Y := by
   by_contra hc
   have h1 : Real.exp (-2) ≤ Real.exp (-Y) := Real.exp_le_exp.2 (by linarith [not_lt.1 hc])
   have h2 : Real.exp (-2) = (Real.exp 1 ^ 2)⁻¹ := by
-    rw [← Real.exp_nat_mul, ← Real.exp_neg]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_neg]; norm_num
   have h3 : Real.exp 1 ^ 2 < 8 := by nlinarith [Real.exp_one_lt_d9, Real.exp_pos 1]
   have h4 : (1 : ℝ) / 8 < (Real.exp 1 ^ 2)⁻¹ := by
     rw [one_div]; exact inv_strictAnti₀ (by positivity) h3
@@ -1811,7 +1812,7 @@ lemma exists_inv_mul_exp {g : ℂ → ℂ} {ρ G κ η : ℝ} (hρ : 0 < ρ) (hg
       refine ⟨by rw [← NNReal.coe_lt_coe]; norm_num, LipschitzWith.of_dist_le_mul fun t s => ?_⟩
       rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm]
       simp only [MapsTo.val_restrict_apply]
-      have ht := hsub t.2; have hs := hsub s.2
+      have ht := hsub t.property; have hs := hsub s.property
       have h2 := lipschitz_of_deriv hg (fun t ht => (hb t ht).2) ht hs
       have h3 : ‖g t - g s‖ ≤ 1 := by
         have := norm_sub_le (g t - κ) (g s - κ)
@@ -4013,7 +4014,7 @@ theorem Univ.unfold (h : Univ X P) (hX : IsOpen X) (hs : ∀ x ∈ X, ∃ z ∈ 
       (ball 0 1) ∧
       (∀ z ∈ ball (0 : ℂ) 1, P (γ z) = P z) ∧ γ w = 0 ∧ InjOn γ (ball 0 1) ∧
       ∀ x ∈ ball (0 : ℂ) 1, ∀ y ∈ ball (0 : ℂ) 1, pd (γ x) (γ y) = pd x y := fun w =>
-    h.deck w.2.1 h00 (by rw [h0, w.2.2])
+    h.deck w.property.1 h00 (by rw [h0, w.property.2])
   choose γ g1 g2 g3 g4 g5 g6 using hdeck
   have hdγ : ∀ w, ∀ z ∈ ball (0 : ℂ) 1, DifferentiableAt ℂ (γ w) z := fun w z hz =>
     (g1 w).differentiableAt (isOpen_ball.mem_nhds hz)
@@ -4054,7 +4055,7 @@ theorem Univ.unfold (h : Univ X P) (hX : IsOpen X) (hs : ∀ x ∈ X, ∃ z ∈ 
         rw [lintegral_image_holo (hSm n) (fun z hz => hdγ w z (hSb n hz)) ((g5 w).mono (hSb n))]
         refine setLIntegral_congr_fun (hSm n) fun z hz => ?_
         have hzb := hSb n hz
-        have e1 := g6 w w w.2.1 z hzb
+        have e1 := g6 w w w.property.1 z hzb
         rw [g4, pd_zero] at e1
         rw [e1, ← hiso w z hzb]; ring
     _ = ∑' q : ℕ × fib P v, ∫⁻ z in γ q.2 '' S q.1, k ‖z‖ * dsq z := (_root_.tsum_prod
@@ -4078,8 +4079,8 @@ theorem Univ.unfold (h : Univ X P) (hX : IsOpen X) (hs : ∀ x ∈ X, ∃ z ∈ 
           subst hzz
           have h5 := h.lift_unique (g1 w') (g1 w) (g2 w') (fun y hy => by rw [g3 w' y hy,
               g3 w y hy]) hzb heq
-          have h6 : γ w' w = 0 := by rw [h5 w.2.1, g4]
-          have h7 : (w : ℂ) = w' := g5 w' w.2.1 w'.2.1 (by rw [h6, g4])
+          have h6 : γ w' w = 0 := by rw [h5 w.property.1, g4]
+          have h7 : (w : ℂ) = w' := g5 w' w.property.1 w'.property.1 (by rw [h6, g4])
           exact hne (by rw [Subtype.ext h7])
     _ ≤ _ := lintegral_mono_set (iUnion_subset fun q => by
         rintro _ ⟨z, hz, rfl⟩; exact g2 _ (hSb _ hz))
@@ -4456,7 +4457,7 @@ theorem lemma_3_1_core (hU : Uniformization) (E : Finset ℂ) (hE : (E : Set ℂ
       refine (hP.log_ratio_le hXo hΩu hz hzv).trans (le_of_eq ?_)
       congr 1; ext w
       rw [hk]; simp only
-      rw [ite_eq_left (hzO w w.2)]
+      rw [ite_eq_left (hzO w w.property)]
     · rw [hH, indicator_of_notMem hzA]; exact zero_le
   refine le_trans (le_of_eq ?_) (hun.trans (radial_integral h0 h1))
   have h3 : ∀ x, H x * ENNReal.ofReal (lam X x ^ 2) = A.indicator (fun x =>
@@ -4815,16 +4816,12 @@ lemma spacing_b1 (hC : Cycle c n b) (hn : 2 ≤ n) {r' L : ℝ} (hr : Moduli n b
   nlinarith
 /-- The part of Proposition 2.6 before the limit, with a bound `L₀` on `L` that depends on `T`
 only. -/
-theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
-    ∃ L₀ : ℝ, 1 ≤ L₀ ∧ ∀ (c : ℂ) (n : ℕ) (b : ℕ → ℂ) (r' : ℝ), Cycle c n b → 2 ≤ n → Moduli n b r'
-        → ‖mult n b‖ ≤ 2 →
-      L₀ ≤ r' / ‖b 0‖ →
-      InjOn (fun z => z ^ 2 + c)^[n - 1] (ball (b 1) (T * ‖b 0‖ ^ 2)) ∧
-      HasDerivAt (fun z => z ^ 2 + c)^[n - 1] (mult n b / (2 * b 0)) (b 1) ∧
-      ∀ l, l + 2 ≤ n →
-        MapsTo (fun z => z ^ 2 + c)^[l] (ball (b 1) (T * ‖b 0‖ ^ 2))
-          (ball (b (l + 1)) (spacing (orb n b) (b (l + 1)) / 3)) ∧
-        Disjoint ((fun z => z ^ 2 + c)^[l] '' ball (b 1) (T * ‖b 0‖ ^ 2)) (ball 0 (T * ‖b 0‖)) := by
+theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) : ∃ L₀ : ℝ, 1 ≤ L₀ ∧ ∀ (c : ℂ)
+    (n : ℕ) (b : ℕ → ℂ) (r' : ℝ), Cycle c n b → 2 ≤ n → Moduli n b r' → ‖mult n b‖ ≤ 2 → L₀ ≤ r' /
+    ‖b 0‖ → InjOn (fun z => z ^ 2 + c)^[n - 1] (ball (b 1) (T * ‖b 0‖ ^ 2)) ∧ HasDerivAt (fun z =>
+    z ^ 2 + c)^[n - 1] (mult n b / (2 * b 0)) (b 1) ∧ ∀ l, l + 2 ≤ n → MapsTo (fun z => z ^ 2 +
+    c)^[l] (ball (b 1) (T * ‖b 0‖ ^ 2)) (ball (b (l + 1)) (spacing (orb n b) (b (l + 1)) / 3)) ∧
+    Disjoint ((fun z => z ^ 2 + c)^[l] '' ball (b 1) (T * ‖b 0‖ ^ 2)) (ball 0 (T * ‖b 0‖)) := by
   obtain ⟨C₂, hC2, H⟩ := lemma_2_4_b hU
   have hu := u₀_pos hU
   have hu1 := u₀_le hU
@@ -4833,8 +4830,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
   have hQ0 : 0 < Q := by positivity
   -- the choice of `L₀`
   have hev : ∀ᶠ L : ℝ in atTop, Q / L ≤ u₀ / 2 ∧ 8 * (Q / L) * (Real.log 2 + 3 * Real.log L + 3 *
-      C₂) ≤ 1 / 8 ∧
-      2 * T + 2 ≤ L := by
+      C₂) ≤ 1 / 8 ∧ 2 * T + 2 ≤ L := by
     have c1 : Tendsto (fun L : ℝ => Q / L) atTop (𝓝 0) := tendsto_const_nhds.div_atTop tendsto_id
     have c2 : Tendsto (fun L : ℝ => Real.log L / L) atTop (𝓝 0) :=
         Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero
@@ -4843,8 +4839,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
       have := ((c1.const_mul 8).mul_const (Real.log 2 + 3 * C₂)).add (c2.const_mul (24 * Q))
       simpa using this
     filter_upwards [c1.eventually_lt_const (half_pos hu), c3.eventually_lt_const (by norm_num : (0
-        : ℝ) < 1 / 8),
-      eventually_ge_atTop (2 * T + 2)] with L h1 h2 h3
+      : ℝ) < 1 / 8), eventually_ge_atTop (2 * T + 2)] with L h1 h2 h3
     refine ⟨h1.le, le_trans (le_of_eq ?_) h2.le, h3⟩
     ring
   obtain ⟨L₀, hL₀⟩ := eventually_atTop.1 hev
@@ -4869,8 +4864,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
   set κs : ℕ → ℝ := fun i => cost B (pre c (B ∪ {c})) (b i) with hκs
   set κ : ℕ → ℝ := fun i => cost B (B ∪ {c}) (b i) with hκ
   have s0 : ∀ i, 0 ≤ κs i ∧ 0 ≤ κ i := fun i => ⟨cost_nonneg hU hBf hBn (pre_finite c hAd.fin')
-      hAd.subset_pre (hAd.cycle i),
-    cost_nonneg hU hBf hBn hAd.fin' subset_union_left (hAd.cycle i)⟩
+    hAd.subset_pre (hAd.cycle i), cost_nonneg hU hBf hBn hAd.fin' subset_union_left (hAd.cycle i)⟩
   set K := Real.log 2 + Real.log L + 2 * C₂ with hK
   have hsS : ∀ m, m + 1 ≤ n → ∑ j ∈ Finset.range m, κs (1 + j) ≤ K := fun m hm => by
     have h1 : ∑ j ∈ Finset.range m, κs (1 + j) = ∑ i ∈ Finset.Ico 1 (m + 1), κs i := by
@@ -4922,8 +4916,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
     intro l hl
     refine chain hU hC hb hAd hpr' 1 hρ hρ1 hrc1 l (fun m hm => ?_) fun m hm => ?_
     · have h1 : κs (1 + m) ≤ K := (Finset.single_le_sum (f := fun j => κs (1 + j))
-        (fun j _ => (s0 _).1)
-        (Finset.self_mem_range_succ m)).trans (hsS (m + 1) (by omega))
+        (fun j _ => (s0 _).1) (Finset.self_mem_range_succ m)).trans (hsS (m + 1) (by omega))
       have h2 : κ (1 + m + 1) ≤ 2 * Real.log L + C₂ := (Finset.single_le_sum (f :=
           fun j => κ (1 + j + 1))
         (fun j _ => (s0 _).2) (Finset.self_mem_range_succ m)).trans (hsκ (m + 1) (by omega))
@@ -4933,8 +4926,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
       linarith
     · refine le_trans ?_ hrcρ
       change rc * Real.exp (∑ j ∈ Finset.range m, (κs (1 + j) - κ (1 + j + 1)) + A₁ ρ * ∑ j ∈
-          Finset.range m,
-        (κs (1 + j) + κ (1 + j + 1)) + (1 + A₁ ρ) * κs (1 + m)) ≤ _
+        Finset.range m, (κs (1 + j) + κ (1 + j + 1)) + (1 + A₁ ρ) * κs (1 + m)) ≤ _
       refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hrc0.le
       have h1 := hsS (m + 1) (by omega)
       rw [Finset.sum_range_succ] at h1
@@ -4995,9 +4987,8 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
     rw [hφ1 z (hsub hz)] at h1
     rw [hφ1 w (hsub hw)] at h2
     rw [h1, h2] at hzw
-    have h3 := HS.inj (hφm z hz) (hφm w hw)
-      ((hub _).1 (himg _ (by omega) ζ Er HS _ (hφm z hz)) (himg _ (by omega) ζ Er HS _ (hφm w hw))
-          hzw)
+    have h3 := HS.inj (hφm z hz) (hφm w hw) ((hub _).1 (himg _ (by omega) ζ Er HS _ (hφm z hz))
+      (himg _ (by omega) ζ Er HS _ (hφm w hw)) hzw)
     rw [← hφ1 z (hsub hz), h3, hφ1 w (hsub hw)]
   · have h1 := (hasDerivAt_iterate_cycle hC 1 (n - 1)).1
     refine h1.congr_deriv ?_

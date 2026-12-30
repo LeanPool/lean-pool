@@ -102,7 +102,7 @@ theorem exists_partner_of_label_eq_one (hX : PolytopeSet X)
   classical
   have := hX.finite_face
   have := Fintype.ofFinite {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}
-  set d : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} → ℤ := fun K ↦ edgeDefect X (K.1 : Set E)
+  set d : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} → ℤ := fun K ↦ edgeDefect X (K.val : Set E)
     with hd
   have hsum : ∑ K, d K = 1 := by
     have h := hX.two_mul_facetExcess_sub_degreeExcess h4 hw
@@ -110,7 +110,7 @@ theorem exists_partner_of_label_eq_one (hX : PolytopeSet X)
     rw [← h]
     norm_num
   have hnn : ∀ K, 0 ≤ d K := fun K ↦ by
-    obtain ⟨w', hww', hK⟩ := exists_isEdge_of_rank_eq_two hX hw K.2.1 K.2.2
+    obtain ⟨w', hww', hK⟩ := exists_isEdge_of_rank_eq_two hX hw K.property.1 K.property.2
     rw [hd]
     dsimp only
     rw [hK]
@@ -128,7 +128,7 @@ theorem exists_partner_of_label_eq_one (hX : PolytopeSet X)
     rw [Finset.sum_pair hK, hsum] at h
     have := hnn K
     omega
-  obtain ⟨p, hwp, hK₀p⟩ := exists_isEdge_of_rank_eq_two hX hw K₀.2.1 K₀.2.2
+  obtain ⟨p, hwp, hK₀p⟩ := exists_isEdge_of_rank_eq_two hX hw K₀.property.1 K₀.property.2
   refine ⟨p, hwp, ?_, fun w' hww' hw'p ↦ ?_⟩
   · have h : d K₀ = edgeDefect X (segment ℝ w p) := by rw [hd]; dsimp only; rw [hK₀p]
     omega
@@ -138,7 +138,7 @@ theorem exists_partner_of_label_eq_one (hX : PolytopeSet X)
         left_mem_segment ℝ w w'⟩
     have hKK₀ : K ≠ K₀ := fun h ↦ hw'p (eq_of_segment_eq hww' (by
       rw [← hK₀p]
-      exact congrArg (fun K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} ↦ (K.1 : Set E)) h))
+      exact congrArg (fun K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} ↦ (K.val : Set E)) h))
     exact hpair K hKK₀
 
 /-! ### Step 2: the apex facet -/
@@ -156,7 +156,7 @@ private theorem exists_vertexFigure_facets (hX : PolytopeSet X)
         ∀ w', IsEdge X w w' → ∃ y ∈ extremePoints ℝ Y,
           Nat.card {L : Face Y // L.rank = 2 ∧ y ∈ (L : Set E)} =
             Nat.card {G : Face X // G.rank = 4 ∧ segment ℝ w w' ⊆ (G : Set E)} ∧
-          ∀ G, w' ∈ (G.1 : Set E) ↔ y ∈ ((Φ G).1 : Set E) := by
+          ∀ G, w' ∈ (G.val : Set E) ↔ y ∈ ((Φ G).val : Set E) := by
   let top : Face X := ⟨X, IsFaceOf.self hX.convex⟩
   let vf : Face X := ⟨{w}, convex_singleton _, isExtreme_singleton.2 hw⟩
   have hwX : w ∈ X := extremePoints_subset hw
@@ -182,7 +182,7 @@ private theorem exists_vertexFigure_facets (hX : PolytopeSet X)
     have hYtopY : ((Ψ ⟨top, hvf, le_rfl⟩ : Face Y) : Set E) = Y := by
       refine subset_antisymm (Ψ _).isFaceOf.isExtreme.subset ?_
       let topY : Face Y := ⟨Y, IsFaceOf.self hY.convex⟩
-      have : Ψ.symm topY ≤ ⟨top, hvf, le_rfl⟩ := (Ψ.symm topY).2.2
+      have : Ψ.symm topY ≤ ⟨top, hvf, le_rfl⟩ := (Ψ.symm topY).property.2
       have h2 : topY ≤ Ψ ⟨top, hvf, le_rfl⟩ := by
         simpa using Ψ.monotone this
       exact h2
@@ -192,14 +192,14 @@ private theorem exists_vertexFigure_facets (hX : PolytopeSet X)
   let hcorr : ∀ k : ℕ, {K : Face X // K.rank = k + 1 ∧ w ∈ (K : Set E)} ≃
       {H : Face Y // H.rank = k} := fun k ↦
     let e₀ : {K : Face X // K.rank = k + 1 ∧ w ∈ (K : Set E)} ≃
-        {H : Set.Icc vf top // H.1.rank = k + 1} :=
-      { toFun := fun K ↦ ⟨toIcc K.1 K.2.2, K.2.1⟩
-        invFun := fun H ↦ ⟨H.1.1, H.2, H.1.2.1 rfl⟩
+        {H : Set.Icc vf top // H.val.rank = k + 1} :=
+      { toFun := fun K ↦ ⟨toIcc K.val K.property.2, K.property.1⟩
+        invFun := fun H ↦ ⟨H.val.val, H.property, H.val.property.1 rfl⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
     e₀.trans (Equiv.subtypeEquiv Ψ.toEquiv fun H ↦ by
       have := hrk H
-      change H.1.rank = k + 1 ↔ (Ψ H).rank = k
+      change H.val.rank = k + 1 ↔ (Ψ H).rank = k
       omega)
   refine ⟨Y, hY, hY3, ?_, hcorr 3, fun w' hww' ↦ ?_⟩
   · rw [← hY.natCard_rank_eq_one]
@@ -226,13 +226,14 @@ private theorem exists_vertexFigure_facets (hX : PolytopeSet X)
             rw [hvfrk]
             exact ⟨fun h ↦ ⟨h.1, h.2.1⟩, fun h ↦ ⟨h.1, h.2, K.isFaceOf.isExtreme.subset⟩⟩)
       _ = _ := (hX.natCard_facets_supset_edge_eq h4 hww').symm
-  · have hy : y ∈ ((Ψ (toIcc G.1 G.2.2) : Face Y) : Set E) ↔ Ψ e ≤ Ψ (toIcc G.1 G.2.2) := by
+  · have hy : y ∈ ((Ψ (toIcc G.val G.property.2) : Face Y) : Set E) ↔ Ψ e ≤
+        Ψ (toIcc G.val G.property.2) := by
       change _ ↔ ((Ψ e : Face Y) : Set E) ⊆ _
       rw [hΨe, singleton_subset_iff]
-    change w' ∈ (G.1 : Set E) ↔ y ∈ ((Ψ (toIcc G.1 G.2.2) : Face Y) : Set E)
+    change w' ∈ (G.val : Set E) ↔ y ∈ ((Ψ (toIcc G.val G.property.2) : Face Y) : Set E)
     rw [hy, Ψ.le_iff_le]
-    change w' ∈ (G.1 : Set E) ↔ segment ℝ w w' ⊆ (G.1 : Set E)
-    exact ⟨fun h ↦ G.1.isFaceOf.convex.segment_subset G.2.2 h,
+    change w' ∈ (G.val : Set E) ↔ segment ℝ w w' ⊆ (G.val : Set E)
+    exact ⟨fun h ↦ G.val.isFaceOf.convex.segment_subset G.property.2 h,
       fun h ↦ h (right_mem_segment ℝ w w')⟩
 
 /-- Steps 1-2 together: the partner `p` and a facet `G ∋ w` that misses `p`, contains every other
@@ -289,7 +290,7 @@ private theorem exists_partner_apexFacet (hX : PolytopeSet X)
   obtain ⟨yp, hyp, hdyp, hmemp⟩ := hΦ p hwp
   have hypa : yp = a := (hdeg p hwp yp hyp hdyp).2 rfl
   subst hypa
-  refine ⟨p, hwp, hp1, hp0, G.1, G.2.1, G.2.2, ?_, fun w' hww' hw'p ↦ ?_, ?_⟩
+  refine ⟨p, hwp, hp1, hp0, G.val, G.property.1, G.property.2, ?_, fun w' hww' hw'p ↦ ?_, ?_⟩
   · rw [hmemp G, Φ.apply_symm_apply]
     exact haB
   · obtain ⟨y, hy, hdy, hmem⟩ := hΦ w' hww'
@@ -297,7 +298,7 @@ private theorem exists_partner_apexFacet (hX : PolytopeSet X)
     exact hYa y hy fun h ↦ hw'p ((hdeg w' hww' y hy hdy).1 h)
   · intro G' hG'4 hwG' hG'G
     rw [hmemp ⟨G', hG'4, hwG'⟩]
-    refine haL _ (Φ ⟨G', hG'4, hwG'⟩).2 fun h ↦ hG'G ?_
+    refine haL _ (Φ ⟨G', hG'4, hwG'⟩).property fun h ↦ hG'G ?_
     have : (⟨G', hG'4, hwG'⟩ : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)}) = G := by
       rw [Equiv.eq_symm_apply]
       exact Subtype.ext h

@@ -120,7 +120,7 @@ theorem strong_ofColoring [Finite V] {C : G.lineGraph.Coloring (Fin k)} (hC : Is
 
 omit [DecidableEq V] [DecidableRel G.Adj] [Fintype V] in
 theorem lineGraphColoring_eq {c : PEC G (Fin k)} (htot : Total c) (e : G.edgeSet) (θ : Fin k) :
-    c.lineGraphColoring htot e = θ ↔ c.edgeOption e.1 = some θ := by
+    c.lineGraphColoring htot e = θ ↔ c.edgeOption e.val = some θ := by
   classical
   have h := c.edgeOption_eq_some_edgeColor htot e
   change c.edgeColor htot e = θ ↔ _
@@ -163,7 +163,7 @@ theorem ncard_colorClass {c : PEC G (Fin k)} (htot : Total c) (θ : Fin k) :
     exact (lineGraphColoring_eq htot e θ).1 h
   · intro h
     induction e using Sym2.inductionOn with
-    | hf u v =>
+    | mk u v =>
       have hadj : G.Adj u v := c.col_adj (by simpa using h)
       exact ⟨⟨s(u, v), hadj⟩, (lineGraphColoring_eq htot _ θ).2 h, rfl⟩
 
@@ -197,7 +197,7 @@ theorem vcnt_eq_two_mul (c : PEC G (Fin k)) (θ : Fin k) :
   intro e he
   apply Sym2.card_toFinset_of_not_isDiag
   induction e using Sym2.inductionOn with
-  | hf u v =>
+  | mk u v =>
     simp only [edgesOf, mem_filter, mem_univ, true_and, edgeOption_mk] at he
     rw [Sym2.mk_isDiag_iff]
     exact (c.col_adj he).ne

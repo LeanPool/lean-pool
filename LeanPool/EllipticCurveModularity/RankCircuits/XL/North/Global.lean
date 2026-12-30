@@ -43,9 +43,8 @@ lemma prolong_alg {K : Type*} [CommRing K] [Algebra K R] [Algebra K L] [IsScalar
     ∃ e : L ≃ₐ[K] L, ∀ x : R, e (algebraMap R L x) = algebraMap R L (g x) := by
   obtain ⟨e, he⟩ := prolong_ring L g.toRingEquiv
   change ∀ x, _ = algebraMap R L (g x) at he
-  refine ⟨{ e with commutes' := ?_ }, he⟩
+  refine ⟨AlgEquiv.ofCommutes e ?_, he⟩
   intro x
-  change e _ = _
   rw [IsScalarTower.algebraMap_apply K R L, he, g.commutes]
 
 end prolongation

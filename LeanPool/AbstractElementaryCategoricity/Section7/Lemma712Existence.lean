@@ -141,11 +141,11 @@ def TupleList.below (L : TupleList P.scheme hμ A) [LinearOrder L.δ] (i : L.δ)
   host := L.host
   incl := L.incl
   incl_arrow := L.incl_arrow
-  indexAt k := L.indexAt k.1
-  val k := L.val k.1
+  indexAt k := L.indexAt k.val
+  val k := L.val k.val
 
 instance TupleList.below_finiteEach (L : TupleList P.scheme hμ A) [LinearOrder L.δ] [L.FiniteEach]
-    (i : L.δ) : (L.below i).FiniteEach := ⟨fun k => L.finite_each k.1⟩
+    (i : L.δ) : (L.below i).FiniteEach := ⟨fun k => L.finite_each k.val⟩
 
 instance TupleList.below_linearOrder (L : TupleList P.scheme hμ A) [LinearOrder L.δ] (i : L.δ) :
     LinearOrder (L.below i).δ := inferInstanceAs (LinearOrder {k : L.δ // k < i})
@@ -160,27 +160,27 @@ variable (L : TupleList P.scheme hμ A) [LinearOrder L.δ] (i : L.δ)
 /-- Stages of the truncated chain inside the original one: `⊤ ↦ i`. -/
 def belowLift : WithTop (L.below i).δ → WithTop L.δ
   | ⊤ => (i : WithTop L.δ)
-  | (k : (L.below i).δ) => ((k.1 : L.δ) : WithTop L.δ)
+  | (k : (L.below i).δ) => ((k.val : L.δ) : WithTop L.δ)
 
 variable {L i}
 
 theorem belowLift_le (b : WithTop (L.below i).δ) : L.belowLift i b ≤ i := by
   cases b with
   | top => exact le_rfl
-  | coe k => exact WithTop.coe_le_coe.2 k.2.le
+  | coe k => exact WithTop.coe_le_coe.2 k.property.le
 
 theorem belowLift_lt_iff {a b : WithTop (L.below i).δ} :
     L.belowLift i a < L.belowLift i b ↔ a < b := by
   cases a with
   | top => cases b with
     | top => simp [belowLift]
-    | coe l => exact ⟨fun h => absurd h (not_lt.2 (WithTop.coe_le_coe.2 l.2.le)),
+    | coe l => exact ⟨fun h => absurd h (not_lt.2 (WithTop.coe_le_coe.2 l.property.le)),
         fun h => absurd h (not_lt.2 le_top)⟩
   | coe k => cases b with
-    | top => exact ⟨fun _ => WithTop.coe_lt_top _, fun _ => WithTop.coe_lt_coe.2 k.2⟩
+    | top => exact ⟨fun _ => WithTop.coe_lt_top _, fun _ => WithTop.coe_lt_coe.2 k.property⟩
     | coe l => exact ⟨fun h => WithTop.coe_lt_coe.2 (show k < l from (WithTop.coe_lt_coe.1 h :
-      k.1 < l.1)),
-        fun h => WithTop.coe_lt_coe.2 (show k.1 < l.1 from (WithTop.coe_lt_coe.1 h : k < l))⟩
+      k.val < l.val)),
+        fun h => WithTop.coe_lt_coe.2 (show k.val < l.val from (WithTop.coe_lt_coe.1 h : k < l))⟩
 
 theorem belowLift_le_iff {a b : WithTop (L.below i).δ} :
     L.belowLift i a ≤ L.belowLift i b ↔ a ≤ b := by
@@ -251,7 +251,7 @@ theorem free_pull [L.FiniteEach] (C : TiedListPreChain L) (k : L.δ) (hk : C.Fre
         (C.into (k : WithTop L.δ)) (C.into_arrow _))
       (asTuple (C.step hj.le) (C.step_arrow _) (C.mark k j hj)) (Equiv.refl _) :=
   C.free_pull_of_lt k (haveI := L.finite_each k
-    (Cardinal.lt_aleph0_of_finite _).trans_le (P.aleph0_le hμ)) hk j hj
+    (Cardinal.mk_lt_aleph0 _).trans_le (P.aleph0_le hμ)) hk j hj
 
 variable [L.FiniteEach]
 
@@ -292,17 +292,17 @@ def truncate (C : TiedListPreChain L) (i : L.δ) (hfree : ∀ k, k < i → C.Fre
         ((C.into (i : WithTop L.δ)).onVertex v) = (C.listToTop.onVertex v).comp (L.incl.onVertex v)
     exact (congrArg (fun g => (C.toTop.onVertex v).comp g)
       (C.into_step (le_top : (i : WithTop L.δ) ≤ ⊤) v)).trans (C.comm_A v)
-  mark k j h a := C.mark k.1 (L.belowLift i j)
+  mark k j h a := C.mark k.val (L.belowLift i j)
     (TupleList.belowLift_lt_iff.2 h) a
-  mark_step k j l hj hjk a := C.mark_step k.1 _ _ a
+  mark_step k j l hj hjk a := C.mark_step k.val _ _ a
   mark_spec k a := by
-    exact (congrArg C.toTop.mapOcc (C.mark_step k.1 (WithTop.coe_lt_coe.2 k.2)
-      (le_top : (i : WithTop L.δ) ≤ ⊤) a)).trans (C.mark_spec k.1 a)
-  free k := C.free_pull k.1 (hfree k.1 k.2) i (WithTop.coe_lt_coe.2 k.2)
+    exact (congrArg C.toTop.mapOcc (C.mark_step k.val (WithTop.coe_lt_coe.2 k.property)
+      (le_top : (i : WithTop L.δ) ≤ ⊤) a)).trans (C.mark_spec k.val a)
+  free k := C.free_pull k.val (hfree k.val k.property) i (WithTop.coe_lt_coe.2 k.property)
 
 theorem truncate_allDominated (C : TiedListPreChain L) (hC : C.AllDominatedIncrement) (i : L.δ)
     (hfree : ∀ k, k < i → C.FreeAt k) : (C.truncate i hfree).AllDominatedIncrement :=
-  fun k j h => hC k.1 (L.belowLift i j) (TupleList.belowLift_covBy.2 h)
+  fun k j h => hC k.val (L.belowLift i j) (TupleList.belowLift_covBy.2 h)
 
 /-- The tuple `bᵢ` over `Mᵢ`, hosted in the top stage. -/
 def markTuple (C : TiedListPreChain L) (i : L.δ) :

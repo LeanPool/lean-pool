@@ -109,7 +109,7 @@ theorem width_descent : (J : ℝ) * (schedule J t).ξ ≤ 1 / 2 := by
 omit h in
 private theorem pow_le_exp_mul {x : ℝ} (hx : 0 ≤ x) (n : ℕ) :
     x ^ n ≤ Real.exp ((n : ℝ) * x) := by
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   exact pow_le_pow_left₀ hx (by linarith [Real.add_one_le_exp x]) _
 
 theorem factor_eq : (schedule J t).factor = 20 * t ^ 2 := by
@@ -194,7 +194,7 @@ theorem power_lower :
     _ ≤ Real.exp ((p.N : ℝ) * (p.g / 2)) :=
       Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hn (by positivity))
     _ ≤ (1 + p.g) ^ p.N := by
-      rw [Real.exp_nat_mul]
+      rw [Real.exp_natCast_mul]
       exact pow_le_pow_left₀ (Real.exp_pos _).le (exp_half_le hg.le h.gain_le) _
 
 theorem exponent_gap :
@@ -220,7 +220,7 @@ theorem power_upper :
     linarith [Real.add_one_le_exp (Real.sqrt t)]
   have hs₄ : t ^ 2 ≤ Real.exp (4 * Real.sqrt t) := by
     have hh := pow_le_pow_left₀ (Real.sqrt_nonneg _) hs 4
-    rw [← Real.exp_nat_mul, show (4 : ℕ) = 2 * 2 by decide, pow_mul,
+    rw [← Real.exp_natCast_mul, show (4 : ℕ) = 2 * 2 by decide, pow_mul,
       Real.sq_sqrt ht.le] at hh
     norm_num at hh
     exact hh
@@ -239,7 +239,7 @@ theorem power_upper :
       mul_le_mul (by linarith [Real.add_one_le_exp 20]) (pow_le_pow_left₀ hqpos hrat J)
         (pow_nonneg hqpos _) (Real.exp_pos _).le
     _ = Real.exp (20 + (J : ℝ) * (2 + 4 * Real.sqrt t)) := by
-      rw [Real.exp_add 20, Real.exp_nat_mul]
+      rw [Real.exp_add 20, Real.exp_natCast_mul]
     _ < _ := Real.exp_lt_exp.mpr h.exponent_gap
 
 theorem amplification :
@@ -340,7 +340,7 @@ theorem inputs (H : M.Estimates J δ z R C) (h : Large J (1 / δ))
   have hk : p.K = Real.exp (Real.sqrt z) := by rw [hz, h.sqrt_height]; rfl
   have he : Real.exp (-z / 2) = p.ε ^ 2 := by
     change Real.exp (-z / 2) = Real.exp (-((1 / δ) ^ 100 / 4)) ^ 2
-    rw [← Real.exp_nat_mul, hz]
+    rw [← Real.exp_natCast_mul, hz]
     congr 1
     push_cast
     ring

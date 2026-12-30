@@ -108,7 +108,7 @@ private theorem exists_cone_exchange (hP : PolytopeSet P) (a : ApexChoice P) {A 
   set Ξ := crossPairs (A : Set E) R with hΞ
   set C := coneBars (A : Set E) w with hC
   have hRpoly : PolytopeSet (R : Set E) := R.isFaceOf.polytopeSet hP
-  have hRne : (R : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h ↦ by
+  have hRne : (R : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h ↦ by
     rw [(Face.rank_eq_zero_iff R).2 h] at hRr
     omega
   have hdim : finrank ℝ (vectorSpan ℝ (R : Set E)) = A.rank := by
@@ -193,7 +193,7 @@ theorem PolytopeSet.exists_cone_installation {P : Set E} (hP : PolytopeSet P)
     ⟨_, fun _ ↦ rfl⟩
   -- the covers and `A` are proper faces; `B_P` is antipodal
   have hPne : P.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hAd
     omega

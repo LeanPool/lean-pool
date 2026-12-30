@@ -196,7 +196,7 @@ theorem elementaryBrownianValue_add
       (elementaryBrownianValue hB hsm hnat hab Y)]
     with w hsum hZ hY hZY hvalue
   rw [hsum, hvalue, Pi.add_apply, hZ, hY]
-  change (Z.1 + Y.1 : RandomL2 P) w * (B b w - B a w) =
+  change (Z.val + Y.val : RandomL2 P) w * (B b w - B a w) =
     (Z : W → ℝ) w * (B b w - B a w) +
       (Y : W → ℝ) w * (B b w - B a w)
   rw [hZY, Pi.add_apply]
@@ -219,7 +219,7 @@ theorem elementaryBrownianValue_smul
     Lp.coeFn_smul c (elementaryBrownianValue hB hsm hnat hab Z)]
     with w hsmul hZ hcZ hvalue
   rw [hsmul, hvalue, Pi.smul_apply, hZ]
-  change (c • Z.1 : RandomL2 P) w * (B b w - B a w) =
+  change (c • Z.val : RandomL2 P) w * (B b w - B a w) =
     c • ((Z : W → ℝ) w * (B b w - B a w))
   rw [hcZ, Pi.smul_apply]
   simp only [smul_eq_mul]

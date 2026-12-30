@@ -104,8 +104,8 @@ theorem negSobolevNorm_le_of_rowConvertedFluxCap [NeZero d]
   have hUtop : volume U ≠ ⊤ := hU.volume_lt_top.ne
   unfold negSobolevNorm
   refine iSup_le fun test ↦ ?_
-  let G : Vec d → Vec d := test.1
-  have hGtest : IsLocalVecTest U G := test.2.1
+  let G : Vec d → Vec d := test.val
+  have hGtest : IsLocalVecTest U G := test.property.1
   have hGGlobal : Integrable G volume :=
     hGtest.contDiff.continuous.integrable_of_hasCompactSupport
       hGtest.hasCompactSupport
@@ -133,7 +133,7 @@ theorem negSobolevNorm_le_of_rowConvertedFluxCap [NeZero d]
       apply mul_le_mul le_rfl
       · apply ENNReal.rpow_le_rpow
         · simpa only [mul_one] using
-            (mul_le_mul_right test.2.2 hardyConstant)
+            (mul_le_mul_right test.property.2 hardyConstant)
         · norm_num
       · exact bot_le
       · exact bot_le

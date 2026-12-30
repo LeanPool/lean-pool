@@ -124,9 +124,10 @@ private theorem gauss_step_variance {κ : ℝ} (hκ : 0 ≤ κ) (d : ℕ) :
   rw [NNReal.coe_mul, NNReal.coe_natCast, Real.coe_toNNReal _ (by positivity),
     Real.coe_toNNReal _ (by positivity)]
 
-/-- h:gauss and h:minima (pl:3100–3104), conditional on the published one-move estimate. -/
-theorem minima_gauss_compare_of_useful_of_inputs
-    (h_noisyMin_one_move_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_noisyMin_one_move_of_useful` in
+`minima_gauss_compare_of_useful_of_inputs`. -/
+private abbrev NoisyMinOneMoveOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ ζ a₀ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a₀ ∧ a₀ ≤ 1 / 200 ∧ 0 < C ∧ ∃ k₀ : ℕ,
@@ -148,10 +149,11 @@ theorem minima_gauss_compare_of_useful_of_inputs
         noisyMin P G y u v| ≤
       C * ((respShift μ k t : ℝ) / scaleR μ ((k : ℝ) ^ 20) t * ε ^ (-(2 : ℝ)) *
           ((k : ℝ) ^ 20) ^ (-a₀) +
-        (respShift μ k t : ℝ) ^ 2 * (ε * scaleR μ ((k : ℝ) ^ 20) t) ^ (-(3 : ℝ))))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+        (respShift μ k t : ℝ) ^ 2 * (ε * scaleR μ ((k : ℝ) ^ 20) t) ^ (-(3 : ℝ)))
+
+/-- The conclusion of `minima_gauss_compare_of_useful_of_inputs`. -/
+private abbrev MinimaGaussCompareOfUsefulOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) : Prop :=
     ∃ ζ a₀ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a₀ ∧ a₀ ≤ 1 / 200 ∧ 0 < C ∧ ∃ k₀ : ℕ,
       ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∃ κ : ℝ, 0 ≤ κ ∧ κ ≤ C ∧
       ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
@@ -168,7 +170,16 @@ theorem minima_gauss_compare_of_useful_of_inputs
         ∫ ξ, ⨅ l : Fin j, (u l + gridWalk ξ (y l))
           ∂gaussIncrLaw (GridEdge ⌈((k : ℝ) ^ 20) ^ (a₀ / 20) * scaleW μ ((k : ℝ) ^ 20) t⌉₊)
             (Real.toNNReal (2 * κ))| ≤
-        C * ((k : ℝ) ^ 20) ^ (-(a₀ / 20)) * scaleR μ ((k : ℝ) ^ 20) t := by
+        C * ((k : ℝ) ^ 20) ^ (-(a₀ / 20)) * scaleR μ ((k : ℝ) ^ 20) t
+
+/-- The proof of `minima_gauss_compare_of_useful_of_inputs`, stated with names for its long
+hypotheses and its conclusion. -/
+private theorem minima_gauss_compare_of_useful_of_inputs_core
+    (h_noisyMin_one_move_of_useful : NoisyMinOneMoveOfUsefulInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    MinimaGaussCompareOfUsefulOfInputsConclusion P μ := by
+  unfold MinimaGaussCompareOfUsefulOfInputsConclusion
   obtain ⟨ζ, a₀, Cmove, hζ, hζ', ha₀, ha₀', hCm, kMove, hMove⟩ :=
     h_noisyMin_one_move_of_useful F hU P hP μ hμ
   obtain ⟨_, Bd, _, hBd, kUnits, hUnits⟩ := resp_units_of_useful F hU P hP μ hμ
@@ -210,8 +221,7 @@ theorem minima_gauss_compare_of_useful_of_inputs
     let ε := n ^ (-(3 * β))
     let σ := ε * Q
     let vStep := Real.toNNReal (2 * κ)
-    let E := Cmove * ((d : ℝ) / Q * ε ^ (-(2 : ℝ)) * n ^ (-a₀) +
-      (d : ℝ) ^ 2 * σ ^ (-(3 : ℝ)))
+    let E := Cmove * ((d : ℝ) / Q * ε ^ (-(2 : ℝ)) * n ^ (-a₀) + (d : ℝ) ^ 2 * σ ^ (-(3 : ℝ)))
     let R := S + (d : ℝ)
     let K := n ^ (-β) * Q
     let N := m * k ^ 19
@@ -222,8 +232,7 @@ theorem minima_gauss_compare_of_useful_of_inputs
     have hn₀ := zero_lt_one.trans_le hn
     obtain ⟨hQlo, hQenv, hQhi⟩ := hQ n hn t ht
     have hQpos : 0 < Q := (show 0 < c * n ^ (1 / 6 : ℝ) by positivity).trans_le hQlo
-    have hQupper : Q ≤ BQ * n ^ (1 / 2 : ℝ) :=
-      (hQenv.trans hQhi).trans (mul_le_mul_of_nonneg_left
+    have hQupper : Q ≤ BQ * n ^ (1 / 2 : ℝ) := (hQenv.trans hQhi).trans (mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_exponent_le hn (by linarith only [hξ])) hBQ.le)
     have hA : 0 < A := by dsimp [A]; positivity
     have hAwin : A ≤ n ^ (2 : ℝ) := hWin k (by omega) hk₁ Q hQpos.le hQupper
@@ -247,8 +256,7 @@ theorem minima_gauss_compare_of_useful_of_inputs
       rw [hβa] at h ⊢
       exact h
     have hsite (i : Fin (r + 1)) : |(y i : ℝ)| ≤ A := hy i
-    have hspacing (i : Fin (r + 1)) (hi : i.val + 1 < r + 1) :
-        S ≤ (gaussSiteGap y i : ℝ) := by
+    have hspacing (i : Fin (r + 1)) (hi : i.val + 1 < r + 1) : S ≤ (gaussSiteGap y i : ℝ) := by
       rw [gaussSiteGap, dite_eq_left hi, Int.cast_sub]
       exact hs i ⟨i.val + 1, hi⟩ (Nat.lt_succ_self _)
     have hm₁ : 1 ≤ m := (repair_one_le_respLayers hk₁ ζ).trans hm
@@ -266,8 +274,7 @@ theorem minima_gauss_compare_of_useful_of_inputs
       exact ae_of_all _ fun ω => (Real.norm_eq_abs (U ω a)).le
     have hmean := gauss_layered_mean (fun a => (hUm a).ereal_toReal) hUstat
     obtain ⟨J, hJi, hJb, hBJn⟩ := hJ k (by omega) t ht m hm hm' x hx
-    have hb (a : ℤ) (ha : |(a : ℝ)| ≤ A) : ∀ ω, |U ω a - V ω a| ≤ J ω :=
-      hJb a (ha.trans hAwin)
+    have hb (a : ℤ) (ha : |(a : ℝ)| ≤ A) : ∀ ω, |U ω a - V ω a| ≤ J ω := hJb a (ha.trans hAwin)
     have hzero : |((0 : ℤ) : ℝ)| ≤ A := by simpa using hA.le
     have hVi (a : ℤ) (ha : |(a : ℝ)| ≤ A) : Integrable (V · a) P := by
       have hmV : Measurable (V · a) := by
@@ -324,8 +331,7 @@ theorem minima_gauss_compare_of_useful_of_inputs
         (2 * ((r + 1 : ℝ) * σ) + Real.sqrt (vStep : ℝ) * ((r + 1 : ℝ) * Real.sqrt R)) ≤
         M * (2 + Real.sqrt (2 * Cmove) * L) * K := by
       calc
-        _ ≤ M * (2 * K + Real.sqrt (2 * Cmove) * (L * K)) :=
-          mul_le_mul_of_nonneg_left
+        _ ≤ M * (2 * K + Real.sqrt (2 * Cmove) * (L * K)) := mul_le_mul_of_nonneg_left
             (add_le_add (mul_le_mul_of_nonneg_left hnoise (by norm_num))
               (mul_le_mul hvStep hres (by positivity) (by positivity))) hM
         _ = _ := by ring
@@ -362,10 +368,56 @@ theorem minima_gauss_compare_of_useful_of_inputs
         (show 2 * (BJ * (c⁻¹ * K)) + B * K = (B + 2 * BJ * c⁻¹) * K by ring).le.trans hCbound
       refine ⟨hVi', ?_⟩
       change |(∫ ω, ⨅ i, u i + V ω (y i) - V ω 0 ∂P) -
-        ∫ ξ, ⨅ i, u i + gridWalk ξ (y i) ∂gaussIncrLaw (GridEdge ⌈A⌉₊) vStep| ≤
-          C * n ^ (-β) * Q
+        ∫ ξ, ⨅ i, u i + gridWalk ξ (y i) ∂gaussIncrLaw (GridEdge ⌈A⌉₊) vStep| ≤ C * n ^ (-β) * Q
       rw [mul_assoc]
       exact (abs_sub_le _ (∫ ω, ⨅ i, u i + U ω (y i) - U ω 0 ∂P) _).trans
         ((add_le_add hdiff' hUbound).trans hb₁)
+
+/-- h:gauss and h:minima (pl:3100–3104), conditional on the published one-move estimate. -/
+theorem minima_gauss_compare_of_useful_of_inputs
+    (h_noisyMin_one_move_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ ζ a₀ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a₀ ∧ a₀ ≤ 1 / 200 ∧ 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∃ κ : ℝ, 0 ≤ κ ∧ κ ≤ C ∧
+      ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
+      ∀ ε : ℝ, ((k : ℝ) ^ 20) ^ (-(3 * (a₀ / 20))) ≤ ε → ε ≤ 1 →
+      ∀ (j : ℕ) [NeZero j], (j : ℝ) ≤ ((k : ℝ) ^ 20) ^ (a₀ / 20) →
+      ∀ y : Fin j → ℤ, StrictMono y →
+      (∀ l, |(y l : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (a₀ / 20) * scaleW μ ((k : ℝ) ^ 20) t) →
+      ∀ (u : Fin j → ℝ) (v : Fin j → ℝ≥0),
+      (∀ l, (ε * scaleR μ ((k : ℝ) ^ 20) t) ^ 2 ≤ (v l : ℝ)) →
+      ∀ l₀ : Fin j, ∀ hl₀ : (l₀ : ℕ) + 1 < j,
+      (((k : ℝ) ^ 20) ^ (-a₀) * scaleW μ ((k : ℝ) ^ 20) t + respShift μ k t ≤
+        (y ⟨l₀ + 1, hl₀⟩ : ℝ) - y l₀) →
+      let G := fun (ω : Config 1) (y' : ℤ) =>
+        (layeredProfile (k ^ 19) m (respTilt μ k t x) ω y').toReal
+      |noisyMin P G (fun l => if l ≤ l₀ then y l + respShift μ k t else y l) u
+          (fun l => if l = l₀ then v l + Real.toNNReal (2 * κ * respShift μ k t) else v l) -
+        noisyMin P G y u v| ≤
+      C * ((respShift μ k t : ℝ) / scaleR μ ((k : ℝ) ^ 20) t * ε ^ (-(2 : ℝ)) *
+          ((k : ℝ) ^ 20) ^ (-a₀) +
+        (respShift μ k t : ℝ) ^ 2 * (ε * scaleR μ ((k : ℝ) ^ 20) t) ^ (-(3 : ℝ))))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ ζ a₀ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a₀ ∧ a₀ ≤ 1 / 200 ∧ 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∃ κ : ℝ, 0 ≤ κ ∧ κ ≤ C ∧
+      ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
+      ∀ (j : ℕ) [NeZero j], (j : ℝ) ≤ ((k : ℝ) ^ 20) ^ (a₀ / 20) →
+      ∀ y : Fin j → ℤ,
+      (∀ l, |(y l : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (a₀ / 20) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ l l' : Fin j, l < l' →
+        ((k : ℝ) ^ 20) ^ (-a₀) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y l' : ℝ) - y l) →
+      ∀ u : Fin j → ℝ, ∀ G : Config 1 → ℤ → ℝ,
+      (G = fun ω y' => (layeredProfile (k ^ 19) m (respTilt μ k t x) ω y').toReal) ∨
+        (G = fun ω y' => (corLinearExit 0 ((m * k ^ 19 : ℕ) : ℤ) (respTilt μ k t x) y' ω).toReal) →
+      Integrable (fun ω => ⨅ l : Fin j, (u l + G ω (y l) - G ω 0)) P ∧
+      |(∫ ω, ⨅ l : Fin j, (u l + G ω (y l) - G ω 0) ∂P) -
+        ∫ ξ, ⨅ l : Fin j, (u l + gridWalk ξ (y l))
+          ∂gaussIncrLaw (GridEdge ⌈((k : ℝ) ^ 20) ^ (a₀ / 20) * scaleW μ ((k : ℝ) ^ 20) t⌉₊)
+            (Real.toNNReal (2 * κ))| ≤
+        C * ((k : ℝ) ^ 20) ^ (-(a₀ / 20)) * scaleR μ ((k : ℝ) ^ 20) t :=
+  minima_gauss_compare_of_useful_of_inputs_core h_noisyMin_one_move_of_useful F hU P hP μ hμ
 
 end FPPCurvature

@@ -66,7 +66,7 @@ theorem succHyp_exists [CategoricalUnbounded K] (hC : IsWorkingPackage C)
   rcases qB with ⟨ν, hν, H, inc, hinc, idx, val⟩
   change ν = μ at hqB
   subst hqB
-  obtain ⟨k, hk, hkc⟩ := real ν l mB lB hμ hl hμl s.1 H N inc s.2.1 hinc s.2.2
+  obtain ⟨k, hk, hkc⟩ := real ν l mB lB hμ hl hμl s.1 H N inc s.2.val hinc s.2.property
   have hempty : #PEmpty.{u + 1} < ν := by
     rw [mk_eq_zero]; exact aleph0_pos.trans_le (C.eligible_infinite ν hμ)
   have d0 := agree (fun j : PEmpty.{u + 1} => j.elim) hempty

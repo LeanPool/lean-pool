@@ -97,7 +97,7 @@ theorem measurable_dropModel {β : PositiveReal} {n : ℕ} :
   unfold dropModel
   apply Measurable.subtype_mk
   exact Measurable.of_eval fun i : Fin (n + 1) =>
-    (measurable_pi_apply i.succ).comp measurable_subtype_coe
+    (measurable_pi_apply i.succ).comp measurable_subtypeVal
 
 /-- Relabeling leaves the upper partition functions unchanged;
 Z, `cor:Burke`, upper-environment induction. -/
@@ -135,9 +135,9 @@ theorem dropModel_inputs {β : PositiveReal} {n : ℕ}
       (P.map dropModel)) ∧
     iIndepFun (fun i (M : Model β n) => M.val i) (P.map dropModel) := by
   have he (i : Fin (n + 1)) : Measurable (fun M : Model β n => M.val i) :=
-    (measurable_pi_apply i).comp measurable_subtype_coe
+    (measurable_pi_apply i).comp measurable_subtypeVal
   have he' (i : Fin (n + 2)) : Measurable (fun M : Model β (n + 1) => M.val i) :=
-    (measurable_pi_apply i).comp measurable_subtype_coe
+    (measurable_pi_apply i).comp measurable_subtypeVal
   constructor
   · intro i
     have hi : IdentDistrib (fun M : Model β (n + 1) => M.val i.succ)

@@ -46,12 +46,12 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 /-- The number of columns `k - l` of a cut pair is at most `36 L`. -/
 theorem card_columns_le (L : ℕ) (m : ℤ) (c : Fin 4) :
     ((Finset.Ico ((pairEnds L m c).1 + 1) ((pairEnds L m c).2 - 1)).card : ℝ) ≤ 36 * (L : ℝ) := by
-  have h1 : (c.1 % 2 : ℕ) ≤ 1 := by omega
-  have h2 : ((c.1 / 2 : ℕ) : ℤ) ≥ 0 := by positivity
-  have h3 : ((c.1 % 2 : ℕ) : ℤ) ≤ 1 := by exact_mod_cast h1
+  have h1 : (c.val % 2 : ℕ) ≤ 1 := by omega
+  have h2 : ((c.val / 2 : ℕ) : ℤ) ≥ 0 := by positivity
+  have h3 : ((c.val % 2 : ℕ) : ℤ) ≤ 1 := by exact_mod_cast h1
   have hL : (0 : ℤ) ≤ (L : ℤ) := by positivity
-  have h4 : (L : ℤ) * ((c.1 % 2 : ℕ) : ℤ) ≤ (L : ℤ) * 1 := mul_le_mul_of_nonneg_left h3 hL
-  have h5 : 0 ≤ (L : ℤ) * ((c.1 / 2 : ℕ) : ℤ) := mul_nonneg hL h2
+  have h4 : (L : ℤ) * ((c.val % 2 : ℕ) : ℤ) ≤ (L : ℤ) * 1 := mul_le_mul_of_nonneg_left h3 hL
+  have h5 : 0 ≤ (L : ℤ) * ((c.val / 2 : ℕ) : ℤ) := mul_nonneg hL h2
   have hle : ((pairEnds L m c).2 - 1) - ((pairEnds L m c).1 + 1) ≤ 36 * (L : ℤ) := by
     unfold pairEnds blockLength blockShift
     simp only

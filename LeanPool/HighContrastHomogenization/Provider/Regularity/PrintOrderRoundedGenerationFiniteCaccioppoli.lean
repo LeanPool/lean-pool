@@ -44,7 +44,7 @@ private theorem caccioppoliPrefactor_roundedGenerationWeakError_le_one
     (aRounded : Book.Ch03.CoeffFamily d)
     (hRounded : ∀ Q : TriadicCube d,
       (aRounded.coeffOn Q).toCoeffField =
-        (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d))
+        (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d))
     {k : ℤ} (herror : geom.spatialWeakError a abar hS s k ≤ 1) :
     let r : ℝ := (s + 1 / 2) / 2
     let G : ℝ :=
@@ -222,7 +222,7 @@ theorem exists_roundedGenerationFiniteLipschitzCaccioppoliAffineConstant
         (aRounded : Book.Ch03.CoeffFamily d),
         (∀ Q : TriadicCube d,
           (aRounded.coeffOn Q).toCoeffField =
-            (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d)) →
+            (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d)) →
         ∀ (k : ℤ) (u : Book.Ch03.CubeSolution (originCube d k) aRounded)
           (c : ℝ) (e : Vec d),
           geom.spatialWeakError a abar hS s k ≤ 1 →

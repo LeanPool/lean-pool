@@ -144,7 +144,7 @@ omit [IsManifold 𝓘(ℂ, ℂ) ω X] [T1Space X] in
 /-- `LinSysOn 0`-membership gives `0 ≤ ord` unconditionally (D=0's own zero divisor). -/
 theorem LinSysOn.ord_nonneg {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U)
     (φ : RS.LinSysOn (0 : RS.Divisor X) U) : 0 ≤ (φ : RS.MeroGermOn X U).ord x := by
-  have h := (RS.mem_linSysOn_iff_of_isOpen hU).1 φ.2 x hx
+  have h := (RS.mem_linSysOn_iff_of_isOpen hU).1 φ.property x hx
   have h0 : ((0 : RS.Divisor X) x : ℤ) = 0 := by
     simp [Function.locallyFinsuppWithin.coe_zero]
   rwa [h0, neg_zero] at h
@@ -158,7 +158,8 @@ theorem Z1.rel_res_evalAt {𝒰 : FinCover (⊤ : Opens X)} {f : C1 (0 : RS.Divi
     (f (b, c) : RS.MeroGermOn X (𝒰.U b ⊓ 𝒰.U c : Set X)).evalAt z
       - (f (a, c) : RS.MeroGermOn X (𝒰.U a ⊓ 𝒰.U c : Set X)).evalAt z
       + (f (a, b) : RS.MeroGermOn X (𝒰.U a ⊓ 𝒰.U b : Set X)).evalAt z = 0 := by
-  have hopen : IsOpen ((𝒰.U a ⊓ 𝒰.U b ⊓ 𝒰.U c : Opens X) : Set X) := (𝒰.U a ⊓ 𝒰.U b ⊓ 𝒰.U c).2
+  have hopen : IsOpen ((𝒰.U a ⊓ 𝒰.U b ⊓ 𝒰.U c : Opens X) : Set X) :=
+      (𝒰.U a ⊓ 𝒰.U b ⊓ 𝒰.U c).is_open'
   have hzabc : z ∈ (𝒰.U a ⊓ 𝒰.U b ⊓ 𝒰.U c : Opens X) := ⟨hab, hbc.2⟩
   have hbc' : (𝒰.U a ⊓ 𝒰.U b ⊓ 𝒰.U c : Opens X) ≤ 𝒰.U b ⊓ 𝒰.U c :=
     le_inf (inf_le_left.trans inf_le_right) inf_le_right
@@ -174,16 +175,16 @@ theorem Z1.rel_res_evalAt {𝒰 : FinCover (⊤ : Opens X)} {f : C1 (0 : RS.Divi
     exact hcast
   have hnn_A : 0 ≤ (RS.MeroGermOn.restrict hbc' (f (b, c) :
       RS.MeroGermOn X (𝒰.U b ⊓ 𝒰.U c : Set X))).ord z := by
-    rw [RS.MeroGermOn.ord_restrict hbc' hopen (𝒰.U b ⊓ 𝒰.U c).2 hzabc]
-    exact LinSysOn.ord_nonneg (𝒰.U b ⊓ 𝒰.U c).2 hbc (f (b, c))
+    rw [RS.MeroGermOn.ord_restrict hbc' hopen (𝒰.U b ⊓ 𝒰.U c).is_open' hzabc]
+    exact LinSysOn.ord_nonneg (𝒰.U b ⊓ 𝒰.U c).is_open' hbc (f (b, c))
   have hnn_B : 0 ≤ (RS.MeroGermOn.restrict hac' (f (a, c) :
       RS.MeroGermOn X (𝒰.U a ⊓ 𝒰.U c : Set X))).ord z := by
-    rw [RS.MeroGermOn.ord_restrict hac' hopen (𝒰.U a ⊓ 𝒰.U c).2 hzabc]
-    exact LinSysOn.ord_nonneg (𝒰.U a ⊓ 𝒰.U c).2 hac (f (a, c))
+    rw [RS.MeroGermOn.ord_restrict hac' hopen (𝒰.U a ⊓ 𝒰.U c).is_open' hzabc]
+    exact LinSysOn.ord_nonneg (𝒰.U a ⊓ 𝒰.U c).is_open' hac (f (a, c))
   have hnn_C : 0 ≤ (RS.MeroGermOn.restrict hab' (f (a, b) :
       RS.MeroGermOn X (𝒰.U a ⊓ 𝒰.U b : Set X))).ord z := by
-    rw [RS.MeroGermOn.ord_restrict hab' hopen (𝒰.U a ⊓ 𝒰.U b).2 hzabc]
-    exact LinSysOn.ord_nonneg (𝒰.U a ⊓ 𝒰.U b).2 hab (f (a, b))
+    rw [RS.MeroGermOn.ord_restrict hab' hopen (𝒰.U a ⊓ 𝒰.U b).is_open' hzabc]
+    exact LinSysOn.ord_nonneg (𝒰.U a ⊓ 𝒰.U b).is_open' hab (f (a, b))
   have hnn_AB : 0 ≤ (RS.MeroGermOn.restrict hbc' (f (b, c) :
         RS.MeroGermOn X (𝒰.U b ⊓ 𝒰.U c : Set X))
       - RS.MeroGermOn.restrict hac'
@@ -200,9 +201,9 @@ theorem Z1.rel_res_evalAt {𝒰 : FinCover (⊤ : Opens X)} {f : C1 (0 : RS.Divi
           RS.MeroGermOn X (𝒰.U a ⊓ 𝒰.U b : Set X))).evalAt z = 0 := by
     rw [← MeroGermOn.evalAt_add hopen hzabc hnn_AB hnn_C, hcoe, MeroGermOn.evalAt_zero hopen hzabc]
   rw [MeroGermOn.evalAt_sub hopen hzabc hnn_A hnn_B] at heval
-  rwa [RS.MeroGermOn.evalAt_restrict hbc' hopen (𝒰.U b ⊓ 𝒰.U c).2 hzabc,
-    RS.MeroGermOn.evalAt_restrict hac' hopen (𝒰.U a ⊓ 𝒰.U c).2 hzabc,
-    RS.MeroGermOn.evalAt_restrict hab' hopen (𝒰.U a ⊓ 𝒰.U b).2 hzabc] at heval
+  rwa [RS.MeroGermOn.evalAt_restrict hbc' hopen (𝒰.U b ⊓ 𝒰.U c).is_open' hzabc,
+    RS.MeroGermOn.evalAt_restrict hac' hopen (𝒰.U a ⊓ 𝒰.U c).is_open' hzabc,
+    RS.MeroGermOn.evalAt_restrict hab' hopen (𝒰.U a ⊓ 𝒰.U b).is_open' hzabc] at heval
 
 end EvalAtCompat
 
@@ -273,7 +274,7 @@ theorem toGermC1_mem_Z1 (P : Fin T.n → Opens X) (hcov : ∀ x, ∃ i, x ∈ P 
 noncomputable def toGermZ1 (P : Fin T.n → Opens X) (hcov : ∀ x, ∃ i, x ∈ P i) :
     NZ1 T P →ₗ[ℂ] Z1 (0 : RS.Divisor X) (coverOfP T P hcov) :=
   LinearMap.codRestrict _ ((toGermC1 T P).comp (NZ1 T P).subtype)
-    (fun ξ => toGermC1_mem_Z1 T P hcov ξ.2)
+    (fun ξ => toGermC1_mem_Z1 T P hcov ξ.property)
 
 omit [T1Space X] in
 theorem toGermZ1_apply_coe (P : Fin T.n → Opens X) (hcov : ∀ x, ∃ i, x ∈ P i) (ξ : NZ1 T P) :
@@ -329,14 +330,14 @@ theorem boundZ1_mem_NZ1 {P : Fin T.n → Opens X}
     FunLike.coe_add, FunLike.coe_sub, Pi.add_apply,
     Pi.sub_apply, FunLike.coe_zero, Pi.zero_apply, restrictCLM_apply_coe]
   rw [boundZ1_apply_eq_evalAt, boundZ1_apply_eq_evalAt, boundZ1_apply_eq_evalAt]
-  have hzP : (z : X) ∈ (P a ⊓ P b ⊓ P c : Opens X) := z.2
+  have hzP : (z : X) ∈ (P a ⊓ P b ⊓ P c : Opens X) := z.property
   have hza : (z : X) ∈ P a := hzP.1.1
   have hzb : (z : X) ∈ P b := hzP.1.2
   have hzc : (z : X) ∈ P c := hzP.2
   have hzUa : (z : X) ∈ T.Ustar a := (subset_closure.trans (h a)) hza
   have hzUb : (z : X) ∈ T.Ustar b := (subset_closure.trans (h b)) hzb
   have hzUc : (z : X) ∈ T.Ustar c := (subset_closure.trans (h c)) hzc
-  exact Z1.rel_res_evalAt F.2 a b c ⟨hzUb, hzUc⟩ ⟨hzUa, hzUc⟩ ⟨hzUa, hzUb⟩
+  exact Z1.rel_res_evalAt F.property a b c ⟨hzUb, hzUc⟩ ⟨hzUa, hzUc⟩ ⟨hzUa, hzUb⟩
 
 /-- De-germification of a `0`-cochain down onto the `W`-level (§5 step 5, second half). -/
 noncomputable def boundZ1C0 (g : C0 (0 : RS.Divisor X) T.coverV) : NC0 T T.W :=
@@ -376,7 +377,7 @@ theorem trade_evalAt {𝒱 : FinCover (⊤ : Opens X)} {τ : Fin 𝒱.n → Fin 
       (f (α, β) : RS.MeroGermOn X (𝒱.U α ⊓ 𝒱.U β : Set X)).evalAt z
         + ((g β : RS.MeroGermOn X (𝒱.U β : Set X)).evalAt z
           - (g α : RS.MeroGermOn X (𝒱.U α : Set X)).evalAt z) := by
-  have hLopen : IsOpen ((𝒱.U α ⊓ 𝒱.U β : Opens X) : Set X) := (𝒱.U α ⊓ 𝒱.U β).2
+  have hLopen : IsOpen ((𝒱.U α ⊓ 𝒱.U β : Opens X) : Set X) := (𝒱.U α ⊓ 𝒱.U β).is_open'
   have hpt : (resZ1 (0 : RS.Divisor X) τ hτ F : C1 (0 : RS.Divisor X) 𝒱) (α, β) =
       f (α, β) + d0 (0 : RS.Divisor X) 𝒱 g (α, β) := congrFun hFg (α, β)
   rw [resZ1_apply_coe, resC1_apply, d0_apply] at hpt
@@ -399,10 +400,10 @@ theorem trade_evalAt {𝒱 : FinCover (⊤ : Opens X)} {τ : Fin 𝒱.n → Fin 
     ψ.evalAt z) hcoe
   rw [MeroGermOn.evalAt_add hLopen hz hnn_f hnn_sub,
     MeroGermOn.evalAt_sub hLopen hz hnn_gb' hnn_ga',
-    RS.MeroGermOn.evalAt_restrict inf_le_right hLopen (𝒱.U β).2 hz,
-    RS.MeroGermOn.evalAt_restrict inf_le_left hLopen (𝒱.U α).2 hz] at hcongr
+    RS.MeroGermOn.evalAt_restrict inf_le_right hLopen (𝒱.U β).is_open' hz,
+    RS.MeroGermOn.evalAt_restrict inf_le_left hLopen (𝒱.U α).is_open' hz] at hcongr
   rw [RS.MeroGermOn.evalAt_restrict (inf_le_inf (hτ α) (hτ β)) hLopen
-    (T.Ustar (τ α) ⊓ T.Ustar (τ β)).2 hz] at hcongr
+    (T.Ustar (τ α) ⊓ T.Ustar (τ β)).is_open' hz] at hcongr
   exact hcongr
 
 end GermBridge
@@ -461,12 +462,12 @@ theorem tradePi_surjective (T : ShrinkChain X) : Function.Surjective (tradePi T)
         (toGerm (T.V α ⊓ T.V β) ((ξ : NC1 T T.V) (α, β))).evalAt
           ((Set.inclusion (inf_le_inf (T.W_le_V α) (T.W_le_V β)) z : X)) :=
       (evalAt_toGerm ((ξ : NC1 T T.V) (α, β))
-        (Set.inclusion (inf_le_inf (T.W_le_V α) (T.W_le_V β)) z).2).symm
+        (Set.inclusion (inf_le_inf (T.W_le_V α) (T.W_le_V β)) z).property).symm
     rw [hξeval]
     rw [← cComp_eq]
     exact trade_evalAt T T.ref_star_V F (cC1 T ξ) g hFg α β
-      ⟨(Set.inclusion (inf_le_inf (T.W_le_V α) (T.W_le_V β)) z).2.1,
-        (Set.inclusion (inf_le_inf (T.W_le_V α) (T.W_le_V β)) z).2.2⟩
+      ⟨(Set.inclusion (inf_le_inf (T.W_le_V α) (T.W_le_V β)) z).property.1,
+        (Set.inclusion (inf_le_inf (T.W_le_V α) (T.W_le_V β)) z).property.2⟩
   exact ⟨⟨(ζ, ξ, η), hmem⟩, rfl⟩
 
 /-! ### §5 steps 8–9: `classMap` and the two Schwartz-consumer properties -/
@@ -535,26 +536,26 @@ omit [T2Space X] [CompactSpace X] [T1Space X] in
 /-- The trade defect, restricted to `W`, is minus the coboundary of `x`'s `W`-component. -/
 private theorem resZ_tradeDiff_eq_neg_deltaCLM (x : tradeSpace T) :
     (resZ T T.V T.W T.W_le_V (tradePi T x - tradeCompact T x) : NC1 T T.W) =
-      -(deltaCLM T T.W x.1.2.2) := by
-  let b : NC1 T T.W := resZ T T.V T.W T.W_le_V x.1.2.1
-  let a : NC1 T T.W := resZ T T.U T.W T.W_le_U x.1.1
-  have hx : a = b + deltaCLM T T.W x.1.2.2 :=
-    funext ((mem_tradeSpace_iff_eq T x.1).1 x.2)
+      -(deltaCLM T T.W x.val.2.2) := by
+  let b : NC1 T T.W := resZ T T.V T.W T.W_le_V x.val.2.1
+  let a : NC1 T T.W := resZ T T.U T.W T.W_le_U x.val.1
+  have hx : a = b + deltaCLM T T.W x.val.2.2 :=
+    funext ((mem_tradeSpace_iff_eq T x.val).1 x.property)
   have hcomp : (resZ T T.V T.W T.W_le_V (tradeCompact T x) : NC1 T T.W) = a :=
-    congrArg Subtype.val (resZ_resZ T T.V_le_U T.W_le_V T.W_le_U x.1.1)
+    congrArg Subtype.val (resZ_resZ T T.V_le_U T.W_le_V T.W_le_U x.val.1)
   calc
     _ = b - (resZ T T.V T.W T.W_le_V (tradeCompact T x) : NC1 T T.W) :=
       congrArg Subtype.val ((resZ T T.V T.W T.W_le_V).map_sub _ _)
     _ = b - a := congrArg (fun z : NC1 T T.W => b - z) hcomp
-    _ = -(deltaCLM T T.W x.1.2.2) := by rw [hx]; abel
+    _ = -(deltaCLM T T.W x.val.2.2) := by rw [hx]; abel
 
 omit [T2Space X] [CompactSpace X] [T1Space X] in
 /-- **Schwartz-consumer property 1** (§5 step 8): the trade defect dies in `H¹(𝔚)`. -/
 theorem classMap_tradeDiff_eq_zero (x : tradeSpace T) :
     classMap T (tradePi T x - tradeCompact T x) = 0 := by
   apply (H1Cover.mk_eq_zero_iff (0 : RS.Divisor X) T.coverW _).2
-  refine ⟨-(toGermC0 T T.W x.1.2.2), ?_⟩
-  have hd0 := funext (toGermC1_deltaCLM_eq_d0 T x.1.2.2)
+  refine ⟨-(toGermC0 T T.W x.val.2.2), ?_⟩
+  have hd0 := funext (toGermC1_deltaCLM_eq_d0 T x.val.2.2)
   exact ((d0 (0 : RS.Divisor X) T.coverW).map_neg _).trans
     ((congrArg Neg.neg hd0.symm).trans
       (((toGermC1 T T.W).map_neg _).symm.trans

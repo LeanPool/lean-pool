@@ -96,7 +96,7 @@ theorem itoSimpleProcess_isStronglyPredictable (hBmeas : ∀ t, Measurable (B t)
     (V : SimpleProcess ℝ (natFiltration hBmeas)) :
     IsStronglyPredictable (natFiltration hBmeas) (itoSimpleProcess hBmeas V) := by
   apply MeasureTheory.StronglyAdapted.isStronglyPredictable_of_leftContinuous
-  · exact (itoSimpleProcess_isMartingale hB hBmeas V).1
+  · exact (itoSimpleProcess_isMartingale hB hBmeas V).stronglyAdapted
   · exact fun ω a ↦
       (ItoIntegralProcess.itoSimpleProcess_pathContinuous hBmeas hBcont V ω).continuousWithinAt
 
@@ -133,7 +133,7 @@ theorem memLp_itoContinuousMod (T : ℝ≥0) (hBmeas : ∀ t, Measurable (B t))
     (φ : Lp ℝ 2 (trimMeasure (μ := μ) T hBmeas)) :
     MemLp (Function.uncurry (itoContinuousMod T hBmeas φ)) 2 (trimMeasure (μ := μ) T hBmeas) := by
   have hpred := itoContinuousMod_isStronglyPredictable hB T hBmeas hBcont φ
-  rw [memLp_iff, show trimMeasure (μ := μ) T hBmeas
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, show trimMeasure (μ := μ) T hBmeas
         = ((timeMeasureHorizon T).prod μ).trim (natFiltration hBmeas).predictable_le_prod from rfl,
       eLpNorm_trim _ hpred,
       eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)

@@ -37,7 +37,7 @@ structure FwdSeq (ν : Measure (RingSpace d β)) (a : ℝ) (x : Fin d → ℤ) (
   lt : ∀ k, t k < t (k + 1)
   gap : ∀ k u, t k < u → u < t (k + 1) → ¬ RingAt ν (z k) u
   swap : ∀ k, SwapRule ν (t (k + 1)) (z k) (z (k + 1))
-  alt : ∀ k, (∃ e : Edge d, e.1 = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))) ∨
+  alt : ∀ k, (∃ e : Edge d, e.val = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))) ∨
     (t (k + 1) = t k + 1 ∧ z (k + 1) = z k ∧ ∀ u, ¬ RingAt ν (z k) u)
 
 theorem exists_fwdSeq (hν : Good ν) (a : ℝ) (x : Fin d → ℤ) :
@@ -60,7 +60,7 @@ theorem FwdSeq.unbounded (hν : Good ν) {a : ℝ} {x : Fin d → ℤ} {t : ℕ 
   have hb : BddAbove (Set.range t) := by
     obtain ⟨T, hT⟩ := hcon
     exact ⟨T, by rintro _ ⟨k, rfl⟩; exact hT k⟩
-  by_cases hreal : ∀ k, ∃ e : Edge d, e.1 = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))
+  by_cases hreal : ∀ k, ∃ e : Edge d, e.val = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))
   · exact not_bddAbove_of_ring_chain hν t z h.strictMono hreal hb
   · push Not at hreal
     obtain ⟨k0, hk0⟩ := hreal

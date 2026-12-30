@@ -97,7 +97,7 @@ theorem inertia_restrictNormal (L : IntermediateField ℚ Qb)
     rw [hx, ← ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, hσA]
   set ι : S →+* A :=
     RingHom.codRestrict ((algebraMap L Qb).comp S.subtype) A.toSubring
-      (fun x => ValuationSubring.mem_comap.mp x.2) with hι
+      (fun x => ValuationSubring.mem_comap.mp x.property) with hι
   have hσres : ∀ b : A, IsLocalRing.residue A ((⟨σ₀, hσdec⟩ : A.decompositionSubgroup ℚ) • b)
       = IsLocalRing.residue A b := by
     intro b

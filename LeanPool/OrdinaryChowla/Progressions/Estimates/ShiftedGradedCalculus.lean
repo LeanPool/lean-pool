@@ -184,14 +184,14 @@ theorem coefficients_pderiv (i : σ) (p : VectorPolynomial σ ℚ L) (α : σ �
     rw [MvPolynomial.coeff_pderiv, smul_smul]
     congr 1
     ring
-  | add p q hp hq => simp only [map_add, Finsupp.add_apply, hp, hq, smul_add]
+  | add p q hp hq => simp only [map_add, add_apply, hp, hq, smul_add]
 
 theorem coefficients_directionalDerivative [Fintype σ]
     (h : σ → ℚ) (p : VectorPolynomial σ ℚ L) (α : σ →₀ ℕ) :
     coefficients (directionalDerivative h p) α =
       ∑ i, h i • ((α i + 1 : ℚ) • coefficients p (α + Finsupp.single i 1)) := by
   simp only [directionalDerivative, LinearMap.sum_apply, LinearMap.smul_apply, map_sum,
-    Finsupp.finsetSum_apply, map_smul, Finsupp.smul_apply, coefficients_pderiv]
+    sum_apply, map_smul, smul_apply, coefficients_pderiv]
 
 end VectorPolynomial
 
@@ -299,7 +299,7 @@ theorem coefficients_taylorRemainder (h : σ → ℚ) (p : VectorPolynomial σ �
     coefficients (taylorRemainder h p) α = ∑ β ∈ (coefficients p).support,
       (scalarTaylorRemainder h (MvPolynomial.monomial β 1)).coeff α • coefficients p β := by
   conv_lhs => rw [← sum_monomial_coefficients p]
-  simp only [Finsupp.sum, map_sum, Finsupp.finsetSum_apply, coefficients_taylorRemainder_monomial]
+  simp only [Finsupp.sum, map_sum, sum_apply, coefficients_taylorRemainder_monomial]
 
 end VectorPolynomial
 

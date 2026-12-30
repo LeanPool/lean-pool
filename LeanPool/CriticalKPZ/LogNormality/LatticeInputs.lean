@@ -56,7 +56,7 @@ private theorem integral_abs_cube_bound {Ω : Type*} [MeasurableSpace Ω]
   let G : Ω → ℝ := fun ω => |X ω| ^ 3
   have hXmem4 : MemLp X (ENNReal.ofReal (4 : ℝ)) μ := by simpa using hX
   have hGmem : MemLp G (ENNReal.ofReal ((4 : ℝ) / 3)) μ := by
-    have h := hXmem4.norm_rpow_div (3 : ENNReal)
+    have h := hXmem4.norm_rpow_div (q := 3) (Or.inr (by norm_num)) (by norm_num)
     convert h using 1
     · funext ω
       simp [G, Real.norm_eq_abs]
@@ -114,8 +114,7 @@ private theorem log_defect_moment_bound_aux {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (Z X Ainv : Ω → ℝ)
     (hZmeas : Measurable Z) (hZpos : ∀ ω, 0 < Z ω)
     (hXmeas : Measurable X) (hXeq : ∀ ω, X ω = Z ω - 1)
-    (hX4int : Integrable (fun ω => |X ω| ^ 4) μ)
-    (D E d : ℝ) (hD1 : 1 ≤ D) (hE1 : 1 ≤ E)
+    (hX4int : Integrable (fun ω => |X ω| ^ 4) μ) (D E d : ℝ) (hD1 : 1 ≤ D) (hE1 : 1 ≤ E)
     (hd1 : 1 ≤ d) (hdpos : 0 < d)
     (hAinvEq : ∀ ω, Ainv ω = (Z ω)⁻¹ + 1)
     (hAinvnonneg : ∀ ω, 0 ≤ Ainv ω)
@@ -123,8 +122,7 @@ private theorem log_defect_moment_bound_aux {Ω : Type*} [MeasurableSpace Ω]
     (hAinv8bound : ∫ ω, Ainv ω ^ 8 ∂μ ≤ E)
     (hfourth : ∫ ω, |X ω| ^ 4 ∂μ ≤ D / d ^ 2)
     (hbadProb : (μ {ω | Z ω < 1 / 2}).toReal ≤ 16 * D / d ^ 2) :
-    Integrable (fun ω => (Real.log (Z ω) - X ω) ^ 2) μ ∧
-      ∫ ω, (Real.log (Z ω) - X ω) ^ 2 ∂μ ≤
+    Integrable (fun ω => (Real.log (Z ω) - X ω) ^ 2) μ ∧ ∫ ω, (Real.log (Z ω) - X ω) ^ 2 ∂μ ≤
         (9 * D + 16 * D * E) / d ^ ((3 : ℝ) / 2) := by
   let R : Ω → ℝ := fun ω => Real.log (Z ω) - X ω
   let Gbad : Ω → ℝ := fun ω => Ainv ω ^ 2
@@ -134,7 +132,7 @@ private theorem log_defect_moment_bound_aux {Ω : Type*} [MeasurableSpace Ω]
   have hHbadMem : MemLp Hbad (ENNReal.ofReal ((4 : ℝ) / 3)) μ :=
     memLp_indicator_const _ hbadMeas.nullMeasurableSet (1 : ℝ) (Or.inr (measure_ne_top μ bad))
   have hGbadmem : MemLp Gbad (ENNReal.ofReal 4) μ := by
-    have h := hAinvMem8.norm_rpow_div (2 : ENNReal)
+    have h := hAinvMem8.norm_rpow_div (q := 2) (Or.inr (by norm_num)) (by norm_num)
     have hfun : Gbad = fun ω => ‖Ainv ω‖ ^ ENNReal.toReal (2 : ENNReal) := by
       funext ω
       dsimp [Gbad]
@@ -186,22 +184,19 @@ private theorem log_defect_moment_bound_aux {Ω : Type*} [MeasurableSpace Ω]
     have hroot : (∫ ω, Ainv ω ^ (8 : ℝ) ∂μ) ^ ((1 : ℝ) / 4) ≤ E ^ ((1 : ℝ) / 4) :=
       Real.rpow_le_rpow hAinv8nonneg hAinv8bound' (by norm_num)
     exact hHolder'.trans (mul_le_mul_of_nonneg_right hroot (by positivity))
-  have hbadHolder : ∫ ω, Gbad ω * Hbad ω ∂μ ≤
-      (16 * D * E) / d ^ ((3 : ℝ) / 2) := by
+  have hbadHolder : ∫ ω, Gbad ω * Hbad ω ∂μ ≤ (16 * D * E) / d ^ ((3 : ℝ) / 2) := by
     have h16D : 1 ≤ 16 * D := by
       calc 1 ≤ 16 * 1 := by norm_num
            _ ≤ 16 * D := mul_le_mul_of_nonneg_left hD1 (by norm_num)
     have hdeq : (d ^ 2) ^ ((3 : ℝ) / 4) = d ^ ((3 : ℝ) / 2) := by
       rw [← Real.rpow_natCast d 2, ← Real.rpow_mul (le_of_lt hdpos)]
       norm_num
-    have hscale : (16 * D / d ^ 2) ^ ((3 : ℝ) / 4) ≤
-        (16 * D) / d ^ ((3 : ℝ) / 2) := by
+    have hscale : (16 * D / d ^ 2) ^ ((3 : ℝ) / 4) ≤ (16 * D) / d ^ ((3 : ℝ) / 2) := by
       rw [Real.div_rpow (by positivity : 0 ≤ 16 * D) (sq_nonneg d), hdeq]
       have hpow : (16 * D) ^ ((3 : ℝ) / 4) ≤ 16 * D :=
         Real.rpow_le_self_of_one_le h16D (by norm_num)
       exact div_le_div_of_nonneg_right hpow (Real.rpow_nonneg hdpos.le _)
-    have hEpow : E ^ ((1 : ℝ) / 4) ≤ E :=
-      Real.rpow_le_self_of_one_le hE1 (by norm_num)
+    have hEpow : E ^ ((1 : ℝ) / 4) ≤ E := Real.rpow_le_self_of_one_le hE1 (by norm_num)
     calc
       ∫ ω, Gbad ω * Hbad ω ∂μ ≤ E ^ ((1 : ℝ) / 4) * (μ bad).toReal ^ ((3 : ℝ) / 4) := hHolderBad'
       _ ≤ E ^ ((1 : ℝ) / 4) * (16 * D / d ^ 2) ^ ((3 : ℝ) / 4) := by
@@ -215,8 +210,7 @@ private theorem log_defect_moment_bound_aux {Ω : Type*} [MeasurableSpace Ω]
     by_cases hgood : 1 / 2 ≤ Z ω
     · have hinv : (Z ω)⁻¹ ≤ 2 := by
         have hmul : 1 ≤ 2 * Z ω := by nlinarith [hgood]
-        have hdiv : 1 / Z ω ≤ 2 :=
-          (div_le_iff₀ (hZpos ω)).2 (by nlinarith [hmul])
+        have hdiv : 1 / Z ω ≤ 2 := (div_le_iff₀ (hZpos ω)).2 (by nlinarith [hmul])
         simpa only [one_div] using hdiv
       have hlog := abs_log_sub_sub_one_le (hZpos ω)
       have hRabs : |R ω| ≤ 3 * |X ω| ^ 2 := by
@@ -276,8 +270,7 @@ private theorem log_defect_moment_bound_aux {Ω : Type*} [MeasurableSpace Ω]
       ring
     rw [← hEq]
     exact hprod
-  have hprodint : Integrable (fun ω => Gbad ω * Hbad ω) μ :=
-    hprodmem.integrable (by norm_num)
+  have hprodint : Integrable (fun ω => Gbad ω * Hbad ω) μ := hprodmem.integrable (by norm_num)
   have hRrhsInt : Integrable (fun ω => 9 * |X ω| ^ 4 + Gbad ω * Hbad ω) μ :=
     (hX4int.const_mul 9).add hprodint
   have hRint : Integrable (fun ω => R ω ^ 2) μ := by
@@ -308,8 +301,7 @@ private theorem log_defect_moment_bound_aux {Ω : Type*} [MeasurableSpace Ω]
             9 * (D / d ^ 2) = 9 * D / d ^ 2 := by ring
             _ = 9 * D / d ^ 2 := rfl
             _ ≤ 9 * D / d ^ ((3 : ℝ) / 2) := hfrac
-        have hcombine : 9 * D / d ^ ((3 : ℝ) / 2) +
-            (16 * D * E) / d ^ ((3 : ℝ) / 2) =
+        have hcombine : 9 * D / d ^ ((3 : ℝ) / 2) + (16 * D * E) / d ^ ((3 : ℝ) / 2) =
             (9 * D + 16 * D * E) / d ^ ((3 : ℝ) / 2) := by ring
         rw [← hcombine]
         exact add_le_add hfirst le_rfl
@@ -792,10 +784,8 @@ theorem setIntegral_inv_smoothedP2Plane_div_le {β : ℝ} (hβ : 0 ≤ β) {m M 
 /-- Under the profile estimates, the log mass ratio on the final interval has upper tail at most
 `exp (-r)` and lower tail at most `C / ℓ + C * ℓ * exp (-r)`. -/
 theorem lastInterval_log_tail_of (hPE : ProfileEstimatesBound) (A : ℝ) :
-    ∃ ρ₀ : ℝ, 1 < ρ₀ ∧ ∀ ρ₁ : ℝ, ∃ (C : ℝ) (ℓ₀ : ℕ),
-      ∀ ρ ∈ Set.Icc ρ₀ ρ₁, ∀ᶠ N : ℕ in atTop,
-        ∀ ϑ ∈ Set.Icc (-A) A, ∀ a ℓ : ℕ, ℓ₀ ≤ ℓ →
-          a + ℓ + 1 ≤ blockCount N ρ → ∀ r : ℝ, 0 ≤ r →
+    ∃ ρ₀ : ℝ, 1 < ρ₀ ∧ ∀ ρ₁ : ℝ, ∃ (C : ℝ) (ℓ₀ : ℕ), ∀ ρ ∈ Set.Icc ρ₀ ρ₁, ∀ᶠ N : ℕ in atTop,
+        ∀ ϑ ∈ Set.Icc (-A) A, ∀ a ℓ : ℕ, ℓ₀ ≤ ℓ → a + ℓ + 1 ≤ blockCount N ρ → ∀ r : ℝ, 0 ≤ r →
             (disorderLaw {ω | Real.log
                 (smoothedP2Plane (criticalBeta ϑ N) (blockTime N ρ a) N 0 ω /
                   smoothedP2Plane (criticalBeta ϑ N) (blockTime N ρ a)
@@ -869,22 +859,18 @@ theorem lastInterval_log_tail_of (hPE : ProfileEstimatesBound) (A : ℝ) :
       rw [← Gaussian.disorderBlock_zero M]
       exact Gaussian.disorderBlock_mono (Nat.zero_le _) le_rfl
     exact (Polymer.measurable_smoothedEndpointDist_block β m M hmM 0 w).mono hsub le_rfl
-  have hratio (ω : Disorder) :
-      X ω = profileP2Fun β M N (η ω) (fun _ => 1) ω := by
+  have hratio (ω : Disorder) : X ω = profileP2Fun β M N (η ω) (fun _ => 1) ω := by
     dsimp [X, η, β, m, M, t]
     exact (FutureProfiles.profileP2Fun_smoothedEndpointDist_eq_div β hmM hMN 0 ω).symm
   have hXpos (ω : Disorder) : 0 < X ω := by
     dsimp [X]
-    exact div_pos (Polymer.smoothedP2Plane_pos β m N 0 ω)
-      (Polymer.smoothedP2Plane_pos β m M 0 ω)
-  have hupper := FutureProfiles.measure_log_profileP2Fun_gt_le β hMN η B
-    hsupp hnn hmass hmeas r
+    exact div_pos (Polymer.smoothedP2Plane_pos β m N 0 ω) (Polymer.smoothedP2Plane_pos β m M 0 ω)
+  have hupper := FutureProfiles.measure_log_profileP2Fun_gt_le β hMN η B hsupp hnn hmass hmeas r
   have hupperSet : {ω | r < Real.log (X ω)} =
       {ω | r < Real.log (profileP2Fun β M N (η ω) (fun _ => 1) ω)} := by
     ext ω
     simp only [Set.mem_ofPred_eq, hratio ω]
-  have hupper' :
-      (disorderLaw {ω | r < Real.log (X ω)}).toReal ≤ Real.exp (-r) := by
+  have hupper' : (disorderLaw {ω | r < Real.log (X ω)}).toReal ≤ Real.exp (-r) := by
     rw [hupperSet]
     exact hupper
   have hprofileInvInt : Integrable

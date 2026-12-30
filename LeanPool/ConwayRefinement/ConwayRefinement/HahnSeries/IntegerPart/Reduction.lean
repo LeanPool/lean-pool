@@ -116,21 +116,21 @@ theorem archimedeanSplitRingEquiv_tauClosed
     exact
       (show ((tau (K := K) c x : Nonpositive G R) : R⟦G⟧).coeff (b : G) =
         ((HahnSeries.C (tauBall c x)).coeff 0).coeff b by
-        rw [coeff_tau_of_mem (K := K) c x b.2]
+        rw [coeff_tau_of_mem (K := K) c x b.property]
         rw [HahnSeries.C_apply, HahnSeries.coeff_single_same]
         rw [tauBall, HahnSeries.restrictDomain_coeff]
         change (x : R⟦G⟧).coeff (b : G) =
           ((tau (K := K) c x : Nonpositive G R) : R⟦G⟧).coeff (b : G)
-        exact (coeff_tau_of_mem (K := K) c x b.2).symm)
+        exact (coeff_tau_of_mem (K := K) c x b.property).symm)
   · have hnotmem :
         (HahnEmbedding.ArchimedeanStrata.stratumLexBallEquivClosedBall u c
           (toLex (s, b)) : G) ∉ ball K c := by
       intro hmem
       have hsball : (s : G) ∈ ball K c := by
         rw [HahnEmbedding.ArchimedeanStrata.stratumLexBallEquivClosedBall_apply] at hmem
-        simpa using sub_mem hmem b.2
+        simpa using sub_mem hmem b.property
       have hzero : (s : G) = 0 :=
-        Submodule.disjoint_def.mp (u.disjoint_ball_stratum c) (s : G) hsball s.2
+        Submodule.disjoint_def.mp (u.disjoint_ball_stratum c) (s : G) hsball s.property
       exact hs (Subtype.ext hzero)
     change ((tau (K := K) c x : Nonpositive G R) : R⟦G⟧).coeff
       (HahnEmbedding.ArchimedeanStrata.stratumLexBallEquivClosedBall u c
@@ -155,9 +155,9 @@ theorem coeff_zero_archimedeanSplitRingEquiv_TClosed
   have hcoe0 : ((0 : u.stratum c) : G) = 0 := rfl
   simp only [ofLex_toLex, hcoe0, zero_add]
   rw [coeff_T_of_mem (K := K) c x
-    ((FiniteArchimedeanClass.ball_lt_closedBall (K := K)).le b.2)]
+    ((FiniteArchimedeanClass.ball_lt_closedBall (K := K)).le b.property)]
   rw [tauBall, HahnSeries.restrictDomain_coeff]
-  exact (coeff_tau_of_mem (K := K) c x b.2).symm
+  exact (coeff_tau_of_mem (K := K) c x b.property).symm
 
 /-- The split closed-class truncation has no positive outer exponent. -/
 theorem support_archimedeanSplitRingEquiv_TClosed_subset
@@ -180,7 +180,7 @@ theorem support_archimedeanSplitRingEquiv_TClosed_subset
       (toLex (s, b))) ≠ 0 at hb
   rw [coeff_T_of_mem (K := K) c x
     (HahnEmbedding.ArchimedeanStrata.stratumLexBallEquivClosedBall u c
-      (toLex (s, b))).2] at hb
+      (toLex (s, b))).property] at hb
   have hnonpos := support_subset x hb
   rw [HahnEmbedding.ArchimedeanStrata.stratumLexBallEquivClosedBall_apply] at hnonpos
   simp only [ofLex_toLex] at hnonpos

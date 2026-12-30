@@ -355,7 +355,7 @@ theorem firstChernClass_eq_zero_of_nonvanishing_section (s : ∀ x : X, E x)
   let z : C(X, TotalSpace Unit E) :=
     ⟨fun x ↦ ⟨x, 0⟩, ComplexBundle.continuous_zero_section E⟩
   let σ : C(X, TotalSpace Unit E) := ⟨fun x ↦ ⟨x, s x⟩, hs⟩
-  let j : C(A, TotalSpace Unit E) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(A, TotalSpace Unit E) := ⟨Subtype.val, continuous_subtypeVal⟩
   let q : C(X, A) := ⟨fun x ↦ ⟨⟨x, s x⟩, hne x⟩, hs.subtype_mk _⟩
   have hzero : relativeSingularCohomologyToOrdinary ℤ A 2 ≫
       singularCohomologyPullback ℤ j 2 = 0 := by
@@ -383,7 +383,7 @@ theorem firstChernClass_eq_zero_of_nonvanishing_section (s : ∀ x : X, E x)
     have hσ := (t.toOpenPartialHomeomorph.continuousAt (t.mem_source.mpr hp)).comp
       (hs.continuousAt.comp continuousAt_snd)
     have hscalar : Continuous (fun a : unitInterval × X ↦ ((a.1 : ℝ) : ℂ)) :=
-      Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst)
+      Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst)
     apply t.continuousAt_of_comp_left
       (f := fun a : unitInterval × X ↦
         (⟨a.2, ((a.1 : ℝ) : ℂ) • s a.2⟩ : TotalSpace Unit E)) continuousAt_snd hp

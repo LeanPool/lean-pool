@@ -346,7 +346,7 @@ theorem bijective_smoothHermitianDual :
             have hb := (EuclideanSpace.basisFun (Fin r) ℂ).toBasis.linearIndependent.map'
               (e.continuousLinearEquivAt ℂ x hx).symm.toLinearMap
               (LinearMap.ker_eq_bot.mpr (e.continuousLinearEquivAt ℂ x hx).symm.injective)
-            simpa only [Function.comp_def, LinearEquiv.coe_coe,
+            simpa only [Function.comp_def, LinearEquiv.coe_toLinearMap,
               ContinuousLinearEquiv.coe_toLinearEquiv, OrthonormalBasis.coe_toBasis,
               EuclideanSpace.basisFun_apply,
               Trivialization.symm_continuousLinearEquivAt_eq] using hb

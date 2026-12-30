@@ -88,8 +88,9 @@ theorem polynomialMapRangeLinearEquiv_X
   by_cases hn : 1 = n
   · simp [polynomialMapRangeLinearEquiv, polynomialFinsuppLinearEquiv,
       Polynomial.coeff_X, hn, h1]
-  · simp [polynomialMapRangeLinearEquiv, polynomialFinsuppLinearEquiv,
-      Polynomial.coeff_X, hn]
+  · have hn' : ¬n = 1 := fun h => hn h.symm
+    simp [polynomialMapRangeLinearEquiv, polynomialFinsuppLinearEquiv,
+      Polynomial.coeff_X, hn']
 
 @[simp]
 theorem polynomialMapRangeLinearEquiv_one

@@ -234,7 +234,7 @@ theorem exists_complexLineCohomologyOrientation :
     let p : C(BundleTotalOver 2 E U, ULift.{u} ℂ) :=
       ⟨fun z ↦ k (t (H z.val)).2, k.continuous.comp
         (t.toOpenPartialHomeomorph.continuousOn.comp_continuous
-          (H.continuous.comp continuous_subtype_val)
+          (H.continuous.comp continuous_subtypeVal)
           (fun z ↦ t.mem_source.mpr z.property)).snd⟩
     let e (y : X) (hy : y ∈ U) : E y ≃L[ℂ] ULift.{u} ℂ :=
       ((l y hy).toContinuousLinearEquiv).trans k

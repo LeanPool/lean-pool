@@ -39,7 +39,7 @@ using the Vitali covering theorem. -/
 def doublingVitaliFamily
     (μ : Measure X) [IsLocallyFiniteMeasure μ] [IsUnifLocDoublingMeasure μ] :
     VitaliFamily μ :=
-  Vitali.vitaliFamily μ (IsUnifLocDoublingMeasure.scalingConstantOf μ 3) (fun x => by
+  Vitali.vitaliFamily μ (fun _ => IsUnifLocDoublingMeasure.scalingConstantOf μ 3) (fun x => by
     have hR := IsUnifLocDoublingMeasure.scalingScaleOf_pos μ (3 : ℝ)
     apply Filter.Eventually.frequently
     rw [eventually_nhdsWithin_iff]
@@ -411,7 +411,7 @@ lemma hausdorff_measure_zero_of_ball_integral_bound
             ε / ((C + 1) * (n + 1)) := by
         rw [ ← ENNReal.tsum_mul_left ]
         exact lt_of_le_of_lt
-          (tsum_le_tsum fun i => le_of_lt (hrad i (hu_sub i.2) |>.2.2.2))
+          (tsum_le_tsum fun i => le_of_lt (hrad i (hu_sub i.property) |>.2.2.2))
           (lt_of_le_of_lt h_sum_le_integral hU_int)
       contrapose! h_sum_le_integral
       simpa only [div_eq_mul_inv, one_div, one_mul,
@@ -424,7 +424,7 @@ lemma hausdorff_measure_zero_of_ball_integral_bound
           ≤ C * ∑' i : u, ENNReal.ofReal (rad i ^ s) := by
       rw [← ENNReal.tsum_mul_left]
       exact tsum_le_tsum fun i =>
-        ediam_four_ball_rpow_le (show (0 : ℝ) < rad i from (hrad i (hu_sub i.2)).1) hs
+        ediam_four_ball_rpow_le (show (0 : ℝ) < rad i from (hrad i (hu_sub i.property)).1) hs
     refine le_trans h_sum_le_integral ?_
     refine le_trans (mul_le_mul_right (le_of_lt ‹_›) _) ?_
     rw [ mul_one_div, ENNReal.div_le_iff_le_mul ] <;> norm_num

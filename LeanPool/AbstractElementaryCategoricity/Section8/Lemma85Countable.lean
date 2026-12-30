@@ -224,7 +224,7 @@ theorem infra_85_stage_extend [CategoricalUnbounded K]
   have hlev : M.μ = μ := C.level i
   have : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (P.arity _ _)).symm
   have hb : #M.bIdx < M.μ :=
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ M.hμ)
+    (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite _ M.hμ)
   have htlen : #β < M.μ := hβ.trans_eq hlev.symm
   let p := asTuple M.incl M.incl_arrow (seqJoint M.b t)
   let q := asTuple U.incl U.incl_arrow (seqJoint (U.mark ∘ σ) c')
@@ -293,7 +293,7 @@ structure SmallStage (U : C.RawUnion) {ν : Cardinal.{u}} (hν : ν ∈ W.eligib
   in_stage : V.image ⊆ Set.range (U.legY i).mapOcc
   mark_mem : Set.range U.mark ⊆ V.image
   type_eq : SameGaloisType
-    (asTuple U.incl U.incl_arrow (seqJoint U.mark (fun x : V.image => x.1)))
+    (asTuple U.incl U.incl_arrow (seqJoint U.mark (fun x : V.image => x.val)))
     (asTuple j hj (seqJoint b g)) (Equiv.refl _) (Equiv.refl _)
 
 /-- Mixed downward closure inside a stage, followed by one extension step. -/
@@ -326,7 +326,7 @@ theorem exists_smallStage (U : C.RawUnion) (hW : IsWorkingPackage W)
   have : Finite (C.pair C.origin).bIdx := Finite.of_equiv _
     ((C.pair C.origin).realEq.trans (P.arity _ _)).symm
   have hmarkc : #(Set.range U.mark) ≤ ν :=
-    mk_range_le.trans ((Cardinal.lt_aleph0_of_finite _).le.trans hν0)
+    mk_range_le.trans ((Cardinal.mk_lt_aleph0 _).le.trans hν0)
   let sX' : Set (Occurrence K S (W.asSystem M.hμ M.X)) := (U.legX i).mapOcc ⁻¹' sX
   have hsX' : #sX' ≤ ν :=
     (mk_preimage_of_injective _ _ (U.legX i).mapOcc_injective).trans hsX
@@ -344,9 +344,7 @@ theorem exists_smallStage (U : C.RawUnion) (hW : IsWorkingPackage W)
   let V : General.LevelSubobject hν U.Y :=
     ⟨V0, iV.comp (U.legY i), W.comp _ _ hiV (U.legY_arrow i)⟩
   have hVmem : ∀ o, o ∈ sY' → (U.legY i).mapOcc o ∈ V.image := by
-    intro o ho
-    obtain ⟨y, hy⟩ := hcovV ⟨o, ho⟩
-    exact ⟨y, congrArg (U.legY i).mapOcc hy.symm⟩
+    intro o ho; obtain ⟨y, hy⟩ := hcovV ⟨o, ho⟩; exact ⟨y, congrArg (U.legY i).mapOcc hy.symm⟩
   have hYmem : ∀ x, x ∈ sY ∪ Set.range c ∪ Set.range U.mark →
       x ∈ Set.range (U.legY i).mapOcc → x ∈ V.image := by
     rintro x hx ⟨o, rfl⟩
@@ -354,11 +352,11 @@ theorem exists_smallStage (U : C.RawUnion) (hW : IsWorkingPackage W)
   have hVlt : #V.image < μ := V.card_image_le.trans_lt hνμ
   have hcV : ∀ a, c a ∈ V.image :=
     fun a => hYmem _ (Or.inl (Or.inr ⟨a, rfl⟩)) (hci ⟨a, rfl⟩)
-  have hstage : ∀ x : V.image, ∃ o, (U.legY i).mapOcc o = x.1 := by
+  have hstage : ∀ x : V.image, ∃ o, (U.legY i).mapOcc o = x.val := by
     rintro ⟨_, y, rfl⟩
     exact ⟨iV.mapOcc y, rfl⟩
   choose t ht using hstage
-  obtain ⟨d', hd', htype⟩ := hext c (fun x : V.image => x.1) (fun a => ⟨c a, hcV a⟩)
+  obtain ⟨d', hd', htype⟩ := hext c (fun x : V.image => x.val) (fun a => ⟨c a, hcV a⟩)
     (fun _ => rfl) hVlt ⟨i, t, ht⟩ dd hc
   refine ⟨⟨A, V, d', ?_, ?_, ?_, ?_, htype⟩, ?_, ?_, ?_⟩
   · rintro _ ⟨y, rfl⟩
@@ -401,7 +399,7 @@ theorem SmallStage.exists_arrow {U : C.RawUnion} {ν : Cardinal.{u}} {hν : ν �
   change SystemArrow K S (W.asSystem C.eligible U.Y) (W.asSystem hρ H) at k1
   change SystemArrow K S (W.asSystem C.eligible B) (W.asSystem hρ H) at k2
   have hvalm : ∀ k, k1.mapOcc (U.mark k) = k2.mapOcc (b k) := fun k => hval (Sum.inl k)
-  have hvalg : ∀ x : st.V.image, k1.mapOcc x.1 = k2.mapOcc (st.g x) :=
+  have hvalg : ∀ x : st.V.image, k1.mapOcc x.val = k2.mapOcc (st.g x) :=
     fun x => hval (Sum.inr x)
   have hbase' : ∀ a, k1.mapOcc (U.incl.mapOcc a) = k2.mapOcc (j.mapOcc a) := by
     rintro ⟨v, x⟩
@@ -472,11 +470,10 @@ private theorem buildSmallStages {μ : Cardinal.{u}} {I : Type u} [LinearOrder I
           st'.A.image ∧
         st.V.image ⊆ st'.V.image ∧ dset (n + 1) ⊆ st'.V.image ∧
         ∀ x (h : x ∈ st.V.image) (h' : x ∈ st'.V.image), st'.g ⟨x, h'⟩ = st.g ⟨x, h⟩ := by
-    intro n st
-    have hle : s n ≤ s (n + 1) := hs (Nat.le_succ n)
+    intro n st; have hle : s n ≤ s (n + 1) := hs (Nat.le_succ n)
     obtain ⟨st', hX, hY, hg⟩ := U.exists_smallStage hW hν hνμ hext (s (n + 1))
-      (fun x : st.V.image => x.1) st.g st.type_eq
-      (by rintro _ ⟨x, rfl⟩; exact U.range_legY_mono hle (st.in_stage x.2))
+      (fun x : st.V.image => x.val) st.g st.type_eq
+      (by rintro _ ⟨x, rfl⟩; exact U.range_legY_mono hle (st.in_stage x.property))
       (mk_range_le.trans st.V.card_image_le)
       ((st.A.image ∪ Req st.V.image (Set.range st.g)) ∩
         Set.range (U.legX (s (n + 1))).mapOcc)
@@ -500,7 +497,7 @@ private theorem finiteException_restrict {A J X : Type u}
     (hfinite : Finite {j : J // test j ≠ x}) :
     Finite {i : A // test (f i) ≠ x} := by
   exact Finite.of_injective
-    (fun i : {i : A // test (f i) ≠ x} => (⟨f i.1, i.2⟩ : {j : J // test j ≠ x}))
+    (fun i : {i : A // test (f i) ≠ x} => (⟨f i.val, i.property⟩ : {j : J // test j ≠ x}))
     (fun _ _ h => Subtype.ext (hf (congrArg Subtype.val h)))
 
 private theorem smallerLevelAbove {levels : Set Cardinal.{u}} {μ κ : Cardinal.{u}} (hne : μ ≠ 0)
@@ -509,7 +506,7 @@ private theorem smallerLevelAbove {levels : Set Cardinal.{u}} {μ κ : Cardinal.
   have hnonempty : (levels ∩ Set.Iio μ).Nonempty := by
     by_contra h
     rw [Set.not_nonempty_iff_eq_empty] at h
-    exact hne (hlim.symm.trans ((congrArg sSup h).trans (csSup_empty.trans bot_eq_zero')))
+    exact hne (hlim.symm.trans ((congrArg sSup h).trans (sSup_empty.trans bot_eq_zero')))
   exact exists_lt_of_lt_csSup hnonempty (hlim.symm ▸ hκ)
 
 /-- Whole-base transfer for a chain with a cofinal `ω`-sequence of stages. The
@@ -546,24 +543,21 @@ theorem infra_85_countable_transfer [CategoricalUnbounded K]
   have hG := ((h1.inter h2).inter h3).inter hS
   refine ⟨_, hG.lim, ?_⟩
   rintro μ ⟨⟨⟨⟨hμ1, hμ2⟩, hμ3⟩, hμS⟩, hlim⟩ I _ _ C U B j hj b hr hm ⟨s, hs, hcof⟩ α d hα
-  -- A smaller level above the tuple length.
   obtain ⟨ν, ⟨⟨⟨⟨hν1, hν2⟩, hν3⟩, hνS⟩, hνμ⟩, hαν⟩ :=
     smallerLevelAbove hlim.2.ne' hlim.1 hα
-  have hν : ν ∈ W.eligible := hT5.1 hνS.1.1
-  have hν0 := W.eligible_infinite ν hν
+  have hν : ν ∈ W.eligible := hT5.1 hνS.1.1; have hν0 := W.eligible_infinite ν hν
   have hunion {γ : Type u} (x y : Set γ) (hx : #x ≤ ν) (hy : #y ≤ ν) :
       #(x ∪ y : Set γ) ≤ ν :=
     (mk_union_le _ _).trans ((add_le_add hx hy).trans (add_eq_self hν0).le)
-  -- The two retraction families, on one index set of size `ν`.
   obtain ⟨RT⟩ := (ret μ hμ3).2 U.X U.Y U.incl U.incl_arrow
   obtain ⟨RB⟩ := (ret μ hμ3).2 U.X B j hj
   obtain ⟨IT, hIT⟩ := le_mk_iff_exists_set.mp (RT.index_card.symm ▸ (show ν < μ from hνμ).le)
   obtain ⟨IB, hIB⟩ := le_mk_iff_exists_set.mp (RB.index_card.symm ▸ (show ν < μ from hνμ).le)
   obtain ⟨eqv⟩ := Cardinal.eq.mp (hIT.trans hIB.symm)
   let rT : IT → SystemArrow K S (W.asSystem C.eligible U.Y) (W.asSystem C.eligible U.X) :=
-    fun ξ => RT.retr ξ.1
+    fun ξ => RT.retr ξ.val
   let rB : IT → SystemArrow K S (W.asSystem C.eligible B) (W.asSystem C.eligible U.X) :=
-    fun ξ => RB.retr (eqv ξ).1
+    fun ξ => RB.retr (eqv ξ).val
   let Req (sV : Set (Occurrence K S (W.asSystem C.eligible U.Y)))
       (sB : Set (Occurrence K S (W.asSystem C.eligible B))) :
       Set (Occurrence K S (W.asSystem C.eligible U.X)) :=
@@ -577,7 +571,6 @@ theorem infra_85_countable_transfer [CategoricalUnbounded K]
     · exact (mk_iUnion_le _).trans ((mul_le_mul' hIT.le
         (ciSup_le' fun ξ => mk_image_le.trans hB)).trans (mul_eq_self hν0).le)
   have hext : U.StageExtends B j hj b := ext μ hμ1 I C U B j hj b hr
-  -- The entries of `d` available at each stage.
   let dset (n : ℕ) : Set (Occurrence K S (W.asSystem C.eligible U.Y)) :=
     Set.range d ∩ Set.range (U.legY (s n)).mapOcc
   have hdset (n : ℕ) : #(dset n) ≤ ν :=
@@ -598,11 +591,9 @@ theorem infra_85_countable_transfer [CategoricalUnbounded K]
       have hm' := hVmono hnm h
       exact ((hnext m).2.2.2.2 x hm' h').trans (ih x h hm')
   have hdseq : ∀ n, dset n ⊆ (seq n).V.image := by
-    intro n
-    cases n with
+    intro n; cases n with
     | zero => exact hd0
     | succ n => exact (hnext n).2.2.2.1
-  -- Stage arrows and the underlying unions.
   choose fB hfB using fun n => (seq n).exists_arrow
   obtain ⟨Aω, hAω, -⟩ := infra_85_omega_union hW.1 hνμ.le (fun n => (seq n).A) hAmono
   obtain ⟨Vω, hVω, hVfac⟩ := infra_85_omega_union hW.1 hνμ.le (fun n => (seq n).V) hVmono
@@ -613,32 +604,24 @@ theorem infra_85_countable_transfer [CategoricalUnbounded K]
         (hyy' ▸ Set.mem_range_self y')).symm.trans
         (congrArg (seq m).g (Subtype.ext hyy'))) hνμ.le
   have hVpt : ∀ u, ∃ n y, (seq n).V.into.mapOcc y = Vω.into.mapOcc u := by
-    intro u
-    have hu : Vω.into.mapOcc u ∈ ⋃ n, (seq n).V.image := hVω ▸ Set.mem_range_self u
-    obtain ⟨n, y, hy⟩ := Set.mem_iUnion.mp hu
-    exact ⟨n, y, hy⟩
+    intro u; have hu : Vω.into.mapOcc u ∈ ⋃ n, (seq n).V.image := hVω ▸ Set.mem_range_self u
+    obtain ⟨n, y, hy⟩ := Set.mem_iUnion.mp hu; exact ⟨n, y, hy⟩
   have hVin : ∀ n, (seq n).V.image ⊆ Vω.image := by
-    intro n x hx
-    rw [hVω]
-    exact Set.mem_iUnion.mpr ⟨n, hx⟩
-  -- The scheduled requests are all met in the union base.
+    intro n x hx; rw [hVω]; exact Set.mem_iUnion.mpr ⟨n, hx⟩
   have hstageX : ∀ a : Occurrence K S (W.asSystem C.eligible U.X),
       ∃ m, a ∈ Set.range (U.legX (s m)).mapOcc := by
-    rintro ⟨v, x⟩
-    obtain ⟨i0, y, hy⟩ := U.coversX v x
+    rintro ⟨v, x⟩; obtain ⟨i0, y, hy⟩ := U.coversX v x
     obtain ⟨m, hm⟩ := hcof i0
     exact ⟨m, U.range_legX_mono hm ⟨⟨v, y⟩, congrArg (Sigma.mk v) hy⟩⟩
   have hReqmono : ∀ n k, n ≤ k → Req (seq n).V.image (Set.range (seq n).g) ⊆
       Req (seq k).V.image (Set.range (seq k).g) := by
-    intro n k hnk
-    refine Set.union_subset_union
+    intro n k hnk; refine Set.union_subset_union
       (Set.iUnion_mono fun ξ => Set.image_mono (hVmono hnk))
       (Set.iUnion_mono fun ξ => Set.image_mono ?_)
     rintro _ ⟨x, rfl⟩
-    exact ⟨⟨x.1, hVmono hnk x.2⟩, hgcoh n k hnk x.1 x.2 _⟩
+    exact ⟨⟨x.val, hVmono hnk x.property⟩, hgcoh n k hnk x.val x.property _⟩
   have hclosure : ∀ n, Req (seq n).V.image (Set.range (seq n).g) ⊆ Aω.image := by
-    intro n a ha
-    obtain ⟨m, hm⟩ := hstageX a
+    intro n a ha; obtain ⟨m, hm⟩ := hstageX a
     have hmem : a ∈ (seq (max n m + 1)).A.image :=
       (hnext (max n m)).2.1 ⟨hReqmono n _ (le_max_left n m) ha,
         U.range_legX_mono (hs ((le_max_right n m).trans (Nat.le_succ _))) hm⟩
@@ -651,15 +634,13 @@ theorem infra_85_countable_transfer [CategoricalUnbounded K]
       obtain ⟨o, ho⟩ := hVin n ((seq n).base_le ⟨_, hn, rfl⟩)
       exact ⟨o, ho.symm⟩)
   have himT : ∀ ξ u, (rT ξ).mapOcc (Vω.into.mapOcc u) ∈ Aω.image := by
-    intro ξ u
-    obtain ⟨n, y, hy⟩ := hVpt u
+    intro ξ u; obtain ⟨n, y, hy⟩ := hVpt u
     exact hclosure n (Or.inl (Set.mem_iUnion.mpr ⟨ξ, ⟨_, ⟨y, hy⟩, rfl⟩⟩))
   have htoBg : ∀ u n y, (seq n).V.into.mapOcc y = Vω.into.mapOcc u →
       toB.mapOcc u = (seq n).g ⟨(seq n).V.into.mapOcc y, Set.mem_range_self y⟩ :=
     fun u n y hy => (htoBv n y u hy.symm).trans ((hfB n).2.1 y)
   have himB : ∀ ξ u, (rB ξ).mapOcc (toB.mapOcc u) ∈ Aω.image := by
-    intro ξ u
-    obtain ⟨n, y, hy⟩ := hVpt u
+    intro ξ u; obtain ⟨n, y, hy⟩ := hVpt u
     exact hclosure n (Or.inr (Set.mem_iUnion.mpr
       ⟨ξ, ⟨_, ⟨⟨_, Set.mem_range_self y⟩, (htoBg u n y hy).symm⟩, rfl⟩⟩))
   have hsig {a : Occurrence K S (W.asSystem C.eligible U.X)} (h : a ∈ Aω.image) :
@@ -697,21 +678,19 @@ theorem infra_85_countable_transfer [CategoricalUnbounded K]
       rB_arrow := fun ξ => RB.retr_arrow _
       fixesT := fun a => finiteException_restrict Subtype.val Subtype.val_injective
         (fun i => (RT.retr i).onVertex a.1 (U.incl.onVertex a.1 a.2)) a.2 (RT.almost_id a)
-      fixesB := fun a => finiteException_restrict (fun ξ => (eqv ξ).1)
+      fixesB := fun a => finiteException_restrict (fun ξ => (eqv ξ).val)
         (Subtype.val_injective.comp eqv.injective)
         (fun i => (RB.retr i).onVertex a.1 (j.onVertex a.1 a.2)) a.2 (RB.almost_id a)
       imagesT := fun v ξ x => hsig (himT ξ ⟨v, x⟩)
       imagesB := fun v ξ x => hsig (himB ξ ⟨v, x⟩) }
-  -- Read the mark and `d` in the small union top.
   have : Finite (C.pair C.origin).bIdx := Finite.of_equiv _
     ((C.pair C.origin).realEq.trans (P.arity _ _)).symm
   have hbν : #(C.pair C.origin).bIdx < ν :=
-    (Cardinal.lt_aleph0_of_finite _).trans_le hν0
+    (Cardinal.mk_lt_aleph0 _).trans_le hν0
   have hmk : ∀ k, ∃ o, Vω.into.mapOcc o = U.mark k :=
     fun k => hVin 0 ((seq 0).mark_mem ⟨k, rfl⟩)
   have hdk : ∀ a, ∃ o, Vω.into.mapOcc o = d a := by
-    intro a
-    obtain ⟨i0, y, hy⟩ := U.coversY (d a).1 (d a).2
+    intro a; obtain ⟨i0, y, hy⟩ := U.coversY (d a).1 (d a).2
     obtain ⟨m, hm⟩ := hcof i0
     have hmem : d a ∈ dset m :=
       ⟨⟨a, rfl⟩, U.range_legY_mono hm ⟨⟨(d a).1, y⟩, congrArg (Sigma.mk (d a).1) hy⟩⟩
@@ -719,9 +698,7 @@ theorem infra_85_countable_transfer [CategoricalUnbounded K]
   choose om hom using hmk
   choose od hod using hdk
   have htoBmark : ∀ k, toB.mapOcc (om k) = b k := by
-    intro k
-    obtain ⟨n, y, hy⟩ := hVpt (om k)
-    rw [htoBv n y _ hy.symm]
+    intro k; obtain ⟨n, y, hy⟩ := hVpt (om k); rw [htoBv n y _ hy.symm]
     exact (hfB n).2.2.2 y k (hy.trans (hom k))
   have hres := types hν2 hμ2 hνμ.le hνS U.incl j U.incl_arrow hj F (Sum.elim om od)
     (WorkingScheme.sum_mk_lt_of_lt hν0 hbν hαν)

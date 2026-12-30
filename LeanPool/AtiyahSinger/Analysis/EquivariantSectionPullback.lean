@@ -129,9 +129,9 @@ theorem EquivariantStructure.smoothSectionZeroExtension_intertwines
     (heq : ∀ (g : G) (x : U), ((g • x : U) : X) = g • (x : X)) :
     let f : C(U, X) := ContinuousMap.subtypeVal (U : Set X)
     letI := isSmoothComplexBundle_pullback (n := n) (m := n) (r := r)
-      E f contMDiff_subtype_val
+      E f contMDiff_subtypeVal
     let τ := σ.modelPullback f heq
-    let hτ := σ.modelPullback_isSmooth IG hσ f heq contMDiff_subtype_val
+    let hτ := σ.modelPullback_isSmooth IG hσ f heq contMDiff_subtypeVal
     let Z : smoothSections (n := n) (r := r) ((f : U → X) *ᵖ E) →
         smoothSections (n := n) (r := r) E := fun u ↦
       smoothSectionZeroExtension E U (U : Set X) hclosed Set.Subset.rfl
@@ -141,9 +141,9 @@ theorem EquivariantStructure.smoothSectionZeroExtension_intertwines
   classical
   let f : C(U, X) := ContinuousMap.subtypeVal (U : Set X)
   let := isSmoothComplexBundle_pullback (n := n) (m := n) (r := r)
-    E f contMDiff_subtype_val
+    E f contMDiff_subtypeVal
   let τ := σ.modelPullback f heq
-  let hτ := σ.modelPullback_isSmooth IG hσ f heq contMDiff_subtype_val
+  let hτ := σ.modelPullback_isSmooth IG hσ f heq contMDiff_subtypeVal
   let Z : smoothSections (n := n) (r := r) ((f : U → X) *ᵖ E) →
       smoothSections (n := n) (r := r) E := fun u ↦
     smoothSectionZeroExtension E U (U : Set X) hclosed Set.Subset.rfl
@@ -158,7 +158,7 @@ theorem EquivariantStructure.smoothSectionZeroExtension_intertwines
     funext x
     change (if hx : x.val ∈ U then v.val ⟨x.val, hx⟩ else 0) = v.val x
     rw [dite_eq_left x.property]
-  have hcomm := σ.smoothSectionPullback_intertwines IG hσ f heq contMDiff_subtype_val g (Z u)
+  have hcomm := σ.smoothSectionPullback_intertwines IG hσ f heq contMDiff_subtypeVal g (Z u)
   change smoothSectionRestriction E U (σ.smoothSectionRepresentation IG hσ g (Z u)) =
     τ.smoothSectionRepresentation IG hτ g (smoothSectionRestriction E U (Z u)) at hcomm
   erw [hrestrict u] at hcomm

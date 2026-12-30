@@ -155,7 +155,7 @@ theorem theorem_7_9_proof (hS : IsClosedSurface S)
       obtain ⟨ψ⟩ := id hF
       refine ⟨ψ, hT.2 _ ?_⟩
       rintro _ ⟨x, rfl⟩
-      exact hFT (ψ x).2
+      exact hFT (ψ x).property
     obtain ⟨Δ, hΔ, hd, hb⟩ := theorem_7_2_proof hS hF hFT hnull
     refine ⟨Δ, hΔ, hd, ?_⟩
     rw [subBd_eq_frontier, IsClosedDisc.frontier_eq_discBd hS hd] at hb

@@ -7,6 +7,7 @@ Authors: David Turturean
 module
 
 public import LeanPool.VacuumBellSeparation.Bell.ProjectionFunctionalOrder
+public import Mathlib.Algebra.Order.Star.Projection
 public import Mathlib.Analysis.CStarAlgebra.Projection
 
 /-!
@@ -63,7 +64,7 @@ theorem exists_subprojection_average_near (M : VonNeumannAlgebra H)
   calc
     _ ≤ ‖p‖ * ‖a - (1 / (N : ℝ)) • ∑ k, P k‖ := norm_mul_le _ _
     _ ≤ 1 * ‖a - (1 / (N : ℝ)) • ∑ k, P k‖ :=
-      mul_le_mul_of_nonneg_right (IsStarProjection.norm_le p hp) (norm_nonneg _)
+      mul_le_mul_of_nonneg_right hp.norm_le (norm_nonneg _)
     _ ≤ 1 / (N : ℝ) := by simpa only [one_mul] using herror
 
 /-- The all-positive comparison in the supported corner follows from its

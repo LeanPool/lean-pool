@@ -90,9 +90,10 @@ theorem linear_coeff_eq_zero (a u v : K)
     simpa only [quadraticBasis_apply, Fin.val_zero, Fin.val_one, pow_zero, pow_one,
       Algebra.smul_def, mul_one] using h
   have hc := congrArg (fun x => (quadraticBasis a).repr x 1) h'
-  simpa only [map_add, map_smul, Basis.repr_self, map_zero, Finsupp.add_apply,
-    Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply, Fin.zero_ne_one,
-    ite_false, ite_true, mul_zero, zero_add, mul_one, Finsupp.zero_apply] using hc
+  have hone : (1 : Fin 2) ≠ 0 := Fin.zero_ne_one.symm
+  simpa only [map_add, map_smul, Basis.repr_self, map_zero, add_apply,
+    smul_apply, smul_eq_mul, Finsupp.single_apply, hone,
+    ite_false, ite_true, mul_zero, zero_add, mul_one, zero_apply] using hc
 
 /-- The root of the quadratic satisfies its defining Artin–Schreier equation. -/
 theorem root_relation (a : K) :

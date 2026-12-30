@@ -33,9 +33,9 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 permutation of `exists_perm`), from the two interface propositions `LowestUnit` and
 `LowestBound`, which are proved in the directory `DetLow`. -/
 theorem exists_bijection (hU : LowestUnit) (hB : LowestBound) (g : Cube ι → Bool)
-    (A : Cube ι → Finset ι) (hA : ∀ x : Ones g, IsWing g x.1 (A x.1)) :
-    ∃ τ : Equiv.Perm (Ones g), (∀ x : Ones g, A x.1 ⊆ diffSet x.1 (τ x).1) ∧
-      ∀ j, (univ.filter fun x : Ones g => (τ x).1 j = x.1 j).card ≤ bdry g j := by
+    (A : Cube ι → Finset ι) (hA : ∀ x : Ones g, IsWing g x.val (A x.val)) :
+    ∃ τ : Equiv.Perm (Ones g), (∀ x : Ones g, A x.val ⊆ diffSet x.val (τ x).val) ∧
+      ∀ j, (univ.filter fun x : Ones g => (τ x).val j = x.val j).card ≤ bdry g j := by
   obtain ⟨σ, hσ, hcard⟩ := exists_perm hU hB g A hA
   refine ⟨σ.symm, fun x => ?_, fun j => ?_⟩
   · have h := hσ (σ.symm x)
@@ -43,18 +43,18 @@ theorem exists_bijection (hU : LowestUnit) (hB : LowestBound) (g : Cube ι → B
     intro i hi
     rw [mem_diffSet]
     exact fun hxi => Finset.disjoint_right.mp h hi (mem_agSet.mpr hxi)
-  · have hc : (univ.filter fun y : Ones g => (σ.symm y).1 j = y.1 j).card
-        = (univ.filter fun x : Ones g => (σ x).1 j = x.1 j).card := by
+  · have hc : (univ.filter fun y : Ones g => (σ.symm y).val j = y.val j).card
+        = (univ.filter fun x : Ones g => (σ x).val j = x.val j).card := by
       refine Finset.card_bij (fun (y : Ones g) _ => σ.symm y) ?_ ?_ ?_
       · intro y hy
-        have hy' : (σ.symm y).1 j = y.1 j := (Finset.mem_filter.mp hy).2
+        have hy' : (σ.symm y).val j = y.val j := (Finset.mem_filter.mp hy).2
         refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
         rw [Equiv.apply_symm_apply]
         exact hy'.symm
       · intro y₁ _ y₂ _ h
         exact σ.symm.injective h
       · intro x hx
-        have hx' : (σ x).1 j = x.1 j := (Finset.mem_filter.mp hx).2
+        have hx' : (σ x).val j = x.val j := (Finset.mem_filter.mp hx).2
         refine ⟨σ x, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, Equiv.symm_apply_apply σ x⟩
         rw [Equiv.symm_apply_apply]
         exact hx'.symm

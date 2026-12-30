@@ -77,7 +77,7 @@ theorem V2_integrable_dot {α : Type*} [MeasurableSpace α] {μ : Measure α} {m
     (hU : AEStronglyMeasurable U μ) (hV : AEStronglyMeasurable V μ)
     (hUp : eLpNorm (fun x => len (U x)) p μ < ⊤) (hVq : eLpNorm (fun x => len (V x)) q μ < ⊤) :
     Integrable (fun x => dot (U x) (V x)) μ := by
-  refine memLp_one_iff_integrable.1 ?_
+  refine memLp_one_iff_integrable.1 ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 ?_)
   calc eLpNorm (fun x => dot (U x) (V x)) 1 μ
       ≤ eLpNorm (fun x => len (U x) * len (V x)) 1 μ :=
         eLpNorm_mono_real (V2_continuous_dot.comp_aestronglyMeasurable (hU.prodMk hV))
@@ -132,9 +132,9 @@ theorem vec_weak_limit_at_exponent {n m : ℕ} {D : Set (Fin n → ℝ)}
     refine eLpNorm_mono_real ((hlm (hmeas j)).sub (hlm hFm)) fun x => ?_
     rw [Real.norm_eq_abs]
     exact V2_abs_len_sub_len_le _ _
-  have hFLr : MemLp (fun x => len (F x)) (ENNReal.ofReal r) (volume.restrict D) :=
+  have hFLr : eLpNorm (fun x => len (F x)) (ENNReal.ofReal r) (volume.restrict D) < ⊤ :=
     hFr.trans_lt ENNReal.coe_lt_top
-  refine ⟨⟨hFm, hFLr⟩, fun G hGm hGq => ?_⟩
+  refine ⟨⟨hFm, (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hr1)).2 hFLr⟩, fun G hGm hGq => ?_⟩
   have : ENNReal.HolderTriple (ENNReal.ofReal r) (ENNReal.ofReal (r / (r - 1))) 1 :=
     (Real.HolderConjugate.conjExponent hr).ennrealOfReal
   have ham : ∀ j, AEStronglyMeasurable (fun x => len (Fj j x - F x)) (volume.restrict D) :=
@@ -196,8 +196,8 @@ theorem vec_weak_limit_at_exponent {n m : ℕ} {D : Set (Fin n → ℝ)}
     intro j
     have hFjr : eLpNorm (fun x => len (Fj j x)) (ENNReal.ofReal r) (volume.restrict D) < ⊤ :=
       (hb j).trans_lt ENNReal.coe_lt_top
-    rw [eDist_eq_eNorm_sub, ← integral_sub (V2_integrable_dot (hmeas j) hGm hFjr hGq)
-      (V2_integrable_dot hFm hGm hFLr hGq),
+    rw [eDist_eq_eNorm_sub, ← integral_sub (V2_integrable_dot (hmeas j) hGm hFjr hGq.eLpNorm_lt_top)
+      (V2_integrable_dot hFm hGm hFLr hGq.eLpNorm_lt_top),
       eLpNorm_one_eq_lintegral_eNorm ((ham j).const_mul M),
       eLpNorm_one_eq_lintegral_eNorm (f := fun x => len (Fj j x - F x) * g2 x)
         ((ham j).mul hg2m),

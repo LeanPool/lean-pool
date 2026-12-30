@@ -76,13 +76,13 @@ theorem directedGap_le_of_reducingGap_unbounded_complex
   have hXdom : ∀ x : (TauCeti.LinearPMap.reducingRestriction A P hPred).domain,
       (P.subtypeL (x : P) : Hc) ∈ (TauCeti.LinearPMap.addBounded A Hop).domain := by
     intro x
-    exact x.2
+    exact x.property
   have hReq : ∀ x : (TauCeti.LinearPMap.reducingRestriction A P hPred).domain,
       (TauCeti.LinearPMap.addBounded A Hop) ⟨P.subtypeL (x : P), hXdom x⟩ -
           P.subtypeL ((TauCeti.LinearPMap.reducingRestriction A P hPred) x) =
         (Hop ∘L (P.subtypeL : P →L[ℂ] Hc)) (x : P) := by
     intro x
-    have hxA : ((x : P) : Hc) ∈ A.domain := x.2
+    have hxA : ((x : P) : Hc) ∈ A.domain := x.property
     change (A (⟨((x : P) : Hc), hxA⟩ : A.domain) : Hc) + Hop ((x : P) : Hc)
         - (A (⟨((x : P) : Hc), hxA⟩ : A.domain) : Hc) = Hop ((x : P) : Hc)
     abel

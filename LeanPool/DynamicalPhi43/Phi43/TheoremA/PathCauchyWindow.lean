@@ -73,7 +73,7 @@ theorem assembly_path_cauchy_from_stopped_window
     (hbound : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) T,
       holderBesovENorm η (u n t) ≤ ENNReal.ofReal L) :
     CauchySeq (fun n =>
-      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => toHolderBesov η (u n t.1))
+      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => toHolderBesov η (u n t.val))
         (continuousOn_iff_continuous_domRestrict.mp
           ((classicalSolution_continuousOn η (hclass n)).mono Icc_subset_Ici_self))) := by
   have hnorm : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) T,

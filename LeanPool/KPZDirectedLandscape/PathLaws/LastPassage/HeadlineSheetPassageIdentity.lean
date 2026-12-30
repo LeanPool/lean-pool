@@ -33,7 +33,7 @@ theorem airySheet_literal_passage_identity {n : ℕ}
   -- The sheet plus its error reduces pointwise to the preliminary sheet.
   have hcancel : (S + (preliminaryAirySheet B - S)) (x, y) =
       preliminaryAirySheet B (x, y) := by
-    simp only [ContinuousMap.add_apply, ContinuousMap.sub_apply]
+    simp only [add_apply, sub_apply]
     ring
   rw [hcancel, hread]
   -- The inverse height factor cancels the preliminary-sheet scale.

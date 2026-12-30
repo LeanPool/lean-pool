@@ -78,7 +78,7 @@ theorem inv_one_add_mul_pow_le {a u v w : ℝ≥0∞} (ha : a ≠ ∞) (hw : w �
   refine ENNReal.inv_le_mul_inv_of_le (pow_ne_zero _ (one_add_ne_zero _))
     (ENNReal.pow_ne_top (ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, ENNReal.mul_ne_top ha hw⟩)) ?_
   rw [← mul_pow]
-  refine pow_le_pow_left' ?_ N
+  refine pow_le_pow_left ?_ N
   calc 1 + a * u ≤ 1 + (a * v + a * w) := by rw [← mul_add]; gcongr
     _ ≤ 1 + (a * v + a * w) + a * w * (a * v) := le_self_add
     _ = (1 + a * w) * (1 + a * v) := by ring
@@ -94,7 +94,7 @@ theorem inv_one_add_mul_pow_le_two_pow (a u : ℝ≥0∞) (N : ℕ) :
   refine ENNReal.inv_le_mul_inv_of_le (pow_ne_zero _ two_ne_zero)
     (ENNReal.pow_ne_top ENNReal.ofNat_ne_top) ?_
   rw [← mul_pow]
-  refine pow_le_pow_left' ?_ N
+  refine pow_le_pow_left ?_ N
   calc 1 + 2 * a * u ≤ 2 + 2 * a * u := by gcongr; exact one_le_two
     _ = 2 * (1 + a * u) := by ring
 
@@ -573,7 +573,7 @@ theorem inv_one_add_ofReal_half_pow_le {i j : ℕ} (hji : j ≤ i) (y : V) (N : 
   refine ENNReal.inv_le_mul_inv_of_le (pow_ne_zero _ two_ne_zero)
     (ENNReal.pow_ne_top ENNReal.ofNat_ne_top) ?_
   rw [← mul_pow]
-  refine pow_le_pow_left' ?_ N
+  refine pow_le_pow_left ?_ N
   have h2 : (2 : ℝ) ^ j ≤ 2 ^ i := pow_le_pow_right₀ one_le_two hji
   have hy := norm_nonneg y
   rw [← ofReal_one_add_two_pow_mul_norm, ← ENNReal.ofReal_one,
@@ -1136,7 +1136,7 @@ theorem inv_one_add_ofReal_div_pow_le {L i j' : ℕ} (hL : 1 ≤ L) (hij : i ≤
   refine ENNReal.inv_le_mul_inv_of_le (pow_ne_zero _ hL0)
     (ENNReal.pow_ne_top (ENNReal.mul_ne_top (by norm_num) (ENNReal.natCast_ne_top L))) ?_
   rw [← mul_pow]
-  refine pow_le_pow_left' ?_ N
+  refine pow_le_pow_left ?_ N
   have hLr : (1 : ℝ) ≤ L := by exact_mod_cast hL
   have h2 : (2 : ℝ) ^ i ≤ 4 * 2 ^ j' := by
     calc (2 : ℝ) ^ i ≤ 2 ^ (j' + 2) := pow_le_pow_right₀ one_le_two hij

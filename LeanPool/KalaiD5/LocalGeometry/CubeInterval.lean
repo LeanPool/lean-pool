@@ -400,11 +400,11 @@ theorem CentralAt.natCard_isEdge_polar [FiniteDimensional ℝ E] (hQ : PolytopeS
       Nat.card {R : Face Q // R ≤ F ∧ R.rank + 1 = finrank ℝ E} := by
   have h0 := hc.core_zero hQ hfull
   have hex : ∀ R : {R : Face Q // R ≤ F ∧ R.rank + 1 = finrank ℝ E},
-      ∃ ψ : Module.Dual ℝ E, polarFace Q (R.1 : Set E) = segment ℝ φ ψ := fun R ↦
-    CentralAt.exists_polarFace_eq_segment hQ hc hfull hF R.2.2 R.2.1 hφ
+      ∃ ψ : Module.Dual ℝ E, polarFace Q (R.val : Set E) = segment ℝ φ ψ := fun R ↦
+    CentralAt.exists_polarFace_eq_segment hQ hc hfull hF R.property.2 R.property.1 hφ
   choose f hf using hex
   have hfE : ∀ R, IsEdge (polar Q) φ (f R) := fun R ↦
-    (CentralAt.isEdge_polar_iff hQ hc hfull hφ).2 ⟨R.1, R.2.2, R.2.1, hf R⟩
+    (CentralAt.isEdge_polar_iff hQ hc hfull hφ).2 ⟨R.val, R.property.2, R.property.1, hf R⟩
   refine (Nat.card_eq_of_bijective (fun R ↦ (⟨f R, hfE R⟩ : {ψ // IsEdge (polar Q) φ ψ}))
     ⟨fun R R' hRR' ↦ ?_, fun ⟨ψ, hψ⟩ ↦ ?_⟩).symm
   · have hff : f R = f R' := congrArg Subtype.val hRR'

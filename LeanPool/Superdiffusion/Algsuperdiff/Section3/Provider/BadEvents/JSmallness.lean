@@ -110,7 +110,7 @@ theorem sigmaBar_le_ten_mul_cubeLowerEllipticity_of_notMem_badLoc (M : ABKModel 
       10 * cubeLowerEllipticity M Q Q.scale (1 / 4) (by norm_num) exponentTwo
         omega := by
   have hsig : (0 : ℝ) < ((Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale : ℝ)) :=
-    (Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale).2
+    (Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale).property
   have hnot : ¬ (10 * ((Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale : ℝ))⁻¹ <
       cubeLowerEllipticityInv M Q Q.scale (1 / 4) (by norm_num) exponentTwo omega) :=
     fun hcon => homega (Set.mem_union_left _ hcon)

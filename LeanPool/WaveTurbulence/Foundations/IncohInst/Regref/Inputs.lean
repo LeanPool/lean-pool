@@ -58,11 +58,11 @@ theorem exists_SNormR_bound_of_continuousOn {φ : ℝ → 𝓢(Mom d, ℝ)} {T :
     obtain ⟨b, hb⟩ := (isCompact_Icc.image_of_continuousOn (hc.comp_continuousOn hφ)).bddAbove
     exact ⟨b, fun τ hτ => hb ⟨τ, hτ, rfl⟩⟩
   choose b hb using hb
-  refine ⟨2 ^ Λ₂ * ∑ m ∈ s.attach, max (b m.1 m.2) 0, by positivity, fun τ hτ => ?_⟩
+  refine ⟨2 ^ Λ₂ * ∑ m ∈ s.attach, max (b m.val m.property) 0, by positivity, fun τ hτ => ?_⟩
   refine (SNormR_schwartz_le (φ τ) Λ₁ Λ₂).trans (ENNReal.ofReal_le_ofReal ?_)
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
   refine Seminorm.finset_sup_apply_le (Finset.sum_nonneg fun _ _ => le_max_right _ _) fun m hm => ?_
-  · refine le_trans ?_ (Finset.single_le_sum (f := fun m : s => max (b m.1 m.2) 0)
+  · refine le_trans ?_ (Finset.single_le_sum (f := fun m : s => max (b m.val m.property) 0)
       (fun _ _ => le_max_right _ _) (Finset.mem_attach s ⟨m, hm⟩))
     exact (hb m hm τ hτ).trans (le_max_left _ _)
 

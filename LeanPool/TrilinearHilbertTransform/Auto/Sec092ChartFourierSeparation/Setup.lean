@@ -2244,7 +2244,7 @@ theorem exp_add_two_mul_le {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
 
 theorem seven_pow_le_exp {d : ℕ} {X : ℝ} (hdX : (d : ℝ) ≤ X) :
     (7 : ℝ) ^ (d + d) ≤ Real.exp (4 * X) := by
-  rw [← Real.exp_log (by norm_num : (0 : ℝ) < 7), ← Real.exp_nat_mul]
+  rw [← Real.exp_log (by norm_num : (0 : ℝ) < 7), ← Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   have hl7 : Real.log 7 ≤ 2 := by
     rw [Real.log_le_iff_le_exp (by norm_num)]
@@ -2262,7 +2262,7 @@ theorem sqrt_pow_le_exp {d : ℕ} {X : ℝ} (hdX : (d : ℝ) ≤ X) (m : ℕ) :
     Real.sqrt ((d + d : ℕ) : ℝ) ^ m ≤ Real.exp (m * X) := by
   calc Real.sqrt ((d + d : ℕ) : ℝ) ^ m ≤ Real.exp X ^ m :=
         pow_le_pow_left₀ (Real.sqrt_nonneg _) (sqrt_two_mul_le_exp hdX) m
-    _ = Real.exp (m * X) := by rw [← Real.exp_nat_mul]
+    _ = Real.exp (m * X) := by rw [← Real.exp_natCast_mul]
 
 /-- The envelope at an order `m` with `m + 1 ≤ M X²`. -/
 theorem chartBudget_order {d c₀ Kψ m : ℕ} {X L₀ M : ℝ} (hX : 1 ≤ X) (hdX : (d : ℝ) ≤ X)
@@ -2422,7 +2422,7 @@ theorem chartBudget_J {d c₀ Kψ : ℕ} {X L₀ : ℝ} (hX : 3 ≤ X) (hdX : (d
   have h2J : (2 : ℝ) ^ (J * (d + 1) ^ 2) ≤ Real.exp (4 * J * X ^ 6) := by
     calc (2 : ℝ) ^ (J * (d + 1) ^ 2) ≤ Real.exp 1 ^ (J * (d + 1) ^ 2) :=
           pow_le_pow_left₀ (by norm_num) (by linarith [Real.add_one_le_exp (1 : ℝ)]) _
-      _ = Real.exp ((J * (d + 1) ^ 2 : ℕ) * 1) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp ((J * (d + 1) ^ 2 : ℕ) * 1) := by rw [← Real.exp_natCast_mul]
       _ ≤ _ := by
           apply Real.exp_le_exp.mpr
           push_cast

@@ -79,7 +79,7 @@ lemma shows {f : ℍ → ℂ} {s : PowerSeries ℂ} (hf : Shows 1 s f) :
     Shows 1 (u.sub s) (f ∘ u.move) := by
   refine hf.substitute 1 u.move (root u.t ^ u.a) u.m u.hm (fun z => ?_)
   unfold Function.Periodic.qParam root
-  rw [coe_move, ← exp_nat_mul, ← exp_nat_mul, ← exp_add]
+  rw [coe_move, ← exp_natCast_mul, ← exp_natCast_mul, ← exp_add]
   congr 1
   push_cast
   ring

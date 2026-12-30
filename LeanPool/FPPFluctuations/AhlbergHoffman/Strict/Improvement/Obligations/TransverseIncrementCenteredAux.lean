@@ -38,7 +38,7 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 
 /-- The signed excess between two measurable occurrence coordinates is measurable. -/
 theorem measurable_signedExcess (h : Plane →L[ℝ] ℝ) (n : ℕ+) {w : Ω → Config} (hw : Measurable w)
-    {R : Ω → ParametrizedWalk} (hR : Measurable (fun x => (R x).1)) {a b : Ω → ℝ}
+    {R : Ω → ParametrizedWalk} (hR : Measurable (fun x => (R x).val)) {a b : Ω → ℝ}
     (ha : Measurable a) (hb : Measurable b) :
     Measurable (fun x => signedExcess h n (w x) (R x) (a x) (b x)) := by
   unfold signedExcess

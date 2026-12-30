@@ -102,8 +102,9 @@ theorem vecAct_one (W : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ) (μ : Fin 4) : vec
 theorem reflectMatrix_mul_self {K : Fin 4 → ℝ} (hK : Minkowski.dot K K ≠ 0) :
     reflectMatrix K * reflectMatrix K = 1 := by
   refine Matrix.toLin'.injective (LinearMap.ext fun v => ?_)
-  rw [Matrix.toLin'_apply, Matrix.toLin'_apply, ← Matrix.mulVec_mulVec, reflectMatrix_mulVec,
-    reflectMatrix_mulVec, reflect_reflect hK, Matrix.one_mulVec]
+  rw [Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVecLin_apply,
+    ← Matrix.mulVec_mulVec, reflectMatrix_mulVec, reflectMatrix_mulVec, reflect_reflect hK,
+    Matrix.one_mulVec]
 
 /-- **Charge conjugation transports covariance**: for a charge-conjugate pair `(c, c')` with
 limits at `(p', p)`, the `R_K` covariance of the limit of `c` gives that of `c'`. -/

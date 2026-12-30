@@ -115,7 +115,7 @@ theorem exists_relativeHomogeneousSymbolTriple {n : ℕ} {M : Type*} [Topologica
       exact hdext z.val.proj (hzero z.val z.property hξ)
     · exact ha z.val.proj z.val.snd hξ
   -- The isomorphism has the original Hom map as its forward action.
-  let i : C((Kᶜ : Set X), X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C((Kᶜ : Set X), X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let e := modelPullbackIso (EuclideanSpace ℂ (Fin E.rank))
     (EuclideanSpace ℂ (Fin F.rank)) (P.comp i)
     (fun z ↦ a.val z.val.proj z.val.snd)

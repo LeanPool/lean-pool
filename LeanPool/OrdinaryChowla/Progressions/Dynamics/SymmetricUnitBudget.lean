@@ -44,9 +44,9 @@ theorem symmetricUnitBudget_bounds (m n : ℕ) (K : ℝ≥0) {p : ℝ} (hp : 0 �
     have hexp := Real.one_le_exp hp
     nlinarith
   have hnpow : (n : ℝ) ^ m ≤ Real.exp ((m : ℝ) * p) := by
-    simpa only [Real.exp_nat_mul] using pow_le_pow_left₀ (Nat.cast_nonneg n) hn m
+    simpa only [Real.exp_natCast_mul] using pow_le_pow_left₀ (Nat.cast_nonneg n) hn m
   have hnpowplus : (n + 1 : ℝ) ^ m ≤ Real.exp ((m : ℝ) * (p + 1)) := by
-    simpa only [Real.exp_nat_mul] using pow_le_pow_left₀ (by positivity) hnplus m
+    simpa only [Real.exp_natCast_mul] using pow_le_pow_left₀ (by positivity) hnplus m
   have hd : 2 / momentLowerConstant m ≤ Real.exp D :=
     (Nat.le_ceil _).trans (by linarith [Real.add_one_le_exp (D : ℝ)])
   have hout : (n : ℝ) ^ m * (m * m + 1) + 1 ≤ Real.exp ((m : ℝ) * p + (m * m + 2)) := by
@@ -66,7 +66,7 @@ theorem symmetricUnitBudget_bounds (m n : ℕ) (K : ℝ≥0) {p : ℝ} (hp : 0 �
   have hB : (B : ℝ) ≤ Real.exp B := by linarith [Real.add_one_le_exp (B : ℝ)]
   have hBpow : (B : ℝ) ^ (m + 1) ≤ Real.exp ((m + 1 : ℝ) * B) := by
     have h := pow_le_pow_left₀ (Nat.cast_nonneg B) hB (m + 1)
-    rw [← Real.exp_nat_mul] at h
+    rw [← Real.exp_natCast_mul] at h
     simpa only [Nat.cast_add, Nat.cast_one] using h
   have hraw : (symmetricEvaluationLip m K : ℝ) ≤
       Real.exp ((m : ℝ) + (m + 1) * B + p) := by

@@ -100,7 +100,7 @@ theorem eigenbasis_gramSchmidt_schur_diagonal {E : Type*}
     change (T * C) i j = C i j * eig j
     rw [hb j, map_smul] at hh
     simpa only [T, C, Module.Basis.toMatrix_apply, Matrix.mul_apply, Matrix.mulVec, dotProduct,
-        Finsupp.smul_apply, smul_eq_mul,
+        smul_apply, smul_eq_mul,
       mul_comm] using hh
   have hT : T.IsUpperTriangular := by
     have he : T = C * Matrix.diagonal eig * R := by

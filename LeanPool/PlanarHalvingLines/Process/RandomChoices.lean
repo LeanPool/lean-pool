@@ -371,7 +371,7 @@ The sum over `q : {p // p ∈ π.locSet h c v}` of `π.σloc prev l h c v q * (i
 -/
 def σN (prev : Fin N → C → List (SegRec N)) (l : ℕ) (h : C × List (SegRec N)) (c : C) (v : ℤ)
     (S : Set (Fin 2 → ℝ)) : ℝ :=
-  ∑ q : {p // p ∈ π.locSet h c v}, π.σloc prev l h c v q * (if zN π l h c v q.1 ∈ S then 1 else 0)
+  ∑ q : {p // p ∈ π.locSet h c v}, π.σloc prev l h c v q * (if zN π l h c v q.val ∈ S then 1 else 0)
 
 open Classical in
 theorem σN_nonneg (prev : Fin N → C → List (SegRec N)) (l : ℕ) (h : C × List (SegRec N)) (c : C)
@@ -385,7 +385,7 @@ theorem σN_mono (prev : Fin N → C → List (SegRec N)) (l : ℕ) (h : C × Li
   apply sum_le_sum
   intro q _
   apply mul_le_mul_of_nonneg_left _ (π.σloc_nonneg prev l h c v q)
-  by_cases hS : zN π l h c v q.1 ∈ S
+  by_cases hS : zN π l h c v q.val ∈ S
   · rw [ite_eq_left hS, ite_eq_left (hST hS)]
   · rw [ite_eq_right hS]; split_ifs <;> norm_num
 
@@ -397,22 +397,22 @@ theorem σN_univ_le (prev : Fin N → C → List (SegRec N)) (l : ℕ) (h : C ×
   by_cases hne : (π.locSet h c v).Nonempty
   · obtain ⟨p₀, hp₀⟩ := hne
     rw [π.σloc_sum prev l h c v hp₀]
-  · have : IsEmpty {p // p ∈ π.locSet h c v} := ⟨fun q => hne ⟨q.1, q.2⟩⟩
+  · have : IsEmpty {p // p ∈ π.locSet h c v} := ⟨fun q => hne ⟨q.val, q.property⟩⟩
     rw [Finset.univ_eq_empty, sum_empty]; norm_num
 open Classical in
 theorem tree_mass_eq (prev : Fin N → C → List (SegRec N)) (l : ℕ) (h : C × List (SegRec N))
     (c : C) (v : ℤ) (p : Fin N) (hg : π.Good h c v p) (j : ℕ) (q : {q // q ∈ π.locSet h c v}) :
     (π.tree prev l h c v p hg).mass j q =
-      σN π prev l h c v (Boundary.cell (gshift π l h) j (zN π l h c v q.1)) := by
+      σN π prev l h c v (Boundary.cell (gshift π l h) j (zN π l h c v q.val)) := by
   have hcell : ∀ y : {q // q ∈ π.locSet h c v},
-      (zN π l h c v y.1 ∈ Boundary.cell (gshift π l h) j (zN π l h c v q.1) ↔
+      (zN π l h c v y.val ∈ Boundary.cell (gshift π l h) j (zN π l h c v q.val) ↔
         (π.tree prev l h c v p hg).cell j y = (π.tree prev l h c v p hg).cell j q) := by
     intro y
-    change (∀ c', Boundary.cellIdx (gshift π l h) j (zN π l h c v y.1) c' =
-        Boundary.cellIdx (gshift π l h) j (zN π l h c v q.1) c') ↔
-      π.cellAt l h c v j y.1 = π.cellAt l h c v j q.1
-    rw [cellAt_eq π l h c v j y.1 (π.rootW_pos hg) (π.rootH_pos hg),
-      cellAt_eq π l h c v j q.1 (π.rootW_pos hg) (π.rootH_pos hg), Prod.mk.injEq,
+    change (∀ c', Boundary.cellIdx (gshift π l h) j (zN π l h c v y.val) c' =
+        Boundary.cellIdx (gshift π l h) j (zN π l h c v q.val) c') ↔
+      π.cellAt l h c v j y.val = π.cellAt l h c v j q.val
+    rw [cellAt_eq π l h c v j y.val (π.rootW_pos hg) (π.rootH_pos hg),
+      cellAt_eq π l h c v j q.val (π.rootW_pos hg) (π.rootH_pos hg), Prod.mk.injEq,
       Fin.forall_fin_two]
   unfold Rectangles.Tree.mass Rectangles.Tree.node σN
   rw [sum_filter]

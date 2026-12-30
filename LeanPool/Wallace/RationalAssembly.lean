@@ -42,17 +42,17 @@ abbrev M : ℕ → ℕ := RationalFusionRun.independenceBound
 
 /-- The local limiting character supplied by the concrete fusion. -/
 def localCharacter (x : {x : ContinuumRationalGroup // x ≠ 0}) :
-    (closure N hN M x.1 →₀ ℚ) →+ UnitAddCircle :=
+    (closure N hN M x.val →₀ ℚ) →+ UnitAddCircle :=
   (localRunCertificate x).run.limitCharacter
 
 theorem localCharacter_self_ne_zero
     (x : {x : ContinuumRationalGroup // x ≠ 0}) :
-    localCharacter x (Finsupp.subtypeDomain (· ∈ closure N hN M x.1) x.1) ≠ 0 :=
+    localCharacter x (Finsupp.subtypeDomain (· ∈ closure N hN M x.val) x.val) ≠ 0 :=
   (localRunCertificate x).self_ne_zero
 
 theorem localCharacter_admissible
     (x : {x : ContinuumRationalGroup // x ≠ 0}) :
-    LocallyAdmissible (transfiniteData N hN M) (closure N hN M x.1)
+    LocallyAdmissible (transfiniteData N hN M) (closure N hN M x.val)
       (localCharacter x) :=
   (localRunCertificate x).locallyAdmissible
 
@@ -60,15 +60,15 @@ theorem localCharacter_admissible
 def globalCharacter (x : {x : ContinuumRationalGroup // x ≠ 0}) :
     ContinuumRationalGroup →+ UnitAddCircle :=
   RationalTransfiniteExtension.globalCharacter (transfiniteData N hN M)
-    (closure N hN M x.1) (localCharacter x)
+    (closure N hN M x.val) (localCharacter x)
 
 theorem globalCharacter_self_ne_zero
     (x : {x : ContinuumRationalGroup // x ≠ 0}) :
-    globalCharacter x x.1 ≠ 0 := by
+    globalCharacter x x.val ≠ 0 := by
   rw [globalCharacter,
     RationalTransfiniteExtension.globalCharacter_eq_local_restriction]
   · exact localCharacter_self_ne_zero x
-  · exact support_subset_closure N hN M x.1
+  · exact support_subset_closure N hN M x.val
 
 theorem globalCharacter_admissible
     (x : {x : ContinuumRationalGroup // x ≠ 0}) (a : ContinuumIndex) :
@@ -77,8 +77,8 @@ theorem globalCharacter_admissible
       (ultrafilter N hN a)
       (nhds (globalCharacter x (codeBasisVector a))) := by
   exact RationalTransfiniteExtension.globalCharacter_admissible
-    (transfiniteData N hN M) (closure N hN M x.1) (localCharacter x)
-    (closure_closedUnderPreparedSupports N hN M x.1)
+    (transfiniteData N hN M) (closure N hN M x.val) (localCharacter x)
+    (closure_closedUnderPreparedSupports N hN M x.val)
     (localCharacter_admissible x) a
 
 /-- The complete character package for the rational direct sum of rank continuum. -/

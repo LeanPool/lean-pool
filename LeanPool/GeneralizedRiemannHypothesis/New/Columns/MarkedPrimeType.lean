@@ -29,10 +29,11 @@ theorem IsMarked.hasType_markOperator {P p} {D : Data P} [h₀ : Fact p.Prime] [
     (hΛ : D.IsMarked Λ) s {l} (hl : l ∈ Λ) :
   HasType ↑p D.integralColumns s (hΛ.markOperator ⟨l, hl⟩) ((128 * D.markExponent l *
   (D.logB / (D.m * p)) + 1 / D.x ^ 14 * s + D.x ^ 40) * finrank ℂ D.Column) := by
-  obtain ⟨hL, -, hd, hx⟩ := hΛ.2 ⟨l, hl⟩; set d := D.o₀ p; let c := D.placeOfInt (-p) ^ d
+  obtain ⟨hL, -, hd, hx⟩ := hΛ.served ⟨l, hl⟩; set d := D.o₀ p; let c := D.placeOfInt (-p) ^ d
   obtain ⟨hs, ⟨τ, _, e⟩, ⟨z, hz⟩, hm, h', _, _, _, _, hN, hu : ¬IsUnit (p : embValRing), hW, r0⟩ :=
-    (hΛ.2 ⟨l, hl⟩).m_dvd_orderOf, hΛ.3 l hl, (Complex.isSquare p).exists_sq, hΛ.p_mem hl,
-    hΛ.star_ne hl, P.thirteen_le_of_chiK_ne_one h₀.1 (by lia), NeZero.of_pos (orderOf_pos c),
+    (hΛ.served ⟨l, hl⟩).m_dvd_orderOf, hΛ.served_top l hl, (Complex.isSquare p).exists_sq,
+        hΛ.p_mem hl,
+    hΛ.star_ne hl, P.thirteen_le_of_chiK_ne_one h₀.out (by lia), NeZero.of_pos (orderOf_pos c),
     D.hasLogUpper_of_le hx, D.hasLogUpper_of_le (orderOf_le_card_univ
     (x := c)), (by grind [o₀, orderOf_map_dvd, orderOf_pow_of_dvd, Nat.mul_div_cancel'] : orderOf
     (D.placeOfInt (-p)) = d * orderOf c), (Valuation.mem_maximalIdeal_iff ..).2 (by simpa using!
@@ -54,18 +55,19 @@ theorem IsMarked.hasType_markOperator {P p} {D : Data P} [h₀ : Fact p.Prime] [
   have residueCard :
       Nat.card (IsLocalRing.ResidueField (l.valuationSubringAtPrime D.E)) =
         (p ^ d) ^ orderOf c := by
-    let residueEquiv := (equivQuotMaximalIdeal l.1 (l.valuationSubringAtPrime D.E)).toEquiv
+    let residueEquiv := (equivQuotMaximalIdeal l.asIdeal (l.valuationSubringAtPrime D.E)).toEquiv
     have residueNorm :
         Nat.card (IsLocalRing.ResidueField (l.valuationSubringAtPrime D.E)) = l.q := by
       change Nat.card (IsLocalRing.ResidueField (l.valuationSubringAtPrime D.E)) =
-        Ideal.absNorm l.1
+        Ideal.absNorm l.asIdeal
       rw [Ideal.absNorm_apply, Submodule.cardQuot_apply]
       exact Nat.card_congr residueEquiv.symm
     rw [residueNorm, q_eq_inert hm hL, lcm_eq_left (D.m_even.two_dvd.trans hs), hN, pow_mul]
   let T : TwistingData (orderOf c) (l.valuationSubringAtPrime D.E) embValRing :=
-    ⟨p, d, g, v, ⟨z, by simpa [hz, pow_le_one_iff] using (p : embValRing).2⟩, h₀.1, by
+    ⟨p, d, g, v, ⟨z, by simpa [hz, pow_le_one_iff] using (p : embValRing).property⟩, h₀.out, by
     grind [le_pow], Subtype.ext hz.symm, fun s x ↦ Ideal.mk_span_eq_iff_dvd_sub.1
-    (RingHom.congr_fun (ringHom_ext l.1.primeCompl (ext (star_involutive.surjective.forall.2 fun a ↦
+    (RingHom.congr_fun (ringHom_ext l.asIdeal.primeCompl (ext (star_involutive.surjective.forall.2
+    fun a ↦
     .trans (congrArg (Quot.mk _) (Subtype.ext (show (_ : D.E →+* ℂ) (star a) = (_ : D.E →+* ℂ)
     (galOfPlaceInt _ a) by cases w s <;> simp [v, *, ← phi_mul, @starRingEnd_apply D.E, mul_comm (t
     s), inducedPlace_neg_pow_mul_of_odd]))) ((frob_ext (by grind [chiK_eq_one_of_dvd, Fact])
@@ -85,15 +87,15 @@ theorem IsMarked.hasType_markOperator {P p} {D : Data P} [h₀ : Fact p.Prime] [
     grw [← exp_one_lt_three.le, exp_one_pow, ← hN, ← le_of_dvd (orderOf_pos _) hs,
       ← (D.le_of_hasLogBound : D.logB * 2 ≤ D.m)]
     use D.lt_of_hasLogBound
-  · grw [p.cast_pow, hΛ.4.1,
+  · grw [p.cast_pow, hΛ.nonsplit.1,
       @le_exp_of_log_le ((_ ^ d) ^ _) (D.logB / 2) (by simpa using D.le_of_hasLogBound)]
     use D.le_of_hasLogBound
   · grw (transparency := default) [← le_pow hd.pos, ← (lt_two_mul_self r0).nat_succ_le, pow_succ,
-      ← p.cast_pow, ← le_pow_clog h₀.1.one_lt]
+      ← p.cast_pow, ← le_pow_clog h₀.out.one_lt]
     · field_simp
       use D.le_of_hasLogBound
-    all_goals bound [D.le_m, h₀.1.pos]
-  all_goals bound [D.le_m, h₀.1.pos]
+    all_goals bound [D.le_m, h₀.out.pos]
+  all_goals bound [D.le_m, h₀.out.pos]
 
 end Data
 

@@ -559,10 +559,10 @@ private noncomputable def tableRelators {G : Type*} [Group G]
   let oneGenerator : ↥(multiplicationTable F) :=
     ⟨1, mem_multiplicationTable_of_mem h₁⟩
   let word (x : ↥F × ↥F) : FreeGroup ↥(multiplicationTable F) :=
-    FreeGroup.of ⟨x.1.1, mem_multiplicationTable_of_mem x.1.2⟩ *
-      FreeGroup.of ⟨x.2.1, mem_multiplicationTable_of_mem x.2.2⟩ *
+    FreeGroup.of ⟨x.1.val, mem_multiplicationTable_of_mem x.1.property⟩ *
+      FreeGroup.of ⟨x.2.val, mem_multiplicationTable_of_mem x.2.property⟩ *
       (FreeGroup.of
-        ⟨x.1.1 * x.2.1, mul_mem_multiplicationTable x.1.2 x.2.2⟩)⁻¹
+        ⟨x.1.val * x.2.val, mul_mem_multiplicationTable x.1.property x.2.property⟩)⁻¹
   exact {FreeGroup.of oneGenerator} ∪ (F.attach.product F.attach).image word
 
 private abbrev tableGroup {G : Type*} [Group G]
@@ -608,7 +608,7 @@ private theorem tableGenerator_mul {G : Type*} [Group G]
 private noncomputable def tableEvaluation {G : Type*} [Group G]
     (F : Finset G) (h₁ : 1 ∈ F) : tableGroup F h₁ →* G := by
   classical
-  apply PresentedGroup.toGroup (f := fun g : ↥(multiplicationTable F) => g.1)
+  apply PresentedGroup.toGroup (f := fun g : ↥(multiplicationTable F) => g.val)
   intro r hr
   change r ∈ tableRelators F h₁ at hr
   simp only [tableRelators, Finset.mem_union, Finset.mem_singleton,
@@ -621,8 +621,8 @@ private noncomputable def tableEvaluation {G : Type*} [Group G]
 @[simp]
 private theorem tableEvaluation_generator {G : Type*} [Group G]
     (F : Finset G) (h₁ : 1 ∈ F) (g : ↥(multiplicationTable F)) :
-    tableEvaluation F h₁ (tableGenerator F h₁ g) = g.1 := by
-  change PresentedGroup.toGroup _ (PresentedGroup.of g) = g.1
+    tableEvaluation F h₁ (tableGenerator F h₁ g) = g.val := by
+  change PresentedGroup.toGroup _ (PresentedGroup.of g) = g.val
   exact PresentedGroup.toGroup.of _
 
 private theorem tableGenerator_ne_one {G : Type*} [Group G]
@@ -641,7 +641,7 @@ private noncomputable def tableTestSet {G : Type*} [Group G]
     (F : Finset G) (h₁ : 1 ∈ F) : Finset (tableGroup F h₁) := by
   classical
   exact F.attach.image fun g =>
-    tableGenerator F h₁ ⟨g.1, mem_multiplicationTable_of_mem g.2⟩
+    tableGenerator F h₁ ⟨g.val, mem_multiplicationTable_of_mem g.property⟩
 
 private theorem tableGenerator_mem_tableTestSet {G : Type*} [Group G]
     (F : Finset G) (h₁ : 1 ∈ F) {g : G} (hg : g ∈ F) :
@@ -1513,8 +1513,8 @@ theorem exists_completion_of_internal_permutation {V : Type*}
   classical
   let : Fintype V := Fintype.ofFinite V
   let A := {x : V // x ∈ Z ∧ p x ∈ Z}
-  let f : A → {x : V // x ∈ Z} := fun x => ⟨x.1, x.2.1⟩
-  let g : A → {x : V // x ∈ Z} := fun x => ⟨p x.1, x.2.2⟩
+  let f : A → {x : V // x ∈ Z} := fun x => ⟨x.val, x.property.1⟩
+  let g : A → {x : V // x ∈ Z} := fun x => ⟨p x.val, x.property.2⟩
   have hf : Function.Injective f := by
     intro x y h
     apply Subtype.ext
@@ -2081,10 +2081,10 @@ private def ringEquiv [DecidableEq ι] (s t : ι → A)
         codeIdempotent s t * encode s t M * codeIdempotent s t =
           encode s t M
       rw [← encode_decode, decode_encode s t h]⟩⟩
-  invFun x := decode s t x.1
+  invFun x := decode s t x.val
   left_inv M := decode_encode s t h M
   right_inv x := Subtype.ext <| by
-    change encode s t (decode s t x.1) = x.1
+    change encode s t (decode s t x.val) = x.val
     rw [encode_decode]
     have hx :=
       (Subsemigroup.mem_corner_iff
@@ -8935,8 +8935,8 @@ private theorem rankDropCount_goodSubtype_eq
     {ι : Type*}
     (G : Finset ι) (u v : ι → ℝ) (H r : ℝ) :
     rankDropCount
-        (fun i : {i // i ∈ G} => u i.1)
-        (fun i : {i // i ∈ G} => v i.1) H r =
+        (fun i : {i // i ∈ G} => u i.val)
+        (fun i : {i // i ∈ G} => v i.val) H r =
       ∑ i ∈ G,
         if ⌊(v i + r) / H⌋ < ⌊(u i + r) / H⌋ then (1 : ℝ) else 0 := by
   classical
@@ -8944,7 +8944,7 @@ private theorem rankDropCount_goodSubtype_eq
   rw [Finset.univ_eq_attach]
   change
     (∑ i ∈ G.attach,
-      if ⌊(v i.1 + r) / H⌋ < ⌊(u i.1 + r) / H⌋ then (1 : ℝ) else 0) =
+      if ⌊(v i.val + r) / H⌋ < ⌊(u i.val + r) / H⌋ then (1 : ℝ) else 0) =
       ∑ i ∈ G,
         if ⌊(v i + r) / H⌋ < ⌊(u i + r) / H⌋ then (1 : ℝ) else 0
   exact Finset.sum_attach G
@@ -8956,16 +8956,16 @@ private theorem rankDropCount_le_goodSubtype_add_exceptions
     (G : Finset ι) (u v : ι → ℝ) (H r : ℝ) :
     rankDropCount u v H r ≤
       rankDropCount
-          (fun i : {i // i ∈ G} => u i.1)
-          (fun i : {i // i ∈ G} => v i.1) H r +
+          (fun i : {i // i ∈ G} => u i.val)
+          (fun i : {i // i ∈ G} => v i.val) H r +
         (((Finset.univ : Finset ι) \ G).card : ℝ) := by
   classical
   let d : ι → ℝ := fun i =>
     if ⌊(v i + r) / H⌋ < ⌊(u i + r) / H⌋ then 1 else 0
   have hgood :
       rankDropCount
-        (fun i : {i // i ∈ G} => u i.1)
-        (fun i : {i // i ∈ G} => v i.1) H r =
+        (fun i : {i // i ∈ G} => u i.val)
+        (fun i : {i // i ∈ G} => v i.val) H r =
         ∑ i ∈ G, d i := by
     exact rankDropCount_goodSubtype_eq G u v H r
   have hfull : rankDropCount u v H r = ∑ i : ι, d i := by
@@ -9002,16 +9002,16 @@ private theorem exists_common_log_rank_offset_except
         (G.card : ℝ) * |Real.log (1 - eta)| / H +
           (((Finset.univ : Finset ι) \ G).card : ℝ) := by
   obtain ⟨r, hr, hbound⟩ := exists_common_log_rank_offset
-    (fun i : {i // i ∈ G} => x i.1)
-    (fun i : {i // i ∈ G} => y i.1)
+    (fun i : {i // i ∈ G} => x i.val)
+    (fun i : {i // i ∈ G} => y i.val)
     eta H
-    (fun i => hx i.1 i.2)
+    (fun i => hx i.val i.property)
     heta0 heta1 hH
-    (fun i => hcomparison i.1 i.2)
+    (fun i => hcomparison i.val i.property)
   have hbound' :
       rankDropCount
-        (fun i : {i // i ∈ G} => Real.log (x i.1))
-        (fun i : {i // i ∈ G} => Real.log (y i.1)) H r ≤
+        (fun i : {i // i ∈ G} => Real.log (x i.val))
+        (fun i : {i // i ∈ G} => Real.log (y i.val)) H r ≤
           (G.card : ℝ) * |Real.log (1 - eta)| / H := by
     simpa only [Fintype.card_coe] using hbound
   refine ⟨r, hr, ?_⟩
@@ -9020,8 +9020,8 @@ private theorem exists_common_log_rank_offset_except
         (fun i => Real.log (x i))
         (fun i => Real.log (y i)) H r ≤
       rankDropCount
-          (fun i : {i // i ∈ G} => Real.log (x i.1))
-          (fun i : {i // i ∈ G} => Real.log (y i.1)) H r +
+          (fun i : {i // i ∈ G} => Real.log (x i.val))
+          (fun i : {i // i ∈ G} => Real.log (y i.val)) H r +
         (((Finset.univ : Finset ι) \ G).card : ℝ) :=
         rankDropCount_le_goodSubtype_add_exceptions G
           (fun i => Real.log (x i)) (fun i => Real.log (y i)) H r

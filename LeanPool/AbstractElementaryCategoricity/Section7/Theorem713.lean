@@ -57,7 +57,7 @@ theorem infra_713_unique_short (P : SingleModelData K) {μ : Cardinal.{u}} (hμ 
   obtain ⟨C, -⟩ := hex L hδ hPI
   obtain ⟨C', -⟩ := hex L' hδ' hPI'
   have hb : ∀ i, #(L.indexAt i) < μ := fun i => haveI := L.finite_each i
-    (Cardinal.lt_aleph0_of_finite _).trans h0lt
+    (Cardinal.mk_lt_aleph0 _).trans h0lt
   have hM := infra_712u_marks P hμ ⟨ht, hc, hw⟩ X L L' eo ei hb hS1 hS2 C C' hm
   have hA' : SameGaloisType L.whole C.marksWhole (Equiv.sigmaCongr e ei)
       (Equiv.sigmaCongr e ei) :=
@@ -75,11 +75,11 @@ def TupleList.nonemptyPart (L : TupleList P.scheme hμ A) : TupleList P.scheme h
   host := L.host
   incl := L.incl
   incl_arrow := L.incl_arrow
-  indexAt k := L.indexAt k.1
-  val k := L.val k.1
+  indexAt k := L.indexAt k.val
+  val k := L.val k.val
 
 instance TupleList.nonemptyPart_finiteEach (L : TupleList P.scheme hμ A) [L.FiniteEach] :
-    L.nonemptyPart.FiniteEach := ⟨fun k => L.finite_each k.1⟩
+    L.nonemptyPart.FiniteEach := ⟨fun k => L.finite_each k.val⟩
 
 instance TupleList.nonemptyPartLinearOrder (L : TupleList P.scheme hμ A) [LinearOrder L.δ] :
     LinearOrder L.nonemptyPart.δ := inferInstanceAs (LinearOrder {i : L.δ // Nonempty (L.indexAt
@@ -93,7 +93,7 @@ instance TupleList.nonemptyPart_wellFoundedLT (L : TupleList P.scheme hμ A) [Li
 def TupleList.nonemptyEquiv (L : TupleList P.scheme hμ A) :
     (Σ i, L.indexAt i) ≃ (Σ k : L.nonemptyPart.δ, L.nonemptyPart.indexAt k) where
   toFun p := ⟨⟨p.1, ⟨p.2⟩⟩, p.2⟩
-  invFun q := ⟨q.1.1, q.2⟩
+  invFun q := ⟨q.1.val, q.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -101,14 +101,14 @@ theorem TupleList.nonemptyPart_card_le (L : TupleList P.scheme hμ A) :
     #L.nonemptyPart.δ ≤ #(Σ i, L.indexAt i) := by
   classical
   refine Cardinal.mk_le_of_injective (f := fun k : L.nonemptyPart.δ =>
-    (⟨k.1, Classical.choice k.2⟩ : Σ i, L.indexAt i)) ?_
+    (⟨k.val, Classical.choice k.property⟩ : Σ i, L.indexAt i)) ?_
   intro a b h
   exact Subtype.ext (congrArg Sigma.fst h)
 
 theorem TupleList.nonemptyPart_productIndependent (L : TupleList P.scheme hμ A)
     (h : ProductIndependentTied L) : ProductIndependentTied L.nonemptyPart := by
   intro n ix hix
-  exact h n (fun s => (ix s).1) (fun a b hab => hix (Subtype.ext hab))
+  exact h n (fun s => (ix s).val) (fun a b hab => hix (Subtype.ext hab))
 
 /-- Transport of `SameGaloisType` from the nonempty part to the whole list (left side). -/
 theorem TupleList.sameGalois_of_nonemptyPart_left (L : TupleList P.scheme hμ A)
@@ -145,17 +145,18 @@ theorem infra_713_unique (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ �
   have hne : ∀ i, Nonempty (L.indexAt i) ↔ Nonempty (L'.indexAt (e i)) := fun i =>
     ⟨fun ⟨a⟩ => ⟨ei i a⟩, fun ⟨b⟩ => ⟨(ei i).symm b⟩⟩
   let en : L.nonemptyPart.δ ≃ L'.nonemptyPart.δ :=
-    { toFun := fun k => ⟨e k.1, (hne k.1).1 k.2⟩
-      invFun := fun k => ⟨e.symm k.1, (hne (e.symm k.1)).2 (by rw [e.apply_symm_apply]; exact k.2)⟩
-      left_inv := fun k => Subtype.ext (e.symm_apply_apply k.1)
-      right_inv := fun k => Subtype.ext (e.apply_symm_apply k.1) }
-  let ein : ∀ k, L.nonemptyPart.indexAt k ≃ L'.nonemptyPart.indexAt (en k) := fun k => ei k.1
+    { toFun := fun k => ⟨e k.val, (hne k.val).1 k.property⟩
+      invFun := fun k => ⟨e.symm k.val,
+        (hne (e.symm k.val)).2 (by rw [e.apply_symm_apply]; exact k.property)⟩
+      left_inv := fun k => Subtype.ext (e.symm_apply_apply k.val)
+      right_inv := fun k => Subtype.ext (e.apply_symm_apply k.val) }
+  let ein : ∀ k, L.nonemptyPart.indexAt k ≃ L'.nonemptyPart.indexAt (en k) := fun k => ei k.val
   have hδ : #L.nonemptyPart.δ ≤ μ := L.nonemptyPart_card_le.trans hS1
   have hS2 : #(Σ k, L.nonemptyPart.indexAt k) ≤ μ :=
     (Cardinal.mk_congr L.nonemptyEquiv).symm.le.trans hS1
   have Hn := infra_713_unique_short P hμ hl X L.nonemptyPart L'.nonemptyPart en ein hδ hS2
     (L.nonemptyPart_productIndependent hPI) (L'.nonemptyPart_productIndependent hPI')
-    (fun k => hm k.1)
+    (fun k => hm k.val)
   have H1 := L.sameGalois_of_nonemptyPart_left _ _ Hn
   have H2 := L'.sameGalois_of_nonemptyPart_right _ _ H1
   have H3 := infra_612_sameGalois_trans_equiv H2 L'.nonemptyEquiv.symm
@@ -328,7 +329,7 @@ theorem infra_713_pi_core (P : SingleModelData K) {μ : Cardinal.{u}}
   have hσμ : Order.succ σ ≤ μ := Order.succ_le_of_lt hσlt
   have hfin : ∀ s, Finite (L.indexAt (ix s)) := fun s => L.finite_each _
   have hb : ∀ s, (L.one (ix s)).ν = μ ∧ #(L.one (ix s)).idx ≤ σ := fun s =>
-    ⟨rfl, (Cardinal.lt_aleph0_of_finite (L.indexAt (ix s))).le.trans hσ⟩
+    ⟨rfl, (Cardinal.mk_lt_aleph0 (L.indexAt (ix s))).le.trans hσ⟩
   obtain ⟨joint0, E0, hF0, hS0⟩ := hPI n ix hinj
   have hfS : Finite (Σ s : Fin n, L.indexAt (ix s)) := inferInstance
   have hfJ0 : Finite joint0.idx := Finite.of_equiv (Σ s : Fin n, L.indexAt (ix s)) E0
@@ -342,7 +343,7 @@ theorem infra_713_pi_core (P : SingleModelData K) {μ : Cardinal.{u}}
     exact infra_712u_sg_congr_right (infra_712_sg_congr_left h (fun t => rfl))
       (fun t => E0.symm_apply_apply t)
   have hsub : #(L.subConcat n ix).idx < μ :=
-    (Cardinal.lt_aleph0_of_finite (Σ s : Fin n, L.indexAt (ix s))).trans h0lt
+    (Cardinal.mk_lt_aleph0 (Σ s : Fin n, L.indexAt (ix s))).trans h0lt
   have hTJ' : IsTiedFree f joint0' qJ ((eJ0.trans E0.symm).trans eJ) :=
     infra_712u_tiedFree_base_sameGalois f (L.subConcat n ix) joint0' rfl hJ0ν hsub
       (eJ0.trans E0.symm) hQ2 _ _ hTJ
@@ -391,7 +392,7 @@ theorem infra_713_lift_pi_permitted (P : SingleModelData K) {μ : Cardinal.{u}}
   have hwhole : #L.whole.idx ≤ σ := le_max_right _ _
   have hfin : ∀ s, Finite (L.indexAt (ix s)) := fun s => L.finite_each _
   have hb : ∀ s, (L.one (ix s)).ν = μ ∧ #(L.one (ix s)).idx ≤ σ := fun s =>
-    ⟨rfl, (Cardinal.lt_aleph0_of_finite (L.indexAt (ix s))).le.trans hσ⟩
+    ⟨rfl, (Cardinal.mk_lt_aleph0 (L.indexAt (ix s))).le.trans hσ⟩
   -- tied free lifts of the factors and of the selection
   have hTs : ∀ s, IsTiedFree f (L.one (ix s))
       (q.reindex (fun a : L.indexAt (ix s) => eq ⟨ix s, a⟩)) (Equiv.refl _) := fun s =>
@@ -422,7 +423,7 @@ theorem infra_713_lift_pi_permitted (P : SingleModelData K) {μ : Cardinal.{u}}
     exact infra_712u_sg_congr_right (infra_712_sg_congr_left h (fun t => rfl))
       (fun t => E0.symm_apply_apply t)
   have hsub : #(L.subConcat n ix).idx < μ :=
-    (Cardinal.lt_aleph0_of_finite (Σ s : Fin n, L.indexAt (ix s))).trans h0lt
+    (Cardinal.mk_lt_aleph0 (Σ s : Fin n, L.indexAt (ix s))).trans h0lt
   have hTJ' : IsTiedFree f joint0'
       (q.reindex (fun p : Σ s : Fin n, L.indexAt (ix s) => eq ⟨ix p.1, p.2⟩))
       ((eJ0.trans E0.symm).trans (Equiv.refl _)) :=
@@ -476,7 +477,7 @@ theorem infra_713_lift_det_permitted (P : SingleModelData K) {μ : Cardinal.{u}}
     have h1 := infra_713_tiedFree_reindex P σ hσ hμ hrec hσμ f hf L.whole rfl hwhole q eq hqν hq
       ρ hρ
     have h2 := hfin ι (fun j => eq (ρ j)) (eq.injective.comp hρ)
-    have hlt : #(L.whole.reindex ρ).idx < μ := (Cardinal.lt_aleph0_of_finite ι).trans h0lt
+    have hlt : #(L.whole.reindex ρ).idx < μ := (Cardinal.mk_lt_aleph0 ι).trans h0lt
     have hM : IsTiedFreeMixed f (L.whole.reindex ρ) (q.reindex (fun j => eq (ρ j)))
         (Equiv.refl ι) := h1
     have H := infra_79_tiedFreeMixed_right_congr (q := L.whole.reindex ρ)
@@ -567,7 +568,7 @@ theorem infra_713_tiedFree_of_finite (P : SingleModelData K) {μ : Cardinal.{u}}
       rw [hfun] at h1
       have h2 := hfin ι (fun j => eq.symm (ix j)) hρ
       have hισ : #(L.whole.reindex (fun j => eq.symm (ix j))).idx ≤ σ :=
-        (Cardinal.lt_aleph0_of_finite ι).le.trans hσ
+        (Cardinal.mk_lt_aleph0 ι).le.trans hσ
       exact infra_73_tied_unique P σ hσ hμ hrec hσμ f hf _ rfl hισ (q.reindex ix)
         (b.reindex (fun s => (eq.symm.trans eb) (ix s))) (Equiv.refl ι) (Equiv.refl ι) hqν hbν
         h1 h2)
@@ -683,7 +684,7 @@ theorem infra_713_continuity_same_level (P : SingleModelData K) {μ : Cardinal.{
           C.unionObj).reindex (fun j => e (ρ j))) (Equiv.refl ι) := by
     intro ι _ ρ hρ
     have hρ' : Function.Injective (fun j => e (ρ j)) := e.injective.comp hρ
-    have hισ : #ι ≤ σ := (Cardinal.lt_aleph0_of_finite ι).le.trans hσ
+    have hισ : #ι ≤ σ := (Cardinal.mk_lt_aleph0 ι).le.trans hσ
     have hst' : ∀ (i : Ordinal.{u}) (hi : i < C.δ),
         IsTiedFree (C.le C.hlim.1 hi (bot_le : (0 : Ordinal.{u}) ≤ i))
           ((b'.reindex (fun j => e (ρ j))).restrict (C.toUnion 0 C.hlim.1)
@@ -910,7 +911,7 @@ theorem infra_713_lift_pi_mixed (P : SingleModelData K) : infra713LiftPiMixedSta
   have hwhole : #L.whole.idx ≤ σ := le_max_right _ _
   have hfin : ∀ s, Finite (L.indexAt (ix s)) := fun s => L.finite_each _
   have hb : ∀ s, (L.one (ix s)).ν = μ ∧ #(L.one (ix s)).idx ≤ σ := fun s =>
-    ⟨rfl, (Cardinal.lt_aleph0_of_finite (L.indexAt (ix s))).le.trans hσ⟩
+    ⟨rfl, (Cardinal.mk_lt_aleph0 (L.indexAt (ix s))).le.trans hσ⟩
   -- tied free lifts of the factors and of the selection
   have hTs : ∀ s, IsTiedFreeMixed f (L.one (ix s))
       (q.reindex (fun a : L.indexAt (ix s) => eq ⟨ix s, a⟩)) (Equiv.refl _) := fun s =>
@@ -943,7 +944,7 @@ theorem infra_713_lift_pi_mixed (P : SingleModelData K) : infra713LiftPiMixedSta
     exact infra_712u_sg_congr_right (infra_712_sg_congr_left h (fun t => rfl))
       (fun t => E0.symm_apply_apply t)
   have hsub : #(L.subConcat n ix).idx < μ :=
-    (Cardinal.lt_aleph0_of_finite (Σ s : Fin n, L.indexAt (ix s))).trans h0lt
+    (Cardinal.mk_lt_aleph0 (Σ s : Fin n, L.indexAt (ix s))).trans h0lt
   have hTJ' : IsTiedFreeMixed f joint0'
       (q.reindex (fun p : Σ s : Fin n, L.indexAt (ix s) => eq ⟨ix p.1, p.2⟩))
       ((eJ0.trans E0.symm).trans (Equiv.refl _)) :=

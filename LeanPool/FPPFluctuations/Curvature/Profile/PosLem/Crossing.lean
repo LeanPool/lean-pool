@@ -159,10 +159,10 @@ private theorem posLem_oscillation_budget {e v δ' Q : ℝ}
   exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_left hsq hv₀.le).trans_eq
     (by field_simp [hv₀.ne'])) hQ
 
-/-- k:positive / k:pos (pl:2614–2633), with the published inputs as explicit hypotheses. -/
-theorem crossing_positive_exponential_of_useful_of_inputs
-    (h_flat_mean_variance_moments_of_useful :
-      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_flat_mean_variance_moments_of_useful` in
+`crossing_positive_exponential_of_useful_of_inputs`. -/
+private abbrev FlatMeanVarianceMomentsOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
           (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
           ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, 2 ≤ N ∧
@@ -179,9 +179,12 @@ theorem crossing_positive_exponential_of_useful_of_inputs
                 Integrable (fun ω => |(regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal| ^ l) P
                   ∧
                 ∫ ω, |(regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal| ^ l ∂P ≤
-                  C * scaleR μ s t ^ l)
-    (h_profile_holder_of_useful :
-      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
+                  C * scaleR μ s t ^ l
+
+/-- The statement assumed as `h_profile_holder_of_useful` in
+`crossing_positive_exponential_of_useful_of_inputs`. -/
+private abbrev ProfileHolderOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
           (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (α : ℝ) (_hα : 0 < α) (_hα' : α < 1 / 2),
           ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
@@ -194,17 +197,23 @@ theorem crossing_positive_exponential_of_useful_of_inputs
                 v * w ^ ((1 : ℝ) / 2 - α) * |x - y| ^ α <
                 |linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) x -
                   linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) y|} ≤
-              ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
-    (h_measure_stripTime_sub_passageTime_stretched_of_useful :
-      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
+              ENNReal.ofReal (C * Real.exp (-(c * v ^ θ)))
+
+/-- The statement assumed as `h_measure_stripTime_sub_passageTime_stretched_of_useful` in
+`crossing_positive_exponential_of_useful_of_inputs`. -/
+private abbrev MeasureStripTimeSubPassageTimeStretchedOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
           (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (M : ℝ),
           ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ x y : Vertex 1, x.1 + 2 ≤ y.1 →
             |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ M * ((y.1 - x.1 : ℤ) : ℝ) → ∀ v : ℝ, 1 ≤ v →
             P {ω | v < (stripTime x.1 y.1 ω x y).toReal - (passageTime ω x y : ℝ)} ≤
-              ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
-    (h_allwalk_reducedCost_lower_of_useful :
-      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
+              ENNReal.ofReal (C * Real.exp (-(c * v ^ θ)))
+
+/-- The statement assumed as `h_allwalk_reducedCost_lower_of_useful` in
+`crossing_positive_exponential_of_useful_of_inputs`. -/
+private abbrev AllwalkReducedCostLowerOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
           (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
           ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ m : ℝ, 1 ≤ m → ∀ a b : ℝ,
@@ -224,26 +233,109 @@ theorem crossing_positive_exponential_of_useful_of_inputs
                   c * |lineOffset t 0 (y - x)| / scaleR μ m t +
                   c * (max (-((y - x).1 : ℝ)) 0 / m) * scaleR μ m t -
                   C * (v + max ((y - x).1 : ℝ) 0 / m) * scaleR μ m t} ≤
-              ENNReal.ofReal (C * Real.exp (-(c * v))))
-    (h_scaleR_growth :
-      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F]
+              ENNReal.ofReal (C * Real.exp (-(c * v)))
+
+/-- The statement assumed as `h_scaleR_growth` in
+`crossing_positive_exponential_of_useful_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F]
           (_hF : UsefulLaw F) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP :
             IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
           ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
             c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
             scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The conclusion of `crossing_positive_exponential_of_useful_of_inputs`. -/
+private abbrev CrossingPositiveExponentialOfUsefulOfInputsConclusion
+    (P : Measure (Config 1)) (μ : PtNorm 1) : Prop :=
     ∃ δ η lam b : ℝ, 0 < δ ∧ 0 < η ∧ 0 < lam ∧ 0 < b ∧ ∃ l₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
       ∀ l : ℕ, l₀ ≤ l → ∀ l' : ℕ, (l' = l ∨ l' = l + 1) → ∀ a : ℤ, ∀ h δ' : ℝ, 0 < δ' → δ' ≤ δ →
       ∫⁻ ω, ⨆ (x : Vertex 1) (y : Vertex 1) (π : (latticeGraph 1).Walk x y)
           (_ : x.1 = a ∧ h ≤ x.2 0 ∧ (x.2 0 : ℝ) ≤ h + δ' * scaleW μ l t ∧ y.1 = a + l'),
           ENNReal.ofReal (Real.exp (-(lam * (reducedCost μ t (deriv (slopeCost μ) t) ω π /
             scaleR μ l t - η * |lineOffset t 0 (y - x)| / scaleW μ l t)))) ∂P ≤
-        ENNReal.ofReal (Real.exp (-b)) := by
+        ENNReal.ofReal (Real.exp (-b))
+
+private theorem crossing_positive_exponential_of_useful_of_inputs_core_part1 (μ : PtNorm (1 : ℕ))
+    (N₀ : ℕ) (_hN₀ : (2 : ℕ) ≤ N₀) (c C : ℝ) (hC : (0 : ℝ) < C) (δ : ℝ) (_hδone : δ ≤ (1 : ℝ))
+    (N₁ : ℕ) (t : ℝ) (l : ℕ) (_hl : max N₀ N₁ ≤ l) (s : ℕ) (_hs : s = l ∨ s = l + (1 : ℕ)) (a : ℤ)
+    (h δ' : ℝ) (_hδ'd : δ' ≤ δ) (_hlN : N₀ ≤ l) (_hl₂ : (2 : ℕ) ≤ l) (_hls : l ≤ s)
+    (_hs₂ : (2 : ℕ) ≤ s) (hsr : (↑s : ℝ) ≤ (2 : ℝ) * (↑l : ℝ)) (hl₁ : (1 : ℝ) ≤ (↑l : ℝ)) :
+    let Q : ℝ := scaleR μ (↑l : ℝ) t
+    let W : ℝ := scaleW μ (↑l : ℝ) t
+    ∀ (_hQ : (0 : ℝ) < Q) (_hW : (0 : ℝ) < W) (_hδ'₁ : δ' ≤ (1 : ℝ)),
+    let w : ℝ := δ' * W
+    ∀ (_hwW : w ≤ W),
+    let I : Type := PosLemCrossing a s h w
+    let A : I → ℝ := fun (i : I) ↦ |lineOffset t (0 : ℝ) ((↑i : (x : Vertex (1 : ℕ)) × (y : Vertex
+        (1 : ℕ)) × (latticeGraph (1 : ℕ)).Walk x y).snd.fst - (↑i : (x : Vertex (1 : ℕ)) × (y :
+        Vertex (1 : ℕ)) × (latticeGraph (1 : ℕ)).Walk x y).fst)| / W
+    let U : I → Config (1 : ℕ) → ℝ := fun (i : I) (ω : Config (1 : ℕ)) ↦ reducedCost μ t (deriv
+        (slopeCost μ) t) ω (↑i : (x : Vertex (1 : ℕ)) × (y : Vertex (1 : ℕ)) × (latticeGraph (1 :
+        ℕ)).Walk x y).snd.snd / Q
+    let G : ℕ → Set (Config (1 : ℕ)) := fun (n : ℕ) ↦ ⋂ (i : I), {ω : Config (1 : ℕ) | c * A i - C
+        * ((↑n : ℝ) + (3 : ℝ)) ≤ U i ω}
+    ∀ (n : ℕ) (ω : Config (1 : ℕ)) (_hω : ω ∈ (G n)ᶜ),
+    ω ∈ {ω : Config (1 : ℕ) | ∃ (x : Vertex (1 : ℕ)) (y : Vertex (1 : ℕ)) (π : (latticeGraph (1 :
+        ℕ)).Walk x y), (↑a : ℝ) ≤ (↑x.1 : ℝ) ∧ (↑x.1 : ℝ) ≤ (↑a : ℝ) + (↑l : ℝ) ∧ h - t * (↑a : ℝ)
+        ≤ lineOffset t (0 : ℝ) x ∧ lineOffset t (0 : ℝ) x ≤ h - t * (↑a : ℝ) + scaleW μ (↑l : ℝ) t
+        ∧ reducedCost μ t (deriv (slopeCost μ) t) ω π < c * |lineOffset t (0 : ℝ) (y - x)| /
+        scaleR μ (↑l : ℝ) t + c * (max (-(↑(y - x).1 : ℝ)) (0 : ℝ) / (↑l : ℝ)) * scaleR μ (↑l : ℝ)
+        t - C * ((↑n : ℝ) + (1 : ℝ) + max (↑(y - x).1 : ℝ) (0 : ℝ) / (↑l : ℝ)) * scaleR μ (↑l : ℝ)
+        t} := by
+  intro Q W hQ hW hδ'₁ w hwW I A U G n ω hω
+  have hex : ∃ i : I, U i ω < c * A i - C * ((n : ℝ) + 3) := by
+    simpa only [G, mem_compl_iff, mem_iInter, mem_ofPred_eq, not_forall, not_le] using hω
+  obtain ⟨i, hi⟩ := hex
+  let x := i.val.1
+  let y := i.val.2.1
+  obtain ⟨hx, hxl, hxu, hy⟩ := i.property
+  have hx' : x.1 = a := hx
+  have hy' : y.1 = a + s := hy
+  have hxy : (y - x).1 = (s : ℤ) := by
+    change y.1 - x.1 = s
+    omega
+  refine ⟨x, y, i.val.2.2, by rw [hx'], ?_, ?_, ?_, ?_⟩
+  · rw [hx']
+    exact le_add_of_nonneg_right (Nat.cast_nonneg _)
+  · simp only [lineOffset, hx', sub_zero]
+    linarith only [hxl]
+  · simp only [lineOffset, hx', sub_zero]
+    change (x.2 0 : ℝ) ≤ h + w at hxu
+    change (x.2 0 : ℝ) - t * a ≤ h - t * a + W
+    linarith only [hxu, hwW]
+  · rw [hxy, Int.cast_natCast, max_eq_right (neg_nonpos.mpr (Nat.cast_nonneg _)),
+      max_eq_left (Nat.cast_nonneg _), zero_div, mul_zero, zero_mul, add_zero]
+    have hsl : (s : ℝ) / l ≤ 2 :=
+      (div_le_iff₀ (zero_lt_one.trans_le hl₁)).2 (by simpa only [mul_comm] using hsr)
+    change _ < c * |lineOffset t 0 (y - x)| / Q - C * ((n : ℝ) + 1 + (s : ℝ) / l) * Q
+    have h₁ := (div_lt_iff₀ hQ).mp hi
+    have heq : A i * Q = |lineOffset t 0 (y - x)| / Q := by
+      change |lineOffset t 0 (y - x)| / Q ^ 2 * Q = _
+      field_simp [hQ.ne']
+    have h₂ : (c * A i - C * ((n : ℝ) + 3)) * Q ≤
+        c * |lineOffset t 0 (y - x)| / Q - C * ((n : ℝ) + 1 + (s : ℝ) / l) * Q := by
+      rw [sub_mul, mul_assoc, heq, mul_div_assoc]
+      have hsum : (n : ℝ) + 1 + (s : ℝ) / l ≤ (n : ℝ) + 3 := by linarith only [hsl]
+      exact sub_le_sub_left (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hsum hC.le) hQ.le) _
+    exact h₁.trans_le h₂
+
+/-- The proof of `crossing_positive_exponential_of_useful_of_inputs`, stated with names for its
+long hypotheses and its conclusion. -/
+private theorem crossing_positive_exponential_of_useful_of_inputs_core
+    (h_flat_mean_variance_moments_of_useful : FlatMeanVarianceMomentsOfUsefulInput)
+    (h_profile_holder_of_useful : ProfileHolderOfUsefulInput)
+    (h_measure_stripTime_sub_passageTime_stretched_of_useful :
+      MeasureStripTimeSubPassageTimeStretchedOfUsefulInput)
+    (h_allwalk_reducedCost_lower_of_useful : AllwalkReducedCostLowerOfUsefulInput)
+    (h_scaleR_growth : ScaleRGrowthInput) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    CrossingPositiveExponentialOfUsefulOfInputsConclusion P μ := by
+  unfold CrossingPositiveExponentialOfUsefulOfInputsConclusion
   classical
   obtain ⟨m, hm, N₀, hN₀, hmean, hmom⟩ := h_flat_mean_variance_moments_of_useful F hU P hP μ hμ
   obtain ⟨M, hM, hmom₂⟩ := hmom 2 (by norm_num)
@@ -314,42 +406,8 @@ theorem crossing_positive_exponential_of_useful_of_inputs
     obtain ⟨hleft, _⟩ := hall t ht l hl₁ a (h - t * a) ((n : ℝ) + 1) htone
     refine (measure_mono ?_).trans (hleft.trans (ENNReal.ofReal_le_ofReal ?_))
     · intro ω hω
-      have hex : ∃ i : I, U i ω < c * A i - C * ((n : ℝ) + 3) := by
-        simpa only [G, mem_compl_iff, mem_iInter, mem_ofPred_eq, not_forall, not_le] using hω
-      obtain ⟨i, hi⟩ := hex
-      let x := i.val.1
-      let y := i.val.2.1
-      obtain ⟨hx, hxl, hxu, hy⟩ := i.property
-      have hx' : x.1 = a := hx
-      have hy' : y.1 = a + s := hy
-      have hxy : (y - x).1 = (s : ℤ) := by
-        change y.1 - x.1 = s
-        omega
-      refine ⟨x, y, i.val.2.2, by rw [hx'], ?_, ?_, ?_, ?_⟩
-      · rw [hx']
-        exact le_add_of_nonneg_right (Nat.cast_nonneg _)
-      · simp only [lineOffset, hx', sub_zero]
-        linarith only [hxl]
-      · simp only [lineOffset, hx', sub_zero]
-        change (x.2 0 : ℝ) ≤ h + w at hxu
-        change (x.2 0 : ℝ) - t * a ≤ h - t * a + W
-        linarith only [hxu, hwW]
-      · rw [hxy, Int.cast_natCast, max_eq_right (neg_nonpos.mpr (Nat.cast_nonneg _)),
-          max_eq_left (Nat.cast_nonneg _), zero_div, mul_zero, zero_mul, add_zero]
-        have hsl : (s : ℝ) / l ≤ 2 :=
-          (div_le_iff₀ (zero_lt_one.trans_le hl₁)).2 (by simpa only [mul_comm] using hsr)
-        change _ < c * |lineOffset t 0 (y - x)| / Q - C * ((n : ℝ) + 1 + (s : ℝ) / l) * Q
-        have h₁ := (div_lt_iff₀ hQ).mp hi
-        have heq : A i * Q = |lineOffset t 0 (y - x)| / Q := by
-          change |lineOffset t 0 (y - x)| / Q ^ 2 * Q = _
-          field_simp [hQ.ne']
-        have h₂ : (c * A i - C * ((n : ℝ) + 3)) * Q ≤
-            c * |lineOffset t 0 (y - x)| / Q - C * ((n : ℝ) + 1 + (s : ℝ) / l) * Q := by
-          rw [sub_mul, mul_assoc, heq, mul_div_assoc]
-          have hsum : (n : ℝ) + 1 + (s : ℝ) / l ≤ (n : ℝ) + 3 := by linarith only [hsl]
-          exact sub_le_sub_left (mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left hsum hC.le) hQ.le) _
-        exact h₁.trans_le h₂
+      exact crossing_positive_exponential_of_useful_of_inputs_core_part1 μ N₀ hN₀ c C hC δ hδone
+        N₁ t l hl s hs a h δ' hδ'd hlN hl₂ hls hs₂ hsr hl₁ hQ hW hδ'₁ hwW n ω hω
     · exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith only [hc])) hC.le
   obtain ⟨V, hV, hV₀, hVint, hVbound, hVgood⟩ := hEnvelope P G hG hGtail
   have hlower : ∀ᵐ ω ∂P, ∀ i : I, c * A i - V ω ≤ U i ω := by
@@ -436,5 +494,94 @@ theorem crossing_positive_exponential_of_useful_of_inputs
     rw [mul_div_assoc]
   simp only [f, U, i, heq]
   exact le_rfl
+
+/-- k:positive / k:pos (pl:2614–2633), with the published inputs as explicit hypotheses. -/
+theorem crossing_positive_exponential_of_useful_of_inputs
+    (h_flat_mean_variance_moments_of_useful :
+      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+          ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, 2 ≤ N ∧
+            (∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, N ≤ s → ∀ a a' x : ℤ, |a' - a| = s →
+              (∀ᵐ ω ∂P, ∃ y : ℤ, regFlat μ t (deriv (slopeCost μ) t) a a' x ω =
+                  regStripCost μ t (deriv (slopeCost μ) t) a a' x y ω ∧
+                regStripCost μ t (deriv (slopeCost μ) t) a a' x y ω ≠ ⊤) ∧
+              Integrable (fun ω => (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal) P ∧
+              c * scaleR μ s t ≤ ∫ ω, (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal ∂P ∧
+              ENNReal.ofReal (c * scaleR μ s t ^ 2) ≤
+                evariance (fun ω => (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal) P) ∧
+            ∀ l : ℝ, 1 ≤ l → ∃ C : ℝ, 0 < C ∧
+              ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, N ≤ s → ∀ a a' x : ℤ, |a' - a| = s →
+                Integrable (fun ω => |(regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal| ^ l) P
+                  ∧
+                ∫ ω, |(regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal| ^ l ∂P ≤
+                  C * scaleR μ s t ^ l)
+    (h_profile_holder_of_useful :
+      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (α : ℝ) (_hα : 0 < α) (_hα' : α < 1 / 2),
+          ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
+            ∀ a w : ℝ, 0 < w → ∀ v : ℝ, 1 ≤ v →
+            MeasurableSet {ω | ∃ x ∈ Set.Icc a (a + w), ∃ y ∈ Set.Icc a (a + w), x ≠ y ∧
+                v * w ^ ((1 : ℝ) / 2 - α) * |x - y| ^ α <
+                |linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) x -
+                  linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) y|} ∧
+            P {ω | ∃ x ∈ Set.Icc a (a + w), ∃ y ∈ Set.Icc a (a + w), x ≠ y ∧
+                v * w ^ ((1 : ℝ) / 2 - α) * |x - y| ^ α <
+                |linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) x -
+                  linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) y|} ≤
+              ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
+    (h_measure_stripTime_sub_passageTime_stretched_of_useful :
+      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (M : ℝ),
+          ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ x y : Vertex 1, x.1 + 2 ≤ y.1 →
+            |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ M * ((y.1 - x.1 : ℤ) : ℝ) → ∀ v : ℝ, 1 ≤ v →
+            P {ω | v < (stripTime x.1 y.1 ω x y).toReal - (passageTime ω x y : ℝ)} ≤
+              ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
+    (h_allwalk_reducedCost_lower_of_useful :
+      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+          ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ m : ℝ, 1 ≤ m → ∀ a b : ℝ,
+            ∀ v : ℝ, 1 ≤ v →
+            P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
+                a ≤ x.1 ∧ (x.1 : ℝ) ≤ a + m ∧ b ≤ lineOffset t 0 x ∧ lineOffset t 0 x ≤
+                  b + scaleW μ m t ∧
+                reducedCost μ t (deriv (slopeCost μ) t) ω π <
+                  c * |lineOffset t 0 (y - x)| / scaleR μ m t +
+                  c * (max (-((y - x).1 : ℝ)) 0 / m) * scaleR μ m t -
+                  C * (v + max ((y - x).1 : ℝ) 0 / m) * scaleR μ m t} ≤
+              ENNReal.ofReal (C * Real.exp (-(c * v))) ∧
+            P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
+                a ≤ y.1 ∧ (y.1 : ℝ) ≤ a + m ∧ b ≤ lineOffset t 0 y ∧ lineOffset t 0 y ≤
+                  b + scaleW μ m t ∧
+                reducedCost μ t (deriv (slopeCost μ) t) ω π <
+                  c * |lineOffset t 0 (y - x)| / scaleR μ m t +
+                  c * (max (-((y - x).1 : ℝ)) 0 / m) * scaleR μ m t -
+                  C * (v + max ((y - x).1 : ℝ) 0 / m) * scaleR μ m t} ≤
+              ENNReal.ofReal (C * Real.exp (-(c * v))))
+    (h_scaleR_growth :
+      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F]
+          (_hF : UsefulLaw F) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP :
+            IsIIDWeights P F)
+          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+          ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+            c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+            scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ δ η lam b : ℝ, 0 < δ ∧ 0 < η ∧ 0 < lam ∧ 0 < b ∧ ∃ l₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
+      ∀ l : ℕ, l₀ ≤ l → ∀ l' : ℕ, (l' = l ∨ l' = l + 1) → ∀ a : ℤ, ∀ h δ' : ℝ, 0 < δ' → δ' ≤ δ →
+      ∫⁻ ω, ⨆ (x : Vertex 1) (y : Vertex 1) (π : (latticeGraph 1).Walk x y)
+          (_ : x.1 = a ∧ h ≤ x.2 0 ∧ (x.2 0 : ℝ) ≤ h + δ' * scaleW μ l t ∧ y.1 = a + l'),
+          ENNReal.ofReal (Real.exp (-(lam * (reducedCost μ t (deriv (slopeCost μ) t) ω π /
+            scaleR μ l t - η * |lineOffset t 0 (y - x)| / scaleW μ l t)))) ∂P ≤
+        ENNReal.ofReal (Real.exp (-b)) :=
+  crossing_positive_exponential_of_useful_of_inputs_core h_flat_mean_variance_moments_of_useful
+    h_profile_holder_of_useful h_measure_stripTime_sub_passageTime_stretched_of_useful
+    h_allwalk_reducedCost_lower_of_useful h_scaleR_growth F hU P hP μ hμ
 
 end FPPCurvature

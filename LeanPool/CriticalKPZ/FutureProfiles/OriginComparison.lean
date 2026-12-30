@@ -669,6 +669,20 @@ private theorem sum_openCorrector_root_bounds
         mul_le_mul_of_nonneg_left hcross (Real.sqrt_nonneg |Copen|)
   exact hsumRoot.trans hsumRoot'
 
+private theorem setIntegral_sqrt_le_abs_div {F : Disorder → ℝ} {G PG : Set Disorder}
+    (hint : IntegrableOn (fun ω => Real.sqrt (F ω)) PG disorderLaw) (hsub : G ⊆ PG)
+    {C x J : ℝ} (hJ : 0 < J) (hx : x = J)
+    (hbound : ∫ ω in PG, Real.sqrt (F ω) ∂disorderLaw ≤ C / x) :
+    ∫ ω in G, Real.sqrt (F ω) ∂disorderLaw ≤ |C| / J := by
+  calc
+    _ ≤ ∫ ω in PG, Real.sqrt (F ω) ∂disorderLaw :=
+      setIntegral_mono_set hint (Filter.Eventually.of_forall fun ω => Real.sqrt_nonneg _)
+        (Filter.Eventually.of_forall fun _ hω => hsub hω)
+    _ ≤ C / x := hbound
+    _ ≤ |C| / J := by
+      rw [hx]
+      exact div_le_div_of_nonneg_right (le_abs_self C) hJ.le
+
 /-- An integrable root-energy comparison for the difference of the two endpoint laws.
 The bound follows from future-energy estimates for the residual profiles and open correctors. -/
 theorem endpoint_root_comparison_integral_le
@@ -853,34 +867,12 @@ theorem endpoint_root_comparison_integral_le
     have hNat : K - b = J := by omega
     rw [← Nat.cast_sub (by omega : b ≤ K)]
     exact_mod_cast hNat
-  have hres0abs : ∫ ω in PG0,
-      Real.sqrt (futureEnergy β n N (R0 ω)) ∂disorderLaw ≤ |Cpe| / (J : ℝ) := by
-    calc
-      _ ≤ Cpe / ((K : ℝ) - b) := by simpa [PG0, R0, n] using hResidual0
-      _ ≤ |Cpe| / (J : ℝ) := by
-        rw [hdenEq]
-        exact div_le_div_of_nonneg_right (le_abs_self Cpe) (le_of_lt hJreal)
-  have hres1abs : ∫ ω in PG1,
-      Real.sqrt (futureEnergy β n N (R1 ω)) ∂disorderLaw ≤ |Cpe| / (J : ℝ) := by
-    calc
-      _ ≤ Cpe / ((K : ℝ) - b) := by simpa [PG1, R1, n, m] using hResidual1
-      _ ≤ |Cpe| / (J : ℝ) := by
-        rw [hdenEq]
-        exact div_le_div_of_nonneg_right (le_abs_self Cpe) (le_of_lt hJreal)
-  have hres0G : ∫ ω in G, Real.sqrt (futureEnergy β n N (R0 ω)) ∂disorderLaw ≤
-      |Cpe| / (J : ℝ) := by
-    calc
-      _ ≤ ∫ ω in PG0, Real.sqrt (futureEnergy β n N (R0 ω)) ∂disorderLaw :=
-        setIntegral_mono_set hR0PGint (Filter.Eventually.of_forall fun ω => Real.sqrt_nonneg _)
-          (Filter.Eventually.of_forall fun ω hω => hG0 (by simpa [PG0] using hω))
-      _ ≤ _ := hres0abs
-  have hres1G : ∫ ω in G, Real.sqrt (futureEnergy β n N (R1 ω)) ∂disorderLaw ≤
-      |Cpe| / (J : ℝ) := by
-    calc
-      _ ≤ ∫ ω in PG1, Real.sqrt (futureEnergy β n N (R1 ω)) ∂disorderLaw :=
-        setIntegral_mono_set hR1PGint (Filter.Eventually.of_forall fun ω => Real.sqrt_nonneg _)
-          (Filter.Eventually.of_forall fun ω hω => hG1 (by simpa [PG1] using hω))
-      _ ≤ _ := hres1abs
+  have hres0G : ∫ ω in G, Real.sqrt (futureEnergy β n N (R0 ω)) ∂disorderLaw ≤ |Cpe| / (J : ℝ) :=
+    setIntegral_sqrt_le_abs_div hR0PGint hG0 hJreal hdenEq
+      (by simpa [PG0, R0, n] using hResidual0)
+  have hres1G : ∫ ω in G, Real.sqrt (futureEnergy β n N (R1 ω)) ∂disorderLaw ≤ |Cpe| / (J : ℝ) :=
+    setIntegral_sqrt_le_abs_div hR1PGint hG1 hJreal hdenEq
+      (by simpa [PG1, R1, n, m] using hResidual1)
   have hsumRoot :=
     sum_openCorrector_root_bounds θ Copen a b J hba (by omega) hθ0 hθ1
       (fun u => ∫ ω in G, Real.sqrt (futureEnergy β n N (openCorrector β t u b ω))

@@ -165,13 +165,13 @@ private theorem apCell_pt2_add (x y u v : ℝ) :
     intro i
     rfl
 private theorem apCell_norm_le (μ : PtNorm 1) (x y : ℝ) :
-    μ.1 (pt2 x y) ≤ μ.1 (pt2 1 0) * |x| + μ.1 (pt2 0 1) * |y| := by
+    μ.val (pt2 x y) ≤ μ.val (pt2 1 0) * |x| + μ.val (pt2 0 1) * |y| := by
   have he : x • pt2 1 0 + y • pt2 0 1 = pt2 x y := by
     rw [apGeom_pt2_smul, apGeom_pt2_smul, apCell_pt2_add]
     simp only [mul_zero, mul_one, add_zero, zero_add]
   rw [← he]
   simpa only [map_smul_eq_mul, Real.norm_eq_abs, mul_comm |x|, mul_comm |y|]
-    using map_add_le_add μ.1 (x • pt2 1 0) (y • pt2 0 1)
+    using map_add_le_add μ.val (x • pt2 1 0) (y • pt2 0 1)
 
 private theorem apCell_shape_small (c : ApertureChart) (μ : PtNorm 1) {b R Y : ℝ}
     (hb : |b - c.secant μ| * c.width μ ≤ c.Q) (hR : 0 < R) (hY : |Y| ≤ R) :
@@ -208,17 +208,17 @@ private theorem apCell_shape_small (c : ApertureChart) (μ : PtNorm 1) {b R Y : 
 
 private theorem apCell_b_bound (c : ApertureChart) (μ : PtNorm 1) {b : ℝ}
     (hb : |b - c.secant μ| * c.width μ ≤ c.Q) :
-    |b| ≤ 2 * μ.1 (pt2 0 1) := by
+    |b| ≤ 2 * μ.val (pt2 0 1) := by
   let u := c.widthSlope μ
   have hu : 0 < u := (symWidth_spec μ c.slope (div_pos c.Q_pos c.length_pos)).1
   have he : secondDiff μ c.slope u = c.Q / c.length :=
     (symWidth_spec μ c.slope (div_pos c.Q_pos c.length_pos)).2
-  have hq : c.Q ≤ μ.1 (pt2 0 1) * c.width μ := by
+  have hq : c.Q ≤ μ.val (pt2 0 1) * c.width μ := by
     have hh := secondDiff_le_mul_abs μ c.slope u
     rw [he, abs_of_pos hu, div_le_iff₀ c.length_pos] at hh
-    change c.Q ≤ μ.1 (pt2 0 1) * (c.length * u)
+    change c.Q ≤ μ.val (pt2 0 1) * (c.length * u)
     linarith only [hh]
-  have hp : |c.secant μ| ≤ μ.1 (pt2 0 1) := by
+  have hp : |c.secant μ| ≤ μ.val (pt2 0 1) := by
     have hh := abs_slopeCost_sub_le μ (c.slope + u) (c.slope - u)
     change |(slopeCost μ (c.slope + u) - slopeCost μ (c.slope - u)) / (2 * u)| ≤ _
     rw [abs_div, abs_of_pos (by positivity : 0 < 2 * u), div_le_iff₀ (by positivity : 0 < 2 * u)]
@@ -232,29 +232,29 @@ private theorem apCell_b_bound (c : ApertureChart) (μ : PtNorm 1) {b : ℝ}
 private theorem apCell_shape_round (c : ApertureChart) (μ : PtNorm 1) (b : ℝ)
     (ht : |c.slope| ≤ 3 / 2) (hb : |b - c.secant μ| * c.width μ ≤ c.Q) (z z' : ℝ × ℝ) :
     c.shape μ b (c.coords μ (c.anchor μ z') - c.coords μ (c.anchor μ z)) ≤
-      c.shape μ b (z' - z) + (2 * μ.1 (pt2 1 0) + 8 * μ.1 (pt2 0 1)) / c.Q := by
+      c.shape μ b (z' - z) + (2 * μ.val (pt2 1 0) + 8 * μ.val (pt2 0 1)) / c.Q := by
   let x := c.anchor μ z
   let y := c.anchor μ z'
   let X := (y.1 : ℝ) - x.1
   let Y := (vtxY y : ℝ) - vtxY x
   let H := c.length * (z'.1 - z.1)
   let V := c.slope * H + c.width μ * (z'.2 - z.2)
-  let A := μ.1 (pt2 1 0)
-  let B := μ.1 (pt2 0 1)
+  let A := μ.val (pt2 1 0)
+  let B := μ.val (pt2 0 1)
   have hA : 0 ≤ A := apply_nonneg _ _
   have hB : 0 ≤ B := apply_nonneg _ _
   have hr : |X - H| ≤ 1 ∧ |Y - V| ≤ 1 := apCell_chord_errors c μ z z'
   have hg : |slopeCost μ c.slope| ≤ A + 3 / 2 * B := by
-    change |μ.1 (pt2 1 c.slope)| ≤ _
-    rw [abs_of_nonneg (apply_nonneg μ.1 (pt2 1 c.slope))]
+    change |μ.val (pt2 1 c.slope)| ≤ _
+    rw [abs_of_nonneg (apply_nonneg μ.val (pt2 1 c.slope))]
     have h := apCell_norm_le μ 1 c.slope
     rw [abs_one, mul_one] at h
     linarith only [h, mul_le_mul_of_nonneg_right ht hB]
   have hbr := apCell_b_bound c μ hb
-  have hn : μ.1 (pt2 X Y) ≤ μ.1 (pt2 H V) + (A + B) := by
+  have hn : μ.val (pt2 X Y) ≤ μ.val (pt2 H V) + (A + B) := by
     have he : pt2 H V + pt2 (X - H) (Y - V) = pt2 X Y := by rw [apCell_pt2_add]; congr 1 <;> ring
     rw [← he]
-    exact (map_add_le_add μ.1 _ _).trans (add_le_add le_rfl
+    exact (map_add_le_add μ.val _ _).trans (add_le_add le_rfl
       ((apCell_norm_le μ (X - H) (Y - V)).trans (by
         dsimp only [A, B] at hA hB ⊢
         simpa only [mul_one] using add_le_add (mul_le_mul_of_nonneg_left hr.1 hA)
@@ -274,14 +274,14 @@ private theorem apCell_shape_round (c : ApertureChart) (μ : PtNorm 1) (b : ℝ)
       (le_abs_self (b * ((V - Y) - c.slope * (H - X)))).trans
       (by rw [abs_mul]; exact mul_le_mul hbr hres (abs_nonneg _) (by positivity))
     linarith only [h₁, h₂]
-  have hshape := aperture_reduced_eq_shape_add c μ b x y (μ.1 (point y - point x))
+  have hshape := aperture_reduced_eq_shape_add c μ b x y (μ.val (point y - point x))
   rw [sub_self, zero_div, add_zero] at hshape
   change c.shape μ b (c.coords μ y - c.coords μ x) ≤ _
   rw [← hshape, ApertureChart.reduced, aperture_point_sub, ApertureChart.linear,
     ApertureChart.shape, ← add_div]
   rw [Prod.fst_sub, Prod.snd_sub, mul_assoc c.slope]
-  change (μ.1 (pt2 X Y) - (X * slopeCost μ c.slope + b * (Y - c.slope * X))) / c.Q ≤
-    ((μ.1 (pt2 H V) - (H * slopeCost μ c.slope + b * c.width μ * (z'.2 - z.2))) +
+  change (μ.val (pt2 X Y) - (X * slopeCost μ c.slope + b * (Y - c.slope * X))) / c.Q ≤
+    ((μ.val (pt2 H V) - (H * slopeCost μ c.slope + b * c.width μ * (z'.2 - z.2))) +
       (2 * A + 8 * B)) / c.Q
   apply (div_le_div_iff_of_pos_right c.Q_pos).2
   have he : V - c.slope * H = c.width μ * (z'.2 - z.2) := by dsimp [V]; ring
@@ -510,16 +510,16 @@ private theorem apCell_terminal_reduced (c : ApertureChart) (μ : PtNorm 1) {b :
     (hx : |(y.1 : ℝ) - x.1| ≤ 256) (hy : |(vtxY y : ℝ) - vtxY x| ≤ 256)
     {cost J v : ℝ} (hv : 1 ≤ v) (hc : cost ≤ J * v) :
     c.reduced μ b x y cost ≤
-      (J + 256 * μ.1 (pt2 1 0) + 1664 * μ.1 (pt2 0 1)) * (v / c.Q) := by
-  let A := μ.1 (pt2 1 0)
-  let B := μ.1 (pt2 0 1)
+      (J + 256 * μ.val (pt2 1 0) + 1664 * μ.val (pt2 0 1)) * (v / c.Q) := by
+  let A := μ.val (pt2 1 0)
+  let B := μ.val (pt2 0 1)
   let X := (y.1 : ℝ) - x.1
   let Y := (vtxY y : ℝ) - vtxY x
   have hA : 0 ≤ A := apply_nonneg _ _
   have hB : 0 ≤ B := apply_nonneg _ _
   have hg : |slopeCost μ c.slope| ≤ A + 3 / 2 * B := by
-    change |μ.1 (pt2 1 c.slope)| ≤ _
-    rw [abs_of_nonneg (apply_nonneg μ.1 _)]
+    change |μ.val (pt2 1 c.slope)| ≤ _
+    rw [abs_of_nonneg (apply_nonneg μ.val _)]
     have h := apCell_norm_le μ 1 c.slope
     rw [abs_one, mul_one] at h
     linarith only [h, mul_le_mul_of_nonneg_right ht hB]
@@ -570,14 +570,14 @@ private theorem apCell_level_probability (v : ℝ) (k : ℕ) :
     rw [Real.exp_neg, ← one_div]
     apply one_div_le_one_div_of_le (by norm_num)
     have h2 := Real.add_one_le_exp 1
-    have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+    have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h4]
     linarith only [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2) (by linarith only [h2]) 4]
   have he : -(apCellLevelTail v k) = -v + ((k + 1 : ℕ) : ℝ) * (-4) := by
     unfold apCellLevelTail
     push_cast
     ring
-  rw [he, Real.exp_add, Real.exp_nat_mul, ENNReal.ofReal_mul (Real.exp_nonneg _)]
+  rw [he, Real.exp_add, Real.exp_natCast_mul, ENNReal.ofReal_mul (Real.exp_nonneg _)]
   refine mul_le_mul le_rfl ?_ (by positivity) (by positivity)
   have hh : ENNReal.ofReal (1 / 8 : ℝ) = (1 / 8 : ℝ≥0∞) := by
     norm_num [ENNReal.ofReal_div_of_pos]
@@ -673,7 +673,7 @@ private theorem aperture_step_probability (P : Measure (Config 1)) (μ : PtNorm 
     (cj : ApertureChart) {a θ b v xj A D : ℝ} (ha : 0 < a) (ha₁ : a ≤ 1)
     (hθ : 0 < θ) (hθ₁ : θ ≤ 1 / 4) (hv : 1 ≤ v) (hxj : 0 < xj)
     (hA : 0 < A) (hD : 1 ≤ D)
-    (hD' : 6 * A + 2 * μ.1 (pt2 1 0) + 8 * μ.1 (pt2 0 1) ≤ D)
+    (hD' : 6 * A + 2 * μ.val (pt2 1 0) + 8 * μ.val (pt2 0 1) ≤ D)
     (htj : |cj.slope| ≤ 3 / 2) (huj : cj.widthSlope μ ≤ 1 / 4)
     (hQj : cj.length ^ ((1 : ℝ) / 3) * xj ≤ cj.Q)
     (hb : |b - cj.secant μ| * cj.width μ ≤ cj.Q)
@@ -684,7 +684,7 @@ private theorem aperture_step_probability (P : Measure (Config 1)) (μ : PtNorm 
       |(vtxY y : ℝ) - vtxY x - cj.slope * ((y.1 : ℝ) - x.1)| ≤ cj.width μ * Y + E →
       P {ω | A * apertureCellTail (v / xj) *
         (aperturePairFactor R Y + E ^ (3 / 5 : ℝ) * R ^ (1 / 3 : ℝ) * max 1 (R ^ (7 / 40 : ℝ))) <
-        |((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / cj.Q|} ≤
+        |((passageTime ω x y : ℝ) - μ.val (point y - point x)) / cj.Q|} ≤
         ENNReal.ofReal (Real.exp (-v)))
     (z : ℝ × ℝ) (e : Bool) (k : ℕ) (p : Fin (k + 1) → ApCellBranch) :
     let W (k : ℕ) := apCellScale a k ^ ((1 : ℝ) / 3) * apertureCellTail (apCellLevelTail v k / xj)
@@ -726,7 +726,7 @@ private theorem aperture_step_probability (P : Measure (Config 1)) (μ : PtNorm 
     refine (measure_mono ?_).trans hprob
     intro ω hω
     by_contra hn
-    let err := ((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / cj.Q
+    let err := ((passageTime ω x y : ℝ) - μ.val (point y - point x)) / cj.Q
     have herr : err ≤ 6 * A * W k := by
       have h₀ := (le_abs_self err).trans (le_of_not_gt hn)
       have hle := (apCell_pair_small hRs hR₁ hY hYR).trans
@@ -747,7 +747,7 @@ private theorem aperture_step_probability (P : Measure (Config 1)) (μ : PtNorm 
       (div_le_div_of_nonneg_right hvk cj.Q_pos.le).trans (apCell_absorb cj hxj
         (zero_le_one.trans hvk) hl (by linarith only [hcut]) hQj)
     have hround := mul_le_mul_of_nonneg_left hW
-      (show 0 ≤ 2 * μ.1 (pt2 1 0) + 8 * μ.1 (pt2 0 1) by positivity)
+      (show 0 ≤ 2 * μ.val (pt2 1 0) + 8 * μ.val (pt2 0 1) by positivity)
     rw [mul_one_div] at hround
     have he : forward ω e (n e k (Fin.init p)) (n e (k + 1) p) = cost ω x y := by
       cases e <;> rfl
@@ -760,9 +760,9 @@ private theorem aperture_step_probability (P : Measure (Config 1)) (μ : PtNorm 
     dsimp only [Y] at hsmall
     change cj.shape μ b (cj.coords μ y - cj.coords μ x) ≤ _ at hshape
     have htotal : cj.shape μ b (cj.coords μ y - cj.coords μ x) + err ≤
-        θ * l + (6 * A + 2 * μ.1 (pt2 1 0) + 8 * μ.1 (pt2 0 1)) * W k := by
+        θ * l + (6 * A + 2 * μ.val (pt2 1 0) + 8 * μ.val (pt2 0 1)) * W k := by
       linarith only [herr, hshape, hsmall, hround, hθl]
-    have hbound : θ * l + (6 * A + 2 * μ.1 (pt2 1 0) + 8 * μ.1 (pt2 0 1)) * W k ≤ G k := by
+    have hbound : θ * l + (6 * A + 2 * μ.val (pt2 1 0) + 8 * μ.val (pt2 0 1)) * W k ≤ G k := by
       change _ ≤ D * (θ * l + W k)
       rw [mul_add]
       exact add_le_add (le_mul_of_one_le_left hθl hD) (mul_le_mul_of_nonneg_right hD' hW₀)
@@ -776,15 +776,12 @@ A reflected right connector is traversed from x to the later anchor. -/
 theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1))
-    [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
-    (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
-    (hG : ∀ v : ℝ, |v| ≤ r →
-      d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
-        slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ)) :
-    ∃ C θ₀ : ℝ, 0 < C ∧ 0 < θ₀ ∧ ∀ (S : ApertureRecordSeq P μ t₀)
-      (hQ : ∀ j, 0 < S.Q j) (a θ : ℝ), 0 < a → a ≤ 1 → 0 < θ → θ ≤ θ₀ →
-      ∀ᶠ j in atTop, ∀ (z : ℝ × ℝ) (v b : ℝ), 1 ≤ v →
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (t₀ : ℝ) (ht₀ : |t₀| ≤ 1) (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ)
+    (hδ₁ : δ ≤ 1) (hr : 0 < r) (hG : ∀ v : ℝ, |v| ≤ r → d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) -
+    slopeCost μ t₀ - b₀ * v ∧ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ))
+    : ∃ C θ₀ : ℝ, 0 < C ∧ 0 < θ₀ ∧ ∀ (S : ApertureRecordSeq P μ t₀) (hQ : ∀ j, 0 < S.Q j)
+    (a θ : ℝ), 0 < a → a ≤ 1 → 0 < θ → θ ≤ θ₀ → ∀ᶠ j in atTop, ∀ (z : ℝ × ℝ) (v b : ℝ), 1 ≤ v →
         let c := S.chart hQ j
         |b - c.secant μ| * c.width μ ≤ c.Q →
         let x₀ := c.anchor μ (z.1 - a, z.2)
@@ -794,17 +791,16 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
             max (c.reduced μ b x₀ x (passageTime ω x₀ x : ℝ))
                 (c.reduced μ b x x₁ (passageTime ω x x₁ : ℝ))} ≤
           ENNReal.ofReal (C * Real.exp (-v)) := by
-  obtain ⟨A, hA, hpair⟩ :=
-    exists_measure_aperture_pair_residual_le F hexp hzero P hP μ hμ t₀ ht₀
+  obtain ⟨A, hA, hpair⟩ := exists_measure_aperture_pair_residual_le F hexp hzero P hP μ hμ t₀ ht₀
       d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, hsize⟩ :=
     apertureRecord_sizes_of_bounds F hexp hzero P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨J, L, hJ, hL, hterminal⟩ := apCell_terminal_tail F hexp P hP
   obtain ⟨B, hB, hbudget⟩ := apCell_budget_sum
   let M := (513 : ℕ) * 513
-  let D := 1 + 6 * A + J + 258 * μ.1 (pt2 1 0) + 1672 * μ.1 (pt2 0 1)
-  have hμ₁ : 0 ≤ μ.1 (pt2 1 0) := apply_nonneg _ _
-  have hμ₂ : 0 ≤ μ.1 (pt2 0 1) := apply_nonneg _ _
+  let D := 1 + 6 * A + J + 258 * μ.val (pt2 1 0) + 1672 * μ.val (pt2 0 1)
+  have hμ₁ : 0 ≤ μ.val (pt2 1 0) := apply_nonneg _ _
+  have hμ₂ : 0 ≤ μ.val (pt2 0 1) := apply_nonneg _ _
   have hD : 1 ≤ D := by dsimp [D]; linarith only [hA, hJ, hμ₁, hμ₂]
   let C := D * B + 2 * (1 + M * L)
   have hC : 0 < C := by dsimp [C]; positivity
@@ -861,21 +857,19 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
   let cost (ω : Config 1) (x y : Vertex 1) := cj.reduced μ b x y (passageTime ω x y : ℝ)
   let forward (ω : Config 1) (e : Bool) (x y : Vertex 1) :=
     cost ω (apCellFirst e x y) (apCellLast e x y)
-  let E (e : Bool) (k : ℕ) (p : Fin (k + 1) → ApCellBranch) : Set (Config 1) :=
-    {ω | 32 ≤ cj.length * apCellScale a k ∧
-      G k < forward ω e (n e k (Fin.init p)) (n e (k + 1) p)}
+  let E (e : Bool) (k : ℕ) (p : Fin (k + 1) → ApCellBranch) : Set (Config 1) := {ω | 32 ≤
+    cj.length * apCellScale a k ∧ G k < forward ω e (n e k (Fin.init p)) (n e (k + 1) p)}
   let H (e : Bool) (i : (Fin K → ApCellBranch) × ApCellOffset) : Set (Config 1) :=
     {ω | J * apCellLevelTail v K < (passageTime ω (n e K i.1) (apCellOffset (n e K i.1) i.2) : ℝ)}
-  have hD' : 6 * A + 2 * μ.1 (pt2 1 0) + 8 * μ.1 (pt2 0 1) ≤ D := by
+  have hD' : 6 * A + 2 * μ.val (pt2 1 0) + 8 * μ.val (pt2 0 1) ≤ D := by
     dsimp only [D]
     linarith only [hJ, hμ₁, hμ₂]
   have hstep (e : Bool) (k : ℕ) (p : Fin (k + 1) → ApCellBranch) :
       P (E e k p) ≤ ENNReal.ofReal (Real.exp (-apCellLevelTail v k)) :=
     aperture_step_probability P μ cj ha ha₁ hθ hθ₁ hv hxj hA hD hD' htj huj hQj hb hj z e k p
-  have hlast (e : Bool) (i : (Fin K → ApCellBranch) × ApCellOffset) :
-      P (H e i) ≤ ENNReal.ofReal (L * Real.exp (-(apCellLevelTail v K))) :=
-    hterminal _ _ (apCellOffset_distance _ _).1 (apCellOffset_distance _ _).2 _ (apCellLevelTail_ge
-    hv K)
+  have hlast (e : Bool) (i : (Fin K → ApCellBranch) × ApCellOffset) : P (H e i) ≤ ENNReal.ofReal
+    (L * Real.exp (-(apCellLevelTail v K))) := hterminal _ _ (apCellOffset_distance _ _).1
+    (apCellOffset_distance _ _).2 _ (apCellLevelTail_ge hv K)
   let Bad (e : Bool) := (⋃ k, ⋃ p, E e k p) ∪ ⋃ i, H e i
   have hBad (e : Bool) : P (Bad e) ≤ ENNReal.ofReal ((1 + M * L) * Real.exp (-v)) := by
     have hE (k : ℕ) : P (⋃ p, E e k p) ≤ ENNReal.ofReal (Real.exp (-v)) * (1 / 2 : ℝ≥0∞) ^ (k + 1)
@@ -913,8 +907,7 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
     ring
   have hgood (ω : Config 1) (e : Bool) (hω : ω ∉ Bad e) (x : Vertex 1)
       (hx : x ∈ cj.cell μ z (θ * a)) : forward ω e (root e) x ≤ U := by
-    have htri (u w y : Vertex 1) :
-        forward ω e u y ≤ forward ω e u w + forward ω e w y := by
+    have htri (u w y : Vertex 1) : forward ω e u y ≤ forward ω e u w + forward ω e w y := by
       cases e
       · simpa only [forward, apCellFirst, apCellLast, Bool.false_eq_true, ite_false, add_comm]
           using aperture_reduced_triangle cj μ b ω y w u
@@ -931,9 +924,8 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
         ApertureChart.linear]
       | succ k ih =>
         intro hk p
-        have hcut : 32 ≤ cj.length * apCellScale a k :=
-          hK.trans (mul_le_mul_of_nonneg_left (apCellScale_antitone ha.le (by omega))
-          cj.length_pos.le)
+        have hcut : 32 ≤ cj.length * apCellScale a k := hK.trans
+          (mul_le_mul_of_nonneg_left (apCellScale_antitone ha.le (by omega)) cj.length_pos.le)
         have hstep' : forward ω e (n e k (Fin.init p)) (n e (k + 1) p) ≤ G k :=
           le_of_not_gt fun h => hω (Or.inl (mem_iUnion.2 ⟨k, mem_iUnion.2 ⟨p, hcut, h⟩⟩))
         rw [Finset.sum_range_succ]
@@ -946,7 +938,7 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
       rw [← hq]
       exact le_of_not_gt fun h => hω (Or.inr (mem_iUnion.2 ⟨(p, q), h⟩))
     have hlast' : forward ω e (n e K p) x ≤ G K := by
-      let Z := J + 256 * μ.1 (pt2 1 0) + 1664 * μ.1 (pt2 0 1)
+      let Z := J + 256 * μ.val (pt2 1 0) + 1664 * μ.val (pt2 0 1)
       have hraw' : forward ω e (n e K p) x ≤ Z * (apCellLevelTail v K / cj.Q) := by
         cases e
         · apply apCell_terminal_reduced cj μ htj hb _ _ ((abs_sub_comm _ _).trans_le hd.1)

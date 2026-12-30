@@ -181,9 +181,9 @@ theorem isCriticalSHF_iff_isDenseSHF_of (ϑ : ℝ)
           simp only [Function.comp_def]
     have hconv := hZ₀.2.2 k s t htimes φ ψ
     refine ⟨hconv.forall_aemeasurable, (hX.comp hZvec).aemeasurable, ?_⟩
-    have hprob : (⟨P.map (fun ω => X (Zvec ω)), inferInstance⟩ :
-        ProbabilityMeasure (Fin k → ℝ × ℝ)) =
-      ⟨P₀.map (fun ω => X (Z₀vec ω)), inferInstance⟩ := Subtype.ext hreadLaw
+    have hprob : (P.map (fun ω => X (Zvec ω))).toProbabilityMeasure =
+        (P₀.map (fun ω => X (Z₀vec ω))).toProbabilityMeasure :=
+      (Measure.toProbabilityMeasure_inj _ _).2 hreadLaw
     rw [hprob]
     exact hconv.tendsto
 

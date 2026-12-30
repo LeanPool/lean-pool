@@ -6,6 +6,7 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.Topology.ExtendFrom
 public import LeanPool.MandelbrotLocalConnectivity.Contain
 public import LeanPool.MandelbrotLocalConnectivity.KahnTreeB
 
@@ -135,9 +136,9 @@ lemma small_conn {K : Set ℂ} (hK : IsCompact K) (hl : LocallyConnectedSpace K)
   have hxa := hx (mem_ball_self hη)
   have hsub : Subtype.val '' connectedComponentIn (ball x (ρ / 2)) x ⊆ K := by
     rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   refine ⟨Subtype.val '' connectedComponentIn (ball x (ρ / 2)) x, hsub,
-      isPreconnected_connectedComponentIn.image _ continuous_subtype_val.continuousOn,
+      isPreconnected_connectedComponentIn.image _ continuous_subtypeVal.continuousOn,
       ⟨_, hxa, rfl⟩,
       ⟨⟨b, hb⟩, hx (by rw [mem_ball, Subtype.dist_eq, dist_eq_norm]; exact hab), rfl⟩, ?_⟩
   rintro _ ⟨y, hy, rfl⟩

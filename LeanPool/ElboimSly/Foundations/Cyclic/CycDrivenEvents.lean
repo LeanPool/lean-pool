@@ -200,7 +200,7 @@ theorem IsDriven.unitJumps {R : Set (I × RingSpace d β)} {p : CPath (Fin d →
     have := d1 e0 h1 h2 (fun e' a b => by rw [← h3]; exact Nat.sInf_le ⟨e', a, b, rfl⟩)
     exact latticeAdj_of_edge e0 this
   · by_cases hj : X.left (a + s) ≠ X.fn (a + s) ∧
-        (∀ e : Edge d, e.1 = s(w, w + (X.fn (a + s) - X.left (a + s))) →
+        (∀ e : Edge d, e.val = s(w, w + (X.fn (a + s) - X.left (a + s))) →
           (δ.copy, (e, δ.clock β s)) ∉ (R ∪ drvZown β δ p s))
     · have := d2 hc hj.1 hj.2
       rw [this]
@@ -212,10 +212,10 @@ omit [MeasurableSpace I] in
 /-- The chosen `drivenPath` is the driven path. -/
 theorem drivenPath_spec {R : Set (I × RingSpace d β)} (hX : X.UnitJumps)
     (hQ : {θ : AddCircle β | ∃ e : Edge d, (δ.copy, (e, θ)) ∈ Q}.Finite) :
-    IsDriven β R Q δ X a (drivenPath β R Q δ X a).1 := by
+    IsDriven β R Q δ X a (drivenPath β R Q δ X a).val := by
   classical
   obtain ⟨p, hp, -⟩ := existsUnique_driven (R := R) (X := X) (a := a) hQ
-  have hex : ∃ p : CycPath d, IsDriven β R Q δ X a p.1 := ⟨⟨p, hp.unitJumps hX⟩, hp⟩
+  have hex : ∃ p : CycPath d, IsDriven β R Q δ X a p.val := ⟨⟨p, hp.unitJumps hX⟩, hp⟩
   unfold drivenPath
   rw [dite_eq_left hex]
   exact hex.choose_spec

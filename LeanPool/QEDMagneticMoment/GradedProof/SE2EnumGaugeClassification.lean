@@ -42,7 +42,7 @@ theorem classify_gggg : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsG
 
 /-- A contraction of `gggg` is 1PI iff it is one of the 72 listed. -/
 theorem isOnePI_iff_gggg (C : Contraction 1 0 kindsGggg) : IsOnePI C ↔ C ∈ onePIGggg :=
-  (classify_gggg C.1.1 C (mem_withSigma0 _ invs_gggg_complete C)).trans (by simp)
+  (classify_gggg C.val.1 C (mem_withSigma0 _ invs_gggg_complete C)).trans (by simp)
 
 end QED.GradedProof.SE2
 

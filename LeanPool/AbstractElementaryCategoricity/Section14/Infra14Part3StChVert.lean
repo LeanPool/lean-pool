@@ -107,9 +107,14 @@ theorem infra_14_3_st_ch_vert (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       have hQ : #Q = Model.card (Z.vertex t) := hγbasis PM hZmem hγt Q hQind hspan
       rw [← hQ]
       refine (mk_le_of_surjective (f := fun p : Σ s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L},
-          HZ s.1 s.2.2 => (⟨Z.le p.1.2.1 p.2.1, p.1.1, p.1.2.2, p.1.2.1, p.2.1, p.2.2, rfl⟩ : Q))
-          ?_).trans (su_card_sigma (fun s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L} => HZ s.1 s.2.2)
-          (hγ.trans hκ.le) fun s => (hcZ s.1 s.2.2).le.trans (hmax s.1 s.2.2))
+          HZ s.val s.property.2 =>
+            (⟨Z.le p.1.property.1 p.2.val, p.1.val, p.1.property.2, p.1.property.1,
+              p.2.val, p.2.property, rfl⟩ : Q))
+          ?_).trans
+            (su_card_sigma (fun s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L} =>
+              HZ s.val s.property.2)
+              (hγ.trans hκ.le) fun s => (hcZ s.val s.property.2).le.trans
+                (hmax s.val s.property.2))
       rintro ⟨_, s, hs, hst, z, hz, rfl⟩
       exact ⟨⟨⟨s, hst, hs⟩, z, hz⟩, rfl⟩
     have hle' : #(Z.vertex t).carrier ≤ #κ.ord.ToType := by

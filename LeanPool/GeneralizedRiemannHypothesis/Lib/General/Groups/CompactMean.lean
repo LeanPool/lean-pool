@@ -40,7 +40,7 @@ instance quotientSingletonNatUnivUnique : Unique (@Quotient G _ {1} .univ) := �
 variable [IsTopologicalGroup G] [IsSmoothRep ρ] [CompactSpace H]
 
 instance [h : CompactSpace G] :
-  @HasFiniteType G _ ⊥ ⊤ _ := by constructor <;> simp [Fintype.finite, h.1]
+  @HasFiniteType G _ ⊥ ⊤ _ := by constructor <;> simp [Fintype.finite, h.isCompact_univ]
 
 @[local simp↓]
 lemma orbit_mem_smoothInvariants x : (fun p : H × H ↦

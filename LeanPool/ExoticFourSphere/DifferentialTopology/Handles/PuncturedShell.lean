@@ -55,8 +55,8 @@ lemma puncturedSet_cover (K : Set euclideanThree) (p : euclideanThree)
    · rintro ⟨y, rfl⟩; rw [mem_preimage, e]; exact y.prop.2
    exact fun n => ⟨⟨z.val, z.prop, n⟩, Subtype.ext (e _)⟩
  have q := lift_kernel_class_to_overlap c (B := B) (by
-    rw [o, (isOpen_compl_singleton.preimage continuous_subtype_val).interior_eq,
-       (isOpen_ball.preimage continuous_subtype_val).interior_eq]
+    rw [o, (isOpen_compl_singleton.preimage continuous_subtypeVal).interior_eq,
+       (isOpen_ball.preimage continuous_subtypeVal).interior_eq]
     intro z _
     by_cases d : z.val = p
     · exact Or.inr (d.symm ▸ mem_ball_self w)
@@ -91,7 +91,7 @@ def meridianSphere {K : Set euclideanThree} {r : ℝ} (w : 0 < r) (k : closedBal
    Continuous (radialFrom p ∘ (Subtype.val : puncturedSet K p → euclideanThree)) :=
  continuous_iff_continuousAt.mpr fun z =>
     (radialFrom_smoothAt (show z.val ≠ p from z.prop.2)).continuousAt.comp
-      continuous_subtype_val.continuousAt
+      continuous_subtypeVal.continuousAt
 
 lemma puncturedSet_kernel
    (x : reducedH₂ (puncturedSet K p)) (e : ∀ z, (i z).val = z.val)
@@ -112,12 +112,12 @@ lemma puncturedSet_kernel
    meridianSphere (a z).1 ((closedBall_subset_closedBall (a z).2).trans k) (radialFrom p (q z.2))
  have h : Continuous hom := by
     have y := continuous_radialFrom (p := p) (K := K)
-    have c : Continuous q := continuous_subtype_val.comp continuous_subtype_val
+    have c : Continuous q := continuous_subtypeVal.comp continuous_subtypeVal
     have u : Continuous v := by unfold v; fun_prop
     unfold hom meridianSphere sphereOfRadius
     exact Continuous.subtype_mk (continuous_const.add
-      (u.smul (continuous_subtype_val.comp
-         ((y.comp continuous_subtype_val).comp continuous_snd)))) _
+      (u.smul (continuous_subtypeVal.comp
+         ((y.comp continuous_subtypeVal).comp continuous_snd)))) _
  have qu := homotopicOn_of_unitInterval
     (f := (meridianSphere w k ∘ (radialFrom p ∘ Subtype.val)) ∘ Subtype.val)
     (g := Subtype.val) h (by intro x; apply Subtype.ext; simp [hom, meridianSphere, v]; rfl)
@@ -125,7 +125,7 @@ lemma puncturedSet_kernel
       scale_radialDirection]; simp [q])
  obtain ⟨y, rfl⟩ := puncturedSet_cover _ _ x e u w
  rw [inducedMapH₂_comp continuous_radialFrom (continuous_meridian _ _),
-   inducedMapH₂_comp continuous_subtype_val
+   inducedMapH₂_comp continuous_subtypeVal
      ((continuous_meridian _ _).comp continuous_radialFrom), inducedMapH₂_homotopicOn qu]
 
 lemma outer_projection_homotopic_id (e : ‖p‖ < r) :

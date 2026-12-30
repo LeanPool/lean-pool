@@ -267,7 +267,7 @@ open scoped Classical in
 (Nat.le_of_lt_succ p.1.isLt) (Nat.le_of_lt_succ p.2.1.isLt)).some`. -/
 def Pattern.patch (p : Pattern K D g (probes ℓ D)) (h : Ready K ℓ D g m b d) :
     (p.template F (d * b)).Patch m (probes ℓ D) (rate ℓ D) :=
-  (h F _ _ _ inferInstance inferInstance _ p.2.2.1.2
+  (h F _ _ _ inferInstance inferInstance _ p.2.2.1.property
     (Nat.le_of_lt_succ p.1.isLt) (Nat.le_of_lt_succ p.2.1.isLt)).some
 
 open scoped Classical in

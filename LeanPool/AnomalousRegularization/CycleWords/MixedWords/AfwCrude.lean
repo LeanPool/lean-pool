@@ -482,6 +482,33 @@ private theorem continuous_integral_finsetMajorant (k : ℕ) (t base scale : ℝ
     intervalIntegral.integral_finsetSum hc]
   simp [smul_eq_mul, mul_comm]
 
+private theorem gauged_initial_term_le {Γs Γr Cf e decay P B : ℝ}
+    (hΓs : 0 ≤ Γs) (hCf : 0 ≤ Cf) (hB : 0 ≤ B)
+    (hpair : P ≤ B * (Cf * e)) (hg : Γs * e ≤ decay * Γr) :
+    Γs * P ≤ Cf * decay * (Γr * B) := by
+  calc Γs * P ≤ Γs * (B * (Cf * e)) := mul_le_mul_of_nonneg_left hpair hΓs
+    _ = Cf * B * (Γs * e) := by ring
+    _ ≤ Cf * B * (decay * Γr) := mul_le_mul_of_nonneg_left hg (mul_nonneg hCf hB)
+    _ = _ := by ring
+
+private theorem gauged_source_term_le {Γs Γr N Θ ζ Cf e decay S F A B : ℝ}
+    (hN : 0 < N) (hΓr : 0 < Γr) (hΘ : 0 ≤ Θ) (hζ : 0 ≤ ζ) (hCf : 0 ≤ Cf)
+    (hS : 0 ≤ S) (hF : 0 ≤ F) (hdecay : 0 ≤ decay) (hg : Γs * e ≤ decay * Γr)
+    (hA : S / N ≤ A) (hB : Γr * F ≤ B) :
+    Γs * (Θ * ζ * Cf * e / (N * Γr) * S + Θ * Cf * e * F) ≤
+      Θ * Cf * (decay * (ζ * A + B)) := by
+  have hratio : Γs * e / Γr ≤ decay := (div_le_iff₀ hΓr).2 hg
+  have hinner : ζ * (S / N) + Γr * F ≤ ζ * A + B :=
+    add_le_add (mul_le_mul_of_nonneg_left hA hζ) hB
+  have hinner0 : 0 ≤ ζ * (S / N) + Γr * F :=
+    add_nonneg (mul_nonneg hζ (div_nonneg hS hN.le)) (mul_nonneg hΓr.le hF)
+  calc Γs * (Θ * ζ * Cf * e / (N * Γr) * S + Θ * Cf * e * F)
+      = Θ * Cf * (Γs * e / Γr) * (ζ * (S / N) + Γr * F) := by field_simp
+    _ ≤ Θ * Cf * decay * (ζ * A + B) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hratio (mul_nonneg hΘ hCf)) hinner hinner0
+        (mul_nonneg (mul_nonneg hΘ hCf) hdecay)
+    _ = _ := by ring
+
 /-- **AFW, the fast inequality.** -/
 theorem afw_fast {a b : ℝ} (C : CellCoefficients) (hG : IsCellMetric C.G) (V : ℝ)
     (hv : IsCellDrift C.v) (hb : ∀ t x, ∑ i, C.v t x i ^ 2 ≤ V ^ 2) (st : I → ℕ) (M : ℕ)
@@ -576,18 +603,7 @@ theorem afw_fast {a b : ℝ} (C : CellCoefficients) (hG : IsCellMetric C.G) (V :
       have hg := gauge_decay_le (cf := cf) (x := t)
         (by have := hgauge a (a + t) le_rfl hat (by linarith [ht.2]); simpa using this)
       have hf0 := fastRaw_nonneg st k (fun i => W i a) (Adm k a) (ν k a)
-      have h3 := mul_le_mul_of_nonneg_left h2 hΓt.le
-      calc Γ (a + t) * ‖∑ i ∈ stageSet st k, cellComplexPair (W i a) (Ψv i a)‖
-          ≤ Γ (a + t) * (fastRaw st k (fun i => W i a) (Adm k a) (ν k a) *
-              (Cf * Real.exp (-cf * t))) := h3
-        _ = Cf * fastRaw st k (fun i => W i a) (Adm k a) (ν k a) *
-              (Γ (a + t) * Real.exp (-cf * t)) := by ring
-        _ ≤ Cf * fastRaw st k (fun i => W i a) (Adm k a) (ν k a) *
-              (Real.exp (-(cf - σ) * t) * Γ a) :=
-            mul_le_mul_of_nonneg_left hg (mul_nonneg hCf hf0)
-        _ = Cf * Real.exp (-(cf - σ) * t) * fastStage st k W Adm ν Γ a 0 := by
-            simp only [fastStage, add_zero]
-            ring
+      simpa only [fastStage, add_zero] using gauged_initial_term_le hΓt.le hCf hf0 h2 hg
     -- the integral term
     have hpt : ∀ r ∈ Icc a (a + t), Γ (a + t) * ‖∑ i ∈ stageSet st k,
         cellComplexSource C.θ (S i r) (F i r) (Ψs i r)‖ ≤ g (r - a) := by
@@ -613,44 +629,10 @@ theorem afw_fast {a b : ℝ} (C : CellCoefficients) (hG : IsCellMetric C.G) (V :
         have har : a + (r - a) = r := by ring
         rw [slowStage, har] at hA'
         rw [fastStage, har] at hB'
-        have h1 : stageNorm st k' (fun i => cellComplexPair (W i r) (q r)) ≤
-            ‖N₀‖ * a' k' (r - a) := by
-          rwa [div_le_iff₀ hN, mul_comm] at hA'
         have hx : a + t - r = t - (r - a) := by ring
         rw [hx] at hgr ⊢
-        have hS0 := stageNorm_nonneg st k' (fun i => cellComplexPair (W i r) (q r))
-        have hF0 := fastRaw_nonneg st k' (fun i => W i r) (Adm k' r) (ν k' r)
-        have hA0 : 0 ≤ a' k' (r - a) := (div_nonneg hS0 hN.le).trans hA'
-        have hB0 : 0 ≤ b' k' (r - a) := (mul_nonneg hΓr.le hF0).trans hB'
-        set e := Real.exp (-cf * (t - (r - a))) with he
-        have he0 : 0 ≤ e := (Real.exp_pos _).le
-        -- rewrite the left side through the gauged quantities
-        have hL : Γ (a + t) * (Θ * ζ * Cf * e / (‖N₀‖ * Γ r) *
-              stageNorm st k' (fun i => cellComplexPair (W i r) (q r)) +
-            Θ * Cf * e * fastRaw st k' (fun i => W i r) (Adm k' r) (ν k' r)) =
-            Θ * Cf * ((Γ (a + t) * e) / Γ r) * (ζ * (stageNorm st k'
-              (fun i => cellComplexPair (W i r) (q r)) / ‖N₀‖) +
-              Γ r * fastRaw st k' (fun i => W i r) (Adm k' r) (ν k' r)) := by
-          field_simp
-        rw [hL]
-        have hratio : (Γ (a + t) * e) / Γ r ≤ Real.exp (-(cf - σ) * (t - (r - a))) := by
-          rw [div_le_iff₀ hΓr]
-          exact hgr
-        have hinner : ζ * (stageNorm st k' (fun i => cellComplexPair (W i r) (q r)) / ‖N₀‖) +
-            Γ r * fastRaw st k' (fun i => W i r) (Adm k' r) (ν k' r) ≤
-            ζ * a' k' (r - a) + b' k' (r - a) := add_le_add (mul_le_mul_of_nonneg_left hA' hζ) hB'
-        have hin0 : 0 ≤ ζ * (stageNorm st k' (fun i => cellComplexPair (W i r) (q r)) / ‖N₀‖) +
-            Γ r * fastRaw st k' (fun i => W i r) (Adm k' r) (ν k' r) :=
-          add_nonneg (mul_nonneg hζ (div_nonneg hS0 hN.le)) (mul_nonneg hΓr.le hF0)
-        have hr0 : 0 ≤ (Γ (a + t) * e) / Γ r := div_nonneg (mul_nonneg hΓt.le he0) hΓr.le
-        calc Θ * Cf * ((Γ (a + t) * e) / Γ r) * (ζ * (stageNorm st k'
-              (fun i => cellComplexPair (W i r) (q r)) / ‖N₀‖) +
-              Γ r * fastRaw st k' (fun i => W i r) (Adm k' r) (ν k' r))
-            ≤ Θ * Cf * (Real.exp (-(cf - σ) * (t - (r - a)))) * (ζ * a' k' (r - a) +
-                b' k' (r - a)) :=
-              mul_le_mul (mul_le_mul_of_nonneg_left hratio (mul_nonneg hΘ hCf)) hinner hin0
-                (mul_nonneg (mul_nonneg hΘ hCf) (Real.exp_pos _).le)
-          _ = _ := by ring
+        exact gauged_source_term_le hN hΓr hΘ hζ hCf
+          (stageNorm_nonneg _ _ _) (fastRaw_nonneg _ _ _ _ _) (Real.exp_pos _).le hgr hA' hB'
       calc Γ (a + t) * ‖∑ i ∈ stageSet st k, cellComplexSource C.θ (S i r) (F i r) (Ψs i r)‖
           ≤ Γ (a + t) * (εf k / Γ (a + t) + ∑ k' ∈ Finset.range k,
               (Θ * ζ * Cf * Real.exp (-cf * (a + t - r)) / (‖N₀‖ * Γ r) *

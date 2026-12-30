@@ -58,11 +58,11 @@ private theorem strip_chord_eq_smul {n : ℕ} (hn : 0 < (n : ℝ)) (a i z : ℤ)
     rfl
 
 private theorem strip_fderiv_neg (μ : PtNorm 1) (w : Pt 1) :
-    fderiv ℝ (fun v => μ.1 v) (-w) = -fderiv ℝ (fun v => μ.1 v) w := by
-  have h := fderiv_comp_smul (f := fun v => μ.1 v) (x := w) (-1 : ℝ)
+    fderiv ℝ (fun v => μ.val v) (-w) = -fderiv ℝ (fun v => μ.val v) w := by
+  have h := fderiv_comp_smul (f := fun v => μ.val v) (x := w) (-1 : ℝ)
   simp only [neg_one_smul] at h
-  have hnorm : (fun v : Pt 1 => μ.1 (-v)) = (fun v : Pt 1 => μ.1 v) :=
-    funext (map_neg_eq_map μ.1)
+  have hnorm : (fun v : Pt 1 => μ.val (-v)) = (fun v : Pt 1 => μ.val v) :=
+    funext (map_neg_eq_map μ.val)
   rw [hnorm] at h
   rw [h, neg_neg]
 
@@ -105,7 +105,7 @@ private theorem exists_strip_measure_add_radius_le (F : Measure ℝ≥0) [IsProb
     (hC1 : IsC1HolderOnCircle μ (1 / 4)) (κ : ℝ) (hκ : 0 < κ) :
     ∃ R₀ A D c : ℝ, 1 ≤ R₀ ∧ 0 < A ∧ 0 < D ∧ 0 < c ∧
       ∀ (R : ℝ), R₀ ≤ R → ∀ (n : ℕ), 2 ≤ n → ∀ a i z : ℤ,
-        |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+        |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
         P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) + ENNReal.ofReal (A * R) <
           stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
             ENNReal.ofReal (D * ((n : ℝ) ^ 4 * Real.exp (-Real.sqrt R) +
@@ -149,7 +149,7 @@ private theorem exists_strip_measure_add_radius_le (F : Measure ℝ≥0) [IsProb
     walkCost ω p = passageTime ω x y ∧ p.length ≤ M * n}
   let T : Set (Config 1) := {ω | ∃ u ∈ S, ∃ v ∈ S,
     K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ) <
-      |(passageTime ω u v : ℝ) - μ.1 (point v - point u)|}
+      |(passageTime ω u v : ℝ) - μ.val (point v - point u)|}
   let E (v : Vertex 1) : Set (Config 1) := {ω | ∃ u ∈ S, InStrip a (a + n) u ∧
     ‖point u - point v‖ ≤ R ∧ ENNReal.ofReal (A * R) < stripTime a (a + n) ω v u}
   have hG := hloc P hP n a i z hs
@@ -166,21 +166,21 @@ private theorem exists_strip_measure_add_radius_le (F : Measure ℝ≥0) [IsProb
     have hmem {u : Vertex 1} (hu : u ∈ p.support) : u ∈ S :=
       stripCompare_mem_box ((norm_point_sub_le_length_of_mem p hu).trans (by exact_mod_cast hlen))
     have hlocal (u v : Vertex 1) (hu : u ∈ S) (hv : v ∈ S) :
-        |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+        |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
           K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ) :=
       le_of_not_gt fun h => hgood.1.2 ⟨u, hu, v, hv, h⟩
     have hchord : point y - point x = (n : ℝ) • pt2 1 t :=
       strip_chord_eq_smul hnpos a i z
     have hface (w : Pt 1) (hw : R ≤ ‖w‖)
-        (hclose : ‖fderiv ℝ (fun v => μ.1 v) w -
-          fderiv ℝ (fun v => μ.1 v) (point y - point x)‖ ≤ β) :
+        (hclose : ‖fderiv ℝ (fun v => μ.val v) w -
+          fderiv ℝ (fun v => μ.val v) (point y - point x)‖ ≤ β) :
         w.fst ≠ 0 := by
       have hnorm : 0 < ‖w‖ := zero_lt_one.trans_le (hR₁.trans hw)
       let e : Pt 1 := ‖w‖⁻¹ • w
       have he : ‖e‖ = 1 := norm_smul_inv_norm (𝕜 := ℝ) (norm_pos_iff.mp hnorm)
       rw [hchord, fderiv_smul_eq μ hnpos] at hclose
-      have hclose' : ‖fderiv ℝ (fun v => μ.1 v) e -
-          fderiv ℝ (fun v => μ.1 v) (pt2 1 t)‖ ≤ β := by
+      have hclose' : ‖fderiv ℝ (fun v => μ.val v) e -
+          fderiv ℝ (fun v => μ.val v) (pt2 1 t)‖ ≤ β := by
         dsimp only [e]
         rwa [fderiv_smul_eq μ (inv_pos.mpr hnorm)]
       have hpos := hforward t e he hder hclose'
@@ -208,8 +208,8 @@ private theorem exists_strip_measure_add_radius_le (F : Measure ℝ≥0) [IsProb
       using hu
       have hclose := hdir R hR ω p.reverse hpRev
         (fun v hv w hw => hlocal v w (hmem' hv) (hmem' hw)) u hu' hdist.le
-      have hclose' : ‖fderiv ℝ (fun v => μ.1 v) (-(point u - point y)) -
-          fderiv ℝ (fun v => μ.1 v) (point y - point x)‖ ≤ β := by
+      have hclose' : ‖fderiv ℝ (fun v => μ.val v) (-(point u - point y)) -
+          fderiv ℝ (fun v => μ.val v) (point y - point x)‖ ≤ β := by
         rw [show point x - point y = -(point y - point x) from (neg_sub _ _).symm,
           strip_fderiv_neg, sub_neg_eq_add] at hclose
         rwa [strip_fderiv_neg, sub_eq_add_neg, ← neg_add, norm_neg]
@@ -358,7 +358,7 @@ theorem measure_stripTime_gt_passageTime_add_le_of_useful_of_inputs
     [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-      |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+      |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
         P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
               ENNReal.ofReal (C * Real.log n ^ C) <
             stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤

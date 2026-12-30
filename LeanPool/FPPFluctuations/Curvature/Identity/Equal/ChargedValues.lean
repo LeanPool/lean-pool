@@ -131,7 +131,7 @@ theorem equal_labelBit_minus_iff (μ : PtNorm 1) (t : ℝ) {L : ℕ} (hL : 2 ≤
   have hk : ∃ p : ℝ, K = (p : EReal) := by
     obtain ⟨p⟩ := options_layerWalk_nonempty hL i (y - boolShift d e) w
     have htop : layeredTime L i (i + 1) F (y - boolShift d e) w ≠ ⊤ :=
-      ne_top_of_le_ne_top ENNReal.coe_ne_top (layeredTime_le_walkCost F p.2)
+      ne_top_of_le_ne_top ENNReal.coe_ne_top (layeredTime_le_walkCost F p.property)
     dsimp only [K, layerKernel]
     rw [← EReal.coe_ennreal_toReal htop, ← EReal.coe_sub]
     exact ⟨_, rfl⟩

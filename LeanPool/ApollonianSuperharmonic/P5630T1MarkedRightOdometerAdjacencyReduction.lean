@@ -38,14 +38,15 @@ private theorem hnorm :
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (T₀ : ProtoTile), ∀ (h : PartialOdometer), ∀ (h₀
             : PartialOdometer), ∀ (x : GaussianInt), ∀ (bundle :
             BandOrderedGeneralNormalizedOccurrenceBundle C C T T₀ h h₀ x),
-            bundle.normalizedCircle.1.1 = BandPackingSymmetryCircleAction bundle.symmetry C.1.1 )
+            bundle.normalizedCircle.val.val = BandPackingSymmetryCircleAction
+              bundle.symmetry C.val.val )
             := by
   classical
   intro C T T₀ h h₀ x bundle
   calc
-    bundle.normalizedCircle.1.1 = bundle.normalizedPresentation 0 :=
+    bundle.normalizedCircle.val.val = bundle.normalizedPresentation 0 :=
       bundle.normalized_circle_eq.symm
-    _ = BandPackingSymmetryCircleAction bundle.symmetry C.1.1 := by
+    _ = BandPackingSymmetryCircleAction bundle.symmetry C.val.val := by
       rw [bundle.normalized_presentation_eq, bundle.rotated_presentation_eq]
       simp [BandPackingSymmetryQuadrupleAction,
         bundle.presentation_child]
@@ -57,8 +58,9 @@ private theorem hfixedCircleEq :
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (T₀ : ProtoTile), ∀ (h : PartialOdometer), ∀ (h₀
             : PartialOdometer), ∀ (x : GaussianInt), ∀ (bundle :
             BandOrderedGeneralNormalizedOccurrenceBundle C C T T₀ h h₀ x),
-            (bundle.normalizedCircle.1.1 = BandPackingSymmetryCircleAction bundle.symmetry C.1.1)
-            → (bundle.normalizedFixedCircle.1.1 = bundle.normalizedCircle.1.1) ) := by
+            (bundle.normalizedCircle.val.val = BandPackingSymmetryCircleAction
+              bundle.symmetry C.val.val)
+            → (bundle.normalizedFixedCircle.val.val = bundle.normalizedCircle.val.val) ) := by
   classical
   intro C T T₀ h h₀ x bundle hnorm
   rw [bundle.normalized_fixed_circle_eq]
@@ -71,7 +73,7 @@ private theorem hfixedOdometer :
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (T₀ : ProtoTile), ∀ (h : PartialOdometer), ∀ (h₀
             : PartialOdometer), ∀ (x : GaussianInt), ∀ (bundle :
             BandOrderedGeneralNormalizedOccurrenceBundle C C T T₀ h h₀ x),
-            (bundle.normalizedFixedCircle.1.1 = bundle.normalizedCircle.1.1) → (TileOdometer
+            (bundle.normalizedFixedCircle.val.val = bundle.normalizedCircle.val.val) → (TileOdometer
             (bundle.normalizedPresentation 0) bundle.normalizedFixed
             bundle.normalizedFixedFunction) ) := by
   classical
@@ -86,13 +88,14 @@ private theorem hinverseCoordinate :
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (T₀ : ProtoTile), ∀ (h : PartialOdometer), ∀ (h₀
             : PartialOdometer), ∀ (x : GaussianInt), ∀ (bundle :
             BandOrderedGeneralNormalizedOccurrenceBundle C C T T₀ h h₀ x), ∀ (C' : BandCircle),
-            (C'.1.1 = bundle.normalizedPresentation bundle.selectedSlot.succ) → (∀ (ginv :
+            (C'.val.val = bundle.normalizedPresentation bundle.selectedSlot.succ) → (∀ (ginv :
             BandPackingSymmetry),
         let inversePresentation :=
           BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation
         let inverseSlot := if BandPackingSymmetryReversesOrientation ginv then
             -bundle.selectedSlot else bundle.selectedSlot
-        inversePresentation inverseSlot.succ = BandPackingSymmetryCircleAction ginv C'.1.1) ) := by
+        inversePresentation inverseSlot.succ = BandPackingSymmetryCircleAction
+          ginv C'.val.val) ) := by
   classical
   intro C T T₀ h h₀ x bundle C' hC' ginv inversePresentation inverseSlot
   unfold inversePresentation inverseSlot
@@ -118,7 +121,8 @@ private theorem hinversePositive :
           BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation
         let inverseSlot := if BandPackingSymmetryReversesOrientation ginv then
             -bundle.selectedSlot else bundle.selectedSlot
-        (inversePresentation inverseSlot.succ = BandPackingSymmetryCircleAction ginv C'.1.1) → (0
+        (inversePresentation inverseSlot.succ = BandPackingSymmetryCircleAction
+          ginv C'.val.val) → (0
             < (inversePresentation inverseSlot.succ).1)) ) := by
   classical
   intro C T T₀ h h₀ x bundle C' ginv actionCurvature inversePresentation inverseSlot
@@ -133,15 +137,15 @@ private theorem hsubNormalized :
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (T₀ : ProtoTile), ∀ (h : PartialOdometer), ∀ (h₀
             : PartialOdometer), ∀ (x : GaussianInt), ∀ (bundle :
             BandOrderedGeneralNormalizedOccurrenceBundle C C T T₀ h h₀ x), ∀ (C' : BandCircle),
-            (TileSubodometer bundle.normalizedCircle.1.1 C'.1.1 bundle.normalizedRoot
+            (TileSubodometer bundle.normalizedCircle.val.val C'.val.val bundle.normalizedRoot
                 (bundle.pieces bundle.selectedSlot
             bundle.selectedSign) bundle.normalizedRootFunction (bundle.functions
-            bundle.selectedSlot bundle.selectedSign)) → ((bundle.normalizedCircle.1.1 =
+            bundle.selectedSlot bundle.selectedSign)) → ((bundle.normalizedCircle.val.val =
                 BandPackingSymmetryCircleAction
-            bundle.symmetry C.1.1) → (
+            bundle.symmetry C.val.val) → (
         let selectedSupport := bundle.pieces bundle.selectedSlot bundle.selectedSign
         let selectedFunction := bundle.functions bundle.selectedSlot bundle.selectedSign
-        TileSubodometer (BandPackingSymmetryCircleAction bundle.symmetry C.1.1) C'.1.1
+        TileSubodometer (BandPackingSymmetryCircleAction bundle.symmetry C.val.val) C'.val.val
             (BandPackingSymmetryTileAction bundle.symmetry T) selectedSupport
             (BandPackingSymmetryPartialOdometerAction bundle.symmetry h) selectedFunction)) ) := by
   classical
@@ -178,22 +182,22 @@ private theorem hsubInverse :
           ⟨⟨inversePresentation inverseSlot.succ,
             ⟨Or.inl hinversePositive, inversePresentation, hinverseProper.1,
               ⟨inverseSlot.succ, rfl⟩⟩⟩, hinversePositive⟩
-        (inverseCircle.1.1 = BandPackingSymmetryCircleAction ginv C'.1.1) → (
+        (inverseCircle.val.val = BandPackingSymmetryCircleAction ginv C'.val.val) → (
         let selectedSupport := bundle.pieces bundle.selectedSlot bundle.selectedSign
         let selectedFunction := bundle.functions bundle.selectedSlot bundle.selectedSign
         let T' := BandPackingSymmetryTileAction ginv selectedSupport
         let h' := BandPackingSymmetryPartialOdometerAction ginv selectedFunction
-        (TileSubodometer (BandPackingSymmetryCircleAction bundle.symmetry C.1.1) C'.1.1
+        (TileSubodometer (BandPackingSymmetryCircleAction bundle.symmetry C.val.val) C'.val.val
             (BandPackingSymmetryTileAction bundle.symmetry T) selectedSupport
             (BandPackingSymmetryPartialOdometerAction bundle.symmetry h) selectedFunction) →
-            (TileSubodometer C.1.1 inverseCircle.1.1 T T' h h')))))) ) := by
+            (TileSubodometer C.val.val inverseCircle.val.val T T' h h')))))) ) := by
   classical
   intro C T T₀ h h₀ x subodometerCovariance bundle C' ginv hcircleL htileL hfunL inversePresentation
       inverseSlot hinverseProper hinversePositive inverseCircle hinverseCircle selectedSupport
       selectedFunction T' h' hsubNormalized
   have htransport :=
-    (subodometerCovariance ginv (BandPackingSymmetryCircleAction bundle.symmetry C.1.1)
-      C'.1.1 (BandPackingSymmetryTileAction bundle.symmetry T) selectedSupport
+    (subodometerCovariance ginv (BandPackingSymmetryCircleAction bundle.symmetry C.val.val)
+      C'.val.val (BandPackingSymmetryTileAction bundle.symmetry T) selectedSupport
       (BandPackingSymmetryPartialOdometerAction bundle.symmetry h)
       selectedFunction).mp hsubNormalized
   simpa [hcircleL, htileL, hfunL, hinverseCircle, T', h'] using htransport
@@ -288,7 +292,7 @@ private theorem hselectedCoord :
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (T₀ : ProtoTile), ∀ (h : PartialOdometer), ∀ (h₀
             : PartialOdometer), ∀ (x : GaussianInt), ∀ (bundle :
             BandOrderedGeneralNormalizedOccurrenceBundle C C T T₀ h h₀ x), ∀ (C' : BandCircle),
-            (bundle.normalizedPresentation bundle.selectedSlot.succ = C'.1.1) → (∀ (ginv :
+            (bundle.normalizedPresentation bundle.selectedSlot.succ = C'.val.val) → (∀ (ginv :
             BandPackingSymmetry),
         let inversePresentation :=
           BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation
@@ -300,10 +304,10 @@ private theorem hselectedCoord :
           ⟨⟨inversePresentation inverseSlot.succ,
             ⟨Or.inl hinversePositive, inversePresentation, hinverseProper.1,
               ⟨inverseSlot.succ, rfl⟩⟩⟩, hinversePositive⟩
-        (inverseCircle.1.1 = BandPackingSymmetryCircleAction ginv C'.1.1) →
+        (inverseCircle.val.val = BandPackingSymmetryCircleAction ginv C'.val.val) →
             ((BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation) (if
             BandPackingSymmetryReversesOrientation ginv then -bundle.selectedSlot else
-            bundle.selectedSlot).succ = inverseCircle.1.1)) ) := by
+            bundle.selectedSlot).succ = inverseCircle.val.val)) ) := by
   classical
   intro C T T₀ h h₀ x bundle C' hq' ginv inversePresentation inverseSlot hinverseProper
       hinversePositive inverseCircle hinverseCircle
@@ -320,9 +324,9 @@ private theorem hselectedCoord :
               fin_cases j <;>
               simp [BandPackingSymmetryQuadrupleAction,
                 hrev, neg1, neg2]
-    _ = BandPackingSymmetryCircleAction ginv C'.1.1 :=
+    _ = BandPackingSymmetryCircleAction ginv C'.val.val :=
       congrArg (BandPackingSymmetryCircleAction ginv) hq'
-    _ = inverseCircle.1.1 := hinverseCircle.symm
+    _ = inverseCircle.val.val := hinverseCircle.symm
 
 private theorem hrootAction :
     (by
@@ -333,21 +337,21 @@ private theorem hrootAction :
             BandOrderedGeneralNormalizedOccurrenceBundle C C T T₀ h h₀ x), ∀ (ginv :
             BandPackingSymmetry), (∀ (C_1 : CircleCoordinates), BandPackingSymmetryCircleAction
             ginv (BandPackingSymmetryCircleAction bundle.symmetry C_1) = C_1) →
-            ((bundle.normalizedCircle.1.1 =
-            BandPackingSymmetryCircleAction bundle.symmetry C.1.1) →
-            (BandPackingSymmetryCircleAction ginv (bundle.normalizedPresentation 0) = C.1.1)) )
+            ((bundle.normalizedCircle.val.val =
+            BandPackingSymmetryCircleAction bundle.symmetry C.val.val) →
+            (BandPackingSymmetryCircleAction ginv (bundle.normalizedPresentation 0) = C.val.val)) )
             := by
   classical
   intro C T T₀ h h₀ x bundle ginv hcircleL hnorm
   calc
     BandPackingSymmetryCircleAction ginv (bundle.normalizedPresentation 0) =
-        BandPackingSymmetryCircleAction ginv bundle.normalizedCircle.1.1 :=
+        BandPackingSymmetryCircleAction ginv bundle.normalizedCircle.val.val :=
           congrArg (BandPackingSymmetryCircleAction ginv)
             bundle.normalized_circle_eq
     _ = BandPackingSymmetryCircleAction ginv
-        (BandPackingSymmetryCircleAction bundle.symmetry C.1.1) :=
+        (BandPackingSymmetryCircleAction bundle.symmetry C.val.val) :=
           congrArg (BandPackingSymmetryCircleAction ginv) hnorm
-    _ = C.1.1 := hcircleL C.1.1
+    _ = C.val.val := hcircleL C.val.val
 
 private theorem hOFixedOriginal :
     (by
@@ -363,8 +367,8 @@ private theorem hOFixedOriginal :
             ((TileOdometer (BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation
             (0 : Fin (4 : ℕ))) (BandPackingSymmetryTileAction ginv bundle.normalizedFixed)
             (BandPackingSymmetryPartialOdometerAction ginv bundle.normalizedFixedFunction)) →
-            ((BandPackingSymmetryCircleAction ginv (bundle.normalizedPresentation 0) = C.1.1) →
-            (TileOdometer C.1.1 T₀ h₀)))) ) := by
+            ((BandPackingSymmetryCircleAction ginv (bundle.normalizedPresentation 0) = C.val.val) →
+            (TileOdometer C.val.val T₀ h₀)))) ) := by
   classical
   intro C T T₀ h h₀ x bundle ginv htileL hfunL hOFixedInv hrootAction
   have h := hOFixedInv
@@ -387,9 +391,9 @@ private theorem hrootCoord :
             BandOrderedGeneralNormalizedOccurrenceBundle C C T T₀ h h₀ x), ∀ (ginv :
             BandPackingSymmetry), (∀ (C_1 : CircleCoordinates), BandPackingSymmetryCircleAction
             ginv (BandPackingSymmetryCircleAction bundle.symmetry C_1) = C_1) →
-            ((bundle.normalizedCircle.1.1 =
-            BandPackingSymmetryCircleAction bundle.symmetry C.1.1) →
-            ((BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation) 0 = C.1.1))
+            ((bundle.normalizedCircle.val.val =
+            BandPackingSymmetryCircleAction bundle.symmetry C.val.val) →
+            ((BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation) 0 = C.val.val))
             ) := by
   classical
   intro C T T₀ h h₀ x bundle ginv hcircleL hnorm
@@ -398,9 +402,9 @@ private theorem hrootCoord :
         BandPackingSymmetryCircleAction ginv
           (bundle.normalizedPresentation 0) := by
             simp [BandPackingSymmetryQuadrupleAction]
-    _ = C.1.1 := by
+    _ = C.val.val := by
         rw [bundle.normalized_circle_eq, hnorm]
-        exact hcircleL C.1.1
+        exact hcircleL C.val.val
 
 private theorem hnewAdj :
     (by
@@ -447,8 +451,8 @@ private theorem hnewAdj :
         let h' := BandPackingSymmetryPartialOdometerAction ginv selectedFunction
         ((BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation) (if
             BandPackingSymmetryReversesOrientation ginv then -bundle.selectedSlot else
-            bundle.selectedSlot).succ = inverseCircle.1.1) → ((TileOdometer C.1.1 T₀ h₀) →
-            ((TileOdometer inverseCircle.1.1 T' h') → ((PartialOdometerSlope h₀ = some pFixed) →
+            bundle.selectedSlot).succ = inverseCircle.val.val) → ((TileOdometer C.val.val T₀ h₀) →
+            ((TileOdometer inverseCircle.val.val T' h') → ((PartialOdometerSlope h₀ = some pFixed) →
             ((TileCentroid T' - TileCentroid T₀ = (1 / 2 : ℝ) • GaussianRealPoint ((⟨0, 1⟩ :
             GaussianInt) ^ t'.val * (BandVectors.1 ((BandPackingSymmetryQuadrupleAction ginv
             bundle.normalizedPresentation) (if BandPackingSymmetryReversesOrientation ginv then
@@ -458,7 +462,7 @@ private theorem hnewAdj :
             bundle.normalizedPresentation) 0) ((BandPackingSymmetryQuadrupleAction ginv
             bundle.normalizedPresentation) (if BandPackingSymmetryReversesOrientation ginv then
             -bundle.selectedSlot else bundle.selectedSlot).succ)))) →
-            (((BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation) 0 = C.1.1)
+            (((BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation) 0 = C.val.val)
             → (SubtileLatticeAdjacent C inverseCircle T₀ T' h₀ h')))))))))) ) := by
   classical
   intro C T T₀ h h₀ x bundle hq ginv pFixed pSelected t' hslopeSelectedInv hslopeReInv
@@ -480,11 +484,11 @@ private theorem hsizeOriginal :
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (T₀ : ProtoTile), ∀ (h : PartialOdometer), ∀ (h₀
             : PartialOdometer), ∀ (x : GaussianInt), ∀ (bundle :
             BandOrderedGeneralNormalizedOccurrenceBundle C C T T₀ h h₀ x), ∀ (C' : BandCircle),
-            (bundle.normalizedCircle.1.1.1.toNat +
-            C'.1.1.1.toNat < bundle.normalizedCircle.1.1.1.toNat +
-                bundle.normalizedCircle.1.1.1.toNat) → (∀ (ginv : BandPackingSymmetry),
-            (bundle.normalizedCircle.1.1 =
-            BandPackingSymmetryCircleAction bundle.symmetry C.1.1) → ((∀ (g :
+            (bundle.normalizedCircle.val.val.1.toNat +
+            C'.val.val.1.toNat < bundle.normalizedCircle.val.val.1.toNat +
+                bundle.normalizedCircle.val.val.1.toNat) → (∀ (ginv : BandPackingSymmetry),
+            (bundle.normalizedCircle.val.val =
+            BandPackingSymmetryCircleAction bundle.symmetry C.val.val) → ((∀ (g :
             BandPackingSymmetry), ∀ (c : CircleCoordinates), (BandPackingSymmetryCircleAction g
             c).1 = c.1) → (
         let inversePresentation :=
@@ -497,17 +501,19 @@ private theorem hsizeOriginal :
           ⟨⟨inversePresentation inverseSlot.succ,
             ⟨Or.inl hinversePositive, inversePresentation, hinverseProper.1,
               ⟨inverseSlot.succ, rfl⟩⟩⟩, hinversePositive⟩
-        (inverseCircle.1.1 = BandPackingSymmetryCircleAction ginv C'.1.1) → (Int.toNat C.1.1.1 +
-            Int.toNat inverseCircle.1.1.1 < Int.toNat C.1.1.1 + Int.toNat C.1.1.1)))) ) := by
+        (inverseCircle.val.val = BandPackingSymmetryCircleAction ginv C'.val.val)
+          → (Int.toNat C.val.val.1 +
+            Int.toNat inverseCircle.val.val.1 < Int.toNat C.val.val.1
+              + Int.toNat C.val.val.1)))) ) := by
   classical
   intro C T T₀ h h₀ x bundle C' hsize ginv hnorm actionCurvature inversePresentation inverseSlot
       hinverseProper hinversePositive inverseCircle hinverseCircle
-  have hrootCurv : C.1.1.1 = bundle.normalizedCircle.1.1.1 := by
+  have hrootCurv : C.val.val.1 = bundle.normalizedCircle.val.val.1 := by
     rw [hnorm]
-    exact (actionCurvature bundle.symmetry C.1.1).symm
-  have hchildCurv : inverseCircle.1.1.1 = C'.1.1.1 := by
+    exact (actionCurvature bundle.symmetry C.val.val).symm
+  have hchildCurv : inverseCircle.val.val.1 = C'.val.val.1 := by
     rw [hinverseCircle]
-    exact actionCurvature ginv C'.1.1
+    exact actionCurvature ginv C'.val.val
   rw [hrootCurv, hchildCurv]
   exact hsize
 
@@ -541,10 +547,10 @@ theorem P5630T1MarkedRightOdometerAdjacencyReduction :
         (x : GaussianInt),
       ¬ ((∃ (g : BandPackingSymmetry) (P : FordFareyParameter),
             BandPackingSymmetryCircleAction g
-              (FordCircleCoordinate P.p P.q) = C.1.1) ∨
+              (FordCircleCoordinate P.p P.q) = C.val.val) ∨
           (∃ (g : BandPackingSymmetry) (K : DiamondParameter),
             BandPackingSymmetryCircleAction g
-              (DiamondRecursiveQuadruple K 0) = C.1.1)) →
+              (DiamondRecursiveQuadruple K 0) = C.val.val)) →
       RightLatticeAdjacent C T T₀ h h₀ →
       x ∈ h.domain → x ∈ h₀.domain →
       (∀ y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨
@@ -553,10 +559,10 @@ theorem P5630T1MarkedRightOdometerAdjacencyReduction :
       ∃ (C' : BandCircle) (T' : ProtoTile) (h' : PartialOdometer)
           (p₀ p' : ℝ × ℝ) (q : Fin 4 → CircleCoordinates)
           (i : Fin 3) (s : Fin 4),
-        TileSubodometer C.1.1 C'.1.1 T T' h h' ∧
+        TileSubodometer C.val.val C'.val.val T T' h h' ∧
         PartialOdometerSlope h₀ = some p₀ ∧
         PartialOdometerSlope h' = some p' ∧
-        ProperBandQuadruple q ∧ q 0 = C.1.1 ∧ q i.succ = C'.1.1 ∧
+        ProperBandQuadruple q ∧ q 0 = C.val.val ∧ q i.succ = C'.val.val ∧
         TileCentroid T' - TileCentroid T₀ =
           (1 / 2 : ℝ) • GaussianRealPoint
             ((⟨0, 1⟩ : GaussianInt) ^ s.val *
@@ -575,8 +581,8 @@ theorem P5630T1MarkedRightOdometerAdjacencyReduction :
         (∀ y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨
             y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩ →
           y ∈ h₀.domain ∨ y ∈ h'.domain) ∧
-        Int.toNat C.1.1.1 + Int.toNat C'.1.1.1 <
-          Int.toNat C.1.1.1 + Int.toNat C.1.1.1 ∧
+        Int.toNat C.val.val.1 + Int.toNat C'.val.val.1 <
+          Int.toNat C.val.val.1 + Int.toNat C.val.val.1 ∧
         (¬ (∀ z, z = x ∨ z = x - 1 ∨ z = x - ⟨0, 1⟩ ∨
               z = x - 1 - ⟨0, 1⟩ → z ∈ T.cells ∨ z ∈ T₀.cells) ↔
           x ∈ FootprintVertices
@@ -654,8 +660,8 @@ theorem P5630T1MarkedRightOdometerAdjacencyReduction :
     ⟨⟨inversePresentation inverseSlot.succ,
       ⟨Or.inl hinversePositive, inversePresentation, hinverseProper.1,
         ⟨inverseSlot.succ, rfl⟩⟩⟩, hinversePositive⟩
-  have hinverseCircle : inverseCircle.1.1 =
-      BandPackingSymmetryCircleAction ginv C'.1.1 := hinverseCoordinate
+  have hinverseCircle : inverseCircle.val.val =
+      BandPackingSymmetryCircleAction ginv C'.val.val := hinverseCoordinate
   let selectedSupport := bundle.pieces bundle.selectedSlot bundle.selectedSign
   let selectedFunction := bundle.functions bundle.selectedSlot bundle.selectedSign
   let T' := BandPackingSymmetryTileAction ginv selectedSupport
@@ -678,9 +684,9 @@ theorem P5630T1MarkedRightOdometerAdjacencyReduction :
       (BandPackingSymmetryQuadrupleAction ginv bundle.normalizedPresentation)
           (if BandPackingSymmetryReversesOrientation ginv then
             -bundle.selectedSlot else bundle.selectedSlot).succ =
-        inverseCircle.1.1 := MarkedRightAdjacencyGeometry.hselectedCoord C T T₀ h h₀ x bundle C'
+        inverseCircle.val.val := MarkedRightAdjacencyGeometry.hselectedCoord C T T₀ h h₀ x bundle C'
             hq' ginv hinverseProper hinversePositive hinverseCircle
-  have hOSelectedOriginal : TileOdometer inverseCircle.1.1 T' h' := by
+  have hOSelectedOriginal : TileOdometer inverseCircle.val.val T' h' := by
     simpa [hselectedCoord, T', h'] using hOSelectedInv
   have hslopeFixedOriginal : PartialOdometerSlope h₀ = some pFixed := by
     simpa [bundle.normalized_fixed_function_eq, hfunL] using hslopeFixedInv

@@ -65,7 +65,7 @@ theorem disc_subset_of_bd_subset (hT : IsSurface T) [ConnectedSpace T]
   obtain ⟨φ⟩ := id hO
   have hn : IsNullHomotopicOArcIn Δ₀ (discBd Δ) := ⟨φ, hΔ₀.isSimplyConnectedSet.2 _ (by
     rintro _ ⟨w, rfl⟩
-    exact hb (φ w).2)⟩
+    exact hb (φ w).property)⟩
   obtain ⟨Δ₃, hs, hd, hbd⟩ := nullHomotopicOArcIn_bounds_disc hT hO hb hn
   rwa [eq_of_discBd_eq hT hns hΔ hd hbd.symm]
 
@@ -569,7 +569,7 @@ theorem frontier_edge_good (hr : 9 * (r + 1) ≤ 2 * alpha G) (hr1 : 1 ≤ r)
       have hwL : w ∈ L := by
         obtain ⟨g, -, h1⟩ := id hl
         rw [← h1]
-        exact (g 1).2
+        exact (g 1).property
       exact disjoint_left.mp hout hwρ' ⟨C ∪ L, ⟨C ∪ L, hs, .inl rfl⟩, .inr hwL⟩
     · -- At an end on another cuff, a line from `𝒜_r(C)` gives a point of both.
       obtain ⟨w, hwρ, hj⟩ := joinedIn_region_of_mem_closure hS hG hρ (hclosρ hu) hunorm
@@ -601,7 +601,7 @@ theorem frontier_edge_good (hr : 9 * (r + 1) ≤ 2 * alpha G) (hr1 : 1 ≤ r)
         have huL : u ∈ L := by
           obtain ⟨g, -, h1⟩ := id hl
           rw [← h1]
-          exact (g 1).2
+          exact (g 1).property
         exact hdis (r₁ := r + 1) (by omega) hC hC' (Ne.symm hCC) u ⟨X ∪ L, hs, .inr huL⟩ hu'
   refine ⟨hC1, hC2, ?_⟩
   rw [GraphMinor.GM19.tilde_eq_inter_V G hf]

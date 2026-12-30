@@ -103,7 +103,7 @@ theorem e_half_int (k : ℤ) : e ((k : ℝ) / 2) = (-1 : ℂ)^k := by
   unfold e
   rw [show ((2 * Real.pi * ((k : ℝ) / 2) : ℝ) : ℂ) * Complex.I =
     (k : ℂ) * (Real.pi * Complex.I) by push_cast; ring,
-    Complex.exp_int_mul, Complex.exp_pi_mul_I]
+    Complex.exp_intCast_mul, Complex.exp_pi_mul_I]
 
 /-- Removing a parity constraint produces two shifted linear frequencies.
 Two such constraints produce the four terms in the cubic reduction. -/

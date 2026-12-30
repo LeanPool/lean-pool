@@ -552,14 +552,10 @@ private theorem cornerRescue :
         exact (Finset.disjoint_left.mp hdisjPlusO h hcenter).elim
       have hwrapPlusNot : LatticeVertexIncidentCell y (j + 3 + 1) ∉ Dplus.cells := by
         intro h
-        have hcenter' : LatticeVertexIncidentCell y (j + 3 + 1) ∈ O.cells := by
-          fin_cases j <;> simpa [LatticeVertexIncidentCell] using hcenter
-        exact (Finset.disjoint_left.mp hdisjPlusO h hcenter').elim
+        exact (Finset.disjoint_left.mp hdisjPlusO h hOafter).elim
       have hwrapMinusNot : LatticeVertexIncidentCell y (j + 3 + 1) ∉ Dminus.cells := by
         intro h
-        have hcenter' : LatticeVertexIncidentCell y (j + 3 + 1) ∈ O.cells := by
-          fin_cases j <;> simpa [LatticeVertexIncidentCell] using hcenter
-        exact (Finset.disjoint_left.mp hdisjMinusO h hcenter').elim
+        exact (Finset.disjoint_left.mp hdisjMinusO h hOafter).elim
       have hplusVertex : y ∈ BoundaryFootprintVertices Dplus :=
         boundaryVertexOfCross Dplus y j (Or.inr ⟨hcenterPlusNot, hs1p⟩)
       have hminusVertex : y ∈ BoundaryFootprintVertices Dminus := by
@@ -602,14 +598,10 @@ private theorem cornerRescue :
         exact (Finset.disjoint_left.mp hdisjMinusO h hcenter).elim
       have hwrapMinusNot : LatticeVertexIncidentCell y (j + 3 + 1) ∉ Dminus.cells := by
         intro h
-        have hcenter' : LatticeVertexIncidentCell y (j + 3 + 1) ∈ O.cells := by
-          fin_cases j <;> simpa [LatticeVertexIncidentCell] using hcenter
-        exact (Finset.disjoint_left.mp hdisjMinusO h hcenter').elim
+        exact (Finset.disjoint_left.mp hdisjMinusO h hOafter).elim
       have hwrapPlusNot : LatticeVertexIncidentCell y (j + 3 + 1) ∉ Dplus.cells := by
         intro h
-        have hcenter' : LatticeVertexIncidentCell y (j + 3 + 1) ∈ O.cells := by
-          fin_cases j <;> simpa [LatticeVertexIncidentCell] using hcenter
-        exact (Finset.disjoint_left.mp hdisjPlusO h hcenter').elim
+        exact (Finset.disjoint_left.mp hdisjPlusO h hOafter).elim
       have hminusVertex : y ∈ BoundaryFootprintVertices Dminus :=
         boundaryVertexOfCross Dminus y j (Or.inr ⟨hcenterMinusNot, hs1m⟩)
       have hplusVertex : y ∈ BoundaryFootprintVertices Dplus := by

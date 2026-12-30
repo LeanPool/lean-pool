@@ -34,9 +34,9 @@ theorem brownian_coordinate_law_eq :
   apply eq_of_finset_eval_map_eq_on_dense _ _ (Set.univ : Set ℝ≥0) dense_univ
   intro F
   -- Relabel the finite observations to use the Brownian finite-dimensional law.
-  let I : Finset ℝ≥0 := F.image (fun u => u.1)
+  let I : Finset ℝ≥0 := F.image (fun u => u.val)
   let r : (I → ℝ) → (F → ℝ) := fun w u =>
-    w ⟨u.1.1, Finset.mem_image.mpr ⟨u.1, u.2, rfl⟩⟩
+    w ⟨u.val.val, Finset.mem_image.mpr ⟨u.val, u.property, rfl⟩⟩
   have hr : Measurable r := .of_eval fun _ => measurable_pi_apply _
   have he : Measurable (fun w : C(ℝ≥0, ℝ) => fun u : I => w u) :=
     .of_eval fun u => ContinuousMap.measurable_eval (u : ℝ≥0)

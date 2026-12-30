@@ -75,7 +75,7 @@ class IsLinear extends IsAddMonHom f where smul_id_comp (c : R) : (c • 𝟙 A)
 variable {f}
 
 @[simp] lemma IsLinear.smul_comp [h : IsLinear f] t : (c • t : T ⟶ A) ≫ f = c • t ≫ f := by
-  grind [t ≫= h.2 c, ModuleObj.comp_smul]
+  grind [t ≫= h.smul_id_comp c, ModuleObj.comp_smul]
 
 attribute [simp] comp_add ModuleObj.comp_smul add_comp comp_neg comp_sub sub_comp comp_nsmul
   nsmul_comp comp_zsmul zsmul_comp
@@ -102,11 +102,12 @@ variable (c : Pic A.left) (x y : T ⟶ A) (f : X ⟶ Y) (z : 𝟙_ _ ⟶ A)
 
 instance [IsIso f] : IsIso f.left := map_isIso (forget S) f
 
-instance [IsProper X.hom] [IsSeparated Y.hom] : IsProper f.1 := by simp_all [IsProper.of_comp _ Y.3]
+instance [IsProper X.hom] [IsSeparated Y.hom] : IsProper f.left := by
+    simp_all [IsProper.of_comp _ Y.hom]
 
 instance {X Y S d} f g [@SmoothOfRelativeDimension d X S f] :
     @SmoothOfRelativeDimension d _ Y (Limits.pullback.snd f g) :=
-  (smoothOfRelativeDimension_isStableUnderBaseChange d).1 (.of_hasPullback ..) ‹_›
+  (smoothOfRelativeDimension_isStableUnderBaseChange d).of_isPullback (.of_hasPullback ..) ‹_›
 
 /-- The spectrum of an R-algebra B, as a scheme over Spec R. -/
 abbrev specOver R B [CommRing.{0} R] [CommRing B] [Algebra R B] :=
@@ -147,14 +148,16 @@ def specOver.map : specOver R D ⟶ specOver R C :=
 @[simp] lemma specOver.map_id : map (.id R C) = 𝟙 _ := OverMorphism.ext (Spec.map_id _)
 
 lemma specOver.map_bijective : (map : (C →ₐ[R] D) → _).Bijective := ((Equiv.mk
-  (CommAlgCat.ofHom · |>.op) (·.1.1)).trans (@algSpec.fullyFaithful ⟨R⟩).homEquiv).bijective
+  (CommAlgCat.ofHom · |>.op) (·.unop.hom')).trans (@algSpec.fullyFaithful ⟨R⟩).homEquiv).bijective
 
 variable {R : _} [CommRing R] {A B : Over (Spec ⟨R⟩)} {f : A ⟶ B}
 
 lemma locallyOfFinitePresentation_left [g : LocallyOfFiniteType B.hom] [h :
   LocallyOfFinitePresentation A.hom] :
-  LocallyOfFinitePresentation f.left := by solve_by_elim (maxDepth := 20) [(f.1.appLE_comp_appLE ..
-  ▸ (f.w ▸ h).1 .. :).of_comp_finiteType, g.1, isAffineOpen_top]
+  LocallyOfFinitePresentation f.left := by
+      solve_by_elim (maxDepth := 20) [(f.left.appLE_comp_appLE ..
+  ▸ (f.w ▸ h).finitePresentation_appLE .. :).of_comp_finiteType, g.finiteType_appLE,
+  isAffineOpen_top]
 
 lemma exists_isPullback_SpecMap {X Y} f [@IsAffineHom.{0} X Y f] {C} i :
     ∃ P φ j, IsPullback j (@Spec.map C P φ) f i := ⟨_, _, _, .of_iso_pullback
@@ -174,10 +177,11 @@ over the zero section is represented by a closed subscheme Spec S of A, S a fini
 R-algebra, flat if f is flat. -/
 lemma exists_finite_kernel_ring (F : IsFinite f.left) : ∃ (S : CommAlgCat R) (ι : specOver R S ⟶ A),
   Module.Finite R S ∧ (∀ [Flat f.left], Module.Flat R S) ∧ IsClosedImmersion ι.left ∧ ι ≫ f = 0 ∧
-  ∀ ⦃T⦄ (y : T ⟶ A), y ≫ f = 0 → ∃ z, z ≫ ι = y := (exists_isPullback_SpecMap _ ζ[B].1).elim fun P
-  ⟨φ, i, H⟩ ↦ ⟨@.of .., homMk i (by simpa using! H.w =≫ B.3), by simpa using! of_isPullback H F,
+  ∀ ⦃T⦄ (y : T ⟶ A), y ≫ f = 0 → ∃ z, z ≫ ι = y :=
+      (exists_isPullback_SpecMap _ ζ[B].left).elim fun P
+  ⟨φ, i, H⟩ ↦ ⟨@.of .., homMk i (by simpa using! H.w =≫ B.hom), by simpa using! of_isPullback H F,
   Flat.SpecMap_iff.1 (of_isPullback H ‹_›), of_isPullback H.flip inferInstance, by ext; exact H.w,
-  fun _ _ h ↦ ⟨homMk _ (H.lift_snd _ _ congr($h.1)), by aesop⟩⟩
+  fun _ _ h ↦ ⟨homMk _ (H.lift_snd _ _ congr($(h).left)), by aesop⟩⟩
 
 end
 

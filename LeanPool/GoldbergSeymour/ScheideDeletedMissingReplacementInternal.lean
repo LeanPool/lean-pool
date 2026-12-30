@@ -120,37 +120,37 @@ private theorem helper_hTreeTheta_414.{u_1, u_2} :
       change C.y a ∈ TreeSequenceVertexSet T
       rw [← C.base_vertex_position a]
       simp [TreeSequenceVertexSet]
-    have hmissD : d.1 ∈ MissingColors G phiD (D.v0 d) := by
-      change d.1 ∈ MissingColors G
-        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+    have hmissD : d.val ∈ MissingColors G phiD (D.v0 d) := by
+      change d.val ∈ MissingColors G
+        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
           (Sum.inl (D.v0 d))) (D.v0 d)
       rw [hEffect.2.2.2.1]
       simp
-    have hmissTheta : d.1 ∈ MissingColors G theta (D.v0 d) := by
+    have hmissTheta : d.val ∈ MissingColors G theta (D.v0 d) := by
       rw [hMissingThetaFixed (D.v0 d) hv0X]
       exact hmissD
-    have hf1D : phiD R.f1 = some d.1 := by
+    have hf1D : phiD R.f1 = some d.val := by
       have hp := ScheideReplacementPairFixed G k e0 phi T C D d R R.f1
         (Or.inl (by
           change R.u1 ∈ G.ends R.f1
           rw [R.f1_ends]
           simp []))
       simpa [phiD, gamma] using hp.trans R.f1_color
-    have hf2D : phiD R.f2 = some d.1 := by
+    have hf2D : phiD R.f2 = some d.val := by
       have hp := ScheideReplacementPairFixed G k e0 phi T C D d R R.f2
         (Or.inr (by
           change R.u2 ∈ G.ends R.f2
           rw [R.f2_ends]
           simp []))
       simpa [phiD, gamma] using hp.trans R.f2_color
-    have hf1Theta : theta R.f1 = some d.1 := by
+    have hf1Theta : theta R.f1 = some d.val := by
       have hv1X : R.v1 ∈ X := (Finset.mem_sdiff.mp R.v1_in_remainder).1
       have hv1f : Incident G R.v1 R.f1 := by
         change R.v1 ∈ G.ends R.f1
         rw [R.f1_ends]
         simp []
       exact (hThetaFixedAtX R.v1 hv1X R.f1 hv1f).trans hf1D
-    have hf2Theta : theta R.f2 = some d.1 := by
+    have hf2Theta : theta R.f2 = some d.val := by
       have hv2X : R.v2 ∈ X := (Finset.mem_sdiff.mp R.v2_in_remainder).1
       have hv2f : Incident G R.v2 R.f2 := by
         change R.v2 ∈ G.ends R.f2
@@ -164,7 +164,7 @@ private theorem helper_hTreeTheta_414.{u_1, u_2} :
     · have haearly : a.val < j.val + 1 := by
         have hc := C.length_eq
         omega
-      refine ⟨⟨a.val, haearly⟩, d.1, ?_, ?_⟩
+      refine ⟨⟨a.val, haearly⟩, d.val, ?_, ?_⟩
       · rw [show R.replacementTree.edge j =
             R.replacementTree.edge ⟨T.length - 2, by rw [← hlen]; omega⟩ by
               apply congrArg R.replacementTree.edge
@@ -180,7 +180,7 @@ private theorem helper_hTreeTheta_414.{u_1, u_2} :
     · have haearly : a.val < j.val + 1 := by
         have hc := C.length_eq
         omega
-      refine ⟨⟨a.val, haearly⟩, d.1, ?_, ?_⟩
+      refine ⟨⟨a.val, haearly⟩, d.val, ?_, ?_⟩
       · rw [show R.replacementTree.edge j =
             R.replacementTree.edge ⟨T.length - 1, by rw [← hlen]; omega⟩ by
               apply congrArg R.replacementTree.edge
@@ -410,7 +410,7 @@ private theorem helper_hPhiDAlpha_567.{u_1, u_2} :
   intro V E _ _ _ G k e0 phi T C D d alpha gamma phiD hAlphaGamma hAlphaDelta hGammaDelta f
   simp only [phiD, TwoColorComponentSwap]
   by_cases hf : Sum.inr f ∈
-      TwoColorComponent G phi gamma d.1 (Sum.inl (D.v0 d))
+      TwoColorComponent G phi gamma d.val (Sum.inl (D.v0 d))
   · by_cases hfg : phi f = some gamma
     · simp only [hf, ite_eq_left, hfg, Option.some.injEq]
       constructor
@@ -418,7 +418,7 @@ private theorem helper_hPhiDAlpha_567.{u_1, u_2} :
         exact False.elim (hAlphaDelta h.symm)
       · intro h
         exact False.elim (hAlphaGamma h.symm)
-    · by_cases hfd : phi f = some d.1
+    · by_cases hfd : phi f = some d.val
       · simp [hf, hfd, hGammaDelta.symm, hAlphaGamma.symm, hAlphaDelta.symm]
       · simp [hf, hfg, hfd]
   · simp [hf]
@@ -696,7 +696,7 @@ private theorem helper_continuation_705.{u_1, u_2} :
   intro V E _ _ _ _ G k e0 phi T C D d R alpha hAlpha X gamma ug0 ug1 Z y0 phiD XD hXElementary
       hXClosed hReplacementMaximum hReplacementGlobal hXDElementary hug0X hug1X hy0X hy0ne0
       hy0ne1 hy0Z hy0XD hu1XD hu2XD hu12 hAlphaGamma hAlphaDelta
-  have hGammaDelta : gamma ≠ d.1 := by
+  have hGammaDelta : gamma ≠ d.val := by
     intro h
     have hnot : gamma ∉ PresentColors G phi (D.v0 d) := by
       simpa [MissingColors, gamma] using D.gamma_missing_at_v0 d
@@ -710,18 +710,18 @@ private theorem helper_continuation_705.{u_1, u_2} :
   have hAlpha0Gamma : D.alpha0 ≠ gamma := by
     simpa [gamma] using D.alpha0_not_block (D.gammaIndex d)
   have hDeltaBoundary : ∃ f : E,
-      f ∈ BoundaryEdges G X ∧ phi f = some d.1 := by
-    have hdcard : 2 ≤ (BoundaryColorEdges G phi X d.1).card := by
-      have hd := (Finset.mem_filter.mp d.2).2
+      f ∈ BoundaryEdges G X ∧ phi f = some d.val := by
+    have hdcard : 2 ≤ (BoundaryColorEdges G phi X d.val).card := by
+      have hd := (Finset.mem_filter.mp d.property).2
       simpa [DefectiveColor, X] using hd
-    have hdnonempty : (BoundaryColorEdges G phi X d.1).Nonempty :=
+    have hdnonempty : (BoundaryColorEdges G phi X d.val).Nonempty :=
       Finset.card_pos.mp (lt_of_lt_of_le Nat.zero_lt_two hdcard)
     obtain ⟨f, hf⟩ := hdnonempty
     exact ⟨f, (Finset.mem_filter.mp hf).1, (Finset.mem_filter.mp hf).2⟩
   obtain ⟨fDelta, hfDeltaBoundary, hfDeltaColor⟩ := hDeltaBoundary
-  have hDeltaNotMissingY0 : d.1 ∉ MissingColors G phi y0 :=
+  have hDeltaNotMissingY0 : d.val ∉ MissingColors G phi y0 :=
     hXClosed hfDeltaBoundary hy0X hfDeltaColor
-  have hAlpha0Delta : D.alpha0 ≠ d.1 := by
+  have hAlpha0Delta : D.alpha0 ≠ d.val := by
     intro h
     apply hDeltaNotMissingY0
     simpa [y0, h] using D.alpha0_missing_at_y0
@@ -828,7 +828,7 @@ theorem ScheideDeletedMissingReplacementInternal {V E : Type*}
   let ug1 := C.blockVertex (D.gammaIndex d) 1
   let Z := X \ {ug0, ug1}
   let y0 := C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩
-  let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+  let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
   let XD := TreeSequenceVertexSet R.replacementTree
   have hOriginalOrder :=
     ScheideGlobalMaximumOrder G k e0 phi T C.globally_maximum
@@ -919,7 +919,7 @@ theorem ScheideDeletedMissingReplacementInternal {V E : Type*}
     simp [Incident, hfDeltaPairEnds, ug0]
   have hfDeltaUg1 : Incident G ug1 fDeltaPair := by
     simp [Incident, hfDeltaPairEnds, ug1]
-  have hAlphaDelta : alpha ≠ d.1 := by
+  have hAlphaDelta : alpha ≠ d.val := by
     exact @helper_hAlphaDelta_507 V E inferInstance inferInstance inferInstance G k e0 phi T C D
         d alpha hAlpha fDeltaPair hfDeltaPairColor hfDeltaUg0 hfDeltaUg1
   exact @helper_continuation_705 V E inferInstance inferInstance inferInstance inferInstance G k

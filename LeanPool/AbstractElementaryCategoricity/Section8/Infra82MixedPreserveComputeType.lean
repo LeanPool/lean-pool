@@ -97,7 +97,7 @@ theorem infra_82_mixed_preserve_compute_type {K : AbstractElementaryClass.{u}}
   have hfin : Finite M₁.bIdx :=
     Finite.of_equiv _ (M₁.realEq.trans (P.arity M₁.hμ M₁.X)).symm
   have hb : #M₁.bIdx < M₁.μ :=
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite M₁.μ M₁.hμ)
+    (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite M₁.μ M₁.hμ)
   have hidx : #(M₁.bIdx ⊕ ι) < M₁.μ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt (W.eligible_infinite M₁.μ M₁.hμ) hb hι

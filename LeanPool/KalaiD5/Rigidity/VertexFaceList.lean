@@ -84,8 +84,8 @@ private lemma exists_alt_ne_zero {C : Set E} (h2 : Module.finrank ℝ (vectorSpa
   have h₂ := fun i ↦ LinearMap.congr_fun hφ₂ (b i)
   simp only [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coord_apply,
     Module.Basis.repr_self] at h₁ h₂
-  refine ⟨φ₁.smulRight φ₂ - φ₂.smulRight φ₁, fun u ↦ by simp [mul_comm], b 0, (b 0).2, b 1,
-    (b 1).2, ?_⟩
+  refine ⟨φ₁.smulRight φ₂ - φ₂.smulRight φ₁, fun u ↦ by simp [mul_comm], b 0, (b 0).property, b 1,
+    (b 1).property, ?_⟩
   simp [h₁, h₂]
 
 /-! ### The polygon order at a vertex -/

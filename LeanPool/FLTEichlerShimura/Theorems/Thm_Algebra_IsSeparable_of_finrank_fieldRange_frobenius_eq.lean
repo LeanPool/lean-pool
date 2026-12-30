@@ -87,7 +87,7 @@ theorem solution
         simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [map_add, ha, hb, add_zero]
       zero_mem' := map_zero D
-      algebraMap_mem' := fun s => hDS _ s.2
+      algebraMap_mem' := fun s => hDS _ s.property
       inv_mem' := by
         intro z hz
         simp only [Set.mem_ofPred_eq] at hz ⊢
@@ -103,7 +103,7 @@ theorem solution
         h ▸ IntermediateField.mem_adjoin_simple_self S (algebraMap E F y)
       obtain ⟨s, hs⟩ := IntermediateField.mem_bot.mp hmem
       rw [← hs]
-      exact s.2
+      exact s.property
     · rw [h] at hyZ
       exact top_le_iff.mp hyZ
   have hD0 : ∀ z : F, D z = 0 := fun z => by

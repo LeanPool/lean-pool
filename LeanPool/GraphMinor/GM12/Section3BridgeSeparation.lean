@@ -41,7 +41,7 @@ theorem exists_closed_separation_of_joining_line
       a ∈ U ∧ a ∉ V ∧ b ∈ V ∧ b ∉ U := by
   obtain ⟨φ, hφ0, hφ1⟩ := hP
   let g : unitInterval → S := fun s => (φ s).val
-  have hgc : Continuous g := continuous_subtype_val.comp φ.continuous
+  have hgc : Continuous g := continuous_subtypeVal.comp φ.continuous
   have hgi : Function.Injective g := fun s t he => φ.injective (Subtype.ext he)
   have hg0 : g 0 = a := hφ0
   have hg1 : g 1 = b := hφ1

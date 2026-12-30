@@ -188,8 +188,8 @@ theorem mem_U_cases {G : Graph α β} (Γ : GraphDrawing G EuclideanPlane) {x : 
   · exact Or.inl (exists_vertexPt_of_mem_V Γ hV)
   · obtain ⟨f, hf, hxf⟩ := exists_edge_of_mem' hx hV
     let e := Γ.iso.edgeEquiv.symm ⟨f, hf⟩
-    refine Or.inr ⟨e.1, e.2, ?_, hV⟩
-    rw [graphDrawingEdgeSet_eq Γ e.2]
+    refine Or.inr ⟨e.val, e.property, ?_, hV⟩
+    rw [graphDrawingEdgeSet_eq Γ e.property]
     simpa [e] using hxf
 
 /-- **The triangles of the rural part bound empty regions.** Let `(C₁, Ω₀)` and `(C₂, Ω, Ω₀)` split
@@ -681,9 +681,9 @@ theorem exists_feasible_of_core_decomposition (S : Society α β)
   have hfin_D₂ : D₂.Finite := hD.finite.subset sdiff_subset
   let e_D₂ : Fin hfin_D₂.toFinset.card ≃ hfin_D₂.toFinset := hfin_D₂.toFinset.equivFin.symm
   let k := hfin_D₂.toFinset.card
-  let p_idx : Fin k → Graph α β × Graph α β := fun i => (e_D₂ i).1
+  let p_idx : Fin k → Graph α β × Graph α β := fun i => (e_D₂ i).val
   have hp_inj : Function.Injective p_idx := Subtype.val_injective.comp e_D₂.injective
-  have hp_mem_D₂ : ∀ i : Fin k, p_idx i ∈ D₂ := fun i => hfin_D₂.mem_toFinset.mp (e_D₂ i).2
+  have hp_mem_D₂ : ∀ i : Fin k, p_idx i ∈ D₂ := fun i => hfin_D₂.mem_toFinset.mp (e_D₂ i).property
   have hp_range : range p_idx = D₂ := by
     ext q; simp only [p_idx, mem_range]
     exact ⟨by rintro ⟨i, rfl⟩; exact hp_mem_D₂ i,

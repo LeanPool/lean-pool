@@ -71,7 +71,7 @@ theorem es56_E2 (hd : 5 ≤ k + 2) :
   have hrc : ∀ ω, IsRCPath (fun s : ℝ≥0 => w ω (min (a ω + s) (Tr ω))) := by
     intro ω
     have h0 : ∀ s : ℝ≥0, 0 ≤ min (a ω + (s : ℝ)) (Tr ω) := fun s =>
-      le_min (by linarith [ha0 ω, s.2]) (le_trans (ha0 ω) (haT ω))
+      le_min (by linarith [ha0 ω, s.val_nonneg]) (le_trans (ha0 ω) (haT ω))
     have e : (fun s : ℝ≥0 => w ω (min (a ω + s) (Tr ω))) =
         fun s => v + (avoidPath (cycNgood N) ω ∘
           fun s : ℝ≥0 => (min (a ω + s) (Tr ω)).toNNReal) s := by

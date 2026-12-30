@@ -46,19 +46,19 @@ theorem core_stopLen (ν : Measure (CycS ℕ (k + 2) β)) {m : ℕ} (hm : m < es
     {A : Set (Fin (k + 2) → ℤ)} (hA0 : (0 : Fin (k + 2) → ℤ) ∈ A)
     (hAsub : escVisNbr n u b hlog ν m ⊆ A)
     (hB : EsB n m₁ (escPoint n (escJ n) u (m + 1))
-      (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).1.fn)
+      (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).val.fn)
     (hB' : EsB' n (escJ n) (escPoint n (escJ n) u (m + 1))
-      (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).1.fn)
-    (hC : EsC n A (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).1.fn)
-    (hD : EsD n m₁ (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).1.fn)
+      (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).val.fn)
+    (hC : EsC n A (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).val.fn)
+    (hD : EsD n m₁ (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).val.fn)
     (hG : EsG n (escJ n) (escIstar n (escJ n)) u (m + 1)
-      (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).1.fn) :
+      (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).val.fn) :
     (planA n β u b hlog).stopLen m ((planA n β u b hlog).ideal (envRuleA n u b hlog ν) m)
       (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)) = (4 : ℝ≥0∞) ^ n := by
   set pT := envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true) with hpT
   set j := escJ n with hj
   set p := escPoint n j u (m + 1) with hp
-  have hRC : IsRCPath pT.1.fn := fun t => pT.1.rc t
+  have hRC : IsRCPath pT.val.fn := fun t => pT.val.rc t
   have hT4 : tn ((4 : ℝ) ^ n) = (4 : ℝ≥0) ^ n := by
     simp [tn, Real.toNNReal_pow]
   have h4pos : (0 : ℝ) ≤ (4 : ℝ) ^ n := by positivity
@@ -115,8 +115,8 @@ theorem core_stopLen (ν : Measure (CycS ℕ (k + 2) β)) {m : ℕ} (hm : m < es
       apply hb
       have hd := point_dist_le (n := n) (j := j) (u := u) hℓ1 hℓI hmI.1 hmI.2 hIlam
       rw [norm_sub_rev] at hd
-      have h := norm_sub_le_norm_sub_add_norm_sub (pT.1.fn t) (escPoint n j u ℓ') p
-      have hℓ' : ‖pT.1.fn t - escPoint n j u ℓ'‖ ≤ (n : ℝ) ^ 17 / 6 := hℓ
+      have h := norm_sub_le_norm_sub_add_norm_sub (pT.val.fn t) (escPoint n j u ℓ') p
+      have hℓ' : ‖pT.val.fn t - escPoint n j u ℓ'‖ ≤ (n : ℝ) ^ 17 / 6 := hℓ
       have : (0 : ℝ) < 2 ^ j := by positivity
       linarith
   · -- (5)
@@ -142,7 +142,7 @@ theorem core_stopLen (ν : Measure (CycS ℕ (k + 2) β)) {m : ℕ} (hm : m < es
     · push Not at htj
       have hb := hB'r t (coe_le_tn (by positivity) htj.le) htT
       apply hb
-      have := escPoint_norm_lt_of_infDist (n := n) (u := u) hj2 (m + 1) hlam16 (pT.1.fn t) h6
+      have := escPoint_norm_lt_of_infDist (n := n) (u := u) hj2 (m + 1) hlam16 (pT.val.fn t) h6
       rwa [norm_escCast_sub] at this
   · -- (2)
     unfold EscRP.C2 at h2
@@ -186,12 +186,12 @@ theorem core_stopLen (ν : Measure (CycS ℕ (k + 2) β)) {m : ℕ} (hm : m < es
     rw [tm_cut] at h3
     have hL := escL_pos hlog (t : ℝ)
     have hw := isCyclicPath_shift (pT.cut (t : ℝ≥0∞))
-    have h3' : pathTfast (fun s : ℝ => (pT.cut (t : ℝ≥0∞)).1.fn s.toNNReal -
-        (pT.cut (t : ℝ≥0∞)).1.fn 0) (escL β (t : ℝ)) ≤ ENNReal.ofReal t := h3
+    have h3' : pathTfast (fun s : ℝ => (pT.cut (t : ℝ≥0∞)).val.fn s.toNNReal -
+        (pT.cut (t : ℝ≥0∞)).val.fn 0) (escL β (t : ℝ)) ≤ ENNReal.ofReal t := h3
     rw [← not_lt, ofReal_lt_pathTfast_iff hw hL] at h3'
     push Not at h3'
     obtain ⟨t₁, ht₁0, ht₁t, s₁, hs1, hs2, hdisp⟩ := h3'
-    have hcutfn : ∀ x : ℝ≥0, (pT.cut (t : ℝ≥0∞)).1.fn x = pT.1.fn (min x t) :=
+    have hcutfn : ∀ x : ℝ≥0, (pT.cut (t : ℝ≥0∞)).val.fn x = pT.val.fn (min x t) :=
       fun x => cut_fn_apply (0, escPoint n j u (m + 1), (b : ℝ), true) pT t x
     set a1 : ℝ≥0 := t₁.toNNReal with ha1
     set a2 : ℝ≥0 := (max s₁ 0).toNNReal with ha2
@@ -203,12 +203,12 @@ theorem core_stopLen (ν : Measure (CycS ℕ (k + 2) β)) {m : ℕ} (hm : m < es
     have ha12 : a1 ≤ a2 + 1 := by
       rw [← NNReal.coe_le_coe, NNReal.coe_add, ha1r, ha2r, NNReal.coe_one]
       linarith [le_max_left s₁ 0]
-    have hnorm : ‖pT.1.fn a1 - pT.1.fn a2‖ =
-        ‖((pT.cut (t : ℝ≥0∞)).1.fn t₁.toNNReal - (pT.cut (t : ℝ≥0∞)).1.fn 0) -
-          ((pT.cut (t : ℝ≥0∞)).1.fn (max s₁ 0).toNNReal - (pT.cut (t : ℝ≥0∞)).1.fn 0)‖ := by
+    have hnorm : ‖pT.val.fn a1 - pT.val.fn a2‖ =
+        ‖((pT.cut (t : ℝ≥0∞)).val.fn t₁.toNNReal - (pT.cut (t : ℝ≥0∞)).val.fn 0) -
+          ((pT.cut (t : ℝ≥0∞)).val.fn (max s₁ 0).toNNReal - (pT.cut (t : ℝ≥0∞)).val.fn 0)‖ := by
       rw [sub_sub_sub_cancel_right, hcutfn, hcutfn, min_eq_left ha1t,
         min_eq_left (ha21.trans ha1t)]
-    have hdisp' : escL β (t : ℝ) ≤ ‖pT.1.fn a1 - pT.1.fn a2‖ := by
+    have hdisp' : escL β (t : ℝ) ≤ ‖pT.val.fn a1 - pT.val.fn a2‖ := by
       rw [hnorm]; exact hdisp
     set m' := max m₁ ⌈Real.logb 4 t₁⌉₊ with hm'
     have hm'n : m' ≤ n := by

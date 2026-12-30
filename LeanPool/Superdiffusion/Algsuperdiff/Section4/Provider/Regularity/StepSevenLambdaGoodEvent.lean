@@ -207,7 +207,7 @@ theorem ae_stepSevenLambdaCaps (d : ℕ) [NeZero d] :
   intro hmem L hL
   have hmax := homega hmem L hL
   rw [ExcessDecay.fluxCorrectedEllipticityRatioMax_def, max_le_iff] at hmax
-  exact stepSevenLambdaCaps_of_ratio_cap _ _ (Annealed.sigmaBar M k).2 hmax.1 hmax.2
+  exact stepSevenLambdaCaps_of_ratio_cap _ _ (Annealed.sigmaBar M k).property hmax.1 hmax.2
 
 end
 

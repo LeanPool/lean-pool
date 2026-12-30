@@ -43,14 +43,14 @@ noncomputable def cubeEuclideanPositiveBesovOverlapESeminorm {d : ℕ}
   exact (∑' j : ℕ,
     ENNReal.ofReal
         (Real.rpow 3
-          (-(s.1 * p.exponent.toReal *
+          (-(s.val * p.exponent.toReal *
             (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
       ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹ *
         (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
           (MeasureTheory.eLpNorm
             (fun x => HilbertVec.ofVec
-              (g x - ScalarOverlap.cubeAverageVec S.1 g))
-            p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^
+              (g x - ScalarOverlap.cubeAverageVec S.val g))
+            p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^
               p.exponent.toReal)) ^ (1 / p.exponent.toReal)
 
 /-- Formula accessor for the canonical finite-`p` Euclidean overlap seminorm. -/
@@ -61,14 +61,14 @@ theorem cubeEuclideanPositiveBesovOverlapESeminorm_eq {d : ℕ}
       (∑' j : ℕ,
         ENNReal.ofReal
             (Real.rpow 3
-              (-(s.1 * p.exponent.toReal *
+              (-(s.val * p.exponent.toReal *
                 (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
           ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹ *
             (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
               (MeasureTheory.eLpNorm
                 (fun x => HilbertVec.ofVec
-                  (g x - ScalarOverlap.cubeAverageVec S.1 g))
-                p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^
+                  (g x - ScalarOverlap.cubeAverageVec S.val g))
+                p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^
                   p.exponent.toReal)) ^ (1 / p.exponent.toReal) := rfl
 
 theorem cubeEuclideanPositiveBesovOverlapESeminorm_nonneg {d : ℕ}

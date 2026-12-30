@@ -35,7 +35,7 @@ lemma Sync.mono (u : r.Sync s i) (ord : Nat.card G = p) (h : Pale p A)
   rw [injective_iff_map_eq_zero]
   intro a ha
   have cp : (p:ℕ).Coprime (Nat.card i.ker) := by
-    rw [p.2.coprime_iff_not_dvd]
+    rw [p.property.coprime_iff_not_dvd]
     intro dvd
     have := h.fin
     let _ : MulAction G i.ker :=
@@ -46,7 +46,7 @@ lemma Sync.mono (u : r.Sync s i) (ord : Nat.card G = p) (h : Pale p A)
     obtain ⟨x,hx,ne⟩ := pg.exists_fixed_point_of_prime_dvd_card_of_fixed_point
       i.ker dvd (a := 0) (fun g ↦ map_zero (u.ker g))
     have fx : x.val ∈ r.still := fun g _ ↦ congrArg Subtype.val (hx g)
-    exact ne (Subtype.ext (det _ fx x.2).symm)
+    exact ne (Subtype.ext (det _ fx x.property).symm)
   have d := addOrderOf_dvd_natCard (⟨a,ha⟩ : i.ker)
   suffices e : (⟨a,ha⟩ : i.ker) = 0 from congrArg Subtype.val e
   rw [← AddMonoid.addOrderOf_eq_one_iff]
@@ -99,7 +99,7 @@ lemma Airy.bij (e : r.Airy Q) (ord : Nat.card Q = p)
     exact congrArg Subtype.val this
   let sw := (r.sweep Q).codRestrict _ (r.sweep_fixed Q)
   obtain ⟨s,hs⟩ := h.right (i := sw) (by
-    intro x; obtain ⟨a,ha⟩ := e x.2
+    intro x; obtain ⟨a,ha⟩ := e x.property
     exact ⟨a,Subtype.ext ha⟩)
   let j : (Q → r.fixed Q) →+ A :=
     { toFun := fun y ↦ ∑ g : Q, r g (s (y g⁻¹))
@@ -156,7 +156,7 @@ lemma Airy.duet_left (e : r.Airy Q) (ord : Nat.card Q = p) (h : Pale p A) (s : D
   calc
     _ = f (∑ g : Q, r g (m (r (g.val)⁻¹ x))) := by
       rw [map_sum]
-      exact Finset.sum_congr rfl fun g _ ↦ ((duet_fix _ _).mp (hf _ g.2) _).symm
+      exact Finset.sum_congr rfl fun g _ ↦ ((duet_fix _ _).mp (hf _ g.property) _).symm
     _ = _ := by rw [hm]
 
 open scoped Classical in
@@ -169,7 +169,7 @@ lemma Airy.duet_right (e : s.Airy Q) (ord : Nat.card Q = p) (h : Pale p B) (r : 
   rw [sweep_apply,AddMonoidHom.finsetSum_apply]
   refine Eq.trans ?_ (hm (f x))
   exact Finset.sum_congr rfl fun g _ ↦ by
-    rw [duet_apply,AddMonoidHom.comp_apply,(duet_fix _ _).mp (hf _ (Q.inv_mem g.2))]
+    rw [duet_apply,AddMonoidHom.comp_apply,(duet_fix _ _).mp (hf _ (Q.inv_mem g.property))]
 
 open scoped Classical in
 lemma Airy.pull (e : s.Airy Q) (u : r.Sync s i) (bij : Bijective i) :

@@ -103,18 +103,18 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 /-- Sum of the exact spatial multiplier and derivative-reserve costs. -/
 def couplingReserveBudget (ρ : ℝ) (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)) (i i' : ι) : ℝ :=
   ∑ d : admissibleOrders K D i i',
     (coefficientSeminorm ρ (K i) a b (A i i' d)).toReal *
-      derivativeReserveFactor ρ (K i) (d.1 - 2)
+      derivativeReserveFactor ρ (K i) (d.val - 2)
 
 omit [Fintype ι] in
 /-- Reserve shifts match the factorial ratio and radius power of the Schur matrix exactly. -/
 theorem couplingReserveBudget_schurMatrix (ν ρ : ℝ) (π : ι → ℝ) (K : ι → ℕ)
     (D : ℕ) (a b : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)) (i i' : ι) :
     Real.sqrt (π i' / π i) * (couplingReserveBudget ρ K D a b A i i' / ν) =
       schurMatrix ν ρ π K D a b A i i' := by
@@ -123,8 +123,8 @@ theorem couplingReserveBudget_schurMatrix (ν ρ : ℝ) (π : ι → ℝ) (K : �
   congr 1
   apply Finset.sum_congr rfl
   intro d _
-  have hd : 2 ≤ d.1 := (Finset.mem_Icc.mp (Finset.mem_filter.mp d.2).1).1
-  rw [show K i + d.1 - 2 = K i + (d.1 - 2) by omega]
+  have hd : 2 ≤ d.val := (Finset.mem_Icc.mp (Finset.mem_filter.mp d.property).1).1
+  rw [show K i + d.val - 2 = K i + (d.val - 2) by omega]
   simp only [derivativeReserveFactor, div_eq_mul_inv, mul_inv_rev]
   ring
 
@@ -133,7 +133,7 @@ omit [Fintype ι] in
 theorem couplingReserveBudget_nonneg (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ)
     (D : ℕ) (a b : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)) (i i' : ι) :
     0 ≤ couplingReserveBudget ρ K D a b A i i' := by
   apply Finset.sum_nonneg
@@ -146,7 +146,7 @@ theorem couplingReserveBudget_nonneg (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ)
 theorem couplingReserveBudget_quadratic_le (ν ρ : ℝ) (hν : 0 < ν) (hρ : 0 < ρ)
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hschur : SchurCondition (schurMatrix ν ρ π K D a b A)) (y : ι → ℝ) :
     (∑ i, ∑ i', (π i)⁻¹ * couplingReserveBudget ρ K D a b A i i' * y i * y i') ≤

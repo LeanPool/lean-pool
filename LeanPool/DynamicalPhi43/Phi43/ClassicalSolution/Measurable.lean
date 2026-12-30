@@ -32,9 +32,9 @@ theorem classicalSolution_measurable (η : NegExponent) {Ω : Type*} [Measurable
     (hu : ∀ ω, IsClassicalSolution c (ξ ω) u₀ (u ω)) {t : ℝ} (ht : 0 ≤ t) :
     Measurable fun ω => toHolderBesov η (u ω t) := by
   let F : Ω → C(Set.Icc (0 : ℝ) t × Torus3, ℝ) := fun ω =>
-    ContinuousMap.mk (fun z : Set.Icc (0 : ℝ) t × Torus3 => ξ ω (z.1.1, z.2)) <| by
+    ContinuousMap.mk (fun z : Set.Icc (0 : ℝ) t × Torus3 => ξ ω (z.1.val, z.2)) <| by
       exact (Continuous.continuous_of_isSmoothOnSpaceTime (hξ.1 ω)).comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
   have hF : Measurable F := by
     simpa [F] using
       (regularisedNoise_restriction_measurable P W ρ ε t ξ hξ)
@@ -61,7 +61,7 @@ theorem classicalSolution_measurable (η : NegExponent) {Ω : Type*} [Measurable
         rw [← toHolderBesov_sub η, norm_toHolderBesov]
         rw [← ENNReal.toReal_ofReal (norm_nonneg (u ω t - u ω' t)), ofReal_norm]
         exact ENNReal.toReal_mono eNorm_ne_top
-          (holderBesovENorm_le η.2.le (u ω t - u ω' t))
+          (holderBesovENorm_le η.property.le (u ω t - u ω' t))
       calc
         ‖toHolderBesov η (u ω t) - toHolderBesov η (u ω' t)‖ ≤
             ‖u ω t - u ω' t‖ := hnorm
@@ -73,7 +73,7 @@ theorem classicalSolution_measurable (η : NegExponent) {Ω : Type*} [Measurable
           ring
     rw [edist_dist]
     rw [edist_dist]
-    rw [ENNReal.coe_nnreal_eq, ← ENNReal.ofReal_mul (show 0 ≤ (L : ℝ) from L.2)]
+    rw [ENNReal.coe_nnreal_eq, ← ENNReal.ofReal_mul (show 0 ≤ (L : ℝ) from L.val_nonneg)]
     exact ENNReal.ofReal_le_ofReal hholder
   simpa [G] using hG
 

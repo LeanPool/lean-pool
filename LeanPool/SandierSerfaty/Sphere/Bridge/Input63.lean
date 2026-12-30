@@ -240,7 +240,7 @@ theorem input63StatementRepaired : Input63StatementRepaired := by
   set Yf : Fin nb → ℂ := fun i => ((Y.equivFin.symm (Fin.cast hcard.symm i) : Y) : ℂ) with hYf
   have hYfi : Function.Injective Yf := fun i j h =>
     Fin.cast_injective _ (Y.equivFin.symm.injective (Subtype.ext h))
-  have hYfmem : ∀ i, Yf i ∈ Y := fun i => (Y.equivFin.symm (Fin.cast hcard.symm i)).2
+  have hYfmem : ∀ i, Yf i ∈ Y := fun i => (Y.equivFin.symm (Fin.cast hcard.symm i)).property
   have hYfsurj : ∀ y ∈ Y, ∃ i, Yf i = y := fun y hy =>
     ⟨Fin.cast hcard (Y.equivFin ⟨y, hy⟩), by simp [hYf]⟩
   have himage : Finset.univ.image Yf = Y := by

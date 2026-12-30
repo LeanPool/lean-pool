@@ -258,7 +258,7 @@ theorem degreeLayerToPrincipalComponent_componentMk (α : NatOrdinal)
             ordinalValueDegreeValuation_apply]
           have hbDegree :=
             (MaxAddDegree.mem_filtrationLE_iff
-              (HahnSeries.Nonpositive.degreeValuation K) α b).mp b.2
+              (HahnSeries.Nonpositive.degreeValuation K) α b).mp b.property
           rw [HahnSeries.Nonpositive.degreeValuation_apply] at hbDegree
           exact (ordinalValueDegree_le_degree (b : Series K)).trans hbDegree⟩ := by
   rw [degreeLayerToPrincipalComponent, MaxAddDegree.componentMap_componentMk]
@@ -445,7 +445,7 @@ theorem degreeLayerToPrincipalComponent_map_smul (α : NatOrdinal) (k : K)
       rw [w.coe_component_eq_componentMk]
       let b : Series K := x
       have hb : (b : K⟦ℝ⟧).degree ≤ (α : WithBot NatOrdinal) := by
-        have hbValue := (w.mem_filtrationLE_iff α b).mp x.2
+        have hbValue := (w.mem_filtrationLE_iff α b).mp x.property
         rw [HahnSeries.Nonpositive.degreeValuation_apply] at hbValue
         exact hbValue
       change degreeLayerToPrincipalComponent K α
@@ -652,8 +652,8 @@ private theorem principalDegreeClassesToPrincipalComponent_injective (α : NatOr
   apply Subtype.ext
   change degreeLayerToPrincipalComponent K α x =
     degreeLayerToPrincipalComponent K α y at hxy
-  have hx := (mem_principalDegreeClasses_iff α _).mp x.2
-  have hy := (mem_principalDegreeClasses_iff α _).mp y.2
+  have hx := (mem_principalDegreeClasses_iff α _).mp x.property
+  have hy := (mem_principalDegreeClasses_iff α _).mp y.property
   rw [isPrincipalDegreeClass_iff] at hx hy
   rcases hx with hx0 | ⟨p, hp, hpDegree, hxp⟩
   · rcases hy with hy0 | ⟨q, hq, hqDegree, hyq⟩
@@ -730,8 +730,8 @@ def principalDegreeClassesMul {α β : NatOrdinal}
   let w := HahnSeries.Nonpositive.degreeValuation K
   refine ⟨w.componentMul x y, ?_⟩
   rw [mem_principalDegreeClasses_iff, isPrincipalDegreeClass_iff]
-  have hx := (mem_principalDegreeClasses_iff α _).mp x.2
-  have hy := (mem_principalDegreeClasses_iff β _).mp y.2
+  have hx := (mem_principalDegreeClasses_iff α _).mp x.property
+  have hy := (mem_principalDegreeClasses_iff β _).mp y.property
   rw [isPrincipalDegreeClass_iff] at hx hy
   rcases hx with hx0 | ⟨p, hp, hpDegree, hxp⟩
   · exact Or.inl (by rw [hx0]; simp)

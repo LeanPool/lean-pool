@@ -7,6 +7,7 @@ Authors: Scott Armstrong, Zohar Komargodski
 /- Adapted for Lean Pool from scottnarmstrong/KAM-dev at b6af80d73f92. -/
 module
 
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Calculus.FDeriv.Pi
 public import Mathlib.Analysis.Normed.Module.Convex

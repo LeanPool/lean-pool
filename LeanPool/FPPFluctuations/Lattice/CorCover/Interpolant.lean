@@ -34,8 +34,8 @@ noncomputable def corPathInterpolant {u v : Vertex 1} (γ : (latticeGraph 1).Wal
 /-- Largest normalized sheared distance of the path from its chord over the interval. -/
 noncomputable def corChordError (k : ℤ) (X : ℝ → Pt 1) (l : ℝ) (s : Set.Ioi (0 : ℝ)) : ℝ≥0∞ :=
   ⨆ t : Set.Icc (0 : ℝ) 1,
-    ENNReal.ofReal (corPointRadius k (X (l + t.1 * s.1) -
-      ((1 - t.1) • X l + t.1 • X (l + s.1))) / s.1)
+    ENNReal.ofReal (corPointRadius k (X (l + t.val * s.val) -
+      ((1 - t.val) • X l + t.val • X (l + s.val))) / s.val)
 
 /-- The column coordinate, extended linearly to points in the plane. -/
 noncomputable def corColumnCoord (k : ℤ) : Pt 1 →ₗ[ℝ] ℝ where

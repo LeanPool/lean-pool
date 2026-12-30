@@ -58,7 +58,7 @@ lemma embVec_succ (ℓ : ℕ) (r : ℕ → ℝ) (w : ℝ≥0 → ℝ) :
   · simp only [embVec, Fin.cons_succ, Fin.val_succ]
     exact embPair_succ r w j
 
-lemma measurable_embVecC0 (ℓ : ℕ) (r : ℕ → ℝ) : Measurable fun w : C0 => embVec ℓ r w.1 := by
+lemma measurable_embVecC0 (ℓ : ℕ) (r : ℕ → ℝ) : Measurable fun w : C0 => embVec ℓ r w.val := by
   refine measurable_pi_iff.2 fun i => ?_
   exact (measurable_embX (ρs := fun k _ => r k) isProcess_coordC0 (fun _ => measurable_const)
     i).prodMk (measurable_embTau (ρs := fun k _ => r k) isProcess_coordC0

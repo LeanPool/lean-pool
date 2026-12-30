@@ -227,7 +227,7 @@ lemma e_ne (t : ℝ) : e t ≠ 0 := exp_ne_zero _
 @[fun_prop] lemma continuous_e : Continuous e := by unfold e; fun_prop
 
 lemma e_pow (t : ℝ) (m : ℕ) : e t ^ m = e (m * t) := by
-  rw [e, e, ← exp_nat_mul]; congr 1; push_cast; ring
+  rw [e, e, ← exp_natCast_mul]; congr 1; push_cast; ring
 
 lemma e_eq {s t : ℝ} : e s = e t ↔ ∃ m : ℤ, s = t + m := by
   rw [e, e, exp_eq_exp_iff_exists_int]
@@ -354,10 +354,10 @@ lemma lift_unique {c : ℂ} {n : ℕ} {Ω : Set ℂ}
   have h1 : IsClopen {x : S | u x = v x} :=
     by
     refine ⟨isClosed_eq hu' hv', isOpen_iff_mem_nhds.2 fun x hx => ?_⟩
-    obtain ⟨U, hU, hi⟩ := iter_inj n (u x) (hΩ _ (hm x x.2))
+    obtain ⟨U, hU, hi⟩ := iter_inj n (u x) (hΩ _ (hm x x.property))
     have hx' : u x = v x := hx
     filter_upwards [hu'.continuousAt hU, hv'.continuousAt (hx' ▸ hU)] with y h1 h2
-    exact hi h1 h2 (huv y y.2)
+    exact hi h1 h2 (huv y y.property)
   have h2 := h1.eq_univ ⟨⟨a, ha⟩, hav⟩
   intro x hx
   have : (⟨x, hx⟩ : S) ∈ {x : S | u x = v x} := h2 ▸ mem_univ _

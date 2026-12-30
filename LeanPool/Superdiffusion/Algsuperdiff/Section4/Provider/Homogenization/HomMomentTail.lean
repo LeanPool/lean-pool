@@ -239,7 +239,7 @@ private theorem three_rpow_mul_exp_pow (c theta : ℝ) (M : ℕ) :
   have h1 : ((3 : ℝ) ^ c) ^ M = (3 : ℝ) ^ (c * (M : ℝ)) := by
     rw [← Real.rpow_natCast ((3 : ℝ) ^ c) M, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3)]
   have h2 : (Real.exp (-theta)) ^ M = Real.exp (-(theta * (M : ℝ))) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   rw [mul_pow, h1, h2]
@@ -260,7 +260,7 @@ theorem tsum_ofReal_pow_le_two {rho : ℝ} (h : rho ≤ 1 / 2) :
       rw [ENNReal.inv_two_add_inv_two]
     rw [hsub, inv_inv]
   calc ∑' _N : ℕ, ENNReal.ofReal rho ^ _N ≤ ∑' _N : ℕ, ((2 : ℝ≥0∞)⁻¹) ^ _N :=
-        tsum_le_tsum fun N => pow_le_pow_left' hle N
+        tsum_le_tsum fun N => pow_le_pow_left hle N
     _ = ((1 : ℝ≥0∞) - (2 : ℝ≥0∞)⁻¹)⁻¹ := ENNReal.tsum_geometric _
     _ = 2 := hgeom
 

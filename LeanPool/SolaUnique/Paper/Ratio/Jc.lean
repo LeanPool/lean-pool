@@ -60,8 +60,8 @@ theorem A2_j3 (p : ℝ) (hp : 2 < p) (t₀ τ : unitInterval) :
     p * ratioJ p hp t₀ τ = (τ : ℝ) ^ (p - 1) * (1 - (t₀ : ℝ)) ^ p +
         (1 - (τ : ℝ)) ^ (p - 1) * (t₀ : ℝ) ^ p - (τ : ℝ) ^ (p - 1) * (1 - (τ : ℝ)) ^ (p - 1) := by
   have hp0 : p ≠ 0 := by linarith
-  have hτ0 : (0 : ℝ) ≤ τ := τ.2.1
-  have hτ1 : (0 : ℝ) ≤ 1 - τ := sub_nonneg.mpr τ.2.2
+  have hτ0 : (0 : ℝ) ≤ τ := τ.property.1
+  have hτ1 : (0 : ℝ) ≤ 1 - τ := sub_nonneg.mpr τ.property.2
   unfold ratioJ ratioG ratioH
   rw [A2_integral_rpow p hp, A2_integral_one_sub_rpow p hp, A2_rpow_eq_mul p hp hτ0,
     A2_rpow_eq_mul p hp hτ1]
@@ -71,10 +71,10 @@ theorem A2_j3 (p : ℝ) (hp : 2 < p) (t₀ τ : unitInterval) :
 /-- A point of the oriented segment `Ι t₀ τ` between two points of `[0,1]` lies in `[0,1]`. -/
 theorem A2_mem_of_mem_uIoc {t₀ τ : unitInterval} {s : ℝ} (hs : s ∈ Set.uIoc (t₀ : ℝ) τ) :
     0 ≤ s ∧ s ≤ 1 := by
-  have h0 := t₀.2.1
-  have h1 := t₀.2.2
-  have h2 := τ.2.1
-  have h3 := τ.2.2
+  have h0 := t₀.property.1
+  have h1 := t₀.property.2
+  have h2 := τ.property.1
+  have h3 := τ.property.2
   rcases Set.mem_uIoc.mp hs with ⟨ha, hb⟩ | ⟨ha, hb⟩
   · exact ⟨by linarith, by linarith⟩
   · exact ⟨by linarith, by linarith⟩
@@ -140,10 +140,10 @@ theorem A2_ratioJ_pos (p : ℝ) (hp : 2 < p) {t₀ τ : unitInterval} (hne : τ 
   have hF : Continuous fun s : ℝ =>
       (τ : ℝ) ^ (p - 1) * (1 - s) ^ (p - 1) - (1 - (τ : ℝ)) ^ (p - 1) * s ^ (p - 1) :=
     ((hc.comp (continuous_const.sub continuous_id)).const_mul _).sub (hc.const_mul _)
-  have ht0 := t₀.2.1
-  have ht1 := t₀.2.2
-  have hτ0 := τ.2.1
-  have hτ1 := τ.2.2
+  have ht0 := t₀.property.1
+  have ht1 := t₀.property.2
+  have hτ0 := τ.property.1
+  have hτ1 := τ.property.2
   rw [A2_ratioJ_eq_integral]
   rcases lt_or_gt_of_ne (fun h : (t₀ : ℝ) = τ => hne (Subtype.ext h.symm)) with h | h
   · exact intervalIntegral.intervalIntegral_pos_of_pos_on (hF.intervalIntegrable _ _)

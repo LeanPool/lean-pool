@@ -96,7 +96,7 @@ theorem map_vecV {d ℓ : ℕ} {r : Fin ℓ → Fin d → ℝ} (hr : ∀ i k, 0 
     rw [iIndepFun_iff_iIndep (fun _ => inferInstance)] at hind ⊢
     convert hind using 2 with k
     exact comap_pathC0 (hproc k)
-  set g : ∀ k : Fin d, C0 → Fin ℓ → ℝ × ℝ≥0∞ := fun k w => embVec ℓ (rr ℓ r k) w.1 with hg
+  set g : ∀ k : Fin d, C0 → Fin ℓ → ℝ × ℝ≥0∞ := fun k w => embVec ℓ (rr ℓ r k) w.val with hg
   have hind1 := hind0.comp g (fun k => measurable_embVecC0 ℓ (rr ℓ r k))
   have hm : ∀ k, Measurable ((g k) ∘ (pathC0 (hproc k))) := fun k =>
     (measurable_embVecC0 ℓ (rr ℓ r k)).comp (measurable_pathC0 _)

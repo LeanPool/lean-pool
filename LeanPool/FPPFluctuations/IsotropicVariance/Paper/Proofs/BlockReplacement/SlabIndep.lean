@@ -134,8 +134,8 @@ theorem IsBlockCoupling.indep_slab {s W : ℝ} (hs : 0 < s) {L K : ℕ} (i : Fin
   -- the other slabs are, up to null sets, off `G`
   have hcG : (otherSlabsInfo X s i) ≤ aeClosure (X.info Gᶜ) X.P := by
     refine iSup_le fun r => ?_
-    have hri : (r.1 : ℕ) ≠ i := fun h => r.2 (Fin.ext h)
-    have hnull : volume ((chainSlab s 0 r.1).set ∩ G) = 0 :=
+    have hri : (r.val : ℕ) ≠ i := fun h => r.property (Fin.ext h)
+    have hnull : volume ((chainSlab s 0 r.val).set ∩ G) = 0 :=
       measure_mono_null (inter_subset_inter_right _ hGS) (volume_chainSlab_inter hs hri)
     refine (info_le_aeClosure_diff X.toNoiseModel (Infra.Slab.measurableSet_slab_set _)
       (Infra.Slab.volume_frontier_slab_set _) hG hGfr hnull).trans (aeClosure_mono ?_)
@@ -179,7 +179,7 @@ theorem IsBlockCoupling.indep_slab {s W : ℝ} (hs : 0 < s) {L K : ℕ} (i : Fin
       rw [iSup_subtype']
       refine iSup_congr fun r => ?_
       simp only [U]
-      rw [ite_eq_right r.2]
+      rw [ite_eq_right r.property]
     rw [hl, hr] at h
     exact Gain.Bridge.indep_comap_of_measurePreserving hold (X.info_le T) hc_le h
   have h𝒜ℬc :

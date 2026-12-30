@@ -3342,7 +3342,8 @@ theorem binaryFieldParityMatrix_apply_basisCoordinate
         (row, coordinate) column =
       basis.equivFun (checks row column) coordinate := by
   simp only [binaryFieldParityMatrix, binaryFieldParityLinearMap, binaryFieldVectorEquiv,
-      binaryFieldBitEmbedding, LinearMap.toMatrix'_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+      binaryFieldBitEmbedding, LinearMap.toMatrix'_apply, LinearMap.coe_comp,
+          LinearEquiv.coe_toLinearMap,
       LinearMap.coe_restrictScalars, Function.comp_apply, Matrix.mulVecBilin_apply,
           LinearEquiv.trans_apply,
       LinearEquiv.coe_curry_symm, Function.uncurry_apply_pair, LinearEquiv.piCongrRight_apply,

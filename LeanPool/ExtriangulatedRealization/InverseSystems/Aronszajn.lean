@@ -462,23 +462,23 @@ open CategoryTheory Opposite
 noncomputable def system : (Omega1.{u})ᵒᵖ ⥤ Type u where
   obj α := tree α.unop
   map {α β} h := TypeCat.ofHom fun f =>
-    ⟨restr β.unop f.1, (good α.unop).closed f.1 f.2 β.unop (leOfHom h.unop)⟩
+    ⟨restr β.unop f.val, (good α.unop).closed f.val f.property β.unop (leOfHom h.unop)⟩
   map_id α := by
     ext f x
-    exact congrFun ((good α.unop).restr_self f.1 f.2) x
+    exact congrFun ((good α.unop).restr_self f.val f.property) x
   map_comp {α β γ} h h' := by
     ext f x
-    exact congrFun (restr_restr (leOfHom h'.unop) f.1).symm x
+    exact congrFun (restr_restr (leOfHom h'.unop) f.val).symm x
 
 lemma system_map_val {a b : Omega1.{u}} (h : a ≤ b) (f : system.obj (op b)) :
-    (system.map (homOfLE h).op f).1 = restr a f.1 := rfl
+    (system.map (homOfLE h).op f).val = restr a f.val := rfl
 
 /-- The transition maps of the tree are surjective (every node extends to every higher level). -/
 lemma system_map_surjective {a b : Omega1.{u}} (h : a ≤ b) :
     Function.Surjective (system.map (homOfLE h).op) := by
   intro f
-  obtain ⟨q, hq⟩ := (good a).bdd f.1 f.2
-  obtain ⟨g, hg, hgr, -⟩ := (good b).ext a h f.1 f.2 q (q + 1) hq (lt_add_one q)
+  obtain ⟨q, hq⟩ := (good a).bdd f.val f.property
+  obtain ⟨g, hg, hgr, -⟩ := (good b).ext a h f.val f.property q (q + 1) hq (lt_add_one q)
   exact ⟨⟨g, hg⟩, Subtype.ext hgr⟩
 
 /-- The levels are countable. -/
@@ -502,15 +502,15 @@ theorem system_no_branch :
       system.map (homOfLE h).op (s b) = s a := by
   rintro ⟨s, hs⟩
   choose up hup using Omega1.exists_gt.{u}
-  have hval : ∀ {a b : Omega1.{u}} (h : a ≤ b) {ξ}, ξ < a → (s b).1 ξ = (s a).1 ξ := by
+  have hval : ∀ {a b : Omega1.{u}} (h : a ≤ b) {ξ}, ξ < a → (s b).val ξ = (s a).val ξ := by
     intro a b h ξ hξ
     rw [← hs h, system_map_val, restr_of_lt hξ]
-  let B : Omega1.{u} → ℚ := fun ξ => (s (up ξ)).1 ξ
-  have hB : ∀ ξ α, ξ < α → (s α).1 ξ = B ξ := fun ξ α hξα => by
+  let B : Omega1.{u} → ℚ := fun ξ => (s (up ξ)).val ξ
+  have hB : ∀ ξ α, ξ < α → (s α).val ξ = B ξ := fun ξ α hξα => by
     rw [← hval (le_sup_left : α ≤ α ⊔ up ξ) hξα, hval (le_sup_right : up ξ ≤ α ⊔ up ξ) (hup ξ)]
   have hmono : StrictMono B := fun ξ η hξη => by
     rw [← hB ξ (up η) (hξη.trans (hup η)), ← hB η (up η) (hup η)]
-    exact (good (up η)).strictMono _ (s (up η)).2 ξ η hξη (hup η)
+    exact (good (up η)).strictMono _ (s (up η)).property ξ η hξη (hup η)
   exact Omega1.not_countable (hmono.injective.countable)
 
 end Aronszajn

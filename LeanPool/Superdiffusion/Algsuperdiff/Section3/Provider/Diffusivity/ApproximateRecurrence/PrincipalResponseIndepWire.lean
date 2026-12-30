@@ -204,7 +204,7 @@ at the manuscript's own centering constant `freshShellCubeAverage`. -/
 def gaugedSwitchLoad (R : TriadicCube d) (omega : CutoffSample d)
     (lowScale highScale : ℤ) (X : BlockVec d) : BlockVec d :=
   blockMatVecMul
-    (blockGauge (-freshShellCubeAverage R omega.1 lowScale highScale)) X
+    (blockGauge (-freshShellCubeAverage R omega.val lowScale highScale)) X
 
 /-- Unconditional: `switchCubeQuad` *is* the doubled quadratic form of
 `switchCubeMatrix` at `gaugedSwitchLoad`.

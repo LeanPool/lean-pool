@@ -209,8 +209,9 @@ private lemma exists_alt_pos {u v : E} (h : LinearIndependent ℝ ![u, v]) :
   have hφ : ∀ (φ : E →ₗ[ℝ] ℝ) (i : Fin 2), φ ∘ₗ (Submodule.span ℝ (Set.range ![u, v])).subtype =
       b.coord i → ∀ j, φ (![u, v] j) = if j = i then 1 else 0 := fun φ i hi j ↦ by
     have := LinearMap.congr_fun hi (b j)
-    rwa [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coord_apply,
+    rw [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coord_apply,
       Module.Basis.repr_self, Finsupp.single_apply, Module.Basis.span_apply] at this
+    exact this.trans (by simp only [eq_comm])
   have h₁ := hφ φ₁ 0 hφ₁ 0
   have h₂ := hφ φ₂ 1 hφ₂ 0
   have h₃ := hφ φ₂ 1 hφ₂ 1

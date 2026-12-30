@@ -103,33 +103,33 @@ theorem exists_step_k (IH : ExistsInfiniteMonochromaticKUniform k) (X : Set V) (
 /-- The point chosen by one round of `exists_step_k`. -/
 noncomputable def chosenPointK (IH : ExistsInfiniteMonochromaticKUniform k)
     (X : {S : Set V // S.Infinite}) : V :=
-  (exists_step_k C IH X.1 X.2).choose
+  (exists_step_k C IH X.val X.property).choose
 
 /-- The colour chosen by one round of `exists_step_k`. -/
 noncomputable def chosenColorK (IH : ExistsInfiniteMonochromaticKUniform k)
     (X : {S : Set V // S.Infinite}) : K :=
-  (exists_step_k C IH X.1 X.2).choose_spec.choose
+  (exists_step_k C IH X.val X.property).choose_spec.choose
 
 /-- The infinite remainder chosen by one round of `exists_step_k`. -/
 noncomputable def nextInfiniteSetK (IH : ExistsInfiniteMonochromaticKUniform k)
     (X : {S : Set V // S.Infinite}) : {S : Set V // S.Infinite} :=
-  ⟨(exists_step_k C IH X.1 X.2).choose_spec.choose_spec.choose,
-    (exists_step_k C IH X.1 X.2).choose_spec.choose_spec.choose_spec.2.2.1⟩
+  ⟨(exists_step_k C IH X.val X.property).choose_spec.choose_spec.choose,
+    (exists_step_k C IH X.val X.property).choose_spec.choose_spec.choose_spec.2.2.1⟩
 
 theorem chosenPointK_mem (IH : ExistsInfiniteMonochromaticKUniform k)
-    (X : {S : Set V // S.Infinite}) : chosenPointK C IH X ∈ X.1 :=
-  (exists_step_k C IH X.1 X.2).choose_spec.choose_spec.choose_spec.1
+    (X : {S : Set V // S.Infinite}) : chosenPointK C IH X ∈ X.val :=
+  (exists_step_k C IH X.val X.property).choose_spec.choose_spec.choose_spec.1
 
 theorem nextInfiniteSetK_subset (IH : ExistsInfiniteMonochromaticKUniform k)
     (X : {S : Set V // S.Infinite}) :
-    (nextInfiniteSetK C IH X : Set V) ⊆ X.1 \ {chosenPointK C IH X} :=
-  (exists_step_k C IH X.1 X.2).choose_spec.choose_spec.choose_spec.2.1
+    (nextInfiniteSetK C IH X : Set V) ⊆ X.val \ {chosenPointK C IH X} :=
+  (exists_step_k C IH X.val X.property).choose_spec.choose_spec.choose_spec.2.1
 
 theorem mono_of_mem_nextInfiniteSetK (IH : ExistsInfiniteMonochromaticKUniform k)
     (X : {S : Set V // S.Infinite}) {s : Finset V}
     (hs : (s : Set V) ⊆ (nextInfiniteSetK C IH X : Set V)) (hcard : s.card = k) :
     C (insert (chosenPointK C IH X) s) = chosenColorK C IH X :=
-  (exists_step_k C IH X.1 X.2).choose_spec.choose_spec.choose_spec.2.2.2 s hs hcard
+  (exists_step_k C IH X.val X.property).choose_spec.choose_spec.choose_spec.2.2.2 s hs hcard
 
 variable {X0 : Set V} (hX0 : X0.Infinite) (IH : ExistsInfiniteMonochromaticKUniform k)
 

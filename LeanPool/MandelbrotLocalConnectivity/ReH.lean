@@ -45,25 +45,21 @@ private lemma homeomorph_coordinate_region {χ χ' H : ℂ ≃ₜ ℂ} {S : Set 
 /-- `hbase`: the lift of `F` takes the path `α` with the radius to `α'` with the radius, where
 `α`, `ω · τ (bs i)` have lifts with the same end. `hloop`: the lift of `F` takes the loop `(ω · τ
 m) (ω · τ (bs i))⁻¹` to that of `ω'`, `τ'`. -/
-theorem pcEx2 {k N : ℕ} (hm : Fin N → Fin k) (bs : Fin k → Fin N) (hb : ∀ i, hm (bs i) = i)
-    {O O' : Set ℂ} {φ φ' : Fin (k + 1) → ℂ → ℂ} {P P' : ℂ → ℂ} {u v : Fin N → ℂ} {a a' : Fin k →
-    ℂ} {χ₀ χ₀' : ℂ ≃ₜ ℂ} {χ χ' : Fin k → ℂ ≃ₜ ℂ}
-    {F : ℂ ≃ₜ ℂ} {T : ℂ → ℂ} {o s : ℂ} {ω ω' : ℝ → ℂ} {τ τ' : Fin N → ℝ → ℂ} (h : Cv B (range a)ᶜ
-        p) (h' : Cv B' (range a')ᶜ p') (hT : Lft B B' p p' F T) (hsB : s ∈ B) (hso : p s = o)
-    (hr : 1 < r) (C : Cts r O φ a χ₀ χ) (C' : Cts r O' φ' a' χ₀' χ') (hP : Univ O P)
-        (hP' : Univ O' P') (hb0 : P 0 = φ 0 1) (hb0' : P' 0 = φ' 0 1)
-    (hF : QcH F) (hFa : ∀ i, F (a i) = a' i) (hout : ∀ z, ‖χ₀ o‖ ≤ ‖χ₀ z‖ → 1 / r < ‖χ₀' (F z)‖)
-        (hω : Pth {z | 1 / r < ‖χ₀ z‖} o (φ 0 1) ω) (hω' : Pth {z | 1 / r < ‖χ₀' z‖} (F o)
-        (φ' 0 1) ω')
-    (hτ : ∀ m, Pth O (φ 0 1) (φ (hm m).succ 1) (τ m) ∧ Pth O' (φ' 0 1) (φ' (hm m).succ 1) (τ' m))
-        (hu : ∀ m, En (ball 0 1) P (τ m) 0 (u m) ∧ En (ball 0 1) P' (τ' m) 0 (v m))
-    (hbase : ∀ i, ∃ (α α' : ℝ → ℂ) (x e x' e' : ℂ), En B p (cat ω (τ (bs i))) s e ∧ En B p α x e ∧
-        En B' p' (cat ω' (τ' (bs i))) (T s) e' ∧ En B' p' α' x' e' ∧ T x = x' ∧ Lnd (range a')ᶜ (F
-        ∘ cat α (rad (χ i))) (cat α' (rad (χ' i))))
-    (hloop : ∀ m, ∃ z e z' e' : ℂ, En B p (cat ω (τ m)) s e ∧ En B p (cat ω (τ (bs (hm m))))
-        z e ∧ En B' p' (cat ω' (τ' m)) (T s) e' ∧ En B' p' (cat ω' (τ' (bs (hm m)))) z' e' ∧ T z =
-        z') :
-    ∃ H K, Gehr.MQc O H K ∧ Mp2 r O O' φ φ' P P' u v H := by
+theorem pcEx2 {k N : ℕ} (hm : Fin N → Fin k) (bs : Fin k → Fin N) (hb : ∀ i, hm (bs i) = i) {O O'
+    : Set ℂ} {φ φ' : Fin (k + 1) → ℂ → ℂ} {P P' : ℂ → ℂ} {u v : Fin N → ℂ} {a a' : Fin k → ℂ} {χ₀
+    χ₀' : ℂ ≃ₜ ℂ} {χ χ' : Fin k → ℂ ≃ₜ ℂ} {F : ℂ ≃ₜ ℂ} {T : ℂ → ℂ} {o s : ℂ} {ω ω' : ℝ → ℂ} {τ τ'
+    : Fin N → ℝ → ℂ} (h : Cv B (range a)ᶜ p) (h' : Cv B' (range a')ᶜ p') (hT : Lft B B' p p' F T)
+    (hsB : s ∈ B) (hso : p s = o) (hr : 1 < r) (C : Cts r O φ a χ₀ χ) (C' : Cts r O' φ' a' χ₀' χ')
+    (hP : Univ O P) (hP' : Univ O' P') (hb0 : P 0 = φ 0 1) (hb0' : P' 0 = φ' 0 1) (hF : QcH F)
+    (hFa : ∀ i, F (a i) = a' i) (hout : ∀ z, ‖χ₀ o‖ ≤ ‖χ₀ z‖ → 1 / r < ‖χ₀' (F z)‖) (hω : Pth {z |
+    1 / r < ‖χ₀ z‖} o (φ 0 1) ω) (hω' : Pth {z | 1 / r < ‖χ₀' z‖} (F o) (φ' 0 1) ω') (hτ : ∀ m,
+    Pth O (φ 0 1) (φ (hm m).succ 1) (τ m) ∧ Pth O' (φ' 0 1) (φ' (hm m).succ 1) (τ' m)) (hu : ∀ m,
+    En (ball 0 1) P (τ m) 0 (u m) ∧ En (ball 0 1) P' (τ' m) 0 (v m)) (hbase : ∀ i, ∃ (α α' : ℝ →
+    ℂ) (x e x' e' : ℂ), En B p (cat ω (τ (bs i))) s e ∧ En B p α x e ∧ En B' p' (cat ω' (τ' (bs
+    i))) (T s) e' ∧ En B' p' α' x' e' ∧ T x = x' ∧ Lnd (range a')ᶜ (F ∘ cat α (rad (χ i))) (cat α'
+    (rad (χ' i)))) (hloop : ∀ m, ∃ z e z' e' : ℂ, En B p (cat ω (τ m)) s e ∧ En B p (cat ω (τ (bs
+    (hm m)))) z e ∧ En B' p' (cat ω' (τ' m)) (T s) e' ∧ En B' p' (cat ω' (τ' (bs (hm m)))) z' e' ∧
+    T z = z') : ∃ H K, Gehr.MQc O H K ∧ Mp2 r O O' φ φ' P P' u v H := by
   have r0 : 0 < r := by linarith
   have ir : 0 < 1 / r := by positivity
   have ir1 : 1 / r < 1 := by rw [div_lt_one r0]; exact hr
@@ -241,9 +237,8 @@ theorem pcEx2 {k N : ℕ} (hm : Fin N → Fin k) (bs : Fin k → Fin N) (hb : �
     · intro hy
       exact ⟨H.symm y, (HO _).1 (by rwa [Homeomorph.apply_symm_apply]), H.apply_symm_apply y⟩
   · obtain ⟨⟨l, A1, l0, l1⟩, l', A2, l0', l1'⟩ := hu i
-    obtain ⟨κ, k1, k2, k3, k4⟩ := lnd_of h' ((c1 i).map m2) (c1' i)
-      (by rw [Function.comp_apply, c2, c2', ← hE₀0, ← hE₀0', m0 0 (by simp)])
-      (by rw [Function.comp_apply, mk i])
+    obtain ⟨κ, k1, k2, k3, k4⟩ := lnd_of h' ((c1 i).map m2) (c1' i) (by rw [Function.comp_apply,
+      c2, c2', ← hE₀0, ← hE₀0', m0 0 (by simp)]) (by rw [Function.comp_apply, mk i])
     have e0 : (H ∘ τ i) 0 = φ' 0 1 := by rw [Function.comp_apply, (hτ i).1.2.2.1, col1]
     have e1 : (H ∘ τ i) 1 = φ' (hm i).succ 1 := by rw [Function.comp_apply, (hτ i).1.2.2.2, col1]
     have := sq_ends V' hO' hOX' s1 s3 (fun t ht z hz => (cts_mem C' hr).2 ⟨s2 t ht z (hOX' hz),

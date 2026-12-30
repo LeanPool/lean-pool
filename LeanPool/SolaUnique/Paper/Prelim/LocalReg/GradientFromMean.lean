@@ -106,20 +106,15 @@ private theorem cutoff_energy_bound {n : ℕ} {B S : Set (Fin n → ℝ)}
 
 /-- `lem:local-reg#gradient-from-mean`:
 `r (⨍_{B_{r/2}} |Dh|^p)^{1/p} ≤ c ⨍_{B_r} |h - h₀|` for a weak solution `h` on `B_r ⊂ Q`. -/
-theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n)
-    (ν Λ : ℝ) :
-    ∃ c : ℝ, 1 ≤ c ∧
-      ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ)) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
-        (hb : SatisfiesCenteredStructure Q p hp hpn ν Λ b),
-        ∀ (x₀ : Fin n → ℝ) (r : ℝ) (_hr : 0 < r)
-          (hBQ : (euclidBall x₀ r : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)))
-          (h : (Fin n → ℝ) → ℝ) (Dh : (Fin n → ℝ) → (Fin n → ℝ)),
-          MemSobolev (euclidBall x₀ r) p (by linarith) h Dh →
-          IsLocalWeakSolution (euclidBall x₀ r) p hp hpn b
-            (IsCenteredField.mono hBQ ⟨ν, Λ, hb⟩) h .eq →
-          ∀ h₀ : ℝ,
-            r * (⨍ z in (euclidBall x₀ (r / 2) : Set (Fin n → ℝ)), len (Dh z) ^ p) ^ (1 / p) ≤
-              c * ⨍ z in (euclidBall x₀ r : Set (Fin n → ℝ)), |h z - h₀| := by
+theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν Λ : ℝ) : ∃
+    c : ℝ, 1 ≤ c ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (hb : SatisfiesCenteredStructure Q p hp hpn ν Λ b), ∀ (x₀ : Fin n → ℝ) (r : ℝ) (_hr : 0 < r)
+    (hBQ : (euclidBall x₀ r : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ))) (h : (Fin n → ℝ) → ℝ)
+    (Dh : (Fin n → ℝ) → (Fin n → ℝ)), MemSobolev (euclidBall x₀ r) p (by linarith) h Dh →
+    IsLocalWeakSolution (euclidBall x₀ r) p hp hpn b (IsCenteredField.mono hBQ ⟨ν, Λ, hb⟩) h .eq →
+    ∀ h₀ : ℝ, r * (⨍ z in (euclidBall x₀ (r / 2) : Set (Fin n → ℝ)), len (Dh z) ^ p) ^ (1 / p) ≤ c
+    * ⨍ z in (euclidBall x₀ r : Set (Fin n → ℝ)), |h z - h₀| := by
   by_cases hdata : 0 < ν ∧ 1 ≤ Λ / ν
   · have hp0 : 0 < p := by linarith
     have hp1 : 1 ≤ p := by linarith
@@ -141,32 +136,28 @@ theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn :
     obtain ⟨G, hsub, hsup⟩ := solution_signs hΛ hS hw
     let v : (Fin n → ℝ) → ℝ := fun y => h y - h₀
     have hsubpos : Positive.IsSubsolution B p b v G :=
-      ⟨hsub.1, by simpa only [v, sub_eq_add_neg] using add_const_locJet hsub.2.1 (-h₀),
-        hsub.2.2⟩
+      ⟨hsub.1, by simpa only [v, sub_eq_add_neg] using add_const_locJet hsub.2.1 (-h₀), hsub.2.2⟩
     have hsubneg : Positive.IsSubsolution B p (conjugateField b) (fun y => -v y) (fun y => -G y) :=
       isSubsolution_reflect (by simpa only [v, sub_eq_add_neg] using
         isSupersolution_add_const hsup (-h₀))
     have hSneg : Positive.StructureOn B p ν (Λ / ν * ν) (conjugateField b) :=
       structureOn_reflect hS
-    have hDh : MemSobolevLoc B p hp1 h Dh :=
-      ⟨fun V _ hV => hh.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
-       fun V _ hV => hh.2.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
-       hh.2.2⟩
+    have hDh : MemSobolevLoc B p hp1 h Dh := ⟨fun V _ hV => hh.1.mono_measure
+      (Measure.restrict_mono (subset_closure.trans hV) le_rfl), fun V _ hV => hh.2.1.mono_measure
+      (Measure.restrict_mono (subset_closure.trans hV) le_rfl), hh.2.2⟩
     have hGD : G =ᵐ[μ] Dh := weakGradient_ae_eq_of_memLpLoc hsub.2.1 hDh
     have hG : MemLp G (ENNReal.ofReal p) μ := hh.2.1.ae_eq hGD.symm
-    have : IsFiniteMeasure μ := isFiniteMeasure_restrict.2
-      (volume_euclidBall_ne_top x r)
+    have : IsFiniteMeasure μ := isFiniteMeasure_restrict.2 (volume_euclidBall_ne_top x r)
     have hv : MemLp v (ENNReal.ofReal p) μ := hh.1.sub (memLp_const h₀)
     let M : ℝ := ⨍ y in (B : Set (Fin n → ℝ)), |v y|
     have hM : 0 ≤ M := average_nonneg (fun _ => abs_nonneg _)
     have habs : IntegrableOn (fun y => |v y|) (B : Set (Fin n → ℝ)) :=
       (hv.integrable (by simpa using ENNReal.ofReal_le_ofReal hp1)).abs
     -- Every ball of radius r/16 centered in the closed 3r/4 ball has its double inside B.
-    have bound (b' : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
-        (w : (Fin n → ℝ) → ℝ) (G' : (Fin n → ℝ) → (Fin n → ℝ))
-        (hS' : Positive.StructureOn B p ν (Λ / ν * ν) b')
-        (hw' : Positive.IsSubsolution B p b' w G') (hwabs : ∀ y, max (w y) 0 ≤ |v y|) :
-        ∀ᵐ y ∂volume.restrict (S : Set (Fin n → ℝ)), w y ≤ L * M := by
+    have bound (b' : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (w : (Fin n → ℝ) → ℝ)
+        (G' : (Fin n → ℝ) → (Fin n → ℝ)) (hS' : Positive.StructureOn B p ν (Λ / ν * ν) b')
+        (hw' : Positive.IsSubsolution B p b' w G') (hwabs : ∀ y, max (w y) 0 ≤ |v y|) : ∀ᵐ y
+        ∂volume.restrict (S : Set (Fin n → ℝ)), w y ≤ L * M := by
       apply ae_le_on_inner_ball x hr
       intro z hz
       have hclosed : {y | len (y - z) ≤ 2 * (r / 16)} ⊆ (B : Set (Fin n → ℝ)) := by
@@ -197,8 +188,7 @@ theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn :
       hcut x (r / 2) (5 * r / 8) (by positivity) (by linarith)
     have hηS : tsupport η ⊆ (S : Set (Fin n → ℝ)) :=
       fun y hy => show len (y - x) < 3 * r / 4 from lt_of_le_of_lt (hηsupp hy) (by linarith)
-    have hηB : tsupport η ⊆ (B : Set (Fin n → ℝ)) :=
-      hηS.trans (euclidBall_mono x (by linarith))
+    have hηB : tsupport η ⊆ (B : Set (Fin n → ℝ)) := hηS.trans (euclidBall_mono x (by linarith))
     let Dη : (Fin n → ℝ) → (Fin n → ℝ) := fun y i => fderiv ℝ η y (Pi.single i 1)
     let J : ℝ := 8 * N / r
     have hJ : 0 ≤ J := by dsimp [J]; positivity
@@ -208,8 +198,7 @@ theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn :
       exact (hηD y).trans_eq he
     have hDzero : ∀ y ∉ (S : Set (Fin n → ℝ)), Dη y = 0 := by
       intro y hy
-      have hy' : y ∉ tsupport (fderiv ℝ η) :=
-        fun hmem => hy (hηS (tsupport_fderiv_subset ℝ hmem))
+      have hy' : y ∉ tsupport (fderiv ℝ η) := fun hmem => hy (hηS (tsupport_fderiv_subset ℝ hmem))
       funext i
       simp [Dη, image_eq_zero_of_notMem_tsupport hy']
     have hpenn : ENNReal.ofReal p ≠ 0 := (ENNReal.ofReal_pos.2 hp0).ne'
@@ -223,9 +212,8 @@ theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn :
     have rhs (w : (Fin n → ℝ) → ℝ)
         (hwbd : ∀ᵐ y ∂volume.restrict (S : Set (Fin n → ℝ)), w y ≤ L * M) :
         (∫ y in (B : Set (Fin n → ℝ)), max (w y - 0) 0 ^ p * len (Dη y) ^ p) ≤ E := by
-      simpa only [sub_zero, E] using
-        cutoff_energy_bound hp0 hbound0 hJ S.isOpen.measurableSet hwbd hDle hDzero
-          (volume_euclidBall_ne_top x r)
+      simpa only [sub_zero, E] using cutoff_energy_bound hp0 hbound0 hJ S.isOpen.measurableSet
+        hwbd hDle hDzero (volume_euclidBall_ne_top x r)
     have hEpos := (henergy B b ν hdata.1 hS v G hsubpos 0 η hη hηc hηB hη0).trans
       (mul_le_mul_of_nonneg_left (rhs v hvpos) hA.le)
     have hEneg := (henergy B (conjugateField b) ν hdata.1 hSneg _ _ hsubneg 0 η hη hηc hηB
@@ -265,17 +253,15 @@ theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn :
       rcases lt_trichotomy 0 (v y) with hpos | hzero | hneg
       · simp [Gpos, Gneg, hpos, not_lt.2 hpos.le, len_zero, Real.zero_rpow hp0.ne']
       · simp [Gpos, Gneg, ← hzero, hy hzero.symm, len_zero, Real.zero_rpow hp0.ne']
-      · simp [Gpos, Gneg, not_lt.2 hneg.le, hneg, len_zero, len_neg,
-          Real.zero_rpow hp0.ne']
+      · simp [Gpos, Gneg, not_lt.2 hneg.le, hneg, len_zero, len_neg, Real.zero_rpow hp0.ne']
     have hiG : Integrable (fun y => η y ^ p * len (G y) ^ p) μ :=
       (hipos.add hineg).congr hsplit.symm
     have hTB : (T : Set (Fin n → ℝ)) ⊆ B := euclidBall_mono x (by linarith)
     have hleft : (∫ y in (T : Set (Fin n → ℝ)), len (Dh y) ^ p) ≤ 2 * A * E := by
       calc
-        (∫ y in (T : Set (Fin n → ℝ)), len (Dh y) ^ p) =
-            ∫ y in (T : Set (Fin n → ℝ)), len (G y) ^ p :=
-          integral_congr_ae ((ae_restrict_of_ae_restrict_of_subset hTB hGD).mono
-            fun y hy => by simp only [hy])
+        (∫ y in (T : Set (Fin n → ℝ)), len (Dh y) ^ p) = ∫ y in (T : Set (Fin n → ℝ)), len (G y) ^
+          p := integral_congr_ae
+          ((ae_restrict_of_ae_restrict_of_subset hTB hGD).mono fun y hy => by simp only [hy])
         _ = ∫ y in (T : Set (Fin n → ℝ)), η y ^ p * len (G y) ^ p := by
           apply setIntegral_congr_fun T.isOpen.measurableSet
           intro y hy
@@ -294,9 +280,8 @@ theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn :
         ← mul_assoc, ← mul_pow]
       congr 2
       ring
-    have hTpos : 0 < volume.real (T : Set (Fin n → ℝ)) :=
-      ENNReal.toReal_pos (volume_euclidBall_ne_zero x (half_pos hr))
-        (volume_euclidBall_ne_top x (r / 2))
+    have hTpos : 0 < volume.real (T : Set (Fin n → ℝ)) := ENNReal.toReal_pos
+      (volume_euclidBall_ne_zero x (half_pos hr)) (volume_euclidBall_ne_top x (r / 2))
     let U : ℝ := ⨍ y in (T : Set (Fin n → ℝ)), len (Dh y) ^ p
     have hU : 0 ≤ U := average_nonneg (fun _ => Real.rpow_nonneg (len_nonneg _) _)
     have havg : U ≤ P * ((L * M) * J) ^ p := by

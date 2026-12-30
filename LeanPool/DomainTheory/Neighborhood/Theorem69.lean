@@ -156,11 +156,11 @@ variable (T : Endofunctor DomainObj) (D E : DomainObj)
 
 /-- The strict composite `g ↦ k ∘ g ∘ j : (T(D) →⊥ T(E)) → (D →⊥ E)`. -/
 def homOpComp (g : StrictMap (T.obj D).sys (T.obj E).sys) : StrictMap D.sys E.sys :=
-  ⟨k.comp (g.1.comp j), isStrict_comp hk (isStrict_comp g.2 hj)⟩
+  ⟨k.comp (g.val.comp j), isStrict_comp hk (isStrict_comp g.property hj)⟩
 
 theorem homOpComp_mono {g g' : StrictMap (T.obj D).sys (T.obj E).sys} (hgg : g ≤ g') :
     homOpComp T D E j k hj hk g ≤ homOpComp T D E j k hj hk g' := by
-  change k.comp (g.1.comp j) ≤ k.comp (g'.1.comp j)
+  change k.comp (g.val.comp j) ≤ k.comp (g'.val.comp j)
   exact comp_mono_gen le_rfl (comp_mono_gen (Subtype.coe_le_coe.mpr hgg) le_rfl)
 
 /-- **The operator `λg. k ∘ g ∘ j`** as an approximable map between the strict
@@ -196,7 +196,7 @@ theorem homOp_apply_filter (g : StrictMap (T.obj D).sys (T.obj E).sys) :
       = toStrictFilter (homOpComp T D E j k hj hk g) := by
   have key : ∀ X Z,
       ((homOp T D E j k hj hk).toElementMap (toStrictFilter g)).mem (sstep X Z)
-        ↔ (homOpComp T D E j k hj hk g).1.rel X Z := by
+        ↔ (homOpComp T D E j k hj hk g).val.rel X Z := by
     intro X Z
     constructor
     · rintro ⟨N, hgN, hrel⟩
@@ -257,7 +257,7 @@ theorem nonempty_algHom_of_continuousOnMaps
   set x := Op.fixElement with hx
   set h := toStrictMap x with hh
   let Tg : StrictMap (T.obj D).sys (T.obj B.carrier).sys :=
-    ⟨T.map (X := D) (Y := B.carrier) h.1, hT.isStrict_map (D := D) (E := B.carrier) h⟩
+    ⟨T.map (X := D) (Y := B.carrier) h.val, hT.isStrict_map (D := D) (E := B.carrier) h⟩
   have hfix : Op.toElementMap x = x := toElementMap_fixElement Op
   have hxh : toStrictFilter h = x := toStrictFilter_toStrictMap x
   -- `Φ` sends `h` to the filter of `T(h)`.
@@ -275,11 +275,11 @@ theorem nonempty_algHom_of_continuousOnMaps
     have h2 := congrArg toStrictMap hcompeq
     rwa [toStrictMap_toStrictFilter, toStrictMap_toStrictFilter] at h2
   -- the fixed-point equation `h = k ∘ T(h) ∘ j`.
-  have hcore : B.str.comp ((T.map (X := D) (Y := B.carrier) h.1).comp iso.inv) = h.1 :=
+  have hcore : B.str.comp ((T.map (X := D) (Y := B.carrier) h.val).comp iso.inv) = h.val :=
     congrArg Subtype.val hh'
   -- rearrange to the homomorphism square `h ∘ i = k ∘ T(h)`.
-  refine ⟨⟨{ hom := h.1, comm := ?_ }, h.2⟩⟩
-  change h.1.comp iso.hom = B.str.comp (T.map (X := D) (Y := B.carrier) h.1)
+  refine ⟨⟨{ hom := h.val, comm := ?_ }, h.property⟩⟩
+  change h.val.comp iso.hom = B.str.comp (T.map (X := D) (Y := B.carrier) h.val)
   conv_lhs => rw [← hcore]
   rw [comp_assoc, comp_assoc, hji, comp_idMap]
 

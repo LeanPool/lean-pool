@@ -255,37 +255,28 @@ private theorem inverse_and_relative_defect_le {R : ℝ} (h : |R - 1| ≤ 1 / 2)
 /-- On the profile good set, the square root of the future energy of the residual profile
 (smoothed endpoint profile minus the simple random walk kernel minus the common correction) is
 integrable, and its integral is at most `2 (√(|C₁||C₀|)/(1 − θ) + √(|C₁||Ccommon|)) / (K − s)`. -/
-theorem profileResidual_integral_sqrt_le_of
-    (β : ℝ) (t : ℕ → ℕ) (N r s K : ℕ) (ht : Monotone t)
+theorem profileResidual_integral_sqrt_le_of (β : ℝ) (t : ℕ → ℕ) (N r s K : ℕ) (ht : Monotone t)
     (hr : 1 ≤ r) (hrs : r ≤ s) (hsK : s + 2 ≤ K) (hts : t s ≤ N)
     (θ C₀ C₁ Ccommon : ℝ) (hθ0 : 0 < θ) (hθ1 : θ < 1)
-    (hRatio : ∀ u : ℕ, r < u → u ≤ s →
-      ∫ ω in blockGoodSet β t r (u - 1),
-        (blockRatio β t r (u - 1) ω - 1) ^ 2 ∂disorderLaw ≤
-          C₁ / ((K : ℝ) - (u - 1)))
-    (hOpen : ∀ u : ℕ, r ≤ u → u ≤ s →
-      ∫ ω in blockGoodSet β t u s,
+    (hRatio : ∀ u : ℕ, r < u → u ≤ s → ∫ ω in blockGoodSet β t r (u - 1),
+        (blockRatio β t r (u - 1) ω - 1) ^ 2 ∂disorderLaw ≤ C₁ / ((K : ℝ) - (u - 1)))
+    (hOpen : ∀ u : ℕ, r ≤ u → u ≤ s → ∫ ω in blockGoodSet β t u s,
         futureEnergy β (t s) N (openCorrector β t u s ω) ∂disorderLaw ≤
           C₀ * θ ^ (2 * (s - u)) / ((K : ℝ) - u))
-    (hTotalRatio :
-      ∫ ω in blockGoodSet β t r s,
+    (hTotalRatio : ∫ ω in blockGoodSet β t r s,
         (blockRatio β t r s ω - 1) ^ 2 ∂disorderLaw ≤ C₁ / ((K : ℝ) - s))
-    (hCommonInt : IntegrableOn
-      (fun ω => futureEnergy β (t s) N (commonCorrection β t r s ω))
+    (hCommonInt : IntegrableOn (fun ω => futureEnergy β (t s) N (commonCorrection β t r s ω))
       (blockGoodSet β t r s) disorderLaw)
-    (hCommon :
-      ∫ ω in blockGoodSet β t r s,
+    (hCommon : ∫ ω in blockGoodSet β t r s,
         futureEnergy β (t s) N (commonCorrection β t r s ω) ∂disorderLaw ≤
           Ccommon / ((K : ℝ) - s)) :
     IntegrableOn (fun ω => Real.sqrt (futureEnergy β (t s) N (fun y =>
         smoothedEndpointDist β (t (r - 1)) (t s) 0 ω y - srwKernel (t s) y -
           commonCorrection β t r s ω y))) (profileGoodSet β t r s) disorderLaw ∧
-    ∫ ω in profileGoodSet β t r s,
-      Real.sqrt (futureEnergy β (t s) N (fun y =>
+    ∫ ω in profileGoodSet β t r s, Real.sqrt (futureEnergy β (t s) N (fun y =>
         smoothedEndpointDist β (t (r - 1)) (t s) 0 ω y - srwKernel (t s) y -
           commonCorrection β t r s ω y)) ∂disorderLaw ≤
-      2 * (Real.sqrt (|C₁| * |C₀|) / (1 - θ) +
-        Real.sqrt (|C₁| * |Ccommon|)) / ((K : ℝ) - s) := by
+      2 * (Real.sqrt (|C₁| * |C₀|) / (1 - θ) + Real.sqrt (|C₁| * |Ccommon|)) / ((K : ℝ) - s) := by
   classical
   let G := blockGoodSet β t r s
   let PG := profileGoodSet β t r s
@@ -324,10 +315,8 @@ theorem profileResidual_integral_sqrt_le_of
     exact hω.1
   have hRgood (ω : Disorder) (hω : ω ∈ PG) : |R ω - 1| ≤ 1 / 2 := by
     simpa [PG, profileGoodSet, R] using hω.2
-  have hCcommonMeasPast :=
-    measurable_commonCorrection_futureEnergy β t N r s ht hr hrs hts
-  have hCcommonMeas : Measurable Ecommon :=
-    hCcommonMeasPast.mono (by
+  have hCcommonMeasPast := measurable_commonCorrection_futureEnergy β t N r s ht hr hrs hts
+  have hCcommonMeas : Measurable Ecommon := hCcommonMeasPast.mono (by
       rw [← Gaussian.disorderBlock_zero (t s)]
       exact Gaussian.disorderBlock_le 0 (t s)) le_rfl
   have hDeltaSqInt : IntegrableOn (fun ω => |R ω - 1| ^ 2) G disorderLaw := by
@@ -337,8 +326,7 @@ theorem profileResidual_integral_sqrt_le_of
       (fun ω => futureEnergy_nonneg β (t s) N (Cprof ω)) hDeltaSqInt hCommonInt
       (by simpa only [sq_abs] using hTotalRatio) hCommon
   obtain ⟨hsumSupport, hsumMeas, hArootInt, hArootBound⟩ :=
-    weighted_approximation_root_energy_le β t N r s K ht hr hsK hts
-      θ C₀ C₁ hθ0 hθ1 hRatio hOpen
+    weighted_approximation_root_energy_le β t N r s K ht hr hsK hts θ C₀ C₁ hθ0 hθ1 hRatio hOpen
   change ∀ ω y, y ∉ S → Aprof ω y = 0 at hsumSupport
   have hcommonSupport (ω : Disorder) (y : Site) (hy : y ∉ S) : Cprof ω y = 0 := by
     dsimp [Cprof, commonCorrection]
@@ -353,8 +341,7 @@ theorem profileResidual_integral_sqrt_le_of
     funext y
     dsimp [P, Q, R, Cprof, Aprof, η]
     exact smoothedEndpointDist_sub_commonCorrection_eq β ht hr hrs ω y
-  have hQdecomp (ω : Disorder) : Q ω =
-      (R ω)⁻¹ • Aprof ω + ((1 - R ω) / R ω) • Cprof ω := by
+  have hQdecomp (ω : Disorder) : Q ω = (R ω)⁻¹ • Aprof ω + ((1 - R ω) / R ω) • Cprof ω := by
     funext y
     simp [Q]
   have hQsupport (ω : Disorder) (y : Site) (hy : y ∉ S) : Q ω y = 0 := by
@@ -364,10 +351,8 @@ theorem profileResidual_integral_sqrt_le_of
   have hQcoord (y : Site) : Measurable[disorderPast (t s)] (Q · y) := by
     have hRpast : Measurable[disorderPast (t s)] R := by
       rw [← Gaussian.disorderBlock_zero (t s)]
-      exact hRatioMeasBlock.mono
-        (Gaussian.disorderBlock_mono (Nat.zero_le _) le_rfl) le_rfl
-    exact (hRpast.inv.mul (hsumMeas y)).add
-      (((measurable_const.sub hRpast).div hRpast).mul
+      exact hRatioMeasBlock.mono (Gaussian.disorderBlock_mono (Nat.zero_le _) le_rfl) le_rfl
+    exact (hRpast.inv.mul (hsumMeas y)).add (((measurable_const.sub hRpast).div hRpast).mul
         (measurable_commonCorrection_coordinate β t r s ht hr hrs y))
   have hQenergy : Measurable (fun ω => futureEnergy β (t s) N (Q ω)) :=
     (measurable_futureEnergy β hts Q S hQsupport hQcoord).mono (by
@@ -384,44 +369,35 @@ theorem profileResidual_integral_sqrt_le_of
       futureEnergy β (t s) N ((R ω)⁻¹ • Aprof ω) = (R ω)⁻¹ ^ 2 * Eapprox ω := by
     simpa [Eapprox] using futureEnergy_smul β (t s) N ((R ω)⁻¹) (Aprof ω) S
       (fun y hy => hsumSupport ω y hy)
-  have hscaleC (ω : Disorder) :
-      futureEnergy β (t s) N (((1 - R ω) / R ω) • Cprof ω) =
+  have hscaleC (ω : Disorder) : futureEnergy β (t s) N (((1 - R ω) / R ω) • Cprof ω) =
         ((1 - R ω) / R ω) ^ 2 * Ecommon ω := by
     simpa [Ecommon] using futureEnergy_smul β (t s) N ((1 - R ω) / R ω)
       (Cprof ω) S (fun y hy => hcommonSupport ω y hy)
-  have hrootQ (ω : Disorder) :
-      Real.sqrt (futureEnergy β (t s) N (Q ω)) ≤
+  have hrootQ (ω : Disorder) : Real.sqrt (futureEnergy β (t s) N (Q ω)) ≤
         |(R ω)⁻¹| * Real.sqrt (Eapprox ω) +
           |(1 - R ω) / R ω| * Real.sqrt (Ecommon ω) := by
     rw [hQdecomp ω]
     calc
       _ ≤ Real.sqrt (futureEnergy β (t s) N ((R ω)⁻¹ • Aprof ω)) +
           Real.sqrt (futureEnergy β (t s) N (((1 - R ω) / R ω) • Cprof ω)) :=
-        sqrt_futureEnergy_add_le β (t s) N _ _ S
-          (fun y hy => by simp [hsumSupport ω y hy])
+        sqrt_futureEnergy_add_le β (t s) N _ _ S (fun y hy => by simp [hsumSupport ω y hy])
           (fun y hy => by simp [hcommonSupport ω y hy])
       _ = |(R ω)⁻¹| * Real.sqrt (Eapprox ω) +
           |(1 - R ω) / R ω| * Real.sqrt (Ecommon ω) := by
         rw [hscaleA, hscaleC, Real.sqrt_mul (sq_nonneg ((R ω)⁻¹)),
-          Real.sqrt_sq_eq_abs, Real.sqrt_mul (sq_nonneg ((1 - R ω) / R ω)),
-          Real.sqrt_sq_eq_abs]
-  have hrootPBound (ω : Disorder) (hω : ω ∈ PG) :
-      Real.sqrt (futureEnergy β (t s) N (P ω)) ≤
-        2 * Real.sqrt (Eapprox ω) +
-          2 * (|R ω - 1| * Real.sqrt (Ecommon ω)) := by
+          Real.sqrt_sq_eq_abs, Real.sqrt_mul (sq_nonneg ((1 - R ω) / R ω)), Real.sqrt_sq_eq_abs]
+  have hrootPBound (ω : Disorder) (hω : ω ∈ PG) : Real.sqrt (futureEnergy β (t s) N (P ω)) ≤
+        2 * Real.sqrt (Eapprox ω) + 2 * (|R ω - 1| * Real.sqrt (Ecommon ω)) := by
     have hApos : 0 ≤ Real.sqrt (Eapprox ω) := Real.sqrt_nonneg _
     have hCpos : 0 ≤ Real.sqrt (Ecommon ω) := Real.sqrt_nonneg _
     calc
       _ = Real.sqrt (futureEnergy β (t s) N (Q ω)) := by rw [hPprofile ω]
       _ ≤ |(R ω)⁻¹| * Real.sqrt (Eapprox ω) +
           |(1 - R ω) / R ω| * Real.sqrt (Ecommon ω) := hrootQ ω
-      _ ≤ 2 * Real.sqrt (Eapprox ω) +
-          (2 * |R ω - 1|) * Real.sqrt (Ecommon ω) :=
-        add_le_add
+      _ ≤ 2 * Real.sqrt (Eapprox ω) + (2 * |R ω - 1|) * Real.sqrt (Ecommon ω) := add_le_add
           (mul_le_mul_of_nonneg_right (inverse_and_relative_defect_le (hRgood ω hω)).1 hApos)
           (mul_le_mul_of_nonneg_right (inverse_and_relative_defect_le (hRgood ω hω)).2 hCpos)
-      _ = 2 * Real.sqrt (Eapprox ω) +
-          2 * (|R ω - 1| * Real.sqrt (Ecommon ω)) := by ring
+      _ = 2 * Real.sqrt (Eapprox ω) + 2 * (|R ω - 1| * Real.sqrt (Ecommon ω)) := by ring
   have hArootPG : IntegrableOn (fun ω => Real.sqrt (Eapprox ω)) PG disorderLaw :=
     hArootInt.mono_set hPGsubset
   have hCauchyPG : IntegrableOn (fun ω => |R ω - 1| * Real.sqrt (Ecommon ω))
@@ -438,27 +414,23 @@ theorem profileResidual_integral_sqrt_le_of
       positivity
     simpa [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _),
       abs_of_nonneg hRhsNonneg] using hrootPBound ω hω
-  have hProotIntegralBound :
-      ∫ ω in PG, Real.sqrt (futureEnergy β (t s) N (P ω)) ∂disorderLaw ≤
+  have hProotIntegralBound : ∫ ω in PG, Real.sqrt (futureEnergy β (t s) N (P ω)) ∂disorderLaw ≤
         2 * (∫ ω in PG, Real.sqrt (Eapprox ω) ∂disorderLaw) +
           2 * (∫ ω in PG, |R ω - 1| * Real.sqrt (Ecommon ω) ∂disorderLaw) := by
     calc
-      _ ≤ ∫ ω in PG,
-          2 * Real.sqrt (Eapprox ω) + 2 * (|R ω - 1| * Real.sqrt (Ecommon ω))
+      _ ≤ ∫ ω in PG, 2 * Real.sqrt (Eapprox ω) + 2 * (|R ω - 1| * Real.sqrt (Ecommon ω))
           ∂disorderLaw := integral_mono_ae hProotInt hRhsInt (by
             filter_upwards [ae_restrict_mem hPGmeas] with ω hω
             exact hrootPBound ω hω)
       _ = _ := by
         rw [integral_add (hArootPG.const_mul 2) (hCauchyPG.const_mul 2),
           integral_const_mul, integral_const_mul]
-  have hArootSubset :
-      ∫ ω in PG, Real.sqrt (Eapprox ω) ∂disorderLaw ≤
+  have hArootSubset : ∫ ω in PG, Real.sqrt (Eapprox ω) ∂disorderLaw ≤
         ∫ ω in G, Real.sqrt (Eapprox ω) ∂disorderLaw :=
     setIntegral_mono_set hArootInt
       (Filter.Eventually.of_forall fun ω => Real.sqrt_nonneg (Eapprox ω))
       (Filter.Eventually.of_forall fun ω hω => hPGsubset hω)
-  have hCauchySubset :
-      ∫ ω in PG, |R ω - 1| * Real.sqrt (Ecommon ω) ∂disorderLaw ≤
+  have hCauchySubset : ∫ ω in PG, |R ω - 1| * Real.sqrt (Ecommon ω) ∂disorderLaw ≤
         ∫ ω in G, |R ω - 1| * Real.sqrt (Ecommon ω) ∂disorderLaw :=
     setIntegral_mono_set hCauchyInt
       (Filter.Eventually.of_forall fun ω => mul_nonneg (abs_nonneg _) (Real.sqrt_nonneg _))
@@ -472,8 +444,7 @@ theorem profileResidual_integral_sqrt_le_of
           2 * (∫ ω in G, |R ω - 1| * Real.sqrt (Ecommon ω) ∂disorderLaw) :=
       add_le_add (mul_le_mul_of_nonneg_left hArootSubset (by norm_num))
         (mul_le_mul_of_nonneg_left hCauchySubset (by norm_num))
-    _ ≤ 2 * (Real.sqrt (|C₁| * |C₀|) / ((1 - θ) * L)) +
-          2 * (Real.sqrt (|C₁| * |Ccommon|) / L) :=
+    _ ≤ 2 * (Real.sqrt (|C₁| * |C₀|) / ((1 - θ) * L)) + 2 * (Real.sqrt (|C₁| * |Ccommon|) / L) :=
       add_le_add (mul_le_mul_of_nonneg_left hArootBound (by norm_num))
         (mul_le_mul_of_nonneg_left hCauchyBound (by norm_num))
     _ = 2 * (Real.sqrt (|C₁| * |C₀|) / (1 - θ) +
@@ -566,23 +537,15 @@ private theorem prefix_ratio_second_moment_le
         linarith
       _ = D := by simp [D]; ring
 
-private theorem weightedOpenCorrectorTerm_integral_le
-    (β : ℝ) (t : ℕ → ℕ) (N r s K u : ℕ) (ht : Monotone t)
-    (hr : 1 ≤ r) (hru : r ≤ u) (hus : u ≤ s) (hsK : s + 2 ≤ K)
-    (hts : t s ≤ N) (θ C₀ C₁ : ℝ) (hθ0 : 0 < θ)
-    (hRatio : r < u →
-      ∫ ω in blockGoodSet β t r (u - 1),
-        (blockRatio β t r (u - 1) ω - 1) ^ 2 ∂disorderLaw ≤
-          C₁ / ((K : ℝ) - (u - 1)))
-    (hOpen :
-      ∫ ω in blockGoodSet β t u s,
-        futureEnergy β (t s) N (openCorrector β t u s ω) ∂disorderLaw ≤
-          C₀ * θ ^ (2 * (s - u)) / ((K : ℝ) - u)) :
-    IntegrableOn (fun ω => futureEnergy β (t s) N (fun y =>
+private theorem weightedOpenCorrectorTerm_integral_le (β : ℝ) (t : ℕ → ℕ) (N r s K u : ℕ)
+    (ht : Monotone t) (hr : 1 ≤ r) (hru : r ≤ u) (hus : u ≤ s) (hsK : s + 2 ≤ K) (hts : t s ≤ N)
+    (θ C₀ C₁ : ℝ) (hθ0 : 0 < θ) (hRatio : r < u → ∫ ω in blockGoodSet β t r (u - 1),
+    (blockRatio β t r (u - 1) ω - 1) ^ 2 ∂disorderLaw ≤ C₁ / ((K : ℝ) - (u - 1))) (hOpen : ∫ ω in
+    blockGoodSet β t u s, futureEnergy β (t s) N (openCorrector β t u s ω) ∂disorderLaw ≤ C₀ * θ ^
+    (2 * (s - u)) / ((K : ℝ) - u)) : IntegrableOn (fun ω => futureEnergy β (t s) N (fun y =>
       blockRatio β t r (u - 1) ω * openCorrector β t u s ω y))
       (blockGoodSet β t r s) disorderLaw ∧
-    ∫ ω in blockGoodSet β t r s,
-      futureEnergy β (t s) N (fun y =>
+    ∫ ω in blockGoodSet β t r s, futureEnergy β (t s) N (fun y =>
         blockRatio β t r (u - 1) ω * openCorrector β t u s ω y) ∂disorderLaw ≤
       (2 + 2 * |C₁|) * |C₀| * θ ^ (2 * (s - u)) / ((K : ℝ) - s) := by
   classical
@@ -641,8 +604,7 @@ private theorem weightedOpenCorrectorTerm_integral_le
       (Set.indicator G₁ (fun ω => R ω ^ 2))
     exact (hRmeas.pow_const 2).indicator hG₁meas
   have hHmeas : Measurable[Gaussian.disorderBlock (t (u - 1)) (t s)] H := by
-    change Measurable[Gaussian.disorderBlock (t (u - 1)) (t s)]
-      (Set.indicator G₂ E)
+    change Measurable[Gaussian.disorderBlock (t (u - 1)) (t s)] (Set.indicator G₂ E)
     exact hEmeas.indicator hG₂meas
   have hFglobal : Measurable F := hFmeas.mono hBlock₁Global le_rfl
   have hHglobal : Measurable H := hHmeas.mono hBlock₂Global le_rfl
@@ -660,8 +622,7 @@ private theorem weightedOpenCorrectorTerm_integral_le
       have hright : IntegrableOn (fun ω => 2 * (R ω - 1) ^ 2 + 2) G₁ disorderLaw := by
         have hΔInt' : IntegrableOn (fun ω => (R ω - 1) ^ 2) G₁ disorderLaw := by
           simpa [G₁, R] using hΔInt
-        exact (hΔInt'.const_mul 2).add
-          (integrable_const (μ := disorderLaw) (2 : ℝ)).integrableOn
+        exact (hΔInt'.const_mul 2).add (integrable_const (μ := disorderLaw) (2 : ℝ)).integrableOn
       apply hright.mono' (hRglobal.pow_const 2).aestronglyMeasurable
       filter_upwards with ω
       rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (R ω))]
@@ -677,15 +638,13 @@ private theorem weightedOpenCorrectorTerm_integral_le
       (Gaussian.indep_disorderBlock_of_le (m := t (r - 1)) (n := t (u - 1))
         (a := t (u - 1)) (b := t s) le_rfl) X Y
       (hFmeas.comap_le X hX) (hHmeas.comap_le Y hY)
-  have hprodInt : Integrable (fun ω => F ω * H ω) disorderLaw :=
-    hind.integrable_mul hFint hHint
+  have hprodInt : Integrable (fun ω => F ω * H ω) disorderLaw := hind.integrable_mul hFint hHint
   have hsupport : ∀ ω y, y ∉ openCorrectorNumeratorSupport t u s →
       openCorrector β t u s ω y = 0 := by
     intro ω y hy
     unfold openCorrector
     rw [openCorrectorNumerator_eq_zero_of_not_mem_support β t u s ω y hy, zero_div]
-  have hscale (ω : Disorder) :
-      futureEnergy β (t s) N (fun y => R ω * openCorrector β t u s ω y) =
+  have hscale (ω : Disorder) : futureEnergy β (t s) N (fun y => R ω * openCorrector β t u s ω y) =
         R ω ^ 2 * E ω := by
     have h := futureEnergy_smul β (t s) N (R ω) (openCorrector β t u s ω)
       (openCorrectorNumeratorSupport t u s) (hsupport ω)
@@ -695,19 +654,16 @@ private theorem weightedOpenCorrectorTerm_integral_le
       rfl
     rw [hprofile]
     exact h
-  have hprodEq : (fun ω => F ω * H ω) =
-      Set.indicator G (fun ω => futureEnergy β (t s) N (fun y =>
+  have hprodEq : (fun ω => F ω * H ω) = Set.indicator G (fun ω => futureEnergy β (t s) N (fun y =>
         blockRatio β t r (u - 1) ω * openCorrector β t u s ω y)) := by
     funext ω
     by_cases hω : ω ∈ G
     · have hω12 : ω ∈ G₁ ∩ G₂ := hG ▸ hω
       rcases hω12 with ⟨hω₁, hω₂⟩
-      change Set.indicator G₁ (fun ω => R ω ^ 2) ω *
-          Set.indicator G₂ E ω =
+      change Set.indicator G₁ (fun ω => R ω ^ 2) ω * Set.indicator G₂ E ω =
         Set.indicator G (fun ω => futureEnergy β (t s) N (fun y =>
           blockRatio β t r (u - 1) ω * openCorrector β t u s ω y)) ω
-      rw [Set.indicator_of_mem hω₁, Set.indicator_of_mem hω₂,
-        Set.indicator_of_mem hω]
+      rw [Set.indicator_of_mem hω₁, Set.indicator_of_mem hω₂, Set.indicator_of_mem hω]
       rw [← hscale ω]
     · have hnot : ¬ (ω ∈ G₁ ∧ ω ∈ G₂) := by
         intro hpair
@@ -717,8 +673,7 @@ private theorem weightedOpenCorrectorTerm_integral_le
       rcases not_and_or.mp hnot with hω₁ | hω₂
       · simp [F, H, Set.indicator, G, hω, hω₁]
       · simp [F, H, Set.indicator, G, hω, hω₂]
-  have hGblock :
-      MeasurableSet[Gaussian.disorderBlock (t (r - 1)) (t s)] G :=
+  have hGblock : MeasurableSet[Gaussian.disorderBlock (t (r - 1)) (t s)] G :=
     measurable_blockGoodSet_on_block β t ht r s
   have hBlockGGlobal := Gaussian.disorderBlock_le (t (r - 1)) (t s)
   have hGglobal : MeasurableSet G := hBlockGGlobal G hGblock
@@ -729,14 +684,12 @@ private theorem weightedOpenCorrectorTerm_integral_le
   have hEqOn : (fun ω => F ω * H ω) =ᵐ[disorderLaw.restrict G]
       (fun ω => futureEnergy β (t s) N (fun y =>
         blockRatio β t r (u - 1) ω * openCorrector β t u s ω y)) := by
-    filter_upwards [ae_restrict_mem hGglobal]
-      with ω hω
+    filter_upwards [ae_restrict_mem hGglobal] with ω hω
     simpa [hω] using congrFun hprodEq ω
   have htermInt : IntegrableOn (fun ω => futureEnergy β (t s) N (fun y =>
       blockRatio β t r (u - 1) ω * openCorrector β t u s ω y)) G disorderLaw :=
     hprodInt.integrableOn.congr hEqOn
-  have htermIntEq :
-      ∫ ω in G, futureEnergy β (t s) N (fun y =>
+  have htermIntEq : ∫ ω in G, futureEnergy β (t s) N (fun y =>
           blockRatio β t r (u - 1) ω * openCorrector β t u s ω y) ∂disorderLaw =
         (∫ ω in G₁, R ω ^ 2 ∂disorderLaw) * (∫ ω in G₂, E ω ∂disorderLaw) := by
     calc
@@ -749,8 +702,7 @@ private theorem weightedOpenCorrectorTerm_integral_le
       _ = (∫ ω, F ω ∂disorderLaw) * ∫ ω, H ω ∂disorderLaw :=
         hind.integral_fun_mul_eq_mul_integral hFglobal.aestronglyMeasurable
           hHglobal.aestronglyMeasurable
-      _ = (∫ ω in G₁, R ω ^ 2 ∂disorderLaw) *
-          (∫ ω in G₂, E ω ∂disorderLaw) := by
+      _ = (∫ ω in G₁, R ω ^ 2 ∂disorderLaw) * (∫ ω in G₂, E ω ∂disorderLaw) := by
         simpa [F, H] using congrArg₂ (fun x y : ℝ => x * y)
           (integral_indicator hG₁global) (integral_indicator hG₂global)
   let D : ℝ := 2 + 2 * |C₁|
@@ -764,8 +716,7 @@ private theorem weightedOpenCorrectorTerm_integral_le
       |C₀| * θ ^ (2 * (s - u)) / ((K : ℝ) - s) :=
     hOpen.trans ((div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_right (le_abs_self C₀) (pow_nonneg hθ0.le _))
-      (hdenS.le.trans hdenLe)).trans
-        (div_le_div_of_nonneg_left (by positivity) hdenS hdenLe))
+      (hdenS.le.trans hdenLe)).trans (div_le_div_of_nonneg_left (by positivity) hdenS hdenLe))
   have hopenNonneg : 0 ≤ ∫ ω in G₂, E ω ∂disorderLaw :=
     integral_nonneg_of_ae (Filter.Eventually.of_forall fun ω =>
       futureEnergy_nonneg β (t s) N (openCorrector β t u s ω))
@@ -773,8 +724,7 @@ private theorem weightedOpenCorrectorTerm_integral_le
   refine ⟨htermInt, ?_⟩
   rw [htermIntEq]
   calc
-    (∫ ω in G₁, R ω ^ 2 ∂disorderLaw) *
-        (∫ ω in G₂, E ω ∂disorderLaw) ≤ D *
+    (∫ ω in G₁, R ω ^ 2 ∂disorderLaw) * (∫ ω in G₂, E ω ∂disorderLaw) ≤ D *
           (|C₀| * θ ^ (2 * (s - u)) / ((K : ℝ) - s)) :=
       mul_le_mul hRbound hOpenAbs hopenNonneg hDnonneg
     _ = (2 + 2 * |C₁|) * |C₀| * θ ^ (2 * (s - u)) / ((K : ℝ) - s) := by

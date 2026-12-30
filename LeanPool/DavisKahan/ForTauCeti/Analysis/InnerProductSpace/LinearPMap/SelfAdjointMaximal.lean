@@ -48,7 +48,7 @@ theorem adjoint_le_adjoint {A B : H →ₗ.[ℂ] H} (hA : Dense (A.domain : Set 
   have key : ∀ (y : B.adjoint.domain) (x : A.domain),
       ⟪B.adjoint y, (x : H)⟫_ℂ = ⟪(y : H), A x⟫_ℂ := by
     intro y x
-    have hx : (x : H) ∈ B.domain := h.1 x.2
+    have hx : (x : H) ∈ B.domain := h.1 x.property
     have hval : A x = B ⟨(x : H), hx⟩ := h.2 rfl
     rw [hval]
     exact _root_.LinearPMap.adjoint_isFormalAdjoint hB y ⟨(x : H), hx⟩

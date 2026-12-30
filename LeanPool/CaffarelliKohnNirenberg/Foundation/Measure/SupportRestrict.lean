@@ -56,8 +56,14 @@ theorem memLp_volume_of_memLp_restrict_of_support
     (hmeas : AEStronglyMeasurable h volume) (hsupp : Function.support h ⊆ s)
     (hh : MemLp h p (volume.restrict s)) :
     MemLp h p volume := by
-  rw [memLp_iff] at hh ⊢
-  rwa [eLpNorm_restrict_eq_of_support_subset hmeas hsupp] at hh
+  by_cases hp : p = 0
+  · subst p
+    rw [memLp_exponent_zero hmeas] at ⊢
+    have hhr := (memLp_exponent_zero hmeas.restrict).mp hh
+    rw [Measure.restrict_apply₀ hmeas.restrict.nullMeasurableSet_support] at hhr
+    simpa [inter_eq_left.mpr hsupp] using hhr
+  · rw [memLp_iff_eLpNorm_of_ne_zero hp] at hh ⊢
+    rwa [eLpNorm_restrict_eq_of_support_subset hmeas hsupp] at hh
 
 /-- A continuous compactly supported multiplier localizes an integrable function. -/
 theorem integrable_mul_of_tsupport_subset {α : Type*}

@@ -83,8 +83,9 @@ lemma detects_boundaries (D : HasLocalOrientationModule k X m) (e : IsCompact K)
  intro i z k' h
  have W (x : K) : ∃ V : Set (EuclideanSpaceModel _), x.val ∈ interior (f '' V) ∧ IsCompact V ∧
    Convex ℝ V ∧ (awayFrom k (f '' V)).RelativeBoundary z := by
-   obtain ⟨U, A, B, C⟩ := relativeBoundary_on_nhds (h x x.2)
-   obtain ⟨y, r, hr, yx, b⟩ := exists_patch_subset F (p x.2) (A.mem_nhds (B (mem_singleton _)))
+   obtain ⟨U, A, B, C⟩ := relativeBoundary_on_nhds (h x x.property)
+   obtain ⟨y, r, hr, yx,
+       b⟩ := exists_patch_subset F (p x.property) (A.mem_nhds (B (mem_singleton _)))
    exact ⟨closedBall y r, yx ▸ center_mem_interior F hr, isCompact_closedBall _ _,
      convex_closedBall _ _, C.mono (complementInclusion b)⟩
  choose V H IC UX EX using W

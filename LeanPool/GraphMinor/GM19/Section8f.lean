@@ -338,9 +338,9 @@ theorem pair_side [ConnectedSpace Shat] (hS : IsSurface S) (hD : IsSkHat cap Γ 
   have hfp : cap.emb '' f ⊆ closure p :=
     edge_subset_closure_of_incident hT hgH hp ⟨x, hxf, hxp⟩
   refine ⟨p, hp, ?_, hfp⟩
-  have hjp : (next k).1.1 ⊆ closure p := by rw [hk]; exact hfp
+  have hjp : (next k).val.1 ⊆ closure p := by rw [hk]; exact hfp
   -- The half-edge on the other side of the corner.
-  obtain ⟨i, hine, hip⟩ : ∃ i : halfEdges H γ (cap.emb v₀), i ≠ j ∧ i.1.1 ⊆ closure p := by
+  obtain ⟨i, hine, hip⟩ : ∃ i : halfEdges H γ (cap.emb v₀), i ≠ j ∧ i.val.1 ⊆ closure p := by
     rcases hsec.corners.sides k p hp hjp with rfl | rfl
     · obtain ⟨k', hk'⟩ := hsurj k
       refine ⟨k, ?_, ?_⟩
@@ -351,23 +351,23 @@ theorem pair_side [ConnectedSpace Shat] (hS : IsSurface S) (hD : IsSkHat cap Γ 
     · refine ⟨next (next k), ?_, hsec.corners.left (next k)⟩
       rw [← hk]
       exact hsec.next_ne (next k)
-  have hiE : i.1.1 ∈ H.E := i.2.1
-  have hidisj : i.1.1 ∉ D.E := by
+  have hiE : i.val.1 ∈ H.E := i.property.1
+  have hidisj : i.val.1 ∉ D.E := by
     intro hiD
     obtain ⟨e', -, -, huniq, -⟩ := face_edge hrad hT hmax hDE hp
-    have h₁ : i.1.1 = cap.emb '' f := (huniq _ hiD hip).trans (huniq _ hg hfp).symm
-    have hbne : i.1.2 ≠ b := by
+    have h₁ : i.val.1 = cap.emb '' f := (huniq _ hiD hip).trans (huniq _ hg hfp).symm
+    have hbne : i.val.2 ≠ b := by
       intro hbb
       exact hine (Subtype.ext (Prod.ext h₁ hbb))
-    have hend : γ (cap.emb '' f) (endOf i.1.2) = cap.emb v₀ := by
-      have := i.2.2
+    have hend : γ (cap.emb '' f) (endOf i.val.2) = cap.emb v₀ := by
+      have := i.property.2
       rwa [h₁] at this
     obtain ⟨u, u', huu, hset'⟩ := hD.no_loops hS _ hg
     have hforall : ∀ c : Bool, γ (cap.emb '' f) (endOf c) = cap.emb v₀ := by
       intro c
       by_cases hc : c = b
       · rw [hc]; exact hb
-      · have : c = i.1.2 := by cases c <;> cases b <;> cases hi : i.1.2 <;> simp_all
+      · have : c = i.val.2 := by cases c <;> cases b <;> cases hi : i.val.2 <;> simp_all
         rw [this]; exact hend
     have hm : ∀ {y}, y ∈ closure (cap.emb '' f) ∩ D.V → y = cap.emb v₀ := by
       rintro y ⟨hy, hyD⟩
@@ -376,14 +376,14 @@ theorem pair_side [ConnectedSpace Shat] (hS : IsSurface S) (hD : IsSkHat cap Γ 
     have h₁' : u ∈ closure (cap.emb '' f) ∩ D.V := by rw [hset']; exact Or.inl rfl
     have h₂' : u' ∈ closure (cap.emb '' f) ∩ D.V := by rw [hset']; exact Or.inr rfl
     exact huu ((hm h₁').trans (hm h₂').symm)
-  have hiG : i.1.1 ∈ G₃.E := by
+  have hiG : i.val.1 ∈ G₃.E := by
     have := hiE
     rw [hE] at this
     exact this.resolve_left hidisj
   obtain ⟨v', hv', r', hr', w', hw', hw'G, hset', hsubr'⟩ := spoke_ends hrad hT hiG
-  have hvi : cap.emb v₀ ∈ closure i.1.1 := by
-    have := end_mem_closure hγ hiE i.1.2
-    rwa [i.2.2] at this
+  have hvi : cap.emb v₀ ∈ closure i.val.1 := by
+    have := end_mem_closure hγ hiE i.val.2
+    rwa [i.property.2] at this
   obtain ⟨y, hy⟩ := hiG.1
   obtain ⟨z, hzr', hzp⟩ := mem_closure_iff.mp (hip hy) r' (region_isOpen hr') (hsubr' hy)
   have hrr : r' = r := region_eq_of_mem hr' hrD hzr' (hpr hzp)
@@ -391,7 +391,7 @@ theorem pair_side [ConnectedSpace Shat] (hS : IsSurface S) (hD : IsSkHat cap Γ 
   have hww : w' = w := (hrad.2.2.2.1 r' hr').unique ⟨hw', hw'G⟩ ⟨hw, hwG⟩
   subst hww
   have hvv : v' = cap.emb v₀ := by
-    have h₁ : cap.emb v₀ ∈ closure i.1.1 ∩ G₃.V := ⟨hvi, hvG⟩
+    have h₁ : cap.emb v₀ ∈ closure i.val.1 ∩ G₃.V := ⟨hvi, hvG⟩
     rw [hset'] at h₁
     rcases h₁ with h₁ | h₁
     · exact h₁.symm

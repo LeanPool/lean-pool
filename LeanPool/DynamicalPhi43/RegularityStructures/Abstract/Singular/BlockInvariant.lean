@@ -41,7 +41,7 @@ theorem Model.gammaMap_blockProj_of_isBlockInvariant {E : Type*}
     [MeasurableSpace E] {μ : MeasureTheory.Measure E} {K : RegularisingSemigroup E μ}
     {A : Finset ι} (hA : 𝒯.IsBlockInvariant A) (M : Model 𝒯 K) (x y : E) (τ : ι → ℝ) :
     M.gammaMap x y (blockProj A τ) = blockProj A (M.gammaMap x y τ) :=
-  hA _ (M.gamma x y).2 τ
+  hA _ (M.gamma x y).property τ
 
 /-- **Criterion.** If `ξ` is fixed by the structure group and no `Γ e_i` with `i ≠ ξ` has a
 `ξ`-component, then the complement of `{ξ}` is block invariant. -/

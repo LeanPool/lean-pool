@@ -29,10 +29,10 @@ protected theorem enorm_smul (a : ℝ≥0) (x : E) : ‖a • x‖ₑ = a * ‖x
 protected theorem dist_smul (a : ℝ≥0) (x y : E) : dist (a • x) (a • y) = a * dist x y := by
   simp [NNReal.smul_def, dist_smul₀]
 
-protected theorem nndist_smul (a : ℝ≥0) (x y : E) : nndist (a • x) (a • y) = a * nndist x y := by
-  simp [NNReal.smul_def, nndist_smul₀]
+protected theorem nndist_smul (a : ℝ≥0) (x y : E) : nnDist (a • x) (a • y) = a * nnDist x y := by
+  simp [NNReal.smul_def, nnDist_smul₀]
 
 protected theorem edist_smul (a : ℝ≥0) (x y : E) : edist (a • x) (a • y) = a * edist x y := by
-  simp only [edist_nndist, NNReal.nndist_smul, ENNReal.coe_mul]
+  simp only [eDist_nnDist, NNReal.nndist_smul, ENNReal.coe_mul]
 
 end NNReal

@@ -108,17 +108,17 @@ theorem three_mark_mass {a b c d e f x y z p q s : ℕ}
     unfold intersection
     omega
   apply three_crossing_charge (l := ((x - c : ℕ) : ℚ)) (r := ((d - z : ℕ) : ℚ))
-    (Nat.cast_nonneg _) (Nat.cast_nonneg _) (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    (Nat.cast_pos.mpr hp) (Nat.cast_pos.mpr hq) (Nat.cast_pos.mpr hs)
+    (Nat.cast_nonneg' _) (Nat.cast_nonneg' _) (Nat.cast_nonneg' _) (Nat.cast_nonneg' _)
+    (Nat.cast_pos'.mpr hp) (Nat.cast_pos'.mpr hq) (Nat.cast_pos'.mpr hs)
   · exact_mod_cast hleft.le.trans hABp.le
   · exact_mod_cast hleft.le.trans hABq.le
   · exact_mod_cast hright.le.trans hBCq.le
   · exact_mod_cast hright.le.trans hBCs.le
-  · apply (div_le_iff₀ (Nat.cast_pos.mpr hq)).mpr
+  · apply (div_le_iff₀ (Nat.cast_pos'.mpr hq)).mpr
     exact_mod_cast hbl.le
-  · apply (div_le_iff₀ (Nat.cast_pos.mpr hq)).mpr
+  · apply (div_le_iff₀ (Nat.cast_pos'.mpr hq)).mpr
     exact_mod_cast hbr.le
-  · apply (le_div_iff₀ (Nat.cast_pos.mpr hq)).mpr
+  · apply (le_div_iff₀ (Nat.cast_pos'.mpr hq)).mpr
     exact_mod_cast hB.trans hwhole.ge
 
 end Burnside495

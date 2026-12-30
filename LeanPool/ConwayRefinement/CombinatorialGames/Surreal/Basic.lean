@@ -135,11 +135,11 @@ alias ⟨_, mk_eq⟩ := mk_eq_mk
 
 @[cases_eliminator]
 theorem ind {motive : Surreal → Prop} (mk : ∀ y [Numeric y], motive (mk y)) (x : Surreal) :
-    motive x := Quotient.ind (fun h ↦ @mk _ h.2) x
+    motive x := Quotient.ind (fun h ↦ @mk _ h.property) x
 
 /-- Choose an element of the equivalence class using the axiom of choice. -/
-@[no_expose] def out (x : Surreal) : IGame := (Quotient.out x).1
-@[simp] instance (x : Surreal) : Numeric x.out := (Quotient.out x).2
+@[no_expose] def out (x : Surreal) : IGame := (Quotient.out x).val
+@[simp] instance (x : Surreal) : Numeric x.out := (Quotient.out x).property
 @[simp] theorem out_eq (x : Surreal) : mk x.out = x := Quotient.out_eq x
 
 theorem mk_out_equiv (x : IGame) [h : Numeric x] : (mk x).out ≈ x :=
@@ -153,10 +153,11 @@ instance : One Surreal := ⟨mk 1⟩
 instance : Inhabited Surreal := ⟨0⟩
 
 instance : Add Surreal where
-  add := Quotient.map₂ (fun a b ↦ ⟨a.1 + b.1, inferInstance⟩) fun _ _ h₁ _ _ h₂ ↦ add_congr h₁ h₂
+  add := Quotient.map₂ (fun a b ↦ ⟨a.val + b.val, inferInstance⟩)
+    fun _ _ h₁ _ _ h₂ ↦ add_congr h₁ h₂
 
 instance : Neg Surreal where
-  neg := Quotient.map (fun a ↦ ⟨-a.1, inferInstance⟩) fun _ _ ↦ neg_congr
+  neg := Quotient.map (fun a ↦ ⟨-a.val, inferInstance⟩) fun _ _ ↦ neg_congr
 
 instance : PartialOrder Surreal :=
   inferInstanceAs (PartialOrder (Antisymmetrization ..))

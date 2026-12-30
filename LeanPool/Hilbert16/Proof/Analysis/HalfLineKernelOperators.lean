@@ -58,6 +58,48 @@ private theorem aestronglyMeasurable_kernel_weight {H : Type*} [TopologicalSpace
       (hclamp.comp (continuous_const.sub continuous_id))).aestronglyMeasurable.indicator
         measurableSet_Iic
 
+private theorem retarded_kernel_reflection {t : ℝ} (ht : 0 ≤ t)
+    (g : ℝ → ℝ) (hgi : IntegrableOn g (Ioi 0)) :
+    IntervalIntegrable (fun s ↦ g (t - s)) volume 0 t ∧
+      (∫ u in Ioi (0 : ℝ), (Iic t).indicator g u) = ∫ s in (0 : ℝ)..t, g (t - s) := by
+  let μ := volume.restrict (Ioi (0 : ℝ))
+  have hgi' : IntervalIntegrable g volume 0 t :=
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le ht).mpr (hgi.mono_set (fun _ h ↦ h.1))
+  constructor
+  · simpa only [sub_self, sub_zero] using (hgi'.comp_sub_left t).symm
+  · calc
+      _ = ∫ u in Iic t, g u ∂μ := integral_indicator measurableSet_Iic
+      _ = ∫ u in Ioc (0 : ℝ) t, g u := by
+        dsimp only [μ]
+        rw [Measure.restrict_restrict measurableSet_Iic, inter_comm]
+        rfl
+      _ = ∫ u in (0 : ℝ)..t, g u := (intervalIntegral.integral_of_le ht).symm
+      _ = ∫ s in (0 : ℝ)..t, g (t - s) := by
+        have he := intervalIntegral.integral_comp_sub_left (a := (0 : ℝ)) (b := t) g t
+        simpa only [sub_self, sub_zero] using he.symm
+
+private theorem advanced_kernel_translation (t : ℝ)
+    (f : ℝ → ℝ) (hf : IntegrableOn f (Ioi 0)) :
+    IntegrableOn (fun s ↦ f (s - t)) (Ioi t) ∧
+      (∫ u in Ioi (0 : ℝ), f u) = ∫ s in Ioi t, f (s - t) := by
+  let g := (Ioi (0 : ℝ)).indicator f
+  let j := (Ioi t).indicator (fun s ↦ f (s - t))
+  have hg : Integrable g := (integrable_indicator_iff measurableSet_Ioi).mpr hf
+  have hjg : j = fun s ↦ g (-t + s) := by
+    funext s
+    have he : 0 < -t + s ↔ t < s := by
+      constructor <;> intro h <;> linarith
+    by_cases h : t < s <;> simp [j, g, he, h, sub_eq_neg_add]
+  have hj : Integrable j := by
+    rw [hjg]
+    exact hg.comp_add_left (-t)
+  constructor
+  · exact (integrable_indicator_iff measurableSet_Ioi).mp hj
+  · calc
+      _ = ∫ u, g u := (integral_indicator measurableSet_Ioi).symm
+      _ = ∫ s, j s := by rw [hjg, integral_add_left_eq_self]
+      _ = _ := integral_indicator measurableSet_Ioi
+
 /-- Integrable scalar kernels uniquely determine retarded and advanced continuous
 linear operators on bounded continuous half-line paths, with their L1 norm bounds.
 
@@ -260,16 +302,16 @@ theorem halfLineKernelOperators :
     filter_upwards [hne] with u hu
     have hc : Continuous (fun t : H ↦ k u * f (clamp ((t : ℝ) - u))) :=
       continuous_const.mul (f.continuous.comp
-        (hclamp.comp (continuous_subtype_val.sub continuous_const)))
+        (hclamp.comp (continuous_subtypeVal.sub continuous_const)))
     cases b
     · exact (continuous_const.mul (f.continuous.comp
-        (hclamp.comp (continuous_subtype_val.add continuous_const)))).continuousAt
+        (hclamp.comp (continuous_subtypeVal.add continuous_const)))).continuousAt
     · rcases lt_or_gt_of_ne hu with hlt | hgt
       · apply hc.continuousAt.congr_of_eventuallyEq
-        filter_upwards [continuous_subtype_val.continuousAt.eventually (lt_mem_nhds hlt)] with t ht
+        filter_upwards [continuous_subtypeVal.continuousAt.eventually (lt_mem_nhds hlt)] with t ht
         simp [F, W, Set.indicator_of_mem, ht.le]
       · apply (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
-        filter_upwards [continuous_subtype_val.continuousAt.eventually (gt_mem_nhds hgt)] with t ht
+        filter_upwards [continuous_subtypeVal.continuousAt.eventually (gt_mem_nhds hgt)] with t ht
         simp [F, W, Set.indicator_of_notMem, not_le.mpr ht]
   have hmass (k : ℝ → ℝ) : 0 ≤ M k := integral_nonneg (fun u ↦ abs_nonneg (k u))
   have hrawbound (b : Bool) (k : ℝ → ℝ) (hk : Integrable k μ) (f : X) (t : H) :
@@ -319,60 +361,20 @@ theorem halfLineKernelOperators :
   have hminus (k : ℝ → ℝ) (f : X) (t : H) : F true k f t = Kminus k f t := by
     funext u
     by_cases h : u ≤ (t : ℝ) <;> simp [F, W, Kminus, Set.indicator, h]
-  -- Reflect the finite retarded interval, including its degenerate endpoint t = 0.
   have hret (k : ℝ → ℝ) (hk : Integrable k μ) (f : X) (t : H) :
       IntervalIntegrable (Jminus k f t) volume 0 (t : ℝ) ∧
       (∫ u, F true k f t u ∂μ) = ∫ s in (0 : ℝ)..(t : ℝ), Jminus k f t s := by
     let g : ℝ → ℝ := fun u ↦ k u * f (clamp ((t : ℝ) - u))
-    have hgi : IntegrableOn g (Ioi 0) := hk.mul_bdd
+    have hg : IntegrableOn g (Ioi 0) := hk.mul_bdd
       (f.continuous.comp (hclamp.comp (continuous_const.sub continuous_id))).aestronglyMeasurable
       (Filter.Eventually.of_forall (fun u ↦ f.norm_coe_le_norm _))
-    have hgi' : IntervalIntegrable g volume 0 (t : ℝ) :=
-      (intervalIntegrable_iff_integrableOn_Ioc_of_le t.property).mpr
-        (hgi.mono_set (fun _ h ↦ h.1))
-    have hreflect : (fun u ↦ g ((t : ℝ) - u)) = Jminus k f t := by
-      funext u
-      simp [g, Jminus]
-    constructor
-    · have hi := (hgi'.comp_sub_left (t : ℝ)).symm
-      simpa only [sub_self, sub_zero, hreflect] using hi
-    · calc
-        _ = ∫ u in Iic (t : ℝ), g u ∂μ := by
-          rw [hminus]
-          exact integral_indicator measurableSet_Iic
-        _ = ∫ u in Ioc (0 : ℝ) (t : ℝ), g u := by
-          dsimp only [μ]
-          rw [Measure.restrict_restrict measurableSet_Iic, inter_comm]
-          rfl
-        _ = ∫ u in (0 : ℝ)..(t : ℝ), g u :=
-          (intervalIntegral.integral_of_le t.property).symm
-        _ = ∫ s in (0 : ℝ)..(t : ℝ), Jminus k f t s := by
-          have he := intervalIntegral.integral_comp_sub_left (a := (0 : ℝ))
-            (b := (t : ℝ)) g (t : ℝ)
-          simpa only [sub_self, sub_zero, hreflect] using he.symm
-  -- Translate whole-line indicator extensions, where Lebesgue invariance applies.
+    rw [hminus]
+    simpa [μ, Kminus, Jminus, g] using retarded_kernel_reflection t.property g hg
   have hadv (k : ℝ → ℝ) (hk : Integrable k μ) (f : X) (t : H) :
       IntegrableOn (Jplus k f t) (Ioi (t : ℝ)) ∧
       (∫ u, F false k f t u ∂μ) = ∫ s in Ioi (t : ℝ), Jplus k f t s := by
-    let g := (Ioi (0 : ℝ)).indicator (F false k f t)
-    let j := (Ioi (t : ℝ)).indicator (Jplus k f t)
-    have hg : Integrable g := (integrable_indicator_iff measurableSet_Ioi).mpr (hFi false k hk f t)
-    have hjg : j = fun s ↦ g (-(t : ℝ) + s) := by
-      funext s
-      have he : 0 < -(t : ℝ) + s ↔ (t : ℝ) < s := by
-        constructor <;> intro h <;> linarith
-      by_cases h : (t : ℝ) < s <;>
-        simp [j, g, Set.indicator, he, h, F, W, Jplus, sub_eq_neg_add]
-    have hj : Integrable j := by
-      rw [hjg]
-      exact hg.comp_add_left (-(t : ℝ))
-    constructor
-    · exact (integrable_indicator_iff measurableSet_Ioi).mp hj
-    · calc
-        _ = ∫ u, g u := (integral_indicator measurableSet_Ioi).symm
-        _ = ∫ s, j s := by
-          rw [hjg, integral_add_left_eq_self]
-        _ = _ := integral_indicator measurableSet_Ioi
+    simpa [μ, F, W, Jplus, sub_eq_neg_add] using
+      advanced_kernel_translation (t : ℝ) (F false k f t) (hFi false k hk f t)
   have hlin (c : Bool) (k l : ℝ → ℝ) (hk : Integrable k μ) (hl : Integrable l μ)
       (a b : ℝ) : T c (fun u ↦ a * k u + b * l u) = a • T c k + b • T c l := by
     apply ContinuousLinearMap.ext

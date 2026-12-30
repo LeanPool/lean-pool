@@ -48,19 +48,19 @@ theorem cutoffLocalControl_mono_shell (ell : ℤ) {k m : ℤ} (hkm : k ≤ m)
     (omega : CutoffSample d) :
     cutoffLocalControl ell k omega ≤ cutoffLocalControl ell m omega := by
   obtain ⟨t, rfl⟩ : ∃ t : ℕ, k = m - (t : ℤ) := ⟨(m - k).toNat, by omega⟩
-  have hf : Summable (fun r : ℕ => localCubeControl ell (omega.1 (m - (r : ℤ)))) :=
+  have hf : Summable (fun r : ℕ => localCubeControl ell (omega.val (m - (r : ℤ)))) :=
     summable_cutoffLocalControl ell m omega
   have hsplit := hf.sum_add_tsum_nat_add t
-  have hnn : (0 : ℝ) ≤ ∑ i ∈ Finset.range t, localCubeControl ell (omega.1 (m - (i : ℤ))) :=
+  have hnn : (0 : ℝ) ≤ ∑ i ∈ Finset.range t, localCubeControl ell (omega.val (m - (i : ℤ))) :=
     Finset.sum_nonneg fun i _ => localCubeControl_nonneg _ _
   have heq : cutoffLocalControl ell (m - (t : ℤ)) omega =
-      ∑' i : ℕ, localCubeControl ell (omega.1 (m - ((i + t : ℕ) : ℤ))) := by
+      ∑' i : ℕ, localCubeControl ell (omega.val (m - ((i + t : ℕ) : ℤ))) := by
     unfold cutoffLocalControl
     refine tsum_congr fun i => ?_
     have hidx : m - (t : ℤ) - (i : ℤ) = m - ((i + t : ℕ) : ℤ) := by push_cast; ring
     rw [hidx]
   have hm : cutoffLocalControl ell m omega =
-      ∑' r : ℕ, localCubeControl ell (omega.1 (m - (r : ℤ))) := rfl
+      ∑' r : ℕ, localCubeControl ell (omega.val (m - (r : ℤ))) := rfl
   rw [heq, hm, ← hsplit]
   linarith
 
@@ -434,7 +434,7 @@ theorem localization_mathcalE_estimate_ae_unconditional (d : ℕ) [NeZero d] :
                       4 * (8 * (324 * responseSensitivityConst d *
                           (16 * Ccg + 8 * Ccg ^ 2) *
                           ((Disorder.cstar M)⁻¹ * M.gamma))) *
-                        MultiscaleEstimate.waveSizesTotalW2 M m hgap s omega.1 +
+                        MultiscaleEstimate.waveSizesTotalW2 M m hgap s omega.val +
                       8 * (⨆ j : ℕ, Real.rpow (3 : ℝ) (-(s / 4) * 2 * (j : ℝ)) *
                           badGridAverage M Ccg m hgap s j omega) *
                         (Ch02.HomogenizationErrorOnCube (originCube d m) (s / 4)

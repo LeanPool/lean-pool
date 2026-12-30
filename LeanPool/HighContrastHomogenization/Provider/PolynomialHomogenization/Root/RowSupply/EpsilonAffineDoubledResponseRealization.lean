@@ -96,12 +96,12 @@ theorem doubledResponseJ_observation_epsilonAffine_eq
           volumeMeasureOn (openCubeSet R)]
         affineCoefficient q
           ((Matrix.isUnit_iff_isUnit_det q).mp hq.isUnit)
-          (⇑aMicro.1 : CoeffField d) := by
+          (⇑aMicro.val : CoeffField d) := by
     simpa only [q, aMicro] using! ae_restrict_of_ae hreal.symm
   have haRefLocal :
       affineCoefficient q
           ((Matrix.isUnit_iff_isUnit_det q).mp hq.isUnit)
-          (⇑aMicro.1 : CoeffField d) =ᵐ[
+          (⇑aMicro.val : CoeffField d) =ᵐ[
         volumeMeasureOn (openCubeSet R)]
           (aRef.coeffOn R).toCoeffField :=
     _root_.Filter.Eventually.of_forall fun x ↦ congrFun (haRef R).symm x

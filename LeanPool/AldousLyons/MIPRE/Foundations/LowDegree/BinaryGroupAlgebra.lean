@@ -132,7 +132,7 @@ theorem groupFixedMatrix_ker (k : ℕ) [NeZero k]
   rw [Matrix.add_mulVec, Matrix.one_mulVec]
   have hs : (groupSquareMatrix k).mulVec (groupCoordinates k z) = groupCoordinates k (z * z) := by
     change (LinearMap.toMatrix' (groupSquareCoordinates k)).mulVec _ = _
-    rw [← Matrix.toLin'_apply, Matrix.toLin'_toMatrix', groupSquareCoordinates_apply]
+    rw [← Matrix.mulVecLin_apply, LinearMap.mulVecLin_toMatrix', groupSquareCoordinates_apply]
   rw [hs, ← map_add, ← (groupCoordinates k).map_zero, (groupCoordinates k).injective.eq_iff]
   exact CharTwo.add_eq_zero
 

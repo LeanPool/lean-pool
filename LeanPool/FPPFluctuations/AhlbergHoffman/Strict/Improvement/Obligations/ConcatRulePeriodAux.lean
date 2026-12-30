@@ -36,7 +36,7 @@ open AhlbergHoffman.Strict
 
 /-- The walk point at the label of a block start is the block's translation vector. -/
 theorem walkPoint_label (p : ParametrizedWalk) (S : ℤ → ℤ) (k : ℤ) (v : ℤ × ℤ)
-    (hv : p.1.1 (S k) = v) : walkPoint p (S k : ℝ) = toPlane v := by
+    (hv : p.val.1 (S k) = v) : walkPoint p (S k : ℝ) = toPlane v := by
   unfold walkPoint
   simp [hv]
 
@@ -59,9 +59,9 @@ theorem period_main (n : ℕ+) (h : Plane →L[ℝ] ℝ)
     (hrule : ∀ ω : Config, ∃ S : ℤ → ℤ, S 0 = 0 ∧
       (∀ k : ℤ, S (k + 1) = S k + ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℤ)) ∧
       (∀ (k : ℤ) (j : ℕ), j ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length →
-        (rule ω).1.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
+        (rule ω).val.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
       (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-        (rule ω).1.2 u =
+        (rule ω).val.2 u =
           ((k : ℝ) + (u - S k) / ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℝ)) / m))
     (ω : Config) (i : ℤ) :
     roadPeriodCost ω (rule ω) i =
@@ -84,7 +84,7 @@ theorem period_main (n : ℕ+) (h : Plane →L[ℝ] ℝ)
   -- the first cut at integer level `j` is the start of patch `j m`
   have hcut : ∀ j : ℤ, cutParameter (rule ω) (j : ℝ) = (S (j * m) : ℝ) := by
     intro j
-    have h1 : (rule ω).1.2 (S (j * m) : ℝ) = j := by
+    have h1 : (rule ω).val.2 (S (j * m) : ℝ) = j := by
       have := hc (j * m) (S (j * m)) le_rfl (by
         have := hSL (j * m)
         have := hL (j * m)
@@ -104,7 +104,7 @@ theorem period_main (n : ℕ+) (h : Plane →L[ℝ] ℝ)
   have hio : i * (m : ℤ) ≤ (i + 1) * m := by nlinarith [(Int.natCast_nonneg m)]
   -- the sum of the weights of the period occurrences
   have hsum : ∑ k ∈ Finset.Ico (S (i * m)) (S ((i + 1) * m)),
-      (ω ⟨s((rule ω).1.1 k, (rule ω).1.1 (k + 1)), (rule ω).2.1 k⟩ : ℝ) =
+      (ω ⟨s((rule ω).val.1 k, (rule ω).val.1 (k + 1)), (rule ω).property.1 k⟩ : ℝ) =
         ∑ j ∈ Finset.Ico (i * m) ((i + 1) * m),
           ((walkCost (ω ∘ Bridge.edgeShift (j • z)) (γ (ω ∘ Bridge.edgeShift (j • z))) : ℝ≥0) : ℝ)
           := by

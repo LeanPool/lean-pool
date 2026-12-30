@@ -452,7 +452,7 @@ theorem annealed_mollifier_log_moments {β : PositiveReal} {n : ℕ}
     have hc := (continuous_H_joint k).comp
       (show Continuous (fun z : Model β n × JumpTimes (n-k.val) =>
         ((mollifiedEnvironment z.1.val φ hφ (ε r),x),z.2)) from
-        (((continuous_mollifiedEnvironment_input φ hφ (ε r)).comp continuous_subtype_val).comp
+        (((continuous_mollifiedEnvironment_input φ hφ (ε r)).comp continuous_subtypeVal).comp
           continuous_fst |>.prodMk continuous_const).prodMk continuous_snd)
     have hw := (Real.continuous_exp.comp (hc.const_mul β.val)).stronglyMeasurable
     exact ((hw.integral_prod_right').measurable.const_mul _).log.sub
@@ -559,7 +559,7 @@ theorem annealed_mollifier_log_lp_convergence {β : PositiveReal} {n : ℕ}
     have hc := (continuous_H_joint k).comp
       (show Continuous (fun z : Model β n × JumpTimes (n-k.val) =>
         ((mollifiedEnvironment z.1.val φ hφ (ε r),x),z.2)) from
-        (((continuous_mollifiedEnvironment_input φ hφ (ε r)).comp continuous_subtype_val).comp
+        (((continuous_mollifiedEnvironment_input φ hφ (ε r)).comp continuous_subtypeVal).comp
           continuous_fst |>.prodMk continuous_const).prodMk continuous_snd)
     have hw := (Real.continuous_exp.comp (hc.const_mul β.val)).stronglyMeasurable
     exact (((hw.integral_prod_right').measurable.const_mul _).log.sub
@@ -615,7 +615,7 @@ theorem annealed_mollifier_log_lp_limit {β : PositiveReal} {n : ℕ}
   · apply tendsto_nhds_iff_seq_tendsto.mpr
     intro u hu
     have hε : Tendsto (fun r => (u r).val) atTop (𝓝 (0 : ℝ≥0)) :=
-      (continuous_subtype_val.tendsto (⟨0,zero_le_one⟩ : Set.Iic (1 : ℝ≥0))).comp hu
+      (continuous_subtypeVal.tendsto (⟨0,zero_le_one⟩ : Set.Iic (1 : ℝ≥0))).comp hu
     exact (annealed_mollifier_log_lp_convergence P hB φ hφ (fun r => (u r).val) hε
       (fun r => (u r).property) x k p hp).2.2
 

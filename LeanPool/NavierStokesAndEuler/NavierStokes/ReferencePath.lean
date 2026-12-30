@@ -11,6 +11,8 @@ public import LeanPool.NavierStokesAndEuler.NavierStokes.NaturalProfile
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import LeanPool.NavierStokesAndEuler.NavierStokes.ParametricFlatFactor
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The same-radius reference continuation

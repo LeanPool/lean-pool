@@ -50,16 +50,17 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {X : Set E}
 type `D = Δ₂ × Δ₂`. Both facets of `π` then have type `D` (`isTypeDPair_mk_iff`). -/
 def IsTypeDPair (π : AntipodalPairs X 5) : Prop :=
   ∃ F : {F : Face X // F.rank = 5}, Quotient.mk _ F = π ∧
-    CombEquiv (F.1 : Set E) (simplexModel 2 ×ˢ simplexModel 2)
+    CombEquiv (F.val : Set E) (simplexModel 2 ×ˢ simplexModel 2)
 
 /-- **D square payment**: the pair `{F, -F}` is a `D` node iff `F` has type `D`: negation is
 an injective linear map, so `-F` has the type of `F`. As for `CentralAt.isSourcePair_mk_iff`, no
 centring hypothesis is needed. -/
 theorem isTypeDPair_mk_iff (F : {F : Face X // F.rank = 5}) :
     IsTypeDPair (Quotient.mk _ F) ↔
-      CombEquiv (F.1 : Set E) (simplexModel 2 ×ˢ simplexModel 2) := by
+      CombEquiv (F.val : Set E) (simplexModel 2 ×ˢ simplexModel 2) := by
   refine ⟨fun ⟨G, hG, hD⟩ ↦ ?_, fun hD ↦ ⟨F, rfl, hD⟩⟩
-  rcases (Quotient.exact hG : (F.1 : Set E) = G.1 ∨ (F.1 : Set E) = -(G.1 : Set E)) with h | h
+  rcases (Quotient.exact hG : (F.val : Set E) = G.val ∨ (F.val : Set E) =
+      -(G.val : Set E)) with h | h
   · rwa [h]
   · rw [h]
     exact combEquiv_neg hD
@@ -71,7 +72,8 @@ namespace CentralAt
 /-- The antipode `-G` of a face of rank `k` of a set centred at `0`. -/
 private def negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
     {G : Face X // G.rank = k} :=
-  ⟨⟨-(G.1 : Set E), hc.isFaceOf_neg G.1.isFaceOf⟩, (Face.rank_eq_of_coe_eq_neg rfl).trans G.2⟩
+  ⟨⟨-(G.val : Set E), hc.isFaceOf_neg G.val.isFaceOf⟩,
+      (Face.rank_eq_of_coe_eq_neg rfl).trans G.property⟩
 
 private theorem mk_negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
     (Quotient.mk (antipodalSetoid X k) (negRk hc G)) = Quotient.mk _ G :=
@@ -80,7 +82,7 @@ private theorem mk_negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.ra
 /-- Two members of the same antipodal pair are equal or antipodal as sets. -/
 private theorem coe_eq_or_eq_neg {k : ℕ} {G H : {G : Face X // G.rank = k}}
     (h : Quotient.mk (antipodalSetoid X k) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 /-- The chosen representative of an antipodal pair lies in it. -/
@@ -119,8 +121,8 @@ private theorem not_isTypeDPair_of_isSourcePair (hX : PolytopeSet X) {π : Antip
     (hA : IsSourcePair π) : ¬ IsTypeDPair π := by
   obtain ⟨F, rfl, hA⟩ := hA
   intro hD
-  have h8 := ((typeA_or_typeD hX F.2).1 hA).1
-  rw [((typeA_or_typeD hX F.2).2 ((isTypeDPair_mk_iff F).1 hD)).1] at h8
+  have h8 := ((typeA_or_typeD hX F.property).1 hA).1
+  rw [((typeA_or_typeD hX F.property).2 ((isTypeDPair_mk_iff F).1 hD)).1] at h8
   omega
 
 /-! ### (a) and (b) -/
@@ -235,37 +237,39 @@ private theorem card_filter_squareIn_le_two (hX : PolytopeSet X) (hfull : FullDi
   rcases (𝒟.filter (SquareIn σ ·)).eq_empty_or_nonempty with h | ⟨π₀, hπ₀⟩
   · simp [h]
   have := hX.finite_face
-  have hC4 : (extremePoints ℝ ((Quotient.out σ).1 : Set E)).ncard = 4 := by
+  have hC4 : (extremePoints ℝ ((Quotient.out σ).val : Set E)).ncard = 4 := by
     obtain ⟨C', F', hC', -, h4, -⟩ := (Finset.mem_filter.1 hπ₀).2
     rcases coe_eq_or_eq_neg ((Quotient.out_eq σ).trans hC'.symm) with h | h
     · rw [h, h4]
     · rw [h, extremePoints_neg, ncard_neg, h4]
-  let f : {H : Face X // H.rank = 5 ∧ (Quotient.out σ).1 ≤ H ∧
+  let f : {H : Face X // H.rank = 5 ∧ (Quotient.out σ).val ≤ H ∧
       CombEquiv (H : Set E) (simplexModel 2 ×ˢ simplexModel 2)} → AntipodalPairs X 5 :=
-    fun H ↦ Quotient.mk _ ⟨H.1, H.2.1⟩
+    fun H ↦ Quotient.mk _ ⟨H.val, H.property.1⟩
   have hsub : ((𝒟.filter (SquareIn σ ·) : Finset _) : Set (AntipodalPairs X 5)) ⊆ range f := by
     intro π hπ
     obtain ⟨hπ𝒟, C', F', hC', rfl, -, hle⟩ := Finset.mem_filter.1 (Finset.mem_coe.1 hπ)
     have hDF := (isTypeDPair_mk_iff F').1 (h𝒟 _ hπ𝒟)
     rcases coe_eq_or_eq_neg ((Quotient.out_eq σ).trans hC'.symm) with h | h
-    · exact ⟨⟨F'.1, F'.2, fun x hx ↦ hle (show x ∈ (C'.1 : Set E) by rw [← h]; exact hx), hDF⟩,
+    · exact ⟨⟨F'.val, F'.property, fun x hx ↦ hle (show x ∈ (C'.val : Set E) by rw [← h]; exact hx),
+          hDF⟩,
         rfl⟩
-    · refine ⟨⟨(negRk hc F').1, (negRk hc F').2, fun x hx ↦ ?_, combEquiv_neg hDF⟩, mk_negRk hc F'⟩
-      have hx' : x ∈ ((Quotient.out σ).1 : Set E) := hx
+    · refine ⟨⟨(negRk hc F').val, (negRk hc F').property, fun x hx ↦ ?_, combEquiv_neg hDF⟩,
+          mk_negRk hc F'⟩
+      have hx' : x ∈ ((Quotient.out σ).val : Set E) := hx
       rw [h] at hx'
       exact Set.mem_neg.2 (hle (Set.mem_neg.1 hx'))
   calc (𝒟.filter (SquareIn σ ·)).card
       = ((𝒟.filter (SquareIn σ ·) : Finset _) : Set (AntipodalPairs X 5)).ncard :=
         (ncard_coe_finset _).symm
     _ ≤ (range f).ncard := ncard_le_ncard hsub (toFinite _)
-    _ ≤ (univ : Set {H : Face X // H.rank = 5 ∧ (Quotient.out σ).1 ≤ H ∧
+    _ ≤ (univ : Set {H : Face X // H.rank = 5 ∧ (Quotient.out σ).val ≤ H ∧
           CombEquiv (H : Set E) (simplexModel 2 ×ˢ simplexModel 2)}).ncard := by
         rw [← image_univ]
         exact ncard_image_le (toFinite _)
     _ ≤ 2 := by
         rw [ncard_univ]
-        refine natCard_typeD_facets_le_two hX hfull hc h5 h20 (Quotient.out σ).2 hC4 ?_
-        have : 4 ≤ facetMult X ((Quotient.out σ).1 : Set E) := hσ
+        refine natCard_typeD_facets_le_two hX hfull hc h5 h20 (Quotient.out σ).property hC4 ?_
+        have : 4 ≤ facetMult X ((Quotient.out σ).val : Set E) := hσ
         omega
 
 /-- **D square payment (c)**: with `X` as in (a), for every set `𝒟` of `D` nodes,
@@ -280,7 +284,7 @@ theorem sum_simpleRidgeCount_div_two_le_polygonDefect
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h20 : (extremePoints ℝ X).ncard ≤ 20) (𝒟 : Finset (AntipodalPairs X 5))
     (h𝒟 : ∀ π ∈ 𝒟, IsTypeDPair π) :
-    ∑ π ∈ 𝒟, ((simpleRidgeCount (Quotient.out π).1 : ℤ) + 1) / 2 ≤ polygonDefect X := by
+    ∑ π ∈ 𝒟, ((simpleRidgeCount (Quotient.out π).val : ℤ) + 1) / 2 ≤ polygonDefect X := by
   classical
   have := finite_antipodalPairs hX 3
   have := Fintype.ofFinite (AntipodalPairs X 3)
@@ -289,14 +293,15 @@ theorem sum_simpleRidgeCount_div_two_le_polygonDefect
   have hV := two_mul_ncard_le_polygonDefect hX hfull hc h5 𝒯
     fun σ ⟨h4, _, _, C, _, hC, _, hC4, _⟩ ↦ ⟨⟨C, hC, hC4⟩, h4⟩
   -- each pair: `⌈t / 2⌉ ≤ N`
-  have hπ : ∀ π ∈ 𝒟, ((simpleRidgeCount (Quotient.out π).1 : ℤ) + 1) / 2 ≤
+  have hπ : ∀ π ∈ 𝒟, ((simpleRidgeCount (Quotient.out π).val : ℤ) + 1) / 2 ≤
       ∑ σ, if SquareIn σ π ∧ 4 ≤ orbitFacetMult σ then (1 : ℤ) else 0 := by
     intro π hπ
     have hD := (isTypeDPair_mk_iff (Quotient.out π)).1 (by rw [mk_out]; exact h𝒟 π hπ)
     have ht := simpleRidgeCount_le_two_mul_natCard_nontriangular hX hfull hc h5 h20
-      (Quotient.out π).2 hD
-    have hN := ncard_nontriangularSquareIn hX hfull hc h5 (Quotient.out π).2
-    rw [show (Quotient.mk _ ⟨(Quotient.out π).1, (Quotient.out π).2⟩ : AntipodalPairs X 5) = π
+      (Quotient.out π).property hD
+    have hN := ncard_nontriangularSquareIn hX hfull hc h5 (Quotient.out π).property
+    rw [show (Quotient.mk _ ⟨(Quotient.out π).val,
+        (Quotient.out π).property⟩ : AntipodalPairs X 5) = π
       from Quotient.out_eq π] at hN
     rw [← Finset.natCast_card_filter, ← Set.toFinset_ofPred, ← Set.ncard_eq_toFinset_card', hN]
     omega
@@ -313,7 +318,7 @@ theorem sum_simpleRidgeCount_div_two_le_polygonDefect
         simp
     · simp only [h4, and_false, ite_false, Finset.sum_const_zero]
       split_ifs <;> norm_num
-  calc ∑ π ∈ 𝒟, ((simpleRidgeCount (Quotient.out π).1 : ℤ) + 1) / 2
+  calc ∑ π ∈ 𝒟, ((simpleRidgeCount (Quotient.out π).val : ℤ) + 1) / 2
       ≤ ∑ π ∈ 𝒟, ∑ σ, if SquareIn σ π ∧ 4 ≤ orbitFacetMult σ then (1 : ℤ) else 0 :=
         Finset.sum_le_sum hπ
     _ = ∑ σ, ∑ π ∈ 𝒟, if SquareIn σ π ∧ 4 ≤ orbitFacetMult σ then (1 : ℤ) else 0 :=
@@ -371,9 +376,9 @@ private theorem ncard_sub_one_add_le_simpleRidgeCount (hX : PolytopeSet X) (hful
   -- the neighbour across a counted ridge
   have hex : ∀ R : {R : Face X // R.rank = 4 ∧ R ≤ F ∧
       ∀ G : Face X, G.rank = 5 → R ≤ G → G ≠ F → charge (G : Set E) = 0},
-      ∃ N : Face X, N.rank = 5 ∧ R.1 ≤ N ∧ N ≠ F := fun R ↦ by
+      ∃ N : Face X, N.rank = 5 ∧ R.val ≤ N ∧ N ≠ F := fun R ↦ by
     obtain ⟨N, ⟨hN, hRN, hNF⟩, -⟩ := CentralAt.existsUnique_ridge_neighbour hX hfull (by omega)
-      (hF.trans h5.symm) (by rw [R.2.1, h5]) R.2.2.1
+      (hF.trans h5.symm) (by rw [R.property.1, h5]) R.property.2.1
     exact ⟨N, hN.trans h5, hRN, hNF⟩
   choose N hN using hex
   let g : {R : Face X // R.rank = 4 ∧ R ≤ F ∧
@@ -390,21 +395,21 @@ private theorem ncard_sub_one_add_le_simpleRidgeCount (hX : PolytopeSet X) (hful
     set G := Quotient.out π with hG
     have hGπ : (Quotient.mk (antipodalSetoid X 5) G : AntipodalPairs X 5) = π := mk_out π
     -- `G ∉ {F, -F}`, since `π ≠ π₀`
-    have hGF : (G.1 : Set E) ≠ F := fun h ↦
+    have hGF : (G.val : Set E) ≠ F := fun h ↦
       hπ₀π (hGπ.symm.trans (Quotient.sound (Or.inl h.symm)))
-    have hGF' : (G.1 : Set E) ≠ -(F : Set E) := fun h ↦
+    have hGF' : (G.val : Set E) ≠ -(F : Set E) := fun h ↦
       hπ₀π (hGπ.symm.trans (Quotient.sound (Or.inr (by rw [h, neg_neg]))))
     -- `G` has type `D` or `A`, so nine vertices or type `A`, and charge `0`
-    have hty : (9 ≤ (extremePoints ℝ (G.1 : Set E)).ncard ∨
-        CombEquiv (G.1 : Set E) (simplexModel 3 ×ˢ simplexModel 1)) ∧
-          charge (G.1 : Set E) = 0 := by
+    have hty : (9 ≤ (extremePoints ℝ (G.val : Set E)).ncard ∨
+        CombEquiv (G.val : Set E) (simplexModel 3 ×ˢ simplexModel 1)) ∧
+          charge (G.val : Set E) = 0 := by
       rcases hπ with ⟨hDπ, -⟩ | hA
-      · have := (typeA_or_typeD hX G.2).2 ((isTypeDPair_mk_iff G).1 (by rw [hGπ]; exact hDπ))
+      · have := (typeA_or_typeD hX G.property).2 ((isTypeDPair_mk_iff G).1 (by rw [hGπ]; exact hDπ))
         exact ⟨Or.inl this.1.ge, this.2⟩
       · have hA' := (CentralAt.isSourcePair_mk_iff G).1 (by rw [hGπ]; exact hA)
-        exact ⟨Or.inr hA', ((typeA_or_typeD hX G.2).1 hA').2⟩
+        exact ⟨Or.inr hA', ((typeA_or_typeD hX G.property).1 hA').2⟩
     obtain ⟨R, hR, hRF, hRN⟩ :=
-      exists_ridge_of_prism_neighbour hX hfull hc h5 h20 hF hD G.2 hGF hGF' hty.1
+      exists_ridge_of_prism_neighbour hX hfull hc h5 h20 hF hD G.property hGF hGF' hty.1
     have hu : ∀ N' : Face X, N'.rank = 5 → R ≤ N' → N' ≠ F → charge (N' : Set E) = 0 :=
       fun N' hN' hRN' hN'F ↦ by
         rcases hRN N' hN' hRN' hN'F with h | h
@@ -456,10 +461,10 @@ theorem ncard_typeD_mul_le_polygonDefect
   have key : ∀ π ∈ {π : AntipodalPairs X 5 | IsTypeDPair π}.toFinset,
       (({π : AntipodalPairs X 5 | IsTypeDPair π}.ncard : ℤ) - 1 +
         {π : AntipodalPairs X 5 | IsSourcePair π}.ncard + 1) / 2 ≤
-          ((simpleRidgeCount (Quotient.out π).1 : ℤ) + 1) / 2 := by
+          ((simpleRidgeCount (Quotient.out π).val : ℤ) + 1) / 2 := by
     intro π hπ
     have hD := (isTypeDPair_mk_iff (Quotient.out π)).1 (by rw [mk_out]; exact hmem π hπ)
-    have := ncard_sub_one_add_le_simpleRidgeCount hX hfull hc h5 h20 (Quotient.out π).2 hD
+    have := ncard_sub_one_add_le_simpleRidgeCount hX hfull hc h5 h20 (Quotient.out π).property hD
     omega
   have h := Finset.card_nsmul_le_sum _ _ _ key
   rw [nsmul_eq_mul, ← Set.ncard_eq_toFinset_card'] at h
@@ -480,10 +485,10 @@ theorem three_mul_ncard_typeD_le_polygonDefect
   have hmem : ∀ π ∈ {π : AntipodalPairs X 5 | IsTypeDPair π}.toFinset, IsTypeDPair π :=
     fun π hπ ↦ by rwa [Set.mem_toFinset] at hπ
   have key : ∀ π ∈ {π : AntipodalPairs X 5 | IsTypeDPair π}.toFinset,
-      (3 : ℤ) ≤ ((simpleRidgeCount (Quotient.out π).1 : ℤ) + 1) / 2 := by
+      (3 : ℤ) ≤ ((simpleRidgeCount (Quotient.out π).val : ℤ) + 1) / 2 := by
     intro π hπ
     have hD := (isTypeDPair_mk_iff (Quotient.out π)).1 (by rw [mk_out]; exact hmem π hπ)
-    have h6 : simpleRidgeCount (Quotient.out π).1 = 6 := by
+    have h6 : simpleRidgeCount (Quotient.out π).val = 6 := by
       rw [← (hX.ridges_of_combEquiv_D hD).2.1]
       exact Nat.card_congr (Equiv.subtypeEquivRight fun R ↦
         ⟨fun h ↦ ⟨h.1, h.2.1⟩, fun h ↦ ⟨h.1, h.2, fun G hG _ _ ↦ hsimple G hG⟩⟩)

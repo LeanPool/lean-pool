@@ -35,7 +35,7 @@ theorem brownian_bulk_moderate_lower_tail (n : ℕ+)
     let T := (n.val : ℝ≥0)
     let ν := rectangleBrownianInputLaw n P
     let L := fun g => lastPassage
-      (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩) (horizontalInterval T T.2)
+      (rateOneVerticalProfiles n g ⟨n.val - 1, by omega⟩) (horizontalInterval T T.val_nonneg)
     ν.real {g | L g ≤ 2 * N - m * N ^ ((1 : ℝ) / 3)} ≤
       8 * Real.exp (-(m ^ ((3 : ℝ) / 2) / (128 * 32^3))) := by
   classical
@@ -89,9 +89,9 @@ theorem brownian_bulk_moderate_lower_tail (n : ℕ+)
         (max_eq_left (le_of_lt (lt_of_not_ge h₂)))
     obtain ⟨γ, hγ, _⟩ := lastPassage_attained_ordinary
       (rateOneHorizontalProfiles n (rectangleDriftInputs n a eg.2))
-      (horizontalInterval T T.2)
+      (horizontalInterval T T.val_nonneg)
     have hγF : pathLength (rateOneHorizontalProfiles n (rectangleDriftInputs n a eg.2))
-        (horizontalInterval T T.2) γ = F eg := hγ.trans hFH.symm
+        (horizontalInterval T T.val_nonneg) γ = F eg := hγ.trans hFH.symm
     -- A cutoff tie belongs to the late event; no uniqueness is required.
     by_cases hlate : (p : ℝ) ≤ γ.val 0
     · exact Or.inl ((coupledRectangleValue_eq_late_iff n a b hb p T hpT eg).mpr

@@ -641,7 +641,7 @@ def Enhance
           rw [← add_assoc]
           have h_tec : ε ≤ W.w loose := by
             replace elt := add_le_of_le_tsub_left_of_le (le_of_lt h_lt) (le_of_lt elt)
-            apply le_trans (le_add_of_nonneg_left (W.w gain).prop) elt
+            apply le_trans (le_add_of_nonneg_left (W.w gain).val_nonneg) elt
           rw [tsub_add_cancel_iff_le.mpr h_tec]
       _ = (∑ x∈{loose} ∪ {gain}, W.w x) + (univ \ ({loose} ∪ {gain})).sum W.w := by
         rw [Finset.sum_union disj2, Finset.sum_singleton, Finset.sum_singleton]
@@ -1084,7 +1084,7 @@ lemma epsilon_weight_bound (W : FunToMax G) (loose gain : α) (h_lt : W.w gain <
   obtain ⟨⟨⟨abAdj,Q⟩,abSupp⟩,abnot⟩ := hab
   have h_tec : ε ≤ W.w loose := by
             replace elt := add_le_of_le_tsub_left_of_le (le_of_lt h_lt) (le_of_lt elt)
-            apply le_trans (le_add_of_nonneg_left (W.w gain).prop) elt
+            apply le_trans (le_add_of_nonneg_left (W.w gain).val_nonneg) elt
   rcases Q with Q | Q
   · have tec : Sym2.Mem.other (helper_gain_mem G s(a, b) (small_helpI G (in_sdiff_left hab))) = b :=
       by
@@ -1095,7 +1095,7 @@ lemma epsilon_weight_bound (W : FunToMax G) (loose gain : α) (h_lt : W.w gain <
       · simp_all
     rw [tec, Quot.liftOn_mk]
     have htec' : ε ≤ W.w a := by simpa [Q] using h_tec
-    exact mul_le_mul_of_nonneg_right htec' (W.w b).prop
+    exact mul_le_mul_of_nonneg_right htec' (W.w b).val_nonneg
   · have tec : Sym2.Mem.other (helper_gain_mem G s(a, b) (small_helpI G (in_sdiff_left hab))) = a :=
       by
       have := Sym2.other_spec (helper_gain_mem G s(a, b) (small_helpI G (in_sdiff_left hab)))
@@ -1104,7 +1104,7 @@ lemma epsilon_weight_bound (W : FunToMax G) (loose gain : α) (h_lt : W.w gain <
       · simp_all
       · exact q.2
     rw[tec, mul_comm]; rw[Q] at h_tec
-    exact mul_le_mul_of_nonneg_left h_tec (W.w a).prop
+    exact mul_le_mul_of_nonneg_left h_tec (W.w a).val_nonneg
 
 /--
 Shows that the sum over the supported incidence set of loose (without s(loose,gain)) after `Enhance`
@@ -1120,7 +1120,7 @@ lemma Enhance_loose_sum (W : FunToMax G) (loose gain : α) (h_lt : W.w gain < W.
   rw [mul_sum]
   have h_tec : ε ≤ W.w loose := by
     replace elt := add_le_of_le_tsub_left_of_le (le_of_lt h_lt) (le_of_lt elt)
-    apply le_trans (le_add_of_nonneg_left (W.w gain).prop) elt
+    apply le_trans (le_add_of_nonneg_left (W.w gain).val_nonneg) elt
   nth_rewrite 2 [← sum_attach]
   rw [← sum_tsub_distrib _ (epsilon_weight_bound G W loose gain h_lt ε epos elt)]
   rw [← sum_attach]
@@ -1933,7 +1933,7 @@ lemma FunToMax.avg_lt_max (W : FunToMax G) (h : W.minWeight G < W.maxWeight G) :
     simp only [mem_filter, mem_univ, true_and]
     rw [W.argmax_weight]
     apply lt_of_le_of_lt _ h
-    apply (minWeight G W).prop
+    apply (minWeight G W).val_nonneg
 
 omit [DecidableEq α] in
 omit [DecidableRel G.Adj] in

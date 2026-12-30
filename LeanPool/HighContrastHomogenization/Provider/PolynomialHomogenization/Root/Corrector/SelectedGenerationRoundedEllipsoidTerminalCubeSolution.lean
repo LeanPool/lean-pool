@@ -353,11 +353,11 @@ theorem exists_roundedEllipsoidTerminalCubeSolutionAtGeneration
     (hRoundedAE : ∀ Q : TriadicCube d,
       (aRounded.coeffOn Q).toCoeffField =ᵐ[volume]
         roundedCenteredCoefficientAtGeneration
-          geom.generation geom.admissible abar hS (⇑a.1))
+          geom.generation geom.admissible abar hS (⇑a.val))
     {R : ℝ} (hR : 0 < R)
     (u : Vec d → ℝ) (Du : Vec d → Vec d)
-    (hu : MemH1a (⇑a.1 : CoeffField d) (ellipsoid abar R) u Du)
-    (hweak : IsWeakSolutionOn (⇑a.1 : CoeffField d)
+    (hu : MemH1a (⇑a.val : CoeffField d) (ellipsoid abar R) u Du)
+    (hweak : IsWeakSolutionOn (⇑a.val : CoeffField d)
       (ellipsoid abar R) Du) :
     ∃ w : Book.Ch03.CubeSolution
         (originCube d
@@ -382,11 +382,11 @@ theorem exists_roundedEllipsoidTerminalCubeSolutionAtGeneration
       selectedRoundedPhysicalCube_terminalGeneration_subset_ellipsoid
         geom abar hS hR
   obtain ⟨lam, Lam, c, hlam, _hlamLam, hell, hac⟩ :=
-    a.2.exists_ae_isEllipticMatrix_ae_eq_restrict (isBounded_ellipsoid hS R)
+    a.property.exists_ae_isEllipticMatrix_ae_eq_restrict (isBounded_ellipsoid hS R)
   obtain ⟨uPhysical, huPhysicalGrad⟩ :=
     isPotentialOn_grad_on_openSubset_of_memH1a hUdomain hUsub
       (isBounded_ellipsoid hS R) hlam hell ((memH1a_congr_coeff hac u Du).mp hu)
-  have hweakU : IsWeakSolutionOn (⇑a.1 : CoeffField d) U uPhysical.grad := by
+  have hweakU : IsWeakSolutionOn (⇑a.val : CoeffField d) U uPhysical.grad := by
     have hrestricted := hweak.mono hUsub
     simpa only [huPhysicalGrad] using hrestricted
   have hdomain : matImage Qmat⁻¹ U = openCubeSet Q := by
@@ -394,7 +394,7 @@ theorem exists_roundedEllipsoidTerminalCubeSolutionAtGeneration
     exact matImage_inv_matImage hQmat (openCubeSet Q)
   have hweakPullRaw :=
     (isWeakSolutionOn_selectedRoundedCenteredPullback_iff
-      geom hS hUdomain.isOpen (⇑a.1 : CoeffField d)
+      geom hS hUdomain.isOpen (⇑a.val : CoeffField d)
       uPhysical.memL2 uPhysical.gradMemL2
       uPhysical.hasWeakGradient).mp hweakU
   have hPullbackRaw :
@@ -415,13 +415,13 @@ theorem exists_roundedEllipsoidTerminalCubeSolutionAtGeneration
   have hweakRoundedRaw :
       IsWeakSolutionOn
         (roundedCenteredCoefficientAtGeneration
-          geom.generation geom.admissible abar hS (⇑a.1))
+          geom.generation geom.admissible abar hS (⇑a.val))
         (openCubeSet Q) uRounded.grad := by
     rw [huRoundedGrad]
     simpa only [Qmat, hdomain, huPhysicalGrad] using hweakPullRaw
   have hcoeffAE :
       roundedCenteredCoefficientAtGeneration
-          geom.generation geom.admissible abar hS (⇑a.1) =ᵐ[
+          geom.generation geom.admissible abar hS (⇑a.val) =ᵐ[
         volume.restrict (openCubeSet Q)]
           (aRounded.coeffOn Q).toCoeffField :=
     ae_restrict_of_ae (hRoundedAE Q).symm

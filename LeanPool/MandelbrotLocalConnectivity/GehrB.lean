@@ -429,7 +429,7 @@ theorem MQc.integral_fderiv (h : MQc N ψ H) (hφ : ContDiff ℝ ∞ φ)
   by
   have h1 : ∀ z : N, ∃ s > 0, closedBall (z : ℂ) (3 * s) ⊆ N := fun z =>
     by
-    obtain ⟨R, hR, hB⟩ := nhds_basis_closedBall.mem_iff.1 (h.isOpen.mem_nhds z.2)
+    obtain ⟨R, hR, hB⟩ := nhds_basis_closedBall.mem_iff.1 (h.isOpen.mem_nhds z.property)
     exact ⟨R / 3, by positivity, by rwa [mul_div_cancel₀ _ three_ne_zero]⟩
   choose s hs0 hsB using h1
   obtain ⟨t, ht⟩ :=

@@ -221,7 +221,7 @@ form domain of `A_{V⁰}` and is an eigenvector with eigenvalue `λ_* = κ² - N
 theorem horizontalMode_isEigenpair_of_certified {N Omega : ℝ} {kappa : ℂ}
     (hd : CertifiedInterfaceData N Omega kappa) :
     ∃ u : HorizontalFormDomain N (horizontalModeVelocity N Omega),
-      u.1.1 = horizontalMode hd ∧
+      u.val.1 = horizontalMode hd ∧
         (horizontalFormOperator N (horizontalModeVelocity N Omega)).IsEigenpair
           (horizontalEigenvalue N kappa) u :=
   horizontalMode_isEigenpair hd (horizontalModeWeakIdentity_holds hd)
@@ -247,7 +247,7 @@ theorem exists_horizontalMode_eigenpair_two_pi :
         horizontalMode hd ≠ 0 ∧
         ∃ u : HorizontalFormDomain (2 * Real.pi)
             (horizontalModeVelocity (2 * Real.pi) Omega),
-          u.1.1 = horizontalMode hd ∧
+          u.val.1 = horizontalMode hd ∧
             (horizontalFormOperator (2 * Real.pi)
                 (horizontalModeVelocity (2 * Real.pi) Omega)).IsEigenpair
               (horizontalEigenvalue (2 * Real.pi) kappa) u := by

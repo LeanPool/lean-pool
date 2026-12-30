@@ -137,7 +137,7 @@ theorem exists_app_cell_bound (hd : 3 ≤ d) : ∃ Ka : ℝ, 1 ≤ Ka ∧
     congr 1
     · exact prod_congr rfl fun j hj => ite_eq_left_of_eq_true _ _ (eq_true hj)
     · rw [prod_subtype Jᶜ (p := (· ∉ J)) (fun x => by simp)]
-      exact prod_congr rfl fun i _ => ite_eq_right_iff.2 fun h => absurd h i.2
+      exact prod_congr rfl fun i _ => ite_eq_right_iff.2 fun h => absurd h i.property
   have hgΔ : ∀ i, ∫ t, g i t = (μ⁻¹ : ℂ) * Δ i := fun i => by
     simp only [hg_def, hΔ_def]
     rw [deltaInner_cellFn hd, integral_cellInt_scale hμ0]

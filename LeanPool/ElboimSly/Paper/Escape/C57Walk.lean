@@ -135,40 +135,41 @@ theorem lawW_57_ge {n : ℕ} (u : EscV k) {i : ℕ} (hi1 : 1 ≤ i)
     {ω | pathMap B ω ∈ c57Set (0 : Fin (k + 2)) 1 σ L ηi} with hE
   set H : Set (WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ)) :=
     {p | ENNReal.ofReal ε ≤ ⨆ t : Set.Icc (0 : ℝ≥0) Tn,
-      ENNReal.ofReal ‖(fun c => ((p.1.1 t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖} with hH
+      ENNReal.ofReal ‖(fun c => ((p.1.val t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖} with hH
   have hmapset : lawW (G57W n j u i S Tn) =
-      Q ((fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1) ⁻¹'
+      Q ((fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val) ⁻¹'
         (G57W n j u i S Tn)) := by
     rw [← hlaw]
-    exact Measure.map_apply (f := fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1)
-      (measurable_subtype_coe.comp measurable_fst) (measurableSet_G57W _ _ _ _ _ _)
+    exact Measure.map_apply (f := fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val)
+      (measurable_subtypeVal.comp measurable_fst) (measurableSet_G57W _ _ _ _ _ _)
   have hcast : escCast (escPoint n j u i) = c57P (0 : Fin (k + 2)) 1 (escCast u) L ηi := by
     have := escCast_escPoint (k := k) n j (by omega) u i
     rw [this]; rfl
-  have hsubset : E ∩ Hᶜ ⊆ (fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1) ⁻¹'
+  have hsubset : E ∩ Hᶜ ⊆ (fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val) ⁻¹'
       (G57W n j u i S Tn) := by
     rintro p ⟨hpE, hpH⟩
     have hpH' : ∀ t : Set.Icc (0 : ℝ≥0) Tn,
-        ‖(fun c => ((p.1.1 t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖ < ε := by
+        ‖(fun c => ((p.1.val t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖ < ε := by
       intro t
       simp only [hH, mem_compl_iff, mem_ofPred_eq, not_le] at hpH
       have := lt_of_le_of_lt (le_iSup (fun t : Set.Icc (0 : ℝ≥0) Tn =>
-        ENNReal.ofReal ‖(fun c => ((p.1.1 t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖) t) hpH
+        ENNReal.ofReal ‖(fun c => ((p.1.val t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖) t) hpH
       exact (ENNReal.ofReal_lt_ofReal_iff hε0).1 this
-    set y : ℝ≥0 → Fin (k + 2) → ℝ := fun s => escCast (escPoint n j u i + p.1.1 (ptC Tn s)) with hy
+    set y : ℝ≥0 → Fin (k + 2) → ℝ :=
+      fun s => escCast (escPoint n j u i + p.1.val (ptC Tn s)) with hy
     have hyclose : ∀ s : ℝ≥0, (s : ℝ) ≤ L ^ 2 →
         ‖y s - (c57P (0 : Fin (k + 2)) 1 (escCast u) L ηi + σ • pathMap B p s)‖ < L / 64 := by
       intro s hs
       have hsT : s ≤ Tn := by
         rw [← NNReal.coe_le_coe, hTn]; exact hs
       have e1 : y s - (c57P (0 : Fin (k + 2)) 1 (escCast u) L ηi + σ • pathMap B p s) =
-          escCast (p.1.1 (ptC Tn s)) - σ • B s p := by
+          escCast (p.1.val (ptC Tn s)) - σ • B s p := by
         rw [← hcast]
         simp only [hy, pathMap, ptC_of_le hsT]
         funext c; simp [escCast]
       rw [e1, ptC_of_le hsT]
       have := hpH' ⟨s, bot_le, hsT⟩
-      have this' : ‖escCast (p.1.1 ⟨s, bot_le, hsT⟩) - σ • B s p‖ < ε := this
+      have this' : ‖escCast (p.1.val ⟨s, bot_le, hsT⟩) - σ • B s p‖ < ε := this
       exact lt_trans this' (by linarith)
     have hw : Continuous (pathMap B p) := (hB.continuous_zero p).1
     obtain ⟨hbox, hB⟩ := c57_consequence hne hL0 hη0 hη hw hpE (escCast u) hyclose

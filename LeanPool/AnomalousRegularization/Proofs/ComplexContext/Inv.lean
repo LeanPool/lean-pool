@@ -606,23 +606,23 @@ theorem hasSum_pcoeff_of_summable {g : ℝ → ℂ} (hc : Continuous g) (hp : Fu
   let F : C(UnitAddCircle, ℂ) := ⟨hp.lift, continuous_coinduced_dom.mpr hc⟩
   have hF : ∀ x : ℝ, F (x : UnitAddCircle) = g x := fun x => by
     simp only [F, ContinuousMap.coe_mk, Function.Periodic.lift_coe]
-  have hcoef : ∀ h : ℤ, fourierCoeff F h = pcoeff g h := by
+  have hcoef : ∀ h : ℤ, AddCircle.fourierCoeff F h = pcoeff g h := by
     intro h
-    rw [fourierCoeff_eq_intervalIntegral _ h 0, zero_add, div_one, one_smul, pcoeff]
+    rw [AddCircle.fourierCoeff_eq_intervalIntegral _ h 0, zero_add, div_one, one_smul, pcoeff]
     refine intervalIntegral.integral_congr fun x _ => ?_
-    simp only [smul_eq_mul, hF, fourier_coe_apply]
+    simp only [smul_eq_mul, hF, AddCircle.fourier_coe_apply]
     rw [mul_comm]
     congr 2
     push_cast
     ring
-  have hsum : Summable (fourierCoeff F) := by
+  have hsum : Summable (AddCircle.fourierCoeff F) := by
     refine Summable.of_norm ?_
     simpa only [hcoef] using hs
-  have := has_pointwise_sum_fourier_series_of_summable hsum (s : UnitAddCircle)
+  have := AddCircle.hasSum_fourier_series_apply_of_summable hsum (s : UnitAddCircle)
   rw [hF] at this
   convert this using 1
   funext h
-  rw [hcoef, smul_eq_mul, fourier_coe_apply, emode, ofReal_one, div_one]
+  rw [hcoef, smul_eq_mul, AddCircle.fourier_coe_apply, emode, ofReal_one, div_one]
 
 /-- A function `1`-periodic on a strip is invariant under integer translations. -/
 theorem strip_periodic_int {G : ℂ → ℂ} {S : Set ℝ}

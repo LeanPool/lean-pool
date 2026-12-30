@@ -206,10 +206,10 @@ theorem exists_iteratedDeriv_presentation
   rw [← hN]
   have hja : ∀ j : Fin T, (j : ℕ) * a ≤ N := fun j => by
     rw [hN]
-    exact (Nat.mul_le_mul_right a j.2.le).trans (Nat.mul_le_mul_left T (Nat.le_add_right a b))
+    exact (Nat.mul_le_mul_right a j.isLt.le).trans (Nat.mul_le_mul_left T (Nat.le_add_right a b))
   have hjb : ∀ j : Fin T, (j : ℕ) * b ≤ N := fun j => by
     rw [hN]
-    exact (Nat.mul_le_mul_right b j.2.le).trans (Nat.mul_le_mul_left T (Nat.le_add_left b a))
+    exact (Nat.mul_le_mul_right b j.isLt.le).trans (Nat.mul_le_mul_left T (Nat.le_add_left b a))
   -- the exponential factor, presented
   have hszU : ∀ j k : Fin T, Sz (epart ℓ r Lc H D N a b j k) (W ^ (4 * (N + 1))) (4 * W) :=
     fun j k => sz_epart ℓ r Lc A hH0 hD0 hr2

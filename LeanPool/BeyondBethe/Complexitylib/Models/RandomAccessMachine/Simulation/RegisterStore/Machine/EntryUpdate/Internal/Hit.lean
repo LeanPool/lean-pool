@@ -187,12 +187,10 @@ theorem entryUpdateDeleteIteration_internal
       hmatchInput, hmatchInv, hmatchOutput⟩ := hmatchContract
   have hmatchReach' :=
     entryUpdateTM_match_reachesIn_internal tapes hmatchReach
-  have hmatchInputParked : TM.Parked matchDone.input := by
-    rw [hmatchInput]
-    exact hinput
-  have hmatchOutputParked : TM.Parked matchDone.output := by
-    rw [hmatchOutput]
-    exact houtputParked
+  have hmatchInputParked : TM.Parked matchDone.input :=
+    hmatchInput.symm ▸ hinput
+  have hmatchOutputParked : TM.Parked matchDone.output :=
+    hmatchOutput.symm ▸ houtputParked
   have hmatchFound : matchDone.work tapes.found = work tapes.found :=
     hmatchInv.frame_outside_entry_internal tapes.found
       tapes.found_ne_entry
@@ -230,12 +228,10 @@ theorem entryUpdateDeleteIteration_internal
       ⟨rfl, rfl, rfl⟩
   have hdeleteReach' :=
     entryUpdateTM_delete_reachesIn_internal tapes hdeleteReach
-  have hdeleteInputParked : TM.Parked deleteDone.input := by
-    rw [hdeleteInput]
-    exact hmatchInputParked
-  have hdeleteOutputParked : TM.Parked deleteDone.output := by
-    rw [hdeleteOutput]
-    exact hmatchOutputParked
+  have hdeleteInputParked : TM.Parked deleteDone.input :=
+    hdeleteInput.symm ▸ hmatchInputParked
+  have hdeleteOutputParked : TM.Parked deleteDone.output :=
+    hdeleteOutput.symm ▸ hmatchOutputParked
   have hdeleteSeam := entryUpdateTM_step_delete_halt_internal tapes
     deleteDone hdeleteHalt hdeleteInputParked hdeleteReady.parked
     hdeleteOutputParked
@@ -263,9 +259,8 @@ theorem entryUpdateDeleteIteration_internal
       hdeleteOutputParked.read_ne_start
   have hcountReach' :=
     entryUpdateTM_deleteCount_reachesIn_internal tapes hcountReach
-  have hcountInputParked : TM.Parked countDone.input := by
-    rw [hcountInput]
-    exact hdeleteInputParked
+  have hcountInputParked : TM.Parked countDone.input :=
+    hcountInput.symm ▸ hdeleteInputParked
   have hcountWorkParked : ∀ i, TM.Parked (countDone.work i) := by
     intro i
     by_cases hi : i = tapes.resultCount
@@ -273,9 +268,8 @@ theorem entryUpdateDeleteIteration_internal
       exact entryUpdateParked_of_hasBinaryNat_internal hcountValue
     · rw [hcountOther i hi]
       exact hdeleteReady.parked i
-  have hcountOutputParked : TM.Parked countDone.output := by
-    rw [hcountOutput]
-    exact hdeleteOutputParked
+  have hcountOutputParked : TM.Parked countDone.output :=
+    hcountOutput.symm ▸ hdeleteOutputParked
   have hcountSeam := entryUpdateTM_step_deleteCount_halt_internal tapes
     countDone hcountHalt hcountInputParked hcountWorkParked
     hcountOutputParked
@@ -297,9 +291,8 @@ theorem entryUpdateDeleteIteration_internal
       hcountOutputParked.read_ne_start
   have hremainingReach' :=
     entryUpdateTM_remaining_reachesIn_internal tapes hremainingReach
-  have hremainingInputParked : TM.Parked remainingDone.input := by
-    rw [hremainingInput]
-    exact hcountInputParked
+  have hremainingInputParked : TM.Parked remainingDone.input :=
+    hremainingInput.symm ▸ hcountInputParked
   have hremainingWorkParked : ∀ i, TM.Parked (remainingDone.work i) := by
     intro i
     by_cases hi : i = tapes.remaining
@@ -307,25 +300,13 @@ theorem entryUpdateDeleteIteration_internal
       exact entryUpdateParked_of_hasBinaryNat_internal hremainingValue
     · rw [hremainingOther i hi]
       exact hcountWorkParked i
-  have hremainingOutputParked : TM.Parked remainingDone.output := by
-    rw [hremainingOutput]
-    exact hcountOutputParked
+  have hremainingOutputParked : TM.Parked remainingDone.output :=
+    hremainingOutput.symm ▸ hcountOutputParked
   have hloop := entryUpdateTM_step_remaining_halt_internal tapes
     remainingDone hremainingHalt hremainingInputParked hremainingWorkParked
     hremainingOutputParked
-  have hprefix : (entryUpdateTM tapes).reachesIn (matchTime + 1)
-      (entryUpdateTestCfg tapes inp work out)
-      (entryUpdateMatchWrap tapes matchDone) :=
-    .step htest hmatchReach'
-  have htoDelete : (entryUpdateTM tapes).reachesIn
-      (matchTime + 1 + 1)
-      (entryUpdateTestCfg tapes inp work out)
-      (entryUpdateDeleteWrap tapes
-        { state := (entryMissCleanupTM tapes.entry).qstart
-          input := matchDone.input
-          work := entryUpdateMarkFoundWork tapes matchDone.work
-          output := matchDone.output }) :=
-    TM.reachesIn_trans _ hprefix (.step hdispatch .zero)
+  have htoDelete := TM.reachesIn_trans (entryUpdateTM tapes)
+    (.step htest hmatchReach') (.step hdispatch .zero)
   have hthroughDelete := TM.reachesIn_trans (entryUpdateTM tapes)
     htoDelete hdeleteReach'
   have htoCount := TM.reachesIn_trans (entryUpdateTM tapes)

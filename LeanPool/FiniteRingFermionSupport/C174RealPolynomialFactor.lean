@@ -9,6 +9,7 @@ module
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Tactic
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # Nonnegative real polynomial factorization

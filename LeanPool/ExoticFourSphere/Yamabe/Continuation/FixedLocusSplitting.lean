@@ -142,7 +142,7 @@ private theorem eval_base (l : EquationLayer I) (t : ℝ) (x : l.X) :
 private theorem root_control (hl : l.RegularEquation) (t : ℝ) (b : Bool)
     (h : (selectLayer d b).roots t ≠ ∅) :
     ∃ x, l.f t x = 0 ∧ (x ∈ l.U → b = false) := by
-  obtain ⟨y,hy,ey⟩ := Set.nonempty_iff_ne_empty.mpr h
+  obtain ⟨y,hy,ey⟩ := Set.ne_empty_iff_nonempty.mp h
   let v : (selectLayer d b).Configuration := ⟨_, y, hy, rfl⟩
   have hv : (selectLayer d b).Solution (ParameterStage.base I) t v :=
     ⟨y,hy,rfl,(eval_base _ t y).trans ey⟩

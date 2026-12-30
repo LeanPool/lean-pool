@@ -145,7 +145,7 @@ needed. -/
 theorem integral_cutoffSampleLaw_val (M : ABKModel d) (g : Cutoff.ShellSeq d → ℝ) :
     ∫ omega : Cutoff.CutoffSample d, g omega.val ∂(Cutoff.cutoffSampleLaw M).toMeasure =
       ∫ omega : Cutoff.ShellSeq d, g omega ∂M.P.toMeasure := by
-  have h := (MeasurableEmbedding.subtype_coe
+  have h := (MeasurableEmbedding.subtypeVal
       (Cutoff.measurableSet_lowerTailGoodSet d)).integral_map
     (μ := (Cutoff.cutoffSampleLaw M).toMeasure) g
   rw [← Cutoff.map_cutoffSampleLaw_val M]

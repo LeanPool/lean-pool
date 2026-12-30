@@ -54,18 +54,18 @@ theorem integrable_cutPotential {h : Plane →L[ℝ] ℝ}
   let S := ∑ z ∈ Calibration.vertexBox N, |B q.1 0 z|
   have hθ0 : 0 ≤ θ := occurrenceFraction_nonneg _
   have hθ1 : θ ≤ 1 := occurrenceFraction_le_one _
-  have h0 : |B q.1 0 ((R.rule q).1.1 ⌊cutParameter (R.rule q) t⌋)| ≤ S :=
+  have h0 : |B q.1 0 ((R.rule q).val.1 ⌊cutParameter (R.rule q) t⌋)| ≤ S :=
     Finset.single_le_sum (fun z _ => abs_nonneg (B q.1 0 z)) hq.1
-  have h1 : |B q.1 0 ((R.rule q).1.1 (⌊cutParameter (R.rule q) t⌋ + 1))| ≤ S :=
+  have h1 : |B q.1 0 ((R.rule q).val.1 (⌊cutParameter (R.rule q) t⌋ + 1))| ≤ S :=
     Finset.single_le_sum (fun z _ => abs_nonneg (B q.1 0 z)) hq.2
   rw [Real.norm_eq_abs]
-  change |(1 - θ) * B q.1 0 ((R.rule q).1.1 ⌊cutParameter (R.rule q) t⌋) +
-    θ * B q.1 0 ((R.rule q).1.1 (⌊cutParameter (R.rule q) t⌋ + 1))| ≤ S
+  change |(1 - θ) * B q.1 0 ((R.rule q).val.1 ⌊cutParameter (R.rule q) t⌋) +
+    θ * B q.1 0 ((R.rule q).val.1 (⌊cutParameter (R.rule q) t⌋ + 1))| ≤ S
   calc
-    _ ≤ |(1 - θ) * B q.1 0 ((R.rule q).1.1 ⌊cutParameter (R.rule q) t⌋)| +
-        |θ * B q.1 0 ((R.rule q).1.1 (⌊cutParameter (R.rule q) t⌋ + 1))| := abs_add_le _ _
-    _ = (1 - θ) * |B q.1 0 ((R.rule q).1.1 ⌊cutParameter (R.rule q) t⌋)| +
-        θ * |B q.1 0 ((R.rule q).1.1 (⌊cutParameter (R.rule q) t⌋ + 1))| := by
+    _ ≤ |(1 - θ) * B q.1 0 ((R.rule q).val.1 ⌊cutParameter (R.rule q) t⌋)| +
+        |θ * B q.1 0 ((R.rule q).val.1 (⌊cutParameter (R.rule q) t⌋ + 1))| := abs_add_le _ _
+    _ = (1 - θ) * |B q.1 0 ((R.rule q).val.1 ⌊cutParameter (R.rule q) t⌋)| +
+        θ * |B q.1 0 ((R.rule q).val.1 (⌊cutParameter (R.rule q) t⌋ + 1))| := by
       rw [abs_mul, abs_mul, abs_of_nonneg (sub_nonneg.2 hθ1), abs_of_nonneg hθ0]
     _ ≤ (1 - θ) * S + θ * S := add_le_add
       (mul_le_mul_of_nonneg_left h0 (sub_nonneg.2 hθ1)) (mul_le_mul_of_nonneg_left h1 hθ0)

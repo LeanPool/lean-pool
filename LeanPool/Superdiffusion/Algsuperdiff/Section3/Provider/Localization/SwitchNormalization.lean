@@ -559,8 +559,8 @@ theorem shom_switch (d : ℕ) :
     le_trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hcinv0) hCE
   obtain ⟨-, hratio, -, -, hdefect⟩ :=
     hcont M m0 E hm0 hstate hCE' hgammaE m n hnm hm
-  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
-  have hsn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
+  have hsn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcast : (n : ℝ) ≤ (m : ℝ) := by exact_mod_cast hnm
   have ha : (0 : ℝ) ≤ M.gamma * ((m : ℝ) - (n : ℝ)) :=
@@ -780,7 +780,7 @@ theorem breakdownLegA_le_of_shom_switch (d : ℕ) [NeZero d] :
   refine ⟨Cs, hCs0, ?_⟩
   intro M m0 E hm0 hstate hCE hgammaE m n hnm hm L R omega Cev c0 hc0 hgate hdeep
   have hCev0 : (0 : ℝ) ≤ Cev :=
-    gate_nonneg _ _ (Annealed.sigmaBar M n).2.le hgate
+    gate_nonneg _ _ (Annealed.sigmaBar M n).property.le hgate
   have hpow0 : (0 : ℝ) <
       (3 : ℝ) ^ (2 * (M.gamma * ((m : ℝ) - (n : ℝ)))) :=
     Real.rpow_pos_of_pos (by norm_num) _
@@ -841,7 +841,7 @@ theorem breakdownLegB_le_of_shom_switch (d : ℕ) [NeZero d] :
   refine ⟨Cs, hCs0, ?_⟩
   intro M m0 E hm0 hstate hCE hgammaE m n hnm hm L R omega Cev c0 hc0 hgate hdeep
   have hCev0 : (0 : ℝ) ≤ Cev :=
-    gate_nonneg _ _ (Annealed.sigmaBar M n).2.le hgate
+    gate_nonneg _ _ (Annealed.sigmaBar M n).property.le hgate
   have hpow0 : (0 : ℝ) <
       (3 : ℝ) ^ (2 * (M.gamma * ((m : ℝ) - (n : ℝ)))) :=
     Real.rpow_pos_of_pos (by norm_num) _

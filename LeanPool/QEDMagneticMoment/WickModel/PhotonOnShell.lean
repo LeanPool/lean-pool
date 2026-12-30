@@ -85,7 +85,7 @@ theorem eq_vacuumPolarizationLoop_of_tendsto (P : Params) (hm : 0 < P.m) (hM₁ 
         (𝓝[>] 0)
         (𝓝 (Pol ⟨_, hk⟩ *
           ((Minkowski.dot k k * Minkowski.metric μ ν - k μ * k ν : ℝ) : ℂ)))) :
-    Pol = fun s => -(P.δ₃ : ℂ) + (vacuumPolarizationLoop P s.1 : ℂ) :=
+    Pol = fun s => -(P.δ₃ : ℂ) + (vacuumPolarizationLoop P s.val : ℂ) :=
   (vacuumPolarization_existsUnique_of_twoPoint P hm hM₁ hM₂ hPV₁ hPV₂).2.unique hPol
     fun _ hk μ ν => tendsto_onePIFunction_vacuumPolarizationLoop P hm hM₁ hM₂ hPV₁ hPV₂ hk μ ν
 

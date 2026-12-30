@@ -44,8 +44,7 @@ theorem setIntegral_adaptedCell_comp_inv {d : ℕ} {q : Mat d}
     LinearMap.toContinuousLinearMap (Matrix.mulVecLin q)
   have hLdet : L.det = q.det := by
     dsimp [L]
-    rw [← Matrix.toLin'_apply']
-    exact LinearMap.det_toLin' q
+    exact Matrix.det_mulVecLin q
   have hderiv : ∀ x ∈ centeredCube d t,
       HasFDerivWithinAt (matVecMul q) L (centeredCube d t) x := by
     intro x _hx
@@ -79,8 +78,7 @@ theorem volume_adaptedCell_toReal {d : ℕ} {q : Mat d}
   have hvol := MeasureTheory.Measure.addHaar_image_linearMap
     (μ := (volume : Measure (Vec d))) (Matrix.mulVecLin q) (centeredCube d t)
   have hdet : LinearMap.det (Matrix.mulVecLin q) = q.det := by
-    rw [← Matrix.toLin'_apply']
-    exact LinearMap.det_toLin' q
+    exact Matrix.det_mulVecLin q
   rw [hdet] at hvol
   have hvol' : volume (matVecMul q '' centeredCube d t) =
       ENNReal.ofReal |q.det| * volume (centeredCube d t) := by
@@ -98,8 +96,7 @@ theorem setIntegral_adaptedCellAt_eq_det_mul {d : ℕ} {q : Mat d}
     LinearMap.toContinuousLinearMap (Matrix.mulVecLin q)
   have hLdet : L.det = q.det := by
     dsimp [L]
-    rw [← Matrix.toLin'_apply']
-    exact LinearMap.det_toLin' q
+    exact Matrix.det_mulVecLin q
   have hderiv : ∀ x ∈ standardCell d k w,
       HasFDerivWithinAt (matVecMul q) L (standardCell d k w) x := by
     intro x _hx
@@ -127,8 +124,7 @@ theorem volume_adaptedCellAt_toReal {d : ℕ} (q : Mat d)
   have hvol := MeasureTheory.Measure.addHaar_image_linearMap
     (μ := (volume : Measure (Vec d))) (Matrix.mulVecLin q) (standardCell d k w)
   have hdet : LinearMap.det (Matrix.mulVecLin q) = q.det := by
-    rw [← Matrix.toLin'_apply']
-    exact LinearMap.det_toLin' q
+    exact Matrix.det_mulVecLin q
   rw [hdet] at hvol
   change volume (matVecMul q '' standardCell d k w) =
     ENNReal.ofReal |q.det| * volume (standardCell d k w) at hvol

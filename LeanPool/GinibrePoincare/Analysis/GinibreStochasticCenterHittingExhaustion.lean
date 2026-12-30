@@ -52,10 +52,10 @@ theorem ginibreCenterSmallHitting_ge_of_lower_bound {Ω : Type*} {n : ℕ}
     (X : ℝ≥0 → Ω → Configuration n) (C δ : ℝ) (T b : ℝ≥0) (ω : Ω)
     (hbT : b ≤ T) (hb : ∀ t ω, ginibreCenterSquared n (X t ω) ≤ C)
     (hlower : ∀ t ≤ b, δ < ginibreCenterSquared n (X t ω)) :
-    b ≤ hittingBtwn (fun s ω => C-ginibreCenterSquared n (X s ω))
-      {x : ℝ | C-δ ≤ ‖x‖} 0 T ω := by
+    b ≤ Function.hittingBtwn (fun s => C-ginibreCenterSquared n (X s ω))
+      {x : ℝ | C-δ ≤ ‖x‖} 0 T := by
   classical
-  unfold hittingBtwn
+  unfold Function.hittingBtwn
   split_ifs with hh
   · apply le_csInf
     · obtain ⟨t, ht, hh⟩ := hh
@@ -78,8 +78,8 @@ theorem ginibreBrownian_center_small_stops_exhaust_ae
       let X := ginibreBrownianHamiltonianStoppedProcess n α z B (ginibreHamiltonian n z+k) k
       ∀ C : ℝ, (∀ t ω, ginibreCenterSquared n (X t ω) ≤ C) →
         b ≤ min (ginibreBrownianHamiltonianBoundedStop n α z B (ginibreHamiltonian n z+k) k ω)
-          (hittingBtwn (fun t ω => C-ginibreCenterSquared n (X t ω))
-            {x : ℝ | C-2/((k : ℝ)+1) ≤ ‖x‖} 0 k ω) := by
+          (Function.hittingBtwn (fun t => C-ginibreCenterSquared n (X t ω))
+            {x : ℝ | C-2/((k : ℝ)+1) ≤ ‖x‖} 0 k) := by
   filter_upwards [ginibreBrownian_center_compact_positive_lower_bound hn α z hz hcenter B P hB hind,
     ginibreBrownianHamiltonianBoundedStop_exhausts_ae (by omega) α z hz B P hB hind]
     with ω hpositive hExhaust

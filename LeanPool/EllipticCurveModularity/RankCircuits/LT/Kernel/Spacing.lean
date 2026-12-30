@@ -66,7 +66,7 @@ lemma rear_box (n i : ℕ) (hi : (i : ℝ) ≤ Real.exp s ^ n) :
   · rw [Ade.mul_apply, Ade.diag_apply, map_natCast, dial_none,
       ← map_natCast (algebraMap ℝ (B K none)), ← map_mul, norm_algebraMap, norm_one, mul_one,
       Real.norm_eq_abs, abs_of_nonneg (by positivity),
-      Real.exp_neg, Real.exp_nat_mul]
+      Real.exp_neg, Real.exp_natCast_mul]
     exact (inv_mul_le_one₀ (by positivity)).mpr hi
   · rw [Ade.mul_apply, Ade.diag_apply, map_natCast, dial_some, one_mul]
     exact IsUltrametricDist.norm_natCast_le_one _ _

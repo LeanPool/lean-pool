@@ -96,7 +96,7 @@ private noncomputable def heightOneResidueFieldRingEquiv
   Ideal.residueFieldRingEquiv q.asIdeal
     (IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv e q).asIdeal e
     (by
-      change q.asIdeal = (q.asIdeal.comap e.symm).comap e
+      change q.asIdeal = (q.asIdeal.comap e.symm.toRingHom).comap e.toRingHom
       exact (Ideal.comap_of_equiv e).symm)
 
 /-- Pull an ideal in the explicit base-changed normalization back to the
@@ -128,6 +128,9 @@ noncomputable def exactConstantExtensionUpstairsFinitePlace
     (S ⊗[C] integralClosure C[X] N)
     (exactConstantExtensionNormalizationAlgEquiv C S N hExact)
     (exactConstantExtensionTensorNormalizationHeightOne C S N q)
+
+-- Find scalar actions on tensor products through the algebra structures first.
+attribute [local instance high] Algebra.toSMul
 
 include hExact
 
@@ -290,8 +293,7 @@ theorem exactConstantExtensionFinitePlace_degree_eq_div_gcd
     (show p.IsMaximal from inferInstance)
   let e₂ := exactConstantExtensionNormalizationAlgEquiv C S N hExact
   let e₂S : A ≃ₐ[S] RatFuncFiniteIntegralClosure S T :=
-    { e₂.toRingEquiv with
-      commutes' := fun s => by
+    AlgEquiv.ofCommutes e₂.toRingEquiv fun s => by
         change e₂ (s ⊗ₜ[C] (1 : integralClosure C[X] N)) =
           algebraMap S[X] (RatFuncFiniteIntegralClosure S T) (Polynomial.C s)
         rw [← e₂.commutes (Polynomial.C s)]
@@ -300,7 +302,7 @@ theorem exactConstantExtensionFinitePlace_degree_eq_div_gcd
           Polynomial.aeval
             (polynomialTensorCancelEvaluationPoint C S
               (integralClosure C[X] N)) (Polynomial.C s)
-        simp }
+        simp
   have hTensorToUpstairs :
       Module.finrank S qTensor.asIdeal.ResidueField =
         Module.finrank S q.asIdeal.ResidueField := by

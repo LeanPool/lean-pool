@@ -49,7 +49,7 @@ theorem Strips.three_sides {T : Type} [TopologicalSpace T] [T2Space T]
   obtain ⟨P, hP, hPs⟩ := hT.univ_cov
   by_contra hc
   set S := Finset.univ.filter fun p : Fin N × Bool => X.fc p.1 p.2 = v
-  have hS : ∀ i s, X.S i s ⊆ v.1 ↔ (i, s) ∈ S := fun i s =>
+  have hS : ∀ i s, X.S i s ⊆ v.val ↔ (i, s) ∈ S := fun i s =>
     by
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨fun h => X.fc_eq h, fun h => h ▸ X.S_fc i s⟩
@@ -62,7 +62,7 @@ theorem Strips.three_sides {T : Type} [TopologicalSpace T] [T2Space T]
     have : (j, s') ∈ S.erase (i, s) :=
       Finset.mem_erase.2 ⟨fun e => h6 (Prod.ext_iff.1 e), (hS _ _).1 h5⟩
     rw [h4] at this; simp at this
-  have hall : ∀ l s₁, X.S l s₁ ⊆ v.1 → l = i ∧ s₁ = s ∨ l = j ∧ s₁ = s' := fun l s₁ h5 =>
+  have hall : ∀ l s₁, X.S l s₁ ⊆ v.val → l = i ∧ s₁ = s ∨ l = j ∧ s₁ = s' := fun l s₁ h5 =>
     by
     by_cases h6 : (l, s₁) = (i, s)
     · exact .inl (Prod.ext_iff.1 h6)
@@ -75,13 +75,13 @@ theorem Strips.three_sides {T : Type} [TopologicalSpace T] [T2Space T]
   · -- both sides of one strip: this is all of `T`
     subst hij
     have hss : s' ≠ s := fun e => (Finset.mem_erase.1 h4).1 (by rw [e])
-    have hv2 : ∀ s₁, X.S i s₁ ⊆ v.1 := fun s₁ =>
+    have hv2 : ∀ s₁, X.S i s₁ ⊆ v.val := fun s₁ =>
       by
       by_cases h5 : s₁ = s
       · rw [h5]; exact (hS _ _).2 hi'
       · rw [show s₁ = s' by cases s₁ <;> cases s <;> cases s' <;> simp_all];
         exact (hS _ _).2 hj'
-    have h5 : v.1 ∪ range (X.ln i) = v.1 ∪ X.str i :=
+    have h5 : v.val ∪ range (X.ln i) = v.val ∪ X.str i :=
       by
       refine
         Subset.antisymm
@@ -92,7 +92,7 @@ theorem Strips.three_sides {T : Type} [TopologicalSpace T] [T2Space T]
       · subst hy; exact .inr ⟨x, rfl⟩
       · obtain ⟨s₁, h6⟩ := exists_sg hy
         exact .inl (hv2 s₁ ⟨_, ⟨rfl, h6⟩, rfl⟩)
-    have h6 : IsClosed (v.1 ∪ range (X.ln i)) :=
+    have h6 : IsClosed (v.val ∪ range (X.ln i)) :=
       by
       refine isClosed_of_closure_subset fun t ht => ?_
       rw [closure_union, (X.ln_emb i).isClosed_range.closure_eq] at ht
@@ -101,15 +101,15 @@ theorem Strips.three_sides {T : Type} [TopologicalSpace T] [T2Space T]
         · exact .inl h1
         · rcases hall _ _ h1 with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> exact .inr ⟨x, rfl⟩
       · exact .inr ht
-    have h7 : IsOpen (v.1 ∪ range (X.ln i)) := h5 ▸ v.isOpen.union (X.str_open i)
-    have h8 : v.1 ∪ range (X.ln i) = univ :=
+    have h7 : IsOpen (v.val ∪ range (X.ln i)) := h5 ▸ v.isOpen.union (X.str_open i)
+    have h8 : v.val ∪ range (X.ln i) = univ :=
       (isClopen_iff.1 ⟨h6, h7⟩).resolve_left
         ((v.pc.nonempty.mono subset_union_left).ne_empty)
     obtain ⟨l, hl⟩ : ∃ l : Fin N, l ≠ i :=
       by
       have : Nontrivial (Fin N) := Fin.nontrivial_iff_two_le.2 hN
       exact exists_ne i
-    rcases (h8 ▸ mem_univ (X.ln l 0) : X.ln l 0 ∈ v.1 ∪ range (X.ln i)) with h9 | h9
+    rcases (h8 ▸ mem_univ (X.ln l 0) : X.ln l 0 ∈ v.val ∪ range (X.ln i)) with h9 | h9
     · exact v.sub h9 (X.ln_L l 0)
     · exact disjoint_left.1 (X.ln_disj hl) ⟨0, rfl⟩ h9
   · rcases X.two_sides hP hPs hsc hij ((hS _ _).2 hi') ((hS _ _).2 hj') hall with h5 | h5

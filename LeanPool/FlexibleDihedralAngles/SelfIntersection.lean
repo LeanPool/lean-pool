@@ -162,7 +162,7 @@ private def diffMat3 (x : Fin 4 → EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 3)
   Matrix.of fun i j ↦ x i.succ j - x 0 j
 
 private def homMat4 (x : Fin 4 → EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 4) (Fin 4) ℝ :=
-  Matrix.of fun i j ↦ match j.1 with
+  Matrix.of fun i j ↦ match j.val with
     | 0 => 1
     | 1 => x i 0
     | 2 => x i 1
@@ -217,7 +217,7 @@ theorem orientedVolume_eq_det_three (x : Fin 4 → EuclideanSpace ℝ (Fin 3)) :
 $\det([1, x_i])$. -/
 theorem orientedVolume_eq_det_four (x : Fin 4 → EuclideanSpace ℝ (Fin 3)) :
     orientedVolume (x 0) (x 1) (x 2) (x 3) =
-      (Matrix.of fun i j : Fin 4 ↦ match j.1 with
+      (Matrix.of fun i j : Fin 4 ↦ match j.val with
         | 0 => 1
         | 1 => x i 0
         | 2 => x i 1
@@ -1035,7 +1035,7 @@ theorem hasNoSelfIntersections_of_isStep34Certified {V : Type*} [DecidableEq V]
     {p : V → EuclideanSpace ℝ (Fin 3)}
     (hcov : ∀ σ ∈ K, ∃ t ∈ tris, σ ⊆ t)
     (htri : ∀ t ∈ tris, t.card = 3)
-    (haff : ∀ t ∈ tris, AffineIndependent ℝ (fun v : t ↦ p v.1))
+    (haff : ∀ t ∈ tris, AffineIndependent ℝ (fun v : t ↦ p v.val))
     (hcert : IsStep34Certified tris (edgesOfTriangles tris) p) :
     HasNoSelfIntersections K p := by
   refine hasNoSelfIntersections_of_convexHull_inter tris hcov haff fun t₁ ht₁ t₂ ht₂ ↦ ?_
@@ -1193,10 +1193,10 @@ private lemma exists_sixVol_ne_zero_of_affineIndependent
 theorem affineIndependent_finset_of_triple {V : Type*} [DecidableEq V]
     {p : V → EuclideanSpace ℝ (Fin 3)} {t : Finset V} {y₁ y₂ y₃ : V}
     (hy12 : y₁ ≠ y₂) (hy13 : y₁ ≠ y₃) (hy23 : y₂ ≠ y₃) (ht : t = {y₁, y₂, y₃}) :
-    AffineIndependent ℝ (fun v : t ↦ p v.1) ↔ AffineIndependent ℝ ![p y₁, p y₂, p y₃] := by
+    AffineIndependent ℝ (fun v : t ↦ p v.val) ↔ AffineIndependent ℝ ![p y₁, p y₂, p y₃] := by
   let e : t ≃ Fin 3 :=
-    { toFun := fun v ↦ if v.1 = y₁ then 0 else if v.1 = y₂ then 1 else 2
-      invFun := fun i ↦ match i.1 with
+    { toFun := fun v ↦ if v.val = y₁ then 0 else if v.val = y₂ then 1 else 2
+      invFun := fun i ↦ match i.val with
         | 0 => ⟨y₁, by simp [ht]⟩
         | 1 => ⟨y₂, by simp [ht]⟩
         | _ => ⟨y₃, by simp [ht]⟩
@@ -1212,7 +1212,7 @@ theorem affineIndependent_finset_of_triple {V : Type*} [DecidableEq V]
         · simp
         · simp [hy12.symm]
         · simp [hy13.symm, hy23.symm] }
-  have hcomp : ![p y₁, p y₂, p y₃] ∘ e = fun v : t ↦ p v.1 := by
+  have hcomp : ![p y₁, p y₂, p y₃] ∘ e = fun v : t ↦ p v.val := by
     ext ⟨v, hv⟩ i
     rw [ht] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
@@ -1250,11 +1250,11 @@ theorem eventually_hasNoSelfIntersections {V : Type*} [DecidableEq V]
     {p : V → EuclideanSpace ℝ (Fin 3)}
     (hcov : ∀ σ ∈ K, ∃ t ∈ tris, σ ⊆ t)
     (htri : ∀ t ∈ tris, t.card = 3)
-    (haff : ∀ t ∈ tris, AffineIndependent ℝ (fun v : t ↦ p v.1))
+    (haff : ∀ t ∈ tris, AffineIndependent ℝ (fun v : t ↦ p v.val))
     (hcert : IsStep34Certified tris (edgesOfTriangles tris) p) :
     ∀ᶠ q in nhds p, HasNoSelfIntersections K q := by
   have hev_cert := eventually_isStep34Certified hcert
-  have hev_aff : ∀ᶠ q in nhds p, ∀ t ∈ tris, AffineIndependent ℝ (fun v : t ↦ q v.1) := by
+  have hev_aff : ∀ᶠ q in nhds p, ∀ t ∈ tris, AffineIndependent ℝ (fun v : t ↦ q v.val) := by
     rw [Finset.eventually_all]
     intro t ht
     obtain ⟨y₁, y₂, y₃, hy12, hy13, hy23, ht_eq⟩ := Finset.card_eq_three.mp (htri t ht)

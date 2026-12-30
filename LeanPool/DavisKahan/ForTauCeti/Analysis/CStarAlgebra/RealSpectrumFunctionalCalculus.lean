@@ -98,7 +98,7 @@ variable {A : Type*} [Ring A] [Algebra ℂ A]
 This is the symbol that `realSpectrumCfcHom` sends back to the element itself, so it plays the
 role `(ContinuousMap.id ℂ).restrict (spectrum ℂ a)` plays for `cfcHom`. -/
 noncomputable def realSpectrumId (a : A) : C(spectrum ℝ a, ℂ) :=
-  ⟨fun x => ((x : ℝ) : ℂ), Complex.continuous_ofReal.comp continuous_subtype_val⟩
+  ⟨fun x => ((x : ℝ) : ℂ), Complex.continuous_ofReal.comp continuous_subtypeVal⟩
 
 private theorem realSpectrumId_apply_aux (a : A) (x : spectrum ℝ a) :
     realSpectrumId a x = ((x : ℝ) : ℂ) := rfl
@@ -124,18 +124,18 @@ variable {A : Type*} [TopologicalSpace A] [Ring A] [StarRing A] [Algebra ℂ A]
 name the rest of this file uses. -/
 noncomputable def realSpectrumHomeomorph {a : A} (ha : IsSelfAdjoint a) :
     spectrum ℂ a ≃ₜ spectrum ℝ a :=
-  SpectrumRestricts.homeomorph (f := (Complex.reCLM : C(ℂ, ℝ))) ha.spectrumRestricts
+  SpectrumRestricts.homeomorph (f := Complex.reCLM.toContinuousMap) ha.spectrumRestricts
 
 private theorem realSpectrumHomeomorph_eq_aux {a : A} (ha : IsSelfAdjoint a) :
     realSpectrumHomeomorph ha
-      = SpectrumRestricts.homeomorph (f := (Complex.reCLM : C(ℂ, ℝ))) ha.spectrumRestricts :=
+      = SpectrumRestricts.homeomorph (f := Complex.reCLM.toContinuousMap) ha.spectrumRestricts :=
   rfl
 
 /-- `realSpectrumHomeomorph` is `SpectrumRestricts.homeomorph`: the characteristic lemma, so no
 consumer needs the body. -/
 theorem realSpectrumHomeomorph_eq {a : A} (ha : IsSelfAdjoint a) :
     realSpectrumHomeomorph ha
-      = SpectrumRestricts.homeomorph (f := (Complex.reCLM : C(ℂ, ℝ))) ha.spectrumRestricts :=
+      = SpectrumRestricts.homeomorph (f := Complex.reCLM.toContinuousMap) ha.spectrumRestricts :=
   realSpectrumHomeomorph_eq_aux ha
 
 private theorem realSpectrumHomeomorph_apply_coe_aux {a : A} (ha : IsSelfAdjoint a)
@@ -152,7 +152,7 @@ spectrum of a self-adjoint element is real. -/
 theorem coe_realSpectrumHomeomorph {a : A} (ha : IsSelfAdjoint a) (z : spectrum ℂ a) :
     (((realSpectrumHomeomorph ha z : ℝ) : ℂ)) = (z : ℂ) := by
   rw [realSpectrumHomeomorph_apply_coe]
-  simpa using ha.spectrumRestricts.rightInvOn z.2
+  simpa using ha.spectrumRestricts.rightInvOn z.property
 
 private theorem realSpectrumHomeomorph_symm_apply_coe_aux {a : A} (ha : IsSelfAdjoint a)
     (x : spectrum ℝ a) : (((realSpectrumHomeomorph ha).symm x : ℂ)) = ((x : ℝ) : ℂ) := rfl
@@ -173,13 +173,13 @@ noncomputable def realSpectrumCfcHom {a : A} (ha : IsSelfAdjoint a) :
     C(spectrum ℝ a, ℂ) →⋆ₐ[ℂ] A :=
   (cfcHom ha.isStarNormal).comp
     (ContinuousMap.compStarAlgHom' ℂ ℂ
-      (realSpectrumHomeomorph ha : C(spectrum ℂ a, spectrum ℝ a)))
+      (realSpectrumHomeomorph ha).toContinuousMap)
 
 private theorem realSpectrumCfcHom_apply_aux {a : A} (ha : IsSelfAdjoint a)
     (f : C(spectrum ℝ a, ℂ)) :
     realSpectrumCfcHom ha f
       = cfcHom ha.isStarNormal
-          (f.comp (realSpectrumHomeomorph ha : C(spectrum ℂ a, spectrum ℝ a))) := rfl
+          (f.comp (realSpectrumHomeomorph ha).toContinuousMap) := rfl
 
 /-- **The compatibility bridge, forward direction.**
 
@@ -189,7 +189,7 @@ transfers, and how a consumer phrased over `spectrum ℂ a` reaches `realSpectru
 theorem realSpectrumCfcHom_apply {a : A} (ha : IsSelfAdjoint a) (f : C(spectrum ℝ a, ℂ)) :
     realSpectrumCfcHom ha f
       = cfcHom ha.isStarNormal
-          (f.comp (realSpectrumHomeomorph ha : C(spectrum ℂ a, spectrum ℝ a))) :=
+          (f.comp (realSpectrumHomeomorph ha).toContinuousMap) :=
   realSpectrumCfcHom_apply_aux ha f
 
 /-- **The compatibility bridge, backward direction.**
@@ -201,7 +201,7 @@ operator. -/
 theorem cfcHom_eq_realSpectrumCfcHom {a : A} (ha : IsSelfAdjoint a) (g : C(spectrum ℂ a, ℂ)) :
     cfcHom ha.isStarNormal g
       = realSpectrumCfcHom ha
-          (g.comp ((realSpectrumHomeomorph ha).symm : C(spectrum ℝ a, spectrum ℂ a))) := by
+          (g.comp (realSpectrumHomeomorph ha).symm.toContinuousMap) := by
   rw [realSpectrumCfcHom_apply]
   congr 1
   refine ContinuousMap.ext fun z => ?_
@@ -215,7 +215,7 @@ theorem realSpectrumCfcHom_realSpectrumId {a : A} (ha : IsSelfAdjoint a) :
     realSpectrumCfcHom ha (realSpectrumId a) = a := by
   rw [realSpectrumCfcHom_apply]
   have hsymb : (realSpectrumId a).comp
-      (realSpectrumHomeomorph ha : C(spectrum ℂ a, spectrum ℝ a))
+      (realSpectrumHomeomorph ha).toContinuousMap
       = (ContinuousMap.id ℂ).restrict (spectrum ℂ a) :=
     ContinuousMap.ext fun z => coe_realSpectrumHomeomorph ha z
   rw [hsymb, cfcHom_id]
@@ -292,9 +292,10 @@ enters through `SpectrumRestricts.cfcHom_eq_restrict`, hence the `ContinuousMap.
 hypothesis. -/
 theorem realSpectrumCfcHom_ofReal_comp {a : A} (ha : IsSelfAdjoint a)
     (g : C(spectrum ℝ a, ℝ)) :
-    realSpectrumCfcHom ha ((Complex.ofRealCLM : C(ℝ, ℂ)).comp g) = cfcHom ha g := by
-  rw [SpectrumRestricts.cfcHom_eq_restrict (R := ℝ) (S := ℂ) (Complex.reCLM : C(ℂ, ℝ))
-      ha ha.isStarNormal ha.spectrumRestricts, SpectrumRestricts.starAlgHom_apply,
+    realSpectrumCfcHom ha (Complex.ofRealCLM.toContinuousMap.comp g) = cfcHom ha g := by
+  have hrestrict : SpectrumRestricts a Complex.reCLM.toContinuousMap := ha.spectrumRestricts
+  rw [SpectrumRestricts.cfcHom_eq_restrict Complex.reCLM.toContinuousMap
+      ha ha.isStarNormal hrestrict, SpectrumRestricts.starAlgHom_apply,
     realSpectrumCfcHom_apply]
   congr 1
 

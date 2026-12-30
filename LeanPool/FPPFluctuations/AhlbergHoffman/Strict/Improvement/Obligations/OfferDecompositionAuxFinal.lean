@@ -51,8 +51,8 @@ namespace AhlbergHoffman.Strict.Improvement.OfferDecompositionAux
 theorem pairEnds_bounds (L : ℕ) (hL : 1 ≤ L) (m : ℤ) (c : Fin 4) :
     (pairEnds L m c).1 + 2 ≤ (pairEnds L m c).2 ∧ (pairEnds L m c).2 - (pairEnds L m c).1 ≤
       36 * L := by
-  have h1 : (c.1 / 2 : ℕ) = 0 ∨ (c.1 / 2 : ℕ) = 1 := by have := c.2; omega
-  have h2 : (c.1 % 2 : ℕ) = 0 ∨ (c.1 % 2 : ℕ) = 1 := by omega
+  have h1 : (c.val / 2 : ℕ) = 0 ∨ (c.val / 2 : ℕ) = 1 := by have := c.isLt; omega
+  have h2 : (c.val % 2 : ℕ) = 0 ∨ (c.val % 2 : ℕ) = 1 := by omega
   have hmul : (m + 1) * (24 * (L : ℤ)) = m * (24 * (L : ℤ)) + 24 * L := by ring
   unfold pairEnds blockLength blockShift
   rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> simp only [h1, h2] <;> push_cast <;>

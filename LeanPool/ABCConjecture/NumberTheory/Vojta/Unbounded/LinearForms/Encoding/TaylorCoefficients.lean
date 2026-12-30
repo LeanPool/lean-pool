@@ -38,7 +38,7 @@ public abbrev trunc (s : ℕ) :=
 public lemma trunc_eq_iff (hs : 0 < s) (p q : MvPolynomial ι R) :
     trunc s p = trunc s q ↔ coeffVec (s - 1) p = coeffVec (s - 1) q := by
   rw [Ideal.Quotient.eq, mem_pow_idealOfVars_iff']
-  simp only [coeff_sub, sub_eq_zero]
+  simp only [AddMonoidAlgebra.coeff_sub_apply, sub_eq_zero]
   constructor
   · exact fun h => funext fun α => h _ (lt_of_le_of_lt α.le (by omega))
   · exact fun h α hα => congrFun h ⟨α, by omega⟩
@@ -157,7 +157,7 @@ lemma jetMat_minor [Fintype κ] [DecidableEq κ] [Finite ι] [DecidableEq ι]
     rw [← jetMat_sparse, he, hp]
   have hrank : A.rank = Fintype.card (κ × Mon ι (s - 1)) := by
     change Function.Surjective A.mulVecLin at surj
-    rw [Matrix.rank, LinearMap.range_eq_top.mpr surj]
+    rw [← A.finrank_range_mulVecLin, LinearMap.range_eq_top.mpr surj]
     simp
   obtain ⟨q, hq⟩ := A.exists_independent_cols hrank.ge
   exact ⟨q, Matrix.linearIndependent_col_iff_isUnit.mp hq⟩

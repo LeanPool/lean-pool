@@ -76,14 +76,14 @@ theorem thm51_real {d : ℕ} (hd : 1 ≤ d) {c : ℝ} (hc : 0 < c) {n : ℕ} {tn
       have h2 : (4 : ℝ) ^ n ≤ Real.exp (3 * n) := by
         have : (4 : ℝ) ≤ Real.exp 3 := by linarith [Real.add_one_le_exp (3 : ℝ)]
         calc (4 : ℝ) ^ n ≤ Real.exp 3 ^ n := pow_le_pow_left₀ (by norm_num) this n
-          _ = Real.exp (3 * n) := by rw [← Real.exp_nat_mul]; congr 1; ring
+          _ = Real.exp (3 * n) := by rw [← Real.exp_natCast_mul]; congr 1; ring
       calc (96 * d * 4 ^ n : ℝ) = (96 * d) * 4 ^ n := by ring
         _ ≤ Real.exp (96 * d) * Real.exp (3 * n) := by gcongr
     have hpow : (2 * K + 2 : ℝ) ^ d ≤ Real.exp (d * (96 * d + 3 * n)) := by
       calc (2 * K + 2 : ℝ) ^ d ≤ (Real.exp (96 * d) * Real.exp (3 * n)) ^ d :=
             pow_le_pow_left₀ (by positivity) (hb.trans hexp) d
         _ = Real.exp (d * (96 * d + 3 * n)) := by
-            rw [← Real.exp_add, ← Real.exp_nat_mul]
+            rw [← Real.exp_add, ← Real.exp_natCast_mul]
     have hcn : 2 * (96 * (d : ℝ) ^ 2 + 3 * d + 1) ≤ c * n := by
       have := (div_le_iff₀ hc).1 hn1; linarith
     have hpoly : (d : ℝ) * (96 * d + 3 * n) + 1 ≤ c / 2 * (n : ℝ) ^ 3 := by

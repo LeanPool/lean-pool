@@ -71,7 +71,7 @@ section
 omit [WeilData E]
 
 lemma AuxPair.isOfFinOrder_prod_psi_det (g : O.ChosenGL r) :
-  IsOfFinOrder (∏ i, O.ψ _ (g i).1.det) :=
+  IsOfFinOrder (∏ i, O.ψ _ (g i).val.det) :=
   (CommMonoid.torsion _).prod_mem fun _ _ ↦ isOfFinOrder _ (by simp [IsUnit.isOfFinOrder])
 
 /-- For every automorphism σ of ℂ, the pairing `LevelPlaces.LevelForm.innerAt` at σ on the forms
@@ -84,8 +84,8 @@ lemma AuxPair.innerAt_formAction σ g x y : innerAt σ (O.formAction g x) (O.for
   simp only [ofReal_one, one_pow, one_mul, EmbeddingLike.apply_eq_iff_eq]
   with_unfolding_all exact congr(_ * $(smoothPairing_formTranslation ..)))
 
-lemma AuxPair.range_groupAlgAction_mem_invtSubmodule {f} (h : ∀ g y, (f (O.formAction g y)).1 =
-  (O.formAction g (f y)).1) : (O.groupAlgAction e₀').range ∈
+lemma AuxPair.range_groupAlgAction_mem_invtSubmodule {f} (h : ∀ g y, (f (O.formAction g y)).val =
+  (O.formAction g (f y)).val) : (O.groupAlgAction e₀').range ∈
   End.invtSubmodule f := fun _ ⟨k, e⟩ ↦ e ▸ ⟨f k, by simp [asAlgebraHom_eq_sum, Subtype.ext (h ..)]⟩
 
 /-- For places w ≠ wBar and u ≠ ū at which the Hecke polynomial operators `AuxPair.heckePolyOnForms`
@@ -138,7 +138,7 @@ given by one element of the group algebra of the elements of G_f trivial at the 
 places. -/
 def Data.heckeAlgebra : Subalgebra ℂ (∀ {s} (V : Space _ _ s), End ℂ (D.principalForms V)) where
   carrier := {p | ∃ a, ∀ s V y, asAlgebraHom
-    ((V.formRep _).comp (trivialOn _ (.range D.chosen)).subtype) a y.1 = @p s V y}
+    ((V.formRep _).comp (trivialOn _ (.range D.chosen)).subtype) a y.val = @p s V y}
   mul_mem' | ⟨a, _⟩, ⟨b, _⟩ => ⟨a * b, by simp [*]⟩
   add_mem' | ⟨a, _⟩, ⟨b, _⟩ => ⟨a + b, by simp [*]⟩
   algebraMap_mem' := (⟨· • 1, by simp⟩)
@@ -154,14 +154,14 @@ noncomputable def Data.heckeOperator (x : FinPlace D.E × ℕ) : D.heckeAlgebra 
 
 /-- The p-part: forms on V of principal level g on which each Hecke element `Data.heckeOperator` x
 acts by the scalar p(x). -/
-noncomputable def Data.eigenPart (p : _ → ℂ) := ⨅ x, ((D.heckeOperator x).1 V).eigenspace (p x)
+noncomputable def Data.eigenPart (p : _ → ℂ) := ⨅ x, ((D.heckeOperator x).val V).eigenspace (p x)
 
 /-- If y has Hecke eigensystem p on V, w ≠ wBar and neither w nor wBar is a chosen place, then y is
 spherical at w and the Hecke polynomial at X acts on it by ∑_i (−X)^i q^{i(i−1)/2} p(w,i), q
 the norm of w. -/
 lemma Data.isSphericalWith_of_mem_eigenPart (hy : y ∈ D.eigenPart V p) (h : D.IsSplitOffLevel w) :
-  IsSphericalWith (V.formRep _) h.1 (heckePolyEval D.RowIndex w (p ⟨w, ·⟩)) y.1 :=
-  isSphericalWith_of_heckeSplit (levelSpace_anti (maxCompactAt_le_levelOf h.2) y.2)
+  IsSphericalWith (V.formRep _) h.1 (heckePolyEval D.RowIndex w (p ⟨w, ·⟩)) y.val :=
+  isSphericalWith_of_heckeSplit (levelSpace_anti (maxCompactAt_le_levelOf h.2) y.property)
   (by simpa [heckeOperator, h, Subtype.ext_iff] using (mem_iInf _).1 hy ⟨w, ·⟩)
 
 /-- The primitive labels c of degree the rank of V whose idempotent e_c, acting at the place x
@@ -170,14 +170,14 @@ def Data.occurringLabels p x := {c | IsPrimitiveLabel (Fintype.card D.RowIndex) 
   D.eigenPart V p, asAlgebraHom ((D.principalRep V).comp (.mulSingle _ x)) (labelIdem _ c) y ≠ 0}
 
 lemma Data.dvd_card_resField_sub_one x : let q := .card (ResField (D.chosen x)); 3 ^ 2 ∣ q - 1 ∧
-    P.Mω D.s ^ 2 ∣ q - 1 ∧ P.Mω D.s + 1 < q := (card_ResField _).trans (D.q_eq_g x.2.2.2) ▸
-  ⟨by grw [← dvd_g_sub_one, Parameters.Mω, ← P.3, pow_add]; lia, D.dvd_g_sub_one _,
+    P.Mω D.s ^ 2 ∣ q - 1 ∧ P.Mω D.s + 1 < q := (card_ResField _).trans (D.q_eq_g x.2.property.2) ▸
+  ⟨by grw [← dvd_g_sub_one, Parameters.Mω, ← P.dvd_N₀, pow_add]; lia, D.dvd_g_sub_one _,
   D.nat_lt_of_hasLogBound⟩
 
 /-- For a system q and finitely many other systems, one Hecke element is 1 on the q-part and 0 on
 the other parts, on all spaces V at once. -/
 lemma Data.exists_hecke_proj_eigenPart q (F : Finset _) : ∃ b : D.heckeAlgebra, ∀ d ∈ insert q F,
-  ∀ {s} {V : Space _ _ s}, ∀ y ∈ D.eigenPart V d, b.1 V y = if d = q then y else 0 := F.induction
+  ∀ {s} {V : Space _ _ s}, ∀ y ∈ D.eigenPart V d, b.val V y = if d = q then y else 0 := F.induction
   ⟨1, by simp⟩ fun e F _ ⟨b, h⟩ ↦ (forall_imp_iff_exists_imp.1 (@funext _ _ e q)).elim fun x m ↦
   ⟨b - (e x - q x)⁻¹ • (b * D.heckeOperator x - q x • b), fun d k _ _ y l ↦ by
     by_cases n : d ∈ insert q F
@@ -192,7 +192,7 @@ lemma Data.exists_hecke_proj_eigenPart q (F : Finset _) : ∃ b : D.heckeAlgebra
       simp_all [← sub_smul]⟩
 
 lemma Data.commute_heckeAlgebra_principalRep (p : D.heckeAlgebra) x :
-  Commute (p.1 V) ((D.principalRep V).asAlgebraHom x) := p.2.elim fun a h ↦ by
+  Commute (p.val V) ((D.principalRep V).asAlgebraHom x) := p.property.elim fun a h ↦ by
   ext y
   simp only [principalRep, levelRep, one_comp, MonoidHom.id_apply,
     asAlgebraHom_eq_sum_support, MonoidHom.coe_mk, OneHom.coe_mk, mul_apply_eq_comp,
@@ -203,13 +203,13 @@ lemma Data.commute_heckeAlgebra_principalRep (p : D.heckeAlgebra) x :
   refine Finset.sum_congr rfl fun residue _ ↦ congrArg (_ • ·) ?_
   refine Finset.sum_congr rfl fun other _ ↦ congrArg (_ • ·) ?_
   exact DFunLike.congr_fun
-    (((commute_supportedOn_trivialOn (liftResidue_mem_supportedOn residue) other.2).map
-      (V.formRep (typeKernel D.paramW s))).eq.symm) y.1
+    (((commute_supportedOn_trivialOn (liftResidue_mem_supportedOn residue) other.property).map
+      (V.formRep (typeKernel D.paramW s))).eq.symm) y.val
 
 /-- The action of the Hecke algebra `Data.heckeAlgebra` on the good forms of V, the image of e₀, as
 a monoid homomorphism. -/
 noncomputable def Data.heckeOnGood : D.heckeAlgebra →* End ℂ (D.goodForms V) :=
-  ⟨⟨fun p ↦ (p.1 V).restrict fun
+  ⟨⟨fun p ↦ (p.val V).restrict fun
   | _, ⟨y, rfl⟩ => ⟨_, congr($(commute_heckeAlgebra_principalRep ..) y).symm⟩, rfl⟩, fun _ _ ↦ rfl⟩
 
 lemma Data.principalRep_mem_eigenPart (hy : y ∈ D.eigenPart V p) x :
@@ -227,7 +227,8 @@ lemma Data.iSup_eigenPart : ⨆ p, D.eigenPart V p = ⊤ := (_root_.map_eq_top_i
   (top_unique ((IsUnitary.le_span_hecke_eigenvectors (B := innerₛₗ ℂ) ⟨by simp_all,
   V.inner_formRep⟩ (p := D.IsSplitOffLevel) (by grind [IsSplitOffLevel, star_star]) (fun _ h ↦
   levelSpace_anti (maxCompactAt_le_levelOf h.2)) fun w h j ↦ by simpa [heckeOperator, h] using
-  ((D.heckeOperator (w, j)).1 V · |>.2)).trans (span_le.2 fun z ⟨h, c, a⟩ ↦ ⟨⟨z, h⟩, mem_iSup_of_mem
+  ((D.heckeOperator (w, j)).val V · |>.property)).trans (span_le.2 fun z ⟨h, c, a⟩ ↦ ⟨⟨z, h⟩,
+      mem_iSup_of_mem
   (∑ᶠ h, c ⟨⟨·, h⟩, ·⟩).uncurry (by aesop (add simp [eigenPart, heckeOperator])), rfl⟩)))
 
 open Set MulChar Space Kf AuxPair
@@ -237,12 +238,12 @@ variable {E r n : _} [Field E] [CMType E] [WeilData E] [Fintype r] [Fintype n] (
 /-- If k stabilises the standard lattice of W and has reduction s at the chosen places above g,
 then (θΞ)(gk) = θ(sΞ)(g) for every form Ξ on V and every adelic g. -/
 lemma AuxPair.theta_mul_eq_theta_formAction k {s} (hk : reduceFamily _ k = s) Ξ g :
-  O.θ Ξ (g * (1, k.1)) = O.θ (O.formAction s Ξ) g := by
+  O.θ Ξ (g * (1, k.val)) = O.θ (O.formAction s Ξ) g := by
   simp only [theta_eq_smul_star_lift_swap, Fintype.card_pi, Nat.cast_prod, fockDatum,
     Pi.smul_apply, Pi.star_apply, RCLike.star_def, smul_eq_mul, ← hk, mul_eq_mul_left_iff,
     mul_eq_zero, Nat.cast_eq_zero, relIndex_ne_zero_of_isLevel, or_false]
   left
-  erw [O.pairThetaKernel.swap.lift_equivariant (isAutomorphic_algFormCoeff Ξ.1).conj, map_smul,
+  erw [O.pairThetaKernel.swap.lift_equivariant (isAutomorphic_algFormCoeff Ξ.val).conj, map_smul,
     pairWeil_integrated_fin O.W, O.pairWeil_upsilon k _ 1 (reduceFamily_liftResidue _)]
   simp [Space.lift, ← algFormCoeff_algFormRep, ← Finset.prod_inv_distrib, ← inv_apply_eq_inv',
     ← star_apply']
@@ -251,9 +252,9 @@ lemma AuxPair.theta_mul_eq_theta_formAction k {s} (hk : reduceFamily _ k = s) Ξ
 /-- For each j there is a ℂ-linear map from the forms on V_j to the forms of principal level g
 on W_j which, when 1 ≤ j ≤ m, sends Ξ to the auxiliary theta lift θ_jΞ. -/
 lemma Data.exists_theta_to_principalForms : ∃ L : _ →ₗ[ℂ] D.principalForms (D.spaceW j),
-  j ∈ D.LiftIndex → ∀ Ξ, (L Ξ).1.1 = (D.auxPair ϑ j).θ Ξ := by_cases (fun h ↦ ⟨.codRestrict _
+  j ∈ D.LiftIndex → ∀ Ξ, (L Ξ).val.val = (D.auxPair ϑ j).θ Ξ := by_cases (fun h ↦ ⟨.codRestrict _
   ((AuxPair.θ _).codRestrict _ (theta_eq_smul_star_lift_swap _ · ▸ SMulMemClass.smul_mem _
-  (by simpa using! (((D.fitsParams_auxPair ϑ ⟨j, h⟩).isEdge.isArrow _ _ (auxDatum _).2).2 ⟨_,
+  (by simpa using! (((D.fitsParams_auxPair ϑ ⟨j, h⟩).isEdge.isArrow _ _ (auxDatum _).property).2 ⟨_,
   (isForm_ofAlgForm (isHCParam_paramV _) _).conj⟩).2.conj))) fun Ξ ↦ mem_levelSpace_formRep_iff.2
   fun | _, ⟨k, _, rfl⟩ => by simpa using!
   theta_mul_eq_theta_formAction (s := 1) _ k ‹_› Ξ, by tauto⟩) (by simp [·])
@@ -291,7 +292,7 @@ of index j have denominators ≤ rγ_ℓ, γ_ℓ with ∑γ_ℓ ≤ B₀; invers
 have height ≤ x⁹⁹⁹. Here 𝒵_j is the image of `Data.goodLift`, Ξ_p = `LValueData.trivialLift`,
 denominators are as in `DenominatorLe`, and ratios as in `Data.Pair.ratio`. -/
 structure Data.IsFitFamily (θ : PrimePadicIso → D.MFoldTwist) where
-  coprime ι : Nat.Coprime ι.1.1 (θ ι).levelNorm
+  coprime ι : Nat.Coprime ι.1.val (θ ι).levelNorm
   denominator_le j : ∃ γ, (∀ T : Finset ℕ, (∀ l ∈ T, l.Prime) → T.sum γ ≤ D.B₀) ∧ ∀ ι, DenominatorLe
     ι.2 _ D.e₀ (D.goodLift ((θ ι).powTwist j) j).range (γ ι.1) ∧ ∀ p : D.Pair, ∀ H : p.IsRankOne j,
     DenominatorLe ι.2 _ (tupleIdem _ fun _ ↦

@@ -78,7 +78,7 @@ lemma exists_twisted_root (sM : star m = m) (t : τ m = m) {Q} (hQ : Y.charpoly 
     simpa using t₁.hilbert90_unit (.inr H) u (by simp [N]) (by simp [N, *]; grind)
   have d : g = mk Q (1 + m • (X ^ (1 - k) * y)) := by simpa [N, smul_eq_C_mul] using! d
   choose! z b c b' c' e' using fun t ↦ by simpa [dvd_def, mk_surjective.exists, ← map_mul, C_mul',
-    ← exists_and_right] using ((T m t).exists_norm (.inr h) (g.isUnit.map F.subtype) g.1.2
+    ← exists_and_right] using ((T m t).exists_norm (.inr h) (g.isUnit.map F.subtype) g.val.property
     (by simp [d, ← C_mul']))
   use y, b, b', fun A _ _ _ _ B hB ↦
     let f : AdjoinRoot Q →ₐ[O] A := Quotient.liftₐ _ (aeval B) (by simp [mem_span_singleton', *])
@@ -100,8 +100,9 @@ lemma exists_fixed_orthonormal_frame (u : IsUnit Y) (h₁ : Yᴴ = Y) (h₂ : Y.
 `exists_fixed_orthonormal_frame`, with m* = m and τ tame at level m, a unitary s ≡ 1 mod m of
 twisted norm 1 is g · τ(g)⁻¹ with g unitary, g ≡ 1 mod m. -/
 lemma unitary_hilbert90_at_level (s : U 1) (sM : star m = m) (t : IsTameAtLevel τ p m) (hs :
-  s.1.1 = 1 + m • Y) (hN : (twistedNorm (mapEnd hτ) p s).1.1 = 1) : ∃ g W, s * mapEnd hτ g = g ∧
-  g.1.1 = 1 + m • W := by
+  s.val.val = 1 + m • Y) (hN : (twistedNorm (mapEnd hτ) p s).val.val = 1) : ∃ g W, s * mapEnd hτ g =
+  g ∧
+  g.val.val = 1 + m • W := by
   choose k _ H _ using
     t.hilbert90_gl (.inr hO) _ hs (by ext1; erw [← map_twistedNorm (U 1).subtype] <;> tauto)
   choose g _ _ a b using exists_fixed_orthonormal_frame hO he hc uc hτ (star k * k).isUnit (by simp)

@@ -122,14 +122,14 @@ theorem finite_cosets (V : Submodule K (Fin d0 → K)) (Λ : AddSubgroup (Fin d1
     obtain ⟨k, hk⟩ := hdvd
     rw [← zpow_natCast, ← chr_zsmul, hk, Nat.cast_mul, mul_comm, mul_smul]
     exact hg.2 _ (AddSubgroup.zsmul_mem _ (hNmem μ hμ) _)
-  let ψ : GPt K d0 d1 → (s → K) := fun g μ => chr g.2 μ.1
+  let ψ : GPt K d0 d1 → (s → K) := fun g μ => chr g.2 μ.val
   have hfin : (ψ '' prodSet V Λ).Finite := by
     apply Set.Finite.subset (Set.Finite.pi (t := fun _ : s => ((Polynomial.nthRootsFinset N (1 :
       K)) : Set K))
       fun _ => Finset.finite_toSet _)
     rintro _ ⟨g, hg, rfl⟩ μ _
     simp only [Finset.mem_coe, Polynomial.mem_nthRootsFinset hNpos', ψ]
-    exact hroot g hg μ.1 μ.2
+    exact hroot g hg μ.val μ.property
   have hrep : ∀ v ∈ ψ '' prodSet V Λ, ∃ a ∈ prodSet V Λ, ψ a = v := fun v hv => hv
   choose! rep hrepG hrepψ using hrep
   refine ⟨hfin.toFinset.image rep, fun a ha => ?_, fun g hg => ?_⟩

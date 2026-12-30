@@ -57,7 +57,7 @@ lemma fib_inj {C : Set E'} (hC : Convex ℝ C) (hCo : IsOpen C) {f : E' → ℂ}
       Injective j :=
   by
   choose s h1 h2 h3 using fun x : { x : R.Sg o // R.vp o x = f a } =>
-    lift_vp R o hC hCo hf hm ha x.2
+    lift_vp R o hC hCo hf hm ha x.property
   exact
     ⟨fun x => ⟨s x b, h3 x b hb⟩, fun x y e =>
       Subtype.ext
@@ -77,9 +77,9 @@ lemma fib_finite (v : ℂ) : Finite { x : R.Sg o // R.vp o x = v } :=
   have := h2.to_subtype
   refine
     Finite.of_injective (β := ↥(Set.pi univ fun _ : R.Sheet => R.G ⁻¹' {R.G v}))
-      (fun x => ⟨x.1.1.val, fun y _ => ?_⟩) fun x y e => ?_
-  · change R.G (x.1.1.val y) = R.G v
-    rw [Pw.gp_eq o x.1.1 y]; exact congrArg R.G x.2
+      (fun x => ⟨x.val.val.val, fun y _ => ?_⟩) fun x y e => ?_
+  · change R.G (x.val.val.val y) = R.G v
+    rw [Pw.gp_eq o x.val.val y]; exact congrArg R.G x.property
   · exact Subtype.ext (Subtype.ext (Pw.val_inj (congrArg Subtype.val e)))
 
 omit [NeZero p] in
@@ -98,21 +98,22 @@ theorem fib_card {v : ℂ} (hv : F^[n] v ∉ CV F x₀ n) :
         by
         change (R.fp o _ w).val o = v
         rw [R.fp_val o _ hv]
-        have h1 : ((g : R.Mon) : Equiv.Perm R.Sheet) o = o := g.2
+        have h1 : ((g : R.Mon) : Equiv.Perm R.Sheet) o = o := g.property
         change R.slit.s (g₀ (((g : R.Mon) : Equiv.Perm R.Sheet) o)) w = v
         rw [h1, h0, hy]⟩
     refine (Nat.card_congr (Equiv.ofBijective j ⟨fun g g' e => ?_, fun x => ?_⟩)).symm
     · have h1 : R.fp o (⟨g₀, hg₀⟩ * g) w = R.fp o (⟨g₀, hg₀⟩ * g') w :=
-        congrArg (fun x => x.1.1) e
+        congrArg (fun x => x.val.val) e
       have h2 := R.pf_inj o ((R.gslit o).s_inj hv h1)
       exact Subtype.ext (mul_left_cancel (Subtype.ext h2))
-    · have e : Pw.gp o x.1.1 = w := by have := x.2; change R.G (R.vp o x.1) = _; rw [this]
-      obtain ⟨g, hg⟩ := R.exists_fp o x.1.2 (e.symm ▸ hv)
+    · have e : Pw.gp o x.val.val = w := by have := x.property; change R.G (R.vp o x.val) =
+                                             _; rw [this]
+      obtain ⟨g, hg⟩ := R.exists_fp o x.val.property (e.symm ▸ hv)
       rw [e] at hg
       have h1 : (g : Equiv.Perm R.Sheet) o = y :=
         by
         refine R.slit.s_inj hv ?_
-        rw [← R.fp_val o g hv, hg, hy]; exact x.2
+        rw [← R.fp_val o g hv, hg, hy]; exact x.property
       refine ⟨⟨⟨g₀, hg₀⟩⁻¹ * g, ?_⟩, Subtype.ext (Subtype.ext ?_)⟩
       · change g₀⁻¹ ((g : Equiv.Perm R.Sheet) o) = o
         rw [h1, ← h0]; simp
@@ -148,7 +149,7 @@ theorem exists_sheets {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] 
   obtain ⟨a, ha⟩ := hne
   have := fib_finite R o (f a)
   let ε := (Finite.equivFinOfCardEq (fib_card R o (hm a ha))).symm
-  choose s h1 h2 h3 using fun i => lift_vp R o hC hCo hf hm ha (ε i).2
+  choose s h1 h2 h3 using fun i => lift_vp R o hC hCo hf hm ha (ε i).property
   refine ⟨s, fun i => ⟨h1 i, h3 i⟩, fun u hu x hx => ?_⟩
   obtain ⟨s', k1, k2, k3⟩ := lift_vp R o hC hCo hf hm hu hx
   have h4 : s (ε.symm ⟨s' a, k3 a ha⟩) a = s' a := by rw [h2]; simp
@@ -219,7 +220,7 @@ lemma meas_IT : MeasurableSet (IT o Z) :=
         (by fun_prop))
 
 lemma hsub (ℓ : Z.L) : Icc (Z.a ℓ) (Z.b ℓ) ⊆ Ioo 0 1 := fun _ hy =>
-  ⟨(Z.trim ℓ ℓ.2).a_pos.trans_le hy.1, hy.2.trans_lt (Z.trim ℓ ℓ.2).b_lt⟩
+  ⟨(Z.trim ℓ ℓ.property).a_pos.trans_le hy.1, hy.2.trans_lt (Z.trim ℓ ℓ.property).b_lt⟩
 
 /-- from continuous functions to measurable functions -/
 lemma lifts_key {N : Set Z.L} (hN : MeasurableSet N)
@@ -258,7 +259,7 @@ lemma lifts_box (k : Fin D.m) {q r : ℝ} (hqr : q < r)
     (hκ : ∀ u ∈ Ioo q r ×ℂ Ioo (0 : ℝ) 1, u ∈ Bx (D.XH k) ∧ F^[n] (D.qh k u) ∉ CV F x₀ n) :
     ∃ g : Fin (R.deg o) × (Z.L × ℝ) → R.Sg o,
       Measurable g ∧
-        ∀ ℓ ∈ {ℓ : Z.L | ℓ.1.1 = k ∧ ℓ.1.2 ∈ Ioo q r},
+        ∀ ℓ ∈ {ℓ : Z.L | ℓ.val.1 = k ∧ ℓ.val.2 ∈ Ioo q r},
           IsLifts o Z ℓ fun a y => g (a, ℓ, y) :=
   by
   have hbo : IsOpen (Ioo q r ×ℂ Ioo (0 : ℝ) 1) := isOpen_Ioo.reProdIm isOpen_Ioo
@@ -273,23 +274,23 @@ lemma lifts_box (k : Fin D.m) {q r : ℝ} (hqr : q < r)
       ((D.rh.hol k).continuousOn.mono fun u hu => (hκ u hu).1) (fun u hu => (hκ u hu).2) hne
   have hu :
     ∀ ℓ : Z.L,
-      (ℓ.1.1 = k ∧ ℓ.1.2 ∈ Ioo q r) →
+      (ℓ.val.1 = k ∧ ℓ.val.2 ∈ Ioo q r) →
         ∀ y ∈ Icc (Z.a ℓ) (Z.b ℓ),
-          ((ℓ.1.2 : ℂ) + y * Complex.I) ∈ Ioo q r ×ℂ Ioo (0 : ℝ) 1 :=
+          ((ℓ.val.2 : ℂ) + y * Complex.I) ∈ Ioo q r ×ℂ Ioo (0 : ℝ) 1 :=
     fun ℓ hℓ y hy => ⟨by simpa using hℓ.2, by simpa using hsub Z ℓ hy⟩
   have hl :
-    ∀ ℓ : Z.L, ℓ.1.1 = k → ∀ y, lp D.qh (ℓ, y) = D.qh k ((ℓ.1.2 : ℂ) + y * Complex.I) :=
-    fun ℓ hℓ y => by change D.qh ℓ.1.1 _ = _; rw [hℓ]
-  have hN : MeasurableSet {ℓ : Z.L | ℓ.1.1 = k ∧ ℓ.1.2 ∈ Ioo q r} :=
-    (measurableSet_eq_fun (f := fun ℓ : Z.L => ℓ.1.1) (g := fun _ => k) (by fun_prop)
+    ∀ ℓ : Z.L, ℓ.val.1 = k → ∀ y, lp D.qh (ℓ, y) = D.qh k ((ℓ.val.2 : ℂ) + y * Complex.I) :=
+    fun ℓ hℓ y => by change D.qh ℓ.val.1 _ = _; rw [hℓ]
+  have hN : MeasurableSet {ℓ : Z.L | ℓ.val.1 = k ∧ ℓ.val.2 ∈ Ioo q r} :=
+    (measurableSet_eq_fun (f := fun ℓ : Z.L => ℓ.val.1) (g := fun _ => k) (by fun_prop)
           (by fun_prop)).inter
       (measurableSet_Ioo.preimage (by fun_prop))
   refine
-    lifts_key o Z hN (G := fun z => s z.1 ((z.2.1.1.2 : ℂ) + z.2.2 * Complex.I))
+    lifts_key o Z hN (G := fun z => s z.1 ((z.2.1.val.2 : ℂ) + z.2.2 * Complex.I))
       (fun a => ?_) fun ℓ hℓ => ⟨fun a => ⟨?_, fun y hy => ?_⟩, fun y hy x hx => ?_⟩
-  · have hc : Continuous fun z : Z.L × ℝ => ((z.1.1.2 : ℂ) + z.2 * Complex.I) := by fun_prop
+  · have hc : Continuous fun z : Z.L × ℝ => ((z.1.val.2 : ℂ) + z.2 * Complex.I) := by fun_prop
     exact (h1 a).1.comp hc.continuousOn fun z hz => hu _ hz.1 _ hz.2
-  · have hc : Continuous fun y : ℝ => ((ℓ.1.2 : ℂ) + y * Complex.I) := by fun_prop
+  · have hc : Continuous fun y : ℝ => ((ℓ.val.2 : ℂ) + y * Complex.I) := by fun_prop
     exact (h1 a).1.comp hc.continuousOn fun y hy => hu ℓ hℓ y hy
   · rw [hl ℓ hℓ.1]; exact (h1 a).2 _ (hu ℓ hℓ y hy)
   · exact h2 _ (hu ℓ hℓ y hy) x (by rw [← hl ℓ hℓ.1]; exact hx)
@@ -297,16 +298,16 @@ lemma lifts_box (k : Fin D.m) {q r : ℝ} (hqr : q < r)
 /-- a single leaf -/
 lemma lifts_one (ℓ₁ : Z.L) :
     ∃ g : Fin (R.deg o) × (Z.L × ℝ) → R.Sg o,
-      Measurable g ∧ ∀ ℓ ∈ {ℓ : Z.L | ℓ.1 = ℓ₁.1}, IsLifts o Z ℓ fun a y => g (a, ℓ, y) :=
+      Measurable g ∧ ∀ ℓ ∈ {ℓ : Z.L | ℓ.val = ℓ₁.val}, IsLifts o Z ℓ fun a y => g (a, ℓ, y) :=
   by
-  have hc : ContinuousOn (fun y : ℝ => lp D.qh (ℓ₁.1, y)) (Ioo 0 1) := fun y hy =>
-    (leaf_diff (Z.L_sub ℓ₁.2) hy).continuousAt.continuousWithinAt
-  let O : Set ℝ := Ioo 0 1 ∩ (fun y : ℝ => lp D.qh (ℓ₁.1, y)) ⁻¹' (F^[n] ⁻¹' (CV F x₀ n)ᶜ)
+  have hc : ContinuousOn (fun y : ℝ => lp D.qh (ℓ₁.val, y)) (Ioo 0 1) := fun y hy =>
+    (leaf_diff (Z.L_sub ℓ₁.property) hy).continuousAt.continuousWithinAt
+  let O : Set ℝ := Ioo 0 1 ∩ (fun y : ℝ => lp D.qh (ℓ₁.val, y)) ⁻¹' (F^[n] ⁻¹' (CV F x₀ n)ᶜ)
   have hO : IsOpen O :=
     hc.isOpen_inter_preimage isOpen_Ioo
       ((finite_CV F x₀ n).isClosed.isOpen_compl.preimage (R.dbl.cont.iterate n))
-  have hab := (Z.trim ℓ₁ ℓ₁.2).lt
-  have hIO : Icc (Z.a ℓ₁) (Z.b ℓ₁) ⊆ O := fun y hy => ⟨hsub Z ℓ₁ hy, Z.off ℓ₁ ℓ₁.2 y hy⟩
+  have hab := (Z.trim ℓ₁ ℓ₁.property).lt
+  have hIO : Icc (Z.a ℓ₁) (Z.b ℓ₁) ⊆ O := fun y hy => ⟨hsub Z ℓ₁ hy, Z.off ℓ₁ ℓ₁.property y hy⟩
   have hma : Z.a ℓ₁ ∈ Icc (Z.a ℓ₁) (Z.b ℓ₁) := ⟨le_rfl, hab.le⟩
   let C := connectedComponentIn O (Z.a ℓ₁)
   have hC : Icc (Z.a ℓ₁) (Z.b ℓ₁) ⊆ C :=
@@ -315,11 +316,11 @@ lemma lifts_one (ℓ₁ : Z.L) :
   obtain ⟨s, h1, h2⟩ :=
     exists_sheets R o (E' := ℝ) (C := C)
       (isPreconnected_connectedComponentIn.ordConnected.convex) hO.connectedComponentIn
-      (f := fun y : ℝ => lp D.qh (ℓ₁.1, y)) (hc.mono (hCO.trans inter_subset_left))
+      (f := fun y : ℝ => lp D.qh (ℓ₁.val, y)) (hc.mono (hCO.trans inter_subset_left))
       (fun u hu => (hCO hu).2) ⟨_, hC hma⟩
-  have e : ∀ ℓ : Z.L, ℓ.1 = ℓ₁.1 → ℓ = ℓ₁ := fun ℓ hℓ => Subtype.ext hℓ
-  have hN : MeasurableSet {ℓ : Z.L | ℓ.1 = ℓ₁.1} :=
-    (measurableSet_singleton ℓ₁.1).preimage measurable_subtype_coe
+  have e : ∀ ℓ : Z.L, ℓ.val = ℓ₁.val → ℓ = ℓ₁ := fun ℓ hℓ => Subtype.ext hℓ
+  have hN : MeasurableSet {ℓ : Z.L | ℓ.val = ℓ₁.val} :=
+    (measurableSet_singleton ℓ₁.val).preimage measurable_subtypeVal
   refine lifts_key o Z hN (G := fun z => s z.1 z.2.2) (fun a => ?_) fun ℓ hℓ => ?_
   · refine (h1 a).1.comp continuousOn_snd fun z hz => ?_
     have h3 : z.2 ∈ Icc (Z.a z.1) (Z.b z.1) := hz.2
@@ -341,7 +342,7 @@ theorem exists_lifts :
   let bad : Set (Fin D.m × ℝ) :=
     {ℓ | ℓ ∈ Lv D.XH ∧ ∃ y ∈ Ioo (0 : ℝ) 1, lp D.qh (ℓ, y) ∈ Wb}
   have hbad : bad.Finite := finite_leaves hWb
-  let bz : Set Z.L := {ℓ | ℓ.1 ∈ bad}
+  let bz : Set Z.L := {ℓ | ℓ.val ∈ bad}
   have hbz : bz.Finite := hbad.preimage Subtype.val_injective.injOn
   have := hbz.to_subtype
   let ok : Fin D.m × ℚ × ℚ → Prop := fun κ =>
@@ -349,30 +350,30 @@ theorem exists_lifts :
       ∀ u ∈ Ioo (κ.2.1 : ℝ) κ.2.2 ×ℂ Ioo (0 : ℝ) 1,
         u ∈ Bx (D.XH κ.1) ∧ F^[n] (D.qh κ.1 u) ∉ CV F x₀ n
   let M : { κ // ok κ } ⊕ bz → Set Z.L :=
-    Sum.elim (fun κ => {ℓ | ℓ.1.1 = κ.1.1 ∧ ℓ.1.2 ∈ Ioo (κ.1.2.1 : ℝ) κ.1.2.2})
-      (fun ℓ₀ => {ℓ | ℓ.1 = ℓ₀.1.1})
+    Sum.elim (fun κ => {ℓ | ℓ.val.1 = κ.val.1 ∧ ℓ.val.2 ∈ Ioo (κ.val.2.1 : ℝ) κ.val.2.2})
+      (fun ℓ₀ => {ℓ | ℓ.val = ℓ₀.val.val})
   have hM : ∀ i, MeasurableSet (M i) :=
     by
     rintro (κ | ℓ₀)
     · exact
-        (measurableSet_eq_fun (f := fun ℓ : Z.L => ℓ.1.1) (g := fun _ => κ.1.1)
+        (measurableSet_eq_fun (f := fun ℓ : Z.L => ℓ.val.1) (g := fun _ => κ.val.1)
               (by fun_prop) (by fun_prop)).inter
           (measurableSet_Ioo.preimage (by fun_prop))
-    · exact (measurableSet_singleton ℓ₀.1.1).preimage measurable_subtype_coe
+    · exact (measurableSet_singleton ℓ₀.val.val).preimage measurable_subtypeVal
   have hcov : ∀ ℓ, ∃ i, ℓ ∈ M i := by
     intro ℓ
-    by_cases hℓ : ℓ.1 ∈ bad
+    by_cases hℓ : ℓ.val ∈ bad
     · exact ⟨.inr ⟨ℓ, hℓ⟩, rfl⟩
-    have hL : ℓ.1.2 ∈ Ioo 0 (D.XH ℓ.1.1) := Z.L_sub ℓ.2
-    let B : Set ℝ := Prod.mk ℓ.1.1 ⁻¹' bad
-    have hB : B.Finite := hbad.preimage (Prod.mk_right_injective ℓ.1.1).injOn
-    have hO : IsOpen (Ioo 0 (D.XH ℓ.1.1) \ B) := isOpen_Ioo.sdiff hB.isClosed
+    have hL : ℓ.val.2 ∈ Ioo 0 (D.XH ℓ.val.1) := Z.L_sub ℓ.property
+    let B : Set ℝ := Prod.mk ℓ.val.1 ⁻¹' bad
+    have hB : B.Finite := hbad.preimage (Prod.mk_right_injective ℓ.val.1).injOn
+    have hO : IsOpen (Ioo 0 (D.XH ℓ.val.1) \ B) := isOpen_Ioo.sdiff hB.isClosed
     obtain ⟨r₁, r₂, h1, h3⟩ := mem_nhds_iff_exists_Ioo_subset.1 (hO.mem_nhds ⟨hL, hℓ⟩)
     obtain ⟨q₁, h4, h5⟩ := exists_rat_btwn h1.1; obtain ⟨q₂, h6, h7⟩ := exists_rat_btwn h1.2
-    refine ⟨.inl ⟨(ℓ.1.1, q₁, q₂), h5.trans h6, fun u hu => ?_⟩, rfl, h5, h6⟩
+    refine ⟨.inl ⟨(ℓ.val.1, q₁, q₂), h5.trans h6, fun u hu => ?_⟩, rfl, h5, h6⟩
     have h8 := h3 ⟨h4.trans hu.1.1, hu.1.2.trans h7⟩
     refine ⟨⟨h8.1, hu.2⟩, fun h9 => h8.2 ⟨h8.1, u.im, hu.2, ?_⟩⟩
-    change F^[n] (D.qh ℓ.1.1 ((u.re : ℂ) + u.im * Complex.I)) ∈ CV F x₀ n
+    change F^[n] (D.qh ℓ.val.1 ((u.re : ℂ) + u.im * Complex.I)) ∈ CV F x₀ n
     rwa [Complex.re_add_im]
   have hg :
     ∀ i,
@@ -381,7 +382,7 @@ theorem exists_lifts :
     by
     rintro (⟨κ, hκ, hκ'⟩ | ℓ₀)
     · exact lifts_box o Z κ.1 hκ hκ'
-    · exact lifts_one o Z ℓ₀.1
+    · exact lifts_one o Z ℓ₀.val
   choose g hg1 hg2 using hg
   exact glue_meas hM hcov hg1 (IsLifts o Z) hg2
 

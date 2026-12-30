@@ -25,13 +25,13 @@ open Gaussian MeasureTheory
 theorem hasSum_spatialFieldBessel_moments {μ s R : ℝ}
     (hμ : 0 < μ) (hs : 0 < s) (hR : 0 < R) (hsep : 8 * Real.sqrt 3 * R ≤ s)
     (f g : SpatialTestFunction)
-    (hf : ∀ x, f.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
-    (hg : ∀ y, g.1 y ≠ 0 → ∀ j, ‖y j‖ ≤ R / 2) :
+    (hf : ∀ x, f.val x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
+    (hg : ∀ y, g.val y ≠ 0 → ∀ j, ‖y j‖ ≤ R / 2) :
     HasSum (fun k : (Fin 3 → ℕ) × (Fin 3 → ℕ) =>
       spatialFieldMultiCoefficient μ s R k.1 k.2 * spatialTestMoment f k.1 * spatialTestMoment g
         k.2)
       (∫ xy, (spatialFieldBesselKernel μ (spatialAxisDisplacement s (xy.2 - xy.1)) : ℂ) *
-        (f.1 xy.1 : ℂ) * (g.1 xy.2 : ℂ) ∂volume.prod volume) := by
+        (f.val xy.1 : ℂ) * (g.val xy.2 : ℂ) ∂volume.prod volume) := by
   apply hasSum_spatialKernelMoments hR
     (show 0 ≤ spatialFieldPolydiscBound μ s R by unfold spatialFieldPolydiscBound; positivity)
     (fun k => spatialFieldMultiCoefficient μ s R k.1 k.2)
@@ -43,13 +43,13 @@ theorem hasSum_spatialFieldBessel_moments {μ s R : ℝ}
 theorem hasSum_spatialMomentumBessel_moments {μ s R : ℝ}
     (hμ : 0 < μ) (hs : 0 < s) (hR : 0 < R) (hsep : 8 * Real.sqrt 3 * R ≤ s)
     (f g : SpatialTestFunction)
-    (hf : ∀ x, f.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
-    (hg : ∀ y, g.1 y ≠ 0 → ∀ j, ‖y j‖ ≤ R / 2) :
+    (hf : ∀ x, f.val x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
+    (hg : ∀ y, g.val y ≠ 0 → ∀ j, ‖y j‖ ≤ R / 2) :
     HasSum (fun k : (Fin 3 → ℕ) × (Fin 3 → ℕ) =>
       spatialMomentumMultiCoefficient μ s R k.1 k.2 * spatialTestMoment f k.1 *
         spatialTestMoment g k.2)
       (∫ xy, (spatialMomentumBesselKernel μ (spatialAxisDisplacement s (xy.2 - xy.1)) : ℂ) *
-        (f.1 xy.1 : ℂ) * (g.1 xy.2 : ℂ) ∂volume.prod volume) := by
+        (f.val xy.1 : ℂ) * (g.val xy.2 : ℂ) ∂volume.prod volume) := by
   apply hasSum_spatialKernelMoments hR
     (show 0 ≤ spatialMomentumPolydiscBound μ s R by unfold spatialMomentumPolydiscBound; positivity)
     (fun k => spatialMomentumMultiCoefficient μ s R k.1 k.2)

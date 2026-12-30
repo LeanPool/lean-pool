@@ -164,7 +164,7 @@ private lemma unit_circle_im_eq_sqrt3_half (s : ℍ)
     nlinarith only [h_nsq, h_re_sq, Real.mul_self_sqrt (show (3 : ℝ) ≥ 0 by norm_num)]
   rcases mul_eq_zero.mp h_prod with h | h
   · linarith only [h]
-  · exact absurd h (ne_of_gt (add_pos s.2 (by positivity)))
+  · exact absurd h (ne_of_gt (add_pos s.coe_im_pos (by positivity)))
 
 private lemma unit_circle_re_neg_half_eq_rho (s : ℍ)
     (hs_norm : ‖(s : ℂ)‖ = 1) (hs_re : (s : ℂ).re = -1 / 2) : s = ellipticPointRho' := by
@@ -200,7 +200,7 @@ private lemma vert_edge_im_gt_sqrt3_half (s : ℍ) (hs_norm : ‖(s : ℂ)‖ > 
     rcases (abs_eq (by norm_num : (1 : ℝ)/2 ≥ 0)).mp hs_abs_re with h | h <;> rw [h] <;> norm_num
   have h_im_sq : (s : ℂ).im * (s : ℂ).im ≤ 3/4 := by
     have h3 := Real.mul_self_sqrt (show (3 : ℝ) ≥ 0 by norm_num)
-    nlinarith only [h_le, h3, mul_self_le_mul_self s.2.le h_le]
+    nlinarith only [h_le, h3, mul_self_le_mul_self s.coe_im_pos.le h_le]
   linarith only [h_nsq_gt, h_re_sq, h_im_sq, Complex.normSq_apply (s : ℂ)]
 
 private lemma unit_circle_re_zero_eq_i (s : ℍ)
@@ -210,7 +210,7 @@ private lemma unit_circle_re_zero_eq_i (s : ℍ)
   rw [Complex.normSq_apply, hs_re, mul_zero, zero_add] at h_nsq
   have h_le : (s : ℂ).im ≤ 1 := by nlinarith only [h_nsq, mul_self_nonneg ((s : ℂ).im - 1)]
   have h_ge : 1 ≤ (s : ℂ).im := by
-    nlinarith only [h_nsq, h_le, mul_le_of_le_one_right s.2.le h_le]
+    nlinarith only [h_nsq, h_le, mul_le_of_le_one_right s.coe_im_pos.le h_le]
   apply Complex.ext
   · exact hs_re.trans Complex.I_re.symm
   · exact (le_antisymm h_le h_ge).trans Complex.I_im.symm
@@ -231,7 +231,7 @@ private theorem boundary_weight_auto
     rw [Complex.norm_def]; exact Real.sqrt_one ▸ Real.sqrt_le_sqrt hs_fd.1
   have hH_ge2 : (2 : ℝ) ≤ H := le_trans (le_max_left 2 (M + 1)) hH
   have h_im_lt_H : (s : ℂ).im < H := by
-    have h1 : (s : ℂ).im ≤ M := Finset.single_le_sum (fun x _ => le_of_lt x.2) hs
+    have h1 : (s : ℂ).im ≤ M := Finset.single_le_sum (fun x _ => le_of_lt x.coe_im_pos) hs
     linarith only [hH, h1, le_max_right (2 : ℝ) (M + 1)]
   have hH_sqrt : Real.sqrt 3 / 2 < H := by
     nlinarith only [hH_ge2, Real.sq_sqrt (show (3 : ℝ) ≥ 0 by norm_num),
@@ -246,7 +246,7 @@ private theorem boundary_weight_auto
       · exact hsρ (unit_circle_re_neg_half_eq_rho s h_eq.symm (by
         linarith only [h_ge, h_abs_eq, h_eq_abs]))
     exact gWN_fdBoundary_H_eq_neg_half_of_unitArc
-      H (by linarith only [hH_ge2]) (↑s) h_eq.symm h_re_lt s.2
+      H (by linarith only [hH_ge2]) (↑s) h_eq.symm h_re_lt s.coe_im_pos
   · have h_abs_eq : |(s : ℂ).re| = 1/2 := by
       by_contra h_ne; exact h_not_int ⟨h_gt, lt_of_le_of_ne habs_re h_ne⟩
     rcases abs_cases (s : ℂ).re with ⟨h_eq_abs, _⟩ | ⟨h_eq_abs, _⟩
@@ -465,7 +465,7 @@ theorem valence_formula_orbit_sum (S : Finset UpperHalfPlane) (hS : ∀ p ∈ S,
     linarith [le_max_left heightCutoff M,
       le_max_right (max H₀ H₁) (max heightCutoff M + 1)]
   have hH_above : ∀ s ∈ S, (s : ℂ).im < H := fun s hs => by
-    have h1 : (s : ℂ).im ≤ M := Finset.single_le_sum (fun x _ => le_of_lt x.2) hs
+    have h1 : (s : ℂ).im ≤ M := Finset.single_le_sum (fun x _ => le_of_lt x.coe_im_pos) hs
     linarith [le_max_right heightCutoff M,
       le_max_right (max H₀ H₁) (max heightCutoff M + 1)]
   have hH0_le : H₀ ≤ H := le_trans (le_max_left _ _) (le_max_left _ _)
@@ -506,7 +506,7 @@ theorem valence_formula_orbit_sum (S : Finset UpperHalfPlane) (hS : ∀ p ∈ S,
     split_ifs with h_int
     · obtain ⟨hnorm, hre⟩ := h_int
       rw [gWN_fdBoundary_H_eq_neg_one_of_strictInterior _
-        hnorm hre s.2 hH_height (hH_above s hs_S)]; ring
+        hnorm hre s.coe_im_pos hH_height (hH_above s hs_S)]; ring
     · rw [h_bdry (le_trans (le_max_right _ _) (le_max_left _ _)) s hs_S hsi hsρ hsρ1 h_int]; ring
   rw [Finset.sum_congr rfl h_gWN_val]
   set LA_ne := S.filter (fun p =>

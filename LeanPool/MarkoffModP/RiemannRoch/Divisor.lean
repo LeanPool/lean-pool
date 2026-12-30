@@ -226,7 +226,7 @@ theorem weightedDegree_principal_mk' (w : Ideal R → ℕ) (x : Kˣ) (n : R)
         divisor (Units.mk0 (Ideal.span {(d : R)} : FractionalIdeal R⁰ K)
           (coeIdeal_ne_zero.mpr (Ideal.span_singleton_eq_bot.not.mpr hd))) := by
     ext v
-    rw [principalDivisor_apply, Finsupp.sub_apply, divisor_apply, divisor_apply]
+    rw [principalDivisor_apply, sub_apply, divisor_apply, divisor_apply]
     change count K v (spanSingleton R⁰ (x : K)) =
       count K v (Ideal.span {n} : FractionalIdeal R⁰ K) -
         count K v (Ideal.span {(d : R)} : FractionalIdeal R⁰ K)

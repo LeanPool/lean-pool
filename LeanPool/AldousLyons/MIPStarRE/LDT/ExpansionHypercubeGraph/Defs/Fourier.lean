@@ -107,7 +107,7 @@ lemma sum_stdAddChar_mul_fin (params : Parameters) (a : ZMod params.q) :
   let e : Fq params ≃ ZMod params.q :=
     { toFun := fun x => (x.val : ZMod params.q)
       invFun := fun z => ⟨z.val, z.val_lt⟩
-      left_inv := fun x => Fin.ext (ZMod.val_natCast_of_lt x.2)
+      left_inv := fun x => Fin.ext (ZMod.val_natCast_of_lt x.isLt)
       right_inv := ZMod.natCast_zmod_val }
   calc
     ∑ x : Fq params, ZMod.stdAddChar (N := params.q) (((x.val : ZMod params.q) * a))
@@ -179,7 +179,7 @@ lemma fourierBasisState_update_sum (params : Parameters) (u α : Point params)
       apply hαi
       ext
       have hval := congrArg ZMod.val hai0
-      simpa [ai, Nat.mod_eq_of_lt (α i).2] using hval
+      simpa [ai, Nat.mod_eq_of_lt (α i).isLt] using hval
     simp [ai, ui, ψ, hαi, hai, fourierBasisState,
       addCharFq_dotProduct_eq_stdAddChar_dotProductZMod, mul_comm]
 
@@ -450,7 +450,7 @@ lemma pointAddChar_eq_zero_iff (params : Parameters) (α : Point params) :
         (ZMod.isPrimitive_stdAddChar params.q) _).mp hchar
     apply Fin.ext
     have hval := congrArg ZMod.val hz
-    simpa [Nat.mod_eq_of_lt (α i).2] using hval
+    simpa [Nat.mod_eq_of_lt (α i).isLt] using hval
   · rintro rfl
     ext u
     simp [pointAddChar, dotProductZMod]

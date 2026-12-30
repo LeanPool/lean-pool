@@ -634,14 +634,14 @@ theorem lower_lowerFixed
     (A1 : StableRegularApproximation hp F1.map)
     (L : Nat) :
     ∀ s : (lowerCollar hp A0 A1 L).cells.VertexSlot,
-      ((lowerCollar hp A0 A1 L).cells.slotPoint s).time.1 = 0 →
+      ((lowerCollar hp A0 A1 L).cells.slotPoint s).time.val = 0 →
         vectorValue hp (lowerCollar hp A0 A1 L).cells (lowerAssignment hp A0 A1 L)
             (sampleVertex hp (lowerCollar hp A0 A1 L).cells s) =
           A0.toRegularApproximation.map
             ((lowerCollar hp A0 A1 L).cells.slotPoint s).spatial :=
   castEndpoint_property
     (P := fun _ _ D b => ∀ s : D.cells.VertexSlot,
-      (D.cells.slotPoint s).time.1 = 0 →
+      (D.cells.slotPoint s).time.val = 0 →
         vectorValue hp D.cells b (sampleVertex hp D.cells s) =
           A0.toRegularApproximation.map (D.cells.slotPoint s).spatial)
     rfl (lowerLevel_eq A0 A1 L)
@@ -658,14 +658,14 @@ theorem upper_upperFixed
     (A1 : StableRegularApproximation hp F1.map)
     (L : Nat) :
     ∀ s : (upperCollar hp A0 A1 L).cells.VertexSlot,
-      ((upperCollar hp A0 A1 L).cells.slotPoint s).time.1 = 1 →
+      ((upperCollar hp A0 A1 L).cells.slotPoint s).time.val = 1 →
         vectorValue hp (upperCollar hp A0 A1 L).cells (upperAssignment hp A0 A1 L)
             (sampleVertex hp (upperCollar hp A0 A1 L).cells s) =
           A1.toRegularApproximation.map
             ((upperCollar hp A0 A1 L).cells.slotPoint s).spatial :=
   castEndpoint_property
     (P := fun _ _ D b => ∀ s : D.cells.VertexSlot,
-      (D.cells.slotPoint s).time.1 = 1 →
+      (D.cells.slotPoint s).time.val = 1 →
         vectorValue hp D.cells b (sampleVertex hp D.cells s) =
           A1.toRegularApproximation.map (D.cells.slotPoint s).spatial)
     (upperLevel_eq A0 A1 L) rfl
@@ -688,7 +688,7 @@ theorem full_lowerFixed
     (A1 : StableRegularApproximation hp F1.map)
     (L : Nat) :
     ∀ s : (fullCollar hp A0 A1 L).cells.VertexSlot,
-      ((fullCollar hp A0 A1 L).cells.slotPoint s).time.1 = 0 →
+      ((fullCollar hp A0 A1 L).cells.slotPoint s).time.val = 0 →
         vectorValue hp (fullCollar hp A0 A1 L).cells (fullAssignment hp F0 F1 H A0 A1 L)
             (sampleVertex hp (fullCollar hp A0 A1 L).cells s) =
           A0.toRegularApproximation.map
@@ -712,7 +712,7 @@ theorem full_upperFixed
     (A1 : StableRegularApproximation hp F1.map)
     (L : Nat) :
     ∀ s : (fullCollar hp A0 A1 L).cells.VertexSlot,
-      ((fullCollar hp A0 A1 L).cells.slotPoint s).time.1 = 1 →
+      ((fullCollar hp A0 A1 L).cells.slotPoint s).time.val = 1 →
         vectorValue hp (fullCollar hp A0 A1 L).cells (fullAssignment hp F0 F1 H A0 A1 L)
             (sampleVertex hp (fullCollar hp A0 A1 L).cells s) =
           A1.toRegularApproximation.map

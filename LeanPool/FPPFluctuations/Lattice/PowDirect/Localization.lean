@@ -37,11 +37,11 @@ theorem pow_direct_exists_localization (μ : PtNorm 1) (A a κ : ℝ)
       {f : ℤ → ℝ} {k y : ℤ} {γ : (latticeGraph 1).Walk (vtx 0 k) (vtx n y)} {j : ℕ},
       M ≤ (n : ℝ) → l ≤ n →
       PowRegularFrom μ n (γ.getVert j) K A a l ω →
-      (∀ u v : ℤ, |f u - f v| ≤ (μ.1 (pt2 0 1) - κ) * |(u : ℝ) - v|) →
+      (∀ u v : ℤ, |f u - f v| ≤ (μ.val (pt2 0 1) - κ) * |(u : ℝ) - v|) →
       PowNearTerminal n ω f k y γ 3 →
       ∀ i : ℕ, ‖point (γ.getVert i) - point (γ.getVert j)‖ ≤ B * n := by
-  let V := μ.1 (pt2 0 1)
-  let H := μ.1 (pt2 1 0)
+  let V := μ.val (pt2 0 1)
+  let H := μ.val (pt2 1 0)
   have hH : 0 ≤ H := apply_nonneg _ _
   have hV : 0 ≤ V := apply_nonneg _ _
   let d := κ / (6 * A)
@@ -97,7 +97,7 @@ theorem pow_direct_exists_localization (μ : PtNorm 1) (A a κ : ℝ)
     rw [hpt]
     exact (pow_norm_pt2_le _ _).trans (add_le_add_left (hcol hz) _)
   have hnorm {z : Vertex 1} (hz : InStrip 0 n z) :
-      V * |(z.2 0 : ℝ) - x.2 0| - H * N ≤ μ.1 (point z - point x) := by
+      V * |(z.2 0 : ℝ) - x.2 0| - H * N ≤ μ.val (point z - point x) := by
     rw [hpt]
     exact (sub_le_sub_left (mul_le_mul_of_nonneg_left (hcol hz) hH) _).trans
       (pow_timeConstant_pt2_lower μ _ _)
@@ -125,10 +125,10 @@ theorem pow_direct_exists_localization (μ : PtNorm 1) (A a κ : ℝ)
   have hpre := (abs_le.mp (hlocal hx hreg (hn.trans hNS) (hl.trans hNS) hstart hzero).1).1
   have hpost := (abs_le.mp (hlocal hx hreg (hn.trans hNS) (hl.trans hNS) hzero hend).1).1
   have hsμ := hnorm hs
-  have hsμ' : V * U - H * N ≤ μ.1 (point x - point (vtx 0 k)) := by
-    change V * U - H * N ≤ μ.1 (point (vtx 0 k) - point x) at hsμ
+  have hsμ' : V * U - H * N ≤ μ.val (point x - point (vtx 0 k)) := by
+    change V * U - H * N ≤ μ.val (point (vtx 0 k) - point x) at hsμ
     simpa only [← neg_sub (point x), map_neg_eq_map] using hsμ
-  have heμ : V * Y - H * N ≤ μ.1 (point (vtx n y) - point x) := hnorm (he y)
+  have heμ : V * Y - H * N ≤ μ.val (point (vtx n y) - point x) := hnorm (he y)
   have hp₁ : (passageTime ω (vtx 0 k) x : ℝ) ≤ walkCost ω (γ.take j) :=
     NNReal.coe_le_coe.mpr (passageTime_le_walkCost ω (γ.take j))
   have hp₂ : (passageTime ω x (vtx n y) : ℝ) ≤ walkCost ω (γ.drop j) :=
@@ -139,9 +139,9 @@ theorem pow_direct_exists_localization (μ : PtNorm 1) (A a κ : ℝ)
   have hsum : U + Y ≤ L * N := by
     have h₁ : (κ / 2) * (U + Y) ≤ (A + 2 * H + κ / 2 + 3) * N := by
       change -(A * d * S) ≤ (passageTime ω (vtx 0 k) x : ℝ) -
-        μ.1 (point x - point (vtx 0 k)) at hpre
+        μ.val (point x - point (vtx 0 k)) at hpre
       change -(A * d * S) ≤ (passageTime ω x (vtx n y) : ℝ) -
-        μ.1 (point (vtx n y) - point x) at hpost
+        μ.val (point (vtx n y) - point x) at hpost
       rw [hdA] at hpre hpost
       have hh : A * (N + d * S) = A * N + (κ / 6) * S := by rw [mul_add, ← mul_assoc, hdA]
       rw [hh] at hpc'
@@ -171,8 +171,8 @@ theorem pow_direct_exists_localization (μ : PtNorm 1) (A a κ : ℝ)
     (NNReal.coe_le_coe.mpr (passageTime_le_walkCost ω (γ.take i))).trans
       (locTest_real_walkCost_take_le ω γ i)
   have hμ' : V * Z - H * N - (V * U + H * N) ≤
-      μ.1 (point (γ.getVert i) - point (vtx 0 k)) := by
-    have htri := map_add_le_add μ.1 (point (γ.getVert i) - point (vtx 0 k))
+      μ.val (point (γ.getVert i) - point (vtx 0 k)) := by
+    have htri := map_add_le_add μ.val (point (γ.getVert i) - point (vtx 0 k))
       (point (vtx 0 k) - point x)
     rw [sub_add_sub_cancel] at htri
     have hadd : point (vtx 0 k) - point x =
@@ -188,18 +188,18 @@ theorem pow_direct_exists_localization (μ : PtNorm 1) (A a κ : ℝ)
         subst j
         change (k : ℝ) - x.2 0 = 0 + ((k : ℝ) - x.2 0)
         rw [zero_add]
-    have hup := map_add_le_add μ.1 (((0 : ℝ) - x.1) • pt2 1 0)
+    have hup := map_add_le_add μ.val (((0 : ℝ) - x.1) • pt2 1 0)
       (((k : ℝ) - x.2 0) • pt2 0 1)
     rw [← hadd, map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs] at hup
     have hcol' : |(0 : ℝ) - x.1| ≤ N := by simpa only [vtx, Int.cast_zero] using hcol hs
     have hcolH := mul_le_mul_of_nonneg_right hcol' hH
-    change μ.1 (point (vtx 0 k) - point x) ≤ |(0 : ℝ) - x.1| * H + U * V at hup
-    change V * Z - H * N ≤ μ.1 (point (γ.getVert i) - point x) at hμ
+    change μ.val (point (vtx 0 k) - point x) ≤ |(0 : ℝ) - x.1| * H + U * V at hup
+    change V * Z - H * N ≤ μ.val (point (γ.getVert i) - point x) at hμ
     nlinarith only [hμ, htri, hup, hcolH]
   have hUL : U ≤ L * N := by linarith only [hsum, hY]
   have hZ' : (κ / 2) * Z ≤ (C + 2 * H + V * L + κ / 6 * (1 + L)) * N := by
     change -(A * d * (S + Z)) ≤ (passageTime ω (vtx 0 k) (γ.getVert i) : ℝ) -
-      μ.1 (point (γ.getVert i) - point (vtx 0 k)) at hi₀
+      μ.val (point (γ.getVert i) - point (vtx 0 k)) at hi₀
     rw [hdA] at hi₀
     nlinarith only [hi₀, hμ', hpass, hcost, mul_le_mul_of_nonneg_left hS' (show 0 ≤ κ / 6 by
     positivity),

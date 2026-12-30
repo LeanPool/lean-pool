@@ -971,19 +971,9 @@ private theorem certifiedIntermediateLineProperties (atSlope btInt cLo cHi cA cB
     have h2 := mul_le_mul_of_nonneg_left htop_le hth0
     linarith only [h1, h2]
 
-private theorem certifiedLeafInterpolation
-    (b : BandSpec)
-    (atSlope : B)
-    (btInt : B)
-    (cA : B)
-    (cB : B)
-    (thA : B)
-    (thB : B)
-    (xBotR : ℝ)
-    (u1N : ℕ)
-    (u2N : ℕ)
-    (hthOrd : 0 ≤ thA.mid ∧ thA.mid ≤ thB.mid ∧ thB.mid ≤ 1)
-    (ht1_mem :
+private theorem certifiedLeafInterpolation (b : BandSpec) (atSlope : B) (btInt : B) (cA : B)
+    (cB : B) (thA : B) (thB : B) (xBotR : ℝ) (u1N : ℕ) (u2N : ℕ)
+    (hthOrd : 0 ≤ thA.mid ∧ thA.mid ≤ thB.mid ∧ thB.mid ≤ 1) (ht1_mem :
       let u1 : B := uOfNat32 u1N;
       let u1R : ℝ := u1.mid;
       let t1R : ℝ := √(1 - u1R ^ 2);
@@ -1018,25 +1008,17 @@ private theorem certifiedLeafInterpolation
       let sLoR : ℝ := sReal b.dLoR;
       0 < csC2 b.alR b.muR b.lamR t2R sLoR)
     (hcDom_leaf : 1 / 512 ≤ cA.mid ∧ cB.mid ≤ 1 / 2)
-    (hprA : (0 ≤ thA.mid * atSlope.mid ∧ thA.mid * atSlope.mid ≤ 2) ∧
-      (thA.mid * atSlope.mid = 2 →
+    (hprA : (0 ≤ thA.mid * atSlope.mid ∧ thA.mid * atSlope.mid ≤ 2) ∧ (thA.mid * atSlope.mid = 2 →
           xBotR * (1 - thA.mid) + thA.mid * btInt.mid = 0) ∧
-        ∀ c ∈ Set.Icc cA.mid cB.mid,
-          0 <
-              thA.mid * atSlope.mid * c +
+        ∀ c ∈ Set.Icc cA.mid cB.mid, 0 < thA.mid * atSlope.mid * c +
                 (xBotR * (1 - thA.mid) + thA.mid * btInt.mid) ∧
-            thA.mid * atSlope.mid * c +
-                (xBotR * (1 - thA.mid) + thA.mid * btInt.mid) ≤
+            thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid) ≤
               min (2 * c) (3 / 8))
-    (hprB : (0 ≤ thB.mid * atSlope.mid ∧ thB.mid * atSlope.mid ≤ 2) ∧
-      (thB.mid * atSlope.mid = 2 →
+    (hprB : (0 ≤ thB.mid * atSlope.mid ∧ thB.mid * atSlope.mid ≤ 2) ∧ (thB.mid * atSlope.mid = 2 →
           xBotR * (1 - thB.mid) + thB.mid * btInt.mid = 0) ∧
-        ∀ c ∈ Set.Icc cA.mid cB.mid,
-          0 <
-              thB.mid * atSlope.mid * c +
+        ∀ c ∈ Set.Icc cA.mid cB.mid, 0 < thB.mid * atSlope.mid * c +
                 (xBotR * (1 - thB.mid) + thB.mid * btInt.mid) ∧
-            thB.mid * atSlope.mid * c +
-                (xBotR * (1 - thB.mid) + thB.mid * btInt.mid) ≤
+            thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid) ≤
               min (2 * c) (3 / 8))
     (hPosA :
       let u1 : B := uOfNat32 u1N;
@@ -1047,43 +1029,19 @@ private theorem certifiedLeafInterpolation
       let t2R : ℝ := √(1 - u2R ^ 2);
       let sLoR : ℝ := sReal b.dLoR;
       let sHiR : ℝ := sReal b.dHiR;
-      ∀ c ∈ Set.Icc cA.mid cB.mid,
-        SIso c <
-            √(csC1 b.alR b.muR b.lamR t1R sLoR *
-                      csC2 b.alR b.muR b.lamR t2R sLoR) *
-                  SIso
-                    (c +
-                      (thA.mid * atSlope.mid * c +
-                          (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
-                        2) +
-                √(csC2 b.alR b.muR b.lamR t1R sLoR *
-                      csC1 b.alR b.muR b.lamR t2R sLoR) *
-                  SIso
-                    (c -
-                      (thA.mid * atSlope.mid * c +
-                          (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
-                        2) +
-              √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
-                (thA.mid * atSlope.mid * c +
-                  (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) ∧
-          SIso c <
-            √(csC1 b.alR b.muR b.lamR t1R sHiR *
-                      csC2 b.alR b.muR b.lamR t2R sHiR) *
-                  SIso
-                    (c +
-                      (thA.mid * atSlope.mid * c +
-                          (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
-                        2) +
-                √(csC2 b.alR b.muR b.lamR t1R sHiR *
-                      csC1 b.alR b.muR b.lamR t2R sHiR) *
-                  SIso
-                    (c -
-                      (thA.mid * atSlope.mid * c +
-                          (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
-                        2) +
-              √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
-                (thA.mid * atSlope.mid * c +
-                  (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)))
+      ∀ c ∈ Set.Icc cA.mid cB.mid, SIso c <
+          √(csC1 b.alR b.muR b.lamR t1R sLoR * csC2 b.alR b.muR b.lamR t2R sLoR) * SIso
+          (c + (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) / 2) +
+          √(csC2 b.alR b.muR b.lamR t1R sLoR * csC1 b.alR b.muR b.lamR t2R sLoR) * SIso
+          (c - (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) / 2) +
+          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
+          (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) ∧ SIso c <
+          √(csC1 b.alR b.muR b.lamR t1R sHiR * csC2 b.alR b.muR b.lamR t2R sHiR) * SIso
+          (c + (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) / 2) +
+          √(csC2 b.alR b.muR b.lamR t1R sHiR * csC1 b.alR b.muR b.lamR t2R sHiR) * SIso
+          (c - (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) / 2) +
+          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
+          (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)))
     (hPosB :
       let u1 : B := uOfNat32 u1N;
       let u2 : B := uOfNat32 u2N;
@@ -1093,61 +1051,30 @@ private theorem certifiedLeafInterpolation
       let t2R : ℝ := √(1 - u2R ^ 2);
       let sLoR : ℝ := sReal b.dLoR;
       let sHiR : ℝ := sReal b.dHiR;
-      ∀ c ∈ Set.Icc cA.mid cB.mid,
-        SIso c <
-            √(csC1 b.alR b.muR b.lamR t1R sLoR *
-                      csC2 b.alR b.muR b.lamR t2R sLoR) *
-                  SIso
-                    (c +
-                      (thB.mid * atSlope.mid * c +
-                          (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
-                        2) +
-                √(csC2 b.alR b.muR b.lamR t1R sLoR *
-                      csC1 b.alR b.muR b.lamR t2R sLoR) *
-                  SIso
-                    (c -
-                      (thB.mid * atSlope.mid * c +
-                          (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
-                        2) +
-              √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
-                (thB.mid * atSlope.mid * c +
-                  (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) ∧
-          SIso c <
-            √(csC1 b.alR b.muR b.lamR t1R sHiR *
-                      csC2 b.alR b.muR b.lamR t2R sHiR) *
-                  SIso
-                    (c +
-                      (thB.mid * atSlope.mid * c +
-                          (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
-                        2) +
-                √(csC2 b.alR b.muR b.lamR t1R sHiR *
-                      csC1 b.alR b.muR b.lamR t2R sHiR) *
-                  SIso
-                    (c -
-                      (thB.mid * atSlope.mid * c +
-                          (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
-                        2) +
-              √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
-                (thB.mid * atSlope.mid * c +
-                  (xBotR * (1 - thB.mid) + thB.mid * btInt.mid))) :
-    ∀ (c th : ℝ),
-      cA.mid ≤ c ∧ c ≤ cB.mid →
-        thA.mid ≤ th ∧ th ≤ thB.mid →
+      ∀ c ∈ Set.Icc cA.mid cB.mid, SIso c <
+          √(csC1 b.alR b.muR b.lamR t1R sLoR * csC2 b.alR b.muR b.lamR t2R sLoR) * SIso
+          (c + (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) / 2) +
+          √(csC2 b.alR b.muR b.lamR t1R sLoR * csC1 b.alR b.muR b.lamR t2R sLoR) * SIso
+          (c - (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) / 2) +
+          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
+          (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) ∧ SIso c <
+          √(csC1 b.alR b.muR b.lamR t1R sHiR * csC2 b.alR b.muR b.lamR t2R sHiR) * SIso
+          (c + (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) / 2) +
+          √(csC2 b.alR b.muR b.lamR t1R sHiR * csC1 b.alR b.muR b.lamR t2R sHiR) * SIso
+          (c - (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) / 2) +
+          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
+          (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid))) :
+    ∀ (c th : ℝ), cA.mid ≤ c ∧ c ≤ cB.mid → thA.mid ≤ th ∧ th ≤ thB.mid →
           let x := xBotR * (1 - th) + th * (atSlope.mid * c + btInt.mid);
           let sLo := sReal b.dLoR;
           let sHi := sReal b.dHiR;
-          ∃ t1 ∈ Set.Ico 0 1,
-            ∃ t2 ∈ Set.Ico 0 1,
-              0 < csC1 b.alR b.muR b.lamR t1 sHi ∧
-                0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
-                  0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
-                    0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
-                      SIso c <
+          ∃ t1 ∈ Set.Ico 0 1, ∃ t2 ∈ Set.Ico 0 1, 0 < csC1 b.alR b.muR b.lamR t1 sHi ∧
+                0 < csC1 b.alR b.muR b.lamR t2 sHi ∧ 0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
+                    0 < csC2 b.alR b.muR b.lamR t2 sLo ∧ SIso c <
                           csA b t1 t2 sLo * SIso (c + x / 2) +
                               csB b t1 t2 sLo * SIso (c - x / 2) +
                             csBandConstant b t1 t2 * x ∧
-                        SIso c <
-                          csA b t1 t2 sHi * SIso (c + x / 2) +
+                        SIso c < csA b t1 t2 sHi * SIso (c + x / 2) +
                               csB b t1 t2 sHi * SIso (c - x / 2) +
                             csBandConstant b t1 t2 * x := by
   let u1 : B := uOfNat32 u1N
@@ -1164,80 +1091,32 @@ private theorem certifiedLeafInterpolation
   change 0 < csC1 b.alR b.muR b.lamR t2R sHiR at hc1_2
   change 0 < csC2 b.alR b.muR b.lamR t1R sLoR at hc2_1
   change 0 < csC2 b.alR b.muR b.lamR t2R sLoR at hc2_2
-  change ∀ c ∈ Set.Icc cA.mid cB.mid,
-    SIso c <
-        √(csC1 b.alR b.muR b.lamR t1R sLoR *
-                  csC2 b.alR b.muR b.lamR t2R sLoR) *
-              SIso
-                (c +
-                  (thA.mid * atSlope.mid * c +
-                      (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
-                    2) +
-            √(csC2 b.alR b.muR b.lamR t1R sLoR *
-                  csC1 b.alR b.muR b.lamR t2R sLoR) *
-              SIso
-                (c -
-                  (thA.mid * atSlope.mid * c +
-                      (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
-                    2) +
-          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
-            (thA.mid * atSlope.mid * c +
-              (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) ∧
-      SIso c <
-        √(csC1 b.alR b.muR b.lamR t1R sHiR *
-                  csC2 b.alR b.muR b.lamR t2R sHiR) *
-              SIso
-                (c +
-                  (thA.mid * atSlope.mid * c +
-                      (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
-                    2) +
-            √(csC2 b.alR b.muR b.lamR t1R sHiR *
-                  csC1 b.alR b.muR b.lamR t2R sHiR) *
-              SIso
-                (c -
-                  (thA.mid * atSlope.mid * c +
-                      (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
-                    2) +
-          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
-            (thA.mid * atSlope.mid * c +
-              (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) at hPosA
-  change ∀ c ∈ Set.Icc cA.mid cB.mid,
-    SIso c <
-        √(csC1 b.alR b.muR b.lamR t1R sLoR *
-                  csC2 b.alR b.muR b.lamR t2R sLoR) *
-              SIso
-                (c +
-                  (thB.mid * atSlope.mid * c +
-                      (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
-                    2) +
-            √(csC2 b.alR b.muR b.lamR t1R sLoR *
-                  csC1 b.alR b.muR b.lamR t2R sLoR) *
-              SIso
-                (c -
-                  (thB.mid * atSlope.mid * c +
-                      (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
-                    2) +
-          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
-            (thB.mid * atSlope.mid * c +
-              (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) ∧
-      SIso c <
-        √(csC1 b.alR b.muR b.lamR t1R sHiR *
-                  csC2 b.alR b.muR b.lamR t2R sHiR) *
-              SIso
-                (c +
-                  (thB.mid * atSlope.mid * c +
-                      (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
-                    2) +
-            √(csC2 b.alR b.muR b.lamR t1R sHiR *
-                  csC1 b.alR b.muR b.lamR t2R sHiR) *
-              SIso
-                (c -
-                  (thB.mid * atSlope.mid * c +
-                      (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
-                    2) +
-          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
-            (thB.mid * atSlope.mid * c +
-              (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) at hPosB
+  change ∀ c ∈ Set.Icc cA.mid cB.mid, SIso c <
+      √(csC1 b.alR b.muR b.lamR t1R sLoR * csC2 b.alR b.muR b.lamR t2R sLoR) * SIso
+      (c + (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) / 2) +
+      √(csC2 b.alR b.muR b.lamR t1R sLoR * csC1 b.alR b.muR b.lamR t2R sLoR) * SIso
+      (c - (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) / 2) +
+      √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
+      (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) ∧ SIso c <
+      √(csC1 b.alR b.muR b.lamR t1R sHiR * csC2 b.alR b.muR b.lamR t2R sHiR) * SIso
+      (c + (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) / 2) +
+      √(csC2 b.alR b.muR b.lamR t1R sHiR * csC1 b.alR b.muR b.lamR t2R sHiR) * SIso
+      (c - (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) / 2) +
+      √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
+      (thA.mid * atSlope.mid * c + (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) at hPosA
+  change ∀ c ∈ Set.Icc cA.mid cB.mid, SIso c <
+      √(csC1 b.alR b.muR b.lamR t1R sLoR * csC2 b.alR b.muR b.lamR t2R sLoR) * SIso
+      (c + (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) / 2) +
+      √(csC2 b.alR b.muR b.lamR t1R sLoR * csC1 b.alR b.muR b.lamR t2R sLoR) * SIso
+      (c - (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) / 2) +
+      √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
+      (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) ∧ SIso c <
+      √(csC1 b.alR b.muR b.lamR t1R sHiR * csC2 b.alR b.muR b.lamR t2R sHiR) * SIso
+      (c + (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) / 2) +
+      √(csC2 b.alR b.muR b.lamR t1R sHiR * csC1 b.alR b.muR b.lamR t2R sHiR) * SIso
+      (c - (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) / 2) +
+      √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
+      (thB.mid * atSlope.mid * c + (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) at hPosB
   intro c th hc hth
   have hlam : ∃ lam : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ th = (1 - lam) * thA.mid + lam * thB.mid := by
     have hth1 : thA.mid ≤ th := hth.1
@@ -1290,38 +1169,28 @@ private theorem certifiedLeafInterpolation
       huPA huPB huMA huMB hAHi hBHi
 
 private theorem checkC4Leaf_sound_aux {b : BandSpec}
-    {sLoB sHiB alB muB lamB atSlope btInt xBot cLo cHi cA cB thA thB : B}
-    {xBotR : ℝ} {u1N u2N : Nat}
-    (hsLo : Bmem sLoB (sReal b.dLoR))
-    (hsHi : Bmem sHiB (sReal b.dHiR))
+    {sLoB sHiB alB muB lamB atSlope btInt xBot cLo cHi cA cB thA thB : B} {xBotR : ℝ}
+    {u1N u2N : Nat} (hsLo : Bmem sLoB (sReal b.dLoR)) (hsHi : Bmem sHiB (sReal b.dHiR))
     (hal : Bmem alB b.alR) (hmu : Bmem muB b.muR) (hlam_b : Bmem lamB b.lamR)
-    (hat : BExact atSlope) (hbt : BExact btInt)
-    (hxBot : Bmem xBot xBotR) (hxBot_pos : 0 < xBotR)
+    (hat : BExact atSlope) (hbt : BExact btInt) (hxBot : Bmem xBot xBotR) (hxBot_pos : 0 < xBotR)
     (hxBot_lt : xBotR < atSlope.mid * cLo.mid + btInt.mid)
     (hcDom : 1 / 512 ≤ cLo.mid ∧ cHi.mid ≤ 1 / 2)
     (hat_rng : 0 ≤ atSlope.mid ∧ atSlope.mid ≤ 2 ∧ 0 ≤ btInt.mid)
-    (hat_deg : atSlope.mid = 2 → btInt.mid = 0)
-    (htop_rng : ∀ c ∈ Set.Icc cLo.mid cHi.mid,
-      atSlope.mid * c + btInt.mid ≤ min (2 * c) (3 / 8))
-    (hcA : BExact cA) (hcB : BExact cB)
+    (hat_deg : atSlope.mid = 2 → btInt.mid = 0) (htop_rng : ∀ c ∈ Set.Icc cLo.mid cHi.mid,
+    atSlope.mid * c + btInt.mid ≤ min (2 * c) (3 / 8)) (hcA : BExact cA) (hcB : BExact cB)
     (hthA : BExact thA) (hthB : BExact thB)
     (hcOrd : cLo.mid ≤ cA.mid ∧ cA.mid ≤ cB.mid ∧ cB.mid ≤ cHi.mid)
     (hthOrd : (0 : ℝ) ≤ thA.mid ∧ thA.mid ≤ thB.mid ∧ thB.mid ≤ 1)
-    (hLeaf : checkC4Leaf sLoB sHiB alB muB lamB
-      atSlope btInt xBot cA cB thA thB u1N u2N = true) :
+    (hLeaf : checkC4Leaf sLoB sHiB alB muB lamB atSlope btInt xBot cA cB thA thB u1N u2N = true) :
     ∀ c th, (cA.mid ≤ c ∧ c ≤ cB.mid) → (thA.mid ≤ th ∧ th ≤ thB.mid) →
       let x := xBotR * (1 - th) + th * (atSlope.mid * c + btInt.mid)
       let sLo := sReal b.dLoR
       let sHi := sReal b.dHiR
-      ∃ t1 ∈ Set.Ico (0 : ℝ) 1, ∃ t2 ∈ Set.Ico (0 : ℝ) 1,
-        0 < csC1 b.alR b.muR b.lamR t1 sHi ∧
-        0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
-        0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
-        0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
-        SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) +
-          csBandConstant b t1 t2 * x ∧
-        SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) +
-          csBandConstant b t1 t2 * x := by
+      ∃ t1 ∈ Set.Ico (0 : ℝ) 1, ∃ t2 ∈ Set.Ico (0 : ℝ) 1, 0 < csC1 b.alR b.muR b.lamR t1 sHi ∧ 0 <
+        csC1 b.alR b.muR b.lamR t2 sHi ∧ 0 < csC2 b.alR b.muR b.lamR t1 sLo ∧ 0 < csC2 b.alR b.muR
+        b.lamR t2 sLo ∧ SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso
+        (c - x / 2) + csBandConstant b t1 t2 * x ∧ SIso c < csA b t1 t2 sHi * SIso (c + x / 2) +
+        csB b t1 t2 sHi * SIso (c - x / 2) + csBandConstant b t1 t2 * x := by
   unfold checkC4Leaf at hLeaf
   dsimp only [] at hLeaf
   obtain ⟨hokU, hrest1⟩ := band_eq_true_iff.mp hLeaf
@@ -1378,43 +1247,33 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
   have hBM_c02 : Bmem (B.mul (B.sqrt (B.div muB lamB)) u2) (csConstant b.muR b.lamR t2R) := by
     rw [← hc0_eq2]; exact Bmem_mul hBM_rml hBM_u2
   have hBM_fourL : Bmem fourL (4 * cLReal) := Bmem_mul Bmem_four Bmem_cL
-  have hBM_shLo : Bmem (B.div sLoB fourL) (sLoR / (4 * cLReal)) :=
-    Bmem_div hsLo hBM_fourL
-  have hBM_shHi : Bmem (B.div sHiB fourL) (sHiR / (4 * cLReal)) :=
-    Bmem_div hsHi hBM_fourL
+  have hBM_shLo : Bmem (B.div sLoB fourL) (sLoR / (4 * cLReal)) := Bmem_div hsLo hBM_fourL
+  have hBM_shHi : Bmem (B.div sHiB fourL) (sHiR / (4 * cLReal)) := Bmem_div hsHi hBM_fourL
   have hBM_twoLam : Bmem (B.mul B.two lamB) (2 * b.lamR) := Bmem_mul Bmem_two hlam_b
   have hBM_omAl : Bmem (B.sub B.one alB) (1 - b.alR) := Bmem_sub Bmem_one hal
   have hBM_d1 : Bmem (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u1)))) (B.mul B.two lamB))
-      ((1 - t1R) / (2 * b.lamR)) :=
-    Bmem_div (Bmem_sub Bmem_one hBM_t1) hBM_twoLam
+    ((1 - t1R) / (2 * b.lamR)) := Bmem_div (Bmem_sub Bmem_one hBM_t1) hBM_twoLam
   have hBM_d2 : Bmem (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u2)))) (B.mul B.two lamB))
-      ((1 - t2R) / (2 * b.lamR)) :=
-    Bmem_div (Bmem_sub Bmem_one hBM_t2) hBM_twoLam
-  have hc1_eq : ∀ t s : ℝ,
-      1 / 2 - b.alR * ((1 - t) / (2 * b.lamR)) - (s / (4 * cLReal)) * csConstant b.muR b.lamR t =
-      csC1 b.alR b.muR b.lamR t s := fun t s => by unfold csC1; ring
-  have hc2_eq : ∀ t s : ℝ,
-      1 / 2 - (1 - b.alR) * ((1 - t) / (2 * b.lamR)) +
-        (s / (4 * cLReal)) * csConstant b.muR b.lamR t =
-      csC2 b.alR b.muR b.lamR t s := fun t s => by unfold csC2; ring
+    ((1 - t2R) / (2 * b.lamR)) := Bmem_div (Bmem_sub Bmem_one hBM_t2) hBM_twoLam
+  have hc1_eq : ∀ t s : ℝ, 1 / 2 - b.alR * ((1 - t) / (2 * b.lamR)) - (s / (4 * cLReal)) *
+      csConstant b.muR b.lamR t = csC1 b.alR b.muR b.lamR t s := fun t s => by unfold csC1; ring
+  have hc2_eq : ∀ t s : ℝ, 1 / 2 - (1 - b.alR) * ((1 - t) / (2 * b.lamR)) + (s / (4 * cLReal)) *
+      csConstant b.muR b.lamR t = csC2 b.alR b.muR b.lamR t s := fun t s => by unfold csC2; ring
   have hBM_c1Hi1 : Bmem
       (B.sub (B.sub B.half (B.mul alB (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u1)))) (B.mul
-        B.two lamB))))
-             (B.mul (B.div sHiB fourL) (B.mul (B.sqrt (B.div muB lamB)) u1)))
+        B.two lamB)))) (B.mul (B.div sHiB fourL) (B.mul (B.sqrt (B.div muB lamB)) u1)))
       (csC1 b.alR b.muR b.lamR t1R sHiR) := by
     rw [← hc1_eq]; exact Bmem_sub (Bmem_sub Bmem_half (Bmem_mul hal hBM_d1)) (Bmem_mul hBM_shHi
       hBM_c01)
   have hBM_c1Hi2 : Bmem
       (B.sub (B.sub B.half (B.mul alB (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u2)))) (B.mul
-        B.two lamB))))
-             (B.mul (B.div sHiB fourL) (B.mul (B.sqrt (B.div muB lamB)) u2)))
+        B.two lamB)))) (B.mul (B.div sHiB fourL) (B.mul (B.sqrt (B.div muB lamB)) u2)))
       (csC1 b.alR b.muR b.lamR t2R sHiR) := by
     rw [← hc1_eq]; exact Bmem_sub (Bmem_sub Bmem_half (Bmem_mul hal hBM_d2)) (Bmem_mul hBM_shHi
       hBM_c02)
-  have hBM_c2Lo1 : Bmem
-      (B.add (B.sub B.half (B.mul (B.sub B.one alB) (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq
-        u1)))) (B.mul B.two lamB))))
-             (B.mul (B.div sLoB fourL) (B.mul (B.sqrt (B.div muB lamB)) u1)))
+  have hBM_c2Lo1 : Bmem (B.add (B.sub B.half (B.mul (B.sub B.one alB)
+      (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u1)))) (B.mul B.two lamB))))
+      (B.mul (B.div sLoB fourL) (B.mul (B.sqrt (B.div muB lamB)) u1)))
       (csC2 b.alR b.muR b.lamR t1R sLoR) := by
     rw [← hc2_eq]; exact Bmem_add (Bmem_sub Bmem_half (Bmem_mul hBM_omAl hBM_d1)) (Bmem_mul
       hBM_shLo hBM_c01)
@@ -1427,15 +1286,13 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
       hBM_shLo hBM_c02)
   have hBM_c1Lo1 : Bmem
       (B.sub (B.sub B.half (B.mul alB (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u1)))) (B.mul
-        B.two lamB))))
-             (B.mul (B.div sLoB fourL) (B.mul (B.sqrt (B.div muB lamB)) u1)))
+        B.two lamB)))) (B.mul (B.div sLoB fourL) (B.mul (B.sqrt (B.div muB lamB)) u1)))
       (csC1 b.alR b.muR b.lamR t1R sLoR) := by
     rw [← hc1_eq]; exact Bmem_sub (Bmem_sub Bmem_half (Bmem_mul hal hBM_d1)) (Bmem_mul hBM_shLo
       hBM_c01)
   have hBM_c1Lo2 : Bmem
       (B.sub (B.sub B.half (B.mul alB (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u2)))) (B.mul
-        B.two lamB))))
-             (B.mul (B.div sLoB fourL) (B.mul (B.sqrt (B.div muB lamB)) u2)))
+        B.two lamB)))) (B.mul (B.div sLoB fourL) (B.mul (B.sqrt (B.div muB lamB)) u2)))
       (csC1 b.alR b.muR b.lamR t2R sLoR) := by
     rw [← hc1_eq]; exact Bmem_sub (Bmem_sub Bmem_half (Bmem_mul hal hBM_d2)) (Bmem_mul hBM_shLo
       hBM_c02)
@@ -1495,20 +1352,16 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
       hat_deg htop_rng hcOrd hat1 hat2
   have hprA := hLine_props thA.mid hthOrd.1 (hthOrd.2.1.trans hthOrd.2.2)
   have hprB := hLine_props thB.mid (hthOrd.1.trans hthOrd.2.1) hthOrd.2.2
-  have hPosA := evalHLinePairPos_sound hcA hcB hcM hcAB hcDom_leaf hBM_hC
-    hscPair.1 hscPair.2
+  have hPosA := evalHLinePairPos_sound hcA hcB hcM hcAB hcDom_leaf hBM_hC hscPair.1 hscPair.2
     (Bmem_mul hthA.bmem_mid hat.bmem_mid)
     (Bmem_add (Bmem_mul hxBot (Bmem_sub Bmem_one hthA.bmem_mid))
               (Bmem_mul hthA.bmem_mid hbt.bmem_mid))
-    hBM_aLo hBM_bLo hBM_aHi hBM_bHi hBM_c0
-    hprA.1 hprA.2.1 hprA.2.2 hd2C_fn hLineA
-  have hPosB := evalHLinePairPos_sound hcA hcB hcM hcAB hcDom_leaf hBM_hC
-    hscPair.1 hscPair.2
+    hBM_aLo hBM_bLo hBM_aHi hBM_bHi hBM_c0 hprA.1 hprA.2.1 hprA.2.2 hd2C_fn hLineA
+  have hPosB := evalHLinePairPos_sound hcA hcB hcM hcAB hcDom_leaf hBM_hC hscPair.1 hscPair.2
     (Bmem_mul hthB.bmem_mid hat.bmem_mid)
     (Bmem_add (Bmem_mul hxBot (Bmem_sub Bmem_one hthB.bmem_mid))
               (Bmem_mul hthB.bmem_mid hbt.bmem_mid))
-    hBM_aLo hBM_bLo hBM_aHi hBM_bHi hBM_c0
-    hprB.1 hprB.2.1 hprB.2.2 hd2C_fn hLineB
+    hBM_aLo hBM_bLo hBM_aHi hBM_bHi hBM_c0 hprB.1 hprB.2.1 hprB.2.2 hd2C_fn hLineB
   exact certifiedLeafInterpolation b atSlope btInt cA cB thA thB xBotR u1N u2N hthOrd ht1_mem
     ht2_mem hc1_1 hc1_2 hc2_1 hc2_2 hcDom_leaf hprA hprB hPosA hPosB
 

@@ -42,7 +42,7 @@ theorem handle_model_of_surface_pieces [ConnectedSpace S] [T2Space S']
     {a b : ℕ} (e : S ≃ₜ SurfaceModel a b 0) :
     ∃ a' b', Nonempty (S' ≃ₜ SurfaceModel a' b' 0) ∧ 2 * a' + b' = 2 * a + b + 2 := by
   have := hS.2.1
-  have : Nonempty S' := ⟨(e₂ (cylEnd 1 (by norm_num) 1)).1⟩
+  have : Nonempty S' := ⟨(e₂ (cylEnd 1 (by norm_num) 1)).val⟩
   let e₁' : ↥(Λ₁ ∪ Λ₂)ᶜ ≃ₜ S₁ := (Homeomorph.setCongr (compl_eq_univ_sdiff _)).trans e₁
   have hc₁ : CompactSpace ↥S₁ := hS₁.1
   have hX : IsSurface ↥(Λ₁ ∪ Λ₂)ᶜ := isSurface_of_homeo e₁'.symm hS₁
@@ -52,8 +52,8 @@ theorem handle_model_of_surface_pieces [ConnectedSpace S] [T2Space S']
     hc₁).isClosed.isClosedEmbedding_subtypeVal
   have m1 : (1 : ℝ) ∈ Icc (1 : ℝ) 2 := by norm_num
   have m2 : (2 : ℝ) ∈ Icc (1 : ℝ) 2 := by norm_num
-  let f₁ : Circle → S' := fun w => (e₂ (cylEnd 1 m1 w)).1
-  let f₂ : Circle → S' := fun w => (e₂ (cylEnd 2 m2 w)).1
+  let f₁ : Circle → S' := fun w => (e₂ (cylEnd 1 m1 w)).val
+  let f₂ : Circle → S' := fun w => (e₂ (cylEnd 2 m2 w)).val
   have hf₁ : IsEmbedding f₁ := hval₂.isEmbedding.comp (e₂.isEmbedding.comp
     (isEmbedding_cylEnd 1 m1))
   have hf₂ : IsEmbedding f₂ := hval₂.isEmbedding.comp (e₂.isEmbedding.comp
@@ -81,7 +81,7 @@ theorem handle_model_of_surface_pieces [ConnectedSpace S] [T2Space S']
     rw [Set.disjoint_left]
     rintro _ ⟨w, rfl⟩ ⟨w', he⟩
     have h3 := e₂.injective (Subtype.ext he)
-    have h4 : (2 : ℝ) = 1 := congrArg (fun p : ClosedCylinder => p.1.1) h3
+    have h4 : (2 : ℝ) = 1 := congrArg (fun p : ClosedCylinder => p.val.1) h3
     norm_num at h4
   have hJd : Disjoint J₁ J₂ := Set.disjoint_left.mpr fun x h3 h4 => Set.disjoint_left.mp hrd h3 h4
   let P₁ : Set ↥(Λ₁ ∪ Λ₂)ᶜ := e₁'.symm '' J₁
@@ -96,7 +96,7 @@ theorem handle_model_of_surface_pieces [ConnectedSpace S] [T2Space S']
     have h3 : x ∈ bd S := h
     rw [hb] at h3
     exact h3
-  have hbX : ∀ x : ↥(Λ₁ ∪ Λ₂)ᶜ, x ∈ bd ↥(Λ₁ ∪ Λ₂)ᶜ ↔ x.1 ∈ closure (Λ₁ ∪ Λ₂) := fun x => by
+  have hbX : ∀ x : ↥(Λ₁ ∪ Λ₂)ᶜ, x ∈ bd ↥(Λ₁ ∪ Λ₂)ᶜ ↔ x.val ∈ closure (Λ₁ ∪ Λ₂) := fun x => by
     have := bd_subset_iff hint x
     rwa [compl_compl] at this
   have hne : ∀ {Λ Λ' : Set S}, IsOpenDisc Λ → IsOpenDisc Λ' → Disjoint (closure Λ) (closure Λ') →
@@ -124,10 +124,10 @@ theorem handle_model_of_surface_pieces [ConnectedSpace S] [T2Space S']
   have hcJ₂ : J₂ ∈ cuffs ↥S₁ := cuff_of_split hOJ₂.isCompact.isClosed hOJ₁.isCompact.isClosed
     hJd.symm ((union_comm _ _).trans hJu) hOJ₂.isConnected'
   have hmem : ∀ p : Circle × 𝕀, (1 + (p.2 : ℝ), p.1) ∈ ClosedCylinder := fun p
-    => ⟨⟨by linarith [p.2.2.1], by linarith [p.2.2.2]⟩, mem_univ _⟩
-  let c : Circle × 𝕀 → S' := fun p => (e₂ ⟨(1 + (p.2 : ℝ), p.1), hmem p⟩).1
+    => ⟨⟨by linarith [p.2.property.1], by linarith [p.2.property.2]⟩, mem_univ _⟩
+  let c : Circle × 𝕀 → S' := fun p => (e₂ ⟨(1 + (p.2 : ℝ), p.1), hmem p⟩).val
   have hcc : Continuous c := by
-    refine continuous_subtype_val.comp (e₂.continuous.comp (Continuous.subtype_mk ?_ _))
+    refine continuous_subtypeVal.comp (e₂.continuous.comp (Continuous.subtype_mk ?_ _))
     fun_prop
   have hci : Function.Injective c := by
     rintro ⟨w, t⟩ ⟨w', t'⟩ he
@@ -151,7 +151,7 @@ theorem handle_model_of_surface_pieces [ConnectedSpace S] [T2Space S']
     simp only [c, this, f₂]
   let j₁ : Circle → ↥S₁ := fun w => ⟨f₁ w, hsub₁ ⟨w, rfl⟩⟩
   have hj₁ : IsEmbedding j₁ := IsEmbedding.of_comp (hf₁.continuous.subtype_mk _)
-    continuous_subtype_val hf₁
+    continuous_subtypeVal hf₁
   have hr₁ : range j₁ = J₁ := by
     ext x
     constructor
@@ -160,25 +160,25 @@ theorem handle_model_of_surface_pieces [ConnectedSpace S] [T2Space S']
     · rintro ⟨w, he⟩
       exact ⟨w, Subtype.ext he⟩
   let φ₁ : Circle ≃ₜ J₁ := hj₁.toHomeomorph.trans (Homeomorph.setCongr hr₁)
-  have hφ₁ : ∀ w, (φ₁ w).1.1 = f₁ w := fun w => rfl
-  have hm' : ∀ (y : ↥S₁) (p : Circle × 𝕀), y.1 = c p → ((p.2 : ℝ) = 0 ∧ y ∈ J₁) ∨ ((p.2 : ℝ) = 1
+  have hφ₁ : ∀ w, (φ₁ w).val.val = f₁ w := fun w => rfl
+  have hm' : ∀ (y : ↥S₁) (p : Circle × 𝕀), y.val = c p → ((p.2 : ℝ) = 0 ∧ y ∈ J₁) ∨ ((p.2 : ℝ) = 1
     ∧ y ∈ J₂) := by
     rintro y ⟨w, t⟩ he
-    have h3 : y.1 ∈ S₁ ∩ S₂ := ⟨y.2, he ▸ (e₂ _).2⟩
+    have h3 : y.val ∈ S₁ ∩ S₂ := ⟨y.property, he ▸ (e₂ _).property⟩
     rw [h2, hbd₂] at h3
     rcases h3 with ⟨w', hw⟩ | ⟨w', hw⟩
     · left
       refine ⟨?_, ⟨w', hw⟩⟩
       have h4 : f₁ w' = c (w, t) := hw.trans he
       have h5 := e₂.injective (Subtype.ext h4)
-      have h6 : (1 : ℝ) = 1 + t := congrArg (fun p : ClosedCylinder => p.1.1) h5
+      have h6 : (1 : ℝ) = 1 + t := congrArg (fun p : ClosedCylinder => p.val.1) h5
       simp only
       linarith
     · right
       refine ⟨?_, ⟨w', hw⟩⟩
       have h4 : f₂ w' = c (w, t) := hw.trans he
       have h5 := e₂.injective (Subtype.ext h4)
-      have h6 : (2 : ℝ) = 1 + t := congrArg (fun p : ClosedCylinder => p.1.1) h5
+      have h6 : (2 : ℝ) = 1 + t := congrArg (fun p : ClosedCylinder => p.val.1) h5
       simp only
       linarith
   have hcov : ∀ x : S', x ∈ range (Subtype.val : ↥S₁ → S') ∨ x ∈ range c := fun x => by
@@ -196,7 +196,7 @@ theorem handle_model_of_surface_pieces [ConnectedSpace S] [T2Space S']
     rw [hvJ₂]
     ext x
     simp only [mem_range, hc1]
-  obtain ⟨ψ, hψ, b1, b2, hpre⟩ := handle_cut hS₁ continuous_subtype_val Subtype.val_injective hcc
+  obtain ⟨ψ, hψ, b1, b2, hpre⟩ := handle_cut hS₁ continuous_subtypeVal Subtype.val_injective hcc
     hci φ₁ hcJ₁ hOJ₂.isCompact.isClosed hJd (hJu ▸ subset_rfl)
     (fun w => (hφ₁ w).trans (hc0 w).symm) h1' hm' hcov
   obtain ⟨i, hi', j, hj, hij, φ, φ', g, hg, hs₁, hs₂⟩ := exists_two_holes e₄ hcJ₁ hcJ₂ (fun h => by

@@ -191,7 +191,7 @@ theorem norm_wienerChaosProj_sq (n : ℕ) (F : Lp ℝ 2 γ[ι]) :
     ‖wienerChaosProj ι n F‖ ^ 2 =
       ∑ a ∈ multiIndexFiber ι n, ‖(TauCeti.gaussianHermitePiBasis ℝ ι).repr F a‖ ^ 2 := by
   classical
-  rw [← (TauCeti.gaussianHermitePiBasis ℝ ι).tsum_norm_sq_inner (wienerChaosProj ι n F)]
+  rw [← (TauCeti.gaussianHermitePiBasis ℝ ι).tsum_norm_inner_sq (wienerChaosProj ι n F)]
   have hcongr :
       (fun a : ι → ℕ ↦
         ‖inner ℝ (TauCeti.gaussianHermitePiBasis ℝ ι a) (wienerChaosProj ι n F)‖ ^ 2) =
@@ -236,7 +236,7 @@ theorem hasSum_norm_wienerChaosProj_sq (F : Lp ℝ 2 γ[ι]) :
   have hparseval : HasSum
       (fun a : ι → ℕ ↦ ‖(TauCeti.gaussianHermitePiBasis ℝ ι).repr F a‖ ^ 2) (‖F‖ ^ 2) := by
     simpa only [(TauCeti.gaussianHermitePiBasis ℝ ι).repr_apply_apply] using
-      (TauCeti.gaussianHermitePiBasis ℝ ι).hasSum_norm_sq_inner F
+      (TauCeti.gaussianHermitePiBasis ℝ ι).hasSum_norm_inner_sq F
   exact (hasSum_fiber_multiIndex hparseval).congr_fun fun n ↦ norm_wienerChaosProj_sq n F
 
 /-- Summability of the squared Wiener chaos projection norms. -/

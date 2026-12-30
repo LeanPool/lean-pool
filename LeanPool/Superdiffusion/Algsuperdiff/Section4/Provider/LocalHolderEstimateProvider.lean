@@ -198,7 +198,7 @@ private theorem localHolder_translationHolderBound :
   set omega' : Cutoff.CutoffSample d := Cutoff.translateCutoffSample y omega with homega'
   set Xn : ℕ := (Xe omega').toNat with hXndef
   have hXnle : Xe omega' ≤ (Xn : ℕ∞) := le_of_eq (ENat.natCast_toNat hfin).symm
-  have hsigpos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsigpos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hqrpos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ)⁻¹ *
       Real.rpow 3 (3 * (m : ℝ) / 2) :=
     mul_pos (inv_pos.2 hsigpos) (Real.rpow_pos_of_pos (by norm_num) _)

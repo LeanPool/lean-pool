@@ -37,12 +37,13 @@ open KPZDirectedLandscape KPZIdentification.Transport KPZIdentification.Landscap
 
 /-- The point map `(x, a; y, b) ↦ (q² x, s + q³ a; q² y, s + q³ b)` of `R⁴↑`. -/
 @[expose] noncomputable def rescaleStepPoint (s q : ℝ) (hq : 0 < q) : C(R4up, R4up) where
-  toFun p := ⟨(q ^ 2 * p.1.1, s + q ^ 3 * p.1.2.1, q ^ 2 * p.1.2.2.1, s + q ^ 3 * p.1.2.2.2), by
-    have h := mul_lt_mul_of_pos_left p.2 (pow_pos hq 3)
+  toFun p := ⟨(q ^ 2 * p.val.1, s + q ^ 3 * p.val.2.1, q ^ 2 * p.val.2.2.1, s + q ^ 3 *
+      p.val.2.2.2), by
+    have h := mul_lt_mul_of_pos_left p.property (pow_pos hq 3)
     simpa using h⟩
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
-    have h1 : Continuous fun p : R4up => p.1 := continuous_subtype_val
+    have h1 : Continuous fun p : R4up => p.val := continuous_subtypeVal
     refine (continuous_const.mul (continuous_fst.comp h1)).prodMk ?_
     refine (continuous_const.add (continuous_const.mul (continuous_fst.comp
       (continuous_snd.comp h1)))).prodMk ?_

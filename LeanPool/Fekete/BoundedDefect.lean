@@ -112,5 +112,5 @@ theorem exists_tendsto_rpow_inv_of_le_mul_const {a : ℕ → ℝ} {K : ℝ}
   refine ⟨Real.exp ℓ, Real.exp_pos ℓ, ((Real.continuous_exp.tendsto _).comp hℓ).congr
     fun n ↦ ?_, fun n ↦ ?_⟩
   · simp [Real.rpow_def_of_pos (ha n), div_eq_mul_inv]
-  · rw [← Real.exp_nat_mul, ← Real.exp_log (mul_pos hK (ha n)), Real.log_mul hK.ne' (ha n).ne']
+  · rw [← Real.exp_natCast_mul, ← Real.exp_log (mul_pos hK (ha n)), Real.log_mul hK.ne' (ha n).ne']
     exact Real.exp_le_exp.2 (by linarith [hℓa n])

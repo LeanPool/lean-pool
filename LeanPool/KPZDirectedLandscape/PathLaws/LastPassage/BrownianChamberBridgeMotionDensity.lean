@@ -45,7 +45,7 @@ theorem bridge_motion_clock_increment_toNNReal {T u v : ℝ} (hu : 0 ≤ u) (huv
       (v / (T - v) - u / (T - u)).toNNReal := by
   -- The increment is positive, so truncation does not change subtraction.
   have h := bridge_motion_clock_increment hu huv hv
-  apply Subtype.ext
+  apply NNReal.eq
   have htu : 0 ≤ u / (T - u) := div_nonneg hu (by linarith)
   have htv : 0 ≤ v / (T - v) := div_nonneg (by linarith) (by linarith)
   change max (max (v / (T - v)) 0 - max (u / (T - u)) 0) 0 =
@@ -86,7 +86,7 @@ theorem gaussian_bridge_motion_density {T u v : ℝ} (hT : 0 < T) (hu : 0 ≤ u)
     (c := a) (ne_of_gt ha) y
   have hco : NNReal.mk (a ^ 2) (sq_nonneg a) * r.toNNReal =
       ((T-v) * (v-u) / (T-u)).toNNReal := by
-    apply Subtype.ext
+    apply NNReal.eq
     change a ^ 2 * max r 0 = max ((T-v) * (v-u) / (T-u)) 0
     rw [max_eq_left hr.le, max_eq_left (div_nonneg (mul_nonneg he.le hd.le) hf.le)]
     exact hvar

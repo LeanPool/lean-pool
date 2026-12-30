@@ -104,10 +104,10 @@ theorem brownian_public_reference_model_law
   · intro i
     apply (hQB i).of_identDistrib
     refine ⟨(measurable_pi_apply i).aemeasurable,
-      ((measurable_pi_apply i).comp measurable_subtype_coe).aemeasurable, ?_⟩
-    rw [← hmap, Measure.map_map (measurable_pi_apply i) measurable_subtype_coe]
+      ((measurable_pi_apply i).comp measurable_subtypeVal).aemeasurable, ?_⟩
+    rw [← hmap, Measure.map_map (measurable_pi_apply i) measurable_subtypeVal]
     rfl
-  · have hi := (StationaryOCY.BLPP.independent_map_iff P measurable_subtype_coe
+  · have hi := (StationaryOCY.BLPP.independent_map_iff P measurable_subtypeVal
       (fun i (e : StationaryOCY.Environment n) => e i) (fun i => measurable_pi_apply i)).2
     rw [hmap] at hi
     exact hi hQI

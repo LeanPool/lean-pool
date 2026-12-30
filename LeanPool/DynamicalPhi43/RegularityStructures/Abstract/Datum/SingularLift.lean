@@ -82,25 +82,25 @@ theorem singularBoundOn_liftOf {M : Model 𝒯 parabolicSemigroup} {P : Polynomi
       rw [P.deg_emb] at hi ⊢
       rw [liftOf_apply_emb]
       have hk : polyDeg N k < γ₀ := hi
-      have hco : liftCoeff N γ₀ F x k = D ⇑k.1 F x / multiFactorial ⇑k.1 := by
+      have hco : liftCoeff N γ₀ F x k = D ⇑k.val F x / multiFactorial ⇑k.val := by
         simp [liftCoeff, hk]
       have hneg : η - polyDeg N k ≤ 0 := by
         have : (0 : ℝ) ≤ polyDeg N k := by rw [polyDeg_eq_wt]; exact Nat.cast_nonneg _
         linarith
       rw [min_eq_left hneg, sqrt_rpow_eq hx0.le, hco, polyDeg_eq_wt]
-      have hmf := one_le_multiFactorial ⇑k.1
-      have hmfpos := multiFactorial_pos ⇑k.1
-      have hkb := hF.bound ⇑k.1 x hx0 hx1
-      have hkN : ∀ i, (⇑k.1 : Fin 4 → ℕ) i < 2 * N := fun i => by
-        have := coord_lt_of_weight_lt k.2 i
+      have hmf := one_le_multiFactorial ⇑k.val
+      have hmfpos := multiFactorial_pos ⇑k.val
+      have hkb := hF.bound ⇑k.val x hx0 hx1
+      have hkN : ∀ i, (⇑k.val : Fin 4 → ℕ) i < 2 * N := fun i => by
+        have := coord_lt_of_weight_lt k.property i
         omega
       have hKk := le_liftConst hKc hN hkN
-      have hpow : 0 ≤ x.1 ^ ((η - (wt ⇑k.1 : ℝ)) / 2) := Real.rpow_nonneg hx0.le _
-      calc |D ⇑k.1 F x / multiFactorial ⇑k.1| ≤ |D ⇑k.1 F x| := by
+      have hpow : 0 ≤ x.1 ^ ((η - (wt ⇑k.val : ℝ)) / 2) := Real.rpow_nonneg hx0.le _
+      calc |D ⇑k.val F x / multiFactorial ⇑k.val| ≤ |D ⇑k.val F x| := by
             rw [abs_div, abs_of_pos hmfpos]
             exact div_le_self (abs_nonneg _) hmf
-        _ ≤ Kc ⇑k.1 * A * x.1 ^ ((η - (wt ⇑k.1 : ℝ)) / 2) := hkb
-        _ ≤ liftConst N Kc * A * x.1 ^ ((η - (wt ⇑k.1 : ℝ)) / 2) := by
+        _ ≤ Kc ⇑k.val * A * x.1 ^ ((η - (wt ⇑k.val : ℝ)) / 2) := hkb
+        _ ≤ liftConst N Kc * A * x.1 ^ ((η - (wt ⇑k.val : ℝ)) / 2) := by
             gcongr
     · rw [liftOf_apply_of_notMem P γ₀ F x hmem, abs_zero]
       exact mul_nonneg hC (Real.rpow_nonneg (Real.sqrt_nonneg _) _)

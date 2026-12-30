@@ -76,7 +76,7 @@ in the terminal displacement, except on an event with exponential tail. -/
 theorem reg_measure_exists_stripCost_lt_coercive (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hW : AssumptionW 1 F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (t b κ : ℝ) (hκ : 0 < κ) (hb : |b| ≤ μ.1 (pt2 0 1) - κ)
+    (t b κ : ℝ) (hκ : 0 < κ) (hb : |b| ≤ μ.val (pt2 0 1) - κ)
     (a a' x : ℤ) (ha : 2 ≤ |a' - a|) :
     ∃ B A δ : ℝ, 0 ≤ B ∧ 0 < A ∧ 0 < δ ∧
       ∀ u : ℝ, 0 ≤ u →
@@ -91,11 +91,11 @@ theorem reg_measure_exists_stripCost_lt_coercive (F : Measure ℝ≥0) [IsProbab
   have hα₁ : α ≤ 1 := by dsimp [α]; linarith [min_le_right κ (1 : ℝ)]
   obtain ⟨δ, hδ, hscale⟩ := reg_concentration_scale hC hα
   let w := |(a' : ℝ) - a|
-  let K := μ.1 (pt2 1 0) + |slopeCost μ t - b * t|
+  let K := μ.val (pt2 1 0) + |slopeCost μ t - b * t|
   let B := (K + α) * w + α / δ
   have hB : 0 ≤ B := by
     dsimp [B, K, w]
-    have := apply_nonneg μ.1 (pt2 1 0)
+    have := apply_nonneg μ.val (pt2 1 0)
     positivity
   let g (y : ℤ) := Real.exp (-δ * |(y : ℝ) - x|)
   let A := ∑' y : ℤ, g y

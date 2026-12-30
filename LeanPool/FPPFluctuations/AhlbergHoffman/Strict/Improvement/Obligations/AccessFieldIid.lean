@@ -64,7 +64,7 @@ theorem accessField_iid
         letI : MeasurableSpace (World π.U (Bool × ℤ)) := worldMeasurableSpace π.U (Bool × ℤ)
         (∀ z : ℤ × ℤ, Measurable (accessField π S rObs z)) ∧
         iIndepFun (fun z : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} =>
-            accessField π S rObs z.1) (worldLaw P π.U (Bool × ℤ)) ∧
+            accessField π S rObs z.val) (worldLaw P π.U (Bool × ℤ)) ∧
         ∀ z z' : ℤ × ℤ, (S : ℤ) ∣ z.1 - c.1 → (S : ℤ) ∣ z.2 - c.2 →
           (S : ℤ) ∣ z'.1 - c.1 → (S : ℤ) ∣ z'.2 - c.2 →
           IdentDistrib (accessField π S rObs z) (accessField π S rObs z')

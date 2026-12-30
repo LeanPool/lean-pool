@@ -433,7 +433,7 @@ theorem exists_pos_eigenpair_beamOperator :
     TauCeti.exists_hasEigenvalue_eigenspace_not_le isCompactOperator_beamResolvent
       beamCoerciveFormData.resolvent_isSelfAdjoint
       beamQuadLp_mem_beamTrial_orthogonal beamQuadLp_ne_zero
-  obtain ⟨u, hu, hunot⟩ := IsConcreteLE.not_le_iff_exists.mp hnotle
+  obtain ⟨u, hu, hunot⟩ := not_le_iff_exists_mem_notMem.mp hnotle
   have hRu : beamCoerciveFormData.resolvent u = mu • u := Module.End.mem_eigenspace_iff.mp hu
   have hu0 : u ≠ 0 := fun h => hunot (h ▸ Submodule.zero_mem beamTrial)
   have hmu0 : mu ≠ 0 := by
@@ -619,7 +619,7 @@ theorem norm_beamPerturbation_comp_trialIncl_le (ε : ℝ) :
   · rw [DavisKahan1970.Section9.residualTopSingularValue]
     positivity
   · intro x
-    obtain ⟨a, b, hab⟩ := mem_beamTrial_iff.1 x.2
+    obtain ⟨a, b, hab⟩ := mem_beamTrial_iff.1 x.property
     have hx : (x : BeamL2) = affineLp a b := hab
     have hnorm : ‖x‖ = ‖affineLp a b‖ := by rw [← hx]; rfl
     rw [ContinuousLinearMap.comp_apply, beamTrialIncl_apply, hx, hnorm]
@@ -690,14 +690,14 @@ theorem beamSinTheta_le (ε : ℝ) :
   classical
   have hXdom : ∀ x : beamTrialZero.domain,
       beamTrialIncl (x : beamTrial) ∈ beamOperator.domain := fun x =>
-    beamTrial_le_domain (x : beamTrial).2
+    beamTrial_le_domain (x : beamTrial).property
   have hXint : ∀ x : beamTrialZero.domain,
       beamOperator ⟨beamTrialIncl (x : beamTrial), hXdom x⟩
         = beamTrialIncl (beamTrialZero x) := by
     intro x
     have hz : beamTrialZero x = 0 := rfl
     rw [hz, map_zero]
-    exact beamOperator_apply_trial (x : beamTrial).2 _
+    exact beamOperator_apply_trial (x : beamTrial).property _
   have hlow : TauCeti.LinearPMap.SemiboundedBelow beamTrialZero 0 := by
     intro x
     have hz : beamTrialZero x = 0 := rfl
@@ -857,7 +857,7 @@ theorem beamLow_semiboundedBelow :
   intro x
   exact (TauCeti.LinearPMap.re_inner_apply_bounds_of_subset_Icc
     beamOperator_isSelfAdjoint ({0} : Set ℝ) (measurableSet_singleton 0)
-    (β := 0) (α := 0) (by simp) (mem_specRange_singleton_of_mem_lowSet x.1.2) x.2).1
+    (β := 0) (α := 0) (by simp) (mem_specRange_singleton_of_mem_lowSet x.val.property) x.property).1
 
 /-- The beam operator is bounded above on the low spectral set. -/
 theorem beamLow_semiboundedAbove :
@@ -866,7 +866,7 @@ theorem beamLow_semiboundedAbove :
   intro x
   exact (TauCeti.LinearPMap.re_inner_apply_bounds_of_subset_Icc
     beamOperator_isSelfAdjoint ({0} : Set ℝ) (measurableSet_singleton 0)
-    (β := 0) (α := 0) (by simp) (mem_specRange_singleton_of_mem_lowSet x.1.2) x.2).2
+    (β := 0) (α := 0) (by simp) (mem_specRange_singleton_of_mem_lowSet x.val.property) x.property).2
 
 /-! ## Equation (9.2): the double-angle bound -/
 
@@ -1642,14 +1642,14 @@ theorem beamSinThetaSum_le (ε : ℝ) :
   classical
   have hXdom : ∀ x : beamTrialZero.domain,
       beamTrialIncl (x : beamTrial) ∈ beamOperator.domain := fun x =>
-    beamTrial_le_domain (x : beamTrial).2
+    beamTrial_le_domain (x : beamTrial).property
   have hXint : ∀ x : beamTrialZero.domain,
       beamOperator ⟨beamTrialIncl (x : beamTrial), hXdom x⟩
         = beamTrialIncl (beamTrialZero x) := by
     intro x
     have hz : beamTrialZero x = 0 := rfl
     rw [hz, map_zero]
-    exact beamOperator_apply_trial (x : beamTrial).2 _
+    exact beamOperator_apply_trial (x : beamTrial).property _
   have hlow : TauCeti.LinearPMap.SemiboundedBelow beamTrialZero 0 := by
     intro x
     have hz : beamTrialZero x = 0 := rfl
@@ -2081,7 +2081,7 @@ theorem beamPerturbed_form_ge_of_mem_orthogonal (ε : ℝ) (hε : 0 ≤ ε)
     (x : (beamPerturbed ε).domain) (hx : (x : BeamL2) ∈ beamTrialᗮ) :
     (1001 / 2 : ℝ) * ‖(x : BeamL2)‖ ^ 2
       ≤ (⟪(beamPerturbed ε) x, (x : BeamL2)⟫_ℂ).re := by
-  have hxdom : (x : BeamL2) ∈ beamOperator.domain := x.2
+  have hxdom : (x : BeamL2) ∈ beamOperator.domain := x.property
   have hsplit : (beamPerturbed ε) x
       = beamOperator ⟨(x : BeamL2), hxdom⟩ + beamPerturbation ε (x : BeamL2) :=
     rfl
@@ -2096,7 +2096,7 @@ theorem beamPerturbed_form_le_of_mem_beamTrial (ε : ℝ) (hε : 0 ≤ ε)
     (x : (beamPerturbed ε).domain) (hx : (x : BeamL2) ∈ beamTrial) :
     (⟪(beamPerturbed ε) x, (x : BeamL2)⟫_ℂ).re
       ≤ DavisKahan1970.Section9.ritzHigh ε * ‖(x : BeamL2)‖ ^ 2 := by
-  have hxdom : (x : BeamL2) ∈ beamOperator.domain := x.2
+  have hxdom : (x : BeamL2) ∈ beamOperator.domain := x.property
   have hsplit : (beamPerturbed ε) x
       = beamOperator ⟨(x : BeamL2), hxdom⟩ + beamPerturbation ε (x : BeamL2) :=
     rfl

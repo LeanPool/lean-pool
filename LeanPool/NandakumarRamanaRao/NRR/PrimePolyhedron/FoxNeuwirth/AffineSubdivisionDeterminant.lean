@@ -35,7 +35,7 @@ noncomputable def stepVertexMatrix
 /-- Lower triangular prefix-average matrix before permutation of coordinates. -/
 noncomputable def prefixAverageMatrix (n : Nat) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) Real :=
-  fun r k => if r.1 ≤ k.1 then (k.1 + 1 : Real)⁻¹ else 0
+  fun r k => if r.val ≤ k.val then (k.val + 1 : Real)⁻¹ else 0
 
 /-- Factorization of a one-step vertex matrix. -/
 theorem stepVertexMatrix_eq
@@ -54,7 +54,7 @@ theorem stepVertexMatrix_eq
   dsimp [stepVertices, stdVerts]
   simp only [Finset.sum_apply, Pi.single_apply]
   have hsum : (∑ j ∈ Finset.Iic k, if r = pi j then (1 : ℝ) else 0)
-      = if (pi.symm r).1 ≤ k.1 then 1 else 0 := by
+      = if (pi.symm r).val ≤ k.val then 1 else 0 := by
     have heq : (∑ j ∈ Finset.Iic k, if r = pi j then (1 : ℝ) else 0)
         = ∑ j ∈ Finset.Iic k, if j = pi.symm r then (1 : ℝ) else 0 := by
       apply Finset.sum_congr rfl
@@ -77,12 +77,12 @@ theorem stepVertexMatrix_eq
 /-- Determinant of the prefix-average matrix. -/
 theorem det_prefixAverageMatrix (n : Nat) :
     Matrix.det (prefixAverageMatrix n) =
-      ∏ k : Fin (n + 1), (k.1 + 1 : Real)⁻¹ := by
+      ∏ k : Fin (n + 1), (k.val + 1 : Real)⁻¹ := by
   rw [Matrix.det_of_isUpperTriangular]
   · congr 1; ext k; dsimp [prefixAverageMatrix]; rw [ite_eq_left (le_refl _)]
   · intro i j hij
     dsimp [prefixAverageMatrix]
-    have hnot : ¬ (i.1 ≤ j.1) := by
+    have hnot : ¬ (i.val ≤ j.val) := by
       intro hle
       have : (i : Fin (n + 1)) ≤ (j : Fin (n + 1)) := Fin.le_iff_val_le_val.mpr hle
       exact (not_le_of_gt hij) this
@@ -95,7 +95,7 @@ theorem det_stepVertexMatrix_ne_zero
   rw [stepVertexMatrix_eq]
   rw [Matrix.det_mul, Matrix.det_permutation, det_prefixAverageMatrix]
   have hsign : (↑↑(Equiv.Perm.sign pi.symm) : ℝ) ≠ 0 := Int.cast_ne_zero.mpr (Units.ne_zero _)
-  have hprod : ∏ k : Fin (n + 1), (k.1 + 1 : Real)⁻¹ ≠ 0 := by
+  have hprod : ∏ k : Fin (n + 1), (k.val + 1 : Real)⁻¹ ≠ 0 := by
     apply Finset.prod_ne_zero_iff.mpr
     intro x _
     exact inv_ne_zero (by positivity)

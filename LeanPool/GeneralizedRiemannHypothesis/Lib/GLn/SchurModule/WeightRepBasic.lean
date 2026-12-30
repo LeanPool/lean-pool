@@ -59,7 +59,7 @@ variable {κ} (hκ : ∀ τ, ∀ k ≠ card n, κ τ k = 0) (z : Φ → Matrix n
 /-- The sesquilinear form (ξ,η) ↦ ξ* G η on complex coordinate vectors of weight κ, conjugate
 linear in ξ, with G the integer Gram matrix. -/
 def gramForm : (WeylIndex n κ → ℂ) →ₗ⋆[ℂ] (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ := (dotProductBilin ..).compl₂
-  weylGramOver.mulVecLin ∘ₛₗ (starLinearEquiv ℂ).1
+  weylGramOver.mulVecLin ∘ₛₗ (starLinearEquiv ℂ).toLinearMap
 
 lemma gramForm_apply (ξ η : WeylIndex n κ → ℂ) : gramForm ξ η = star ξ ⬝ᵥ weylGramOver *ᵥ η := rfl
 
@@ -93,14 +93,14 @@ abbrev algFormRep := smoothFormRep (stdSpace E n).embFin (weightRep κ e _)
 g⁻¹ acts in weight (κ, e), at τ through its component at the prime induced by x ↦
 ι(Φ_τ(xBar)). -/
 def weylGauge (g : Gf E n) ξ := ‖weylRep κ e (fun τ ↦
-  .map (adeleExtension (weightEmbedding ιₚ τ)) g⁻¹.1) *ᵥ ιₚ ∘ ξ‖
+  .map (adeleExtension (weightEmbedding ιₚ τ)) g⁻¹.val) *ᵥ ιₚ ∘ ξ‖
 
 variable (n p)
 
 /-- The subgroup of finite adelic unitary points whose components at all primes above p are
 integral invertible matrices. -/
 abbrev integralAbove {E : Type} (n : Type) [Field E] [NumberField E] [IsCMField E] [Fintype n]
-    (p : ℕ) := localLevel n {w : FinPlace E | ↑p ∈ w.1}
+    (p : ℕ) := localLevel n {w : FinPlace E | ↑p ∈ w.asIdeal}
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] {T R S : Type} [CommRing R] [CommRing S]
   [Fintype T] {κ e : _} (σ : ℂ →+* ℂ) (γ : ↥(U (stdSpace E n).J)) (u : WeylIndex n κ → ℂ)
@@ -113,7 +113,7 @@ lemma weylRep_map (f : R →+* S) (g : T → GL n R) : weylRep κ e (.map f <| g
 lemma weylRep_entry_mem A {g : T → GL n R} (h : ∀ τ, g τ ∈ intGL n A) i j :
     weylRep κ e g i j ∈ A := funext (h · |>.choose_spec) ▸ by simp [weylRep_map]
 
-lemma stdSpace_ratEmbed_apply w : (((stdSpace E n).ratEmbed γ).1 w).1.1 =
+lemma stdSpace_ratEmbed_apply w : (((stdSpace E n).ratEmbed γ).1 w).val.val =
   (PlaceEmbedding.Φ w).mapMatrix γ := by erw [Subtype.coe_mk]; aesop
 
 lemma stdSpace_weightRep_apply : (stdSpace E n).weightRep κ e γ v =
@@ -124,7 +124,7 @@ lemma stdSpace_weightRep_apply : (stdSpace E n).weightRep κ e γ v =
 compact groups U(n), acting in weight (κ, e). -/
 lemma gramForm_conjWeylRep (x : T → USign 1) ξ η :
   gramForm (n := n) (conjWeylRep κ e x ξ) (conjWeylRep κ e x η) = gramForm
-  ξ η := have d τ := congr((fun M ↦ (M, star M.det)) $((U.map conj (by simp) rfl (x τ)).2))
+  ξ η := have d τ := congr((fun M ↦ (M, star M.det)) $((U.map conj (by simp) rfl (x τ)).property))
   by simp_all [gramForm, conjWeylRep, weylRep, Units.smul_def, star_mulVec_dotProduct, ← mul_zpow,
     PolyRep.schur_conjTranspose_weylGram_schur .refl, ← mul_assoc, ← Finset.prod_mul_distrib, U.map]
 

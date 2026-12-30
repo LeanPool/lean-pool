@@ -68,8 +68,8 @@ theorem bridgeFirstHit_eq_barrier {T A : ℝ≥0} (hA : A < T) (g : 𝓦) (r : �
 /-- A stopped prefix represented on the original compact path interval,
 constant after the stopping time. Source: KM-OUTLINE-INT, §2, Rise. -/
 noncomputable def stoppedBridgePrefix {T : ℝ≥0} (τ : 𝓟[T] → ℝ≥0) (p : 𝓟[T]) : 𝓟[T] :=
-  ⟨fun u => p ⟨min u.1 (τ p : ℝ), le_min u.2.1 (τ p).coe_nonneg,
-      (min_le_left _ _).trans u.2.2⟩, by fun_prop⟩
+  ⟨fun u => p ⟨min u.val (τ p : ℝ), le_min u.property.1 (τ p).coe_nonneg,
+      (min_le_left _ _).trans u.property.2⟩, by fun_prop⟩
 
 /-- The entire stopped prefix is measurable at the stopping time.
 Source: KM-OUTLINE-INT, §2, stopped exterior in Rise. -/
@@ -85,7 +85,7 @@ theorem measurable_stoppedBridgePrefix {T : ℝ≥0} (τ : 𝓟[T] → ℝ≥0)
     (fun p => (bridgePathExtension p).continuous)
   have hev (u : Set.Icc (0 : ℝ) (T : ℝ)) :
       Measurable[hτ.measurableSpace] (fun p => stoppedBridgePrefix τ p u) := by
-    let v : ℝ≥0 := NNReal.mk u.1 u.2.1
+    let v : ℝ≥0 := NNReal.mk u.val u.property.1
     have hm := measurable_stoppedValue hprog (hτ.min_const v)
     have hle : (hτ.min_const v).measurableSpace ≤ hτ.measurableSpace :=
       (hτ.min_const v).measurableSpace_mono hτ (fun _ => min_le_left _ _)
@@ -94,13 +94,13 @@ theorem measurable_stoppedBridgePrefix {T : ℝ≥0} (τ : 𝓟[T] → ℝ≥0)
         stoppedValue (fun t (p : 𝓟[T]) => bridgePathExtension p t)
           (fun p => min (τ p : WithTop ℝ≥0) v) := by
       funext p
-      have hv : v ≤ T := u.2.2
+      have hv : v ≤ T := u.property.2
       have hb : min (τ p) v ≤ T := (min_le_right _ _).trans hv
       simp only [stoppedValue, ← WithTop.coe_min, WithTop.untopA, WithTop.untopD_coe,
         bridgePathExtension, ContinuousMap.coe_mk, min_eq_left hb]
       apply congrArg p
       apply Subtype.ext
-      change min u.1 (τ p : ℝ) = ((min (τ p) v : ℝ≥0) : ℝ)
+      change min u.val (τ p : ℝ) = ((min (τ p) v : ℝ≥0) : ℝ)
       rw [NNReal.coe_min]
       exact min_comm _ _
     rw [heq]

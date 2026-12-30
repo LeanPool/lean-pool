@@ -27,15 +27,15 @@ theorem brownianBridgePath_mono_endpoints {a b : ℝ} (h : a < b)
     {y₁ y₂ x₁ x₂ : ℝ} (hy : y₁ ≤ y₂) (hx : x₁ ≤ x₂)
     (w : C(ℝ≥0, ℝ)) : brownianBridgePath h y₁ x₁ w ≤ brownianBridgePath h y₂ x₂ w := by
   intro u
-  let θ : ℝ := (u.1 - a) / (b - a)
-  have hθ0 : 0 ≤ θ := div_nonneg (sub_nonneg.mpr u.2.1) (sub_pos.mpr h).le
-  have hθ1 : θ ≤ 1 := (div_le_one (sub_pos.mpr h)).mpr (sub_le_sub_right u.2.2 a)
+  let θ : ℝ := (u.val - a) / (b - a)
+  have hθ0 : 0 ≤ θ := div_nonneg (sub_nonneg.mpr u.property.1) (sub_pos.mpr h).le
+  have hθ1 : θ ≤ 1 := (div_le_one (sub_pos.mpr h)).mpr (sub_le_sub_right u.property.2 a)
   -- The difference is a nonnegative combination of the endpoint differences.
   have hleft := mul_nonneg (sub_nonneg.mpr hθ1) (sub_nonneg.mpr hy)
   have hright := mul_nonneg hθ0 (sub_nonneg.mpr hx)
-  change w ⟨u.1 - a, sub_nonneg.mpr u.2.1⟩ - θ * w ⟨b - a, sub_nonneg.mpr h.le⟩ +
+  change w ⟨u.val - a, sub_nonneg.mpr u.property.1⟩ - θ * w ⟨b - a, sub_nonneg.mpr h.le⟩ +
       y₁ + θ * (x₁ - y₁) ≤
-    w ⟨u.1 - a, sub_nonneg.mpr u.2.1⟩ - θ * w ⟨b - a, sub_nonneg.mpr h.le⟩ +
+    w ⟨u.val - a, sub_nonneg.mpr u.property.1⟩ - θ * w ⟨b - a, sub_nonneg.mpr h.le⟩ +
       y₂ + θ * (x₂ - y₂)
   nlinarith only [hleft, hright]
 

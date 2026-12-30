@@ -123,7 +123,7 @@ theorem cubeTrace_isWeakPath {d M : ℕ} (n : ℤ) (point : Fin (M + 1) → Vec 
 /-- The time of the `k`th point in the uniform subdivision of `[0,T]` into
 `M` pieces. -/
 noncomputable def uniformSampleTime (T : NNReal) (M : ℕ) (k : Fin (M + 1)) : NNReal :=
-  (k.1 : NNReal) * T / (M : NNReal)
+  (k.val : NNReal) * T / (M : NNReal)
 
 /-- The cube trace of the uniform subdivision of a continuous path. -/
 noncomputable def uniformCubeTrace {d : ℕ} (n : ℤ) (M : ℕ)
@@ -150,7 +150,7 @@ theorem exists_uniformCubeTrace_lt_exitTime {d : ℕ} (U : Set (Vec d))
     omega.exists_uniform_sampling_lt_exitTime U T hT ((3 : ℝ) ^ n) hs
   refine ⟨M, hM, ?_, ?_, fun k => mem_partitionCube_nearestTriadicSite n _⟩
   · intro k
-    exact hbefore k.1 (Nat.lt_succ_iff.mp k.2)
+    exact hbefore k.val (Nat.lt_succ_iff.mp k.isLt)
   · apply cubeTrace_isWeakPath
     intro k hk
     simpa only [uniformSampleTime, Nat.cast_add, Nat.cast_one] using hstep k (by omega)

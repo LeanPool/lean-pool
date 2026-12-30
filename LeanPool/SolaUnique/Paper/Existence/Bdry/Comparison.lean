@@ -224,11 +224,9 @@ private theorem exists_signedRampTest {n : ℕ} {Ω : TopologicalSpace.Opens (Fi
     nlinarith [mul_nonneg (show 0 ≤ φ.value x + k by linarith [(abs_le.mp hφx).1])
       (mul_nonneg hcPos hFx), hpos']
 
-/-- `lem:bdry#comparison`: for energy solutions
-with the same trace and fixed load representative, the difference of the boundary actions
-on each bounded Sobolev test is bounded by the essential supremum times the total variation
-of the difference of the energy measures. -/
-theorem lem_bdry.comparison {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+section LemBdryComparison
+
+variable {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -255,7 +253,16 @@ theorem lem_bdry.comparison {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
     (hd₁ : IsBoundaryAction Ω hΩb hΩL p hp hpn ν Λ hν hνΛ a ha hgrowth ℒ Gℒ hGℒ hGℒeq α hα U hU
       φ hφ d₁)
     (hd₂ : IsBoundaryAction Ω hΩb hΩL p hp hpn ν Λ hν hνΛ a ha hgrowth ℒ Gℒ hGℒ hGℒeq β hβ W hW
-      φ hφ d₂) :
+      φ hφ d₂)
+
+include Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hgrowth ℒ Gℒ hGℒ hGℒeq α hα U hU β hβ W hW htr φ hφ
+  d₁ d₂ hd₁ hd₂
+
+/-- `lem:bdry#comparison`: for energy solutions
+with the same trace and fixed load representative, the difference of the boundary actions
+on each bounded Sobolev test is bounded by the essential supremum times the total variation
+of the difference of the energy measures. -/
+theorem lem_bdry.comparison :
     |d₁ - d₂| ≤ (eLpNorm φ.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))).toReal *
       (SignedMeasure.totalVariation (α - β) Set.univ).toReal := by
   let μ := volume.restrict (Ω : Set (Fin n → ℝ))
@@ -454,6 +461,8 @@ theorem lem_bdry.comparison {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
     I - M ≤ lpNorm φ.value ⊤ μ * (σ.variation Set.univ).toReal
   change -I - (-M) ≤ _ at hl
   exact ⟨by linarith only [hl], hu⟩
+
+end LemBdryComparison
 
 end PLaplace.Paper
 

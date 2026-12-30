@@ -80,7 +80,7 @@ private theorem pow_small {n : ℕ} {x : ℝ} (hx : 0 ≤ x) (h : n * x ≤ 1) :
     _ ≤ Real.exp x ^ n := pow_le_pow_left₀ (by positivity) (by
       rw [add_comm]
       exact Real.add_one_le_exp x) n
-    _ = Real.exp (n * x) := (Real.exp_nat_mul ..).symm
+    _ = Real.exp (n * x) := (Real.exp_natCast_mul ..).symm
     _ ≤ _ := (Real.exp_le_two_add_div_two_sub h0 (by linarith)).trans (by
       rw [div_le_iff₀ (by linarith)]
       nlinarith)

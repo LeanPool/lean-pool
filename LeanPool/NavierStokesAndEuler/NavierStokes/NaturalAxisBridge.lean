@@ -103,7 +103,7 @@ theorem hasDerivWithinAt_leibnizSum (I : Window) (f g : ℕ → ℝ → ℝ)
 
 /-- Actual compatible input jets, with the indices in coefficient-first order. -/
 abbrev inputJet (I : Window) (ε : ℝ) (A : AxisSpace I ε) (n m : ℕ) : ℝ → ℝ :=
-  jet I (weight ε) A.1 n m
+  jet I (weight ε) A.val n m
 
 theorem inputJet_bound (I : Window) {ε : ℝ} (hε : 0 < ε) (A : AxisSpace I ε)
     (n m : ℕ) (x : ℝ) :
@@ -129,8 +129,8 @@ theorem productFamily_continuous (I : Window) (ε : ℝ) (A B : AxisSpace I ε) 
   apply continuousOn_finsetSum
   intro ij hij
   exact continuousOn_leibnizSum I _ _
-    (fun k => (continuous_jet I (weight ε) A.1 ij.1 k).continuousOn)
-    (fun l => (continuous_jet I (weight ε) B.1 ij.2 l).continuousOn) m
+    (fun k => (continuous_jet I (weight ε) A.val ij.1 k).continuousOn)
+    (fun l => (continuous_jet I (weight ε) B.val ij.2 l).continuousOn) m
 
 theorem productFamily_deriv (I : Window) (ε : ℝ) (A B : AxisSpace I ε)
     (n m : ℕ) (x : ℝ) (hx : x ∈ I.interval) :
@@ -400,7 +400,7 @@ def rowData (I : Window) {ε : ℝ} (hε : 0 < ε) (c : ℕ → ℝ) (source : �
   bound_nonneg := hK
   cont := by
     intro A n m
-    exact continuousOn_const.mul (continuous_jet I (weight ε) A.1 (source n) (offset +
+    exact continuousOn_const.mul (continuous_jet I (weight ε) A.val (source n) (offset +
         m)).continuousOn
   deriv := by
     intro A n m x hx
@@ -602,8 +602,8 @@ theorem differentialFamily_continuous (I : Window) (ε : ℝ) (r p : ℕ) (d : �
       intro ij hij
       apply continuousOn_const.mul
       exact continuousOn_leibnizSum I _ _
-        (fun k => (continuous_jet I (weight ε) A.1 ij.1 (p + k)).continuousOn)
-        (fun l => (continuous_jet I (weight ε) B.1 ij.2 l).continuousOn) m
+        (fun k => (continuous_jet I (weight ε) A.val ij.1 (p + k)).continuousOn)
+        (fun l => (continuous_jet I (weight ε) B.val ij.2 l).continuousOn) m
 
 theorem differentialFamily_deriv (I : Window) (ε : ℝ) (r p : ℕ) (d : ℕ → ℝ)
     (A B : AxisSpace I ε) (n m : ℕ) (x : ℝ) (hx : x ∈ I.interval) :
@@ -1148,17 +1148,17 @@ open AxisCoefficientSpace AxisWeightEstimates
 
 /-- Radial order in the actual compatible coefficient space. -/
 def AxisVanishesBelow (I : Window) (ε : ℝ) (A : AxisSpace I ε) (k : ℕ) : Prop :=
-  ∀ x : I.interval, JetVanishesBelow (fun n m => jet I (weight ε) A.1 n m x) k
+  ∀ x : I.interval, JetVanishesBelow (fun n m => jet I (weight ε) A.val n m x) k
 
 theorem axis_abs_jet_le (I : Window) {ε : ℝ} (hε : 0 < ε)
     (A : AxisSpace I ε) (n m : ℕ) (x : ℝ) :
-    |jet I (weight ε) A.1 n m x| ≤ ‖A‖ * weight ε n m := by
+    |jet I (weight ε) A.val n m x| ≤ ‖A‖ * weight ε n m := by
   simpa only [abs_of_pos (weight_pos hε n m), mul_comm] using
     abs_jet_le I (weight ε) A n m x
 
 theorem axis_norm_le_of_jet_bound (I : Window) {ε C : ℝ} (hε : 0 < ε)
     (A : AxisSpace I ε) (hC : 0 ≤ C)
-    (hA : ∀ n m (x : I.interval), |jet I (weight ε) A.1 n m x| ≤ C * weight ε n m) :
+    (hA : ∀ n m (x : I.interval), |jet I (weight ε) A.val n m x| ≤ C * weight ε n m) :
     ‖A‖ ≤ C := by
   apply (axisSpace_norm_le_iff I hε A C hC).2
   intro n m x
@@ -1171,24 +1171,24 @@ any compatible construction of the two bounded operators. -/
 def IsAxisLinearOperator (I : Window) (ε : ℝ) (χ : AxisSpace I ε)
     (Q : AxisSpace I ε →L[ℝ] AxisSpace I ε) : Prop :=
   ∀ A n m (x : I.interval),
-    jet I (weight ε) (Q A).1 n m x = (1 / 2 : ℝ) *
+    jet I (weight ε) (Q A).val n m x = (1 / 2 : ℝ) *
       regularInverseJet 2
-        (jetProduct (fun i j => jet I (weight ε) χ.1 i j x)
-          (fun i j => jet I (weight ε) A.1 i j x)) n m
+        (jetProduct (fun i j => jet I (weight ε) χ.val i j x)
+          (fun i j => jet I (weight ε) A.val i j x)) n m
 
 theorem axisLinearOperator_increases_order (I : Window) {ε : ℝ}
     (χ : AxisSpace I ε) (Q : AxisSpace I ε →L[ℝ] AxisSpace I ε)
     (hQ : IsAxisLinearOperator I ε χ Q) (k : ℕ) (A : AxisSpace I ε)
     (hA : AxisVanishesBelow I ε A k) : AxisVanishesBelow I ε (Q A) (k + 1) := by
   intro x n hn m
-  change jet I (weight ε) (Q A).1 n m x = 0
+  change jet I (weight ε) (Q A).val n m x = 0
   rw [hQ A n m x]
   have hz := regularInverseJet_vanishesBelow
-    (jetProduct (fun i j => jet I (weight ε) χ.1 i j x)
-      (fun i j => jet I (weight ε) A.1 i j x)) k
+    (jetProduct (fun i j => jet I (weight ε) χ.val i j x)
+      (fun i j => jet I (weight ε) A.val i j x)) k
     (jetProduct_vanishesBelow_right
-      (fun i j => jet I (weight ε) χ.1 i j x)
-      (fun i j => jet I (weight ε) A.1 i j x) k (hA x))
+      (fun i j => jet I (weight ε) χ.val i j x)
+      (fun i j => jet I (weight ε) A.val i j x) k (hA x))
   rw [hz n hn m, mul_zero]
 
 theorem axisLinearOperator_bound_on_order (I : Window) {ε : ℝ} (hε : 0 < ε)
@@ -1199,8 +1199,8 @@ theorem axisLinearOperator_bound_on_order (I : Window) {ε : ℝ} (hε : 0 < ε)
   have hd : 0 < radialDivisor 2 k := radialDivisor_pos (by norm_num) k
   apply axis_norm_le_of_jet_bound I hε (Q A) (by positivity)
   intro n m x
-  let f : ℕ → ℕ → ℝ := fun i j => jet I (weight ε) χ.1 i j x
-  let g : ℕ → ℕ → ℝ := fun i j => jet I (weight ε) A.1 i j x
+  let f : ℕ → ℕ → ℝ := fun i j => jet I (weight ε) χ.val i j x
+  let g : ℕ → ℕ → ℝ := fun i j => jet I (weight ε) A.val i j x
   have hp : ∀ i j, |jetProduct f g i j| ≤
       (64 * ‖χ‖ * ‖A‖) * weight ε i j :=
     jetProduct_bound hε (norm_nonneg χ) (norm_nonneg A) f g
@@ -1582,7 +1582,7 @@ theorem exists_fixedPoint_of_controlled [CompleteSpace E]
       (hmaps.restrict F (closedBall x₀ 1) (closedBall x₀ 1)) := by
     refine ⟨one_half_lt_one, LipschitzWith.of_dist_le_mul ?_⟩
     intro x y
-    change dist (F x.1) (F y.1) ≤ (↑(1 / 2 : ℝ≥0) : ℝ) * dist x.1 y.1
+    change dist (F x.val) (F y.val) ≤ (↑(1 / 2 : ℝ≥0) : ℝ) * dist x.val y.val
     simpa only [dist_eq_norm, NNReal.coe_div, NNReal.coe_one, NNReal.coe_ofNat] using
       hdiff x.property y.property
   obtain ⟨x, hx, hfix, _, _⟩ :=
@@ -2030,8 +2030,8 @@ jet uniformly on the full real parameter interval. -/
 theorem axis_angular_jet_error (I : AxisCoefficientSpace.Window) (ε : ℝ)
     (x x₀ : AxisCoefficientSpace.AxisSpace I ε × AxisCoefficientSpace.AxisSpace I ε)
     (B : ℝ) (hB : ‖x - x₀‖ ≤ B) (n m : ℕ) (η : ℝ) :
-    |AxisCoefficientSpace.jet I (AxisWeightEstimates.weight ε) x.1.1 n m η -
-      AxisCoefficientSpace.jet I (AxisWeightEstimates.weight ε) x₀.1.1 n m η| ≤
+    |AxisCoefficientSpace.jet I (AxisWeightEstimates.weight ε) x.1.val n m η -
+      AxisCoefficientSpace.jet I (AxisWeightEstimates.weight ε) x₀.1.val n m η| ≤
         |AxisWeightEstimates.weight ε n m| * B := by
   have hcomponent : ‖x.1 - x₀.1‖ ≤ B := (norm_fst_le (x - x₀)).trans hB
   exact (AxisCoefficientSpace.abs_jet_sub_le I (AxisWeightEstimates.weight ε)
@@ -2042,8 +2042,8 @@ theorem axis_angular_jet_error (I : AxisCoefficientSpace.Window) (ε : ℝ)
 theorem axis_axial_jet_error (I : AxisCoefficientSpace.Window) (ε : ℝ)
     (x x₀ : AxisCoefficientSpace.AxisSpace I ε × AxisCoefficientSpace.AxisSpace I ε)
     (B : ℝ) (hB : ‖x - x₀‖ ≤ B) (n m : ℕ) (η : ℝ) :
-    |AxisCoefficientSpace.jet I (AxisWeightEstimates.weight ε) x.2.1 n m η -
-      AxisCoefficientSpace.jet I (AxisWeightEstimates.weight ε) x₀.2.1 n m η| ≤
+    |AxisCoefficientSpace.jet I (AxisWeightEstimates.weight ε) x.2.val n m η -
+      AxisCoefficientSpace.jet I (AxisWeightEstimates.weight ε) x₀.2.val n m η| ≤
         |AxisWeightEstimates.weight ε n m| * B := by
   have hcomponent : ‖x.2 - x₀.2‖ ≤ B := (norm_snd_le (x - x₀)).trans hB
   exact (AxisCoefficientSpace.abs_jet_sub_le I (AxisWeightEstimates.weight ε)

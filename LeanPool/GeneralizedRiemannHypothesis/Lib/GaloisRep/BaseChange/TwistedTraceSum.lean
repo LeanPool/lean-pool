@@ -55,7 +55,7 @@ lemma exists_commuting_hecke_family L {L₀ B C} (hK : L ≤ Kf ..) {J X} {F : J
   refine (fun E w ↦ ⟨E, w, Sum.rec (E ▸ fun j v h ↦ ⟨(hF j).heckeFun_mem h.1, by simp [T, D, hF,
     sum_mem, W.smul_mem, (w _).1 _ h.2]⟩) fun _ _ h ↦ heckeSplit_mem_levelSpace _ _ (levelSpace_anti
     (hX _).2 h) hK h, ?_⟩) ?_ fun g ↦
-    ⟨fun _ h ↦ map_mem_levelSpace_of_commute h (commute_supportedOn_trivialOn (p g) ·.2.1
+    ⟨fun _ h ↦ map_mem_levelSpace_of_commute h (commute_supportedOn_trivialOn (p g) ·.property.1
     |>.symm.map _), fun x ↦ LinearMap.ext (by simp_all [T, ρ, heckeSplit_comm_of_trivialOn])⟩
   · simp +contextual +zetaDelta only [SetLike.ext_iff, mem_levelSpace, MonoidHom.one_apply,
       one_smul, Subtype.forall, Subgroup.mem_inf, mem_comap, and_imp, Submodule.mem_inf,
@@ -86,7 +86,7 @@ lemma Gf.supportedOn_le_trivialOn (H : ∀ w ∈ T, w ∉ S ∧ star w ∉ S) : 
   trivialOn n T := biInf_mono H
 
 lemma exists_remaining_places (H : ∀ w ∈ T, w ∉ S ∧ star w ∉ S) {K} (h : ∀ x : T, ∀ u ∈ placesAbove
-  _ {x.1}, K u = Kw ..) : ∃ Y, idem (placesAbove _ T) * idem (placesAbove E' Y) = 0 ∧
+  _ {x.val}, K u = Kw ..) : ∃ Y, idem (placesAbove _ T) * idem (placesAbove E' Y) = 0 ∧
   supportedOn n (placesAbove _ T) ≤ localLevel n (placesAbove _ Y) K ∧
   placesAbove _ (T ∪ Y) = (placesAbove E' S)ᶜ ∧ idem (placesAbove _ T) + idem (placesAbove _ Y) =
   1 - idem (placesAbove E' S) ∧ localLevel n (placesAbove _ S)ᶜ K = localLevel n (placesAbove _ T) ⊓
@@ -108,11 +108,13 @@ lemma Space.isSampleTotal_twisted_trace {E n} [Field E] [CMType E] [Fintype n] (
       c ((T * ((s.compLeft _ ∘ₗ funLeft ℂ _ σ.symm).restrict h).restrict h').trace ℂ _) := by
   intro j ρ hτ s hs
   have := V.hasFiniteType_of_isLevel.of_le hK (isOpen_mono hL oL)
-  refine ⟨_, Nat.cast_ne_zero.2 (this.4.relIndex_ne_zero oL), fun _ h ↦ ⟨(comap σ.symm.toMonoidHom
-    _).isOpen_mono (by aesop_cat) (cσ.1 _ h.1), (reindex_equiv τ).1.2 (by simp_all [j, ρ, forms,
+  refine ⟨_, Nat.cast_ne_zero.2 (this.isCompact.relIndex_ne_zero oL),
+      fun _ h ↦ ⟨(comap σ.symm.toMonoidHom
+    _).isOpen_mono (by aesop_cat) (cσ.isOpen_preimage _ h.1), (reindex_equiv τ).1.2 (by
+    simp_all [j, ρ, forms,
     SmoothForm, DFunLike.ext_iff])⟩, fun _ h k ↦ ?_, fun ⟨a, e, C⟩ ↦ e.substr ?_⟩
   · ext
-    simpa [LinearMap.restrict] using congr(s ($(h ⟨σ.symm k, hσ.le (by simp)⟩).1 _) _)
+    simpa [LinearMap.restrict] using congr(s ($(h ⟨σ.symm k, hσ.le (by simp)⟩).val _) _)
   have := this.of_le hL oL
   choose S hS cS using exists_transporter V.Γf Fact.out .rfl
   have N {J} [HasFiniteType V.Γf J] h x := classSum_eq_relIndex_smul (L := L) (f := fun y ↦ (#(S J x
@@ -124,11 +126,13 @@ lemma Space.isSampleTotal_twisted_trace {E n} [Field E] [CMType E] [Fintype n] (
     .mul_left ((cosetFn L a).hasFiniteSupport.preimage' fun q _ ↦ .ofFinset (S L (x * q.out) (σ x))
     (by simp [j, *, mul_assoc, ← QuotientGroup.eq, eq_comm])) _
   exact ⟨∑ i, ∑ γ ∈ _, .single (_, γ) _, (trace_eq_weighted_sum (·.out) _ (LinearMap.domRestrict
-    (Submodule.subtype _) _) (le_antisymm (fun _ ⟨φ, e⟩ ↦ e ▸ ⟨⟨φ.1.2.2, by simp⟩, (congr($(φ.2
-    ·).1))⟩) fun F h ↦ ⟨⟨⟨F, mem_smoothFunctions_of_eigen _ oL h.2, h.1.1⟩, (Subtype.ext <| h.2 ·)⟩,
+    (Submodule.subtype _) _) (le_antisymm (fun _ ⟨φ, e⟩ ↦ e ▸ ⟨⟨φ.val.property.2, by
+    simp⟩, (congr($(φ.property
+    ·).val))⟩) fun F h ↦ ⟨⟨⟨F, mem_smoothFunctions_of_eigen _ oL h.2, h.1.1⟩,
+          (Subtype.ext <| h.2 ·)⟩,
     rfl⟩) σ _ (by simp [*, mul_assoc]) (D := ∅) ((ite_eq_left id).mpr <| N le_rfl · |>.trans
       (by simp))
-    (fun _ ↦ by simpa [-map_mul, asAlgebraHom_eq_sum_support] using! congr($(C _).1)) hσ).2.trans
+    (fun _ ↦ by simpa [-map_mul, asAlgebraHom_eq_sum_support] using! congr($(C _).val)) hσ).2.trans
     (by simp [j, ρ, ← hτ, hs,
     (finsum_comp _ τ.bijective).trans (finsum_eq_sum _ (f _)), mul_sum, -MonoidHom.coe_range]; rfl),
     fun y h ↦ by simpa [*, mul_sum, ← ncard_coe_finset, ↓card_eq_sum_card_fiberwise fun g a ↦

@@ -173,12 +173,12 @@ noncomputable def cylG (z : ℂ) : ClosedCylinder :=
   ⟨(max 1 (min 2 (cylR z)), ee (cylS z / 2)), ⟨le_max_left _ _, max_le (by norm_num)
     (min_le_left _ _)⟩, mem_univ _⟩
 
-theorem cylG_fst {z : ℂ} (hz : ‖z‖ ≤ 1) : (cylG z).1.1 = cylR z := by
+theorem cylG_fst {z : ℂ} (hz : ‖z‖ ≤ 1) : (cylG z).val.1 = cylR z := by
   have := cylR_mem hz
   simp only [cylG]
   rw [min_eq_right this.2, max_eq_right this.1]
 
-theorem cylG_snd (z : ℂ) : (cylG z).1.2 = ee (cylS z / 2) := rfl
+theorem cylG_snd (z : ℂ) : (cylG z).val.2 = ee (cylS z / 2) := rfl
 
 theorem continuous_cylG : Continuous cylG := by
   have h1 : Continuous cylR := by

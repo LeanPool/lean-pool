@@ -84,7 +84,8 @@ include h
 
 /-- A character χ coming from U(1) in the sense of `IsFromU1` has χ(g^{−c}) = χ(g), where g^{−c}
 = (g^c)⁻¹; stated for both values of `idOrConjInv`. -/
-lemma IsFromU1.apply_idOrConjInv g : χ (idOrConjInv b g) = χ g := h.2.elim fun _ ⟨_, _, e⟩ ↦
+lemma IsFromU1.apply_idOrConjInv g : χ (idOrConjInv b g) = χ g := h.exists_ideleChar.elim fun _ ⟨_,
+    _, e⟩ ↦
   (artinMap_surjective ..).elim fun x k ↦ b.rec (by rw [e x g k,
   e (star x⁻¹)] <;> simp [idOrConjInv, inv_mul_eq_div, artinMap_star _ k]) rfl
 
@@ -92,13 +93,13 @@ lemma IsFromU1.apply_idOrConjInv g : χ (idOrConjInv b g) = χ g := h.2.elim fun
 the decomposition group of every place A of Ω lying over a place v in S. -/
 lemma IsFromU1.eq_one_of_mem_decompGroup (a : v ∈ S) (hA : IsPlaceOver A v) (c :
   g ∈ decompGroup _ A) : χ g = 1 := by
-  obtain ⟨φ, -, b, e⟩ := h.2
+  obtain ⟨φ, -, b, e⟩ := h.exists_ideleChar
   let decomp := decompGroup Gal(Ω/E) A
   let fiber : Set decomp := Subtype.val ⁻¹' χ ⁻¹' {χ g}
-  have openFiber : IsOpen fiber := (h.1 {χ g}).preimage_val
+  have openFiber : IsOpen fiber := (h.isLocallyConstant {χ g}).preimage_val
   obtain ⟨x, s, hs, E⟩ := hA.denseRange_localArtin.exists_mem_open
     (QuotientGroup.isOpenMap_coe _ openFiber) ⟨_, ⟨g, c⟩, rfl, rfl⟩
-  have hs' : χ s.1 = χ g := hs
+  have hs' : χ s.val = χ g := hs
   rw [← hs', e (locIdele v x), b] <;> simp +contextual (disch := grind [star_star]) [idelesUnitOff,
     hA.artinAt_eq_of_localArtin_eq E.symm, star_locIdele]
 
@@ -107,7 +108,7 @@ off I ∪ Ī: χ(g) = 1 for g in any inertia group above a finite place of E out
 conjugate. -/
 lemma IsFromU1.eq_one_of_mem_inertiaAbove g : g ∈ inertiaAbove I.conjClosureᶜ → χ g = 1 :=
   fun ⟨v, _, A, a, c⟩ ↦ by
-  obtain ⟨⟨φ, -, b, e⟩, x, k, E⟩ := h.2, a.exists_localArtin_eq (inv_mem c) 0
+  obtain ⟨⟨φ, -, b, e⟩, x, k, E⟩ := h.exists_ideleChar, a.exists_localArtin_eq (inv_mem c) 0
   rw [e (locIdele v x), star_locIdele, b _ (by simp [div_mem, ↓locIdele_mem_idelesUnitOff, *])] <;>
     simp +contextual (disch := grind) [a.artinAt_eq_of_localArtin_eq E]
 

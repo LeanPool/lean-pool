@@ -122,7 +122,7 @@ theorem PositiveTime.flowLinearODE_norm_bound
     forcing_intervalIntegrable := hfcontinuous.intervalIntegrable 0 t
   }
   let u : ContinuousMap (Set.Icc (0 : ℝ) t) (Vec 2) :=
-    ⟨fun s => y s, hycontinuous.comp continuous_subtype_val⟩
+    ⟨fun s => y s, hycontinuous.comp continuous_subtypeVal⟩
   have hODErhs : Continuous (fun s => A s (y s) + f s) := by fun_prop
   have hIntegral : AVenhance.Infra.ODE.IsLinearIntegralSolution A f 0 0 t y := by
     intro s hs
@@ -333,6 +333,25 @@ private theorem flowDn_coordinate_positive_bound_Ebound2 :
       rw [mul_pow]
       ring
 
+private theorem flowHalfBinomialCoeff_le_previous {n : ℕ} (hn : 2 ≤ n)
+    (hnonneg : 0 ≤ flowHalfBinomialCoeff (n - 1)) :
+    flowHalfBinomialCoeff n ≤ flowHalfBinomialCoeff (n - 1) := by
+  have hrec := flowHalfBinomialCoeff_succ (n - 1)
+  have hnsub : n - 1 + 1 = n := Nat.sub_add_cancel (by omega)
+  have hncast : ((n - 1 : ℕ) : ℝ) = (n : ℝ) - 1 := by
+    rw [Nat.cast_sub (by omega)]
+    norm_num
+  rw [hnsub, hncast] at hrec
+  have hformula : flowHalfBinomialCoeff n =
+      ((n : ℝ) - 1 / 2) / (n + 1 : ℝ) * flowHalfBinomialCoeff (n - 1) := by
+    convert hrec using 1
+    ring
+  have hratio : ((n : ℝ) - 1 / 2) / (n + 1 : ℝ) ≤ 1 := by
+    rw [div_le_one₀ (by positivity)]
+    linarith
+  rw [hformula]
+  simpa only [one_mul] using mul_le_mul_of_nonneg_right hratio hnonneg
+
 /-- Pointwise closure of the order-`n` flow jet equation on positive time.
 This is the exact factorial/radius comparison in the paper's induction. -/
 theorem PositiveTime.flowDn_coordinate_positive_bound
@@ -476,30 +495,7 @@ theorem PositiveTime.flowDn_coordinate_positive_bound
   have hode := PositiveTime.flowLinearODE_norm_bound ht hLnonneg hBpos hKnonneg
     A E J hAcontinuous hEcontinuous hJcontinuous hAbound
     (fun s hs => hEbound s hs) hJderiv hJzero
-  have hrec0 := flowHalfBinomialCoeff_succ (n - 1)
-  have hnsub : n - 1 + 1 = n := Nat.sub_add_cancel (by omega)
-  rw [hnsub] at hrec0
-  have hncast : ((n - 1 : ℕ) : ℝ) = (n : ℝ) - 1 := by
-    rw [Nat.cast_sub (by omega)]
-    norm_num
-  rw [hncast] at hrec0
-  have hrec : An = ((n : ℝ) - 1 / 2) / (n + 1 : ℝ) * Aprev := by
-    change flowHalfBinomialCoeff n =
-      ((n : ℝ) - 1 / 2) / (n + 1 : ℝ) * flowHalfBinomialCoeff (n - 1)
-    convert hrec0 using 1; ring
-  have hnreal : (2 : ℝ) ≤ n := by exact_mod_cast hn
-  have hqnonneg : 0 ≤ ((n : ℝ) - 1 / 2) / (n + 1 : ℝ) := by
-    apply div_nonneg
-    · linarith
-    · positivity
-  have hqle : ((n : ℝ) - 1 / 2) / (n + 1 : ℝ) ≤ 1 := by
-    rw [div_le_one₀ (by positivity)]
-    nlinarith [show (2 : ℝ) ≤ n by exact_mod_cast hn]
-  have hAnle : An ≤ Aprev := by
-    calc
-      An = ((n : ℝ) - 1 / 2) / (n + 1 : ℝ) * Aprev := hrec
-      _ ≤ 1 * Aprev := mul_le_mul_of_nonneg_right hqle hAprevNonneg
-      _ = Aprev := one_mul _
+  have hAnle : An ≤ Aprev := flowHalfBinomialCoeff_le_previous hn hAprevNonneg
   have hBT : B * t ≤ 2 := by
     calc
       B * t = (16 * C_f * R_f) * t := by dsimp [B]; ring

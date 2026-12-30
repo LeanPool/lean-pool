@@ -93,7 +93,7 @@ theorem approxSum_cell {L : ℝ} (hL : 0 < L) (μ : ℝ) {W : (Fin n → Mom d) 
           (latticePoint L (g j).2))‖) ?_ ?_
     · refine Continuous.aestronglyMeasurable ?_
       refine (Continuous.mul ?_ continuous_const).mul continuous_const
-      exact (continuous_subtype_val.comp Real.continuous_fourierChar).comp
+      exact (continuous_subtypeVal.comp Real.continuous_fourierChar).comp
         (continuous_finsetSum _ fun j _ =>
           ((continuous_const.inner ((continuous_apply j).comp continuous_fst)).add
             (continuous_const.inner ((continuous_apply j).comp continuous_snd))))
@@ -157,7 +157,7 @@ theorem approxInt_cell (μ : ℝ) {W : (Fin n → Mom d) → (Fin n → Mom d) �
   have : SigmaFinite (volume : Measure (Fin n → Mom d)) := Measure.pi.sigmaFinite _
   have hph : Continuous (fun p : ((Fin n → Mom d) × (Fin n → Mom d)) ×
       ((Fin n → Mom d) × (Fin n → Mom d)) => wPhase p.1.1 p.1.2 p.2) := by
-    refine (continuous_subtype_val.comp Real.continuous_fourierChar).comp ?_
+    refine (continuous_subtypeVal.comp Real.continuous_fourierChar).comp ?_
     refine continuous_finsetSum _ fun j _ => ?_
     exact (((continuous_apply j).comp (continuous_fst.comp continuous_fst)).inner
       ((continuous_apply j).comp (continuous_fst.comp continuous_snd))).add
@@ -237,7 +237,7 @@ theorem integrable_fourierW_mul_multiSum {L : ℝ} (hL : 0 < L) (μ : ℝ)
   have hph : ∀ g : Fin n → (Fin d → ℤ) × (Fin d → ℤ), Continuous (fun τ : (Fin n → Mom d) ×
       (Fin n → Mom d) => wPhase (fun j => latticePoint L (g j).1)
         (fun j => latticePoint L (g j).2) τ) := fun g =>
-    (continuous_subtype_val.comp Real.continuous_fourierChar).comp
+    (continuous_subtypeVal.comp Real.continuous_fourierChar).comp
       (continuous_finsetSum _ fun j _ =>
         ((continuous_const.inner ((continuous_apply j).comp continuous_fst)).add
           (continuous_const.inner ((continuous_apply j).comp continuous_snd))))

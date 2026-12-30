@@ -32,7 +32,7 @@ theorem measurable_cum (junk : CycEntry I d) (j : ℕ) :
   refine Finset.measurable_sum _ fun i _ => ?_
   refine Measurable.ite ?_ ?_ measurable_const
   · exact CycRec.measurable_num (MeasurableSet.of_discrete (s := {x : ℕ∞ | (i : ℕ∞) < x}))
-  · exact (CPath.measurable_len.comp (measurable_subtype_coe.comp measurable_snd)).comp
+  · exact (CPath.measurable_len.comp (measurable_subtypeVal.comp measurable_snd)).comp
       (CycRec.measurable_coord junk i)
 
 theorem measurableSet_surv (junk : CycEntry I d) (j : ℕ) :

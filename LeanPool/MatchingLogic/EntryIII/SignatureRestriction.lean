@@ -33,7 +33,7 @@ namespace Signature
 /-- The sub-signature containing exactly the symbols in `F`. -/
 def restrict (F : Finset S.Sym) : Signature where
   Sym := {sigma : S.Sym // sigma ∈ F}
-  arity sigma := S.arity sigma.1
+  arity sigma := S.arity sigma.val
 
 end Signature
 
@@ -43,7 +43,7 @@ namespace Pattern
 def liftSignature [DecidableEq S.Sym] (F : Finset S.Sym) :
     Pattern (S.restrict F) Var → Pattern S Var
   | .var x => .var x
-  | .app sigma args => .app sigma.1 (fun i => (args i).liftSignature F)
+  | .app sigma args => .app sigma.val (fun i => (args i).liftSignature F)
   | .imp phi psi => .imp (phi.liftSignature F) (psi.liftSignature F)
   | .bot => .bot
   | .ex x phi => .ex x (phi.liftSignature F)
@@ -161,7 +161,7 @@ theorem liftSignature_app_update [DecidableEq S.Sym] (F : Finset S.Sym)
       Pattern (S.restrict F) Var)
     (i : Fin ((S.restrict F).arity sigma)) (p : Pattern (S.restrict F) Var) :
     (Pattern.app sigma (Function.update args i p)).liftSignature F =
-      Pattern.app sigma.1
+      Pattern.app sigma.val
         (Function.update (fun j => (args j).liftSignature F) i (p.liftSignature F)) := by
   simp only [liftSignature]
   congr
@@ -186,7 +186,7 @@ def liftSignature [DecidableEq S.Sym] (F : Finset S.Sym) :
     AppCtx (S.restrict F) Var → AppCtx S Var
   | .hole => .hole
   | .node sigma i args C =>
-      .node sigma.1 i (fun j => (args j).liftSignature F) (C.liftSignature F)
+      .node sigma.val i (fun j => (args j).liftSignature F) (C.liftSignature F)
 
 /- Lifting commutes with plugging an application context. -/
 omit [DecidableEq Var] in
@@ -198,7 +198,7 @@ theorem plug_liftSignature [DecidableEq S.Sym] (F : Finset S.Sym)
   | node sigma i args C ih =>
       have hupdate := Pattern.liftSignature_update F args i (C.plug p)
       rw [ih] at hupdate
-      exact congrArg (Pattern.app sigma.1) hupdate
+      exact congrArg (Pattern.app sigma.val) hupdate
 
 end AppCtx
 
@@ -320,7 +320,7 @@ theorem Provable.liftSignature [DecidableEq S.Sym] (F : Finset S.Sym)
   | @propBot sigma i args =>
       have h := Provable.propBot (S := S) (Var := Var)
         (Γ := Pattern.liftSignature F '' Gamma)
-        (σ := sigma.1) (i := i) (args := fun j => (args j).liftSignature F)
+        (σ := sigma.val) (i := i) (args := fun j => (args j).liftSignature F)
       change Provable (Pattern.liftSignature F '' Gamma)
         (.imp ((Pattern.app sigma (Function.update args i .bot)).liftSignature F) .bot)
       rw [Pattern.liftSignature_app_update]
@@ -328,7 +328,7 @@ theorem Provable.liftSignature [DecidableEq S.Sym] (F : Finset S.Sym)
   | @propOr sigma i args phi₁ phi₂ =>
       have h := Provable.propOr (S := S) (Var := Var)
         (Γ := Pattern.liftSignature F '' Gamma)
-        (σ := sigma.1) (i := i) (args := fun j => (args j).liftSignature F)
+        (σ := sigma.val) (i := i) (args := fun j => (args j).liftSignature F)
         (φ₁ := phi₁.liftSignature F) (φ₂ := phi₂.liftSignature F)
       change Provable (Pattern.liftSignature F '' Gamma)
         (.imp ((Pattern.app sigma (Function.update args i (Pattern.or phi₁ phi₂))).liftSignature F)
@@ -346,7 +346,7 @@ theorem Provable.liftSignature [DecidableEq S.Sym] (F : Finset S.Sym)
         simpa [Pattern.FV_liftSignature] using hmem
       have h := Provable.propEx (S := S) (Var := Var)
         (Γ := Pattern.liftSignature F '' Gamma)
-        (σ := sigma.1) (i := i) (args := fun j => (args j).liftSignature F)
+        (σ := sigma.val) (i := i) (args := fun j => (args j).liftSignature F)
         (x := x) (φ := phi.liftSignature F) hfree'
       change Provable (Pattern.liftSignature F '' Gamma)
         (.imp ((Pattern.app sigma (Function.update args i (.ex x phi))).liftSignature F)
@@ -356,7 +356,7 @@ theorem Provable.liftSignature [DecidableEq S.Sym] (F : Finset S.Sym)
   | @framing sigma i args phi₁ phi₂ himp ih =>
       have h := Provable.framing (S := S) (Var := Var)
         (Γ := Pattern.liftSignature F '' Gamma)
-        (σ := sigma.1) (i := i) (args := fun j => (args j).liftSignature F) ih
+        (σ := sigma.val) (i := i) (args := fun j => (args j).liftSignature F) ih
       change Provable (Pattern.liftSignature F '' Gamma)
         (.imp ((Pattern.app sigma (Function.update args i phi₁)).liftSignature F)
           ((Pattern.app sigma (Function.update args i phi₂)).liftSignature F))

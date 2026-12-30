@@ -7,7 +7,11 @@ Authors: Troy Lee
 module
 
 public import LeanPool.GraphIso.Graph.Lift
-public import Mathlib.GroupTheory.Perm.Support
+public import Mathlib.GroupTheory.Perm.Support.Basic
+public import Mathlib.GroupTheory.Perm.Support.Disjoint
+public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
 
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 
@@ -65,11 +69,11 @@ theorem resFun_lt {r : ℕ} (g : Perm (Fin N)) {v : ℕ} (hv : v < N) : resFun l
 
 /-- The restriction of `g ∈ A_{r+1}` to level `≤ r`, as a permutation. -/
 def resPerm {r : ℕ} {g : Perm (Fin N)} (hg : g ∈ AutR N G lev (r + 1)) : Perm (Fin N) where
-  toFun v := ⟨resFun lev r g v, resFun_lt g v.2⟩
-  invFun v := ⟨resFun lev r g⁻¹ v, resFun_lt g⁻¹ v.2⟩
-  left_inv v := Fin.ext (resFun_resFun hg.2.1 v.2)
+  toFun v := ⟨resFun lev r g v, resFun_lt g v.isLt⟩
+  invFun v := ⟨resFun lev r g⁻¹ v, resFun_lt g⁻¹ v.isLt⟩
+  left_inv v := Fin.ext (resFun_resFun hg.2.1 v.isLt)
   right_inv v := Fin.ext (by
-    have := resFun_resFun (r := r) (g := g⁻¹) (lev_inv hg.2.1) v.2
+    have := resFun_resFun (r := r) (g := g⁻¹) (lev_inv hg.2.1) v.isLt
     rwa [inv_inv] at this)
 
 theorem act_resPerm {r : ℕ} {g : Perm (Fin N)} (hg : g ∈ AutR N G lev (r + 1)) (v : ℕ) :
@@ -293,21 +297,21 @@ theorem kernel_apply_apply (hΔ : Δ ≤ 3) {r : ℕ} {k : Perm (Fin N)}
     (hlow : ∀ v < N, get lev v ≤ r → act k v = v) (x : Fin N) : k (k x) = x := by
   by_cases hx : k x = x
   · rw [hx, hx]
-  have hkx : act k x.val = (k x).val := act_of_lt _ x.2
+  have hkx : act k x.val = (k x).val := act_of_lt _ x.isLt
   have hlx : get lev x = r + 1 := by
     by_contra hne
     rcases Nat.lt_or_ge (r + 1) (get lev x) with h | h
-    · exact hx (Fin.ext (by rw [← hkx]; exact hk.1 x x.2 h))
-    · exact hx (Fin.ext (by rw [← hkx]; exact hlow x x.2 (by omega)))
+    · exact hx (Fin.ext (by rw [← hkx]; exact hk.1 x x.isLt h))
+    · exact hx (Fin.ext (by rw [← hkx]; exact hlow x x.isLt (by omega)))
   set y := k x with hy
-  have hly : get lev y = r + 1 := by rw [hy, ← hkx, hk.2.1 x x.2, hlx]
+  have hly : get lev y = r + 1 := by rw [hy, ← hkx, hk.2.1 x x.isLt, hlx]
   have hnby : nb G lev r y = nb G lev r x := by
     rw [hy, ← hkx]
-    exact nb_act_of_fix hZ hk hlow x.2 hlx
-  have hky : act k y.val = (k y).val := act_of_lt _ y.2
-  have hlky : get lev (k y) = r + 1 := by rw [← hky, hk.2.1 y y.2, hly]
+    exact nb_act_of_fix hZ hk hlow x.isLt hlx
+  have hky : act k y.val = (k y).val := act_of_lt _ y.isLt
+  have hlky : get lev (k y) = r + 1 := by rw [← hky, hk.2.1 y y.isLt, hly]
   have hnbky : nb G lev r (k y) = nb G lev r x := by
-    rw [← hky, nb_act_of_fix hZ hk hlow y.2 hly, hnby]
+    rw [← hky, nb_act_of_fix hZ hk hlow y.isLt hly, hnby]
   have hxy : x ≠ y := fun e => hx e.symm
   by_contra hne
   have hkyy : k y ≠ y := fun e => hxy (k.injective (by rw [e]))
@@ -317,9 +321,9 @@ theorem kernel_apply_apply (hΔ : Δ ≤ 3) {r : ℕ} {k : Perm (Fin N)}
     simp only [Finset.mem_insert, Finset.mem_singleton] at hz
     rw [List.mem_toFinset]
     rcases hz with rfl | rfl | rfl
-    · exact mem_cls_self x.2 hlx
-    · exact mem_cls.2 ⟨y.2, hly, hnby⟩
-    · exact mem_cls.2 ⟨(k y).2, hlky, hnbky⟩
+    · exact mem_cls_self x.isLt hlx
+    · exact mem_cls.2 ⟨y.isLt, hly, hnby⟩
+    · exact mem_cls.2 ⟨(k y).isLt, hlky, hnbky⟩
   have hcard := Finset.card_le_card hsub
   rw [List.toFinset_card_of_nodup (nodup_cls r _)] at hcard
   have h3 : ({x.val, y.val, (k y).val} : Finset ℕ).card = 3 := by
@@ -327,17 +331,17 @@ theorem kernel_apply_apply (hΔ : Δ ≤ 3) {r : ℕ} {k : Perm (Fin N)}
     · exact fun e => hkyy (Fin.ext e.symm)
     · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
       exact ⟨fun e => hxy (Fin.ext e), fun e => hne (Fin.ext e.symm)⟩
-  have := cnt_le hZ (r := r) (subL_nb hZ x.2 hlx).1
+  have := cnt_le hZ (r := r) (subL_nb hZ x.isLt hlx).1
   unfold cnt at this
   omega
 
 include hZ in
 /-- **Elements of `A_{r+1}` fixing level `≤ r` are products of twin swaps.** -/
-theorem mem_closure_twinSwaps {r : ℕ} : ∀ (m : ℕ) (k : Perm (Fin N)), k.support.card ≤ m →
+theorem mem_closure_twinSwaps {r : ℕ} : ∀ (m : ℕ) (k : Perm (Fin N)), k.supportFinset.card ≤ m →
     k ∈ AutR N G lev (r + 1) → (∀ v < N, get lev v ≤ r → act k v = v) →
     k ∈ Subgroup.closure (twinSwaps N G lev r)
   | 0, k, hm, _, _ => by
-    have : k = 1 := Perm.support_eq_empty_iff.1 (Finset.card_eq_zero.1 (by omega))
+    have : k = 1 := Perm.supportFinset_eq_empty_iff.1 (Finset.card_eq_zero.1 (by omega))
     rw [this]
     exact one_mem _
   | m + 1, k, hm, hk, hlow => by
@@ -348,18 +352,18 @@ theorem mem_closure_twinSwaps {r : ℕ} : ∀ (m : ℕ) (k : Perm (Fin N)), k.su
       by_contra h
       push Not at h
       exact hk1 (Perm.ext h)
-    have hkx : act k x.val = (k x).val := act_of_lt _ x.2
+    have hkx : act k x.val = (k x).val := act_of_lt _ x.isLt
     -- `x` is new
     have hlx : get lev x = r + 1 := by
       by_contra hne
       rcases Nat.lt_or_ge (r + 1) (get lev x) with h | h
-      · exact hx (Fin.ext (by rw [← hkx]; exact hk.1 x x.2 h))
-      · exact hx (Fin.ext (by rw [← hkx]; exact hlow x x.2 (by omega)))
+      · exact hx (Fin.ext (by rw [← hkx]; exact hk.1 x x.isLt h))
+      · exact hx (Fin.ext (by rw [← hkx]; exact hlow x x.isLt (by omega)))
     set y := k x with hy
-    have hly : get lev y = r + 1 := by rw [hy, ← hkx, hk.2.1 x x.2, hlx]
+    have hly : get lev y = r + 1 := by rw [hy, ← hkx, hk.2.1 x x.isLt, hlx]
     have hnby : nb G lev r y = nb G lev r x := by
       rw [hy, ← hkx]
-      exact nb_act_of_fix hZ hk hlow x.2 hlx
+      exact nb_act_of_fix hZ hk hlow x.isLt hlx
     have hxy : x ≠ y := fun e => hx e.symm
     have hky : k y ≠ y := fun e => hxy (k.injective (e.trans hy)).symm
     -- remove the transposition
@@ -372,17 +376,17 @@ theorem mem_closure_twinSwaps {r : ℕ} : ∀ (m : ℕ) (k : Perm (Fin N)), k.su
       intro v hv hl
       rw [hk', act_mul, hlow v hv hl]
       exact act_swap_fin (by intro e; rw [e] at hl; omega) (by intro e; rw [e] at hl; omega)
-    have hsupp : k'.support ⊂ k.support := by
+    have hsupp : k'.supportFinset ⊂ k.supportFinset := by
       refine Finset.ssubset_iff_of_subset (fun z hz => ?_) |>.2 ⟨x, ?_, ?_⟩
-      · rw [Perm.mem_support] at hz ⊢
+      · rw [Perm.mem_supportFinset_iff] at hz ⊢
         intro hkz
         apply hz
         have hzx : z ≠ x := fun e => hx (by rw [hy, ← e]; exact hkz)
         have hzy : z ≠ y := fun e => hky (by rw [← e]; exact hkz)
         rw [hk', Perm.mul_apply, hkz, swap_apply_of_ne_of_ne hzx hzy]
-      · exact Perm.mem_support.2 hx
-      · rw [Perm.mem_support, not_not, hk', Perm.mul_apply, ← hy, swap_apply_right]
-    have hk'c : k'.support.card ≤ m := by
+      · exact Perm.mem_supportFinset_iff.2 hx
+      · rw [Perm.mem_supportFinset_iff, not_not, hk', Perm.mul_apply, ← hy, swap_apply_right]
+    have hk'c : k'.supportFinset.card ≤ m := by
       have := Finset.card_lt_card hsupp
       omega
     have ih := mem_closure_twinSwaps m k' hk'c hk'A hk'low
@@ -401,7 +405,7 @@ theorem liftPerm_inv {r : ℕ} {h : Perm (Fin N)} (hh : h ∈ HR N G lev Δ r) :
   refine eq_inv_of_mul_eq_one_left ?_
   ext w
   change liftFun N G lev r h⁻¹ (liftFun N G lev r h w) = w
-  rw [liftFun_comp hZ (inv_mem hh) hh w.2, inv_mul_cancel, liftFun_one]
+  rw [liftFun_comp hZ (inv_mem hh) hh w.isLt, inv_mul_cancel, liftFun_one]
 
 /-- The lifts of a set of elements of `HR r`. -/
 def liftSet (r : ℕ) (gens : Set (Perm (Fin N))) : Set (Perm (Fin N)) :=
@@ -449,7 +453,7 @@ theorem autR_succ_eq {r : ℕ} {gens : Set (Perm (Fin N))}
     have hklow : ∀ v < N, get lev v ≤ r → act k v = v := by
       intro v _ hv
       rw [hk, act_mul, ← hagree v hv, act_inv_act]
-    have hkc := mem_closure_twinSwaps hZ k.support.card k le_rfl hkA hklow
+    have hkc := mem_closure_twinSwaps hZ k.supportFinset.card k le_rfl hkA hklow
     have hℓc := liftPerm_mem_closure hZ hgens hres
     have : g = ℓ * k := by rw [hk, ← mul_assoc, mul_inv_cancel, one_mul]
     rw [this]
@@ -470,14 +474,14 @@ theorem mem_HR_iff_extends {r : ℕ} {g : Perm (Fin N)} (hg : g ∈ AutR N G lev
   · rintro ⟨h, hh, hagree⟩
     have e : resPerm hh = g := Equiv.ext fun x => Fin.ext (by
       have h1 := act_resPerm hh x.val
-      rw [act_of_lt _ x.2] at h1
-      rw [h1, ← act_of_lt g x.2]
+      rw [act_of_lt _ x.isLt] at h1
+      rw [h1, ← act_of_lt g x.isLt]
       unfold resFun
       split
       · rename_i hl
         exact hagree x.val hl
       · rename_i hl
-        exact (hg.1 x.val x.2 (by omega)).symm)
+        exact (hg.1 x.val x.isLt (by omega)).symm)
     rw [← e]
     exact resPerm_mem hZ hh
 

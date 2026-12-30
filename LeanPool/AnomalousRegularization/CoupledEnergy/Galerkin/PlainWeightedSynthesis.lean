@@ -31,7 +31,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 def plainIntervalMatrix (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (a b : ℝ) (hab : a ≤ b) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (t : ℝ) (r c : CoupledFourierModeIndex (h := h) N) : ℝ :=
   plainFourierMatrix N D ν K v A (Set.projIcc a b hab t) r c
@@ -41,7 +41,7 @@ omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSp
 theorem plainIntervalMatrix_of_mem (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (a b : ℝ) (hab : a ≤ b) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (t : ℝ) (ht : t ∈ Set.Icc a b) (r c : CoupledFourierModeIndex (h := h) N) :
     plainIntervalMatrix N D ν K a b hab v A t r c = plainFourierMatrix N D ν K v A t r c := by
@@ -52,7 +52,7 @@ theorem plainIntervalMatrix_stronglyMeasurable (N D : ℕ) (ν : ℝ) (K : ι �
     (a b : ℝ) (hab : a ≤ b) (v : ℝ → Vec 2 → Vec 2)
     (hv : Measurable (fun p : Set.Icc a b × Vec 2 => v p.1 p.2))
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (r c : CoupledFourierModeIndex (h := h) N) :
@@ -84,7 +84,7 @@ theorem plainIntervalMatrix_bounded (N D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (K 
     (a b : ℝ) (hab : a ≤ b) (v : ℝ → Vec 2 → Vec 2)
     (hv : ∃ V : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t r c, |plainIntervalMatrix N D ν K a b hab v A t r c| ≤ C := by
@@ -121,7 +121,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 variable (N D : ℕ) (ν : ℝ) (K : ι → ℕ) (a b : ℝ) (hab : a ≤ b)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (f y : ℝ → CoupledPlainCoefficients (h := h) N)
 
 omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)] in

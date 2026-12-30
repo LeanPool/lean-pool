@@ -144,7 +144,7 @@ lemma exists_cover (i : ℕ) :
   have h0 := zero_gr C
   have hu : ⋃ j : Fin (n (N - 1)), Bsh c (n (N - 1)) (n N) j = Lit c (n N) := by
     ext z; rw [lit_iff C, mem_iUnion];
-    exact ⟨fun ⟨j, h⟩ => ⟨j, j.2, h⟩, fun ⟨j, hj, h⟩ => ⟨⟨j, hj⟩, h⟩⟩
+    exact ⟨fun ⟨j, h⟩ => ⟨j, j.isLt, h⟩, fun ⟨j, hj, h⟩ => ⟨⟨j, hj⟩, h⟩⟩
   have :=
     Pw.exists_annular_family (isOpen_Om c 0)
       ⟨⟨0, lit_V C (bsh_lit C 0 (zero_mem C))⟩, Om_conn h0 0⟩ (Om_bdd c 0) (K :=
@@ -152,7 +152,7 @@ lemma exists_cover (i : ℕ) :
       (fun j => (bsh_c C j).conn) (fun j => (bsh_c C j).full) (fun j => (bsh_c C j).ntr)
       (fun i j hij =>
         bsh_disj C (by
-            rw [Nat.mod_eq_of_lt i.2, Nat.mod_eq_of_lt j.2]
+            rw [Nat.mod_eq_of_lt i.isLt, Nat.mod_eq_of_lt j.isLt]
             exact fun e => hij (Fin.ext e)))
       (fun j => (bsh_lit C j).trans (lit_V C)) ⟨i % n (N - 1), Nat.mod_lt _ (p_pos C)⟩
   rwa [hu, bsh_mod] at this

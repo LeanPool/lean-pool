@@ -12,7 +12,7 @@ public import Mathlib.MeasureTheory.Function.Floor
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 public import Mathlib.NumberTheory.AbelSummation
-public import TauCeti.NumberTheory.Mertens
+public import TauCeti.NumberTheory.Mertens.Basic
 
 /-!
 # The pointwise error in Mertens's second theorem

@@ -133,7 +133,7 @@ theorem def_DMOP.tail_continuity_of_inputs
     (hfc.mono subset_closure).domRestrict
   refine Integrable.of_bound hcont.aestronglyMeasurable B (Filter.Eventually.of_forall fun x => ?_)
   rw [Real.norm_eq_abs]
-  exact hB x (subset_closure x.2)
+  exact hB x (subset_closure x.property)
 
 end PLaplace.Paper
 

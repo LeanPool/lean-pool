@@ -102,50 +102,29 @@ private theorem orthogonalCombinationBound (P : E →L[ℝ] E)
 
 /-- A common radius controls the curvature error uniformly over any family of states
 satisfying the same coercivity bound. -/
-private theorem curvAbsorbAssemblyFamily {ι : Type*}
-    (states : ι → NesterovState d)
-    (f : E → ℝ) (L : ℝ≥0) (hL : 0 < (L : ℝ))
-    (μ' : ℝ) (hμ' : 0 < μ')
-    (θ : ℝ) (hθ_pos : 0 < θ)
-    (η ρ : ℝ)
-    (hη_pos : 0 < η)
-    (hμη_lt1 : μ' * η < 1)
-    (hρ_eq : ρ = (1 - Real.sqrt (μ' * η)) / (1 + Real.sqrt (μ' * η)))
-    (S : Set E)
-    (π : E → E)
-    (P : E →L[ℝ] E)
-    (hP_ortho : ∀ v : E, ‖v‖ ^ 2 = ‖P v‖ ^ 2 + ‖v - P v‖ ^ 2)
-    (mstar : E) (hmstar : mstar ∈ S)
-    (hP_eq : P = fderiv ℝ π mstar)
-    (U_plus : Set E) (hU_open : IsOpen U_plus) (hm_in : mstar ∈ U_plus)
-    (U : Set E) (hU_isopen : IsOpen U) (hU_sub : closure U_plus ⊆ U)
-    (hf_lip : LipschitzOnWith L (gradient f) U)
-    (hS_sub_U : S ⊆ U)
-    (hmstar_U : mstar ∈ U)
-    (hπ_on_U : ∀ x ∈ U, π x ∈ S ∧ dist x (π x) = Metric.infDist x S)
-    (hDπ_cont : ContinuousAt (fun x => fderiv ℝ π x) mstar)
-    (C_coer : ℝ) (hC_coer : 0 < C_coer)
-    (hcoer_bound : ∀ i,
-        (states i).x ∈ U_plus →
-        (states i).lookahead η ∈ U_plus →
-        ‖(states i).v‖ ^ 2 +
-          μ' * ‖normalDispOfState π η (states i)‖ ^ 2 ≤
-          C_coer * lyapunovOfState P μ' π f η (states i))
-    (hπ_kills_normal : ∀ x ∈ U_plus, fderiv ℝ π (π x) (x - π x) = 0)
-    (hgrad_zero : ∀ x ∈ S, gradient f x = 0)
-    (hπ_diff_near : ∃ δ_diff > 0, ∀ z ∈ Metric.ball mstar δ_diff, DifferentiableAt ℝ π z) :
-    ∃ R_abs : ℝ, 0 < R_abs ∧ ∀ i,
-        (states i).x ∈ Metric.ball mstar R_abs →
-        (states i).lookahead η ∈ Metric.ball mstar R_abs →
-        lyapunovOfState P μ' π f η (states i) ≤ R_abs ^ 2 →
+private theorem curvAbsorbAssemblyFamily {ι : Type*} (states : ι → NesterovState d) (f : E → ℝ) (L
+    : ℝ≥0) (hL : 0 < (L : ℝ)) (μ' : ℝ) (hμ' : 0 < μ') (θ : ℝ) (hθ_pos : 0 < θ) (η ρ : ℝ) (hη_pos :
+    0 < η) (hμη_lt1 : μ' * η < 1) (hρ_eq : ρ = (1 - Real.sqrt (μ' * η)) / (1 + Real.sqrt (μ' *
+    η))) (S : Set E) (π : E → E) (P : E →L[ℝ] E) (hP_ortho : ∀ v : E, ‖v‖ ^ 2 = ‖P v‖ ^ 2 + ‖v - P
+    v‖ ^ 2) (mstar : E) (hmstar : mstar ∈ S) (hP_eq : P = fderiv ℝ π mstar) (U_plus : Set E)
+    (hU_open : IsOpen U_plus) (hm_in : mstar ∈ U_plus) (U : Set E) (hU_isopen : IsOpen U) (hU_sub
+    : closure U_plus ⊆ U) (hf_lip : LipschitzOnWith L (gradient f) U) (hS_sub_U : S ⊆ U) (hmstar_U
+    : mstar ∈ U) (hπ_on_U : ∀ x ∈ U, π x ∈ S ∧ dist x (π x) = Metric.infDist x S) (hDπ_cont :
+    ContinuousAt (fun x => fderiv ℝ π x) mstar) (C_coer : ℝ) (hC_coer : 0 < C_coer) (hcoer_bound :
+    ∀ i, (states i).x ∈ U_plus → (states i).lookahead η ∈ U_plus → ‖(states i).v‖ ^ 2 + μ' *
+    ‖normalDispOfState π η (states i)‖ ^ 2 ≤ C_coer * lyapunovOfState P μ' π f η (states i))
+    (hπ_kills_normal : ∀ x ∈ U_plus, fderiv ℝ π (π x) (x - π x) = 0) (hgrad_zero : ∀ x ∈ S,
+    gradient f x = 0) (hπ_diff_near : ∃ δ_diff > 0, ∀ z ∈ Metric.ball mstar δ_diff,
+    DifferentiableAt ℝ π z) : ∃ R_abs : ℝ, 0 < R_abs ∧ ∀ i, (states i).x ∈ Metric.ball mstar R_abs
+    → (states i).lookahead η ∈ Metric.ball mstar R_abs → lyapunovOfState P μ' π f η (states i) ≤
+    R_abs ^ 2 →
         let sn := states i
         let gn := gradient f (sn.lookahead η)
         let en := sn.lookahead η - π (sn.lookahead η)
         let ξn := curvatureErrorOfState (↑P) π f η ρ sn
         let un1 := auxVarOfState P μ' π η (nesterovStep f η ρ sn)
         let wn := un1 - Real.sqrt μ' • ξn
-        let δ_curv := Real.sqrt μ' * @inner ℝ _ _ wn ξn +
-                      (Real.sqrt μ') ^ 2 / 2 * ‖ξn‖ ^ 2
+        let δ_curv := Real.sqrt μ' * @inner ℝ _ _ wn ξn + (Real.sqrt μ') ^ 2 / 2 * ‖ξn‖ ^ 2
         let a := Real.sqrt (μ' * η)
         let Ln := lyapunovOfState P μ' π f η sn
         let proj_err := a * abs (@inner ℝ _ _ gn (P en))
@@ -169,12 +148,10 @@ private theorem curvAbsorbAssemblyFamily {ι : Type*}
   have hCe_nn : (0 : ℝ) ≤ Ce := Real.sqrt_nonneg _
   have hCg_nn : (0 : ℝ) ≤ Cg := mul_nonneg (NNReal.coe_nonneg L) hCe_nn
   have hCv_nn : (0 : ℝ) ≤ Cv := Real.sqrt_nonneg _
-  have hCh_nn : (0 : ℝ) ≤ Ch :=
-    add_nonneg (mul_nonneg hη_nn hCg_nn)
+  have hCh_nn : (0 : ℝ) ≤ Ch := add_nonneg (mul_nonneg hη_nn hCg_nn)
       (mul_nonneg (mul_nonneg (Real.sqrt_nonneg η) (abs_nonneg ρ))
         (add_nonneg hCv_nn (mul_nonneg (Real.sqrt_nonneg η) hCg_nn)))
-  have hCw_nn : (0 : ℝ) ≤ Cw :=
-    add_nonneg (add_nonneg hCv_nn (mul_nonneg hsm_nn hCe_nn))
+  have hCw_nn : (0 : ℝ) ≤ Cw := add_nonneg (add_nonneg hCv_nn (mul_nonneg hsm_nn hCe_nn))
       (mul_nonneg (Real.sqrt_nonneg η) hCg_nn)
   -- K: total perturbation constant (with +1 slack for strict inequality)
   let K := (sm ^ 2 * Cw ^ 2 + Ch ^ 2) / 2 + sm ^ 2 / 2 * Ch ^ 2 + sa * Cg * Ce + 1
@@ -218,14 +195,11 @@ private theorem curvAbsorbAssemblyFamily {ι : Type*}
   set wn := un1 - sm • ξn
   set Ln := lyapunovOfState P μ' π f η sn
   -- Location in U_plus and U
-  have hx'n_Up : x'n ∈ U_plus :=
-    hδ_Up_sub (Metric.ball_subset_ball hR₀_le_δUp hslx)
+  have hx'n_Up : x'n ∈ U_plus := hδ_Up_sub (Metric.ball_subset_ball hR₀_le_δUp hslx)
   have hx'n_U : x'n ∈ U := hU_sub (subset_closure hx'n_Up)
-  have hsx_Up : sn.x ∈ U_plus :=
-    hδ_Up_sub (Metric.ball_subset_ball hR₀_le_δUp hsx)
+  have hsx_Up : sn.x ∈ U_plus := hδ_Up_sub (Metric.ball_subset_ball hR₀_le_δUp hsx)
   -- Dπ bound: any z with dist(z, m*) < M·R₀ has ‖Dπ(z) - P‖ ≤ ε₁ and z ∈ U
-  have hDπ_in_MR₀ : ∀ z, dist z mstar < M * R₀ →
-      ‖fderiv ℝ π z - P‖ ≤ ε₁ ∧ z ∈ U := by
+  have hDπ_in_MR₀ : ∀ z, dist z mstar < M * R₀ → ‖fderiv ℝ π z - P‖ ≤ ε₁ ∧ z ∈ U := by
     intro z hz
     constructor
     · have h := hδ_Dπ (lt_trans hz hMR₀_lt_δDπ)
@@ -272,12 +246,9 @@ private theorem curvAbsorbAssemblyFamily {ι : Type*}
   have hhn_bound : ‖hn‖ ≤ Ch * Real.sqrt Ln := by
     change ‖stepDispOfState f η ρ sn‖ ≤ _
     unfold stepDispOfState
-    calc ‖(nesterovStep f η ρ sn).lookahead η -
-            sn.lookahead η‖
-        ≤ η * ‖gradient f (sn.lookahead η)‖ +
-          Real.sqrt η * |ρ| * (‖sn.v‖ +
-          Real.sqrt η * ‖gradient f (sn.lookahead η)‖) :=
-          nesterov_step_bound f η ρ sn hη_nn
+    calc ‖(nesterovStep f η ρ sn).lookahead η - sn.lookahead η‖
+        ≤ η * ‖gradient f (sn.lookahead η)‖ + Real.sqrt η * |ρ| * (‖sn.v‖ +
+          Real.sqrt η * ‖gradient f (sn.lookahead η)‖) := nesterov_step_bound f η ρ sn hη_nn
       _ ≤ η * (Cg * Real.sqrt Ln) + Real.sqrt η * |ρ| *
           (Cv * Real.sqrt Ln + Real.sqrt η * (Cg * Real.sqrt Ln)) := by
           gcongr
@@ -286,8 +257,7 @@ private theorem curvAbsorbAssemblyFamily {ι : Type*}
   have hπx'n_dist : dist (π x'n) mstar < 2 * R₀ := by
     have hd1 := Metric.mem_ball.mp hslx
     have := (hπ_on_U x'n hx'n_U).2
-    have hπe : dist x'n (π x'n) ≤ dist x'n mstar :=
-      this ▸ Metric.infDist_le_dist_of_mem hmstar
+    have hπe : dist x'n (π x'n) ≤ dist x'n mstar := this ▸ Metric.infDist_le_dist_of_mem hmstar
     linarith only [hd1, hπe, dist_triangle (π x'n) x'n mstar, dist_comm (π x'n) x'n]
   -- ── x'_{n+1} ∈ B(mstar, (1+Ch)·R₀) ──
   have hx'n1_eq : (nesterovStep f η ρ sn).lookahead η = x'n + hn := by
@@ -296,8 +266,7 @@ private theorem curvAbsorbAssemblyFamily {ι : Type*}
     abel
   have hx'n1_dist : dist (x'n + hn) mstar < (1 + Ch) * R₀ := by
     have hd1 := Metric.mem_ball.mp hslx
-    have hhn_le : ‖hn‖ ≤ Ch * R₀ :=
-      le_trans hhn_bound (mul_le_mul_of_nonneg_left hLn_sqrt hCh_nn)
+    have hhn_le : ‖hn‖ ≤ Ch * R₀ := le_trans hhn_bound (mul_le_mul_of_nonneg_left hLn_sqrt hCh_nn)
     linarith only [hd1, hhn_le, dist_triangle (x'n + hn) x'n mstar,
       show dist (x'n + hn) x'n = ‖hn‖ from by rw [dist_eq_norm, add_sub_cancel_left]]
   -- Both points in Dπ-controlled region (dist < M·R₀)
@@ -312,18 +281,16 @@ private theorem curvAbsorbAssemblyFamily {ι : Type*}
   have hx'n1_ctrl : dist (x'n + hn) mstar < M * R₀ := by
     linarith only [hR₀_pos, hx'n1_dist]
   -- ‖Dπ(π(x'n)) - P‖ ≤ ε₁
-  have hDπ_πx'n : ‖fderiv ℝ π (π x'n) - P‖ ≤ ε₁ :=
-    (hDπ_in_MR₀ (π x'n) hπx'n_ctrl).1
+  have hDπ_πx'n : ‖fderiv ℝ π (π x'n) - P‖ ≤ ε₁ := (hDπ_in_MR₀ (π x'n) hπx'n_ctrl).1
   -- ── ‖P en‖ ≤ ε₁·‖en‖ ──
   have hPen : ‖P en‖ ≤ ε₁ * ‖en‖ :=
     proj_normal_bound P π x'n (hπ_kills_normal x'n hx'n_Up) ε₁ hDπ_πx'n
   -- ── ‖ξn‖ ≤ ε₁·‖hn‖ ──
   have hξn_bound : ‖ξn‖ ≤ ε₁ * ‖hn‖ := by
     -- First get the MVT bound
-    have hmvt := xi_bound_mvt P π x'n (x'n + hn) mstar (M * R₀)
-      (Metric.mem_ball.mpr hx'n_ctrl) (Metric.mem_ball.mpr hx'n1_ctrl)
-      (fun z hz => hπ_diff_ball z (Metric.ball_subset_ball (le_of_lt hMR₀_lt_δdiff) hz)) ε₁
-      (fun z hz => (hDπ_in_MR₀ z (Metric.mem_ball.mp hz)).1)
+    have hmvt := xi_bound_mvt P π x'n (x'n + hn) mstar (M * R₀) (Metric.mem_ball.mpr hx'n_ctrl)
+      (Metric.mem_ball.mpr hx'n1_ctrl) (fun z hz => hπ_diff_ball z (Metric.ball_subset_ball
+      (le_of_lt hMR₀_lt_δdiff) hz)) ε₁ (fun z hz => (hDπ_in_MR₀ z (Metric.mem_ball.mp hz)).1)
     -- hmvt : ‖P ((x'n + hn) - x'n) - (π (x'n + hn) - π x'n)‖ ≤ ε₁ * ‖(x'n + hn) - x'n‖
     simp only [add_sub_cancel_left] at hmvt
     -- hmvt : ‖P hn - (π (x'n + hn) - π x'n)‖ ≤ ε₁ * ‖hn‖
@@ -331,16 +298,13 @@ private theorem curvAbsorbAssemblyFamily {ι : Type*}
     suffices hsuff : (ξn : E) = P hn - (π (x'n + hn) - π x'n) by rw [hsuff]; exact hmvt
     -- ξn was set to curvatureErrorOfState, which unfolds to:
     -- e' - e - (h - P h) where e = x'n - π x'n, e' = (x'n+hn) - π(x'n+hn), h = hn
-    have hξn_unfold : (ξn : E) =
-        ((nesterovStep f η ρ sn).lookahead η - π ((nesterovStep f η ρ sn).lookahead η)) -
-        (x'n - π x'n) -
-        (((nesterovStep f η ρ sn).lookahead η - x'n) -
-         P ((nesterovStep f η ρ sn).lookahead η - x'n)) := rfl
+    have hξn_unfold : (ξn : E) = ((nesterovStep f η ρ sn).lookahead η - π ((nesterovStep f η ρ
+        sn).lookahead η)) - (x'n - π x'n) - (((nesterovStep f η ρ sn).lookahead η - x'n) - P
+        ((nesterovStep f η ρ sn).lookahead η - x'n)) := rfl
     rw [hξn_unfold, hx'n1_eq]
     abel_nf
   -- ── ‖wn‖ ≤ Cw·√Ln (via auxVar_recursion) ──
-  have hwn_eq : (wn : E) = (1 - sa) • (sn.v - P sn.v) +
-      sm • en - Real.sqrt η • (gn - P gn) := by
+  have hwn_eq : (wn : E) = (1 - sa) • (sn.v - P sn.v) + sm • en - Real.sqrt η • (gn - P gn) := by
     change un1 - sm • ξn = _
     have h_av := auxVarOfState_step P μ' η ρ π f sn hρ_eq hsa_pos hη_pos hμ'
     have : (un1 : E) = ((1 - sa) • (sn.v - P sn.v) + sm • en -
@@ -351,13 +315,11 @@ private theorem curvAbsorbAssemblyFamily {ι : Type*}
     rw [hwn_eq]
     exact orthogonalCombinationBound P hP_ortho sn.v en gn sm sa η Cv Ce Cg Ln
       hsm_nn hsa_pos hsa_lt1 hv_bound he_bound hg_bound
-  have square_bound {v : E} {C : ℝ} (h : ‖v‖ ≤ C * Real.sqrt Ln) :
-      ‖v‖ ^ 2 ≤ C ^ 2 * Ln := by
+  have square_bound {v : E} {C : ℝ} (h : ‖v‖ ≤ C * Real.sqrt Ln) : ‖v‖ ^ 2 ≤ C ^ 2 * Ln := by
     calc ‖v‖ ^ 2 ≤ (C * Real.sqrt Ln) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h _
       _ = C ^ 2 * Ln := by rw [mul_pow, Real.sq_sqrt hLn_nn]
   have hwh : sm ^ 2 * ‖wn‖ ^ 2 + ‖hn‖ ^ 2 ≤ (sm ^ 2 * Cw ^ 2 + Ch ^ 2) * Ln := by
-    calc sm ^ 2 * ‖wn‖ ^ 2 + ‖hn‖ ^ 2 ≤
-        sm ^ 2 * (Cw ^ 2 * Ln) + Ch ^ 2 * Ln :=
+    calc sm ^ 2 * ‖wn‖ ^ 2 + ‖hn‖ ^ 2 ≤ sm ^ 2 * (Cw ^ 2 * Ln) + Ch ^ 2 * Ln :=
           add_le_add (mul_le_mul_of_nonneg_left (square_bound hwn_bound) (sq_nonneg sm))
             (square_bound hhn_bound)
       _ = (sm ^ 2 * Cw ^ 2 + Ch ^ 2) * Ln := by ring
@@ -365,10 +327,9 @@ private theorem curvAbsorbAssemblyFamily {ι : Type*}
     calc ‖gn‖ * ‖en‖ ≤ (Cg * Real.sqrt Ln) * (Ce * Real.sqrt Ln) := by gcongr
       _ = (Cg * Ce) * (Real.sqrt Ln * Real.sqrt Ln) := by ring
       _ = (Cg * Ce) * Ln := by rw [hsqrt_sq]
-  apply curv_absorption_algebraic wn ξn gn (P en) hn en sm sa Ln hsm_nn hsa_pos hLn_nn
-    ε₁ hε₁_pos hε₁_le1 hξn_bound hPen (sm ^ 2 * Cw ^ 2 + Ch ^ 2) (by positivity) hwh
-    (Ch ^ 2) (sq_nonneg _) (square_bound hhn_bound) (Cg * Ce) (mul_nonneg hCg_nn hCe_nn)
-    hge θ hθ_pos
+  apply curv_absorption_algebraic wn ξn gn (P en) hn en sm sa Ln hsm_nn hsa_pos hLn_nn ε₁ hε₁_pos
+    hε₁_le1 hξn_bound hPen (sm ^ 2 * Cw ^ 2 + Ch ^ 2) (by positivity) hwh (Ch ^ 2) (sq_nonneg _)
+    (square_bound hhn_bound) (Cg * Ce) (mul_nonneg hCg_nn hCe_nn) hge θ hθ_pos
   apply le_trans (mul_le_mul_of_nonneg_left (show _ ≤ K from ?_) (le_of_lt hε₁_pos)) hε₁K_le
   dsimp [K]
   linarith only [hsa_pos, hsa_lt1]

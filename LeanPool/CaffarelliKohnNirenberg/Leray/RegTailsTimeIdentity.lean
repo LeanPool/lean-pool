@@ -293,38 +293,23 @@ theorem regTails_laplacian_ibp_sum
   let qST : ParabolicPoint → ℝ := fun z => q z.1
   let qj : Fin 3 → Vec3 → ℝ := fun j x => (fderiv ℝ q x) (basisVec j)
   let qjj : Fin 3 → Vec3 → ℝ := fun j x => (fderiv ℝ (qj j) x) (basisVec j)
-  have hqjCompact (j : Fin 3) : HasCompactSupport (qj j) := by
-    exact hqc.fderiv_apply (𝕜 := ℝ) (basisVec j)
-  have hqjjCompact (j : Fin 3) : HasCompactSupport (qjj j) := by
-    exact (hqjCompact j).fderiv_apply (𝕜 := ℝ) (basisVec j)
-  have hqjSmooth (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (qj j) := by
-    change ContDiff ℝ (⊤ : ℕ∞)
-      (CKN.spatialDeriv q j)
-    exact contDiff_spatialDeriv_smooth hq j
-  have hqjjSmooth (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (qjj j) := by
-    change ContDiff ℝ (⊤ : ℕ∞)
-      (CKN.spatialDeriv (qj j) j)
-    exact contDiff_spatialDeriv_smooth (hqjSmooth j) j
-  have hqjSupport (j : Fin 3) : tsupport (qj j) ⊆ tsupport q := by
-    exact tsupport_fderiv_apply_subset ℝ (basisVec j)
-  have hqjjSupport (j : Fin 3) : tsupport (qjj j) ⊆ tsupport (qj j) := by
-    exact tsupport_fderiv_apply_subset ℝ (basisVec j)
-  have hqjEq (j : Fin 3) (z : Vec3 × ℝ) :
-      spatialPartial qST j z = qj j z.1 := by
-    rfl
-  have hqjjEq (j : Fin 3) (z : Vec3 × ℝ) :
-      spatialSecondPartial qST j j z = qjj j z.1 := by
-    rfl
-  have hqjZero (j : Fin 3) (x : Vec3) (hx : x ∉ tsupport q) :
-      qj j x = 0 := by
-    by_contra hne
-    exact hx ((hqjSupport j) (subset_tsupport _ (Function.mem_support.mpr hne)))
-  have hqjjZero (j : Fin 3) (x : Vec3) (hx : x ∉ tsupport q) :
-      qjj j x = 0 := by
-    by_contra hne
-    have hqjjMem : x ∈ tsupport (qjj j) :=
-      subset_tsupport _ (Function.mem_support.mpr hne)
-    exact hx ((hqjSupport j) (hqjjSupport j hqjjMem))
+  have hqjCompact (j : Fin 3) : HasCompactSupport (qj j) :=
+    hqc.fderiv_apply (𝕜 := ℝ) (basisVec j)
+  have hqjjCompact (j : Fin 3) : HasCompactSupport (qjj j) :=
+    (hqjCompact j).fderiv_apply (𝕜 := ℝ) (basisVec j)
+  have hqjSmooth (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (qj j) := contDiff_spatialDeriv_smooth hq j
+  have hqjjSmooth (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (qjj j) :=
+    contDiff_spatialDeriv_smooth (hqjSmooth j) j
+  have hqjSupport (j : Fin 3) : tsupport (qj j) ⊆ tsupport q :=
+    tsupport_fderiv_apply_subset ℝ (basisVec j)
+  have hqjjSupport (j : Fin 3) : tsupport (qjj j) ⊆ tsupport (qj j) :=
+    tsupport_fderiv_apply_subset ℝ (basisVec j)
+  have hqjEq (j : Fin 3) (z : Vec3 × ℝ) : spatialPartial qST j z = qj j z.1 := rfl
+  have hqjjEq (j : Fin 3) (z : Vec3 × ℝ) : spatialSecondPartial qST j j z = qjj j z.1 := rfl
+  have hqjZero (j : Fin 3) (x : Vec3) (hx : x ∉ tsupport q) : qj j x = 0 :=
+    image_eq_zero_of_notMem_tsupport (fun h => hx (hqjSupport j h))
+  have hqjjZero (j : Fin 3) (x : Vec3) (hx : x ∉ tsupport q) : qjj j x = 0 :=
+    image_eq_zero_of_notMem_tsupport (fun h => hx (hqjSupport j (hqjjSupport j h)))
   have hS : IsOpen ((Set.univ : Set Vec3) ×ˢ Ioi (0 : ℝ)) :=
     isOpen_univ.prod isOpen_Ioi
   have hSmeas : MeasurableSet ((Set.univ : Set Vec3) ×ˢ Ioi (0 : ℝ)) :=
@@ -358,28 +343,22 @@ theorem regTails_laplacian_ibp_sum
       (A := fun z => u (z.1, z.2) i * spatialPartial
         (fun y : ParabolicPoint => u y i) j z * qj j z.1)
       (K := tsupport q) hS ?_ hqc.isCompact ?_ η hη hηc hηI
-    · have hUi : ContinuousOn (fun z : Vec3 × ℝ => u (z.1, z.2) i) _ := hUcont i
-      have hDij : ContinuousOn (fun z : Vec3 × ℝ => spatialPartial
-          (fun y : ParabolicPoint => u y i) j z) _ :=
-        hDcont i j
-      have hqj : Continuous (qj j) := (hqjSmooth j).continuous
-      exact (hUi.mul hDij).mul (hqj.comp continuous_fst).continuousOn
+    · exact ((hUcont i).mul (hDcont i j)).mul
+        ((hqjSmooth j).continuous.comp continuous_fst).continuousOn
     · intro z ht hz
       simp [hqjZero j z.1 hz]
   have hLeftCompIntOn (i j : Fin 3) : Integrable
       (fun z : Vec3 × ℝ => u (z.1, z.2) i ^ (2 : ℕ) * qjj j z.1 * η z.2)
       ((volume : Measure (Vec3 × ℝ)).restrict
-        ((Set.univ : Set Vec3) ×ˢ Ioi (0 : ℝ))) := by
-    rw [hMeasure]
-    exact hLeftCompInt i j
+        ((Set.univ : Set Vec3) ×ˢ Ioi (0 : ℝ))) :=
+    hMeasure.symm ▸ hLeftCompInt i j
   have hCrossCompIntOn (i j : Fin 3) : Integrable
       (fun z : Vec3 × ℝ =>
         u (z.1, z.2) i * spatialPartial
           (fun y : ParabolicPoint => u y i) j z * qj j z.1 * η z.2)
       ((volume : Measure (Vec3 × ℝ)).restrict
-        ((Set.univ : Set Vec3) ×ˢ Ioi (0 : ℝ))) := by
-    rw [hMeasure]
-    exact hCrossCompInt i j
+        ((Set.univ : Set Vec3) ×ˢ Ioi (0 : ℝ))) :=
+    hMeasure.symm ▸ hCrossCompInt i j
   have hLhsExpand :
       (∫ z in S,
         (vec3EuclideanNorm (u (z.1, z.2))) ^ (2 : ℕ) *

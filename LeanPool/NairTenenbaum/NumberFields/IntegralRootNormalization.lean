@@ -30,9 +30,9 @@ theorem rootCount_le_integralNormalization {Q : ℤ[X]} (hdeg : 1 ≤ Q.natDegre
   have hc : (Q.leadingCoeff : ZMod p) ≠ 0 := by
     simpa only [ne_eq, ZMod.intCast_zmod_eq_zero_iff_dvd, Int.natCast_dvd] using hgood
   let f : ResidueRoots Q p → ResidueRoots Q.integralNormalization p := fun a =>
-    ⟨(Q.leadingCoeff : ZMod p) * a.1, by
-      have H := integralNormalization_eval₂_leadingCoeff_mul hdeg (Int.castRingHom (ZMod p)) a.1
-      exact H.trans (by rw [a.2, mul_zero])⟩
+    ⟨(Q.leadingCoeff : ZMod p) * a.val, by
+      have H := integralNormalization_eval₂_leadingCoeff_mul hdeg (Int.castRingHom (ZMod p)) a.val
+      exact H.trans (by rw [a.property, mul_zero])⟩
   apply Nat.card_le_card_of_injective f
   intro a b h
   apply Subtype.ext

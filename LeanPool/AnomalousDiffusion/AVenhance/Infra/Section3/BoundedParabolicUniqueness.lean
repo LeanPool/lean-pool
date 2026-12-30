@@ -336,18 +336,11 @@ theorem BoundedParabolicUniqueness.boundedParabolic_le_zero {κ D M t₀ : ℝ} 
           _ ≤ ε * R ^ 2 := mul_le_mul_of_nonneg_left hRsq hε.le
           _ ≤ ε * (1 + R ^ 2) :=
             mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) hε.le
-      have hq : 0 < Moverε + A * (t - s) + 2 := by
-        have htime : 0 < t - s := sub_pos.mpr hs_lt_t
-        dsimp [Moverε]
-        positivity
       let q := Moverε + A * (t - s) + 2
       let T := s + q / A
       have hq_gt_time : A * (t - s) < q := by
         dsimp [q]
-        have htime : 0 ≤ A * (t - s) :=
-          mul_nonneg hA.le (sub_nonneg.mpr hs_lt_t.le)
-        have hMdiv : 0 ≤ M / ε := div_nonneg hM hε.le
-        linarith
+        linarith only [hMoverε]
       have ht_lt_T : t < T := by
         have hmul : (t - s) * A < q := by simpa only [mul_comm] using hq_gt_time
         have hquot : t - s < q / A := (lt_div_iff₀ hA).2 hmul

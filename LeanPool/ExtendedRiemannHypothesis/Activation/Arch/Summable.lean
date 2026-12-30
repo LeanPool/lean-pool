@@ -78,7 +78,7 @@ private theorem hasSum_weighted (v : MulRingNorm R) (a : X → ℝ)
   have rwgt (d : X →₀ ℕ) :
       radiusWeight (radius ∘ a) d = exp (∑ x, d x * a x) := by
     rw [radiusWeight, Finsupp.prod_fintype _ _ (fun _ => pow_zero _), exp_sum]
-    simp_rw [exp_nat_mul]
+    simp_rw [exp_natCast_mul]
     rfl
   simp_rw [l1_apply, rwgt]
   refine hasSum_sum_of_ne_finset_zero fun d hd => ?_
@@ -99,7 +99,7 @@ theorem summable_weighted (v : MulRingNorm R) (a : X → ℝ) (b : I → ℝ)
         exp (∑ x, d x * a x) * damp k := by
     unfold damp
     rw [neg_sub, sub_eq_add_neg, exp_add, ← Finset.sum_neg_distrib]
-    simp_rw [exp_sum, ← mul_neg, exp_nat_mul]
+    simp_rw [exp_sum, ← mul_neg, exp_natCast_mul]
   simp only [Function.comp_def, Equiv.prodComm_apply, Prod.snd_swap, Prod.fst_swap,
     expr, ← mul_assoc]
   let n := l1 v (radius ∘ a)

@@ -218,10 +218,10 @@ theorem stronglyMeasurable_polarQuadVarIncrement {a b : ℝ} (hab : a ≤ b) :
       (polarQuadVarIncrement W ℱ hℱ H₁ H₂ hm₁ hm₂ hp₁ hp₂ hq₁ hq₂ a b) := by
   have hM₁ := martingale_rightCont_stochasticIntegralBrownian W ℱ hℱ H₁ hm₁ hp₁ hq₁
   have hM₂ := martingale_rightCont_stochasticIntegralBrownian W ℱ hℱ H₂ hm₂ hp₂ hq₂
-  have h1b := hM₁.1 b
-  have h1a := (hM₁.1 a).mono (ℱ.rightCont.mono hab)
-  have h2b := hM₂.1 b
-  have h2a := (hM₂.1 a).mono (ℱ.rightCont.mono hab)
+  have h1b := hM₁.stronglyAdapted b
+  have h1a := (hM₁.stronglyAdapted a).mono (ℱ.rightCont.mono hab)
+  have h2b := hM₂.stronglyAdapted b
+  have h2a := (hM₂.stronglyAdapted a).mono (ℱ.rightCont.mono hab)
   have hcb : @MeasureTheory.StronglyMeasurable Ω ℝ _ (ℱ.rightCont b)
       (fun ω => ∫ u in Set.Icc (0 : ℝ) b, H₁ ω u * H₂ ω u ∂volume) :=
     (((hp₁.mul hp₂).stronglyMeasurable_setIntegral measurableSet_Icc

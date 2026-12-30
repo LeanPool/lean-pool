@@ -58,7 +58,7 @@ theorem swapRule_self {t : ℝ} {z : Fin d → ℤ} (h : ¬ RingAt ν z t) : Swa
 omit [Fact (0 < β)] in
 /-- A ringing edge `{z, w}` makes `z` jump to `w`. -/
 theorem swapRule_of_edge (hν : Good ν) {t : ℝ} {z w : Fin d → ℤ} (e : Edge d)
-    (he : e.1 = s(z, w)) (hr : Rings ν e t) : SwapRule ν t z w := by
+    (he : e.val = s(z, w)) (hr : Rings ν e t) : SwapRule ν t z w := by
   refine ⟨fun f _ hf => ?_, fun hn => ?_⟩
   · rw [edge_unique hν hf hr]; exact he
   · exact absurd ⟨e, by unfold Edge.Mem; rw [he]; exact Sym2.mem_mk_left _ _, hr⟩ hn

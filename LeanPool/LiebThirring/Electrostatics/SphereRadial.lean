@@ -28,7 +28,7 @@ theorem lintegral_norm (g : ℝ → ℝ≥0∞) (hg : Measurable g) :
     ∫⁻ x : Position, g ‖x‖ = ENNReal.ofReal (4 * Real.pi) *
       ∫⁻ r in Ioi (0 : ℝ), ENNReal.ofReal (r ^ 2) * g r := by
   calc
-    _ = ∫⁻ x : ({(0 : Position)}ᶜ : Set Position), g ‖x.1‖
+    _ = ∫⁻ x : ({(0 : Position)}ᶜ : Set Position), g ‖x.val‖
         ∂((volume : Measure Position).comap Subtype.val) := by
       rw [lintegral_subtype_comap (measurableSet_singleton _).compl (fun x : Position => g ‖x‖),
         restrict_compl_singleton]
@@ -39,7 +39,7 @@ theorem lintegral_norm (g : ℝ → ℝ≥0∞) (hg : Measurable g) :
           (Homeomorph.measurableEmbedding _) (g ∘ Subtype.val ∘ Prod.snd)
     _ = _ := by
       rw [lintegral_prod (fun x : sphere (0 : Position) 1 × Ioi (0 : ℝ) => g x.2)
-        (hg.comp (measurable_subtype_coe.comp measurable_snd)).aemeasurable]
+        (hg.comp (measurable_subtypeVal.comp measurable_snd)).aemeasurable]
       simp only [lintegral_const]
       rw [sphere_area, mul_comm]
       congr 1
@@ -47,7 +47,7 @@ theorem lintegral_norm (g : ℝ → ℝ≥0∞) (hg : Measurable g) :
         Measure.volumeIoiPow]
       rw [lintegral_withDensity_eq_lintegral_mul _ (by fun_prop)
         (show Measurable (fun r : Ioi (0 : ℝ) => g r) from
-          hg.comp measurable_subtype_coe)]
+          hg.comp measurable_subtypeVal)]
       simp only [Pi.mul_apply]
       rw [lintegral_subtype_comap measurableSet_Ioi (fun r : ℝ => ENNReal.ofReal (r ^ 2) * g r)]
 

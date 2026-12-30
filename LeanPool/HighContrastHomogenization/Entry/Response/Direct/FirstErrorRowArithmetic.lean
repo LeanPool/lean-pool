@@ -560,16 +560,13 @@ theorem abs_integral_avsum_weighted_energy_le {α : Type*} [MeasurableSpace α]
     (hJval : ∀ w ∈ triadicIndexBox d n, (∫ a, J w a ∂P) = cJ)
     (hDval : (∫ a, (((triadicIndexBox d n).card : ℝ))⁻¹ *
       ∑ w ∈ triadicIndexBox d n, D w a ∂P) = τ) :
-    |∫ a, (((triadicIndexBox d n).card : ℝ))⁻¹ *
-        ∑ w ∈ triadicIndexBox d n, c w * E w a ∂P|
+    |∫ a, (((triadicIndexBox d n).card : ℝ))⁻¹ * ∑ w ∈ triadicIndexBox d n, c w * E w a ∂P|
       ≤ τ + 2 * Real.sqrt (τ * cJ) := by
-  have hcard : ((triadicIndexBox d n).card : ℝ) = ((3 : ℝ) ^ n) ^ d :=
-    card_triadicIndexBox n
+  have hcard : ((triadicIndexBox d n).card : ℝ) = ((3 : ℝ) ^ n) ^ d := card_triadicIndexBox n
   have hZcard_pos : (0 : ℝ) < ((triadicIndexBox d n).card : ℝ) := by
     rw [hcard]
     positivity
-  have hNnonneg : 0 ≤ (((triadicIndexBox d n).card : ℝ))⁻¹ :=
-    inv_nonneg.mpr hZcard_pos.le
+  have hNnonneg : 0 ≤ (((triadicIndexBox d n).card : ℝ))⁻¹ := inv_nonneg.mpr hZcard_pos.le
   have hNcard : (((triadicIndexBox d n).card : ℝ))⁻¹ * ((triadicIndexBox d n).card : ℝ) = 1 :=
     inv_mul_cancel₀ (ne_of_gt hZcard_pos)
   have hFJint : Integrable (fun a => (((triadicIndexBox d n).card : ℝ))⁻¹ *
@@ -584,14 +581,11 @@ theorem abs_integral_avsum_weighted_energy_le {α : Type*} [MeasurableSpace α]
     simpa only [Real.norm_eq_abs] using hFEJint.abs
   have hFE_split : (∫ a, (((triadicIndexBox d n).card : ℝ))⁻¹ *
         ∑ w ∈ triadicIndexBox d n, c w * E w a ∂P)
-      = (∫ a, (((triadicIndexBox d n).card : ℝ))⁻¹ *
-          ∑ w ∈ triadicIndexBox d n, c w * J w a ∂P)
+      = (∫ a, (((triadicIndexBox d n).card : ℝ))⁻¹ * ∑ w ∈ triadicIndexBox d n, c w * J w a ∂P)
         + (∫ a, (((triadicIndexBox d n).card : ℝ))⁻¹ *
           ∑ w ∈ triadicIndexBox d n, c w * (E w a - J w a) ∂P) := by
-    have hpt : ∀ a, (((triadicIndexBox d n).card : ℝ))⁻¹ *
-          ∑ w ∈ triadicIndexBox d n, c w * E w a
-        = (((triadicIndexBox d n).card : ℝ))⁻¹ *
-            ∑ w ∈ triadicIndexBox d n, c w * J w a
+    have hpt : ∀ a, (((triadicIndexBox d n).card : ℝ))⁻¹ * ∑ w ∈ triadicIndexBox d n, c w * E w a
+        = (((triadicIndexBox d n).card : ℝ))⁻¹ * ∑ w ∈ triadicIndexBox d n, c w * J w a
           + (((triadicIndexBox d n).card : ℝ))⁻¹ *
             ∑ w ∈ triadicIndexBox d n, c w * (E w a - J w a) := by
       intro a
@@ -615,35 +609,28 @@ theorem abs_integral_avsum_weighted_energy_le {α : Type*} [MeasurableSpace α]
     rw [integral_const_mul, hDsum] at key
     exact key
   have hmain : ∀ ε : ℝ, 0 < ε →
-      |(∫ a, (((triadicIndexBox d n).card : ℝ))⁻¹ *
-        ∑ w ∈ triadicIndexBox d n, c w * E w a ∂P)|
+      |(∫ a, (((triadicIndexBox d n).card : ℝ))⁻¹ * ∑ w ∈ triadicIndexBox d n, c w * E w a ∂P)|
         ≤ τ + (ε * cJ + τ / ε) := by
     intro ε hε
-    have hinner : ∀ w ∈ triadicIndexBox d n,
-        (∫ a, (D w a + ε * J w a + D w a / ε) ∂P)
+    have hinner : ∀ w ∈ triadicIndexBox d n, (∫ a, (D w a + ε * J w a + D w a / ε) ∂P)
           = (∫ a, D w a ∂P) + ε * cJ + (∫ a, D w a ∂P) / ε := by
       intro w hw
       have hsplit : (∫ a, (D w a + ε * J w a + D w a / ε) ∂P)
           = (∫ a, (D w a + ε * J w a) ∂P) + (∫ a, D w a / ε ∂P) :=
-        integral_add
-          (show Integrable (fun a => D w a + ε * J w a) P from
+        integral_add (show Integrable (fun a => D w a + ε * J w a) P from
             (hDint w hw).add ((hJint w hw).const_mul ε))
           ((hDint w hw).div_const ε)
-      have hDJ : (∫ a, (D w a + ε * J w a) ∂P)
-          = (∫ a, D w a ∂P) + (∫ a, ε * J w a ∂P) :=
+      have hDJ : (∫ a, (D w a + ε * J w a) ∂P) = (∫ a, D w a ∂P) + (∫ a, ε * J w a ∂P) :=
         integral_add (hDint w hw) ((hJint w hw).const_mul ε)
-      rw [hsplit, hDJ, integral_const_mul, hJval w hw,
-        integral_div ε (fun a => D w a)]
-    have hsum_eval : (∑ w ∈ triadicIndexBox d n,
-          ((∫ a, D w a ∂P) + ε * cJ + (∫ a, D w a ∂P) / ε))
+      rw [hsplit, hDJ, integral_const_mul, hJval w hw, integral_div ε (fun a => D w a)]
+    have hsum_eval : (∑ w ∈ triadicIndexBox d n, ((∫ a, D w a ∂P) + ε * cJ + (∫ a, D w a ∂P) / ε))
         = (∑ w ∈ triadicIndexBox d n, (∫ a, D w a ∂P))
           + (((triadicIndexBox d n).card : ℝ) * (ε * cJ))
           + (∑ w ∈ triadicIndexBox d n, (∫ a, D w a ∂P)) / ε := by
       rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
       rw [Finset.sum_const, nsmul_eq_mul]
       rw [← Finset.sum_div]
-    have hsum_congr : (∑ w ∈ triadicIndexBox d n,
-          (∫ a, (D w a + ε * J w a + D w a / ε) ∂P))
+    have hsum_congr : (∑ w ∈ triadicIndexBox d n, (∫ a, (D w a + ε * J w a + D w a / ε) ∂P))
         = ∑ w ∈ triadicIndexBox d n,
             ((∫ a, D w a ∂P) + ε * cJ + (∫ a, D w a ∂P) / ε) :=
       Finset.sum_congr rfl (fun w hw => hinner w hw)

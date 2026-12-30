@@ -119,7 +119,7 @@ theorem total_batch_ne (t : Fam K X) {s : Finset (Fin n → X)}
   contrapose! hj
   rw [total_apply]
   refine Finset.sum_eq_zero fun v _ => ?_
-  obtain ⟨i, hi⟩ := hj v.val v.2
+  obtain ⟨i, hi⟩ := hj v.val v.property
   dsimp only [batch,tpi,comap,tmul,view,basis]
   exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [ite_eq_right hi, zero_mul])
 

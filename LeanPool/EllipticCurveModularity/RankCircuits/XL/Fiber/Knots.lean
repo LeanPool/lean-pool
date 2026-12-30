@@ -51,7 +51,7 @@ variable {A : Page q} {x : A.Point}
 /-- Inertia at a line puts the point stabilizer over a large subgroup. -/
 lemma Clear.post (c : x.Clear) {h : Reel q} (i : x.On (whirl h))
     {a : Reel q} (z : ℤ_[q])
-    (e : Kq.res q A.n a.1 = Kq.res q A.n (h.1 * upper z * h.1⁻¹)) :
+    (e : Kq.res q A.n a.val = Kq.res q A.n (h.val * upper z * h.val⁻¹)) :
     Sends (helm a) x.R x.R := by
   refine c.by_power (helm_harbor a) (A.staysF _ (helm_mem a)) le_rfl i
     one_ne_zero (k := 1) ?_
@@ -65,14 +65,14 @@ lemma Clear.post (c : x.Clear) {h : Reel q} (i : x.On (whirl h))
 
 lemma Knot.post (k : x.Knot) (g : Reel q) (t : ℤ_[q]) :
     Sends (helm (g * Reel.upper t * g⁻¹)) x.R x.R := by
-  obtain ⟨h,i,j⟩ := k.seen g.1
+  obtain ⟨h,i,j⟩ := k.seen g.val
   obtain ⟨z,e⟩ := exists_upper_conj (Reel.det (g⁻¹*h)) (line_eq.mp j) t
   refine k.clear.post i z ?_
-  change Kq.res q A.n (g.1 * upper t * g.1⁻¹) = _
-  change Kq.res q A.n (upper t * (g.1⁻¹ * h.1)) =
-    Kq.res q A.n (g.1⁻¹ * h.1 * upper z) at e
-  rw [← mul_right_inj (a := Kq.res q A.n g.1⁻¹),
-    ← mul_left_inj (a := Kq.res q A.n h.1)]
+  change Kq.res q A.n (g.val * upper t * g.val⁻¹) = _
+  change Kq.res q A.n (upper t * (g.val⁻¹ * h.val)) =
+    Kq.res q A.n (g.val⁻¹ * h.val * upper z) at e
+  rw [← mul_right_inj (a := Kq.res q A.n g.val⁻¹),
+    ← mul_left_inj (a := Kq.res q A.n h.val)]
   simpa only [← map_mul, mul_assoc,inv_mul_cancel_left,inv_mul_cancel,mul_one] using e
 
 lemma Knot.spin (k : x.Knot) (g : Reel q) :
@@ -97,7 +97,7 @@ lemma Knot.fixed {y : A.Point} (k : x.Knot)
   (Deck.inverse (helm_mem g) s).unique (Deck.inverse (helm_mem g) (k.spin g))
 
 lemma e₂_out (p : A.n ≠ 0) : e₂ ∉ line A.n (1 : Kq q) := by
-  have : Fact (1 < q.val ^ A.n) := ⟨one_lt_pow₀ q.2.one_lt p⟩
+  have : Fact (1 < q.val ^ A.n) := ⟨one_lt_pow₀ q.property.one_lt p⟩
   simp [line_one,e₂]
 
 variable {E : Page q} {y : E.Point}
@@ -145,7 +145,7 @@ lemma Clear.knot_of_all (c : x.Clear) (p : A.n ≠ 0)
   by_contra n
   have h := c.slim p n (on _)
   have j := h.on (on (whirl Reel.turn))
-  have t : act Reel.turn.1 e₁ ∈ line A.n (1 : Kq q) := line_eq_iff.mp j
+  have t : act Reel.turn.val e₁ ∈ line A.n (1 : Kq q) := line_eq_iff.mp j
   exact e₂_out p (by simpa [Reel.turn,act_e₁,e₂] using t)
 
 lemma Knot.back {r} (k : (E.land r).Knot) (h : A ≤ E) (p : A.n ≠ 0) :

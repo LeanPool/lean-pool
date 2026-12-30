@@ -41,8 +41,11 @@ private theorem eulerClosedForm_minor_eq_zero_of_kernel
     apply le_antisymm (Matrix.rank_le_card_width _)
     simpa only [card_eulerColumns] using hlo
   have hi : LinearIndependent F A.col := by
-    rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank,
-      ← Matrix.rank_eq_finrank_span_cols, hr]
+    rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank]
+    calc
+      Fintype.card (EulerColumns k) = A.rank := hr.symm
+      _ = finrank F (Submodule.span F (Set.range A.col)) :=
+        (Matrix.finrank_span_range_col A).symm
   let T := (bivariateCoefficients F).comp (eulerClosedFormOperator k f)
   have hsum : ∑ i, (eulerPairBasis F k).repr u i • A.col i = 0 := by
     have hh := congrArg T ((eulerPairBasis F k).sum_repr u)
@@ -56,7 +59,7 @@ private theorem eulerClosedForm_minor_eq_zero_of_kernel
   apply hu
   apply (eulerPairBasis F k).repr.injective
   ext i
-  simpa only [map_zero, Finsupp.zero_apply] using hz i
+  simpa only [map_zero, zero_apply] using hz i
 
 end
 end CCDN

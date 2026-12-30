@@ -155,21 +155,21 @@ private theorem continuous_eval_pair :
     Continuous fun q : ShellField d × Vec d => q.1 q.2 := by
   have _ : ContinuousEval C(Vec d, Mat d) (Vec d) (Mat d) := inferInstance
   exact ContinuousEval.continuous_eval.comp
-    (((continuous_subtype_val.comp continuous_fst).fst).prodMk continuous_snd)
+    (((continuous_subtypeVal.comp continuous_fst).fst).prodMk continuous_snd)
 
 private theorem continuous_eval_pair_deriv :
     Continuous fun q : ShellField d × Vec d => ShellField.deriv q.1 q.2 := by
   have _ : ContinuousEval C(Vec d, Vec d →L[ℝ] Mat d) (Vec d)
       (Vec d →L[ℝ] Mat d) := inferInstance
   exact ContinuousEval.continuous_eval.comp
-    (((continuous_subtype_val.comp continuous_fst).snd.fst).prodMk continuous_snd)
+    (((continuous_subtypeVal.comp continuous_fst).snd.fst).prodMk continuous_snd)
 
 private theorem continuous_eval_pair_secondDeriv :
     Continuous fun q : ShellField d × Vec d => ShellField.secondDeriv q.1 q.2 := by
   have _ : ContinuousEval C(Vec d, Vec d →L[ℝ] (Vec d →L[ℝ] Mat d)) (Vec d)
       (Vec d →L[ℝ] (Vec d →L[ℝ] Mat d)) := inferInstance
   exact ContinuousEval.continuous_eval.comp
-    (((continuous_subtype_val.comp continuous_fst).snd.snd).prodMk continuous_snd)
+    (((continuous_subtypeVal.comp continuous_fst).snd.snd).prodMk continuous_snd)
 
 private theorem continuous_coord_pair (i : ℤ) :
     Continuous fun p : ShellSeq d × Vec d => ((p.1 i, p.2) : ShellField d × Vec d) :=
@@ -204,19 +204,19 @@ private theorem continuous_uncurry_secondDeriv (s : Finset ℤ) :
 
 private theorem continuous_sum_value (s : Finset ℤ) :
     Continuous fun omega : ShellSeq d =>
-      ((ShellField.sum s omega).1.1 : C(Vec d, Mat d)) := by
+      ((ShellField.sum s omega).val.1 : C(Vec d, Mat d)) := by
   refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
   exact continuous_uncurry_value s
 
 private theorem continuous_sum_deriv (s : Finset ℤ) :
     Continuous fun omega : ShellSeq d =>
-      ((ShellField.sum s omega).1.2.1 : C(Vec d, Vec d →L[ℝ] Mat d)) := by
+      ((ShellField.sum s omega).val.2.1 : C(Vec d, Vec d →L[ℝ] Mat d)) := by
   refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
   exact continuous_uncurry_deriv s
 
 private theorem continuous_sum_secondDeriv (s : Finset ℤ) :
     Continuous fun omega : ShellSeq d =>
-      ((ShellField.sum s omega).1.2.2 :
+      ((ShellField.sum s omega).val.2.2 :
         C(Vec d, Vec d →L[ℝ] (Vec d →L[ℝ] Mat d))) := by
   refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
   exact continuous_uncurry_secondDeriv s
@@ -227,7 +227,7 @@ theorem continuous_shellFieldSum (s : Finset ℤ) :
   Continuous.subtype_mk
     ((continuous_sum_value s).prodMk
       ((continuous_sum_deriv s).prodMk (continuous_sum_secondDeriv s)))
-    fun omega => (ShellField.sum s omega).2
+    fun omega => (ShellField.sum s omega).property
 
 /-- Finite shell-field sums are measurable in the shell sequence. -/
 theorem measurable_shellFieldSum (s : Finset ℤ) :
@@ -241,8 +241,8 @@ theorem measurable_shellIncrement (n L : ℤ) :
 
 /-- The literal stream increment is measurable on the cutoff sample carrier. -/
 theorem measurable_shellIncrement_cutoffSample (n L : ℤ) :
-    Measurable fun omega : CutoffSample d => shellIncrement omega.1 n L :=
-  (measurable_shellIncrement n L).comp measurable_subtype_coe
+    Measurable fun omega : CutoffSample d => shellIncrement omega.val n L :=
+  (measurable_shellIncrement n L).comp measurable_subtypeVal
 
 /-! ## The single-shell-field cube gauge -/
 
@@ -320,7 +320,7 @@ theorem cubeOscGauge_sum_le {ι : Type*} (Q : TriadicCube d) (s : Finset ι)
 with an increment base `n` that need not be the cube scale `j = Q.scale`.  This
 is the gauge of `e.good.local.events` (ABK26). -/
 def incrementOscGauge₂ (Q : TriadicCube d) (n L : ℤ) : CutoffSample d → ℝ :=
-  fun omega => cubeOscGauge Q (shellIncrement omega.1 n L)
+  fun omega => cubeOscGauge Q (shellIncrement omega.val n L)
 
 theorem incrementOscGauge₂_nonneg (Q : TriadicCube d) (n L : ℤ)
     (omega : CutoffSample d) : 0 ≤ incrementOscGauge₂ Q n L omega :=
@@ -337,7 +337,7 @@ theorem incrementOscGauge₂_le_sum_shellOscGauge (Q : TriadicCube d) (n L : ℤ
     (omega : CutoffSample d) :
     incrementOscGauge₂ Q n L omega ≤
       ∑ k ∈ Finset.Ioc n L, shellOscGauge Q k omega :=
-  cubeOscGauge_sum_le Q (Finset.Ioc n L) omega.1
+  cubeOscGauge_sum_le Q (Finset.Ioc n L) omega.val
 
 /-! ## The two-index unit-cube bridge -/
 
@@ -351,7 +351,7 @@ def cubeUnitCube (Q : TriadicCube d) (h : ShellField d) :
 
 @[simp]
 theorem cubeUnitCube_value (Q : TriadicCube d) (h : ShellField d) (y : Vec d) :
-    (cubeUnitCube Q h).toLInfSkewMatrixFieldOn.1.1 y =
+    (cubeUnitCube Q h).toLInfSkewMatrixFieldOn.val.val y =
       h (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) :=
   rfl
 
@@ -396,13 +396,13 @@ theorem gradientW1Infinity_cubeUnitCube_le (Q : TriadicCube d) (h : ShellField d
 /-- The two-index rescaled literal increment. -/
 def incrementUnitCube₂ (Q : TriadicCube d) (n L : ℤ) (omega : CutoffSample d) :
     UnitCubeSkewW2Infinity d :=
-  cubeUnitCube Q (shellIncrement omega.1 n L)
+  cubeUnitCube Q (shellIncrement omega.val n L)
 
 /-- The two-index rescaled increment has the manuscript's values
 `(k_L - k_n)(z + 3^j y)`. -/
 theorem incrementUnitCube₂_value (Q : TriadicCube d) {n L : ℤ} (hnL : n ≤ L)
     (omega : CutoffSample d) (y : Vec d) :
-    (incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.1.1 y =
+    (incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.val.val y =
       cutoff L omega (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) -
         cutoff n omega (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) := by
   rw [incrementUnitCube₂, cubeUnitCube_value]

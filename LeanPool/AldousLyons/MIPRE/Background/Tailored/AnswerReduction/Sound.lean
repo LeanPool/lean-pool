@@ -311,8 +311,8 @@ theorem valStar_presented_ar_le (hB : ∀ u, len t j d L u ≤ B) :
       have h := (accepts_iff t ht j d L _ sel hLM _ u v a b).1 hab
       have ha : a.length ≤ B := h.1 ▸ hB u.1
       have hb : b.length ≤ B := h.2.1 ▸ hB v.1
-      have e1 : (decB B a).1 = a := by simp [decB, ha]
-      have e2 : (decB B b).1 = b := by simp [decB, hb]
+      have e1 : (decB B a).val = a := by simp [decB, ha]
+      have e2 : (decB B b).val = b := by simp [decB, hb]
       unfold arDt
       rw [e1, e2]
       exact decide_eq_true hab

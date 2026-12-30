@@ -117,20 +117,13 @@ theorem PartialOdometerHalfTurnFormulas (h : PartialOdometer) :
         simpa [sub_eq_add_neg, add_assoc, add_comm, add_left_comm] using hz1
       · apply (membership _).mpr
         simpa [sub_eq_add_neg, add_assoc, add_comm, add_left_comm] using hz0
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro x
-    exact membership x
-  · intro x hx
-    exact valueFormula x hx
-  · exact squaresImage
-  · rw [squaresImage]
-    apply Finset.card_image_of_injective
+  have injectiveMap : Function.Injective (fun x : GaussianInt => -x - 1 - ⟨0, 1⟩) := by
     intro x y hxy
     simpa using sub_left_injective hxy
+  refine ⟨membership, valueFormula, squaresImage, ?_, ?_, ?_, ?_⟩
   · rw [squaresImage]
-    have injectiveMap : Function.Injective (fun x : GaussianInt => -x - 1 - ⟨0, 1⟩) := by
-      intro x y hxy
-      simpa using sub_left_injective hxy
+    exact Finset.card_image_of_injective _ injectiveMap
+  · rw [squaresImage]
     rw [Finset.sum_image]
     · rw [← Finset.sum_neg_distrib]
       apply Finset.sum_congr rfl
@@ -156,9 +149,6 @@ theorem PartialOdometerHalfTurnFormulas (h : PartialOdometer) :
       simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm]
     · exact injectiveMap.injOn
   · rw [squaresImage]
-    have injectiveMap : Function.Injective (fun x : GaussianInt => -x - 1 - ⟨0, 1⟩) := by
-      intro x y hxy
-      simpa using sub_left_injective hxy
     rw [Finset.sum_image]
     · rw [← Finset.sum_neg_distrib]
       apply Finset.sum_congr rfl

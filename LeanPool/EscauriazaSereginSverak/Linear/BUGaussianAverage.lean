@@ -992,8 +992,7 @@ private theorem gaussian_average_cutoff_carleman_stage
     (u : ParabolicPoint → Vec3) (Du : ParabolicPoint → Fin 3 → Vec3)
     (D2u : ParabolicPoint → Fin 3 → Fin 3 → Vec3)
     (Dtu : ParabolicPoint → Vec3)
-    (hweak₀ : HasSpaceTimeWeakDerivs (vec3Ball 0 ρ)
-      (Ioo 0 (2 - 1 / 6)) u Du D2u Dtu)
+    (hweak₀ : HasSpaceTimeWeakDerivs (vec3Ball 0 ρ) (Ioo 0 (2 - 1 / 6)) u Du D2u Dtu)
     (hweakShift : HasSpaceTimeWeakDerivs (vec3Ball 0 ρ) (Ioo (1 / 6) 2)
       (buGaussianShiftedField (1 / 6) u)
       (buGaussianShiftedDw (1 / 6) Du)
@@ -1005,60 +1004,46 @@ private theorem gaussian_average_cutoff_carleman_stage
         ‖buGaussianShiftedD2w (1 / 6) D2u z‖ₑ ^ (2 : ℝ) +
         ‖buGaussianShiftedDtw (1 / 6) Dtu z‖ₑ ^ (2 : ℝ)) < ⊤)
     (support : GaussianAverageCutoffSupport ρ ε hρ u Du D2u Dtu) :
-    (Integrable (fun z => vec3EuclideanNorm
-        (buGaussianShiftedField (1 / 6) u z) ^ 2)
+    (Integrable (fun z => vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) ^ 2)
       (volume.restrict (spaceTimeSet (vec3Ball 0 ρ) (Ioo (1 / 6) 2))) ∧
-      Integrable (fun z => spatialGradientSq
-        (buGaussianShiftedField (1 / 6) u)
+      Integrable (fun z => spatialGradientSq (buGaussianShiftedField (1 / 6) u)
         (buGaussianShiftedDw (1 / 6) Du) z)
         (volume.restrict (spaceTimeSet (vec3Ball 0 ρ) (Ioo (1 / 6) 2)))) ∧
-    Integrable (fun z => vec3EuclideanNorm
-      (buGaussianShiftedField (1 / 6) u z) ^ 2)
+    Integrable (fun z => vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) ^ 2)
       (volume.restrict support.K) ∧
-    Integrable (fun z => spatialGradientSq
-      (buGaussianShiftedField (1 / 6) u)
+    Integrable (fun z => spatialGradientSq (buGaussianShiftedField (1 / 6) u)
       (buGaussianShiftedDw (1 / 6) Du) z) (volume.restrict support.K) ∧
     AEStronglyMeasurable (ucGaussianWeight a) (volume.restrict support.K) ∧
-    (∀ᵐ z ∂(volume.restrict support.K),
-      ‖ucGaussianWeight a z‖ ≤
+    (∀ᵐ z ∂(volume.restrict support.K), ‖ucGaussianWeight a z‖ ≤
         ((1 / 6 : ℝ) * Real.exp (-(1 / 3 : ℝ))) ^ (-2 * a)) ∧
-    Integrable (fun z => ucGaussianWeight a z *
-      (a / z.2 * vec3EuclideanNorm
+    Integrable (fun z => ucGaussianWeight a z * (a / z.2 * vec3EuclideanNorm
         (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
         spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
           (buGaussianShiftedCutoffDw ρ hρ ε u Du) z))
       (volume.restrict support.K) ∧
-    Integrable (fun z => ucGaussianWeight a z *
-      vec3EuclideanNorm (ucWeakHeatVector
+    Integrable (fun z => ucGaussianWeight a z * vec3EuclideanNorm (ucWeakHeatVector
         (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
         (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2)
       (volume.restrict support.K) ∧
-    Real.exp (-(3 / 2 : ℝ)) *
-      (∫ z in spaceTimeSet (Metric.ball 0 1) (Ioo (1 / 2) 1),
+    Real.exp (-(3 / 2 : ℝ)) * (∫ z in spaceTimeSet (Metric.ball 0 1) (Ioo (1 / 2) 1),
         vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) ^ 2) ≤
-      ∫ z in support.K, ucGaussianWeight a z *
-        (a / z.2 * vec3EuclideanNorm
+      ∫ z in support.K, ucGaussianWeight a z * (a / z.2 * vec3EuclideanNorm
           (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
           spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
             (buGaussianShiftedCutoffDw ρ hρ ε u Du) z) ∧
-    (∫ z in support.K, ucGaussianWeight a z *
-        (a / z.2 * vec3EuclideanNorm
+    (∫ z in support.K, ucGaussianWeight a z * (a / z.2 * vec3EuclideanNorm
           (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
           spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
             (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) ≤
-      c₀ * (∫ z in support.K, ucGaussianWeight a z *
-        vec3EuclideanNorm (ucWeakHeatVector
+      c₀ * (∫ z in support.K, ucGaussianWeight a z * vec3EuclideanNorm (ucWeakHeatVector
           (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
           (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2) ∧
-    0 ≤ᵐ[volume.restrict support.K] (fun z => ucGaussianWeight a z *
-      (a / z.2 * vec3EuclideanNorm
+    0 ≤ᵐ[volume.restrict support.K] (fun z => ucGaussianWeight a z * (a / z.2 * vec3EuclideanNorm
         (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
         spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
           (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) := by
-  let S₁ : Set ParabolicPoint :=
-    spaceTimeSet (vec3Ball 0 ρ) (Ioo (1 / 6) 2)
-  let Q₀ : Set ParabolicPoint :=
-    spaceTimeSet (Metric.ball 0 1) (Ioo (1 / 2) 1)
+  let S₁ : Set ParabolicPoint := spaceTimeSet (vec3Ball 0 ρ) (Ioo (1 / 6) 2)
+  let Q₀ : Set ParabolicPoint := spaceTimeSet (Metric.ball 0 1) (Ioo (1 / 2) 1)
   let U₀ : Set ParabolicPoint := spaceTimeSet univ (Ioo 0 2)
   let v := buGaussianShiftedField (1 / 6) u
   let Dv := buGaussianShiftedDw (1 / 6) Du
@@ -1080,12 +1065,10 @@ private theorem gaussian_average_cutoff_carleman_stage
     hsrcEnergy.1.mono_measure (Measure.restrict_mono hQsubS₁ le_rfl)
   have hsrcMassK : Integrable Vsrc (volume.restrict support.K) :=
     hsrcEnergy.1.mono_measure (Measure.restrict_mono support.hKsubS₁ le_rfl)
-  have hsrcGradK : Integrable (spatialGradientSq v Dv)
-      (volume.restrict support.K) :=
+  have hsrcGradK : Integrable (spatialGradientSq v Dv) (volume.restrict support.K) :=
     hsrcEnergy.2.mono_measure (Measure.restrict_mono support.hKsubS₁ le_rfl)
   have hWmeas : AEStronglyMeasurable W (volume.restrict support.K) :=
-    (ucGaussianWeight_measurable a).aestronglyMeasurable.mono_measure
-      Measure.restrict_le_self
+    (ucGaussianWeight_measurable a).aestronglyMeasurable.mono_measure Measure.restrict_le_self
   have hWbound : ∀ᵐ z ∂(volume.restrict support.K), ‖W z‖ ≤ Wmax := by
     filter_upwards [ae_restrict_mem support.hKmeas] with z hz
     have hzS := support.hKsubS₁ hz
@@ -1093,8 +1076,7 @@ private theorem gaussian_average_cutoff_carleman_stage
     have hshi : z.2 ≤ 2 := hzS.2.2.le
     have hspos : 0 < z.2 := by linarith only [hslo]
     rw [Real.norm_eq_abs, abs_of_nonneg (ucGaussianWeight_nonneg a hspos)]
-    exact ucGaussianWeight_le_after (by norm_num) (by linarith only [ha])
-      hslo hshi
+    exact ucGaussianWeight_le_after (by norm_num) (by linarith only [ha]) hslo hshi
   have hcutEnergy := bu_memLp_quadratic_energy_integrable support.K cut cutDw
     (support.hmemCut.mono_measure Measure.restrict_le_self)
     (support.hmemDwCut.mono_measure Measure.restrict_le_self)
@@ -1105,15 +1087,13 @@ private theorem gaussian_average_cutoff_carleman_stage
       (volume.restrict support.K) := hcutEnergy.1.bdd_mul hWmeas hWbound
   have hWcarGrad : Integrable (fun z => W z * spatialGradientSq cut cutDw z)
       (volume.restrict support.K) := hcutEnergy.2.bdd_mul hWmeas hWbound
-  have hWheat : Integrable (fun z => W z *
-      vec3EuclideanNorm (ucWeakHeatVector cutD2 cutDt z) ^ 2)
+  have hWheat : Integrable (fun z => W z * vec3EuclideanNorm (ucWeakHeatVector cutD2 cutDt z) ^ 2)
       (volume.restrict support.K) := hcutHeat.bdd_mul hWmeas hWbound
   have hcoefMeas : AEStronglyMeasurable (fun z : ParabolicPoint => a / z.2)
       (volume.restrict support.K) :=
     (measurable_const.div measurable_snd).aestronglyMeasurable.mono_measure
       Measure.restrict_le_self
-  have hcoefBound : ∀ᵐ z ∂(volume.restrict support.K),
-      ‖a / z.2‖ ≤ 6 * a := by
+  have hcoefBound : ∀ᵐ z ∂(volume.restrict support.K), ‖a / z.2‖ ≤ 6 * a := by
     filter_upwards [ae_restrict_mem support.hKmeas] with z hz
     have hzS := support.hKsubS₁ hz
     have hslo : (1 / 6 : ℝ) ≤ z.2 := hzS.2.1.le
@@ -1137,12 +1117,10 @@ private theorem gaussian_average_cutoff_carleman_stage
     simpa [heatEnergy] using hWheat
   have hcarleman0 := buGaussian_shifted_cutoff_carleman hρ hε hweak₀ hL2Shift a
     (by linarith only [ha])
-  have hheatVector (z : ParabolicPoint) :
-      ucWeakHeatVector cutD2 cutDt z =
+  have hheatVector (z : ParabolicPoint) : ucWeakHeatVector cutD2 cutDt z =
         (fun i => cutDt z i + ∑ j : Fin 3, cutD2 z i j j) := by
     rfl
-  have hcarleman : (∫ z in U₀, carEnergy z) ≤
-      c₀ * ∫ z in U₀, heatEnergy z := by
+  have hcarleman : (∫ z in U₀, carEnergy z) ≤ c₀ * ∫ z in U₀, heatEnergy z := by
     simpa [U₀, hc₀value, ucGaussianWeight, carEnergy, heatEnergy, W, carMass, cut,
       cutDw, cutD2, cutDt, hheatVector] using hcarleman0
   have hU₀meas : MeasurableSet U₀ := by
@@ -1152,8 +1130,7 @@ private theorem gaussian_average_cutoff_carleman_stage
     filter_upwards [] with z
     intro _ hzK
     have hz := support.hcutZero z hzK
-    simp [carEnergy, carMass, cut, cutDw, spatialGradientSq,
-      hz.1, hz.2.1, vec3EuclideanNorm_zero]
+    simp [carEnergy, carMass, cut, cutDw, spatialGradientSq, hz.1, hz.2.1, vec3EuclideanNorm_zero]
   have hcarHeatZero : ∀ᵐ z ∂(volume : Measure ParabolicPoint),
       z ∈ U₀ → z ∉ support.K → heatEnergy z = 0 := by
     filter_upwards [] with z
@@ -1166,11 +1143,9 @@ private theorem gaussian_average_cutoff_carleman_stage
       funext i
       simp
     simp [heatEnergy, hheat, vec3EuclideanNorm_zero]
-  have hcarDensityPoint : ∀ z ∈ Q₀,
-      Real.exp (-(3 / 2 : ℝ)) * Vsrc z ≤ carEnergy z := by
+  have hcarDensityPoint : ∀ z ∈ Q₀, Real.exp (-(3 / 2 : ℝ)) * Vsrc z ≤ carEnergy z := by
     intro z hz
-    have hdensity := buGaussian_carleman_mass_density_lower
-      hρlarge ha.le hε hεle u z hz
+    have hdensity := buGaussian_carleman_mass_density_lower hρlarge ha.le hε hεle u z hz
     have hgrad : 0 ≤ spatialGradientSq cut cutDw z := by
       dsimp [spatialGradientSq]
       positivity
@@ -1495,32 +1470,8 @@ private theorem gaussian_average_weighted_operator_error_point
         (8 / ε) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) := by
     filter_upwards [hOpRestrict] with z hz
     exact hz
-  have hErrorPoint : ∀ᵐ z ∂(volume.restrict K),
-      ucGaussianWeight a z * vec3EuclideanNorm
-        (ucWeakHeatVector
-          (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
-          (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2 ≤
-      72 * (c₁ * scale) ^ 2 * (ucGaussianWeight a z *
-        (a / z.2 * vec3EuclideanNorm
-          (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
-          spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
-            (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) +
-      4 * ucGaussianWeight a z *
-        ((if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
-            vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
-          (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
-            3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
-              vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
-          18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-            (buGaussianShiftedField (1 / 6) u)
-            (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
-        (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
-            ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
-          32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2 +
-        (if ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
-            ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then
-          (8 / ε) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2) := by
-    filter_upwards [hOpBound, ae_restrict_mem hKmeas] with z hOp hzK
+  refine ⟨?_, ?_, fun z => ?_, fun z => ?_, fun z => ?_⟩
+  · filter_upwards [hOpBound, ae_restrict_mem hKmeas] with z hOp hzK
     have hzS := hKsub hzK
     have hspos : 0 < z.2 := by
       have hs := hzS.2.1
@@ -1565,106 +1516,22 @@ private theorem gaussian_average_weighted_operator_error_point
         (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z))
       hW hq hm hg hh (by
         simpa [Real.sqrt_sq (vec3EuclideanNorm_nonneg _)] using hOp)
-    have hpoint' : ucGaussianWeight a z * vec3EuclideanNorm
-        (ucWeakHeatVector
-          (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
-          (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2 ≤
-        72 * (c₁ * scale) ^ 2 * (ucGaussianWeight a z *
-          (a / z.2 * vec3EuclideanNorm
-            (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
-            spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
-              (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) +
-        4 * ucGaussianWeight a z *
-          ((if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
-              vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
-            (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
-              3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
-                vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
-            18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-              (buGaussianShiftedField (1 / 6) u)
-              (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
-          (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
-              ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
-            32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2 +
-          (if ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
-              ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then
-            (8 / ε) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2) := by
-      convert hpoint using 1; ring
-    change ucGaussianWeight a z * vec3EuclideanNorm
-      (ucWeakHeatVector (buGaussianShiftedCutoffD2w ρ hρ ε u Du D2u)
-        (buGaussianShiftedCutoffDtw ρ hρ ε u Dtu) z) ^ 2 ≤
-      72 * (c₁ * scale) ^ 2 * (ucGaussianWeight a z *
-        (a / z.2 * vec3EuclideanNorm
-          (buGaussianShiftedCutoffField ρ hρ ε u z) ^ 2 +
-          spatialGradientSq (buGaussianShiftedCutoffField ρ hρ ε u)
-            (buGaussianShiftedCutoffDw ρ hρ ε u Du) z)) +
-      4 * ucGaussianWeight a z *
-        ((if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
-            vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
-          (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
-            3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
-              vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
-          18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-            (buGaussianShiftedField (1 / 6) u)
-            (buGaussianShiftedDw (1 / 6) Du) z) else 0) ^ 2 +
-        (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
-            ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
-          32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2 +
-        (if ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
-            ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then
-          (8 / ε) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) ^ 2)
-    exact hpoint'
-  have hWeightNonneg : ∀ᵐ z ∂(volume.restrict K), 0 ≤ ucGaussianWeight a z := by
-    filter_upwards [ae_restrict_mem hKmeas] with z hz
+    convert hpoint using 1
+    ring
+  · filter_upwards [ae_restrict_mem hKmeas] with z hz
     have hzS := hKsub hz
     have hs : (1 / 6 : ℝ) < z.2 := hzS.2.1
     have hspos : 0 < z.2 := by linarith only [hs]
     exact ucGaussianWeight_nonneg a hspos
-  have hShellFormula (z : ParabolicPoint) :
-      (if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
-          vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
-        (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
-          3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
-            vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) +
-        18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-          (buGaussianShiftedField (1 / 6) u)
-          (buGaussianShiftedDw (1 / 6) Du) z) else 0) =
-      if 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
-          vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 then
-        (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
-          3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
-            Real.sqrt (vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) ^ 2) +
-        18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq
-          (buGaussianShiftedField (1 / 6) u)
-          (buGaussianShiftedDw (1 / 6) Du) z) else 0 := by
-    by_cases hz : 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
+  · by_cases hz : 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
         vec3EuclideanNorm z.1 ≤ 3 * ρ / 4 <;>
       simp [Real.sqrt_sq (vec3EuclideanNorm_nonneg _)]
-  have hLateFormula (z : ParabolicPoint) :
-      (if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
-          ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
-        32 * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) =
-      if 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
-          ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 then
-        32 * Real.sqrt (vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) ^ 2) else 0 := by
-    by_cases hz : 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
+  · by_cases hz : 3 / 2 ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
         ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 7 / 4 <;>
       simp [Real.sqrt_sq (vec3EuclideanNorm_nonneg _)]
-  have hInitialFormula (z : ParabolicPoint) :
-      (if ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
-          ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then
-        (8 / ε) * vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) else 0) =
-      if ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
-          ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε then
-        (8 / ε) * Real.sqrt
-          (vec3EuclideanNorm (buGaussianShiftedField (1 / 6) u z) ^ 2) else 0 := by
-    by_cases hz : ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
+  · by_cases hz : ε ≤ ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ∧
         ((buGaussianTimeShiftPoint (1 / 6)).symm z).2 ≤ 2 * ε <;>
       simp [Real.sqrt_sq (vec3EuclideanNorm_nonneg _)]
-  refine And.intro hErrorPoint ?_
-  refine And.intro hWeightNonneg ?_
-  refine And.intro hShellFormula ?_
-  exact And.intro hLateFormula hInitialFormula
 
 private theorem gaussian_average_prepare_cutoff_carleman
     {ρ δ scale : ℝ} (hρ : 0 < ρ) (hδ : 0 < δ) (hρlarge : 4 < ρ)
@@ -2157,29 +2024,23 @@ private theorem gaussian_average_integrated_tail_core_stage
   |> fun hBound => ⟨Icar, hIcarEq, hBound⟩
 
 /-- Gaussian decay of the normalized space-time averages in `lem:bu-gaussian`. -/
-theorem bu_gaussian_average_uniform (c₁ : ℝ) (hc₁ : 0 < c₁) :
-    ∃ γ : ℝ, 0 < γ ∧ γ < 1 / 12 ∧
+theorem bu_gaussian_average_uniform (c₁ : ℝ) (hc₁ : 0 < c₁) : ∃ γ : ℝ, 0 < γ ∧ γ < 1 / 12 ∧
       ∀ A : ℝ, 0 ≤ A → A ≤ 1 / (10 : ℝ) ^ 12 →
-      ∃ C : ℝ, 0 < C ∧
-        ∀ (w : ParabolicPoint → Vec3) (Dw : ParabolicPoint → Fin 3 → Vec3)
+      ∃ C : ℝ, 0 < C ∧ ∀ (w : ParabolicPoint → Vec3) (Dw : ParabolicPoint → Fin 3 → Vec3)
           (D2w : ParabolicPoint → Fin 3 → Fin 3 → Vec3) (Dtw : ParabolicPoint → Vec3),
-          ContinuousOn w (buHalfSpace ×ˢ Ico 0 1) →
-          (∀ x : Vec3, 0 < x 2 → w (x, 0) = 0) →
+          ContinuousOn w (buHalfSpace ×ˢ Ico 0 1) → (∀ x : Vec3, 0 < x 2 → w (x, 0) = 0) →
           HasSpaceTimeWeakDerivs buHalfSpace (Ioo 0 1) w Dw D2w Dtw →
           (∀ S : Set ParabolicPoint, S ⊆ buHalfCylinder → Bornology.IsBounded S →
-            (∫⁻ z in S, ‖Dw z‖ₑ ^ (2 : ℝ) + ‖D2w z‖ₑ ^ (2 : ℝ) +
-              ‖Dtw z‖ₑ ^ (2 : ℝ)) < ⊤) →
+            (∫⁻ z in S, ‖Dw z‖ₑ ^ (2 : ℝ) + ‖D2w z‖ₑ ^ (2 : ℝ) + ‖Dtw z‖ₑ ^ (2 : ℝ)) < ⊤) →
           (∀ᵐ z ∂(volume.restrict buHalfCylinder),
             vec3EuclideanNorm (fun i => Dtw z i + ∑ j, D2w z i j j) ≤
               c₁ * (Real.sqrt (spatialGradientSq w Dw z) + vec3EuclideanNorm (w z))) →
           (∀ z ∈ buHalfCylinder,
             vec3EuclideanNorm (w z) ≤ Real.exp (A * vec3EuclideanNorm z.1 ^ 2)) →
-          ∀ x : Vec3, 2 < x 2 → ∀ t : ℝ, 0 < t → t < γ →
-            t ^ (-(5 / 2 : ℝ)) *
+          ∀ x : Vec3, 2 < x 2 → ∀ t : ℝ, 0 < t → t < γ → t ^ (-(5 / 2 : ℝ)) *
                 ∫ z in spaceTimeSet (Metric.ball x (Real.sqrt (3 * t)))
                   (Ioo t (5 * t / 2)), vec3EuclideanNorm (w z) ^ 2 ≤
-              C * Real.exp (8 * max A (1 / (10 : ℝ) ^ 12 / 2) *
-                vec3EuclideanNorm x ^ 2) *
+              C * Real.exp (8 * max A (1 / (10 : ℝ) ^ 12 / 2) * vec3EuclideanNorm x ^ 2) *
                 Real.exp (-((1 / (10 : ℝ) ^ 6) * x 2 ^ 2) / (12 * t)) := by
   classical
   obtain ⟨hβ, hβsmall, hH, hβH⟩ := buGaussian_source_weight_parameters
@@ -2223,8 +2084,7 @@ theorem bu_gaussian_average_uniform (c₁ : ℝ) (hc₁ : 0 < c₁) :
   let r : ℝ := 1 / (16 * Real.sqrt a)
   let σ : ℝ := (1 / 6 : ℝ)
   have hγ12 : γ ≤ 1 / 12 := by linarith only [hγ24]
-  have hβH16 : buGaussianBeta / buGaussianH < 1 / 16 :=
-    lt_trans hβH (by norm_num)
+  have hβH16 : buGaussianBeta / buGaussianH < 1 / 16 := lt_trans hβH (by norm_num)
   rcases gaussian_average_parameter_geometry
       buGaussianBeta buGaussianH γ (x 2) t scale ρ a r hβ hH hβH16 hγβ hγ24
       hx₂ ht htγ rfl rfl rfl rfl with
@@ -2233,12 +2093,10 @@ theorem bu_gaussian_average_uniform (c₁ : ℝ) (hc₁ : 0 < c₁) :
   have hdataRaw := buGaussian_rescaled_data c₁ A hc₁ w Dw D2w Dtw
     hcont hzero hderiv hL2 hineq hgrowth x t γ hx₂ ht hγ12 htγ
   have hdataShift := buGaussian_shifted_rescaled_data c₁ A hc₁ hA
-    w Dw D2w Dtw hcont hzero hderiv hL2 hineq hgrowth
-    x t γ hx₂ ht hγ12 htγ
+    w Dw D2w Dtw hcont hzero hderiv hL2 hineq hgrowth x t γ hx₂ ht hγ12 htγ
   dsimp [scale, ρ, σ] at hdataRaw hdataShift
   rcases hdataRaw with ⟨hweakRaw, hL2Raw, hcontRaw, hzeroRaw, hineqRaw⟩
-  rcases hdataShift with
-    ⟨hweakShift, hL2Shift, hineqShift, hcontShift, hzeroShift, hgrowthShift⟩
+  rcases hdataShift with ⟨hweakShift, hL2Shift, hineqShift, hcontShift, hzeroShift, hgrowthShift⟩
   let B : Set Vec3 := vec3Ball 0 ρ
   let S₁ : Set ParabolicPoint := spaceTimeSet B (Ioo σ 2)
   let u := ucScaledField x scale w
@@ -2248,14 +2106,11 @@ theorem bu_gaussian_average_uniform (c₁ : ℝ) (hc₁ : 0 < c₁) :
   let v := buGaussianShiftedField σ u
   let Dv := buGaussianShiftedDw σ Du
   let Wmax : ℝ := ((1 / 6 : ℝ) * Real.exp (-(1 / 3 : ℝ))) ^ (-2 * a)
-  let δinit : ℝ := Real.exp (-2 * buGaussianBeta * ρ ^ 2) /
-    (256 * Wmax)
+  let δinit : ℝ := Real.exp (-2 * buGaussianBeta * ρ ^ 2) / (256 * Wmax)
   have hWmax : 0 < Wmax := by dsimp [Wmax]; positivity
   have hδinit : 0 < δinit := by dsimp [δinit]; positivity
-  rcases gaussian_average_prepare_cutoff_carleman
-      (ρ := ρ) (δ := δinit) (scale := scale)
-      (by linarith only [hρlarge]) hδinit hρlarge c₁ a c₀ ha
-      parameters.hc₀value u Du D2u Dtu
+  rcases gaussian_average_prepare_cutoff_carleman (ρ := ρ) (δ := δinit) (scale := scale)
+      (by linarith only [hρlarge]) hδinit hρlarge c₁ a c₀ ha parameters.hc₀value u Du D2u Dtu
       hcontRaw hzeroRaw hweakRaw hL2Raw hineqRaw hweakShift hL2Shift with
     ⟨hweak₀, hBfinite, ε, hε, hεle, htraceε, cutoffSupport, _⟩
   have hcarStage := gaussian_average_cutoff_carleman_stage
@@ -2277,10 +2132,8 @@ theorem bu_gaussian_average_uniform (c₁ : ℝ) (hc₁ : 0 < c₁) :
   let carEnergy := fun z => W z * (a / z.2 * carMass z + spatialGradientSq cut cutDw z)
   let heatEnergy := fun z => W z * vec3EuclideanNorm (ucWeakHeatVector cutD2 cutDt z) ^ 2
   rcases hcarStage with ⟨⟨hsrcMassS₁, hsrcGradS₁⟩, hsrcMassK, hsrcGradK,
-    hWmeas, hWbound, hcarEnergyInt, hcarHeatInt, hcarMassLower, hcarlemanK,
-    hcarEnergyNonneg⟩
-  have hsrcEnergy : Integrable (fun z => vec3EuclideanNorm (v z) ^ 2)
-      (volume.restrict S₁) ∧
+    hWmeas, hWbound, hcarEnergyInt, hcarHeatInt, hcarMassLower, hcarlemanK, hcarEnergyNonneg⟩
+  have hsrcEnergy : Integrable (fun z => vec3EuclideanNorm (v z) ^ 2) (volume.restrict S₁) ∧
       Integrable (spatialGradientSq v Dv) (volume.restrict S₁) :=
     ⟨hsrcMassS₁, hsrcGradS₁⟩
   let Shell : Set ParabolicPoint := {z | 13 * ρ / 20 ≤ vec3EuclideanNorm z.1 ∧
@@ -2299,16 +2152,14 @@ theorem bu_gaussian_average_uniform (c₁ : ℝ) (hc₁ : 0 < c₁) :
   let shellGrad := Shell.indicator (fun z => W z * Gsrc z)
   let lateMass := Late.indicator (fun z => W z * Vsrc z)
   let initialMass := Initial.indicator (fun z => W z * Vsrc z)
-  let ⟨hShellMeas, _, hLateMeas, hInitialMeas⟩ :=
-    gaussian_average_error_regions_measurable ρ σ ε
+  let ⟨hShellMeas, _, hLateMeas, hInitialMeas⟩ := gaussian_average_error_regions_measurable ρ σ ε
   have hWeightedSourceData := gaussian_average_weighted_source_error_data
     (ρ := ρ) (ε := ε) (δ := δinit) (a := a) (v := v) (Dv := Dv)
     (W := W) (Vsrc := Vsrc) (Gsrc := Gsrc) (shellMass := shellMass)
     (K := K) (S₁ := spaceTimeSet (vec3Ball 0 ρ) (Ioo (1 / 6) 2))
     (Shell := Shell) (Initial := Initial) (B := vec3Ball 0 ρ)
     rfl rfl rfl hρlarge ha hε hεle hKmeas hKsubS₁
-    ((vec3Ball_measurable 0 ρ).prod measurableSet_Ioo)
-    (by
+    ((vec3Ball_measurable 0 ρ).prod measurableSet_Ioo) (by
       intro z hz
       change z.1 ∈ vec3Ball 0 ρ ∧ z.2 ∈ Ioo (1 / 6) 2 at hz
       exact ⟨hz.2.1.le, hz.2.2⟩)
@@ -2323,15 +2174,11 @@ theorem bu_gaussian_average_uniform (c₁ : ℝ) (hc₁ : 0 < c₁) :
   have hRadialTail := buGaussian_radial_mass_tail_bound
     hρlarge haeq hA hAmax hAbar hscaleSqLe hweakShift hL2Shift hgrowthShift
   have hShellGrad := buGaussian_transition_shell_gradient_caccioppoli
-    hρlarge (by linarith only [ha] : 0 < a) hrpos hrsmall
-    (mul_nonneg hc₁.le hscalePos.le)
+    hρlarge (by linarith only [ha] : 0 < a) hrpos hrsmall (mul_nonneg hc₁.le hscalePos.le)
     hweakShift hcontShift hL2Shift hineqShift
-  rcases gaussian_average_weighted_operator_error_point
-      (by linarith only [hρlarge]) hε
-      (by nlinarith only [hεle]) hc₁.le hscalePos.le ha
-      u Du D2u Dtu hineqRaw hKsubS₁ hKmeas with
-    ⟨hErrorPoint, ⟨hWnonneg, ⟨hShellFormula,
-      ⟨hLateFormula, hInitialFormula⟩⟩⟩⟩
+  rcases gaussian_average_weighted_operator_error_point (by linarith only [hρlarge]) hε
+      (by nlinarith only [hεle]) hc₁.le hscalePos.le ha u Du D2u Dtu hineqRaw hKsubS₁ hKmeas with
+    ⟨hErrorPoint, ⟨hWnonneg, ⟨hShellFormula, ⟨hLateFormula, hInitialFormula⟩⟩⟩⟩
   let Tbound := Real.exp (8 * barA * vec3EuclideanNorm x ^ 2) *
     Real.exp (-2 * buGaussianBeta * ρ ^ 2)
   have hTboundNonneg : 0 ≤ Tbound := by dsimp [Tbound]; positivity
@@ -2346,20 +2193,17 @@ theorem bu_gaussian_average_uniform (c₁ : ℝ) (hc₁ : 0 < c₁) :
     hc₀.le parameters.hCGeq hc₁ htγ hγabsorb hcutG hcutS hk₀ hk₁ hCacc
     hρnonneg hanonneg hShellMeas hLateMeas hInitialMeas hWsrcMass hWsrcGrad
     hWsrcMassNonneg hWsrcGradNonneg hcarEnergyInt hcarHeatInt
-    hcarEnergyNonneg hErrorPoint hWnonneg
-    (by intro z; dsimp [Vsrc]; positivity)
+    hcarEnergyNonneg hErrorPoint hWnonneg (by intro z; dsimp [Vsrc]; positivity)
     (by intro z; dsimp [Gsrc, spatialGradientSq]; positivity)
     hShellFormula hLateFormula hInitialFormula hcarlemanK hBfinite hKmeas
     hKsubS₁ rfl hKsubS₁ hKlate
-    (hsrcEnergy.2.bdd_mul hWmeasS₁ hWboundS₁) hWmeasS₁ hWboundS₁ hShellGrad
-    (by rfl) hTboundNonneg
+    (hsrcEnergy.2.bdd_mul hWmeasS₁ hWboundS₁) hWmeasS₁ hWboundS₁ hShellGrad (by rfl) hTboundNonneg
     (by
       intro z _ hzLate
       simp only [Late, rawTime, σ, buGaussian_timeShift_point_symm_apply] at hzLate ⊢
       linarith only [hzLate.1]) hgrowthShift hInitialIntegral
     hInitialTraceIntegral
-    (by dsimp [δinit]; field_simp [ne_of_gt hε, hWmax.ne']) hε hWmax
-      hShellMassPoint hRadialIntK
+    (by dsimp [δinit]; field_simp [ne_of_gt hε, hWmax.ne']) hε hWmax hShellMassPoint hRadialIntK
       (by simpa [S₁, B, σ] using hRadialInt)
       (by simpa [S₁, B, σ] using hRadialNonneg)
       (by simpa [S₁, B, σ, v, u, Tbound, scale,

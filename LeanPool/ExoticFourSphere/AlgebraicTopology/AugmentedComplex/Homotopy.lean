@@ -59,8 +59,8 @@ variable {T : A.Subcomplex} {U : B.Subcomplex}
 /-- Restrict a chain homotopy that preserves the given subcomplexes. -/
 def restrictHomotopy (F : T.MapsInto U f) (G : T.MapsInto U g) (H : O.PreservesSubcomplex T U) :
     ChainHomotopy (subcomplexMap F) (subcomplexMap G) :=
-  ⟨(O.l ∘ₗ T.S.subtype).codRestrict _ fun x => H _ x.2,
-    fun x => Subtype.ext (O.homotopy_zero x.1), fun x => Subtype.ext (O.homotopy_succ x.1)⟩
+  ⟨(O.l ∘ₗ T.S.subtype).codRestrict _ fun x => H _ x.property,
+    fun x => Subtype.ext (O.homotopy_zero x.val), fun x => Subtype.ext (O.homotopy_succ x.val)⟩
 /-- Descend a subcomplex-preserving homotopy to the quotient complexes. -/
 def quotientHomotopy (F : T.MapsInto U f) (G : T.MapsInto U g) (H : O.PreservesSubcomplex T U) :
     ChainHomotopy (relativeMap F) (relativeMap G) := by

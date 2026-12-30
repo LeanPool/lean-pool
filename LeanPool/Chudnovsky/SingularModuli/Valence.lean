@@ -781,7 +781,7 @@ theorem range_j_eq_image :
   · rintro ⟨z, _, rfl⟩
     exact ⟨ofComplex z, rfl⟩
   · rintro ⟨τ, rfl⟩
-    exact ⟨↑τ, τ.2, by rw [Function.comp_apply, ofComplex_apply]⟩
+    exact ⟨↑τ, τ.coe_im_pos, by rw [Function.comp_apply, ofComplex_apply]⟩
 
 /-- **The image of `j` is open** (open mapping theorem for the nonconstant holomorphic `j`). -/
 theorem isOpen_range_j : IsOpen (Set.range (j : ℍ → ℂ)) := by
@@ -796,8 +796,8 @@ theorem isOpen_range_j : IsOpen (Set.range (j : ℍ → ℂ)) := by
     obtain ⟨w, hw⟩ := hconst
     obtain ⟨τ₁, τ₂, hne⟩ := j_two_values
     apply hne
-    have h1 := hw (τ₁ : ℂ) τ₁.2
-    have h2 := hw (τ₂ : ℂ) τ₂.2
+    have h1 := hw (τ₁ : ℂ) τ₁.coe_im_pos
+    have h2 := hw (τ₂ : ℂ) τ₂.coe_im_pos
     rw [Function.comp_apply, ofComplex_apply] at h1 h2
     rw [h1, h2]
   · have ho := hopenmap upperHalfPlaneSet subset_rfl isOpen_upperHalfPlaneSet

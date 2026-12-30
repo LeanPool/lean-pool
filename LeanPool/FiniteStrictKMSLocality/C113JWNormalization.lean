@@ -17,7 +17,7 @@ public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
-open scoped BigOperators Matrix MatrixOrder Matrix.Norms.L2Operator
+open scoped BigOperators ComplexOrder Matrix MatrixOrder Matrix.Norms.L2Operator
 
 noncomputable section
 

@@ -127,7 +127,7 @@ theorem localVertexBlock_retained
   unfold localVertexBlock
   change assignmentOfMovableParameters hp C base
       (κ.mergedParameters hp C u rest)
-      (κ.vectorParameter hp C j).1 = u q
+      (κ.vectorParameter hp C j).val = u q
   rw [assignmentOfMovableParameters_movable hp C base _
     (κ.vectorParameter hp C j)]
   change (κ.parameterSplit hp C).symm (u, rest)
@@ -163,13 +163,13 @@ theorem localVertexBlock_eq_zeroSelected_of_ne
         κ.localParameter_not_selected_of_vertex_ne hp C i hi j hmovable
     let sr : κ.RemainingMovableParameter hp C := ⟨sm, hnot⟩
     change assignmentOfMovableParameters hp C base
-        (κ.mergedParameters hp C u rest) sm.1 =
+        (κ.mergedParameters hp C u rest) sm.val =
       assignmentOfMovableParameters hp C base
-        (κ.mergedParameters hp C 0 rest) sm.1
+        (κ.mergedParameters hp C 0 rest) sm.val
     rw [assignmentOfMovableParameters_movable hp C base _ sm,
       assignmentOfMovableParameters_movable hp C base _ sm]
-    change (κ.parameterSplit hp C).symm (u, rest) sr.1 =
-      (κ.parameterSplit hp C).symm (0, rest) sr.1
+    change (κ.parameterSplit hp C).symm (u, rest) sr.val =
+      (κ.parameterSplit hp C).symm (0, rest) sr.val
     rw [κ.parameterSplit_symm_apply_remaining hp C (u, rest) sr,
       κ.parameterSplit_symm_apply_remaining hp C (0, rest) sr]
 
@@ -185,7 +185,7 @@ noncomputable def fiberGenerator
     Option (κ.OtherRetainedIndex hp C) →
       (κ.SelectedVectorParameter hp C → Real)
   | none => κ.diagonalBlock hp C
-  | some i => κ.localVertexBlock hp C base 0 rest i.1
+  | some i => κ.localVertexBlock hp C base 0 rest i.val
 
 /-- The proper linear subspace containing the complete selected-vector bad
 fiber for fixed complementary parameters. -/

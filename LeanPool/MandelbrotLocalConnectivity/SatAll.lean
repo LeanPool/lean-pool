@@ -116,7 +116,7 @@ lemma exists_ν {ξ : ℂ} {k : ℕ} (hk : 2 ≤ k) (hξ : IsPrimitiveRoot ξ k)
   obtain ⟨ν, -, hν⟩ := he.eq_pow_of_pow_eq_one hξ.pow_eq_one
   obtain ⟨ν', -, hν'⟩ := hξ.eq_pow_of_pow_eq_one he.pow_eq_one
   refine ⟨ν, ν', ?_, hν', ?_⟩
-  · rw [← hν, ← Complex.exp_nat_mul]; congr 1; ring
+  · rw [← hν, ← Complex.exp_natCast_mul]; congr 1; ring
   · have h1 : exp (2 * π * I / k) ^ (ν * ν') = exp (2 * π * I / k) ^ 1 := by
       rw [pow_mul, hν, hν', pow_one]
     refine (he.zpow_eq_one_iff_dvd _).1 ?_

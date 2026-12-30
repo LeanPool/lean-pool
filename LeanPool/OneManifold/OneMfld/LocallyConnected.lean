@@ -80,7 +80,8 @@ instance : LocallyConnectedSpace NNReal := by
         (add_nonneg (mul_nonneg unitInterval.nonneg' znonneg)
           (mul_nonneg unitInterval.nonneg' y.coe_nonneg))
       continuous_toFun := by
-        apply Continuous.subtype_mk
+        apply NNReal.isEmbedding_coe.continuous_iff.mpr
+        change Continuous (fun t : unitInterval ↦ (↑(unitInterval.symm t) : ℝ) * z' + t * y)
         simp only [unitInterval.coe_symm_eq]
         fun_prop
       source' := by

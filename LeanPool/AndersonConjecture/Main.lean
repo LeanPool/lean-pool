@@ -133,7 +133,7 @@ lemma contraction_height_one
   have : Module.Flat A Ahat := AdicCompletion.flat_of_isNoetherian _
   have : Algebra.HasGoingDown A Ahat := Algebra.HasGoingDown.of_flat
   have : Q.IsPrime := Q_isPrime
-  have : Q'.IsPrime := Ideal.comap_isPrime φ.toRingHom Q
+  have : Q'.IsPrime := Q_isPrime.comap φ.toRingHom
   have : Q'.LiesOver q := ⟨hq_eq⟩
   have hQ'_height : Q'.height = (1 : ℕ∞) := by
     rw [show Q' = Ideal.comap φ Q from rfl,
@@ -329,7 +329,7 @@ lemma range_map_subtype_le_ideal_map {A : Type u_1} [CommRing A] [IsLocalRing A]
     Uses the evaluation-kernel theorem for finitely generated ideals. -/
 lemma ker_evalOneₐ_eq_map_maximalIdeal
     {A : Type u_1} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] :
-    RingHom.ker (AdicCompletion.evalOneₐ (IsLocalRing.maximalIdeal A)) =
+    RingHom.ker (AdicCompletion.evalOneₐ (IsLocalRing.maximalIdeal A)).toRingHom =
     Ideal.map (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A))
       (IsLocalRing.maximalIdeal A) := by
   exact AdicCompletion.ker_evalOneₐ_eq_map _ (IsLocalRing.maximalIdeal A).fg_of_isNoetherianRing
@@ -355,7 +355,7 @@ lemma pow_smul_top_eq_bot_quotient_pow {A : Type*} [CommRing A]
   intro x hx
   rw [Submodule.mem_bot]
   refine Submodule.smul_induction_on hx (fun r hr x _ => ?_) (fun x y hx hy => ?_)
-  · induction x using Quotient.inductionOn' with | h a =>
+  · induction x using Quotient.inductionOn with | h a =>
     change r • Ideal.Quotient.mk (M ^ n) a = 0
     rw [Algebra.smul_def, Ideal.Quotient.algebraMap_eq, ← map_mul,
         Ideal.Quotient.eq_zero_iff_mem]
@@ -743,11 +743,11 @@ theorem exists_prime_bad_quotient
   set Ahat := AdicCompletion (IsLocalRing.maximalIdeal A) A with hAhat_def
   set Q' : Ideal Ahat := Ideal.comap φ.toRingHom Q with hQ'_def
   have : Q.IsPrime := Q_isPrime
-  have hQ'_prime : Q'.IsPrime := Ideal.comap_isPrime φ.toRingHom Q
+  have hQ'_prime : Q'.IsPrime := Q_isPrime.comap φ.toRingHom
   have hQ'_ne : Q' ≠ ⊥ := comap_ringEquiv_ne_bot φ Q_ne_bot
   -- q = Q' ∩ A nonzero by trivial generic formal fiber; height 1 by faithful flatness
   set q : Ideal A := Ideal.comap (algebraMap A Ahat) Q' with hq_def
-  have hq_prime : q.IsPrime := Ideal.comap_isPrime (algebraMap A Ahat) Q'
+  have hq_prime : q.IsPrime := hQ'_prime.comap (algebraMap A Ahat)
   have hq_ne : q ≠ ⊥ := fun hq_bot => hQ'_ne (htrivial Q' hQ'_prime hq_bot)
   have hq_height : q.height = 1 :=
     contraction_height_one A φ q hq_ne hq_prime rfl

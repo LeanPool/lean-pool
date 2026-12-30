@@ -64,7 +64,8 @@ This is an interpolation from 0 to T
 abbrev DirectedFst (T : I) : D(I,I) := directedInterpolateConst (unitIAux.zero_le T)
 
 @[simp]
-lemma directedFst_apply (T t : I) : DirectedFst T t = ⟨_, unitInterval.mul_mem T.2 t.2⟩ := by
+lemma directedFst_apply (T t : I) :
+    DirectedFst T t = ⟨_, unitInterval.mul_mem T.property t.property⟩ := by
   apply Subtype.coe_inj.mp
   change (σ t : ℝ) * 0 + t * T = T * t
   ring

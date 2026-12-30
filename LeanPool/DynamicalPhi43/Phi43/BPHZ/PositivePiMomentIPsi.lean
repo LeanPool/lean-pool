@@ -119,7 +119,7 @@ theorem measurable_iPsiGradIncr (N : ℕ) (hξ : IsRegularisedNoise P W ρ ε ξ
 
 /-- **`q`-th moment of `R(x, y)` at all distances.** -/
 theorem hairerIPsiRecentred_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ},
@@ -128,8 +128,8 @@ theorem hairerIPsiRecentred_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (F
         ∫⁻ ω, ‖hairerIPsiRecentred N ξ ω x y‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * (parabolicSemigroup.scaleDist y x ^ (homogeneity κ .iPsi + κbar) +
             parabolicSemigroup.scaleDist y x ^ (4 : ℝ))) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   obtain ⟨C1, hC1, h1⟩ := gammaPsiTaylor_lintegral_enorm_pow_le_kappa.{u} N hρ hk0 (by linarith)
     hκb0 hκb hq
   have hg : ∀ i : Fin 3, ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
@@ -137,7 +137,7 @@ theorem hairerIPsiRecentred_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (F
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → IsRegularisedNoise P W ρ ε ξ →
       ∀ x y : SpaceTime, torusParabolicSize (y - x) ≤ 1 →
         ∫⁻ ω, ‖gammaGrad N ξ i x y ω‖ₑ ^ q ∂P ≤
-          ENNReal.ofReal (C * torusParabolicSize (y - x) ^ (1 / 2 - κ.1 + κbar)) ^ q :=
+          ENNReal.ofReal (C * torusParabolicSize (y - x) ^ (1 / 2 - κ.val + κbar)) ^ q :=
     fun i => gammaGrad_lintegral_enorm_pow_le_kappa.{u} N hρ i hk0 (by linarith) hκb0 hκb hq
   choose Cg hCg hgb using hg
   set B' : ℝ := ∑ i, Cg i with hB'
@@ -162,7 +162,7 @@ theorem hairerIPsiRecentred_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (F
         fun ω => congrFun (iPsiRecentred_eq N hξ x y) ω
       change ∫⁻ ω, ‖hairerIPsiRecentred N ξ ω x y‖ₑ ^ q ∂P ≤ _
       simp_rw [e0]
-      have e : (3 / 2 - κ.1 + κbar) = homogeneity κ .iPsi + κbar := by
+      have e : (3 / 2 - κ.val + κbar) = homogeneity κ .iPsi + κbar := by
         simp only [homogeneity]
       rw [e] at hh
       exact hh)
@@ -174,8 +174,8 @@ theorem hairerIPsiRecentred_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (F
           gammaGrad N ξ i (spaceTimeProj x) (spaceTimeProj y) ω :=
         fun ω => congrFun (iPsiGradIncr_eq N hξ i x y) ω
       simp_rw [e0]
-      refine hh.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
-      have h01 : torusParabolicSize (spaceTimeProj y - spaceTimeProj x) ^ (1 / 2 - κ.1 + κbar) ≤ 1
+      refine hh.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
+      have h01 : torusParabolicSize (spaceTimeProj y - spaceTimeProj x) ^ (1 / 2 - κ.val + κbar) ≤ 1
         :=
         Real.rpow_le_one (torusParabolicSize_nonneg _) (hdt.trans (by norm_num))
           (by linarith)
@@ -192,7 +192,7 @@ theorem hairerIPsiRecentred_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (F
 theorem hairerIPsiRecentred_sub_lintegral_enorm_pow_le_all (N : ℕ)
     {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa)
     {κbar θ : ℝ} (hκb0 : 0 ≤ κbar) (hθ : 0 < θ)
-    (hθκ : θ < κ.1 - κbar) {q : ℕ} (hq : 1 ≤ q) :
+    (hθκ : θ < κ.val - κbar) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → ε' ∈ Set.Ioc (0 : ℝ) 1 →
@@ -202,9 +202,9 @@ theorem hairerIPsiRecentred_sub_lintegral_enorm_pow_le_all (N : ℕ)
           ENNReal.ofReal (C₀ * (max ε ε') ^ θ *
             (parabolicSemigroup.scaleDist y x ^ (homogeneity κ .iPsi + κbar) +
             parabolicSemigroup.scaleDist y x ^ (4 : ℝ))) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
-  obtain ⟨C1, hC1, h1⟩ := gammaPsiTaylor_sub_lintegral_enorm_pow_le_kappa.{u} N hρ hρ' (κ := κ.1)
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
+  obtain ⟨C1, hC1, h1⟩ := gammaPsiTaylor_sub_lintegral_enorm_pow_le_kappa.{u} N hρ hρ' (κ := κ.val)
     (κ' := κbar) (θ := θ) (by linarith) hκb0 hθ hθκ hq
   have hg : ∀ i : Fin 3, ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ},
@@ -213,8 +213,8 @@ theorem hairerIPsiRecentred_sub_lintegral_enorm_pow_le_all (N : ℕ)
       ∀ x y : SpaceTime, torusParabolicSize (y - x) ≤ 1 →
         ∫⁻ ω, ‖gammaGrad N ξ i x y ω - gammaGrad N ξ' i x y ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C * (max ε ε') ^ θ *
-            torusParabolicSize (y - x) ^ (1 / 2 - κ.1 + κbar)) ^ q :=
-    fun i => gammaGrad_sub_lintegral_enorm_pow_le_kappa.{u} N hρ hρ' i (κ := κ.1) (κ' := κbar)
+            torusParabolicSize (y - x) ^ (1 / 2 - κ.val + κbar)) ^ q :=
+    fun i => gammaGrad_sub_lintegral_enorm_pow_le_kappa.{u} N hρ hρ' i (κ := κ.val) (κ' := κbar)
       (θ := θ) (by linarith) hκb0 hθ hθκ hq
   choose Cg hCg hgb using hg
   set B' : ℝ := ∑ i, Cg i with hB'
@@ -249,7 +249,7 @@ theorem hairerIPsiRecentred_sub_lintegral_enorm_pow_le_all (N : ℕ)
           rw [congrFun (iPsiRecentred_eq N hξ x y) ω, congrFun (iPsiRecentred_eq N hξ' x y) ω]
       change ∫⁻ ω, ‖hairerIPsiRecentred N ξ ω x y - hairerIPsiRecentred N ξ' ω x y‖ₑ ^ q ∂P ≤ _
       simp_rw [e0]
-      have e : (3 / 2 - κ.1 + κbar) = homogeneity κ .iPsi + κbar := by
+      have e : (3 / 2 - κ.val + κbar) = homogeneity κ .iPsi + κbar := by
         simp only [homogeneity]
       rw [e] at hh
       exact hh)
@@ -263,8 +263,8 @@ theorem hairerIPsiRecentred_sub_lintegral_enorm_pow_le_all (N : ℕ)
             gammaGrad N ξ' i (spaceTimeProj x) (spaceTimeProj y) ω := fun ω => by
         rw [congrFun (iPsiGradIncr_eq N hξ i x y) ω, congrFun (iPsiGradIncr_eq N hξ' i x y) ω]
       simp_rw [e0]
-      refine hh.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
-      have h01 : torusParabolicSize (spaceTimeProj y - spaceTimeProj x) ^ (1 / 2 - κ.1 + κbar) ≤ 1
+      refine hh.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
+      have h01 : torusParabolicSize (spaceTimeProj y - spaceTimeProj x) ^ (1 / 2 - κ.val + κbar) ≤ 1
         :=
         Real.rpow_le_one (torusParabolicSize_nonneg _) (hdt.trans (by norm_num))
           (by linarith)

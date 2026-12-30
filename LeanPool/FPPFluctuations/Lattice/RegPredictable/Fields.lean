@@ -36,7 +36,7 @@ theorem regPast_mono {i j : ℤ} (h : i ≤ j) : regPast i ≤ regPast j := by
 theorem reg_past_measurable_apply {i : ℤ} {e : Edge 1} (he : e ∈ regPastEdges i) :
     Measurable[regPast i] (fun ω : Config 1 => ω e) :=
   measurable_iff_comap_le.mpr (le_iSup (fun d : regPastEdges i =>
-    MeasurableSpace.comap (fun ω : Config 1 => ω d.1) inferInstance) ⟨e, he⟩)
+    MeasurableSpace.comap (fun ω : Config 1 => ω d.val) inferInstance) ⟨e, he⟩)
 
 /-- A past-measurable real function is unchanged when the past coordinates agree. -/
 theorem reg_past_measurable_congr {i : ℤ} {f : Config 1 → ℝ}

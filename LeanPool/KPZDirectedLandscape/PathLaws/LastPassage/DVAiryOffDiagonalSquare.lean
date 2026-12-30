@@ -253,7 +253,7 @@ private theorem positive_wronskian_square :
   have he (v E : ℝ) (hE : 0 ≤ E) (h : |v| ≤ E * Real.exp (-x)) :
       v ^ 2 ≤ E ^ 2 * Real.exp (-2 * x) := by
     have hh := (sq_le_sq₀ (abs_nonneg v) (mul_nonneg hE (Real.exp_pos _).le)).2 h
-    simpa only [sq_abs, mul_pow, ← Real.exp_nat_mul, Nat.cast_ofNat,
+    simpa only [sq_abs, mul_pow, ← Real.exp_natCast_mul, Nat.cast_ofNat,
       show (2 : ℝ) * -x = -2 * x by ring] using hh
   have hq0 : 0 < q := by linarith
   obtain ⟨hqA, hqD⟩ := hb q (by linarith)

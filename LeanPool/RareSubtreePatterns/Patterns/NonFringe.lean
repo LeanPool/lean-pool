@@ -117,13 +117,14 @@ theorem embeds_node_iff {cs : List PlaneTree} (hcs : cs ≠ []) {T : PlaneTree} 
     | leaf => exact absurd rfl hcs
     | node _ ts _ hlen h =>
       rw [List.forall₂_iff_get]
-      exact ⟨hlen, fun i h₁ _ => by simpa using h i h₁⟩
+      exact ⟨hlen, fun i h₁ _ => h i h₁⟩
   · intro h
-    rw [eq_node_children T]
-    have hlen := h.length_eq
-    refine Embeds.node cs T.children hcs hlen fun i hi => ?_
-    have := (List.forall₂_iff_get.1 h).2 i hi (hlen ▸ hi)
-    simpa using this
+    cases T with
+    | node ts =>
+      have hlen := h.length_eq
+      refine Embeds.node cs ts hcs hlen fun i hi => ?_
+      have := (List.forall₂_iff_get.1 h).2 i hi (hlen ▸ hi)
+      exact this
 
 /-- Induction principle for `Embeds` with the children handled by `List.Forall₂`. -/
 theorem Embeds.induction' {P : PlaneTree → PlaneTree → Prop}
@@ -293,10 +294,10 @@ theorem graftLeaves_leafTrees {T' T : PlaneTree} (h : Embeds T' T) :
 /-- The bijection `{T : T' ≺ T} ≃ {(𝒯^{(1)}, …, 𝒯^{(L)})}`. -/
 noncomputable def embedsEquiv (T' : PlaneTree) :
     {T : PlaneTree // Embeds T' T} ≃ {ls : List PlaneTree // ls.length = leafCount T'} where
-  toFun T := ⟨leafTrees T' T.1, length_leafTrees T.2⟩
-  invFun ls := ⟨graftLeaves T' ls.1, (embeds_graftLeaves ls.2).1⟩
-  left_inv T := Subtype.ext (graftLeaves_leafTrees T.2)
-  right_inv ls := Subtype.ext (embeds_graftLeaves ls.2).2
+  toFun T := ⟨leafTrees T' T.val, length_leafTrees T.property⟩
+  invFun ls := ⟨graftLeaves T' ls.val, (embeds_graftLeaves ls.property).1⟩
+  left_inv T := Subtype.ext (graftLeaves_leafTrees T.property)
+  right_inv ls := Subtype.ext (embeds_graftLeaves ls.property).2
 
 /-! ### Forest law -/
 
@@ -364,9 +365,9 @@ theorem bienayme_embeds_leafTrees_mem (μ : PMF ℕ) (T' : PlaneTree) (B : Set (
   rw [bienayme_apply, forestLaw_apply, ← ENNReal.tsum_mul_left]
   set S := {T | Embeds T' T ∧ leafTrees T' T ∈ B} with hS
   let g : {ls : List PlaneTree // ls.length = leafCount T'} → PlaneTree :=
-    fun ls => graftLeaves T' ls.1
+    fun ls => graftLeaves T' ls.val
   have hg : Function.Injective g := fun a b h => Subtype.ext (by
-    rw [← (embeds_graftLeaves a.2).2, ← (embeds_graftLeaves b.2).2]
+    rw [← (embeds_graftLeaves a.property).2, ← (embeds_graftLeaves b.property).2]
     exact congrArg _ h)
   have hsupp : Function.support (S.indicator (weight μ)) ⊆ Set.range g := fun T hT => by
     have hT' : T ∈ S := Set.support_indicator_subset hT
@@ -374,12 +375,13 @@ theorem bienayme_embeds_leafTrees_mem (μ : PMF ℕ) (T' : PlaneTree) (B : Set (
   rw [← hg.tsum_eq hsupp]
   rw [← tsum_subtype_eq_of_support_subset (s := {ls : List PlaneTree | ls.length = leafCount T'})]
   · refine tsum_congr fun ls => ?_
-    obtain ⟨he, hl⟩ := embeds_graftLeaves ls.2
-    by_cases hB : ls.1 ∈ B
+    obtain ⟨he, hl⟩ := embeds_graftLeaves ls.property
+    by_cases hB : ls.val ∈ B
     · rw [Set.indicator_of_mem (show g ls ∈ S from ⟨he, hl ▸ hB⟩),
-        Set.indicator_of_mem (show ls.1 ∈ B ∩ _ from ⟨hB, ls.2⟩), weight_eq_of_embeds μ he, hl]
+        Set.indicator_of_mem (show ls.val ∈ B ∩ _ from ⟨hB,
+            ls.property⟩), weight_eq_of_embeds μ he, hl]
     · rw [Set.indicator_of_notMem (show g ls ∉ S from fun h => hB (hl ▸ h.2)),
-        Set.indicator_of_notMem (show ls.1 ∉ B ∩ _ from fun h => hB h.1), mul_zero]
+        Set.indicator_of_notMem (show ls.val ∉ B ∩ _ from fun h => hB h.1), mul_zero]
   · intro ls hls
     by_contra h
     exact hls (by dsimp only; rw [Set.indicator_of_notMem (fun h' => h (And.right h')), mul_zero])

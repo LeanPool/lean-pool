@@ -56,7 +56,7 @@ theorem mul_mem_continuousTensorSpan {f g : C(Plane × Plane, ℝ)}
       have heq : continuousTensorTest u v * continuousTensorTest u' v' =
           continuousTensorTest (u * u') (v * v') := by
         ext p
-        simp only [continuousTensorTest, ContinuousMap.mul_apply, ContinuousMap.coe_mk]
+        simp only [continuousTensorTest, mul_apply, ContinuousMap.coe_mk]
         ring
       rw [heq]
       exact Submodule.subset_span ⟨(u * u', v * v'), rfl⟩
@@ -92,7 +92,7 @@ theorem continuousTensorAlgebra_separatesPoints : continuousTensorAlgebra.Separa
       ⟨continuousTensorTest 1 g,
         (show continuousTensorTest 1 g ∈ continuousTensorSpan from Submodule.subset_span ⟨(1, g),
           rfl⟩), rfl⟩, ?_⟩
-    simpa only [continuousTensorTest, ContinuousMap.coe_mk, ContinuousMap.one_apply, one_mul,
+    simpa only [continuousTensorTest, ContinuousMap.coe_mk, one_apply, one_mul,
       g, dist_self] using (ne_of_gt (dist_pos.mpr hy)).symm
   · have hne : y.1 ≠ x.1 := Ne.symm hx
     let g : C(Plane, ℝ) := ⟨fun z => dist z x.1, continuous_id.dist continuous_const⟩
@@ -100,7 +100,7 @@ theorem continuousTensorAlgebra_separatesPoints : continuousTensorAlgebra.Separa
       ⟨continuousTensorTest g 1,
         (show continuousTensorTest g 1 ∈ continuousTensorSpan from Submodule.subset_span ⟨(g, 1),
           rfl⟩), rfl⟩, ?_⟩
-    simpa only [continuousTensorTest, ContinuousMap.coe_mk, ContinuousMap.one_apply, mul_one,
+    simpa only [continuousTensorTest, ContinuousMap.coe_mk, one_apply, mul_one,
       g, dist_self] using (ne_of_gt (dist_pos.mpr hne)).symm
 
 /-- Continuous endpoint tensor sums approximate arbitrary continuous tests on each compact set. -/

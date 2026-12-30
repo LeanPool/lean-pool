@@ -44,32 +44,33 @@ theorem exists_point_collar (hS : IsClosedSurface S) (v : S) :
     ∃ h : C(Circle × I, S), InjOn h {p | 0 < p.2} ∧ (∀ p : Circle × I, 0 < p.2 → h p ≠ v) ∧
       (∀ z, h (z, 0) = v) ∧ IsOpen ({v} ∪ h '' {p | p.2 < 1}) := by
   obtain ⟨V, hV, hvV, ⟨e⟩⟩ := hS.2.2 v
-  let T : OpenUnitDisc → S := fun y => (e.symm y).1
-  have hT : Continuous T := continuous_subtype_val.comp e.symm.continuous
+  let T : OpenUnitDisc → S := fun y => (e.symm y).val
+  have hT : Continuous T := continuous_subtypeVal.comp e.symm.continuous
   have hTi : Function.Injective T := fun p q hpq => e.symm.injective (Subtype.ext hpq)
   have hTo : IsOpenMap T := hV.isOpenEmbedding_subtypeVal.isOpenMap.comp e.symm.isOpenMap
   let c : OpenUnitDisc := e ⟨v, hvV⟩
   have hTc : T c = v := by simp [T, c]
-  have hc1 : ‖c.1‖ < 1 := by simpa [OpenUnitDisc] using c.2
-  let ρ : ℝ := (1 - ‖c.1‖) / 2
+  have hc1 : ‖c.val‖ < 1 := by simpa [OpenUnitDisc] using c.property
+  let ρ : ℝ := (1 - ‖c.val‖) / 2
   have hρ : 0 < ρ := by
     simp only [ρ]
     linarith
   have hcz : ∀ z : Circle, ‖complexPlane (z : ℂ)‖ = 1 := fun z => by simp
-  let pt : Circle × I → EuclideanPlane := fun p => c.1 + (ρ * p.2.1) • complexPlane (p.1 : ℂ)
+  let pt : Circle × I → EuclideanPlane := fun p => c.val + (ρ * p.2.val) • complexPlane (p.1 : ℂ)
   have hpt : Continuous pt := by
     have h₁ : Continuous fun p : Circle × I => complexPlane (p.1 : ℂ) :=
       complexPlane.continuous.comp (continuous_induced_dom.comp continuous_fst)
-    have h₂ : Continuous fun p : Circle × I => ρ * p.2.1 :=
-      continuous_const.mul (continuous_subtype_val.comp continuous_snd)
+    have h₂ : Continuous fun p : Circle × I => ρ * p.2.val :=
+      continuous_const.mul (continuous_subtypeVal.comp continuous_snd)
     exact continuous_const.add (h₂.smul h₁)
-  have hnorm : ∀ p : Circle × I, ‖(ρ * p.2.1) • complexPlane (p.1 : ℂ)‖ = ρ * p.2.1 := fun p => by
-    rw [norm_smul, hcz, mul_one, Real.norm_of_nonneg (mul_nonneg hρ.le p.2.2.1)]
+  have hnorm : ∀ p : Circle × I, ‖(ρ * p.2.val) • complexPlane (p.1 : ℂ)‖ = ρ * p.2.val :=
+      fun p => by
+    rw [norm_smul, hcz, mul_one, Real.norm_of_nonneg (mul_nonneg hρ.le p.2.property.1)]
   have hmem : ∀ p, pt p ∈ OpenUnitDisc := by
     intro p
-    have h₁ := norm_add_le c.1 ((ρ * p.2.1) • complexPlane (p.1 : ℂ))
+    have h₁ := norm_add_le c.val ((ρ * p.2.val) • complexPlane (p.1 : ℂ))
     rw [hnorm] at h₁
-    have h₂ : ρ * p.2.1 ≤ ρ := by nlinarith [p.2.2.2]
+    have h₂ : ρ * p.2.val ≤ ρ := by nlinarith [p.2.property.2]
     have h₃ : ‖pt p‖ < 1 := by
       simp only [ρ] at h₂ h₁
       simp only [pt, ρ]
@@ -83,7 +84,8 @@ theorem exists_point_collar (hS : IsClosedSurface S) (v : S) :
     have : pt' (z, 0) = c := Subtype.ext (by simp [pt', pt])
     change T (pt' (z, 0)) = v
     rw [this, hTc]
-  have heq : ∀ p q, h p = h q → (ρ * p.2.1) • complexPlane (p.1 : ℂ) = (ρ * q.2.1) • complexPlane
+  have heq : ∀ p q, h p = h q → (ρ * p.2.val) • complexPlane (p.1 : ℂ) =
+      (ρ * q.2.val) • complexPlane
     (q.1 : ℂ) := by
     intro p q hpq
     have h₁ : pt' p = pt' q := hTi hpq
@@ -91,34 +93,34 @@ theorem exists_point_collar (hS : IsClosedSurface S) (v : S) :
     exact add_left_cancel h₂
   refine ⟨h, ?_, ?_, hbot, ?_⟩
   · rintro ⟨z, t⟩ ht ⟨z', t'⟩ ht' hpq
-    have htp : (0 : ℝ) < t.1 := ht
+    have htp : (0 : ℝ) < t.val := ht
     have h₁ := heq _ _ hpq
     have h₂ := congrArg norm h₁
     rw [hnorm, hnorm] at h₂
-    have h₃ : t.1 = t'.1 := mul_left_cancel₀ hρ.ne' h₂
+    have h₃ : t.val = t'.val := mul_left_cancel₀ hρ.ne' h₂
     have ht₃ : t = t' := Subtype.ext h₃
     subst ht₃
     have h₄ := smul_right_injective _ (mul_pos hρ htp).ne' h₁
     have h₅ : (z : ℂ) = z' := complexPlane.injective h₄
     exact Prod.ext (Circle.ext h₅) rfl
   · intro p hp hpv
-    have htp : (0 : ℝ) < p.2.1 := hp
+    have htp : (0 : ℝ) < p.2.val := hp
     have h₁ : h p = h (p.1, 0) := hpv.trans (hbot _).symm
     have h₂ := congrArg norm (heq _ _ h₁)
     rw [hnorm, hnorm] at h₂
     simp only [Icc.coe_zero, mul_zero] at h₂
     exact (mul_pos hρ htp).ne' h₂
-  · have hop : IsOpen {y : OpenUnitDisc | dist y.1 c.1 < ρ} :=
-      isOpen_lt (continuous_subtype_val.dist continuous_const) continuous_const
-    have hsets : ({v} ∪ h '' {p | p.2 < 1} : Set S) = T '' {y : OpenUnitDisc | dist y.1 c.1 < ρ}
+  · have hop : IsOpen {y : OpenUnitDisc | dist y.val c.val < ρ} :=
+      isOpen_lt (continuous_subtypeVal.dist continuous_const) continuous_const
+    have hsets : ({v} ∪ h '' {p | p.2 < 1} : Set S) = T '' {y : OpenUnitDisc | dist y.val c.val < ρ}
       := by
       ext x
       constructor
       · rintro (hx | ⟨p, hp, rfl⟩)
         · exact ⟨c, by simpa using hρ, by rw [hTc, mem_singleton_iff.mp hx]⟩
         · refine ⟨pt' p, ?_, rfl⟩
-          have hp' : p.2.1 < 1 := hp
-          change dist (pt p) c.1 < ρ
+          have hp' : p.2.val < 1 := hp
+          change dist (pt p) c.val < ρ
           rw [dist_eq_norm]
           simp only [pt, add_sub_cancel_left]
           rw [hnorm]
@@ -126,16 +128,16 @@ theorem exists_point_collar (hS : IsClosedSurface S) (v : S) :
       · rintro ⟨y, hy, rfl⟩
         by_cases hyc : y = c
         · exact Or.inl (by rw [hyc, hTc]; rfl)
-        have hy' : ‖y.1 - c.1‖ < ρ := by
+        have hy' : ‖y.val - c.val‖ < ρ := by
           rw [← dist_eq_norm]
           exact hy
-        let w : ℂ := complexPlane.symm (y.1 - c.1)
-        have hw : ‖w‖ = ‖y.1 - c.1‖ := complexPlane.symm.norm_map _
+        let w : ℂ := complexPlane.symm (y.val - c.val)
+        have hw : ‖w‖ = ‖y.val - c.val‖ := complexPlane.symm.norm_map _
         have hwpos : 0 < ‖w‖ := by
           rw [hw, norm_pos_iff, sub_ne_zero]
           exact fun h₀ => hyc (Subtype.ext h₀)
         let t : I := ⟨‖w‖ / ρ, by positivity, (div_le_one hρ).mpr (by rw [hw]; exact hy'.le)⟩
-        have ht1 : t.1 * ρ = ‖w‖ := by
+        have ht1 : t.val * ρ = ‖w‖ := by
           change ‖w‖ / ρ * ρ = ‖w‖
           field_simp
         have hz : (Circle.exp (Complex.arg w) : ℂ) * ‖w‖ = w := by
@@ -148,10 +150,11 @@ theorem exists_point_collar (hS : IsClosedSurface S) (v : S) :
         · change T (pt' _) = T y
           congr 1
           apply Subtype.ext
-          change c.1 + (ρ * t.1) • complexPlane (Circle.exp (Complex.arg w) : ℂ) = y.1
-          have hsm : (ρ * t.1) • complexPlane (Circle.exp (Complex.arg w) : ℂ) = y.1 - c.1 := by
+          change c.val + (ρ * t.val) • complexPlane (Circle.exp (Complex.arg w) : ℂ) = y.val
+          have hsm : (ρ * t.val) • complexPlane (Circle.exp (Complex.arg w) : ℂ) = y.val - c.val :=
+              by
             rw [← map_smul]
-            have : (ρ * t.1) • (Circle.exp (Complex.arg w) : ℂ) = w := by
+            have : (ρ * t.val) • (Circle.exp (Complex.arg w) : ℂ) = w := by
               rw [Complex.real_smul, mul_comm ρ, ht1, mul_comm]
               exact_mod_cast hz
             rw [this]

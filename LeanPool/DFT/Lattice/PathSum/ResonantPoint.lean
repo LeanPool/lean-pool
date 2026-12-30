@@ -232,27 +232,27 @@ def partner (l : Fin N) : Fin M := τs c (σ0.symm l)
 
 /-- Identify each moved partner with its target. -/
 noncomputable def rep (z : Fin M) : Fin M :=
-  if h : ∃ l, τs y l ∉ c.1 ∧ partner c σ0 l = z then τs y (Classical.choose h) else z
+  if h : ∃ l, τs y l ∉ c.val ∧ partner c σ0 l = z then τs y (Classical.choose h) else z
 
 lemma partner_inj {l l' : Fin N} (h : partner c σ0 l = partner c σ0 l') : l = l' := by
   have := τs_injective c h; simpa using this
 
-lemma rep_partner {l : Fin N} (hl : τs y l ∉ c.1) : rep c y σ0 (partner c σ0 l) = τs y l := by
-  have hex : ∃ l', τs y l' ∉ c.1 ∧ partner c σ0 l' = partner c σ0 l := ⟨l, hl, rfl⟩
+lemma rep_partner {l : Fin N} (hl : τs y l ∉ c.val) : rep c y σ0 (partner c σ0 l) = τs y l := by
+  have hex : ∃ l', τs y l' ∉ c.val ∧ partner c σ0 l' = partner c σ0 l := ⟨l, hl, rfl⟩
   simp only [rep, dite_eq_left hex]
   rw [partner_inj c σ0 (Classical.choose_spec hex).2]
 
-lemma rep_target (hfix : ∀ l, τs y l ∈ c.1 → τs c (σ0.symm l) = τs y l) (l : Fin N) :
+lemma rep_target (hfix : ∀ l, τs y l ∈ c.val → τs c (σ0.symm l) = τs y l) (l : Fin N) :
     rep c y σ0 (τs y l) = τs y l := by
   unfold rep
   rw [dite_eq_right]
   rintro ⟨l', hl', hp⟩
-  have hc : τs y l ∈ c.1 := hp ▸ τs_mem c _
+  have hc : τs y l ∈ c.val := hp ▸ τs_mem c _
   have := partner_inj c σ0 (hp.trans (hfix l hc).symm)
   subst this; exact hl' hc
 
 lemma rep_eq_target {l : Fin N} {z : Fin M} (h : rep c y σ0 z = τs y l) :
-    z = τs y l ∨ (τs y l ∉ c.1 ∧ z = partner c σ0 l) := by
+    z = τs y l ∨ (τs y l ∉ c.val ∧ z = partner c σ0 l) := by
   unfold rep at h
   split_ifs at h with hex
   · have hspec := Classical.choose_spec hex
@@ -272,12 +272,12 @@ theorem exists_DExp_ne_of_Lval {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (h
   classical
   obtain ⟨σ0, h0, hfix⟩ := exists_opt_fixing hG c y
   set R := rep c y σ0
-  set ι := {l : Fin N // τs y l ∉ c.1}
+  set ι := {l : Fin N // τs y l ∉ c.val}
   -- 1. a common point θ where all partner route sums are nonzero
   have hpt : ∀ l : ι, ∃ θ : Fin M → ℝ, Function.Injective θ ∧
-      Lval G t (fun i => θ (R i)) (partner c σ0 l.1) (τs y l.1) (partner c σ0 l.1) ≠ 0 := by
+      Lval G t (fun i => θ (R i)) (partner c σ0 l.val) (τs y l.val) (partner c σ0 l.val) ≠ 0 := by
     intro l
-    set a := τs y l.1
+    set a := τs y l.val
     refine ⟨fun i => if i = a then (M : ℝ) else (i : ℝ), ?_, ?_⟩
     · intro i j hij
       simp only at hij
@@ -286,12 +286,12 @@ theorem exists_DExp_ne_of_Lval {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (h
       · exfalso; have := j.isLt; have : (M : ℝ) = (j : ℕ) := hij; norm_cast at this; omega
       · exfalso; have := i.isLt; have : ((i : ℕ) : ℝ) = M := hij; norm_cast at this; omega
       · exact Fin.ext (by exact_mod_cast hij)
-    · have hπa : partner c σ0 l.1 ≠ a := fun h => l.2 (by
-        have hm : partner c σ0 l.1 ∈ c.1 := τs_mem c _
+    · have hπa : partner c σ0 l.val ≠ a := fun h => l.property (by
+        have hm : partner c σ0 l.val ∈ c.val := τs_mem c _
         rw [h] at hm; exact hm)
       apply hL _ _ _ hπa
       intro q hqa hqπ
-      have hRa : R a = a := rep_target c y σ0 hfix l.1
+      have hRa : R a = a := rep_target c y σ0 hfix l.val
       have hRq : R q ≠ a := by
         intro h
         rcases rep_eq_target c y σ0 h with h1 | ⟨-, h1⟩
@@ -300,8 +300,8 @@ theorem exists_DExp_ne_of_Lval {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (h
       simp only [hRa, ite_eq_right hRq]
       exact_mod_cast (R q).isLt
   obtain ⟨θ, hθ, hθS, -⟩ := exists_common_ne (κ := Fin 0)
-    (fun l : ι => fun θ => Lval G t (fun i => θ (R i)) (partner c σ0 l.1) (τs y l.1)
-        (partner c σ0 l.1))
+    (fun l : ι => fun θ => Lval G t (fun i => θ (R i)) (partner c σ0 l.val) (τs y l.val)
+        (partner c σ0 l.val))
     (fun l => ratOn_Lval G t R _ _ _) hpt (fun k => k.elim0) (fun k => k.elim0)
   -- 2. the resonant point and the line
   set us : Fin M → ℝ := fun i => θ (R i)
@@ -310,9 +310,9 @@ theorem exists_DExp_ne_of_Lval {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (h
     have h' : ((i : ℕ) : ℝ) = ((j : ℕ) : ℝ) := h
     exact Fin.ext (by exact_mod_cast h')
   have hRtarget : ∀ l, R (τs y l) = τs y l := rep_target c y σ0 hfix
-  have hRp : ∀ l, τs y l ∉ c.1 → R (partner c σ0 l) = τs y l := fun l hl => rep_partner c y σ0 hl
+  have hRp : ∀ l, τs y l ∉ c.val → R (partner c σ0 l) = τs y l := fun l hl => rep_partner c y σ0 hl
   have hReq : ∀ {l : Fin N} {z : Fin M}, R z = τs y l →
-      z = τs y l ∨ (τs y l ∉ c.1 ∧ z = partner c σ0 l) := fun h => rep_eq_target c y σ0 h
+      z = τs y l ∨ (τs y l ∉ c.val ∧ z = partner c σ0 l) := fun h => rep_eq_target c y σ0 h
   have hev := DExp_eventually_ne hG t c y σ0 h0 hfix us δ
     (fun l hl => by
       change θ (R (τs y l)) = θ (R (partner c σ0 l))

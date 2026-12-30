@@ -44,7 +44,7 @@ private theorem scCell_measure_tail_mono {P : Measure (Config 1)} {a b : Vertex 
 private theorem scCell_origin_tail {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     {P : Measure (Config 1)} [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2) :
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ (n : ℕ) (A : ℝ), 1 ≤ n → 1 ≤ A → ScRecordTail P μ ρ n A →
       ∀ (s : ℕ) (k : ℤ), 1 ≤ s → |(k : ℝ)| ≤ 3 * s → ∀ v : ℝ, 1 ≤ v →
         P {ω | D * envelopeB μ ρ ((A * v) * max 1 (((s : ℝ) / n) ^ ((1 - ρ) / 4)))

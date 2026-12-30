@@ -33,7 +33,7 @@ namespace AhlbergHoffman.Strict.Improvement.WallCrossingAux
 noncomputable def polyPt (g : ℤ → ℤ × ℤ) (a : ℝ) : Plane :=
   (1 - (a - (⌊a⌋ : ℤ))) • toPlane (g ⌊a⌋) + (a - (⌊a⌋ : ℤ)) • toPlane (g (⌊a⌋ + 1))
 
-theorem walkPoint_eq_polyPt (p : ParametrizedWalk) : walkPoint p = polyPt p.1.1 := rfl
+theorem walkPoint_eq_polyPt (p : ParametrizedWalk) : walkPoint p = polyPt p.val.1 := rfl
 
 theorem frac_mem (a : ℝ) : a - (⌊a⌋ : ℤ) ∈ Icc (0 : ℝ) 1 :=
   ⟨sub_nonneg.2 (Int.floor_le a), by linarith [Int.lt_floor_add_one a]⟩
@@ -83,7 +83,7 @@ theorem wall_crossing_aux (T : Plane ≃L[ℝ] (Fin 2 → ℝ)) (t t' : Fin 2) (
     {a b : ℤ × ℤ} (γ : grid.Walk a b)
     (hbox : ∀ y ∈ γ.support, sLo < T (toPlane y) t' ∧ T (toPlane y) t' < sHi)
     (hleft : T (toPlane a) t < w - ρ) (hright : w + ρ < T (toPlane b) t) :
-    ∃ y ∈ γ.support, ∃ j : ℤ, p.1.1 j = y := by
+    ∃ y ∈ γ.support, ∃ j : ℤ, p.val.1 j = y := by
   obtain ⟨uLo, uHi, hLo, hHi⟩ := hspan
   have hmem (k : ℤ) : vert γ k ∈ γ.support := γ.getVert_mem_support _
   let aff : ℝ → ℝ := fun x => uLo + x * (uHi - uLo)
@@ -114,14 +114,14 @@ theorem wall_crossing_aux (T : Plane ≃L[ℝ] (Fin 2 → ℝ)) (t t' : Fin 2) (
     (fun x _ => by
       have := abs_le.1 (hstrip (aff x))
       constructor <;> linarith [this.1, this.2])
-  have hP : polyPt (vert γ) x = polyPt p.1.1 (aff y) := by
+  have hP : polyPt (vert γ) x = polyPt p.val.1 (aff y) := by
     apply T.injective
     funext k
     rcases fin_two_cases htt k with rfl | rfl
     · exact congrArg Prod.fst hxy
     · exact congrArg Prod.snd hxy
   have hx0 : 0 ≤ ⌊x⌋ := Int.floor_nonneg.2 hx.1
-  have key := shared_vertex (vert_edge γ hx0) (Or.inr (p.2.1 ⌊aff y⌋)) (frac_mem x)
+  have key := shared_vertex (vert_edge γ hx0) (Or.inr (p.property.1 ⌊aff y⌋)) (frac_mem x)
     (frac_mem (aff y)) hP
   rcases key with h | h | h | h
   · exact ⟨_, hmem _, _, h.symm⟩

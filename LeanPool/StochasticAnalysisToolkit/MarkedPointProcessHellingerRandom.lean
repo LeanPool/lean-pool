@@ -305,7 +305,7 @@ theorem trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_equivalent_of_ae_linteg
     exact hL t
   have hUI : UniformIntegrable (fun t ω => (L t ω).toReal) 1 P := by
     refine uniformIntegrable_of_lintegral_enorm_sq_le (K := ENNReal.ofReal (Real.exp K.toReal))
-      (fun t => (hmart.1 t).mono (𝒢.le t)) ENNReal.ofReal_ne_top fun t => ?_
+      (fun t => (hmart.stronglyAdapted t).mono (𝒢.le t)) ENNReal.ofReal_ne_top fun t => ?_
     calc ∫⁻ ω, ‖(L t ω).toReal‖ₑ ^ 2 ∂P ≤ ∫⁻ ω, L t ω ^ 2 ∂P := by
           refine lintegral_mono fun ω => ?_
           gcongr
@@ -319,7 +319,7 @@ theorem trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_equivalent_of_ae_linteg
           ENNReal.coe_lt_top
   refine ⟨hiff.1 hUI, ?_⟩
   have heq := trim_mppLaw_girsanovKernel_iSup_eq_withDensity_limitProcess hy hG hexpl
-    (fun t => hmart.1 t) hL hUI
+    (fun t => hmart.stronglyAdapted t) hL hUI
   have hinv : ∀ n : ℕ, ∫⁻ ω, (ENNReal.ofReal (L n ω).toReal)⁻¹ ∂P ≤
       ENNReal.ofReal (Real.exp (K.toReal * ε.toReal⁻¹)) := fun n => by
     calc ∫⁻ ω, (ENNReal.ofReal (L n ω).toReal)⁻¹ ∂P

@@ -61,11 +61,11 @@ theorem pivot_erased (p : m.expandPos H) (t : ℕ) (ht : t < m.X.k (m.expandOwne
 namespace Polygon
 
 variable {m : Model.{u}} (P : Polygon m) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
-    (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H)
 
 /-- The complete plan after expanding the cut and collapsing the old pivot edges. -/
-def finalPlan : Plan (m.pivotV i H) (m.pivotE i) (Fin m.letters) (Fin m.faces)
-    (m.pivotPos i H) (Σ j : Fin m.faces, Fin (m.X.k j)) where
+def finalPlan (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H) :
+    Plan (m.pivotV i H) (m.pivotE i) (Fin m.letters) (Fin m.faces)
+      (m.pivotPos i H) (Σ j : Fin m.faces, Fin (m.X.k j)) where
   vertex := m.pivotVertex i H
   label := m.pivotLabel i
   start := m.pivotStart i H

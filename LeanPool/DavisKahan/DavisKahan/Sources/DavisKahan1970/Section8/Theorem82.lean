@@ -330,8 +330,8 @@ theorem theorem8_2_sinTwoTheta_residual_complex
     change ⟪compressOperator P A x, y⟫_ℂ = ⟪x, compressOperator P A y⟫_ℂ
     have := hA (x : H) (y : H)
     simpa [compressOperator, Submodule.inner_starProjection_left_eq_right,
-      Submodule.starProjection_eq_self_iff.mpr y.2,
-      Submodule.starProjection_eq_self_iff.mpr x.2] using this
+      Submodule.starProjection_eq_self_iff.mpr y.property,
+      Submodule.starProjection_eq_self_iff.mpr x.property] using this
   have h := sinTwoTheta_residual (A := A + K) hA0 hQred (P.subtypeL : P →L[ℂ] H) hX
     hM hdelta hfinite
   have hangle : sinTwoThetaEmbedding Q (P.subtypeL : P →L[ℂ] H) =

@@ -101,7 +101,7 @@ theorem tilde_arcOf {a b : ℝ} (hab : a < b) (hb : b < a + 2 * Real.pi) :
       linarith [ht.2]
 
 omit [T2Space S] in
-theorem cuffPoint_mem (t : ℝ) : cuffPoint f t ∈ Θ := (f _).2
+theorem cuffPoint_mem (t : ℝ) : cuffPoint f t ∈ Θ := (f _).property
 
 omit [T2Space S] in
 theorem arcOf_subset (a b : ℝ) : arcOf f a b ⊆ Θ := by
@@ -134,7 +134,7 @@ end Arc
 
 section Frame
 
-variable (par : ∀ C : cuffs S, Circle ≃ₜ C.1)
+variable (par : ∀ C : cuffs S, Circle ≃ₜ C.val)
 
 /-- The short side on a cuff. -/
 noncomputable def upSide (C : cuffs S) : Set S := arcOf (par C) 0 Real.pi
@@ -152,12 +152,12 @@ noncomputable def pt₁ (C : cuffs S) : S := cuffPoint (par C) Real.pi
 noncomputable def frameV : Set S := ⋃ C, {pt₀ par C, pt₁ par C}
 
 omit [T2Space S] in
-theorem cuff_subset_bd (C : cuffs S) : C.1 ⊆ bd S := by
+theorem cuff_subset_bd (C : cuffs S) : C.val ⊆ bd S := by
   obtain ⟨C, x, -, rfl⟩ := C
   exact connectedComponentIn_subset _ _
 
 omit [T2Space S] in
-theorem cuffs_disjoint' {C C' : cuffs S} (hne : C ≠ C') : Disjoint C.1 C'.1 := by
+theorem cuffs_disjoint' {C C' : cuffs S} (hne : C ≠ C') : Disjoint C.val C'.val := by
   obtain ⟨_, x, hx, rfl⟩ := C
   obtain ⟨_, y, hy, rfl⟩ := C'
   refine disjoint_left.mpr fun z hzx hzy ↦ hne (Subtype.ext ?_)
@@ -218,7 +218,7 @@ noncomputable def sidePieces : Set (Set S) := range (upSide par) ∪ range (lowS
 
 omit [T2Space S] in
 theorem sidePieces_mem_cases {s : Set S} (hs : s ∈ sidePieces par) :
-    ∃ C : cuffs S, s ⊆ C.1 ∧ s.Nonempty ∧ (s = upSide par C ∨ s = lowSide par C) := by
+    ∃ C : cuffs S, s ⊆ C.val ∧ s.Nonempty ∧ (s = upSide par C ∨ s = lowSide par C) := by
   rcases hs with ⟨C, rfl⟩ | ⟨C, rfl⟩
   · exact ⟨C, arcOf_subset _ _ _, up_nonempty par C, Or.inl rfl⟩
   · exact ⟨C, arcOf_subset _ _ _, low_nonempty par C, Or.inr rfl⟩
@@ -260,7 +260,7 @@ theorem sides_eq (hS : IsSurface S) : arcComponentsIn (bd S \ frameV par) = side
     constructor
     · rintro ⟨hx, hxV⟩
       let C : cuffs S := ⟨_, x, hx, rfl⟩
-      have hxC : x ∈ C.1 := mem_connectedComponentIn hx
+      have hxC : x ∈ C.val := mem_connectedComponentIn hx
       obtain ⟨t, ht, he⟩ := exists_angle_in (par C) 0 ⟨x, hxC⟩
       have he' : cuffPoint (par C) t = x := he
       rcases eq_or_lt_of_le ht.1 with rfl | h0
@@ -273,7 +273,7 @@ theorem sides_eq (hS : IsSurface S) : arcComponentsIn (bd S \ frameV par) = side
       obtain ⟨C, hsC, -, hs'⟩ := sidePieces_mem_cases par hs
       refine ⟨cuff_subset_bd C (hsC hx), fun hxV ↦ ?_⟩
       obtain ⟨C', hC'⟩ := mem_iUnion.mp hxV
-      have hxC' : x ∈ C'.1 := by
+      have hxC' : x ∈ C'.val := by
         rcases hC' with rfl | rfl <;> exact cuffPoint_mem _ _
       by_cases hCC : C = C'
       · subst hCC
@@ -402,8 +402,8 @@ theorem dirAgrees_or (hS : IsSurface S) {s e : Set S} (hs : s ∈ (stdFrame par 
   rw [hG]
   let a := f.symm ⟨x, hx⟩
   let b := f.symm ⟨y, hy⟩
-  have hfa : (f a).1 = x := by simp [a]
-  have hfb : (f b).1 = y := by simp [b]
+  have hfa : (f a).val = x := by simp [a]
+  have hfb : (f b).val = y := by simp [b]
   have hne : a ≠ b := fun h ↦ hxy (by rw [← hfa, ← hfb, h])
   rcases lt_or_gt_of_ne hne with h | h
   · exact Or.inl ⟨f, a, b, h, hes, by simpa using hf0.symm, by simpa using hf1.symm,

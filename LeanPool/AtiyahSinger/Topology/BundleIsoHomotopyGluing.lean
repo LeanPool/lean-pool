@@ -66,8 +66,8 @@ theorem IsoHomotopy.exists_extension_of_fixed_overlap
   let j : C(UT, T) := ContinuousMap.subtypeVal (UT : Set T)
   let f : C(UT, unitInterval × U) :=
     ⟨fun z ↦ (z.val.1, ⟨z.val.2, z.property⟩),
-      (continuous_fst.comp continuous_subtype_val).prodMk
-        ((continuous_snd.comp continuous_subtype_val).subtype_mk _)⟩
+      (continuous_fst.comp continuous_subtypeVal).prodMk
+        ((continuous_snd.comp continuous_subtypeVal).subtype_mk _)⟩
   -- Canonical reassociation identifies both cylinder restrictions with the same original fiber.
   let eE : Iso ((j : UT → T) *ᵖ ET) ((f : UT → unitInterval × U) *ᵖ
       ((q : unitInterval × U → U) *ᵖ EU)) :=

@@ -23,9 +23,10 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 namespace Freely290
 
-private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows :
-    Fin 8 → SplitPrimeWindowRow :=
-  ![⟨⟨-1, -4, 0, -2, 5, -4, 10⟩, 5206,
+/-- Chunk 0 of the table `splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows`. -/
+private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk0 :
+    SplitPrimeWindowRow :=
+  ⟨⟨-1, -4, 0, -2, 5, -4, 10⟩, 5206,
       ![![1, 0, 0, 88], ![0, 1, 0, 19], ![0, 0, 1, 24], ![0, 0, 0, 38]], 130150,
       [(0, 0), (1, 0), (1, 1), (0, 1), (2, 1), (1, 2), (2, 2), (-1, 1), (2, 0), (0, 2),
         (3, 2), (3, 1), (2, 3), (-2, 1), (1, 3), (-1, 2), (3, 3), (3, 0), (4, 2), (0, 3),
@@ -54,8 +55,12 @@ private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows :
               0x400000000000000,
               0x0000000000000000000000000000000000000000000004000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]⟩]⟩,
-    ⟨⟨-1, -4, 0, -2, 5, -2, 10⟩, 6726,
+            ]⟩]⟩
+
+/-- Chunk 1 of the table `splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows`. -/
+private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk1 :
+    SplitPrimeWindowRow :=
+  ⟨⟨-1, -4, 0, -2, 5, -2, 10⟩, 6726,
       ![![1, 0, 0, 84], ![0, 1, 0, 19], ![0, 0, 1, 16], ![0, 0, 0, 38]], 168150,
       [(0, 0), (1, 0), (0, 1), (1, 1), (-1, 1), (2, 1), (2, 0), (1, 2), (0, 2), (2, 2),
         (-2, 1), (-1, 2), (3, 1), (3, 2), (3, 0), (1, 3), (2, 3), (0, 3), (-2, 2),
@@ -83,8 +88,12 @@ private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows :
               0x40000000000000000000000000000000000,
               0x0000000000000000000000000400000000000000000004000000000000000000,
               0x0000000000000000000004000000000000000000000000000000000000000000
-            ]⟩]⟩,
-    ⟨⟨-1, -3, 0, 0, 5, -1, 10⟩, 2679,
+            ]⟩]⟩
+
+/-- Chunk 2 of the table `splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows`. -/
+private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk2 :
+    SplitPrimeWindowRow :=
+  ⟨⟨-1, -3, 0, 0, 5, -1, 10⟩, 2679,
       ![![1, 0, 0, 31], ![0, 1, 0, 0], ![0, 0, 1, 5], ![0, 0, 0, 19]], 66975,
       [(0, 0), (1, 0), (0, 1), (1, 1), (-1, 1), (2, 0), (2, 1), (0, 2), (1, 2), (-2, 1),
         (2, 2), (-1, 2), (3, 1), (3, 0), (-3, 1), (3, 2), (-2, 2), (1, 3), (0, 3), (2, 3),
@@ -112,8 +121,12 @@ private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows :
               0x40000000000000000000400000000000000,
               0x0000000000000000000000000400000000000000000000000000000000000000,
               0x0000000000000000000004000000000000000000000000000000000000000000
-            ]⟩]⟩,
-    ⟨⟨-1, -2, 0, 0, 5, -4, 10⟩, 2774,
+            ]⟩]⟩
+
+/-- Chunk 3 of the table `splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows`. -/
+private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk3 :
+    SplitPrimeWindowRow :=
+  ⟨⟨-1, -2, 0, 0, 5, -4, 10⟩, 2774,
       ![![1, 0, 0, 24], ![0, 1, 0, 0], ![0, 0, 1, 10], ![0, 0, 0, 19]], 69350,
       [(0, 0), (1, 0), (0, 1), (1, 1), (2, 1), (2, 0), (-1, 1), (1, 2), (2, 2), (0, 2),
         (3, 1), (-2, 1), (3, 0), (3, 2), (-1, 2), (4, 1), (-3, 1), (2, 3), (4, 2),
@@ -146,8 +159,12 @@ private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows :
           freelyPackedNat%[
               0x400000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]⟩]⟩,
-    ⟨⟨-1, 0, 0, -4, 5, -1, 10⟩, 2869,
+            ]⟩]⟩
+
+/-- Chunk 4 of the table `splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows`. -/
+private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk4 :
+    SplitPrimeWindowRow :=
+  ⟨⟨-1, 0, 0, -4, 5, -1, 10⟩, 2869,
       ![![1, 0, 0, 1], ![0, 1, 0, 19], ![0, 0, 1, 2], ![0, 0, 0, 19]], 71725,
       [(0, 0), (1, 0), (0, 1), (1, 1), (-1, 1), (2, 0), (2, 1), (-2, 1), (0, 2), (1, 2),
         (-1, 2), (3, 0), (2, 2), (3, 1), (-3, 1), (-2, 2), (3, 2), (0, 3), (1, 3), (4, 0),
@@ -181,8 +198,12 @@ private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows :
               0x400000000000000,
               0x0000000000000000000000000000000000000000000004000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]⟩]⟩,
-    ⟨⟨-1, 0, 0, 0, 5, -6, 10⟩, 2926,
+            ]⟩]⟩
+
+/-- Chunk 5 of the table `splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows`. -/
+private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk5 :
+    SplitPrimeWindowRow :=
+  ⟨⟨-1, 0, 0, 0, 5, -6, 10⟩, 2926,
       ![![1, 0, 0, 6], ![0, 1, 0, 0], ![0, 0, 1, 12], ![0, 0, 0, 19]], 73150,
       [(0, 0), (1, 0), (1, 1), (0, 1), (2, 1), (2, 0), (-1, 1), (1, 2), (2, 2), (3, 1),
         (0, 2), (-2, 1), (3, 0), (3, 2), (-1, 2), (4, 1), (4, 2), (-3, 1), (2, 3), (4, 0),
@@ -212,8 +233,12 @@ private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows :
               0x400000000000000,
               0x0000000000000000000000000000000000000000000004000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]⟩]⟩,
-    ⟨⟨-1, -1, 0, 0, 5, -2, 10⟩, 3401,
+            ]⟩]⟩
+
+/-- Chunk 6 of the table `splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows`. -/
+private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk6 :
+    SplitPrimeWindowRow :=
+  ⟨⟨-1, -1, 0, 0, 5, -2, 10⟩, 3401,
       ![![1, 0, 0, 12], ![0, 1, 0, 0], ![0, 0, 1, 5], ![0, 0, 0, 19]], 85025,
       [(0, 0), (1, 0), (0, 1), (1, 1), (-1, 1), (2, 0), (2, 1), (-2, 1), (0, 2), (1, 2),
         (3, 0), (3, 1), (2, 2), (-1, 2), (-3, 1), (3, 2), (-2, 2), (4, 0), (4, 1), (1, 3),
@@ -245,8 +270,12 @@ private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows :
           freelyPackedNat%[
               0x40000000000000000000000000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]⟩]⟩,
-    ⟨⟨-1, 0, 0, 0, 5, -3, 10⟩, 3439,
+            ]⟩]⟩
+
+/-- Chunk 7 of the table `splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows`. -/
+private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk7 :
+    SplitPrimeWindowRow :=
+  ⟨⟨-1, 0, 0, 0, 5, -3, 10⟩, 3439,
       ![![1, 0, 0, 3], ![0, 1, 0, 0], ![0, 0, 1, 6], ![0, 0, 0, 19]], 85975,
       [(0, 0), (1, 0), (0, 1), (1, 1), (-1, 1), (2, 0), (2, 1), (-2, 1), (1, 2), (0, 2),
         (3, 0), (3, 1), (2, 2), (-1, 2), (-3, 1), (3, 2), (-2, 2), (4, 1), (4, 0), (1, 3),
@@ -275,7 +304,18 @@ private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows :
               0x400000000000000,
               0x0000000000000000000000000000000000000000000004000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]⟩]⟩]
+            ]⟩]⟩
+
+private noncomputable def splitPrime28Depth16D5D9AllMaskWindowR512Group00Rows :
+    Fin 8 → SplitPrimeWindowRow :=
+  ![splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk0,
+    splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk1,
+    splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk2,
+    splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk3,
+    splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk4,
+    splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk5,
+    splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk6,
+    splitPrime28Depth16D5D9AllMaskWindowR512Group00RowsChunk7]
 
 private def splitPrime28Depth16D5D9AllMaskWindowR512Group00Index : Fin 8 → Fin 259 :=
   ![94, 123, 194, 203, 208, 213, 245, 249]

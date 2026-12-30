@@ -190,7 +190,7 @@ attribute [local instance] t2Space_cotangent locallyCompactSpace_cotangent
 
 /-- Projection from nonzero covectors to the original base. -/
 def puncturedCotangentProjection : C(PuncturedCotangentBundle (n := n) (M := M), M) :=
-  cotangentProjection.comp ⟨Subtype.val, continuous_subtype_val⟩
+  cotangentProjection.comp ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- Every cotangent vector is zero in dimension zero. -/
 theorem cotangentFiber_eq_zero_of_dim_zero (hn : n = 0) (x : M)

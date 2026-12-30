@@ -61,9 +61,9 @@ theorem mem_nonpositiveSubring_iff (ν : MaxAddDegree R M) (x : R) :
 def nonpositiveEquivFiltrationLEZero (ν : MaxAddDegree R M) :
     ν.nonpositiveSubring ≃+ ν.filtrationLE 0 where
   toFun x := ⟨x, (ν.mem_filtrationLE_iff 0 x).mpr
-    ((ν.mem_nonpositiveSubring_iff x).mp x.2)⟩
+    ((ν.mem_nonpositiveSubring_iff x).mp x.property)⟩
   invFun x := ⟨x, (ν.mem_nonpositiveSubring_iff x).mpr
-    ((ν.mem_filtrationLE_iff 0 x).mp x.2)⟩
+    ((ν.mem_filtrationLE_iff 0 x).mp x.property)⟩
   left_inv _ := Subtype.ext rfl
   right_inv _ := Subtype.ext rfl
   map_add' _ _ := rfl
@@ -151,7 +151,7 @@ def negativeIdeal (ν : MaxAddDegree R M) : Ideal ν.nonpositiveSubring where
   add_mem' {x y} hx hy := (ν.map_add_le_max x y).trans_lt (max_lt hx hy)
   smul_mem' x y hy := by
     change ν ((x : R) * (y : R)) < 0
-    simpa using degree_mul_lt_add_of_le_of_lt x.2 hy
+    simpa using degree_mul_lt_add_of_le_of_lt x.property hy
 
 @[simp]
 theorem mem_negativeIdeal_iff (ν : MaxAddDegree R M)

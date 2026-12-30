@@ -173,8 +173,8 @@ theorem innerOrbit_budget {A : Type*} (c : Configuration A) (hc : FiniteRange c)
       · intro heq
         apply hedge i
         funext z
-        have hz : z.1 ∈ B := Finset.mem_union_right C z.2
-        simpa [patternAt, shift, add_assoc] using congrFun heq ⟨z.1, hz⟩
+        have hz : z.val ∈ B := Finset.mem_union_right C z.property
+        simpa [patternAt, shift, add_assoc] using congrFun heq ⟨z.val, hz⟩
       · funext z
         simp [restrictPattern, patternAt, shift, add_assoc]
       · funext z

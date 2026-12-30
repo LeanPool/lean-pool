@@ -335,12 +335,11 @@ theorem SmoothedChebyshevDirichlet {SmoothingF : ℝ → ℝ}
     rw [mul_div_assoc, mul_assoc]
     congr
     rw [(div_eq_iff ?_).mpr]
-    · have := @mul_cpow_ofReal_nonneg (a := X / (n : ℝ)) (b := (n : ℝ)) (r := σ + I * t) ?_ ?_
+    · have := ofReal_mul_cpow (a := X / (n : ℝ)) ?_ ((n : ℝ) : ℂ) (σ + I * t)
       · push_cast at this ⊢
         rw [← this, div_mul_cancel₀]
         · simp only [ne_eq, Nat.cast_eq_zero, n_ne_zero, not_false_eq_true]
       · apply div_nonneg (by linarith only [X_gt, εpos, ε_lt_one] : 0 ≤ X); simp
-      · simp
     · simp only [ne_eq, cpow_eq_zero_iff, Nat.cast_eq_zero, n_ne_zero, false_and,
         not_false_eq_true]
   · conv => rw [← mul_assoc, div_mul]; lhs; lhs; rhs; simp
@@ -409,22 +408,16 @@ private lemma mangoldt_weighted_segment_le (F : ℝ → ℝ) {X Y : ℝ} {a b : 
       exact (mul_le_mul_of_nonneg_left hw (norm_nonneg _)).trans (by simpa using hlog)
     _ = _ := by simp [← Nat.cast_sub hab]
 
-theorem SmoothedChebyshevClose_aux {Smooth1 : (ℝ → ℝ) → ℝ → ℝ → ℝ} (SmoothingF : ℝ → ℝ)
-    (c₁ : ℝ) (c₁_pos : 0 < c₁) (c₁_lt : c₁ < 1)
-    (c₂ : ℝ) (c₂_pos : 0 < c₂) (c₂_lt : c₂ < 2)
-    (hc₂ : ∀ (ε x : ℝ), ε ∈ Ioo 0 1 → 1 + c₂ * ε ≤ x → Smooth1 SmoothingF ε x = 0)
-    (C : ℝ) (C_eq : C = 6 * (3 * c₁ + c₂))
-    (ε : ℝ) (ε_pos : 0 < ε) (ε_lt_one : ε < 1)
-    (X : ℝ) (X_pos : 0 < X) (X_gt_three : 3 < X)
-    (X_bound_1 : 1 ≤ X * ε * c₁) (X_bound_2 : 1 ≤ X * ε * c₂)
-    (smooth1BddAbove : ∀ (n : ℕ), 0 < n → Smooth1 SmoothingF ε (↑n / X) ≤ 1)
-    (smooth1BddBelow : ∀ (n : ℕ), 0 < n → Smooth1 SmoothingF ε (↑n / X) ≥ 0)
-    (smoothIs1 : ∀ (n : ℕ), 0 < n → ↑n ≤ X * (1 - c₁ * ε) →
-      Smooth1 SmoothingF ε (↑n / X) = 1)
-    (smoothIs0 : ∀ (n : ℕ), 1 + c₂ * ε ≤ ↑n / X → Smooth1 SmoothingF ε (↑n / X) = 0) :
-  ‖(↑((∑' (n : ℕ), ArithmeticFunction.vonMangoldt n * Smooth1 SmoothingF ε (↑n / X))) : ℂ) -
-      ψ X‖ ≤
-    C * ε * X * Real.log X := by
+theorem SmoothedChebyshevClose_aux {Smooth1 : (ℝ → ℝ) → ℝ → ℝ → ℝ} (SmoothingF : ℝ → ℝ) (c₁ : ℝ)
+  (c₁_pos : 0 < c₁) (c₁_lt : c₁ < 1) (c₂ : ℝ) (c₂_pos : 0 < c₂) (c₂_lt : c₂ < 2) (hc₂ : ∀ (ε x :
+  ℝ), ε ∈ Ioo 0 1 → 1 + c₂ * ε ≤ x → Smooth1 SmoothingF ε x = 0) (C : ℝ) (C_eq : C = 6 * (3 * c₁ +
+  c₂)) (ε : ℝ) (ε_pos : 0 < ε) (ε_lt_one : ε < 1) (X : ℝ) (X_pos : 0 < X) (X_gt_three : 3 < X)
+  (X_bound_1 : 1 ≤ X * ε * c₁) (X_bound_2 : 1 ≤ X * ε * c₂) (smooth1BddAbove : ∀ (n : ℕ), 0 < n →
+  Smooth1 SmoothingF ε (↑n / X) ≤ 1) (smooth1BddBelow : ∀ (n : ℕ), 0 < n → Smooth1 SmoothingF ε
+  (↑n / X) ≥ 0) (smoothIs1 : ∀ (n : ℕ), 0 < n → ↑n ≤ X * (1 - c₁ * ε) → Smooth1 SmoothingF ε (↑n /
+  X) = 1) (smoothIs0 : ∀ (n : ℕ), 1 + c₂ * ε ≤ ↑n / X → Smooth1 SmoothingF ε (↑n / X) = 0) :
+  ‖(↑((∑' (n : ℕ), ArithmeticFunction.vonMangoldt n * Smooth1 SmoothingF ε (↑n / X))) : ℂ) - ψ X‖
+  ≤ C * ε * X * Real.log X := by
   norm_cast
   let F := Smooth1 SmoothingF ε
   let n₀ := ⌈X * (1 - c₁ * ε)⌉₊
@@ -463,8 +456,7 @@ theorem SmoothedChebyshevClose_aux {Smooth1 : (ℝ → ℝ) → ℝ → ℝ → 
   have n₁_le : (n₁ : ℝ) ≤ X * (1 + c₂ * ε) := by
     simp only [n₁]
     exact Nat.floor_le (by bound)
-  have n₁_ge_n₀ : n₀ ≤ n₁ := by
-    exact_mod_cast le_imp_le_of_le_of_le n₀_le n₁_ge (by linarith)
+  have n₁_ge_n₀ : n₀ ≤ n₁ := by exact_mod_cast le_imp_le_of_le_of_le n₀_le n₁_ge (by linarith)
   have n₁_sub_n₀ : (n₁ : ℝ) - n₀ ≤ X * ε * (c₂ + c₁) := by
     calc
       (n₁ : ℝ) - n₀ ≤ X * (1 + c₂ * ε) - n₀ := by
@@ -472,9 +464,8 @@ theorem SmoothedChebyshevClose_aux {Smooth1 : (ℝ → ℝ) → ℝ → ℝ → 
        _            ≤ X * (1 + c₂ * ε) - (X * (1 - c₁ * ε)) := by
           exact tsub_le_tsub_left n₀_gt (X * (1 + c₂ * ε))
        _            = X * ε * (c₂ + c₁) := by ring
-  rw[show (∑' (n : ℕ), Λ (n + n₀ : ) * F ((n + n₀ : ) / X)) =
-      (∑ n ∈ Finset.range (n₁ - n₀), Λ (n + n₀) * F ((n + n₀) / X)) +
-      (∑' (n : ℕ), Λ (n + n₁ : ) * F ((n + n₁ : ) / X)) by
+  rw[show (∑' (n : ℕ), Λ (n + n₀ : ) * F ((n + n₀ : ) / X)) = (∑ n ∈ Finset.range (n₁ - n₀), Λ (n
+      + n₀) * F ((n + n₀) / X)) + (∑' (n : ℕ), Λ (n + n₁ : ) * F ((n + n₁ : ) / X)) by
     rw[← Summable.sum_add_tsum_nat_add' (k := n₁ - n₀)]
     · congr! 5
       · simp only [Nat.cast_add]
@@ -512,17 +503,14 @@ theorem SmoothedChebyshevClose_aux {Smooth1 : (ℝ → ℝ) → ℝ → ℝ → 
     apply le_trans <| Nat.le_ceil X
     exact_mod_cast Nat.ceil_le_floor_add_one X
   have floor_X_add_one_le_self : ↑⌊X + 1⌋₊ ≤ X + 1 := Nat.floor_le (by positivity)
-  rw [show ψ X =
-      (∑ x ∈ Finset.range n₀, Λ x) +
-      ∑ x ∈ Finset.range (⌊X + 1⌋₊ - n₀), Λ (x + ↑n₀) by
+  rw [show ψ X = (∑ x ∈ Finset.range n₀, Λ x) + ∑ x ∈ Finset.range (⌊X + 1⌋₊ - n₀), Λ (x + ↑n₀) by
     field_simp
     simp only [add_comm _ n₀]
     rw [← Finset.sum_range_add, Nat.add_sub_of_le, Chebyshev.psi_eq_sum_range,
       Nat.floor_add_one X_pos.le]
     dsimp only [n₀]
     exact Nat.ceil_le.mpr (by linarith)]
-  rw [show ∑ n ∈ Finset.range n₀, Λ n * F (↑n / X) =
-      ∑ n ∈ Finset.range n₀, Λ n by
+  rw [show ∑ n ∈ Finset.range n₀, Λ n * F (↑n / X) = ∑ n ∈ Finset.range n₀, Λ n by
     apply Finset.sum_congr rfl
     intro n hn
     obtain rfl|n_zero := eq_or_ne n 0
@@ -536,8 +524,7 @@ theorem SmoothedChebyshevClose_aux {Smooth1 : (ℝ → ℝ) → ℝ → ℝ → 
   have hn₀ : n₀ ≤ ⌊X + 1⌋₊ := by
     rw [Nat.ceil_le]
     exact n₀_inside_le_X.trans X_le_floor_add_one
-  have bnd2 :
-      ∑ x ∈ Finset.range (⌊X + 1⌋₊ - n₀), ‖Λ (x + n₀)‖ ≤
+  have bnd2 : ∑ x ∈ Finset.range (⌊X + 1⌋₊ - n₀), ‖Λ (x + n₀)‖ ≤
         (⌊X + 1⌋₊ - n₀) * Real.log (X + 1) := by
     simpa using mangoldt_weighted_segment_le (fun _ => 1) n₀_pos hn₀
       floor_X_add_one_le_self (X := X) (fun _ _ => ⟨zero_le_one, le_rfl⟩)
@@ -557,8 +544,7 @@ theorem SmoothedChebyshevClose_aux {Smooth1 : (ℝ → ℝ) → ℝ → ℝ → 
       congr 1
       ring
     _ ≤ (∑ n ∈ Finset.range (n₁ - n₀), ‖Λ (n + n₀)‖ * ‖F ((↑n + ↑n₀) / X)‖) +
-        ∑ x ∈ Finset.range (⌊X + 1⌋₊ - n₀), ‖Λ (x + n₀)‖ +
-        ‖Λ n₁‖ * ‖F (↑n₁ / X)‖ := by
+        ∑ x ∈ Finset.range (⌊X + 1⌋₊ - n₀), ‖Λ (x + n₀)‖ + ‖Λ n₁‖ * ‖F (↑n₁ / X)‖ := by
       apply norm_add_le_of_le
       · apply norm_sub_le_of_le
         · apply norm_sum_le_of_le
@@ -2326,8 +2312,7 @@ theorem I3GenBound {SmoothingF : ℝ → ℝ}
       have h2 := logt_gt_one ht.1.le
       have h3 : 0 ≤ Real.log |t| := zero_le_one.trans h2.le
       apply Real.rpow_lt_rpow h3 h1 n₁_pos
-  have hlogT : 1 < Real.log T ^ n₁ :=
-    Real.one_lt_rpow (logt_gt_one Tgt3.le) n₁_pos
+  have hlogT : 1 < Real.log T ^ n₁ := Real.one_lt_rpow (logt_gt_one Tgt3.le) n₁_pos
   have AoverlogT1in0half : A / Real.log T ^ n₁ ∈ Ioo 0 (1 / 2) := by
     refine ⟨div_pos hA.1 (by linarith only [εgt0, εlt1, hlogT]), ?_⟩
     exact (div_lt_self hA.1 hlogT).trans_le hA.2
@@ -2339,8 +2324,7 @@ theorem I3GenBound {SmoothingF : ℝ → ℝ}
     exact div_le_div_of_nonneg_left (Real.rpow_nonneg (by
       have := (t_bounds t ht).1; apply Real.log_nonneg; linarith only [εgt0, εlt1, this]) _)
       (sq_pos_of_ne_zero (by linarith only [ht.2])) (by nlinarith [sq_nonneg σ₁])
-  have MellinBound : ∀ (t : ℝ),
-      ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (σ₁ + t * I)‖ ≤
+  have MellinBound : ∀ (t : ℝ), ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x : ℂ)) (σ₁ + t * I)‖ ≤
         CM * (ε * ‖(σ₁ + t * I)‖ ^ 2)⁻¹ := by
     intro t
     refine CMhyp σ₁ σ₁pos _ ?_ ?_ _ εgt0 εlt1 <;> simp [σ₁lt1.le.trans one_le_two]
@@ -2353,8 +2337,7 @@ theorem I3GenBound {SmoothingF : ℝ → ℝ}
       rw [mem_Ici, sub_le_sub_iff_left]
       exact (Aoverlogt2gtAoverlogT2_bounds t tbounds).le
   let f t := (-ζ' (↑σ₁ + ↑t * I) / ζ (↑σ₁ + ↑t * I)) *
-        𝓜 (fun x ↦ ↑(Smooth1 SmoothingF ε x)) (↑σ₁ + ↑t * I) *
-        ↑X ^ (↑σ₁ + ↑t * I)
+        𝓜 (fun x ↦ ↑(Smooth1 SmoothingF ε x)) (↑σ₁ + ↑t * I) * ↑X ^ (↑σ₁ + ↑t * I)
   let g t := Cζ * CM * Real.log |t| ^ n₂ / (ε * ‖↑σ₁ + ↑t * I‖ ^ 2) * X ^ σ₁
   have bound_integral : ∀ t ∈ Ioo (-T) (-3), ‖f t‖ ≤ g t := by
     intro t ht
@@ -2381,11 +2364,8 @@ theorem I3GenBound {SmoothingF : ℝ → ℝ}
       unfold g
       ring_nf
     linarith
-  have int_with_f :
-      ∫ (t : ℝ) in (-T)..(-3),
-        -ζ' (↑σ₁ + ↑t * I) / ζ (↑σ₁ + ↑t * I) *
-          𝓜 (fun x ↦ ↑(Smooth1 SmoothingF ε x)) (↑σ₁ + ↑t * I) *
-          ↑X ^ (↑σ₁ + ↑t * I) =
+  have int_with_f : ∫ (t : ℝ) in (-T)..(-3), -ζ' (↑σ₁ + ↑t * I) / ζ (↑σ₁ + ↑t * I) *
+          𝓜 (fun x ↦ ↑(Smooth1 SmoothingF ε x)) (↑σ₁ + ↑t * I) * ↑X ^ (↑σ₁ + ↑t * I) =
       ∫ (t : ℝ) in (-T)..(-3), f t := by
     simp only [f]
   rw[int_with_f]
@@ -2420,8 +2400,7 @@ theorem I3GenBound {SmoothingF : ℝ → ℝ}
       apply mul_ne_zero εgt0.ne'
       have : 0 < σ₁ ^ 2 + x ^ 2 := add_pos_of_pos_of_nonneg (sq_pos_of_pos σ₁pos) (sq_nonneg x)
       simp only [Complex.sq_norm, normSq_add_mul_I, ne_eq, this.ne', not_false_eq_true]
-  have int_normf_le_int_g: ∫ (t : ℝ) in (-T)..(-3), ‖f ↑t‖
-                        ≤ ∫ (t : ℝ) in (-T)..(-3), g ↑t := by
+  have int_normf_le_int_g: ∫ (t : ℝ) in (-T)..(-3), ‖f ↑t‖ ≤ ∫ (t : ℝ) in (-T)..(-3), g ↑t := by
     by_cases h_int : IntervalIntegrable (fun t : ℝ ↦ ‖f t‖) volume (-T) (-3)
     · exact intervalIntegral.integral_mono_on_of_le_Ioo
         Tgt3'.le h_int g_cont.intervalIntegrable bound_integral
@@ -2469,8 +2448,7 @@ theorem I3GenBound {SmoothingF : ℝ → ℝ}
       simp only [abs_neg, log_abs, even_two, Even.neg_pow]
       rw [intervalIntegral.integral_of_le Tgt3.le, MeasureTheory.integral_Ioc_eq_integral_Ioo]
       exact (Cinthyp T Tgt3).le
-    rw [mul_comm,
-      ← mul_div_assoc, mul_one]
+    rw [mul_comm, ← mul_div_assoc, mul_one]
     exact (div_le_div_iff_of_pos_right εgt0).mpr bound
   have factor_out_constants :
   ∫ (t : ℝ) in (-T)..(-3), Cζ * CM * Real.log |t| ^ n₂ / (ε * ‖↑σ₁ + ↑t * I‖ ^ 2) * (X * X ^ (-A /
@@ -2486,8 +2464,7 @@ theorem I3GenBound {SmoothingF : ℝ → ℝ}
      ring_nf
   rw [factor_out_constants]
   have : Cζ * CM * (X * X ^ (-A / Real.log T ^ n₁)) * ∫ (t : ℝ) in (-T)..(-3), Real.log |t| ^ n₂ /
-    (ε * ‖↑σ₁ + ↑t * I‖ ^ 2)
-        ≤ Cζ * CM * ((X : ℝ) * X ^ (-A / Real.log T ^ n₁)) * (Cint / ε) := by
+    (ε * ‖↑σ₁ + ↑t * I‖ ^ 2) ≤ Cζ * CM * ((X : ℝ) * X ^ (-A / Real.log T ^ n₁)) * (Cint / ε) := by
     apply mul_le_mul_of_nonneg_left
     · exact Bound_of_log_int
     · positivity
@@ -2712,11 +2689,10 @@ private lemma horizontal_contour_endpoint_le {n A σ₂ T : ℝ}
     · exact Real.rpow_le_rpow logTlb_nonneg (log_le_log (by linarith [hTlb]) T_gt_Tlb.le) n_pos.le
   exact le_trans temp this
 
-lemma I4GenBound {SmoothingF : ℝ → ℝ}
-    (suppSmoothingF : Function.support SmoothingF ⊆ Icc (1 / 2) 2)
-    (ContDiffSmoothingF : ContDiff ℝ 1 SmoothingF)
-    {σ₂ : ℝ} (h_logDeriv_holo : LogDerivZetaIsHoloSmall σ₂) (hσ₂ : σ₂ ∈ Ioo 0 1)
-    {n : ℝ} (n_pos : n > 0) {A : ℝ} (hA : A ∈ Ioc 0 (1 / 2)) :
+lemma I4GenBound {SmoothingF : ℝ → ℝ} (suppSmoothingF : Function.support SmoothingF ⊆ Icc (1 / 2)
+    2) (ContDiffSmoothingF : ContDiff ℝ 1 SmoothingF) {σ₂ : ℝ} (h_logDeriv_holo :
+    LogDerivZetaIsHoloSmall σ₂) (hσ₂ : σ₂ ∈ Ioo 0 1) {n : ℝ} (n_pos : n > 0) {A : ℝ} (hA : A ∈ Ioc
+    0 (1 / 2)) :
     I4BoundGenProp n SmoothingF A σ₂ := by
   have reOne : re 1 = 1 := rfl
   have imOne : im 1 = 0 := rfl
@@ -2752,8 +2728,7 @@ lemma I4GenBound {SmoothingF : ℝ → ℝ}
   have σ₂_le_σ₁ : σ₂ ≤ σ₁ := horizontal_contour_endpoint_le n_pos hA hσ₂ T_gt_Tlb
   have minσ₂σ₁ : min σ₂ σ₁ = σ₂ := min_eq_left (by exact σ₂_le_σ₁)
   have maxσ₂σ₁ : max σ₂ σ₁ = σ₁ := max_eq_right (by exact σ₂_le_σ₁)
-  have σ₁_lt_one : σ₁ < 1 :=
-    sub_lt_self _ (div_pos hA.1
+  have σ₁_lt_one : σ₁ < 1 := sub_lt_self _ (div_pos hA.1
       (Real.rpow_pos_of_pos (Real.log_pos (by linarith only [this, ε_pos, ε_lt_one, T_gt_Tlb])) _))
   rw[norm_mul, ← one_mul C]
   have : 1 * C * X * X ^ (-A / Real.log T ^ n) / ε = 1 * (C * X * X ^ (-A / Real.log T ^ n) / ε)
@@ -2792,16 +2767,14 @@ lemma I4GenBound {SmoothingF : ℝ → ℝ}
           (C / ε) * (X * X ^ (-A / Real.log T ^ n)) := by ring
         rw[this]
         have temp : ‖-ζ' (↑x - 3 * I) / ζ (↑x - 3 * I)‖ * ‖𝓜 (fun x ↦ (Smooth1 SmoothingF ε x :
-          ℂ)) (↑x - 3 * I)‖ ≤
-          C / ε := by
+          ℂ)) (↑x - 3 * I)‖ ≤ C / ε := by
           unfold C
           rw[div_div]
           nth_rewrite 2 [div_eq_mul_inv]
           have temp : ‖-ζ' (↑x - 3 * I) / ζ (↑x - 3 * I)‖ ≤ C' := by
             unfold C'
-            have : ‖-ζ' (↑x - 3 * I) / ζ (↑x - 3 * I)‖ ∈
-              (fun (t : ℝ) ↦ ↑‖-ζ' (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I) / ζ (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 *
-                I)‖₊) '' Icc 0 1 := by
+            have : ‖-ζ' (↑x - 3 * I) / ζ (↑x - 3 * I)‖ ∈ (fun (t : ℝ) ↦ ↑‖-ζ' (↑σ₂ + ↑t * (1 -
+              ↑σ₂) - 3 * I) / ζ (↑σ₂ + ↑t * (1 - ↑σ₂) - 3 * I)‖₊) '' Icc 0 1 := by
               rw[Set.mem_image]
               use t
               constructor
@@ -3408,103 +3381,37 @@ private lemma eventual_log_linear_domination {const1 : ℝ} (const1_lt : const1 
 
 /-- Assemble the nine contour estimates into a pointwise Chebyshev error bound. -/
 private theorem pnt_from_contour_estimates {n₁ : ℝ} (n₁_pos : 0 < n₁) (ν : ℝ → ℝ) (ν_supp :
-  support ν ⊆ Icc (1 / 2) 2)
-  (ContDiff1ν : ContDiff ℝ 1 ν) (ν_nonneg : ∀ x > 0, 0 ≤ ν x) (ν_massOne : ∫ (x : ℝ) in Ioi 0, ν x
-    / x = 1) (A : ℝ)
-  (A_in_Ioc : A ∈ Ioc 0 (1 / 2))
-  (holo1 : ∀ (T : ℝ), 3 ≤ T → HolomorphicOn (fun s => ζ' s / ζ s) (Icc (1 - A / Real.log T ^ n₁) 2
-    ×ℂ Icc (-T) T \ {1}))
-  (σ₂ : ℝ) (σ₂InIoo : σ₂ ∈ Ioo 0 1) (holo2 : HolomorphicOn (fun s => ζ' s / ζ s) (uIcc σ₂ 2 ×ℂ
-    uIcc (-3) 3 \ {1}))
-  (c_close : ℝ)
-  (h_close :
-    ∀ (X : ℝ),
-      3 < X → ∀ (ε : ℝ), 0 < ε → ε < 1 → 2 < X * ε → ‖SmoothedChebyshev ν ε X - ↑(ψ X)‖ ≤ c_close
-        * ε * X * Real.log X)
-  (ε_main C_main : ℝ) (C_main_pos : 0 < C_main)
-  (h_main : ∀ ε ∈ Ioo 0 ε_main, ‖𝓜 (fun x => (Smooth1 ν ε x : ℂ)) 1 - 1‖ ≤ C_main * ε) (c₁ : ℝ)
-  (hc₁ : ∀ (ε : ℝ), 0 < ε → ε < 1 → ∀ (X : ℝ), 3 < X → ∀ {T : ℝ}, 3 < T → ‖I₁ ν ε X T‖ ≤ c₁ * X *
-    Real.log X / (ε * T))
-  (c₂ : ℝ) (c₂pos : 0 < c₂)
-  (hc₂ :
-    ∀ (X : ℝ),
-      3 < X →
-        ∀ {ε : ℝ},
-          0 < ε →
-            ε < 1 →
-              ∀ {T : ℝ},
-                3 < T →
-                  ‖I₂ ν ε T X (1 - A / Real.log T ^ n₁)‖ ≤ c₂ * X / (ε * T))
-  (c₃ : ℝ)
-  (hc₃ :
-    ∀ (X : ℝ),
-      3 < X →
-        ∀ {ε : ℝ},
-          0 < ε →
-            ε < 1 →
-              ∀ {T : ℝ},
-                3 < T →
-                  ‖I₃ ν ε T X (1 - A / Real.log T ^ n₁)‖ ≤ c₃ * X * X ^ (-A / Real.log T ^ n₁) / ε)
+  support ν ⊆ Icc (1 / 2) 2) (ContDiff1ν : ContDiff ℝ 1 ν) (ν_nonneg : ∀ x > 0, 0 ≤ ν x)
+  (ν_massOne : ∫ (x : ℝ) in Ioi 0, ν x / x = 1) (A : ℝ) (A_in_Ioc : A ∈ Ioc 0 (1 / 2)) (holo1 : ∀
+  (T : ℝ), 3 ≤ T → HolomorphicOn (fun s => ζ' s / ζ s) (Icc (1 - A / Real.log T ^ n₁) 2 ×ℂ Icc
+  (-T) T \ {1})) (σ₂ : ℝ) (σ₂InIoo : σ₂ ∈ Ioo 0 1) (holo2 : HolomorphicOn (fun s => ζ' s / ζ s)
+  (uIcc σ₂ 2 ×ℂ uIcc (-3) 3 \ {1})) (c_close : ℝ) (h_close : ∀ (X : ℝ), 3 < X → ∀ (ε : ℝ), 0 < ε →
+  ε < 1 → 2 < X * ε → ‖SmoothedChebyshev ν ε X - ↑(ψ X)‖ ≤ c_close * ε * X * Real.log X) (ε_main
+  C_main : ℝ) (C_main_pos : 0 < C_main) (h_main : ∀ ε ∈ Ioo 0 ε_main, ‖𝓜 (fun x => (Smooth1 ν ε x
+  : ℂ)) 1 - 1‖ ≤ C_main * ε) (c₁ : ℝ) (hc₁ : ∀ (ε : ℝ), 0 < ε → ε < 1 → ∀ (X : ℝ), 3 < X → ∀ {T :
+  ℝ}, 3 < T → ‖I₁ ν ε X T‖ ≤ c₁ * X * Real.log X / (ε * T)) (c₂ : ℝ) (c₂pos : 0 < c₂) (hc₂ : ∀ (X
+  : ℝ), 3 < X → ∀ {ε : ℝ}, 0 < ε → ε < 1 → ∀ {T : ℝ}, 3 < T → ‖I₂ ν ε T X (1 - A / Real.log T ^
+  n₁)‖ ≤ c₂ * X / (ε * T)) (c₃ : ℝ) (hc₃ : ∀ (X : ℝ), 3 < X → ∀ {ε : ℝ}, 0 < ε → ε < 1 → ∀ {T :
+  ℝ}, 3 < T → ‖I₃ ν ε T X (1 - A / Real.log T ^ n₁)‖ ≤ c₃ * X * X ^ (-A / Real.log T ^ n₁) / ε)
   (c₅ : ℝ) (hc₅ : ∀ (X : ℝ), 3 < X → ∀ {ε : ℝ}, 0 < ε → ε < 1 → ‖I₅ ν ε X σ₂‖ ≤ c₅ * X ^ σ₂ / ε)
-  (c₇ : ℝ)
-  (hc₇ :
-    ∀ (X : ℝ),
-      3 < X →
-        ∀ {ε : ℝ},
-          0 < ε →
-            ε < 1 →
-              ∀ {T : ℝ},
-                3 < T →
-                  ‖I₇ ν ε T X (1 - A / Real.log T ^ n₁)‖ ≤ c₇ * X * X ^ (-A / Real.log T ^ n₁) / ε)
-  (c₈ : ℝ) (c₈pos : 0 < c₈)
-  (hc₈ :
-    ∀ (X : ℝ),
-      3 < X →
-        ∀ {ε : ℝ},
-          0 < ε →
-            ε < 1 →
-              ∀ {T : ℝ},
-                3 < T →
-                  ‖I₈ ν ε T X (1 - A / Real.log T ^ n₁)‖ ≤ c₈ * X / (ε * T))
-  (c₉ : ℝ)
-  (hc₉ : ∀ {ε : ℝ}, 0 < ε → ε < 1 → ∀ (X : ℝ), 3 < X → ∀ {T : ℝ}, 3 < T → ‖I₉ ν ε X T‖ ≤ c₉ * X *
-    Real.log X / (ε * T))
-  (c₄ : ℝ) (Tlb₄ : ℝ)
-  (hc₄ :
-    ∀ (X : ℝ),
-      3 < X →
-        ∀ {ε : ℝ},
-          0 < ε →
-            ε < 1 →
-              ∀ {T : ℝ},
-                Tlb₄ < T →
-                  ‖I₄ ν ε X (1 - A / Real.log T ^ n₁) σ₂‖ ≤ c₄ * X * X ^ (-A / Real.log T ^ n₁) / ε)
-  (c₆ : ℝ) (Tlb₆ : ℝ)
-  (hc₆ :
-    ∀ (X : ℝ),
-      3 < X →
-        ∀ {ε : ℝ},
-          0 < ε →
-            ε < 1 →
-              ∀ {T : ℝ},
-                Tlb₆ < T →
-                  ‖I₆ ν ε X (1 - A / Real.log T ^ n₁) σ₂‖ ≤ c₆ * X * X ^ (-A / Real.log T ^ n₁) / ε)
-  (C' C'' C''' c C : ℝ) (εx Tx : ℝ → ℝ) (X : ℝ) (X_gt_3 : 3 < X) (ε_lt_one : εx X < 1) (ε_X : 2 <
-    X * εx X)
-  (T_gt_3 : 3 < Tx X) (T_gt_Tlb₄ : Tlb₄ < Tx X) (T_gt_Tlb₆ : Tlb₆ < Tx X) (σ₂_lt_σ₁ : σ₂ < 1 - A /
-    Real.log (Tx X) ^ n₁)
-  (ε_lt_ε_main : εx X < ε_main) (logX_ge : 1 ≤ Real.log X)
-  (event_1 : C' * εx X * X * Real.log X ≤ C' * X * rexp (-c * Real.log X ^ (1 / (1 + n₁))))
-  (event_2 : C'' * X * Real.log X / (εx X * Tx X) ≤ C'' * X * rexp (-c * Real.log X ^ (1 / (1 +
-    n₁))))
-  (event_3 : C''' * X * X ^ (-A / Real.log (Tx X) ^ n₁) / εx X ≤ C''' * X * rexp (-c * Real.log X
-    ^ (1 / (1 + n₁))))
-  (event_4 : c₅ * X ^ σ₂ / εx X ≤ c₅ * X * rexp (-c * Real.log X ^ (1 / (1 + n₁)))) (C'_def : C' =
-    c_close + C_main)
-  (C''_def : C'' = c₁ + c₂ + c₈ + c₉) (C'''_def : C''' = c₃ + c₄ + c₆ + c₇) (C_def : C = C' + C''
-    + C''' + c₅)
-  (εx_pos : 0 < εx X) : ‖Chebyshev.psi X - X‖ ≤ C * ‖X * rexp (-c * Real.log X ^ (1 / (1 + n₁)))‖
-    := by
+  (c₇ : ℝ) (hc₇ : ∀ (X : ℝ), 3 < X → ∀ {ε : ℝ}, 0 < ε → ε < 1 → ∀ {T : ℝ}, 3 < T → ‖I₇ ν ε T X (1
+  - A / Real.log T ^ n₁)‖ ≤ c₇ * X * X ^ (-A / Real.log T ^ n₁) / ε) (c₈ : ℝ) (c₈pos : 0 < c₈)
+  (hc₈ : ∀ (X : ℝ), 3 < X → ∀ {ε : ℝ}, 0 < ε → ε < 1 → ∀ {T : ℝ}, 3 < T → ‖I₈ ν ε T X (1 - A /
+  Real.log T ^ n₁)‖ ≤ c₈ * X / (ε * T)) (c₉ : ℝ) (hc₉ : ∀ {ε : ℝ}, 0 < ε → ε < 1 → ∀ (X : ℝ), 3 <
+  X → ∀ {T : ℝ}, 3 < T → ‖I₉ ν ε X T‖ ≤ c₉ * X * Real.log X / (ε * T)) (c₄ : ℝ) (Tlb₄ : ℝ) (hc₄ :
+  ∀ (X : ℝ), 3 < X → ∀ {ε : ℝ}, 0 < ε → ε < 1 → ∀ {T : ℝ}, Tlb₄ < T → ‖I₄ ν ε X (1 - A / Real.log
+  T ^ n₁) σ₂‖ ≤ c₄ * X * X ^ (-A / Real.log T ^ n₁) / ε) (c₆ : ℝ) (Tlb₆ : ℝ) (hc₆ : ∀ (X : ℝ), 3 <
+  X → ∀ {ε : ℝ}, 0 < ε → ε < 1 → ∀ {T : ℝ}, Tlb₆ < T → ‖I₆ ν ε X (1 - A / Real.log T ^ n₁) σ₂‖ ≤
+  c₆ * X * X ^ (-A / Real.log T ^ n₁) / ε) (C' C'' C''' c C : ℝ) (εx Tx : ℝ → ℝ) (X : ℝ) (X_gt_3 :
+  3 < X) (ε_lt_one : εx X < 1) (ε_X : 2 < X * εx X) (T_gt_3 : 3 < Tx X) (T_gt_Tlb₄ : Tlb₄ < Tx X)
+  (T_gt_Tlb₆ : Tlb₆ < Tx X) (σ₂_lt_σ₁ : σ₂ < 1 - A / Real.log (Tx X) ^ n₁) (ε_lt_ε_main : εx X <
+  ε_main) (logX_ge : 1 ≤ Real.log X) (event_1 : C' * εx X * X * Real.log X ≤ C' * X * rexp (-c *
+  Real.log X ^ (1 / (1 + n₁)))) (event_2 : C'' * X * Real.log X / (εx X * Tx X) ≤ C'' * X * rexp
+  (-c * Real.log X ^ (1 / (1 + n₁)))) (event_3 : C''' * X * X ^ (-A / Real.log (Tx X) ^ n₁) / εx X
+  ≤ C''' * X * rexp (-c * Real.log X ^ (1 / (1 + n₁)))) (event_4 : c₅ * X ^ σ₂ / εx X ≤ c₅ * X *
+  rexp (-c * Real.log X ^ (1 / (1 + n₁)))) (C'_def : C' = c_close + C_main) (C''_def : C'' = c₁ +
+  c₂ + c₈ + c₉) (C'''_def : C''' = c₃ + c₄ + c₆ + c₇) (C_def : C = C' + C'' + C''' + c₅) (εx_pos :
+  0 < εx X) : ‖Chebyshev.psi X - X‖ ≤ C * ‖X * rexp (-c * Real.log X ^ (1 / (1 + n₁)))‖ := by
   subst C' C'' C''' C
   let C' := c_close + C_main
   let C'' := c₁ + c₂ + c₈ + c₉
@@ -3545,8 +3452,7 @@ private theorem pnt_from_contour_estimates {n₁ : ℝ} (n₁_pos : 0 < n₁) (�
       norm_cast
       linarith only [X_gt_3, ε_lt_one, εx_pos]
   have ψ_ε_diff : ‖ψ_ε_of_X - 𝓜 (fun x ↦ (Smooth1 ν ε x : ℂ)) 1 * X‖ ≤ ‖I₁ ν ε X T‖ + ‖I₂ ν ε T X
-    σ₁‖
-    + ‖I₃ ν ε T X σ₁‖ + ‖I₄ ν ε X σ₁ σ₂‖ + ‖I₅ ν ε X σ₂‖ + ‖I₆ ν ε X σ₁ σ₂‖ + ‖I₇ ν ε T X σ₁‖
+    σ₁‖ + ‖I₃ ν ε T X σ₁‖ + ‖I₄ ν ε X σ₁ σ₂‖ + ‖I₅ ν ε X σ₂‖ + ‖I₆ ν ε X σ₁ σ₂‖ + ‖I₇ ν ε T X σ₁‖
     + ‖I₈ ν ε T X σ₁‖ + ‖I₉ ν ε X T‖ := by
     unfold ψ_ε_of_X
     rw [SmoothedChebyshevPull1 ε_pos ε_lt_one X X_gt_3 (T := T) (by
@@ -3603,8 +3509,7 @@ private theorem pnt_from_contour_estimates {n₁ : ℝ} (n₁_pos : 0 < n₁) (�
       ring_nf at this ⊢
       linarith
     grw [this]
-  have C'''bnd : c₃ * X * X ^ (-A / Real.log T ^ n₁) / ε
-                    + c₄ * X * X ^ (-A / Real.log T ^ n₁) / ε
+  have C'''bnd : c₃ * X * X ^ (-A / Real.log T ^ n₁) / ε + c₄ * X * X ^ (-A / Real.log T ^ n₁) / ε
                     + c₆ * X * X ^ (-A / Real.log T ^ n₁) / ε
                     + c₇ * X * X ^ (-A / Real.log T ^ n₁) / ε
                   ≤ C''' * X * X ^ (-A / Real.log T ^ n₁) / ε := by
@@ -3629,11 +3534,9 @@ private theorem pnt_from_contour_estimates {n₁ : ℝ} (n₁_pos : 0 < n₁) (�
     _         ≤ c_close * ε * X * Real.log X + C_main * ε * X
                   + (c₁ * X * Real.log X / (ε * T) + c₂ * X / (ε * T)
                   + c₃ * X * X ^ (-A / Real.log T ^ n₁) / ε
-                  + c₄ * X * X ^ (-A / Real.log T ^ n₁) / ε
-                  + c₅ * X ^ σ₂ / ε
+                  + c₄ * X * X ^ (-A / Real.log T ^ n₁) / ε + c₅ * X ^ σ₂ / ε
                   + c₆ * X * X ^ (-A / Real.log T ^ n₁) / ε
-                  + c₇ * X * X ^ (-A / Real.log T ^ n₁) / ε
-                  + c₈ * X / (ε * T)
+                  + c₇ * X * X ^ (-A / Real.log T ^ n₁) / ε + c₈ * X / (ε * T)
                   + c₉ * X * Real.log X / (ε * T)) := by
       gcongr
       convert! h_close using 1
@@ -3641,34 +3544,22 @@ private theorem pnt_from_contour_estimates {n₁ : ℝ} (n₁_pos : 0 < n₁) (�
       congr
       ring
     _         =  (c_close * ε * X * Real.log X + C_main * ε * X)
-                  + ((c₁ * X * Real.log X / (ε * T) + c₂ * X / (ε * T)
-                  + c₈ * X / (ε * T)
-                  + c₉ * X * Real.log X / (ε * T))
-                  + (c₃ * X * X ^ (-A / Real.log T ^ n₁) / ε
+                  + ((c₁ * X * Real.log X / (ε * T) + c₂ * X / (ε * T) + c₈ * X / (ε * T)
+                  + c₉ * X * Real.log X / (ε * T)) + (c₃ * X * X ^ (-A / Real.log T ^ n₁) / ε
                   + c₄ * X * X ^ (-A / Real.log T ^ n₁) / ε
                   + c₆ * X * X ^ (-A / Real.log T ^ n₁) / ε
-                  + c₇ * X * X ^ (-A / Real.log T ^ n₁) / ε)
-                  + c₅ * X ^ σ₂ / ε
-                  ) := by ring
-    _         ≤ C' * ε * X * Real.log X
-                  + (C'' * X * Real.log X / (ε * T)
-                  + C''' * X * X ^ (-A / Real.log T ^ n₁) / ε
-                  + c₅ * X ^ σ₂ / ε
-                  ) := by
+                  + c₇ * X * X ^ (-A / Real.log T ^ n₁) / ε) + c₅ * X ^ σ₂ / ε ) := by ring
+    _         ≤ C' * ε * X * Real.log X + (C'' * X * Real.log X / (ε * T)
+                  + C''' * X * X ^ (-A / Real.log T ^ n₁) / ε + c₅ * X ^ σ₂ / ε ) := by
       gcongr
-    _        = C' * ε * X * Real.log X
-                  + C'' * X * Real.log X / (ε * T)
-                  + C''' * X * X ^ (-A / Real.log T ^ n₁) / ε
-                  + c₅ * X ^ σ₂ / ε
-                    := by ring
+    _        = C' * ε * X * Real.log X + C'' * X * Real.log X / (ε * T)
+                  + C''' * X * X ^ (-A / Real.log T ^ n₁) / ε + c₅ * X ^ σ₂ / ε := by ring
     _        ≤ C' * X * rexp (-c * Real.log X ^ ((1 : ℝ) / (1 + n₁)))
                   + C'' * X * rexp (-c * Real.log X ^ ((1 : ℝ) / (1 + n₁)))
                   + C''' * X * rexp (-c * Real.log X ^ ((1 : ℝ) / (1 + n₁)))
-                  + c₅ * X * rexp (-c * Real.log X ^ ((1 : ℝ) / (1 + n₁)))
-                    := by
+                  + c₅ * X * rexp (-c * Real.log X ^ ((1 : ℝ) / (1 + n₁))) := by
       gcongr
-    _        = C * X * rexp (-c * Real.log X ^ ((1 : ℝ) / (1 + n₁)))
-                    := by ring
+    _        = C * X * rexp (-c * Real.log X ^ ((1 : ℝ) / (1 + n₁))) := by ring
     _        = _ := by
       rw [Real.norm_of_nonneg]
       · rw [← mul_assoc]

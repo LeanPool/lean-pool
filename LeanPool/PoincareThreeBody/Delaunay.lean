@@ -151,7 +151,7 @@ abbrev PositiveAction := Set.Ioi (0 : ℝ)
 
 /-- The positive actions whose Kepler frequency is irrational. -/
 def irrationalFrequencyPositiveActions : Set PositiveAction :=
-  {action | Irrational (1 / action.1 ^ 3)}
+  {action | Irrational (1 / action.val ^ 3)}
 
 /-- Actions with irrational Kepler frequency occur in every positive open interval. -/
 theorem exists_irrationalFrequencyAction_between {a b : ℝ}
@@ -196,31 +196,31 @@ theorem irrationalFrequencyPositiveActions_dense :
   apply dense_of_exists_between
   intro a b hab
   obtain ⟨action, ha, hb, hirrational⟩ :=
-    exists_irrationalFrequencyAction_between a.2 (show a.1 < b.1 from hab)
-  let positiveAction : PositiveAction := ⟨action, a.2.trans ha⟩
+    exists_irrationalFrequencyAction_between a.property (show a.val < b.val from hab)
+  let positiveAction : PositiveAction := ⟨action, a.property.trans ha⟩
   exact ⟨positiveAction, hirrational, ha, hb⟩
 
 /-- The positive actions with a rational Kepler frequency ratio. -/
 def resonantPositiveActions : Set PositiveAction :=
-  {x | ∃ p q : ℕ, 0 < p ∧ 0 < q ∧ x.1 = resonantFirstAction p q}
+  {x | ∃ p q : ℕ, 0 < p ∧ 0 < q ∧ x.val = resonantFirstAction p q}
 
 theorem resonantPositiveActions_dense : Dense resonantPositiveActions := by
   apply dense_of_exists_between
   intro a b hab
   obtain ⟨p, q, hp, hq, ha, hb⟩ :=
-    exists_resonantFirstAction_between a.2 (show a.1 < b.1 from hab)
+    exists_resonantFirstAction_between a.property (show a.val < b.val from hab)
   let c : PositiveAction := ⟨resonantFirstAction p q, resonantFirstAction_pos hp hq⟩
   refine ⟨c, ?_, ha, hb⟩
   exact ⟨p, q, hp, hq, rfl⟩
 
 theorem continuous_delaunayFrequencyOnPositive :
-    Continuous (fun action : PositiveAction ↦ delaunayFrequency action.1) := by
+    Continuous (fun action : PositiveAction ↦ delaunayFrequency action.val) := by
   apply continuous_pi
   intro i
   fin_cases i
-  · change Continuous (fun action : PositiveAction ↦ 1 / action.1 ^ 3)
-    apply ((continuous_subtype_val.pow 3).inv₀ fun action ↦
-      pow_ne_zero 3 (ne_of_gt action.2)).congr
+  · change Continuous (fun action : PositiveAction ↦ 1 / action.val ^ 3)
+    apply ((continuous_subtypeVal.pow 3).inv₀ fun action ↦
+      pow_ne_zero 3 (ne_of_gt action.property)).congr
     intro action
     simp [one_div]
   · change Continuous (fun _ : PositiveAction ↦ (-1 : ℝ))
@@ -233,7 +233,7 @@ theorem delaunayDenseResonance_obstruction {differential : PositiveAction → Ac
       dot (resonanceVector p q)
         (differential ⟨resonantFirstAction p q, resonantFirstAction_pos hp hq⟩) = 0)
     (action : PositiveAction) :
-    ¬LinearIndependent ℝ ![delaunayFrequency action.1, differential action] := by
+    ¬LinearIndependent ℝ ![delaunayFrequency action.val, differential action] := by
   apply denseResonance_obstruction resonantPositiveActions_dense
     continuous_delaunayFrequencyOnPositive hdifferential
   intro resonant hresonantAction
@@ -257,7 +257,7 @@ theorem delaunayHomological_obstruction {differential : PositiveAction → Actio
               ⟨resonantFirstAction p q, resonantFirstAction_pos hp hq⟩) *
           perturbation p q = 0)
     (action : PositiveAction) :
-    ¬LinearIndependent ℝ ![delaunayFrequency action.1, differential action] := by
+    ¬LinearIndependent ℝ ![delaunayFrequency action.val, differential action] := by
   apply delaunayDenseResonance_obstruction hdifferential
   intro p q hp hq
   have h := hequation p q hp hq

@@ -53,8 +53,8 @@ theorem diagramSchur_superPS_exists_nat (p q : ℕ)
   refine exists_nat_sum _ _ fun μ _ => ?_
   refine exists_nat_sum _ _ fun ν _ => ?_
   obtain ⟨m₁, h₁⟩ := indMult_exists_nat
-    (⟨lam, (Finset.mem_antidiagonal.mp ab.2).symm⟩ :
-      Shape (ab.1.1 + ab.1.2)) μ ν
+    (⟨lam, (Finset.mem_antidiagonal.mp ab.property).symm⟩ :
+      Shape (ab.val.1 + ab.val.2)) μ ν
   obtain ⟨m₂, h₂⟩ := diagramSchur_superPS_h_exists_nat p μ
   obtain ⟨m₃, h₃⟩ := diagramSchur_superPS_e_exists_nat q ν
   exact ⟨m₁ * m₂ * m₃, by

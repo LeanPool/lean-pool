@@ -84,21 +84,21 @@ theorem kGammaRemG_apply_emb_zero_wnear (hh : ShellProfile h N) (hN : N' ≤ N)
     {P : PolynomialSector 𝒯 N'} (hM : M.IsPolyCompatible P)
     (I : (ι → ℝ) →ₗ[ℝ] (ι → ℝ))
     (S : LayerSettingWNear M f γ η α Cf CPi CGam T) {x : ParabolicSpace} (hx : x ∈ timeSlab T)
-    (kk : PolyIndex N') (hkk : kk.1 = 0) (hI0 : I (f x) (P.emb kk) = 0) :
+    (kk : PolyIndex N') (hkk : kk.val = 0) (hI0 : I (f x) (P.emb kk) = 0) :
     M.kGammaRemG h r P I γ f x (P.emb kk) =
       ∑' n, M.latticeRecon f (fun y => scaledShell h n (x - y)) +
         M.remPairing f (fun y => r (x - y)) := by
   classical
-  have hmd : multiDeg kk.1 = 0 := by simp [multiDeg, hkk]
+  have hmd : multiDeg kk.val = 0 := by simp [multiDeg, hkk]
   have hpd : polyDeg N' kk = 0 := by simp [polyDeg, hkk]
-  have hk : (multiDeg kk.1 : ℝ) < γ + 2 := by
+  have hk : (multiDeg kk.val : ℝ) < γ + 2 := by
     rw [hmd]; push_cast; linarith [S.hγ]
   have hni : ∀ i, i ∉ Set.range P.emb → α ≤ 𝒯.deg i → 𝒯.deg i < γ →
-      (multiDeg kk.1 : ℝ) ≠ 𝒯.deg i + 2 := by
+      (multiDeg kk.val : ℝ) ≠ 𝒯.deg i + 2 := by
     intro i _ hαi _
     have h2 : -2 < α := lt_of_lt_of_le S.hαη (min_le_left _ _)
     rw [hmd]; push_cast; linarith
-  obtain ⟨C, -, hC⟩ := exists_summable_abs_tsum_shellTerm_le_win_near hh hc kk.1
+  obtain ⟨C, -, hC⟩ := exists_summable_abs_tsum_shellTerm_le_win_near hh hc kk.val
     𝒯 γ η α S.hdeg S.hγ S.hαγ S.hαη hk P hN hni
   obtain ⟨_, _, _, _, _, _, G⟩ := S.hgrowth
   have hsum := (hC M f T Cf CPi CGam S hM hx).1

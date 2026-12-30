@@ -52,8 +52,8 @@ theorem exists_poincare_Wkp0 {n : ℕ} (hn : 0 < n) {Ω : Set (ℝ^n)}
   obtain ⟨C, hC⟩ := hclassical
   refine ⟨C, fun u ↦ poincare_Wkp0_of_testFunctions C ?_ u⟩
   intro φ
-  have hφ : ContDiff ℝ 1 φ.1.toFun := φ.1.contDiff.of_le (by simp)
-  apply (hC φ.1.toFun hφ ((subset_tsupport _).trans φ.2)).trans
+  have hφ : ContDiff ℝ 1 φ.val.toFun := φ.val.contDiff.of_le (by simp)
+  apply (hC φ.val.toFun hφ ((subset_tsupport _).trans φ.property)).trans
   gcongr
   exact Inequalities.eLpNorm_fderiv_le_sum_eLpNorm_partialDeriv hφ
 

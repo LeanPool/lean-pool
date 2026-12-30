@@ -41,7 +41,7 @@ theorem augmentedTwoPointKernel_atom :
 
 @[simp]
 theorem augmentedTwoPointKernel_pair (p : TwoPointParams) :
-    augmentedTwoPointKernel (Sum.inr p) = twoPointMeasure p.1.1 p.1.2 :=
+    augmentedTwoPointKernel (Sum.inr p) = twoPointMeasure p.val.1 p.val.2 :=
   by simp [augmentedTwoPointKernel]
 
 instance : IsMarkovKernel augmentedTwoPointKernel where
@@ -53,7 +53,7 @@ instance : IsMarkovKernel augmentedTwoPointKernel where
         infer_instance
     | inr p =>
         rw [augmentedTwoPointKernel_pair]
-        exact twoPointMeasure_isProbability p.2.1 p.2.2.1 p.2.2.2
+        exact twoPointMeasure_isProbability p.property.1 p.property.2.1 p.property.2.2
 
 /-- Every conditional law selected by an augmented parameter has mean one. -/
 theorem augmentedTwoPointKernel_mean (p : AugmentedTwoPointParams) :
@@ -64,7 +64,7 @@ theorem augmentedTwoPointKernel_mean (p : AugmentedTwoPointParams) :
       simp
   | inr p =>
       rw [augmentedTwoPointKernel_pair]
-      exact twoPointMeasure_mean p.2.1 p.2.2.1 p.2.2.2
+      exact twoPointMeasure_mean p.property.1 p.property.2.1 p.property.2.2
 
 /-- Every conditional law is concentrated on either one point or the two
 points encoded by its latent parameter. -/
@@ -73,7 +73,7 @@ theorem augmentedTwoPointKernel_support
     augmentedTwoPointKernel p
         (match p with
           | Sum.inl _ => ({1} : Set ℝ)ᶜ
-          | Sum.inr q => ({q.1.1, q.1.2} : Set ℝ)ᶜ) = 0 := by
+          | Sum.inr q => ({q.val.1, q.val.2} : Set ℝ)ᶜ) = 0 := by
   cases p with
   | inl u =>
       cases u
@@ -115,7 +115,7 @@ theorem augmentedTwoPointKernel_comp_latent
       measurable_inr.aemeasurable]
     simp only [augmentedTwoPointKernel_atom, augmentedTwoPointKernel_pair]
     change μ {1} * Measure.dirac 1 B +
-        ∫⁻ p, twoPointMeasure p.1.1 p.1.2 B ∂latentParamsMeasure μ M =
+        ∫⁻ p, twoPointMeasure p.val.1 p.val.2 B ∂latentParamsMeasure μ M =
       fullKernelMixture μ M B
     rw [← kernelTwoPointMixture_apply (latentParamsMeasure μ M) hB]
     rfl

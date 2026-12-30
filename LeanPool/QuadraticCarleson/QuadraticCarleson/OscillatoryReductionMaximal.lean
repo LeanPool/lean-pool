@@ -190,18 +190,18 @@ theorem quadraticHilbertL0Limsup_le_oscillatory
 
 /-- The supremum of oscillatory actions over all nonzero real modulations. -/
 noncomputable def paperOscillatoryMaximal (f : ℝ → ℂ) (x : ℝ) : ℝ≥0∞ :=
-  ⨆ lam : {lam : ℝ // lam ≠ 0}, ‖paperOscillatoryAction lam.1 lam.2 f x‖ₑ
+  ⨆ lam : {lam : ℝ // lam ≠ 0}, ‖paperOscillatoryAction lam.val lam.property f x‖ₑ
 
 theorem nonzeroQuadraticCarlesonL0_le_oscillatory (f : L0Infinity) (x : ℝ) :
-    (⨆ lam : {lam : ℝ // lam ≠ 0}, quadraticHilbertL0Limsup lam.1 f x) ≤
+    (⨆ lam : {lam : ℝ // lam ≠ 0}, quadraticHilbertL0Limsup lam.val f x) ≤
       paperOscillatoryMaximal f x + 2 * quadraticHilbertMaximalTruncation 0 f x +
       maximalErrorConstant * centeredHardyLittlewoodMaximal (fun y ↦ ‖f y‖ₑ) x := by
   apply iSup_le
   intro lam
-  apply (quadraticHilbertL0Limsup_le_oscillatory lam.1 lam.2 f x).trans
+  apply (quadraticHilbertL0Limsup_le_oscillatory lam.val lam.property f x).trans
   apply add_le_add ?_ le_rfl
   apply add_le_add ?_ le_rfl
-  exact le_iSup (fun μ : {μ : ℝ // μ ≠ 0} ↦ ‖paperOscillatoryAction μ.1 μ.2 f x‖ₑ) lam
+  exact le_iSup (fun μ : {μ : ℝ // μ ≠ 0} ↦ ‖paperOscillatoryAction μ.val μ.property f x‖ₑ) lam
 
 end OscillatoryReduction
 end QuadraticCarleson

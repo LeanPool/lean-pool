@@ -113,7 +113,7 @@ theorem tendsto_integral_bddContinuous_sub_of_L2_tightness
   have hDint : ∀ᶠ N : ℕ in atTop,
       Integrable (fun ω => ‖X N ω - Y N ω‖) P := by
     filter_upwards [hDfinite] with N hN
-    exact memLp_one_iff_integrable.mp hN
+    exact memLp_one_iff_integrable.mp ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 hN)
   have hDnorm (N : ℕ) : (∫ ω, ‖X N ω - Y N ω‖ ∂P) =
       (eLpNorm (fun ω => ‖X N ω - Y N ω‖) 1 P).toReal := by
     rw [eLpNorm_one_eq_lintegral_eNorm (hD N)]

@@ -119,7 +119,7 @@ theorem interiorRegularityAt_zero (Op : FullEllipticOp (n + 1))
       | [k, i] => W k i
       | _ => 0, rfl, ?_⟩, ?_⟩
   · rintro m (_ | ⟨i, _ | ⟨j, rest⟩⟩) hα
-    · exact hasWeakDerivOn_of_hasWeakDeriv m (hasWeakDeriv_extendL2_of_mem_H01 hΩm m u.2)
+    · exact hasWeakDerivOn_of_hasWeakDeriv m (hasWeakDeriv_extendL2_of_mem_H01 hΩm m u.property)
     · exact hW m i
     · simp at hα
   -- Each of the three norms is dominated by the sum the `H²` estimate bounds.
@@ -394,7 +394,7 @@ theorem exists_cutoffDeriv_weakForm (Op : FullEllipticOp (n + 1))
   let HuW := interiorDerivatives.choose
   have hHuW := interiorDerivatives.choose_spec
   let collarDerivatives := exists_collarFamily hΩm hWm hNm hNW hθWt hθN
-    (fun i => hasWeakDeriv_extendL2_of_mem_H01 hΩm i u.2) HuW hHuW
+    (fun i => hasWeakDeriv_extendL2_of_mem_H01 hΩm i u.property) HuW hHuW
   let HuN := collarDerivatives.choose
   have hHuNbd := collarDerivatives.choose_spec.1
   have hDu := collarDerivatives.choose_spec.2
@@ -521,7 +521,7 @@ theorem interiorRegularityAt_succ (Op : FullEllipticOp (n + 1))
   choose H hH using hstep
   refine ⟨HasIteratedWeakDerivOn.ofDeriv
     (fun ℓ => hasWeakDerivOn_of_hasWeakDeriv ℓ
-      (hasWeakDeriv_extendL2_of_mem_H01 hΩm ℓ u.2)) H, IteratedL2Bound.ofDeriv ?_ hH⟩
+      (hasWeakDeriv_extendL2_of_mem_H01 hΩm ℓ u.property)) H, IteratedL2Bound.ofDeriv ?_ hH⟩
   refine le_trans (norm_restrictL2_le _) ?_
   rw [norm_extendL2]
   have hprod : (0 : ℝ) ≤ 2 * C₁ * C₀ * (M + ‖(u : H1amb Ω) 0‖) :=

@@ -104,7 +104,7 @@ private theorem unweighted_sobolev_norm {n : ℕ} {D : TopologicalSpace.Opens (F
       eLpNorm (fun x => WithLp.ofLp (v.grad x)) (ENNReal.ofReal r)
         (volume.restrict (D : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (2 * ‖v‖) := by
   have hv : ‖v.value‖ ≤ ‖v‖ := sobolev_norm_value_le v
-  have hg : ‖v.grad‖ ≤ ‖v‖ := WithLp.norm_snd_le (x := v.1)
+  have hg : ‖v.grad‖ ≤ ‖v‖ := WithLp.norm_snd_le (x := v.val)
   have hm := (memSobolev_of_sobolevSpace v).2.1.aestronglyMeasurable
   have he := eLpNorm_le_mul_eLpNorm_of_ae_le_mul
     (f := fun x => WithLp.ofLp (v.grad x)) (g := ⇑v.grad) (c := (1 : ℝ)) hm

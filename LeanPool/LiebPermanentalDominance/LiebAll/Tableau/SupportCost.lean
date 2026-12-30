@@ -34,6 +34,7 @@ theorem seekPivot_bounds (lo hi s A U G l k fuel : ℕ) :
   | zero => simp [seekPivot]
   | succ fuel ih =>
     rw [seekPivot]
+    dsimp only
     split
     · have := ih (k + 1)
       omega

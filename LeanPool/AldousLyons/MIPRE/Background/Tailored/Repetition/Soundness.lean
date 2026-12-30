@@ -85,7 +85,7 @@ theorem RepSpec.valStar_le_repeat (h : RepSpec V lam tau L P n) :
   classical
   refine quantumValue_le_of_coarse ((repTV V lam tau L P).tgame n).toGame
     ((V.tgame n).toGame.repeat (K lam tau n)) (qEquiv V lam tau n)
-    (fun x a i => ⟨(V.tgame n).coord (qEquiv V lam tau n x) a.1 i, by
+    (fun x a i => ⟨(V.tgame n).coord (qEquiv V lam tau n x) a.val i, by
       rw [TailoredGame.length_coord]; exact (V.tgame n).len_le_maxLen _⟩)
     (fun x y => repTV_μ x y) (fun x y a b hD => ?_)
   have hacc := h.accepts_of_accepts (of_decide_eq_true hD)

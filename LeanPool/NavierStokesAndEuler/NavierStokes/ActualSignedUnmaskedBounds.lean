@@ -382,7 +382,7 @@ theorem ownField_uniform {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
         simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero] using
           majorant_nonneg fullStrip (w i.1) α hC p (reference i.1) x (hw i.1 _ x hx)
     · rw [ownField_other f i hn]
-      simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+      simp only [iteratedFDeriv_fun_zero, norm_zero]
       exact majorant_nonneg fullStrip (w i.1) α hC p n x (hw i.1 n x hx)
 
 theorem own_potential_pressure_class {β : ℝ} {request : ℕ → Full → SignedWaveUpdate.Vec2}

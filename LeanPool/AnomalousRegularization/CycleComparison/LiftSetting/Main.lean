@@ -225,7 +225,7 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)] [∀ 
 
 /-- A constituent of `liftEdges` is the reparametrisation of a constituent of the family. -/
 theorem mem_liftEdges {c lam : ℝ} {edge : ConstituentEdges D h} {v u : ι} {d : Finset.Icc 2 D}
-    {γ : Constituent d.1 (h u) (h v)} (hγ : γ ∈ liftEdges c lam edge v u d) :
+    {γ : Constituent d.val (h u) (h v)} (hγ : γ ∈ liftEdges c lam edge v u d) :
     ∃ γ' ∈ edge v u d, γ.map = γ'.map ∧
       γ.coeff = fun w t X z => γ'.coeff w (c * t) (lam • X) z := by
   obtain ⟨γ', hγ', rfl⟩ := List.mem_map.mp hγ
@@ -233,11 +233,11 @@ theorem mem_liftEdges {c lam : ℝ} {edge : ConstituentEdges D h} {v u : ι} {d 
 
 /-- A constituent of the fiber is the flux of an identity whose maximal order reaches `d`. -/
 theorem mem_fiber {F : ChartedFamily ι h D P Ctx} {p : P} {ctx : Ctx p} {v u : ι}
-    {d : Finset.Icc 2 D} {γ : Constituent d.1 (h u) (h v)} (hγ : γ ∈ F.fiber p ctx v u d) :
-    ∃ γ₀ : F.Γ v u, d.1 ≤ (F.identity v u γ₀).maxOrder ∧
-      γ.map = (F.identity v u γ₀).map ∧ γ.coeff = F.flux p ctx v u γ₀ d.1 := by
+    {d : Finset.Icc 2 D} {γ : Constituent d.val (h u) (h v)} (hγ : γ ∈ F.fiber p ctx v u d) :
+    ∃ γ₀ : F.Γ v u, d.val ≤ (F.identity v u γ₀).maxOrder ∧
+      γ.map = (F.identity v u γ₀).map ∧ γ.coeff = F.flux p ctx v u γ₀ d.val := by
   obtain ⟨γ₀, -, hγ₀⟩ := List.mem_filterMap.mp hγ
-  by_cases hd : d.1 ≤ (F.identity v u γ₀).maxOrder
+  by_cases hd : d.val ≤ (F.identity v u γ₀).maxOrder
   · rw [dite_eq_left hd] at hγ₀
     obtain rfl := Option.some.inj hγ₀
     exact ⟨γ₀, hd, rfl, rfl⟩
@@ -246,11 +246,11 @@ theorem mem_fiber {F : ChartedFamily ι h D P Ctx} {p : P} {ctx : Ctx p} {v u : 
 
 /-- A constituent of the lifted fiber is the flux of an identity in the lift variables. -/
 theorem mem_liftEdges_fiber {F : ChartedFamily ι h D P Ctx} {c lam : ℝ} {p : P} {ctx : Ctx p}
-    {v u : ι} {d : Finset.Icc 2 D} {γ : Constituent d.1 (h u) (h v)}
+    {v u : ι} {d : Finset.Icc 2 D} {γ : Constituent d.val (h u) (h v)}
     (hγ : γ ∈ liftEdges c lam (F.fiber p ctx) v u d) :
-    ∃ γ₀ : F.Γ v u, d.1 ≤ (F.identity v u γ₀).maxOrder ∧
+    ∃ γ₀ : F.Γ v u, d.val ≤ (F.identity v u γ₀).maxOrder ∧
       γ.map = (F.identity v u γ₀).map ∧
-      γ.coeff = fun w t X z => F.flux p ctx v u γ₀ d.1 w (c * t) (lam • X) z := by
+      γ.coeff = fun w t X z => F.flux p ctx v u γ₀ d.val w (c * t) (lam • X) z := by
   obtain ⟨γ', hγ', hmap, hcoeff⟩ := mem_liftEdges hγ
   obtain ⟨γ₀, hd, hmap', hcoeff'⟩ := mem_fiber hγ'
   refine ⟨γ₀, hd, hmap.trans hmap', ?_⟩
@@ -273,12 +273,12 @@ theorem hasDepthAtMost_liftEdges_fiber (F : ChartedFamily ι h D P Ctx) (c lam :
 /-- The coefficients of the lifted fiber are measurable in time. -/
 theorem measurable_coeff_liftEdges_fiber (F : ChartedFamily ι h D P Ctx) (c lam : ℝ) (p : P)
     (ctx : Ctx p) (hmeas : F.IsTimeMeasurable) {v u : ι} {d : Finset.Icc 2 D}
-    {γ : Constituent d.1 (h u) (h v)} (hγ : γ ∈ liftEdges c lam (F.fiber p ctx) v u d)
-    (w : DerivativeWord2 (d.1 - 1)) (X z : Vec 2) :
+    {γ : Constituent d.val (h u) (h v)} (hγ : γ ∈ liftEdges c lam (F.fiber p ctx) v u d)
+    (w : DerivativeWord2 (d.val - 1)) (X z : Vec 2) :
     Measurable fun t => γ.coeff w t X z := by
   obtain ⟨γ₀, -, -, hc⟩ := mem_liftEdges_fiber hγ
   rw [hc]
-  exact measurable_comp_const_mul (hmeas p ctx v u γ₀ d.1 w (lam • X) z) c
+  exact measurable_comp_const_mul (hmeas p ctx v u γ₀ d.val w (lam • X) z) c
 
 /-! ### Smoothness on the window -/
 
@@ -333,12 +333,12 @@ theorem isBoxSmooth_coeff_liftEdges_fiber (F : ChartedFamily ι h D P Ctx) (W : 
     (hE : E ≠ 0) (c lam : ℝ) {Ks Ls qs qf : ℕ} (hqs : qs ≤ Ks) (hqf : qf ≤ Ls)
     (hs : F.IsSmoothOn (ChartedFamily.Domain.onWindow F W) E (fun _ => Ks + Ls))
     (p : P) (ctx : Ctx p) {t : ℝ} (ht : c * t ∈ (F.piece p).output ∩ W) {v u : ι}
-    {d : Finset.Icc 2 D} {γ : Constituent d.1 (h u) (h v)}
-    (hγ : γ ∈ liftEdges c lam (F.fiber p ctx) v u d) (w : DerivativeWord2 (d.1 - 1)) :
+    {d : Finset.Icc 2 D} {γ : Constituent d.val (h u) (h v)}
+    (hγ : γ ∈ liftEdges c lam (F.fiber p ctx) v u d) (w : DerivativeWord2 (d.val - 1)) :
     IsBoxSmooth qs qf (γ.coeff w t) := by
   obtain ⟨γ₀, -, -, hc⟩ := mem_liftEdges_fiber hγ
   rw [hc]
-  exact isBoxSmooth_flux_dilate F W E hE lam hqs hqf hs p ctx ht v u γ₀ d.1 w
+  exact isBoxSmooth_flux_dilate F W E hE lam hqs hqf hs p ctx ht v u γ₀ d.val w
 
 /-! ### Transversality on the lift window -/
 
@@ -348,9 +348,9 @@ pulse, and by fast independence on the margins, which are trimmed quiet times. -
 theorem flux_transverse_of_mem_window (F : ChartedFamily ι h D P Ctx) {α q : ℝ} {Λ m : ℕ}
     {ζ : ℝ → ℝ} (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) {k₁ : ℤ} (hk : Odd k₁) {tp tz : ℝ}
     (htrans : F.IsTransverseOnPulses
-      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-        (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp tz)
-      (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+        (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp tz)
+      (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
     (hquiet : F.IsFastIndependentOn (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tp tz))
     (p : P) (ctx : Ctx p)
     (hout : ocPulseWindow α q Λ m k₁ ∩ Set.Icc tp tz ⊆ (F.piece p).output) {t : ℝ}
@@ -373,21 +373,21 @@ theorem isTransverseOn_coeff_liftEdges_fiber (F : ChartedFamily ι h D P Ctx) {�
     {Λ m : ℕ} {ζ : ℝ → ℝ} (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) {k₁ : ℤ} (hk : Odd k₁)
     {tp tz : ℝ}
     (htrans : F.IsTransverseOnPulses
-      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-        (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp tz)
-      (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+        (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp tz)
+      (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
     (hquiet : F.IsFastIndependentOn (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tp tz))
     (p : P) (ctx : Ctx p)
     (hout : ocPulseWindow α q Λ m k₁ ∩ Set.Icc tp tz ⊆ (F.piece p).output) (c lam : ℝ)
     {t₀ t₁ : ℝ}
     (hwin : ∀ t ∈ Set.Icc t₀ t₁, c * t ∈ ocPulseWindow α q Λ m k₁ ∩ Set.Icc tp tz)
-    {v u : ι} {d : Finset.Icc 2 D} {γ : Constituent d.1 (h u) (h v)}
-    (hγ : γ ∈ liftEdges c lam (F.fiber p ctx) v u d) (w : DerivativeWord2 (d.1 - 1)) :
+    {v u : ι} {d : Finset.Icc 2 D} {γ : Constituent d.val (h u) (h v)}
+    (hγ : γ ∈ liftEdges c lam (F.fiber p ctx) v u d) (w : DerivativeWord2 (d.val - 1)) :
     IsTransverseOn (EntryWeakProofs.pulseParallel k₁) (Set.Icc t₀ t₁) (γ.coeff w) := by
   obtain ⟨γ₀, -, -, hc⟩ := mem_liftEdges_fiber hγ
   rw [hc]
   intro t ht X z s
-  exact flux_transverse_of_mem_window F hΛ hζ hk htrans hquiet p ctx hout (hwin t ht) v u γ₀ d.1
+  exact flux_transverse_of_mem_window F hΛ hζ hk htrans hquiet p ctx hout (hwin t ht) v u γ₀ d.val
     w (lam • X) z s
 
 end AVRegularity.CycleComparison.LiftSetting
@@ -511,14 +511,14 @@ theorem list_sum_liftEdges_fiber (F : ChartedFamily ι h D P Ctx) (c lam : ℝ) 
     (ctx : Ctx p) (v u : ι) (d : Finset.Icc 2 D) (I : Set ℝ) (r q : ℕ) :
     ((liftEdges c lam (F.fiber p ctx) v u d).map fun γ =>
         ENNReal.ofReal ‖γ.map‖ * ∑ w, jetSup I r q (γ.coeff w)).sum =
-      ∑ γ₀ : F.Γ v u, if d.1 ≤ (F.identity v u γ₀).maxOrder then
-        ENNReal.ofReal ‖(F.identity v u γ₀).map‖ * ∑ w : DerivativeWord2 (d.1 - 1),
-          jetSup I r q (fun t X z => F.flux p ctx v u γ₀ d.1 w (c * t) (lam • X) z)
+      ∑ γ₀ : F.Γ v u, if d.val ≤ (F.identity v u γ₀).maxOrder then
+        ENNReal.ofReal ‖(F.identity v u γ₀).map‖ * ∑ w : DerivativeWord2 (d.val - 1),
+          jetSup I r q (fun t X z => F.flux p ctx v u γ₀ d.val w (c * t) (lam • X) z)
       else 0 := by
   simp only [liftEdges, ChartedFamily.fiber, List.map_map]
   rw [list_sum_map_filterMap, Finset.sum_map_toList]
   refine Finset.sum_congr rfl fun γ₀ _ => ?_
-  by_cases hd : d.1 ≤ (F.identity v u γ₀).maxOrder
+  by_cases hd : d.val ≤ (F.identity v u γ₀).maxOrder
   · rewrite [dite_eq_left hd, ite_eq_left hd]
     rfl
   · rewrite [dite_eq_right hd, ite_eq_right hd]
@@ -527,7 +527,7 @@ theorem list_sum_liftEdges_fiber (F : ChartedFamily ι h D P Ctx) (c lam : ℝ) 
 /-- Exchange of the sum over the orders with the sum over the identities. -/
 theorem sum_Icc_subtype_ite {Γ : Type*} [Fintype Γ] (D : ℕ) (mo : Γ → ℕ)
     (hmo : ∀ γ, mo γ ≤ D) (T : Γ → ℕ → ℝ≥0∞) :
-    ∑ d : Finset.Icc 2 D, ∑ γ : Γ, (if d.1 ≤ mo γ then T γ d.1 else 0) =
+    ∑ d : Finset.Icc 2 D, ∑ γ : Γ, (if d.val ≤ mo γ then T γ d.val else 0) =
       ∑ γ : Γ, ∑ d ∈ Finset.Icc 2 (mo γ), T γ d := by
   rw [Finset.sum_coe_sort (s := Finset.Icc 2 D)
     (f := fun d => ∑ γ : Γ, if d ≤ mo γ then T γ d else 0), Finset.sum_comm]
@@ -724,9 +724,9 @@ theorem isLiftSetting_pulse {α q : ℝ} {Λ : ℕ} (hΛ : 1 ≤ Λ) {ζ : ℝ �
       (ChartedFamily.Domain.onWindow F (Set.Icc tp (tp + Tobs))) (ocEpsilon q Λ (m - 1))
       Ca Ks Ls b)
     (htrans : F.IsTransverseOnPulses
-      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-        (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
-      (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+        (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
+      (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
     (hquiet : F.IsFastIndependentOn
       (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tp (tp + Tobs)))
     (pp : ℤ → P') (hk₁ : k₁ ∈ ocObsPulses α q Λ m tp (tp + Tobs))
@@ -839,9 +839,9 @@ theorem lift_setting (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
           (ChartedFamily.Domain.onWindow F (Set.Icc tp (tp + Tobs))) (ocEpsilon q Λ (m - 1))
           Ca Ks Ls b)
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tp (tp + Tobs)))
         (pp : ℤ → P') (k₁ : ℤ) (_hk₁ : k₁ ∈ ocObsPulses α q Λ m tp (tp + Tobs))

@@ -255,7 +255,7 @@ theorem S2_tested_difference_le {m : ℕ} (a b : ℝ) (hab : a < b) (l h : Fin m
   have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC 0)
   have hM : ∀ (s : Set.Icc a b) y, |ψ (s.val, y)| ≤ C := fun s y => hC _
   have hψt : ∀ y, Continuous fun s : Set.Icc a b => ψ (s.val, y) := fun y =>
-    hψ.continuous.comp (continuous_subtype_val.prodMk continuous_const)
+    hψ.continuous.comp (continuous_subtypeVal.prodMk continuous_const)
   have hψm : ∀ (x : ℝ), AEStronglyMeasurable (fun y => ψ (x, y))
       (volume.restrict (Set.univ.pi fun i => Set.Ioo (l i) (h i))) := fun x =>
     (hψ.continuous.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
@@ -268,7 +268,7 @@ theorem S2_tested_difference_le {m : ℕ} (a b : ℝ) (hab : a < b) (l h : Fin m
     continuous_of_dominated (bound := fun _ => K)
       (fun s => (hpw.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
       (fun s => ae_of_all _ fun y => hK _) (integrable_const K)
-      (ae_of_all _ fun y => hpw.comp (continuous_subtype_val.prodMk continuous_const))
+      (ae_of_all _ fun y => hpw.comp (continuous_subtypeVal.prodMk continuous_const))
   have hprod : ∀ᵐ z ∂(volume.restrict (Set.Ioo a b)).prod
       (volume.restrict (Set.univ.pi fun i => Set.Ioo (l i) (h i))),
       (u - hWi.toL1 w) z = u z - w z := by
@@ -317,7 +317,7 @@ theorem S2_tested_difference_le {m : ℕ} (a b : ℝ) (hab : a < b) (l h : Fin m
       ∫ y, ψ (t.val, y) * U t y ∂volume.restrict (Set.univ.pi fun i => Set.Ioo (l i) (h i)) -
         ∫ y, ψ (t.val, y) * w (t.val, y)
           ∂volume.restrict (Set.univ.pi fun i => Set.Ioo (l i) (h i)) := by
-    simpa [Set.projIcc_val] using hEq t.2
+    simpa [Set.projIcc_val] using hEq t.property
   have hbd := S2_abs_integral_mul_le (fun y => ψ (t.val, y)) (fun y => hC _) (V t)
   rw [heq, abs_sub_comm] at hbd
   refine hbd.trans (mul_le_mul_of_nonneg_left ((hVb t).trans_eq ?_) hC0)
@@ -379,7 +379,7 @@ theorem tested_slice_representation {m : ℕ} (a b : ℝ) (hab : a < b) (l h : F
   have hM : ∀ z, |ψ z| ≤ sSup (Set.range fun z => |ψ z|) := fun z => le_csSup hbdd ⟨z, rfl⟩
   refine ⟨?_, ?_, ?_⟩
   · exact S2_continuous_tested (fun t => U t) U.continuous (fun t y => ψ (t.val, y))
-      (fun y => hψ.continuous.comp (continuous_subtype_val.prodMk continuous_const))
+      (fun y => hψ.continuous.comp (continuous_subtypeVal.prodMk continuous_const))
       (fun t => (hψ.continuous.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
       (fun t y => hM _)
   · unfold IsSliceRep at hU

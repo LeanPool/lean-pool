@@ -73,7 +73,7 @@ private theorem finiteExtensionFinitePlace_gridOrder_sum_eq
   have hdiv := congrArg (fun D : FiniteExtensionPlace K L →₀ ℤ => D (.inl q))
     (finiteExtensionPrincipalDivisor_auxiliaryGridProduct K L u v hu hv h k)
   rw [hdiv]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   apply Finset.sum_congr rfl
   intro rs hrs
   have hmul := congrArg (fun D : FiniteExtensionPlace K L →₀ ℤ => D (.inl q))
@@ -84,10 +84,10 @@ private theorem finiteExtensionFinitePlace_gridOrder_sum_eq
     (finiteExtensionPrincipalDivisor_pow K L u hu (rs.1 : ℕ))
   have hvpow := congrArg (fun D : FiniteExtensionPlace K L →₀ ℤ => D (.inl q))
     (finiteExtensionPrincipalDivisor_pow K L v hv (rs.2 : ℕ))
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul,
+  simp only [add_apply, smul_apply, nsmul_eq_mul,
     finiteExtensionPrincipalDivisor_inl_eq_finitePlaceOrder] at hmul hupow hvpow
   rw [hmul, hupow, hvpow]
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul,
+  simp only [add_apply, smul_apply, nsmul_eq_mul,
     finiteExtensionPrincipalDivisor_inl_eq_finitePlaceOrder]
 
 private theorem auxiliaryFamilyDerivativeOrder_sum_int (h k : ℕ) :
@@ -113,7 +113,7 @@ private theorem finitePlaceOrder_gridMonomial_eq_zero
     (finiteExtensionPrincipalDivisor_pow K L u hu i)
   have hvpow := congrArg (fun E : FiniteExtensionPlace K L →₀ ℤ => E (.inl q))
     (finiteExtensionPrincipalDivisor_pow K L v hv j)
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul,
+  simp only [add_apply, smul_apply, nsmul_eq_mul,
     finiteExtensionPrincipalDivisor_inl_eq_finitePlaceOrder] at hmul hupow hvpow
   rw [hmul, hupow, hvpow, huOrder, hvOrder]
   simp

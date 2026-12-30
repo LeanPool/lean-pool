@@ -49,8 +49,8 @@ lemma layer (s : Shore p S R L) (dq : Disjoint Q S) (d : Dry b n Q)
   · rw [← dress_blank d.np]
     intro i x m
     have n' : ∀ q, o = some q → q ≠ i.val :=
-      fun q e h => far q e (h ▸ i.2)
-    exact b.slip_here n' _ (fun _ fx => dressed_shift fx i.2) x m
+      fun q e h => far q e (h ▸ i.property)
+    exact b.slip_here n' _ (fun _ fx => dressed_shift fx i.property) x m
   · intro x m
     obtain ⟨r,h,k⟩ := b.support_slip (dress_stock st) (t.dress far _) m
     refine ⟨r,fun V hv => ?_,k⟩

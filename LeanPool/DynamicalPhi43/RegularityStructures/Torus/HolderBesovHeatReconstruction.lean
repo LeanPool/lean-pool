@@ -44,7 +44,7 @@ private theorem heatOp_complex_gauss {s : ℝ} (hs : 0 < s)
 private theorem character_space_sub (k : Fin 3 → ℤ) (x y : Torus3) :
     mFourier k (x - y) = mFourier k x * mFourier (-k) y := by
   simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, Pi.neg_apply,
-    fourier_apply, sub_eq_add_neg, zsmul_add, zsmul_neg, neg_zsmul,
+    AddCircle.fourier_apply, sub_eq_add_neg, zsmul_add, zsmul_neg, neg_zsmul,
     AddCircle.toCircle_add, Circle.coe_mul, Finset.prod_mul_distrib]
 
 theorem heatOp_mFourier {s : ℝ} (hs : 0 < s) (k : Fin 3 → ℤ) :
@@ -63,12 +63,12 @@ theorem heatOp_mFourier {s : ℝ} (hs : 0 < s) (k : Fin 3 → ℤ) :
       ring
     _ = _ := by
       rw [integral_gaussKernel_mul_fourierCharacter hs]
-      simp only [Pi.neg_apply, Int.cast_neg, neg_sq, ContinuousMap.smul_apply, smul_eq_mul]
+      simp only [Pi.neg_apply, Int.cast_neg, neg_sq, smul_apply, smul_eq_mul]
 
 private theorem heatOp_complex_smul (s : ℝ) (c : ℂ) (g : C(Torus3, ℂ)) :
     PDE.heatOp s (c • g) = c • PDE.heatOp s g := by
   ext x
-  simp only [PDE.heatOp_apply, ContinuousMap.smul_apply]
+  simp only [PDE.heatOp_apply, smul_apply]
   rw [← integral_smul]
   apply integral_congr_ae
   filter_upwards [] with y
@@ -103,7 +103,7 @@ theorem tendsto_sum_heatOp_torusLittlewoodPaleyBlock {s : ℝ} (hs : 0 < s)
           ((torusLowFrequencySymbol n k : ℂ) *
             mFourierCoeff (fun x : Torus3 => (f x : ℂ)) k) • mFourier k := by
       ext x
-      simpa only [ContinuousMap.sum_apply, ContinuousMap.smul_apply, smul_eq_mul] using
+      simpa only [sum_apply, smul_apply, smul_eq_mul] using
         sum_torusLittlewoodPaleyBlock_apply n f x
     rw [htel, heatOp_sum]
     apply Finset.sum_congr rfl

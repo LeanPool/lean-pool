@@ -64,16 +64,16 @@ into its tags and its coordinates. Off-domain tuples are simply not looked
 at. -/
 def SOBlock.readAssignRel (B : SOBlock) (I : RelFOInterpretation L₁ L₂ Tag dm)
     (σ : (B.pull Tag dm).Assignment A) : B.Assignment (I.MapRel A) :=
-  fun i y => σ ⟨i, fun k => (y k).1.1⟩
-    fun m => (y (finProdFinEquiv.symm m).1).1.2 (finProdFinEquiv.symm m).2
+  fun i y => σ ⟨i, fun k => (y k).val.1⟩
+    fun m => (y (finProdFinEquiv.symm m).1).val.2 (finProdFinEquiv.symm m).2
 
 /-- The read-back of a pulled assignment at a tuple whose components are
 known. -/
 theorem SOBlock.readAssignRel_iff (B : SOBlock) (I : RelFOInterpretation L₁ L₂ Tag dm)
     (σ : (B.pull Tag dm).Assignment A) {i : B.ι} (y : Fin (B.arity i) → I.MapRel A) :
     B.readAssignRel I σ i y ↔
-      σ ⟨i, fun k => (y k).1.1⟩ fun m =>
-        (y (finProdFinEquiv.symm m).1).1.2 (finProdFinEquiv.symm m).2 :=
+      σ ⟨i, fun k => (y k).val.1⟩ fun m =>
+        (y (finProdFinEquiv.symm m).1).val.2 (finProdFinEquiv.symm m).2 :=
   Iff.rfl
 
 /-- **The transfer of assignments is a retraction**: reading a transferred
@@ -86,14 +86,14 @@ theorem SOBlock.readAssignRel_pullAssignRel (B : SOBlock)
   funext i y
   refine propext ?_
   have hcoord : ∀ (k : Fin (B.arity i)) (j : Fin dm),
-      (y (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1).1.2
-          (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2 = (y k).1.2 j :=
-    fun k j => congrArg (fun z : Fin (B.arity i) × Fin dm => (y z.1).1.2 z.2)
+      (y (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1).val.2
+          (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2 = (y k).val.2 j :=
+    fun k j => congrArg (fun z : Fin (B.arity i) × Fin dm => (y z.1).val.2 z.2)
       (Equiv.symm_apply_apply finProdFinEquiv (k, j))
-  have hy : ∀ k, (y k).1 = ((y k).1.1,
-      fun j => (y (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1).1.2
+  have hy : ∀ k, (y k).val = ((y k).val.1,
+      fun j => (y (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1).val.2
         (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2) :=
-    fun k => congrArg (Prod.mk (y k).1.1) (funext fun j => (hcoord k j).symm)
+    fun k => congrArg (Prod.mk (y k).val.1) (funext fun j => (hcoord k j).symm)
   exact B.pullAssignRel_iff I ρ y hy
 
 end ReadBack
@@ -129,7 +129,7 @@ noncomputable def RelFOInterpretation.extendSORelEquivAny
       cases R with
       | inl r =>
         exact (LHom.realize_onFormula LHom.sumInl
-          (I.relFormula r fun i => (x i).1.1)).symm
+          (I.relFormula r fun i => (x i).val.1)).symm
       | inr r => exact Iff.rfl }
 
 end ExtendAny

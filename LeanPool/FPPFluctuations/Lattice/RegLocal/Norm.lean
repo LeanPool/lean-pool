@@ -27,7 +27,7 @@ namespace FPPLattice
 
 theorem regLocal_reducedNorm_eq (μ : PtNorm 1) (t b : ℝ) (x y : Vertex 1)
     (hn : 0 < (y.1 : ℝ) - (x.1 : ℝ)) :
-    μ.1 (point y - point x) - regLinear μ t b x y =
+    μ.val (point y - point x) - regLinear μ t b x y =
       ((y.1 : ℝ) - (x.1 : ℝ)) *
         regTangent μ t b (regTransverse t x y / ((y.1 : ℝ) - (x.1 : ℝ))) := by
   rw [regLocal_norm_eq_slope μ x y hn, regLocal_linear_eq]
@@ -53,7 +53,7 @@ theorem regLocal_reducedNorm_bounds (μ : PtNorm 1) {m t c p U D : ℝ} (hm : 0 
     let q := scaleR μ m t
     let d := regTransverse t x y
     m / 2 ≤ n → n ≤ 4 * m → |d| / n ≤ U →
-    let R := μ.1 (point y - point x) - regLinear μ t (deriv (slopeCost μ) t) x y
+    let R := μ.val (point y - point x) - regLinear μ t (deriv (slopeCost μ) t) x y
     0 ≤ R ∧ (D / 2 * q ^ 2 ≤ |d| → c ^ 2 / 16 * D * q ≤ R) := by
   intro n q d hn₀ hn₁ hu R
   have hn : 0 < n := by linarith
@@ -107,7 +107,7 @@ theorem regLocal_slope_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   refine ⟨slopeCost μ 0, ?_, fun t => ?_⟩
   · apply lt_of_le_of_ne (apply_nonneg _ _)
     intro he
-    have hh := μ.2 _ he.symm
+    have hh := μ.property _ he.symm
     have hr := congrArg (fun p : Pt 1 => (WithLp.ofLp p).1) hh
     norm_num [pt2] at hr
   · have hmid := slopeCost_convexOn μ |>.2 (mem_univ t) (mem_univ (-t))
@@ -118,7 +118,7 @@ theorem regLocal_slope_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     exact hmid
 
 theorem regLocal_deriv_bound (μ : PtNorm 1) (t : ℝ) :
-    |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) := by
+    |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) := by
   rw [← Real.norm_eq_abs]
   apply norm_deriv_le_of_lip' (apply_nonneg _ _)
   exact Filter.Eventually.of_forall fun s => by

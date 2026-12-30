@@ -113,7 +113,7 @@ theorem restrict_map_shift_stoppingTime_eq_pathKernel_comp_of_restart_on_range
   rw [hRHS]
   refine tsum_congr fun S ↦ ?_
   have hres := congrArg (fun rho : Measure (ContinuousPath alpha) ↦ rho B)
-    (hRestart (S : NNReal) S.2 (lev S) (hlevF S))
+    (hRestart (S : NNReal) S.property (lev S) (hlevF S))
   simp only [Measure.map_apply (measurable_shift_fixed (S : NNReal)) hB,
     Measure.restrict_apply (measurable_shift_fixed (S : NNReal) hB),
     Measure.bind_apply hB (Kernel.aemeasurable _), Kernel.comap_apply,

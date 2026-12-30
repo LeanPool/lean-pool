@@ -74,7 +74,7 @@ theorem winA_valid {N n : ℕ} {al : List ℕ} (hal : al.Nodup) (halm : ∀ a �
 def listEquiv {m : ℕ} {al : List ℕ} (hal : al.Nodup) (halm : ∀ a ∈ al, a < m) :
     Fin al.length ≃ ↥(finsetOf m al) where
   toFun j := ⟨⟨al[j], halm _ (List.getElem_mem _)⟩, mem_finsetOf.2 (List.getElem_mem _)⟩
-  invFun a := ⟨al.idxOf a.1.val, List.idxOf_lt_length_of_mem (mem_finsetOf.1 a.2)⟩
+  invFun a := ⟨al.idxOf a.val.val, List.idxOf_lt_length_of_mem (mem_finsetOf.1 a.property)⟩
   left_inv j := Fin.ext (hal.idxOf_getElem _ _)
   right_inv a := Subtype.ext (Fin.ext (List.getElem_idxOf _))
 
@@ -95,14 +95,14 @@ theorem isInvariant_winA {al : List ℕ} {H : Subgroup (Perm (Fin N))} (hH : Sta
   intro g hg u hu
   rw [winA, WinData.denote_ofPoints] at hu ⊢
   obtain ⟨a, ha, hua⟩ := mem_posA.1 hu
-  have hu' : u = basePos (n := n) ⟨a, by have := u.2; omega⟩ := Fin.ext hua
+  have hu' : u = basePos (n := n) ⟨a, by have := u.isLt; omega⟩ := Fin.ext hua
   set g' : G := ⟨g, hH.1 hg⟩
-  have hmem : baseHom G n hC.base g' ⟨a, by have := u.2; omega⟩ ∈ finsetOf (N - n) al := by
+  have hmem : baseHom G n hC.base g' ⟨a, by have := u.isLt; omega⟩ ∈ finsetOf (N - n) al := by
     rw [← hH.2 g' hg]
     exact Finset.smul_mem_smul_finset (mem_finsetOf.2 ha)
-  have e := baseHom_apply (hG := hC.base) g' ⟨a, by have := u.2; omega⟩
+  have e := baseHom_apply (hG := hC.base) g' ⟨a, by have := u.isLt; omega⟩
   change (g u).val ∈ posA n al
-  rw [hu', ← show g'.1 = g from rfl, ← e]
+  rw [hu', ← show g'.val = g from rfl, ← e]
   exact mem_posA.2 ⟨_, mem_finsetOf.1 hmem, rfl⟩
 
 theorem length_winA (al : List ℕ) : (winA N n al).1.length = al.length := by
@@ -117,7 +117,7 @@ theorem val_listEquivW {al : List ℕ} (hal : al.Nodup) (halm : ∀ a ∈ al, a 
     (i : Fin (winA N n al).1.length) :
     ((listEquivW hal halm i : Fin (N - n)) : ℕ) = al.getD i 0 := by
   have hi : (i : ℕ) < al.length := by
-    have h1 := i.2
+    have h1 := i.isLt
     have h2 := length_winA (N := N) (n := n) al
     omega
   rw [List.getD_eq_getElem _ _ hi]
@@ -138,15 +138,15 @@ def rhoA {al : List ℕ} (hal : al.Nodup) (halm : ∀ a ∈ al, a < N - n)
 /-- **`ψ_A` is the restriction to the positions of `A`**, transported along the list order. -/
 theorem psiA_eq_permCongr (hφ : IsPhi hC φ) {al : List ℕ} (hal : al.Nodup)
     (halm : ∀ a ∈ al, a < N - n) {H : Subgroup (Perm (Fin N))} (hH : StabsA hC al H) (g : H)
-    (hs : strR hC ⟨g.1, hH.1 g.2⟩ ∈ stabA φ (finsetOf (N - n) al)) :
+    (hs : strR hC ⟨g.val, hH.1 g.property⟩ ∈ stabA φ (finsetOf (N - n) al)) :
     psiA φ (finsetOf (N - n) al) ⟨_, hs⟩ =
       (listEquivW hal halm).permCongr (rhoA hal halm hH g) := by
   ext a
   obtain ⟨j, rfl⟩ := (listEquivW hal halm).surjective a
   rw [Equiv.permCongr_apply, Equiv.symm_apply_apply]
-  set g' : G := ⟨g.1, hH.1 g.2⟩
+  set g' : G := ⟨g.val, hH.1 g.property⟩
   have hjl : (j : ℕ) < al.length := by
-    have h1 := j.2
+    have h1 := j.isLt
     have h2 := length_winA (N := N) (n := n) al
     omega
   have haj : al.getD j 0 < N - n := by
@@ -164,18 +164,18 @@ theorem psiA_eq_permCongr (hφ : IsPhi hC φ) {al : List ℕ} (hal : al.Nodup)
   have hr := restrictHom_apply (isInvariant_winA hH) (WinData.reindex (winA_valid hal halm)) g j
   have hr' := congrArg Fin.val hr
   rw [WinData.reindex_val,
-    getD_winA (restrictHom (isInvariant_winA hH) (WinData.reindex (winA_valid hal halm)) g j).2]
+    getD_winA (restrictHom (isInvariant_winA hH) (WinData.reindex (winA_valid hal halm)) g j).isLt]
     at hr'
   have hb := congrArg Fin.val (baseHom_apply (hG := hC.base) g' ⟨al.getD j 0, haj⟩)
   simp only [basePos] at hb
   rw [hl, val_listEquivW]
   change _ = al.getD (rhoA hal halm hH g j : ℕ) 0
-  have e1 : (g.1 ⟨n + al.getD j 0, by omega⟩ : ℕ) =
-      ((WinData.reindex (winA_valid hal halm) j : Fin N) |> g.1 |>.val) := by
+  have e1 : (g.val ⟨n + al.getD j 0, by omega⟩ : ℕ) =
+      ((WinData.reindex (winA_valid hal halm) j : Fin N) |> g.val |>.val) := by
     congr 2
     apply Fin.ext
-    rw [WinData.reindex_val, getD_winA j.2]
-  have e2 : ((g.1 (WinData.reindex (winA_valid hal halm) j : Fin N)) : ℕ) =
+    rw [WinData.reindex_val, getD_winA j.isLt]
+  have e2 : ((g.val (WinData.reindex (winA_valid hal halm) j : Fin N)) : ℕ) =
       n + al.getD (rhoA hal halm hH g j : ℕ) 0 := by
     rw [← hr']
     rfl
@@ -187,21 +187,22 @@ theorem map_psiA_toStab (hφ : IsPhi hC φ) {al : List ℕ} (hal : al.Nodup)
     (halm : ∀ a ∈ al, a < N - n) {H : Subgroup (Perm (Fin N))} (hH : StabsA hC al H) :
     (toStab φ (finsetOf (N - n) al) H).map (psiA φ (finsetOf (N - n) al)) =
       (rhoA hal halm hH).range.map (listEquivW hal halm).permCongrHom.toMonoidHom := by
-  have hmem : ∀ g : H, strR hC ⟨g.1, hH.1 g.2⟩ ∈ stabA φ (finsetOf (N - n) al) := fun g => by
-    rw [mem_stabA_strR hφ]
-    exact hH.2 _ g.2
+  have hmem : ∀ g : H, strR hC ⟨g.val, hH.1 g.property⟩ ∈ stabA φ (finsetOf (N - n) al) :=
+    fun g => by
+      rw [mem_stabA_strR hφ]
+      exact hH.2 _ g.property
   ext y
   constructor
   · rintro ⟨s, hs, rfl⟩
-    obtain ⟨g, hg⟩ := strR_surjective hC s.1
+    obtain ⟨g, hg⟩ := strR_surjective hC s.val
     have hgH : (g : Perm (Fin N)) ∈ H := mem_toStab.1 hs g hg
-    have hse : s = ⟨strR hC ⟨(⟨g.1, hgH⟩ : H).1, hH.1 hgH⟩, hmem ⟨g.1, hgH⟩⟩ :=
+    have hse : s = ⟨strR hC ⟨(⟨g.val, hgH⟩ : H).val, hH.1 hgH⟩, hmem ⟨g.val, hgH⟩⟩ :=
       Subtype.ext hg.symm
-    refine ⟨rhoA hal halm hH ⟨g.1, hgH⟩, ⟨_, rfl⟩, ?_⟩
+    refine ⟨rhoA hal halm hH ⟨g.val, hgH⟩, ⟨_, rfl⟩, ?_⟩
     rw [hse, psiA_eq_permCongr hφ hal halm hH]
     rfl
   · rintro ⟨_, ⟨g, rfl⟩, rfl⟩
-    refine ⟨⟨_, hmem g⟩, (mem_toStab_strR _ (hmem g)).2 g.2, ?_⟩
+    refine ⟨⟨_, hmem g⟩, (mem_toStab_strR _ (hmem g)).2 g.property, ?_⟩
     rw [psiA_eq_permCongr hφ hal halm hH]
     rfl
 
@@ -215,7 +216,7 @@ theorem isGiantOn_toStab_iff (hφ : IsPhi hC φ) {al : List ℕ} (hal : al.Nodup
 
 /-- With base `[0, k)`, the base action is the group itself. -/
 theorem baseHom_zero_apply {k : ℕ} (K : Subgroup (Perm (Fin k))) (h : IsInvariant K (baseSet 0 k))
-    (g : K) : (baseHom K 0 h g : Perm (Fin k)) = g.1 := by
+    (g : K) : (baseHom K 0 h g : Perm (Fin k)) = g.val := by
   ext j
   have := congrArg Fin.val (baseHom_apply (hG := h) g j)
   simp only [basePos, Nat.zero_add] at this
@@ -230,7 +231,7 @@ theorem alt_le_baseHom_zero_iff {k : ℕ} (K : Subgroup (Perm (Fin k)))
     constructor
     · rintro ⟨g, rfl⟩
       rw [baseHom_zero_apply]
-      exact g.2
+      exact g.property
     · intro hπ
       exact ⟨⟨π, hπ⟩, baseHom_zero_apply K h ⟨π, hπ⟩⟩
   rw [hr]
@@ -560,7 +561,7 @@ theorem swapD_valid {m x y : ℕ} (hx : x < m) (hy : y < m) : (swapD m x y).Vali
 theorem denote_swapD {m x y : ℕ} (hx : x < m) (hy : y < m) :
     PermData.denote m (swapD m x y) = Equiv.swap (⟨x, hx⟩ : Fin m) ⟨y, hy⟩ := by
   ext z
-  rw [PermData.val_denote_apply (swapD_valid hx hy), get_swapD_fst z.2, Equiv.swap_apply_def,
+  rw [PermData.val_denote_apply (swapD_valid hx hy), get_swapD_fst z.isLt, Equiv.swap_apply_def,
     Equiv.swap_apply_def]
   by_cases h₁ : z.val = x <;> by_cases h₂ : z.val = y <;> simp [h₁, h₂, Fin.ext_iff]
   split_ifs <;> simp

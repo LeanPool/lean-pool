@@ -56,7 +56,7 @@ theorem rank_certification_suffix_guard_at_every_mask_of_markers_from_base
   by_cases hEmpty : S = ∅
   · subst S
     exact ⟨basePrefix, by simpa only [Finset.union_empty] using hBase⟩
-  have hNonempty : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr hEmpty
+  have hNonempty : S.Nonempty := Finset.ne_empty_iff_nonempty.mp hEmpty
   let i := S.max' hNonempty
   let V := S.erase i
   let T := base ∪ V

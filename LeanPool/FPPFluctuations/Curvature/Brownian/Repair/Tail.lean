@@ -123,24 +123,28 @@ private theorem repair_card_sq_le (x : Vertex 1) {k : ℕ} (hk : 1 ≤ k) :
         (pow_le_pow_left₀ (by positivity) (by linarith only [ha]) _)) _
     _ = _ := by ring
 
-/-- h:repair / h:pinned (pl:3058–3062), with the exact CC-ANGLE and CE-STRIP inputs. -/
-theorem layeredTime_sub_passageTime_le_of_useful_of_inputs
-    (h_strictConvex_timeConstant_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_strictConvex_timeConstant_of_useful` in
+`layeredTime_sub_passageTime_le_of_useful_of_inputs`. -/
+private abbrev StrictConvexTimeConstantOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
-    (h_measure_stripTime_sub_passageTime_stretched_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}
+
+/-- The statement assumed as `h_measure_stripTime_sub_passageTime_stretched_of_useful` in
+`layeredTime_sub_passageTime_le_of_useful_of_inputs`. -/
+private abbrev MeasureStripTimeSubPassageTimeStretchedOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (M : ℝ),
         ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ x y : Vertex 1, x.1 + 2 ≤ y.1 →
           |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ M * ((y.1 - x.1 : ℤ) : ℝ) → ∀ v : ℝ, 1 ≤ v →
           P {ω | v < (stripTime x.1 y.1 ω x y).toReal - (passageTime ω x y : ℝ)} ≤
-            ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (A : ℝ) (hA : 1 ≤ A) :
+            ENNReal.ofReal (C * Real.exp (-(c * v ^ θ)))
+
+/-- The conclusion of `layeredTime_sub_passageTime_le_of_useful_of_inputs`. -/
+private abbrev LayeredTimeSubPassageTimeLeOfUsefulOfInputsConclusion
+    (P : Measure (Config 1)) (A : ℝ) : Prop :=
     ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∃ k₀ : ℕ, 2 ≤ k₀ ∧ ∀ k : ℕ, k₀ ≤ k →
       ∀ i j : ℤ, i < j →
       ((j - i : ℤ) : ℝ) * (k : ℝ) ^ 19 ≤ A * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) →
@@ -151,7 +155,38 @@ theorem layeredTime_sub_passageTime_le_of_useful_of_inputs
         P {ω | ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ≥0) : ℝ≥0∞) +
               ENNReal.ofReal (C * ((j - i : ℤ) : ℝ) * ((k : ℝ) ^ 19) ^ (1 / 64 : ℝ)) <
             layeredTime (k ^ 19) i j ω y w} ≤
-          ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ))) := by
+          ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ)))
+
+private theorem layeredTime_sub_passageTime_le_of_useful_of_inputs_core_hqs (_M : ℕ) (β : ℝ) :
+    let α : ℝ := min 1 (19 / 64 * β)
+    ∀ (N : ℕ) (k : ℕ) (_hk : max 2 N ≤ k) (_i : ℤ) (_j : ℤ) (_hk₂ : 2 ≤ k) (_hk₁ : 1 ≤ k)
+      (_hkR : 1 ≤ (↑k : ℝ)) (_hk₀ : 0 ≤ (↑k : ℝ)),
+    let r : ℕ := k ^ 21
+    let q : ℝ := (↑k : ℝ) ^ α
+    q ≤ √(2 * (↑r : ℝ)) := by
+  intro α N k hk i j hk₂ hk₁ hkR hk₀ r q
+  rw [Real.sqrt_eq_rpow]
+  have hpow : q ≤ ((k : ℝ) ^ (21 : ℕ)) ^ (1 / 2 : ℝ) := by
+    rw [← Real.rpow_natCast_mul hk₀]
+    exact Real.rpow_le_rpow_of_exponent_le hkR ((min_le_left _ _).trans (by norm_num))
+  have hr_cast : (r : ℝ) = (k : ℝ) ^ (21 : ℕ) := by
+    dsimp only [r]
+    exact Nat.cast_pow _ _
+  have hpow_nonneg := pow_nonneg hk₀ 21
+  apply hpow.trans (Real.rpow_le_rpow hpow_nonneg _ (by norm_num))
+  rw [hr_cast]
+  linarith only [hpow_nonneg]
+
+/-- The proof of `layeredTime_sub_passageTime_le_of_useful_of_inputs`, stated with names for its
+long hypotheses and its conclusion. -/
+private theorem layeredTime_sub_passageTime_le_of_useful_of_inputs_core
+    (h_strictConvex_timeConstant_of_useful : StrictConvexTimeConstantOfUsefulInput)
+    (h_measure_stripTime_sub_passageTime_stretched_of_useful :
+      MeasureStripTimeSubPassageTimeStretchedOfUsefulInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (A : ℝ) (hA : 1 ≤ A) :
+    LayeredTimeSubPassageTimeLeOfUsefulOfInputsConclusion P A := by
+  unfold LayeredTimeSubPassageTimeLeOfUsefulOfInputsConclusion
   classical
   obtain ⟨δ, hδ, hrepair⟩ := exists_layeredTime_repair_bound μ
     (h_strictConvex_timeConstant_of_useful F hU P hP μ hμ)
@@ -230,7 +265,7 @@ theorem layeredTime_sub_passageTime_le_of_useful_of_inputs
     walkCost ω p = passageTime ω x z ∧ p.length ≤ M * n}
   let T : Set (Config 1) := {ω | ∃ u ∈ S, ∃ u' ∈ S,
     K * (max (2 * (r : ℝ)) ‖point u' - point u‖) ^ (3 / 4 : ℝ) <
-      |(passageTime ω u u' : ℝ) - μ.1 (point u' - point u)|}
+      |(passageTime ω u u' : ℝ) - μ.val (point u' - point u)|}
   let H : Set (Config 1) := {ω | ∃ u ∈ S, ∃ u' ∈ S,
     u.1 + (L : ℤ) = u'.1 ∧ |((u'.2 0 - u.2 0 : ℤ) : ℝ)| ≤ 3 * L ∧
       (passageTime ω u u' : ℝ≥0∞) + ENNReal.ofReal v < stripTime u.1 u'.1 ω u u'}
@@ -259,7 +294,7 @@ theorem layeredTime_sub_passageTime_le_of_useful_of_inputs
         (by exact_mod_cast hlen.trans hrlen)
     have hmem (u : Vertex 1) (hu : u ∈ p.support) : u ∈ S := stripCompare_mem_box (hnear u hu)
     have htest (u : Vertex 1) (hu : u ∈ p.support) (u' : Vertex 1) (hu' : u' ∈ p.support) :
-        |(passageTime ω u u' : ℝ) - μ.1 (point u' - point u)| ≤ 2 * K * (k : ℝ) ^ (16 : ℕ) := by
+        |(passageTime ω u u' : ℝ) - μ.val (point u' - point u)| ≤ 2 * K * (k : ℝ) ^ (16 : ℕ) := by
       have hh := le_of_not_gt fun h => hout.1.2 ⟨u, hmem u hu, u', hmem u' hu', h⟩
       have hd' : ‖point u' - point u‖ ≤ 2 * (r : ℝ) := by
         rw [← sub_sub_sub_cancel_right (point u') (point u) (point x)]
@@ -287,17 +322,8 @@ theorem layeredTime_sub_passageTime_le_of_useful_of_inputs
       exact Real.rpow_le_rpow_of_exponent_le hkR ((min_le_left _ _).trans (by norm_num))
       : q ≤ (k : ℝ) ^ (19 : ℕ)).trans (le_mul_of_one_le_left (by positivity) hji)
   have hqs : q ≤ Real.sqrt (2 * (r : ℝ)) := by
-    rw [Real.sqrt_eq_rpow]
-    have hpow : q ≤ ((k : ℝ) ^ (21 : ℕ)) ^ (1 / 2 : ℝ) := by
-      rw [← Real.rpow_natCast_mul hk₀]
-      exact Real.rpow_le_rpow_of_exponent_le hkR ((min_le_left _ _).trans (by norm_num))
-    have hr_cast : (r : ℝ) = (k : ℝ) ^ (21 : ℕ) := by
-      dsimp only [r]
-      exact Nat.cast_pow _ _
-    have hpow_nonneg := pow_nonneg hk₀ 21
-    apply hpow.trans (Real.rpow_le_rpow hpow_nonneg _ (by norm_num))
-    rw [hr_cast]
-    linarith only [hpow_nonneg]
+    exact layeredTime_sub_passageTime_le_of_useful_of_inputs_core_hqs M β N k hk i j hk₂ hk₁ hkR
+      hk₀
   have hqv : q ≤ v ^ β := by
     rw [show v ^ β = (k : ℝ) ^ ((19 / 64 : ℝ) * β) by
       dsimp only [v]
@@ -345,5 +371,37 @@ theorem layeredTime_sub_passageTime_le_of_useful_of_inputs
         ENNReal.ofReal (C * Real.exp (-(c * (((k : ℝ) ^ (20 : ℕ)) ^ (α / 20)))))
       rw [← Real.rpow_natCast_mul hk₀]
       norm_num [mul_div_cancel₀, q, show (20 : ℝ) * (α / 20) = α by ring]
+
+/-- h:repair / h:pinned (pl:3058–3062), with the exact CC-ANGLE and CE-STRIP inputs. -/
+theorem layeredTime_sub_passageTime_le_of_useful_of_inputs
+    (h_strictConvex_timeConstant_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
+    (h_measure_stripTime_sub_passageTime_stretched_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (M : ℝ),
+        ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ x y : Vertex 1, x.1 + 2 ≤ y.1 →
+          |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ M * ((y.1 - x.1 : ℤ) : ℝ) → ∀ v : ℝ, 1 ≤ v →
+          P {ω | v < (stripTime x.1 y.1 ω x y).toReal - (passageTime ω x y : ℝ)} ≤
+            ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (A : ℝ) (hA : 1 ≤ A) :
+    ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∃ k₀ : ℕ, 2 ≤ k₀ ∧ ∀ k : ℕ, k₀ ≤ k →
+      ∀ i j : ℤ, i < j →
+      ((j - i : ℤ) : ℝ) * (k : ℝ) ^ 19 ≤ A * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) →
+      ∀ y w : ℤ, |((w - y : ℤ) : ℝ)| ≤ 2 * (((j - i : ℤ) : ℝ) * (k : ℝ) ^ 19) →
+        (∀ ω, layeredTime (k ^ 19) i j ω y w < ⊤) ∧
+        (∀ ω, ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ≥0) : ℝ≥0∞) ≤
+          layeredTime (k ^ 19) i j ω y w) ∧
+        P {ω | ((passageTime ω (cutSite (k ^ 19) i y) (cutSite (k ^ 19) j w) : ℝ≥0) : ℝ≥0∞) +
+              ENNReal.ofReal (C * ((j - i : ℤ) : ℝ) * ((k : ℝ) ^ 19) ^ (1 / 64 : ℝ)) <
+            layeredTime (k ^ 19) i j ω y w} ≤
+          ENNReal.ofReal (C * Real.exp (-(c * ((k : ℝ) ^ 20) ^ θ))) :=
+  layeredTime_sub_passageTime_le_of_useful_of_inputs_core h_strictConvex_timeConstant_of_useful
+    h_measure_stripTime_sub_passageTime_stretched_of_useful F hU P hP μ hμ A hA
 
 end FPPCurvature

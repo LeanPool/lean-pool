@@ -57,7 +57,7 @@ private lemma high_bound {N : ℕ} [NeZero N] {f : ℍ → ℂ}
   rw [← (hf.hasSum τ).sumAt,e (q_mem N τ)]
   dsimp only
   have eint (b : ℝ) (n : ℤ) : Real.exp (n*b) = Real.exp b ^ n := by
-    exact_mod_cast Complex.exp_int_mul (b:ℂ) n
+    exact_mod_cast Complex.exp_intCast_mul n (b:ℂ)
   rw [norm_mul,norm_zpow,L,← eint,add_comm,Real.exp_add]
   refine mul_le_mul ?_ ((hc _ hL).trans (by linarith [Real.add_one_le_exp C]))
     (norm_nonneg _) (Real.exp_pos _).le

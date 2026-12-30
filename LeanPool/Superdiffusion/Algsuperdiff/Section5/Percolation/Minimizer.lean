@@ -34,16 +34,16 @@ open MeasureTheory
 geodesic joining the two indexed vertices. -/
 def spliceGeodesic {d : ℕ} (Γ : List (Site d))
     (i j : Fin Γ.length) : List (Site d) :=
-  Γ.take i.1 ++ geodesic (Γ.get i) (Γ.get j) ++ Γ.drop (j.1 + 1)
+  Γ.take i.val ++ geodesic (Γ.get i) (Γ.get j) ++ Γ.drop (j.val + 1)
 
 private theorem isPath_spliceGeodesic {d : ℕ} {Γ : List (Site d)}
     (hΓ : IsPath Γ) (i j : Fin Γ.length) :
     IsPath (spliceGeodesic Γ i j) := by
-  have hleft : IsPath (Γ.take i.1) := hΓ.take i.1
+  have hleft : IsPath (Γ.take i.val) := hΓ.take i.val
   have hmiddle : IsPath (geodesic (Γ.get i) (Γ.get j)) :=
     isPath_geodesic _ _
-  have hright : IsPath (Γ.drop (j.1 + 1)) := hΓ.drop (j.1 + 1)
-  have hjoinLeft : ∀ x ∈ (Γ.take i.1).getLast?,
+  have hright : IsPath (Γ.drop (j.val + 1)) := hΓ.drop (j.val + 1)
+  have hjoinLeft : ∀ x ∈ (Γ.take i.val).getLast?,
       ∀ y ∈ (geodesic (Γ.get i) (Γ.get j)).head?, Adj x y := by
     intro x hx y hy
     have hyEq : y = Γ.get i := by
@@ -51,30 +51,30 @@ private theorem isPath_spliceGeodesic {d : ℕ} {Γ : List (Site d)}
         simpa only [headOption_geodesic, Option.mem_some_iff] using hy
       exact hyRev.symm
     subst y
-    by_cases hi : i.1 = 0
+    by_cases hi : i.val = 0
     · simp only [hi, List.take_zero, List.getLast?_nil, Option.not_mem_none] at hx
-    · have hiPred : i.1 - 1 < Γ.length := by omega
-      have hxEq : x = Γ[i.1 - 1] := by
+    · have hiPred : i.val - 1 < Γ.length := by omega
+      have hxEq : x = Γ[i.val - 1] := by
         rw [List.getLast?_take, ite_eq_right hi,
           List.getElem?_eq_getElem hiPred] at hx
-        have hxRev : Γ[i.1 - 1] = x := by
+        have hxRev : Γ[i.val - 1] = x := by
           simpa only [Option.some_or, Option.mem_some_iff] using hx
         exact hxRev.symm
       subst x
-      have hadj := hΓ.getElem (i.1 - 1) (by omega)
+      have hadj := hΓ.getElem (i.val - 1) (by omega)
       simpa only [Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hi)] using! hadj
   have hleftMiddle : IsPath
-      (Γ.take i.1 ++ geodesic (Γ.get i) (Γ.get j)) :=
+      (Γ.take i.val ++ geodesic (Γ.get i) (Γ.get j)) :=
     hleft.append hmiddle hjoinLeft
   apply hleftMiddle.append hright
   intro x hx y hy
-  by_cases hj : j.1 + 1 = Γ.length
+  by_cases hj : j.val + 1 = Γ.length
   · rw [List.head?_drop, List.getElem?_eq_none (by omega)] at hy
     simp only [Option.not_mem_none] at hy
-  · have hjSucc : j.1 + 1 < Γ.length := by omega
-    have hyEq : y = Γ[j.1 + 1] := by
+  · have hjSucc : j.val + 1 < Γ.length := by omega
+    have hyEq : y = Γ[j.val + 1] := by
       rw [List.head?_drop, List.getElem?_eq_getElem hjSucc] at hy
-      have hyRev : Γ[j.1 + 1] = y := by
+      have hyRev : Γ[j.val + 1] = y := by
         simpa only [Option.mem_some_iff] using hy
       exact hyRev.symm
     subst y
@@ -85,14 +85,14 @@ private theorem isPath_spliceGeodesic {d : ℕ} {Γ : List (Site d)}
           Option.mem_some_iff] using hx
       exact hxRev.symm
     subst x
-    exact hΓ.getElem j.1 hjSucc
+    exact hΓ.getElem j.val hjSucc
 
 private theorem head?_spliceGeodesic {d : ℕ} {Γ : List (Site d)}
     (i j : Fin Γ.length) :
     (spliceGeodesic Γ i j).head? = Γ.head? := by
   unfold spliceGeodesic
   rw [List.head?_append, List.head?_append, List.head?_take]
-  by_cases hi : i.1 = 0
+  by_cases hi : i.val = 0
   · simp only [ite_eq_left hi, Option.none_or, headOption_geodesic, Option.some_or]
     rw [List.head?_eq_getElem?, List.getElem?_eq_getElem (by omega)]
     let i0 : Fin Γ.length := ⟨0, by omega⟩
@@ -107,7 +107,7 @@ private theorem getLast?_spliceGeodesic {d : ℕ} {Γ : List (Site d)}
     (spliceGeodesic Γ i j).getLast? = Γ.getLast? := by
   unfold spliceGeodesic
   rw [List.getLast?_append]
-  by_cases hj : j.1 + 1 = Γ.length
+  by_cases hj : j.val + 1 = Γ.length
   · rw [List.drop_eq_nil_iff.mpr (by omega), List.getLast?_nil,
       Option.none_or, List.getLast?_append, lastOption_geodesic,
       Option.some_or]
@@ -116,8 +116,8 @@ private theorem getLast?_spliceGeodesic {d : ℕ} {Γ : List (Site d)}
     have hjFin : j = jlast := Fin.ext (by simp only [jlast]; omega)
     apply congrArg some
     simpa only [jlast, List.get_eq_getElem] using congrArg Γ.get hjFin
-  · have hjSucc : j.1 + 1 < Γ.length := by omega
-    have hdrop : (Γ.drop (j.1 + 1)).getLast? = Γ.getLast? := by
+  · have hjSucc : j.val + 1 < Γ.length := by omega
+    have hdrop : (Γ.drop (j.val + 1)).getLast? = Γ.getLast? := by
       rw [List.getLast?_drop, ite_eq_right (by omega)]
     rw [hdrop]
     rw [List.getLast?_eq_getElem?,
@@ -256,11 +256,11 @@ private theorem inflatedGoodVertexCountNat_spliceGeodesic_le
   unfold spliceGeodesic at hzSplice
   obtain hzLeftMiddle | hzRight := List.mem_append.mp hzSplice
   · obtain hzLeft | hzMiddle := List.mem_append.mp hzLeftMiddle
-    · exact (List.take_prefix i.1 Γ).subset hzLeft
+    · exact (List.take_prefix i.val Γ).subset hzLeft
     · exact False.elim (hzGood
         (mem_inflatedBadSet_of_mem_latticeCubeSites hω
           (mem_latticeCubeSites_of_mem_geodesic hi hj hzMiddle)))
-  · exact (List.drop_suffix (j.1 + 1) Γ).subset hzRight
+  · exact (List.drop_suffix (j.val + 1) Γ).subset hzRight
 
 /-- A crossing path preferred lexicographically by inflated-good count and
 then by length. -/
@@ -365,19 +365,19 @@ theorem IsPreferredPath.nodup {Ω : Type*} {d k : ℕ}
 private theorem length_spliceGeodesic {d : ℕ} {Γ : List (Site d)}
     (i j : Fin Γ.length) :
     (spliceGeodesic Γ i j).length =
-      i.1 + (siteDist (Γ.get i) (Γ.get j) + 1) +
-        (Γ.length - (j.1 + 1)) := by
+      i.val + (siteDist (Γ.get i) (Γ.get j) + 1) +
+        (Γ.length - (j.val + 1)) := by
   simp only [spliceGeodesic, List.length_append, List.length_take,
-    List.length_drop, length_geodesic, Nat.min_eq_left (Nat.le_of_lt i.2)]
+    List.length_drop, length_geodesic, Nat.min_eq_left (Nat.le_of_lt i.isLt)]
 
 private theorem IsPreferredPath.index_gap_le_siteDist
     {Ω : Type*} {d k L : ℕ} {B : ℕ → Site d → Set Ω}
     {v : Site d} {ω : Ω} {Γ : List (Site d)}
     (hΓ : IsPreferredPath B k ω Γ) (i j : Fin Γ.length)
-    (hij : i.1 ≤ j.1) (hi : Γ.get i ∈ latticeCubeSites L v)
+    (hij : i.val ≤ j.val) (hi : Γ.get i ∈ latticeCubeSites L v)
     (hj : Γ.get j ∈ latticeCubeSites L v)
     (hω : ω ∈ inflatedBadEvent B L v) :
-    j.1 - i.1 ≤ siteDist (Γ.get i) (Γ.get j) := by
+    j.val - i.val ≤ siteDist (Γ.get i) (Γ.get j) := by
   let Δ := spliceGeodesic Γ i j
   have hΔ : IsPathFrom k Δ := isPathFrom_spliceGeodesic hΓ.1 i j
   have hcostΓΔ := hΓ.cost_le hΔ
@@ -449,27 +449,27 @@ theorem IsPreferredPath.card_pathVerticesInCube_le
       (Finset.mem_filter.mp hiMem).2
     have hjCube : Γ.get j ∈ latticeCubeSites L v :=
       (Finset.mem_filter.mp hjMem).2
-    have hij : i.1 ≤ j.1 := by
+    have hij : i.val ≤ j.val := by
       exact Finset.min'_le_max' s hs
     have hgapDist := hΓ.index_gap_le_siteDist i j hij hiCube hjCube hω
     have hdist := siteDist_le_three_pow_of_mem_latticeCubeSites hiCube hjCube
-    have hbounds : ∀ t ∈ s, i.1 ≤ t.1 ∧ t.1 ≤ j.1 := by
+    have hbounds : ∀ t ∈ s, i.val ≤ t.val ∧ t.val ≤ j.val := by
       intro t ht
       exact ⟨Finset.min'_le s t ht, Finset.le_max' s t ht⟩
-    let f : {t // t ∈ s} → Fin (j.1 - i.1 + 1) := fun t =>
-      ⟨t.1.1 - i.1, by
-        have htBounds := hbounds t.1 t.2
+    let f : {t // t ∈ s} → Fin (j.val - i.val + 1) := fun t =>
+      ⟨t.val.val - i.val, by
+        have htBounds := hbounds t.val t.property
         omega⟩
     have hf : Function.Injective f := by
       intro a b hab
       apply Subtype.ext
       apply Fin.ext
-      have haBounds := hbounds a.1 a.2
-      have hbBounds := hbounds b.1 b.2
+      have haBounds := hbounds a.val a.property
+      have hbBounds := hbounds b.val b.property
       have habVal := congrArg Fin.val hab
-      change a.1.1 - i.1 = b.1.1 - i.1 at habVal
+      change a.val.val - i.val = b.val.val - i.val at habVal
       omega
-    have hcardGap : s.card ≤ j.1 - i.1 + 1 := by
+    have hcardGap : s.card ≤ j.val - i.val + 1 := by
       rw [← Fintype.card_coe]
       simpa only [Fintype.card_fin] using Fintype.card_le_of_injective f hf
     omega
@@ -565,13 +565,13 @@ private theorem IsPreferredPath.exists_scales_inflatedVertexCount_le
   classical
   let s := inflatedBadVertices B Γ ω
   let badScale : {z // z ∈ s} → ℕ := fun z =>
-    Classical.choose (Set.mem_iUnion.mp (Finset.mem_filter.mp z.2).2)
+    Classical.choose (Set.mem_iUnion.mp (Finset.mem_filter.mp z.property).2)
   have hbadScale : ∀ z : {z // z ∈ s},
-      ω ∈ inflatedBadEvent B (badScale z) (centerIndex (badScale z) z.1) := by
+      ω ∈ inflatedBadEvent B (badScale z) (centerIndex (badScale z) z.val) := by
     intro z
-    exact Classical.choose_spec (Set.mem_iUnion.mp (Finset.mem_filter.mp z.2).2)
+    exact Classical.choose_spec (Set.mem_iUnion.mp (Finset.mem_filter.mp z.property).2)
   let pair : {z // z ∈ s} → ℕ × Site d := fun z =>
-    (badScale z, centerIndex (badScale z) z.1)
+    (badScale z, centerIndex (badScale z) z.val)
   let pairs : Finset (ℕ × Site d) := Finset.univ.image pair
   let scales : Finset ℕ := pairs.image Prod.fst
   have hpairs_occurs : ∀ p ∈ pairs,
@@ -585,30 +585,30 @@ private theorem IsPreferredPath.exists_scales_inflatedVertexCount_le
     obtain ⟨z, _hz, hpz⟩ := Finset.mem_image.mp hp
     rw [← hpz]
     exact centerIndex_mem_touchingCenters
-      (List.mem_toFinset.mp (Finset.mem_of_mem_filter z.1 z.2))
+      (List.mem_toFinset.mp (Finset.mem_of_mem_filter z.val z.property))
   have hfiber_le : ∀ p ∈ pairs,
       (Finset.univ.filter fun z : {z // z ∈ s} => pair z = p).card ≤
         3 ^ p.1 + 1 := by
     intro p hp
     have hsub : (Finset.univ.filter fun z : {z // z ∈ s} => pair z = p).image
-        (fun z => z.1) ⊆ pathVerticesInCube p.1 Γ p.2 := by
+        (fun z => z.val) ⊆ pathVerticesInCube p.1 Γ p.2 := by
       intro z hz
       obtain ⟨z', hz', hzz'⟩ := Finset.mem_image.mp hz
       have hpair := (Finset.mem_filter.mp hz').2
       rw [← hzz']
       apply Finset.mem_filter.mpr
-      refine ⟨Finset.mem_of_mem_filter z'.1 z'.2, ?_⟩
+      refine ⟨Finset.mem_of_mem_filter z'.val z'.property, ?_⟩
       have hscale := congrArg Prod.fst hpair
       have hcenter := congrArg Prod.snd hpair
       apply mem_latticeCubeSites_iff_centerIndex_eq.mpr
       rw [← hscale]
       simpa only [pair] using hcenter
-    have hinj : Function.Injective (fun z : {z // z ∈ s} => z.1) :=
+    have hinj : Function.Injective (fun z : {z // z ∈ s} => z.val) :=
       Subtype.val_injective
     calc
       (Finset.univ.filter fun z : {z // z ∈ s} => pair z = p).card =
           ((Finset.univ.filter fun z : {z // z ∈ s} => pair z = p).image
-            (fun z => z.1)).card :=
+            (fun z => z.val)).card :=
         (Finset.card_image_of_injective _ hinj).symm
       _ ≤ (pathVerticesInCube p.1 Γ p.2).card := Finset.card_le_card hsub
       _ ≤ 3 ^ p.1 + 1 := hΓ.card_pathVerticesInCube_le (hpairs_occurs p hp)

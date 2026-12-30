@@ -386,8 +386,7 @@ theorem RegChain.chainFacts : ∀ (X : RegChain) (ζ : ℤˣ) (x : Addr) (q : �
         Up (addrExt (addrExt x ([m.c] ++ inner.lonePath ++ [m.lone])) rest.lonePath) =
         Up (addrExt nb [m.lone]) \ Up (addrExt nb (m.lone :: rest.lonePath)) := by
       rw [e_xr, e_rlp]
-    have hnbc : Up nb ⊆ Up (addrExt x [m.c]) := by
-      rw [← e_in]; exact up_addrExt_subset _ _
+    have hnbc : Up nb ⊆ Up (addrExt x [m.c]) := by rw [← e_in]; exact up_addrExt_subset _ _
     -- the regions
     have f1 := varsAt_pair_self_sub m Qr Qg inner rest ζ x q
     rw [← hnb] at f1
@@ -407,8 +406,7 @@ theorem RegChain.chainFacts : ∀ (X : RegChain) (ζ : ℤˣ) (x : Addr) (q : �
         Up x \ Up (addrExt nb (m.lone :: rest.lonePath)) := by
       have h1 : ∀ i : Fin 3, i ≠ m.c →
           Up (addrExt x [i]) ⊆ Up x \ Up (addrExt nb (m.lone :: rest.lonePath)) := fun i hi' =>
-        subset_up_diff le_rfl (up_addrExt_subset _ _)
-          ((hA i hi').mono_right ((hLpr.trans hxrnb)))
+        subset_up_diff le_rfl (up_addrExt_subset _ _) ((hA i hi').mono_right ((hLpr.trans hxrnb)))
       have h2 : ∀ k : Fin 3, k ≠ m.lone →
           Up (addrExt nb [k]) ⊆ Up x \ Up (addrExt nb (m.lone :: rest.lonePath)) := fun k hk =>
         subset_up_diff le_rfl ((up_addrExt_subset _ _).trans hnbx) ((hB k hk).mono_right hLpr)
@@ -419,9 +417,8 @@ theorem RegChain.chainFacts : ∀ (X : RegChain) (ζ : ℤˣ) (x : Addr) (q : �
         rw [← hnb]; exact (hLpr.trans hxrnb) h)⟩
     have f4 : Up (addrExt x [m.c]) \ Up nb ⊆ Up x \ Up (addrExt nb (m.lone :: rest.lonePath)) :=
       fun v hv => ⟨up_addrExt_subset _ _ hv.1, fun h => hv.2 ((hLpr.trans hxrnb) h)⟩
-    have f5 : Up (addrExt nb [m.lone]) \ Up (addrExt nb (m.lone :: rest.lonePath)) ⊆
-        Up x \ Up (addrExt nb (m.lone :: rest.lonePath)) :=
-      fun v hv => ⟨(hxrnb.trans hnbx) hv.1, hv.2⟩
+    have f5 : Up (addrExt nb [m.lone]) \ Up (addrExt nb (m.lone :: rest.lonePath)) ⊆ Up x \ Up
+      (addrExt nb (m.lone :: rest.lonePath)) := fun v hv => ⟨(hxrnb.trans hnbx) hv.1, hv.2⟩
     have hxV0 : x ∉ (Up (addrExt x [m.red.1]) ∪ Up (addrExt nb [m.red.2])) ∪
         (Up (addrExt x [m.green.1]) ∪ Up (addrExt nb [m.green.2])) := by
       have hnx : ∀ (i : Fin 3) (p : Path), x ∉ Up (addrExt x (i :: p)) := notMem_up_cons x
@@ -523,13 +520,11 @@ theorem RegChain.chainFacts : ∀ (X : RegChain) (ζ : ℤˣ) (x : Addr) (q : �
         rw [varsAt_pair_self]
         simp only [RegChain.linksAt, chosenSet_cons, chosenSet_append]
       have hU : unionS ((RegChain.pair m Qr Qg inner rest).varsAt ζ x q) q
-          (RegChain.pair m Qr Qg inner rest).code.size =
-          (RegChain.pair m Qr Qg inner rest).varsAt ζ x q q ∪
-            unionS (inner.varsAt (slotSign ζ m.c) (addrExt x [m.c]) (q + 1)) (q + 1)
-              inner.code.size ∪
-            unionS (rest.varsAt (slotSign (slotSign ζ m.c) m.lone)
-              (addrExt x ([m.c] ++ inner.lonePath ++ [m.lone])) (q + inner.code.size + 1))
-              (q + inner.code.size + 1) rest.code.size := by
+          (RegChain.pair m Qr Qg inner rest).code.size = (RegChain.pair m Qr Qg inner rest).varsAt
+          ζ x q q ∪ unionS (inner.varsAt (slotSign ζ m.c) (addrExt x [m.c]) (q + 1)) (q + 1)
+          inner.code.size ∪ unionS (rest.varsAt (slotSign (slotSign ζ m.c) m.lone)
+          (addrExt x ([m.c] ++ inner.lonePath ++ [m.lone])) (q + inner.code.size + 1))
+          (q + inner.code.size + 1) rest.code.size := by
         have h1 : unionS ((RegChain.pair m Qr Qg inner rest).varsAt ζ x q) (q + 1) inner.code.size =
             unionS (inner.varsAt (slotSign ζ m.c) (addrExt x [m.c]) (q + 1)) (q + 1)
               inner.code.size := by
@@ -537,8 +532,7 @@ theorem RegChain.chainFacts : ∀ (X : RegChain) (ζ : ℤˣ) (x : Addr) (q : �
           exact Finset.biUnion_congr rfl fun j hj =>
             varsAt_pair_inner _ _ _ _ _ _ _ _ (by simpa [Finset.mem_Ico] using hj)
         have h2 : unionS ((RegChain.pair m Qr Qg inner rest).varsAt ζ x q) (q + inner.code.size + 1)
-            rest.code.size =
-            unionS (rest.varsAt (slotSign (slotSign ζ m.c) m.lone)
+            rest.code.size = unionS (rest.varsAt (slotSign (slotSign ζ m.c) m.lone)
               (addrExt x ([m.c] ++ inner.lonePath ++ [m.lone])) (q + inner.code.size + 1))
               (q + inner.code.size + 1) rest.code.size := by
           unfold unionS
@@ -547,12 +541,11 @@ theorem RegChain.chainFacts : ∀ (X : RegChain) (ζ : ℤˣ) (x : Addr) (q : �
         rw [show (RegChain.pair m Qr Qg inner rest).code = .node inner.code rest.code from rfl,
           unionS_node, h1, h2]
       have hI : (Finset.Ico q (q + (RegChain.pair m Qr Qg inner rest).code.size)).image
-          ((RegChain.pair m Qr Qg inner rest).sigmaAt x q) =
-          insert x ((Finset.Ico (q + 1) (q + 1 + inner.code.size)).image
-              (inner.sigmaAt (addrExt x [m.c]) (q + 1)) ∪
-            (Finset.Ico (q + inner.code.size + 1) (q + inner.code.size + 1 + rest.code.size)).image
-              (rest.sigmaAt (addrExt x ([m.c] ++ inner.lonePath ++ [m.lone]))
-                (q + inner.code.size + 1))) := by
+          ((RegChain.pair m Qr Qg inner rest).sigmaAt x q) = insert x
+          ((Finset.Ico (q + 1) (q + 1 + inner.code.size)).image
+          (inner.sigmaAt (addrExt x [m.c]) (q + 1)) ∪ (Finset.Ico (q + inner.code.size + 1)
+          (q + inner.code.size + 1 + rest.code.size)).image (rest.sigmaAt
+          (addrExt x ([m.c] ++ inner.lonePath ++ [m.lone])) (q + inner.code.size + 1))) := by
         have hsplit : Finset.Ico q (q + (RegChain.pair m Qr Qg inner rest).code.size) =
             insert q (Finset.Ico (q + 1) (q + 1 + inner.code.size) ∪
               Finset.Ico (q + inner.code.size + 1) (q + inner.code.size + 1 + rest.code.size)) := by

@@ -192,7 +192,7 @@ theorem finite_set_hasEigenvalue_norm_ge_of_isCompactOperator_of_isSelfAdjoint
     by_contra hs
     exact hfin ((Set.not_infinite (s := s)).1 hs)
   let emb : Function.Embedding ℕ s.Elem := Set.Infinite.natEmbedding s hsInf
-  let μ : ℕ → 𝕜 := fun n => (emb n : s.Elem).1
+  let μ : ℕ → 𝕜 := fun n => (emb n : s.Elem).val
   have hμinj : Function.Injective μ := by
     intro m n hmn
     apply emb.injective
@@ -251,7 +251,7 @@ theorem tendsto_norm_of_injective_hasEigenvalue_of_isCompactOperator_of_isSelfAd
       (Nat.frequently_atTop_iff_infinite).1 hfreq
     let emb : Function.Embedding ℕ ((Set.ofPred fun n => ε ≤ ‖μ n‖).Elem) :=
       Set.Infinite.natEmbedding _ hInf
-    let idx : ℕ → ℕ := fun n => (emb n : (Set.ofPred fun n => ε ≤ ‖μ n‖).Elem).1
+    let idx : ℕ → ℕ := fun n => (emb n : (Set.ofPred fun n => ε ≤ ‖μ n‖).Elem).val
     have hidx_inj : Function.Injective idx := fun m n hmn => by
       apply emb.injective
       ext
@@ -369,7 +369,7 @@ lemma finiteDimensional_iSup_eigenspace_norm_ge
     {ε : ℝ} (hε : 0 < ε) :
     let t : Module.End 𝕜 E := (T : E →ₗ[𝕜] E)
     FiniteDimensional 𝕜
-      ((⨆ i : {μ : 𝕜 // ε ≤ ‖μ‖ ∧ t.HasEigenvalue μ}, t.eigenspace i.1) : Submodule 𝕜 E) := by
+      ((⨆ i : {μ : 𝕜 // ε ≤ ‖μ‖ ∧ t.HasEigenvalue μ}, t.eigenspace i.val) : Submodule 𝕜 E) := by
   classical
   intro t
   let s : Set 𝕜 := {μ : 𝕜 | ε ≤ ‖μ‖ ∧ t.HasEigenvalue μ}
@@ -377,17 +377,17 @@ lemma finiteDimensional_iSup_eigenspace_norm_ge
     finite_set_hasEigenvalue_norm_ge_of_isCompactOperator_of_isSelfAdjoint
       (𝕜 := 𝕜) (E := E) (T := T) hT hTc (ε := ε) hε
   -- Use the finite index type `s.Elem` and `Submodule.finiteDimensional_iSup`.
-  have hfd_each : ∀ i : s.Elem, FiniteDimensional 𝕜 (t.eigenspace i.1) := by
+  have hfd_each : ∀ i : s.Elem, FiniteDimensional 𝕜 (t.eigenspace i.val) := by
     intro i
-    have hi : i.1 ∈ s := i.2
-    have hne : (i.1 : 𝕜) ≠ 0 := by
-      have : (0 : ℝ) < ‖(i.1 : 𝕜)‖ := lt_of_lt_of_le hε hi.1
+    have hi : i.val ∈ s := i.property
+    have hne : (i.val : 𝕜) ≠ 0 := by
+      have : (0 : ℝ) < ‖(i.val : 𝕜)‖ := lt_of_lt_of_le hε hi.1
       exact (norm_pos_iff).1 this
     exact
-      finiteDimensional_eigenspace_of_isCompactOperator (𝕜 := 𝕜) (E := E) (T := T) hTc (μ := i.1)
+      finiteDimensional_eigenspace_of_isCompactOperator (𝕜 := 𝕜) (E := E) (T := T) hTc (μ := i.val)
         hne
   let : Fintype s.Elem := hsFin.fintype
-  have : ∀ i : s.Elem, FiniteDimensional 𝕜 (t.eigenspace i.1) := hfd_each
+  have : ∀ i : s.Elem, FiniteDimensional 𝕜 (t.eigenspace i.val) := hfd_each
   -- Rewrite the target `iSup` index type to `s.Elem` using definitional equality of `s`.
-  exact (inferInstance : FiniteDimensional 𝕜 ((⨆ i : s.Elem, t.eigenspace i.1) : Submodule 𝕜 E))
+  exact (inferInstance : FiniteDimensional 𝕜 ((⨆ i : s.Elem, t.eigenspace i.val) : Submodule 𝕜 E))
 end CompactSelfAdjoint

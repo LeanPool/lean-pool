@@ -442,7 +442,7 @@ private theorem false_of_nstar_closedEmbedding (hR : IsFGCRing R)
     exact q.property
   have hCclosed : IsClosed Cfin := by
     have : IsCompact T := hTclosed.isCompact
-    exact (this.image continuous_subtype_val).isClosed
+    exact (this.image continuous_subtypeVal).isClosed
   have hCcount : Cfin.Countable := by
     refine Set.Countable.image ?_ _
     have hWp : (patchSet W).Countable := by
@@ -567,13 +567,13 @@ theorem IsFGCRing.finite_minimalPrimes_aux (hR : IsFGCRing R)
         rw [hON, _root_.closure_singleton] at hstep
         exact Subtype.ext hstep
     rw [hrw]
-    exact (hOopen n).preimage continuous_subtype_val
+    exact (hOopen n).preimage continuous_subtypeVal
   rcases Pierce.exists_isMultiPoint_or_isClosedEmbedding_nStar φ₀ hφ₀inj hφ₀iso with
     ⟨x, hx⟩ | ⟨e₀, he₀⟩
   · exact not_isFGCRing_quotient_of_isMultiPoint_three hthin x hx (hR.quotient _)
   -- **Step 3**: the descending recursion of copies of `βℕ ∖ ℕ`
   have hvalemb : Topology.IsClosedEmbedding ((↑) : ↥(patchSet Y) → PatchSpec R) :=
-    Continuous.isClosedEmbedding continuous_subtype_val Subtype.val_injective
+    Continuous.isClosedEmbedding continuous_subtypeVal Subtype.val_injective
   set E₀ : ↥Hindman.NStar → PatchSpec R := fun q => (e₀ q : PatchSpec R) with hE₀def
   have hE₀ : Topology.IsClosedEmbedding E₀ := hvalemb.comp he₀
   exact false_of_nstar_closedEmbedding hR hE₀

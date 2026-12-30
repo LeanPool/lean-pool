@@ -377,7 +377,7 @@ theorem rankAtStalk_twistingModule_eq_three [Module.Finite k A] [Module.Projecti
       _ = Module.rankAtStalk (R := k) (X true false) := TauCeti.Module.rankAtStalk_dual _ _
   change Module.rankAtStalk (R := k) (X true false) = 3
   ext p
-  let : Nontrivial k := ⟨⟨0, 1, fun h ↦ p.2.ne_top <|
+  let : Nontrivial k := ⟨⟨0, 1, fun h ↦ p.isPrime.ne_top <|
     (Ideal.eq_top_iff_one p.asIdeal).mpr <| by simpa [h] using p.asIdeal.zero_mem⟩⟩
   have htotal := congrFun
     (Module.rankAtStalk_eq_of_equiv

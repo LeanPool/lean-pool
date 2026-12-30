@@ -400,6 +400,41 @@ theorem jetNorm_le_of_gauss {X M : ℝ≥0∞} {g Ginf CD : ℝ} (hg : g ≤ Gin
               (mul_nonpos_of_nonpos_of_nonneg (not_le.1 hG).le hW) hCD)]
           simp
 
+private theorem amplitudeJetNorm_zero_outside {ι : Type*} [Fintype ι] {h : ι → Type*}
+    [∀ i, NormedAddCommGroup (h i)] [∀ i, NormedSpace ℝ (h i)]
+    (π : ι → ℝ) (m : ℕ) (ϖ : ℝ) {A B : ∀ x, Vec 2 → h x} {θ : Vec 2}
+    (hθ : Real.pi / 2 < Real.sqrt (vecDot θ θ)) (hzero : ∀ x θ',
+      Real.pi / 2 ≤ Real.sqrt (vecDot θ' θ') → A x θ' = 0 ∧ B x θ' = 0) :
+    amplitudeJetNorm π m ϖ A B θ = 0 := by
+  have hsqrt : Continuous fun θ : Vec 2 => Real.sqrt (vecDot θ θ) :=
+    Real.continuous_sqrt.comp (by unfold vecDot; fun_prop)
+  have hU : IsOpen {θ' : Vec 2 | Real.pi / 2 < Real.sqrt (vecDot θ' θ')} :=
+    isOpen_lt continuous_const hsqrt
+  exact amplitudeJetNorm_eq_zero_of_eventually π m ϖ fun x =>
+    ⟨eventually_of_mem (hU.mem_nhds hθ) fun θ' hθ' => (hzero x θ' hθ'.le).1,
+      eventually_of_mem (hU.mem_nhds hθ) fun θ' hθ' => (hzero x θ' hθ'.le).2⟩
+
+private theorem scaled_toReal_dist_cauchy {K : ℝ} (hK : 0 ≤ K)
+    {distance : ℕ → ℕ → ℝ≥0∞} {error : ℕ → ℝ≥0∞}
+    (htriangle : ∀ k l, distance k l ≤ error k + error l)
+    (hconv : Tendsto error atTop (𝓝 0)) :
+    ∀ ε > 0, ∃ N, ∀ k ≥ N, ∀ l ≥ N, K * (distance k l).toReal < ε := by
+  intro ε hε
+  have hK1 : 0 < K + 1 := by linarith
+  have hδ : 0 < ε / (2 * (K + 1)) := div_pos hε (mul_pos two_pos hK1)
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (hconv.eventually (gt_mem_nhds (ENNReal.ofReal_pos.2 hδ)))
+  refine ⟨N, fun k hk l hl => ?_⟩
+  have h1 := (htriangle k l).trans_lt (ENNReal.add_lt_add (hN k hk) (hN l hl))
+  rw [← ENNReal.ofReal_add hδ.le hδ.le] at h1
+  have h2 := ENNReal.toReal_lt_of_lt_ofReal h1
+  have h3 : K * (ε / (2 * (K + 1)) + ε / (2 * (K + 1))) = ε * (K / (K + 1)) := by
+    rw [← add_div, ← two_mul, mul_div_mul_left _ _ two_ne_zero]
+    ring
+  calc K * (distance k l).toReal
+      ≤ K * (ε / (2 * (K + 1)) + ε / (2 * (K + 1))) := mul_le_mul_of_nonneg_left h2.le hK
+    _ = ε * (K / (K + 1)) := h3
+    _ < ε := mul_lt_of_lt_one_right hε (by rw [div_lt_one hK1]; linarith)
+
 private theorem retainedGaussian_extend
     {ι : Type u} [Fintype ι] {h : ι → Type v}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
@@ -483,8 +518,6 @@ private theorem retainedGaussian_extend
     (∑ α ∈ momentIndices (wordReserveN m Ks),
       ϖ ^ (α.1 + α.2) / ((α.1.factorial * α.2.factorial : ℕ) : ℝ)) * CD with hK1
   have hK10 : 0 ≤ K1 := mul_nonneg (mul_nonneg hGinf hW0) hCD.le
-  have hsqrt : Continuous fun θ : Vec 2 => Real.sqrt (vecDot θ θ) :=
-    Real.continuous_sqrt.comp (by unfold vecDot; fun_prop)
   -- the uniform Cauchy bound
   have hcau : ∀ k l θ, amplitudeJetNorm π m ϖ (fun x => ampC (φs k) x - ampC (φs l) x)
       (fun x => ampS (φs k) x - ampS (φs l) x) θ ≤
@@ -512,33 +545,10 @@ private theorem retainedGaussian_extend
     by_cases hθ : ∀ i, |θ i| ≤ Real.pi
     · exact jetNorm_le_of_gauss (gaussFactor_le hCΘ hcGa hϖ _ θ) hCD.le _ _
         (fun α => by positivity) _ (fun α hα => hbfd0 ψ hψc α hα θ) ((hamp ψ hψc).2.2.2.2 θ hθ)
-    · have hU : IsOpen {θ' : Vec 2 | Real.pi / 2 < Real.sqrt (vecDot θ' θ')} :=
-        isOpen_lt continuous_const hsqrt
-      rw [amplitudeJetNorm_eq_zero_of_eventually π m ϖ fun x =>
-        ⟨eventually_of_mem (hU.mem_nhds (hcube θ hθ)) fun θ' hθ' =>
-          ((hamp ψ hψc).2.2.1 x θ' hθ'.le).1,
-        eventually_of_mem (hU.mem_nhds (hcube θ hθ)) fun θ' hθ' =>
-          ((hamp ψ hψc).2.2.1 x θ' hθ'.le).2⟩]
+    · rw [amplitudeJetNorm_zero_outside π m ϖ (hcube θ hθ) (hamp ψ hψc).2.2.1]
       exact zero_le
-  have hcN : ∀ ε > 0, ∃ N, ∀ k ≥ N, ∀ l ≥ N, K1 * (momentNorm π (wordReserveN m Ks + 2) ϖ
-      (fun x z => φs k x z - φs l x z)).toReal < ε := by
-    intro ε hε
-    have hK11 : 0 < K1 + 1 := by linarith
-    have hδ : 0 < ε / (2 * (K1 + 1)) := div_pos hε (mul_pos two_pos hK11)
-    obtain ⟨N, hN⟩ :=
-      eventually_atTop.1 (hconvN.eventually (gt_mem_nhds (ENNReal.ofReal_pos.2 hδ)))
-    refine ⟨N, fun k hk l hl => ?_⟩
-    have h1 := (momentNorm_sub_le_approx π (wordReserveN m Ks + 2) ϖ F (φs k) (φs l)).trans_lt
-      (ENNReal.add_lt_add (hN k hk) (hN l hl))
-    rw [← ENNReal.ofReal_add hδ.le hδ.le] at h1
-    have h2 := ENNReal.toReal_lt_of_lt_ofReal h1
-    have h3 : K1 * (ε / (2 * (K1 + 1)) + ε / (2 * (K1 + 1))) = ε * (K1 / (K1 + 1)) := by
-      rw [← add_div, ← two_mul, mul_div_mul_left _ _ two_ne_zero]
-      ring
-    calc K1 * (momentNorm π (wordReserveN m Ks + 2) ϖ (fun x z => φs k x z - φs l x z)).toReal
-        ≤ K1 * (ε / (2 * (K1 + 1)) + ε / (2 * (K1 + 1))) := mul_le_mul_of_nonneg_left h2.le hK10
-      _ = ε * (K1 / (K1 + 1)) := h3
-      _ < ε := mul_lt_of_lt_one_right hε (by rw [div_lt_one hK11]; linarith)
+  have hcN := scaled_toReal_dist_cauchy hK10
+    (fun k l => momentNorm_sub_le_approx π (wordReserveN m Ks + 2) ϖ F (φs k) (φs l)) hconvN
   obtain ⟨A₀, B₀, hAB₀, hconvAB⟩ := exists_amplitude_limit π hπ m hϖ
     (fun k x => ((hamp _ (hφs k)).2.1 x).1) (fun k x => ((hamp _ (hφs k)).2.1 x).2) _ hcau hcN
   -- pointwise limits of the values

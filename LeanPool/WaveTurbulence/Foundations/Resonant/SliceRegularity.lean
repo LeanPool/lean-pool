@@ -61,7 +61,7 @@ theorem hasDerivAt_sliceInt
     Filter.univ_mem ?_ (hF.integrable_slice hℓ t) ?_ ?_
     (hgrad.integrable_slice_dom hℓ) ?_).2
   · exact Eventually.of_forall fun s => (hF.continuous_slice ℓ s).aestronglyMeasurable
-  · exact (((hDc ℓ).comp (continuous_const.add continuous_subtype_val)).clm_apply
+  · exact (((hDc ℓ).comp (continuous_const.add continuous_subtypeVal)).clm_apply
       continuous_const).aestronglyMeasurable
   · exact Eventually.of_forall fun w s _ => by
       rw [Real.norm_eq_abs]

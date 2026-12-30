@@ -88,7 +88,7 @@ theorem bakryEmeryBrownianGrid_increments_hasLaw
       (Measure.pi (fun _ : Fin m × ι => gaussianReal 0 h)) P := by
   have hτ : Monotone (fun k : ℕ => (k : ℝ≥0)*h) := by
     intro k l hkl
-    exact mul_le_mul_of_nonneg_right (by exact_mod_cast hkl) h.2
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast hkl) h.val_nonneg
   have hstep (k : ℕ) : ((k+1 : ℕ) : ℝ≥0)*h - (k : ℝ≥0)*h = h := by
     rw [Nat.cast_add, Nat.cast_one, add_mul, one_mul, add_tsub_cancel_left]
   have hl := brownianFamilyGridInnovation_product_law B P hB hind
@@ -102,8 +102,8 @@ theorem bakryEmeryGaussian_standardize (h : ℝ≥0) (hh : h ≠ 0) :
   refine ⟨by fun_prop, ?_⟩
   rw [gaussianReal_map_div_const]
   have hs : NNReal.mk ((Real.sqrt (h : ℝ))^2) (sq_nonneg _) = h := by
-    apply Subtype.ext
-    exact Real.sq_sqrt h.2
+    apply NNReal.eq
+    exact Real.sq_sqrt h.val_nonneg
   rw [hs, div_self hh, zero_div]
 
 /-- Standardized original Brownian increments are the actual variance-one

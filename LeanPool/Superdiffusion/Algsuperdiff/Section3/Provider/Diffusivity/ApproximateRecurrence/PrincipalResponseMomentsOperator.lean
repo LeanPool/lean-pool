@@ -137,7 +137,7 @@ theorem blockMatVecMul_conjugatedCoarseBlockMatrix (sigma : PositiveScalar)
 
 private theorem sqrt_positiveScalar_ne_zero (sigma : PositiveScalar) :
     Real.sqrt (sigma : ℝ) ≠ 0 :=
-  ne_of_gt (Real.sqrt_pos.2 sigma.2)
+  ne_of_gt (Real.sqrt_pos.2 sigma.property)
 
 /-- The two legs of `bfAhom^{\pm 1/2}` are reciprocal on reciprocal blocks, so
 the pairing of `bfAhom^{-1/2} X` with `bfAhom^{1/2} X` is the plain squared
@@ -223,7 +223,7 @@ theorem blockVecDot_conjugatedCoarseBlockMatrix_unit_le (sigma : PositiveScalar)
       rfl
     rw [hPeq, hQeq]
     exact Provider.ErrorComparison.doubledResponseJ_scalarNormalized_le U a
-      sigma.2 X.1 X.2 hnorm
+      sigma.property X.1 X.2 hnorm
   have hconj : blockVecDot X
       (blockMatVecMul (conjugatedCoarseBlockMatrix sigma U a) X) =
       blockVecDot P (blockMatVecMul (Ch02.coarseBlockMatrix U a) P) := by
@@ -331,12 +331,12 @@ theorem blockVecDot_annealedLimitBlockSqrt_self (sigma : PositiveScalar)
     vecDot_smul_left, vecDot_smul_right]
   have h1 : Real.sqrt (sigma : ℝ) * (Real.sqrt (sigma : ℝ) * vecDot Y.1 Y.1) =
       (sigma : ℝ) * vecNormSq Y.1 := by
-    rw [← mul_assoc, Real.mul_self_sqrt sigma.2.le]
+    rw [← mul_assoc, Real.mul_self_sqrt sigma.property.le]
     rfl
   have h2 : (Real.sqrt (sigma : ℝ))⁻¹ *
       ((Real.sqrt (sigma : ℝ))⁻¹ * vecDot Y.2 Y.2) =
       (sigma : ℝ)⁻¹ * vecNormSq Y.2 := by
-    rw [← mul_assoc, ← mul_inv, Real.mul_self_sqrt sigma.2.le]
+    rw [← mul_assoc, ← mul_inv, Real.mul_self_sqrt sigma.property.le]
     rfl
   rw [h1, h2]
 
@@ -414,8 +414,8 @@ theorem blockVecDot_coarseBlockMatrix_le_weightedMultiscaleEllipticity [NeZero d
       (sigma : ℝ) * vecNormSq Y.1 + (sigma : ℝ)⁻¹ * vecNormSq Y.2 := by
     have h1 := vecNormSq_nonneg Y.1
     have h2 := vecNormSq_nonneg Y.2
-    have hs1 := sigma.2.le
-    have hs2 := (inv_pos.2 sigma.2).le
+    have hs1 := sigma.property.le
+    have hs2 := (inv_pos.2 sigma.property).le
     positivity
   refine le_trans
     (blockVecDot_coarseBlockMatrix_le_weightedCoarseEllipticity sigma _ _ Y) ?_
@@ -423,12 +423,12 @@ theorem blockVecDot_coarseBlockMatrix_le_weightedMultiscaleEllipticity [NeZero d
   have hbm : (sigma : ℝ)⁻¹ *
       Ch02.matrixNorm (Ch02.bCoarse (Ch02.cubeDomain R) (a.coeffOn R)) ≤
       (sigma : ℝ)⁻¹ * Ch02.LambdaSq R s q a :=
-    mul_le_mul_of_nonneg_left hb (inv_pos.2 sigma.2).le
+    mul_le_mul_of_nonneg_left hb (inv_pos.2 sigma.property).le
   have hsm : (sigma : ℝ) *
       Ch02.matrixNorm
         (Ch02.sigmaStarInvCoarse (Ch02.cubeDomain R) (a.coeffOn R)) ≤
       (sigma : ℝ) * (Ch02.lambdaSq R s q a)⁻¹ :=
-    mul_le_mul_of_nonneg_left hstar sigma.2.le
+    mul_le_mul_of_nonneg_left hstar sigma.property.le
   linarith
 
 end

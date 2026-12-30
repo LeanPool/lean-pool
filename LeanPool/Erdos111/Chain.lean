@@ -53,8 +53,8 @@ theorem exists_enum [Nonempty V] :
   obtain ⟨eqv⟩ : Nonempty ((#V).ord.ToType ≃ V) := Cardinal.eq.1 (mk_ord_toType _)
   refine ⟨fun ξ => if h : ξ < (#V).ord then eqv (Ordinal.ToType.mk ⟨ξ, h⟩)
     else Classical.arbitrary V, fun v => ?_⟩
-  have h := (Ordinal.ToType.mk.symm (eqv.symm v)).2
-  refine ⟨(Ordinal.ToType.mk.symm (eqv.symm v)).1, h, ?_⟩
+  have h := (Ordinal.ToType.mk.symm (eqv.symm v)).property
+  refine ⟨(Ordinal.ToType.mk.symm (eqv.symm v)).val, h, ?_⟩
   rw [Set.mem_Iio] at h
   simp only [h, dite_true]
   exact (congrArg eqv (Ordinal.ToType.mk.apply_symm_apply (eqv.symm v))).trans
@@ -203,7 +203,7 @@ theorem card_layer_lt (hV : ℵ₀ ≤ #V) (ξ : Ordinal.{u}) :
       (c.card_lt _ ((isSuccLimit_ord hV).add_one_lt hξ))
     rw [hv]
     exact Order.lt_add_one_iff.2 le_rfl
-  · have : IsEmpty {v // c.layer v = ξ} := ⟨fun v => hξ (v.2 ▸ c.layer_lt_ord v.1)⟩
+  · have : IsEmpty {v // c.layer v = ξ} := ⟨fun v => hξ (v.property ▸ c.layer_lt_ord v.val)⟩
     rw [mk_eq_zero]
     exact aleph0_pos.trans_le hV
 

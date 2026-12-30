@@ -73,7 +73,7 @@ theorem select_processed_boundaries_of_classification {ι : Type*} [LinearOrder 
       · exact hMaxI k hk hkL
       · exact (hR ⟨k, Finset.mem_filter.mpr ⟨hk, hkR⟩⟩).elim
   · have hR : R.Nonempty := by
-      obtain ⟨k, hk⟩ := Finset.nonempty_iff_ne_empty.mpr hEmpty
+      obtain ⟨k, hk⟩ := Finset.ne_empty_iff_nonempty.mp hEmpty
       rcases hClass k hk with hkL | hkR
       · exact (hL ⟨k, Finset.mem_filter.mpr ⟨hk, hkL⟩⟩).elim
       · exact ⟨k, Finset.mem_filter.mpr ⟨hk, hkR⟩⟩

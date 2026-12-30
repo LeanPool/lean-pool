@@ -416,13 +416,13 @@ theorem localizedVorticityEnergy :
       rw [hzs] at hsum
       linarith only [hcomp, hsum]
     have hgr := vl_gronwall hat.le hLpos hec he0 hd0 hineq
-    have hgt := hgr t.1 t.2
+    have hgt := hgr t.val t.property
     have hgτ := hgr τ (right_mem_Icc.2 hat.le)
     -- the two sides of the estimate
-    have hLHS1 : ∫ x, ∑ i : Fin 3, ((Zv t : Vec3 → Vec3) x i) ^ 2 = e t.1 := by
+    have hLHS1 : ∫ x, ∑ i : Fin 3, ((Zv t : Vec3 → Vec3) x i) ^ 2 = e t.val := by
       have hc : ∀ i, MemLp (fun x => (Zv t : Vec3 → Vec3) x i) 2 volume := fun i =>
         memLp_pi_iff.1 (Lp.memLp (Zv t)) i
-      rw [integral_finsetSum _ fun i _ => (hc i).integrable_sq, he_at t.1 t.2]
+      rw [integral_finsetSum _ fun i _ => (hc i).integrable_sq, he_at t.val t.property]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [vl_Lp_norm_sq]
       refine integral_congr_ae ?_
@@ -486,10 +486,10 @@ theorem localizedVorticityEnergy :
       have h2 : L * (τ - a) ≤ 36 * (1 + M ^ 2) * (τ - a) :=
         mul_le_mul_of_nonneg_right hL36 (by linarith only [hat])
       linarith only [h1, h2]
-    have het : e t.1 ≤ K * E :=
+    have het : e t.val ≤ K * E :=
       calc
-        e t.1 ≤ K * Real.exp (L * (t.1 - a)) := by linarith only [hgt, hd0 t.1 t.2]
-        _ ≤ K * E := mul_le_mul_of_nonneg_left (hexp t.1 t.2) hK0
+        e t.val ≤ K * Real.exp (L * (t.val - a)) := by linarith only [hgt, hd0 t.val t.property]
+        _ ≤ K * E := mul_le_mul_of_nonneg_left (hexp t.val t.property) hK0
     have hdτ : d τ ≤ K * E :=
       calc
         d τ ≤ K * Real.exp (L * (τ - a)) := by

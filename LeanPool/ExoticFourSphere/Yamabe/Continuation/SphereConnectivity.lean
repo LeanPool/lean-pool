@@ -95,7 +95,7 @@ private theorem shrinkOn {E G X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 
 variable (G : Type*) [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
 
-private noncomputable def i : C(I, ℝ) := ⟨_, continuous_subtype_val⟩
+private noncomputable def i : C(I, ℝ) := ⟨_, continuous_subtypeVal⟩
 
 private noncomputable def r : C(ℝ, I) := ⟨projIcc 0 1 zero_le_one, by fun_prop⟩
 

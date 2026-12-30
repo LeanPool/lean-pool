@@ -134,13 +134,13 @@ theorem projection_intertwines_of_map_eq
     intro v hv
     rw [← hmap] at hv
     obtain ⟨u, hu, rfl⟩ := hv
-    simp only [LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe]
+    simp only [LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap]
     rw [W.inner_map_map]
     exact Submodule.inner_right_of_mem_orthogonal hu
       (Uᗮ.starProjection_apply_mem x)
   -- the goal carries `W.toLinearEquiv`; the membership facts carry `W`
   simp only [LinearMap.comp_apply, map_add,
-    LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe]
+    LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap]
   simp only [projection_apply_of_mem hU, projection_apply_of_mem_orthogonal hperp,
     add_zero, projection_apply_of_mem (U.starProjection_apply_mem x),
     projection_apply_of_mem_orthogonal (Uᗮ.starProjection_apply_mem x),
@@ -171,7 +171,7 @@ theorem symm_comp_canonicalIntertwiner_eq_pinch
   ext x
   simp only [canonicalIntertwiner, pinch, LinearMap.comp_apply,
     LinearMap.add_apply, map_add,
-    LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe]
+    LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap]
   rw [show W.symm (projection V (projection U x)) =
       projection U (W.symm (projection U x)) by
         simpa [LinearMap.comp_apply] using
@@ -198,7 +198,7 @@ theorem abs_pinch_competitor_eq_abs_canonicalIntertwiner
     ext x
     -- the composite is `W (W.symm _)`, so the cancellation is `apply_symm_apply`
     simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv,
-      LinearEquiv.coe_coe, LinearIsometryEquiv.apply_symm_apply]
+      LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.apply_symm_apply]
   have hsq : TauCeti.operatorAbs (pinch U W.symm.toLinearMap) ∘ₗ
       TauCeti.operatorAbs (pinch U W.symm.toLinearMap) =
       (canonicalIntertwiner U V).adjoint ∘ₗ canonicalIntertwiner U V := by
@@ -295,7 +295,7 @@ theorem uiNorm_pinch_le
     simp only [pinch, complementaryProjection, projection,
       ContinuousLinearMap.coe_coe, LinearMap.add_apply, LinearMap.comp_apply,
       hQ, LinearIsometryEquiv.coe_toLinearEquiv,
-      LinearEquiv.coe_coe, Submodule.reflection_apply, two_smul,
+      LinearEquiv.coe_toLinearMap, Submodule.reflection_apply, two_smul,
       map_add, map_sub]
     module
   have htri := N.add_le A
@@ -377,7 +377,7 @@ theorem kyFanSum_pinch_le
     simp only [pinch, complementaryProjection, projection,
       ContinuousLinearMap.coe_coe, LinearMap.add_apply, LinearMap.comp_apply,
       LinearMap.smul_apply, hQ, LinearIsometryEquiv.coe_toLinearEquiv,
-      LinearEquiv.coe_coe, Submodule.reflection_apply, two_smul,
+      LinearEquiv.coe_toLinearMap, Submodule.reflection_apply, two_smul,
       map_add, map_sub]
     push_cast
     module

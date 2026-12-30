@@ -35,7 +35,7 @@ variable {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
 /-- Tensoring with the metric dual of the input vector. -/
 def flat : E4 →L[ℝ] W →L[ℝ] Source W :=
-  (ContinuousLinearMap.smulRightL ℝ E4 W).comp (innerSL ℝ)
+  (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E4 W).comp (innerSL ℝ)
 
 @[simp] theorem flat_apply (ξ : E4) (w : W) (v : E4) : flat ξ w v = ⟪ξ, v⟫ • w := by rfl
 

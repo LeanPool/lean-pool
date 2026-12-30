@@ -118,7 +118,7 @@ theorem compactSupportCohomologyToSlice_bijective [CompactSpace X]
     let i : C(A, B) := compactificationComplementInclusion j P
     let r : C(B, A) :=
       ⟨fun z ↦ ⟨(z.val.1, ∞), hinf z.val.1⟩,
-        ((continuous_fst.comp continuous_subtype_val).prodMk
+        ((continuous_fst.comp continuous_subtypeVal).prodMk
           continuous_const).subtype_mk _⟩
     have hri : r.comp i = ContinuousMap.id A := by
       apply ContinuousMap.ext
@@ -130,7 +130,7 @@ theorem compactSupportCohomologyToSlice_bijective [CompactSpace X]
     let H : (ContinuousMap.id N).Homotopy (ContinuousMap.const N pinf) :=
       H₀.trans (H₀.symm.compContinuousMap (ContinuousMap.const N pinf))
     let s : C(B, N) := ⟨fun z ↦ ⟨z.val.2, (hB z.val).mp z.property⟩,
-      (continuous_snd.comp continuous_subtype_val).subtype_mk _⟩
+      (continuous_snd.comp continuous_subtypeVal).subtype_mk _⟩
     have hir : (i.comp r).Homotopic (ContinuousMap.id B) := by
       refine ⟨{
         toFun := fun p ↦
@@ -138,8 +138,8 @@ theorem compactSupportCohomologyToSlice_bijective [CompactSpace X]
         continuous_toFun := ?_
         map_zero_left := ?_
         map_one_left := ?_ }⟩
-      · exact ((continuous_fst.comp (continuous_subtype_val.comp continuous_snd)).prodMk
-          (continuous_subtype_val.comp (H.symm.continuous.comp
+      · exact ((continuous_fst.comp (continuous_subtypeVal.comp continuous_snd)).prodMk
+          (continuous_subtypeVal.comp (H.symm.continuous.comp
             (continuous_fst.prodMk (s.continuous.comp continuous_snd))))).subtype_mk _
       · intro z
         apply Subtype.ext

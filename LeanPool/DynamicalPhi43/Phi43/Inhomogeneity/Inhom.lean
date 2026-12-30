@@ -34,12 +34,12 @@ public section
 namespace RegularityStructures.Phi43
 
 theorem phi43_gamma_pos (κ : Kappa) : 0 < gamma κ := by
-  have := κ.2.1
+  have := κ.property.1
   simp only [gamma]
   linarith
 
 theorem phi43_gamma_le_three (κ : Kappa) : gamma κ ≤ ((3 : ℕ) : ℝ) := by
-  have := κ.2.2
+  have := κ.property.2
   simp only [gamma]
   push_cast
   linarith
@@ -65,7 +65,8 @@ def phi43InhomSlab (κ : Kappa) (η : NegExponent)
   phi43PsiSlab κ η T M +
     Inhomogeneity.datumSlab M (phi43PolynomialSectorF κ) (phi43_hpolyV κ) hM w
       (phi43_gamma_pos κ) (phi43_gamma_le_three κ) hT +
-    Inhomogeneity.liftSlabElem M (phi43PolynomialSectorF κ) (phi43_hpolyV κ) hM hθ hθm η.2 hB hKc
+    Inhomogeneity.liftSlabElem M (phi43PolynomialSectorF κ) (phi43_hpolyV κ)
+      hM hθ hθm η.property hB hKc
       (phi43_gamma_pos κ) (phi43_gamma_le_three κ) hT
 
 end RegularityStructures.Phi43
@@ -103,7 +104,7 @@ theorem norm_phi43InhomSlab_le (κ : Kappa) (η : NegExponent)
   refine (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add
     (norm_phi43PsiSlab_le κ η T M)
     (Inhomogeneity.norm_datumSlab_le M _ _ hM w _ _ hT))) ?_)
-  exact Inhomogeneity.norm_liftSlabElem_le M _ _ hM hθ hθm η.2 hB hKc _ _ hT
+  exact Inhomogeneity.norm_liftSlabElem_le M _ _ hM hθ hθm η.property hB hKc _ _ hT
 
 /-- **Two models.** The comparison norm of the inhomogeneities of two models, built from
 data `w₁, w₂` and jets `θ₁, θ₂` with `DerivBound η B' Kc (θ₁ - θ₂)`, is at most
@@ -125,7 +126,7 @@ theorem singularDiffBoundOn_phi43InhomSlab (κ : Kappa) (η : NegExponent)
     (singularDiffBoundOn_phi43PsiSlab κ η T M₁ M₂)
     (Inhomogeneity.singularDiffBoundOn_datumSlab (phi43PolynomialSectorF κ) (phi43_hpolyV κ) h₁
       h₂ w₁ w₂ (phi43_gamma_pos κ) (phi43_gamma_le_three κ) hT)) ?_
-  exact Inhomogeneity.singularDiffBoundOn_liftSlab h₁ h₂ hθ₁.smooth hθ₂.smooth hθ η.2 hB' hKc
+  exact Inhomogeneity.singularDiffBoundOn_liftSlab h₁ h₂ hθ₁.smooth hθ₂.smooth hθ η.property hB' hKc
     (phi43_gamma_pos κ) (phi43_gamma_le_three κ) hT
 
 end RegularityStructures.Phi43

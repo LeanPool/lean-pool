@@ -245,25 +245,25 @@ end Portrayal
 
 private theorem cyclicDist_shift {k : ℕ} (hk : 0 < k) (base : Fin k) {u v : ℕ}
     (huv : u ≤ v) (hvu : v - u < k) :
-    cyclicDist (⟨(base.1 + u) % k, Nat.mod_lt _ hk⟩ : Fin k)
-      (⟨(base.1 + v) % k, Nat.mod_lt _ hk⟩ : Fin k) = v - u := by
-  set r := (base.1 + u) % k
+    cyclicDist (⟨(base.val + u) % k, Nat.mod_lt _ hk⟩ : Fin k)
+      (⟨(base.val + v) % k, Nat.mod_lt _ hk⟩ : Fin k) = v - u := by
+  set r := (base.val + u) % k
   set d := v - u
   have hr_lt : r < k := Nat.mod_lt _ hk
-  have hiv_eq : (base.1 + v) % k = (r + d) % k := by
+  have hiv_eq : (base.val + v) % k = (r + d) % k := by
     dsimp [r, d]
-    have heq : base.1 + v = (base.1 + u) + (v - u) := by omega
+    have heq : base.val + v = (base.val + u) + (v - u) := by omega
     rw [heq, Nat.mod_add_mod]
   rw [cyclicDist_eq_ite]
   dsimp
   by_cases hrd : r + d < k
-  · have hiv_val : (base.1 + v) % k = r + d := hiv_eq.trans (Nat.mod_eq_of_lt hrd)
+  · have hiv_val : (base.val + v) % k = r + d := hiv_eq.trans (Nat.mod_eq_of_lt hrd)
     split_ifs <;> omega
   · have hsub : (r + d - k) % k = r + d - k := Nat.mod_eq_of_lt (by omega)
     have hadd : ((r + d - k) + k) % k = (r + d - k) % k := Nat.add_mod_right _ _
     have heq : (r + d - k) + k = r + d := by omega
     have hmod_eq : ((r + d - k) + k) % k = (r + d) % k := congrArg (· % k) heq
-    have hiv_val : (base.1 + v) % k = r + d - k := by omega
+    have hiv_val : (base.val + v) % k = r + d - k := by omega
     split_ifs <;> omega
 
 /-- If `E` is a cuff enumeration of $\Theta$ and `(I₁, I₂)` partitions the cells on $\Theta$, with
@@ -297,84 +297,84 @@ theorem Painting.CuffEnumeration.exists_boundary_nodes_of_partition
   have hd_sum : d₁₂ + d₂₁ = k := by
     have h1 := cyclicDist_eq_ite j₁ j₂
     have h2 := cyclicDist_eq_ite j₂ j₁
-    have := j₁.2; have := j₂.2
+    have := j₁.isLt; have := j₂.isLt
     split_ifs at h1 h2 <;> omega
   -- Step 1: find transition along forward arc from j₁ to j₂
   have hex₁ : ∃ t : ℕ, t < d₁₂ ∧
-      E.cell ⟨(j₁.1 + t) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₁ ∧
-      E.cell ⟨(j₁.1 + (t + 1)) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₂ := by
+      E.cell ⟨(j₁.val + t) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₁ ∧
+      E.cell ⟨(j₁.val + (t + 1)) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₂ := by
     by_contra hno
     push Not at hno
-    have hall : ∀ t ≤ d₁₂, E.cell ⟨(j₁.1 + t) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₁ := by
+    have hall : ∀ t ≤ d₁₂, E.cell ⟨(j₁.val + t) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₁ := by
       intro t ht
       induction t with
       | zero =>
-        have h0 : (⟨(j₁.1 + 0) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = j₁ := by
-          apply Fin.ext; dsimp; exact Nat.mod_eq_of_lt j₁.2
+        have h0 : (⟨(j₁.val + 0) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = j₁ := by
+          apply Fin.ext; dsimp; exact Nat.mod_eq_of_lt j₁.isLt
         rw [h0]; exact hj₁
       | succ t ih =>
         have ht_lt : t < d₁₂ := by omega
         have hit := ih (by omega)
-        rcases hcov ⟨(j₁.1 + (t + 1)) % k, Nat.mod_lt _ hk_pos⟩ with h1 | h2
+        rcases hcov ⟨(j₁.val + (t + 1)) % k, Nat.mod_lt _ hk_pos⟩ with h1 | h2
         · exact h1
         · exact False.elim (hno t ht_lt hit h2)
     have hend := hall d₁₂ le_rfl
-    have h_idx : (⟨(j₁.1 + d₁₂) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = j₂ := by
+    have h_idx : (⟨(j₁.val + d₁₂) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = j₂ := by
       apply Fin.ext; dsimp [d₁₂]
       have h1 := cyclicDist_eq_ite j₁ j₂
-      have := j₁.2; have := j₂.2
+      have := j₁.isLt; have := j₂.isLt
       split_ifs at h1 with hle
       · rw [h1]
-        have heq : j₁.1 + (j₂.1 - j₁.1) = j₂.1 := by omega
-        rw [heq, Nat.mod_eq_of_lt j₂.2]
+        have heq : j₁.val + (j₂.val - j₁.val) = j₂.val := by omega
+        rw [heq, Nat.mod_eq_of_lt j₂.isLt]
       · rw [h1]
-        have heq : j₁.1 + (j₂.1 + k - j₁.1) = j₂.1 + k := by omega
-        rw [heq, Nat.add_mod_right, Nat.mod_eq_of_lt j₂.2]
+        have heq : j₁.val + (j₂.val + k - j₁.val) = j₂.val + k := by omega
+        rw [heq, Nat.add_mod_right, Nat.mod_eq_of_lt j₂.isLt]
     rw [h_idx] at hend
     exact Set.disjoint_left.mp hdisj hend hj₂
   rcases hex₁ with ⟨t₁, ht₁_lt, ht₁_I₁, ht₁_I₂⟩
   -- Step 2: find transition along forward arc from j₂ to j₁
   have hex₂ : ∃ t : ℕ, t < d₂₁ ∧
-      E.cell ⟨(j₂.1 + t) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₂ ∧
-      E.cell ⟨(j₂.1 + (t + 1)) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₁ := by
+      E.cell ⟨(j₂.val + t) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₂ ∧
+      E.cell ⟨(j₂.val + (t + 1)) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₁ := by
     by_contra hno
     push Not at hno
-    have hall : ∀ t ≤ d₂₁, E.cell ⟨(j₂.1 + t) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₂ := by
+    have hall : ∀ t ≤ d₂₁, E.cell ⟨(j₂.val + t) % k, Nat.mod_lt _ hk_pos⟩ ∈ I₂ := by
       intro t ht
       induction t with
       | zero =>
-        have h0 : (⟨(j₂.1 + 0) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = j₂ := by
-          apply Fin.ext; dsimp; exact Nat.mod_eq_of_lt j₂.2
+        have h0 : (⟨(j₂.val + 0) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = j₂ := by
+          apply Fin.ext; dsimp; exact Nat.mod_eq_of_lt j₂.isLt
         rw [h0]; exact hj₂
       | succ t ih =>
         have ht_lt : t < d₂₁ := by omega
         have hit := ih (by omega)
-        rcases hcov ⟨(j₂.1 + (t + 1)) % k, Nat.mod_lt _ hk_pos⟩ with h1 | h2
+        rcases hcov ⟨(j₂.val + (t + 1)) % k, Nat.mod_lt _ hk_pos⟩ with h1 | h2
         · exact False.elim (hno t ht_lt hit h1)
         · exact h2
     have hend := hall d₂₁ le_rfl
-    have h_idx : (⟨(j₂.1 + d₂₁) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = j₁ := by
+    have h_idx : (⟨(j₂.val + d₂₁) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = j₁ := by
       apply Fin.ext; dsimp [d₂₁]
       have h1 := cyclicDist_eq_ite j₂ j₁
-      have := j₁.2; have := j₂.2
+      have := j₁.isLt; have := j₂.isLt
       split_ifs at h1 with hle
       · rw [h1]
-        have heq : j₂.1 + (j₁.1 - j₂.1) = j₁.1 := by omega
-        rw [heq, Nat.mod_eq_of_lt j₁.2]
+        have heq : j₂.val + (j₁.val - j₂.val) = j₁.val := by omega
+        rw [heq, Nat.mod_eq_of_lt j₁.isLt]
       · rw [h1]
-        have heq : j₂.1 + (j₁.1 + k - j₂.1) = j₁.1 + k := by omega
-        rw [heq, Nat.add_mod_right, Nat.mod_eq_of_lt j₁.2]
+        have heq : j₂.val + (j₁.val + k - j₂.val) = j₁.val + k := by omega
+        rw [heq, Nat.add_mod_right, Nat.mod_eq_of_lt j₁.isLt]
     rw [h_idx] at hend
     exact Set.disjoint_left.mp hdisj hj₁ hend
   rcases hex₂ with ⟨t₂, ht₂_lt, ht₂_I₂, ht₂_I₁⟩
-  let u₁ : Fin k := ⟨(j₁.1 + t₁) % k, Nat.mod_lt _ hk_pos⟩
-  let r₃ : Fin k := ⟨(j₁.1 + (t₁ + 1)) % k, Nat.mod_lt _ hk_pos⟩
-  let u₂ : Fin k := ⟨(j₂.1 + t₂) % k, Nat.mod_lt _ hk_pos⟩
-  let r₄ : Fin k := ⟨(j₂.1 + (t₂ + 1)) % k, Nat.mod_lt _ hk_pos⟩
-  have hr₃_u₁ : r₃ = ⟨(u₁.1 + 1) % k, Nat.mod_lt _ hk_pos⟩ := by
+  let u₁ : Fin k := ⟨(j₁.val + t₁) % k, Nat.mod_lt _ hk_pos⟩
+  let r₃ : Fin k := ⟨(j₁.val + (t₁ + 1)) % k, Nat.mod_lt _ hk_pos⟩
+  let u₂ : Fin k := ⟨(j₂.val + t₂) % k, Nat.mod_lt _ hk_pos⟩
+  let r₄ : Fin k := ⟨(j₂.val + (t₂ + 1)) % k, Nat.mod_lt _ hk_pos⟩
+  have hr₃_u₁ : r₃ = ⟨(u₁.val + 1) % k, Nat.mod_lt _ hk_pos⟩ := by
     apply Fin.ext; dsimp [r₃, u₁]
     simp only [← Nat.add_assoc, Nat.mod_add_mod]
-  have hr₄_u₂ : r₄ = ⟨(u₂.1 + 1) % k, Nat.mod_lt _ hk_pos⟩ := by
+  have hr₄_u₂ : r₄ = ⟨(u₂.val + 1) % k, Nat.mod_lt _ hk_pos⟩ := by
     apply Fin.ext; dsimp [r₄, u₂]
     simp only [← Nat.add_assoc, Nat.mod_add_mod]
   have hr₃_tilde : E.node r₃ ∈ tilde (E.cell u₁) ∩ tilde (E.cell r₃) := by
@@ -389,17 +389,17 @@ theorem Painting.CuffEnumeration.exists_boundary_nodes_of_partition
   rw [E.cell_tilde j₁] at hn₁
   rw [E.cell_tilde j₂] at hn₂
   have ha₁_ex : ∃ s₁ ≤ 1, ∃ a₁ : Fin k,
-      a₁ = ⟨(j₁.1 + s₁) % k, Nat.mod_lt _ hk_pos⟩ ∧ E.node a₁ = n₁ := by
+      a₁ = ⟨(j₁.val + s₁) % k, Nat.mod_lt _ hk_pos⟩ ∧ E.node a₁ = n₁ := by
     rcases hn₁ with rfl | rfl
     · refine ⟨0, by omega, j₁, ?_, rfl⟩
-      apply Fin.ext; dsimp; exact (Nat.mod_eq_of_lt j₁.2).symm
-    · exact ⟨1, le_rfl, ⟨(j₁.1 + 1) % k, Nat.mod_lt _ hk_pos⟩, rfl, rfl⟩
+      apply Fin.ext; dsimp; exact (Nat.mod_eq_of_lt j₁.isLt).symm
+    · exact ⟨1, le_rfl, ⟨(j₁.val + 1) % k, Nat.mod_lt _ hk_pos⟩, rfl, rfl⟩
   have ha₂_ex : ∃ s₂ ≤ 1, ∃ a₂ : Fin k,
-      a₂ = ⟨(j₂.1 + s₂) % k, Nat.mod_lt _ hk_pos⟩ ∧ E.node a₂ = n₂ := by
+      a₂ = ⟨(j₂.val + s₂) % k, Nat.mod_lt _ hk_pos⟩ ∧ E.node a₂ = n₂ := by
     rcases hn₂ with rfl | rfl
     · refine ⟨0, by omega, j₂, ?_, rfl⟩
-      apply Fin.ext; dsimp; exact (Nat.mod_eq_of_lt j₂.2).symm
-    · exact ⟨1, le_rfl, ⟨(j₂.1 + 1) % k, Nat.mod_lt _ hk_pos⟩, rfl, rfl⟩
+      apply Fin.ext; dsimp; exact (Nat.mod_eq_of_lt j₂.isLt).symm
+    · exact ⟨1, le_rfl, ⟨(j₂.val + 1) % k, Nat.mod_lt _ hk_pos⟩, rfl, rfl⟩
   rcases ha₁_ex with ⟨s₁, hs₁_le, a₁, ha₁_eq, ha₁_node⟩
   rcases ha₂_ex with ⟨s₂, hs₂_le, a₂, ha₂_eq, ha₂_node⟩
   refine ⟨a₁, r₃, a₂, r₄, ha₁_node, ha₂_node,
@@ -414,20 +414,20 @@ theorem Painting.CuffEnumeration.exists_boundary_nodes_of_partition
   have hdist3 : cyclicDist a₂ r₄ = (t₂ + 1) - s₂ := by
     rw [ha₂_eq]
     exact cyclicDist_shift hk_pos j₂ (by omega) (by omega)
-  have ha₂_from_j₁ : a₂ = ⟨(j₁.1 + (d₁₂ + s₂)) % k, Nat.mod_lt _ hk_pos⟩ := by
+  have ha₂_from_j₁ : a₂ = ⟨(j₁.val + (d₁₂ + s₂)) % k, Nat.mod_lt _ hk_pos⟩ := by
     rw [ha₂_eq]
     apply Fin.ext; dsimp
-    have hj₂_eq : j₂.1 = (j₁.1 + d₁₂) % k := by
+    have hj₂_eq : j₂.val = (j₁.val + d₁₂) % k := by
       dsimp [d₁₂]
       have h1 := cyclicDist_eq_ite j₁ j₂
-      have := j₁.2; have := j₂.2
+      have := j₁.isLt; have := j₂.isLt
       split_ifs at h1 with hle
       · rw [h1]
-        have heq : j₁.1 + (j₂.1 - j₁.1) = j₂.1 := by omega
-        rw [heq, Nat.mod_eq_of_lt j₂.2]
+        have heq : j₁.val + (j₂.val - j₁.val) = j₂.val := by omega
+        rw [heq, Nat.mod_eq_of_lt j₂.isLt]
       · rw [h1]
-        have heq : j₁.1 + (j₂.1 + k - j₁.1) = j₂.1 + k := by omega
-        rw [heq, Nat.add_mod_right, Nat.mod_eq_of_lt j₂.2]
+        have heq : j₁.val + (j₂.val + k - j₁.val) = j₂.val + k := by omega
+        rw [heq, Nat.add_mod_right, Nat.mod_eq_of_lt j₂.isLt]
     rw [hj₂_eq, Nat.mod_add_mod, Nat.add_assoc]
   have hdist2 : cyclicDist r₃ a₂ = (d₁₂ + s₂) - (t₁ + 1) := by
     rw [ha₂_from_j₁]
@@ -776,7 +776,7 @@ theorem warpAt_le_iff {Θ : Set π.S} {q : ℕ} :
     · refine csSup_le hne ?_
       rintro p ⟨c, hc, hcΘ, rfl⟩
       exact h c hc hcΘ
-    · rw [not_nonempty_iff_eq_empty.mp hne, csSup_empty]
+    · rw [not_nonempty_iff_eq_empty.mp hne, sSup_empty]
       exact Nat.zero_le q
 
 theorem exists_cell_cellWarp_eq_warpAt {Θ : Set π.S} (hΘ : Θ ∈ cuffs π.S) (hΘ_arc : IsOArc Θ) :

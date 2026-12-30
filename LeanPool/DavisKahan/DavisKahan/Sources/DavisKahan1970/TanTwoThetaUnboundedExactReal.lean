@@ -194,7 +194,7 @@ private theorem complexified_reducing_commutation
         complexify Z (complexify B (x : RealComplexification E)) := by
   intro y
   have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-    (y : RealComplexification E)).mp y.2
+    (y : RealComplexification E)).mp y.property
   refine RealComplexification.ext ?_ ?_
   · exact hZcomm ⟨re (y : RealComplexification E), hcoord.1⟩
   · exact hZcomm ⟨im (y : RealComplexification E), hcoord.2⟩
@@ -258,7 +258,7 @@ theorem tanTwoTheta_directed_unboundedResidual_blockRepresentative_symmetricNorm
     intro y hy
     rw [← hUeq, mem_complexifySubmodule] at hy
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (y : RealComplexification E)).mp y.2
+      (y : RealComplexification E)).mp y.property
     have h1 := hUa ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
     have h2 := hUa ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
     have hsplit : (⟪TauCeti.LinearPMap.complexifyReal A y,
@@ -278,7 +278,7 @@ theorem tanTwoTheta_directed_unboundedResidual_blockRepresentative_symmetricNorm
     intro y hy
     rw [← hUeq, ← complexifySubmodule_orthogonal, mem_complexifySubmodule] at hy
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (y : RealComplexification E)).mp y.2
+      (y : RealComplexification E)).mp y.property
     have h1 := hUb ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
     have h2 := hUb ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
     have hsplit : (⟪TauCeti.LinearPMap.complexifyReal A y,
@@ -405,7 +405,7 @@ theorem tanTwoTheta_ambient_unbounded_blockRepresentative_symmetricNorming_real
     intro y hy
     rw [← hUeq, mem_complexifySubmodule] at hy
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (y : RealComplexification E)).mp y.2
+      (y : RealComplexification E)).mp y.property
     have h1 := hUa ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
     have h2 := hUa ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
     have hsplit : (⟪TauCeti.LinearPMap.complexifyReal A y,
@@ -425,7 +425,7 @@ theorem tanTwoTheta_ambient_unbounded_blockRepresentative_symmetricNorming_real
     intro y hy
     rw [← hUeq, ← complexifySubmodule_orthogonal, mem_complexifySubmodule] at hy
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (y : RealComplexification E)).mp y.2
+      (y : RealComplexification E)).mp y.property
     have h1 := hUb ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
     have h2 := hUb ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
     have hsplit : (⟪TauCeti.LinearPMap.complexifyReal A y,

@@ -253,7 +253,7 @@ theorem energy_lt_top_of_bounded {K : Ω → ℝ → ℝ} {M : ℝ} (hM : ∀ ω
     have h1 : ‖K ω s‖₊ ≤ Real.toNNReal M := by
       rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal M h0]
       simpa [Real.norm_eq_abs] using hM ω s
-    exact pow_le_pow_left' (by exact_mod_cast h1) 2
+    exact pow_le_pow_left (by exact_mod_cast h1) 2
   calc ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T, (‖K ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P
       ≤ ∫⁻ _ω : Ω, ∫⁻ _s in Set.Icc (0 : ℝ) T,
           ((Real.toNNReal M : ℝ≥0) : ℝ≥0∞) ^ 2 ∂volume ∂P :=
@@ -273,7 +273,7 @@ theorem sq_enorm_le_of_abs_le {c : ℝ} (hc : 0 ≤ c) {u v : ℝ} (h : |u| ≤ 
     rw [Real.coe_toNNReal c hc]
     simpa [Real.norm_eq_abs] using h
   calc (‖u‖₊ : ℝ≥0∞) ^ 2 ≤ ((Real.toNNReal c * ‖v‖₊ : ℝ≥0) : ℝ≥0∞) ^ 2 := by
-        exact pow_le_pow_left' (by exact_mod_cast h1) 2
+        exact pow_le_pow_left (by exact_mod_cast h1) 2
     _ = ENNReal.ofReal (c ^ 2) * (‖v‖₊ : ℝ≥0∞) ^ 2 := by
         rw [ENNReal.coe_mul, mul_pow, ← ENNReal.coe_pow, ← Real.toNNReal_pow hc]
         rfl

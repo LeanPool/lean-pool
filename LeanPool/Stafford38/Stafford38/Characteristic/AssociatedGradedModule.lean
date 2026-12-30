@@ -277,7 +277,6 @@ def orderPieceOne : orderPiece k n 0 :=
     intro m hm
     rw [presentedNormalFormLinearEquiv_one] at hm
     have hm0 : m = 0 := by
-      symm
       simpa [MvPolynomial.coeff_one] using hm
     subst m
     simp [monomialWeight]⟩

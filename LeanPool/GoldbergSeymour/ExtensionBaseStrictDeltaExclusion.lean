@@ -862,8 +862,7 @@ private theorem helper_witnessEdge_892.{u_1, u_2} :
     exact hsClosed hfBoundary huS hfColor huMissing
   exact ⟨f, hxf, hfColor, hfInternal⟩
 
-theorem ExtensionBaseStrictDeltaExclusion {V E : Type*}
-    [Fintype V] [Fintype E] [DecidableEq E]
+theorem ExtensionBaseStrictDeltaExclusion {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
     {G : LooplessMultigraph V E} {k : ℕ} {e0 : E}
     {input : PartialEdgeColoring E k} {T : TreeSequence G e0}
     {generating : PartialEdgeColoring E k}
@@ -884,13 +883,9 @@ theorem ExtensionBaseStrictDeltaExclusion {V E : Type*}
         StableColoring (ett.series.data.tree r.succ.castSucc)
           (TashkinovStoredColors ett.series.data r.castSucc)
           (ett.series.data.coloring r.castSucc) sigma →
-        ∀ delta : Fin k,
-          DefectiveColor G sigma
-            (TreeSequenceVertexSet
+        ∀ delta : Fin k, DefectiveColor G sigma (TreeSequenceVertexSet
               (ett.series.data.tree r.succ.castSucc)) delta →
-          ∀ v : V,
-            BoundaryColorVertex G sigma
-              (TreeSequenceVertexSet
+          ∀ v : V, BoundaryColorVertex G sigma (TreeSequenceVertexSet
                 (ett.series.data.tree r.succ.castSucc)) delta v →
             (∃ w : V, BoundaryColorVertex G sigma
                 (TreeSequenceVertexSet
@@ -898,15 +893,11 @@ theorem ExtensionBaseStrictDeltaExclusion {V E : Type*}
               TreeVertexOrder (ett.series.data.tree r.succ.castSucc) w v) →
             ∀ hvFinal : v ∈ TreeSequenceVertexSet T,
               ETTFirstAppearanceIndex ett v hvFinal ≤ a.val + 1 →
-              ∀ va : V,
-                (ett.series.data.kind a.succ =
-                    some TashkinovExtensionKind.PE ∨
+              ∀ va : V, (ett.series.data.kind a.succ = some TashkinovExtensionKind.PE ∨
                   ett.series.data.kind a.succ =
                     some TashkinovExtensionKind.SE) →
                 ett.series.data.chosenVertex a.succ = some va →
-                v = va ∨
-                  TreeVertexOrder
-                    (ett.series.data.tree r.succ.castSucc) v va)
+                v = va ∨ TreeVertexOrder (ett.series.data.tree r.succ.castSucc) v va)
     (s t : Fin ett.rounds) (vs vt : V)
     (hvsFinal : vs ∈ TreeSequenceVertexSet T)
     (hvtFinal : vt ∈ TreeSequenceVertexSet T)

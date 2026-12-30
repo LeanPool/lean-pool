@@ -709,11 +709,9 @@ theorem HierarchySituationOneShorteningContradiction {V E : Type*}
     (ett : ExtendedTashkinovTree G k e0 input T phi)
     (base : HierarchyBase ett phi)
     (C : HierarchyCounterexample base)
-    (ctx : HierarchyMinimumCounterexampleContext
-      G k e0 input T phi ett base C)
+    (ctx : HierarchyMinimumCounterexampleContext G k e0 input T phi ett base C)
     (hsituation : HierarchyPathNumber C.hierarchy = 1)
-    (hlast : HierarchyFullTailLength C - 1 ∈
-      HierarchyEligibleCommonMissingIndices
+    (hlast : HierarchyFullTailLength C - 1 ∈ HierarchyEligibleCommonMissingIndices
         G k e0 input T phi ett base C ctx) : False := by
   classical
   open scoped Sym2 in
@@ -724,8 +722,7 @@ theorem HierarchySituationOneShorteningContradiction {V E : Type*}
     let n := Fin.last P.corresponding.replacementETT.rounds
     let Tn := P.corresponding.replacementETT.series.data.tree n.castSucc
     let mu := P.coloring
-    have sameLast : ∀ {a b : ℕ}
-        (s : Fin (a + 2) → TreeSequence G e0)
+    have sameLast : ∀ {a b : ℕ} (s : Fin (a + 2) → TreeSequence G e0)
         (t : Fin (b + 2) → TreeSequence G e0)
         (u v : TreeSequence G e0),
         a = b → HEq s t → u = v →
@@ -734,8 +731,7 @@ theorem HierarchySituationOneShorteningContradiction {V E : Type*}
           Fin.cases (motive := fun _ => TreeSequence G e0)
             v (fun i : Fin b => t i.castSucc.succ) (Fin.last b) := by
       exact @SharedFacts.OutsideAdvancement.sameLast (@V) (@E) (@G) (@e0)
-    have hAold : HierarchyStarredStage C.hierarchy
-        (Fin.last C.hierarchy.dividerCount) = A :=
+    have hAold : HierarchyStarredStage C.hierarchy (Fin.last C.hierarchy.dividerCount) = A :=
       sameLast _ _ _ _ P.sameGood.1.2.1 P.sameGood.1.2.2.1 P.sameGood.1.1
     have hp : HierarchyPathNumber H = 1 := by
       unfold HierarchyPathNumber at hsituation ⊢
@@ -748,8 +744,7 @@ theorem HierarchySituationOneShorteningContradiction {V E : Type*}
         P.minimumContext.proper P.minimumContext.oneEdgeUncolored
         P.minimumContext.lowerRung P.minimumContext.fewerDividers
         P.minimumContext.lexicographicMinimality P.minimumContext.largeMissingSet
-    have trans {X Y Z : TreeSequence G e0}
-        (hXY : TreeSequenceInitialSegment X Y)
+    have trans {X Y Z : TreeSequence G e0} (hXY : TreeSequenceInitialSegment X Y)
         (hYZ : TreeSequenceInitialSegment Y Z) :
         TreeSequenceInitialSegment X Z := by
       exact SharedFacts.ShorteningTransport.trans (@G) (@e0) (@hXY) (@hYZ)
@@ -770,10 +765,8 @@ theorem HierarchySituationOneShorteningContradiction {V E : Type*}
     let X := TreeSequencePrefix T (T.length - 2) (by omega) (by omega)
     have hBlength : B.length = T.length - 1 := rfl
     have hXlength : X.length = T.length - 2 := rfl
-    have hBT : TreeSequenceInitialSegment B T := ⟨by omega,
-      fun _ => rfl, fun _ => rfl⟩
-    have hXT : TreeSequenceInitialSegment X T := ⟨by omega,
-      fun _ => rfl, fun _ => rfl⟩
+    have hBT : TreeSequenceInitialSegment B T := ⟨by omega, fun _ => rfl, fun _ => rfl⟩
+    have hXT : TreeSequenceInitialSegment X T := ⟨by omega, fun _ => rfl, fun _ => rfl⟩
     have common {S U W : TreeSequence G e0}
         (hSW : TreeSequenceInitialSegment S W)
         (hUW : TreeSequenceInitialSegment U W) (hlen : S.length ≤ U.length) :

@@ -103,16 +103,16 @@ theorem globalChernClass_metric_independent (hE' : ContinuousHermitianMetric E) 
   have hleft := (existsUnique_globalChernClass E hE k).exists.choose_spec n
   have hright := (existsUnique_globalChernClass E hE' k).exists.choose_spec n
   change singularCohomologyPullback ℤ
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) n, X))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) n, X))
     (2 * k) (globalChernClass E hE k) = _ at hleft
   change singularCohomologyPullback ℤ
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) n, X))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) n, X))
     (2 * k) (globalChernClass E hE' k) = _ at hright
   change singularCohomologyPullback ℤ
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) n, X))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) n, X))
     (2 * k) (globalChernClass E hE k) =
     singularCohomologyPullback ℤ
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) n, X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) n, X))
       (2 * k) (globalChernClass E hE' k)
   rw [hleft, hright]
   let F := Restrict (CohomologyModel E) (rankStratum (CohomologyModel E) n)
@@ -178,16 +178,16 @@ theorem globalChernCharacterComponent_metric_independent
   have hleft := (existsUnique_globalChernCharacterComponent E hE k).exists.choose_spec n
   have hright := (existsUnique_globalChernCharacterComponent E hE' k).exists.choose_spec n
   change singularCohomologyPullback ℚ
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) n, X))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) n, X))
     (2 * k) (globalChernCharacterComponent E hE k) = _ at hleft
   change singularCohomologyPullback ℚ
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) n, X))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) n, X))
     (2 * k) (globalChernCharacterComponent E hE' k) = _ at hright
   change singularCohomologyPullback ℚ
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) n, X))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) n, X))
     (2 * k) (globalChernCharacterComponent E hE k) =
     singularCohomologyPullback ℚ
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) n, X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) n, X))
       (2 * k) (globalChernCharacterComponent E hE' k)
   rw [hleft, hright]
   let F := Restrict (CohomologyModel E) (rankStratum (CohomologyModel E) n)
@@ -211,15 +211,15 @@ theorem globalChernClass_zero :
   funext r
   have hspec := (existsUnique_globalChernClass E hE 0).exists.choose_spec r
   change singularCohomologyPullback ℤ
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) r, X)) 0
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) r, X)) 0
       (globalChernClass E hE 0) = _ at hspec
   change singularCohomologyPullback ℤ
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) r, X)) 0
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) r, X)) 0
       (globalChernClass E hE 0) = _
   rw [hspec]
   change rankStratumChernClass (CohomologyModel E) (cohomologyModelMetric E hE) r 0 =
     singularCohomologyPullback ℤ
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) r, X)) 0
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) r, X)) 0
       (singularCohomologyOne ℤ X)
   rw [singularCohomologyPullback_one]
   let F := Restrict (CohomologyModel E) (rankStratum (CohomologyModel E) r)
@@ -257,7 +257,7 @@ theorem globalChernClass_eq_of_iso (e : Iso E F) (k : ℕ) :
   apply (singularCohomologyPullback_rankStrata_bijective ℤ M (2 * k)).injective
   funext r
   let S := rankStratum M r
-  let i : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let V := Restrict M S
   let := isFiniteRank_restrict (E := M) (S : Set X)
   let hV := rankHermitianMetric M (cohomologyModelMetric E hE) r
@@ -284,7 +284,7 @@ theorem globalChernCharacterComponent_eq_of_iso (e : Iso E F) (k : ℕ) :
   apply (singularCohomologyPullback_rankStrata_bijective ℚ M (2 * k)).injective
   funext r
   let S := rankStratum M r
-  let i : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let V := Restrict M S
   let := isFiniteRank_restrict (E := M) (S : Set X)
   let hV := rankHermitianMetric M (cohomologyModelMetric E hE) r
@@ -334,7 +334,7 @@ theorem globalChernClass_sum
   apply (singularCohomologyPullback_rankStrata_bijective ℤ M (2 * k)).injective
   funext r
   let S := rankStratum M r
-  let i : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let MS := Restrict M S
   let NS := Restrict N S
   let := isFiniteRank_restrict (E := M) (S : Set X)
@@ -342,7 +342,7 @@ theorem globalChernClass_sum
   apply (singularCohomologyPullback_rankStrata_bijective ℤ NS (2 * k)).injective
   funext s
   let T := rankStratum NS s
-  let j : C(T, S) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(T, S) := ⟨Subtype.val, continuous_subtypeVal⟩
   let f := i.comp j
   let A := Restrict MS T
   let B := Restrict NS T
@@ -465,7 +465,7 @@ theorem globalChernCharacterComponent_sum
   apply (singularCohomologyPullback_rankStrata_bijective ℚ M (2 * k)).injective
   funext r
   let S := rankStratum M r
-  let i : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let MS := Restrict M S
   let NS := Restrict N S
   let := isFiniteRank_restrict (E := M) (S : Set X)
@@ -473,7 +473,7 @@ theorem globalChernCharacterComponent_sum
   apply (singularCohomologyPullback_rankStrata_bijective ℚ NS (2 * k)).injective
   funext s
   let T := rankStratum NS s
-  let j : C(T, S) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(T, S) := ⟨Subtype.val, continuous_subtypeVal⟩
   let f := i.comp j
   let A := Restrict MS T
   let B := Restrict NS T
@@ -587,7 +587,7 @@ theorem globalChernCharacterComponent_tensor
   apply (singularCohomologyPullback_rankStrata_bijective ℚ M (2 * k)).injective
   funext r
   let S := rankStratum M r
-  let i : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let MS := Restrict M S
   let NS := Restrict N S
   let := isFiniteRank_restrict (E := M) (S : Set X)
@@ -595,7 +595,7 @@ theorem globalChernCharacterComponent_tensor
   apply (singularCohomologyPullback_rankStrata_bijective ℚ NS (2 * k)).injective
   funext s
   let T := rankStratum NS s
-  let j : C(T, S) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(T, S) := ⟨Subtype.val, continuous_subtypeVal⟩
   let f := i.comp j
   let A := Restrict MS T
   let B := Restrict NS T
@@ -712,7 +712,7 @@ theorem globalChernClass_pullback
   apply (singularCohomologyPullback_rankStrata_bijective ℤ M (2 * k)).injective
   funext r
   let S := rankStratum M r
-  let i : C(S, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let A := Restrict M S
   let := isFiniteRank_restrict (E := M) (S : Set Y)
   let hA := rankHermitianMetric M (cohomologyModelMetric V hV) r
@@ -756,7 +756,7 @@ theorem globalChernCharacterComponent_pullback
   apply (singularCohomologyPullback_rankStrata_bijective ℚ M (2 * k)).injective
   funext r
   let S := rankStratum M r
-  let i : C(S, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let A := Restrict M S
   let := isFiniteRank_restrict (E := M) (S : Set Y)
   let hA := rankHermitianMetric M (cohomologyModelMetric V hV) r

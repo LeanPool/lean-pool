@@ -93,7 +93,7 @@ theorem dense_family_runningMax_separates {Y : Type*} [TopologicalSpace Y]
     have h := lt_of_le_of_lt (ContinuousMap.dist_apply_le_dist (f := D n) (g := F) y) hn
     simpa only [Subtype.dist_eq, Real.dist_eq, F, ContinuousMap.coe_mk] using h
   have hcont : Continuous (fun u ↦ (D n (q u) : ℝ)) :=
-    continuous_subtype_val.comp ((D n).continuous.comp hq)
+    continuous_subtypeVal.comp ((D n).continuous.comp hq)
   obtain ⟨u, hus, hu⟩ := runningMax_attained hcont s
   have hu0 : f (q u) = 0 := hf0 ⟨u, hus, rfl⟩
   have ht1 : f (q t) = 1 := hf1 (mem_singleton _)
@@ -120,7 +120,7 @@ theorem exists_monotone_separating_family {Y : Type*} [TopologicalSpace Y]
   have hD : DenseRange D := TopologicalSpace.denseRange_denseSeq _
   let R : ℕ → L → ℝ := fun n ↦ runningMax (fun u ↦ (D n (q u) : ℝ))
   have hc (n) : Continuous (fun u ↦ (D n (q u) : ℝ)) :=
-    continuous_subtype_val.comp ((D n).continuous.comp hq)
+    continuous_subtypeVal.comp ((D n).continuous.comp hq)
   refine ⟨R, ?_, ?_⟩
   · intro n
     refine ⟨continuous_runningMax (hc n), monotone_runningMax (hc n), ?_⟩

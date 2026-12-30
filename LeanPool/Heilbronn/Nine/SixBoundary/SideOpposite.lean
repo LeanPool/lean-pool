@@ -689,7 +689,7 @@ local notation "zetaS" => SixBoundarySideTwoTop.zeta
 theorem word_eq {r : Fin 8 → Fin 8} {n : ℕ}
     (hwr : ∀ i (hi : i < 8), (r ⟨i, hi⟩ : ℕ) = (Model.words.getD n []).getD i 0)
     {w : Fin 8 → Fin 8} (hw : ∀ i : Fin 8, (Model.words.getD n []).getD i 0 = w i) : r = w :=
-  funext fun i => Fin.ext ((hwr i.1 i.2).trans (hw i))
+  funext fun i => Fin.ext ((hwr i.val i.isLt).trans (hw i))
 
 /-- Every word of the list other than `word23`, `word54`, `word69`, `word84` is impossible. Each
 of these 93 words is excluded by one rational cubic (scale 4096) in the 32 affine factors and the
@@ -988,13 +988,13 @@ theorem sideOpposite_le_A₀ (hfam : SideOppositeFamily a h b c d f X Y Q) :
   obtain ⟨n, hn, hwr⟩ := word_index hfam h4 hr hrw
   by_cases h23 : n = 23
   · subst h23
-    have e : r = fun i => (word23 i : ℕ) := funext fun i => (hwr i.1 i.2).trans (by
+    have e : r = fun i => (word23 i : ℕ) := funext fun i => (hwr i.val i.isLt).trans (by
       fin_cases i <;> rfl)
     subst e
     exact sharp23 hfam h4 hr
   by_cases h54 : n = 54
   · subst h54
-    have e : r = fun i => (word54 i : ℕ) := funext fun i => (hwr i.1 i.2).trans (by
+    have e : r = fun i => (word54 i : ℕ) := funext fun i => (hwr i.val i.isLt).trans (by
       fin_cases i <;> rfl)
     subst e
     exact sharp54 hfam h4 hr

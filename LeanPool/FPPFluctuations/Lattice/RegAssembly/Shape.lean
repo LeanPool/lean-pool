@@ -55,12 +55,12 @@ private theorem regAssembly_power_bound {u d a β : ℝ} (hu : 0 < u) (hd : 0 < 
   exact hroot
 
 private theorem regAssembly_secondDiff (μ : PtNorm 1)
-    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {a β : ℝ} (ha : 0 < a)
+    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {a β : ℝ} (ha : 0 < a)
     (hβ : β < 1 / 2)
     (hgrowth : ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℝ, 1 ≤ s → a * s ^ β ≤ scaleR μ s t) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ u : ℝ, 0 < u → u ≤ δ →
       secondDiff μ t u ≤ a⁻¹ ^ (1 - 2 * β)⁻¹ * u ^ ((1 - β) / (1 - 2 * β)) := by
-  let L : ℝ := max 1 (μ.1 (pt2 0 1))
+  let L : ℝ := max 1 (μ.val (pt2 0 1))
   have hL : 0 < L := zero_lt_one.trans_le (le_max_left _ _)
   refine ⟨1 / L ^ 2, one_div_pos.mpr (pow_pos hL 2), ?_⟩
   intro t ht u hu huδ
@@ -68,7 +68,7 @@ private theorem regAssembly_secondDiff (μ : PtNorm 1)
   have hd : 0 < d := secondDiff_pos_of_strictConvex μ hstrict t hu.ne'
   have hLip : d ≤ L * u := by
     simpa only [abs_of_pos hu] using (secondDiff_le_mul_abs μ t u).trans
-      (mul_le_mul_of_nonneg_right (le_max_right 1 (μ.1 (pt2 0 1))) (abs_nonneg u))
+      (mul_le_mul_of_nonneg_right (le_max_right 1 (μ.val (pt2 0 1))) (abs_nonneg u))
   have huL := (le_div_iff₀ (pow_pos hL 2)).1 huδ
   have hs : 1 ≤ u / d ^ 2 := by
     rw [le_div_iff₀ (pow_pos hd 2), one_mul]
@@ -99,11 +99,11 @@ private theorem regAssembly_slopeCost_differentiableAt (μ : PtNorm 1) {α : ℝ
   have hdiff : DifferentiableAt ℝ (fun s : ℝ => pt2 1 s) t := by
     rw [hchart]
     fun_prop
-  have hnorm : DifferentiableAt ℝ (fun x => μ.1 x) (pt2 1 t) := hC1.1 _ hne
+  have hnorm : DifferentiableAt ℝ (fun x => μ.val x) (pt2 1 t) := hC1.1 _ hne
   exact hnorm.comp t hdiff
 
 private theorem regAssembly_abs_deriv_le (μ : PtNorm 1) (t : ℝ) :
-    |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) := by
+    |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) := by
   rw [← Real.norm_eq_abs]
   apply norm_deriv_le_of_lip' (apply_nonneg _ _)
   filter_upwards with s
@@ -116,7 +116,7 @@ private theorem regAssembly_deriv_holder (μ : PtNorm 1)
       secondDiff μ t u ≤ A * u ^ (α + 1)) :
     ∃ C : ℝ, ∀ s ∈ Icc (-1 : ℝ) 1, ∀ t ∈ Icc (-1 : ℝ) 1,
       |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ α := by
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   let M := max (4 * A) (2 * L / δ ^ α)
   have hL : 0 ≤ L := apply_nonneg _ _
   have hM : 0 ≤ M :=
@@ -159,9 +159,9 @@ private theorem regAssembly_deriv_holder (μ : PtNorm 1)
 
 /-- A scale power strictly between a quarter and a third improves the circle exponent. -/
 theorem regAssembly_circle_of_scale_growth (μ : PtNorm 1)
-    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (hC1 : IsC1HolderOnCircle μ (1 / 2)) {a β : ℝ} (ha : 0 < a)
     (hβ : 1 / 4 < β) (hβ' : β < 1 / 3)
     (hgrowth : ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℝ, 1 ≤ s → a * s ^ β ≤ scaleR μ s t) :

@@ -376,7 +376,7 @@ private theorem sq_mul_bound_le {a δ : ℝ} (ha : 0 < a) (hδ : 0 < δ) (haδ :
     have := pow_le_pow_left₀ hB h 2
     have e : (Real.exp (4 * |a / 64 * t|) / (16 * δ)) ^ 2 =
         Real.exp (8 * |a / 64 * t|) / (256 * δ ^ 2) := by
-      rw [div_pow, ← Real.exp_nat_mul]
+      rw [div_pow, ← Real.exp_natCast_mul]
       congr 2 <;> ring
     linarith
   have h2 : a / 64 ≤ 1 / (64 * δ) := by

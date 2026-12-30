@@ -259,7 +259,7 @@ theorem energylem.energy_bound {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n →
     let w : ↥(Problem.dirichlet.testSubmodule Ω p) := ⟨U - G, hw⟩
     have h := test_energy hΩb ha hg hC₀ hshift F U G w rfl
       (norm_le_of_poincare hC₀ _ (hPdir _ hw)) (hEq w)
-    have hGgrad : ‖G.grad‖ ≤ ‖G‖ := WithLp.norm_snd_le _ G.1
+    have hGgrad : ‖G.grad‖ ≤ ‖G‖ := WithLp.norm_snd_le _ G.val
     refine hbound (norm_nonneg U.grad) (norm_nonneg G.grad) ?_ (norm_nonneg g)
       (hGgrad.trans hGn) h
     exact load_norm_nonneg (Problem.dirichlet.testSubmodule Ω p) F

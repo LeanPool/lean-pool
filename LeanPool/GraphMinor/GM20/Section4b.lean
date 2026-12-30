@@ -106,13 +106,13 @@ theorem simulated_add_edge {k : ℕ} {Q Q' : Patchwork Ω α β} {f f' : β} (hf
     fun e he hne ↦ ⟨he, hne⟩
   have hEη : ∀ e ∈ Q.G.edgeSet, e ≠ f → ηe e ∈ Q'.G.edgeSet ∧ ηe e ≠ f' := fun e he hne ↦
     hη.edge_mem e (hE e he hne)
-  have hroot : ∀ (i : Fin k) (x y : α), Q.G.roots[i.1]? = some x → Q'.G.roots[i.1]? = some y →
+  have hroot : ∀ (i : Fin k) (x y : α), Q.G.roots[i.val]? = some x → Q'.G.roots[i.val]? = some y →
       y ∈ ηv x := by
     intro i x y hx hy
     obtain ⟨h₁, h₂⟩ := List.getElem?_eq_some_iff.mp hx
     obtain ⟨h₁', h₂'⟩ := List.getElem?_eq_some_iff.mp hy
-    have := hη.roots_mem i.1 h₁ h₁'
-    change Q'.G.roots[i.1] ∈ ηv Q.G.roots[i.1] at this
+    have := hη.roots_mem i.val h₁ h₁'
+    change Q'.G.roots[i.val] ∈ ηv Q.G.roots[i.val] at this
     rwa [h₂, h₂'] at this
   have hμ : ∀ (hd : f ∈ Q.dom), (Q.μ f).length = (Q'.μ f').length ∧
       (∀ x ∈ Q.μ f, x ∈ Q.G.roots) ∧ (∀ x ∈ Q'.μ f', x ∈ Q'.G.roots) := by

@@ -111,20 +111,20 @@ theorem measureReal_exitEvent_confinementScale_le_pow_of_threshold
             (∀ n : ℤ, (∫⁻ omega, ENNReal.ofReal (S n omega) ^ (8 * p)
                 ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤ ENNReal.ofReal CS ^ (8 * p))) ∧
           (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
-            IsConfinementScale (fun n => widenedScale (fun i => S i omega.1) n) L
-              (confinementScale S L omega.1)) ∧
+            IsConfinementScale (fun n => widenedScale (fun i => S i omega.val) n) L
+              (confinementScale S L omega.val)) ∧
           (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
             letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
             letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
             ((streamExhaustionTailInput M omega).wholeSpaceProcess
                 ((0 : Vec d) : OnePoint (Vec d))
               (survivalEvent (((↑) : Vec d → OnePoint (Vec d)) ''
-                cubeSetAt (0 : Vec d) (confinementScale S L omega.1))
+                cubeSetAt (0 : Vec d) (confinementScale S L omega.val))
                 t.toNNReal)ᶜ).toReal ≤ M.gamma ^ (100 : ℕ)) ∧
           (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
             letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
             letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-            ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.1) ≤ (3 : ℝ) ^ k →
+            ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.val) ≤ (3 : ℝ) ^ k →
               (streamExhaustionTailInput M omega).wholeSpaceProcess
                   ((0 : Vec d) : OnePoint (Vec d))
                   {eta | (1 / 2 : ℝ) * (3 : ℝ) ^ k ≤
@@ -134,21 +134,21 @@ theorem measureReal_exitEvent_confinementScale_le_pow_of_threshold
           (∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
             letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
             letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-            ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.1) ≤ (3 : ℝ) ^ k →
+            ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.val) ≤ (3 : ℝ) ^ k →
               (streamProcess M omega ((0 : Vec d) : OnePoint (Vec d))).real
                   {eta | (1 / 2 : ℝ) * (3 : ℝ) ^ k ≤
                     ‖onePointRetract (0 : Vec d) (eta t.toNNReal)‖} ≤
                 Real.exp (-c * (((3 : ℝ) ^ k /
-                  (3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ)))) ∧
+                  (3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ)))) ∧
           ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
             letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
             letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-            ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.1) ≤ (3 : ℝ) ^ k →
+            ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.val) ≤ (3 : ℝ) ^ k →
               (streamProcess M omega ((0 : Vec d) : OnePoint (Vec d))).real
                   {eta | (1 / 2 : ℝ) * (3 : ℝ) ^ k ≤
                     ‖onePointRetract (0 : Vec d) (eta t.toNNReal)‖} ≤
                 Real.exp (-cbar * (((3 : ℝ) ^ k /
-                  (3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ))) := by
+                  (3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ))) := by
   obtain ⟨gamma0, Cscale, CSbar, Kbar, cbar, hgamma0, hCscale1, hCSbar1, hKbar1, hcbarpos,
     hcbar1, hgcstar, hmain⟩ :=
     exists_ae_confinement_exitTime_bound_of_threshold
@@ -180,7 +180,7 @@ theorem measureReal_exitEvent_confinementScale_le_pow_of_threshold
   have hdispk : ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-      ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.1) ≤ (3 : ℝ) ^ k →
+      ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.val) ≤ (3 : ℝ) ^ k →
         (streamExhaustionTailInput M omega).wholeSpaceProcess
             ((0 : Vec d) : OnePoint (Vec d))
             {eta | (1 / 2 : ℝ) * (3 : ℝ) ^ k ≤
@@ -191,7 +191,7 @@ theorem measureReal_exitEvent_confinementScale_le_pow_of_threshold
     let := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
     let := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
     intro k hk3
-    have hk : confinementScale S L omega.1 ≤ k :=
+    have hk : confinementScale S L omega.val ≤ k :=
       (zpow_le_zpow_iff_right₀ (by norm_num : (1 : ℝ) < 3)).1 hk3
     refine le_trans ?_ (hmexit k hk)
     rw [cubeSetAt_zero_eq_openCube]
@@ -204,31 +204,31 @@ theorem measureReal_exitEvent_confinementScale_le_pow_of_threshold
   have hdispR : ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-      ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.1) ≤ (3 : ℝ) ^ k →
+      ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.val) ≤ (3 : ℝ) ^ k →
         (streamProcess M omega ((0 : Vec d) : OnePoint (Vec d))).real
             {eta | (1 / 2 : ℝ) * (3 : ℝ) ^ k ≤
               ‖onePointRetract (0 : Vec d) (eta t.toNNReal)‖} ≤
           Real.exp (-c * (((3 : ℝ) ^ k /
-            (3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ))) := by
+            (3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ))) := by
     filter_upwards [hconf, hdispk] with omega hmconf hmdisp
     let := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
     let := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
     intro k hk3
     have hRm : intrinsicScale M.nu cstar M.gamma t ≤
-        (3 : ℝ) ^ (confinementScale S L omega.1) :=
+        (3 : ℝ) ^ (confinementScale S L omega.val) :=
       le_three_zpow_of_isConfinementScale' hRL hmconf
     have hRk : intrinsicScale M.nu cstar M.gamma t ≤ (3 : ℝ) ^ k := le_trans hRm hk3
-    have hdiv : (3 : ℝ) ^ k / (3 : ℝ) ^ (confinementScale S L omega.1) ≤
+    have hdiv : (3 : ℝ) ^ k / (3 : ℝ) ^ (confinementScale S L omega.val) ≤
         (3 : ℝ) ^ k / intrinsicScale M.nu cstar M.gamma t := by
       rw [div_le_div_iff₀ (by positivity : (0 : ℝ) <
-        (3 : ℝ) ^ (confinementScale S L omega.1)) hR]
+        (3 : ℝ) ^ (confinementScale S L omega.val)) hR]
       exact mul_le_mul_of_nonneg_left hRm (by positivity)
-    have hsq : ((3 : ℝ) ^ k / (3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ) ≤
+    have hsq : ((3 : ℝ) ^ k / (3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ) ≤
         ((3 : ℝ) ^ k / intrinsicScale M.nu cstar M.gamma t) ^ (2 : ℕ) :=
       pow_le_pow_left₀ (by positivity) hdiv 2
     have hmin := sq_div_intrinsicScale_le_displacementMinScale M.nu_pos hcstar hgamma
       hgamma1 hgc ht hRk
-    have hMk : ((3 : ℝ) ^ k / (3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ) ≤
+    have hMk : ((3 : ℝ) ^ k / (3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ) ≤
         displacementMinScale M.nu cstar M.gamma t k := by
       refine hsq.trans ?_
       rw [displacementMinScale]
@@ -241,7 +241,7 @@ theorem measureReal_exitEvent_confinementScale_le_pow_of_threshold
       exact hmin
     have hexp : Real.exp (-c * displacementMinScale M.nu cstar M.gamma t k) ≤
         Real.exp (-c * (((3 : ℝ) ^ k /
-          (3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ))) :=
+          (3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ))) :=
       Real.exp_le_exp.2 (by nlinarith only [hMk, hcpos])
     refine le_trans ?_ hexp
     calc ((streamProcess M omega ((0 : Vec d) : OnePoint (Vec d)))
@@ -256,19 +256,19 @@ theorem measureReal_exitEvent_confinementScale_le_pow_of_threshold
   have hdispRbar : ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-      ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.1) ≤ (3 : ℝ) ^ k →
+      ∀ k : ℤ, (3 : ℝ) ^ (confinementScale S L omega.val) ≤ (3 : ℝ) ^ k →
         (streamProcess M omega ((0 : Vec d) : OnePoint (Vec d))).real
             {eta | (1 / 2 : ℝ) * (3 : ℝ) ^ k ≤
               ‖onePointRetract (0 : Vec d) (eta t.toNNReal)‖} ≤
           Real.exp (-cbar * (((3 : ℝ) ^ k /
-            (3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ))) := by
+            (3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ))) := by
     filter_upwards [hdispR] with omega hmR
     let := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
     let := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
     intro k hk3
     refine le_trans (hmR k hk3) (Real.exp_le_exp.2 ?_)
     have hX : (0 : ℝ) ≤ ((3 : ℝ) ^ k /
-        (3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ) := by positivity
+        (3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ) := by positivity
     nlinarith only [hcbarle, hX]
   exact ⟨S, K, L, c, CS, pS, hK, hKmin, hcpos, hc1, hcbarle, hLdef, hSform, hSmeas, hSnn,
     hCS, hpS1, hCSle, hKle, hpSrange, hSmom, hconf, hearly, hdispk, hdispR, hdispRbar⟩

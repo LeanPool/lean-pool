@@ -39,15 +39,12 @@ theorem pow_binary_tree_of_atom_lt_half_of_inputs
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F],
         (∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) →
         F {minWeight F} < 1 / 2 → ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P],
-          IsIIDWeights P F → ∀ μ : PtNorm 1, IsTimeConstant P μ →
-          ∀ ρ : ℝ, 0 < ρ → ρ < 1 / 2 →
-          ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 1 ≤ n → ∀ y : ℤ, |(y : ℝ)| ≤ 2 * n →
-            ∀ x : ℝ, 1 ≤ x →
+          IsIIDWeights P F → ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ ρ : ℝ, 0 < ρ → ρ < 1 / 2 →
+          ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 1 ≤ n → ∀ y : ℤ, |(y : ℝ)| ≤ 2 * n → ∀ x : ℝ, 1 ≤ x →
               P {ω | C * x ^ 2 * envelopeB μ ρ 1 n ((y : ℝ) / n) <
                   |(passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ ((y : ℝ) / n)|} ≤
                 ENNReal.ofReal (Real.exp (-x)))
-    (h_isC1HolderOnCircle_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F],
+    (h_isC1HolderOnCircle_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F],
         (∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) →
         F {minWeight F} < 1 / 2 → ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P],
           IsIIDWeights P F → ∀ μ : PtNorm 1, IsTimeConstant P μ →
@@ -70,8 +67,7 @@ theorem pow_binary_tree_of_atom_lt_half_of_inputs
       h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4) (by norm_num) (by
         norm_num)
   have hdiff := regDouble_chart_differentiable μ hC1
-  obtain ⟨C, hC, htail⟩ :=
-    h_measure_abs_passageTime_sub_gt_le_envelopeB_of_atom_lt_half
+  obtain ⟨C, hC, htail⟩ := h_measure_abs_passageTime_sub_gt_le_envelopeB_of_atom_lt_half
       F hexp hatom P hP μ hμ (1 / 10) (by norm_num) (by norm_num)
   obtain ⟨K, L, hK, hL, N₁, hN₁, hlevel⟩ :=
     powTree_exists_edge_envelope F hexp hatom P hP μ hμ hC1 hC htail
@@ -79,7 +75,7 @@ theorem pow_binary_tree_of_atom_lt_half_of_inputs
   obtain ⟨S, hS, hsum⟩ := powTree_sum_dyadic_error
   obtain ⟨D, hD, N₂, _hN₂, hadditive⟩ := powTree_eventually_sum_additive_le hL.le
   obtain ⟨c, hc, hlow⟩ := powTree_error_scale_ge μ
-  let M := μ.1 (pt2 0 1)
+  let M := μ.val (pt2 0 1)
   have hM : 0 ≤ M := apply_nonneg _ _
   let A := K + T + 14 * M
   have hA : 0 < A := by dsimp [A]; positivity
@@ -130,8 +126,7 @@ theorem pow_binary_tree_of_atom_lt_half_of_inputs
       ∀ i < 2 ^ (j + 1), ∀ ω,
         let a := powTreeVertex n k l u j (i / 2)
         let z := powTreeVertex n k l u (j + 1) i
-        a.1 + 2 ≤ z.1 ∧
-          (stripTime a.1 z.1 ω a z).toReal - powTangent μ t (point z - point a) ≤
+        a.1 + 2 ≤ z.1 ∧ (stripTime a.1 z.1 ω a z).toReal - powTangent μ t (point z - point a) ≤
             V ω + s j * R + 14 * M := by
     intro j hj
     obtain ⟨V, hV, hV₀, hVmean, hVstep⟩ := hlevel n J
@@ -176,8 +171,7 @@ theorem pow_binary_tree_of_atom_lt_half_of_inputs
           _ ≤ _ := mul_le_mul_of_nonneg_left hHlow (by positivity))
     have hsmall : K * ((J : ℝ) * b) + T * ((J : ℝ) + 2) ^ 2 + 14 * M * J ≤
         A * (((J : ℝ) + 1) * b) := by
-      have h₁ : (J : ℝ) * b ≤ ((J : ℝ) + 1) * b :=
-        mul_le_mul_of_nonneg_right (by linarith) hb
+      have h₁ : (J : ℝ) * b ≤ ((J : ℝ) + 1) * b := mul_le_mul_of_nonneg_right (by linarith) hb
       have h₂ : ((J : ℝ) + 2) ^ 2 ≤ ((J : ℝ) + 1) * b := by
         have hsq : ((J : ℝ) + 2) ^ 2 ≤ b := by
           dsimp [b]
@@ -209,10 +203,8 @@ theorem pow_binary_tree_of_atom_lt_half_of_inputs
     have hy' : InStrip 0 n (vtx n y) := ⟨Int.natCast_nonneg n, le_rfl⟩
     obtain ⟨hgap, hlast⟩ := hstep ω
     change x.1 + 2 ≤ (n : ℤ) at hgap
-    have hlast' : (stripTime 0 n ω x (vtx n y)).toReal ≤
-        (stripTime x.1 n ω x (vtx n y)).toReal :=
-      ENNReal.toReal_mono (stripTime_lt_top hgap ω
-        (show InStrip x.1 n x from ⟨le_rfl, hx.2⟩)
+    have hlast' : (stripTime 0 n ω x (vtx n y)).toReal ≤ (stripTime x.1 n ω x (vtx n y)).toReal :=
+      ENNReal.toReal_mono (stripTime_lt_top hgap ω (show InStrip x.1 n x from ⟨le_rfl, hx.2⟩)
         (show InStrip x.1 n (vtx n y) from ⟨hx.2, le_rfl⟩)).ne
         (stripTime_anti hx.1 le_rfl ω x (vtx n y))
     have htri := powTree_strip_real_triangle hn₂ ω hk hx hy'

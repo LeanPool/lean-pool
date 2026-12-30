@@ -46,7 +46,7 @@ theorem exists_two_spoke_deformation
       (IsEmbedding ψ ∨ ∃ L, IsLine L ∧ range ψ = L ∧ L ⊆ r ∪ {v}) := by
   obtain ⟨H⟩ := hF
   let φ : C(Circle, S) := ⟨fun z => (H z).val,
-    continuous_subtype_val.comp H.continuous⟩
+    continuous_subtypeVal.comp H.continuous⟩
   have hφ : IsEmbedding φ := IsEmbedding.subtypeVal.comp H.isEmbedding
   have hφF : range φ = F := by
     ext x

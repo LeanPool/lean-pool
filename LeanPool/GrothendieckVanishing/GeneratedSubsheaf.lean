@@ -94,17 +94,17 @@ noncomputable def sectionHom {X : TopCat.{u}}
 abbrev finsetGeneratorMap {X : TopCat.{u}}
     {F : TopCat.Presheaf AddCommGrpCat.{u} X} (hF : F.IsSheaf)
     (S : Finset (SectionIndex F))
-    [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1] :
-    (∐ fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1) ⟶
+    [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1] :
+    (∐ fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1) ⟶
       sheafOfIsSheaf hF :=
   TopCat.Sheaf.familyMap
-    (fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1)
-    (fun σ ↦ sectionHom hF σ.1)
+    (fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1)
+    (fun σ ↦ sectionHom hF σ.val)
 
 local instance finsetGeneratorMapHasImage {X : TopCat.{u}}
     {F : TopCat.Presheaf AddCommGrpCat.{u} X} (hF : F.IsSheaf)
     (S : Finset (SectionIndex F))
-    [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1] :
+    [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1] :
     HasImage (finsetGeneratorMap hF S) :=
   @HasImages.has_image (TopCat.Sheaf AddCommGrpCat.{u} X) _
     (hasImagesTopCatSheaf (X := X)) _ _ (finsetGeneratorMap hF S)
@@ -112,7 +112,7 @@ local instance finsetGeneratorMapHasImage {X : TopCat.{u}}
 local instance finsetGeneratorImageIotaMono {X : TopCat.{u}}
     {F : TopCat.Presheaf AddCommGrpCat.{u} X} (hF : F.IsSheaf)
     (S : Finset (SectionIndex F))
-    [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1] :
+    [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1] :
     Mono (Limits.image.ι (finsetGeneratorMap hF S)) :=
   (Image.monoFactorisation (finsetGeneratorMap hF S)).m_mono
 
@@ -120,21 +120,21 @@ local instance finsetGeneratorImageIotaMono {X : TopCat.{u}}
 abbrev finsetGeneratedSheaf {X : TopCat.{u}}
     {F : TopCat.Presheaf AddCommGrpCat.{u} X} (hF : F.IsSheaf)
     (S : Finset (SectionIndex F))
-    [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1] :
+    [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1] :
     TopCat.Sheaf AddCommGrpCat.{u} X :=
   TopCat.Sheaf.familyImage (F := sheafOfIsSheaf hF)
-    (fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1)
-    (fun σ ↦ sectionHom hF σ.1)
+    (fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1)
+    (fun σ ↦ sectionHom hF σ.val)
 
 /-- Coproduct inclusion induced by `S ⊆ S'` on the finite generator coproducts. -/
 noncomputable def finsetCoproductInclGen {X : TopCat.{u}}
     {F : TopCat.Presheaf AddCommGrpCat.{u} X}
     {S S' : Finset (SectionIndex F)}
     (h : S ⊆ S') :
-    (∐ fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1) ⟶
-      (∐ fun σ : {σ // σ ∈ S'} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1) :=
+    (∐ fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1) ⟶
+      (∐ fun σ : {σ // σ ∈ S'} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1) :=
   Sigma.desc fun σ ↦
-    Sigma.ι (fun τ : {τ // τ ∈ S'} ↦ TopCat.Sheaf.zeroOutsideInt τ.1.1) ⟨σ.1, h σ.2⟩
+    Sigma.ι (fun τ : {τ // τ ∈ S'} ↦ TopCat.Sheaf.zeroOutsideInt τ.val.1) ⟨σ.val, h σ.property⟩
 
 /-- Inclusion of finitely generated subsheaves induced by `S ⊆ S'`. -/
 noncomputable def finsetImageInclGen {X : TopCat.{u}}
@@ -155,7 +155,7 @@ noncomputable def finsetImageInclGen {X : TopCat.{u}}
             TopCat.Sheaf.familyMap, Sigma.ι_comp_desc_assoc]
           exact (Sigma.ι_comp_desc _ _).trans
             (Sigma.ι_comp_desc
-              (fun τ : {τ // τ ∈ S} ↦ sectionHom hF τ.1)
+              (fun τ : {τ // τ ∈ S} ↦ sectionHom hF τ.val)
               ⟨σ, hσ⟩).symm }
 
 theorem finsetImageInclGen_comp_ι {X : TopCat.{u}}
@@ -179,7 +179,7 @@ theorem finsetImageInclGen_comp_ι {X : TopCat.{u}}
               TopCat.Sheaf.familyMap, Sigma.ι_comp_desc_assoc]
             exact (Sigma.ι_comp_desc _ _).trans
               (Sigma.ι_comp_desc
-                (fun τ : {τ // τ ∈ S} ↦ sectionHom hF τ.1)
+                (fun τ : {τ // τ ∈ S} ↦ sectionHom hF τ.val)
                 ⟨σ, hσ⟩).symm })
 
 instance finsetImageInclGen_mono {X : TopCat.{u}}

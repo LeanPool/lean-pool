@@ -103,19 +103,19 @@ agrees a.e. with the finite sum of scaled Brownian increments. -/
 lemma wienerAssembly_coeFn (hB : IsPreBrownianReal B μ) (T : ℝ≥0)
     (x : StepIndex T →₀ ℝ) :
     (wienerAssembly B hB T x : Ω → ℝ) =ᵐ[μ]
-      fun ω ↦ ∑ i ∈ x.support, x i • (B i.1.2 ω - B i.1.1 ω) := by
+      fun ω ↦ ∑ i ∈ x.support, x i • (B i.val.2 ω - B i.val.1 ω) := by
   have hExpand : wienerAssembly B hB T x
       = ∑ i ∈ x.support, x i • wienerIncrementLp B hB i := by
     rw [wienerAssembly, Finsupp.linearCombination_apply, Finsupp.sum]
   have hterm : ∀ i ∈ x.support,
       (↑(x i • wienerIncrementLp B hB i) : Ω → ℝ)
-        =ᵐ[μ] fun ω ↦ x i • (B i.1.2 ω - B i.1.1 ω) := by
+        =ᵐ[μ] fun ω ↦ x i • (B i.val.2 ω - B i.val.1 ω) := by
     intro i _
     filter_upwards [Lp.coeFn_smul (x i) (wienerIncrementLp B hB i),
-      MemLp.coeFn_toLp (memLp_increment hB i.1.1 i.1.2)] with ω hsmul htoLp
+      MemLp.coeFn_toLp (memLp_increment hB i.val.1 i.val.2)] with ω hsmul htoLp
     rw [hsmul]
     simp only [Pi.smul_apply]
-    rw [show (wienerIncrementLp B hB i : Ω → ℝ) ω = B i.1.2 ω - B i.1.1 ω from htoLp]
+    rw [show (wienerIncrementLp B hB i : Ω → ℝ) ω = B i.val.2 ω - B i.val.1 ω from htoLp]
   rw [hExpand]
   refine (Lp.coeFn_finsetSum x.support (fun i ↦ x i • wienerIncrementLp B hB i)).trans ?_
   filter_upwards [(Filter.eventually_all_finset x.support).2 hterm] with ω hω
@@ -128,10 +128,10 @@ process: each value is a (continuous-linear) combination of finitely many
 values of the Gaussian process `B`. -/
 lemma isGaussianProcess_scaledIncrement (hB : IsPreBrownianReal B μ) (T : ℝ≥0)
     (x : StepIndex T →₀ ℝ) :
-    IsGaussianProcess (fun (i : StepIndex T) ω ↦ x i • (B i.1.2 ω - B i.1.1 ω)) μ := by
-  refine hB.isGaussianProcess.of_isGaussianProcess (fun i ↦ ⟨{i.1.1, i.1.2},
+    IsGaussianProcess (fun (i : StepIndex T) ω ↦ x i • (B i.val.2 ω - B i.val.1 ω)) μ := by
+  refine hB.isGaussianProcess.of_isGaussianProcess (fun i ↦ ⟨{i.val.1, i.val.2},
     LinearMap.toContinuousLinearMap
-      { toFun := fun v ↦ x i • (v ⟨i.1.2, by simp⟩ - v ⟨i.1.1, by simp⟩)
+      { toFun := fun v ↦ x i • (v ⟨i.val.2, by simp⟩ - v ⟨i.val.1, by simp⟩)
         map_add' := fun v w ↦ by simp only [Pi.add_apply]; module
         map_smul' := fun c v ↦ by simp only [Pi.smul_apply, RingHom.id_apply]; module }, ?_⟩)
   intro ω
@@ -143,7 +143,7 @@ lemma wienerAssembly_hasGaussianLaw (hB : IsPreBrownianReal B μ) (T : ℝ≥0)
     (x : StepIndex T →₀ ℝ) :
     HasGaussianLaw (fun ω ↦ (wienerAssembly B hB T x) ω) μ := by
   have hsum : HasGaussianLaw
-      (fun ω ↦ ∑ i ∈ x.support, x i • (B i.1.2 ω - B i.1.1 ω)) μ :=
+      (fun ω ↦ ∑ i ∈ x.support, x i • (B i.val.2 ω - B i.val.1 ω)) μ :=
     (isGaussianProcess_scaledIncrement hB T x).hasGaussianLaw_fun_sum (I := x.support)
   exact hsum.congr (wienerAssembly_coeFn hB T x).symm
 
@@ -152,16 +152,17 @@ lemma wienerAssembly_integral_zero (hB : IsPreBrownianReal B μ) (T : ℝ≥0)
     (x : StepIndex T →₀ ℝ) :
     ∫ ω, (wienerAssembly B hB T x) ω ∂μ = 0 := by
   rw [integral_congr_ae (wienerAssembly_coeFn hB T x)]
-  have hsum : ∫ ω, ∑ i ∈ x.support, x i • (B i.1.2 ω - B i.1.1 ω) ∂μ
-      = ∑ i ∈ x.support, ∫ ω, x i • (B i.1.2 ω - B i.1.1 ω) ∂μ :=
+  have hsum : ∫ ω, ∑ i ∈ x.support, x i • (B i.val.2 ω - B i.val.1 ω) ∂μ
+      = ∑ i ∈ x.support, ∫ ω, x i • (B i.val.2 ω - B i.val.1 ω) ∂μ :=
     integral_finsetSum x.support
-      (fun i _ ↦ Integrable.smul (x i) ((memLp_increment hB i.1.1 i.1.2).integrable one_le_two))
+      (fun i _ ↦ Integrable.smul (x i) ((memLp_increment hB i.val.1 i.val.2).integrable one_le_two))
   rw [hsum]
   refine Finset.sum_eq_zero (fun i _ ↦ ?_)
   rw [integral_smul,
-    integral_sub ((hB.isGaussianProcess.hasGaussianLaw_eval i.1.2).memLp_two.integrable one_le_two)
-      ((hB.isGaussianProcess.hasGaussianLaw_eval i.1.1).memLp_two.integrable one_le_two),
-    hB.integral_eval i.1.2, hB.integral_eval i.1.1, sub_zero, smul_zero]
+    integral_sub ((hB.isGaussianProcess.hasGaussianLaw_eval i.val.2).memLp_two.integrable
+        one_le_two)
+      ((hB.isGaussianProcess.hasGaussianLaw_eval i.val.1).memLp_two.integrable one_le_two),
+    hB.integral_eval i.val.2, hB.integral_eval i.val.1, sub_zero, smul_zero]
 
 /-- The law of a simple-process Wiener integral: `gaussianReal 0 ‖stepAssembly x‖²`. -/
 lemma wienerAssembly_map_eq_gaussianReal (hB : IsPreBrownianReal B μ) (T : ℝ≥0)

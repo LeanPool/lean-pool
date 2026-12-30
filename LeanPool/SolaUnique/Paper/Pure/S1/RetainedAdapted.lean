@@ -66,7 +66,7 @@ theorem S1.retained_adapted {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
           (if hx : x ∈ closure (Ω : Set (Fin n → ℝ)) then φ ⟨x, hx⟩ else 0) *
             (separationSign i * fHat j x))
         atTop
-        (𝓝 (∫ y, φ ⟨y, carrier_subset_closure P Ω y.2⟩
+        (𝓝 (∫ y, φ ⟨y, carrier_subset_closure P Ω y.property⟩
           ∂(lamHat i : Measure ↥(P.carrier Ω))))) :
     IsAdaptedSequence p hp hpn P Ω hΩb b hb K lamHat hsep fHat := by
   classical
@@ -86,7 +86,7 @@ theorem S1.retained_adapted {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
     · exact subset_closure
   have hN := separationNbhd_spec P Ω K hsep.compact hsep.disjoint
   have hS : ∀ i, MeasurableSet (S i) := fun i =>
-    hΩm.inter ((MeasurableEmbedding.subtype_coe hcarrier).measurableSet_image.mpr
+    hΩm.inter ((MeasurableEmbedding.subtypeVal hcarrier).measurableSet_image.mpr
       (hN.2.1 i).measurableSet)
   have hdisjoint : Pairwise (Function.onFun Disjoint S) := by
     intro i k hik
@@ -110,7 +110,7 @@ theorem S1.retained_adapted {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
     apply integral_congr_ae
     rw [← hrestrict i]
     filter_upwards [ae_restrict_mem (hS i), ae_restrict_of_ae (hsign i j)] with x hx hsignx
-    rw [dite_eq_left (subset_closure hx.1), ContinuousMap.one_apply, one_mul]
+    rw [dite_eq_left (subset_closure hx.1), one_apply, one_mul]
     calc
       separationSign i * fHat j x = ‖separationSign i * fHat j x‖ :=
         (Real.norm_of_nonneg (hsignx hx.2)).symm

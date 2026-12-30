@@ -126,8 +126,8 @@ private theorem charged_node_facts {X : Set E} (hX : PolytopeSet X) (hfull : Ful
   | h F =>
     rw [pairCharge_eq_pairLift, pairLift_mk] at hu
     simp only [pairCharge_eq_pairLift, pairLift_mk]
-    obtain ⟨hv, -, hg, -⟩ := charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr F.2 hu
-    obtain ⟨ha, hb⟩ := charged_deficit_equalities hX hfull hc h5 h18.le F.2 hu
+    obtain ⟨hv, -, hg, -⟩ := charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr F.property hu
+    obtain ⟨ha, hb⟩ := charged_deficit_equalities hX hfull hc h5 h18.le F.property hu
     obtain ⟨hFP, h4⟩ := polytopeSet_facet hX F
     exact ⟨hv, hFP.toricG2_nonneg (by omega), hg, fun h ↦ ⟨(ha h).1, (ha h).2.2.1⟩,
       fun h he hg1 ↦ (hb h).2 he hg1⟩
@@ -217,7 +217,7 @@ theorem false_of_eighteen_eighteen_shore {X : Set E}
   have hcap : ∀ R : Face X, R.rank = 4 → (extremePoints ℝ (R : Set E)).ncard ≤ 6 :=
     fun R hR ↦ ncard_extremePoints_ridge_le_six_of_forall_ne hX hfull hc h5 ν₀
       (fun H hH₀ K hK hKH ↦ by
-        refine facet_ridge_le_six hX H.2 ?_ hK hKH
+        refine facet_ridge_le_six hX H.property ?_ hK hKH
         have hvH := hv0 (Quotient.mk _ H)
         rcases node_trichotomy hX hfull hc h5 h18.le hD (Quotient.mk _ H) with
           ⟨hu, -, -⟩ | ⟨hu, -, hv, he, -⟩ | ⟨-, -, hv, -⟩
@@ -276,9 +276,9 @@ theorem false_of_eighteen_eighteen_shore {X : Set E}
   induction ν₉ using Quotient.inductionOn with
   | h H =>
     simp only [pairCharge_eq_pairLift, pairLift_mk] at hneg
-    obtain ⟨R, hR, hRH, hRP⟩ := exists_prism_ridge_of_facet hX H.2 hcap hneg
+    obtain ⟨R, hR, hRH, hRP⟩ := exists_prism_ridge_of_facet hX H.property hcap hneg
     exact hν₉ (mem_prismNeighbours_of_natCard_eq_nine hX hfull hc h5 h18 ht9 hπ hπ' hadj hV6
-      H.2 hR hRH hRP)
+      H.property hR hRH hRP)
 
 end CentralAt
 

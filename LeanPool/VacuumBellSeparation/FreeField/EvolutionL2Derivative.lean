@@ -100,7 +100,7 @@ theorem integrable_massiveFrequencyDerivative_bound (m : ℝ) (f : SpatialSchwar
     Integrable (fun ξ => 4 * ‖massiveFrequencyEnergy m f ξ‖ ^ 2) := by
   have h := (memLp_two_iff_integrable_sq_norm
     (massiveFrequencyEnergy m f).continuous.aestronglyMeasurable).mp
-      ((massiveFrequencyEnergy m f).memLp 2)
+      ((massiveFrequencyEnergy m f).memLp 2 two_ne_zero)
   exact h.const_mul 4
 
 /-- The actual frequency evolution is differentiable as an L²-valued curve. -/

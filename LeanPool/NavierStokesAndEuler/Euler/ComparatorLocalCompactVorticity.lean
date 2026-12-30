@@ -109,7 +109,7 @@ theorem homeomorph_zero (x : E) :
 theorem homeomorph_joint_continuous :
     Continuous (fun sx : ℝ × E => homeomorph A T hT hT1 sx.1 sx.2) := by
   exact (flowData A T hT hT1).forward_joint_continuous.comp
-    (((continuous_subtype_val.comp (continuous_projIcc (a := 0) (b := T) (h := hT))).comp
+    (((continuous_subtypeVal.comp (continuous_projIcc (a := 0) (b := T) (h := hT))).comp
         continuous_fst).prodMk
       continuous_snd)
 

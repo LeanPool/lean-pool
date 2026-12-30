@@ -180,7 +180,7 @@ theorem radialOp_timeOp_comm (d : ℝ) (vr vt : Plane) (F : Lift → ℝ) (p : L
   apply along_comm_of_cross_zero F (radialVector d vr) (fun _ => timeVector vt) p hF
     (differentiableAt_radialVector d vr p hr) (differentiableAt_const _)
   · exact fderiv_radialVector_timeVector d vr vt p hr
-  · simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+  · simp only [fderiv_fun_const, zero_apply]
 
 theorem differentiableAt_timeOp (vt : Plane) (F : Lift → ℝ) (p : Lift)
     (hF : ContDiffAt ℝ 2 F p) : DifferentiableAt ℝ (timeOp vt F) p := by
@@ -534,7 +534,7 @@ theorem along_along_eq_zero_of_const {U : Set E} {V : E → E} {f : E → F}
     {c : F} {x : E} (hU : IsOpen U) (hf : EqOn (along V f) (fun _ => c) U)
     (hx : x ∈ U) : along V (along V f) x = 0 := by
   rw [along_congr hU hf hx]
-  simp only [along, fderiv_fun_const, Pi.zero_apply, zero_apply]
+  simp only [along, fderiv_fun_const, zero_apply]
 
 /-- With no angular coefficient dependence, its scalar Laplacian contains
 only radial and axial coefficient derivatives. -/

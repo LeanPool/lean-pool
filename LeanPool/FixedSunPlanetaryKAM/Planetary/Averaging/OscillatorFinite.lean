@@ -203,7 +203,7 @@ theorem averaged_remainder {n m : ℕ} {D : Set (Fin n → ℝ)} {r ε₀ s₀ �
       push_cast
       field_simp
       ring
-    rw [this, Real.exp_nat_mul, Real.exp_log hε.1]
+    rw [this, Real.exp_natCast_mul, Real.exp_log hε.1]
   rw [hexp] at c14
   have hs6 : 0 < s₀ / 6 := by positivity
   have hRcls : oscClass D (r / 2) (ε₀ / 2) (ε₀ / 2) (s₀ / 6)

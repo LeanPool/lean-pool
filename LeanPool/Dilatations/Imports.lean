@@ -11,6 +11,7 @@ public import LeanPool.Dilatations.Basic
 public import LeanPool.Dilatations.CategoryCounterexample
 public import LeanPool.Dilatations.Centers
 public import LeanPool.Dilatations.Duality
+public import LeanPool.Dilatations.Generators
 public import LeanPool.Dilatations.IteratedRings
 public import LeanPool.Dilatations.NaiveCenterCounterexample
 public import LeanPool.Dilatations.RingComparison

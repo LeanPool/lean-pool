@@ -76,7 +76,7 @@ private theorem exists_isSumSq_of_isSumSq {D K : Type*} [CommRing D] [IsDomain D
 clears to `-b² = t` with `t` a sum of squares of polynomials, false where `b ≠ 0`. -/
 private theorem isSemireal_fractionRing (σ : Type*) :
     IsSemireal (FractionRing (MvPolynomial σ ℝ)) where
-  one_add_ne_zero := fun {s} hs h ↦ by
+  one_add_ne_zero_of_isSumSq := fun {s} hs h ↦ by
     obtain ⟨b, hb, t, ht, e⟩ := exists_isSumSq_of_isSumSq (D := MvPolynomial σ ℝ) hs
     have ht' : t = -(b * b) := IsFractionRing.injective (MvPolynomial σ ℝ) (FractionRing _) (by
       rw [e, eq_neg_of_add_eq_zero_right h]
@@ -97,7 +97,7 @@ private theorem isSumSq_algebraMap {f : MvPolynomial σ ℝ} (hf : ∀ x, 0 ≤ 
   let ψ := algebraMap (MvPolynomial σ ℝ) K
   have : IsSemireal K := isSemireal_fractionRing σ
   by_contra hns
-  have hP := Subsemiring.IsPreordering.sumSq (K := K)
+  have hP := Subsemiring.IsPreordering.sumSq (R := K)
   have ha : -(-ψ f) ∉ Subsemiring.sumSq K := by rwa [neg_neg, Subsemiring.mem_sumSq]
   obtain ⟨o, ho, hnn⟩ := (hP.isPreordering_adjoin ha).exists_linearOrder
   let := o

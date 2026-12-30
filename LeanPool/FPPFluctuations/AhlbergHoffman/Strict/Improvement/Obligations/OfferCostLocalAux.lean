@@ -58,7 +58,7 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 def Tracks (π : RoadPair P g n) {Λ : Type} (c : RoadCopy Λ) (w : World π.U Λ) : Prop :=
   ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c w) u - (1 / (n : ℝ)) • toPlane c.shift
     -
-    (copyWalk π c w).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
+    (copyWalk π c w).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
 
 /-- Equal walks and equal weights agree on every window, with the shift `0`. -/
 theorem windowAgree_of_eq {p q : ParametrizedWalk} {ω ω' : Config} {A B : ℝ} (hp : q =
@@ -110,8 +110,8 @@ parameters.
 -/
 theorem crossingVertex_clocks (π : RoadPair P g n) {Λ : Type} (cA cB : RoadCopy Λ) (o : Plane)
     {w : World π.U Λ} {a b : ℤ} (h : crossingVertex π cA cB o w = some (a, b)) :
-    |(copyWalk π cA w).1.2 a - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-      |(copyWalk π cB w).1.2 b - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000) :=
+    |(copyWalk π cA w).val.2 a - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+      |(copyWalk π cB w).val.2 b - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000) :=
   CrossingTripLocal.crossingIdx_spec (r := (g.s : ℝ) / 1000) h
 
 section EndShift
@@ -207,9 +207,10 @@ theorem endShift (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (m : ℤ) (c : Fin 4
     obtain ⟨-, hk2⟩ := crossingVertex_clocks π _ _ _ h
     rw [CrossingCostLocalAux.wall_param φ e hex] at hk2
     have a := abs_le.mp hk2
-    have hlo : (-2 : ℝ) ≤ (copyWalk π (wall g n φ e) (completionWorld π L .primary x)).1.2 wt := by
+    have hlo : (-2 : ℝ) ≤ (copyWalk π (wall g n φ e) (completionWorld π L .primary x)).val.2
+        wt := by
       linarith [a.1]
-    have hhi : (copyWalk π (wall g n φ e) (completionWorld π L .primary x)).1.2 wt ≤ 1 := by
+    have hhi : (copyWalk π (wall g n φ e) (completionWorld π L .primary x)).val.2 wt ≤ 1 := by
       linarith [a.2]
     have := WindowQuantitiesLocal.gaugeAt_eq π (wall g n φ e) hGW (completionWorld π L .primary x)
       (completionWorld π L .primary x') hPWm hlo hhi
@@ -233,14 +234,15 @@ theorem endShift (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (m : ℤ) (c : Fin 4
     push_cast at a2
     obtain ⟨hclock, -⟩ := LongRoadWalkAgreeAux.walk_agree π L (by omega) hn hKs m c x he (gt : ℝ)
       (by linarith [a1.1]) (by linarith [a1.2])
-    have hA : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2
+    have hA : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2
           ((gt : ℝ) + longShift π L (.offer m c) e x) ∧
-        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2
+        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2
           ((gt : ℝ) + longShift π L (.offer m c) e x) < (e : ℝ) + 3 := by
       rw [hclock]; constructor <;> linarith [a1.1, a1.2]
-    have hB : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2
+    have hB : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2
       (gl : ℝ) ∧
-        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2 (gl : ℝ) < (e : ℝ) + 3
+        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2 (gl : ℝ) < (e : ℝ) +
+            3
           := by
       constructor <;> linarith [a2.1, a2.2]
     have := CrossingCostLocalAux.forwardExcess_shift hOG f.h n hA hB
@@ -260,14 +262,15 @@ theorem endShift (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (m : ℤ) (c : Fin 4
     push_cast at a2
     obtain ⟨hclock, -⟩ := LongRoadWalkAgreeAux.walk_agree π L (by omega) hn hKs m c x he (gt : ℝ)
       (by linarith [a1.1]) (by linarith [a1.2])
-    have hA : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2
+    have hA : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2
       (gk : ℝ) ∧
-        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2 (gk : ℝ) < (e : ℝ) + 3
+        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2 (gk : ℝ) < (e : ℝ) +
+            3
           := by
       constructor <;> linarith [a2.1, a2.2]
-    have hB : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2
+    have hB : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2
           ((gt : ℝ) + longShift π L (.offer m c) e x) ∧
-        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2
+        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2
           ((gt : ℝ) + longShift π L (.offer m c) e x) < (e : ℝ) + 3 := by
       rw [hclock]; constructor <;> linarith [a1.1, a1.2]
     have := CrossingCostLocalAux.forwardExcess_shift hOG f.h n hA hB

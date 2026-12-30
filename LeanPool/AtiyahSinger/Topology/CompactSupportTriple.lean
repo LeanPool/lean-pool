@@ -207,10 +207,10 @@ theorem CompactSupportTriple.Homotopic.pullback {a b : CompactSupportTriple E F}
   Its endpoints are the pulled-back boundary maps on the same complement. -/
   obtain ⟨K, hK, ha, hb, ⟨H⟩⟩ := h
   have hL : IsCompact (f ⁻¹' K) := hf.isCompact_preimage hK
-  let i : C((Kᶜ : Set X), X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let j : C(((f ⁻¹' K)ᶜ : Set Y), Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C((Kᶜ : Set X), X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let j : C(((f ⁻¹' K)ᶜ : Set Y), Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let q : C(((f ⁻¹' K)ᶜ : Set Y), (Kᶜ : Set X)) :=
-    ⟨fun y ↦ ⟨f y, y.property⟩, (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    ⟨fun y ↦ ⟨f y, y.property⟩, (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   -- Compare the two routes to the same original fiber; no vector is changed.
   let U : Iso (Restrict ((f : Y → X) *ᵖ E) (f ⁻¹' K)ᶜ)
       ((q : ((f ⁻¹' K)ᶜ : Set Y) → (Kᶜ : Set X)) *ᵖ (Restrict E Kᶜ)) :=

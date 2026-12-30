@@ -275,9 +275,10 @@ theorem ncard_closure_region_le (hS : IsSurface S) (hfive : ∀ e ∈ Γ.E, (til
   have hACl : A ⊆ ψ '' closure r₁ := by
     intro x hxA
     by_contra hxn
-    have hex : ∀ y' : ↥(A ∩ ψ '' closure r₁), ∃ W, IsOpen W ∧ y'.1 ∈ W ∧
+    have hex : ∀ y' : ↥(A ∩ ψ '' closure r₁), ∃ W, IsOpen W ∧ y'.val ∈ W ∧
         W ∩ e ∩ discBd (closure e) ⊆ ψ '' closure r₁ := fun y' ↦
-      d.exists_nhds_image_closure hS he h3 hb hR hr₁ (hAe y'.2.1) (hAΘ y'.2.1) y'.2.2
+      d.exists_nhds_image_closure hS he h3 hb hR hr₁ (hAe y'.property.1)
+          (hAΘ y'.property.1) y'.property.2
     choose W hWo hyW hWs using hex
     obtain ⟨z, hzA, hzO, hzC⟩ := hAc (⋃ y', W y') (ψ '' closure r₁)ᶜ (isOpen_iUnion hWo)
       hClc.isOpen_compl

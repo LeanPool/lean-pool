@@ -27,10 +27,10 @@ expected energies of order `s/2` are uniformly bounded along the countable cutof
 theorem isTightMeasureSet_of_expected_localEnergy (s : ℝ) (hs : 0 < s) {k : ℕ}
     (μ : ℕ → Measure (Fin k → LocNegSobolevCarrier s))
     (hE : ∀ (i : Fin k) (m : ℕ), ∃ M : ℝ≥0∞, M ≠ ⊤ ∧ ∀ n : ℕ,
-      ∫⁻ x, localNegSobolevSq (s / 2) (x i).1.toDistr (localizer m) ∂(μ n) ≤ M) :
+      ∫⁻ x, localNegSobolevSq (s / 2) (x i).val.toDistr (localizer m) ∂(μ n) ≤ M) :
     IsTightMeasureSet (Set.range μ) := by
   let F : (Fin k × ℕ) → (Fin k → LocNegSobolevCarrier s) → ℝ≥0∞ :=
-    fun j x => localNegSobolevSq (s / 2) (x j.1).1.toDistr (localizer j.2)
+    fun j x => localNegSobolevSq (s / 2) (x j.1).val.toDistr (localizer j.2)
   apply isTightMeasureSet_of_expected_countable_energies μ F
   · intro j
     exact (measurable_localEnergy_locNegSobolevCarrier s (s / 2) (localizer j.2)).comp
@@ -38,7 +38,7 @@ theorem isTightMeasureSet_of_expected_localEnergy (s : ℝ) (hs : 0 < s) {k : �
   · intro K hK
     have hset : {x : Fin k → LocNegSobolevCarrier s | ∀ j, F j x ≤ K j} =
         {x | ∀ i, x i ∈ {T : LocNegSobolevCarrier s |
-          ∀ m, localNegSobolevSq (s / 2) T.1.toDistr (localizer m) ≤ K (i, m)}} := by
+          ∀ m, localNegSobolevSq (s / 2) T.val.toDistr (localizer m) ≤ K (i, m)}} := by
       ext x
       simp only [Set.mem_ofPred_eq, Prod.forall, F]
     rw [hset]

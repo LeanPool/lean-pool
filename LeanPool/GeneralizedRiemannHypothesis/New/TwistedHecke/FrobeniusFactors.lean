@@ -41,8 +41,8 @@ def frobOperator := kroneckerPi fun s ↦ symPowMatrix n (of fun b c ↦ ite (T.
 
 /-- For h in GL_k(W) and a letter s, the monoid endomorphism A ↦ ι_s(h)·A·ι_s(h⁻¹) of the k × k
 matrices over O, that is, conjugation by ι_s(h). -/
-def letterConj := MonoidHom.mk ⟨(h.1.map (T.ι s) * · * h⁻¹.1.map (T.ι s)), by simp⟩
-  (by simp [mul_assoc, ← (h.1⁻¹.map _).mul_assoc])
+def letterConj := MonoidHom.mk ⟨(h.val.map (T.ι s) * · * h⁻¹.val.map (T.ι s)), by simp⟩
+  (by simp [mul_assoc, ← (h.val⁻¹.map _).mul_assoc])
 
 /-- For ℓ and indices a,a', the real function of index b equal to (indicator of b=a' minus
 indicator of b=a) divided by P^ℓ. -/
@@ -66,12 +66,12 @@ lemma frobOperator_map (χ : R →+* O) (hh : h ∈ levi W (twoBlock k r)) :
     split
     · simp only [id_eq, letterMatrix, ↓reduceIte, MonoidHom.coe_mk, OneHom.coe_mk,
         coe_units_inv, letterConj, mul_assoc, RingHom.mapMatrix_apply,
-        ← (h.1⁻¹.map _).mul_assoc, GeneralLinearGroup.coe_map_inv_mul_map, one_mul, mul_one, *]
+        ← (h.val⁻¹.map _).mul_assoc, GeneralLinearGroup.coe_map_inv_mul_map, one_mul, mul_one, *]
     · simp only [transpose_map, letterMatrix, Bool.false_eq_true, ↓reduceIte, coe_units_inv,
         MonoidHom.coe_mk, OneHom.coe_mk, inv_inv_of_invertible, letterConj, mul_assoc,
         RingHom.mapMatrix_apply, adjugate_mul_distrib, ← transpose_mul, adjugate_mul,
         Algebra.mul_smul_comm, mul_one, transpose_smul, Algebra.smul_mul_assoc,
-        ← (h.1⁻¹.map _).mul_assoc, mul_adjugate, one_mul, smul_smul, ← det_mul,
+        ← (h.val⁻¹.map _).mul_assoc, mul_adjugate, one_mul, smul_smul, ← det_mul,
         GeneralLinearGroup.coe_map_mul_map_inv, det_one, one_smul, transpose_inj, *]
       exact χ.map_adjugate _
   ext
@@ -93,7 +93,7 @@ lemma frobOperator_mem G [IsRealFiltration G] (α : _ → _ → Fin k → ℝ) x
   T.frobOperator r ℓ n ψ β γ ∈ G (weight x (exponentOf β) - N * (n * (k * ((ℓ + 2) * u)))) :=
   antitone (by simp [← Finset.sum_mul, ← cast_sum, Monomials.degree_eq, ← degree_eq_sum,
   exponentOf]) (prod_mem_graded _ _ _ fun s _ ↦ (show _ ∈ gaussFiltration G (k * ((ℓ + 2) * u) - x
-  ⟨·, s⟩) 0 by simpa [linSubst, bind₁_monomial, X, smul_monomial] using
+  ⟨·, s⟩) 0 by simpa [linSubst, aeval_monomial, X, smul_monomial] using
   prod_pow_mem_graded _ 0 _ _ fun c _ ↦ sum_mem fun b _ ↦ monomial_mem_gaussFiltration (by
   simp only [Pi.zero_apply, ↓weight_single, deepIndicator, ite_mul, one_mul, neg_mul,
     one_smul, zero_sub, neg_sub, hx]
@@ -128,7 +128,7 @@ lemma X_mem_gaussFiltration {σ w ω v} : @X O σ _ v ∈ gaussFiltration (adicF
 omit [NeZero N] in
 lemma p_dvd_cj_frobenius_sub {Y b c} : ↑T.p ∣ T.letterConj h s ((T.letterConj h⁻¹ (s - d) Y).map
   (· ^ T.P ^ d)) b c - Y b c ^ T.P ^ d := let π := Ideal.Quotient.mk (.span {(_ : O)})
-  let f := RingHom.mk' (π.1.comp (powMonoidHom _)) (by
+  let f := RingHom.mk' (π.toMonoidHom.comp (powMonoidHom _)) (by
     simp [← pow_mul, add_pow_prime_pow_eq T.prime, π, -map_natCast])
   (eq_zero_iff_dvd ..).1 (sub_eq_zero.2 (congrFun₂ ((by simp [← RingHom.coe_comp, ← mul_assoc,
     mul_assoc (Y.map _), show π ∘ (· ^ _) = f by rfl, show π.comp _ = f.comp
@@ -139,7 +139,7 @@ lemma p_dvd_cj_frobenius_sub {Y b c} : ↑T.p ∣ T.letterConj h s ((T.letterCon
 ι_s(h)(ι_j(h)⁻¹g_jι_j(h))^{(e)}ι_s(h)⁻¹ (entrywise powers). In row β of `TwistingData.frobOperator`,
 w^c divides the coefficient of ν if ν_j has equal row and column `TwistingData.indexWeight`-weights
 for j ≠ i and |excess of β at i+ℓ − row weight of ν_i| > 2c+1. -/
-lemma pow_dvd_coeff_conj_frobOperator (ha : a + 1 = a'.1) i (hn : N * n * k * (ℓ + 2) ≤
+lemma pow_dvd_coeff_conj_frobOperator (ha : a + 1 = a'.val) i (hn : N * n * k * (ℓ + 2) ≤
   T.P ^ ℓ) (hl : ℓ ≤ N) h {ψ} (hψ : ψ = fun s (d : ℕ) ↦ (map C T).letterConj h s
   (((map C T).letterConj h⁻¹ (s - d) (of fun b c ↦ X (s - d, b, c))).map (· ^ T.P ^ d))) {c : ℕ}
   (e : ∀ j ≠ i, weight (T.indexWeight ℓ a a' ·.1) (ν.curry j) = weight (T.indexWeight ℓ a a' ·.2)

@@ -45,7 +45,7 @@ section
 
 variable (H U : Subgroup Γ) [h : @IsClosed Γ _ H] [Fact (@IsOpen Γ _ U)]
 
-instance (U : OpenSubgroup Γ) : Fact (@IsOpen Γ _ U.1) := ⟨U.2⟩
+instance (U : OpenSubgroup Γ) : Fact (@IsOpen Γ _ U.toSubgroup) := ⟨U.isOpen'⟩
 
 instance [IsGalois K Ω] : IsProGalois Gal(Ω/K) K Ω := ⟨stabilizer_isOpen_of_isIntegral⟩
 
@@ -59,12 +59,14 @@ variable [MulSemiringAction Γ Ω] [G : IsProGalois Γ K Ω] (H U : Subgroup Γ)
   [Fact (@IsOpen Γ _ U)]
 
 /-- A closed subgroup is the Galois group over its fixed field. -/
-instance : @IsProGalois H (fixedFieldOf H) Ω _ _ _ inferInstance _ _ := ⟨(G.6 · |>.preimage_val)⟩
+instance : @IsProGalois H (fixedFieldOf H) Ω _ _ _ inferInstance _ _ :=
+  ⟨(G.isOpen_stabilizer · |>.preimage_val)⟩
 
 include G
 
 lemma isLocallyConstant_smul x : IsLocallyConstant (· • x : Γ → Ω) :=
-  @.of_discrete _ _ _ (QuotientGroup.discreteTopology (G.6 x)) (ofQuotientStabilizer Γ x)
+  @.of_discrete _ _ _ (QuotientGroup.discreteTopology (G.isOpen_stabilizer x))
+    (ofQuotientStabilizer Γ x)
 
 /-- For x in Ω and any property P, the set of g in Γ such that gx has P is closed. -/
 lemma isClosed_setOf_smul x (P : Ω → _) : IsClosed {g : Γ | P (g • x)} :=
@@ -78,17 +80,18 @@ with j(φ(g)x) = g·j(x) for all g, x is continuous. -/
 lemma continuous_of_equivariant_emb [IsProGalois Γ' L Ω'] {φ : Γ' → Γ} (e : ∀ g x, j (φ g • x) =
   g • j x := by tauto) : Continuous φ := let : UniformSpace Ω := ⊥
   ((continuous_pi (isLocallyConstant_smul · |>.continuous)).isClosedEmbedding
-    fun _ _ ↦ G.faithful.1 ∘ congrFun).continuous_iff.2 (continuous_pi fun x ↦
+    fun _ _ ↦ G.faithful.eq_of_smul_eq_smul ∘ congrFun).continuous_iff.2 (continuous_pi fun x ↦
     ((funext (e · x) ▸ isLocallyConstant_smul _).desc _ j j.injective).continuous)
 
 variable (Γ Γ')
 
 lemma toAlgAut_surjective : Surjective (toAlgAut Γ K Ω) := forall_imp (fixingSubgroup_fixedField
   ⟨MonoidHom.range _, (isCompact_range (continuous_of_equivariant_emb 1)).isClosed⟩).le
-  (by aesop (add 1% forward (G.1.3.1)))
+  (by aesop (add 1% forward (G.toIsGaloisGroup.isInvariant.isInvariant)))
 
 lemma DiscreteUnits.ofBase_bijective : Bijective (ofBase Γ Ω (K := K)) :=
-  ⟨coind_injective _ (map_injective (by aesop_cat)), fun x ↦ (G.1.3.1 _ (congr($(x.2 ·).1))).rec
+  ⟨coind_injective _ (map_injective (by aesop_cat)), fun x ↦
+  (G.toIsGaloisGroup.isInvariant.isInvariant _ (congr($(x.property ·).val))).rec
   (⟨mk0 · (by grind [ne_zero]), val_injective <| ext ·⟩)⟩
 
 /-- Two embeddings j, j' of Ω in a field Ω' that agree on K differ by an element of Γ =
@@ -97,7 +100,7 @@ lemma exists_smul_emb_eq j' (h : j.comp (algebraMap K Ω) = .comp j' (algebraMap
     ∃ g : Γ, ∀ x, j (g • x) = j' x := by
   algebraize [j, j.comp (algebraMap K Ω)]
   simpa [ext_iff] using! (Normal.algHomEquivAut ..).symm.surjective.comp (toAlgAut_surjective Γ)
-    ⟨_, ext_iff.1 h.symm⟩
+    { __ := j', commutes' := ext_iff.1 h.symm }
 
 /-- Let Γ = Gal(Ω/K), Γ' = Gal(Ω'/L), and j : Ω → Ω' a ring homomorphism such that Γ' fixes j(K)
 pointwise. Then there is a continuous homomorphism φ : Γ' → Γ with j(φ(g)x) = g·j(x) for all g,
@@ -105,7 +108,7 @@ x. -/
 lemma exists_galois_restrict [IsProGalois Γ' L Ω'] (h : ∀ (g : Γ') (x : K), g • j x =
   j x := by aesop) : ∃ φ : Γ' →ₜ* Γ, ∀ g x, j (φ g • x) = g • j x := by
   choose f h using fun g ↦ exists_smul_emb_eq Γ j (.comp (toRingHom ..) j) (RingHom.ext (h g)).symm
-  use ⟨.mk' f fun _ _ ↦ G.faithful.1 (by simp [← j.injective.eq_iff, h, mul_smul]),
+  use ⟨.mk' f fun _ _ ↦ G.faithful.eq_of_smul_eq_smul (by simp [← j.injective.eq_iff, h, mul_smul]),
     continuous_of_equivariant_emb j h⟩, h
 
 variable {Γ Γ'} [Algebra K L] [Algebra L Ω] [MulSemiringAction Γ' Ω] [IsScalarTower K L Ω]
@@ -117,11 +120,11 @@ infinite). -/
 lemma isClosedEmbedding_galois_restrict (e : ∀ g (x : Ω), φ g • x = g • x := by tauto) :
   IsClosedEmbedding φ ∧ φ.range = fixingSubgroup Γ (.range (algebraMap L Ω)) ∧ φ.range.index =
   finrank K L := by refine ⟨(continuous_of_equivariant_emb 1 e).isClosedEmbedding fun _ _ _ ↦
-  J.faithful.1 (by simp_all [← e]),
+  J.faithful.eq_of_smul_eq_smul (by simp_all [← e]),
   (and_iff_left_of_imp (by rw [·, (toAlgHom K L Ω).equivFieldRange.toLinearEquiv.finrank_eq,
   finrank_eq_fixingSubgroup_index, ← index_comap_of_surjective _ (toAlgAut_surjective Γ)]; rfl)).2
   (le_antisymm ?_ fun g _ ↦ (exists_smul_emb_eq _ 1 (toRingHom _ Ω g) ?_).imp fun _ _ ↦
-  G.faithful.1 ?_)⟩ <;> simp_all [LE.le, mem_fixingSubgroup_iff, ext_iff]
+  G.faithful.eq_of_smul_eq_smul ?_)⟩ <;> simp_all [LE.le, mem_fixingSubgroup_iff, ext_iff]
 
 /-- For K ⊂ L ⊂ Ω with L/K finite and Galois groups Γ and Γ', a homomorphism Γ' → Γ compatible
 with the actions on Ω is an open embedding. -/

@@ -185,7 +185,7 @@ theorem exists_frameSphere_tangentParametrization
   have hi : ContMDiff J.tangent (A.prod 𝓘(ℝ, EB × R)) ∞ inverse := by
     intro z
     have ht : ContMDiffAt J.tangent J.tangent ∞
-        (fun w : U ↦ w.val) z := contMDiff_subtype_val z
+        (fun w : U ↦ w.val) z := contMDiff_subtypeVal z
     have hb : ContMDiffAt J.tangent J ∞
         (fun w : U ↦ w.val.proj) z := (Bundle.contMDiffAt_proj (TangentSpace J)).comp z ht
     have haAt := (ha.2.2.2.2.1 z.val.proj z.property).contMDiffAt

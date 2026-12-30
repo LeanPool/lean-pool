@@ -56,7 +56,7 @@ theorem continuous_laurentPolynomialCircleValue (p : LaurentPolynomial A) :
   intro k hk
   have hpower : Continuous (fun z : Circle ↦ (z : ℂ) ^ k) := by
     have h : Continuous (fun z : Circle ↦ z ^ k) := continuous_id.zpow k
-    exact continuous_subtype_val.comp h
+    exact continuous_subtypeVal.comp h
   exact hpower.smul continuous_const
 
 /-- The continuous circle map associated with the specified Laurent polynomial. -/
@@ -77,7 +77,7 @@ theorem exists_laurentPolynomial_uniform_approximation
   scalar density, using finite sums of scalar functions times fixed values. -/
   classical
   have hpower (k : ℤ) : Continuous (fun z : Circle ↦ (z : ℂ) ^ k) := by
-    exact continuous_subtype_val.comp
+    exact continuous_subtypeVal.comp
       (show Continuous (fun z : Circle ↦ z ^ k) from continuous_id.zpow k)
   -- Finite coefficient evaluation gives the original Laurent map as a linear map.
   let ev : LaurentPolynomial A →ₗ[ℂ] C(Circle, A) :=
@@ -92,7 +92,7 @@ theorem exists_laurentPolynomial_uniform_approximation
   have hev (p : LaurentPolynomial A) (z : Circle) :
       ev p z = p.coeff.sum (fun k b ↦ (z : ℂ) ^ k • b) := by
     simp only [ev, LinearMap.comp_apply, Finsupp.lsum_apply]
-    simp [Finsupp.sum, ContinuousMap.sum_apply]
+    simp [Finsupp.sum]
   have hsingle (k : ℤ) (b : A) :
       ev (AddMonoidAlgebra.single k b) =
         ⟨fun z : Circle ↦ (z : ℂ) ^ k • b,
@@ -125,7 +125,7 @@ theorem exists_laurentPolynomial_uniform_approximation
         ext z
         change (p.coeff.sum (fun k c ↦ es (AddMonoidAlgebra.single (-k) (star c)))) z =
           (star (es p)) z
-        simp only [Finsupp.sum, ContinuousMap.sum_apply, ContinuousMap.star_apply]
+        simp only [Finsupp.sum, sum_apply, ContinuousMap.star_apply]
         simp only [hs]
         rw [hes]
         simp only [Finsupp.sum, star_sum, star_mul']
@@ -164,7 +164,7 @@ theorem exists_laurentPolynomial_uniform_approximation
     refine ⟨p.coeff.sum (fun k b ↦ AddMonoidAlgebra.single k (b • a)), ?_⟩
     rw [map_finsuppSum]
     ext z
-    simp only [Finsupp.sum, ContinuousMap.sum_apply]
+    simp only [Finsupp.sum, sum_apply]
     simp only [hsingle, ContinuousMap.coe_mk]
     change _ = (es p) z • a
     rw [hes]
@@ -201,7 +201,7 @@ theorem exists_laurentPolynomial_uniform_approximation
     have hsum : ∑ i : s, ρ i z = 1 := by
       simpa only [finsum_eq_sum_of_fintype] using ρ.sum_eq_one (Set.mem_univ z)
     have hz : (g - f) z = ∑ i : s, ((ρ i z : ℝ) : ℂ) • (f i - f z) := by
-      simp only [g, ContinuousMap.sub_apply, ContinuousMap.sum_apply, ContinuousMap.coe_mk,
+      simp only [g, sub_apply, sum_apply, ContinuousMap.coe_mk,
         smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, ← Complex.ofReal_sum,
         hsum, Complex.ofReal_one, one_smul]
     rw [hz]
@@ -277,19 +277,22 @@ theorem exists_normalized_laurent_homotopy
     have h := hηN hpbound
     rw [hNf, ← hq, dist_eq_norm] at h
     exact h
-  have hqbase : ev q 1 = 1 := by rw [hq]; dsimp [N]; abel
+  have hqbase : ev q 1 = 1 := by
+    rw [hq]
+    change ev p 1 + (1 - ev p 1) = 1
+    abel
   -- Affine interpolation stays inside that ball and fixes the base point exactly.
   let K : C(unitInterval, C(Circle, A)) :=
     ⟨fun t ↦ f + ((t : ℝ) : ℂ) • (ev q - f),
       continuous_const.add
-        ((Complex.continuous_ofReal.comp continuous_subtype_val).smul continuous_const)⟩
+        ((Complex.continuous_ofReal.comp continuous_subtypeVal).smul continuous_const)⟩
   have hKunit (t : unitInterval) : IsUnit (K t) := by
     apply hball
     rw [Metric.mem_ball, dist_eq_norm]
     change ‖f + ((t : ℝ) : ℂ) • (ev q - f) - f‖ < δ
     rw [add_sub_cancel_left, norm_smul, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_nonneg t.2.1]
-    exact (mul_le_of_le_one_left (norm_nonneg (ev q - f)) t.2.2).trans_lt hqnear
+      abs_of_nonneg t.property.1]
+    exact (mul_le_of_le_one_left (norm_nonneg (ev q - f)) t.property.2).trans_lt hqnear
   refine ⟨q, ⟨{
     toFun := fun tz ↦ K tz.1 tz.2
     continuous_toFun := continuous_eval.comp
@@ -329,7 +332,7 @@ theorem exists_laurent_homotopy_with_endpoints
     ⟨fun w ↦ ContinuousMap.continuous_of_continuous_uncurry (fun b : C(unitInterval, A) ↦ w • b)
       ((w.continuous.comp continuous_snd).smul continuous_eval)⟩
   have hpower (k : ℤ) : Continuous (fun z : Circle ↦ (z : ℂ) ^ k) :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       (show Continuous (fun z : Circle ↦ z ^ k) from continuous_id.zpow k)
   let ev : LaurentPolynomial C(unitInterval, A) →ₗ[C(unitInterval, ℂ)]
       C(Circle, C(unitInterval, A)) :=
@@ -349,7 +352,7 @@ theorem exists_laurent_homotopy_with_endpoints
   have hev (v : LaurentPolynomial C(unitInterval, A)) (z : Circle) :
       ev v z = laurentPolynomialCircleValue v z := by
     simp only [ev, LinearMap.comp_apply, Finsupp.lsum_apply, Finsupp.sum]
-    simp [laurentPolynomialCircleValue, Finsupp.sum, ContinuousMap.sum_apply]
+    simp [laurentPolynomialCircleValue, Finsupp.sum]
   have hsingle (k : ℤ) (b : C(unitInterval, A)) :
       ev (AddMonoidAlgebra.single k b) =
         ⟨fun z : Circle ↦ (z : ℂ) ^ k • b, (hpower k).smul continuous_const⟩ := by
@@ -366,8 +369,8 @@ theorem exists_laurent_homotopy_with_endpoints
   have hlift (v : LaurentPolynomial A) (z : Circle) (t : unitInterval) :
       ev (liftP v) z t = laurentPolynomialCircleValue v z := by
     dsimp only [liftP]
-    simp only [Finsupp.sum, map_sum, ContinuousMap.sum_apply, hsingle,
-      ContinuousMap.coe_mk, ContinuousMap.smul_apply, ContinuousMap.const_apply]
+    simp only [Finsupp.sum, map_sum, sum_apply, hsingle,
+      ContinuousMap.coe_mk, smul_apply, ContinuousMap.const_apply]
     rfl
   let atTime (t : unitInterval) : C(C(unitInterval, A), C(unitInterval, A)) :=
     ⟨fun b ↦ ContinuousMap.const unitInterval (b t),
@@ -382,11 +385,11 @@ theorem exists_laurent_homotopy_with_endpoints
       ev (J t v) = R t (ev v) := by
     ext z u
     dsimp only [J]
-    simp only [Finsupp.sum, map_sum, ContinuousMap.sum_apply, hsingle,
-      ContinuousMap.coe_mk, ContinuousMap.smul_apply, ContinuousMap.const_apply]
+    simp only [Finsupp.sum, map_sum, sum_apply, hsingle,
+      ContinuousMap.coe_mk, smul_apply, ContinuousMap.const_apply]
     change _ = ev v z t
     rw [hev, laurentPolynomialCircleValue]
-    simp only [Finsupp.sum, ContinuousMap.sum_apply, ContinuousMap.smul_apply]
+    simp only [Finsupp.sum, sum_apply, smul_apply]
   -- Curry the same homotopy and correct only its finite coefficient data.
   let F : C(Circle, C(unitInterval, A)) := (⟨fun zt : Circle × unitInterval ↦ H (zt.2, zt.1),
     H.continuous.comp continuous_swap⟩ : C(Circle × unitInterval, A)).curry
@@ -406,9 +409,9 @@ theorem exists_laurent_homotopy_with_endpoints
     rw [hlift]
     exact H.map_one_left z
   let w0 : C(unitInterval, ℂ) := ⟨fun t ↦ 1 - ((t : ℝ) : ℂ),
-    continuous_const.sub (Complex.continuous_ofReal.comp continuous_subtype_val)⟩
+    continuous_const.sub (Complex.continuous_ofReal.comp continuous_subtypeVal)⟩
   let w1 : C(unitInterval, ℂ) := ⟨fun t ↦ ((t : ℝ) : ℂ),
-    Complex.continuous_ofReal.comp continuous_subtype_val⟩
+    Complex.continuous_ofReal.comp continuous_subtypeVal⟩
   let N : C(Circle, C(unitInterval, A)) → C(Circle, C(unitInterval, A)) := fun g ↦
     g + ContinuousMap.const Circle (1 - g 1)
   have hN : Continuous N :=
@@ -433,7 +436,7 @@ theorem exists_laurent_homotopy_with_endpoints
     apply lt_of_le_of_lt (b := η / 2) _ (half_lt_self hη)
     rw [(ev v - F).norm_le (half_pos hη).le]
     intro z
-    rw [ContinuousMap.sub_apply, hev]
+    rw [sub_apply, hev]
     exact (hv z).le
   let v' : LaurentPolynomial C(unitInterval, A) := v + AddMonoidAlgebra.single 0 (1 - ev v 1)
   have hv' : ev v' = N (ev v) := by dsimp only [v']; rw [map_add, hzero]
@@ -446,7 +449,9 @@ theorem exists_laurent_homotopy_with_endpoints
     apply hball
     rw [Metric.mem_ball, hr]
     simpa only [hQF] using hηQ hvbound
-  have hNbase : N (ev v) 1 = 1 := by dsimp [N]; abel
+  have hNbase : N (ev v) 1 = 1 := by
+    change ev v 1 + (1 - ev v 1) = 1
+    abel
   have hpbase : laurentPolynomialCircleValue p 1 = 1 := by
     exact (H.map_zero_left 1).symm.trans (H.prop 0).1
   have hqbase : laurentPolynomialCircleValue q 1 = 1 := by

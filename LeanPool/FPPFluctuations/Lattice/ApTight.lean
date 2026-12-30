@@ -74,7 +74,7 @@ private theorem apTight_small_shape (c : ApertureChart) (μ : PtNorm 1)
       congr 1
       · ring
       · linear_combination c.width μ * hm
-    have hnorm := map_smul_eq_mul μ.1 R (pt2 c.length (c.slope * c.length + c.width μ * (Y / R)))
+    have hnorm := map_smul_eq_mul μ.val R (pt2 c.length (c.slope * c.length + c.width μ * (Y / R)))
     rw [hpt, Real.norm_eq_abs, abs_of_pos hR] at hnorm
     rw [hnorm, show R * (c.length * slopeCost μ c.slope + c.secant μ * c.width μ * (Y / R)) =
       c.length * R * slopeCost μ c.slope + c.secant μ * c.width μ * Y by
@@ -199,10 +199,10 @@ private theorem apTight_central_tail (F : Measure ℝ≥0) [IsProbabilityMeasure
   have hp' := hp x y hxy hsxy v hv
   change P {ω | C * apertureCellTail (v / S.x j) * aperturePairFactor
     (((c j).coords μ y - (c j).coords μ x).1) (((c j).coords μ y - (c j).coords μ x).2) <
-      |((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / (c j).Q|} ≤ _ at hp'
+      |((passageTime ω x y : ℝ) - μ.val (point y - point x)) / (c j).Q|} ≤ _ at hp'
   rw [he] at hp'
   let E : Set (Config 1) := {ω | C * apertureCellTail (v / S.x j) * aperturePairFactor R Y <
-    |((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / (c j).Q|}
+    |((passageTime ω x y : ℝ) - μ.val (point y - point x)) / (c j).Q|}
   let G : Set (Config 1) := {ω | ∃ i k : ℤ, |((c j).coords μ (vtx 0 i)).2| ≤ 1 ∧
     |((c j).coords μ (vtx (N j) k)).2| ≤ 1 ∧
     (((c j).freeKernel μ (N j) ω i k + 1 : ℝ) : EReal) < (c j).stripKernel μ (N j) ω i k}
@@ -212,12 +212,12 @@ private theorem apTight_central_tail (F : Measure ℝ≥0) [IsProbabilityMeasure
     · exact Or.inl hbad
     · apply Or.inr
       have hk : (c j).freeKernel μ (N j) ω 0 a ≤ |Y| +
-          ((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / (c j).Q := by
+          ((passageTime ω x y : ℝ) - μ.val (point y - point x)) / (c j).Q := by
         unfold ApertureChart.freeKernel
         change (c j).reduced μ ((c j).secant μ) x y _ ≤ _
         rw [aperture_reduced_eq_shape_add, he]
         exact add_le_add_left (apTight_small_shape (c j) μ (hl.trans_le hR.1) hYR) _
-      have hres := (le_abs_self (((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / (c
+      have hres := (le_abs_self (((passageTime ω x y : ℝ) - μ.val (point y - point x)) / (c
         j).Q)).trans
         ((le_of_not_gt hbad).trans hbound)
       have hcompare : (((c j).freeKernel μ (N j) ω 0 a + 1 : ℝ) : EReal) <

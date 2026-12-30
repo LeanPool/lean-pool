@@ -34,7 +34,7 @@ abbrev Nonnegative := {u : EReal // 0 ≤ u}
 
 theorem min_nonneg (u : Nonnegative) (r : NNReal) :
     0 ≤ min u.val ((r : ℝ) : EReal) :=
-  le_min u.property (EReal.coe_nonneg.mpr r.property)
+  le_min u.property (EReal.coe_nonneg.mpr r.val_nonneg)
 
 theorem min_ne_top (u : Nonnegative) (r : NNReal) :
     min u.val ((r : ℝ) : EReal) ≠ ⊤ :=
@@ -57,7 +57,7 @@ theorem trunc_le (u : Nonnegative) (r : NNReal) : trunc u r ≤ r := by
   exact min_le_right _ _
 
 @[simp] theorem trunc_coe (a r : NNReal) :
-    trunc ⟨(a : ℝ), EReal.coe_nonneg.mpr a.property⟩ r = min (a : ℝ) (r : ℝ) := by
+    trunc ⟨(a : ℝ), EReal.coe_nonneg.mpr a.val_nonneg⟩ r = min (a : ℝ) (r : ℝ) := by
   apply EReal.coe_injective
   rw [coe_trunc, EReal.coe_strictMono.monotone.map_min]
 
@@ -73,14 +73,14 @@ theorem trunc_le (u : Nonnegative) (r : NNReal) : trunc u r ≤ r := by
   apply EReal.coe_injective
   rw [coe_trunc]
   change min (0 : EReal) ((r : ℝ) : EReal) = 0
-  exact min_eq_left (EReal.coe_nonneg.mpr r.property)
+  exact min_eq_left (EReal.coe_nonneg.mpr r.val_nonneg)
 
 /-- Continuity holds on the entire public carrier, including at positive infinity. -/
 theorem continuous_trunc (r : NNReal) : Continuous (fun u : Nonnegative => trunc u r) := by
   apply continuous_iff_continuousAt.mpr
   intro u
   exact (EReal.tendsto_toReal (min_ne_top u r) (min_ne_bot u r)).comp
-    ((continuous_subtype_val.min continuous_const).continuousAt)
+    ((continuous_subtypeVal.min continuous_const).continuousAt)
 
 theorem measurable_trunc (r : NNReal) : Measurable (fun u : Nonnegative => trunc u r) :=
   (continuous_trunc r).measurable

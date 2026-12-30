@@ -93,7 +93,7 @@ depth slice, supported on the straddling band. -/
 def bandIntegrand (Q : TriadicCube d) (s : FractionalOrder) (q : FiniteLpExponent)
     (j : ℕ) (v : TriadicCube d → Vec d) (k : ℕ) : Vec d × Vec d → ℝ≥0∞ :=
   fun z => ENNReal.ofReal (((1 / 3 : ℝ) ^ (k + 1) * cubeScaleFactor Q) ^
-        (-(s.1 * q.exponent.toReal + (d : ℝ)))) * (2 : ℝ≥0∞) ^ q.exponent.toReal *
+        (-(s.val * q.exponent.toReal + (d : ℝ)))) * (2 : ℝ≥0∞) ^ q.exponent.toReal *
       ((straddleBand Q j k v).indicator
           (fun z : Vec d × Vec d =>
             ‖euclideanNorm (gridDualDepthTest Q j v z.1)‖ₑ ^ q.exponent.toReal) z +
@@ -125,9 +125,9 @@ theorem enorm_cubeEuclideanWspKernel_rpow_le_tsum (Q : TriadicCube d) (s : Fract
   set g : Vec d → Vec d := gridDualDepthTest Q j v with hg
   have hr : 0 < r := finiteLpExponent_toReal_pos q
   have hL : (0 : ℝ) < cubeScaleFactor Q := cubeScaleFactor_pos' Q
-  set e : ℝ := s.1 + (d : ℝ) / r with he
+  set e : ℝ := s.val + (d : ℝ) / r with he
   have he0 : 0 < e := by
-    have h1 : (0 : ℝ) < s.1 := s.2.1
+    have h1 : (0 : ℝ) < s.val := s.property.1
     have h2 : (0 : ℝ) ≤ (d : ℝ) / r := div_nonneg (Nat.cast_nonneg d) hr.le
     rw [he]
     linarith only [h1, h2]
@@ -178,7 +178,7 @@ theorem enorm_cubeEuclideanWspKernel_rpow_le_tsum (Q : TriadicCube d) (s : Fract
       rw [ENNReal.ofReal_mul hcr,
         ENNReal.ofReal_add (euclideanNorm_nonneg _) (euclideanNorm_nonneg _)]
     have hpow : ENNReal.ofReal (c ^ (-e)) ^ r =
-        ENNReal.ofReal (c ^ (-(s.1 * r + (d : ℝ)))) := by
+        ENNReal.ofReal (c ^ (-(s.val * r + (d : ℝ)))) := by
       rw [ENNReal.ofReal_rpow_of_nonneg hcr hr.le, ← Real.rpow_mul hcpos.le]
       congr 2
       rw [he]
@@ -196,12 +196,12 @@ theorem enorm_cubeEuclideanWspKernel_rpow_le_tsum (Q : TriadicCube d) (s : Fract
             (ENNReal.ofReal (euclideanNorm (g x)) +
               ENNReal.ofReal (euclideanNorm (g y))) ^ r := by
           rw [hsplit, ENNReal.mul_rpow_of_nonneg _ _ hr.le]
-      _ ≤ ENNReal.ofReal (c ^ (-(s.1 * r + (d : ℝ)))) *
+      _ ≤ ENNReal.ofReal (c ^ (-(s.val * r + (d : ℝ)))) *
             (2 ^ r * (ENNReal.ofReal (euclideanNorm (g x)) ^ r +
               ENNReal.ofReal (euclideanNorm (g y)) ^ r)) := by
           rw [hpow]
           exact mul_le_mul' le_rfl (ennreal_add_rpow_le _ _ hr.le)
-      _ = ENNReal.ofReal (c ^ (-(s.1 * r + (d : ℝ)))) * 2 ^ r *
+      _ = ENNReal.ofReal (c ^ (-(s.val * r + (d : ℝ)))) * 2 ^ r *
             (‖euclideanNorm (g x)‖ₑ ^ r + ‖euclideanNorm (g y)‖ₑ ^ r) := by
           rw [hNx, hNy]
           ring
@@ -212,7 +212,7 @@ theorem enorm_cubeEuclideanWspKernel_rpow_le_tsum (Q : TriadicCube d) (s : Fract
 theorem lintegral_lintegral_bandIntegrand_le (Q : TriadicCube d) (s : FractionalOrder)
     (q : FiniteLpExponent) (j : ℕ) (v : TriadicCube d → Vec d) (k : ℕ) :
     (∫⁻ x, ∫⁻ y, bandIntegrand Q s q j v k (x, y) ∂(cubeMeasure Q) ∂(cubeMeasure Q)) ≤
-      ENNReal.ofReal (bandTerm (s.1 * q.exponent.toReal) (cubeScaleFactor Q)
+      ENNReal.ofReal (bandTerm (s.val * q.exponent.toReal) (cubeScaleFactor Q)
             ((d : ℝ) + 1) d j k) *
           ((2 : ℝ≥0∞) ^ q.exponent.toReal * 2) *
         ∫⁻ x, ‖euclideanNorm (gridDualDepthTest Q j v x)‖ₑ ^ q.exponent.toReal
@@ -223,20 +223,20 @@ theorem lintegral_lintegral_bandIntegrand_le (Q : TriadicCube d) (s : Fractional
   have hbase : (0 : ℝ) < (1 / 3 : ℝ) ^ (k + 1) * cubeScaleFactor Q :=
     mul_pos (by norm_num) hL
   have hK0 : (0 : ℝ) ≤ ((1 / 3 : ℝ) ^ (k + 1) * cubeScaleFactor Q) ^
-      (-(s.1 * q.exponent.toReal + (d : ℝ))) := Real.rpow_nonneg hbase.le _
+      (-(s.val * q.exponent.toReal + (d : ℝ))) := Real.rpow_nonneg hbase.le _
   have hB0 : (0 : ℝ) ≤ (2 * ((1 / 3 : ℝ) ^ k * cubeScaleFactor Q)) ^ d :=
     pow_nonneg (mul_nonneg (by norm_num) (mul_nonneg (by norm_num) hL.le)) _
   have hD0 : (0 : ℝ) ≤ (d : ℝ) + 1 := by
     have hdn : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
     linarith only [hdn]
   have hc : ENNReal.ofReal (((1 / 3 : ℝ) ^ (k + 1) * cubeScaleFactor Q) ^
-      (-(s.1 * q.exponent.toReal + (d : ℝ)))) * (2 : ℝ≥0∞) ^ q.exponent.toReal ≠ ⊤ :=
+      (-(s.val * q.exponent.toReal + (d : ℝ)))) * (2 : ℝ≥0∞) ^ q.exponent.toReal ≠ ⊤ :=
     ENNReal.mul_ne_top ENNReal.ofReal_ne_top
       (ENNReal.rpow_ne_top_of_nonneg hr.le (by norm_num))
   have hpull : ∀ x : Vec d,
       (∫⁻ y, bandIntegrand Q s q j v k (x, y) ∂(cubeMeasure Q)) =
         ENNReal.ofReal (((1 / 3 : ℝ) ^ (k + 1) * cubeScaleFactor Q) ^
-            (-(s.1 * q.exponent.toReal + (d : ℝ)))) * (2 : ℝ≥0∞) ^ q.exponent.toReal *
+            (-(s.val * q.exponent.toReal + (d : ℝ)))) * (2 : ℝ≥0∞) ^ q.exponent.toReal *
           ∫⁻ y, ((straddleBand Q j k v).indicator
               (fun z : Vec d × Vec d =>
                 ‖euclideanNorm (gridDualDepthTest Q j v z.1)‖ₑ ^ q.exponent.toReal) (x, y) +
@@ -246,10 +246,10 @@ theorem lintegral_lintegral_bandIntegrand_le (Q : TriadicCube d) (s : Fractional
             ∂(cubeMeasure Q) := by
     intro x
     exact lintegral_const_mul' _ _ hc
-  have hofReal : ENNReal.ofReal (bandTerm (s.1 * q.exponent.toReal) (cubeScaleFactor Q)
+  have hofReal : ENNReal.ofReal (bandTerm (s.val * q.exponent.toReal) (cubeScaleFactor Q)
         ((d : ℝ) + 1) d j k) =
       ENNReal.ofReal (((1 / 3 : ℝ) ^ (k + 1) * cubeScaleFactor Q) ^
-          (-(s.1 * q.exponent.toReal + (d : ℝ)))) *
+          (-(s.val * q.exponent.toReal + (d : ℝ)))) *
         ENNReal.ofReal ((2 * ((1 / 3 : ℝ) ^ k * cubeScaleFactor Q)) ^ d) *
         ENNReal.ofReal (bandStraddleWeight ((d : ℝ) + 1) j k) := by
     rw [bandTerm, bandKernelVolume, ENNReal.ofReal_mul (mul_nonneg hK0 hB0),
@@ -280,12 +280,12 @@ theorem tsum_ofReal_bandTerm_le {a L : ℝ} (ha0 : 0 < a) (ha : a ≤ 1 / 2) (hL
 variable, the band integral in each term, and the closed band sum. -/
 theorem lintegral_lintegral_enorm_cubeEuclideanWspKernel_rpow_le (Q : TriadicCube d)
     (s : FractionalOrder) (q : FiniteLpExponent) (j : ℕ) (v : TriadicCube d → Vec d)
-    (hband : s.1 * q.exponent.toReal ≤ 1 / 2) :
+    (hband : s.val * q.exponent.toReal ≤ 1 / 2) :
     (∫⁻ x, ∫⁻ y, ‖cubeEuclideanWspKernel s q (gridDualDepthTest Q j v) (x, y)‖ₑ ^
         q.exponent.toReal ∂(cubeMeasure Q) ∂(cubeMeasure Q)) ≤
       ENNReal.ofReal (2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d *
-            (cubeScaleFactor Q / 3 ^ j) ^ (-(s.1 * q.exponent.toReal)) *
-            gridDepthBandFactor (s.1 * q.exponent.toReal) j) *
+            (cubeScaleFactor Q / 3 ^ j) ^ (-(s.val * q.exponent.toReal)) *
+            gridDepthBandFactor (s.val * q.exponent.toReal) j) *
           ((2 : ℝ≥0∞) ^ q.exponent.toReal * 2) *
         ∫⁻ x, ‖euclideanNorm (gridDualDepthTest Q j v x)‖ₑ ^ q.exponent.toReal
           ∂(cubeMeasure Q) := by
@@ -297,7 +297,7 @@ theorem lintegral_lintegral_enorm_cubeEuclideanWspKernel_rpow_le (Q : TriadicCub
     infer_instance
   have hr : 0 < q.exponent.toReal := finiteLpExponent_toReal_pos q
   have hL : (0 : ℝ) < cubeScaleFactor Q := cubeScaleFactor_pos' Q
-  have ha0 : 0 < s.1 * q.exponent.toReal := mul_pos s.2.1 hr
+  have ha0 : 0 < s.val * q.exponent.toReal := mul_pos s.property.1 hr
   have hD : (1 : ℝ) ≤ (d : ℝ) + 1 := by
     have hdn : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
     linarith only [hdn]
@@ -327,7 +327,7 @@ theorem lintegral_lintegral_enorm_cubeEuclideanWspKernel_rpow_le (Q : TriadicCub
           enorm_cubeEuclideanWspKernel_rpow_le_tsum Q s q j v hx hy
     _ = ∑' k : ℕ, ∫⁻ x, ∫⁻ y, bandIntegrand Q s q j v k (x, y)
           ∂(cubeMeasure Q) ∂(cubeMeasure Q) := hexchange
-    _ ≤ ∑' k : ℕ, ENNReal.ofReal (bandTerm (s.1 * q.exponent.toReal) (cubeScaleFactor Q)
+    _ ≤ ∑' k : ℕ, ENNReal.ofReal (bandTerm (s.val * q.exponent.toReal) (cubeScaleFactor Q)
             ((d : ℝ) + 1) d j k) *
           ((2 : ℝ≥0∞) ^ q.exponent.toReal * 2 *
             ∫⁻ x, ‖euclideanNorm (gridDualDepthTest Q j v x)‖ₑ ^ q.exponent.toReal
@@ -335,14 +335,14 @@ theorem lintegral_lintegral_enorm_cubeEuclideanWspKernel_rpow_le (Q : TriadicCub
         refine tsum_le_tsum fun k => ?_
         refine le_trans (lintegral_lintegral_bandIntegrand_le Q s q j v k) (le_of_eq ?_)
         ring
-    _ = (∑' k : ℕ, ENNReal.ofReal (bandTerm (s.1 * q.exponent.toReal) (cubeScaleFactor Q)
+    _ = (∑' k : ℕ, ENNReal.ofReal (bandTerm (s.val * q.exponent.toReal) (cubeScaleFactor Q)
             ((d : ℝ) + 1) d j k)) *
           ((2 : ℝ≥0∞) ^ q.exponent.toReal * 2 *
             ∫⁻ x, ‖euclideanNorm (gridDualDepthTest Q j v x)‖ₑ ^ q.exponent.toReal
               ∂(cubeMeasure Q)) := ENNReal.tsum_mul_right
     _ ≤ ENNReal.ofReal (2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d *
-            (cubeScaleFactor Q / 3 ^ j) ^ (-(s.1 * q.exponent.toReal)) *
-            gridDepthBandFactor (s.1 * q.exponent.toReal) j) *
+            (cubeScaleFactor Q / 3 ^ j) ^ (-(s.val * q.exponent.toReal)) *
+            gridDepthBandFactor (s.val * q.exponent.toReal) j) *
           ((2 : ℝ≥0∞) ^ q.exponent.toReal * 2 *
             ∫⁻ x, ‖euclideanNorm (gridDualDepthTest Q j v x)‖ₑ ^ q.exponent.toReal
               ∂(cubeMeasure Q)) :=
@@ -356,11 +356,11 @@ the band factor `gridDepthBandFactor` at the explicit dimensional constant
 `2^{p'}·2^{d+3}·(d+1)·3^d` and the cell-side weight. -/
 theorem cubeEuclideanWspESeminorm_gridDualDepthTest_rpow_le (Q : TriadicCube d)
     (s : FractionalOrder) (q : FiniteLpExponent) (j : ℕ) (v : TriadicCube d → Vec d)
-    (hband : s.1 * q.exponent.toReal ≤ 1 / 2) :
+    (hband : s.val * q.exponent.toReal ≤ 1 / 2) :
     cubeEuclideanWspESeminorm Q s q (gridDualDepthTest Q j v) ^ q.exponent.toReal ≤
       ENNReal.ofReal (2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d *
-            (cubeScaleFactor Q / 3 ^ j) ^ (-(s.1 * q.exponent.toReal)) *
-            gridDepthBandFactor (s.1 * q.exponent.toReal) j) *
+            (cubeScaleFactor Q / 3 ^ j) ^ (-(s.val * q.exponent.toReal)) *
+            gridDepthBandFactor (s.val * q.exponent.toReal) j) *
           ((2 : ℝ≥0∞) ^ q.exponent.toReal * 2) *
         ∫⁻ x, ‖euclideanNorm (gridDualDepthTest Q j v x)‖ₑ ^ q.exponent.toReal
           ∂(normalizedCubeMeasure Q) := by

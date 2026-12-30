@@ -254,9 +254,9 @@ theorem fibreCoefficient_convolution_hasSum (f g : ℕ × ℕ → ℂ)
   have hH : Summable H := summable_mul_of_summable_norm hf hg
   have hsum := hH.hasSum.tsum_fiberwise (fun q => q.1 + q.2)
   have he (p : ℕ × ℕ) :
-      (∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.1) =
+      (∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.val) =
         ∑ a ∈ fibreCoefficientPairs p, f a * g (fibreCoefficientComplement p a) := by
-    rw [← (fibreCoefficientConvolutionFibreEquiv p).symm.tsum_eq (fun q => H q.1)]
+    rw [← (fibreCoefficientConvolutionFibreEquiv p).symm.tsum_eq (fun q => H q.val)]
     simp only [H, fibreCoefficientConvolutionFibreEquiv_symm_fst,
       fibreCoefficientConvolutionFibreEquiv_symm_snd]
     rw [tsum_fintype]
@@ -279,16 +279,16 @@ theorem fibreCoefficient_convolution_total (f g : ℕ × ℕ → ℝ≥0∞) :
       (∑' p, f p) * ∑' p, g p := by
   let H := fun q : (ℕ × ℕ) × (ℕ × ℕ) => f q.1 * g q.2
   have he (p : ℕ × ℕ) :
-      (∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.1) =
+      (∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.val) =
         ∑ a ∈ fibreCoefficientPairs p, f a * g (fibreCoefficientComplement p a) := by
-    rw [← (fibreCoefficientConvolutionFibreEquiv p).symm.tsum_eq (fun q => H q.1)]
+    rw [← (fibreCoefficientConvolutionFibreEquiv p).symm.tsum_eq (fun q => H q.val)]
     simp only [H, fibreCoefficientConvolutionFibreEquiv_symm_fst,
       fibreCoefficientConvolutionFibreEquiv_symm_snd]
     rw [tsum_fintype]
     exact Finset.sum_finset_coe (fun a => f a * g (fibreCoefficientComplement p a))
       (fibreCoefficientPairs p)
   calc
-    _ = ∑' p, ∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.1 :=
+    _ = ∑' p, ∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.val :=
       tsum_congr (fun p => (he p).symm)
     _ = ∑' q, H q := tsum_fiberwise _ _
     _ = (∑' p, f p) * ∑' p, g p := by
@@ -386,7 +386,9 @@ namespace AVRegularity.CycleEvolution
 theorem cellL1Series_integrals_summable {J X : Type*} [MeasurableSpace X]
     (μ : Measure X) (f : J → X → ℂ) (hs : (∑' j, eLpNorm (f j) 1 μ) < ⊤) :
     Summable (fun j => ∫ x, f j x ∂μ) := by
-  have hf j : MemLp (f j) 1 μ := (le_tsum _ j).trans_lt hs
+  have hf j : MemLp (f j) 1 μ :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (1 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt hs)
   have hb j : ‖∫ x, f j x ∂μ‖ₑ ≤ eLpNorm (f j) 1 μ := by
     rw [eLpNorm_one_eq_lintegral_eNorm (hf j).aestronglyMeasurable]
     exact eNorm_integral_le_lintegral_eNorm _
@@ -416,7 +418,8 @@ theorem cellMean_tsum_mul_tsum {J K : Type*} [Countable J] [Countable K]
   apply tsum_congr
   intro j
   have hj : MemLp (f j) 2 (volume.restrict AVenhance.unitCube) :=
-    (le_tsum _ j).trans_lt hf
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt hf)
   exact cellMean_product_tsum (f j) hj g hg
 
 end AVRegularity.CycleEvolution

@@ -50,26 +50,27 @@ noncomputable def FinPieces.system (F : FinPieces K) (I : Type u) [LinearOrder I
     DirectedSystem K.τ where
   ι := {s : Finset I // s.Nonempty}
   nonempty := ⟨⟨{Classical.choice ‹Nonempty I›}, Finset.singleton_nonempty _⟩⟩
-  rel s t := s.1 ⊆ t.1
-  refl s := Finset.Subset.refl s.1
+  rel s t := s.val ⊆ t.val
+  refl s := Finset.Subset.refl s.val
   trans hsu hut := Finset.Subset.trans hsu hut
   directed s t :=
-    ⟨⟨s.1 ∪ t.1, by
-        obtain ⟨a, ha⟩ := s.2
+    ⟨⟨s.val ∪ t.val, by
+        obtain ⟨a, ha⟩ := s.property
         exact ⟨a, Finset.mem_union.mpr (Or.inl ha)⟩⟩,
       Finset.subset_union_left, Finset.subset_union_right⟩
-  obj s := F.obj s.1.card.pred
-  map {s t} h := F.map (placeSucc h s.2 t.2)
+  obj s := F.obj s.val.card.pred
+  map {s t} h := F.map (placeSucc h s.property t.property)
   map_refl s := by
-    have hp : placeSucc (Finset.Subset.refl s.1) s.2 s.2 =
-        idEmb (α := Fin (s.1.card.pred + 1)) :=
-      placeSucc_refl s.1 s.2
-    simpa [hp] using F.map_refl s.1.card.pred
+    have hp : placeSucc (Finset.Subset.refl s.val) s.property s.property =
+        idEmb (α := Fin (s.val.card.pred + 1)) :=
+      placeSucc_refl s.val s.property
+    simpa [hp] using F.map_refl s.val.card.pred
   map_trans {s t u} hij hjk := by
-    have hp : placeSucc (Finset.Subset.trans hij hjk) s.2 u.2 =
-        (placeSucc hij s.2 t.2).trans (placeSucc hjk t.2 u.2) :=
-      placeSucc_trans hij hjk s.2 t.2 u.2
-    simpa [hp] using F.map_trans (placeSucc hij s.2 t.2) (placeSucc hjk t.2 u.2)
+    have hp : placeSucc (Finset.Subset.trans hij hjk) s.property u.property =
+        (placeSucc hij s.property t.property).trans (placeSucc hjk t.property u.property) :=
+      placeSucc_trans hij hjk s.property t.property u.property
+    simpa [hp] using F.map_trans (placeSucc hij s.property t.property)
+      (placeSucc hjk t.property u.property)
 
 /-- The generic EM value: a direct limit of the finite-support copies lying in `K`
 (Lemma 2.1, `directLimit_in_class`). -/
@@ -96,8 +97,8 @@ variable {F : FinPieces K}
 /-- The finite-stage embedding from a support to its image under an order embedding. -/
 noncomputable def gComponentMap {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
     (s : {t : Finset I // t.Nonempty}) :
-    (F.obj s.1.card.pred).carrier ↪[K.τ]
-      (F.obj (imageIndex f s).1.card.pred).carrier :=
+    (F.obj s.val.card.pred).carrier ↪[K.τ]
+      (F.obj (imageIndex f s).val.card.pred).carrier :=
   F.map (indexCast f s)
 
 theorem gComponentMap_strong {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
@@ -107,7 +108,7 @@ theorem gComponentMap_strong {I J : Type u} [LinearOrder I] [LinearOrder J] (f :
 /-- The image of a system index, kept at the system’s own index type. -/
 def gSystemImage {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (f : I ↪o J) (s : (F.system I).ι) : (F.system J).ι :=
-  ⟨s.1.map f.toEmbedding, Finset.map_nonempty.mpr s.2⟩
+  ⟨s.val.map f.toEmbedding, Finset.map_nonempty.mpr s.property⟩
 
 theorem gSystemImage_mono {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I]
     [Nonempty J] (f : I ↪o J) {s t : (F.system I).ι}
@@ -144,16 +145,17 @@ theorem gSubstAt_strong {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty
     ((F.limit_spec J).2.1 (gSystemImage (F := F) f s))
 
 theorem g_component_square {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
-    {s t : {u : Finset I // u.Nonempty}} (h : s.1 ⊆ t.1) :
-    (gComponentMap (F := F) f t).comp (F.map (placeSucc h s.2 t.2)) =
-      (F.map (placeSucc (imageIndex_mono f h) (imageIndex f s).2 (imageIndex f t).2)).comp
+    {s t : {u : Finset I // u.Nonempty}} (h : s.val ⊆ t.val) :
+    (gComponentMap (F := F) f t).comp (F.map (placeSucc h s.property t.property)) =
+      (F.map
+        (placeSucc (imageIndex_mono f h) (imageIndex f s).property (imageIndex f t).property)).comp
         (gComponentMap (F := F) f s) := by
-  have horder : (placeSucc h s.2 t.2).trans (indexCast f t) =
+  have horder : (placeSucc h s.property t.property).trans (indexCast f t) =
       (indexCast f s).trans
-        (placeSucc (imageIndex_mono f h) (imageIndex f s).2 (imageIndex f t).2) :=
-    placeSucc_map f h s.2 t.2
+        (placeSucc (imageIndex_mono f h) (imageIndex f s).property (imageIndex f t).property) :=
+    placeSucc_map f h s.property t.property
   unfold gComponentMap
-  rw [← F.map_trans (placeSucc h s.2 t.2) (indexCast f t), horder, F.map_trans]
+  rw [← F.map_trans (placeSucc h s.property t.property) (indexCast f t), horder, F.map_trans]
 
 theorem g_system_component_square {I J : Type u} [LinearOrder I] [LinearOrder J]
     [Nonempty I] [Nonempty J] (f : I ↪o J) {s t : (F.system I).ι}
@@ -162,9 +164,10 @@ theorem g_system_component_square {I J : Type u} [LinearOrder I] [LinearOrder J]
       ((F.system J).map (gSystemImage_mono (F := F) f h)).comp
         (gSystemComponent (F := F) f s) := by
   unfold gSystemComponent
-  rw [show (F.system I).map h = F.map (placeSucc h s.2 t.2) from rfl]
+  rw [show (F.system I).map h = F.map (placeSucc h s.property t.property) from rfl]
   rw [show (F.system J).map (gSystemImage_mono (F := F) f h) =
-      F.map (placeSucc (imageIndex_mono f h) (imageIndex f s).2 (imageIndex f t).2) from rfl]
+      F.map (placeSucc (imageIndex_mono f h) (imageIndex f s).property
+        (imageIndex f t).property) from rfl]
   exact g_component_square (F := F) f h
 
 theorem gSubstAt_compat {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I]
@@ -350,7 +353,7 @@ variable {F G : FinPieces K} (η : PiecesHom F G)
 /-- The cocone on `F.system I` given by `η` followed by the canonical maps of `G`'s value. -/
 noncomputable def cocone (I : Type u) [LinearOrder I] [Nonempty I] (s : (F.system I).ι) :
     ((F.system I).obj s).carrier ↪[K.τ] (G.limit I).obj.carrier :=
-  ((G.limit I).canon (show (G.system I).ι from s)).comp (η.app s.1.card.pred)
+  ((G.limit I).canon (show (G.system I).ι from s)).comp (η.app s.val.card.pred)
 
 theorem cocone_strong (I : Type u) [LinearOrder I] [Nonempty I] (s : (F.system I).ι) :
     K.Strong (η.cocone I s) :=
@@ -359,14 +362,14 @@ theorem cocone_strong (I : Type u) [LinearOrder I] [Nonempty I] (s : (F.system I
 theorem cocone_compat (I : Type u) [LinearOrder I] [Nonempty I] {s t : (F.system I).ι}
     (h : (F.system I).rel s t) : (η.cocone I t).comp ((F.system I).map h) = η.cocone I s := by
   ext x
-  change (G.limit I).canon t (η.app t.1.card.pred (F.map (placeSucc h s.2 t.2) x)) =
-    (G.limit I).canon s (η.app s.1.card.pred x)
-  have hnat : η.app t.1.card.pred (F.map (placeSucc h s.2 t.2) x) =
-      G.map (placeSucc h s.2 t.2) (η.app s.1.card.pred x) := by
-    exact congrFun (congrArg (⇑) (η.natural (placeSucc h s.2 t.2))) x
+  change (G.limit I).canon t (η.app t.val.card.pred (F.map (placeSucc h s.property t.property) x)) =
+    (G.limit I).canon s (η.app s.val.card.pred x)
+  have hnat : η.app t.val.card.pred (F.map (placeSucc h s.property t.property) x) =
+      G.map (placeSucc h s.property t.property) (η.app s.val.card.pred x) := by
+    exact congrFun (congrArg (⇑) (η.natural (placeSucc h s.property t.property))) x
   rw [hnat]
   exact congrFun (congrArg (⇑) ((G.limit I).compat (i := s) (j := t) h))
-    (η.app s.1.card.pred x)
+    (η.app s.val.card.pred x)
 
 /-- The induced map of EM values `F(I) → G(I)`. -/
 noncomputable def limMap (I : Type u) [LinearOrder I] [Nonempty I] :
@@ -392,7 +395,7 @@ theorem limMap_natural {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty 
   obtain ⟨s, y, rfl⟩ := (F.limit I).joint x
   have h1 := congrFun (congrArg (⇑) (gEmMap_canon (F := F) f s)) y
   have h2 := congrFun (congrArg (⇑) (η.limMap_canon I s)) y
-  have h3 := congrFun (congrArg (⇑) (gEmMap_canon (F := G) f s)) (η.app s.1.card.pred y)
+  have h3 := congrFun (congrArg (⇑) (gEmMap_canon (F := G) f s)) (η.app s.val.card.pred y)
   have h4 := congrFun (congrArg (⇑) (η.limMap_canon J (gSystemImage (F := F) f s)))
     (gSystemComponent (F := F) f s y)
   have hnat := congrFun (congrArg (⇑) (η.natural (indexCast f s))) y

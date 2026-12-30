@@ -1359,7 +1359,7 @@ noncomputable def prfLift {Γ : Set (formula L)} {f : formula L} (n m : ℕ) (H 
     rw [Set.image_image] at h
     apply cast _ h
     congr 1
-    apply Set.image_congr'
+    apply Set.image_congr' rfl
     intro f'
     exact (lift_formula_at2_small f' n 1 (Nat.zero_le m)).symm
   | allE₂ A t _
@@ -1412,7 +1412,7 @@ noncomputable def prfSubstitution {Γ : Set (formula L)} {f : formula L} (t : te
     rw [Set.image_image] at h
     apply cast _ h
     congr 1
-    apply Set.image_congr'
+    apply Set.image_congr' rfl
     intro f'
     exact lift_subst_formula_large f' t
   | allE₂ A s _ ih =>
@@ -2265,7 +2265,7 @@ namespace BoundedPreterm
 preterm. -/
 @[simp, expose]
 protected def fst {n} : ∀ {l}, BoundedPreterm L n l → preterm L l
-  | _, bd_var k => &k.1
+  | _, bd_var k => &k.val
   | _, bd_func f => preterm.func f
   | _, bd_app t s => preterm.app (BoundedPreterm.fst t) (BoundedPreterm.fst s)
 
@@ -2296,7 +2296,7 @@ n. -/
 @[simp, expose]
 protected def cast {n m} (h : n ≤ m) :
     ∀ {l}, BoundedPreterm L n l → BoundedPreterm L m l
-  | _, bd_var k => bd_var ⟨k.1, Nat.lt_of_lt_of_le k.2 h⟩
+  | _, bd_var k => bd_var ⟨k.val, Nat.lt_of_lt_of_le k.isLt h⟩
   | _, bd_func f => bd_func f
   | _, bd_app t s => bd_app (t.cast h) (s.cast h)
 
@@ -2441,7 +2441,7 @@ def boundedTerm.rec1 {n} {C : boundedTerm L (n + 1) → Sort v}
 lemma lift_bounded_term_irrel {n : ℕ} :
     ∀ {l} (t : BoundedPreterm L n l) (n') {m : ℕ} (_h : n ≤ m), (t.fst ↑' n' # m) = t.fst
   | _, bd_var k, n', m, h =>
-    have h' : ¬(m ≤ k.1) := Nat.not_le.mpr (Nat.lt_of_lt_of_le k.2 h)
+    have h' : ¬(m ≤ k.val) := Nat.not_le.mpr (Nat.lt_of_lt_of_le k.isLt h)
     by simp [h']
   | _, bd_func _, _, _, _ => rfl
   | _, bd_app t s, n', m, h => by
@@ -2450,7 +2450,7 @@ lemma lift_bounded_term_irrel {n : ℕ} :
 lemma subst_bounded_term_irrel {n : ℕ} :
     ∀ {l} (t : BoundedPreterm L n l) {n'} (s : term L) (_h : n ≤ n'),
       substTerm t.fst s n' = t.fst
-  | _, bd_var k, n', s, h => by simp [Nat.lt_of_lt_of_le k.2 h]
+  | _, bd_var k, n', s, h => by simp [Nat.lt_of_lt_of_le k.isLt h]
   | _, bd_func _, _, _, _ => rfl
   | _, bd_app t₁ t₂, n', s, h => by
     simp [subst_bounded_term_irrel t₁ s h, subst_bounded_term_irrel t₂ s h]
@@ -2463,7 +2463,7 @@ S n` and extra args `xs : DVec S l`. -/
 @[simp, expose]
 def realizeBoundedTerm {S : Structure L} {n} (v : DVec S n) :
     ∀ {l} (_t : BoundedPreterm L n l) (_xs : DVec S l), S.carrier
-  | _, bd_var k, _ => v.nth k.1 k.2
+  | _, bd_var k, _ => v.nth k.val k.isLt
   | _, bd_func f, xs => S.funMap f xs
   | _, bd_app t₁ t₂, xs =>
     realizeBoundedTerm v t₁ (DVec.cons (realizeBoundedTerm v t₂ DVec.nil) xs)
@@ -2486,7 +2486,7 @@ lemma realize_bounded_term_eq {S : Structure L} {n} {v₁ : DVec S n} {v₂ : �
     (hv : ∀ k (hk : k < n), v₁.nth k hk = v₂ k) :
     ∀ {l} (t : BoundedPreterm L n l) (xs : DVec S l),
       realizeBoundedTerm v₁ t xs = realizeTerm v₂ t.fst xs
-  | _, bd_var k, _ => hv k.1 k.2
+  | _, bd_var k, _ => hv k.val k.isLt
   | _, bd_func f, xs => rfl
   | _, bd_app t₁ t₂, xs =>
     by
@@ -2503,10 +2503,10 @@ lemma realize_bounded_term_irrel' {S : Structure L} {n n'} {v₁ : DVec S n}
     | bd_var k' =>
       simp only [BoundedPreterm.fst, preterm.var.injEq] at ht
       simp only [realizeBoundedTerm]
-      have hk : k.1 = k'.1 := ht
+      have hk : k.val = k'.val := ht
       calc
-        v₁.nth k.1 k.2 = v₂.nth k.1 (hk ▸ k'.2) := h k.1 k.2 (hk ▸ k'.2)
-        _ = v₂.nth k'.1 k'.2 := by congr 1
+        v₁.nth k.val k.isLt = v₂.nth k.val (hk ▸ k'.isLt) := h k.val k.isLt (hk ▸ k'.isLt)
+        _ = v₂.nth k'.val k'.isLt := by congr 1
     | bd_func => simp [BoundedPreterm.fst] at ht
     | bd_app => simp [BoundedPreterm.fst] at ht
   | bd_func f =>
@@ -2558,7 +2558,7 @@ position `m`. -/
 def liftBoundedTermAt {n} :
     ∀ {l} (_t : BoundedPreterm L n l) (n' _m : ℕ), BoundedPreterm L (n + n') l
   | _, bd_var k, n', m =>
-    if m ≤ k.1 then bd_var ⟨k.1 + n', by omega⟩ else bd_var ⟨k.1, by omega⟩
+    if m ≤ k.val then bd_var ⟨k.val + n', by omega⟩ else bd_var ⟨k.val, by omega⟩
   | _, bd_func f, _, _ => bd_func f
   | _, bd_app t₁ t₂, n', m =>
     bd_app (liftBoundedTermAt t₁ n' m) (liftBoundedTermAt t₂ n' m)
@@ -2607,9 +2607,9 @@ def substBoundedTerm {n n'} :
     ∀ {l} (_t : BoundedPreterm L (n + n' + 1) l) (_s : boundedTerm L n'),
       BoundedPreterm L (n + n') l
   | _, bd_var k, s =>
-    if h : k.1 < n then bd_var ⟨k.1, Nat.lt_of_lt_of_le h (Nat.le_add_right n n')⟩
+    if h : k.val < n then bd_var ⟨k.val, Nat.lt_of_lt_of_le h (Nat.le_add_right n n')⟩
     else
-      if h' : n < k.1 then bd_var ⟨k.1 - 1, by omega⟩
+      if h' : n < k.val then bd_var ⟨k.val - 1, by omega⟩
       else (s ↑ᵇ n).cast (Nat.le_of_eq (Nat.add_comm n' n))
   | _, bd_func f, _ => bd_func f
   | _, bd_app t₁ t₂, s => bd_app (substBoundedTerm t₁ s) (substBoundedTerm t₂ s)
@@ -2618,20 +2618,20 @@ def substBoundedTerm {n n'} :
 notation:0 t "[" s " /// " n "]" => @substBoundedTerm _ n _ _ t s
 
 lemma subst_bounded_term_var_lt {n n'} (s : boundedTerm L n') (k : Fin (n + n' + 1))
-    (h : k.1 < n) : (substBoundedTerm (bd_var k) s).fst = &k.1 := by
+    (h : k.val < n) : (substBoundedTerm (bd_var k) s).fst = &k.val := by
   simp [substBoundedTerm, h]
 
 lemma subst_bounded_term_var_gt {n n'} (s : boundedTerm L n') (k : Fin (n + n' + 1))
-    (h : n < k.1) : (substBoundedTerm (bd_var k) s).fst = &(k.1 - 1) :=
+    (h : n < k.val) : (substBoundedTerm (bd_var k) s).fst = &(k.val - 1) :=
   by
-  have h' : ¬(k.1 < n) := Nat.not_lt.mpr (Nat.le_of_lt h)
+  have h' : ¬(k.val < n) := Nat.not_lt.mpr (Nat.le_of_lt h)
   simp [substBoundedTerm, h', h]
 
 lemma subst_bounded_term_var_eq {n n'} (s : boundedTerm L n') (k : Fin (n + n' + 1))
-    (h : k.1 = n) : (substBoundedTerm (bd_var k) s).fst = s.fst ↑' n # 0 :=
+    (h : k.val = n) : (substBoundedTerm (bd_var k) s).fst = s.fst ↑' n # 0 :=
   by
-  have h₂ : ¬(k.1 < n) := by omega
-  have h₃ : ¬(n < k.1) := by omega
+  have h₂ : ¬(k.val < n) := by omega
+  have h₃ : ¬(n < k.val) := by omega
   simp only [substBoundedTerm, h₂, h₃, dite_false, BoundedPreterm.cast_fst,
     liftBoundedTerm, lift_bounded_term_fst s n 0]
 
@@ -2647,10 +2647,10 @@ lemma subst_bounded_term_fst {n n'} :
     ∀ {l} (t : BoundedPreterm L (n + n' + 1) l) (s : boundedTerm L n'),
       (substBoundedTerm t s).fst = substTerm t.fst s.fst n
   | _, bd_var k, s => by
-    rcases Nat.lt_trichotomy k.1 n with h | h | h
+    rcases Nat.lt_trichotomy k.val n with h | h | h
     · simp [h, substBoundedTerm]
-    · simp only [substBoundedTerm, show ¬(k.1 < n) from by omega,
-        show ¬(n < k.1) from by omega, dite_false, BoundedPreterm.cast_fst,
+    · simp only [substBoundedTerm, show ¬(k.val < n) from by omega,
+        show ¬(n < k.val) from by omega, dite_false, BoundedPreterm.cast_fst,
         liftBoundedTerm, lift_bounded_term_fst s n 0]
       simp [h]
     · simp [substBoundedTerm, h, Nat.not_lt.mpr (Nat.le_of_lt h), ]
@@ -2689,17 +2689,17 @@ theorem substmax_eq_subst0_term {l} (t : BoundedPreterm L 1 l) (s : closedTerm L
   simp only [substmaxBoundedTerm, subst0BoundedTerm, BoundedPreterm.cast_eq_fst,
     subst_bounded_term_fst, BoundedPreterm.cast_eq_fst]
 
-theorem substmax_var_lt {n} (k : Fin (n + 1)) (s : closedTerm L) (h : k.1 < n) :
-    substmaxBoundedTerm (bd_var k : BoundedPreterm L (n + 1) 0) s = bd_var ⟨k.1, h⟩ :=
+theorem substmax_var_lt {n} (k : Fin (n + 1)) (s : closedTerm L) (h : k.val < n) :
+    substmaxBoundedTerm (bd_var k : BoundedPreterm L (n + 1) 0) s = bd_var ⟨k.val, h⟩ :=
   by apply BoundedPreterm.eq; simp [substmaxBoundedTerm, substBoundedTerm, h]
 
-theorem substmax_var_eq {n} (k : Fin (n + 1)) (s : closedTerm L) (h : k.1 = n) :
+theorem substmax_var_eq {n} (k : Fin (n + 1)) (s : closedTerm L) (h : k.val = n) :
     substmaxBoundedTerm (bd_var k : BoundedPreterm L (n + 1) 0) s = s.cast0 n :=
   by
   apply BoundedPreterm.eq
   simp only [substmaxBoundedTerm, closedPreterm.cast0, BoundedPreterm.cast_fst]
-  simp only [substBoundedTerm, show ¬(k.1 < n) from by omega,
-    show ¬(n < k.1) from by omega, dite_false, BoundedPreterm.cast_fst,
+  simp only [substBoundedTerm, show ¬(k.val < n) from by omega,
+    show ¬(n < k.val) from by omega, dite_false, BoundedPreterm.cast_fst,
     liftBoundedTerm, lift_bounded_term_fst s n 0, BoundedPreterm.cast_fst]
     -- Goal: s.fst ↑' n # 0 = s.fst
       -- s : closed_term L = bounded_preterm L 0 0, so bound is 0 ≤ 0
@@ -3775,7 +3775,7 @@ def SentTheory.fst (T : SentTheory L) : Set (formula L) :=
 lemma SentTheory.lift_irrel (T : SentTheory L) : (liftFormula1 '' T.fst) = T.fst :=
   by
   rw [Set.image_image]
-  apply Set.image_congr'
+  apply Set.image_congr' rfl
   exact lift_sentence_irrel
 
 /-- Derivability for sentence theories: T.fst ⊢ f.fst -/

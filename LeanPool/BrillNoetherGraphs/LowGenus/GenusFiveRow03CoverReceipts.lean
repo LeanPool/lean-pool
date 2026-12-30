@@ -23,7 +23,7 @@ open Utilities
 
 /-- Farkas receipt entries 0 through 127 for the row-03 cover: sparse rational combinations of
 active inequalities used to certify cell inclusion or exclude a branch. -/
-def farkasReceipts0 : List Certificate.AffineCover.FarkasData :=
+def farkasReceipts0Part0 : List Certificate.AffineCover.FarkasData :=
   [
     { terms :=
         [{ row := 0, weight := 1 }, { row := 16, weight := 1 }] },
@@ -88,7 +88,10 @@ def farkasReceipts0 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 19, weight := 1 }, { row := 21, weight := 1 }] },
     { terms :=
-        [{ row := 8, weight := 1 }, { row := 11, weight := 1 }, { row := 21, weight := 1 }] },
+        [{ row := 8, weight := 1 }, { row := 11, weight := 1 }, { row := 21, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts0Part1 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 16, weight := 1 }, { row := 21, weight := 1 }] },
     { terms :=
@@ -152,7 +155,10 @@ def farkasReceipts0 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 1, weight := 1 }, { row := 23, weight := 1 }] },
     { terms :=
-        [{ row := 2, weight := 1 }, { row := 23, weight := 1 }] },
+        [{ row := 2, weight := 1 }, { row := 23, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts0Part2 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 3, weight := 1 }, { row := 23, weight := 1 }] },
     { terms :=
@@ -216,7 +222,10 @@ def farkasReceipts0 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 21, weight := 1 }, { row := 24, weight := 1 }] },
     { terms :=
-        [{ row := 20, weight := 1 }, { row := 24, weight := 1 }] },
+        [{ row := 20, weight := 1 }, { row := 24, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts0Part3 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 19, weight := 1 }, { row := 24, weight := 1 }] },
     { terms :=
@@ -281,11 +290,19 @@ def farkasReceipts0 : List Certificate.AffineCover.FarkasData :=
         [{ row := 16, weight := 1 }, { row := 25, weight := 1 }] },
     { terms :=
         [{ row := 0, weight := 1 }, { row := 26, weight := 1 }] }
-  ]
+    ]
+
+/-- Farkas receipt data. -/
+def farkasReceipts0 : List Certificate.AffineCover.FarkasData :=
+  farkasReceipts0Part0 ++
+  farkasReceipts0Part1 ++
+  farkasReceipts0Part2 ++
+  farkasReceipts0Part3
+
 
 /-- Farkas receipt entries 128 through 255 for the row-03 cover: sparse rational combinations of
 active inequalities used to certify cell inclusion or exclude a branch. -/
-def farkasReceipts1 : List Certificate.AffineCover.FarkasData :=
+def farkasReceipts1Part0 : List Certificate.AffineCover.FarkasData :=
   [
     { terms :=
         [{ row := 1, weight := 1 }, { row := 26, weight := 1 }] },
@@ -352,7 +369,10 @@ def farkasReceipts1 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 2, weight := 1 }, { row := 27, weight := 1 }] },
     { terms :=
-        [{ row := 3, weight := 1 }, { row := 27, weight := 1 }] },
+        [{ row := 3, weight := 1 }, { row := 27, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts1Part1 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 4, weight := 1 }, { row := 27, weight := 1 }] },
     { terms :=
@@ -418,7 +438,10 @@ def farkasReceipts1 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 17, weight := 1 }, { row := 23, weight := 1 }] },
     { terms :=
-        [{ row := 5, weight := 1 }, { row := 11, weight := 1 }, { row := 23, weight := 1 }] },
+        [{ row := 5, weight := 1 }, { row := 11, weight := 1 }, { row := 23, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts1Part2 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 17, weight := 1 }, { row := 22, weight := 1 }, { row := 23, weight := 1 }] },
     { terms :=
@@ -486,7 +509,10 @@ def farkasReceipts1 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 3, weight := 1 }, { row := 14, weight := 1 }, { row := 17, weight := 1 },
           { row := 18, weight := 1 }, { row := 19, weight := 1 }, { row := 20, weight := 1 },
-          { row := 22, weight := 1 }] },
+          { row := 22, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts1Part3 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 18, weight := 1 }, { row := 20, weight := 1 }, { row := 23, weight := 1 }] },
     { terms :=
@@ -551,11 +577,19 @@ def farkasReceipts1 : List Certificate.AffineCover.FarkasData :=
         [{ row := 26, weight := 1 }, { row := 29, weight := 1 }] },
     { terms :=
         [{ row := 12, weight := 1 }, { row := 29, weight := 1 }] }
-  ]
+    ]
+
+/-- Farkas receipt data. -/
+def farkasReceipts1 : List Certificate.AffineCover.FarkasData :=
+  farkasReceipts1Part0 ++
+  farkasReceipts1Part1 ++
+  farkasReceipts1Part2 ++
+  farkasReceipts1Part3
+
 
 /-- Farkas receipt entries 256 through 383 for the row-03 cover: sparse rational combinations of
 active inequalities used to certify cell inclusion or exclude a branch. -/
-def farkasReceipts2 : List Certificate.AffineCover.FarkasData :=
+def farkasReceipts2Part0 : List Certificate.AffineCover.FarkasData :=
   [
     { terms :=
         [{ row := 25, weight := 1 }, { row := 29, weight := 1 }] },
@@ -622,7 +656,10 @@ def farkasReceipts2 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 3, weight := 1 }, { row := 30, weight := 1 }] },
     { terms :=
-        [{ row := 4, weight := 1 }, { row := 30, weight := 1 }] },
+        [{ row := 4, weight := 1 }, { row := 30, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts2Part1 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 5, weight := 1 }, { row := 30, weight := 1 }] },
     { terms :=
@@ -691,7 +728,10 @@ def farkasReceipts2 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 16, weight := 1 }, { row := 19, weight := 1 }, { row := 24, weight := 1 }] },
     { terms :=
-        [{ row := 0, weight := 1 }, { row := 8, weight := 1 }, { row := 26, weight := 1 }] },
+        [{ row := 0, weight := 1 }, { row := 8, weight := 1 }, { row := 26, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts2Part2 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 0, weight := 1 }, { row := 5, weight := 1 }, { row := 8, weight := 1 },
           { row := 26, weight := 1 }] },
@@ -762,7 +802,10 @@ def farkasReceipts2 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 14, weight := 1 }, { row := 15, weight := 1 }, { row := 22, weight := 1 }] },
     { terms :=
-        [{ row := 17, weight := 1 }, { row := 20, weight := 1 }, { row := 21, weight := 1 }] },
+        [{ row := 17, weight := 1 }, { row := 20, weight := 1 }, { row := 21, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts2Part3 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 16, weight := 1 }, { row := 19, weight := 1 }, { row := 23, weight := 1 }] },
     { terms :=
@@ -834,11 +877,19 @@ def farkasReceipts2 : List Certificate.AffineCover.FarkasData :=
         [{ row := 19, weight := 1 }, { row := 20, weight := 1 }, { row := 23, weight := 1 }] },
     { terms :=
         [{ row := 17, weight := 1 }, { row := 18, weight := 1 }, { row := 24, weight := 1 }] }
-  ]
+    ]
+
+/-- Farkas receipt data. -/
+def farkasReceipts2 : List Certificate.AffineCover.FarkasData :=
+  farkasReceipts2Part0 ++
+  farkasReceipts2Part1 ++
+  farkasReceipts2Part2 ++
+  farkasReceipts2Part3
+
 
 /-- Farkas receipt entries 384 through 511 for the row-03 cover: sparse rational combinations of
 active inequalities used to certify cell inclusion or exclude a branch. -/
-def farkasReceipts3 : List Certificate.AffineCover.FarkasData :=
+def farkasReceipts3Part0 : List Certificate.AffineCover.FarkasData :=
   [
     { terms :=
         [{ row := 0, weight := 1 }, { row := 18, weight := 1 }] },
@@ -904,7 +955,10 @@ def farkasReceipts3 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 15, weight := 1 }, { row := 27, weight := 1 }] },
     { terms :=
-        [{ row := 18, weight := 1 }, { row := 25, weight := 1 }, { row := 26, weight := 1 }] },
+        [{ row := 18, weight := 1 }, { row := 25, weight := 1 }, { row := 26, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts3Part1 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 21, weight := 1 }, { row := 22, weight := 1 }, { row := 23, weight := 1 }] },
     { terms :=
@@ -973,7 +1027,10 @@ def farkasReceipts3 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 16, weight := 1 }, { row := 19, weight := 1 }] },
     { terms :=
-        [{ row := 15, weight := 1 }, { row := 16, weight := 1 }, { row := 18, weight := 1 }] },
+        [{ row := 15, weight := 1 }, { row := 16, weight := 1 }, { row := 18, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts3Part2 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 5, weight := 1 }, { row := 20, weight := 1 }, { row := 22, weight := 1 }] },
     { terms :=
@@ -1042,7 +1099,10 @@ def farkasReceipts3 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 21, weight := 1 }, { row := 25, weight := 1 }, { row := 26, weight := 1 }] },
     { terms :=
-        [{ row := 23, weight := 1 }, { row := 24, weight := 1 }, { row := 27, weight := 1 }] },
+        [{ row := 23, weight := 1 }, { row := 24, weight := 1 }, { row := 27, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts3Part3 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 18, weight := 1 }, { row := 19, weight := 1 }, { row := 24, weight := 1 }] },
     { terms :=
@@ -1117,11 +1177,19 @@ def farkasReceipts3 : List Certificate.AffineCover.FarkasData :=
         [{ row := 21, weight := 1 }, { row := 24, weight := 1 }, { row := 25, weight := 1 }] },
     { terms :=
         [{ row := 23, weight := 1 }, { row := 24, weight := 1 }, { row := 25, weight := 2 }] }
-  ]
+    ]
+
+/-- Farkas receipt data. -/
+def farkasReceipts3 : List Certificate.AffineCover.FarkasData :=
+  farkasReceipts3Part0 ++
+  farkasReceipts3Part1 ++
+  farkasReceipts3Part2 ++
+  farkasReceipts3Part3
+
 
 /-- Farkas receipt entries 512 through 639 for the row-03 cover: sparse rational combinations of
 active inequalities used to certify cell inclusion or exclude a branch. -/
-def farkasReceipts4 : List Certificate.AffineCover.FarkasData :=
+def farkasReceipts4Part0 : List Certificate.AffineCover.FarkasData :=
   [
     { terms :=
         [{ row := 5, weight := 1 }, { row := 22, weight := 1 }, { row := 25, weight := 1 }] },
@@ -1197,7 +1265,10 @@ def farkasReceipts4 : List Certificate.AffineCover.FarkasData :=
         [{ row := 5, weight := 1 }, { row := 21, weight := 1 }, { row := 22, weight := 1 },
           { row := 23, weight := 1 }] },
     { terms :=
-        [{ row := 5, weight := 1 }, { row := 11, weight := 1 }, { row := 18, weight := 1 }] },
+        [{ row := 5, weight := 1 }, { row := 11, weight := 1 }, { row := 18, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts4Part1 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 8, weight := 1 }, { row := 11, weight := 1 }, { row := 18, weight := 1 }] },
     { terms :=
@@ -1261,7 +1332,10 @@ def farkasReceipts4 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 15, weight := 1 }, { row := 16, weight := 1 }, { row := 20, weight := 1 }] },
     { terms :=
-        [{ row := 14, weight := 1 }, { row := 25, weight := 1 }] },
+        [{ row := 14, weight := 1 }, { row := 25, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts4Part2 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 14, weight := 1 }, { row := 26, weight := 1 }] },
     { terms :=
@@ -1330,7 +1404,10 @@ def farkasReceipts4 : List Certificate.AffineCover.FarkasData :=
         [{ row := 11, weight := 1 }, { row := 17, weight := 1 }, { row := 20, weight := 1 },
           { row := 26, weight := 2 }] },
     { terms :=
-        [{ row := 14, weight := 1 }, { row := 20, weight := 1 }, { row := 25, weight := 1 }] },
+        [{ row := 14, weight := 1 }, { row := 20, weight := 1 }, { row := 25, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts4Part3 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 7, weight := 1 }, { row := 13, weight := 1 }, { row := 14, weight := 1 },
           { row := 20, weight := 1 }, { row := 21, weight := 1 }] },
@@ -1403,11 +1480,19 @@ def farkasReceipts4 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 7, weight := 1 }, { row := 13, weight := 1 }, { row := 18, weight := 1 },
           { row := 19, weight := 1 }, { row := 22, weight := 1 }] }
-  ]
+    ]
+
+/-- Farkas receipt data. -/
+def farkasReceipts4 : List Certificate.AffineCover.FarkasData :=
+  farkasReceipts4Part0 ++
+  farkasReceipts4Part1 ++
+  farkasReceipts4Part2 ++
+  farkasReceipts4Part3
+
 
 /-- Farkas receipt entries 640 through 767 for the row-03 cover: sparse rational combinations of
 active inequalities used to certify cell inclusion or exclude a branch. -/
-def farkasReceipts5 : List Certificate.AffineCover.FarkasData :=
+def farkasReceipts5Part0 : List Certificate.AffineCover.FarkasData :=
   [
     { terms :=
         [{ row := 18, weight := 1 }, { row := 19, weight := 1 }, { row := 26, weight := 1 }] },
@@ -1479,7 +1564,10 @@ def farkasReceipts5 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 3, weight := 1 }, { row := 6, weight := 1 }, { row := 22, weight := 1 }] },
     { terms :=
-        [{ row := 6, weight := 1 }, { row := 11, weight := 1 }, { row := 22, weight := 1 }] },
+        [{ row := 6, weight := 1 }, { row := 11, weight := 1 }, { row := 22, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts5Part1 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 13, weight := 1 }, { row := 22, weight := 1 }] },
     { terms :=
@@ -1547,7 +1635,10 @@ def farkasReceipts5 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 3, weight := 1 }, { row := 6, weight := 1 }, { row := 25, weight := 1 }] },
     { terms :=
-        [{ row := 11, weight := 1 }, { row := 13, weight := 1 }, { row := 26, weight := 1 }] },
+        [{ row := 11, weight := 1 }, { row := 13, weight := 1 }, { row := 26, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts5Part2 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 3, weight := 1 }, { row := 6, weight := 1 }, { row := 26, weight := 1 }] },
     { terms :=
@@ -1621,7 +1712,10 @@ def farkasReceipts5 : List Certificate.AffineCover.FarkasData :=
     { terms :=
         [{ row := 7, weight := 1 }, { row := 12, weight := 1 }, { row := 18, weight := 1 }] },
     { terms :=
-        [{ row := 7, weight := 1 }, { row := 12, weight := 1 }, { row := 19, weight := 1 }] },
+        [{ row := 7, weight := 1 }, { row := 12, weight := 1 }, { row := 19, weight := 1 }] },  ]
+/-- Farkas receipt data. -/
+def farkasReceipts5Part3 : List Certificate.AffineCover.FarkasData :=
+  [
     { terms :=
         [{ row := 13, weight := 1 }, { row := 17, weight := 1 }, { row := 21, weight := 1 }] },
     { terms :=
@@ -1694,7 +1788,15 @@ def farkasReceipts5 : List Certificate.AffineCover.FarkasData :=
           { row := 25, weight := 1 }] },
     { terms :=
         [{ row := 2, weight := 1 }, { row := 7, weight := 1 }, { row := 25, weight := 1 }] }
-  ]
+    ]
+
+/-- Farkas receipt data. -/
+def farkasReceipts5 : List Certificate.AffineCover.FarkasData :=
+  farkasReceipts5Part0 ++
+  farkasReceipts5Part1 ++
+  farkasReceipts5Part2 ++
+  farkasReceipts5Part3
+
 
 /-- Farkas receipt entries 768 through 795 for the row-03 cover: sparse rational combinations of
 active inequalities used to certify cell inclusion or exclude a branch. -/

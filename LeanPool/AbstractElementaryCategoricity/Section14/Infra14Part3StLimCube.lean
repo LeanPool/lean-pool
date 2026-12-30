@@ -94,8 +94,7 @@ theorem infra_14_3_st_lim_cube (K : AbstractElementaryClass.{u}) [CategoricalUnb
     simp only [Language.Embedding.comp_apply] at hc
     exact Set.mem_iUnion.2 ⟨i, _, hc⟩
   have hcopyX : ∀ t a, PX.copy t a ∈ Set.range (gX t) := by
-    intro t a
-    rw [hrgX t]
+    intro t a; rw [hrgX t]
     exact Set.mem_iUnion.2 ⟨i0, (S i0).PUX.copy t a, DFunLike.congr_fun ((S i0).ptX t) a⟩
   have hsuppX : ∀ t (y : (UX t).carrier), gX t y ∈ X.inP t →
       InClosure (X.indep t)
@@ -150,8 +149,7 @@ theorem infra_14_3_st_lim_cube (K : AbstractElementaryClass.{u}) [CategoricalUnb
     simp only [Language.Embedding.comp_apply] at hc
     exact Set.mem_iUnion.2 ⟨i, _, hc⟩
   have hcopyY : ∀ t a, PY.copy t a ∈ Set.range (gY t) := by
-    intro t a
-    rw [hrgY t]
+    intro t a; rw [hrgY t]
     exact Set.mem_iUnion.2 ⟨i0, (S i0).PUY.copy t a, DFunLike.congr_fun ((S i0).ptY t) a⟩
   have hsuppY : ∀ t (y : (UY t).carrier), gY t y ∈ Y.inP t →
       InClosure (Y.indep t)

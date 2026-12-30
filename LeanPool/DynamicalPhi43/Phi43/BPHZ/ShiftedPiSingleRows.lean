@@ -61,37 +61,37 @@ theorem shiftedPi_single_of_indep (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 
 theorem shiftedPi_single_noise (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg) (B : ℝ) :
     PiShiftSingleBound.{u} N ρ κ κbar q .noise B C1 :=
   shiftedPi_single_of_indep A (by simp) (by simp) (by simp only [homogeneity, gamma]; linarith
-    [κ.2.1])
+    [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_noise x hf y) B
 
 theorem shiftedPi_single_psi (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg) (B : ℝ) :
     PiShiftSingleBound.{u} N ρ κ κbar q .psi B C1 :=
   shiftedPi_single_of_indep A (by simp) (by simp) (by simp only [homogeneity, gamma]; linarith
-    [κ.2.1])
+    [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_psi x hf y) B
 
 theorem shiftedPi_single_psiX (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg) (k : Fin 3)
     (B : ℝ) : PiShiftSingleBound.{u} N ρ κ κbar q (.psiX k) B C1 :=
   shiftedPi_single_of_indep A (by simp) (by simp) (by simp only [homogeneity, gamma]; linarith
-    [κ.2.1])
+    [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_psiX x hf k y) B
 
 theorem shiftedPi_single_iPsiSq (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg) (B : ℝ) :
     PiShiftSingleBound.{u} N ρ κ κbar q .iPsiSq B C1 :=
   shiftedPi_single_of_indep A (by simp) (by simp) (by simp only [homogeneity, gamma]; linarith
-    [κ.2.1])
+    [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_iPsiSq x hf y) B
 
 theorem shiftedPi_single_iPsiPsi (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg) (B : ℝ) :
     PiShiftSingleBound.{u} N ρ κ κbar q .iPsiPsi B C1 :=
   shiftedPi_single_of_indep A (by simp) (by simp) (by simp only [homogeneity, gamma]; linarith
-    [κ.2.1])
+    [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_iPsiPsi x hf y) B
 
 theorem shiftedPi_single_iPsiSqPsi (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg) (B : ℝ) :
     PiShiftSingleBound.{u} N ρ κ κbar q .iPsiSqPsi B C1 :=
   shiftedPi_single_of_indep A (by simp) (by simp) (by simp only [homogeneity, gamma]; linarith
-    [κ.2.1])
+    [κ.property.1])
     (fun hf _ _ x y => shiftedPi_shift_iPsiSqPsi x hf y) B
 
 end RegularityStructures.Phi43

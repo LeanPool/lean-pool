@@ -15,6 +15,7 @@ public import LeanPool.HardyH6Shift.Core
 public import LeanPool.HardyH6Shift.HarmonicSOS
 public import LeanPool.HardyH6Shift.Upper
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
@@ -101,8 +102,8 @@ lemma evalPolyListQ_diffContOnCl {a : ℝ} (ha : |a| < 1) (c : List ℚ) :
     exact ⟨differentiableOn_const 0, continuousOn_const⟩
   | cons c0 cs ih =>
     have hw := mobiusAtom_diffContOnCl ha
-    refine ⟨(differentiableOn_const _).add (hw.1.mul ih.1),
-      continuousOn_const.add (hw.2.mul ih.2)⟩
+    refine ⟨(differentiableOn_const _).add (hw.differentiableOn.mul ih.differentiableOn),
+      continuousOn_const.add (hw.continuousOn.mul ih.continuousOn)⟩
 
 lemma evalPolyListQ_polyAddQ (p q : List ℚ) (w : ℂ) :
     evalPolyListQ (polyAddQ p q) w = evalPolyListQ p w + evalPolyListQ q w := by
@@ -175,11 +176,12 @@ theorem circleAverage_mobiusPoly_norm_sq_eq_poissonQuadFormQ
     have hw_dc := mobiusAtom_diffContOnCl ha
     have hqs_dc := evalPolyListQ_diffContOnCl ha qs
     have hprod_dc : DiffContOnCl ℂ (fun z => mobiusAtom (a : ℝ) z * mobiusPoly (a : ℝ) qs z)
-        (Metric.ball 0 1) := ⟨hw_dc.1.mul hqs_dc.1, hw_dc.2.mul hqs_dc.2⟩
+        (Metric.ball 0 1) := ⟨hw_dc.differentiableOn.mul hqs_dc.differentiableOn,
+          hw_dc.continuousOn.mul hqs_dc.continuousOn⟩
     have hw_cont : ContinuousOn (mobiusAtom (a : ℝ)) (Metric.sphere 0 1) :=
-      hw_dc.2.mono (sphere_subset_closedBall.trans_eq (closure_ball 0 one_ne_zero).symm)
+      hw_dc.continuousOn.mono (sphere_subset_closedBall.trans_eq (closure_ball 0 one_ne_zero).symm)
     have hqs_cont : ContinuousOn (mobiusPoly (a : ℝ) qs) (Metric.sphere 0 1) :=
-      hqs_dc.2.mono (sphere_subset_closedBall.trans_eq (closure_ball 0 one_ne_zero).symm)
+      hqs_dc.continuousOn.mono (sphere_subset_closedBall.trans_eq (closure_ball 0 one_ne_zero).symm)
     -- On |z| = 1, ‖q0 + w_a(z) * Q(w_a(z))‖^2 = q0^2 + 2 * q0 * Re(w_a(z) * Q(w_a(z))) +
     -- ‖Q(w_a(z))‖^2
     have hcongr : Set.EqOn
@@ -445,7 +447,7 @@ lemma circleAverage_mobiusAtom_sub_real_pow_four (a c : ℝ) (ha : |a| < 1) :
       1 + 4 * c ^ 2 + c ^ 4 - 4 * a * c * (1 + c ^ 2) + 2 * a ^ 2 * c ^ 2 := by
   have hw_dc := mobiusAtom_diffContOnCl ha
   have hw_cont : ContinuousOn (mobiusAtom a) (Metric.sphere 0 1) :=
-    hw_dc.2.mono (sphere_subset_closedBall.trans_eq (closure_ball 0 one_ne_zero).symm)
+    hw_dc.continuousOn.mono (sphere_subset_closedBall.trans_eq (closure_ball 0 one_ne_zero).symm)
   -- On |z| = 1, |w_a(z)| = 1, so |w_a(z) - c|^4 = (1 + c^2 - 2 c Re(w_a(z)))^2
   -- = 1 + 4 c^2 + c^4 - 4 c (1 + c^2) Re(w_a(z)) + 2 c^2 Re(w_a(z)^2)
   have hcongr : Set.EqOn (fun z => ‖mobiusAtom a z - (c : ℂ)‖ ^ 4)
@@ -497,7 +499,7 @@ lemma circleAverage_mobiusAtom_sub_real_pow_four (a c : ℝ) (ha : |a| < 1) :
       2).re := rfl
     rw [hcomp] at hcomm
     have hw2_dc : DiffContOnCl ℂ (fun z => mobiusAtom a z ^ 2) (Metric.ball 0 1) :=
-      ⟨hw_dc.1.pow 2, hw_dc.2.pow 2⟩
+      ⟨hw_dc.differentiableOn.pow 2, hw_dc.continuousOn.pow 2⟩
     have havg : Real.circleAverage (fun z => mobiusAtom a z ^ 2) 0 1 = mobiusAtom a 0 ^ 2 := by
       exact (by simpa only [abs_one] using hw2_dc :
         DiffContOnCl ℂ (fun z => mobiusAtom a z ^ 2) (Metric.ball 0 |(1 : ℝ)|)).circleAverage
@@ -552,9 +554,11 @@ theorem h4_backwardShift_golden_ratio_sharp :
     nlinarith [Real.sqrt_nonneg (φ / 2), Real.sqrt_nonneg (2 * φ)]
   have hw_dc := mobiusAtom_diffContOnCl ha_lt1
   have hf_dc : DiffContOnCl ℂ f (Metric.ball 0 1) :=
-    ⟨hw_dc.1.sub (differentiableOn_const _), hw_dc.2.sub continuousOn_const⟩
+    ⟨hw_dc.differentiableOn.sub (differentiableOn_const _),
+      hw_dc.continuousOn.sub continuousOn_const⟩
   have hsub_dc : DiffContOnCl ℂ (fun z => mobiusAtom a z - (a : ℂ)) (Metric.ball 0 1) :=
-    ⟨hw_dc.1.sub (differentiableOn_const _), hw_dc.2.sub continuousOn_const⟩
+    ⟨hw_dc.differentiableOn.sub (differentiableOn_const _),
+      hw_dc.continuousOn.sub continuousOn_const⟩
   have hf_h4 := hardyNormPow_even_eq_circleMeanPow_one 2 hf_dc
   have hsub_h4 := hardyNormPow_even_eq_circleMeanPow_one 2 hsub_dc
   have hB := memHardyP_and_hardyNormPow_backwardShift_eq (m := 2) (by omega) hf_h4.1

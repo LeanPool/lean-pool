@@ -114,7 +114,7 @@ theorem quantumRelativeEntropy_mapL_partialTrace_eq
       LinearMap.trace ℂ F ((cfc Real.log ρF).toLinearMap ∘ₗ ρF.toLinearMap) := by
     rw [TensorProduct.toLinearMap_mapL, ContinuousLinearMap.toLinearMap_one, Module.End.one_eq_id,
       LinearMap.trace_tensorMap_id_comp_eq_trace_comp_partialTraceLeft bE, hρF]
-  rw [hρ.quantumRelativeEntropy_eq_neg_vonNeumannEntropy_sub, hlog]
+  erw [hρ.quantumRelativeEntropy_eq_neg_vonNeumannEntropy_sub, hlog]
   rw [ContinuousLinearMap.toLinearMap_add, LinearMap.add_comp, map_add, ht1, ht2]
   rw [map_add, hρEd.re_trace_cfc_log_self_eq_neg_vonNeumannEntropy,
     hρFd.re_trace_cfc_log_self_eq_neg_vonNeumannEntropy]
@@ -210,14 +210,17 @@ theorem vonNeumannEntropy_add_partialTrace_le
       LinearMap.partialTraceRight_assoc_conj_map, hρB, ← TensorProduct.toLinearMap_mapL,
       ContinuousLinearMap.toLinearMap_toContinuousLinearMap]
   -- Invariance of the relative entropy under the associator.
+  have : ContinuousFunctionalCalculus ℝ (E ⊗[ℂ] F ⊗[ℂ] G →L[ℂ] E ⊗[ℂ] F ⊗[ℂ] G)
+      IsSelfAdjoint := TensorProduct.instContinuousFunctionalCalculus_isSelfAdjoint
+        (E := E ⊗[ℂ] F) (F := G)
   have hinv : ((TensorProduct.assocIsometry ℂ E F G).symm.conjStarAlgEquiv ρ).quantumRelativeEntropy
         ((TensorProduct.assocIsometry ℂ E F G).symm.conjStarAlgEquiv (TensorProduct.mapL ρA ρBC)) =
       ρ.quantumRelativeEntropy (TensorProduct.mapL ρA ρBC) :=
     quantumRelativeEntropy_conjStarAlgEquiv_of_isStrictlyPositive _ hρs hσs
   -- Monotonicity of the relative entropy under tracing out `G`, rewritten to the SSA form.
   have hmono := quantumRelativeEntropy_partialTraceRight_le bG hρ''d hσ''d hρ''s hσ''s
-  simp only [e1, e2, hinv] at hmono
-  rw [hBi, hBii] at hmono
+  rw [e1, e2] at hmono
+  erw [hinv, hBi, hBii] at hmono
   linarith
 
 end ContinuousLinearMap

@@ -25,7 +25,7 @@ theorem eq14_compact_interval_measure_eq_of_power_moments (B : ℝ)
   let K := Icc (0 : ℝ) B
   have hK : IsCompact K := isCompact_Icc
   have hCoe : MeasurableEmbedding (Subtype.val : K → ℝ) :=
-    MeasurableEmbedding.subtype_coe hK.measurableSet
+    MeasurableEmbedding.subtypeVal hK.measurableSet
   have hPreimage : (Subtype.val : K → ℝ) ⁻¹' Kᶜ = ∅ := by
     rw [preimage_compl, Subtype.coe_preimage_self, compl_univ]
   have hSupport (ξ : Measure K) : (ξ.map (Subtype.val : K → ℝ)) Kᶜ = 0 := by

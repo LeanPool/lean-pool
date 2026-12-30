@@ -35,24 +35,24 @@ variable {m : ℝ} (hm : 0 < m)
 theorem sourceHilbert_test_inner_covariance
     {U : Set (EuclideanSpace ℝ (Fin 3))} (u v : SourceTestSpace hm U) :
     inner ℝ (u : SourceHilbert hm U) (v : SourceHilbert hm U) =
-      timeZeroFourierCovariance m u.1 v.1 := by
-  have hreal : inner ℝ (timeZeroL2 hm u.1) (timeZeroL2 hm v.1) =
-      (inner ℂ (timeZeroL2 hm u.1) (timeZeroL2 hm v.1)).re := by
+      timeZeroFourierCovariance m u.val v.val := by
+  have hreal : inner ℝ (timeZeroL2 hm u.val) (timeZeroL2 hm v.val) =
+      (inner ℂ (timeZeroL2 hm u.val) (timeZeroL2 hm v.val)).re := by
     rw [MeasureTheory.L2.inner_def, MeasureTheory.L2.inner_def]
     calc
-      _ = ∫ p, RCLike.re (inner ℂ ((timeZeroL2 hm u.1) p) ((timeZeroL2 hm v.1) p))
+      _ = ∫ p, RCLike.re (inner ℂ ((timeZeroL2 hm u.val) p) ((timeZeroL2 hm v.val) p))
           ∂oneParticleMeasure m := by
         apply MeasureTheory.integral_congr_ae
         exact Filter.Eventually.of_forall fun p => by
           simp only [Complex.inner, RCLike.inner_apply]
           rfl
       _ = _ := integral_re
-        (MeasureTheory.L2.integrable_inner (𝕜 := ℂ) (timeZeroL2 hm u.1) (timeZeroL2 hm v.1))
+        (MeasureTheory.L2.integrable_inner (𝕜 := ℂ) (timeZeroL2 hm u.val) (timeZeroL2 hm v.val))
   calc
     _ = inner ℝ (sourceEmbedding hm U (u : SourceHilbert hm U))
         (sourceEmbedding hm U (v : SourceHilbert hm U)) :=
       ((sourceEmbedding hm U).inner_map_map _ _).symm
-    _ = inner ℝ (timeZeroL2 hm u.1) (timeZeroL2 hm v.1) :=
+    _ = inner ℝ (timeZeroL2 hm u.val) (timeZeroL2 hm v.val) :=
       congrArg₂ (inner ℝ) (sourceEmbedding_coe hm U u) (sourceEmbedding_coe hm U v)
     _ = _ := by
       rw [hreal, inner_timeZeroL2_gram]

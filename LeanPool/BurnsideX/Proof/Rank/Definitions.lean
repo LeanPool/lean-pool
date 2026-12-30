@@ -69,7 +69,7 @@ theorem HasLargeRankPower.mono_threshold {m n r : ℕ} {p q : ℚ}
     (hasLargeRankPower_iff n r q x).mp hx
   refine (hasLargeRankPower_iff n r p x).mpr
     ⟨a, ha, hcyc, hrel, k, u, hperiod, hword, ?_⟩
-  exact (mul_le_mul_of_nonneg_right hpq (Nat.cast_nonneg _)).trans_lt hlen
+  exact (mul_le_mul_of_nonneg_right hpq (Nat.cast_nonneg' _)).trans_lt hlen
 
 /-- Definition obligation: the paper's power-freeness modulo a rank. -/
 @[reducible] def IsPowerFreeModulo {m : ℕ} (n r exponent : ℕ) :

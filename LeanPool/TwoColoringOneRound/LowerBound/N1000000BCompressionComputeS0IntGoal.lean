@@ -25,12 +25,12 @@ open Distributed2Coloring.LowerBound.N1000000Z
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 abbrev S0IntGoal (r : Block) (p q : Fin 3) : Prop :=
-  let s : Int := N1000000Z.matGet (S0Num r) p.1 q.1
+  let s : Int := N1000000Z.matGet (S0Num r) p.val q.val
   let g : Nat := Nat.gcd s.natAbs D
   let s' : Int := s / (g : Int)
   let D' : Nat := D / g
-  compBasisIntEntry (r := r) (d := idDirIdx) p q * Int.ofNat ((blockScales[r.1]! : Q).den * D') =
-    (blockScales[r.1]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r)
+  compBasisIntEntry (r := r) (d := idDirIdx) p q * Int.ofNat ((blockScales[r.val]! : Q).den * D') =
+    (blockScales[r.val]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r)
 
 end N1000000BCompressionCompute
 

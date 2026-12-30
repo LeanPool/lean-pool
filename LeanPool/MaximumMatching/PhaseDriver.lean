@@ -47,26 +47,34 @@ end Matching
 namespace DifferencePath
 variable {V : Type} {G : Graph V} {M N : Matching G}
 
+/-- Regard an alternating path of the union graph as an alternating path of the original graph. -/
+def unionAltPath (p : AltPath (M.unionLeft N)) : AltPath M where
+  length := p.length
+  vertex := p.vertex
+  injective := p.injective
+  adjacent := fun i =>
+    have hadj : (M.unionGraph N).Adj (p.vertex ⟨i.val, by omega⟩)
+      (p.vertex ⟨i.val + 1, by omega⟩) := p.adjacent i
+    show G.Adj (p.vertex ⟨i.val, by omega⟩) (p.vertex ⟨i.val + 1, by omega⟩) from
+      hadj.elim M.edge N.edge
+  start_free := show M.Free (p.vertex ⟨0, by omega⟩) from p.start_free
+  alternating := fun i =>
+    show M.mate (p.vertex ⟨i.val, by omega⟩) = some (p.vertex ⟨i.val + 1, by omega⟩) ↔
+      i.val % 2 = 1 from p.alternating i
+
 /-- A union-graph alternating path is a genuine difference path in the original graph. -/
 def ofUnionPath (p : AltPath (M.unionLeft N)) : DifferencePath M N where
-  path := {
-    length := p.length
-    vertex := p.vertex
-    injective := p.injective
-    adjacent := by
-      intro i
-      exact (p.adjacent i).elim M.edge N.edge
-    start_free := p.start_free
-    alternating := p.alternating }
-  other := by
-    intro i hi
+  path := unionAltPath p
+  other := fun i hi =>
     have hib : i.val < p.length := i.isLt
-    have hn : ¬(M.unionLeft N).mate (p.vertex ⟨i.val, by omega⟩) =
-        some (p.vertex ⟨i.val + 1, by omega⟩) := by
-      intro hm
-      have := (p.alternating i).1 hm
+    show N.mate (p.vertex ⟨i.val, by omega⟩) = some (p.vertex ⟨i.val + 1, by omega⟩) from by
+      have hadj : (M.unionGraph N).Adj (p.vertex ⟨i.val, by omega⟩)
+          (p.vertex ⟨i.val + 1, by omega⟩) := p.adjacent i
+      have halt : M.mate (p.vertex ⟨i.val, by omega⟩) = some (p.vertex ⟨i.val + 1, by omega⟩) ↔
+          i.val % 2 = 1 := p.alternating i
+      refine hadj.resolve_left fun hm => ?_
+      have := halt.1 hm
       omega
-    exact (p.adjacent i).elim (fun hm => False.elim (hn hm)) id
 
 end DifferencePath
 
@@ -90,9 +98,10 @@ theorem other_mate_on_path (p : DifferencePath M N) (hp : p.path.Augmenting)
   · have hi : i.val < p.path.length := by have := hp.1; omega
     exact ⟨⟨i.val + 1, by omega⟩, p.other ⟨i.val, hi⟩ he⟩
   · have hi : 0 < i.val := by omega
-    have hm := N.symm (p.other ⟨i.val - 1, by omega⟩ (by change (i.val - 1) % 2 = 0; omega))
+    have hm : N.mate (p.path.vertex ⟨i.val - 1 + 1, by omega⟩) =
+        some (p.path.vertex ⟨i.val - 1, by omega⟩) :=
+      N.symm (p.other ⟨i.val - 1, by omega⟩ (by change (i.val - 1) % 2 = 0; omega))
     have heq : i.val - 1 + 1 = i.val := by omega
-    dsimp only at hm
     simp only [heq] at hm
     exact ⟨⟨i.val - 1, by omega⟩, hm⟩
 
@@ -192,18 +201,17 @@ theorem removal_count_list (p : DifferencePath M N) (hp : p.path.Augmenting) (vs
       simp only [ite_eq_right (fun h => False.elim (hn h)), hj, Option.isSome_some,
         Option.isSome_none, ↓reduceIte]
       by_cases hi0 : i.val = 0
-      · have hvf : p.path.vertex i = p.path.first :=
-          congrArg p.path.vertex (Fin.ext hi0)
-        have hf := p.path.start_free
-        change M.mate p.path.first = none at hf
+      · have hi : i = ⟨0, by omega⟩ := Fin.ext hi0
+        have hvf : p.path.vertex i = p.path.first := by rw [hi]; rfl
+        have hf : M.mate p.path.first = none := p.path.start_free
         have hd := p.path.augmenting_distinct hp
         rw [hvf]
         simp only [hf, Option.isSome_none, Bool.false_eq_true, ↓reduceIte,
           beq_self_eq_true, beq_iff_eq, hd]
         omega
       · by_cases hil : i.val = p.path.length
-        · have hvl : p.path.vertex i = p.path.last :=
-            congrArg p.path.vertex (Fin.ext hil)
+        · have hi : i = ⟨p.path.length, by omega⟩ := Fin.ext hil
+          have hvl : p.path.vertex i = p.path.last := by rw [hi]; rfl
           have hf := hp.2
           change M.mate p.path.last = none at hf
           have hd := (p.path.augmenting_distinct hp).symm
@@ -214,11 +222,11 @@ theorem removal_count_list (p : DifferencePath M N) (hp : p.path.Augmenting) (vs
         · obtain ⟨w, hw⟩ := p.path.internal_matched i hi0 hil
           have hf : p.path.vertex i ≠ p.path.first := by
             intro he
-            have := congrArg Fin.val (p.path.injective _ _ he)
+            have := congrArg Fin.val (p.path.injective i ⟨0, by omega⟩ he)
             exact hi0 this
           have hl : p.path.vertex i ≠ p.path.last := by
             intro he
-            have := congrArg Fin.val (p.path.injective _ _ he)
+            have := congrArg Fin.val (p.path.injective i ⟨p.path.length, by omega⟩ he)
             exact hil this
           simp only [hw, Option.isSome_some, Bool.false_eq_true, ↓reduceIte, beq_iff_eq, hf, hl]
           omega
@@ -229,12 +237,15 @@ theorem removed_path_outside (p : DifferencePath M N) (hp : p.path.Augmenting)
     (q : AltPath (p.withoutLeft hp)) (hq : q.Augmenting)
     (i : Fin (q.length + 1)) : p.Outside (q.vertex i) := by
   by_cases hi : i.val < q.length
-  · exact (q.adjacent ⟨i.val, hi⟩).2.1
+  · have hadj : p.removedGraph.Adj (q.vertex ⟨i.val, by omega⟩)
+        (q.vertex ⟨i.val + 1, by omega⟩) := q.adjacent ⟨i.val, hi⟩
+    exact hadj.2.1
   · have hiend : i.val = q.length := by omega
     have hpos := q.augmenting_pos hq
-    have hadj := (q.adjacent ⟨q.length - 1, by omega⟩).2.2
+    have hadj : p.removedGraph.Adj (q.vertex ⟨q.length - 1, by omega⟩)
+        (q.vertex ⟨q.length - 1 + 1, by omega⟩) := q.adjacent ⟨q.length - 1, by omega⟩
     have he : q.length - 1 + 1 = i.val := by omega
-    simpa only [he] using hadj
+    simpa only [he] using hadj.2.2
 
 /-- Lift an augmenting path from the deleted graph back to the original matching. -/
 def liftPath (p : DifferencePath M N) (hp : p.path.Augmenting)
@@ -242,16 +253,19 @@ def liftPath (p : DifferencePath M N) (hp : p.path.Augmenting)
   length := q.length
   vertex := q.vertex
   injective := q.injective
-  adjacent := fun i => (q.adjacent i).1
-  start_free := by
-    have hfree := q.start_free
-    change (if p.Outside (q.vertex ⟨0, by omega⟩) then M.mate _ else none) = none at hfree
-    simpa only [Matching.Free, ite_eq_left (p.removed_path_outside hp q hq _)] using hfree
-  alternating := by
-    intro i
-    have h := q.alternating i
-    change ((if p.Outside (q.vertex ⟨i.val, by omega⟩) then M.mate _ else none) = _) ↔ _ at h
-    simpa only [ite_eq_left (p.removed_path_outside hp q hq _)] using h
+  adjacent := fun i =>
+    have hadj : p.removedGraph.Adj (q.vertex ⟨i.val, by omega⟩)
+      (q.vertex ⟨i.val + 1, by omega⟩) := q.adjacent i
+    show G.Adj (q.vertex ⟨i.val, by omega⟩) (q.vertex ⟨i.val + 1, by omega⟩) from hadj.1
+  start_free := show M.mate (q.vertex ⟨0, by omega⟩) = none from by
+    have hfree : (p.withoutLeft hp).mate (q.vertex ⟨0, by omega⟩) = none := q.start_free
+    rwa [p.withoutLeft_mate hp, ite_eq_left (p.removed_path_outside hp q hq _)] at hfree
+  alternating := fun i =>
+    show M.mate (q.vertex ⟨i.val, by omega⟩) = some (q.vertex ⟨i.val + 1, by omega⟩) ↔
+        i.val % 2 = 1 from by
+      have h : (p.withoutLeft hp).mate (q.vertex ⟨i.val, by omega⟩) =
+          some (q.vertex ⟨i.val + 1, by omega⟩) ↔ i.val % 2 = 1 := q.alternating i
+      rwa [p.withoutLeft_mate hp, ite_eq_left (p.removed_path_outside hp q hq _)] at h
 
 theorem liftPath_augmenting (p : DifferencePath M N) (hp : p.path.Augmenting)
     (q : AltPath (p.withoutLeft hp)) (hq : q.Augmenting) : (p.liftPath hp q hq).Augmenting := by
@@ -267,13 +281,13 @@ def liftDifference (p : DifferencePath M N) (hp : p.path.Augmenting)
     (q : DifferencePath (p.withoutLeft hp) (p.withoutRight hp))
     (hq : q.path.Augmenting) : DifferencePath M N where
   path := p.liftPath hp q.path hq
-  other := by
-    intro i hi
+  other := fun i hi =>
     have hib : i.val < q.path.length := i.isLt
-    change N.mate (q.path.vertex ⟨i.val, by omega⟩) = some (q.path.vertex ⟨i.val + 1, by omega⟩)
-    have h := q.other i hi
-    change (if p.Outside (q.path.vertex ⟨i.val, by omega⟩) then N.mate _ else none) = _ at h
-    simpa only [ite_eq_left (p.removed_path_outside hp q.path hq _)] using h
+    show N.mate (q.path.vertex ⟨i.val, by omega⟩) =
+        some (q.path.vertex ⟨i.val + 1, by omega⟩) from by
+      have h : (p.withoutRight hp).mate (q.path.vertex ⟨i.val, by omega⟩) =
+          some (q.path.vertex ⟨i.val + 1, by omega⟩) := q.other i hi
+      rwa [p.withoutRight_mate hp, ite_eq_left (p.removed_path_outside hp q.path hq _)] at h
 
 theorem liftDifference_augmenting (p : DifferencePath M N) (hp : p.path.Augmenting)
     (q : DifferencePath (p.withoutLeft hp) (p.withoutRight hp)) (hq : q.path.Augmenting) :
@@ -456,26 +470,31 @@ theorem mates_ne (p : DifferencePath M N) (hp : p.path.Augmenting)
   intro heq
   by_cases he : i.val % 2 = 0
   · have hi : i.val < p.path.length := by have := hp.1; omega
-    have hn := p.other ⟨i.val, hi⟩ he
+    have hn : N.mate (p.path.vertex ⟨i.val, by omega⟩) =
+        some (p.path.vertex ⟨i.val + 1, by omega⟩) := p.other ⟨i.val, hi⟩ he
     have hm : M.mate (p.path.vertex i) = some (p.path.vertex ⟨i.val + 1, by omega⟩) := by
       rw [heq]; exact hn
-    have hodd := (p.path.alternating ⟨i.val, hi⟩).mp hm
-    change i.val % 2 = 1 at hodd
+    have halt : M.mate (p.path.vertex ⟨i.val, by omega⟩) =
+        some (p.path.vertex ⟨i.val + 1, by omega⟩) ↔ i.val % 2 = 1 :=
+      p.path.alternating ⟨i.val, hi⟩
+    have hodd := halt.mp hm
     omega
   · have hi : 0 < i.val := by omega
     have hprev : i.val - 1 < p.path.length := by omega
-    have hn := p.other ⟨i.val - 1, hprev⟩ (by change (i.val - 1) % 2 = 0; omega)
-    have hstep := N.symm hn
+    have hstep : N.mate (p.path.vertex ⟨i.val - 1 + 1, by omega⟩) =
+        some (p.path.vertex ⟨i.val - 1, by omega⟩) :=
+      N.symm (p.other ⟨i.val - 1, hprev⟩ (by change (i.val - 1) % 2 = 0; omega))
     have hidx : i.val - 1 + 1 = i.val := by omega
-    dsimp only at hstep
     simp only [hidx] at hstep
     have hm : M.mate (p.path.vertex i) = some (p.path.vertex ⟨i.val - 1, by omega⟩) := by
       rw [heq]; exact hstep
     have hrev : M.mate (p.path.vertex ⟨i.val - 1, by omega⟩) =
         some (p.path.vertex ⟨i.val - 1 + 1, by omega⟩) := by
       simpa only [hidx] using M.symm hm
-    have hodd := (p.path.alternating ⟨i.val - 1, hprev⟩).mp hrev
-    change (i.val - 1) % 2 = 1 at hodd
+    have halt : M.mate (p.path.vertex ⟨i.val - 1, by omega⟩) =
+        some (p.path.vertex ⟨i.val - 1 + 1, by omega⟩) ↔ (i.val - 1) % 2 = 1 :=
+      p.path.alternating ⟨i.val - 1, hprev⟩
+    have hodd := halt.mp hrev
     omega
 
 end DifferencePath
@@ -486,7 +505,9 @@ variable {V : Type} [DecidableEq V] {G : Graph V}
 /-- All flips leave every vertex outside the supplied family unchanged. -/
 theorem run_mate_off {M : Matching G} (f : AugmentingFamily M) (v : V)
     (hoff : ∀ i j, (f.path i).vertex j ≠ v) : f.run.mate v = M.mate v := by
-  rw [run]
+  have hrun : f.run = if h : f.count = 0 then M else
+      (f.tailAfterFirst (Nat.pos_of_ne_zero h)).run := run.eq_def f
+  rw [hrun]
   split
   · rfl
   · rename_i h
@@ -495,7 +516,7 @@ theorem run_mate_off {M : Matching G} (f : AugmentingFamily M) (v : V)
     · intro i j
       exact hoff ⟨i.val + 1, by change i.val + 1 < f.count; have := i.isLt; change i.val < f.count - 1 at this; omega⟩ j
 termination_by f.count
-decreasing_by dsimp [tailAfterFirst]; omega
+decreasing_by change f.count - 1 < f.count; omega
 
 /-- Transport a path back through a disjoint family of actual flips. -/
 def pullback {M : Matching G} (f : AugmentingFamily M) (q : AltPath f.run)
@@ -503,15 +524,16 @@ def pullback {M : Matching G} (f : AugmentingFamily M) (q : AltPath f.run)
   length := q.length
   vertex := q.vertex
   injective := q.injective
-  adjacent := q.adjacent
-  start_free := by
-    change M.mate (q.vertex ⟨0, by omega⟩) = none
+  adjacent := fun k =>
+    show G.Adj (q.vertex ⟨k.val, by omega⟩) (q.vertex ⟨k.val + 1, by omega⟩) from q.adjacent k
+  start_free := show M.mate (q.vertex ⟨0, by omega⟩) = none from by
     rw [← f.run_mate_off _ (fun i j => hoff i j _)]
     exact q.start_free
-  alternating := by
-    intro k
-    rw [← f.run_mate_off _ (fun i j => hoff i j _)]
-    exact q.alternating k
+  alternating := fun k =>
+    show M.mate (q.vertex ⟨k.val, by omega⟩) = some (q.vertex ⟨k.val + 1, by omega⟩) ↔
+        k.val % 2 = 1 from by
+      rw [← f.run_mate_off _ (fun i j => hoff i j _)]
+      exact q.alternating k
 
 theorem pullback_augmenting {M : Matching G} (f : AugmentingFamily M) (q : AltPath f.run)
     (hq : q.Augmenting) (hoff : ∀ i j k, (f.path i).vertex j ≠ q.vertex k) :
@@ -666,6 +688,7 @@ decreasing_by
 theorem run_cardinality (search : Search G) (M : Matching G) :
     (run search M).matching.cardinality = M.cardinality + (run search M).augmentations := by
   rw [run]
+  dsimp only
   split
   · simp
   · dsimp only
@@ -695,6 +718,7 @@ until its concrete phase implementation satisfies `Complete`, as proved in
 theorem run_isMaximum (search : Search G) (hsearch : Complete search) (M : Matching G) :
     (run search M).matching.IsMaximum := by
   rw [run]
+  dsimp only
   split
   next hz => exact M.noAugmentingPath_isMaximum (hsearch M hz)
   next hn =>

@@ -73,7 +73,7 @@ theorem infra_713s_lift_det {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     intro ι _ ρ hρ
     have h1 := Hcf μ m1 hμ f hf L.whole q eq rfl hS hqν hq ρ hρ
     have h2 := hfin ι (fun j => eq (ρ j)) (eq.injective.comp hρ)
-    have hlt : #(L.whole.reindex ρ).idx < μ := (Cardinal.lt_aleph0_of_finite ι).trans_le h0
+    have hlt : #(L.whole.reindex ρ).idx < μ := (Cardinal.mk_lt_aleph0 ι).trans_le h0
     have hM : General.IsTiedFreeMixed f (L.whole.reindex ρ) (q.reindex (fun j => eq (ρ j)))
         (Equiv.refl ι) := h1
     exact infra_79s_tiedFreeMixed_right_congr (q := L.whole.reindex ρ)

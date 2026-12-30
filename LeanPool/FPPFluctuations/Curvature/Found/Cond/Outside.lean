@@ -51,10 +51,10 @@ theorem measurePreserving_refill (S : Set ι) :
         exact hin i (Finset.mem_filter.mpr ⟨hi, hiS⟩)
       · rw [refill_apply_of_notMem _ _ hiS]
         exact hout i (Finset.mem_filter.mpr ⟨hi, hiS⟩)
-  rw [Measure.map_apply (measurable_refill S) (MeasurableSet.pi s.countable_toSet (fun i _ =>
-    ht i)),
-    hsplit, Measure.prod_prod, Measure.infinitePi_pi _ (fun i _ => ht i),
-    Measure.infinitePi_pi _ (fun i _ => ht i)]
+  rw [Measure.map_apply (measurable_refill S) (MeasurableSet.pi s.countable_toSet ht),
+    hsplit, Measure.prod_prod,
+    Measure.infinitePi_pi _ (s := sOut) (fun i hi => ht i (Finset.mem_filter.mp hi).1),
+    Measure.infinitePi_pi _ (s := sIn) (fun i hi => ht i (Finset.mem_filter.mp hi).1)]
   exact Finset.prod_filter_not_mul_prod_filter s (· ∈ S) (fun i => ν i (t i))
 
 theorem refill_refill_of_subset {S S' : Set ι} (hSS' : S ⊆ S') (x ξ η : ι → ℝ≥0) :

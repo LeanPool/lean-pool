@@ -82,25 +82,22 @@ private lemma A_pointwiseFamily [Finite ι] (f : ι → α → ℂ) (hr : 1 ≤ 
   let := Fintype.ofFinite ι
   classical
   unfold A
-  let T : Finset ℝ := Finset.univ.image fun i ↦ ‖s (pointwiseFamily f r x i)‖
-  rw [← ofReal_norm]
-  change ENNReal.ofReal (T.max' _) = ENNReal.ofReal ‖(∑' j, f j) x‖
-  congr 1
   apply le_antisymm
-  · apply Finset.max'_le
+  · refine Finset.sup_le (f := id) ?_
     intro y hy
     rcases Finset.mem_image.mp hy with ⟨i, _, rfl⟩
-    exact le_of_eq (s_pointwiseFamily_eq f r x i)
+    rw [← ofReal_norm, ← ofReal_norm, s_pointwiseFamily_eq]
+    simp only [id_eq]
+    exact le_rfl
   · let i0 : Fin (2 * r) := ⟨0, by omega⟩
+    have hmem : ‖s (pointwiseFamily f r x i0)‖ₑ ∈
+        Finset.univ.image (fun i : Fin (2 * r) ↦ ‖s (pointwiseFamily f r x i)‖ₑ) := by
+      exact Finset.mem_image.mpr ⟨i0, Finset.mem_univ i0, rfl⟩
     calc
-      ‖(∑' j, f j) x‖ = ‖s (pointwiseFamily f r x i0)‖ := by
-        rw [s_pointwiseFamily_eq]
-      _ ≤ T.max' _ := by
-        have hmem : ‖s (pointwiseFamily f r x i0)‖ ∈ T := by
-          change ‖s (pointwiseFamily f r x i0)‖ ∈
-            (Finset.univ.image fun i : Fin (2 * r) ↦ ‖s (pointwiseFamily f r x i)‖)
-          exact Finset.mem_image.mpr ⟨i0, Finset.mem_univ i0, rfl⟩
-        exact Finset.le_max' T _ hmem
+      ‖(∑' j, f j) x‖ₑ = ‖s (pointwiseFamily f r x i0)‖ₑ := by
+        rw [← ofReal_norm, ← ofReal_norm, s_pointwiseFamily_eq]
+      _ ≤ (Finset.univ.image (fun i : Fin (2 * r) ↦
+          ‖s (pointwiseFamily f r x i)‖ₑ)).sup id := Finset.le_sup (f := id) hmem
 
 private lemma eLpNorm_count_two_fintype [MeasurableSpace ι] [MeasurableSingletonClass ι]
     [Fintype ι] (a : ι → ℂ) :
@@ -159,9 +156,11 @@ private lemma B_pointwiseFamily [Finite ι] (f : ι → α → ℂ) (hr : 1 ≤ 
         simp [pointwiseFamily, hi]
       rw [hfun]
       simpa using eLpNorm_count_two_fintype (a := fun j : ι ↦ star (f j x))
-  change T.max' _ = ENNReal.ofReal ((∑ j : ι, ‖f j x‖ ^ 2) ^ (2 : ℝ)⁻¹)
+  change (Finset.univ.image (fun i : Fin (2 * r) ↦
+      eLpNorm (pointwiseFamily f r x i) 2 (Measure.count : Measure ι))).sup id =
+    ENNReal.ofReal ((∑ j : ι, ‖f j x‖ ^ 2) ^ (2 : ℝ)⁻¹)
   apply le_antisymm
-  · apply Finset.max'_le
+  · refine Finset.sup_le (f := id) ?_
     intro y hy
     rcases Finset.mem_image.mp hy with ⟨i, _, rfl⟩
     exact le_of_eq (hcoord i)
@@ -170,14 +169,15 @@ private lemma B_pointwiseFamily [Finite ι] (f : ι → α → ℂ) (hr : 1 ≤ 
       ENNReal.ofReal ((∑ j : ι, ‖f j x‖ ^ 2) ^ (2 : ℝ)⁻¹)
           = eLpNorm (pointwiseFamily f r x i0) 2 (Measure.count : Measure ι) := by
         rw [hcoord]
-      _ ≤ T.max' _ := by
+      _ ≤ (Finset.univ.image (fun i : Fin (2 * r) ↦
+          eLpNorm (pointwiseFamily f r x i) 2 (Measure.count : Measure ι))).sup id := by
         have hmem :
             eLpNorm (pointwiseFamily f r x i0) 2 (Measure.count : Measure ι) ∈ T := by
           change eLpNorm (pointwiseFamily f r x i0) 2 (Measure.count : Measure ι) ∈
             (Finset.univ.image fun i : Fin (2 * r) ↦
               eLpNorm (pointwiseFamily f r x i) 2 (Measure.count : Measure ι))
           exact Finset.mem_image.mpr ⟨i0, Finset.mem_univ i0, rfl⟩
-        exact Finset.le_max' T _ hmem
+        exact Finset.le_sup (f := id) hmem
 
 omit [MeasurableSpace α] in
 private lemma enorm_prod_s_pointwiseFamily [Finite ι] (f : ι → α → ℂ) (r : ℕ) (x : α) :
@@ -873,8 +873,8 @@ private def sqtail (f : ι → α → ℂ) (s : Finset ι) (x : α) : ℝ :=
 omit [MeasurableSpace α] in
 private def finsetComplSubtypeEquiv (s : Finset ι) :
     {j // j ∉ s} ≃ {j // j ∈ {k : ι | k ∉ s}} where
-  toFun i := ⟨i, by simpa only [Set.mem_ofPred_eq] using i.2⟩
-  invFun i := ⟨i, by simpa only [Set.mem_ofPred_eq] using i.2⟩
+  toFun i := ⟨i, by simpa only [Set.mem_ofPred_eq] using i.property⟩
+  invFun i := ⟨i, by simpa only [Set.mem_ofPred_eq] using i.property⟩
   left_inv i := by ext; rfl
   right_inv i := by ext; rfl
 
@@ -1111,7 +1111,8 @@ private lemma tendsto_eLpNorm_sqtail_atTop_zero [Countable ι] (hr : 1 ≤ r)
           ∫⁻ x, ‖sqtail (fun i ↦ (f i : α → ℂ)) s x‖ₑ ^ p.toReal ∂μ)
         Filter.atTop (nhds 0) := by
     have hfin : (∫⁻ x, ‖sqfct (fun i ↦ (f i : α → ℂ)) x‖ₑ ^ p.toReal ∂μ) ≠ ⊤ := by
-      exact (lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp0 hptop hsq).ne
+      exact (lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp0 hptop
+        hsq.eLpNorm_lt_top).ne
     have hlim : ∀ᵐ x ∂μ,
         Filter.Tendsto
           (fun s : Finset ι ↦

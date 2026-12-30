@@ -38,7 +38,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
 noncomputable def LinSysOn.restrictL {V U : Opens X} (D : RS.Divisor X) (h : V ≤ U) :
     RS.LinSysOn D (U : Set X) →ₗ[ℂ] RS.LinSysOn D (V : Set X) :=
   LinearMap.restrict (RS.MeroGermOn.restrict h).toLinearMap
-    (fun _φ hφ => RS.restrict_mem_linSysOn h V.2 U.2 hφ)
+    (fun _φ hφ => RS.restrict_mem_linSysOn h V.is_open' U.is_open' hφ)
 
 omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 @[simp] theorem restrictL_apply_coe {V U : Opens X} (D : RS.Divisor X) (h : V ≤ U)
@@ -66,7 +66,7 @@ theorem ord_restrictL {V U : Opens X} (D : RS.Divisor X) (h : V ≤ U) {x : X} (
     (LinSysOn.restrictL D h φ : RS.MeroGermOn X (V : Set X)).ord x =
       (φ : RS.MeroGermOn X (U : Set X)).ord x := by
   rw [restrictL_apply_coe]
-  exact RS.MeroGermOn.ord_restrict h V.2 U.2 hx _
+  exact RS.MeroGermOn.ord_restrict h V.is_open' U.is_open' hx _
 
 /-! ### `MeroGermOn.congrSet` (Compat, D6) -/
 
@@ -220,6 +220,6 @@ theorem Z1.ord_diag {f : C1 D 𝒰} (hf : f ∈ Z1 D 𝒰) (i : Fin 𝒰.n) {x :
   rw [hzero] at this
   rw [← this]
   simp only [ZeroMemClass.coe_zero, RS.MeroGermOn.ord_zero]
-  exact ite_eq_left ⟨(𝒰.U i ⊓ 𝒰.U i ⊓ 𝒰.U i : Opens X).2, hxx⟩
+  exact ite_eq_left ⟨(𝒰.U i ⊓ 𝒰.U i ⊓ 𝒰.U i : Opens X).is_open', hxx⟩
 
 end RS.Cech

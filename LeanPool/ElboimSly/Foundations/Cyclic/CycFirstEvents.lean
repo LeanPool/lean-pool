@@ -33,9 +33,9 @@ omit [MeasurableSpace I] [Fact (0 < β)] in
 theorem RuleFn.dichotomy {δ : CycData I d} {θ : AddCircle β} {w v : Fin d → ℤ}
     {Z Q' : Set (I × RingSpace d β)} {jmp : Prop} {dv : Fin d → ℤ}
     (h : RuleFn δ θ w v Z Q' jmp dv) (hne : v ≠ w) :
-    (∃ e : Edge d, Edge.Mem w e ∧ (δ.copy, (e, θ)) ∈ Q' ∧ e.1 = s(w, v)) ∨
+    (∃ e : Edge d, Edge.Mem w e ∧ (δ.copy, (e, θ)) ∈ Q' ∧ e.val = s(w, v)) ∨
       ((¬ ∃ e : Edge d, Edge.Mem w e ∧ (δ.copy, (e, θ)) ∈ Q') ∧ jmp ∧
-        (∀ e : Edge d, e.1 = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z) ∧ v = w + dv) := by
+        (∀ e : Edge d, e.val = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z) ∧ v = w + dv) := by
   classical
   obtain ⟨d1, d2, d3⟩ := h
   by_cases hc : ∃ e : Edge d, Edge.Mem w e ∧ (δ.copy, (e, θ)) ∈ Q'
@@ -47,7 +47,7 @@ theorem RuleFn.dichotomy {δ : CycData I d} {θ : AddCircle β} {w v : Fin d →
     obtain ⟨e0, h1, h2, h3⟩ := Nat.sInf_mem hSne
     exact ⟨e0, h1, h2, d1 e0 h1 h2 (fun e' a b => by rw [← h3]; exact Nat.sInf_le ⟨e', a, b, rfl⟩)⟩
   · right
-    by_cases hj : jmp ∧ ∀ e : Edge d, e.1 = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z
+    by_cases hj : jmp ∧ ∀ e : Edge d, e.val = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z
     · exact ⟨hc, hj.1, hj.2, d2 hc hj.1 hj.2⟩
     · exact absurd (d3 hc hj) hne
 

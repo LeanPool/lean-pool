@@ -212,7 +212,7 @@ theorem actual_timeOne_quadratic_defect {s : ℝ≥0} (hs : 0 < s) :
       (𝓝[≠] (⟨1, norm_one⟩ : {w : ℂ // ‖w‖ = 1})) (𝓝 ((varianceDefect s : ℂ) / 2)) := by
   let x : {w : ℂ // ‖w‖ = 1} := ⟨1, norm_one⟩
   have hm : Tendsto (fun z : {w : ℂ // ‖w‖ = 1} ↦ z.val) (𝓝[≠] x) (𝓝 1) :=
-    continuous_subtype_val.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+    continuous_subtypeVal.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
   have hq := ((physicalCorrection_continuousAt_one s 1).tendsto.comp hm)
   rw [physicalCorrection_one] at hq
   apply hq.congr'

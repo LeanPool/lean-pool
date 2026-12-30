@@ -34,7 +34,7 @@ theorem IsContextCertified.isGenerated {k : InvConsts} {G : GenStage D hr Dm b j
 theorem IsContextCertified.restrict {k : InvConsts} {G : GenStage D hr Dm b j₀}
     (h : G.IsContextCertified k) (S : Finset Comp) (hS : S ⊆ G.comps) :
     (G.restrict S hS).IsContextCertified k :=
-  fun v u γ => h ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ
+  fun v u γ => h ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ
 
 /-- The retained part of a certified family is generated and certified. -/
 theorem IsContextCertified.retained {k : InvConsts} {G' : GenStage D hr Dm b j₀}
@@ -84,21 +84,21 @@ theorem isContextCertified_of_gates (G : GenStage D hr Dm b j₀) (k : InvConsts
         IsHolExtension D b j₀ G.level p f F ∧
         ∀ (mres : ℝ), 0 ≤ mres → mres ≤ 2 → ∀ h : ℤ, ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p,
           ctxModeSupAt D b j₀ G.level p F mres h t ≤ genMode D κ Δ leaf e mres h t)
-    (hres : ∀ v : CompIn G.comps, 0 ≤ compReserve k v.1)
+    (hres : ∀ v : CompIn G.comps, 0 ≤ compReserve k v.val)
     (hled : ∀ v u (γ : G.fam.Γ v u), ∃ θ : (d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 → ℝ,
         (∀ d α c, 0 ≤ θ d α c) ∧
         (∀ d, 2 ≤ d → d ≤ (G.fam.identity v u γ).maxOrder →
           (D.eps G.level / (G.fam.identity v u γ).record.length) ^ (d - 2) *
               ∑ α, ∑ c, θ d α c ≤ (G.fam.identity v u γ).record.size) ∧
         ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-          ∃ (e : (p : OddSlot) → Gen .ctx G.level p.1) (Δ : ℝ)
+          ∃ (e : (p : OddSlot) → Gen .ctx G.level p.val) (Δ : ℝ)
             (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
             G.IsExprFor v u γ d α c e ∧ 0 < Δ ∧ LeavesCertified D b j₀ leaf ∧
             (∀ p, Gen.SolvedFree leaf (e p)) ∧
             ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) *
                 (1 + |(h : ℝ)|) ^ k.Lstar) *
-              ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
-                genMode D κ Δ leaf (e p) (compReserve k v.1) h t
+              ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
+                genMode D κ Δ leaf (e p) (compReserve k v.val) h t
               ≤ ENNReal.ofReal (θ d α c)) :
     G.IsContextCertified k := by
   classical
@@ -108,15 +108,15 @@ theorem isContextCertified_of_gates (G : GenStage D hr Dm b j₀) (k : InvConsts
   obtain ⟨e, Δ, leaf, hE, hΔ, hL, hSF, hsum⟩ := hθ d α c
   choose f hf using fun p : OddSlot => (hE p).2.2
   have hF := fun p : OddSlot =>
-    hcalc p.1 p.2 Δ hΔ leaf hL (e p) (hE p).1 (hSF p) (f p) (hf p).1
+    hcalc p.val p.property Δ hΔ leaf hL (e p) (hE p).1 (hSF p) (f p) (hf p).1
   choose F hF using hF
   refine ⟨f, F, fun p => ⟨⟨e p, (hE p).1, (hE p).2.1, (hf p).1⟩, (hF p).1, (hf p).2⟩, ?_⟩
   refine le_trans ?_ hsum
   unfold ctxSize
   refine tsum_le_tsum fun h => ?_
   gcongr with p
-  exact (ctxModeSup_le_iSup_ctxModeSupAt D b j₀ G.level p.1 (F p) _ h).trans
-    (iSup₂_mono fun t ht => (hF p).2 _ (hres v) (compReserve_le_two k v.1) h t ht)
+  exact (ctxModeSup_le_iSup_ctxModeSupAt D b j₀ G.level p.val (F p) _ h).trans
+    (iSup₂_mono fun t ht => (hF p).2 _ (hres v) (compReserve_le_two k v.val) h t ht)
 
 end AVRegularity.GenStage
 end

@@ -28,7 +28,7 @@ variable {V : Type*} {G : SimpleGraph V} {o : V} [Countable V]
 omit [Countable V] in
 /-- Edges inside a finite set form a finite set. -/
 theorem finite_edgesWithin [G.LocallyFinite] (S : Finset V) :
-    {e : G.edgeSet | e.1 ∈ edgesWithin (S : Set V)}.Finite := by
+    {e : G.edgeSet | e.val ∈ edgesWithin (S : Set V)}.Finite := by
   classical
   have hS : (⋃ x ∈ (S : Set V), G.incidenceSet x).Finite :=
     S.finite_toSet.biUnion fun x _ => (G.incidenceSet x).toFinite
@@ -54,7 +54,7 @@ theorem monotone_phi [DecidableEq V] [G.LocallyFinite] (v : V) (S : Finset V) :
   intro p q hpq
   unfold phi
   refine mul_le_mul hpq (Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ => ?_)
-    (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg) q.2.1
+    (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg) q.property.1
   exact ENNReal.toReal_mono (measure_ne_top _ _)
     (monotone_percolation_openConnected_edgesWithin S v x hpq)
 

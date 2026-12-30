@@ -35,12 +35,12 @@ noncomputable section
 `componentRowEnumeration_strictAnti` (DOV Definition D:bridge-rep). -/
 theorem enumeration_index_heq {n ℓ : ℕ}
     (a : Vertex n ℓ → Vertex n ℓ → Bool) {v w : ComponentLabel a}
-    (h : v = w) (i : Fin (componentRows a v.1).card)
-    (j : Fin (componentRows a w.1).card)
-    (hr : componentRowEnumeration a v.1 i = componentRowEnumeration a w.1 j) :
+    (h : v = w) (i : Fin (componentRows a v.val).card)
+    (j : Fin (componentRows a w.val).card)
+    (hr : componentRowEnumeration a v.val i = componentRowEnumeration a w.val j) :
     HEq i j := by
   cases h
-  exact heq_of_eq ((componentRowEnumeration_strictAnti a v.1).injective hr)
+  exact heq_of_eq ((componentRowEnumeration_strictAnti a v.val).injective hr)
 
 /-- Prefix rows are in bijection with the enumerated rows of whole retained
 components, by `spliceCut_no_crossing` and `vertexIndex_row` (DV before (64)). -/
@@ -49,16 +49,16 @@ def prefixIndexEquiv {k ℓ : ℕ} (δ : ℝ) (hδ : 0 < δ) (hk : 0 < k)
     (hgrid : ∀ s, StrictAnti (fun i => grid i s)) :
     {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid} ≃
       (Σ v : {v : ComponentLabel (adjacency δ grid) //
-        v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid},
-        Fin (componentRows (adjacency δ grid) v.1.1).card) := by
+        v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid},
+        Fin (componentRows (adjacency δ grid) v.val.val).card) := by
   classical
   let a := adjacency δ grid
   let x : LegalFiber δ a := ⟨grid, rfl, hgrid⟩
   -- A prefix row's least representative stays on the same side of the cut.
   let f : {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid} →
-      (Σ v : {v : ComponentLabel a // v.1.2 = r ∧
-        v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid},
-        Fin (componentRows a v.1.1).card) := fun i =>
+      (Σ v : {v : ComponentLabel a // v.val.2 = r ∧
+        v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid},
+        Fin (componentRows a v.val.val).card) := fun i =>
     ⟨⟨vertexLabel a x (i.val, r), by
       constructor
       · rfl
@@ -72,33 +72,33 @@ def prefixIndexEquiv {k ℓ : ℕ} (δ : ℝ) (hδ : 0 < δ) (hk : 0 < k)
   constructor
   -- The enumeration recovers the row, so the forward map is injective.
   · intro i j hij
-    have hv := congrArg (fun p => componentRowEnumeration a p.1.1 p.2) hij
+    have hv := congrArg (fun p => componentRowEnumeration a p.1.val p.2) hij
     apply Subtype.ext
     simpa only [f, vertexIndex_row] using hv
   · rintro ⟨v, j⟩
     -- No row enumerated by a retained representative crosses the cut.
-    let row := componentRowEnumeration a v.1.1 j
-    have hm : row ∈ componentRows a v.1.1 := by
+    let row := componentRowEnumeration a v.val.val j
+    have hm : row ∈ componentRows a v.val.val := by
       rw [← Finset.mem_coe, ← componentRowEnumeration_range]
       exact ⟨j, rfl⟩
-    have hw := (mem_componentRows_iff_walk a v.1.1 x row).1 hm
+    have hw := (mem_componentRows_iff_walk a v.val.val x row).1 hm
     have hc := v.property.1
-    have he : v.1.1 = (v.1.1.1, r) := Prod.ext rfl hc
-    have hw' : AiryBridgeComponents.Walk δ grid (v.1.1.1, r) (row, r) := by
+    have he : v.val.val = (v.val.val.1, r) := Prod.ext rfl hc
+    have hw' : AiryBridgeComponents.Walk δ grid (v.val.val.1, r) (row, r) := by
       rw [hc, he] at hw
       exact hw
     have hrow : row.val < DVBridgeSpliceEvents.spliceCut δ hk r grid := by
       by_contra hn
-      exact DVBridgeSpliceEvents.spliceCut_no_crossing δ hδ hk r grid v.1.1.1 row
+      exact DVBridgeSpliceEvents.spliceCut_no_crossing δ hδ hk r grid v.val.val.1 row
         v.property.2 (Nat.le_of_not_gt hn) hw'
     let i : {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid} :=
       ⟨row, hrow⟩
     -- Uniqueness identifies the label; injectivity identifies the index.
-    have hl : vertexLabel a x (row, r) = v.1 := by
+    have hl : vertexLabel a x (row, r) = v.val := by
       apply Subtype.ext
       apply Prod.ext
-      · have hu := representative_unique a x (row, r) v.1.1.1
-          (walk_symm δ grid hw') (by rw [← he]; exact v.1.property)
+      · have hu := representative_unique a x (row, r) v.val.val.1
+          (walk_symm δ grid hw') (by rw [← he]; exact v.val.property)
         exact hu.symm
       · exact hc.symm
     have hv : (f i).1 = v := Subtype.ext hl
@@ -114,7 +114,7 @@ theorem prefixIndexEquiv_row {k ℓ : ℕ} (δ : ℝ) (hδ : 0 < δ) (hk : 0 < k
     (hgrid : ∀ s, StrictAnti (fun i => grid i s))
     (i : {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}) :
     componentRowEnumeration (adjacency δ grid)
-      ((prefixIndexEquiv δ hδ hk r grid hgrid i).1.1.1)
+      ((prefixIndexEquiv δ hδ hk r grid hgrid i).1.val.val)
       ((prefixIndexEquiv δ hδ hk r grid hgrid i).2) = i.val := by
   exact vertexIndex_row (adjacency δ grid) ⟨grid, rfl, hgrid⟩ (i.val, r)
 
@@ -129,8 +129,8 @@ theorem prefix_free_bridge_family {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0
         (grid i.val r.succ) (scaledPathLaw 2 standardWienerPathLaw)).toMeasure) =
     (fun i => let p := prefixIndexEquiv δ hδ hk r grid hgrid i
       (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
-        (grid (componentRowEnumeration (adjacency δ grid) p.1.1.1 p.2) r.castSucc)
-        (grid (componentRowEnumeration (adjacency δ grid) p.1.1.1 p.2) r.succ)
+        (grid (componentRowEnumeration (adjacency δ grid) p.1.val.val p.2) r.castSucc)
+        (grid (componentRowEnumeration (adjacency δ grid) p.1.val.val p.2) r.succ)
         (scaledPathLaw 2 standardWienerPathLaw)).toMeasure) := by
   funext i
   dsimp only
@@ -167,62 +167,62 @@ theorem prefix_free_product {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ
     (grid : Fin (2 * k) → Fin (ℓ + 1) → ℝ)
     (hgrid : ∀ s, StrictAnti (fun i => grid i s))
     [Fintype {v : ComponentLabel (adjacency δ grid) //
-      v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}] :
+      v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}] :
     let P := {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
     let V := {v : ComponentLabel (adjacency δ grid) //
-      v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
+      v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
     let e := prefixIndexEquiv δ hδ hk r grid hgrid
     let ν := fun i : P => (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
       (grid i.val r.castSucc) (grid i.val r.succ)
       (scaledPathLaw 2 standardWienerPathLaw)).toMeasure
-    let μ := fun j : Σ v : V, Fin (componentRows (adjacency δ grid) v.1.1).card =>
+    let μ := fun j : Σ v : V, Fin (componentRows (adjacency δ grid) v.val.val).card =>
       (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
-        (grid (componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2) r.castSucc)
-        (grid (componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2) r.succ)
+        (grid (componentRowEnumeration (adjacency δ grid) j.1.val.val j.2) r.castSucc)
+        (grid (componentRowEnumeration (adjacency δ grid) j.1.val.val j.2) r.succ)
         (scaledPathLaw 2 standardWienerPathLaw)).toMeasure
     (Measure.pi fun v : V => Measure.pi (fun j => μ ⟨v, j⟩)).map
-      (fun f (j : Σ v : V, Fin (componentRows (adjacency δ grid) v.1.1).card) =>
+      (fun f (j : Σ v : V, Fin (componentRows (adjacency δ grid) v.val.val).card) =>
         f j.1 j.2) =
     (Measure.pi ν).map
       (MeasurableEquiv.piCongrLeft (fun _ : Σ v : V,
-        Fin (componentRows (adjacency δ grid) v.1.1).card =>
+        Fin (componentRows (adjacency δ grid) v.val.val).card =>
           C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ)) e) := by
   classical
   dsimp only
   let P := {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
   let V := {v : ComponentLabel (adjacency δ grid) //
-    v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
+    v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
   let e := prefixIndexEquiv δ hδ hk r grid hgrid
   let ν := fun i : P => (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
     (grid i.val r.castSucc) (grid i.val r.succ)
     (scaledPathLaw 2 standardWienerPathLaw)).toMeasure
-  let μ := fun j : Σ v : V, Fin (componentRows (adjacency δ grid) v.1.1).card =>
+  let μ := fun j : Σ v : V, Fin (componentRows (adjacency δ grid) v.val.val).card =>
     (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
-      (grid (componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2) r.castSucc)
-      (grid (componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2) r.succ)
+      (grid (componentRowEnumeration (adjacency δ grid) j.1.val.val j.2) r.castSucc)
+      (grid (componentRowEnumeration (adjacency δ grid) j.1.val.val j.2) r.succ)
       (scaledPathLaw 2 standardWienerPathLaw)).toMeasure
   -- Transport each coordinate family along the inverse prefix equivalence.
-  have hfamily : (fun j : Σ v : V, Fin (componentRows (adjacency δ grid) v.1.1).card =>
+  have hfamily : (fun j : Σ v : V, Fin (componentRows (adjacency δ grid) v.val.val).card =>
       ν (e.symm j)) = μ := by
     funext j
     change (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
       (grid (e.symm j).val r.castSucc) (grid (e.symm j).val r.succ)
       (scaledPathLaw 2 standardWienerPathLaw)).toMeasure =
       (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
-        (grid (componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2) r.castSucc)
-        (grid (componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2) r.succ)
+        (grid (componentRowEnumeration (adjacency δ grid) j.1.val.val j.2) r.castSucc)
+        (grid (componentRowEnumeration (adjacency δ grid) j.1.val.val j.2) r.succ)
         (scaledPathLaw 2 standardWienerPathLaw)).toMeasure
     have he : e (e.symm j) = j := Equiv.apply_symm_apply e j
     let p := e (e.symm j)
     have hrow := prefixIndexEquiv_row δ hδ hk r grid hgrid (e.symm j)
-    have heRow : componentRowEnumeration (adjacency δ grid) p.1.1.1 p.2 =
-        componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2 := by
-      exact congrArg (fun q : Σ v : V, Fin (componentRows (adjacency δ grid) v.1.1).card =>
-        componentRowEnumeration (adjacency δ grid) q.1.1.1 q.2) he
+    have heRow : componentRowEnumeration (adjacency δ grid) p.1.val.val p.2 =
+        componentRowEnumeration (adjacency δ grid) j.1.val.val j.2 := by
+      exact congrArg (fun q : Σ v : V, Fin (componentRows (adjacency δ grid) v.val.val).card =>
+        componentRowEnumeration (adjacency δ grid) q.1.val.val q.2) he
     have hfree := congrFun
       (prefix_free_bridge_family t ht hℓ δ hδ hk r grid hgrid) (e.symm j)
     have hindex : (e.symm j).val = componentRowEnumeration
-        (adjacency δ grid) j.1.1.1 j.2 := hrow.symm.trans heRow
+        (adjacency δ grid) j.1.val.val j.2 := hrow.symm.trans heRow
     simp only [hindex] at hfree ⊢
   have hfamily' : ν = fun i => μ (e i) := by
     funext i
@@ -231,15 +231,15 @@ theorem prefix_free_product {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ
   -- Reindex the product, then identify its coordinate measures.
   have hreindex : (Measure.pi ν).map
       (MeasurableEquiv.piCongrLeft (fun _ : Σ v : V, Fin (componentRows
-        (adjacency δ grid) v.1.1).card => C(Icc (meshTime t ℓ r.castSucc)
+        (adjacency δ grid) v.val.val).card => C(Icc (meshTime t ℓ r.castSucc)
         (meshTime t ℓ r.succ), ℝ)) e) = Measure.pi μ := by
     rw [hfamily']
     exact Measure.pi_map_piCongrLeft e μ
   -- Flatten the nested component products and use the coordinate identity.
   rw [map_pi_sigma_product (ι := V)
-    (κ := fun v => Fin (componentRows (adjacency δ grid) v.1.1).card)
+    (κ := fun v => Fin (componentRows (adjacency δ grid) v.val.val).card)
     (μ := fun v j => μ ⟨v, j⟩)]
-  have hμ : (fun p : Σ v : V, Fin (componentRows (adjacency δ grid) v.1.1).card =>
+  have hμ : (fun p : Σ v : V, Fin (componentRows (adjacency δ grid) v.val.val).card =>
       μ ⟨p.1, p.2⟩) = μ := by
     funext p
     exact congrArg μ (Sigma.eta p)
@@ -254,36 +254,36 @@ theorem prefix_component_order_iff {k ℓ : ℕ} (t : ℝ) (δ : ℝ)
     (hk : 0 < k) (r : Fin ℓ) (grid : Fin (2 * k) → Fin (ℓ + 1) → ℝ)
     (hgrid : ∀ s, StrictAnti (fun i => grid i s))
     (v : {v : ComponentLabel (adjacency δ grid) //
-      v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid})
-    (z : Fin (componentRows (adjacency δ grid) v.1.1).card →
+      v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid})
+    (z : Fin (componentRows (adjacency δ grid) v.val.val).card →
       C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ)) :
     (∀ u i j, i.val < j.val →
       AiryBridgeComponents.Walk δ grid
-        (componentRowEnumeration (adjacency δ grid) v.1.1 j, r)
-        (componentRowEnumeration (adjacency δ grid) v.1.1 i, r) → z i u < z j u) ↔
+        (componentRowEnumeration (adjacency δ grid) v.val.val j, r)
+        (componentRowEnumeration (adjacency δ grid) v.val.val i, r) → z i u < z j u) ↔
     ∀ u, StrictMono (fun i => z i u) := by
   constructor
   · intro h u i j hij
-    have hmi : componentRowEnumeration (adjacency δ grid) v.1.1 i ∈
-        componentRows (adjacency δ grid) v.1.1 := by
+    have hmi : componentRowEnumeration (adjacency δ grid) v.val.val i ∈
+        componentRows (adjacency δ grid) v.val.val := by
       rw [← Finset.mem_coe, ← componentRowEnumeration_range]
       exact ⟨i, rfl⟩
-    have hmj : componentRowEnumeration (adjacency δ grid) v.1.1 j ∈
-        componentRows (adjacency δ grid) v.1.1 := by
+    have hmj : componentRowEnumeration (adjacency δ grid) v.val.val j ∈
+        componentRows (adjacency δ grid) v.val.val := by
       rw [← Finset.mem_coe, ← componentRowEnumeration_range]
       exact ⟨j, rfl⟩
-    have wi := (mem_componentRows_iff_walk (adjacency δ grid) v.1.1
+    have wi := (mem_componentRows_iff_walk (adjacency δ grid) v.val.val
       ⟨grid, rfl, hgrid⟩ _).1 hmi
-    have wj := (mem_componentRows_iff_walk (adjacency δ grid) v.1.1
+    have wj := (mem_componentRows_iff_walk (adjacency δ grid) v.val.val
       ⟨grid, rfl, hgrid⟩ _).1 hmj
     have hw : AiryBridgeComponents.Walk δ grid
-        (componentRowEnumeration (adjacency δ grid) v.1.1 j, r)
-        (componentRowEnumeration (adjacency δ grid) v.1.1 i, r) := by
+        (componentRowEnumeration (adjacency δ grid) v.val.val j, r)
+        (componentRowEnumeration (adjacency δ grid) v.val.val i, r) := by
       have hj' : AiryBridgeComponents.Walk δ grid
-          (componentRowEnumeration (adjacency δ grid) v.1.1 j, r) v.1.1 := by
+          (componentRowEnumeration (adjacency δ grid) v.val.val j, r) v.val.val := by
         simpa [v.property.1] using walk_symm δ grid wj
-      have hi' : AiryBridgeComponents.Walk δ grid v.1.1
-          (componentRowEnumeration (adjacency δ grid) v.1.1 i, r) := by
+      have hi' : AiryBridgeComponents.Walk δ grid v.val.val
+          (componentRowEnumeration (adjacency δ grid) v.val.val i, r) := by
         simpa [v.property.1] using wi
       exact hj'.trans hi'
     exact h u i j hij hw
@@ -297,8 +297,8 @@ theorem prefix_connected_label_eq {k ℓ : ℕ} (δ : ℝ) (hδ : 0 < δ)
     (hgrid : ∀ s, StrictAnti (fun i => grid i s))
     (i j : {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid})
     (hw : AiryBridgeComponents.Walk δ grid (i.val, r) (j.val, r)) :
-    (prefixIndexEquiv δ hδ hk r grid hgrid i).1.1 =
-      (prefixIndexEquiv δ hδ hk r grid hgrid j).1.1 := by
+    (prefixIndexEquiv δ hδ hk r grid hgrid i).1.val =
+      (prefixIndexEquiv δ hδ hk r grid hgrid j).1.val := by
   let a := adjacency δ grid
   let x : LegalFiber δ a := ⟨grid, rfl, hgrid⟩
   have hrep : leastComponentRow a x (i.val, r) =
@@ -323,8 +323,8 @@ theorem prefixEvent_preimage_componentOrder {k ℓ : ℕ} (t : ℝ) (δ : ℝ)
     (hgrid : ∀ s, StrictAnti (fun i => grid i s)) :
     let P := {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
     let V := {v : ComponentLabel (adjacency δ grid) //
-      v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
-    let S := Σ v : V, Fin (componentRows (adjacency δ grid) v.1.1).card
+      v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
+    let S := Σ v : V, Fin (componentRows (adjacency δ grid) v.val.val).card
     let C := C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ)
     let e := prefixIndexEquiv δ hδ hk r grid hgrid
     let reindex : (S → C) → (P → C) := fun f i => f (e i)
@@ -333,8 +333,8 @@ theorem prefixEvent_preimage_componentOrder {k ℓ : ℕ} (t : ℝ) (δ : ℝ)
   classical
   let P := {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
   let V := {v : ComponentLabel (adjacency δ grid) //
-    v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
-  let S := Σ v : V, Fin (componentRows (adjacency δ grid) v.1.1).card
+    v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
+  let S := Σ v : V, Fin (componentRows (adjacency δ grid) v.val.val).card
   let C := C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ)
   let e := prefixIndexEquiv δ hδ hk r grid hgrid
   let reindex : (S → C) → (P → C) := fun f i => f (e i)
@@ -355,7 +355,7 @@ theorem prefixEvent_preimage_componentOrder {k ℓ : ℕ} (t : ℝ) (δ : ℝ)
     rw [hej] at hj
     have hphys : i.val < j.val := by
       rw [← hi, ← hj]
-      exact componentRowEnumeration_strictAnti (adjacency δ grid) v.1.1 hab
+      exact componentRowEnumeration_strictAnti (adjacency δ grid) v.val.val hab
     have hw' : AiryBridgeComponents.Walk δ grid (i.val, r) (j.val, r) := by
       simpa only [← hi, ← hj] using hw
     simpa only [reindex, hei, hej] using hf u i j hphys hw'
@@ -379,7 +379,7 @@ theorem prefixEvent_preimage_componentOrder {k ℓ : ℕ} (t : ℝ) (δ : ℝ)
       rcases hle.eq_or_lt with heq | hlt
       · subst bj
         exact (lt_irrefl _) (by simpa only [← hi, ← hj] using hij)
-      · have hh := componentRowEnumeration_strictAnti (adjacency δ grid) vi.1.1 hlt
+      · have hh := componentRowEnumeration_strictAnti (adjacency δ grid) vi.val.val hlt
         exact (lt_asymm hij) (by simpa only [hi, hj] using hh)
     exact hf vi u hrev
   change reindex ⁻¹' prefixEvent t δ hk r grid = _
@@ -468,7 +468,7 @@ theorem measurable_glueCells (n ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 < �
   apply (measurable_concatenateRows n t ht ℓ hℓ).comp
   apply Measurable.subtype_mk
   exact Measurable.of_eval fun i => Measurable.of_eval fun r =>
-    (measurable_pi_apply i).comp ((measurable_pi_apply r).comp measurable_subtype_coe)
+    (measurable_pi_apply i).comp ((measurable_pi_apply r).comp measurable_subtypeVal)
 
 /-- Restricting each glued row recovers every physical input cell, by
 `concatenateRows_restrict` (DOV Definition D:bridge-rep). -/
@@ -522,7 +522,7 @@ theorem concatenatedLaw_joint_cells {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 <
     exact (ContinuousMap.continuous_precomp _).measurable.comp (measurable_pi_apply i)
   -- Recover all coordinates at once before discarding the endpoint subtype.
   have he : (fun X => R (endpointConcatenation t ht hℓ a x X)) =
-      (fun X => assignedPhysicalCells t ht hℓ a x X.1) := by
+      (fun X => assignedPhysicalCells t ht hℓ a x X.val) := by
     funext X i r
     exact concatenateRows_restrict n t ht ℓ hℓ _ i r
   change Measure.map R ((endpointSampleLaw T hT a x).map
@@ -534,9 +534,9 @@ theorem concatenatedLaw_joint_cells {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 <
   change Measure.map (assignedPhysicalCells t ht hℓ a x ∘ Subtype.val) _ = _
   calc
     _ = Measure.map (assignedPhysicalCells t ht hℓ a x)
-        ((endpointSampleLaw T hT a x).map (fun X : endpointSamples T hT a x => X.1)) :=
+        ((endpointSampleLaw T hT a x).map (fun X : endpointSamples T hT a x => X.val)) :=
       (Measure.map_map (measurable_assignedPhysicalCells t ht hℓ a x)
-        measurable_subtype_coe).symm
+        measurable_subtypeVal).symm
     _ = _ := congrArg (Measure.map (assignedPhysicalCells t ht hℓ a x))
       (map_endpointSampleLaw T hT a x)
 
@@ -574,7 +574,7 @@ def glueCellsTotal (n ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) :
 (DV before (64)). -/
 theorem measurable_glueCellsTotal (n ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) :
     Measurable (glueCellsTotal n ℓ t ht hℓ) :=
-  (MeasurableEmbedding.subtype_coe (measurableSet_matchingCells n ℓ t ht hℓ)).measurable_extend
+  (MeasurableEmbedding.subtypeVal (measurableSet_matchingCells n ℓ t ht hℓ)).measurable_extend
     (measurable_glueCells n ℓ t ht hℓ) measurable_const
 
 /-- On its matching domain the extension equals `glueCells`

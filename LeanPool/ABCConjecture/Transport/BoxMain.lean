@@ -45,7 +45,7 @@ private theorem mask_cost [NeZero s] (u : Box s L) :
   apply elem_cost hm s r r.step_le
   rw [← Nat.cast_le (α := ℝ), Nat.cast_pow]
   apply (u.coord_lt r).le.trans
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   exact pow_le_pow_left₀ (exp_pos _).le (Nat.le_ceil _) _
 
 private theorem bound_elem (hL : 0 ≤ L) {t : ℤ} {E : ℝ}

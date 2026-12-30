@@ -164,19 +164,19 @@ twice the ramification index over the parameter `X⁻¹`. -/
 def finiteExtensionInfinityCanonicalDifferentDivisor :
     FiniteExtensionInfinityPlace K L →₀ ℤ :=
   Finsupp.equivFunOnFinite.symm (fun P =>
-    (multiplicity P.1
+    (multiplicity P.val
       (differentIdeal (RatFuncInfinityIntegers K)
         (RatFuncInfinityIntegralClosure K L)) : ℤ) -
-      2 * (P.1.ramificationIdx (RatFuncInfinityIntegers K) : ℤ))
+      2 * (P.val.ramificationIdx (RatFuncInfinityIntegers K) : ℤ))
 
 omit [DecidableEq K] in
 @[simp] theorem finiteExtensionInfinityCanonicalDifferentDivisor_apply
     (P : FiniteExtensionInfinityPlace K L) :
     finiteExtensionInfinityCanonicalDifferentDivisor K L P =
-      (multiplicity P.1
+      (multiplicity P.val
         (differentIdeal (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L)) : ℤ) -
-        2 * (P.1.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) := by
+        2 * (P.val.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) := by
   simp [finiteExtensionInfinityCanonicalDifferentDivisor]
 
 /-- The exhaustive canonical divisor attached to `dX`: the finite different
@@ -204,10 +204,10 @@ omit [DecidableEq K] in
       (RatFuncFiniteIntegralClosure K L) ≠ ⊥)
     (P : FiniteExtensionInfinityPlace K L) :
     finiteExtensionCanonicalDifferentDivisor K L hDifferent (.inr P) =
-      (multiplicity P.1
+      (multiplicity P.val
         (differentIdeal (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L)) : ℤ) -
-        2 * (P.1.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) := by
+        2 * (P.val.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) := by
   simp [finiteExtensionCanonicalDifferentDivisor]
 
 /-- Residue- and base-place-degree weighted finite different degree. -/
@@ -222,8 +222,8 @@ def finiteExtensionFiniteDifferentDegree
 omit [DecidableEq K] in
 theorem finiteExtensionInfinity_sum_ramification_inertia_eq_finrank :
     (∑ P : FiniteExtensionInfinityPlace K L,
-      P.1.ramificationIdx (RatFuncInfinityIntegers K) *
-        P.1.inertiaDeg (RatFuncInfinityIntegers K)) =
+      P.val.ramificationIdx (RatFuncInfinityIntegers K) *
+        P.val.inertiaDeg (RatFuncInfinityIntegers K)) =
       Module.finrank (RatFunc K) L := by
   calc
     _ = Module.finrank (RatFuncInfinityIntegers K)
@@ -249,8 +249,8 @@ theorem finiteExtensionCanonicalDifferentDivisor_degree_of_ramification_sum
       (RatFuncFiniteIntegralClosure K L) ≠ ⊥)
     (hRamification :
       (∑ P : FiniteExtensionInfinityPlace K L,
-        P.1.ramificationIdx (RatFuncInfinityIntegers K) *
-          P.1.inertiaDeg (RatFuncInfinityIntegers K)) =
+        P.val.ramificationIdx (RatFuncInfinityIntegers K) *
+          P.val.inertiaDeg (RatFuncInfinityIntegers K)) =
         Module.finrank (RatFunc K) L) :
     finiteExtensionDivisorDegree K L
         (finiteExtensionCanonicalDifferentDivisor K L hDifferent) =
@@ -294,13 +294,13 @@ theorem finiteExtensionCanonicalDifferentDivisor_degree_of_ramification_sum
   rw [Finset.sum_sub_distrib]
   have hdiff :
       (∑ P : FiniteExtensionInfinityPlace K L,
-        (multiplicity P.1
+        (multiplicity P.val
           (differentIdeal (RatFuncInfinityIntegers K)
             (RatFuncInfinityIntegralClosure K L)) : ℤ) *
-          (P.1.inertiaDeg (RatFuncInfinityIntegers K) : ℤ)) =
+          (P.val.inertiaDeg (RatFuncInfinityIntegers K) : ℤ)) =
       ∑ P : FiniteExtensionInfinityPlace K L,
-        (P.1.inertiaDeg (RatFuncInfinityIntegers K) : ℤ) *
-          (multiplicity P.1
+        (P.val.inertiaDeg (RatFuncInfinityIntegers K) : ℤ) *
+          (multiplicity P.val
             (differentIdeal (RatFuncInfinityIntegers K)
               (RatFuncInfinityIntegralClosure K L)) : ℤ) := by
     apply Finset.sum_congr rfl

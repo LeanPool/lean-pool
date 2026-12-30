@@ -386,7 +386,7 @@ theorem master (q : ℝ) (hq : 0 ≤ q) {n : ℕ} (S : Fin n → Finset (Obs t))
     refine triCoeff_eq_one BB ?_
     by_cases hemp : BB = ∅
     · exact Or.inl hemp
-    · obtain ⟨v, hv⟩ := Finset.nonempty_iff_ne_empty.2 hemp
+    · obtain ⟨v, hv⟩ := Finset.ne_empty_iff_nonempty.1 hemp
       rw [hBB, Finset.mem_disjiUnion] at hv
       obtain ⟨m, -, hvm⟩ := hv
       rcases hfam m with hme | ⟨a, ha, b, hb, hne⟩
@@ -492,7 +492,7 @@ theorem triGamma_injectable (t : ℕ) (q : ℝ) (hq : 0 ≤ q) :
     intro u hu
     rw [Finset.mem_image] at hu
     obtain ⟨v, -, rfl⟩ := hu
-    exact hsub v.2
+    exact hsub v.property
   have himg : ∀ ω : Assign t,
       walsh U (restrictAssign S ω) = ∏ u ∈ U.image Subtype.val, sgn (ω u) := by
     intro ω
@@ -548,7 +548,7 @@ theorem triGamma_ancestral (t : ℕ) (q : ℝ) (hq : 0 ≤ q) :
     intro m u hu
     rw [hW, Finset.mem_image] at hu
     obtain ⟨v, -, rfl⟩ := hu
-    exact v.2
+    exact v.property
   -- the character of `U` read on the copied observations
   have hchar : ∀ ω : Assign t,
       walsh U (sigmaFun (fun m => (↥(S m) : Type)) (fun m => restrictAssign (S m) ω))

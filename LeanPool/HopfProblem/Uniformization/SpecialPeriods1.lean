@@ -275,11 +275,11 @@ private theorem SpecialPeriods.disc_norm_lt_one (z : Disc) : ‖(z : ℂ)‖ < 1
 
 private theorem SpecialPeriods.tauThree_holomorphic :
     ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ω (fun z : Disc => tauThree z) :=
-  tauThree_contDiffOn.contMDiffOn.comp_contMDiff contMDiff_subtype_val (fun z => z.property)
+  tauThree_contDiffOn.contMDiffOn.comp_contMDiff contMDiff_subtypeVal (fun z => z.property)
 
 private theorem SpecialPeriods.tauFour_holomorphic :
     ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ω (fun z : Disc => tauFour z) :=
-  tauFour_contDiffOn.contMDiffOn.comp_contMDiff contMDiff_subtype_val (fun z => z.property)
+  tauFour_contDiffOn.contMDiffOn.comp_contMDiff contMDiff_subtypeVal (fun z => z.property)
 
 private def SpecialPeriods.threePeriodMap : HolomorphicPeriodMap ℂ Disc
     where
@@ -319,7 +319,7 @@ private theorem SpecialPeriods.discScalar_holomorphic (c : ℂ) (hc : ‖c‖ = 
     ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ω (fun w : Disc => (discScalar c hc w : ℂ)) z ↔
       ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ω (discScalar c hc) z :=
     ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
-  exact he.mp ((contMDiff_const.mul contMDiff_subtype_val) z)
+  exact he.mp ((contMDiff_const.mul contMDiff_subtypeVal) z)
 
 private theorem SpecialPeriods.discScalar_iterate_val (c : ℂ) (hc : ‖c‖ = 1) (n : ℕ) (z : Disc) :
     ((discScalar c hc)^[n] z : ℂ) = c ^ n * z := by

@@ -37,16 +37,16 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 
 /-- `(ν, a, r) ↦ γ^ν_{x,a}(r)` is measurable on the good configurations. -/
 theorem measurable_fwdTraj (x : Fin d → ℤ) :
-    Measurable (fun q : GoodSet d β × ℝ × ℝ => fwdTraj q.1.2 x q.2.1 q.2.2) := by
+    Measurable (fun q : GoodSet d β × ℝ × ℝ => fwdTraj q.1.property x q.2.1 q.2.2) := by
   refine measurable_to_countable' fun y => ?_
-  have hF : ∀ k, Measurable (fun q : GoodSet d β × ℝ × ℝ => fseq q.1.1 x q.2.1 k) := fun k =>
+  have hF : ∀ k, Measurable (fun q : GoodSet d β × ℝ × ℝ => fseq q.1.val x q.2.1 k) := fun k =>
     (measurable_fseq x k).comp (measurable_fst.prodMk (measurable_fst.comp measurable_snd))
   have hM : Measurable (fun q : GoodSet d β × ℝ × ℝ => max q.2.2 q.2.1) :=
     (measurable_snd.comp measurable_snd).max (measurable_fst.comp measurable_snd)
-  have : (fun q : GoodSet d β × ℝ × ℝ => fwdTraj q.1.2 x q.2.1 q.2.2) ⁻¹' {y} =
-      ⋃ k : ℕ, ({q | (fseq q.1.1 x q.2.1 k).1 ≤ max q.2.2 q.2.1} ∩
-        {q | max q.2.2 q.2.1 < (fseq q.1.1 x q.2.1 (k + 1)).1} ∩
-        {q | (fseq q.1.1 x q.2.1 k).2 = y}) := by
+  have : (fun q : GoodSet d β × ℝ × ℝ => fwdTraj q.1.property x q.2.1 q.2.2) ⁻¹' {y} =
+      ⋃ k : ℕ, ({q | (fseq q.1.val x q.2.1 k).1 ≤ max q.2.2 q.2.1} ∩
+        {q | max q.2.2 q.2.1 < (fseq q.1.val x q.2.1 (k + 1)).1} ∩
+        {q | (fseq q.1.val x q.2.1 k).2 = y}) := by
     ext ⟨⟨ν, hν⟩, a, r⟩
     simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_inter_iff,
       Set.mem_ofPred_eq]
@@ -67,7 +67,7 @@ theorem measurable_trajProc (x : Fin d → ℤ) (a : ℝ) :
     Measurable fun ν : Measure (RingSpace d β) => trajProc ν x a := by
   refine measurable_pi_iff.mpr fun s => ?_
   classical
-  have hg : Measurable (fun ν : GoodSet d β => fwdTraj ν.2 x a (a + s)) :=
+  have hg : Measurable (fun ν : GoodSet d β => fwdTraj ν.property x a (a + s)) :=
     (measurable_fwdTraj x).comp (measurable_id.prodMk (measurable_const.prodMk measurable_const))
   have key : (fun ν : Measure (RingSpace d β) => trajProc ν x a s) =
       fun ν => if h : ν ∈ {ν | Good ν} then fwdTraj h x a (a + s) else x := by

@@ -46,7 +46,8 @@ theorem stronglyMeasurable_clm_of_apply {φ : Z → E →L[ℝ] G}
   let b := Module.finBasis ℝ E
   let c : Fin (Module.finrank ℝ E) → StrongDual ℝ E := fun i =>
     LinearMap.toContinuousLinearMap (b.coord i)
-  have hrepr : φ = fun z => ∑ i, ContinuousLinearMap.smulRightL ℝ E G (c i) (φ z (b i)) := by
+  have hrepr : φ = fun z =>
+    ∑ i, ContinuousLinearMap.smulRightL ℝ ℝ ℝ E G (c i) (φ z (b i)) := by
     funext z
     ext v
     simp only [FunLike.coe_sum, Finset.sum_apply,
@@ -55,7 +56,8 @@ theorem stronglyMeasurable_clm_of_apply {φ : Z → E →L[ℝ] G}
       _ = _ := by rw [map_sum]; simp only [map_smul]; rfl
   rw [hrepr]
   exact Finset.stronglyMeasurable_fun_sum _ fun i _ =>
-    (ContinuousLinearMap.smulRightL ℝ E G (c i)).continuous.comp_stronglyMeasurable (h (b i))
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E G (c i)).continuous.comp_stronglyMeasurable
+      (h (b i))
 
 /-- The derivative in `e` of a function `g(e, z)` that is differentiable in `e` and measurable in
 `z` is measurable in `z`. -/

@@ -296,7 +296,7 @@ private theorem tsum_exp_mul_coord_srwKernel_first_le :
     have hexpSq : Real.exp ((t / 2) ^ 2 / 2) ^ 2 = Real.exp ((t / 2) ^ 2) := by
       calc
         Real.exp ((t / 2) ^ 2 / 2) ^ 2 =
-            Real.exp (2 * ((t / 2) ^ 2 / 2)) := (Real.exp_nat_mul _ _).symm
+            Real.exp (2 * ((t / 2) ^ 2 / 2)) := (Real.exp_natCast_mul _ _).symm
         _ = Real.exp ((t / 2) ^ 2) := by
           congr 1
           ring
@@ -305,7 +305,7 @@ private theorem tsum_exp_mul_coord_srwKernel_first_le :
     (Real.cosh (t / 2) ^ 2) ^ n ≤ Real.exp ((t / 2) ^ 2) ^ n := by
       exact pow_le_pow_left₀ (sq_nonneg _) hcosh n
     _ = Real.exp ((n : ℝ) * t ^ 2 / 4) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     _ ≤ Real.exp (t ^ 2 * n / 2) := by

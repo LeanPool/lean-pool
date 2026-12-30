@@ -44,34 +44,37 @@ variable {O} {L : Lift.KummerChart.JumpLattice O} (l i a) {n : ℤ} (c : ℕ →
 /-- For n ≠ 0 there are g in Γ', a unit ω and υ, X in A_inf with g p_a = ω p_a, p_a ∣ gs − s for
 all s in S, zτX = ω^n − 1, and υX ≡ p^{cost(a,n)} modulo p_a = φ^a E. -/
 lemma Lift.KummerChart.exists_depth_step (hn : n ≠ 0) : ∃ g : galMonoid, ∃ ω : _ˣ, ∃ υ X,
-  g • (k.frobE a).1 = ↑ω * k.frobE a ∧ (∀ s : k.S, (k.frobE a).1 ∣ g • s - s) ∧
-  (k.frobE a).1 ∣ υ * X - p ^ cost a n ∧ zTau * X = (ω ^ n).1 - 1 := by
+  g • (k.frobE a).val = ↑ω * k.frobE a ∧ (∀ s : k.S, (k.frobE a).val ∣ g • s - s) ∧
+  (k.frobE a).val ∣ υ * X - p ^ cost a n ∧ zTau * X = (ω ^ n).val - 1 := by
   obtain ⟨⟨g, hg⟩, ⟨F, ⟨G, hG⟩, T⟩, ⟨t, ht⟩, u, he⟩ := exists_smul_z (p ^ a),
     exists_derivative_dvd_p_pow,
     exists_add_pow_prime_eq P.out (theta tau) 1, k.associated_E_mul_tau_mu
-  obtain ⟨⟨ω, h₀⟩, D⟩ := k.associated_smul_E (toGp g.1), zTau_mul_E_dvd_smul_sub ⟨_, g, rfl⟩ k.E
+  obtain ⟨⟨ω, h₀⟩, D⟩ := k.associated_smul_E (toGp g.val), zTau_mul_E_dvd_smul_sub ⟨_, g, rfl⟩ k.E
   erw [← h₀, ← mul_sub_one, mul_comm, mul_dvd_mul_iff_left k.E_ne_zero] at D
-  have A : Associated (ω.1 ^ n.natAbs - 1) ((ω ^ n).1 - 1) :=
+  have A : Associated (ω.val ^ n.natAbs - 1) ((ω ^ n).val - 1) :=
     n.rec (by simp) (⟨-ω⁻¹ ^ ·.succ, by simp [sub_mul, ← mul_pow]⟩)
   obtain ⟨⟨X, hX⟩, r, hr⟩ := (k.zTau_dvd_phi_pow_smul a).trans
     (_root_.map_dvd (toRingHom _ _ («φ» ^ a)) ((D.trans (sub_one_dvd_pow_sub_one ..)).trans A.dvd)),
-    (F.map (algebraMap ..)).binomExpansion k.z.1 (toGp g • k.z - _)
+    (F.map (algebraMap ..)).binom_expansion k.z.val (toGp g • k.z - _)
   have ⟨υ, _⟩ := theta_surjective.exists.1 (?_ : thetaPhiInv a X ∣ p ^ cost a n)
-  · use ⟨_, g, rfl⟩, .map (toRingHom _ _ («φ» ^ a)).1 ω, «φ» ^ a • υ, X, by
+  · use ⟨_, g, rfl⟩, .map (toRingHom _ _ («φ» ^ a)).toMonoidHom ω, «φ» ^ a • υ, X, by
       erw [frobE_eq, smul_phi_pow_comm, ← h₀]
       simp [mul_comm], k.dvd_smul_sub_of_fixesLambda (hg ▸ by
       simp [frobE_dvd_iff, ← iterate_frobEnd_teichmuller, ← phi_pow_smul]) (fixes g).1, by
       simp [frobE_dvd_iff, *, mul_comm], by simp [← hX, smul_sub, ← map_zpow]
   grw [← mul_dvd_mul_iff_left (not_frobE_dvd_zTau a ∘ frobE_dvd_iff.2), ← map_mul, ← hX,
     toRingHom_apply, thetaPhiInv_phi_pow, A.dvd', lifting_the_exponent theta_surjective ω k.z
-    k.chart.4 (dvd_of_mul_left_dvd D) (D.rec fun d e ↦ by
+    k.chart.not_isUnit_z (dvd_of_mul_left_dvd D) (D.rec fun d e ↦ by
     simp only [e, zTau, map_mul, mul_pow]; grw [← sub_eq_of_eq_add (sub_eq_of_eq_add ht),
       ← pow_dvd_pow (theta k.z) P.out.two_le, ← dvd_pow_self (theta d) out]
     use -t; simp [tau, (map_pow _ epsRoot p).symm.trans untilt_epsTilt]; ring) (by omega)]
-  erw [add_sub_cancel, eval_map_algebraMap, aeval_algHom_apply (AlgHom.mk (toRingHom ..) (fixes
-    g).1), hg, ← sub_one_mul, ← mul_geom_sum, ← mu, ← he, toRingHom_apply] at hr
+  have conjugate : F.aeval (toGp g • k.z.val) = toGp g.val • F.aeval k.z.val :=
+    aeval_algHom_apply ({ toRingHom := toRingHom _ _ (toGp g.val), commutes' := (fixes g).1 } :
+      Ainf →ₐ[WittFq k.f] Ainf) k.z.val F
+  erw [add_sub_cancel, eval_map_algebraMap, conjugate, hg,
+    ← sub_one_mul, ← mul_geom_sum, ← mu, ← he] at hr
   simp only [Subalgebra.aeval_coe, hG, MulMemClass.coe_mul, smul_mul', ← h₀, mul_assoc,
-    eval_map_algebraMap, derivative_map, mul_left_comm _ k.E.1, ← mul_add, sq,
+    eval_map_algebraMap, derivative_map, mul_left_comm _ k.E.val, ← mul_add, sq,
     mul_eq_mul_left_iff, k.E_ne_zero, or_false] at hr
   apply_fun theta at hr
   simp only [map_mul, theta_smul, k.smul_theta_of_fixesThetaZ (fixes g), map_add, map_sum, map_pow,
@@ -87,19 +90,19 @@ lemma Lift.KummerChart.exists_depth_step (hn : n ≠ 0) : ∃ g : galMonoid, ∃
 /-- There are p^{d+3a} elements t_l of Γ', d = `Lift.KummerChart.differentExp`, such that φ^a(E)
 divides g(∑ t_l s) − ∑ t_l s in A_inf for all g in Γ' and s in S. -/
 lemma Lift.KummerChart.exists_depth_step_zero : ∃ t : Fin (p ^ cost a 0) → galMonoid,
-  ∀ (g : galMonoid) (s : k.S), (k.frobE a).1 ∣ g • ∑ l, t l • s.1 - ∑ l, t l • s.1 := by
+  ∀ (g : galMonoid) (s : k.S), (k.frobE a).val ∣ g • ∑ l, t l • s.val - ∑ l, t l • s.val := by
   choose t _ using exists_smul_z
   use (⟨_, t ·, rfl⟩), fun ⟨_, g, rfl⟩ s ↦ (k.exists_dvd_sub_sum_z_pow a rfl s).rec fun w e ↦ ?_
   simp only [k.dvd_iff_coe_dvd, AddSubgroupClass.coe_sub, AddSubmonoidClass.coe_finsetSum,
     SetLike.val_smul, SubmonoidClass.coe_pow, frobE_dvd_iff, map_sub, map_sum, sub_eq_zero,
     MonoidHom.coe_comp, Subgroup.coe_subtype, Function.comp_apply, Submonoid.mk_smul,
     JumpLattice.inr_smul, thetaPhiInv_smul] at *
-  simp_rw [e, smul_sum (r := toGp (t _).1)]; rw [sum_comm, smul_sum]; congr! with m
+  simp_rw [e, smul_sum (r := toGp (t _).val)]; rw [sum_comm, smul_sum]; congr! with m
   obtain ⟨n, e⟩ | h := em (p ^ a ∣ m)
   · simp [e, pow_mul, ← phi_pow_smul_z, smul_def', ← thetaPhiInv_smul, fixes]
   have Z := by simpa [← theta_teichmuller, ← thetaPhiInv_phi_pow a, phi_pow_smul, ne,
     ← map_pow, ← ofAdd_nsmul] using isPrimitiveRoot_untilt_epsPow (.ofAdd (p ^ a)⁻¹)
-  have := (mul_geom_sum (_ ^ m.1 : OC) (p ^ cost a 0)).trans (by
+  have := (mul_geom_sum (_ ^ m.val : OC) (p ^ cost a 0)).trans (by
     rw [pow_right_comm, (Z.pow_eq_one_iff_dvd _).2 (by simp +arith [cost, pow_dvd_pow])])
   simp_all [← mul_sum, ← sum_mul, pow_right_comm _ _ m, sum_range,
     ← Z.pow_eq_one_iff_dvd, ← thetaPhiInv_smul, mul_pow, smul_def', fixes]
@@ -122,7 +125,7 @@ variable {a : ℕ} {i : Letter} {c : ℕ → ℤ → ℤ} {l : ℕ} {n u : ℤ} 
 
 @[simp] lemma valueAt_zero : L.valueAt 0 μ x = μ x := by simp [valueAt]
 
-lemma frobE_smul_mem_kisinLocAinf_iff : (k.frobE a).1 • x ∈ kisinLocAinf ↔ x ∈ kisinLocAinf :=
+lemma frobE_smul_mem_kisinLocAinf_iff : (k.frobE a).val • x ∈ kisinLocAinf ↔ x ∈ kisinLocAinf :=
   ⟨mem_saturateBy_of_smul dvd_rfl (by bound), smul_mem _ _⟩
 
 lemma frobEUnit_zpow_smul_mem_kisinLoc : k.frobEUnit a ^ n • x ∈ L.kisinLoc ↔ x ∈ L.kisinLoc :=
@@ -168,7 +171,7 @@ lemma Hom.map_mem_withExponents (e : L'.U ≤ L.U) : x ∈ L.withExponents i c �
 /-- Saturation: let r in A_inf be prime to φ^a E for all a, and let x lie in
 `Lift.KummerChart.JumpLattice.kisinLocAinf`. If rx has exponents c at the letter i, then so does
 x. -/
-lemma mem_withExponents_of_smul {r} (hr : ∀ a, ¬(k.frobE a).1 ∣ r) (hx : x ∈ kisinLocAinf) (H :
+lemma mem_withExponents_of_smul {r} (hr : ∀ a, ¬(k.frobE a).val ∣ r) (hx : x ∈ kisinLocAinf) (H :
   r • x ∈ withExponents i c) :
   x ∈ withExponents i c := by simp_all [withExponents, mem_letterPart_iff_letterProj,
   (by aesop : r ≠ 0), zpow_one (phiInvToBdR _ r) ▸ mul_mem_hodgeFil_iff_of_not_frobE_dvd (hr _) 1]
@@ -200,12 +203,12 @@ A_inf·𝒩: the factor zτ can be split off. -/
 lemma smul_sub_mem_zTau_kisinLocAinf (g : k.galMonoid) (hx : x ∈ L.kisinLoc) : k.zTauUnit⁻¹ •
   (g • x - x) ∈ kisinLocAinf := saturateBy_induction hx.1 (fun x m b ↦ have ⟨_, γ, rfl⟩ := g
   frame_theorem.1.2.2.2.rec fun u v ↦ le_saturateBy (mem_smul_set_iff_inv_smul_mem.1 (v _ (pow_one
-    k.z.1 ▸ k.chart.tau_mul_z_pow_dvd) _ (sub_mem (smul_mem_kisinAinf (by bound) m) m) fun μ e ↦
+    k.z.val ▸ k.chart.tau_mul_z_pow_dvd) _ (sub_mem (smul_mem_kisinAinf (by bound) m) m) fun μ e ↦
     map_sub μ .. ▸ form_gal_smul ⟨_, γ, rfl⟩ e.1 (kisinAinf_le_fracSpan
     m) ▸ pow_smul_gal_sub_mem_span_of_dvd (k.tau_mul_z_dvd_smul_sub (fixes _)) (u μ e x ⟨m, b.2⟩))))
   (fun a y H e ↦ (zTau_mul_E_dvd_smul_sub g (k.frobE a)).rec
   fun c f ↦ by simpa [smul_distrib_smul, eq_add_of_sub_eq' f, add_smul, mul_assoc, mul_smul k.zTau,
-  ← zTauUnit_smul, add_sub_right_comm, ← smul_sub, smul_comm _ (k.frobE a).1,
+  ← zTauUnit_smul, add_sub_right_comm, ← smul_sub, smul_comm _ (k.frobE a).val,
   frobE_smul_mem_kisinLocAinf_iff, add_mem_cancel_right,
   smul_mem, gal_smul_mem_kisinLocAinf e.1] using H (smul_mem _ _ e)) hx
 
@@ -234,17 +237,18 @@ lemma valueAt_mem_valueField (hμ : μ ∈ forms) (hx : x ∈ kisinLoc) : valueA
   simpa [S_smul,
     neg_add_eq_zero, -LinearMap.map_smul_of_tower] using congr(valueAt a μ $(frame_theorem.1.1
    (k.adicBasis.coord i) (Option.rec _ _) («φ» ^ a • ·.elim (-(tau ^ L.jumpBound * r)) t)
-    (.imp_left (kisinLocAinf_le_fracSpan ·) <| ·.rec hx (phi_pow_mem_kisinLoc <| v · |>.2))
+    (.imp_left (kisinLocAinf_le_fracSpan ·) <| ·.rec hx (phi_pow_mem_kisinLoc <| v · |>.property))
     (by simpa [smul_sum, frobGroup_smul_smul, smul_smul, neg_add_eq_zero] using
     congr(«φ» ^ a • $E.symm)))))) (mul_mem (inv_mem (phiInvToBdR_mem_valueField _))
     (sum_mem fun l _ ↦ mul_mem (phiInvToBdR_mem_valueField _) (valueField_zero_le (by simp [valueAt,
-    (v l).2.2, *]))))) (mt k.adicBasis.eq_zero_of_coord (by simp_all [smul_eq_zero_iff_eq]))
+    (v l).property.2, *]))))) (mt k.adicBasis.eq_zero_of_coord (by simp_all [smul_eq_zero_iff_eq]))
 
 lemma exists_coordRetract : ∃ r : kisinLocAinf →ₗ[k.S] L.kisinLoc, ∀ a, ∀ x ∈ kisinLoc, ∀ m,
-  (r ⟨a • x, m⟩).1 = k.coord₀ a • x :=
+  (r ⟨a • x, m⟩).val = k.coord₀ a • x :=
   span_kisinLoc ▸ (LinearMap.exists_range_eq_graph (f := .prod _ (TensorProduct.lift (.lsmul .. ∘ₗ
   k.coord₀))) (surjective_tensorToSpan _ _) (· - · |>.exists_sum_tmul_eq.rec fun _ ⟨_, v, E⟩ ↦ by
-  simpa [eq_add_of_sub_eq E, Subtype.ext_iff] using frame_theorem.1.1 _ _ _ (v · |>.2.imp_left
+  simpa [eq_add_of_sub_eq E,
+      Subtype.ext_iff] using frame_theorem.1.1 _ _ _ (v · |>.property.imp_left
     (kisinLocAinf_le_fracSpan ·)))).imp fun r e a x m _ ↦ congrArg _ (e.le ⟨a ⊗ₜ ⟨x, m⟩, rfl⟩).symm
 
 /-- A chosen S-linear map A_inf·𝒩 → 𝒩 sending a·x to λ₀(a)·x for a in A_inf and x in 𝒩, where
@@ -252,17 +256,18 @@ lemma exists_coordRetract : ∃ r : kisinLocAinf →ₗ[k.S] L.kisinLoc, ∀ a, 
 def coordRetract := L.exists_coordRetract.choose
 
 lemma coordRetract_sum {ι} [Fintype ι] {a v : ι → _} (hv : ∀ i, v i ∈ L.kisinLoc) {y} (e : ∑ i,
-  a i • v i = y.1) : (coordRetract y).1 = ∑ i, k.coord₀ (a i) • v i := by simp [(by aesop : y = ∑ i,
+  a i • v i = y.val) : (coordRetract y).val = ∑ i, k.coord₀ (a i) • v i := by
+  simp [(by aesop : y = ∑ i,
   a i • ⟨_, (hv i).1⟩), coordRetract, exists_coordRetract.choose_spec, hv]
 
-lemma coordRetract_of_mem_kisinLoc (hx : x ∈ L.kisinLoc) hy : (coordRetract ⟨x, hy⟩).1 = x := by
+lemma coordRetract_of_mem_kisinLoc (hx : x ∈ L.kisinLoc) hy : (coordRetract ⟨x, hy⟩).val = x := by
   simpa [*] using! exists_coordRetract.choose_spec 1 x hx
 
 lemma Hom.map_coordRetract (y : L.kisinLocAinf) (y' : L'.kisinLocAinf) (e : F.wittMap y = y') :
     F.wittMap (coordRetract y) =
-  coordRetract y' := have ⟨_, a, v, e₁⟩ := mem_span_set'.1 (span_kisinLoc.ge y.2)
+  coordRetract y' := have ⟨_, a, v, e₁⟩ := mem_span_set'.1 (span_kisinLoc.ge y.property)
   by simp [coordRetract_sum _ e₁, ← e, ← e₁,
-    coordRetract_sum (a := a) (F.wittMap_mem_kisinLoc <| v · |>.2)]
+    coordRetract_sum (a := a) (F.wittMap_mem_kisinLoc <| v · |>.property)]
 
 /-- If x has exponents c at i and μ is a form of type u at the letter a steps before i, then
 μ(φ^{−a}x) lies in every B_dR^+-submodule W containing t^{c_a(v)}B_dR^+ for all allowed

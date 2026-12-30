@@ -36,7 +36,7 @@ theorem reducedSquareGradedDifference_basis_height (a : ReducedSquareBasisIndex 
   rcases a with ⟨a, ha⟩
   cases a with
   | inl j =>
-    simp only [Sum.elim_inl, map_zero, Finsupp.zero_apply]
+    simp only [Sum.elim_inl, map_zero, zero_apply]
     exact rationalHeightLE_zero le_rfl
   | inr j => exact basis_repr_height_one (F.associatedGradedBasis e ω hF) j.val i
 

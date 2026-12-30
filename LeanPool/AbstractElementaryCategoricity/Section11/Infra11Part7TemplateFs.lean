@@ -42,8 +42,8 @@ theorem exists_amalgam_of_pattern {I J : Type u} [LinearOrder I] [LinearOrder J]
     · exact h'
     · exact absurd ((hlt j i).mpr h') (by rw [h]; exact lt_irrefl _)
   let X : Type u := ↥(Set.range p)
-  have hsel : ∀ x : X, ∃ i, p i = x.1 := fun x => x.2
-  have hq : ∀ (x : X) i, p i = x.1 → q (Classical.choose (hsel x)) = q i := fun x i hi =>
+  have hsel : ∀ x : X, ∃ i, p i = x.val := fun x => x.property
+  have hq : ∀ (x : X) i, p i = x.val → q (Classical.choose (hsel x)) = q i := fun x i hi =>
     heq _ _ ((Classical.choose_spec (hsel x)).trans hi.symm)
   let f : X ↪o J := OrderEmbedding.ofStrictMono (fun x => q (Classical.choose (hsel x))) (by
     intro x y hxy

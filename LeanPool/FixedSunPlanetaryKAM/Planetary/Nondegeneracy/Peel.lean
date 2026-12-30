@@ -344,8 +344,8 @@ theorem cons_mem (ha' : a' ∈ axes n) (ht : 0 < t) (hta : ∀ i, t ≤ a' i / 2
     | zero =>
       intro i j h
       exfalso
-      have := i.2
-      have := j.2
+      have := i.isLt
+      have := j.isLt
       rw [Fin.lt_def] at h
       omega
     | succ m =>

@@ -74,7 +74,7 @@ theorem isUnit_of_isLeftPCIRing_of_isDomain {R : Type u} [CommRing R] [IsDomain 
       apply Subtype.ext
       simp [he, hf]
     rw [← hea, e.symm_apply_apply]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hval] at h1
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hval] at h1
   have h2 : g' a = a • g' 1 := by
     conv_lhs => rw [show a = a • (1 : R) by simp]
     rw [LinearMap.map_smul]

@@ -94,7 +94,7 @@ lemma width_divPow (i t) {x} {h} (hx : WidthLE x h) :
     WidthLE (P.divPow i t x) (h - t * (i * P.c - P.C)) := by
   by_cases hd : P.β i ^ t ∣ x
   · intro σ
-    rw [Real.exp_sub, le_div_iff₀' (Real.exp_pos _), Real.exp_nat_mul]
+    rw [Real.exp_sub, le_div_iff₀' (Real.exp_pos _), Real.exp_natCast_mul]
     refine (mul_le_mul_of_nonneg_right
       (pow_le_pow_left₀ (Real.exp_pos _).le (P.β_lower i σ) _) (norm_nonneg _)).trans ?_
     rw [← norm_pow, ← map_pow, ← norm_mul, ← map_mul, P.mul_divPow hd]

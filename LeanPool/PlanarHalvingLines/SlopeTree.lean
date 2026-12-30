@@ -64,7 +64,7 @@ The t given by `fun _ => 1 / (Fintype.card M.Φ : ℝ) key := fun i f => cidx M.
 -/
 def T : FlagLaw M.Φ where
   μ := fun _ => 1 / (Fintype.card M.Φ : ℝ)
-  key := fun i f => cidx M.θ i (M.F.flagSlope f.1)
+  key := fun i f => cidx M.θ i (M.F.flagSlope f.val)
 
 open scoped Classical in
 /-- The filtered set `univ.filter fun g => M.T.key i g = M.T.key i f` used by `TreeModel`. -/

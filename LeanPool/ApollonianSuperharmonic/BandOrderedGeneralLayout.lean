@@ -280,10 +280,10 @@ private theorem hindex :
       exact
         ∀ (q : Fin 4 → CircleCoordinates),
           ∀ (C₀ : BandCircle),
-            q (0 : Fin (4 : ℕ)) = C₀.1.1 →
+            q (0 : Fin (4 : ℕ)) = C₀.val.val →
               (∀ (k : Fin (4 : ℕ)), (0 : ℤ) ≤ (q k).1) →
                 ∀ (R : Finset GaussianInt),
-                  R.card = C₀.1.1.1.natAbs → R.card = (q 0).1.toNat
+                  R.card = C₀.val.val.1.natAbs → R.card = (q 0).1.toNat
     ) := by
   classical
   intro q C₀ hC₀ hn R hcount
@@ -622,7 +622,7 @@ private theorem abEdge :
       simp [TileCellComplement, he]
     refine ⟨f, edgeMono _ _ (by rw [hdel]) hf, hff' ▸ hf'⟩
   · obtain ⟨e, heA, heO⟩ := touchEdge _ _ (diskNonempty _ compQ.1)
-      (Finset.nonempty_iff_ne_empty.mpr he) compQ.2
+      (Finset.ne_empty_iff_nonempty.symm.mpr he) compQ.2
     exact ⟨e, heA, edgeMono _ _ hOB heO⟩
 
 private abbrev edgeVertex := ApollonianSuperharmonic.BoundaryFootprintInclusion.edgeVertex
@@ -721,7 +721,7 @@ private theorem layoutCertificate :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C₀ :
-            BandCircle), (q (0 : Fin (4 : ℕ)) = C₀.1.1) → (∀ (T : ProtoTile), (∀ (D :
+            BandCircle), (q (0 : Fin (4 : ℕ)) = C₀.val.val) → (∀ (T : ProtoTile), (∀ (D :
             CircleCoordinates), ∀ (U : ProtoTile), BandPrototile D U → D.1.toNat < (q (0 : Fin (4
             : ℕ))).1.toNat → QuarterTurnSymmetric U) → ((∀ (i : Fin 3), (q i.succ).1.toNat < (q
             0).1.toNat) → (∀ (P : Fin (3 : ℕ) → Bool → ProtoTile), (∀ (i : Fin (3 : ℕ)), ∀ (s :
@@ -797,7 +797,7 @@ private theorem layoutCertificate :
             GaussianInt)) → (∀ (R : Finset GaussianInt), (LatticeFundamentalSet
             (AddSubgroup.closure {BandVectors.1 (q (0 : Fin (4 : ℕ))) (q (1 : Fin (4 : ℕ))),
             BandVectors.1 (q (0 : Fin (4 : ℕ))) (q (2 : Fin (4 : ℕ)))}) R) → ((R.card =
-            C₀.1.1.1.natAbs) → (∀ (K : BandUnmodifiedCoreCertificate P u v L), (K.core.rho
+            C₀.val.val.1.natAbs) → (∀ (K : BandUnmodifiedCoreCertificate P u v L), (K.core.rho
             ((K.faceEquiv.symm : PeriodicSubtileFaceIndex → K.core.plane.Face)
             (⟨SixSubtileFaceLabel.I1, (0 : ℤ), (0 : ℤ)⟩ : PeriodicSubtileFaceIndex)) ∈
             FootprintVertices (Q (1 : Fin (3 : ℕ)) true) ∩ FootprintVertices (S (2 : Fin (3 : ℕ))
@@ -920,7 +920,7 @@ end OrderedLayoutCertificate
 theorem BandOrderedGeneralLayout
     (q : Fin 4 → CircleCoordinates)
     (cfg : BandOrderedGeneralConfiguration q)
-    (C₀ : BandCircle) (hC₀ : q 0 = C₀.1.1)
+    (C₀ : BandCircle) (hC₀ : q 0 = C₀.val.val)
     (T : ProtoTile) (hT : BandPrototile (q 0) T)
     (hsmallT1 : ∀ (q' : Fin 4 → CircleCoordinates) (T' : ProtoTile)
       (S' : Fin 3 → Bool → ProtoTile), ProperBandQuadruple q' →
@@ -1074,7 +1074,7 @@ theorem BandOrderedGeneralLayout
     (fun i s => (hS i s).2.2) hQcells hScells (fun i s => (hQ i s).2.1)
     (fun i s => (hS i s).2.1) hcommon hanchor compQ compS
     (by rw [compEq]; exact central) osym
-    (fun ho => Odisk (Finset.nonempty_iff_ne_empty.mpr ho))
+    (fun ho => Odisk (Finset.ne_empty_iff_nonempty.symm.mpr ho))
     (qne 1 true (Or.inl rfl)).ne_empty (sne 2 false (Or.inr rfl)).ne_empty
     (qne 2 true (Or.inr rfl)).ne_empty (sne 1 false (Or.inl rfl)).ne_empty
     crossO1 crossO2 cross1 cross3 (fun h => nonunitC h.2) (OrderedLayoutGeometry.compDisjoint q P

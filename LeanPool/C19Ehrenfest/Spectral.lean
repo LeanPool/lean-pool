@@ -53,8 +53,8 @@ theorem monomial_on_lift (s : CubicSite) (u : Fin 3 → ℝ) :
     mFourier s (toTorus u) =
       Complex.exp (Complex.I * (LeanDirac.latticePhase (radians u) s : ℂ)) := by
   unfold mFourier toTorus LeanDirac.latticePhase radians
-  change (∏ a : Fin 3, fourier (s a) (u a : UnitAddCircle)) = _
-  simp only [fourier_coe_apply]
+  change (∏ a : Fin 3, AddCircle.fourier (s a) (u a : UnitAddCircle)) = _
+  simp only [AddCircle.fourier_coe_apply]
   push_cast
   rw [Finset.mul_sum, Complex.exp_sum]
   apply Finset.prod_congr rfl
@@ -205,7 +205,7 @@ theorem synthesis_neighbor (F : Spectrum) (s : CubicSite) (d : C19Neighbor) :
 
 theorem synthesis_add (F G : Spectrum) (s : CubicSite) :
     synthesis (F + G) s = synthesis F s + synthesis G s := by
-  simp only [synthesis_integral, ContinuousMap.add_apply, mul_add]
+  simp only [synthesis_integral, add_apply, mul_add]
   exact integral_add
     (continuous_integrable (F := fun x => mFourier s x * F x)
       ((mFourier s).continuous.mul F.continuous))
@@ -214,7 +214,7 @@ theorem synthesis_add (F G : Spectrum) (s : CubicSite) :
 
 theorem synthesis_sub (F G : Spectrum) (s : CubicSite) :
     synthesis (F - G) s = synthesis F s - synthesis G s := by
-  simp only [synthesis_integral, ContinuousMap.sub_apply, mul_sub]
+  simp only [synthesis_integral, sub_apply, mul_sub]
   exact integral_sub
     (continuous_integrable (F := fun x => mFourier s x * F x)
       ((mFourier s).continuous.mul F.continuous))
@@ -223,7 +223,7 @@ theorem synthesis_sub (F G : Spectrum) (s : CubicSite) :
 
 theorem synthesis_scale (c : ℂ) (F : Spectrum) (s : CubicSite) :
     synthesis (c • F) s = c * synthesis F s := by
-  simp only [synthesis_integral, ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [synthesis_integral, smul_apply, smul_eq_mul]
   simp_rw [mul_left_comm _ c]
   exact integral_const_mul c _
 
@@ -248,9 +248,9 @@ theorem synthesis_stiffness (F : Spectrum) (s : CubicSite) :
     apply ContinuousMap.ext
     intro x
     change (energySq x : ℂ) * F x = _
-    simp only [energySq, Complex.ofReal_add, Complex.ofReal_pow, ContinuousMap.add_apply,
-      ContinuousMap.smul_apply, smul_eq_mul, ContinuousMap.sum_apply,
-      ContinuousMap.sub_apply, ContinuousMap.mul_apply]
+    simp only [energySq, Complex.ofReal_add, Complex.ofReal_pow, add_apply,
+      smul_apply, smul_eq_mul, sum_apply,
+      sub_apply, mul_apply]
     rw [complex_spatial]
     rw [add_mul, mul_assoc, Finset.sum_mul]
     apply congrArg (((chi0 : ℂ) ^ 2 * F x) + ·)
@@ -333,8 +333,8 @@ theorem spectrum_recurrence (dt : ℝ) (F : Spectrum) (hs : StableStep dt) (n : 
   have he := (timeRoot_laws dt (energySq x) (rate_nonneg dt hs x)).2
   change timeRoot dt (energySq x) ^ (n + 2) * F x = _
   rw [pow_add _ n 2, he]
-  simp only [ContinuousMap.sub_apply, ContinuousMap.smul_apply, smul_eq_mul,
-    ContinuousMap.mul_apply, energySymbol, spectrumAt, ContinuousMap.coe_mk, pow_succ]
+  simp only [sub_apply, smul_apply, smul_eq_mul,
+    mul_apply, energySymbol, spectrumAt, ContinuousMap.coe_mk, pow_succ]
   push_cast
   ring
 

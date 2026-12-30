@@ -122,8 +122,8 @@ def machineDirectedGradientEntryCanonicalWord {m : ℕ}
     (tau : ℚ) (A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ)
     (y : Fin (m * m) → ℚ) (p : ℕ)
     (i j : Fin (m + 1)) : List Bool :=
-  pair (List.replicate i.1 true)
-    (pair (List.replicate j.1 true)
+  pair (List.replicate i.val true)
+    (pair (List.replicate j.val true)
       (machineDirectedObjectiveSumCanonicalWord tau A y p))
 
 @[simp] theorem machineDirectedGradientEntryAsObjectiveState_encode {m : ℕ}

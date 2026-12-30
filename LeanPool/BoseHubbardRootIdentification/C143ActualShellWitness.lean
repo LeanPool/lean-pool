@@ -258,16 +258,16 @@ theorem witness_root_expansion (r : ℕ) (z : ℂ) :
     rw [Finset.sum_eq_single e]
     · simp
     · intro f _ hfe
-      have hfm : assignment r f ≠ assignment r e :=
-        fun h => hfe (assignment_injective r h)
+      have hfm : assignment r e ≠ assignment r f :=
+        fun h => hfe (assignment_injective r h.symm)
       simp [MvPolynomial.coeff_monomial, hfm]
     · simp
   · rw [ite_eq_right hm]
     symm
     apply Finset.sum_eq_zero
     intro e _
-    have he : assignment r e ≠ m :=
-      fun he => hm ((shell_iff_assignment m r).mpr ⟨e, he⟩)
+    have he : m ≠ assignment r e :=
+      fun he => hm ((shell_iff_assignment m r).mpr ⟨e, he.symm⟩)
     simp [MvPolynomial.coeff_monomial, he]
 
 theorem assignment_weight (r : ℕ) (e : V ≃ Fin (Fintype.card V)) :

@@ -633,16 +633,13 @@ private theorem edges_on_one_side_of_internal_disc
     · exact h
 
 /-- (8.1), with what the proof gives about `F`: all vertices of `Γ` on `F` are in `V(A ∩ B)`. -/
-theorem theorem_8_1' (hS : IsSurface S)
-    (h3 : Γ.IsInternallyThreeConnected) (rad : RadialDrawing cap Γ) {A B : Hypergraph S (Set S)}
-    (hAB : Γ.toHypergraph.IsSeparation A B)
-    [T2Space Shat] (hlt : (Hypergraph.separationOrder A B : ℕ∞) < Painting.rep rad)
-    (hA : A.edgeSet.Nonempty) (hB : B.edgeSet.Nonempty) :
-    ∃ (F : Drawing Shat) (Δ : Set Shat), F.IsCircuitOf rad.G ∧ (∀ e ∈ F.E, rad.Splits A B e) ∧
-      IsClosedDisc Δ ∧ discBd Δ = F.U ∧
-      (Γ.restrict (cap.emb ⁻¹' Δ) ≤ A ∨ Γ.restrict (cap.emb ⁻¹' Δ) ≤ B) ∧
-      F.E.ncard / 2 ≤ Hypergraph.separationOrder A B ∧
-      (∀ v, cap.emb v ∈ F.U → v ∈ Γ.V → v ∈ (A ∩ B).vertexSet) := by
+theorem theorem_8_1' (hS : IsSurface S) (h3 : Γ.IsInternallyThreeConnected) (rad : RadialDrawing
+    cap Γ) {A B : Hypergraph S (Set S)} (hAB : Γ.toHypergraph.IsSeparation A B) [T2Space Shat]
+    (hlt : (Hypergraph.separationOrder A B : ℕ∞) < Painting.rep rad) (hA : A.edgeSet.Nonempty) (hB
+    : B.edgeSet.Nonempty) : ∃ (F : Drawing Shat) (Δ : Set Shat), F.IsCircuitOf rad.G ∧ (∀ e ∈ F.E,
+    rad.Splits A B e) ∧ IsClosedDisc Δ ∧ discBd Δ = F.U ∧ (Γ.restrict (cap.emb ⁻¹' Δ) ≤ A ∨
+    Γ.restrict (cap.emb ⁻¹' Δ) ≤ B) ∧ F.E.ncard / 2 ≤ Hypergraph.separationOrder A B ∧ (∀ v,
+    cap.emb v ∈ F.U → v ∈ Γ.V → v ∈ (A ∩ B).vertexSet) := by
   classical
   have hT := cap.isClosedSurface
   have : ConnectedSpace Shat := cap.connected
@@ -723,10 +720,8 @@ theorem theorem_8_1' (hS : IsSurface S)
         rcases hxg with h | h
         · exact h
         · exact absurd (by rw [hD.hV] at hxD; exact h ▸ hxD) hw.2
-      have hc₁ : v₀ ∈ tilde c₁ :=
-        ⟨closure_mono h₁.subset ht₁.1, fun h ↦ Γ.disjoint_V h₁.1 h hv₀⟩
-      have hc₂ : v₀ ∈ tilde c₂ :=
-        ⟨closure_mono h₂.subset ht₂.1, fun h ↦ Γ.disjoint_V h₂.1 h hv₀⟩
+      have hc₁ : v₀ ∈ tilde c₁ := ⟨closure_mono h₁.subset ht₁.1, fun h ↦ Γ.disjoint_V h₁.1 h hv₀⟩
+      have hc₂ : v₀ ∈ tilde c₂ := ⟨closure_mono h₂.subset ht₂.1, fun h ↦ Γ.disjoint_V h₂.1 h hv₀⟩
       refine ⟨v₀, hxv, ?_⟩
       have e₁ := edge_cases hAB h₁.1
       have e₂ := edge_cases hAB h₂.1
@@ -771,11 +766,9 @@ theorem theorem_8_1' (hS : IsSurface S)
     have h₁ : ((C₀.E.ncard / 2 : ℕ) : ℕ∞) ≤ (Hypergraph.separationOrder A B : ℕ∞) := by
       exact_mod_cast hcount
     exact absurd (hlt.trans_le (hle.trans h₁)) (lt_irrefl _)
-  have hbdS : Disjoint C₀.U (bd Shat) :=
-    disjoint_left.mpr fun x _ hx ↦ hx (hT.2.2 x)
+  have hbdS : Disjoint C₀.U (bd Shat) := disjoint_left.mpr fun x _ hx ↦ hx (hT.2.2 x)
   obtain ⟨Δ₀, -, hΔ₀, hbd₀⟩ := (epstein Shat univ C₀.U (Surface.IsClosedSurface.isSurface hT)
-    inferInstance
-    (GM14.isOArc_of_isCircuit hC₀) (subset_univ _) hbdS).1 hnull
+    inferInstance (GM14.isOArc_of_isCircuit hC₀) (subset_univ _) hbdS).1 hnull
   obtain ⟨F, Δ, hFc, hFs, hΔ, hbd, hclean⟩ := exists_clean hT hZ hC₀ hC₀s hΔ₀ hbd₀
   obtain ⟨hFG, hFsplit, hFcount, hmid⟩ := hcirc F hFc hFs
   have hopen := hΔ.isOpen_discInt hman

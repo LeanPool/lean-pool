@@ -98,7 +98,7 @@ private theorem cor_main_rate_window {A M d₀ aMax c : ℝ}
       rw [hfactor]
       have h := mul_le_mul_of_nonneg_right hbA (inv_nonneg.mpr hb.le)
       linarith [le_max_right 1 (-Real.log (c * (aMax / 2) ^ 2))]
-    · rw [← Real.exp_nat_mul, ← Real.exp_log hc, ← Real.exp_add, Real.exp_le_exp, hfactor, hdA]
+    · rw [← Real.exp_natCast_mul, ← Real.exp_log hc, ← Real.exp_add, Real.exp_le_exp, hfactor, hdA]
       have h := mul_le_mul_of_nonneg_left hBi (zero_le_one.trans hbA)
       have hlog := mul_le_mul_of_nonneg_right hbA (abs_nonneg (Real.log c))
       dsimp only [B] at h

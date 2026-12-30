@@ -496,11 +496,11 @@ private def PeriodFamily.regularPeriods (P : HolomorphicPeriodMap ℂ ℍ) :
     where
   point z := P.point z.val
   holomorphic_tau :=
-    P.holomorphic_tau.comp (contMDiff_subtype_val (U := SpecialPeriods.triangleRegularDomain))
+    P.holomorphic_tau.comp (contMDiff_subtypeVal (U := SpecialPeriods.triangleRegularDomain))
   holomorphic_mu :=
-    P.holomorphic_mu.comp (contMDiff_subtype_val (U := SpecialPeriods.triangleRegularDomain))
+    P.holomorphic_mu.comp (contMDiff_subtypeVal (U := SpecialPeriods.triangleRegularDomain))
   holomorphic_beta :=
-    P.holomorphic_beta.comp (contMDiff_subtype_val (U := SpecialPeriods.triangleRegularDomain))
+    P.holomorphic_beta.comp (contMDiff_subtypeVal (U := SpecialPeriods.triangleRegularDomain))
 
 private def PeriodFamily.regularData (P : HolomorphicPeriodMap ℂ ℍ)
     (h₁ : ∀ z : ℍ, P.point (SpecialPeriods.Triangle.generatorOneSL • z) = (P.point z).step₁)

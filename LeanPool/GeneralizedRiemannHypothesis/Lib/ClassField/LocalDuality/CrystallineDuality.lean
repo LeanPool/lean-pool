@@ -47,7 +47,8 @@ lemma exists_perfect_pairing : ∃ f : Dual _ R, Bijective ((restrictScalarsₗ 
     ho.ne_zero).elim fun c ⟨k, n, e⟩ ↦ .of_mul (a := c) fun _ ↦ by simp [mul_comm, ← e, n]⟩
   have t : D ≃ₗ[R] R := .ofFinrankEq _ _ (by
     simpa [finrank_linearMap, finrank_pos.ne', D] using finrank_mul_finrank ℤ_[ℓ] R D)
-  by refine ⟨applyₗ (1 : R) ∘ₗ ↑t.symm.1, Equiv.bijective ⟨_, (t.1 ∘ₗ ⟨⟨fun x ↦ · ∘ₗ smulRight id
+  by refine ⟨applyₗ (1 : R) ∘ₗ ↑t.symm.toLinearMap,
+      Equiv.bijective ⟨_, (t.toLinearMap ∘ₗ ⟨⟨fun x ↦ · ∘ₗ smulRight id
     x, ?_⟩, ?_⟩), ?_, ?_⟩⟩ <;> intro <;> simp [e, smul_smul, mul_comm, D, -smul_eq_mul, ←
     t.eq_symm_apply, ext_iff]
 
@@ -107,13 +108,13 @@ lemma IsPotCrys.relIndex_dvd_of_orthogonal [IsTopologicalGroup Γ]
     exists_openNormalSubgroup_apply_eq V.continuous, ⟨(q.liftOfSurjective o ⟨(toAddMonoidHom'.comp
     b.flip.toAddMonoidHom).compr₂ u, by simp [k, le, u, ext_iff]⟩).flip, by simp⟩
   have k' : r.ker = pPowMultiples _ m := by ext; simpa [u, ext_iff, o.forall, I, zmodPowToUnits,
-    (rootPowHom ..).2,
+    (rootPowHom ..).property,
     map_eq_zero_iff, ← RingHom.mem_ker, ker_toZModPow, mem_span_singleton, mul_comm (_ ^ m),
     (reindex_equiv b.symm).2.1, ← b.injective.eq_iff] using ⟨(⟨_,
     codRestrictOfInjective_comp_apply _ (mulRight ..) (mul_left_injective₀ out) ·⟩), by tauto⟩
   have ⟨U, _, P, p⟩ := DiscreteModule.exists_open_sylow ℓ Q
-  have hU := hj.comp U.2.isOpenEmbedding_subtypeVal
-  let J := OverGp.mk (toGp.comp U.subtype) ⟨hU.2⟩
+  have hU := hj.comp U.isOpen'.isOpenEmbedding_subtypeVal
+  let J := OverGp.mk (toGp.comp U.subtype) ⟨hU.isOpen_range⟩
   have ⟨a, ha⟩ := exists_jump_bound (ρ := overZp (L'.ρ.comp U.subtype)) (γ := ofId ..)
   let N := (a + 1 : ℤ) * Nat.card (Perm V)
   let M := {L with ρ := smulMonoidHom.comp ((χ ^ N).prod L.ρ)}
@@ -121,7 +122,7 @@ lemma IsPotCrys.relIndex_dvd_of_orthogonal [IsTopologicalGroup Γ]
   have ⟨t, t'⟩ : IsPotCrys M.ρ ∧
     IsPotCrys M'.ρ := by constructor <;> apply IsAdmissible.tate_twist <;> tauto
   have B g x y : b (M'.ρ g x) (M.ρ g y) = χ g • b x y := by simp [M, M', hb, Units.smul_def]
-  have e g x : q (M.ρ g x) = V.ρ g (q x) := e₀ .. ▸ (l.2 ..).trans congr($(show
+  have e g x : q (M.ρ g x) = V.ρ g (q x) := e₀ .. ▸ (l.map_smul ..).trans congr($(show
     toPermHom ℤ_[ℓ]ˣ V _ = 1 by simp [N, zpow_mul, -toPermHom_apply]) _)
   have D {σ τ : Representation R Γ _} (e : ∀ g x, q (σ g x) = V.ρ g (q x)) (B : ∀ g x
       y, b (τ g x) (σ g y) = χ g • b x y) g x : r (τ g x) = DiscreteModule.ρ _ g (r x) := by
@@ -139,7 +140,7 @@ lemma IsPotCrys.relIndex_dvd_of_orthogonal [IsTopologicalGroup Γ]
     subst s
     refine ⟨⟨q ∘ a, hZ hz⟩, ?_, rfl⟩
     rintro _ ⟨c, hc, rfl⟩
-    have cup : (fun x : Γ × Γ ↦ V.cartierDual.ρ x.1 (r (c.1 x.2)) (q (a x.1))) ∈
+    have cup : (fun x : Γ × Γ ↦ V.cartierDual.ρ x.1 (r (c.val x.2)) (q (a x.1))) ∈
         B2 (unitsRep.comp toGp) := by
       simp only [reducedAction]
       exact orthogonal c hc
@@ -187,19 +188,20 @@ lemma IsPotCrys.relIndex_dvd_of_orthogonal [IsTopologicalGroup Γ]
   · rintro _ ⟨⟨w, hw⟩, rfl⟩ _ ⟨c, rfl⟩
     choose l n y o using
       (t'.comp _).exists_coboundary_eq_smul (fun u o ↦ by nlinarith [ha _ ((jump_twist_cyclotomicGp
-      N (by simp [M', J, toGp, ← Units.smul_def])).trans_ne o), @card_pos (Perm V) _ _]) c.2
+      N (by simp [M', J, toGp, ← Units.smul_def])).trans_ne o), @card_pos (Perm V) _ _]) c.property
     choose i v z using associated_pow_irreducible n irreducible_p
     choose E X using show ∃ E : _ →+ _, ∀ a, E (l * a) = u a by
       simpa using! QZ.exists_extend (l • .id _) u (by simp [le, n])
     have Z y : ℓ ^ (i + m) • E y = 0 := by simp [← E.map_nsmul, pow_add, ← z, mul_assoc, X, u]
     refine (ker_mkQ _).ge ⟨_, continuous_comp hU (t.comp _) (E.comp (b y)) (by tauto) hw,
       fun g v ↦ ?_⟩
-    refine .trans ?_ congr($(map_cyclotomicGp_smul _ Z (b y (w v)) (toGp g.1)) - _ + _)
+    refine .trans ?_ congr($(map_cyclotomicGp_smul _ Z (b y (w v)) (toGp g.val)) - _ + _)
     simpa [apply_mul hw, sub_add, ← I, *] using! congr(E (b ($o.symm g) (M.ρ g _)))
   refine (card_mul_card_le_of_orthogonal (J := isLocalGalois_localFieldOf (j :=
-    J.toGp) hU) (Q.subgroupOf U) (by simp [of_finite ⟨_, J.2.1⟩,
+    J.toGp) hU) (Q.subgroupOf U) (by simp [of_finite ⟨_, J.isOpen_range.out⟩,
     isUniformiser_ell.card_quot isLocalGalois_padic 1, residueCard_padic]; rfl) ⟨‹_›, by
-    rw [pow_mul, ← c]; simp, (by simpa using! w ·), fun _ ↦ by simp⟩ (p _ ·.2) · · · |>.trans_eq ?_)
+    rw [pow_mul, ← c]; simp, (by simpa using! w ·), fun _ ↦ by
+        simp⟩ (p _ ·.property) · · · |>.trans_eq ?_)
   erw [← index_ker, ker_reducedCocycle, ← index_ker, ker_reducedCocycle, mul_comm,
     index_mul_index_dual (L := ⟨_, _⟩) (L' := ⟨_, _⟩) (t.comp U.subtype) (t'.comp _) _ (B ·), c]
 

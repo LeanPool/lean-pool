@@ -53,7 +53,7 @@ lemma holder_dense_extends_continuous {α K δ₀ : ℝ}
       |f s - f t| ≤ K * |s - t| ^ α) :
     ∃ g : ℝ → ℝ, Continuous g ∧ ∀ s ∈ D, g s = f s := by
   -- f restricted to D is uniformly continuous (scale-limited α-Hölder ⇒ UC).
-  set fD : D → ℝ := fun x => f x.1 with hfD_def
+  set fD : D → ℝ := fun x => f x.val with hfD_def
   have h_uc : UniformContinuous fD := by
     rw [Metric.uniformContinuous_iff]
     intro ε hε
@@ -63,18 +63,18 @@ lemma holder_dense_extends_continuous {α K δ₀ : ℝ}
     refine ⟨min δ₀ ((ε / C) ^ (1/α)), ?_, ?_⟩
     · exact lt_min hδ₀ (Real.rpow_pos_of_pos (div_pos hε hC_pos) _)
     · intro s t h_dist
-      have h_dist_pos : 0 ≤ |s.1 - t.1| := abs_nonneg _
-      have h_dist_δ₀ : |s.1 - t.1| ≤ δ₀ := by
-        rw [show |s.1 - t.1| = dist s.1 t.1 from (Real.dist_eq _ _).symm]
+      have h_dist_pos : 0 ≤ |s.val - t.val| := abs_nonneg _
+      have h_dist_δ₀ : |s.val - t.val| ≤ δ₀ := by
+        rw [show |s.val - t.val| = dist s.val t.val from (Real.dist_eq _ _).symm]
         exact le_of_lt (lt_of_lt_of_le h_dist (min_le_left _ _))
-      have h_holder := h_holder_dyadic s.1 s.2 t.1 t.2 h_dist_δ₀
+      have h_holder := h_holder_dyadic s.val s.property t.val t.property h_dist_δ₀
       -- |s.1 - t.1| < δ
-      have h_dist_real : |s.1 - t.1| < (ε / C) ^ (1/α) := by
-        rw [show |s.1 - t.1| = dist s.1 t.1 from (Real.dist_eq _ _).symm]
+      have h_dist_real : |s.val - t.val| < (ε / C) ^ (1/α) := by
+        rw [show |s.val - t.val| = dist s.val t.val from (Real.dist_eq _ _).symm]
         exact lt_of_lt_of_le h_dist (min_le_right _ _)
       -- |s.1 - t.1|^α < ε/C
-      have h_pow_lt : |s.1 - t.1| ^ α < ε / C := by
-        have h1 : |s.1 - t.1| ^ α < ((ε / C) ^ (1/α)) ^ α :=
+      have h_pow_lt : |s.val - t.val| ^ α < ε / C := by
+        have h1 : |s.val - t.val| ^ α < ((ε / C) ^ (1/α)) ^ α :=
           Real.rpow_lt_rpow h_dist_pos h_dist_real hα
         rw [show ((ε / C) ^ (1/α)) ^ α = ε / C from ?_] at h1
         · exact h1
@@ -84,18 +84,18 @@ lemma holder_dense_extends_continuous {α K δ₀ : ℝ}
       -- Actually let me just bound by (K+1) · ε/C = ε/2 < ε.
       have hK1_pos : 0 < K + 1 := by linarith
       have h_K_le_K1 : K ≤ K + 1 := by linarith
-      have h_holder_K1 : |f s.1 - f t.1| ≤ (K + 1) * |s.1 - t.1| ^ α := by
+      have h_holder_K1 : |f s.val - f t.val| ≤ (K + 1) * |s.val - t.val| ^ α := by
         refine le_trans h_holder (mul_le_mul_of_nonneg_right h_K_le_K1 ?_)
         exact Real.rpow_nonneg h_dist_pos _
-      have h_bd : (K + 1) * |s.1 - t.1| ^ α < (K + 1) * (ε / C) :=
+      have h_bd : (K + 1) * |s.val - t.val| ^ α < (K + 1) * (ε / C) :=
         mul_lt_mul_of_pos_left h_pow_lt hK1_pos
       have h_C_eq : (K + 1) * (ε / C) = ε / 2 := by
         simp only [hC_def]
         have h_K1_ne : (K + 1 : ℝ) ≠ 0 := ne_of_gt hK1_pos
         field_simp
       rw [h_C_eq] at h_bd
-      have h_final : |f s.1 - f t.1| < ε / 2 := lt_of_le_of_lt h_holder_K1 h_bd
-      have h_dist_eq : dist (fD s) (fD t) = |f s.1 - f t.1| := by
+      have h_final : |f s.val - f t.val| < ε / 2 := lt_of_le_of_lt h_holder_K1 h_bd
+      have h_dist_eq : dist (fD s) (fD t) = |f s.val - f t.val| := by
         rw [Real.dist_eq, hfD_def]
       rw [h_dist_eq]
       linarith

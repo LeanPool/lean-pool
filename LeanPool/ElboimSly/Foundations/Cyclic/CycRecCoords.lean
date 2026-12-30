@@ -45,7 +45,7 @@ theorem eq_inl_of_num {junk : CycEntry I d} {ρ : CycRec I d} {k : ℕ} (h : ρ.
     subst h
     congr
     funext i
-    simp [coord, nth, i.2]
+    simp [coord, nth, i.isLt]
   · simp [num] at h
 
 omit [MeasurableSpace I] in

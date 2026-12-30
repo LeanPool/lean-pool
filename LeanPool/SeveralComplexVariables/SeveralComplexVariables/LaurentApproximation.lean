@@ -63,7 +63,7 @@ theorem exists_laurentCoeffCLM (U : TopologicalSpace.Opens (Fin n → ℂ))
     simpa only [Pi.zero_apply, sub_zero, Complex.norm_of_nonneg (hr i).le] using
       norm_torusMap_sub (c := 0) (fun i => (hr i).le) θ i
   let γ : C(K, U) := ⟨fun θ => ⟨torusMap 0 r θ, htor θ⟩,
-    ((continuous_torusMap 0 r).comp continuous_subtype_val).subtype_mk _⟩
+    ((continuous_torusMap 0 r).comp continuous_subtypeVal).subtype_mk _⟩
   have hnz (θ : K) (i : Fin n) : torusMap 0 r θ i ≠ 0 :=
     torusMap_apply_ne_of_norm_sub_lt (c := 0) (w := 0) hr (by simpa using hr i)
   let b : C(K, ℂ) := ⟨fun θ =>
@@ -74,12 +74,12 @@ theorem exists_laurentCoeffCLM (U : TopologicalSpace.Opens (Fin n → ℂ))
       intro i _
       exact ((continuous_const.mul
         (Complex.continuous_exp.comp ((Complex.continuous_ofReal.comp
-          ((continuous_apply i).comp continuous_subtype_val)).mul continuous_const))).mul
+          ((continuous_apply i).comp continuous_subtypeVal)).mul continuous_const))).mul
             continuous_const)
     · apply continuous_finsetProd
       intro i _
       exact ((continuous_apply i).comp ((continuous_torusMap 0 r).comp
-        continuous_subtype_val)).zpow₀ (-m i - 1) (fun θ => Or.inl (hnz θ i))⟩
+        continuous_subtypeVal)).zpow₀ (-m i - 1) (fun θ => Or.inl (hnz θ i))⟩
   let T : HolomorphicMap U F →L[ℂ] C(K, F) :=
     { toFun := fun f => ⟨fun θ => b θ • f.val (γ θ),
         b.continuous.smul (f.val.continuous.comp γ.continuous)⟩
@@ -92,7 +92,7 @@ theorem exists_laurentCoeffCLM (U : TopologicalSpace.Opens (Fin n → ℂ))
         apply ContinuousMap.continuous_of_continuous_uncurry
         exact (b.continuous.comp continuous_snd).smul
           (continuous_eval.comp
-            ((continuous_subtype_val.comp continuous_fst).prodMk
+            ((continuous_subtypeVal.comp continuous_fst).prodMk
               (γ.continuous.comp continuous_snd))) }
   let J : C(K, F) →L[ℂ] F :=
     (L1.integralCLM' ℂ).comp (ContinuousMap.toLp 1 volume ℂ)
@@ -197,7 +197,7 @@ theorem exists_laurentProjections (U : TopologicalSpace.Opens (Fin n → ℂ))
       apply (holomorphicMap_tendsto_iff.mp hsingle).congr
       intro s z hz
       rw [openExtension_apply U _ hz]
-      simp only [Submodule.coe_sum, ContinuousMap.sum_apply]
+      simp only [Submodule.coe_sum, sum_apply]
       apply Finset.sum_congr rfl
       intro j _
       by_cases hj : j = k
@@ -218,7 +218,7 @@ theorem exists_laurentProjections (U : TopologicalSpace.Opens (Fin n → ℂ))
     apply (multivariableLaurent_expansion U.isOpen hc.isPreconnected hR f.property hr hrU).1.congr
     intro s z hz
     rw [openExtension_apply U _ hz]
-    simp only [Submodule.coe_sum, ContinuousMap.sum_apply]
+    simp only [Submodule.coe_sum, sum_apply]
     exact Finset.sum_congr rfl (fun m _ => (hP m f ⟨z, hz⟩).symm)
 
 end SeveralComplexVariables

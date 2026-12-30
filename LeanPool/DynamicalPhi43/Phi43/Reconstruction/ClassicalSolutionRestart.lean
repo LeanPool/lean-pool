@@ -32,7 +32,7 @@ variable {κ : Kappa} {N : ℕ} {η : NegExponent}
 
 theorem phi43_reconstruction_eq_classical_of_potential_identity
     (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T) (hN : 3 ≤ N)
-    (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.1 < -1 / 2 - (η : ℝ))
+    (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.val < -1 / 2 - (η : ℝ))
     (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)
     (hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
       ‖iteratedFDeriv ℝ k noise.zeta z‖ ≤ Cg * (1 + parabolicNorm z) ^ q)

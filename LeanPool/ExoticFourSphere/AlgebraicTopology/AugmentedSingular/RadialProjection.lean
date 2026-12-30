@@ -36,13 +36,13 @@ variable {S : Set E} {p : E}
 variable (r : ℝ) (P : p ∈ S)
 
 /-- Displacement defined by `x.1 - p`. -/
-def displacement (x : Punct p) := x.1 - p
+def displacement (x : Punct p) := x.val - p
 omit [NormedSpace ℝ E] in
 lemma continuous_displacement : Continuous (fun x : Punct p => displacement x) :=
-    continuous_subtype_val.sub continuous_const
+    continuous_subtypeVal.sub continuous_const
 omit [NormedSpace ℝ E] in
 lemma norm_displacement_pos (x : Punct p) : 0<‖displacement x‖ :=
-    norm_pos_iff.mpr (sub_ne_zero.mpr x.2)
+    norm_pos_iff.mpr (sub_ne_zero.mpr x.property)
 
 /-- Radial push defined by `p+(1 + a*r/‖displacement x‖) • displacement x`. -/
 def radialPush (a : ℝ) (x : Punct p) := p+(1 + a*r/‖displacement x‖) • displacement x
@@ -57,13 +57,13 @@ lemma dist_radialPush (E : 0 ≤ r) (t : I) (x : Punct p) : dist
     (radialPush r t x) p =‖displacement x‖+t.val*r := by
   rw [dist_eq_norm, radialPush, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg]
   · rw [add_mul, one_mul, div_mul_cancel₀ _ (norm_displacement_pos x).ne']
-  exact add_nonneg zero_le_one (div_nonneg (mul_nonneg t.2.1 E) (norm_nonneg _))
+  exact add_nonneg zero_le_one (div_nonneg (mul_nonneg t.property.1 E) (norm_nonneg _))
 lemma radial_start (x : Punct p) : radialPush r 0 x = x.val := by simp [radialPush, displacement]
 lemma radial_avoids_point {r : ℝ} (h : 0 ≤ r) (t : I) (x : Punct p) :
     radialPush r t x ∈ punct p := by
   apply dist_pos.mp
   rw [dist_radialPush r h]
-  exact add_pos_of_pos_of_nonneg (norm_displacement_pos x) (mul_nonneg t.2.1 h)
+  exact add_pos_of_pos_of_nonneg (norm_displacement_pos x) (mul_nonneg t.property.1 h)
 
 variable {r} (G : 0 ≤ r) (v : S ⊆ closedBall p r) (K : Convex ℝ S)
 
@@ -86,7 +86,8 @@ include G P K in
 lemma radialPush_notMem (x : Punct p) (hx : x.val ∉ S) (t : I) : radialPush r t x ∉ S :=
   fun p1 => by
   let a := 1 + t.val*r/‖displacement x‖
-  have E : (1 : ℝ) ≤ a := le_add_of_nonneg_right (div_nonneg (mul_nonneg t.2.1 G) (norm_nonneg _))
+  have E : (1 : ℝ) ≤ a := le_add_of_nonneg_right (div_nonneg (mul_nonneg t.property.1 G)
+      (norm_nonneg _))
   have A := lt_of_lt_of_le (by norm_num : (0 : ℝ)<1) E
   have W : x.val = (1 - a⁻¹) • p + a⁻¹ • radialPush r t x := by
     rw [show radialPush r t x = p + a • (x.val - p) from rfl, smul_add, smul_smul,
@@ -105,7 +106,7 @@ theorem quasiIso_complement_inclusion (H : Bornology.IsBounded S) :
     apply Homotopic.symm; refine ⟨{
       toFun := fun (w : I × (Sᶜ : Set E)) => ⟨radialPush r w.1 (inclusionOfSubset
         (complementSubsetPuncture P) w.2), radialPush_notMem P hr.le K (inclusionOfSubset
-        (complementSubsetPuncture P) w.2) w.2.2 w.1⟩
+        (complementSubsetPuncture P) w.2) w.2.property w.1⟩
       continuous_toFun := ?_, map_zero_left := fun x => Subtype.ext (radial_start _ _),
         map_one_left := fun _ => rfl }⟩
     apply Continuous.subtype_mk; exact (continuous_radialPush r).comp (f := fun (w : I × (Sᶜ

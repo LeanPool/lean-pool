@@ -7,7 +7,8 @@ module
 
 public import LeanPool.StochasticAnalysisToolkit.FiniteVariation
 public import Mathlib.Probability.Process.LocalProperty
-import LeanPool.StochasticAnalysisToolkit.TauCetiBackports
+import TauCeti.Probability.Process.Stopping
+import TauCeti.Order.WithBot
 import TauCeti.Probability.Process.Progressive
 
 /-!
@@ -220,7 +221,7 @@ private theorem locallyBoundedVariationOn_stoppedProcess
     LocallyBoundedVariationOn (stoppedProcess A τ · ω) univ := by
   intro a b _ _
   set φ : ℝ≥0 → ℝ≥0 := fun s ↦ (min (s : WithTop ℝ≥0) (τ ω)).untopA
-  have hφ : Monotone φ := TauCetiBackports.WithTop.monotone_untopA_min_coe (τ ω)
+  have hφ : Monotone φ := WithTop.monotone_untopA_min_coe (τ ω)
   refine ne_top_of_le_ne_top (hA (φ a) (φ b) (mem_univ _) (mem_univ _))
     (eVariationOn.comp_le_of_monotoneOn (A · ω) φ (hφ.monotoneOn _) ?_)
   rintro s ⟨-, hs⟩
@@ -232,7 +233,7 @@ theorem variationProcess_stoppedProcess_le (hA : LocallyBoundedVariationOn (A ·
     (τ : Ω → WithTop ℝ≥0) (t : ℝ≥0) :
     variationProcess (stoppedProcess A τ) t ω ≤ stoppedProcess (variationProcess A) τ t ω := by
   set φ : ℝ≥0 → ℝ≥0 := fun s ↦ (min (s : WithTop ℝ≥0) (τ ω)).untopA
-  have hφ : Monotone φ := TauCetiBackports.WithTop.monotone_untopA_min_coe (τ ω)
+  have hφ : Monotone φ := WithTop.monotone_untopA_min_coe (τ ω)
   have hφ0 : stoppedProcess A τ 0 ω = A 0 ω := stoppedProcess_eq_of_le (by simp)
   have hfin := hA 0 (φ t) (mem_univ _) (mem_univ _)
   rw [univ_inter] at hfin
@@ -253,7 +254,7 @@ theorem IsFiniteVariationProcess.stoppedProcess (hA : IsFiniteVariationProcess �
   stronglyAdapted :=
     (hA.stronglyAdapted.isStronglyProgressive_of_isRightContinuous fun ω ↦
       (hA.isCadlag ω).isRightContinuous).stronglyAdapted_stoppedProcess hτ
-  isCadlag _ := TauCetiBackports.IsCadlag.stoppedProcess (hA.isCadlag _)
+  isCadlag _ := IsCadlag.stoppedProcess (hA.isCadlag _)
   locallyBoundedVariationOn _ :=
     locallyBoundedVariationOn_stoppedProcess (hA.locallyBoundedVariationOn _) τ
 

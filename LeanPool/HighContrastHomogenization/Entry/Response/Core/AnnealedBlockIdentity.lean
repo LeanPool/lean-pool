@@ -173,7 +173,7 @@ The hypotheses `hquad` and `hint` are needed because `coarseBlockMatrix` is reco
 only by polarization and `annealedBlockOf` integrates entries. -/
 theorem annealedBlockOf_respCoeffMinus_eq (P : Measure (CoeffSpace d))
     (jStar : ℕ) (F : BlockMat d) (t : ℤ)
-    (hquad : ∀ a : CoeffSpace d, HasQuadraticMu (respCell jStar F t) (⇑a.1 : CoeffField d))
+    (hquad : ∀ a : CoeffSpace d, HasQuadraticMu (respCell jStar F t) (⇑a.val : CoeffField d))
     (hint : HasIntegrableCoarseBlock P (respCell jStar F t)) :
     annealedBlockOf P (respCell jStar F t) (respCoeffMinus F) = respEhatMinus P jStar F t := by
   have hgskew : matTranspose (respg F) = -(respg F) := respg_isSkew F
@@ -226,7 +226,7 @@ The hypotheses `hquad` and `hint` are needed because `coarseBlockMatrix` is reco
 only by polarization and `annealedBlockOf` integrates entries. -/
 theorem annealedBlockOf_respCoeffPlus_eq (P : Measure (CoeffSpace d))
     (jStar : ℕ) (F : BlockMat d) (t : ℤ)
-    (hquad : ∀ a : CoeffSpace d, HasQuadraticMu (respCell jStar F t) (⇑a.1 : CoeffField d))
+    (hquad : ∀ a : CoeffSpace d, HasQuadraticMu (respCell jStar F t) (⇑a.val : CoeffField d))
     (hint : HasIntegrableCoarseBlock P (respCell jStar F t)) :
     annealedBlockOf P (respCell jStar F t) (respCoeffPlus F) = respEhatPlus P jStar F t := by
   have hgskew : matTranspose (respg F) = -(respg F) := respg_isSkew F
@@ -238,13 +238,13 @@ theorem annealedBlockOf_respCoeffPlus_eq (P : Measure (CoeffSpace d))
             (coarseBlock (respCell jStar F t) a) := by
     intro a
     have h1 : respCoeffPlus F a
-        = fun x => (adjointCoeffField (⇑a.1 : CoeffField d)) x - (-(respg F)) := by
+        = fun x => (adjointCoeffField (⇑a.val : CoeffField d)) x - (-(respg F)) := by
       funext x
       simp only [respCoeffPlus, adjointCoeffField, sub_neg_eq_add]
     have h2 := coarseBlockMatrix_sub_skew_eq_blockCongr (U := respCell jStar F t)
-      (a := adjointCoeffField (⇑a.1 : CoeffField d)) hgnskew
+      (a := adjointCoeffField (⇑a.val : CoeffField d)) hgnskew
       (hasQuadraticMu_adjointCoeffField (hquad a))
-    have h3 : coarseBlockMatrix (respCell jStar F t) (adjointCoeffField (⇑a.1 : CoeffField d))
+    have h3 : coarseBlockMatrix (respCell jStar F t) (adjointCoeffField (⇑a.val : CoeffField d))
         = blockCongr (blockD d) (coarseBlock (respCell jStar F t) a) := by
       rw [coarseBlockMatrix_adjointCoeffField_of_exists
         (exists_coarseBlockMatrix_of_hasQuadraticMu (hquad a)), ← blockCongr_blockD]

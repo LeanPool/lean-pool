@@ -152,7 +152,7 @@ lemma LocalPathIn.endNodesBelow_eq_of_endNodeAtOpt : {X : Sequent} → {lt : Loc
   | _, .sim _, .nil, _, h, Yh', _ => by
       simp only [LocalPathIn.endNodeAtOpt, Option.some.injEq] at h
       subst h
-      have := Yh'.2
+      have := Yh'.property
       simp only [endNodesOf, Finset.mem_singleton] at this
       exact Subtype.ext this
   | _, .byLocalRule lra X_def next, .cons Y_in tail, _, h, Yh', h' => by

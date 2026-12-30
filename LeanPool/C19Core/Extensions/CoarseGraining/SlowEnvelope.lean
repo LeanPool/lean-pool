@@ -344,7 +344,7 @@ theorem chi_phase_converges_on_clock (h θ T : ℝ) (n : ℕ)
   rw [chi_phase_step_in_clock_units h θ hθ]
   have hphase : Complex.exp (((n:ℝ)*r:ℝ)*Complex.I) = y^n := by
     unfold y
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     push_cast
     ring_nf
   change ‖x^n-Complex.exp (((n:ℝ)*r:ℝ)*Complex.I)‖ ≤ _

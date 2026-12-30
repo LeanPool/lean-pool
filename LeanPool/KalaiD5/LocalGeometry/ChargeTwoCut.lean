@@ -189,7 +189,7 @@ theorem exists_cut_of_flagDefect_eq_six (hX : PolytopeSet X)
   have hnle : ¬ vectorSpan ℝ X ≤ vectorSpan ℝ N := fun h ↦ by
     have := Submodule.finrank_mono h
     omega
-  obtain ⟨v, hvX, hvN⟩ := IsConcreteLE.not_le_iff_exists.1 hnle
+  obtain ⟨v, hvX, hvN⟩ := not_le_iff_exists_mem_notMem.1 hnle
   obtain ⟨g, hgv, hmap⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hvN inferInstance
   have hg0 : ∀ y ∈ vectorSpan ℝ N, g y = 0 := fun y hy ↦ by
     have h : g y ∈ Submodule.map g (vectorSpan ℝ N) := Submodule.mem_map_of_mem hy

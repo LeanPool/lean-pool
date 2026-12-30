@@ -47,11 +47,11 @@ variable {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact
 its gradient. -/
 theorem N2_norm_le_value_add_grad (w : SobolevSpace Ω p) :
     ‖w‖ ≤ ‖w.value‖ + ‖w.grad‖ := by
-  have hsplit : w.1 = WithLp.toLp (ENNReal.ofReal p) (w.value, 0) +
+  have hsplit : w.val = WithLp.toLp (ENNReal.ofReal p) (w.value, 0) +
       WithLp.toLp (ENNReal.ofReal p) (0, w.grad) := by
     rw [← WithLp.toLp_add, Prod.mk_add_mk, add_zero, zero_add]
     rfl
-  calc ‖w‖ = ‖w.1‖ := rfl
+  calc ‖w‖ = ‖w.val‖ := rfl
     _ ≤ ‖WithLp.toLp (ENNReal.ofReal p) (w.value, (0 : Lp (EuclideanSpace ℝ (Fin n))
           (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ)))))‖ +
         ‖WithLp.toLp (ENNReal.ofReal p) ((0 : Lp ℝ (ENNReal.ofReal p)

@@ -49,10 +49,10 @@ theorem isSmoothPositiveMeasure_of_locally_comap (μ : Measure M)
     refine ⟨V, ν, hxV (Set.mem_singleton x), hν, ?_⟩
     have hmap (ρ : Measure M) :
         Measure.map (Subtype.val : U → M) (ρ.comap (Subtype.val : U → M)) =
-          ρ.restrict U := map_comap_subtype_coe U.isOpen.measurableSet ρ
+          ρ.restrict U := map_comap_subtypeVal U.isOpen.measurableSet ρ
     have h := congrArg (Measure.map (Subtype.val : U → M)) heq
-    rw [← Measure.restrict_map measurable_subtype_coe V.isOpen.measurableSet,
-      ← Measure.restrict_map measurable_subtype_coe V.isOpen.measurableSet,
+    rw [← Measure.restrict_map measurable_subtypeVal V.isOpen.measurableSet,
+      ← Measure.restrict_map measurable_subtypeVal V.isOpen.measurableSet,
       hmap ν, hmap μ,
       Measure.restrict_restrict_of_subset hVU,
       Measure.restrict_restrict_of_subset hVU] at h

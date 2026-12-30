@@ -61,7 +61,7 @@ variable {F : Type*} [AddCommGroup F] [Module ℝ F] {X : Set F}
 private theorem facet_aux (hX : PolytopeSet X) (G : Face X) (hG : G.rank = 5) :
     PolytopeSet (G : Set F) ∧ finrank ℝ (vectorSpan ℝ (G : Set F)) = 4 := by
   refine ⟨G.isFaceOf.polytopeSet hX, ?_⟩
-  have hne : (G : Set F).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : (G : Set F).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     have := (Face.rank_eq_zero_iff G).2 h0
     omega
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne
@@ -92,8 +92,8 @@ private theorem shore_two (hX : PolytopeSet X)
   finsum_le_of_facets hX 3 2 2 fun π ↦ by
     induction π using Quotient.inductionOn with
     | h G =>
-      obtain ⟨hG, h4⟩ := facet_aux hX G.1 G.2
-      exact hG.three_mul_charge_add_le_two_mul_facetLoss h4 (hv G.1 G.2) (h2 ⟦G⟧)
+      obtain ⟨hG, h4⟩ := facet_aux hX G.val G.property
+      exact hG.three_mul_charge_add_le_two_mul_facetLoss h4 (hv G.val G.property) (h2 ⟦G⟧)
 
 /-- **the loss lemma (c), summed over a shore**: if every facet of `X` has at most ten vertices and
 every node has charge at most `1`, then `2 Σ u + Σ z ≤ Λ` over the antipodal facet pairs. -/
@@ -106,8 +106,8 @@ private theorem shore_one (hX : PolytopeSet X)
   finsum_le_of_facets hX 2 1 1 fun π ↦ by
     induction π using Quotient.inductionOn with
     | h G =>
-      obtain ⟨hG, h4⟩ := facet_aux hX G.1 G.2
-      have := hG.two_mul_charge_add_le_facetLoss h4 (hv G.1 G.2) (h1 ⟦G⟧)
+      obtain ⟨hG, h4⟩ := facet_aux hX G.val G.property
+      have := hG.two_mul_charge_add_le_facetLoss h4 (hv G.val G.property) (h1 ⟦G⟧)
       simp only [one_mul, pairLift_mk]
       exact this
 

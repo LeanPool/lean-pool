@@ -28,13 +28,17 @@ open FFL.FirstOrder.Arithmetic.Bootstrapping FFL.Entailment
 
 namespace FailureOfComposition
 
+private theorem consistent_val (T : ArithmeticTheory) [T.Δ₁] :
+    T.consistent.val = ∼provabilityPred T ⊥ :=
+  rfl
+
 theorem proofBot_consistency_bridge (T : ArithmeticTheory) [T.Δ₁] :
     𝐏𝐀 ⊢ (“(∀ p, ¬!(ProofSearch.proofTarget T ⊥).sigma p) ↔ !T.consistent.val”) :=
   by
   apply complete.{0} 𝐏𝐀
   intro V _ _
   have : V↓[ℒₒᵣ] ⊧* 𝐈Σ₁ := models_of_subtheory (U := 𝐏𝐀) inferInstance
-  simp [models_iff, Theory.consistent, Bootstrapping.Provable]
+  simp [models_iff, consistent_val,Bootstrapping.Provable]
 
 theorem numeral_nonproof_of_consistency (T : ArithmeticTheory) [T.Δ₁] [Consistent T] (n : ℕ) :
     𝐏𝐀 ⊢ (ProofSearch.notProofTarget T ⊥).val/[n] :=
@@ -53,7 +57,7 @@ theorem graph_noncongruence_via_godel (T : ArithmeticTheory) [T.Δ₁] [Consiste
   let : 𝐈Σ₁ ≼ T := WeakerThan.trans (𝓣 := 𝐏𝐀) inferInstance inferInstance
   apply ProofSearch.functional_graph_noncongruence T ⊥ T
   · exact consistent_iff_unprovable_bot.mp (inferInstance : Consistent T)
-  · simpa [Theory.consistent] using consistent_unprovable T
+  · simpa [consistent_val] using consistent_unprovable T
 
 theorem pa_graph_noncongruence_via_godel :
     ∃ F I G : ProofSearch.Graph,

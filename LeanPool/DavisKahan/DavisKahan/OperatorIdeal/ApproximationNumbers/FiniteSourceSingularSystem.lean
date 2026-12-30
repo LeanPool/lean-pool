@@ -152,17 +152,17 @@ omit [CompleteSpace F] in
 theorem orthonormal_finiteSourceLeftSingularVector_subtype (A : E →L[ℂ] F) :
     Orthonormal ℂ
       (fun i : {j : Fin (finrank ℂ E) // finiteSourceSingularValue A j ≠ 0} =>
-        finiteSourceLeftSingularVector A i.1) := by
+        finiteSourceLeftSingularVector A i.val) := by
   classical
   have h := orthonormal_leftSingularVector_subtype A.rangeRestrict.toLinearMap
   rw [orthonormal_iff_ite] at h ⊢
   intro i j
   let i' : {k : Fin (finrank ℂ E) //
       A.rangeRestrict.toLinearMap.singularValues k ≠ 0} :=
-    ⟨i.1, by simpa [finiteSourceSingularValue] using i.2⟩
+    ⟨i.val, by simpa [finiteSourceSingularValue] using i.property⟩
   let j' : {k : Fin (finrank ℂ E) //
       A.rangeRestrict.toLinearMap.singularValues k ≠ 0} :=
-    ⟨j.1, by simpa [finiteSourceSingularValue] using j.2⟩
+    ⟨j.val, by simpa [finiteSourceSingularValue] using j.property⟩
   have hij := h i' j'
   by_cases heq : i = j
   · subst j

@@ -392,7 +392,7 @@ theorem slabBary_depth_Ici {n a : ℝ} (ha : 0 < a) (han : a < n) :
 theorem one_div_56_lt_exp_neg_two : 1 / 56 < Real.exp (-2) := by
   have h : 1 / 2 ≤ Real.exp (-(1 / 2)) := by linarith [Real.add_one_le_exp (-(1 / 2))]
   have e : Real.exp (-2) = Real.exp (-(1 / 2)) ^ 4 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   rw [e]
   have : (1 / 2 : ℝ) ^ 4 ≤ Real.exp (-(1 / 2)) ^ 4 := pow_le_pow_left₀ (by norm_num) h 4
   linarith

@@ -150,7 +150,7 @@ namespace SlabSpace
 
 /-- The underlying function `E → T` of an element of the slab space. -/
 def val (u : M.SlabSpace ρ V γ η S) : E → ι → ℝ :=
-  (show M.slabModelledDistributions ρ V γ η S from u).1
+  (show M.slabModelledDistributions ρ V γ η S from u).val
 
 /-- An element of the slab space from a function and a membership proof. -/
 def mk (f : E → ι → ℝ) (hf : f ∈ M.slabModelledDistributions ρ V γ η S) :
@@ -182,7 +182,7 @@ variable {𝒯 : RegularityStructure ι} {K : RegularisingSemigroup E μ} {M : M
 namespace SlabSpace
 
 theorem val_mem (u : M.SlabSpace ρ V γ η S) : u.val ∈ M.slabModelledDistributions ρ V γ η S :=
-  (show M.slabModelledDistributions ρ V γ η S from u).2
+  (show M.slabModelledDistributions ρ V γ η S from u).property
 
 @[simp] theorem val_mk (f : E → ι → ℝ) (hf : f ∈ M.slabModelledDistributions ρ V γ η S) :
     (mk f hf).val = f :=

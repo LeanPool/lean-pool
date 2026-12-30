@@ -86,16 +86,17 @@ theorem drawing_U_preconnected {T : Type} [TopologicalSpace T] (G : Drawing T)
   have hcl : ∀ e ∈ G.E, IsPreconnected (closure e) := fun e he =>
     he.2.2.1.isConnected.isPreconnected.closure
   have key : ∀ {a b : G.V}, (G.adj.induce G.V).Walk a b →
-      ∃ C, C ⊆ G.U ∧ a.1 ∈ C ∧ b.1 ∈ C ∧ IsPreconnected C := by
+      ∃ C, C ⊆ G.U ∧ a.val ∈ C ∧ b.val ∈ C ∧ IsPreconnected C := by
     intro a b w
     induction w with
     | @nil a =>
-      exact ⟨{a.1}, singleton_subset_iff.mpr (G.V_subset_U a.2), rfl, rfl, isPreconnected_singleton⟩
+      exact ⟨{a.val}, singleton_subset_iff.mpr (G.V_subset_U a.property), rfl, rfl,
+          isPreconnected_singleton⟩
     | @cons a c b hadj _ ih =>
       obtain ⟨C, hC, hc, hb, hpre⟩ := ih
       obtain ⟨-, -, -, e, he, hae, hce⟩ := hadj
       refine ⟨closure e ∪ C, union_subset (G.closure_subset_U he) hC, .inl hae.1, .inr hb, ?_⟩
-      exact (hcl e he).union c.1 hce.1 hc hpre
+      exact (hcl e he).union c.val hce.1 hc hpre
   have hV : ∀ y (hy : y ∈ G.V), ∃ t, t ⊆ G.U ∧ x₀ ∈ t ∧ y ∈ t ∧ IsPreconnected t := fun y hy => by
     obtain ⟨w⟩ := h ⟨x₀, hx₀⟩ ⟨y, hy⟩
     exact key w

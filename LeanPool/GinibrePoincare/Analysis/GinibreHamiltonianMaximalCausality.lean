@@ -54,7 +54,7 @@ theorem ginibreDrivenMaximalPath_noise_causal {n : ℕ} {α : ℝ}
       (Icc 0 (T : ℝ)) := by
   have hX := ginibreDrivenMaximalPath_segment T hN
   have hY := ginibreDrivenMaximalPath_segment T hM
-  apply ginibreDrivenPath_finite_interval_unique n α z N _ _ T T.property hX.1 hY.1
+  apply ginibreDrivenPath_finite_interval_unique n α z N _ _ T T.val_nonneg hX.1 hY.1
     (fun t ht => (hX.2.2 t ht).1) (fun t ht => (hY.2.2 t ht).1)
     (fun t ht => (hX.2.2 t ht).2.2)
   intro t ht

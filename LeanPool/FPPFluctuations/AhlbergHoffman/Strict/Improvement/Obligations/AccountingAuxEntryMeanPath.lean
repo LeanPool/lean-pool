@@ -46,12 +46,12 @@ differences at common vertices are at most `B`. -/
 structure CostBd (π : RoadPair P g n) (T : Finset (RoadCopy (Bool × ℤ))) (z : ℤ × ℤ) (h : ℤ)
     (w : World π.U (Bool × ℤ)) (B : ℝ) : Prop where
   corr : ∀ c ∈ T, ∀ u u' : ℝ,
-    winLo z h c ≤ (copyWalk π c w).1.2 u → (copyWalk π c w).1.2 u ≤ winHi z h c →
-    winLo z h c ≤ (copyWalk π c w).1.2 u' → (copyWalk π c w).1.2 u' ≤ winHi z h c →
+    winLo z h c ≤ (copyWalk π c w).val.2 u → (copyWalk π c w).val.2 u ≤ winHi z h c →
+    winLo z h c ≤ (copyWalk π c w).val.2 u' → (copyWalk π c w).val.2 u' ≤ winHi z h c →
     |correctedCost π c w u u'| ≤ B
   switch : ∀ c ∈ T, ∀ c' ∈ T, ∀ u u' : ℝ,
-    winLo z h c ≤ (copyWalk π c w).1.2 u → (copyWalk π c w).1.2 u ≤ winHi z h c →
-    winLo z h c' ≤ (copyWalk π c' w).1.2 u' → (copyWalk π c' w).1.2 u' ≤ winHi z h c' →
+    winLo z h c ≤ (copyWalk π c w).val.2 u → (copyWalk π c w).val.2 u ≤ winHi z h c →
+    winLo z h c' ≤ (copyWalk π c' w).val.2 u' → (copyWalk π c' w).val.2 u' ≤ winHi z h c' →
     walkPoint (copyWalk π c w) u = walkPoint (copyWalk π c' w) u' →
     |gaugeAt π c w u - gaugeAt π c' w u'| ≤ B
 
@@ -60,7 +60,7 @@ structure CostBd (π : RoadPair P g n) (T : Finset (RoadCopy (Bool × ℤ))) (z 
   rcases ℓ with ⟨b, k⟩
   cases b <;> simp [gridRoad]
 
-theorem walkPoint_eq_of_vertex_eq (p q : ParametrizedWalk) {a b : ℤ} (h : p.1.1 a = q.1.1 b) :
+theorem walkPoint_eq_of_vertex_eq (p q : ParametrizedWalk) {a b : ℤ} (h : p.val.1 a = q.val.1 b) :
     walkPoint p (a : ℝ) = walkPoint q (b : ℝ) := by
   rw [GridCornerPotentialMeanAux.walkPoint_intCast, GridCornerPotentialMeanAux.walkPoint_intCast, h]
 

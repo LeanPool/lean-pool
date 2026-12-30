@@ -81,7 +81,7 @@ omit [DecidableEq A] in
 then `val*(G) ≤ val*(H)`. -/
 theorem valStar_le_of_dec (dec : X → Verifier.Answers G.maxLen → A)
     (hμ : ∀ x y, H.μ x y = G.μ x y)
-    (hD : ∀ x y a b, G.Accepts x y a.1 b.1 → H.D x y (dec x a) (dec y b) = true) :
+    (hD : ∀ x y a b, G.Accepts x y a.val b.val → H.D x y (dec x a) (dec y b) = true) :
     G.valStar ≤ quantumValue H :=
   quantumValue_le_postprocess G.toGame H dec dec hμ fun x y a b h =>
     hD x y a b (of_decide_eq_true h)

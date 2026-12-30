@@ -50,11 +50,11 @@ theorem tendsto_osc (v : Wiener) : Tendsto (osc v) (𝓝[>] 0) (𝓝 0) := by
 
 /-- The character `x ↦ exp (i n x)` is Lipschitz with constant `|n|`. -/
 theorem norm_fourier_sub_le (n : ℤ) (x y : ℝ) :
-    ‖(fourier n (x : 𝕋) : ℂ) - fourier n (y : 𝕋)‖ ≤ |(n : ℝ)| * |x - y| := by
-  have e : ∀ x : ℝ, (fourier n (x : 𝕋) : ℂ) =
+    ‖(AddCircle.fourier n (x : 𝕋) : ℂ) - AddCircle.fourier n (y : 𝕋)‖ ≤ |(n : ℝ)| * |x - y| := by
+  have e : ∀ x : ℝ, (AddCircle.fourier n (x : 𝕋) : ℂ) =
       Complex.exp (((n * x : ℝ) : ℂ) * Complex.I) := by
     intro x
-    rw [fourier_coe_apply]
+    rw [AddCircle.fourier_coe_apply]
     congr 1
     have : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
     push_cast; field_simp
@@ -67,8 +67,8 @@ theorem norm_fourier_sub_le (n : ℤ) (x y : ℝ) :
   exact Real.norm_exp_I_mul_ofReal_sub_one_le
 
 /-- Characters have absolute value `1`. -/
-theorem norm_fourier_eq (n : ℤ) (x : 𝕋) : ‖(fourier n x : ℂ)‖ = 1 := by
-  rw [fourier_apply]; exact Circle.norm_coe _
+theorem norm_fourier_eq (n : ℤ) (x : 𝕋) : ‖(AddCircle.fourier n x : ℂ)‖ = 1 := by
+  rw [AddCircle.fourier_apply]; exact Circle.norm_coe _
 
 /-- (2.7) If `|x - y| ≤ ρ`, then `|v(x) - v(y)| ≤ 2 osc v ρ`. -/
 theorem norm_ev_sub_le (v : Wiener) (x y ρ : ℝ) (h : |x - y| ≤ ρ) :
@@ -78,7 +78,7 @@ theorem norm_ev_sub_le (v : Wiener) (x y ρ : ℝ) (h : |x - y| ≤ ρ) :
   rw [← h1.tsum_eq]
   refine tsum_of_norm_bounded ((osc_summable v hρ).hasSum.mul_left 2) fun n => ?_
   rw [← mul_sub, norm_mul]
-  have h2 : ‖(fourier n (x : 𝕋) : ℂ) - fourier n (y : 𝕋)‖ ≤
+  have h2 : ‖(AddCircle.fourier n (x : 𝕋) : ℂ) - AddCircle.fourier n (y : 𝕋)‖ ≤
       2 * min 1 (|(n : ℝ)| * ρ) := by
     rw [mul_min_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 2)]
     refine le_min ?_ ?_
@@ -116,26 +116,26 @@ theorem exists_near : ∃ C : ℝ, 0 < C ∧ ∀ (v : Wiener) (x₀ ρ : ℝ), 0
   have hχ1 : wnorm χ ≤ C * (64 * B) := nχ.trans (by nlinarith [mul_pos hC hB])
   -- the single frequencies
   have single : ∀ n : ℤ, ∃ g : Wiener, wnorm g ≤ C * (64 * B) * min 1 (|(n : ℝ)| * ρ) ∧
-      ∀ x : 𝕋, ev g x = ev χ x * (fourier n x - fourier n (x₀ : 𝕋)) := by
+      ∀ x : 𝕋, ev g x = ev χ x * (AddCircle.fourier n x - AddCircle.fourier n (x₀ : 𝕋)) := by
     intro n
     by_cases hn : 1 ≤ |(n : ℝ)| * ρ
     · obtain ⟨e, h1, h2, -⟩ := exists_character n
-      refine ⟨χ * (e + (-(fourier n (x₀ : 𝕋) : ℂ)) • 1), ?_, fun x => ?_⟩
+      refine ⟨χ * (e + (-(AddCircle.fourier n (x₀ : 𝕋) : ℂ)) • 1), ?_, fun x => ?_⟩
       · rw [min_eq_left hn, mul_one]
         refine (wnorm_mul_le _ _).trans ?_
-        have : wnorm (e + (-(fourier n (x₀ : 𝕋) : ℂ)) • (1 : Wiener)) ≤ 2 := by
+        have : wnorm (e + (-(AddCircle.fourier n (x₀ : 𝕋) : ℂ)) • (1 : Wiener)) ≤ 2 := by
           refine (wnorm_add_le _ _).trans ?_
           obtain ⟨e0, q1, q2, -⟩ := exists_character 0
-          have : (1 : Wiener) = e0 := ev_ext fun x => by rw [q2 x, fourier_zero, ev_one]
+          have : (1 : Wiener) = e0 := ev_ext fun x => by rw [q2 x, AddCircle.fourier_zero, ev_one]
           rw [wnorm_smul, norm_neg, norm_fourier_eq, h1, this, q1]; norm_num
         calc _ ≤ C * B * 2 := mul_le_mul nχ this (wnorm_nonneg _) (by positivity)
           _ ≤ _ := by nlinarith [mul_pos hC hB]
       · rw [ev_mul, ev_add, ev_smul, h2, ev_one]; ring
     · push Not at hn
       set r : ℝ → ℂ := fun x =>
-        Complex.exp ((n * Complex.I) * x) - fourier n (x₀ : 𝕋) with hr
+        Complex.exp ((n * Complex.I) * x) - AddCircle.fourier n (x₀ : 𝕋) with hr
       have r_eq : ∀ x : ℝ, r x =
-          fourier n (x : 𝕋) - fourier n (x₀ : 𝕋) := fun x => by
+          AddCircle.fourier n (x : 𝕋) - AddCircle.fourier n (x₀ : 𝕋) := fun x => by
         simp only [hr]; rw [fourier_coe_two_pi n x, mul_right_comm]
       have rc : ContDiff ℝ 2 r := by
         have : ContDiff ℝ 2 fun x : ℝ => (n * Complex.I) * (x : ℂ) :=
@@ -191,8 +191,8 @@ theorem exists_near : ∃ C : ℝ, 0 < C ∧ ∀ (v : Wiener) (x₀ ρ : ℝ), 0
       have h1 := ((hasSum_ev v x).sub (hasSum_ev v (x₀ : 𝕋))).mul_left (ev χ x)
       have h2 := eG x
       have h3 : (fun n : ℤ => ev (coeff v n • g n) x) =
-          fun n => ev χ x * (coeff v n * fourier n x -
-            coeff v n * fourier n (x₀ : 𝕋)) := by
+          fun n => ev χ x * (coeff v n * AddCircle.fourier n x -
+            coeff v n * AddCircle.fourier n (x₀ : 𝕋)) := by
         funext n; rw [ev_smul, eg]; ring
       rw [h3] at h2
       rw [ev_mul, ev_sub]

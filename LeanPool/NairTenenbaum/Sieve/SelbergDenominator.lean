@@ -10,6 +10,7 @@ module
 public import LeanPool.NairTenenbaum.Arithmetic.PrimeLogSums
 public import LeanPool.NairTenenbaum.Sieve.SelbergWeights
 public import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 /-! # Quantitative lower bounds for the Selberg denominator
 

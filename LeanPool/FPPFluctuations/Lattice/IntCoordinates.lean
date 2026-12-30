@@ -50,7 +50,7 @@ private theorem int_pt2_smul (c a b : ℝ) : c • pt2 a b = pt2 (c * a) (c * b)
 /-- Homogeneity gives the reduced norm of a forward displacement in the scaled chart. -/
 theorem int_reduced_norm (μ : PtNorm 1) {s q w r : ℝ} (hs : 0 < s) (_hq : 0 < q)
     (_hw : 0 < w) (hr : 0 < r) (t x : ℝ) (heq : s * secondDiff μ t (w / s) = q) :
-    (μ.1 (pt2 (s * r) (t * (s * r) + w * x)) -
+    (μ.val (pt2 (s * r) (t * (s * r) + w * x)) -
       (s * r * slopeCost μ t + symmSecant μ t (w / s) * (w * x))) / q =
       r * reducedSlopeCost μ t (w / s) (x / r) := by
   have htransverse : s * r * (w / s * (x / r)) = w * x := by

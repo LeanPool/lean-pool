@@ -105,9 +105,8 @@ def currySnd (F : Dihomotopy f₀ f₁) : X → D(I,Y) := fun x => DirectedMap.p
 lemma curry_snd_apply (F : Dihomotopy f₀ f₁) (x : X) (t : I) : F.currySnd x t = F (t, x) := rfl
 
 /-- Promote a continuous-map homotopy together with a proof of directedness to a dihomotopy. -/
-def homToDihom (F : ContinuousMap.Homotopy (↑f₀ : C(X, Y)) ↑f₁) (HF : Directed (F : C(I × X, Y)))
-    :
-  Dihomotopy f₀ f₁ where
+def homToDihom (F : ContinuousMap.Homotopy (↑f₀ : C(X, Y)) ↑f₁)
+    (HF : Directed F.toContinuousMap) : Dihomotopy f₀ f₁ where
     toFun := F.toFun
     continuous_toFun := F.continuous_toFun
     directed_toFun := HF
@@ -151,8 +150,8 @@ def evalAtRight {X : Type*} {Y : Type*} [DirectedSpace X] [DirectedSpace Y] {f g
 
 /-- Given a directed map `f`, we can define a `Dihomotopy f f` by `F (t, x) = f x`
 -/
-lemma directed_refl (f : D(X,Y))
-    : Directed (↑(ContinuousMap.Homotopy.refl (↑f : C(X, Y))) : C(I × X, Y)) :=
+lemma directed_refl (f : D(X,Y)) :
+    Directed (ContinuousMap.Homotopy.refl (f : C(X, Y))).toContinuousMap :=
   fun _ _ γ γ_dipath =>
     (f.directed_toFun (γ.map continuous_snd) (directedSnd.directed_toFun γ γ_dipath))
 
@@ -173,16 +172,16 @@ variable {t₀ t₁ : I} (γ : Dipath t₀ t₁) {T : I}
 variable (hT : γ T = halfI)
 
 /-- The first half of a split dipath, stretched to the interval `[2 t₀, 1]`. -/
-def FirstPartStretch (ht₀ : (t₀ : ℝ) ≤ 2⁻¹) : Dipath (⟨2 * (t₀.1 : ℝ), double_mem_I ht₀⟩ : I)
-    (1 : I) where
+def FirstPartStretch (ht₀ : (t₀ : ℝ) ≤ 2⁻¹) :
+    Dipath (⟨2 * t₀.val, double_mem_I ht₀⟩ : I) (1 : I) where
   toFun := Dipath.stretchUp (FirstPart γ T) (le_of_eq (by rw [hT]))
   source' := by simp
   target' := by simp [hT]
   dipath_toPath := Dipath.isDipath_stretch_up (_) (le_of_eq (by rw [hT]))
 
 /-- The second half of a split dipath, stretched to the interval `[0, 2 t₁ - 1]`. -/
-def SecondPartStretch (ht₁ : 2⁻¹ ≤ (t₁ : ℝ)) : Dipath (0 : I) ⟨2 * (t₁.1 : ℝ)
-    - 1, double_sub_one_mem_I ht₁⟩ where
+def SecondPartStretch (ht₁ : 2⁻¹ ≤ (t₁ : ℝ)) :
+    Dipath (0 : I) ⟨2 * t₁.val - 1, double_sub_one_mem_I ht₁⟩ where
   toFun := Dipath.stretchDown (SecondPart γ T) (le_of_eq (by rw [hT]))
   source' := by simp [hT]
   target' := by simp
@@ -384,9 +383,10 @@ def trans {f₂ : D(X,Y)} (F : Dihomotopy f₀ f₁) (G : Dihomotopy f₁ f₂) 
 lemma trans_apply {f₀ f₁ f₂ : D(X,Y)} (F : Dihomotopy f₀ f₁) (G : Dihomotopy f₁ f₂) (x : I × X) :
   (F.trans G) x =
   if h : (x.1 : ℝ) ≤ 1/2 then
-    F (⟨2 * x.1, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨x.1.2.1, h⟩⟩, x.2)
+    F (⟨2 * x.1, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨x.1.property.1, h⟩⟩, x.2)
   else
-    G (⟨2 * x.1 - 1, unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, x.1.2.2⟩⟩, x.2) :=
+    G (⟨2 * x.1 - 1,
+      unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, x.1.property.2⟩⟩, x.2) :=
   ContinuousMap.Homotopy.trans_apply _ _ x
 
 /-- Casting a `Dihomotopy f₀ f₁` to a `Dihomotopy g₀ g₁` where `f₀ = g₀` and `f₁ = g₁`.
@@ -433,7 +433,7 @@ def Dihomotopic (f₀ f₁ : D(X,Y)) : Prop := (Relation.EqvGen PreDihomotopic) 
 
 namespace Dihomotopic
 
-lemma equivalence : Equivalence (@Dihomotopic X Y _ _) := by apply Relation.EqvGen.is_equivalence
+lemma equivalence : Equivalence (@Dihomotopic X Y _ _) := by apply Relation.EqvGen.equivalence
 
 end Dihomotopic
 
@@ -540,9 +540,10 @@ def trans {f₀ f₁ f₂ : D(X,Y)} (F : DihomotopyWith f₀ f₁ P) (G : Dihomo
 lemma trans_apply {f₀ f₁ f₂ : D(X,Y)} (F : DihomotopyWith f₀ f₁ P) (G : DihomotopyWith f₁ f₂ P)
   (x : I × X) : (F.trans G) x =
   if h : (x.1 : ℝ) ≤ 1/2 then
-    F (⟨2 * x.1, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨x.1.2.1, h⟩⟩, x.2)
+    F (⟨2 * x.1, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨x.1.property.1, h⟩⟩, x.2)
   else
-    G (⟨2 * x.1 - 1, unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, x.1.2.2⟩⟩, x.2) :=
+    G (⟨2 * x.1 - 1,
+      unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, x.1.property.2⟩⟩, x.2) :=
 Dihomotopy.trans_apply _ _ _
 
 /-- Casting a `DihomotopyWith f₀ f₁ P` to a `DihomotopyWith g₀ g₁ P` where `f₀ = g₀` and `f₁ = g₁`.
@@ -624,9 +625,10 @@ def trans (F : DihomotopyRel f₀ f₁ S) (G : DihomotopyRel f₁ f₂ S) : Diho
 lemma trans_apply (F : DihomotopyRel f₀ f₁ S) (G : DihomotopyRel f₁ f₂ S)
   (x : I × X) : (F.trans G) x =
   if h : (x.1 : ℝ) ≤ 1/2 then
-    F (⟨2 * x.1, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨x.1.2.1, h⟩⟩, x.2)
+    F (⟨2 * x.1, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨x.1.property.1, h⟩⟩, x.2)
   else
-    G (⟨2 * x.1 - 1, unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, x.1.2.2⟩⟩, x.2) :=
+    G (⟨2 * x.1 - 1,
+      unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, x.1.property.2⟩⟩, x.2) :=
 Dihomotopy.trans_apply _ _ _
 
 /-- Casting a `DihomotopyRel f₀ f₁ S` to a `DihomotopyRel g₀ g₁ S` where `f₀ = g₀` and `f₁ = g₁`.
@@ -661,7 +663,7 @@ namespace DihomotopicRel
 variable {S : Set X}
 
 lemma equivalence : Equivalence (fun f g : D(X,Y) => DihomotopicRel S f g)
-    := by apply Relation.EqvGen.is_equivalence
+    := by apply Relation.EqvGen.equivalence
 
 end DihomotopicRel
 

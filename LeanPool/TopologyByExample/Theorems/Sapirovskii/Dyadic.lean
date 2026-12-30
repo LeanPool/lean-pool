@@ -75,8 +75,8 @@ theorem IsDyadicSystem.exists_isClosed_surjective [CompactSpace X] {A B : ι →
           fun hA ↦ hyAB.resolve_left hA⟩
     rw [hpre]
     split_ifs
-    · exact (h.isClosed_left i).isOpen_compl.preimage continuous_subtype_val
-    · exact (h.isClosed_right i).isOpen_compl.preimage continuous_subtype_val
+    · exact (h.isClosed_left i).isOpen_compl.preimage continuous_subtypeVal
+    · exact (h.isClosed_right i).isOpen_compl.preimage continuous_subtypeVal
   · let C : ι → Set X := fun i ↦ if g i then B i else A i
     have hCc : ∀ i, IsClosed (C i) := fun i ↦ by
       simp only [C]; split_ifs
@@ -166,7 +166,7 @@ theorem exists_isClosed_surjective_of_surjective_cube {f : X → ι → unitInte
   refine ⟨Y, hY, fun y i ↦ decide (f y.val i = 1), continuous_pi fun i ↦ ?_, fun b ↦ ?_⟩
   · rw [continuous_discrete_rng]
     have hfi : Continuous fun y : Y ↦ f y.val i :=
-      (continuous_apply i).comp (hf.comp continuous_subtype_val)
+      (continuous_apply i).comp (hf.comp continuous_subtypeVal)
     intro c
     cases c
     · have : (fun y : Y ↦ decide (f y.val i = 1)) ⁻¹' {false} =

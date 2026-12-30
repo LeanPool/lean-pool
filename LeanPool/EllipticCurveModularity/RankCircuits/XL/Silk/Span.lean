@@ -76,7 +76,7 @@ instance : CompleteLattice (Span F) :=
 instance : AddSubgroupClass (Span F) F :=
   inferInstanceAs (AddSubgroupClass (Submodule ℤ F) F)
 
-instance : IsConcreteLE (Span F) F := ⟨Iff.rfl⟩
+instance : IsMemLE (Span F) F := ⟨Iff.rfl⟩
 
 instance : MulLeftMono (Span F) := inferInstanceAs (MulLeftMono (Submodule ℤ F))
 instance : MulRightMono (Span F) := inferInstanceAs (MulRightMono (Submodule ℤ F))

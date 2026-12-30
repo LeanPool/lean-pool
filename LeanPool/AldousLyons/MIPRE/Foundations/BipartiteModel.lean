@@ -242,7 +242,7 @@ theorem starOrderedRing_centralizer (s : Set (H →L[ℂ] H)) :
     have hmem : CFC.sqrt (x : H →L[ℂ] H) ∈ StarSubalgebra.centralizer ℂ s := by
       rw [StarSubalgebra.mem_centralizer_iff]
       intro g hg
-      have hxg := ((StarSubalgebra.mem_centralizer_iff ℂ).1 x.2) g hg
+      have hxg := ((StarSubalgebra.mem_centralizer_iff ℂ).1 x.property) g hg
       exact ⟨(Commute.cfcₙ_nnreal hxg.1.symm _).eq.symm,
         (Commute.cfcₙ_nnreal hxg.2.symm _).eq.symm⟩
     refine ⟨⟨CFC.sqrt (x : H →L[ℂ] H), hmem⟩, Subtype.ext ?_⟩
@@ -308,7 +308,7 @@ noncomputable def toModel (S : CommutingOperatorStrategy X Y A B) :
   π := StarAlgHom.id ℂ _
   πA := S.aliceAlg.subtype
   πB := S.bobAlg.subtype
-  commute a b := S.commute_of_mem a.2 b.2
+  commute a b := S.commute_of_mem a.property b.property
 
 theorem toModel_ψ_norm (S : CommutingOperatorStrategy X Y A B) : ‖S.toModel.ψ‖ = 1 :=
   S.ψ_norm

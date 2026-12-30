@@ -24,5 +24,5 @@ open HCPolySupport HCPolySupport.Book.Ch02 MeasureTheory
 def Algsuperdiff.Frozen.Section24.LInfSkewMatrixFieldOn {d : ℕ}
     (U : Domain d) :=
   { h : Algsuperdiff.Frozen.Section24.LInfMatrixFieldOn U //
-    ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)), symmPart (h.1 x) = 0 }
+    ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)), symmPart (h.val x) = 0 }
 -- FROZEN-STATEMENT-END

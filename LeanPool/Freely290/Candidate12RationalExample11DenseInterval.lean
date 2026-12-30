@@ -25,8 +25,10 @@ open BitPlane
 
 private def candidate12RationalExample11DenseIntervalC : CompactQuaternaryCoefficients :=
   ⟨1, 2, 3, 10, 1, -1, -1, -1, -2, 3⟩
-private def candidate12RationalExample11DenseIntervalV : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[
+
+/-- Chunk 0 of the table `candidate12RationalExample11DenseIntervalV`. -/
+private def candidate12RationalExample11DenseIntervalVChunk0 : Words :=
+  [freelyPackedNat%[
       0xaaa6acfaaa02866f02aafeaaee2e9aa42a0ab0a662a2a2aaea29a8a1da,
       0x822caea263eaaba2ee9eaa3abeeaaaa272ba62ae88b707b2b2f6a4aa8e2a2aaa,
       0x2aaafac2af28276aaaab28eadcbafaecaabbee88ad6ab4aaa9aefea02ee2a8ac,
@@ -192,8 +194,11 @@ private def candidate12RationalExample11DenseIntervalV : BitPlane.Vector :=
             0x8036dc6121f14027c05a0041a505a330911d60d4df148188131190251a081420,
             0x160f2312d480500188080b04502020530897040500000104205c000100040104,
             14 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]],
-      [freelyPackedNat%[
+          ]]
+
+/-- Chunk 1 of the table `candidate12RationalExample11DenseIntervalV`. -/
+private def candidate12RationalExample11DenseIntervalVChunk1 : Words :=
+  [freelyPackedNat%[
           0x200000000000000000200000000000080000000000000220,
           0x0080000000000000002000000000000000000800000000000000000000800000,
           0x0000000000000000000000002200000000000000000000000000000000000000,
@@ -322,8 +327,11 @@ private def candidate12RationalExample11DenseIntervalV : BitPlane.Vector :=
         freelyPackedNat%[
             0x800000000000000000000000000000000000,
             20 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
-    ⟨[freelyPackedNat%[
+          ]]
+
+/-- Chunk 2 of the table `candidate12RationalExample11DenseIntervalV`. -/
+private def candidate12RationalExample11DenseIntervalVChunk2 : Words :=
+  [freelyPackedNat%[
         0x10410400242504020114011003010410044444411102040542540451400,
         0x4550645410215055400104000124445101540444442000210400000001416004,
         0x4040001050005115904434011124043001000244000500240510230400000041,
@@ -472,8 +480,11 @@ private def candidate12RationalExample11DenseIntervalV : BitPlane.Vector :=
             0x0000000000200000080000000000001000000020000000000000400120000000,
             0x4000000000000000004000000000000000200000000000000000000000000000,
             7 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]],
-      [freelyPackedNat%[
+          ]]
+
+/-- Chunk 3 of the table `candidate12RationalExample11DenseIntervalV`. -/
+private def candidate12RationalExample11DenseIntervalVChunk3 : Words :=
+  [freelyPackedNat%[
           0x106405750404155544004445c545045413113044465504204035304154,
           0x0005130145442720151640575450012474014100115555445276546514040550,
           0x3525546405450440451141744451514454756500755074414045545155467404,
@@ -622,8 +633,11 @@ private def candidate12RationalExample11DenseIntervalV : BitPlane.Vector :=
             0x0430000020100404000088040080000002000210040400000000808200000000,
             0x008808820002010000000000000081000a000100040200000002000000000200,
             7 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
-    ⟨[freelyPackedNat%[
+          ]]
+
+/-- Chunk 4 of the table `candidate12RationalExample11DenseIntervalV`. -/
+private def candidate12RationalExample11DenseIntervalVChunk4 : Words :=
+  [freelyPackedNat%[
         0x10000000000,
         0x0000000000000000000000000000000000000000000000000000000000000000,
         0x0000002000000000000000000000000000000000000020000000000000100000,
@@ -667,8 +681,11 @@ private def candidate12RationalExample11DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000040000000000000000000000000000000000000000000,
             6 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]],
-      [freelyPackedNat%[
+          ]]
+
+/-- Chunk 5 of the table `candidate12RationalExample11DenseIntervalV`. -/
+private def candidate12RationalExample11DenseIntervalVChunk5 : Words :=
+  [freelyPackedNat%[
           0x17cf882a726dcba90f984890721da47cad7b76e9a867e6af423bee61c06,
           0x6953629dbc296cfd134b68e700344d798f4485aa7b68f8a94e287a673101ed44,
           0xf52b2c18dac7d89d13dca6b5816b8d321d6c236f229d4a25eef122dee10e7603,
@@ -803,7 +820,16 @@ private def candidate12RationalExample11DenseIntervalV : BitPlane.Vector :=
             0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000100000000000000000000000000000000000000000000000000000000000,
             16 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
+          ]]
+
+private def candidate12RationalExample11DenseIntervalV : BitPlane.Vector :=
+  ⟨
+   ⟨candidate12RationalExample11DenseIntervalVChunk0,
+    candidate12RationalExample11DenseIntervalVChunk1⟩,
+   ⟨candidate12RationalExample11DenseIntervalVChunk2,
+    candidate12RationalExample11DenseIntervalVChunk3⟩,
+   ⟨candidate12RationalExample11DenseIntervalVChunk4,
+    candidate12RationalExample11DenseIntervalVChunk5⟩,
     ⟨[],
       [freelyPackedNat%[
           0x4000000000000020000400008000100000000040000000010000000000,

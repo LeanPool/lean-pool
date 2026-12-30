@@ -28,7 +28,7 @@ def l2CoordinateRestriction {ι : Type*} (s : Set ι) :
   classical
   let L : lp (fun _ : ι => ℂ) 2 →ₗ[ℂ] lp (fun _ : ι => ℂ) 2 :=
     { toFun := fun f => ⟨fun i => if i ∈ s then f i else 0,
-        f.property.mono' (fun i => by split_ifs <;> simp)⟩
+        f.memℓp.mono' (fun i => by split_ifs <;> simp)⟩
       map_add' := fun f g => by
         apply lp.ext
         funext i
@@ -107,7 +107,7 @@ theorem hilbertBasisSectorProjection_basis (b : HilbertBasis ι ℂ H) (s : Set 
         rw [b.repr_self i]
         exact lp.single_apply_ne _ _ _ hki
       rw [ite_eq_right hk, hzero]
-  · rw [ite_eq_right hi, map_zero, lp.coeFn_zero, Pi.zero_apply]
+  · rw [ite_eq_right hi, map_zero, FunLike.coe_zero, Pi.zero_apply]
     by_cases hk : k ∈ s
     · have hki : k ≠ i := fun h => hi (h ▸ hk)
       rw [ite_eq_left hk, b.repr_self i]

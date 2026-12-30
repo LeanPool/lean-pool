@@ -26,7 +26,7 @@ theorem decodes_forest {C : RegCpl} {G : Garden 2} (h : C.Decodes G) : G.tree = 
 theorem pair_of_decodes {C : RegCpl} {G : Garden 2} (h : C.Decodes G)
     (p : (Fin 2 × Path) × (Fin 2 × Path)) (hp : p ∈ symmPairs C.raw.2)
     (hv : p.1.2 ∈ (G.tree p.1.1).leaves) :
-    (G.pair ⟨p.1,hv⟩).1 = p.2 :=
+    (G.pair ⟨p.1,hv⟩).val = p.2 :=
   decodedPair_functional C (h.2.2.2 ⟨p.1,hv⟩) hp
 
 /-- Any two codes decoding the same actual carrier have exactly the same unordered pair relation. -/

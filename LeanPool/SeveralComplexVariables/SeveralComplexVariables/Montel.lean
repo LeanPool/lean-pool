@@ -103,7 +103,7 @@ theorem isCompact_closure_of_holomorphic_bounded_on_compacts
       (UniformOnFun.ofFun {K : Set U | IsCompact K} ∘
         (fun f : HolomorphicMap U F => (f.val : U → F))) := by
     exact (ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact.comp
-      isUniformEmbedding_subtype_val).isClosedEmbedding
+      isUniformEmbedding_subtypeVal).isClosedEmbedding
   apply ArzelaAscoli.isCompact_closure_of_isClosedEmbedding (fun K hK => hK) he
   · intro K hK
     exact (equicontinuous_of_holomorphic_bounded_on_compacts hb).equicontinuousOn K

@@ -35,7 +35,7 @@ structure ClassicalPoincareCertificate
   q : ℕ
   hp : 0 < p
   hq : 0 < q
-  firstAction_eq : action.1 0 = resonantFirstAction p q
+  firstAction_eq : action.val 0 = resonantFirstAction p q
   /-- First resonant orientation used in the certified comparison. -/
   phaseA : ℝ
   /-- Second resonant orientation used in the certified comparison. -/
@@ -47,14 +47,14 @@ structure ClassicalPoincareCertificate
   secondDerivative : ∀ time,
     |iteratedDerivWithin 2
       (resonantDisturbingDifference p q
-        (eccentricityFromActions action.1) phaseA phaseB)
+        (eccentricityFromActions action.val) phaseA phaseB)
       [[0, resonantOrbitPeriod p]] time| ≤ errorBound
   steps_pos : 0 < steps
   trapezoidal_nonzero :
     |resonantOrbitPeriod p| ^ 3 * errorBound / (12 * steps ^ 2) <
       |trapezoidal_integral
         (resonantDisturbingDifference p q
-          (eccentricityFromActions action.1) phaseA phaseB)
+          (eccentricityFromActions action.val) phaseA phaseB)
         steps 0 (resonantOrbitPeriod p)|
 
 /-- Any action carrying a finite certificate belongs to the exact classical Poincaré set. -/
@@ -62,15 +62,15 @@ theorem ClassicalPoincareCertificate.mem_classicalPoincareSet
     {action : InteriorProgradeEllipticAction}
     (certificate : ClassicalPoincareCertificate action) :
     action ∈ classicalPoincareSet := by
-  let eccentricity := eccentricityFromActions action.1
+  let eccentricity := eccentricityFromActions action.val
   have heccentricity : 0 ≤ eccentricity :=
-    eccentricityFromActions_nonneg action.1
+    eccentricityFromActions_nonneg action.val
   have heccentricityOne : eccentricity < 1 :=
-    eccentricityFromActions_lt_one action.2.1
+    eccentricityFromActions_lt_one action.property.1
   have hapoapsis : resonantFirstAction certificate.p certificate.q ^ 2 *
       (1 + eccentricity) < 1 := by
     rw [← certificate.firstAction_eq]
-    exact action.2.2
+    exact action.property.2
   have hderivative :=
     exists_deriv_resonantDisturbingAverage_ne_zero_of_trapezoidal_certificate
       certificate.hp certificate.hq heccentricity heccentricityOne hapoapsis

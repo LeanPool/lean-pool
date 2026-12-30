@@ -36,12 +36,12 @@ theorem classicalSolution_continuousOn (η : NegExponent) {c : ℝ} {f : SpaceTi
       rw [continuous_iff_continuousAt]
       intro t
       apply (ContinuousMap.tendsto_iff_tendstoUniformly).2
-      have hg : Continuous (fun p : D × Torus3 => (p.1.1, p.2)) :=
-        (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+      have hg : Continuous (fun p : D × Torus3 => (p.1.val, p.2)) :=
+        (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
       have hcomp := hu.continuousOn.comp (s := Set.univ ×ˢ Set.univ)
         (t := Ici 0 ×ˢ Set.univ) hg.continuousOn (by
         intro p hp
-        exact ⟨p.1.2, Set.mem_univ _⟩)
+        exact ⟨p.1.property, Set.mem_univ _⟩)
       -- The closed half-line is locally compact as a subtype.
       have hF : ContinuousOn (Function.uncurry (fun s : D => fun x => u s x))
           (Set.univ ×ˢ Set.univ) := by
@@ -60,7 +60,7 @@ theorem classicalSolution_continuousOn (η : NegExponent) {c : ℝ} {f : SpaceTi
     rw [dist_eq_norm (toHolderBesov η g) (toHolderBesov η h),
       ← toHolderBesov_sub η g h, norm_toHolderBesov, dist_eq_norm g h]
     rw [← ENNReal.toReal_ofReal (norm_nonneg (g - h)), ofReal_norm]
-    exact ENNReal.toReal_mono eNorm_ne_top (holderBesovENorm_le η.2.le (g - h))
+    exact ENNReal.toReal_mono eNorm_ne_top (holderBesovENorm_le η.property.le (g - h))
   exact h_lip.continuous.comp_continuousOn h_u
 
 end RegularityStructures.Phi43

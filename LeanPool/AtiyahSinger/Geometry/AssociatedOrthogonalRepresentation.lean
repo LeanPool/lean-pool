@@ -155,7 +155,7 @@ def associatedOrthogonalRepresentationAtlas : SmoothComplexBundleAtlas (n := n) 
         intro x
         exact ((S.contMDiffOn_transition i j).contMDiffAt
           (U.isOpen.mem_nhds x.property)).comp x
-          contMDiff_subtype_val.contMDiffAt
+          contMDiff_subtypeVal.contMDiffAt
       exact contMDiff_pi_module_iff.mp (contMDiff_pi_module_iff.mp hs a) b
     have hs : ContMDiff (𝓡 n) 𝓘(ℝ, V) ∞
         (fun x : U ↦ ρ.representation (τ x) (Pi.single k 1)) :=

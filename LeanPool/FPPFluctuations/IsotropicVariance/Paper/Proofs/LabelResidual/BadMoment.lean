@@ -69,7 +69,7 @@ theorem lintegral_pow_le_of_small_off_event {Ω : Type*} [MeasurableSpace Ω] {P
     · rw [indicator_of_mem hωB]
       exact le_add_self
     · rw [indicator_of_notMem hωB, add_zero]
-      exact pow_le_pow_left' (hω hωB) p
+      exact pow_le_pow_left (hω hωB) p
   calc
     _ ≤ ∫⁻ ω, U ω ^ p + B.indicator (fun ω => Y ω ^ p) ω ∂P := lintegral_mono_ae hpt
     _ = (∫⁻ ω, U ω ^ p ∂P) + ∫⁻ ω, B.indicator (fun ω => Y ω ^ p) ω ∂P :=

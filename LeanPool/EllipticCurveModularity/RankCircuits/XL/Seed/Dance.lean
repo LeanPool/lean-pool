@@ -86,7 +86,7 @@ open scoped Classical in
 lemma Free.injective {Q : Subgroup G} {x : X} (h : s.Free Q x) :
     Function.Injective (fun g : Q ↦ s g x) := by
   intro g k e
-  exact Subtype.ext (inv_mul_eq_one.mp (h _ (Q.mul_mem (Q.inv_mem g.2) k.2)
+  exact Subtype.ext (inv_mul_eq_one.mp (h _ (Q.mul_mem (Q.inv_mem g.property) k.property)
     (by rw [s.mul, ← show s g x = s k x from e, s.inv_act])))
 
 open scoped Classical in
@@ -154,7 +154,7 @@ variable {U : AddSubgroup A}
 open scoped Classical in
 /-- The action restricted to a stable subgroup. -/
 def sub (u : r.Stable U) : Dance G U where
-  act g := ((r g).comp U.subtype).codRestrict _ (fun a ↦ u g a.2)
+  act g := ((r g).comp U.subtype).codRestrict _ (fun a ↦ u g a.property)
   one _ := Subtype.ext (r.one _)
   mul _ _ _ := Subtype.ext (r.mul ..)
 
@@ -256,7 +256,7 @@ open scoped Classical in
 lemma sweep_card {a : A} (h : a ∈ r.fixed Q) : r.sweep Q a = Nat.card Q • a := by
   let := Fintype.ofFinite Q
   rw [sweep_apply]
-  simp [fun k : Q ↦ h _ k.2,Nat.card_eq_fintype_card]
+  simp [fun k : Q ↦ h _ k.property,Nat.card_eq_fintype_card]
 
 open scoped Classical in
 lemma delta_zero {g : G} (hg : g ∈ Q) : (r.delta g).range ≤ (r.sweep Q).ker := by
@@ -348,8 +348,8 @@ lemma sweep_slice [Finite G] (f : X → A)
   let := Fintype.ofFinite Q
   funext x
   rw [Dance.sweep_apply,Finset.sum_apply]
-  simp only [row_apply,slice,fun g : Q ↦ s.base_eq Q (Q.inv_mem g.2),
-    fun g : Q ↦ fix _ (Q.inv_mem g.2)]
+  simp only [row_apply,slice,fun g : Q ↦ s.base_eq Q (Q.inv_mem g.property),
+    fun g : Q ↦ fix _ (Q.inv_mem g.property)]
   by_cases n : f x = 0
   · simp [n]
   obtain ⟨g,hg,e⟩ := s.base_rel Q x

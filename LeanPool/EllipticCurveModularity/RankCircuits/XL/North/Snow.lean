@@ -80,7 +80,7 @@ private lemma exists_into :
     fun x => congrArg Subtype.val (he x), fun y => ?_⟩
   constructor
   · rintro ⟨x,rfl⟩
-    exact mem_algebraicClosure_iff.mp (e x).2
+    exact mem_algebraicClosure_iff.mp (e x).property
   · intro h
     obtain ⟨x,hx⟩ := e.surjective ⟨y,mem_algebraicClosure_iff.mpr h⟩
     exact ⟨x,congrArg Subtype.val hx⟩
@@ -154,7 +154,7 @@ lemma approx_snow {x : ℂ} (hx : x ∈ snow p) {ε : ℝ} (he : 0 < ε) :
     by rwa [v_eq, map_sub, into_pour, ← dist_eq_norm]⟩
 
 scoped instance : Algebra.IsAlgebraic (snow p) ℂ := by
-  let j := ((into p).comp (snow p).subtype).codRestrict (Dew p) (fun x => x.2)
+  let j := ((into p).comp (snow p).subtype).codRestrict (Dew p) (fun x => x.property)
   constructor
   intro x
   refine IsAlgebraic.of_ringHom_of_comp_eq j (into p) (alg_into p x) ?_
@@ -178,7 +178,7 @@ namespace Aux
 
 lemma climbs (g : GLoc p) : ∃ f : ℂ →+* ℂ, ∀ x, into p (f x) = climb p g (into p x) := by
   let j := ((climb p g).comp (Dew p).subtype).codRestrict (Dew p)
-    (fun x => climb_dew p g x.2)
+    (fun x => climb_dew p g x.property)
   exact lands p ((climb p g).comp (into p)) fun x =>
     IsAlgebraic.ringHom_of_comp_eq j (climb p g) (alg_into p x) j.injective
       (RingHom.ext fun _ => rfl)

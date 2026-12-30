@@ -192,7 +192,7 @@ theorem isSymbol_zeroExtendedSymbol (U : Set (EuclideanSpace ℝ (Fin n)))
         rw [hy]
         exact congrFun (iteratedFDeriv_zero (𝕜 := ℝ) (n := j)) ξ
       rw [symbolDerivative, (heq.iteratedFDeriv ℝ i).eq_of_nhds]
-      simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+      simp only [iteratedFDeriv_fun_zero, norm_zero]
       exact mul_nonneg (Finset.sum_nonneg (fun k _ ↦ mul_nonneg
         (mul_nonneg (Nat.cast_nonneg _) (hB k)) (hC (i - k))))
         (Real.rpow_nonneg (by positivity) _)

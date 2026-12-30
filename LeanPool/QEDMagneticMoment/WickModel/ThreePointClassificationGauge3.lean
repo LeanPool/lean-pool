@@ -60,14 +60,14 @@ theorem ps3_inj {s t : Fin 3} : Wick.ps s = Wick.ps t ↔ s = t := ps3_injective
 
 /-- The vertex of `Wick.fv t` is `t`. -/
 @[simp]
-theorem fv3_val (t : Fin 3) : (Wick.fv t).1 = t := rfl
+theorem fv3_val (t : Fin 3) : (Wick.fv t).val = t := rfl
 
 /-- The vertex of `Wick.ps t` is `t`. -/
 @[simp]
 theorem ps3_fst (t : Fin 3) : (Wick.ps t).1 = t := rfl
 
 /-- Every fermion vertex of `gauge3` is `Wick.fv t`. -/
-theorem fv3_eq (x : Wick.FermionVertex gauge3) : x = Wick.fv x.1 := rfl
+theorem fv3_eq (x : Wick.FermionVertex gauge3) : x = Wick.fv x.val := rfl
 
 /-- Every photon field of `gauge3` is `Wick.ps t`. -/
 theorem ps3_eq (x : Wick.PhotonSlot gauge3) : x = Wick.ps x.1 := by
@@ -97,12 +97,12 @@ theorem fermion_field_cases {a b c : Fin 3} (hab : a ≠ b) (hbc : b ≠ c) (hac
     y = .inl 0 ∨ y = .inr (Wick.fv a) ∨ y = .inr (Wick.fv b) ∨ y = .inr (Wick.fv c) := by
   rcases y with i | t
   · exact Or.inl (by rw [Subsingleton.elim i 0])
-  · rcases fin_three_eq_or hab hbc hac t.1 with h | h | h <;> rw [fv3_eq t, h] <;> simp
+  · rcases fin_three_eq_or hab hbc hac t.val with h | h | h <;> rw [fv3_eq t, h] <;> simp
 
 /-- The fermion vertices of `gauge3`, for distinct `a, b, c`. -/
 theorem fv3_cases {a b c : Fin 3} (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c)
     (x : Wick.FermionVertex gauge3) : x = Wick.fv a ∨ x = Wick.fv b ∨ x = Wick.fv c := by
-  rcases fin_three_eq_or hab hbc hac x.1 with h | h | h <;> rw [fv3_eq x, h] <;> simp
+  rcases fin_three_eq_or hab hbc hac x.val with h | h | h <;> rw [fv3_eq x, h] <;> simp
 
 /-- The photon fields of `gauge3`, for distinct `a, b, c`. -/
 theorem ps3_cases {a b c : Fin 3} (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c)
@@ -137,43 +137,44 @@ variable {C : Contraction 1 1 gauge3}
 
 /-- The external photon is contracted with the photon field of `u`. -/
 def PhotonAt (C : Contraction 1 1 gauge3) (u : Fin 3) : Prop :=
-  C.1.2 (.inl 0) = .inr (Wick.ps u)
+  C.val.2 (.inl 0) = .inr (Wick.ps u)
 
 /-- With the externals attached, the external photon is contracted with a vertex field. -/
 theorem exists_photonAt (C : Contraction 1 1 gauge3) : ∃ u, PhotonAt C u := by
-  rcases h : C.1.2 (.inl 0) with i | s
+  rcases h : C.val.2 (.inl 0) with i | s
   · rw [Subsingleton.elim i 0] at h
-    exact absurd h (C.2 _).2
+    exact absurd h (C.property _).2
   · exact ⟨s.1, by unfold PhotonAt; rw [h, ← ps3_eq]⟩
 
 /-- The photon field of `u` is contracted with the external photon. -/
-theorem PhotonAt.snd_self {u : Fin 3} (hu : PhotonAt C u) : C.1.2 (.inr (Wick.ps u)) = .inl 0 := by
-  rw [← hu, (C.2 _).1]
+theorem PhotonAt.snd_self {u : Fin 3} (hu : PhotonAt C u) : C.val.2 (.inr (Wick.ps u)) =
+    .inl 0 := by
+  rw [← hu, (C.property _).1]
 
 /-- **The photon line.** With the external photon at `u`, the photon fields of the other two
 vertices `v`, `w` are contracted with each other. -/
 theorem PhotonAt.snd_pair {u v w : Fin 3} (hu : PhotonAt C u) (huv : u ≠ v) (hvw : v ≠ w)
-    (huw : u ≠ w) : C.1.2 (.inr (Wick.ps v)) = .inr (Wick.ps w) := by
-  rcases h : C.1.2 (.inr (Wick.ps v)) with i | s
+    (huw : u ≠ w) : C.val.2 (.inr (Wick.ps v)) = .inr (Wick.ps w) := by
+  rcases h : C.val.2 (.inr (Wick.ps v)) with i | s
   · rw [Subsingleton.elim i 0, ← hu.snd_self] at h
-    exact absurd (ps3_injective (Sum.inr_injective (C.1.2.injective h))) huv.symm
+    exact absurd (ps3_injective (Sum.inr_injective (C.val.2.injective h))) huv.symm
   · rcases ps3_cases huv hvw huw s with rfl | rfl | rfl
     · rw [← hu] at h
-      exact absurd (C.1.2.injective h) Sum.inr_ne_inl
-    · exact absurd h (C.2 _).2
+      exact absurd (C.val.2.injective h) Sum.inr_ne_inl
+    · exact absurd h (C.property _).2
     · rfl
 
 /-- No photon field other than that of `u` is contracted with an external photon, and vertex
 fields of `u` are not contracted with vertex fields. -/
 theorem PhotonAt.fst_ne {u : Fin 3} (hu : PhotonAt C u) {s s' : Wick.PhotonSlot gauge3}
-    (h : C.1.2 (.inr s) = .inr s') : s.1 ≠ u ∧ s'.1 ≠ u := by
+    (h : C.val.2 (.inr s) = .inr s') : s.1 ≠ u ∧ s'.1 ≠ u := by
   constructor
   · intro hs
     rw [ps3_eq s, hs, hu.snd_self] at h
     exact Sum.inl_ne_inr h
   · intro hs
     rw [ps3_eq s', hs, ← hu] at h
-    exact Sum.inr_ne_inl (C.1.2.injective h)
+    exact Sum.inr_ne_inl (C.val.2.injective h)
 
 /-- The photon line of the vertices `v` and `w`, the external photon being at `u`. -/
 def PhotonAt.line {u v w : Fin 3} (hu : PhotonAt C u) (huv : u ≠ v) (hvw : v ≠ w)
@@ -183,8 +184,8 @@ def PhotonAt.line {u v w : Fin 3} (hu : PhotonAt C u) (huv : u ≠ v) (hvw : v �
 /-- The photon line is indexed by one of its two fields, with the other as head. -/
 theorem PhotonAt.line_spec {u v w : Fin 3} (hu : PhotonAt C u) (huv : u ≠ v) (hvw : v ≠ w)
     (huw : u ≠ w) :
-    ((hu.line huv hvw huw).1 = Wick.ps v ∧ (hu.line huv hvw huw).head = Wick.ps w) ∨
-      ((hu.line huv hvw huw).1 = Wick.ps w ∧ (hu.line huv hvw huw).head = Wick.ps v) :=
+    ((hu.line huv hvw huw).val = Wick.ps v ∧ (hu.line huv hvw huw).head = Wick.ps w) ∨
+      ((hu.line huv hvw huw).val = Wick.ps w ∧ (hu.line huv hvw huw).head = Wick.ps v) :=
   photonLineOfPair_spec _ _
 
 /-- The photon line joins `v` and `w`. -/
@@ -199,7 +200,7 @@ theorem PhotonAt.eq_line {u v w : Fin 3} (hu : PhotonAt C u) (huv : u ≠ v) (hv
     (huw : u ≠ w) (l : PhotonLine C) : l = hu.line huv hvw huw := by
   refine PhotonLine.eq_of_mem (z := Wick.ps v) ?_ ?_
   · have hl := l.apply_eq_inr_head
-    rcases ps3_cases huv hvw huw l.1 with h1 | h1 | h1
+    rcases ps3_cases huv hvw huw l.val with h1 | h1 | h1
     · exact absurd (congrArg Sigma.fst h1) (hu.fst_ne hl).1
     · exact Or.inl h1
     · right
@@ -211,46 +212,46 @@ theorem PhotonAt.eq_line {u v w : Fin 3} (hu : PhotonAt C u) (huv : u ≠ v) (hv
 
 /-- The label of the photon line is at least `3`. -/
 theorem label_inr_ge (l : PhotonLine C) : 3 ≤ Line.label (.inr l : Line C) := by
-  change 3 ≤ 3 + Wick.photonKey l.1
+  change 3 ≤ 3 + Wick.photonKey l.val
   omega
 
 /-! ### Fermion lines -/
 
 /-- The internal fermion line indexed by the `Ψ` of `t`, contracted with the `Ψ_bar` of `s`. -/
-def fline {t s : Fin 3} (h : C.1.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) : FermionLine C :=
+def fline {t s : Fin 3} (h : C.val.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) : FermionLine C :=
   ⟨Wick.fv t, by simp [h]⟩
 
 /-- The fermion line is indexed by the `Ψ` of `t`. -/
 @[simp]
-theorem fline_val {t s : Fin 3} (h : C.1.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) :
-    (fline h).1 = Wick.fv t := rfl
+theorem fline_val {t s : Fin 3} (h : C.val.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) :
+    (fline h).val = Wick.fv t := rfl
 
 /-- The fermion line starts at `s`. -/
 @[simp]
-theorem tail_fline {t s : Fin 3} (h : C.1.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) :
+theorem tail_fline {t s : Fin 3} (h : C.val.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) :
     (fline h).tail = Wick.fv s := FermionLine.tail_eq h
 
 /-- The fermion line runs from `s` to `t`. -/
-theorem ends_fline {t s : Fin 3} (h : C.1.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) :
+theorem ends_fline {t s : Fin 3} (h : C.val.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) :
     Line.ends (.inl (fline h) : Line C) = (s, t) := by
-  change ((fline h).tail.1, (fline h).1.1) = (s, t)
+  change ((fline h).tail.val, (fline h).val.val) = (s, t)
   rw [tail_fline]
   rfl
 
 /-- The label of the fermion line is `t`. -/
-theorem label_fline {t s : Fin 3} (h : C.1.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) :
+theorem label_fline {t s : Fin 3} (h : C.val.1 (.inr (Wick.fv t)) = .inr (Wick.fv s)) :
     Line.label (.inl (fline h) : Line C) = t.val := rfl
 
 /-- A fermion line whose `Ψ` is at `t` is the fermion line of `t`. -/
-theorem eq_fline {t s : Fin 3} (h : C.1.1 (.inr (Wick.fv t)) = .inr (Wick.fv s))
-    (f : FermionLine C) (hf : f.1 = Wick.fv t) : f = fline h :=
+theorem eq_fline {t s : Fin 3} (h : C.val.1 (.inr (Wick.fv t)) = .inr (Wick.fv s))
+    (f : FermionLine C) (hf : f.val = Wick.fv t) : f = fline h :=
   Subtype.ext hf
 
 /-- A vertex whose `Ψ` is contracted with the external `Ψ_bar(y)` has no fermion line. -/
-theorem val_ne_of_eq_inl {t : Fin 3} (h : C.1.1 (.inr (Wick.fv t)) = .inl 0) (f : FermionLine C) :
-    f.1 ≠ Wick.fv t := by
+theorem val_ne_of_eq_inl {t : Fin 3} (h : C.val.1 (.inr (Wick.fv t)) = .inl 0) (f : FermionLine C) :
+    f.val ≠ Wick.fv t := by
   intro hf
-  have := f.2
+  have := f.property
   rw [hf, h] at this
   exact Bool.false_ne_true this
 

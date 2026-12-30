@@ -38,7 +38,7 @@ attribute [local grind] κ keptColumns lastEntry n reducedHalfGap
 def piPlaces : Finset (FinPlace D.E) :=
   (finite_factors (span_singleton_eq_bot.ne.2 D.π_ne_zero)).toFinset
 
-lemma mem_piPlaces : w ∈ D.piPlaces ↔ D.π ∈ w.1 := by simp [piPlaces]
+lemma mem_piPlaces : w ∈ D.piPlaces ↔ D.π ∈ w.asIdeal := by simp [piPlaces]
 
 protected lemma isSplitLevel_piPlaces : IsSplitLevel D.piPlaces D.N := by grind [IsSplitLevel,
   mem_piPlaces, mem_star_place, v_N_eq_exp_neg_one, π, mul_comm, P.q_eq_of_modEq_one D.N_modEq_one,
@@ -107,7 +107,7 @@ def restrictToY :
     AlgForm (D.X D.m) D.κ (D.lastEntry D.m) →ₗ[ℂ]
       AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m) :=
   (∏ τ, Φ τ (star ↑D.π) ^ (-D.branchExp τ)) •
-  ((D.branching.1.map (↑)).mulVecLin.compLeft _ ∘ₗ .funLeft ℂ _ D.borderU).restrict
+  ((D.branching.val.map (↑)).mulVecLin.compLeft _ ∘ₗ .funLeft ℂ _ D.borderU).restrict
   (p := AlgForm (D.X D.m) D.κ (D.lastEntry D.m))
   (q := AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m)) (by
     rintro ψ ⟨smooth, equivariant⟩
@@ -116,18 +116,19 @@ def restrictToY :
         apply (U.isClosedEmbedding_mat isUnit_one).continuous_iff.2
         apply Continuous.matrix_reindex
         change Continuous fun x : U (1 : Matrix (D.Y D.m) (D.Y D.m) (𝔸f D.E)) ↦
-          fromBlocks x.1.1 0 0 (1 : Matrix Unit Unit (𝔸f D.E))
+          fromBlocks x.val.val 0 0 (1 : Matrix Unit Unit (𝔸f D.E))
         fun_prop
       exact ((rightStab ψ).comap D.borderU).isOpen_mono
         (fun _ hk ↦ by simp [hk _]) (smooth.preimage continuousBorder)
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.compLeft_apply,
       LinearMap.funLeft_apply, map_mul, mulVecBilin_apply]
-    change (D.branching.1.map Int.cast) *ᵥ
+    change (D.branching.val.map Int.cast) *ᵥ
       ψ (D.borderU ((stdSpace D.E (D.Y D.m)).embFin γ) * D.borderU g) =
         (stdSpace D.E (D.Y D.m)).weightRep D.columnsY (D.lastEntry D.m) γ
-          ((D.branching.1.map Int.cast) *ᵥ ψ (D.borderU g))
+          ((D.branching.val.map Int.cast) *ᵥ ψ (D.borderU g))
     rw [stdSpace_weightRep_apply, mulVec_mulVec]
-    erw [block_embFin, equivariant, stdSpace_weightRep_apply, mulVec_mulVec, D.branching.2.1 _ _ 1,
+    erw [block_embFin, equivariant, stdSpace_weightRep_apply, mulVec_mulVec,
+    D.branching.property.1 _ _ 1,
       Finset.prod_eq_one, one_smul] <;> simp [← ext_iff, PolyRep.blockScalar])
 
 end Data

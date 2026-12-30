@@ -416,15 +416,15 @@ theorem map_halmosGlobalEquiv_common
     change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg c ∈ _
     rw [halmosGlobalEquiv_apply_of_mem_trivial U₁ V₁ U₂ V₂ ec es et ee eg hct,
       coe_halmosTrivialEquiv_of_mem_common U₁ V₁ U₂ V₂ ec es et ee hc hct]
-    exact (ec ⟨c, hc⟩).2
+    exact (ec ⟨c, hc⟩).property
   · intro d hd
-    refine ⟨(ec.symm ⟨d, hd⟩ : H₁), (ec.symm ⟨d, hd⟩).2, ?_⟩
+    refine ⟨(ec.symm ⟨d, hd⟩ : H₁), (ec.symm ⟨d, hd⟩).property, ?_⟩
     have hct : (ec.symm ⟨d, hd⟩ : H₁) ∈ halmosTrivialPart U₁ V₁ :=
-      halmosCommonPart_le_trivial U₁ V₁ (ec.symm ⟨d, hd⟩).2
+      halmosCommonPart_le_trivial U₁ V₁ (ec.symm ⟨d, hd⟩).property
     change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg _ = d
     rw [halmosGlobalEquiv_apply_of_mem_trivial U₁ V₁ U₂ V₂ ec es et ee eg hct,
       coe_halmosTrivialEquiv_of_mem_common U₁ V₁ U₂ V₂ ec es et ee
-        (ec.symm ⟨d, hd⟩).2 hct]
+        (ec.symm ⟨d, hd⟩).property hct]
     simp
 /-- The assembled isometry carries the source summand onto the source summand. -/
 theorem map_halmosGlobalEquiv_source
@@ -438,15 +438,15 @@ theorem map_halmosGlobalEquiv_source
     change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg c ∈ _
     rw [halmosGlobalEquiv_apply_of_mem_trivial U₁ V₁ U₂ V₂ ec es et ee eg hct,
       coe_halmosTrivialEquiv_of_mem_source U₁ V₁ U₂ V₂ ec es et ee hc hct]
-    exact (es ⟨c, hc⟩).2
+    exact (es ⟨c, hc⟩).property
   · intro d hd
-    refine ⟨(es.symm ⟨d, hd⟩ : H₁), (es.symm ⟨d, hd⟩).2, ?_⟩
+    refine ⟨(es.symm ⟨d, hd⟩ : H₁), (es.symm ⟨d, hd⟩).property, ?_⟩
     have hct : (es.symm ⟨d, hd⟩ : H₁) ∈ halmosTrivialPart U₁ V₁ :=
-      halmosSourceDefect_le_trivial U₁ V₁ (es.symm ⟨d, hd⟩).2
+      halmosSourceDefect_le_trivial U₁ V₁ (es.symm ⟨d, hd⟩).property
     change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg _ = d
     rw [halmosGlobalEquiv_apply_of_mem_trivial U₁ V₁ U₂ V₂ ec es et ee eg hct,
       coe_halmosTrivialEquiv_of_mem_source U₁ V₁ U₂ V₂ ec es et ee
-        (es.symm ⟨d, hd⟩).2 hct]
+        (es.symm ⟨d, hd⟩).property hct]
     simp
 /-- The assembled isometry carries the target summand onto the target summand. -/
 theorem map_halmosGlobalEquiv_target
@@ -460,15 +460,15 @@ theorem map_halmosGlobalEquiv_target
     change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg c ∈ _
     rw [halmosGlobalEquiv_apply_of_mem_trivial U₁ V₁ U₂ V₂ ec es et ee eg hct,
       coe_halmosTrivialEquiv_of_mem_target U₁ V₁ U₂ V₂ ec es et ee hc hct]
-    exact (et ⟨c, hc⟩).2
+    exact (et ⟨c, hc⟩).property
   · intro d hd
-    refine ⟨(et.symm ⟨d, hd⟩ : H₁), (et.symm ⟨d, hd⟩).2, ?_⟩
+    refine ⟨(et.symm ⟨d, hd⟩ : H₁), (et.symm ⟨d, hd⟩).property, ?_⟩
     have hct : (et.symm ⟨d, hd⟩ : H₁) ∈ halmosTrivialPart U₁ V₁ :=
-      halmosTargetDefect_le_trivial U₁ V₁ (et.symm ⟨d, hd⟩).2
+      halmosTargetDefect_le_trivial U₁ V₁ (et.symm ⟨d, hd⟩).property
     change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg _ = d
     rw [halmosGlobalEquiv_apply_of_mem_trivial U₁ V₁ U₂ V₂ ec es et ee eg hct,
       coe_halmosTrivialEquiv_of_mem_target U₁ V₁ U₂ V₂ ec es et ee
-        (et.symm ⟨d, hd⟩).2 hct]
+        (et.symm ⟨d, hd⟩).property hct]
     simp
 /-- The assembled isometry carries the exterior summand onto the exterior summand. -/
 theorem map_halmosGlobalEquiv_exterior
@@ -482,15 +482,15 @@ theorem map_halmosGlobalEquiv_exterior
     change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg c ∈ _
     rw [halmosGlobalEquiv_apply_of_mem_trivial U₁ V₁ U₂ V₂ ec es et ee eg hct,
       coe_halmosTrivialEquiv_of_mem_exterior U₁ V₁ U₂ V₂ ec es et ee hc hct]
-    exact (ee ⟨c, hc⟩).2
+    exact (ee ⟨c, hc⟩).property
   · intro d hd
-    refine ⟨(ee.symm ⟨d, hd⟩ : H₁), (ee.symm ⟨d, hd⟩).2, ?_⟩
+    refine ⟨(ee.symm ⟨d, hd⟩ : H₁), (ee.symm ⟨d, hd⟩).property, ?_⟩
     have hct : (ee.symm ⟨d, hd⟩ : H₁) ∈ halmosTrivialPart U₁ V₁ :=
-      halmosExteriorPart_le_trivial U₁ V₁ (ee.symm ⟨d, hd⟩).2
+      halmosExteriorPart_le_trivial U₁ V₁ (ee.symm ⟨d, hd⟩).property
     change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg _ = d
     rw [halmosGlobalEquiv_apply_of_mem_trivial U₁ V₁ U₂ V₂ ec es et ee eg hct,
       coe_halmosTrivialEquiv_of_mem_exterior U₁ V₁ U₂ V₂ ec es et ee
-        (ee.symm ⟨d, hd⟩).2 hct]
+        (ee.symm ⟨d, hd⟩).property hct]
     simp
 
 /-- The assembled isometry carries the `U`-part of the generic summand where the
@@ -505,14 +505,14 @@ theorem map_halmosGlobalEquiv_inf_generic_left
   · rintro _ ⟨x, ⟨hxU, hxg⟩, rfl⟩
     change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg x ∈ _
     rw [halmosGlobalEquiv_apply_of_mem_generic U₁ V₁ U₂ V₂ ec es et ee eg hxg]
-    exact ⟨(hgU ⟨x, hxg⟩).mpr hxU, (eg ⟨x, hxg⟩).2⟩
+    exact ⟨(hgU ⟨x, hxg⟩).mpr hxU, (eg ⟨x, hxg⟩).property⟩
   · rintro y ⟨hyU, hyg⟩
-    refine ⟨(eg.symm ⟨y, hyg⟩ : H₁), ⟨?_, (eg.symm ⟨y, hyg⟩).2⟩, ?_⟩
+    refine ⟨(eg.symm ⟨y, hyg⟩ : H₁), ⟨?_, (eg.symm ⟨y, hyg⟩).property⟩, ?_⟩
     · refine (hgU (eg.symm ⟨y, hyg⟩)).mp ?_
       simpa using hyU
     · change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg _ = y
       rw [halmosGlobalEquiv_apply_of_mem_generic U₁ V₁ U₂ V₂ ec es et ee eg
-        (eg.symm ⟨y, hyg⟩).2]
+        (eg.symm ⟨y, hyg⟩).property]
       simp
 
 /-- The same for `V`. -/
@@ -526,14 +526,14 @@ theorem map_halmosGlobalEquiv_inf_generic_right
   · rintro _ ⟨x, ⟨hxV, hxg⟩, rfl⟩
     change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg x ∈ _
     rw [halmosGlobalEquiv_apply_of_mem_generic U₁ V₁ U₂ V₂ ec es et ee eg hxg]
-    exact ⟨(hgV ⟨x, hxg⟩).mpr hxV, (eg ⟨x, hxg⟩).2⟩
+    exact ⟨(hgV ⟨x, hxg⟩).mpr hxV, (eg ⟨x, hxg⟩).property⟩
   · rintro y ⟨hyV, hyg⟩
-    refine ⟨(eg.symm ⟨y, hyg⟩ : H₁), ⟨?_, (eg.symm ⟨y, hyg⟩).2⟩, ?_⟩
+    refine ⟨(eg.symm ⟨y, hyg⟩ : H₁), ⟨?_, (eg.symm ⟨y, hyg⟩).property⟩, ?_⟩
     · refine (hgV (eg.symm ⟨y, hyg⟩)).mp ?_
       simpa using hyV
     · change halmosGlobalEquiv U₁ V₁ U₂ V₂ ec es et ee eg _ = y
       rw [halmosGlobalEquiv_apply_of_mem_generic U₁ V₁ U₂ V₂ ec es et ee eg
-        (eg.symm ⟨y, hyg⟩).2]
+        (eg.symm ⟨y, hyg⟩).property]
       simp
 
 /-- **The assembled isometry carries `U₁` onto `U₂`.** -/

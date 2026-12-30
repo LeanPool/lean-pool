@@ -34,7 +34,7 @@ open RegularityStructures
 
 /-- **`q`-th moment of `Q_t Π_x ΨXᵢ (x)`.** -/
 theorem regPi_psiX_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb : κbar ≤ κ.1) (i : Fin 3) {q : ℕ}
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb : κbar ≤ κ.val) (i : Fin 3) {q : ℕ}
     (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -99,7 +99,7 @@ theorem regPi_psiX_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ)
   rw [lintegral_const_mul'' _ (hYm.eNorm.pow_const q).aemeasurable]
   refine (mul_le_mul_right hmoments _).trans ?_
   rw [← mul_pow, ← ENNReal.ofReal_mul hlam.le]
-  refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q
+  refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q
   have hl12 : lam * lam ^ (-(1 / 2 : ℝ)) = lam ^ (1 / 2 : ℝ) := by
     have h := Real.rpow_add hlam (1 : ℝ) (-(1 / 2 : ℝ))
     rw [Real.rpow_one] at h
@@ -108,7 +108,7 @@ theorem regPi_psiX_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ)
   have hlt : lam ^ (1 / 2 : ℝ) ≤ t ^ ((homogeneity κ (Symbol.psiX i) + κbar) / 4) := by
     rw [hlamdef, ← Real.rpow_mul ht.1.le]
     refine Real.rpow_le_rpow_of_exponent_ge ht.1 ht.2 ?_
-    have : homogeneity κ (Symbol.psiX i) = 1 / 2 - κ.1 := by simp only [homogeneity]
+    have : homogeneity κ (Symbol.psiX i) = 1 / 2 - κ.val := by simp only [homogeneity]
     rw [this]
     linarith
   calc lam * (max 1 (Real.sqrt A) * (Real.sqrt (A2 * Cd) * lam ^ (-(1 / 2 : ℝ))))
@@ -119,7 +119,7 @@ theorem regPi_psiX_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ)
 /-- **Two-model difference of `Q_t Π_x ΨXᵢ (x)`.** -/
 theorem regPi_psiX_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hθ : 0 < θ) (hθκ : θ ≤ κ.1 - κbar) (i : Fin 3) {q : ℕ} (hq : 1 ≤ q) :
+    (hθ : 0 < θ) (hθκ : θ ≤ κ.val - κbar) (i : Fin 3) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {Cst Cst' : RenormalisationConstants},
@@ -135,8 +135,8 @@ theorem regPi_psiX_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 
           ENNReal.ofReal (C * (max ε ε') ^ θ *
             t ^ (((phi43RegularityStructure κ).deg (Symbol.psiX i) + κbar) /
               parabolicSemigroup.order)) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hθ1 : θ ≤ 1 := by linarith
   obtain ⟨A2, hA2, h2⟩ := hairerPsiField_profile_sub_second_moment_le.{u} N hρ hρ' hθ hθ1
   obtain ⟨B, hB0, hB⟩ := exists_semigroupTestProfile_semigroupPeriodisedCoord i
@@ -216,7 +216,7 @@ theorem regPi_psiX_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 
   rw [lintegral_const_mul'' _ (hYm.eNorm.pow_const q).aemeasurable]
   refine (mul_le_mul_right hmoments _).trans ?_
   rw [← mul_pow, ← ENNReal.ofReal_mul hlam.le]
-  refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q
+  refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q
   have hl12 : lam * lam ^ (-(1 / 2 : ℝ) - θ) = lam ^ (1 / 2 - θ : ℝ) := by
     have h := Real.rpow_add hlam (1 : ℝ) (-(1 / 2 : ℝ) - θ)
     rw [Real.rpow_one] at h
@@ -226,7 +226,7 @@ theorem regPi_psiX_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 
   have hlt : lam ^ (1 / 2 - θ : ℝ) ≤ t ^ ((homogeneity κ (Symbol.psiX i) + κbar) / 4) := by
     rw [hlamdef, ← Real.rpow_mul ht.1.le]
     refine Real.rpow_le_rpow_of_exponent_ge ht.1 ht.2 ?_
-    have : homogeneity κ (Symbol.psiX i) = 1 / 2 - κ.1 := by simp only [homogeneity]
+    have : homogeneity κ (Symbol.psiX i) = 1 / 2 - κ.val := by simp only [homogeneity]
     rw [this]
     linarith
   calc lam * (max 1 (Real.sqrt A) * D)

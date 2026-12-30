@@ -206,7 +206,7 @@ theorem forall₂_scaledCoeffsMod (c : List ℤ) (d m r : ℕ) :
   rw [scaledCoeffsMod, scaledCoeffs, List.forall₂_map_left_iff, List.forall₂_map_right_iff]
   refine List.forall₂_same.mpr fun k _ ↦ (Int.mod_modEq _ _).mul ?_
   rw [powMod_eq]
-  push_cast [Int.natCast_mod]
+  push_cast [Int.natCast_emod]
   exact Int.mod_modEq _ _
 
 theorem hornerMod_scaledCoeffsMod_modEq (c : List ℤ) (m r x : ℕ) :
@@ -239,7 +239,7 @@ theorem sqTable_sq {m : ℕ} (hm : 0 < m) (y : ℤ) : (sqTable m)[(y ^ 2 % m).to
   have hy : (y % m).toNat < m := by have := Int.emod_lt_of_pos y hm'; lia
   have heq : (y % m).toNat * (y % m).toNat % m = (y ^ 2 % m).toNat := by
     rw [← Int.natCast_inj]
-    push_cast [Int.toNat_of_nonneg (Int.emod_nonneg _ hm'.ne'), Int.natCast_mod]
+    push_cast [Int.toNat_of_nonneg (Int.emod_nonneg _ hm'.ne'), Int.natCast_emod]
     rw [← Int.mul_emod, sq]
   refine Array.getElem!_foldl_set!_eq_true _ _ (by simpa [← heq] using Nat.mod_lt _ hm)
     (.inr ⟨_, List.mem_range.mpr hy, heq⟩)
@@ -287,7 +287,7 @@ theorem getElem!_admitRow {c : List ℤ} {m r x : ℕ} (hm : 0 < m) (hx : x < m)
 theorem intCast_mul_modEq_one {b u m : ℕ} (h : b % m * u % m = 1 % m) :
     (b : ℤ) * u ≡ 1 [ZMOD m] := by
   have := congr(((($h : ℕ)) : ℤ))
-  push_cast [Int.natCast_mod] at this
+  push_cast [Int.natCast_emod] at this
   exact ((Int.mod_modEq _ _).mul_right _).symm.trans this
 
 /-- For `b u ≡ 1` modulo `m`, `F(x u, 1)` is a square modulo `m` for every `x ≡ a` with
@@ -299,7 +299,7 @@ theorem binaryForm_mul_modEq_sq {c : List ℤ} {m : ℕ} {a y : ℤ} {b u x : �
   have hD : degree c + degree c % 2 = 2 * ((degree c + degree c % 2) / 2) := by lia
   have hbu := intCast_mul_modEq_one hru
   have hv : ((x * u % m : ℕ) : ℤ) * b ≡ a [ZMOD m] := by
-    push_cast [Int.natCast_mod]
+    push_cast [Int.natCast_emod]
     calc (x * u % m : ℤ) * b ≡ x * u * b [ZMOD m] := (Int.mod_modEq _ _).mul_right _
       _ = x * (b * u) := by ring
       _ ≡ x * 1 [ZMOD m] := hbu.mul_left _
@@ -378,7 +378,7 @@ theorem admitTable_spec {c : List ℤ} {m : ℕ} (hm : 0 < m) {a : ℤ} {b : ℕ
       (binaryForm_mul_modEq_sq hy hxa (by simpa using hu.1))
   · refine getElem!_admitRow (y := y) hm hx (coprimeWith_of_gcd_eq_one hm hab) ?_
     refine (binaryForm_modEq c hxa ?_).trans (by rw [hy])
-    push_cast [Int.natCast_mod]
+    push_cast [Int.natCast_emod]
     exact Int.mod_modEq _ _
 
 /-! ### Bit masks -/
@@ -458,7 +458,7 @@ theorem natMod_eq_toNat_of_dvd {m : ℕ} {a : ℤ} {k : ℕ} (h : (m : ℤ) ∣ 
     k % m = (a % (m : ℤ)).toNat := by
   have := Int.modEq_iff_dvd.mpr h
   rw [Int.ModEq] at this
-  rw [← this, ← Int.natCast_mod, Int.toNat_natCast]
+  rw [← this, ← Int.natCast_emod, Int.toNat_natCast]
 
 theorem foldl_mul_fst_pos {α : Type*} {ts : List (ℕ × α)} (h : ∀ t ∈ ts, 0 < t.1) :
     0 < ts.foldl (· * ·.1) 1 := by
@@ -515,7 +515,7 @@ theorem Family.IsSound.dvd_sub_shift {c : List ℤ} {G L : ℕ} {F : Family}
     (F.M : ℤ) ∣ a₀ - G * F.shift a₀ := by
   have hg : (G : ℤ) * F.ginv ≡ 1 [ZMOD F.M] := by
     have := congr((($hF.mul_ginv : ℕ) : ℤ))
-    push_cast [Int.natCast_mod] at this
+    push_cast [Int.natCast_emod] at this
     exact this
   have hs : (G : ℤ) * (a₀ * F.ginv % F.M) ≡ a₀ [ZMOD F.M] :=
     calc (G : ℤ) * (a₀ * F.ginv % F.M) ≡ G * (a₀ * F.ginv) [ZMOD F.M] :=
@@ -741,7 +741,7 @@ theorem exists_mem_slots {H G L : ℕ} (hG : 0 < G) (hL : 0 < L) {x : ℤ} (hx :
   refine ⟨i % G, Nat.mod_lt _ hG, _, len, hch, ?_, rfl, rfl⟩
   have := (Int.mod_modEq (i : ℤ) G).sub_right (H : ℤ)
   rw [show (i : ℤ) - H = x by lia] at this
-  push_cast [Int.natCast_mod]
+  push_cast [Int.natCast_emod]
   rw [this]
 
 /-- Two slots have no numerator in common. -/
@@ -872,7 +872,7 @@ theorem exists_bounds_of_mem {H b : ℕ} {a : ℤ} {ivs : Array (Option (ℤ × 
     split_ifs
     · exact ⟨_, _, rfl, by lia, by lia⟩
     · exact ⟨_, _, rfl, h3, h4⟩
-  · obtain rfl : k = i.1 := hki
+  · obtain rfl : k = i.val := hki
     simp only [h1.trans h2, ↓reduceIte]
     rcases acc with _ | ⟨lo, hi⟩
     · exact ⟨_, _, rfl, h1, h2⟩
@@ -1022,7 +1022,7 @@ theorem nodup_denPoints (c : List ℤ) (H : ℕ) {G : ℕ} (hG : 0 < G) (fams : 
     (hsl : sl.Pairwise fun (s s' : ℕ × ℤ × ℕ × Array ℕ) ↦
       ∀ t < s.2.2.1, ∀ t' < s'.2.2.1, s.2.1 + G * t ≠ s'.2.1 + G * t')
     (b : ℕ) : (denPoints c (BruteForce.degree c) H G fams reg sl b).Nodup := by
-  rw [denPoints]
+  simp only [denPoints]
   split_ifs
   · exact List.nodup_nil
   split

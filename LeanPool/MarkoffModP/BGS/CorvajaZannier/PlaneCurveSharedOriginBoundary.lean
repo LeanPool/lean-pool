@@ -77,8 +77,8 @@ theorem planeCurve_propositionTwoExceptionalPlaces_weightedDegree_add_one_le
     (hpartialFirst : MvPolynomial.pderiv 0 f ≠ 0)
     (hpartialSecond : MvPolynomial.pderiv 1 f ≠ 0)
     (origin : AffinePlaneCurvePoint f)
-    (horiginFirst : origin.1.1 = 0)
-    (horiginSecond : origin.1.2 = 0)
+    (horiginFirst : origin.val.1 = 0)
+    (horiginSecond : origin.val.2 = 0)
     (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
     letI := planeCurveCoordinateRing_isDomain hf
     let hx := firstCoordinate_transcendental hf
@@ -218,8 +218,8 @@ theorem planeCurve_canonicalDifferent_add_propositionTwoExceptional_add_one_le
     (hpartialSecond : MvPolynomial.pderiv 1 f ≠ 0)
     (hcardK : MvPolynomial.degreeOf 1 f < Fintype.card K)
     (origin : AffinePlaneCurvePoint f)
-    (horiginFirst : origin.1.1 = 0)
-    (horiginSecond : origin.1.2 = 0)
+    (horiginFirst : origin.val.1 = 0)
+    (horiginSecond : origin.val.2 = 0)
     (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
     letI := planeCurveCoordinateRing_isDomain hf
     let hx := firstCoordinate_transcendental hf

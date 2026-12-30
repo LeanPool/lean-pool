@@ -56,61 +56,61 @@ lemma extExt {a b : ForcingExt ℙ hG} (h : ∀ z : ForcingExt ℙ hG, z ∈ₘ 
     exact ⟨(h z).mp, (h z).mpr⟩
   obtain ⟨p, hpG, hpφ⟩ := (truth_lemma ℙ hG φ ![σ, τ]).mp hreal
   have hpP : p ∈ₘ ℙ.P := hG.sub_P p hpG
-  have hfeq : ForcesEq ℙ p σ.1 τ.1 := by
-    refine (forcesEq_iff ℙ hpP σ.2 τ.2).mpr ⟨fun σ' s hσ's q hqp hqs => ?_, fun τ' t hτ't q hqp
-      hqt => ?_⟩
-    · have hσ'_name : IsPName ℙ σ' := (isPName_of_mem ℙ σ.2 hσ's).1
-      have hfm_σ : ForcesMem ℙ q σ' σ.1 := forcesMem_of_mem_name ℙ σ.2 hσ's hqs
+  have hfeq : ForcesEq ℙ p σ.val τ.val := by
+    refine (forcesEq_iff ℙ hpP σ.property τ.property).mpr
+      ⟨fun σ' s hσ's q hqp hqs => ?_, fun τ' t hτ't q hqp hqt => ?_⟩
+    · have hσ'_name : IsPName ℙ σ' := (isPName_of_mem ℙ σ.property hσ's).1
+      have hfm_σ : ForcesMem ℙ q σ' σ.val := forcesMem_of_mem_name ℙ σ.property hσ's hqs
       have hall := hpφ.2 σ' hσ'_name
-      have hfm_τ : ForcesMem ℙ q σ' τ.1 := by
-        refine forcesMem_dense ℙ (ple_mem_left ℙ hqp) hσ'_name τ.2 fun u huq => ?_
+      have hfm_τ : ForcesMem ℙ q σ' τ.val := by
+        refine forcesMem_dense ℙ (ple_mem_left ℙ hqp) hσ'_name τ.property fun u huq => ?_
         by_contra hnone
         push Not at hnone
         have hnot_A : Forces ℙ u ((memF z0 z2 ⟹ memF z0 z1) ⟹ ((memF z0 z1 ⟹ memF z0 z2) ⟹ ⊥))
-            (Fin.snoc (fun i : Fin 2 => (![σ, τ] i).1) σ') := by
-          let tup : Fin 3 → M := Fin.snoc (fun i : Fin 2 => (![σ, τ] i).1) σ'
+            (Fin.snoc (fun i : Fin 2 => (![σ, τ] i).val) σ') := by
+          let tup : Fin 3 → M := Fin.snoc (fun i : Fin 2 => (![σ, τ] i).val) σ'
           change Forces ℙ u ((memF z0 z2 ⟹ memF z0 z1) ⟹ ((memF z0 z1 ⟹ memF z0 z2) ⟹ ⊥)) tup
           refine ⟨ple_mem_left ℙ huq, fun r hru hA => ⟨ple_mem_left ℙ hru, fun w hwr _ => ?_⟩⟩
           have hw_le_u : ple ℙ w u := ple_trans ℙ hwr hru
-          have hw_fm_σ : ForcesMem ℙ w σ' σ.1 := forcesMem_le ℙ (ple_trans ℙ hw_le_u huq) hfm_σ
-          have hw_fm_τ : ForcesMem ℙ w σ' τ.1 := by
+          have hw_fm_σ : ForcesMem ℙ w σ' σ.val := forcesMem_le ℙ (ple_trans ℙ hw_le_u huq) hfm_σ
+          have hw_fm_τ : ForcesMem ℙ w σ' τ.val := by
             have h1 : Forces ℙ w (memF z0 z2) tup := by
               change ForcesMem ℙ w (tup z0) (tup z2)
               have h0 : tup z0 = σ' := rfl
-              have h2 : tup z2 = σ.1 := rfl
+              have h2 : tup z2 = σ.val := rfl
               rwa [h0, h2]
             have h2 := hA.2 w hwr h1
             change ForcesMem ℙ w (tup z0) (tup z1) at h2
             have hz0 : tup z0 = σ' := rfl
-            have hz1 : tup z1 = τ.1 := rfl
+            have hz1 : tup z1 = τ.val := rfl
             rwa [hz0, hz1] at h2
           exact hnone w hw_le_u hw_fm_τ
         exact hall.2 u (ple_trans ℙ huq hqp) hnot_A
       exact hfm_τ.2.2.2 q (ple_refl ℙ (ple_mem_left ℙ hqp))
-    · have hτ'_name : IsPName ℙ τ' := (isPName_of_mem ℙ τ.2 hτ't).1
-      have hfm_τ : ForcesMem ℙ q τ' τ.1 := forcesMem_of_mem_name ℙ τ.2 hτ't hqt
+    · have hτ'_name : IsPName ℙ τ' := (isPName_of_mem ℙ τ.property hτ't).1
+      have hfm_τ : ForcesMem ℙ q τ' τ.val := forcesMem_of_mem_name ℙ τ.property hτ't hqt
       have hall := hpφ.2 τ' hτ'_name
-      have hfm_σ : ForcesMem ℙ q τ' σ.1 := by
-        refine forcesMem_dense ℙ (ple_mem_left ℙ hqp) hτ'_name σ.2 fun u huq => ?_
+      have hfm_σ : ForcesMem ℙ q τ' σ.val := by
+        refine forcesMem_dense ℙ (ple_mem_left ℙ hqp) hτ'_name σ.property fun u huq => ?_
         by_contra hnone
         push Not at hnone
         have hnot_B : Forces ℙ u ((memF z0 z2 ⟹ memF z0 z1) ⟹ ((memF z0 z1 ⟹ memF z0 z2) ⟹ ⊥))
-            (Fin.snoc (fun i : Fin 2 => (![σ, τ] i).1) τ') := by
-          let tup : Fin 3 → M := Fin.snoc (fun i : Fin 2 => (![σ, τ] i).1) τ'
+            (Fin.snoc (fun i : Fin 2 => (![σ, τ] i).val) τ') := by
+          let tup : Fin 3 → M := Fin.snoc (fun i : Fin 2 => (![σ, τ] i).val) τ'
           change Forces ℙ u ((memF z0 z2 ⟹ memF z0 z1) ⟹ ((memF z0 z1 ⟹ memF z0 z2) ⟹ ⊥)) tup
           refine ⟨ple_mem_left ℙ huq, fun r hru _ => ⟨ple_mem_left ℙ hru, fun w hwr hB => ?_⟩⟩
           have hw_le_u : ple ℙ w u := ple_trans ℙ hwr hru
-          have hw_fm_τ : ForcesMem ℙ w τ' τ.1 := forcesMem_le ℙ (ple_trans ℙ hw_le_u huq) hfm_τ
-          have hw_fm_σ : ForcesMem ℙ w τ' σ.1 := by
+          have hw_fm_τ : ForcesMem ℙ w τ' τ.val := forcesMem_le ℙ (ple_trans ℙ hw_le_u huq) hfm_τ
+          have hw_fm_σ : ForcesMem ℙ w τ' σ.val := by
             have h1 : Forces ℙ w (memF z0 z1) tup := by
               change ForcesMem ℙ w (tup z0) (tup z1)
               have h0 : tup z0 = τ' := rfl
-              have h1' : tup z1 = τ.1 := rfl
+              have h1' : tup z1 = τ.val := rfl
               rwa [h0, h1']
             have h2 := hB.2 w (ple_refl ℙ (ple_mem_left ℙ hwr)) h1
             change ForcesMem ℙ w (tup z0) (tup z2) at h2
             have hz0 : tup z0 = τ' := rfl
-            have hz2 : tup z2 = σ.1 := rfl
+            have hz2 : tup z2 = σ.val := rfl
             rwa [hz0, hz2] at h2
           exact hnone w hw_le_u hw_fm_σ
         exact hall.2 u (ple_trans ℙ huq hqp) hnot_B
@@ -132,7 +132,7 @@ lemma forcingExt_models_axEmpty : ForcingExt ℙ hG ⊨ axEmpty := by
   exact notMem_emptyM _ hmem
 
 lemma mem_upairName_ext (σ τ : PName ℙ) (a : ForcingExt ℙ hG) :
-    a ∈ₘ mkExt ℙ hG ⟨upairName ℙ σ.1 τ.1, isPName_upairName ℙ σ.2 τ.2⟩ ↔
+    a ∈ₘ mkExt ℙ hG ⟨upairName ℙ σ.val τ.val, isPName_upairName ℙ σ.property τ.property⟩ ↔
       a = mkExt ℙ hG σ ∨ a = mkExt ℙ hG τ := by
   rw [memG_iff ℙ hG]
   constructor
@@ -143,15 +143,15 @@ lemma mem_upairName_ext (σ τ : PName ℙ) (a : ForcingExt ℙ hG) :
     · obtain ⟨h1, _⟩ := opairM_inj heq
       right; exact congrArg (mkExt ℙ hG) (Subtype.ext h1)
   · rintro (rfl | rfl)
-    · exact ⟨σ.1, ℙ.one, mem_pairM.mpr (Or.inl rfl), hG.one_mem, rfl⟩
-    · exact ⟨τ.1, ℙ.one, mem_pairM.mpr (Or.inr rfl), hG.one_mem, rfl⟩
+    · exact ⟨σ.val, ℙ.one, mem_pairM.mpr (Or.inl rfl), hG.one_mem, rfl⟩
+    · exact ⟨τ.val, ℙ.one, mem_pairM.mpr (Or.inr rfl), hG.one_mem, rfl⟩
 
 lemma forcingExt_models_axPair : ForcingExt ℙ hG ⊨ axPair := by
   simp only [axPair, Sentence.Realize, Formula.Realize, BoundedFormula.realize_all,
     BoundedFormula.realize_ex, realize_pairF, z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc]
   intro a b
   refine Quotient.inductionOn₂ a b fun σ τ => ?_
-  exact ⟨mkExt ℙ hG ⟨upairName ℙ σ.1 τ.1, isPName_upairName ℙ σ.2 τ.2⟩,
+  exact ⟨mkExt ℙ hG ⟨upairName ℙ σ.val τ.val, isPName_upairName ℙ σ.property τ.property⟩,
     mem_upairName_ext ℙ hG σ τ⟩
 
 lemma forcingExt_models_axUnion : ForcingExt ℙ hG ⊨ axUnion := by
@@ -160,21 +160,21 @@ lemma forcingExt_models_axUnion : ForcingExt ℙ hG ⊨ axUnion := by
     z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc]
   intro a
   refine Quotient.inductionOn a fun τ => ?_
-  refine ⟨mkExt ℙ hG ⟨unionName ℙ τ.1, isPName_unionName ℙ τ.2⟩, fun z => ?_⟩
+  refine ⟨mkExt ℙ hG ⟨unionName ℙ τ.val, isPName_unionName ℙ τ.property⟩, fun z => ?_⟩
   rw [memG_iff ℙ hG]
   constructor
   · rintro ⟨ρ, r, hmem, hrG, rfl⟩
     rcases (mem_unionName ℙ).mp hmem with ⟨ρ', r', heq, _, σ, p, s, hστ, hρs, hrp, hrs⟩
     obtain ⟨rfl, rfl⟩ := opairM_inj heq
-    have hσ_name : IsPName ℙ σ := (isPName_of_mem ℙ τ.2 hστ).1
-    have hpG : p ∈ G := hG.upward hrG (isPName_of_mem ℙ τ.2 hστ).2 hrp
+    have hσ_name : IsPName ℙ σ := (isPName_of_mem ℙ τ.property hστ).1
+    have hpG : p ∈ G := hG.upward hrG (isPName_of_mem ℙ τ.property hστ).2 hrp
     have hsG : s ∈ G := hG.upward hrG (isPName_of_mem ℙ hσ_name hρs).2 hrs
     refine ⟨mkExt ℙ hG ⟨σ, hσ_name⟩, ?_, ?_⟩
     · exact (memG_iff ℙ hG _ τ).mpr ⟨σ, p, hστ, hpG, rfl⟩
     · exact (memG_iff ℙ hG _ ⟨σ, hσ_name⟩).mpr ⟨ρ, s, hρs, hsG, rfl⟩
   · rintro ⟨b, hbτ, hzb⟩
     rcases (memG_iff ℙ hG b τ).mp hbτ with ⟨σ, p, hστ, hpG, rfl⟩
-    have hσ_name : IsPName ℙ σ := (isPName_of_mem ℙ τ.2 hστ).1
+    have hσ_name : IsPName ℙ σ := (isPName_of_mem ℙ τ.property hστ).1
     rcases (memG_iff ℙ hG z ⟨σ, hσ_name⟩).mp hzb with ⟨ρ, s, hρs, hsG, rfl⟩
     obtain ⟨r, hrG, hrp, hrs⟩ := hG.compat hpG hsG
     refine ⟨ρ, r, (mem_unionName ℙ).mpr ⟨ρ, r, rfl, hG.sub_P r hrG, σ, p, s, hστ, hρs, hrp, hrs⟩,
@@ -211,32 +211,32 @@ theorem sepExt {k : ℕ} (ψ : ZFCLanguage.BoundedFormula Empty (k + 1)) (ps : F
       a ∈ₘ mkExt ℙ hG S ↔
         a ∈ₘ mkExt ℙ hG τ ∧ ψ.Realize Empty.elim (Fin.snoc (fun i => mkExt ℙ hG (ps i)) a) := by
   have hdef_pred : Def1 M (fun x =>
-      ForcesMem ℙ (sndM x) (fstM x) τ.1 ∧
-      Forces ℙ (sndM x) ψ (Fin.snoc (fun i => (ps i).1) (fstM x))) := by
-    have hfm : Def1 M (fun x => ForcesMem ℙ (sndM x) (fstM x) τ.1) := by
-      have h3 : Def3 M (fun x p π => sndM x = p ∧ fstM x = π ∧ ForcesMem ℙ p π τ.1) :=
+      ForcesMem ℙ (sndM x) (fstM x) τ.val ∧
+      Forces ℙ (sndM x) ψ (Fin.snoc (fun i => (ps i).val) (fstM x))) := by
+    have hfm : Def1 M (fun x => ForcesMem ℙ (sndM x) (fstM x) τ.val) := by
+      have h3 : Def3 M (fun x p π => sndM x = p ∧ fstM x = π ∧ ForcesMem ℙ p π τ.val) :=
         (Def3.of_def2_01 defFn1_sndM).and
           ((Def3.of_def2_02 defFn1_fstM).and
-            (Def3.of_def2_12 (Def2.of_def3_third τ.1 (def3_forcesMem ℙ))))
+            (Def3.of_def2_12 (Def2.of_def3_third τ.val (def3_forcesMem ℙ))))
       exact (Def1.ex_of_def2 (Def2.ex_of_def3 h3)).iff_of_equiv fun x =>
         ⟨fun ⟨p, π, hp, hπ, hm⟩ => by rw [← hp, ← hπ] at hm; exact hm,
          fun h => ⟨sndM x, fstM x, rfl, rfl, h⟩⟩
-    have hfψ : Def1 M (fun x => Forces ℙ (sndM x) ψ (Fin.snoc (fun i => (ps i).1) (fstM x))) := by
+    have hfψ : Def1 M (fun x => Forces ℙ (sndM x) ψ (Fin.snoc (fun i => (ps i).val) (fstM x))) := by
       have h3 : Def3 M (fun x p π => sndM x = p ∧ fstM x = π ∧
-          Forces ℙ p ψ (Fin.snoc (fun i => (ps i).1) π)) :=
+          Forces ℙ p ψ (Fin.snoc (fun i => (ps i).val) π)) :=
         (Def3.of_def2_01 defFn1_sndM).and
           ((Def3.of_def2_02 defFn1_fstM).and
-            (Def3.of_def2_12 (def2_forces_snoc ℙ ψ (fun i => (ps i).1))))
+            (Def3.of_def2_12 (def2_forces_snoc ℙ ψ (fun i => (ps i).val))))
       exact (Def1.ex_of_def2 (Def2.ex_of_def3 h3)).iff_of_equiv fun x =>
         ⟨fun ⟨p, π, hp, hπ, hm⟩ => by rw [← hp, ← hπ] at hm; exact hm,
          fun h => ⟨sndM x, fstM x, rfl, rfl, h⟩⟩
     exact hfm.and hfψ
-  set S_raw := sepM (domM τ.1 ×ₘ ℙ.P) hdef_pred
+  set S_raw := sepM (domM τ.val ×ₘ ℙ.P) hdef_pred
   have hS_name : IsPName ℙ S_raw := by
     refine (isPName_iff ℙ).mpr fun x hx => ?_
     rcases mem_prodM.mp ((mem_sepM hdef_pred).mp hx).1 with ⟨π, hπ, p, hp, rfl⟩
     rcases mem_domM.mp hπ with ⟨s, hπs⟩
-    exact ⟨π, p, rfl, (isPName_of_mem ℙ τ.2 hπs).1, hp⟩
+    exact ⟨π, p, rfl, (isPName_of_mem ℙ τ.property hπs).1, hp⟩
   refine ⟨⟨S_raw, hS_name⟩, fun a => ?_⟩
   rw [memG_iff ℙ hG]
   constructor
@@ -254,8 +254,8 @@ theorem sepExt {k : ℕ} (ψ : ZFCLanguage.BoundedFormula Empty (k + 1)) (ps : F
       | cast j => simp [Fin.snoc_castSucc]
     rw [hsnoc_mk, truth_lemma ℙ hG ψ (Fin.snoc ps ⟨π, hπ_name⟩)]
     refine ⟨p, hpG, ?_⟩
-    have hsnoc_v : (fun i => ((Fin.snoc ps ⟨π, hπ_name⟩ : Fin (k + 1) → PName ℙ) i).1) =
-        (Fin.snoc (fun i => (ps i).1) π : Fin (k + 1) → M) := by
+    have hsnoc_v : (fun i => ((Fin.snoc ps ⟨π, hπ_name⟩ : Fin (k + 1) → PName ℙ) i).val) =
+        (Fin.snoc (fun i => (ps i).val) π : Fin (k + 1) → M) := by
       funext i
       cases i using Fin.lastCases with
       | last => simp [Fin.snoc_last]
@@ -264,7 +264,7 @@ theorem sepExt {k : ℕ} (ψ : ZFCLanguage.BoundedFormula Empty (k + 1)) (ps : F
     exact hsp.2
   · rintro ⟨haτ, hψa⟩
     rcases (memG_iff ℙ hG a τ).mp haτ with ⟨π, s, hπs, hsG, rfl⟩
-    have hπ_name : IsPName ℙ π := (isPName_of_mem ℙ τ.2 hπs).1
+    have hπ_name : IsPName ℙ π := (isPName_of_mem ℙ τ.property hπs).1
     have hsnoc_mk : (Fin.snoc (fun i => mkExt ℙ hG (ps i)) (mkExt ℙ hG ⟨π, hπ_name⟩) :
         Fin (k + 1) → ForcingExt ℙ hG) =
         (fun i => mkExt ℙ hG ((Fin.snoc ps ⟨π, hπ_name⟩ : Fin (k + 1) → PName ℙ) i)) := by
@@ -274,8 +274,8 @@ theorem sepExt {k : ℕ} (ψ : ZFCLanguage.BoundedFormula Empty (k + 1)) (ps : F
       | cast j => simp [Fin.snoc_castSucc]
     rw [hsnoc_mk, truth_lemma ℙ hG ψ (Fin.snoc ps ⟨π, hπ_name⟩)] at hψa
     obtain ⟨q, hqG, hqψ⟩ := hψa
-    have hsnoc_v : (fun i => ((Fin.snoc ps ⟨π, hπ_name⟩ : Fin (k + 1) → PName ℙ) i).1) =
-        (Fin.snoc (fun i => (ps i).1) π : Fin (k + 1) → M) := by
+    have hsnoc_v : (fun i => ((Fin.snoc ps ⟨π, hπ_name⟩ : Fin (k + 1) → PName ℙ) i).val) =
+        (Fin.snoc (fun i => (ps i).val) π : Fin (k + 1) → M) := by
       funext i
       cases i using Fin.lastCases with
       | last => simp [Fin.snoc_last]
@@ -286,7 +286,7 @@ theorem sepExt {k : ℕ} (ψ : ZFCLanguage.BoundedFormula Empty (k + 1)) (ps : F
       refine (mem_sepM hdef_pred).mpr ⟨opairM_mem_prodM.mpr ⟨mem_domM.mpr ⟨s, hπs⟩,
         hG.sub_P r hrG⟩, ?_⟩
       rw [fstM_opairM, sndM_opairM]
-      exact ⟨forcesMem_of_mem_name ℙ τ.2 hπs hrs, forces_le ℙ hrq hqψ⟩
+      exact ⟨forcesMem_of_mem_name ℙ τ.property hπs hrs, forces_le ℙ hrq hqψ⟩
     exact ⟨π, r, hmemS, hrG, rfl⟩
 
 lemma forcingExt_models_axSep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 1))) :
@@ -306,7 +306,7 @@ lemma forcingExt_models_axSep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 1)))
   rw [hS z, hps_eq]
   have hsub : φ.Realize (Fin.snoc (Fin.snoc (Fin.snoc psExt (mkExt ℙ hG τ)) (mkExt ℙ hG S)) z ∘
         fun i : Fin (n + 1) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 3)) else ⟨n + 2, by omega⟩) ↔
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 3)) else ⟨n + 2, by omega⟩) ↔
       ψ.Realize Empty.elim (Fin.snoc psExt z) := by
     rw [realize_substVars]
     apply Iff.of_eq; congr 1
@@ -314,11 +314,11 @@ lemma forcingExt_models_axSep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 1)))
     dsimp only [Function.comp]
     split_ifs with h
     · simp only [Fin.snoc]
-      have h1 : i.1 < n + 2 := by omega
-      have h2 : i.1 < n + 1 := by omega
+      have h1 : i.val < n + 2 := by omega
+      have h2 : i.val < n + 1 := by omega
       simp [h1, h2, h]
     · simp only [Fin.snoc]
-      have hn : ¬ (i.1 < n) := h
+      have hn : ¬ (i.val < n) := h
       simp [hn]
   exact and_congr_right fun _ => hsub.symm
 
@@ -331,7 +331,7 @@ lemma forcingExt_models_axPower : ForcingExt ℙ hG ⊨ axPower := by
   intro a
   refine Quotient.inductionOn a fun τ => ?_
   -- Apply `sepExt` to `powerName ℙ τ.1` with formula `subF z0 z1` (`x ⊆ τ`)!
-  let B : PName ℙ := ⟨powerName ℙ τ.1, isPName_powerName ℙ τ.2⟩
+  let B : PName ℙ := ⟨powerName ℙ τ.val, isPName_powerName ℙ τ.property⟩
   obtain ⟨P, hP⟩ := sepExt ℙ hG (subF (n := 2) z0 z1) ![τ] B
   refine ⟨mkExt ℙ hG P, fun X => ?_⟩
   rw [hP X]
@@ -344,18 +344,18 @@ lemma forcingExt_models_axPower : ForcingExt ℙ hG ⊨ axPower := by
   refine ⟨fun h => h.2, fun hXsub => ⟨?_, hXsub⟩⟩
   -- Show `X ∈ₘ mkExt ℙ hG B` via a nice name `σ* ⊆ₘ domM τ.1 ×ₘ ℙ.P`!
   refine Quotient.inductionOn X (fun σ hσsub => ?_) hXsub
-  have hnice_def : Def1 M (fun x => ForcesMem ℙ (sndM x) (fstM x) σ.1) := by
-    have h3 : Def3 M (fun x p π => sndM x = p ∧ fstM x = π ∧ ForcesMem ℙ p π σ.1) :=
+  have hnice_def : Def1 M (fun x => ForcesMem ℙ (sndM x) (fstM x) σ.val) := by
+    have h3 : Def3 M (fun x p π => sndM x = p ∧ fstM x = π ∧ ForcesMem ℙ p π σ.val) :=
       (Def3.of_def2_01 defFn1_sndM).and
         ((Def3.of_def2_02 defFn1_fstM).and
-          (Def3.of_def2_12 (Def2.of_def3_third σ.1 (def3_forcesMem ℙ))))
+          (Def3.of_def2_12 (Def2.of_def3_third σ.val (def3_forcesMem ℙ))))
     exact (Def1.ex_of_def2 (Def2.ex_of_def3 h3)).iff_of_equiv fun x =>
       ⟨fun ⟨p, π, hp, hπ, hm⟩ => by rw [← hp, ← hπ] at hm; exact hm,
        fun h => ⟨sndM x, fstM x, rfl, rfl, h⟩⟩
-  set σstar := sepM (domM τ.1 ×ₘ ℙ.P) hnice_def
-  have hmemB : opairM σstar ℙ.one ∈ₘ powerName ℙ τ.1 :=
+  set σstar := sepM (domM τ.val ×ₘ ℙ.P) hnice_def
+  have hmemB : opairM σstar ℙ.one ∈ₘ powerName ℙ τ.val :=
     opairM_mem_prodM.mpr ⟨mem_powersetM.mpr (sepM_sub hnice_def), mem_singM.mpr rfl⟩
-  have hσstar_name : IsPName ℙ σstar := (isPName_of_mem ℙ B.2 hmemB).1
+  have hσstar_name : IsPName ℙ σstar := (isPName_of_mem ℙ B.property hmemB).1
   have heq : mkExt ℙ hG σ = mkExt ℙ hG ⟨σstar, hσstar_name⟩ := by
     apply extExt ℙ hG; intro z
     rw [memG_iff ℙ hG z ⟨σstar, hσstar_name⟩]
@@ -363,7 +363,7 @@ lemma forcingExt_models_axPower : ForcingExt ℙ hG ⊨ axPower := by
     · intro hzσ
       have hzτ : z ∈ₘ mkExt ℙ hG τ := hσsub z hzσ
       rcases (memG_iff ℙ hG z τ).mp hzτ with ⟨π, s, hπs, _, rfl⟩
-      have hπ_name : IsPName ℙ π := (isPName_of_mem ℙ τ.2 hπs).1
+      have hπ_name : IsPName ℙ π := (isPName_of_mem ℙ τ.property hπs).1
       obtain ⟨p, hpG, hfm⟩ := (mkExt_mem_iff ℙ hG ⟨π, hπ_name⟩ σ).mp hzσ
       have hmem_star : opairM π p ∈ₘ σstar := by
         refine (mem_sepM hnice_def).mpr ⟨opairM_mem_prodM.mpr ⟨mem_domM.mpr ⟨s, hπs⟩,
@@ -386,11 +386,11 @@ lemma forcingExt_models_axReg : ForcingExt ℙ hG ⊨ axReg := by
   refine Quotient.inductionOn₂ a b (fun τ σ₀ hσ₀τ => ?_) hba
   obtain ⟨p₀, hp₀G, hfm₀⟩ := (mkExt_mem_iff ℙ hG σ₀ τ).mp hσ₀τ
   -- Internal dense-below-`p₀` set `D`: conditions forcing some `σ ∈ τ` to be `∈`-minimal in `τ`!
-  have hD_def : Def1 M (fun r => ∃ σ : M, IsPName ℙ σ ∧ ForcesMem ℙ r σ τ.1 ∧
-      ∀ ρ s : M, IsPName ℙ ρ → ple ℙ s r → ForcesMem ℙ s ρ σ → ¬ ForcesMem ℙ s ρ τ.1) := by
+  have hD_def : Def1 M (fun r => ∃ σ : M, IsPName ℙ σ ∧ ForcesMem ℙ r σ τ.val ∧
+      ∀ ρ s : M, IsPName ℙ ρ → ple ℙ s r → ForcesMem ℙ s ρ σ → ¬ ForcesMem ℙ s ρ τ.val) := by
     have h4 : Definable M (fun xs : Fin 4 → M =>
         (IsPName ℙ (xs 2) ∧ ple ℙ (xs 3) (xs 0) ∧ ForcesMem ℙ (xs 3) (xs 2) (xs 1)) →
-        ¬ ForcesMem ℙ (xs 3) (xs 2) τ.1) :=
+        ¬ ForcesMem ℙ (xs 3) (xs 2) τ.val) :=
       ((Definable.iff_of_equiv (fun xs => by simp)
           (Definable.reindex (g := ![2]) (def1_isPName ℙ))).and
         ((Definable.iff_of_equiv (fun xs => by simp)
@@ -398,41 +398,43 @@ lemma forcingExt_models_axReg : ForcingExt ℙ hG ⊨ axReg := by
         (Definable.iff_of_equiv (fun xs => by simp)
           (Definable.reindex (g := ![3, 2, 1]) (def3_forcesMem ℙ))))).imp
         (Definable.iff_of_equiv (fun xs => by simp)
-          (Definable.reindex (g := ![3, 2]) (Def2.of_def3_third τ.1 (def3_forcesMem ℙ)))).not
+          (Definable.reindex (g := ![3, 2]) (Def2.of_def3_third τ.val (def3_forcesMem ℙ)))).not
     have h3 : Def3 M (fun r σ ρ => ∀ s : M, IsPName ℙ ρ → ple ℙ s r → ForcesMem ℙ s ρ σ →
-        ¬ ForcesMem ℙ s ρ τ.1) :=
+        ¬ ForcesMem ℙ s ρ τ.val) :=
       (Definable.all h4).iff_of_equiv fun xs => by
         simp only [Fin.snoc]
         exact ⟨fun h s h1 h2 h3 => h s ⟨h1, h2, h3⟩, fun h s ⟨h1, h2, h3⟩ => h s h1 h2 h3⟩
-    have h2 : Def2 M (fun r σ => IsPName ℙ σ ∧ ForcesMem ℙ r σ τ.1 ∧
-        ∀ ρ s : M, IsPName ℙ ρ → ple ℙ s r → ForcesMem ℙ s ρ σ → ¬ ForcesMem ℙ s ρ τ.1) :=
+    have h2 : Def2 M (fun r σ => IsPName ℙ σ ∧ ForcesMem ℙ r σ τ.val ∧
+        ∀ ρ s : M, IsPName ℙ ρ → ple ℙ s r → ForcesMem ℙ s ρ σ → ¬ ForcesMem ℙ s ρ τ.val) :=
       (Def2.of_def1_right (def1_isPName ℙ)).and
-        ((Def2.of_def3_third τ.1 (def3_forcesMem ℙ)).and (Def2.all_of_def3 h3))
+        ((Def2.of_def3_third τ.val (def3_forcesMem ℙ)).and (Def2.all_of_def3 h3))
     exact Def1.ex_of_def2 h2
   set D := sepM ℙ.P hD_def
   have hD_below : IsDenseBelowM ℙ D p₀ := by
     refine ⟨sepM_sub hD_def, fun q hq hqp₀ => ?_⟩
     -- Pick the least ordinal `α` such that `∃ r ≤ q, ∃ σ ∈ₘ pNameStage ℙ α, ForcesMem ℙ r σ τ.1`!
     have hRankPred : Def1 M (fun α => ∃ r σ : M, ple ℙ r q ∧ σ ∈ₘ pNameStage ℙ α ∧ ForcesMem ℙ r σ
-      τ.1) := by
-      have h3 : Def3 M (fun α r σ => ple ℙ r q ∧ σ ∈ₘ pNameStage ℙ α ∧ ForcesMem ℙ r σ τ.1) := by
+      τ.val) := by
+      have h3 : Def3 M (fun α r σ => ple ℙ r q ∧ σ ∈ₘ pNameStage ℙ α ∧ ForcesMem ℙ r σ τ.val) := by
         have hσV : Def2 M (fun α σ => σ ∈ₘ pNameStage ℙ α) :=
           (Def2.ex_of_def3 ((Def3.of_def2_02 (defFn1_pNameStage ℙ)).and (Def3.of_def2_12
             Def2.mem))).iff_of_equiv
             fun α _σ => ⟨fun ⟨_S, hS, hm⟩ => hS ▸ hm, fun h => ⟨pNameStage ℙ α, rfl, h⟩⟩
         exact (Def3.of_def1_1 (Def1.of_def2_right q (def2_ple ℙ))).and
-          ((Def3.of_def2_02 hσV).and (Def3.of_def2_12 (Def2.of_def3_third τ.1 (def3_forcesMem ℙ))))
+          ((Def3.of_def2_02 hσV).and
+            (Def3.of_def2_12 (Def2.of_def3_third τ.val (def3_forcesMem ℙ))))
       exact Def1.ex_of_def2 (Def2.ex_of_def3 h3)
     have hex_α : ∃ α : M, IsOrdinalM α ∧ ∃ r σ : M, ple ℙ r q ∧ σ ∈ₘ pNameStage ℙ α ∧
-      ForcesMem ℙ r σ τ.1 := by
-      obtain ⟨α₀, hα₀, hσ₀α⟩ := σ₀.2
-      exact ⟨α₀, hα₀, q, σ₀.1, ple_refl ℙ hq, hσ₀α, forcesMem_le ℙ hqp₀ hfm₀⟩
+      ForcesMem ℙ r σ τ.val := by
+      obtain ⟨α₀, hα₀, hσ₀α⟩ := σ₀.property
+      exact ⟨α₀, hα₀, q, σ₀.val, ple_refl ℙ hq, hσ₀α, forcesMem_le ℙ hqp₀ hfm₀⟩
     obtain ⟨α, hα, ⟨r, σ, hrq, hσα, hrσ⟩, hα_min⟩ := ord_least hRankPred hex_α
     refine ⟨r, (mem_sepM hD_def).mpr ⟨ple_mem_left ℙ hrq, σ, ⟨α, hα, hσα⟩, hrσ, ?_⟩, hrq⟩
     intro ρ s _ hsr hfm_ρσ hfm_ρτ
     obtain ⟨u, σ', t, hus, hσ't, _, hfeq⟩ := hfm_ρσ.2.2.2 s (ple_refl ℙ hfm_ρσ.1)
-    have hu_fm : ForcesMem ℙ u σ' τ.1 :=
-      forcesMem_congr ℙ hfeq (forcesEq_refl ℙ (ple_mem_left ℙ hus) τ.2) (forcesMem_le ℙ hus hfm_ρτ)
+    have hu_fm : ForcesMem ℙ u σ' τ.val :=
+      forcesMem_congr ℙ hfeq (forcesEq_refl ℙ (ple_mem_left ℙ hus) τ.property)
+        (forcesMem_le ℙ hus hfm_ρτ)
     rcases (mem_pNameStage ℙ hα).mp hσα _ hσ't with ⟨σ₁, t₁, heq, ⟨β, hβα, hσ'β⟩, _⟩
     obtain ⟨rfl, rfl⟩ := opairM_inj heq
     exact hα_min β hβα ⟨u, σ', ple_trans ℙ (ple_trans ℙ hus hsr) hrq, hσ'β, hu_fm⟩
@@ -445,7 +447,7 @@ lemma forcingExt_models_axReg : ForcingExt ℙ hG ⊨ axReg := by
   obtain ⟨p₂, hp₂G, hfm₂⟩ := (mkExt_mem_iff ℙ hG ρ τ).mp hρτ
   obtain ⟨s₁, hs₁G, hs₁r, hs₁p₁⟩ := hG.compat hrG hp₁G
   obtain ⟨s, hsG, hss₁, hsp₂⟩ := hG.compat hs₁G hp₂G
-  exact hmin ρ.1 s ρ.2 (ple_trans ℙ hss₁ hs₁r)
+  exact hmin ρ.val s ρ.property (ple_trans ℙ hss₁ hs₁r)
     (forcesMem_le ℙ (ple_trans ℙ hss₁ hs₁p₁) hfm₁) (forcesMem_le ℙ hsp₂ hfm₂)
 
 lemma regExt {X : ForcingExt ℙ hG} (hne : ∃ a : ForcingExt ℙ hG, a ∈ₘ X) :
@@ -461,20 +463,21 @@ lemma regExt {X : ForcingExt ℙ hG} (hne : ∃ a : ForcingExt ℙ hG, a ∈ₘ 
 private theorem definable_replacement_rank (n : ℕ)
     (ψ : ZFCLanguage.BoundedFormula Empty (n + 2)) (ps : Fin n → PName ℙ) :
     Def2 M (fun u α => ∃ ρ : M, ρ ∈ₘ pNameStage ℙ α ∧
-      Forces ℙ (sndM u) ψ (Fin.snoc (Fin.snoc (fun i => (ps i).1) (fstM u)) ρ)) := by
-  have h3_f : Def3 M (fun p π ρ => Forces ℙ p ψ (Fin.snoc (Fin.snoc (fun i => (ps i).1) π) ρ)) := by
+      Forces ℙ (sndM u) ψ (Fin.snoc (Fin.snoc (fun i => (ps i).val) (fstM u)) ρ)) := by
+  have h3_f : Def3 M (fun p π ρ =>
+      Forces ℙ p ψ (Fin.snoc (Fin.snoc (fun i => (ps i).val) π) ρ)) := by
     let g : Fin (n + 3) → Fin (3 + n) := fun i =>
-      if h0 : i.1 = 0 then 0
-      else if h1 : i.1 = n + 1 then 1
-      else if h2 : i.1 = n + 2 then 2
-      else ⟨i.1 + 2, by omega⟩
+      if h0 : i.val = 0 then 0
+      else if h1 : i.val = n + 1 then 1
+      else if h2 : i.val = n + 2 then 2
+      else ⟨i.val + 2, by omega⟩
     have hP : Definable M (fun as : Fin (3 + n) → M =>
-        Forces ℙ (as 0) ψ (Fin.snoc (Fin.snoc (fun i : Fin n => as ⟨i.1 + 3, by omega⟩) (as 1))
+        Forces ℙ (as 0) ψ (Fin.snoc (Fin.snoc (fun i : Fin n => as ⟨i.val + 3, by omega⟩) (as 1))
           (as 2))) :=
       Definable.iff_of_equiv (fun as => by
         have hg0 : g 0 = 0 := by simp [g]
         have hgs : (fun i : Fin (n + 2) => as (g i.succ)) =
-            (Fin.snoc (Fin.snoc (fun i : Fin n => as ⟨i.1 + 3, by omega⟩) (as 1)) (as 2) : Fin (n
+            (Fin.snoc (Fin.snoc (fun i : Fin n => as ⟨i.val + 3, by omega⟩) (as 1)) (as 2) : Fin (n
               + 2) → M) := by
           funext i
           cases i using Fin.lastCases with
@@ -483,44 +486,44 @@ private theorem definable_replacement_rank (n : ℕ)
             cases j using Fin.lastCases with
             | last => simp [g, Fin.snoc_castSucc, Fin.snoc_last]
             | cast l =>
-              have hne1 : l.1 ≠ n := by omega
-              have hne2 : l.1 ≠ n + 1 := by omega
+              have hne1 : l.val ≠ n := by omega
+              have hne2 : l.val ≠ n + 1 := by omega
               simp [g, hne1, hne2, Fin.snoc_castSucc]
         simp only [Function.comp_apply, hg0, hgs]) (Definable.reindex g (definable_forces ℙ ψ))
-    have h3 := definable_fix_tail (r := 3) (k := n) hP (fun i => (ps i).1)
+    have h3 := definable_fix_tail (r := 3) (k := n) hP (fun i => (ps i).val)
     refine h3.iff_of_equiv fun bs => ?_
-    have h0 : Fin.append bs (fun i => (ps i).1) (0 : Fin (3 + n)) = bs 0 := by
+    have h0 : Fin.append bs (fun i => (ps i).val) (0 : Fin (3 + n)) = bs 0 := by
       simp only [Fin.append, Fin.addCases, Fin.val_zero, show (0 : ℕ) < 3 by omega, ↓reduceDIte]
       exact congrArg bs (Fin.ext rfl)
-    have h1 : Fin.append bs (fun i => (ps i).1) (1 : Fin (3 + n)) = bs 1 := by
+    have h1 : Fin.append bs (fun i => (ps i).val) (1 : Fin (3 + n)) = bs 1 := by
       simp only [Fin.append, Fin.addCases]
-      have hv : (1 : Fin (3 + n)).1 = 1 := Nat.mod_eq_of_lt (by omega : (1 : ℕ) < 3 + n)
-      have hlt : (1 : Fin (3 + n)).1 < 3 := by rw [hv]; omega
+      have hv : (1 : Fin (3 + n)).val = 1 := Nat.mod_eq_of_lt (by omega : (1 : ℕ) < 3 + n)
+      have hlt : (1 : Fin (3 + n)).val < 3 := by rw [hv]; omega
       simp only [hlt, ↓reduceDIte]
-      exact congrArg bs (Fin.ext (by change (1 : Fin (3 + n)).1 = 1; exact hv))
-    have h2 : Fin.append bs (fun i => (ps i).1) (2 : Fin (3 + n)) = bs 2 := by
+      exact congrArg bs (Fin.ext (by change (1 : Fin (3 + n)).val = 1; exact hv))
+    have h2 : Fin.append bs (fun i => (ps i).val) (2 : Fin (3 + n)) = bs 2 := by
       simp only [Fin.append, Fin.addCases]
-      have hv : (2 : Fin (3 + n)).1 = 2 := Nat.mod_eq_of_lt (by omega : (2 : ℕ) < 3 + n)
-      have hlt : (2 : Fin (3 + n)).1 < 3 := by rw [hv]; omega
+      have hv : (2 : Fin (3 + n)).val = 2 := Nat.mod_eq_of_lt (by omega : (2 : ℕ) < 3 + n)
+      have hlt : (2 : Fin (3 + n)).val < 3 := by rw [hv]; omega
       simp only [hlt, ↓reduceDIte]
-      exact congrArg bs (Fin.ext (by change (2 : Fin (3 + n)).1 = 2; exact hv))
-    have hs : (fun i : Fin n => Fin.append bs (fun i => (ps i).1) ⟨i.1 + 3, by omega⟩) = (fun i =>
-      (ps i).1) := by
+      exact congrArg bs (Fin.ext (by change (2 : Fin (3 + n)).val = 2; exact hv))
+    have hs : (fun i : Fin n => Fin.append bs (fun i => (ps i).val) ⟨i.val + 3, by omega⟩) =
+        (fun i => (ps i).val) := by
       funext i
       simp only [Fin.append, Fin.addCases]
-      have hge : ¬ (i.1 + 3 < 3) := by omega
+      have hge : ¬ (i.val + 3 < 3) := by omega
       simp only [hge, ↓reduceDIte, eq_rec_constant]
-      exact congrArg (fun i => (ps i).1) (Fin.ext (by change i.1 + 3 - 3 = i.1; omega))
+      exact congrArg (fun i => (ps i).val) (Fin.ext (by change i.val + 3 - 3 = i.val; omega))
     rw [h0, h1, h2, hs]
   have hρV : Def2 M (fun α ρ => ρ ∈ₘ pNameStage ℙ α) :=
     (Def2.ex_of_def3 ((Def3.of_def2_02 (defFn1_pNameStage ℙ)).and (Def3.of_def2_12
       Def2.mem))).iff_of_equiv
       fun α _ρ => ⟨fun ⟨_S, hS, hm⟩ => hS ▸ hm, fun h => ⟨pNameStage ℙ α, rfl, h⟩⟩
-  have hf_u : Def2 M (fun u ρ => Forces ℙ (sndM u) ψ (Fin.snoc (Fin.snoc (fun i => (ps i).1)
+  have hf_u : Def2 M (fun u ρ => Forces ℙ (sndM u) ψ (Fin.snoc (Fin.snoc (fun i => (ps i).val)
     (fstM u)) ρ)) := by
     have h4 : Definable M (fun xs : Fin 4 → M =>
         sndM (xs 0) = xs 2 ∧ fstM (xs 0) = xs 3 ∧
-        Forces ℙ (xs 2) ψ (Fin.snoc (Fin.snoc (fun i => (ps i).1) (xs 3)) (xs 1))) :=
+        Forces ℙ (xs 2) ψ (Fin.snoc (Fin.snoc (fun i => (ps i).val) (xs 3)) (xs 1))) :=
       (Definable.iff_of_equiv (fun xs => by simp)
         (Definable.reindex (g := ![0, 2]) defFn1_sndM)).and
       ((Definable.iff_of_equiv (fun xs => by simp)
@@ -528,7 +531,7 @@ private theorem definable_replacement_rank (n : ℕ)
       (Definable.iff_of_equiv (fun xs => by simp)
         (Definable.reindex (g := ![2, 3, 1]) h3_f)))
     have h3 : Def3 M (fun u ρ p => ∃ π, sndM u = p ∧ fstM u = π ∧
-        Forces ℙ p ψ (Fin.snoc (Fin.snoc (fun i => (ps i).1) π) ρ)) :=
+        Forces ℙ p ψ (Fin.snoc (Fin.snoc (fun i => (ps i).val) π) ρ)) :=
       (Definable.ex h4).iff_of_equiv fun xs => by simp only [Fin.snoc]; rfl
     exact (Def2.ex_of_def3 h3).iff_of_equiv fun u ρ =>
       ⟨fun ⟨p, π, hp, hπ, hf⟩ => by rw [← hp, ← hπ] at hf; exact hf,
@@ -541,8 +544,8 @@ private theorem realize_replacement_image (n : ℕ) (φ : ZFCLanguage.Formula (F
     ∀ B y x : ForcingExt ℙ hG,
       φ.Realize (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc psExt (mkExt ℙ hG τ)) B) y) x ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if i.1 = n then ⟨n + 3, by omega⟩
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if i.val = n then ⟨n + 3, by omega⟩
           else ⟨n + 2, by omega⟩) ↔
       ψ.Realize Empty.elim (Fin.snoc (Fin.snoc psExt x) y) := by
   dsimp only
@@ -551,15 +554,15 @@ private theorem realize_replacement_image (n : ℕ) (φ : ZFCLanguage.Formula (F
   apply Iff.of_eq; congr 1; funext i; dsimp only [Function.comp]
   split_ifs with h1 h2
   · simp only [Fin.snoc]
-    have ha : i.1 < n + 3 := by omega
-    have hb : i.1 < n + 2 := by omega
-    have hc : i.1 < n + 1 := by omega
+    have ha : i.val < n + 3 := by omega
+    have hb : i.val < n + 2 := by omega
+    have hc : i.val < n + 1 := by omega
     simp [ha, hb, hc, h1]
   · simp only [Fin.snoc]
     simp [h2]
   · simp only [Fin.snoc]
     have ha : n + 2 < n + 3 := by omega
-    have hb : ¬ (i.1 < n + 1) := by omega
+    have hb : ¬ (i.val < n + 1) := by omega
     simp [ha, hb]
 
 lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
@@ -578,8 +581,8 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
   have hreal_xy : ∀ x y z : ForcingExt ℙ hG,
       φ.Realize (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc psExt (mkExt ℙ hG τ)) x) y) z ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if h2 : i.1 = n then ⟨n + 1, by omega⟩
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if h2 : i.val = n then ⟨n + 1, by omega⟩
           else ⟨n + 2, by omega⟩) ↔
       ψ.Realize Empty.elim (Fin.snoc (Fin.snoc psExt x) y) := by
     intro x y z
@@ -587,9 +590,9 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
     apply Iff.of_eq; congr 1; funext i; dsimp only [Function.comp]
     split_ifs with h1 h2
     · simp only [Fin.snoc]
-      have ha : i.1 < n + 3 := by omega
-      have hb : i.1 < n + 2 := by omega
-      have hc : i.1 < n + 1 := by omega
+      have ha : i.val < n + 3 := by omega
+      have hb : i.val < n + 2 := by omega
+      have hc : i.val < n + 1 := by omega
       simp [ha, hb, hc, h1]
     · simp only [Fin.snoc]
       have ha : n + 1 < n + 3 := by omega
@@ -597,13 +600,13 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
       simp [ha, hb, h2]
     · simp only [Fin.snoc]
       have ha : n + 2 < n + 3 := by omega
-      have hb : ¬ (i.1 < n + 1) := by omega
+      have hb : ¬ (i.val < n + 1) := by omega
       simp [ha, hb]
   have hreal_xz : ∀ x y z : ForcingExt ℙ hG,
       φ.Realize (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc psExt (mkExt ℙ hG τ)) x) y) z ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if h2 : i.1 = n then ⟨n + 1, by omega⟩
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if h2 : i.val = n then ⟨n + 1, by omega⟩
           else ⟨n + 3, by omega⟩) ↔
       ψ.Realize Empty.elim (Fin.snoc (Fin.snoc psExt x) z) := by
     intro x y z
@@ -611,16 +614,16 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
     apply Iff.of_eq; congr 1; funext i; dsimp only [Function.comp]
     split_ifs with h1 h2
     · simp only [Fin.snoc]
-      have ha : i.1 < n + 3 := by omega
-      have hb : i.1 < n + 2 := by omega
-      have hc : i.1 < n + 1 := by omega
+      have ha : i.val < n + 3 := by omega
+      have hb : i.val < n + 2 := by omega
+      have hc : i.val < n + 1 := by omega
       simp [ha, hb, hc, h1]
     · simp only [Fin.snoc]
       have ha : n + 1 < n + 3 := by omega
       have hb : n + 1 < n + 2 := by omega
       simp [ha, hb, h2]
     · simp only [Fin.snoc]
-      have hb : ¬ (i.1 < n + 1) := by omega
+      have hb : ¬ (i.val < n + 1) := by omega
       simp [hb]
   have hreal_inB := realize_replacement_image ℙ hG n φ psExt τ
   have hfunc' : ∀ x : ForcingExt ℙ hG, x ∈ₘ mkExt ℙ hG τ →
@@ -633,12 +636,12 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
   have hR_rk := definable_replacement_rank ℙ n ψ ps
   let rkFn : M → M := ordMinM _ hR_rk
   have hrk_def : DefFn1 M rkFn := defFn1_ordMinM hR_rk
-  set Rset := imageM (domM τ.1 ×ₘ ℙ.P) hrk_def
+  set Rset := imageM (domM τ.val ×ₘ ℙ.P) hrk_def
   have hβ_ord : IsOrdinalM (sUnionM Rset) := by
     refine isOrdinalM_sUnion fun α hα => ?_
     rcases (mem_imageM hrk_def).mp hα with ⟨u, _, rfl⟩
     by_cases h : ∃ β : M, IsOrdinalM β ∧ ∃ ρ : M, ρ ∈ₘ pNameStage ℙ β ∧
-        Forces ℙ (sndM u) ψ (Fin.snoc (Fin.snoc (fun i => (ps i).1) (fstM u)) ρ)
+        Forces ℙ (sndM u) ψ (Fin.snoc (Fin.snoc (fun i => (ps i).val) (fstM u)) ρ)
     · exact (ordMinM_spec hR_rk h).1
     · dsimp only [rkFn, ordMinM]
       simp only [h, ↓reduceDIte]
@@ -655,8 +658,8 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
   -- Build the `BoundedFormula Empty (n + 2)` for `∃ x ∈ τ, φ(ps, x, y)` in context `(ps, τ, y)`!
   let ψ_img : ZFCLanguage.BoundedFormula Empty (n + 2) :=
     bexF (Fin.last n).castSucc (substVars (fun i : Fin (n + 2) =>
-      if h1 : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 3))
-      else if h2 : i.1 = n then Fin.last (n + 2)
+      if h1 : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 3))
+      else if h2 : i.val = n then Fin.last (n + 2)
       else ⟨n + 1, by omega⟩) φ)
   obtain ⟨Img, hImg⟩ := sepExt ℙ hG ψ_img (Fin.snoc ps τ) B
   have hreal_img : ∀ y : ForcingExt ℙ hG,
@@ -678,14 +681,14 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
     apply Iff.of_eq; congr 1; funext i; dsimp only [Function.comp]
     split_ifs with h1 h2
     · simp only [Fin.snoc]
-      have ha : i.1 < n + 2 := by omega
-      have hb : i.1 < n + 1 := by omega
+      have ha : i.val < n + 2 := by omega
+      have hb : i.val < n + 1 := by omega
       simp [ha, hb, h1]
     · simp only [Fin.snoc]
       simp [h2]
     · simp only [Fin.snoc]
       have ha : n + 1 < n + 2 := by omega
-      have hb : ¬ (i.1 < n + 1) := by omega
+      have hb : ¬ (i.val < n + 1) := by omega
       simp [ha, hb]
   refine ⟨mkExt ℙ hG Img, fun y => ?_⟩
   rw [hImg y, hreal_img y]
@@ -694,7 +697,7 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
   refine ⟨?_, x, hxτ, hψxy⟩
   -- Prove `y ∈ₘ mkExt ℙ hG B`!
   rcases (memG_iff ℙ hG x τ).mp hxτ with ⟨π, s, hπs, _, rfl⟩
-  have hπ_name : IsPName ℙ π := (isPName_of_mem ℙ τ.2 hπs).1
+  have hπ_name : IsPName ℙ π := (isPName_of_mem ℙ τ.property hπs).1
   refine Quotient.inductionOn y (fun ρ₀ hψ' => ?_) hψxy
   let tup : Fin (n + 2) → PName ℙ := Fin.snoc (Fin.snoc ps ⟨π, hπ_name⟩) ρ₀
   have htup_mk : (fun i => mkExt ℙ hG (tup i)) =
@@ -707,8 +710,8 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
       cases j using Fin.lastCases with
       | last => simp [tup, Fin.snoc_castSucc, Fin.snoc_last]
       | cast l => simp [tup, Fin.snoc_castSucc, ← hps_eq]
-  have htup_v : (fun i => (tup i).1) =
-      (Fin.snoc (Fin.snoc (fun i => (ps i).1) π) ρ₀.1 : Fin (n + 2) → M) := by
+  have htup_v : (fun i => (tup i).val) =
+      (Fin.snoc (Fin.snoc (fun i => (ps i).val) π) ρ₀.val : Fin (n + 2) → M) := by
     funext i
     cases i using Fin.lastCases with
     | last => simp [tup, Fin.snoc_last]
@@ -721,11 +724,11 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
   have hψ'orig := hψ'
   rw [← htup_mk, truth_lemma ℙ hG ψ tup, htup_v] at hψ'
   obtain ⟨p, hpG, hpψ⟩ := hψ'
-  obtain ⟨α₀, hα₀, hρ₀α⟩ := ρ₀.2
+  obtain ⟨α₀, hα₀, hρ₀α⟩ := ρ₀.property
   have hex_rk : ∃ α : M, IsOrdinalM α ∧ ∃ ρ : M, ρ ∈ₘ pNameStage ℙ α ∧
-      Forces ℙ (sndM (opairM π p)) ψ (Fin.snoc (Fin.snoc (fun i => (ps i).1) (fstM (opairM π p)))
+      Forces ℙ (sndM (opairM π p)) ψ (Fin.snoc (Fin.snoc (fun i => (ps i).val) (fstM (opairM π p)))
         ρ) := by
-    rw [fstM_opairM, sndM_opairM]; exact ⟨α₀, hα₀, ρ₀.1, hρ₀α, hpψ⟩
+    rw [fstM_opairM, sndM_opairM]; exact ⟨α₀, hα₀, ρ₀.val, hρ₀α, hpψ⟩
   have hsp := ordMinM_spec hR_rk hex_rk
   obtain ⟨ρ', hρ'α, hpψ'⟩ := hsp.2.1
   rw [fstM_opairM, sndM_opairM] at hpψ'
@@ -749,8 +752,8 @@ lemma forcingExt_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2)))
       cases j using Fin.lastCases with
       | last => simp [tup', Fin.snoc_castSucc, Fin.snoc_last]
       | cast l => simp [tup', Fin.snoc_castSucc, ← hps_eq]
-  have htup'_v : (fun i => (tup' i).1) =
-      (Fin.snoc (Fin.snoc (fun i => (ps i).1) π) ρ' : Fin (n + 2) → M) := by
+  have htup'_v : (fun i => (tup' i).val) =
+      (Fin.snoc (Fin.snoc (fun i => (ps i).val) π) ρ' : Fin (n + 2) → M) := by
     funext i
     cases i using Fin.lastCases with
     | last => simp [tup', Fin.snoc_last]
@@ -774,14 +777,16 @@ lemma opairName_ext_spec (σ τ : PName ℙ) :
     ∃ s₁ s₂ : ForcingExt ℙ hG,
       (∀ z : ForcingExt ℙ hG, z ∈ₘ s₁ ↔ z = mkExt ℙ hG σ) ∧
       (∀ z : ForcingExt ℙ hG, z ∈ₘ s₂ ↔ z = mkExt ℙ hG σ ∨ z = mkExt ℙ hG τ) ∧
-      (∀ z : ForcingExt ℙ hG, z ∈ₘ mkExt ℙ hG ⟨opairName ℙ σ.1 τ.1, isPName_opairName ℙ σ.2 τ.2⟩ ↔
+      (∀ z : ForcingExt ℙ hG, z ∈ₘ mkExt ℙ hG
+          ⟨opairName ℙ σ.val τ.val, isPName_opairName ℙ σ.property τ.property⟩ ↔
         z = s₁ ∨ z = s₂) := by
-  refine ⟨mkExt ℙ hG ⟨upairName ℙ σ.1 σ.1, isPName_upairName ℙ σ.2 σ.2⟩,
-    mkExt ℙ hG ⟨upairName ℙ σ.1 τ.1, isPName_upairName ℙ σ.2 τ.2⟩, ?_, ?_, ?_⟩
+  refine ⟨mkExt ℙ hG ⟨upairName ℙ σ.val σ.val, isPName_upairName ℙ σ.property σ.property⟩,
+    mkExt ℙ hG ⟨upairName ℙ σ.val τ.val, isPName_upairName ℙ σ.property τ.property⟩, ?_, ?_, ?_⟩
   · intro z; rw [mem_upairName_ext ℙ hG σ σ]; exact or_self_iff
   · exact mem_upairName_ext ℙ hG σ τ
-  · exact mem_upairName_ext ℙ hG ⟨upairName ℙ σ.1 σ.1, isPName_upairName ℙ σ.2 σ.2⟩
-      ⟨upairName ℙ σ.1 τ.1, isPName_upairName ℙ σ.2 τ.2⟩
+  · exact mem_upairName_ext ℙ hG
+      ⟨upairName ℙ σ.val σ.val, isPName_upairName ℙ σ.property σ.property⟩
+      ⟨upairName ℙ σ.val τ.val, isPName_upairName ℙ σ.property τ.property⟩
 
 lemma opairExt_inj {a₁ b₁ a₂ b₂ p : ForcingExt ℙ hG}
     (h1 : ∃ s₁ s₂ : ForcingExt ℙ hG, (∀ z, z ∈ₘ s₁ ↔ z = a₁) ∧ (∀ z, z ∈ₘ s₂ ↔ z = a₁ ∨ z = b₁) ∧
@@ -933,12 +938,12 @@ lemma boxName_exists (A B : M) :
     rw [fstM_opairM, sndM_opairM]
 
 private theorem isPName_of_member_name (τ : PName ℙ) :
-    ∀ ρ : M, ρ ∈ₘ domM (sUnionM (domM τ.1)) → IsPName ℙ ρ := by
+    ∀ ρ : M, ρ ∈ₘ domM (sUnionM (domM τ.val)) → IsPName ℙ ρ := by
   intro ρ hρ
   rcases mem_domM.mp hρ with ⟨s, hρs⟩
   rcases mem_sUnionM.mp hρs with ⟨σ, hσ, hρs'⟩
   rcases mem_domM.mp hσ with ⟨p, hσp⟩
-  exact (isPName_of_mem ℙ (isPName_of_mem ℙ τ.2 hσp).1 hρs').1
+  exact (isPName_of_mem ℙ (isPName_of_mem ℙ τ.property hσp).1 hρs').1
 
 lemma forcingExt_models_axChoice : ForcingExt ℙ hG ⊨ axChoice := by
   apply models_axChoice_of
@@ -959,7 +964,7 @@ lemma forcingExt_models_axChoice : ForcingExt ℙ hG ⊨ axChoice := by
       (∃ p : ForcingExt ℙ hG, p ∈ₘ F ∧ ∃ s₁ s₂ : ForcingExt ℙ hG, (∀ z, z ∈ₘ s₁ ↔ z = a) ∧
         (∀ z, z ∈ₘ s₂ ↔ z = a ∨ z = y₂) ∧ (∀ z, z ∈ₘ p ↔ z = s₁ ∨ z = s₂)) →
       y₁ = y₂)
-  set U := domM (sUnionM (domM τ.1))
+  set U := domM (sUnionM (domM τ.val))
   have hU_names := isPName_of_member_name ℙ τ
   obtain ⟨γ, hγ_ord, e, he_bij⟩ := well_order_exists U
   have hdef_op : DefFn1 M (fun α => opairM (opairName ℙ (checkM ℙ α) (e ⬝ₘ α)) ℙ.one) :=
@@ -973,13 +978,13 @@ lemma forcingExt_models_axChoice : ForcingExt ℙ hG ⊨ axChoice := by
     exact ⟨opairName ℙ (checkM ℙ α) (e ⬝ₘ α), ℙ.one, rfl,
       isPName_opairName ℙ (isPName_checkM ℙ α) (hU_names _ (appM_mem he_bij.1.1 hα)), ℙ.one_mem⟩
   let W : PName ℙ := ⟨W_raw, hW_name⟩
-  obtain ⟨Box_raw, hBox_mem⟩ := boxName_exists ℙ (domM τ.1) U
+  obtain ⟨Box_raw, hBox_mem⟩ := boxName_exists ℙ (domM τ.val) U
   have hBox_name : IsPName ℙ Box_raw := by
     refine (isPName_iff ℙ).mpr fun x hx => ?_
     rcases (hBox_mem x).mp hx with ⟨σ, ρ, hσ, hρ, rfl⟩
     rcases mem_domM.mp hσ with ⟨p, hσp⟩
     exact ⟨opairName ℙ σ ρ, ℙ.one, rfl,
-      isPName_opairName ℙ (isPName_of_mem ℙ τ.2 hσp).1 (hU_names ρ hρ), ℙ.one_mem⟩
+      isPName_opairName ℙ (isPName_of_mem ℙ τ.property hσp).1 (hU_names ρ hρ), ℙ.one_mem⟩
   let Box : PName ℙ := ⟨Box_raw, hBox_name⟩
   let γName : PName ℙ := ⟨checkM ℙ γ, isPName_checkM ℙ γ⟩
   obtain ⟨F, hF⟩ := sepExt ℙ hG choiceSepFormula ![τ, γName, W] Box
@@ -994,7 +999,7 @@ lemma forcingExt_models_axChoice : ForcingExt ℙ hG ⊨ axChoice := by
       rcases (memG_iff ℙ hG p W).mp hpW with ⟨π, s, hmem, _, rfl⟩
       rcases (hW_mem _).mp hmem with ⟨α, hα, heq⟩
       obtain ⟨h1, _⟩ := opairM_inj heq
-      have hπ_eq : mkExt ℙ hG ⟨π, (isPName_of_mem ℙ W.2 hmem).1⟩ =
+      have hπ_eq : mkExt ℙ hG ⟨π, (isPName_of_mem ℙ W.property hmem).1⟩ =
           mkExt ℙ hG ⟨opairName ℙ (checkM ℙ α) (e ⬝ₘ α),
             isPName_opairName ℙ (isPName_checkM ℙ α) (hU_names _ (appM_mem he_bij.1.1 hα))⟩ :=
         congrArg (mkExt ℙ hG) (Subtype.ext h1.symm)
@@ -1083,7 +1088,7 @@ lemma forcingExt_models_axChoice : ForcingExt ℙ hG ⊨ axChoice := by
     have hIdx_ne : ∃ a : ForcingExt ℙ hG, a ∈ₘ mkExt ℙ hG Idx := by
       obtain ⟨y, hyσ⟩ := hAne (mkExt ℙ hG σ) hστ
       rcases (memG_iff ℙ hG (mkExt ℙ hG σ) τ).mp hστ with ⟨σ', p, hσ'p, _, hσσ'⟩
-      have hσ'_name : IsPName ℙ σ' := (isPName_of_mem ℙ τ.2 hσ'p).1
+      have hσ'_name : IsPName ℙ σ' := (isPName_of_mem ℙ τ.property hσ'p).1
       rw [hσσ'] at hyσ
       rcases (memG_iff ℙ hG y ⟨σ', hσ'_name⟩).mp hyσ with ⟨ρ, s, hρs, _, rfl⟩
       have hρU : ρ ∈ₘ U := mem_domM.mpr ⟨s, mem_sUnionM.mpr ⟨σ', mem_domM.mpr ⟨p, hσ'p⟩, hρs⟩⟩
@@ -1098,7 +1103,7 @@ lemma forcingExt_models_axChoice : ForcingExt ℙ hG ⊨ axChoice := by
     obtain ⟨a₀, ha₀_Idx, ha₀_min⟩ := regExt ℙ hG hIdx_ne
     rcases (hIdx_iff a₀).mp ha₀_Idx with ⟨α₀, hα₀, rfl, hy₀_in⟩
     rcases (memG_iff ℙ hG (mkExt ℙ hG σ) τ).mp hστ with ⟨σ', p', hσ'p', _, hσσ'⟩
-    have hσ'_name : IsPName ℙ σ' := (isPName_of_mem ℙ τ.2 hσ'p').1
+    have hσ'_name : IsPName ℙ σ' := (isPName_of_mem ℙ τ.property hσ'p').1
     set ρ₀ := e ⬝ₘ α₀
     have hρ₀U : ρ₀ ∈ₘ U := appM_mem he_bij.1.1 hα₀
     have hρ₀_name : IsPName ℙ ρ₀ := hU_names ρ₀ hρ₀U

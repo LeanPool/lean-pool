@@ -30,7 +30,7 @@ lemma odd_mild {r : LRes p q} (ho : 3 ≤ q.val) (hq : q ≠ p)
     (h : r.tr (tau q) ≠ -2) : r.Mild := by
   refine fun hs => ⟨fun w hw => ?_, h⟩
   obtain ⟨k,hk⟩ := residual_period r hw
-  have c := q.2.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt (by decide) ho)
+  have c := q.property.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt (by decide) ho)
   refine coprime_period hk ?_ (c.pow_left k)
   rcases Two.signed (det hq r (wild_le_inertia q hw)) (hs w hw) with e|e <;> simp [e]
 
@@ -80,7 +80,7 @@ lemma adjust_odd (hp : 3 ≤ p.val) (V : GRep p) (hu : ∀ᶠ q in cofinite, V.U
       · subst l; exact t ho
       exact h l (not_or.mpr ⟨e,hl⟩) ho
     push Not at t
-    obtain ⟨U,z,hz,sp⟩ := spin V (Nat.cast_ne_zero (R := ℚ) |>.mpr q.2.ne_zero)
+    obtain ⟨U,z,hz,sp⟩ := spin V (Nat.cast_ne_zero (R := ℚ) |>.mpr q.property.ne_zero)
     have h' (l : Nat.Primes) (hl : l ∉ s) (ho : 3 ≤ l.val) :
         (U.bar.here l).tr (tau l) ≠ -2 := by
       by_cases e : l = q

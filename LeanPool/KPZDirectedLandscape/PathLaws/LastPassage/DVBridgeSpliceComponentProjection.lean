@@ -36,32 +36,32 @@ the physical bridge product on strict order, by
 (DOV Definition D:bridge-rep). -/
 theorem map_componentLaw_physical_cell {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
-    (v : ComponentLabel a) (r : Fin ℓ) (hr : v.1.2 = r) :
+    (v : ComponentLabel a) (r : Fin ℓ) (hr : v.val.2 = r) :
     let T : ℝ≥0 := ⟨t / ℓ, by positivity⟩
     let hT : (0 : ℝ) < T := by change 0 < t / (ℓ : ℝ); positivity
     (varianceTwoBridgeLaw T hT
-      (componentEndpointPair a v.1 x).1 (componentEndpointPair a v.1 x).2).map
+      (componentEndpointPair a v.val x).1 (componentEndpointPair a v.val x).2).map
         (fun X j => (X j).comp (meshCellClock t ℓ r)) =
     cond (Measure.pi fun j => (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
-      (x.1 (componentRowEnumeration a v.1 j) r.castSucc)
-      (x.1 (componentRowEnumeration a v.1 j) r.succ)
+      (x.val (componentRowEnumeration a v.val j) r.castSucc)
+      (x.val (componentRowEnumeration a v.val j) r.succ)
       (scaledPathLaw 2 standardWienerPathLaw)).toMeasure)
         {X | ∀ u, StrictMono (fun j => X j u)} := by
   intro T hT
   -- Evaluate each ordered pin vector in the component enumeration.
-  have hleft (j : Fin (componentRows a v.1).card) :
-      (componentEndpointPair a v.1 x).1.1 j =
-        x.1 (componentRowEnumeration a v.1 j) r.castSucc := by
+  have hleft (j : Fin (componentRows a v.val).card) :
+      (componentEndpointPair a v.val x).1.val j =
+        x.val (componentRowEnumeration a v.val j) r.castSucc := by
     subst r
     rfl
-  have hright (j : Fin (componentRows a v.1).card) :
-      (componentEndpointPair a v.1 x).2.1 j =
-        x.1 (componentRowEnumeration a v.1 j) r.succ := by
+  have hright (j : Fin (componentRows a v.val).card) :
+      (componentEndpointPair a v.val x).2.val j =
+        x.val (componentRowEnumeration a v.val j) r.succ := by
     subst r
     rfl
   -- Translate the entire vector, then identify the mass of its restriction.
   have hmap := PathLaws.LastPassage.AiryBridgeGridMixture.map_varianceTwoBridgeLaw_cell
-    t ht ℓ hℓ r (componentEndpointPair a v.1 x).1 (componentEndpointPair a v.1 x).2
+    t ht ℓ hℓ r (componentEndpointPair a v.val x).1 (componentEndpointPair a v.val x).2
   dsimp only at hmap
   simp only [hleft, hright, Measure.restrict_apply_univ] at hmap
   exact hmap
@@ -76,23 +76,23 @@ theorem conditioned_component_prefix_law {k ℓ : ℕ} (t : ℝ) (ht : 0 < t)
     (h : (Fin (2 * k) → Fin (ℓ + 1) → ℝ) × C(Icc (0 : ℝ) t, ℝ))
     (hlegal : h ∈ DVBridgeSpliceEvents.legalObservations k ℓ t ht hℓ hk)
     [Fintype {v : ComponentLabel (adjacency δ h.1) //
-      v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r h.1}] :
+      v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r h.1}] :
     let grid := h.1
     let P := {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
     let V := {v : ComponentLabel (adjacency δ grid) //
-      v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
-    let S := Σ v : V, Fin (componentRows (adjacency δ grid) v.1.1).card
+      v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
+    let S := Σ v : V, Fin (componentRows (adjacency δ grid) v.val.val).card
     let C := C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ)
     let e := prefixIndexEquiv δ hδ hk r grid hlegal.1
     let component := fun j : S => (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
-      (grid (componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2) r.castSucc)
-      (grid (componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2) r.succ)
+      (grid (componentRowEnumeration (adjacency δ grid) j.1.val.val j.2) r.castSucc)
+      (grid (componentRowEnumeration (adjacency δ grid) j.1.val.val j.2) r.succ)
       (scaledPathLaw 2 standardWienerPathLaw)).toMeasure
     let μ := fun v : V => Measure.pi (fun j => component ⟨v, j⟩)
-    let A := fun v : V => {z : Fin (componentRows (adjacency δ grid) v.1.1).card → C |
+    let A := fun v : V => {z : Fin (componentRows (adjacency δ grid) v.val.val).card → C |
       ∀ u, StrictMono (fun j => z j u)}
     let E := prefixEvent t δ hk r grid
-    let flatten : ((v : V) → Fin (componentRows (adjacency δ grid) v.1.1).card → C) → S → C :=
+    let flatten : ((v : V) → Fin (componentRows (adjacency δ grid) v.val.val).card → C) → S → C :=
       fun f j => f j.1 j.2
     let reindex : (S → C) → P → C := fun f i => f (e i)
     (Measure.pi (fun v : V => cond (μ v) (A v))).map (reindex ∘ flatten) =
@@ -103,8 +103,8 @@ theorem conditioned_component_prefix_law {k ℓ : ℕ} (t : ℝ) (ht : 0 < t)
   let grid := h.1
   let P := {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
   let V := {v : ComponentLabel (adjacency δ grid) //
-    v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
-  let S := Σ v : V, Fin (componentRows (adjacency δ grid) v.1.1).card
+    v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r grid}
+  let S := Σ v : V, Fin (componentRows (adjacency δ grid) v.val.val).card
   let C := C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ)
   let e := prefixIndexEquiv δ hδ hk r grid hlegal.1
   let bridge := fun i : P => (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
@@ -112,15 +112,15 @@ theorem conditioned_component_prefix_law {k ℓ : ℕ} (t : ℝ) (ht : 0 < t)
     (scaledPathLaw 2 standardWienerPathLaw)).toMeasure
   let ν := Measure.pi bridge
   let component := fun j : S => (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
-    (grid (componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2) r.castSucc)
-    (grid (componentRowEnumeration (adjacency δ grid) j.1.1.1 j.2) r.succ)
+    (grid (componentRowEnumeration (adjacency δ grid) j.1.val.val j.2) r.castSucc)
+    (grid (componentRowEnumeration (adjacency δ grid) j.1.val.val j.2) r.succ)
     (scaledPathLaw 2 standardWienerPathLaw)).toMeasure
   let μ := fun v : V => Measure.pi (fun j => component ⟨v, j⟩)
-  let A := fun v : V => {z : Fin (componentRows (adjacency δ grid) v.1.1).card → C |
+  let A := fun v : V => {z : Fin (componentRows (adjacency δ grid) v.val.val).card → C |
     ∀ u, StrictMono (fun j => z j u)}
   let E := prefixEvent t δ hk r grid
   let reindex : (S → C) → (P → C) := fun f i => f (e i)
-  let flatten : ((v : V) → Fin (componentRows (adjacency δ grid) v.1.1).card → C) → S → C :=
+  let flatten : ((v : V) → Fin (componentRows (adjacency δ grid) v.val.val).card → C) → S → C :=
     fun f j => f j.1 j.2
   -- Flatten and undo the physical-to-component reindexing.
   let q := MeasurableEquiv.piCongrLeft (fun _ : S => C) e
@@ -203,21 +203,21 @@ theorem conditioned_cell_top_component_law {k ℓ : ℕ} (t : ℝ) (ht : 0 < t)
     (h : (Fin (2 * k) → Fin (ℓ + 1) → ℝ) × C(Icc (0 : ℝ) t, ℝ))
     (hlegal : h ∈ DVBridgeSpliceEvents.legalObservations k ℓ t ht hℓ hk)
     [Fintype {v : ComponentLabel (adjacency δ h.1) //
-      v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r h.1}] :
+      v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r h.1}] :
     let P := {i : Fin (2 * k) // i.val < DVBridgeSpliceEvents.spliceCut δ hk r h.1}
     let V := {v : ComponentLabel (adjacency δ h.1) //
-      v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r h.1}
-    let S := Σ v : V, Fin (componentRows (adjacency δ h.1) v.1.1).card
+      v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r h.1}
+    let S := Σ v : V, Fin (componentRows (adjacency δ h.1) v.val.val).card
     let C := C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ)
     let e := prefixIndexEquiv δ hδ hk r h.1 hlegal.1
     let top : Fin k → P := fun i => ⟨⟨i.val, by omega⟩,
       lt_of_lt_of_le i.isLt (DVBridgeSpliceEvents.le_spliceCut δ hk r h.1)⟩
     let component := fun j : S => (brownianBridgeLaw (meshTime_lt t ht ℓ hℓ r)
-      (h.1 (componentRowEnumeration (adjacency δ h.1) j.1.1.1 j.2) r.castSucc)
-      (h.1 (componentRowEnumeration (adjacency δ h.1) j.1.1.1 j.2) r.succ)
+      (h.1 (componentRowEnumeration (adjacency δ h.1) j.1.val.val j.2) r.castSucc)
+      (h.1 (componentRowEnumeration (adjacency δ h.1) j.1.val.val j.2) r.succ)
       (scaledPathLaw 2 standardWienerPathLaw)).toMeasure
     let μ := fun v : V => Measure.pi (fun j => component ⟨v, j⟩)
-    let A := fun v : V => {z : Fin (componentRows (adjacency δ h.1) v.1.1).card → C |
+    let A := fun v : V => {z : Fin (componentRows (adjacency δ h.1) v.val.val).card → C |
       ∀ u, StrictMono (fun j => z j u)}
     (cond (DVAiryActualGridGibbs.gridCellFreeKernel t ht hℓ r h)
       (spliceCellSection t ht hℓ δ hk r h)).map
@@ -239,8 +239,8 @@ theorem conditioned_cell_top_component_law {k ℓ : ℕ} (t : ℝ) (ht : 0 < t)
   have hm := congrArg (Measure.map project) (hc.trans hcomponent.symm)
   rw [Measure.map_map hp hr] at hm
   have hf : Measurable (fun f : (v : {v : ComponentLabel (adjacency δ h.1) //
-      v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r h.1}) →
-      Fin (componentRows (adjacency δ h.1) v.1.1).card →
+      v.val.2 = r ∧ v.val.1.val < DVBridgeSpliceEvents.spliceCut δ hk r h.1}) →
+      Fin (componentRows (adjacency δ h.1) v.val.val).card →
         C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) =>
       fun i : P => f ((prefixIndexEquiv δ hδ hk r h.1 hlegal.1 i).1)
         ((prefixIndexEquiv δ hδ hk r h.1 hlegal.1 i).2)) :=
@@ -261,19 +261,19 @@ private theorem map_pi_gather {ι J : Type*} [Fintype ι] [Fintype J]
   let p := fun j => j ∈ Set.range label
   let e := Equiv.ofInjective label hinj
   let split := MeasurableEquiv.piEquivPiSubtypeProd X p
-  let restrict := fun (f : (j : J) → X j) (j : Subtype p) => f j.1
-  have hrestrict : (Measure.pi μ).map restrict = Measure.pi fun j : Subtype p => μ j.1 := by
+  let restrict := fun (f : (j : J) → X j) (j : Subtype p) => f j.val
+  have hrestrict : (Measure.pi μ).map restrict = Measure.pi fun j : Subtype p => μ j.val := by
     change (Measure.pi μ).map (Prod.fst ∘ split) = _
     rw [← Measure.map_map measurable_fst split.measurable,
       (measurePreserving_piEquivPiSubtypeProd μ p).map_eq,
       Measure.map_fst_prod, measure_univ, one_smul]
     congr 1
     exact Subsingleton.elim _ _
-  let q := (MeasurableEquiv.piCongrLeft (fun j : Subtype p => X j.1) e).symm
+  let q := (MeasurableEquiv.piCongrLeft (fun j : Subtype p => X j.val) e).symm
   have hflat : (Measure.pi μ).map (fun f s => f (label s)) =
       Measure.pi (fun s => μ (label s)) := by
     change (Measure.pi μ).map (q ∘ restrict) = _
-    rw [← Measure.map_map q.measurable (Measurable.of_eval fun j => measurable_pi_apply j.1),
+    rw [← Measure.map_map q.measurable (Measurable.of_eval fun j => measurable_pi_apply j.val),
       hrestrict]
     have he := Measure.pi_map_piCongrLeft e (fun j : Subtype p => μ j.val)
     have hm := congrArg (Measure.map q) he
@@ -320,7 +320,8 @@ theorem spliceKernel_joint_top_cells {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ 
   classical
   intro a x T hT
   let V (r : Fin ℓ) :=
-    {v : ComponentLabel a // v.1.2 = r ∧ v.1.1.val < DVBridgeSpliceEvents.spliceCut δ hk r h.val.1}
+    {v : ComponentLabel a // v.val.2 = r ∧ v.val.1.val <
+        DVBridgeSpliceEvents.spliceCut δ hk r h.val.1}
   let label : (Σ r, V r) → ComponentLabel a := fun p => p.2.val
   have hinj : Function.Injective label := by
     rintro ⟨r, v⟩ ⟨s, w⟩ he
@@ -332,18 +333,18 @@ theorem spliceKernel_joint_top_cells {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ 
   let e (r : Fin ℓ) (i : Fin k) := prefixIndexEquiv δ hδ hk r h.val.1 h.property.1
     ⟨⟨i.val, by omega⟩,
       lt_of_lt_of_le i.isLt (DVBridgeSpliceEvents.le_spliceCut δ hk r h.val.1)⟩
-  let read (r : Fin ℓ) (Y : (v : V r) → Fin (componentRows a v.val.1).card → C r)
+  let read (r : Fin ℓ) (Y : (v : V r) → Fin (componentRows a v.val.val).card → C r)
       (i : Fin k) : C r := Y (e r i).1 (e r i).2
   let μ (v : ComponentLabel a) := varianceTwoBridgeLaw T hT
     (componentEndpointPair a v.val x).1 (componentEndpointPair a v.val x).2
   have (v : ComponentLabel a) : IsProbabilityMeasure (μ v) :=
     varianceTwoBridgeLaw_isProbability T hT _ _
-  let clock (r : Fin ℓ) (v : V r) (Y : Fin (componentRows a v.val.1).card →
-      C(Icc (0 : ℝ) (T : ℝ), ℝ)) (j : Fin (componentRows a v.val.1).card) :=
+  let clock (r : Fin ℓ) (v : V r) (Y : Fin (componentRows a v.val.val).card →
+      C(Icc (0 : ℝ) (T : ℝ), ℝ)) (j : Fin (componentRows a v.val.val).card) :=
     (Y j).comp (meshCellClock t ℓ r)
   have hclock (r : Fin ℓ) (v : V r) : Measurable (clock r v) := Measurable.of_eval fun j =>
     (ContinuousMap.continuous_precomp (meshCellClock t ℓ r)).measurable.comp (measurable_pi_apply j)
-  let translated r (Y : (v : V r) → Fin (componentRows a v.val.1).card →
+  let translated r (Y : (v : V r) → Fin (componentRows a v.val.val).card →
       C(Icc (0 : ℝ) (T : ℝ), ℝ)) := fun v => clock r v (Y v)
   have htranslated (r : Fin ℓ) : Measurable (translated r) := Measurable.of_eval fun v =>
     (hclock r v).comp (measurable_pi_apply v)
@@ -376,7 +377,7 @@ theorem spliceKernel_joint_top_cells {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ 
   -- At the sentinel, every label in its cell meets the strict rank bound.
   let gather := fun (X : (v : ComponentLabel a) → Fin (componentRows a v.val).card →
       C(Icc (0 : ℝ) (T : ℝ), ℝ)) r (v : V r) => X v.val
-  let readAll := fun (Y : (r : Fin ℓ) → (v : V r) → Fin (componentRows a v.val.1).card →
+  let readAll := fun (Y : (r : Fin ℓ) → (v : V r) → Fin (componentRows a v.val.val).card →
       C(Icc (0 : ℝ) (T : ℝ), ℝ)) r => read r (translated r (Y r))
   have hgather : Measurable gather := Measurable.of_eval fun r =>
     Measurable.of_eval fun v => measurable_pi_apply v.val
@@ -468,7 +469,9 @@ theorem spliceKernel_slab_laws {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < 
     funext f
     have hm : ∀ i, AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ (fun r => R k f r i)) := by
       intro i r s _ u hr hs _
-      simp [R, physicalCells]
+      change f i ((cellHomeomorph t ht ℓ hℓ r).symm (cellHomeomorph t ht ℓ hℓ r ⟨u, hr⟩)).val =
+        f i ((cellHomeomorph t ht ℓ hℓ s).symm (cellHomeomorph t ht ℓ hℓ s ⟨u, hs⟩)).val
+      simp only [Homeomorph.symm_apply_apply]
     rw [Function.comp_apply, glueCellsTotal_apply k ℓ t ht hℓ ⟨R k f, hm⟩]
     funext i
     ext u
@@ -476,7 +479,8 @@ theorem spliceKernel_slab_laws {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < 
       (show u ∈ ⋃ r, cell t ℓ r by rw [cell_cover t ℓ hℓ]; exact mem_univ u)
     change concatenate t ht ℓ hℓ ⟨physicalCells t ht ℓ hℓ (fun r => R k f r i), hm i⟩ u = f i u
     rw [concatenate_apply t ht ℓ hℓ _ r ⟨u, hr⟩]
-    simp [R, physicalCells]
+    change f i ((cellHomeomorph t ht ℓ hℓ r).symm (cellHomeomorph t ht ℓ hℓ r ⟨u, hr⟩)).val = f i u
+    rw [Homeomorph.symm_apply_apply]
   have hslab := congrArg (Measure.map (glueCellsTotal k ℓ t ht hℓ)) hcells
   rw [Measure.map_map (measurable_glueCellsTotal k ℓ t ht hℓ) (hR k),
     Measure.map_map (measurable_glueCellsTotal k ℓ t ht hℓ) (hR k),

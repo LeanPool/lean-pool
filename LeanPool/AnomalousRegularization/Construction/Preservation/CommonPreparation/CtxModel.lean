@@ -588,7 +588,7 @@ theorem source_sampled_piece {α s q : ℝ} {ζ : ℝ → ℝ}
     (fun _ => Kbuf) hK
   have hmass := c.mass_pos hq.1 hf.hΛ
   have hmark (i : CompIn c.G.comps) : 0 < c.G.marker c.law i :=
-    Buffer.birth_compMarker_pos (c.q_gt hq.1) (c.lambda_ge hf.hΛ) c.law i.1
+    Buffer.birth_compMarker_pos (c.q_gt hq.1) (c.lambda_ge hf.hΛ) c.law i.val
   have hρ : 0 < rhoStar c.D kI.c₀ c.G.level :=
     (T.operators (fun _ => 1) (Or.inl rfl) ⟨0, Nat.succ_pos _⟩).radius_pos
   have he := (Scales.epsilon_basic (m := c.G.level) (c.q_gt hq.1) (c.lambda_ge hf.hΛ)).1
@@ -706,6 +706,14 @@ private theorem model_constant_budget {C S r : ℝ} (H N : ℕ)
   exact mul_le_mul_of_nonneg_left hs
     (mul_nonneg (pow_nonneg (zero_le_one.trans (le_max_left _ _)) N)
       (le_max_right C 0))
+
+private theorem enlargedPulse_of_parameters {D : OCData} {α q : ℝ} {Λ m : ℕ} {W : Set ℝ}
+    (hα : D.α = α) (hq : D.q = q) (hΛ : D.Λ = Λ) :
+    enlargedPulse D m W = fun (k : {k : ℤ // Odd k}) =>
+      Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+        (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ W := by
+  funext k
+  simp only [enlargedPulse, hα, hq, hΛ]
 
 /-- The root-free call of the joint preparation and uniform scalar prices yield the shared
 joint-preparation certificate at every sufficiently late actual context. -/
@@ -828,19 +836,10 @@ theorem model_gate_fixed {α s q : ℝ} {ζ : ℝ → ℝ}
   have hρeq : rhoStar c.D U.kI.c₀ c.G.level = ocRhoMol α q U.Λ c.m U.kI.c₀ (c.D.κ c.m) :=
     hρ.trans hρmol
   have htrans : Fc.IsTransverseOnPulses
-      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q U.Λ c.m)
-        (((k.1 : ℝ) + 3 / 4) * ocTau α q U.Λ c.m) ∩ W) parallelIndex := by
-    have hh := Fam.transverse
-    change Fc.IsTransverseOnPulses (enlargedPulse c.D c.G.level W) parallelIndex at hh
-    rw [c.hlevel] at hh
-    have hpulse : enlargedPulse c.D c.m W =
-        (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q U.Λ c.m)
-          (((k.1 : ℝ) + 3 / 4) * ocTau α q U.Λ c.m) ∩ W) := by
-      funext k
-      change Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau c.D.α c.D.q c.D.Λ c.m)
-        (((k.1 : ℝ) + 3 / 4) * ocTau c.D.α c.D.q c.D.Λ c.m) ∩ W = _
-      rw [c.hα, c.hq, c.hΛ]
-    exact hpulse ▸ hh
+      (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q U.Λ c.m)
+        (((k.val : ℝ) + 3 / 4) * ocTau α q U.Λ c.m) ∩ W) parallelIndex := by
+    rw [← enlargedPulse_of_parameters (m := c.m) (W := W) c.hα c.hq c.hΛ, ← c.hlevel]
+    exact Fam.transverse
   have hind : Fc.IsFastIndependentOn (ocTrimmedQuietTimes α q U.Λ ζ c.m ∩ W) := by
     simpa only [c.hα, c.hq, c.hΛ, c.hζ, c.hlevel] using Fam.independent
   have htq : Fam.T.IsQuiet (c.D.κ c.m) (ocEpsilon q U.Λ c.m) (ocEpsilon q U.Λ (c.m - 1)) := by

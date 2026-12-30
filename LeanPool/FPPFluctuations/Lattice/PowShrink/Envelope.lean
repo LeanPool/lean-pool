@@ -95,7 +95,7 @@ private theorem pow_shrink_move_bound {n r R u η : ℝ} (hn : 0 < n) (hr : 0 < 
 /-- At both endpoints of a failed shrink bound, the envelope splits into a short
 displacement term and a term controlled by earlier derivative windows. -/
 theorem pow_shrink_envelope_bound (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     {l₀ c : ℝ} (hc : 0 < c)
     (hend : ∀ i : ℝ, l₀ ≤ i → ∀ t : Icc (-1 : ℝ) 1,
       let a := sInf (powDerivativeWindow μ t i)

@@ -231,7 +231,7 @@ The vq given by `π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (t
 q.1`.
 -/
 def Vq (q : {q // q ∈ π.locOf l g₀}) : ℤ × ℤ :=
-  π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (tau π hH l g₀ q + π.b0) q.1
+  π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (tau π hH l g₀ q + π.b0) q.val
 
 open Classical in
 /-- The numerical in v used in the lemma6 1 estimate. -/
@@ -255,8 +255,8 @@ def rnew (q : {q // q ∈ π.locOf l g₀}) : ℝ :=
 open Classical in
 /-- The numerical near k used in the lemma6 1 estimate. -/
 def nearK (q : {q // q ∈ π.locOf l g₀}) (j : ℕ) : Prop :=
-  |π.sy (π.cOf l g₀) q.1 - (π.rootY l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) +
-      (((π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) j q.1).2 : ℝ) + 1 / 2) *
+  |π.sy (π.cOf l g₀) q.val - (π.rootY l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) +
+      (((π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) j q.val).2 : ℝ) + 1 / 2) *
         (π.rootH (π.hist l g₀) (π.cOf l g₀) / 2 ^ j))| ≤
     2 * (π.rootH (π.hist l g₀) (π.cOf l g₀) / 2 ^ j) / π.A
 
@@ -433,8 +433,8 @@ theorem exists_flag (hs : π.selected l g₀) {q : {q // q ∈ π.locOf l g₀}}
     ∃ g, ∃ hg : g ∈ π.atom l g₀,
       (⟨π.P g, Proc.atom_sub_loc hH l g₀ g hg⟩ : {q // q ∈ π.locOf l g₀}) = q := by
   rw [Proc.sigmaE_eq hH l g₀ hs q] at hq
-  obtain ⟨g, hg⟩ : ((π.atom l g₀).filter (fun g => π.P g = q.1)).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+  obtain ⟨g, hg⟩ : ((π.atom l g₀).filter (fun g => π.P g = q.val)).Nonempty := by
+    rw [← ne_empty_iff_nonempty]
     intro he
     rw [he, sum_empty, zero_div] at hq
     exact lt_irrefl _ hq
@@ -443,7 +443,8 @@ theorem exists_flag (hs : π.selected l g₀) {q : {q // q ∈ π.locOf l g₀}}
 
 open Classical in
 theorem atom_sum (hs : π.selected l g₀) (F : {q // q ∈ π.locOf l g₀} → ℝ) :
-    ∑ g ∈ (π.atom l g₀).attach, π.μ g.1 * F ⟨π.P g.1, Proc.atom_sub_loc hH l g₀ g.1 g.2⟩ =
+    ∑ g ∈ (π.atom l g₀).attach, π.μ g.val * F ⟨π.P g.val,
+        Proc.atom_sub_loc hH l g₀ g.val g.property⟩ =
       (∑ g ∈ π.atom l g₀, π.μ g) * ∑ q, (Proc.treeOf hH l g₀).σ q * F q := by
   have hZ : 0 < ∑ g ∈ π.atom l g₀, π.μ g :=
     lt_of_lt_of_le (π.μ_pos g₀)
@@ -451,20 +452,20 @@ theorem atom_sum (hs : π.selected l g₀) (F : {q // q ∈ π.locOf l g₀} →
   have hZ' : (∑ g ∈ π.atom l g₀, π.μ g) ≠ 0 := hZ.ne'
   let F' : Fin N → ℝ := fun p => if hp : p ∈ π.locOf l g₀ then F ⟨p, hp⟩ else 0
   have e1 : ∑ g ∈ (π.atom l g₀).attach,
-      π.μ g.1 * F ⟨π.P g.1, Proc.atom_sub_loc hH l g₀ g.1 g.2⟩ =
+      π.μ g.val * F ⟨π.P g.val, Proc.atom_sub_loc hH l g₀ g.val g.property⟩ =
         ∑ g ∈ π.atom l g₀, π.μ g * F' (π.P g) := by
     rw [← sum_attach (π.atom l g₀) (fun g => π.μ g * F' (π.P g))]
     refine sum_congr rfl fun g _ => ?_
-    simp only [F', dite_eq_left (Proc.atom_sub_loc hH l g₀ g.1 g.2)]
+    simp only [F', dite_eq_left (Proc.atom_sub_loc hH l g₀ g.val g.property)]
   rw [e1, ← sum_fiberwise_of_maps_to (g := π.P) (t := π.locOf l g₀)
     (fun g hg => Proc.atom_sub_loc hH l g₀ g hg), ← sum_coe_sort (π.locOf l g₀), mul_sum]
   refine sum_congr rfl fun q _ => ?_
-  have e2 : ∑ g ∈ (π.atom l g₀).filter (fun g => π.P g = q.1), π.μ g * F' (π.P g) =
-      (∑ g ∈ (π.atom l g₀).filter (fun g => π.P g = q.1), π.μ g) * F q := by
+  have e2 : ∑ g ∈ (π.atom l g₀).filter (fun g => π.P g = q.val), π.μ g * F' (π.P g) =
+      (∑ g ∈ (π.atom l g₀).filter (fun g => π.P g = q.val), π.μ g) * F q := by
     rw [sum_mul]
     refine sum_congr rfl fun g hg => ?_
     rw [(mem_filter.1 hg).2]
-    simp only [F', dite_eq_left q.2]
+    simp only [F', dite_eq_left q.property]
   rw [e2, Proc.sigmaE_eq hH l g₀ hs q]
   field_simp
 
@@ -483,17 +484,17 @@ theorem geom_near (hb0 : 4 * π.A ≤ 2 ^ π.b0) {q q' : {q // q ∈ π.locOf l 
   have hW := π.rootW_pos hg0
   have hHt := π.rootH_pos hg0
   have hkP : π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (tau π hH l g₀ q + π.b0) P =
-      π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (tau π hH l g₀ q + π.b0) q.1 :=
+      π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (tau π hH l g₀ q + π.b0) q.val :=
     (π.cellAt_eq_iff hW hHt _ P _).2 hP
   have hkP' : π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (tau π hH l g₀ q' + π.b0) P' =
-      π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (tau π hH l g₀ q' + π.b0) q'.1 :=
+      π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (tau π hH l g₀ q' + π.b0) q'.val :=
     (π.cellAt_eq_iff hW hHt _ P' _).2 hP'
   have h1 := (π.cellAt_eq_iff hW hHt (j + 1) P _).1 (cellAt_le π (by omega) hkP)
   have h1' := (π.cellAt_eq_iff hW hHt (j + 1) P' _).1 (cellAt_le π (by omega) hkP')
   have hq := (π.cellAt_eq_iff (l := l) (v := π.vOf l g₀) hW hHt (tau π hH l g₀ q +
-      π.b0) q.1 _).1 rfl
-  change (π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (j + 1) q'.1).1 =
-    (π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (j + 1) q.1).1 at hc1
+      π.b0) q.val _).1 rfl
+  change (π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (j + 1) q'.val).1 =
+    (π.cellAt l (π.hist l g₀) (π.cOf l g₀) (π.vOf l g₀) (j + 1) q.val).1 at hc1
   rw [hc1] at h1'
   exact near_core (W := rootW (π.hist l g₀)) (H := π.rootH (π.hist l g₀) (π.cOf l g₀))
     (ρ := hρ (π.hist l g₀)) hH.A_ge (hH.wc_pos _) (Proc.hist_props hH l g₀).1 rfl rfl hb0
@@ -515,10 +516,10 @@ theorem atom_ineq (hpos : π.Rpos) {C12 : ℝ} (hC12 : 1 ≤ C12)
     (fun s hs => by unfold Proc.Icell at hs; exact ⟨hs.1, hs.2.le⟩) (U0 π l g₀)
   have hrold : 0 < rold π l g₀ := hpos g₀ _ _ (hH.mem_cell (l + 1) g₀)
     (mem_inter.2 ⟨(Proc.hist_props hH l g₀).2.1, Proc.P_mem_strip hH l g₀⟩)
-  have hselfV : ∀ q : {q // q ∈ π.locOf l g₀}, inV π hH l g₀ q q.1 := fun q =>
-    (π.cellAt_eq_iff (l := l) (v := π.vOf l g₀) hW hHt _ q.1 _).1 rfl
-  have hU0 : ∀ q : {q // q ∈ π.locOf l g₀}, q.1 ∈ U0 π l g₀ := fun q => by
-    obtain ⟨h1, h2, -⟩ := π.mem_locSet.1 q.2
+  have hselfV : ∀ q : {q // q ∈ π.locOf l g₀}, inV π hH l g₀ q q.val := fun q =>
+    (π.cellAt_eq_iff (l := l) (v := π.vOf l g₀) hW hHt _ q.val _).1 rfl
+  have hU0 : ∀ q : {q // q ∈ π.locOf l g₀}, q.val ∈ U0 π l g₀ := fun q => by
+    obtain ⟨h1, h2, -⟩ := π.mem_locSet.1 q.property
     exact mem_inter.2 ⟨h1, h2⟩
   have h12 : ∀ q ∈ N0 π hH l g₀, 0 < (Proc.treeOf hH l g₀).σ q →
       0 < rnew π hH l g₀ q ∧
@@ -625,11 +626,11 @@ theorem local_ineq (hpos : π.Rpos) {C12 : ℝ} (hC12 : 1 ≤ C12)
     (hch : pathsEq53 π.x π.y π.r C12) (hb0 : 4 * π.A ≤ 2 ^ π.b0) (hCc : 0 ≤ π.Cc)
     (hδ : 0 ≤ π.δK) (nd : ℕ) (hnd : ∀ g, Proc.Regular hH l g → Proc.leafDepth hH l g ≤ nd)
     (hs : π.selected l g₀) :
-    ∑ g ∈ (π.atom l g₀).attach, π.μ g.1 * Ysel π hH C12 nd l g.1 ≤ 0 := by
-  have hY : ∀ g ∈ (π.atom l g₀).attach, π.μ g.1 * Ysel π hH C12 nd l g.1 =
-      π.μ g.1 * YK π hH l g₀ C12 nd ⟨π.P g.1, Proc.atom_sub_loc hH l g₀ g.1 g.2⟩ := by
+    ∑ g ∈ (π.atom l g₀).attach, π.μ g.val * Ysel π hH C12 nd l g.val ≤ 0 := by
+  have hY : ∀ g ∈ (π.atom l g₀).attach, π.μ g.val * Ysel π hH C12 nd l g.val =
+      π.μ g.val * YK π hH l g₀ C12 nd ⟨π.P g.val, Proc.atom_sub_loc hH l g₀ g.val g.property⟩ := by
     intro g _
-    rw [Ysel_eq π hH l g₀ hs C12 nd g.2]
+    rw [Ysel_eq π hH l g₀ hs C12 nd g.property]
   rw [sum_congr rfl hY, atom_sum π hH l g₀ hs (YK π hH l g₀ C12 nd)]
   have hn : ∀ q ∈ N0 π hH l g₀, tau π hH l g₀ q ≤ nd := by
     intro q hq

@@ -357,7 +357,7 @@ lemma children_in_plus (C : LoadedCluster tab) :
   rw [LoadedCluster.clPlus, Finset.mem_union]
   by_cases c_in : c.val ∈ C.CL
   · exact Or.inl c_in
-  · refine Or.inr ((C.mem_exits_iff c.val).mpr ⟨fun c_root => c_in ?_, t, ?_, c.2⟩)
+  · refine Or.inr ((C.mem_exits_iff c.val).mpr ⟨fun c_root => c_in ?_, t, ?_, c.property⟩)
     · exact (C.mem_CL_iff c.val).mpr c_root
     · exact (C.mem_CL_iff t).mp t_in
 
@@ -376,7 +376,7 @@ lemma nonLpr_some_child_in_C (C : LoadedCluster tab) :
   · rw [PathIn.children_spec, Finset.mem_image] at t_edge_u
     obtain ⟨c, c_in, rfl⟩ := t_edge_u
     exact ⟨c, c_in, (C.mem_CL_iff c.val).mpr ⟨u_t.trans t_root.1,
-      t_root.2.trans (Relation.ReflTransGen.single (Or.inl c.2))⟩⟩
+      t_root.2.trans (Relation.ReflTransGen.single (Or.inl c.property))⟩⟩
   · exact absurd (by unfold PathIn.isLrep; rw [h_lrep]; trivial) t_not_lrep
 
 /-- Part of Lemma 9.4 (c): If t is an lpr, then its companion is in C. -/
@@ -465,7 +465,7 @@ lemma exists_child_memFine_of_not_isLrep (C : LoadedCluster tab)
   by_cases hbr : f.atBigRoot
   · obtain ⟨c, -, c_CL⟩ := C.nonLpr_some_child_in_C f.base hf.1 h_lrep
     have hmem : c.val ∈ f.base.toFine.coarseChildrenBelow :=
-      PathIn.mem_coarseChildrenBelow_toFine _ _ c.2
+      PathIn.mem_coarseChildrenBelow_toFine _ _ c.property
     rw [← f.eq_toFine_base_of_atBigRoot hbr] at hmem
     exact C.exists_child_memFine_aux hf.1 hmem c_CL
   · exact C.exists_child_memFine hf hbr
@@ -579,11 +579,8 @@ def stepOfL (C : LoadedCluster tab) : (Δ : Sequent) → List Sequent :=
   Finset.pdlSeqSort ∘ C.stepOf
 
 lemma stepOfL_ne_nil (C : LoadedCluster tab) {Δ : Sequent}
-    (h : C.nodesWithFineRight Δ ≠ []) : C.stepOfL Δ ≠ [] := by
-  have := stepOf_ne_nil C h
-  unfold stepOfL
-  simp
-  grind only []
+    (h : C.nodesWithFineRight Δ ≠ []) : C.stepOfL Δ ≠ [] :=
+  fun hnil => stepOf_ne_nil C h (Finset.seqSort_eq_nil_iff.mp hnil)
 
 /-! ### Uniformity
 

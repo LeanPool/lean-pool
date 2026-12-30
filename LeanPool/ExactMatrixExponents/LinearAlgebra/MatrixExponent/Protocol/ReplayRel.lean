@@ -371,14 +371,14 @@ theorem Near.eq_of_fst_eq {i j : Near b s} (h : i.1 = j.1) : i = j := by
   exact congrArg (Sigma.mk i) (Subtype.ext ((b.name i).injective (u.property.trans
     v.property.symm)))
 
-theorem placeReq_slot (j : Near b s) (l : Pin (localRequest (b.code j.1) A) j.2.1) :
+theorem placeReq_slot (j : Near b s) (l : Pin (localRequest (b.code j.1) A) j.2.val) :
     HEq (placeReq A j l).2.val l.2.val := by
   obtain ⟨k, x⟩ := l
   cases k <;> exact HEq.rfl
 
 theorem placeReq_eq_iff (i j : Near b s)
-    (l : Pin (localRequest (b.code i.1) A) i.2.1)
-    (r : Pin (localRequest (b.code j.1) A) j.2.1) :
+    (l : Pin (localRequest (b.code i.1) A) i.2.val)
+    (r : Pin (localRequest (b.code j.1) A) j.2.val) :
     placeReq A i l = placeReq A j r ↔
       b.request A i.1 l.1 = b.request A j.1 r.1 ∧ HEq l.2.val r.2.val := by
   rw [Pin.eq_iff]
@@ -387,7 +387,7 @@ theorem placeReq_eq_iff (i j : Near b s)
     fun h => (placeReq_slot A i l).trans (h.trans (placeReq_slot A j r).symm)⟩
 
 theorem placeEdge_injective :
-    Function.Injective (fun p : Σ j : Near b s, Pin (localEdge K (b.code j.1)) j.2.1 =>
+    Function.Injective (fun p : Σ j : Near b s, Pin (localEdge K (b.code j.1)) j.2.val =>
       placeEdge K p.1 p.2) := by
   rintro ⟨i, x⟩ ⟨j, y⟩ h
   have he : i = j := Near.eq_of_fst_eq (congrArg (fun p => p.1.1) h)
@@ -553,7 +553,7 @@ open Classical in
 /-- The value specified by `x (⟨p.1.1.1, ⟨p.1.2, p.2⟩⟩, p.1.1.2.val)`. -/
 def feed [Fintype G] {T : G → Board K I} {s : I} {z : G → ℕ}
     (x : Lines n (Pin T s × ℕ)) (p : (orders T z).localPort s) : Fin (2 ^ n) → Bool :=
-  x (⟨p.1.1.1, ⟨p.1.2, p.2⟩⟩, p.1.1.2.val)
+  x (⟨p.val.1.1, ⟨p.val.2, p.property⟩⟩, p.val.1.2.val)
 
 open Classical in
 /-- In the case `⟨.inl i, h⟩`, this construction gives `x ⟨i, h⟩`. -/

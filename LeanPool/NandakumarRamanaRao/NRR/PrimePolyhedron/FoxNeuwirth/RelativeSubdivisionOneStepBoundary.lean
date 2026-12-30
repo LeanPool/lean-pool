@@ -253,12 +253,12 @@ theorem facetIncidence_eq_localFullBoundary
   have hsign :
       (SimplicialChain.faceSign
         (R := ZMod p) (fullFacetIndexEquiv hp j)) =
-        ((-1 : ZMod p) ^ j.1) := by
+        ((-1 : ZMod p) ^ j.val) := by
     simp [SimplicialChain.faceSign, fullFacetIndexEquiv]
   rw [hsign]
   change (if _ then
       RelativeSubdivisionOneStepCells.coefficient hp N (q, r) *
-        ((-1 : ZMod p) ^ j.1) else 0) = _
+        ((-1 : ZMod p) ^ j.val) else 0) = _
   simp [RelativeSubdivisionOneStepCells.coefficient]
   rfl
 

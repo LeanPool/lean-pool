@@ -60,7 +60,7 @@ theorem ginibreContinuousNoiseRecenter_continuous (n : ℕ) : Continuous
      (ginibreContinuousNoiseRecenter n) := by
   apply Continuous.subtype_mk
   exact ((⟨recenteredCLM n, (recenteredCLM n).continuous⟩ : C(Configuration n, Configuration
-      n)).continuous_postcomp).comp continuous_subtype_val
+      n)).continuous_postcomp).comp continuous_subtypeVal
 
 /-- The value at time `t` of the maximal driven path started at the recentered configuration
 of `z` and driven by the recentered noise. -/

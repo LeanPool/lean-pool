@@ -448,8 +448,7 @@ theorem collar_head_tuned_trace_is_big_o_with_eighth_power
     {E : {E : ℝ // 1 ≤ E}}
     (hS : Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E)
     {sigma Cup : ℝ} (hsigma0 : 0 < sigma) (hsigma : sigma ≤ 1 / 2)
-    (hmax : max (Real.exp (Cup / sigma))
-      (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ))
+    (hmax : max (Real.exp (Cup / sigma)) (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ))
     (hEgamma : (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)))
     (houtput : collarHeadTunedPerDescendantOutputConst d ≤ Cup) :
     let trace := fun omega => ∑ j : Fin d, ∑' n : ℕ,
@@ -457,13 +456,10 @@ theorem collar_head_tuned_trace_is_big_o_with_eighth_power
           (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
           (superposedGradConst d)
           (fun eta => waveHeadTerm M R.scale (E : ℝ) bfaProfileB
-            (probeSharpLayerAnchor R.scale bfaProfileB
-              (collarBandMeanDepth M (E : ℝ)) n) eta ^ 2)
+            (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (E : ℝ)) n) eta ^ 2)
           (translateCutoffSample (triadicCubeShift R) omega)
-    (∀ omega, 0 ≤ trace omega) ∧ Measurable trace ∧
-      (∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
-        ENNReal.ofReal (trace omega) =
-          ∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
+    (∀ omega, 0 ≤ trace omega) ∧ Measurable trace ∧ (∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
+        ENNReal.ofReal (trace omega) = ∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
             (probeSharpFramedCollarWavePart M R.scale (E : ℝ) bfaProfileB
               (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
               (superposedGradConst d)
@@ -471,17 +467,14 @@ theorem collar_head_tuned_trace_is_big_o_with_eighth_power
                 (probeSharpLayerAnchor R.scale bfaProfileB
                   (collarBandMeanDepth M (E : ℝ)) n) eta ^ 2)
               (translateCutoffSample (triadicCubeShift R) omega))) ∧
-      IsBigOWith (cutoffSampleLaw M).toMeasure
-        (gammaSigma ((1 - sigma) / 3)) trace
+      IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma ((1 - sigma) / 3)) trace
         ((3 : ℝ) ^ (M.gamma * ((k : ℝ) + 1)) *
           Real.exp (-(Cup⁻¹ *
             ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹))) ^ 8) := by
   dsimp only
   have hd : 2 ≤ d := M.shellPrefix.dimension
   let j₀ : Fin d := ⟨0, lt_of_lt_of_le Nat.zero_lt_two hd⟩
-  let D₀ : ℝ :=
-    probeMeanGoodWaveConst M *
-      (5 * (d : ℝ) ^ 2 * waveL4HeadConst d ^ 2) *
+  let D₀ : ℝ := probeMeanGoodWaveConst M * (5 * (d : ℝ) ^ 2 * waveL4HeadConst d ^ 2) *
       (4 * superposedGradConst d ^ 2 *
         probeSharpCollarBandMeanCapQuarter M (E : ℝ)
           (collarBandMeanDepth M (E : ℝ)) *
@@ -626,9 +619,7 @@ theorem collar_head_tuned_trace_is_big_o_with_eighth_power
     Real.one_le_rpow (by norm_num)
       (mul_nonneg M.shellPrefix.gamma_pos.le (by positivity))
   have heps0 : 0 ≤ eps ^ 8 := pow_nonneg (Real.exp_pos _).le 8
-  have hscale :
-      (d : ℝ) *
-          ((∑' n : ℕ, D₀ * whitneyDecayRatio ^ n) *
+  have hscale : (d : ℝ) * ((∑' n : ℕ, D₀ * whitneyDecayRatio ^ n) *
             (HCPolySupport.Book.Ch04.gammaProductConst alpha 1 * AP * AG)) ≤
         (3 : ℝ) ^ (M.gamma * ((k : ℝ) + 1)) * eps ^ 8 :=
     hscaleK.trans (habsorb.trans (by

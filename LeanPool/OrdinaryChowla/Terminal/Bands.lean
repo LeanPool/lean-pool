@@ -65,7 +65,7 @@ theorem logY_power_Q (K : ℕ) (hb : (K : ℝ) ≤ b) :
   have h₁ : 0 ≤ log D.Y := log_nonneg (hs.one.trans hs.small)
   have h₂ : log D.Y ≤ log D.x := log_le_log hs.ypos hw.1.Y_le
   refine (pow_le_pow_left₀ h₁ h₂ K).trans ?_
-  rw [← Real.exp_log (Real.log_pos hw.1.large), ← Real.exp_nat_mul,
+  rw [← Real.exp_log (Real.log_pos hw.1.large), ← Real.exp_natCast_mul,
     ← Real.exp_log hw.1.Q_pos]
   exact exp_le_exp.mpr ((mul_le_mul_of_nonneg_right hb
     (zero_le_one.trans hw.1.scale)).trans hw.1.lowerQ)

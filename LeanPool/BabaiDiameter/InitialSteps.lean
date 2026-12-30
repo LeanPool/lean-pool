@@ -109,7 +109,7 @@ theorem bootstrap_mix (hs : ∀ g ∈ S, g⁻¹ ∈ S)
     _ ≤ Real.exp (-1 / 2) ^ (25 * k) :=
       pow_le_pow_left₀ (by norm_num) (le_trans (by norm_num) (Real.add_one_le_exp (-1 / 2))) _
     _ ≤ Real.exp (-10 * k) := by
-      rw [← Real.exp_nat_mul, Real.exp_le_exp, Nat.cast_mul, Nat.cast_ofNat]
+      rw [← Real.exp_natCast_mul, Real.exp_le_exp, Nat.cast_mul, Nat.cast_ofNat]
       linarith only [Nat.cast_nonneg (α := ℝ) k]
     _ ≤ 2 * Real.exp (-10 * k) :=
       le_mul_of_one_le_left (Real.exp_pos _).le (by norm_num)
@@ -387,15 +387,16 @@ def comm (a b : Perm V) := a * b * a⁻¹ * b⁻¹
 def near (a : Perm V) (x : V) : Finset V := {a x, a⁻¹ x}
 
 /--
-The filtered set `(a.support ∩ b.support).filter fun x => Disjoint (near a x) b.support ∧
-Disjoint (near b x) a.support` used by `Three`.
+The filtered set `(a.supportFinset ∩ b.supportFinset).filter fun x =>
+Disjoint (near a x) b.supportFinset ∧
+Disjoint (near b x) a.supportFinset` used by `Three`.
 -/
 def iso (a b : Perm V) : Finset V :=
-  (a.support ∩ b.support).filter fun x =>
-    Disjoint (near a x) b.support ∧ Disjoint (near b x) a.support
+  (a.supportFinset ∩ b.supportFinset).filter fun x =>
+    Disjoint (near a x) b.supportFinset ∧ Disjoint (near b x) a.supportFinset
 
-/-- The filtered set `a.support.filter fun x => x ∈ N ∧ a x ∈ N` used by `Three`. -/
-def hits (a : Perm V) (N : Finset V) := a.support.filter fun x => x ∈ N ∧ a x ∈ N
+/-- The filtered set `a.supportFinset.filter fun x => x ∈ N ∧ a x ∈ N` used by `Three`. -/
+def hits (a : Perm V) (N : Finset V) := a.supportFinset.filter fun x => x ∈ N ∧ a x ∈ N
 
 end Three
 
@@ -420,32 +421,32 @@ lemma inva (a : Perm V) (x : V) : a⁻¹ (a x) = x := a.symm_apply_apply x
 
 variable [Fintype V] [DecidableEq V]
 
-lemma inv_fix (h : x ∉ a.support) : a⁻¹ x = x := by
+lemma inv_fix (h : x ∉ a.supportFinset) : a⁻¹ x = x := by
   apply a.injective
-  rw [ainv, Perm.notMem_support.mp h]
+  rw [ainv, Perm.notMem_supportFinset_iff.mp h]
 
-lemma inv_mem (h : x ∈ a.support) : a⁻¹ x ∈ a.support := by
-  rw [← Perm.apply_mem_support (f:=a), ainv]
+lemma inv_mem (h : x ∈ a.supportFinset) : a⁻¹ x ∈ a.supportFinset := by
+  rw [← Perm.apply_mem_supportFinset (f:=a), ainv]
   exact h
 
 theorem support_cover (a b : Perm V) :
-    let I := a.support ∩ b.support
-    (comm a b).support ⊆ I ∪ I.image a ∪ I.image b := by
+    let I := a.supportFinset ∩ b.supportFinset
+    (comm a b).supportFinset ⊆ I ∪ I.image a ∪ I.image b := by
   intro I x hx
-  have hm := Perm.mem_support.mp hx
+  have hm := Perm.mem_supportFinset_iff.mp hx
   change a (b (a⁻¹ (b⁻¹ x))) ≠ x at hm
-  by_cases ha : x ∈ a.support
-  · by_cases hb : x ∈ b.support
+  by_cases ha : x ∈ a.supportFinset
+  · by_cases hb : x ∈ b.supportFinset
     · exact mem_union.mpr (.inl (mem_union.mpr (.inl (mem_inter.mpr ⟨ha, hb⟩))))
-    · have h' : a⁻¹ x ∈ b.support := by
+    · have h' : a⁻¹ x ∈ b.supportFinset := by
         by_contra hn
-        exact hm (by rw [inv_fix hb, Perm.notMem_support.mp hn, ainv])
+        exact hm (by rw [inv_fix hb, Perm.notMem_supportFinset_iff.mp hn, ainv])
       exact mem_union.mpr (.inl (mem_union.mpr (.inr
         (mem_image.mpr ⟨_, mem_inter.mpr ⟨inv_mem ha, h'⟩, ainv _ _⟩))))
-  · have h' : b⁻¹ x ∈ a.support := by
+  · have h' : b⁻¹ x ∈ a.supportFinset := by
       by_contra hn
-      exact hm (by rw [inv_fix hn, ainv, Perm.notMem_support.mp ha])
-    have hb : x ∈ b.support := by
+      exact hm (by rw [inv_fix hn, ainv, Perm.notMem_supportFinset_iff.mp ha])
+    have hb : x ∈ b.supportFinset := by
       by_contra hn
       rw [inv_fix hn] at h'
       exact ha h'
@@ -453,40 +454,40 @@ theorem support_cover (a b : Perm V) :
       (mem_image.mpr ⟨_, mem_inter.mpr ⟨h', inv_mem hb⟩, ainv _ _⟩))
 
 lemma hits_le (a b : Perm V) :
-    let I := a.support ∩ b.support
-    (hits a b.support).card ≤ (I ∩ I.image a).card := by
+    let I := a.supportFinset ∩ b.supportFinset
+    (hits a b.supportFinset).card ≤ (I ∩ I.image a).card := by
   intro I
-  rw [← card_image_of_injective (hits a b.support) a.injective]
+  rw [← card_image_of_injective (hits a b.supportFinset) a.injective]
   apply card_le_card
   intro y hy
   obtain ⟨x, hx, rfl⟩ := mem_image.mp hy
   obtain ⟨ha, hb, hb'⟩ := mem_filter.mp hx
-  exact mem_inter.mpr ⟨mem_inter.mpr ⟨Perm.apply_mem_support.mpr ha, hb'⟩,
+  exact mem_inter.mpr ⟨mem_inter.mpr ⟨Perm.apply_mem_supportFinset.mpr ha, hb'⟩,
     mem_image.mpr ⟨x, mem_inter.mpr ⟨ha, hb⟩, rfl⟩⟩
 
 lemma cover_bound (a b : Perm V) :
-    let I := a.support ∩ b.support
-    (comm a b).support.card + (hits a b.support).card + (hits b a.support).card ≤
+    let I := a.supportFinset ∩ b.supportFinset
+    (comm a b).supportFinset.card + (hits a b.supportFinset).card + (hits b a.supportFinset).card ≤
       3 * I.card := by
   intro I
   have ha := hits_le a b
   have hb := hits_le b a
   dsimp only at ha hb
-  rw [inter_comm b.support a.support] at hb
+  rw [inter_comm b.supportFinset a.supportFinset] at hb
   have h₁ := card_union_add_card_inter I (I.image a)
   have h₂ := card_union_add_card_inter (I ∪ I.image a) (I.image b)
   rw [card_image_of_injective I a.injective] at h₁
   rw [card_image_of_injective I b.injective] at h₂
-  have hb' : (hits b a.support).card ≤ ((I ∪ I.image a) ∩ I.image b).card :=
+  have hb' : (hits b a.supportFinset).card ≤ ((I ∪ I.image a) ∩ I.image b).card :=
     hb.trans (card_le_card (inter_subset_inter (subset_union_left) (Subset.refl _)))
   have hs := card_le_card (support_cover a b)
-  change (hits a b.support).card ≤ (I ∩ I.image a).card at ha
-  change (comm a b).support.card ≤ (I ∪ I.image a ∪ I.image b).card at hs
+  change (hits a b.supportFinset).card ≤ (I ∩ I.image a).card at ha
+  change (comm a b).supportFinset.card ≤ (I ∪ I.image a ∪ I.image b).card at hs
   omega
 
 lemma iso_conditions (h : x ∈ iso a b) :
-    x ∈ a.support ∧ x ∈ b.support ∧ a x ∉ b.support ∧ a⁻¹ x ∉ b.support ∧
-      b x ∉ a.support ∧ b⁻¹ x ∉ a.support := by
+    x ∈ a.supportFinset ∧ x ∈ b.supportFinset ∧ a x ∉ b.supportFinset ∧ a⁻¹ x ∉ b.supportFinset ∧
+      b x ∉ a.supportFinset ∧ b⁻¹ x ∉ a.supportFinset := by
   obtain ⟨hi, h₁, h₂⟩ := mem_filter.mp h
   obtain ⟨ha, hb⟩ := mem_inter.mp hi
   exact ⟨ha, hb, disjoint_left.mp h₁ (by simp [near]), disjoint_left.mp h₁ (by simp [near]),
@@ -498,8 +499,8 @@ theorem isolated_cycle (h : x ∈ iso a b) :
   simp only [comm, Perm.mul_apply]
   refine ⟨?_,?_,?_⟩
   · rw [inv_fix hb', ainv]
-  · rw [inv_fix ha, inva, Perm.notMem_support.mp hb]
-  · rw [inva, Perm.notMem_support.mp ha', ainv]
+  · rw [inv_fix ha, inva, Perm.notMem_supportFinset_iff.mp hb]
+  · rw [inva, Perm.notMem_supportFinset_iff.mp ha', ainv]
 
 /-- The triples given by `iso a b ∪ (iso a b).image a ∪ (iso a b).image b`. -/
 def triples (a b : Perm V) :=
@@ -518,31 +519,31 @@ lemma triples_card (a b : Perm V) : (triples a b).card = 3 * (iso a b).card := b
     · exact (iso_conditions h).1
     · obtain ⟨z, hz, he⟩ := mem_image.mp h
       rw [← he]
-      exact Perm.apply_mem_support.mpr (iso_conditions hz).1
+      exact Perm.apply_mem_supportFinset.mpr (iso_conditions hz).1
   rw [triples, card_union_of_disjoint h₂, card_union_of_disjoint h₁,
     card_image_of_injective _ a.injective, card_image_of_injective _ b.injective]
   omega
 
-lemma triples_move (a b : Perm V) : triples a b ⊆ (comm a b).support := by
+lemma triples_move (a b : Perm V) : triples a b ⊆ (comm a b).supportFinset := by
   intro y hy
-  rw [Perm.mem_support]
+  rw [Perm.mem_supportFinset_iff]
   rcases mem_union.mp hy with h | h
   · rcases mem_union.mp h with h | h
     · rw [(isolated_cycle h).1]
-      exact Perm.mem_support.mp (iso_conditions h).1
+      exact Perm.mem_supportFinset_iff.mp (iso_conditions h).1
     · obtain ⟨x, hx, rfl⟩ := mem_image.mp h
       rw [(isolated_cycle hx).2.1]
       intro he
       apply (iso_conditions hx).2.2.1
       rw [← he]
-      exact Perm.apply_mem_support.mpr (iso_conditions hx).2.1
+      exact Perm.apply_mem_supportFinset.mpr (iso_conditions hx).2.1
   · obtain ⟨x, hx, rfl⟩ := mem_image.mp h
     rw [(isolated_cycle hx).2.2]
-    exact (Perm.mem_support.mp (iso_conditions hx).2.1).symm
+    exact (Perm.mem_supportFinset_iff.mp (iso_conditions hx).2.1).symm
 
 lemma triples_fixed (a b : Perm V) :
-    Disjoint ((comm a b) ^ 3).support (triples a b) := by
-  refine disjoint_right.mpr fun y hy => Perm.notMem_support.mpr ?_
+    Disjoint ((comm a b) ^ 3).supportFinset (triples a b) := by
+  refine disjoint_right.mpr fun y hy => Perm.notMem_supportFinset_iff.mpr ?_
   rw [pow_succ, pow_two, Perm.mul_apply, Perm.mul_apply]
   rcases mem_union.mp hy with h | h
   · rcases mem_union.mp h with h | h
@@ -556,36 +557,39 @@ lemma triples_fixed (a b : Perm V) :
     rw [h₃, h₁, h₂]
 
 theorem cube_bound (a b : Perm V) :
-    ((comm a b) ^ 3).support.card + (hits a b.support).card + (hits b a.support).card +
-      3 * (iso a b).card ≤ 3 * (a.support ∩ b.support).card := by
-  have h := card_le_card (union_subset (Perm.support_pow_le (comm a b) 3) (triples_move a b))
+    ((comm a b) ^ 3).supportFinset.card + (hits a b.supportFinset).card +
+      (hits b a.supportFinset).card +
+      3 * (iso a b).card ≤ 3 * (a.supportFinset ∩ b.supportFinset).card := by
+  have h := card_le_card
+    (union_subset (Perm.supportFinset_pow_subset (comm a b) 3) (triples_move a b))
   rw [card_union_of_disjoint (triples_fixed a b), triples_card] at h
   have hb := cover_bound a b
   dsimp only at hb
   omega
 
-theorem single_cycle (a b : Perm V) (h : (a.support ∩ b.support).card = 1) :
+theorem single_cycle (a b : Perm V) (h : (a.supportFinset ∩ b.supportFinset).card = 1) :
     (comm a b).IsThreeCycle := by
   obtain ⟨x, hx⟩ := card_eq_one.mp h
-  have hi : x ∈ a.support ∩ b.support := by rw [hx]; simp
+  have hi : x ∈ a.supportFinset ∩ b.supportFinset := by rw [hx]; simp
   obtain ⟨ha, hb⟩ := mem_inter.mp hi
-  have only (y : V) (hya : y ∈ a.support) (hyb : y ∈ b.support) : y = x :=
-    mem_singleton.mp (hx ▸ (show y ∈ a.support ∩ b.support from mem_inter.mpr ⟨hya, hyb⟩))
+  have only (y : V) (hya : y ∈ a.supportFinset) (hyb : y ∈ b.supportFinset) : y = x :=
+    mem_singleton.mp
+      (hx ▸ (show y ∈ a.supportFinset ∩ b.supportFinset from mem_inter.mpr ⟨hya, hyb⟩))
   have hix : x ∈ iso a b := by
     refine mem_filter.mpr ⟨hi, disjoint_left.mpr ?_, disjoint_left.mpr ?_⟩
     · intro y hy h'
       rcases mem_insert.mp hy with rfl | hy'
-      · exact Perm.mem_support.mp ha (only _ (Perm.apply_mem_support.mpr ha) h')
+      · exact Perm.mem_supportFinset_iff.mp ha (only _ (Perm.apply_mem_supportFinset.mpr ha) h')
       · obtain rfl := mem_singleton.mp hy'
-        have h₀ : x ∈ a⁻¹.support := by rwa [Perm.support_inv]
-        exact Perm.mem_support.mp h₀ (only _ (inv_mem ha) h')
+        have h₀ : x ∈ a⁻¹.supportFinset := by rwa [Perm.supportFinset_inv]
+        exact Perm.mem_supportFinset_iff.mp h₀ (only _ (inv_mem ha) h')
     · intro y hy h'
       rcases mem_insert.mp hy with rfl | hy'
-      · exact Perm.mem_support.mp hb (only _ h' (Perm.apply_mem_support.mpr hb))
+      · exact Perm.mem_supportFinset_iff.mp hb (only _ h' (Perm.apply_mem_supportFinset.mpr hb))
       · obtain rfl := mem_singleton.mp hy'
-        have h₀ : x ∈ b⁻¹.support := by rwa [Perm.support_inv]
-        exact Perm.mem_support.mp h₀ (only _ h' (inv_mem hb))
-  apply card_support_eq_three_iff.mp
+        have h₀ : x ∈ b⁻¹.supportFinset := by rwa [Perm.supportFinset_inv]
+        exact Perm.mem_supportFinset_iff.mp h₀ (only _ h' (inv_mem hb))
+  apply card_supportFinset_eq_three_iff.mp
   have ht := card_le_card (triples_move a b)
   rw [triples_card] at ht
   have hp := card_pos.mpr (show (iso a b).Nonempty from ⟨x, hix⟩)
@@ -689,29 +693,29 @@ lemma pin_pairs {u v p q : V} (hau : a u = x) (hax : a x = u)
   have hby := conj_image hx hax hu
   exact flip_cube huv (comm_image hbu hax hbx hay) (comm_image hbv hay hby hax)
 
-lemma outside_ne [Fintype V] {u x : V} (hu : u ∉ a.support)
-    (hx : x ∈ a.support) : u ≠ x := by
+lemma outside_ne [Fintype V] {u x : V} (hu : u ∉ a.supportFinset)
+    (hx : x ∈ a.supportFinset) : u ≠ x := by
   intro he
   exact hu (he.symm ▸ hx)
 
-theorem pin_nontrivial [Fintype V] (a : Perm V) (hm : 4 < a.support.card)
-    (hn : 100 * a.support.card ≤ 51 * Fintype.card V) :
+theorem pin_nontrivial [Fintype V] (a : Perm V) (hm : 4 < a.supportFinset.card)
+    (hn : 100 * a.supportFinset.card ≤ 51 * Fintype.card V) :
     ∃ (A : Finset V) (g : Perm V), A.card ≤ 4 ∧
       ∀ h : Perm V, (∀ x ∈ A, h x = g x) → (comm a (h * a * h⁻¹)) ^ 3 ≠ 1 := by
-  have hc : 1 < (univ \ a.support).card := by
+  have hc : 1 < (univ \ a.supportFinset).card := by
     rw [card_sdiff_of_subset (subset_univ _), card_univ]
     omega
   obtain ⟨p, hp, q, hq, hpq⟩ := one_lt_card.mp hc
   have hp' := (mem_sdiff.mp hp).2
   have hq' := (mem_sdiff.mp hq).2
-  have hap := Perm.notMem_support.mp hp'
-  have haq := Perm.notMem_support.mp hq'
+  have hap := Perm.notMem_supportFinset_iff.mp hp'
+  have haq := Perm.notMem_supportFinset_iff.mp hq'
   by_cases hinv : ∀ z, a (a z) = z
-  · obtain ⟨u, hu⟩ := card_pos.mp (show 0 < a.support.card by omega)
-    have hx := Perm.apply_mem_support.mpr hu
-    have hex : 0 < (a.support \ {u, a u}).card := by
+  · obtain ⟨u, hu⟩ := card_pos.mp (show 0 < a.supportFinset.card by omega)
+    have hx := Perm.apply_mem_supportFinset.mpr hu
+    have hex : 0 < (a.supportFinset \ {u, a u}).card := by
       rw [card_sdiff]
-      have ht : (({u, a u} : Finset V) ∩ a.support).card ≤ ({u, a u} : Finset V).card :=
+      have ht : (({u, a u} : Finset V) ∩ a.supportFinset).card ≤ ({u, a u} : Finset V).card :=
         card_le_card inter_subset_left
       have hz := card_insert_le u ({a u} : Finset V)
       rw [card_singleton] at hz
@@ -724,17 +728,17 @@ theorem pin_nontrivial [Fintype V] (a : Perm V) (hm : 4 < a.support.card)
       intro h
       exact hxy ((congrArg a h).trans (hinv y))
     exact pin_pairs (a:=a) (x:=a u) (v:=a y) rfl (hinv u) rfl hap haq
-      (Perm.mem_support.mp hu).symm huy huv hxy
-      (fun h => huy (a.injective h)) (Perm.mem_support.mp hy').symm
+      (Perm.mem_supportFinset_iff.mp hu).symm huy huv hxy
+      (fun h => huy (a.injective h)) (Perm.mem_supportFinset_iff.mp hy').symm
       (outside_ne hp' hu) (outside_ne hp' hx) (outside_ne hp' hy')
       (outside_ne hq' hu) (outside_ne hq' hx) (outside_ne hq' hy') hpq.symm
   · push Not at hinv
     obtain ⟨z, hz⟩ := hinv
     have hxz : a z ≠ z := fun e => hz (by rw [e, e])
     have hxy : a z ≠ a (a z) := fun e => hxz (a.injective e).symm
-    have hx := Perm.mem_support.mpr hxy.symm
+    have hx := Perm.mem_supportFinset_iff.mpr hxy.symm
     exact pin_long (a:=a) (p:=z) (y:=a (a z)) rfl rfl hap hxz hz hxy (outside_ne hp' hx).symm
-      (outside_ne hp' (Perm.apply_mem_support.mpr hx)).symm
+      (outside_ne hp' (Perm.apply_mem_supportFinset.mpr hx)).symm
 
 end Three
 
@@ -754,8 +758,8 @@ open Finset Equiv WordBall
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 theorem mem_conj (a h : Perm V) (x : V) :
-    x ∈ (h * a * h⁻¹).support ↔ h⁻¹ x ∈ a.support := by
-  rw [Perm.mem_support, Perm.mem_support, Perm.mul_apply, Perm.mul_apply]
+    x ∈ (h * a * h⁻¹).supportFinset ↔ h⁻¹ x ∈ a.supportFinset := by
+  rw [Perm.mem_supportFinset_iff, Perm.mem_supportFinset_iff, Perm.mul_apply, Perm.mul_apply]
   have he : h (a (h⁻¹ x)) = x ↔ a (h⁻¹ x) = h⁻¹ x := by
     constructor
     · intro e
@@ -766,10 +770,11 @@ theorem mem_conj (a h : Perm V) (x : V) :
   exact not_congr he
 
 theorem hits_conj (a h : Perm V) :
-    (hits (h * a * h⁻¹) a.support).card =
-      (a.support.filter (fun x => h x ∈ a.support ∧ h (a x) ∈ a.support)).card := by
-  let U := a.support.filter (fun x => h x ∈ a.support ∧ h (a x) ∈ a.support)
-  have he : hits (h * a * h⁻¹) a.support = U.image h := by
+    (hits (h * a * h⁻¹) a.supportFinset).card =
+      (a.supportFinset.filter
+        (fun x => h x ∈ a.supportFinset ∧ h (a x) ∈ a.supportFinset)).card := by
+  let U := a.supportFinset.filter (fun x => h x ∈ a.supportFinset ∧ h (a x) ∈ a.supportFinset)
+  have he : hits (h * a * h⁻¹) a.supportFinset = U.image h := by
     ext x
     obtain ⟨z, rfl⟩ := h.surjective x
     rw [h.injective.mem_finset_image]
@@ -779,9 +784,9 @@ theorem hits_conj (a h : Perm V) :
   rw [he, card_image_of_injective _ h.injective]
 
 theorem iso_of (a h : Perm V) (x z : V)
-    (hx : x ∈ a.support) (hz : z ∈ a.support) (he : h⁻¹ x = z)
-    (h₁ : ∀ y ∈ near a x, h⁻¹ y ∉ a.support)
-    (h₂ : ∀ y ∈ near a z, h y ∉ a.support) : x ∈ iso a (h * a * h⁻¹) := by
+    (hx : x ∈ a.supportFinset) (hz : z ∈ a.supportFinset) (he : h⁻¹ x = z)
+    (h₁ : ∀ y ∈ near a x, h⁻¹ y ∉ a.supportFinset)
+    (h₂ : ∀ y ∈ near a z, h y ∉ a.supportFinset) : x ∈ iso a (h * a * h⁻¹) := by
   refine mem_filter.mpr ⟨mem_inter.mpr ⟨hx, (mem_conj a h x).mpr (he.symm ▸ hz)⟩,
     disjoint_left.mpr ?_, disjoint_left.mpr ?_⟩
   · intro y hy hy'
@@ -1374,28 +1379,29 @@ lemma pair_size (x y : V) : ({x, y} : Finset V).card ≤ 2 :=
 
 theorem avg_inter (hp : Good p) (hn : 100000000 ≤ Fintype.card V)
     (hk : A.card ≤ 4) (g a : Perm V) :
-    avg p (cell true A g) (fun h => (a.support ∩ (h * a * h⁻¹).support).card) ≤
-      (4 + (a.support.card : ℝ) * ((a.support.card : ℝ) * ((101 / 100 : ℝ) / Fintype.card V))) *
+    avg p (cell true A g) (fun h => (a.supportFinset ∩ (h * a * h⁻¹).supportFinset).card) ≤
+      (4 + (a.supportFinset.card : ℝ) *
+        ((a.supportFinset.card : ℝ) * ((101 / 100 : ℝ) / Fintype.card V))) *
       mass p (cell true A g) := by
-  have he := avg_high p (cell true A g) (fun h => a.support ∩ (h * a * h⁻¹).support)
-    a.support (fun _ => inter_subset_left) 4
-    ((a.support.card : ℝ) * ((101 / 100 : ℝ) / Fintype.card V)) (by positivity)
+  have he := avg_high p (cell true A g) (fun h => a.supportFinset ∩ (h * a * h⁻¹).supportFinset)
+    a.supportFinset (fun _ => inter_subset_left) 4
+    ((a.supportFinset.card : ℝ) * ((101 / 100 : ℝ) / Fintype.card V)) (by positivity)
   push_cast at he
   apply he
   refine ⟨A, hk,?_⟩
   intro x _ hx
-  exact upper_event hp hn (by omega) hx true g a.support _
+  exact upper_event hp hn (by omega) hx true g a.supportFinset _
     (fun h _ he' => (mem_conj a h x).mp (mem_inter.mp he').2)
 
 theorem avg_pair (hp : Good p) (hn : 100000000 ≤ Fintype.card V)
     (hk : A.card ≤ 4) (d : Bool) (g a : Perm V) (F : Perm V → Finset V)
     (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1)
-    (hq : q ≤ ((a.support.card : ℝ) - 20) * ((999 / 1000 : ℝ) / Fintype.card V))
-    (hF : ∀ h x, x ∈ a.support → turn d h x ∈ a.support →
-      turn d h (a x) ∈ a.support → x ∈ F h) :
-    ((a.support.card : ℝ)-8) * q ^ 2 * mass p (cell d A g) ≤
+    (hq : q ≤ ((a.supportFinset.card : ℝ) - 20) * ((999 / 1000 : ℝ) / Fintype.card V))
+    (hF : ∀ h x, x ∈ a.supportFinset → turn d h x ∈ a.supportFinset →
+      turn d h (a x) ∈ a.supportFinset → x ∈ F h) :
+    ((a.supportFinset.card : ℝ)-8) * q ^ 2 * mass p (cell d A g) ≤
       avg p (cell d A g) (fun h => (F h).card) := by
-  have he := avg_low p (cell d A g) F a.support 8 (q ^ 2) (by positivity)
+  have he := avg_low p (cell d A g) F a.supportFinset 8 (q ^ 2) (by positivity)
   push_cast at he
   apply he
   refine ⟨A ∪ A.image ⇑(a⁻¹), (card_union_le _ _).trans ?_,?_⟩
@@ -1408,7 +1414,7 @@ theorem avg_pair (hp : Good p) (hn : 100000000 ≤ Fintype.card V)
     · exact mem_union_left _ hz'
     · rw [mem_singleton.mp heq] at hz'
       exact mem_union_right _ (mem_image.mpr ⟨_, hz', a.symm_apply_apply x⟩)
-  have hq' : q ≤ ((a.support.card : ℝ)-9) * ((999 / 1000 : ℝ) / Fintype.card V) :=
+  have hq' : q ≤ ((a.supportFinset.card : ℝ)-9) * ((999 / 1000 : ℝ) / Fintype.card V) :=
     hq.trans (mul_le_mul_of_nonneg_right (by linarith) (by positivity))
   rw [← mul_one (q ^ 2)]
   refine expose_two hp hn d _ _ hq₀ hq₁ hq' zero_le_one A _ g
@@ -1418,28 +1424,28 @@ theorem avg_pair (hp : Good p) (hn : 100000000 ≤ Fintype.card V)
   apply le_of_eq
   refine (prob_all p ?_).symm
   intro h hh
-  have hh' (z : V) (hz : z ∈ ({x, a x} : Finset V)) : turn d h z ∈ a.support := by
+  have hh' (z : V) (hz : z ∈ ({x, a x} : Finset V)) : turn d h z ∈ a.supportFinset := by
     rw [mem_cell.mp hh z (mem_union_right _ hz)]
     exact ht z hz
   exact hF h x hx (hh' _ (by simp)) (hh' _ (by simp))
 
 theorem avg_hits (hp : Good p) (hn : 100000000 ≤ Fintype.card V)
     (hk : A.card ≤ 4) (g a : Perm V) (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1)
-    (hq : q ≤ ((a.support.card : ℝ) - 20) * ((999 / 1000 : ℝ) / Fintype.card V)) :
+    (hq : q ≤ ((a.supportFinset.card : ℝ) - 20) * ((999 / 1000 : ℝ) / Fintype.card V)) :
     let U := cell false A g
-    let B := ((a.support.card : ℝ)-8) * q ^ 2 * mass p U
-    B ≤ avg p U (fun h => (hits a (h * a * h⁻¹).support).card) ∧
-    B ≤ avg p U (fun h => (hits (h * a * h⁻¹) a.support).card) := by
+    let B := ((a.supportFinset.card : ℝ)-8) * q ^ 2 * mass p U
+    B ≤ avg p U (fun h => (hits a (h * a * h⁻¹).supportFinset).card) ∧
+    B ≤ avg p U (fun h => (hits (h * a * h⁻¹) a.supportFinset).card) := by
   dsimp only
   constructor
   · rw [cell_flip]
     have hh : (A.image g).card ≤ 4 := card_image_le.trans hk
-    exact avg_pair hp hn hh true g⁻¹ a (fun h => hits a (h * a * h⁻¹).support) hq₀ hq₁ hq
+    exact avg_pair hp hn hh true g⁻¹ a (fun h => hits a (h * a * h⁻¹).supportFinset) hq₀ hq₁ hq
       (fun h x hx h₁ h₂ => mem_filter.mpr ⟨hx, (mem_conj a h x).mpr h₁,
         (mem_conj a h (a x)).mpr h₂⟩)
   · simp only [hits_conj]
     exact avg_pair hp hn hk false g a
-      (fun h => a.support.filter fun x => h x ∈ a.support ∧ h (a x) ∈ a.support)
+      (fun h => a.supportFinset.filter fun x => h x ∈ a.supportFinset ∧ h (a x) ∈ a.supportFinset)
       hq₀ hq₁ hq (fun _ _ hx h₁ h₂ => mem_filter.mpr ⟨hx, h₁, h₂⟩)
 
 end
@@ -1479,9 +1485,9 @@ theorem away (h : x ∉ fringe a A) : x ∉ A ∧ Disjoint (near a x) A := by
   · rw [mem_singleton.mp hy] at hy'
     exact mem_union_left _ (mem_union_right _ (mem_image.mpr ⟨_, hy', a.apply_symm_apply x⟩))
 
-lemma neighbours (hx : x ∈ a.support) :
-    x ∉ near a x ∧ near a x ⊆ a.support := by
-  have h := Perm.mem_support.mp hx
+lemma neighbours (hx : x ∈ a.supportFinset) :
+    x ∉ near a x ∧ near a x ⊆ a.supportFinset := by
+  have h := Perm.mem_supportFinset_iff.mp hx
   constructor
   · intro hx'
     rcases mem_insert.mp hx' with he | he
@@ -1489,8 +1495,8 @@ lemma neighbours (hx : x ∈ a.support) :
     · exact h ((congrArg a (mem_singleton.mp he)).trans (a.apply_symm_apply _))
   · intro z hz
     rcases mem_insert.mp hz with rfl | hz
-    · exact Perm.apply_mem_support.mpr hx
-    · rw [mem_singleton.mp hz,← Perm.apply_mem_support (f:=a),
+    · exact Perm.apply_mem_supportFinset.mpr hx
+    · rw [mem_singleton.mp hz,← Perm.apply_mem_supportFinset (f:=a),
         show a (a⁻¹ x) = x from a.apply_symm_apply x]
       exact hx
 
@@ -1505,11 +1511,11 @@ lemma cell_back (B : Finset V) (t : Perm V) :
 /-- After the preimages have been chosen, reverse the prescriptions
 and expose the images of the neighbours of z. -/
 lemma last_exposure (hp : Good p) (hn : 100000000 ≤ Fintype.card V)
-    (hx : x ∈ a.support) (hz : z ∈ a.support)
+    (hx : x ∈ a.supportFinset) (hz : z ∈ a.supportFinset)
     (hf₀ : 0 ≤ f) (hf₁ : f ≤ 1)
-    (hf : f ≤ (((univ \ a.support).card : ℝ) - 9) * ((999 / 1000 : ℝ) / Fintype.card V))
+    (hf : f ≤ (((univ \ a.supportFinset).card : ℝ) - 9) * ((999 / 1000 : ℝ) / Fintype.card V))
     (hk : B.card ≤ 7) (hxb : x ∈ B) (ht : t x = z)
-    (hb : near a x ⊆ B) (hfix : ∀ y ∈ near a x, t y ∉ a.support)
+    (hb : near a x ⊆ B) (hfix : ∀ y ∈ near a x, t y ∉ a.supportFinset)
     (hd : Disjoint (near a z) (B.image t)) :
     f ^ 2 * mass p (cell true B t) ≤
       prob p (cell true B t) (fun h => x ∈ iso a (h * a * h⁻¹)) := by
@@ -1527,18 +1533,18 @@ lemma last_exposure (hp : Good p) (hn : 100000000 ≤ Fintype.card V)
     exact (mem_cell.mp hh y (mem_union_left _ hy)).trans (hu y hy)
   refine iso_of a h x z hx hz ((mem_cell.mp hh' x hxb).trans ht) ?_ ?_
   · intro y hy
-    change turn true h y ∉ a.support
+    change turn true h y ∉ a.supportFinset
     rw [mem_cell.mp hh' y (hb hy)]
     exact hfix y hy
   · intro y hy
-    change turn false h y ∉ a.support
+    change turn false h y ∉ a.supportFinset
     rw [mem_cell.mp hh y (mem_union_right _ hy)]
     exact (mem_sdiff.mp (he y hy)).2
 
 lemma middle_exposure (hp : Good p) (hn : 100000000 ≤ Fintype.card V)
-    (hx : x ∈ a.support) (hz : z ∈ a.support)
+    (hx : x ∈ a.supportFinset) (hz : z ∈ a.supportFinset)
     (hf₀ : 0 ≤ f) (hf₁ : f ≤ 1)
-    (hf : f ≤ (((univ \ a.support).card : ℝ) - 9) * ((999 / 1000 : ℝ) / Fintype.card V))
+    (hf : f ≤ (((univ \ a.supportFinset).card : ℝ) - 9) * ((999 / 1000 : ℝ) / Fintype.card V))
     (hk : A.card ≤ 4) (ht : t x = z)
     (hd : Disjoint (near a x) A) (hd' : Disjoint (near a z) (A.image t)) :
     f ^ 2 * f ^ 2 * mass p (cell true (insert x A) t) ≤
@@ -1584,33 +1590,34 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {p : Prob V}
 
 theorem avg_isolated (hp : Good p) (hn : 100000000 ≤ Fintype.card V)
     (hk : A.card ≤ 4) (g a : Perm V) (hq₀ : 0 ≤ q)
-    (hq : q ≤ ((a.support.card : ℝ) - 20) * ((999 / 1000 : ℝ) / Fintype.card V))
+    (hq : q ≤ ((a.supportFinset.card : ℝ) - 20) * ((999 / 1000 : ℝ) / Fintype.card V))
     (hf₀ : 0 ≤ f) (hf₁ : f ≤ 1)
-    (hf : f ≤ ((Fintype.card V : ℝ) - a.support.card - 10) * ((999 / 1000 : ℝ) / Fintype.card V)) :
-    ((a.support.card : ℝ)-12) * (q * (f ^ 2 * f ^ 2)) * mass p (cell true A g) ≤
+    (hf : f ≤ ((Fintype.card V : ℝ) - a.supportFinset.card - 10) *
+      ((999 / 1000 : ℝ) / Fintype.card V)) :
+    ((a.supportFinset.card : ℝ)-12) * (q * (f ^ 2 * f ^ 2)) * mass p (cell true A g) ≤
       avg p (cell true A g) (fun h => (iso a (h * a * h⁻¹)).card) := by
-  have hf' : f ≤ (((univ \ a.support).card : ℝ)-9) * ((999 / 1000 : ℝ) / Fintype.card V) := by
+  have hf' : f ≤ (((univ \ a.supportFinset).card : ℝ)-9) * ((999 / 1000 : ℝ) / Fintype.card V) := by
     rw [card_sdiff_of_subset (subset_univ _), card_univ, Nat.cast_sub (card_le_univ _)]
     exact hf.trans (mul_le_mul_of_nonneg_right (by linarith) (by positivity))
   have he := avg_low p (cell true A g) (fun h => iso a (h * a * h⁻¹))
-    a.support 12 (q * (f ^ 2 * f ^ 2)) (by positivity)
+    a.supportFinset 12 (q * (f ^ 2 * f ^ 2)) (by positivity)
   push_cast at he
   apply he
   refine ⟨fringe a A, fringe_size a hk,?_⟩
   intro x hx hex
   obtain ⟨hxa, hd⟩ := away hex
   let E := fringe a (A.image g)
-  let F := a.support \ E
+  let F := a.supportFinset \ E
   have hE : E.card ≤ 12 := fringe_size a (card_image_le.trans hk)
-  have h1 : a.support.card ≤ F.card + E.card := by
-    have h := card_sdiff_add_card_inter a.support E
-    have hu := card_le_card (show a.support ∩ E ⊆ E from inter_subset_right)
+  have h1 : a.supportFinset.card ≤ F.card + E.card := by
+    have h := card_sdiff_add_card_inter a.supportFinset E
+    have hu := card_le_card (show a.supportFinset ∩ E ⊆ E from inter_subset_right)
     unfold F
     omega
   have h2 := left_after F A g
   have hav : q ≤ ((F \ A.image g).card : ℝ) * ((999 / 1000 : ℝ) / Fintype.card V) := by
-    have hc : (a.support.card : ℝ) ≤ (F \ A.image g).card + 20 := by
-      exact_mod_cast (show a.support.card ≤ (F \ A.image g).card + 20 by omega)
+    have hc : (a.supportFinset.card : ℝ) ≤ (F \ A.image g).card + 20 := by
+      exact_mod_cast (show a.supportFinset.card ≤ (F \ A.image g).card + 20 by omega)
     exact hq.trans (mul_le_mul_of_nonneg_right (by linarith only [hc]) (by positivity))
   refine expose hp hn (by omega) hxa true g F _ hav (by positivity) ?_
   intro z hz _ t ht he'
@@ -1699,11 +1706,11 @@ open Finset Equiv Law
 variable {V : Type*} [Fintype V] [DecidableEq V] {p : Prob V} {A : Finset V}
 
 theorem avg_cube_bound (p : Prob V) (U : Finset (Perm V)) (a : Perm V) :
-    avg p U (fun h => ((comm a (h * a * h⁻¹)) ^ 3).support.card) +
-      avg p U (fun h => (hits a (h * a * h⁻¹).support).card) +
-      avg p U (fun h => (hits (h * a * h⁻¹) a.support).card) +
+    avg p U (fun h => ((comm a (h * a * h⁻¹)) ^ 3).supportFinset.card) +
+      avg p U (fun h => (hits a (h * a * h⁻¹).supportFinset).card) +
+      avg p U (fun h => (hits (h * a * h⁻¹) a.supportFinset).card) +
       3 * avg p U (fun h => (iso a (h * a * h⁻¹)).card) ≤
-      3 * avg p U (fun h => (a.support ∩ (h * a * h⁻¹).support).card) := by
+      3 * avg p U (fun h => (a.supportFinset ∩ (h * a * h⁻¹).supportFinset).card) := by
   unfold avg
   rw [mul_sum, mul_sum,← sum_add_distrib,← sum_add_distrib,← sum_add_distrib]
   refine sum_le_sum fun h _ => ?_
@@ -1713,9 +1720,9 @@ theorem avg_cube_bound (p : Prob V) (U : Finset (Perm V)) (a : Perm V) :
 
 theorem mean_cube (hp : Good p) (hn : 10 ^ 16 ≤ Fintype.card V)
     (hk : A.card ≤ 4) (g a : Perm V)
-    (hm : 1000000 < a.support.card) (hc : 100 * a.support.card ≤ 51 * Fintype.card V) :
-    avg p (cell false A g) (fun h => ((comm a (h * a * h⁻¹)) ^ 3).support.card) ≤
-      (98 / 100 : ℝ) * a.support.card * mass p (cell false A g) := by
+    (hm : 1000000 < a.supportFinset.card) (hc : 100 * a.supportFinset.card ≤ 51 * Fintype.card V) :
+    avg p (cell false A g) (fun h => ((comm a (h * a * h⁻¹)) ^ 3).supportFinset.card) ≤
+      (98 / 100 : ℝ) * a.supportFinset.card * mass p (cell false A g) := by
   have hn' : 100000000 ≤ Fintype.card V := by omega
   obtain ⟨⟨hq₀, hq₁⟩, hq, hf, hnum⟩ := rates _ _ hn hm hc
   have hk' : (A.image g).card ≤ 4 := card_image_le.trans hk
@@ -1770,11 +1777,12 @@ lemma avoid_rest (p : Prob V) (hp : Good p) (hn : 10 ^ 16 ≤ Fintype.card V)
   exact (card_pos.mpr ⟨y, mem_filter.mpr ⟨hy, hne, hy'⟩⟩ : 0 < (F h).card).ne' hz
 
 theorem last_cycle (hs : ∀ g ∈ S, g⁻¹ ∈ S) (h9 : Nine S) (hn : 10 ^ 16 ≤ Fintype.card V)
-    (W : ℕ) (a : Perm V) (ha : a ∈ ball S W) (hne : a ≠ 1) (hm : a.support.card ≤ 1000000) :
+    (W : ℕ) (a : Perm V) (ha : a ∈ ball S W) (hne : a ≠ 1) (hm : a.supportFinset.card ≤ 1000000) :
     ∃ b ∈ ball S (12 * (W + (Fintype.card V) ^ 60)), b.IsThreeCycle := by
-  obtain ⟨x, hx⟩ := card_pos.mp (lt_trans Nat.zero_lt_one (Perm.one_lt_card_support_of_ne_one hne))
+  obtain ⟨x, hx⟩ :=
+    card_pos.mp (lt_trans Nat.zero_lt_one (Perm.one_lt_card_supportFinset_of_ne_one hne))
   obtain ⟨p, hsupp, hp⟩ := mix_nine hs h9 (by omega)
-  obtain ⟨h, hw, hx', havoid⟩ := avoid_rest p hp hn a.support hm x
+  obtain ⟨h, hw, hx', havoid⟩ := avoid_rest p hp hn a.supportFinset hm x
   refine ⟨_, (word_cost hs ha (hsupp h hw)).1, single_cycle _ _ (card_eq_one.mpr ⟨x,?_⟩)⟩
   ext z
   rw [mem_singleton, mem_inter, mem_conj]
@@ -1809,19 +1817,19 @@ lemma transfer_cycle (hs : ∀ g ∈ S, g⁻¹ ∈ S) (h9 : Nine S) (hn : 9 ≤ 
     g ∈ ball S (W + 2 * (Fintype.card V) ^ 3) := by
   have hc : IsConj a g := isConj_iff_cycleType_eq.mpr (h3.cycleType.trans hg.cycleType.symm)
   obtain ⟨π, rfl⟩ := isConj_iff.mp hc
-  let e := (Fintype.equivFinOfCardEq (α:= ↥a.support)
-    (by rw [Fintype.card_coe, h3.card_support] : Fintype.card ↥a.support = 3)).symm
+  let e := (Fintype.equivFinOfCardEq (α:= ↥a.supportFinset)
+    (by rw [Fintype.card_coe, h3.card_supportFinset] : Fintype.card ↥a.supportFinset = 3)).symm
   let x : Tuple V 3 := e.toEmbedding.trans (Function.Embedding.subtype _)
   obtain ⟨b, hb, hbx⟩ := nine_reach hs hn h9 (by decide : 3 ≤ 9) x (onTuple 3 π x)
   have hdis : a.Disjoint (π⁻¹ * b) := by
-    apply disjoint_iff_disjoint_support.mpr
+    apply disjoint_iff_disjoint_supportFinset.mpr
     apply Finset.disjoint_left.mpr
     intro y hy h
     obtain ⟨i, hi⟩ := e.surjective ⟨y, hy⟩
     have he : b (x i) = π (x i) := DFunLike.congr_fun hbx i
     have hx : x i = y := congrArg Subtype.val hi
     rw [hx] at he
-    exact (mem_support.mp h) (by simp [he])
+    exact (mem_supportFinset_iff.mp h) (by simp [he])
   have ht : b * a * b⁻¹ = π * a * π⁻¹ := by
     have he := congrArg (fun f : Perm V => π * f * b⁻¹) hdis.commute.eq
     simpa only [mul_assoc, inv_mul_cancel, mul_inv_cancel, mul_one, mul_inv_cancel_left]
@@ -1852,15 +1860,15 @@ lemma pair_swaps (hc : ∀ g : Perm V, g.IsThreeCycle → g ∈ ball S W)
 
 /-- Removing the two transpositions also pays for the two three-cycles. -/
 lemma even_ball (hc : ∀ g : Perm V, g.IsThreeCycle → g ∈ ball S W)
-    (g : Perm V) (he : g ∈ alternatingGroup V) : g ∈ ball S (g.support.card * W) := by
+    (g : Perm V) (he : g ∈ alternatingGroup V) : g ∈ ball S (g.supportFinset.card * W) := by
   by_cases ho : g = 1
   · subst g
     exact WordBall.one_mem _ _
   obtain ⟨x, hx⟩ := Finset.card_pos.mp (lt_trans Nat.zero_lt_one
-    (one_lt_card_support_of_ne_one ho))
-  have hnx : x ≠ g x := (mem_support.mp hx).symm
+    (one_lt_card_supportFinset_of_ne_one ho))
+  have hnx : x ≠ g x := (mem_supportFinset_iff.mp hx).symm
   let b := swap x (g x) * g
-  have hb : b.support.card < g.support.card := card_support_swap_mul hnx.symm
+  have hb : b.supportFinset.card < g.supportFinset.card := card_supportFinset_swap_mul hnx.symm
   have hob : b ≠ 1 := by
     intro h
     have hs := congrArg sign h
@@ -1868,10 +1876,10 @@ lemma even_ball (hc : ∀ g : Perm V, g.IsThreeCycle → g ∈ ball S W)
       mem_alternatingGroup.mp he, map_one, mul_one] at hs
     exact (by decide : (-1 : ℤˣ) ≠ 1) hs
   obtain ⟨y, hy⟩ := Finset.card_pos.mp (lt_trans Nat.zero_lt_one
-    (one_lt_card_support_of_ne_one hob))
-  have hny : y ≠ b y := (mem_support.mp hy).symm
+    (one_lt_card_supportFinset_of_ne_one hob))
+  have hny : y ≠ b y := (mem_supportFinset_iff.mp hy).symm
   let c := swap y (b y) * b
-  have hcs : c.support.card < b.support.card := card_support_swap_mul hny.symm
+  have hcs : c.supportFinset.card < b.supportFinset.card := card_supportFinset_swap_mul hny.symm
   have hce : c ∈ alternatingGroup V := by
     change swap y (b y) * (swap x (g x) * g) ∈ alternatingGroup V
     rw [← mul_assoc]
@@ -1882,9 +1890,9 @@ lemma even_ball (hc : ∀ g : Perm V, g.IsThreeCycle → g ∈ ball S W)
   rw [show swap x (g x) * swap y (b y) * c = g by
     dsimp only [c, b]; simp [mul_assoc]] at hp
   apply ball_mono _ hp
-  have hl : 2 + c.support.card ≤ g.support.card := by omega
+  have hl : 2 + c.supportFinset.card ≤ g.supportFinset.card := by omega
   simpa only [Nat.add_mul, two_mul] using Nat.mul_le_mul_right W hl
-termination_by g.support.card
+termination_by g.supportFinset.card
 decreasing_by exact hcs.trans hb
 
 theorem cover_from_cycle (hs : ∀ g ∈ S, g⁻¹ ∈ S)
@@ -1894,7 +1902,7 @@ theorem cover_from_cycle (hs : ∀ g ∈ S, g⁻¹ ∈ S)
       := by
   intro g hg
   have hgc := even_ball (transfer_cycle hs h9 hn a ha h3) g hg
-  refine ball_mono (Nat.mul_le_mul_right _ ((card_le_univ g.support).trans ?_)) hgc
+  refine ball_mono (Nat.mul_le_mul_right _ ((card_le_univ g.supportFinset).trans ?_)) hgc
   rw [sq]
   exact Nat.le_mul_of_pos_right _ (by omega)
 
@@ -1952,34 +1960,34 @@ lemma final_cost (n W m : ℕ) (hn : 10 ^ 16 ≤ n) (hw : 1 ≤ W) (hm : m ≤ n
 theorem iterate_support (hs : ∀ g ∈ S, g⁻¹ ∈ S) (h9 : Nine S)
     (hn : 10 ^ 16 ≤ Fintype.card V)
     (step : ∀ (W : ℕ) (a : Perm V), a ∈ ball S W →
-      1000000 < a.support.card → 100 * a.support.card ≤ 51 * Fintype.card V →
+      1000000 < a.supportFinset.card → 100 * a.supportFinset.card ≤ 51 * Fintype.card V →
       ∃ b ∈ ball S (12 * (W + (Fintype.card V) ^ 60)), b ≠ 1 ∧
-        100 * b.support.card ≤ 98 * a.support.card)
-    (last : ∀ (W : ℕ) (a : Perm V), a ∈ ball S W → a ≠ 1 → a.support.card ≤ 1000000 →
+        100 * b.supportFinset.card ≤ 98 * a.supportFinset.card)
+    (last : ∀ (W : ℕ) (a : Perm V), a ∈ ball S W → a ≠ 1 → a.supportFinset.card ≤ 1000000 →
       ∃ b ∈ ball S (12 * (W + (Fintype.card V) ^ 60)), b.IsThreeCycle)
     (W : ℕ) (hw : 1 ≤ W) (a : Perm V) (ha : a ∈ ball S W)
-    (hne : a ≠ 1) (hc : 100 * a.support.card ≤ 51 * Fintype.card V) :
+    (hne : a ≠ 1) (hc : 100 * a.supportFinset.card ≤ 51 * Fintype.card V) :
     ∀ g ∈ alternatingGroup V, g ∈ ball S (W * (Fintype.card V) ^ 400) := by
   let n := Fintype.card V
   have reduce (m : ℕ) (R : ℕ) (b : Perm V) (hb : b ∈ ball S R)
-      (he : b ≠ 1) (hl : b.support.card = m) (hu : 100 * m ≤ 51 * n) :
+      (he : b ≠ 1) (hl : b.supportFinset.card = m) (hu : 100 * m ≤ 51 * n) :
       ∃ t ∈ ball S (12 * (R + n ^ 60) * m ^ 256), t.IsThreeCycle := by
     induction m using Nat.strong_induction_on generalizing R b
     rename_i m ih
     by_cases hsmall : m ≤ 1000000
     · obtain ⟨t, ht, ht3⟩ := last R b hb he (hl.le.trans hsmall)
       have hm : 1 ≤ m := by
-        have h := Perm.one_lt_card_support_of_ne_one he
+        have h := Perm.one_lt_card_supportFinset_of_ne_one he
         omega
       exact ⟨t, ball_mono (Nat.le_mul_of_pos_right _ (one_le_pow₀ hm)) ht, ht3⟩
     · obtain ⟨u, hU, hu', hsu⟩ := step R b hb (by omega) (by rw [hl]; exact hu)
       rw [hl] at hsu
-      obtain ⟨t, ht, ht3⟩ := ih u.support.card (by omega) _ u hU hu' rfl (by omega)
+      obtain ⟨t, ht, ht3⟩ := ih u.supportFinset.card (by omega) _ u hU hu' rfl (by omega)
       exact ⟨t, ball_mono (shrink_cost R (n ^ 60) m _ hsu) ht, ht3⟩
   obtain ⟨t, ht, ht3⟩ := reduce _ W a ha hne rfl hc
   intro g hg
   have hcov := cover_from_cycle hs h9 (by omega) t ht ht3 g hg
-  exact ball_mono (final_cost (Fintype.card V) W _ hn hw (card_le_univ a.support)) hcov
+  exact ball_mono (final_cost (Fintype.card V) W _ hn hw (card_le_univ a.supportFinset)) hcov
 
 end Three
 
@@ -2004,23 +2012,23 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
 one point and at most 98 percent of the support of a. -/
 theorem shrinking_conjugator (hs : ∀ g ∈ S, g⁻¹ ∈ S)
     (h9 : Nine S) (hn : 10 ^ 16 ≤ Fintype.card V) (a : Perm V)
-    (hm : 1000000 < a.support.card) (hc : 100 * a.support.card ≤ 51 * Fintype.card V) :
+    (hm : 1000000 < a.supportFinset.card) (hc : 100 * a.supportFinset.card ≤ 51 * Fintype.card V) :
     ∃ h ∈ ball S ((Fintype.card V) ^ 60),
       (comm a (h * a * h⁻¹)) ^ 3 ≠ 1 ∧
-      100 * ((comm a (h * a * h⁻¹)) ^ 3).support.card ≤ 98 * a.support.card := by
+      100 * ((comm a (h * a * h⁻¹)) ^ 3).supportFinset.card ≤ 98 * a.supportFinset.card := by
   obtain ⟨p, hpS, hp⟩ := mix_nine hs h9 (by omega)
   obtain ⟨A, g, hA, hkeep⟩ := pin_nontrivial a (by omega) hc
   have hu := cell_pos (p:=p) hp (A:=A) (by omega) false g
   obtain ⟨h, hh, hp', hsize⟩ := avg_witness p _ _ _ hu (mean_cube hp hn hA g a hm hc)
   refine ⟨h, hpS h hp', hkeep h (mem_cell.mp hh),?_⟩
-  exact_mod_cast (show 100 * (((comm a (h * a * h⁻¹)) ^ 3).support.card : ℝ) ≤
-    98 * (a.support.card : ℝ) by linarith only [hsize])
+  exact_mod_cast (show 100 * (((comm a (h * a * h⁻¹)) ^ 3).supportFinset.card : ℝ) ≤
+    98 * (a.supportFinset.card : ℝ) by linarith only [hsize])
 
 theorem reduce_support (hs : ∀ g ∈ S, g⁻¹ ∈ S) (h9 : Nine S)
     (hn : 10 ^ 16 ≤ Fintype.card V) (W : ℕ) (a : Perm V) (ha : a ∈ ball S W)
-    (hm : 1000000 < a.support.card) (hc : 100 * a.support.card ≤ 51 * Fintype.card V) :
+    (hm : 1000000 < a.supportFinset.card) (hc : 100 * a.supportFinset.card ≤ 51 * Fintype.card V) :
     ∃ b ∈ ball S (12 * (W + (Fintype.card V) ^ 60)), b ≠ 1 ∧
-      100 * b.support.card ≤ 98 * a.support.card := by
+      100 * b.supportFinset.card ≤ 98 * a.supportFinset.card := by
   obtain ⟨h, hh, hne, hsize⟩ := shrinking_conjugator hs h9 hn a hm hc
   exact ⟨_, (word_cost hs ha hh).2, hne, hsize⟩
 
@@ -2034,7 +2042,7 @@ theorem proposition_three {V : Type u} [Fintype V] [DecidableEq V]
     {S : Finset (Perm V)} (hs : ∀ g ∈ S, g⁻¹ ∈ S) (h9 : Nine S)
     (hn : 10 ^ 16 ≤ Fintype.card V) (W : ℕ) (hw : 1 ≤ W)
     (a : Perm V) (ha : a ∈ ball S W) (hne : a ≠ 1)
-    (hc : 100 * a.support.card ≤ 51 * Fintype.card V) :
+    (hc : 100 * a.supportFinset.card ≤ 51 * Fintype.card V) :
     ∀ g ∈ alternatingGroup V, g ∈ ball S (W * (Fintype.card V) ^ 400) :=
   iterate_support hs h9 hn (reduce_support hs h9 hn) (last_cycle hs h9 hn)
     W hw a ha hne hc
@@ -2303,7 +2311,7 @@ theorem amplify_five (hs : ∀ g ∈ S, g⁻¹ ∈ S) (hL : 100000000 ≤ Real.l
       _ ≤ Real.exp (-1 / 2) ^ t :=
         pow_le_pow_left₀ (by norm_num) (le_trans (by norm_num) (Real.add_one_le_exp (-1 / 2))) _
       _ ≤ _ := by
-        rw [← Real.exp_nat_mul, Real.exp_le_exp]
+        rw [← Real.exp_natCast_mul, Real.exp_le_exp]
         linarith only [ht]
   have herr := (hu.mono hj hkn).event x {y}
   simp only [mem_singleton, card_singleton, Nat.cast_one] at herr
@@ -2723,7 +2731,7 @@ lemma rate (L : ℝ) (hL : 100000000 ≤ L) :
       apply pow_le_pow_left₀ hc
       linarith only [Real.add_one_le_exp (-(1 / (100 * L ^ 240)))]
     _ ≤ _ := by
-      rw [← Real.exp_nat_mul,← Real.exp_nat_mul, Real.exp_le_exp, Nat.cast_ofNat, mul_neg,
+      rw [← Real.exp_natCast_mul,← Real.exp_natCast_mul, Real.exp_le_exp, Nat.cast_ofNat, mul_neg,
         mul_one_div]
       linarith only [(le_div_iff₀ (by positivity : 0 < 100 * L ^ 240)).mpr h₂]
 
@@ -3061,11 +3069,11 @@ theorem logarithmic_trials {n : ℕ} (hn : 2 ≤ n) {κ : ℝ} (hk : κ ≤ 1)
   have h : (1-κ) ^ s ≤ Real.exp (-(4 * Real.log n)) := by
     refine le_trans (pow_le_pow_left₀ (sub_nonneg.mpr hk)
       (by linarith only [Real.add_one_le_exp (-κ)] : 1-κ ≤ Real.exp (-κ)) s) ?_
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     linarith only [hs]
   refine le_trans (mul_le_mul_of_nonneg_left h (sq_nonneg _)) ?_
   rw [Real.exp_neg, show (4 : ℝ) * Real.log n = (4 : ℕ) * Real.log n by norm_num,
-    Real.exp_nat_mul, Real.exp_log hp,← div_eq_mul_inv, div_le_div_iff₀ (by positivity) (by
+    Real.exp_natCast_mul, Real.exp_log hp,← div_eq_mul_inv, div_le_div_iff₀ (by positivity) (by
       norm_num)]
   nlinarith only [mul_le_mul_of_nonneg_right
     (show (2 : ℝ) ≤ (n : ℝ) ^ 2 by nlinarith only [hn']) (sq_nonneg (n : ℝ))]

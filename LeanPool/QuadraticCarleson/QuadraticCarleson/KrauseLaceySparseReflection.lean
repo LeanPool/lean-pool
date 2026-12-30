@@ -87,8 +87,8 @@ def reflectedFamily (S : Set RealInterval) : Set RealInterval := RealInterval.re
 /-- The index equivalence between a reflected interval family and the original family. -/
 def reflectedIndexEquiv (S : Set RealInterval) :
     {I : RealInterval // I ∈ reflectedFamily S} ≃ {I : RealInterval // I ∈ S} where
-  toFun I := ⟨I.1.reflect, I.2⟩
-  invFun I := ⟨I.1.reflect, by simp [reflectedFamily]⟩
+  toFun I := ⟨I.val.reflect, I.property⟩
+  invFun I := ⟨I.val.reflect, by simp [reflectedFamily]⟩
   left_inv I := by ext; simp
   right_inv I := by ext; simp
 
@@ -99,27 +99,27 @@ theorem isSparse_reflectedFamily {η : ℝ} {S : Set RealInterval} (hS : IsSpars
   rcases hS with ⟨hη, hη1, E, hEm, hEs, hEd, hEv⟩
   let e := reflectedIndexEquiv S
   let F : {I : RealInterval // I ∈ reflectedFamily S} → Set ℝ :=
-    fun I ↦ (fun x : ℝ ↦ -x) ⁻¹' E (e I) \ {I.1.left}
+    fun I ↦ (fun x : ℝ ↦ -x) ⁻¹' E (e I) \ {I.val.left}
   refine ⟨hη, hη1, F, ?_, ?_, ?_, ?_⟩
   · intro I
     exact ((hEm (e I)).preimage measurable_neg).diff (measurableSet_singleton _)
   · intro I x hx
     have hxE := hEs (e I) hx.1
-    change -I.1.right < -x ∧ -x ≤ -I.1.left at hxE
-    change I.1.left < x ∧ x ≤ I.1.right
-    have hxne : x ≠ I.1.left := hx.2
+    change -I.val.right < -x ∧ -x ≤ -I.val.left at hxE
+    change I.val.left < x ∧ x ≤ I.val.right
+    have hxne : x ≠ I.val.left := hx.2
     exact ⟨lt_of_le_of_ne (by linarith only [hxE]) hxne.symm, by linarith only [hxE]⟩
   · intro I J hIJ
     apply Disjoint.mono sdiff_subset sdiff_subset
     exact (hEd (e.injective.ne hIJ)).preimage _
   · intro I
     have hv : volume (F I) = volume (E (e I)) := by
-      change volume ((fun x : ℝ ↦ -x) ⁻¹' E (e I) \ {I.1.left}) = _
+      change volume ((fun x : ℝ ↦ -x) ⁻¹' E (e I) \ {I.val.left}) = _
       rw [measure_sdiff_null (measure_singleton _)]
       exact (Measure.measurePreserving_neg volume).measure_preimage (hEm (e I)).nullMeasurableSet
     rw [hv]
     have hh := hEv (e I)
-    change η * I.1.reflect.length ≤ (volume (E (e I))).toReal at hh
+    change η * I.val.reflect.length ≤ (volume (E (e I))).toReal at hh
     simpa only [RealInterval.reflect_length] using hh
 
 theorem isSparse_reflectedFamily_iff {η : ℝ} {S : Set RealInterval} :
@@ -147,9 +147,9 @@ theorem sparseForm_reflectedFamily (p : ℝ) (f g : ℝ → ℂ) (S : Set RealIn
   rw [← (reflectedIndexEquiv S).tsum_eq]
   congr 1
   funext I
-  change ENNReal.ofReal (I.1.length * localAverage 1 f I.1 * localAverage p g I.1) =
-    ENNReal.ofReal (I.1.reflect.length * localAverage 1 (fun x ↦ f (-x)) I.1.reflect *
-      localAverage p (fun x ↦ g (-x)) I.1.reflect)
+  change ENNReal.ofReal (I.val.length * localAverage 1 f I.val * localAverage p g I.val) =
+    ENNReal.ofReal (I.val.reflect.length * localAverage 1 (fun x ↦ f (-x)) I.val.reflect *
+      localAverage p (fun x ↦ g (-x)) I.val.reflect)
   rw [RealInterval.reflect_length, localAverage_reflect, localAverage_reflect]
 
 /-- Transport of a test operator by reflection of its input and output coordinates. -/

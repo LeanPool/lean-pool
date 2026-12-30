@@ -134,19 +134,19 @@ theorem exists_plane_extension {Δ : Set ℂ} (hΔ : IsClosedDisc Δ) {φ : Circ
   classical
   let f : Circle → discBd Δ := fun w => ⟨φ w, by rw [← hr]; exact mem_range_self w⟩
   have hfb : Function.Bijective f := ⟨fun a b h => hi (congrArg Subtype.val h), fun x => by
-    obtain ⟨w, hw⟩ : x.1 ∈ range φ := by rw [hr]; exact x.2
+    obtain ⟨w, hw⟩ : x.val ∈ range φ := by rw [hr]; exact x.property
     exact ⟨w, Subtype.ext hw⟩⟩
   have hfc : Continuous f := hc.subtype_mk _
   let ψ : Circle ≃ₜ discBd Δ := hfc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hfb)
   have hmem : ∀ w : Circle, (w : ℂ) ∈ sphere (0 : ℂ) 1 := fun w => by simp
-  have hm' : ∀ x : sphere (0 : ℂ) 1, x.1 ∈ Submonoid.unitSphere ℂ := fun x => x.2
+  have hm' : ∀ x : sphere (0 : ℂ) 1, x.val ∈ Submonoid.unitSphere ℂ := fun x => x.property
   let ρ : Circle ≃ₜ sphere (0 : ℂ) 1 :=
     { toFun := fun w => ⟨w, hmem w⟩
-      invFun := fun x => ⟨x.1, hm' x⟩
+      invFun := fun x => ⟨x.val, hm' x⟩
       left_inv := fun w => rfl
       right_inv := fun x => rfl
       continuous_toFun := (continuous_induced_dom).subtype_mk _
-      continuous_invFun := continuous_induced_rng.mpr continuous_subtype_val }
+      continuous_invFun := continuous_induced_rng.mpr continuous_subtypeVal }
   obtain ⟨h, k, m, hh⟩ := exists_bdMatch (ρ.symm.trans ψ)
   obtain ⟨Ψ, hΨ, hin⟩ := exists_plane_homeomorph ⟨ρ⟩ ⟨ψ⟩ m
   refine ⟨Ψ, fun w => ?_, ?_⟩
@@ -705,7 +705,7 @@ orientation if its winding around every interior point of `D` (transferred to `�
 `complexPlane.symm`) is positive. -/
 def IsClockwiseDiscHomeo (D : Set EuclideanPlane) {C : Set EuclideanPlane}
     (φ : Circle ≃ₜ C) : Prop :=
-  ∀ x ∈ interior D, 0 < wind (fun w => complexPlane.symm (φ w).1) (complexPlane.symm x)
+  ∀ x ∈ interior D, 0 < wind (fun w => complexPlane.symm (φ w).val) (complexPlane.symm x)
 
 theorem isClosedDisc_symm_image_complexPlane {D : Set EuclideanPlane} (hD : IsClosedDisc D) :
     IsClosedDisc (complexPlane.symm '' D) :=
@@ -730,16 +730,16 @@ theorem discInt_symm_image_complexPlane {D : Set EuclideanPlane} (hD : IsClosedD
 theorem isClockwiseDiscHomeo_iff_isPosParam {D : Set EuclideanPlane} (hD : IsClosedDisc D)
     {C : Set EuclideanPlane} (hC : C = subBd D) (φ : Circle ≃ₜ C) :
     IsClockwiseDiscHomeo D φ ↔
-      IsPosParam (complexPlane.symm '' D) (fun w => complexPlane.symm (φ w).1) := by
-  let ψ : Circle → ℂ := fun w => complexPlane.symm (φ w).1
+      IsPosParam (complexPlane.symm '' D) (fun w => complexPlane.symm (φ w).val) := by
+  let ψ : Circle → ℂ := fun w => complexPlane.symm (φ w).val
   have hψc : Continuous ψ :=
-    complexPlane.symm.continuous.comp (continuous_subtype_val.comp φ.continuous)
+    complexPlane.symm.continuous.comp (continuous_subtypeVal.comp φ.continuous)
   have hψi : Function.Injective ψ := fun a b h =>
     φ.injective (Subtype.ext (complexPlane.symm.injective h))
   have hψr : range ψ = discBd (complexPlane.symm '' D) := by
     rw [discBd_symm_image_complexPlane hD, ← hC]
     ext z
-    exact ⟨fun ⟨w, hw⟩ => hw ▸ mem_image_of_mem _ (φ w).2,
+    exact ⟨fun ⟨w, hw⟩ => hw ▸ mem_image_of_mem _ (φ w).property,
       fun ⟨x, hx, hxz⟩ => ⟨φ.symm ⟨x, hx⟩, by simp [ψ, hxz]⟩⟩
   refine ⟨fun h => ⟨hψc, hψi, hψr, ?_⟩, fun h x hx => ?_⟩
   · intro z hz
@@ -755,15 +755,15 @@ theorem isClockwiseDiscHomeo_or_inv {D : Set EuclideanPlane} (hD : IsClosedDisc 
     IsClockwiseDiscHomeo D φ ∨ IsClockwiseDiscHomeo D ((Homeomorph.inv Circle).trans φ) := by
   rw [isClockwiseDiscHomeo_iff_isPosParam hD hC φ,
     isClockwiseDiscHomeo_iff_isPosParam hD hC ((Homeomorph.inv Circle).trans φ)]
-  let ψ : Circle → ℂ := fun w => complexPlane.symm (φ w).1
+  let ψ : Circle → ℂ := fun w => complexPlane.symm (φ w).val
   have hψc : Continuous ψ :=
-    complexPlane.symm.continuous.comp (continuous_subtype_val.comp φ.continuous)
+    complexPlane.symm.continuous.comp (continuous_subtypeVal.comp φ.continuous)
   have hψi : Function.Injective ψ := fun a b h =>
     φ.injective (Subtype.ext (complexPlane.symm.injective h))
   have hψr : range ψ = discBd (complexPlane.symm '' D) := by
     rw [discBd_symm_image_complexPlane hD, ← hC]
     ext z
-    exact ⟨fun ⟨w, hw⟩ => hw ▸ mem_image_of_mem _ (φ w).2,
+    exact ⟨fun ⟨w, hw⟩ => hw ▸ mem_image_of_mem _ (φ w).property,
       fun ⟨x, hx, hxz⟩ => ⟨φ.symm ⟨x, hx⟩, by simp [ψ, hxz]⟩⟩
   exact isPosParam_or_inv (isClosedDisc_symm_image_complexPlane hD) hψc hψi hψr
 
@@ -790,7 +790,8 @@ theorem order_of_nested_euclideanPlane {D₁ D₂ : Set EuclideanPlane}
     {φ₁ : Circle ≃ₜ C₁} {φ₂ : Circle ≃ₜ C₂}
     (hp₁ : IsClockwiseDiscHomeo D₁ φ₁) (hp₂ : IsClockwiseDiscHomeo D₂ φ₂)
     {u v w u' v' w' : Circle} (hcy : CircleCyclic u v w)
-    (ha : (φ₁ u).1 = (φ₂ u').1) (hb : (φ₁ v).1 = (φ₂ v').1) (hc : (φ₁ w).1 = (φ₂ w').1) :
+    (ha : (φ₁ u).val = (φ₂ u').val) (hb : (φ₁ v).val = (φ₂ v').val) (hc : (φ₁ w).val =
+        (φ₂ w').val) :
     CircleCyclic u' v' w' := by
   have hp₁' := (isClockwiseDiscHomeo_iff_isPosParam h₁ hC₁ φ₁).mp hp₁
   have hp₂' := (isClockwiseDiscHomeo_iff_isPosParam h₂ hC₂ φ₂).mp hp₂
@@ -835,23 +836,23 @@ theorem interior_image_conjPlane (D : Set EuclideanPlane) :
   (conjPlane.toHomeomorph.image_interior D).symm
 
 theorem isClockwiseDiscHomeo_conjPlane_inv {D : Set EuclideanPlane} {C : Set EuclideanPlane}
-    {φ : Circle ≃ₜ C} (hdisj : ∀ w, (φ w).1 ∉ interior D)
+    {φ : Circle ≃ₜ C} (hdisj : ∀ w, (φ w).val ∉ interior D)
     (hφ : IsClockwiseDiscHomeo D φ) :
     IsClockwiseDiscHomeo (conjPlane '' D)
       ((Homeomorph.inv Circle).trans (φ.trans (conjPlane.toHomeomorph.image C))) := by
   intro y hy
   rw [interior_image_conjPlane] at hy
   obtain ⟨x, hx, rfl⟩ := hy
-  let ψ : Circle → ℂ := fun w => complexPlane.symm (φ w).1
+  let ψ : Circle → ℂ := fun w => complexPlane.symm (φ w).val
   have hψc : Continuous ψ :=
-    complexPlane.symm.continuous.comp (continuous_subtype_val.comp φ.continuous)
+    complexPlane.symm.continuous.comp (continuous_subtypeVal.comp φ.continuous)
   have h0 : ∀ w, ψ w ≠ complexPlane.symm x := fun w h =>
     hdisj w (complexPlane.symm.injective h ▸ hx)
   have h0_conj : ∀ w, starRingEnd ℂ (ψ w) ≠ starRingEnd ℂ (complexPlane.symm x) := fun w h =>
     h0 w (RingHom.injective (starRingEnd ℂ) h)
   have hψ_conj : Continuous (fun w => starRingEnd ℂ (ψ w)) :=
     Complex.continuous_conj.comp hψc
-  change 0 < wind (fun w : Circle => complexPlane.symm (conjPlane (φ w⁻¹).1))
+  change 0 < wind (fun w : Circle => complexPlane.symm (conjPlane (φ w⁻¹).val))
     (complexPlane.symm (conjPlane x))
   simp only [complexPlane_symm_conjPlane]
   rw [wind_inv hψ_conj h0_conj, wind_conj hψc h0, neg_neg]
@@ -866,15 +867,15 @@ theorem isClockwiseDiscHomeo_conjPlane_of_not {D : Set EuclideanPlane} (hD : IsC
   intro y hy
   rw [interior_image_conjPlane] at hy
   obtain ⟨x, hx, rfl⟩ := hy
-  let ψ : Circle → ℂ := fun w => complexPlane.symm (φ w).1
+  let ψ : Circle → ℂ := fun w => complexPlane.symm (φ w).val
   have hψc : Continuous ψ :=
-    complexPlane.symm.continuous.comp (continuous_subtype_val.comp φ.continuous)
+    complexPlane.symm.continuous.comp (continuous_subtypeVal.comp φ.continuous)
   have h0 : ∀ w, ψ w ≠ complexPlane.symm x := by
     intro w h
-    have hx' : x ∈ subBd D := hC ▸ (complexPlane.symm.injective h ▸ (φ w).2)
+    have hx' : x ∈ subBd D := hC ▸ (complexPlane.symm.injective h ▸ (φ w).property)
     rw [Surface.subBd_eq_frontier] at hx'
     exact hx'.2 hx
-  change 0 < wind (fun w : Circle => complexPlane.symm (conjPlane (φ w).1))
+  change 0 < wind (fun w : Circle => complexPlane.symm (conjPlane (φ w).val))
     (complexPlane.symm (conjPlane x))
   simp only [complexPlane_symm_conjPlane]
   rw [wind_conj hψc h0]

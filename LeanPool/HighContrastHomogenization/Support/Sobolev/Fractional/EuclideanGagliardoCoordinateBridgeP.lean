@@ -44,14 +44,14 @@ noncomputable def cubeAmbientHilbertWspKernel {d : ℕ}
     (s : FractionalOrder) (p : FiniteLpExponent) (F : Vec d → Vec d) :
     Vec d × Vec d → HilbertVec d :=
   fun z =>
-    (dist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) •
+    (dist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) •
       HilbertVec.ofVec (F z.1 - F z.2)
 
 @[simp] theorem cubeAmbientHilbertWspKernel_apply {d : ℕ}
     (s : FractionalOrder) (p : FiniteLpExponent) (F : Vec d → Vec d)
     (z : Vec d × Vec d) :
     cubeAmbientHilbertWspKernel s p F z =
-      (dist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) •
+      (dist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) •
         HilbertVec.ofVec (F z.1 - F z.2) := rfl
 
 /-- The finite-`p` seminorm of the intermediate ambient-distance vector
@@ -81,7 +81,7 @@ theorem cubeAmbientHilbertWspKernel_coordinate {d : ℕ}
     (s : FractionalOrder) (p : FiniteLpExponent) (F : Vec d → Vec d)
     (z : Vec d × Vec d) (i : Fin d) :
     (cubeAmbientHilbertWspKernel s p F z) i =
-      Gagliardo.gagliardoKernel s.1 p.exponent (fun x => F x i) z := by
+      Gagliardo.gagliardoKernel s.val p.exponent (fun x => F x i) z := by
   rw [cubeAmbientHilbertWspKernel_apply, Gagliardo.gagliardoKernel_apply]
   simp only [Gagliardo.kernelExponent]
   rfl
@@ -99,7 +99,7 @@ theorem cubeAmbientHilbertWspKernel_enorm_rpow {d : ℕ}
     (s : FractionalOrder) (p : FiniteLpExponent) (F : Vec d → Vec d)
     (z : Vec d × Vec d) :
     ‖cubeAmbientHilbertWspKernel s p F z‖ₑ ^ p.exponent.toReal =
-      ENNReal.ofReal (dist z.1 z.2 ^ (-(s.1 * p.exponent.toReal + d))) *
+      ENNReal.ofReal (dist z.1 z.2 ^ (-(s.val * p.exponent.toReal + d))) *
         ENNReal.ofReal (euclideanNorm (F z.1 - F z.2) ^ p.exponent.toReal) := by
   have hp : 0 < p.exponent.toReal :=
     ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
@@ -110,25 +110,25 @@ theorem cubeAmbientHilbertWspKernel_enorm_rpow {d : ℕ}
   rw [Real.mul_rpow (Real.rpow_nonneg dist_nonneg _) (euclideanNorm_nonneg _)]
   calc
     ENNReal.ofReal
-        ((dist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) ^
+        ((dist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) ^
             p.exponent.toReal * euclideanNorm (F z.1 - F z.2) ^ p.exponent.toReal) =
         ENNReal.ofReal
-          ((dist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) ^
+          ((dist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) ^
             p.exponent.toReal) *
           ENNReal.ofReal (euclideanNorm (F z.1 - F z.2) ^ p.exponent.toReal) :=
       ENNReal.ofReal_mul
         (Real.rpow_nonneg (Real.rpow_nonneg dist_nonneg _) _)
-    _ = ENNReal.ofReal (dist z.1 z.2 ^ (-(s.1 * p.exponent.toReal + d))) *
+    _ = ENNReal.ofReal (dist z.1 z.2 ^ (-(s.val * p.exponent.toReal + d))) *
           ENNReal.ofReal (euclideanNorm (F z.1 - F z.2) ^ p.exponent.toReal) := by
       congr 2
       by_cases hxy : z.1 = z.2
       · rw [hxy]
         simp only [dist_self]
-        have hfirst : 0 < s.1 + (d : ℝ) / p.exponent.toReal :=
-          add_pos_of_pos_of_nonneg s.2.1
+        have hfirst : 0 < s.val + (d : ℝ) / p.exponent.toReal :=
+          add_pos_of_pos_of_nonneg s.property.1
             (div_nonneg (Nat.cast_nonneg _) hp.le)
-        have hsecond : 0 < s.1 * p.exponent.toReal + d :=
-          add_pos_of_pos_of_nonneg (mul_pos s.2.1 hp) (Nat.cast_nonneg _)
+        have hsecond : 0 < s.val * p.exponent.toReal + d :=
+          add_pos_of_pos_of_nonneg (mul_pos s.property.1 hp) (Nat.cast_nonneg _)
         rw [Real.zero_rpow (neg_ne_zero.mpr hfirst.ne'),
           Real.zero_rpow hp.ne', Real.zero_rpow (neg_ne_zero.mpr hsecond.ne')]
       · have hdist : 0 < dist z.1 z.2 := dist_pos.mpr hxy
@@ -141,7 +141,7 @@ theorem cubeEuclideanWspKernel_enorm_rpow {d : ℕ}
     (s : FractionalOrder) (p : FiniteLpExponent) (F : Vec d → Vec d)
     (z : Vec d × Vec d) :
     ‖cubeEuclideanWspKernel s p F z‖ₑ ^ p.exponent.toReal =
-      ENNReal.ofReal (euclideanDist z.1 z.2 ^ (-(s.1 * p.exponent.toReal + d))) *
+      ENNReal.ofReal (euclideanDist z.1 z.2 ^ (-(s.val * p.exponent.toReal + d))) *
         ENNReal.ofReal (euclideanNorm (F z.1 - F z.2) ^ p.exponent.toReal) := by
   have hp : 0 < p.exponent.toReal :=
     ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
@@ -152,25 +152,25 @@ theorem cubeEuclideanWspKernel_enorm_rpow {d : ℕ}
     (euclideanNorm_nonneg _)]
   calc
     ENNReal.ofReal
-        ((euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) ^
+        ((euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) ^
             p.exponent.toReal * euclideanNorm (F z.1 - F z.2) ^ p.exponent.toReal) =
         ENNReal.ofReal
-          ((euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) ^
+          ((euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) ^
             p.exponent.toReal) *
           ENNReal.ofReal (euclideanNorm (F z.1 - F z.2) ^ p.exponent.toReal) :=
       ENNReal.ofReal_mul
         (Real.rpow_nonneg (Real.rpow_nonneg (euclideanDist_nonneg _ _) _) _)
-    _ = ENNReal.ofReal (euclideanDist z.1 z.2 ^ (-(s.1 * p.exponent.toReal + d))) *
+    _ = ENNReal.ofReal (euclideanDist z.1 z.2 ^ (-(s.val * p.exponent.toReal + d))) *
           ENNReal.ofReal (euclideanNorm (F z.1 - F z.2) ^ p.exponent.toReal) := by
       congr 2
       by_cases hxy : z.1 = z.2
       · rw [hxy]
         simp only [euclideanDist_self]
-        have hfirst : 0 < s.1 + (d : ℝ) / p.exponent.toReal :=
-          add_pos_of_pos_of_nonneg s.2.1
+        have hfirst : 0 < s.val + (d : ℝ) / p.exponent.toReal :=
+          add_pos_of_pos_of_nonneg s.property.1
             (div_nonneg (Nat.cast_nonneg _) hp.le)
-        have hsecond : 0 < s.1 * p.exponent.toReal + d :=
-          add_pos_of_pos_of_nonneg (mul_pos s.2.1 hp) (Nat.cast_nonneg _)
+        have hsecond : 0 < s.val * p.exponent.toReal + d :=
+          add_pos_of_pos_of_nonneg (mul_pos s.property.1 hp) (Nat.cast_nonneg _)
         rw [Real.zero_rpow (neg_ne_zero.mpr hfirst.ne'),
           Real.zero_rpow hp.ne', Real.zero_rpow (neg_ne_zero.mpr hsecond.ne')]
       · have hdist : 0 < euclideanDist z.1 z.2 := by
@@ -190,12 +190,12 @@ theorem cubeEuclideanWspKernel_rpow_le_ambientHilbert {d : ℕ}
       ‖cubeAmbientHilbertWspKernel s p F z‖ₑ ^ p.exponent.toReal := by
   rw [cubeEuclideanWspKernel_enorm_rpow, cubeAmbientHilbertWspKernel_enorm_rpow]
   rcases z with ⟨x, y⟩
-  let a : ℝ := s.1 * p.exponent.toReal + d
+  let a : ℝ := s.val * p.exponent.toReal + d
   let A : ℝ := euclideanNorm (F x - F y) ^ p.exponent.toReal
   have hp : 0 < p.exponent.toReal :=
     ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
   have ha : 0 < a :=
-    add_pos_of_pos_of_nonneg (mul_pos s.2.1 hp) (Nat.cast_nonneg _)
+    add_pos_of_pos_of_nonneg (mul_pos s.property.1 hp) (Nat.cast_nonneg _)
   change ENNReal.ofReal (euclideanDist x y ^ (-a)) * ENNReal.ofReal A ≤
     ENNReal.ofReal (dist x y ^ (-a)) * ENNReal.ofReal A
   by_cases hxy : x = y
@@ -223,16 +223,16 @@ theorem ambientHilbertWspKernel_rpow_le_metric_factor_mul_euclidean
     {d : ℕ} [NeZero d] (s : FractionalOrder) (p : FiniteLpExponent)
     (F : Vec d → Vec d) (z : Vec d × Vec d) :
     ‖cubeAmbientHilbertWspKernel s p F z‖ₑ ^ p.exponent.toReal ≤
-      ENNReal.ofReal ((d : ℝ) ^ (s.1 * p.exponent.toReal + d)) *
+      ENNReal.ofReal ((d : ℝ) ^ (s.val * p.exponent.toReal + d)) *
         ‖cubeEuclideanWspKernel s p F z‖ₑ ^ p.exponent.toReal := by
   rw [cubeAmbientHilbertWspKernel_enorm_rpow, cubeEuclideanWspKernel_enorm_rpow]
   rcases z with ⟨x, y⟩
-  let a : ℝ := s.1 * p.exponent.toReal + d
+  let a : ℝ := s.val * p.exponent.toReal + d
   let A : ℝ := euclideanNorm (F x - F y) ^ p.exponent.toReal
   have hp : 0 < p.exponent.toReal :=
     ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
   have ha : 0 < a :=
-    add_pos_of_pos_of_nonneg (mul_pos s.2.1 hp) (Nat.cast_nonneg _)
+    add_pos_of_pos_of_nonneg (mul_pos s.property.1 hp) (Nat.cast_nonneg _)
   have hd : 0 < (d : ℝ) := by
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne d)
   change ENNReal.ofReal (dist x y ^ (-a)) * ENNReal.ofReal A ≤
@@ -317,16 +317,16 @@ noncomputable def cubeCoordinateGagliardoPowerEnergy {d : ℕ}
     (Q : TriadicCube d) (s : FractionalOrder) (p : FiniteLpExponent)
     (F : Vec d → Vec d) : ℝ≥0∞ :=
   ∑ i : Fin d,
-    (Gagliardo.cubeGagliardoESeminorm Q s.1 p.exponent (fun x => F x i)) ^
+    (Gagliardo.cubeGagliardoESeminorm Q s.val p.exponent (fun x => F x i)) ^
       p.exponent.toReal
 
 private theorem scalar_gagliardoKernel_measurable {d : ℕ}
     (s : FractionalOrder) (p : FiniteLpExponent) (F : Vec d → Vec d)
     (hF : Measurable F) (i : Fin d) :
-    Measurable (Gagliardo.gagliardoKernel s.1 p.exponent (fun x => F x i)) := by
+    Measurable (Gagliardo.gagliardoKernel s.val p.exponent (fun x => F x i)) := by
   unfold Gagliardo.gagliardoKernel
   have hf : Measurable fun z : Vec d × Vec d =>
-      dist z.1 z.2 ^ (-Gagliardo.kernelExponent d s.1 p.exponent) :=
+      dist z.1 z.2 ^ (-Gagliardo.kernelExponent d s.val p.exponent) :=
     measurable_dist.pow measurable_const
   have hg : Measurable fun z : Vec d × Vec d =>
       (fun x => F x i) z.1 - (fun x => F x i) z.2 :=
@@ -338,18 +338,18 @@ private theorem scalar_gagliardoKernel_enorm_rpow_measurable {d : ℕ}
     (s : FractionalOrder) (p : FiniteLpExponent) (F : Vec d → Vec d)
     (hF : Measurable F) (i : Fin d) :
     Measurable (fun z =>
-      ‖Gagliardo.gagliardoKernel s.1 p.exponent (fun x => F x i) z‖ₑ ^
+      ‖Gagliardo.gagliardoKernel s.val p.exponent (fun x => F x i) z‖ₑ ^
         p.exponent.toReal) :=
   (scalar_gagliardoKernel_measurable s p F hF i).eNorm.pow measurable_const
 
 private theorem scalar_cubeGagliardoESeminorm_rpow_eq_lintegral {d : ℕ}
     (Q : TriadicCube d) (s : FractionalOrder) (p : FiniteLpExponent)
     (f : Vec d → ℝ)
-    (hf : AEStronglyMeasurable (Gagliardo.gagliardoKernel s.1 p.exponent f)
+    (hf : AEStronglyMeasurable (Gagliardo.gagliardoKernel s.val p.exponent f)
       (Gagliardo.gagliardoCubeMeasure Q)) :
-    (Gagliardo.cubeGagliardoESeminorm Q s.1 p.exponent f) ^
+    (Gagliardo.cubeGagliardoESeminorm Q s.val p.exponent f) ^
         p.exponent.toReal =
-      ∫⁻ z, ‖Gagliardo.gagliardoKernel s.1 p.exponent f z‖ₑ ^
+      ∫⁻ z, ‖Gagliardo.gagliardoKernel s.val p.exponent f z‖ₑ ^
         p.exponent.toReal ∂Gagliardo.gagliardoCubeMeasure Q := by
   rw [Gagliardo.Internal.cubeGagliardoESeminorm_eq_lintegral
     (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne hf]
@@ -367,7 +367,7 @@ theorem cubeCoordinateGagliardoPowerEnergy_eq_lintegral_sum {d : ℕ}
     (F : Vec d → Vec d) (hF : Measurable F) :
     cubeCoordinateGagliardoPowerEnergy Q s p F =
   ∫⁻ z, ∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 p.exponent (fun x => F x i) z‖ₑ ^
+        ‖Gagliardo.gagliardoKernel s.val p.exponent (fun x => F x i) z‖ₑ ^
           p.exponent.toReal ∂Gagliardo.gagliardoCubeMeasure Q := by
   unfold cubeCoordinateGagliardoPowerEnergy
   rw [Finset.sum_congr rfl fun i _ =>
@@ -445,7 +445,7 @@ theorem cubeEuclideanWspMetricComparisonConstant_lt_top
 
 private theorem metric_factor_le_uniform_metricComparisonConstant {d : ℕ} [NeZero d]
     (s : FractionalOrder) (p : FiniteLpExponent) :
-    ENNReal.ofReal ((d : ℝ) ^ (s.1 * p.exponent.toReal + d)) ≤
+    ENNReal.ofReal ((d : ℝ) ^ (s.val * p.exponent.toReal + d)) ≤
       cubeEuclideanWspMetricComparisonConstant d p := by
   have hp : 0 < p.exponent.toReal :=
     ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
@@ -453,10 +453,10 @@ private theorem metric_factor_le_uniform_metricComparisonConstant {d : ℕ} [NeZ
     exact_mod_cast Nat.succ_le_iff.mpr (Nat.pos_of_ne_zero (NeZero.ne d))
   apply ENNReal.ofReal_le_ofReal
   apply Real.rpow_le_rpow_of_exponent_le hd
-  have hs : s.1 * p.exponent.toReal ≤ p.exponent.toReal := by
+  have hs : s.val * p.exponent.toReal ≤ p.exponent.toReal := by
     calc
-      s.1 * p.exponent.toReal ≤ 1 * p.exponent.toReal :=
-        mul_le_mul_of_nonneg_right s.2.2.le hp.le
+      s.val * p.exponent.toReal ≤ 1 * p.exponent.toReal :=
+        mul_le_mul_of_nonneg_right s.property.2.le hp.le
       _ = p.exponent.toReal := one_mul _
   linarith
 
@@ -486,7 +486,7 @@ theorem cubeAmbientHilbertWspESeminorm_rpow_le_metricComparisonConstant_mul
   calc
     (∫⁻ z, ‖cubeAmbientHilbertWspKernel s p F z‖ₑ ^ p.exponent.toReal
         ∂Gagliardo.gagliardoCubeMeasure Q) ≤
-      ∫⁻ z, ENNReal.ofReal ((d : ℝ) ^ (s.1 * p.exponent.toReal + d)) *
+      ∫⁻ z, ENNReal.ofReal ((d : ℝ) ^ (s.val * p.exponent.toReal + d)) *
         ‖cubeEuclideanWspKernel s p F z‖ₑ ^ p.exponent.toReal
         ∂Gagliardo.gagliardoCubeMeasure Q := by
       refine lintegral_mono fun z => ?_
@@ -558,12 +558,12 @@ theorem cubeAmbientHilbertWspESeminorm_rpow_le_coordinateGagliardoPowerEnergy
     (fun z => (cubeAmbientHilbertWspKernel s p F z).toVec) hcoord
   have hpowerSum := finiteLpExponent_rpow_sum_le_card_rpow_mul_sum_rpow
     (fun i : Fin d =>
-      Gagliardo.cubeGagliardoESeminorm Q s.1 p.exponent (fun x => F x i)) p
+      Gagliardo.cubeGagliardoESeminorm Q s.val p.exponent (fun x => F x i)) p
   calc
     (cubeAmbientHilbertWspESeminorm Q s p F) ^ p.exponent.toReal ≤
         ‖(d : ℝ)‖ₑ ^ p.exponent.toReal *
           (∑ i : Fin d,
-            Gagliardo.cubeGagliardoESeminorm Q s.1 p.exponent (fun x => F x i)) ^
+            Gagliardo.cubeGagliardoESeminorm Q s.val p.exponent (fun x => F x i)) ^
               p.exponent.toReal := by
       simpa only [cubeAmbientHilbertWspESeminorm, HilbertVec.ofVec_toVec,
         HilbertVec.toVec, cubeAmbientHilbertWspKernel_coordinate] using! hvector

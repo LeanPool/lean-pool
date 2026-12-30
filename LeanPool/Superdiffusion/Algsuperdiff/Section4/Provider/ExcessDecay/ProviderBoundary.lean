@@ -299,7 +299,7 @@ theorem exists_boundaryClauseReal_errorWeighted (d : ℕ) :
   have h3sn : (0 : ℝ) ≤ Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   have hsgn : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   have hcompanion : (0 : ℝ) ≤ Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
       ‖volumeAverageVec
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
@@ -467,7 +467,7 @@ theorem exists_boundaryClauseReal (d : ℕ) :
     ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega)
   have hE0 : 0 ≤ E := Support.fluxCorrectedErrorRepresentative_nonneg _ _ _ _ _
   have hsig0 : 0 ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   let oscillationLeg := Real.rpow s (-(4 : ℝ)) * E *
     ((eLpNorm (fun y => u.toFun y - volumeAverage window u.toFun) 2
       (Support.normalizedVolumeMeasureOn window)).toReal +

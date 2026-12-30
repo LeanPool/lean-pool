@@ -130,8 +130,8 @@ lemma exists_compact_mod_rationalPrime :
   have hne (x : s) : x.val ≠ 0 := norm_pos_iff.mp (zero_lt_one.trans_le x.property.1)
   let u (x : s) := Units.mk0 x.val (hne x)
   have hc : Continuous u := Units.continuous_iff.mpr
-    ⟨continuous_subtype_val,
-      by simp only [Units.val_inv_eq_inv_val]; exact continuous_subtype_val.inv₀ hne⟩
+    ⟨continuous_subtypeVal,
+      by simp only [Units.val_inv_eq_inv_val]; exact continuous_subtypeVal.inv₀ hne⟩
   refine ⟨_, isCompact_range hc, fun x => ?_⟩
   have hp := (Fact.out : p.Prime)
   have hp1 : 1 < (p : ℝ) := by exact_mod_cast hp.one_lt
@@ -351,7 +351,7 @@ lemma nsmul_index_int (n : ℕ) :
     (nsmulAddMonoidHom (α := ℤ) n).range.index = n := by
   have he : (nsmulAddMonoidHom (α := ℤ) n).range = AddSubgroup.zmultiples (n : ℤ) := by
     ext
-    simp [AddMonoidHom.mem_range, AddSubgroup.mem_zmultiples_iff, mul_comm]
+    simp [AddSubgroup.mem_zmultiples_iff, mul_comm]
   rw [he, Int.index_zmultiples, Int.natAbs_natCast]
 
 lemma nsmul_index_prod (n : ℕ) :
@@ -360,7 +360,7 @@ lemma nsmul_index_prod (n : ℕ) :
   rw [← AddSubgroup.index_prod]
   congr 1
   ext x
-  simp [AddSubgroup.mem_prod, AddMonoidHom.mem_range, Prod.ext_iff, exists_and_right,
+  simp [AddSubgroup.mem_prod, Prod.ext_iff, exists_and_right,
     exists_and_left]
 
 lemma nsmul_index_pi_const (n : ℕ) (ι : Type*) [Fintype ι] :
@@ -369,7 +369,7 @@ lemma nsmul_index_pi_const (n : ℕ) (ι : Type*) [Fintype ι] :
   have h : (nsmulAddMonoidHom (α := ι → A) n).range =
       AddSubgroup.pi Set.univ (fun _ => (nsmulAddMonoidHom n).range) := by
     ext
-    simp [AddSubgroup.mem_pi, AddMonoidHom.mem_range, funext_iff, Classical.skolem]
+    simp [AddSubgroup.mem_pi, funext_iff, Classical.skolem]
   rw [h, AddSubgroup.index_pi, Finset.prod_const, Finset.card_univ]
 
 variable (p)

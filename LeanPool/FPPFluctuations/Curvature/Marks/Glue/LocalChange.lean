@@ -115,8 +115,8 @@ private theorem glue_measurePreserving_refill_pi (A : Finset κ) (S : κ → Set
     change (i : ι) = (j : ι) at hij
     have hcd : c = d := by
       by_contra hne
-      have h := hdisj c.2 d.2 (fun h => hne (Subtype.ext h))
-      exact Set.disjoint_left.mp h i.2 (hij.symm ▸ j.2)
+      have h := hdisj c.property d.property (fun h => hne (Subtype.ext h))
+      exact Set.disjoint_left.mp h i.property (hij.symm ▸ j.property)
     subst d
     exact congrArg (Sigma.mk c) (Subtype.ext hij)
   have hr := glue_measurePreserving_reindex ν f hf
@@ -175,7 +175,7 @@ private theorem glue_join_of_mem (A : Finset κ) (S : κ → Set ι)
   have h : ∃ d : A, i ∈ S d := ⟨c, hi⟩
   have hc : h.choose = c := by
     by_contra hne
-    exact Set.disjoint_left.mp (hdisj h.choose.2 c.2 (fun h => hne (Subtype.ext h)))
+    exact Set.disjoint_left.mp (hdisj h.choose.property c.property (fun h => hne (Subtype.ext h)))
       h.choose_spec hi
   simp only [glueJoin, dite_eq_left h, hc]
 
@@ -183,7 +183,7 @@ private theorem glue_join_of_notMem (A : Finset κ) (S : κ → Set ι)
     (x : ι → ℝ≥0) (z : A → ι → ℝ≥0) {i : ι} (hi : i ∉ ⋃ c ∈ A, S c) :
     glueJoin A S x z i = x i := by
   classical
-  have h : ¬ ∃ c : A, i ∈ S c := fun ⟨c, hc⟩ => hi (mem_iUnion₂.mpr ⟨c, c.2, hc⟩)
+  have h : ¬ ∃ c : A, i ∈ S c := fun ⟨c, hc⟩ => hi (mem_iUnion₂.mpr ⟨c, c.property, hc⟩)
   simp only [glueJoin, dite_eq_right h]
 
 private theorem glue_measurable_join {α : Type*} [MeasurableSpace α] (A : Finset κ) (S : κ → Set ι)

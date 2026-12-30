@@ -106,7 +106,7 @@ theorem tendsto_corrected_floor_of_rational_limits
     ring
   have hB := tendsto_monotone_floor_of_rational_limits B hmono H J hJ hJH hBlim x
   have hlength := tendsto_floor_pair_length (x.val.1 : ℝ) (x.val.2 : ℝ)
-    x.val.1.property x.val.2.property
+    x.val.1.val_nonneg x.val.2.val_nonneg
   have hsum := hB.add (hlength.mul_const m)
   have hvalue : J x + ((x.val.1 : ℝ) + x.val.2) * m = G x := by
     dsimp [J]

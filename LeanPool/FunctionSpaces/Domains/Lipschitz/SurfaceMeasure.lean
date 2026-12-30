@@ -360,10 +360,11 @@ theorem memLp_boundaryTrace (ψ : Ω.BoundaryPartition) (hp : p ≠ ∞) {L : �
       dyadicWeight (s + 1 / p.toReal) k * lpModulus p L F k) < ∞) :
     MemLp (Ω.boundaryTrace ψ hp L F) p Ω.surfaceMeasure := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
-  refine memLp_iff.2 ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp
+  refine (memLp_iff_eLpNorm_of_ne_zero hp0).2 ?_
+  refine (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp
     (Ω.stronglyMeasurable_boundaryTrace ψ hp L F).aestronglyMeasurable).2
     ((Ω.lintegral_enorm_boundaryTrace_le ψ hp hL hs hsL hq hF).trans_lt
-      (ENNReal.sum_lt_top.2 fun j _ => ENNReal.mul_lt_top ENNReal.ofReal_lt_top ?_)))
+      (ENNReal.sum_lt_top.2 fun j _ => ENNReal.mul_lt_top ENNReal.ofReal_lt_top ?_))
   exact lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp0 hp (Lp.memLp _).eLpNorm_lt_top
 
 end BoundaryLp

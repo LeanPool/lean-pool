@@ -13,6 +13,7 @@ public import LeanPool.NavierStokesAndEuler.NavierStokes.AxisymmetricFields
 import LeanPool.NavierStokesAndEuler.NavierStokes.BlowupImplication
 import LeanPool.NavierStokesAndEuler.NavierStokes.SmoothParameterIntegral
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The physical natural core

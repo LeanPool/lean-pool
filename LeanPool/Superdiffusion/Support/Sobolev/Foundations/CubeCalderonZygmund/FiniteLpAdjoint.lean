@@ -152,7 +152,8 @@ theorem cubeEuclideanLpENorm_le_of_adjoint_bound {d : ℕ} (Q : TriadicCube d)
       normalizedEuclideanLpENorm_eq_eLpNorm_hilbertifyVecField
         (cubeBoundedMeasurableDomain Q) _ hGq.aestronglyMeasurable] at hVbound
     have hVq : MemLp (hilbertifyVecField V) q.conjugate.exponent mu := by
-      apply lt_of_le_of_lt hVbound
+      refine (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans q.conjugate.one_lt).ne').2 <|
+        hVbound.trans_lt ?_
       exact ENNReal.mul_lt_top hK.lt_top hGq.eLpNorm_lt_top
     have hholder := INTERNAL.abs_integral_vecDot_le_eLpNorm_toReal_mul hHq hVq
     have hGnorm : eLpNorm (hilbertifyVecField G) q.conjugate.exponent mu =

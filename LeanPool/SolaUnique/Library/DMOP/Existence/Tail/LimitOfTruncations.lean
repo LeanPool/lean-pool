@@ -63,14 +63,14 @@ private theorem DE1_integral_indicator_test {X : Type*} [MeasurableSpace X]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   by_cases hx : x ∈ s <;> simp [hx]
 
-/-- Step 4, truncations of the limit at a level `k` with `|{|u| = k}| = 0`: if `w_j → u` and
-`Dw_j → G` a.e. and the truncations `T_k w_j ∈ W^{1,p}_0(Ω)` satisfy `‖D T_k w_j‖ₚ^p ≤ C k`, then
-`T_k u ∈ W^{1,p}_0(Ω)` with gradient `1_{|u|<k} G`. The truncations are bounded in
-`W^{1,p}_0(Ω)` by the zero-trace Poincaré inequality, so a subsequence converges weakly by
-reflexivity; testing with indicators
-identifies the weak limit, by dominated convergence for the values and by Vitali for the
-gradients, which converge a.e. off `{|u| = k}`. -/
-theorem DE1_limit_trunc_of_null {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+/-- A coordinate is bounded by the length. -/
+private theorem DE1_abs_apply_le_len {n : ℕ} (c : Fin n → ℝ) (i : Fin n) : |c i| ≤ len c := by
+  rw [← norm_ofLp_eq_len, ← Real.norm_eq_abs]
+  exact PiLp.norm_apply_le (WithLp.toLp 2 c) i
+
+section DE1LimitTruncOfNull
+
+variable {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {w : ℕ → SobolevSpace Ω p} {k : ℝ} (hk : 0 < k) {C : ℝ}
     (hC : ∀ j, ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧
@@ -84,6 +84,17 @@ theorem DE1_limit_trunc_of_null {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpace.
     {G : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)}
     (hG : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
       Tendsto (fun j => (w j).grad x) atTop (𝓝 (G x)))
+
+include hn hΩ hp hk hC hu hG
+
+/-- Step 4, truncations of the limit at a level `k` with `|{|u| = k}| = 0`: if `w_j → u` and
+`Dw_j → G` a.e. and the truncations `T_k w_j ∈ W^{1,p}_0(Ω)` satisfy `‖D T_k w_j‖ₚ^p ≤ C k`, then
+`T_k u ∈ W^{1,p}_0(Ω)` with gradient `1_{|u|<k} G`. The truncations are bounded in
+`W^{1,p}_0(Ω)` by the zero-trace Poincaré inequality, so a subsequence converges weakly by
+reflexivity; testing with indicators
+identifies the weak limit, by dominated convergence for the values and by Vitali for the
+gradients, which converge a.e. off `{|u| = k}`. -/
+theorem DE1_limit_trunc_of_null
     (hnull : volume.restrict (Ω : Set (Fin n → ℝ)) {x | |u x| = k} = 0) :
     ∃ V : SobolevSpace Ω p, V ∈ zeroTraceSubspace Ω p ∧
       V.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) ∧
@@ -117,7 +128,7 @@ theorem DE1_limit_trunc_of_null {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpace.
     (memLp_const (1 : ℝ)).indicator hs.nullMeasurableSet
   have hsint (s : Set (Fin n → ℝ)) (hs : MeasurableSet s) (f : (Fin n → ℝ) → ℝ) :=
     DE1_integral_indicator_test (μ := volume.restrict (Ω : Set (Fin n → ℝ))) hs f
-  refine ⟨V0, V0.2, ?_, ?_⟩
+  refine ⟨V0, V0.property, ?_, ?_⟩
   · -- the values: dominated convergence
     have hlim : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
         Tendsto (fun j => (v (ψ j)).value x) atTop (𝓝 (trunc k hk (u x))) := by
@@ -208,10 +219,6 @@ theorem DE1_limit_trunc_of_null {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpace.
         | exact ENNReal.ofReal_le_ofReal (hgb (ψ j))
         | exact Lp.aestronglyMeasurable _
     obtain ⟨-, ⟨-, hGl⟩, hvit⟩ := hvitall
-    -- a coordinate is bounded by the length
-    have hcomp : ∀ (c : Fin n → ℝ) (i : Fin n), |c i| ≤ len c := fun c i => by
-      rw [← norm_ofLp_eq_len, ← Real.norm_eq_abs]
-      exact PiLp.norm_apply_le (WithLp.toLp 2 c) i
     have hVi : Integrable (⇑(V0 : SobolevSpace Ω p).grad) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
       (Lp.memLp _).integrable (ENNReal.one_le_ofReal.2 hp1)
     have hGi : Integrable (fun x => WithLp.ofLp (G' x)) (volume.restrict (Ω : Set (Fin n → ℝ)))
@@ -221,7 +228,7 @@ theorem DE1_limit_trunc_of_null {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpace.
         (Eventually.of_forall fun x => ?_)
       exact (pi_norm_le_iff_of_nonneg (len_nonneg _)).2 fun i => by
         rw [Real.norm_eq_abs]
-        exact hcomp _ i
+        exact DE1_abs_apply_le_len _ i
     have hcoord : ∀ i : Fin n, (fun x => (V0 : SobolevSpace Ω p).grad x i)
         =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun x => G' x i := by
       intro i
@@ -286,10 +293,12 @@ theorem DE1_limit_trunc_of_null {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpace.
         rw [← ofReal_norm, ← ofReal_norm, Real.norm_eq_abs, Real.norm_eq_abs]
         refine ENNReal.ofReal_le_ofReal ?_
         rw [abs_of_nonneg (len_nonneg _)]
-        exact hcomp (WithLp.ofLp ((v (ψ j)).grad x) - WithLp.ofLp (G' x)) i
+        exact DE1_abs_apply_le_len (WithLp.ofLp ((v (ψ j)).grad x) - WithLp.ofLp (G' x)) i
       exact tendsto_nhds_unique h1 h2
     filter_upwards [ae_all_iff.2 hcoord] with x hx
     exact PiLp.ext fun i => hx i
+
+end DE1LimitTruncOfNull
 
 /-- Step 4, truncations of the limit at every level: under the hypotheses of
 `DE1_limit_trunc_of_null` at all levels, `T_k u ∈ W^{1,p}_0(Ω)` with gradient `1_{|u|<k} G` for

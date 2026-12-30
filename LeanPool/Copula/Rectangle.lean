@@ -6,6 +6,7 @@ Authors: Marcus Rockel
 module
 
 public import LeanPool.Copula.CDF
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 /-! # Rectangle probabilities and increasing distribution functions
 

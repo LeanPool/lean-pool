@@ -54,7 +54,7 @@ lemma exists_norm_normalizedTrace_le p [ThePrime p] : ∃ C, ∀ z ∈ fixedFiel
     mem_span_image_finset_iff_exists_fun', ↓← taylor_apply] using ((span_range_natDegree_eq_adjoin
     ((cyclotomic.monic ..).comp_X_add_C 1) (by simpa [↓aeval_comp, ← eval_map_algebraMap] using
     (isRoot_cyclotomic_iff.2 h))).ge ((adjoin_toSubalgebra {ζ - 1}).le ((fixedField_fixingSubgroup
-    _).le ((k _).mtr <| by simpa using ·.2 (gen ..)))))
+    _).le ((k _).mtr <| by simpa using ·.property (gen ..)))))
   grw [← sum_filter_ne_zero, map_sum, norm_sum_le_of_forall_le_of_nonneg]
   · bound
   · intros
@@ -73,7 +73,8 @@ in G_p, χ the cyclotomic character, then x = 0.
 
 Known result: Ax–Sen–Tate theorem and Tate's vanishing of the invariants of C_p(i). -/
 lemma tate_eq_zero_of_chi_twist {p} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu : u ≠ v) (h : ∀ᶠ g in
-  nhds 1, (cyclotomicGp g ^ u).1 • g • x = (cyclotomicGp g ^ v).1 • x) : x = 0 := (is_nonarchimedean
+  nhds 1, (cyclotomicGp g ^ u).val • g • x = (cyclotomicGp g ^ v).val • x) : x = 0 :=
+  (is_nonarchimedean
   _ h).rec fun U _ ↦ mem_span.1 (mem_span_fixed (.id _) (smulMonoidHom.comp ((cyclotomicGp ^ (-u +
   v))⁻¹.prod (actionRep ℤ_[p] _ (.id _)))) (by simp [smul_def', ← coe_eq, mul_smul_comm]) (by simpa
   [inv_smul_eq_iff, zpow_add, mul_smul]) (fixingSubgroup_fixedFieldOf _).le) ⊥ fun y h ↦ by
@@ -84,16 +85,17 @@ lemma tate_eq_zero_of_chi_twist {p} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu :
     mem_ofPred_eq, bot_coe, mem_singleton_iff]
   choose C H using exists_norm_normalizedTrace_le p
   have A x hx (f : C(_, ℂ_[p])) h : 1 ≤ C * ‖f x‖ := (mapsTo_image_iff.2 h).closure_left
-    (f.2.norm.const_mul _) isClosed_Ici (ax_exists_near_fixed cyclotomicGp.ker hx)
+    (f.continuous_toFun.norm.const_mul _) isClosed_Ici (ax_exists_near_fixed cyclotomicGp.ker hx)
   apply Function.mtr (by aesop) (A y⁻¹ (by aesop) (1 - y • .id _) fun w hw ↦ ?_)
-  let ⟨γ, k, c⟩ : ∃ γ, γ w = w ∧ (cyclotomicGp γ ^ (-u + v)).1.1 ≠ 1 :=
+  let ⟨γ, k, c⟩ : ∃ γ, γ w = w ∧ (cyclotomicGp γ ^ (-u + v)).val.val ≠ 1 :=
     (exists_inertia_cyclotomicGp_eq p.succ (by
    simp)).rec fun γ c ↦ (exists_pow_mem_of_index_ne_zero (quotient_finite_of_isOpen _
-    (isLocalGalois_padic.1.6 w)).card_pos.ne' γ).rec fun N k ↦ ⟨_, k.2.2, (val_eq_one.2
+    (isLocalGalois_padic.toIsProGalois.isOpen_stabilizer w)).card_pos.ne' γ).rec fun N k ↦
+    ⟨_, k.2.2, (val_eq_one.2
     ∘ pow_natAbs_eq_one.2 ∘ ext ∘ PadicInt.ext).mt (by simp [c]; norm_cast; simp [ne]; lia)⟩
   convert A ((mk0 _ (sub_ne_zero.2 c))⁻¹ • y * w) ?_ (1 - (γ • .id _ - .id _)) fun z hz ↦ ?_
-  · simp +contextual only [ContinuousMap.toFun_eq_coe, ContinuousMap.sub_apply,
-      ContinuousMap.one_apply, ContinuousMap.coe_smul, ContinuousMap.coe_id, Pi.smul_apply,
+  · simp +contextual only [ContinuousMap.toFun_eq_coe, sub_apply,
+      _root_.one_apply, FunLike.coe_smul, ContinuousMap.coe_id, Pi.smul_apply,
       id_eq, _root_.smul_eq_mul, Function.comp_apply, Set.mem_Ici, ge_iff_le, Units.smul_def,
       val_inv_eq_inv_val, val_mk0, Algebra.smul_mul_assoc, smul_comm _ _⁻¹, smul_mul',
       smul_coe_Cp, ContinuousMap.id_apply, h, k]
@@ -102,8 +104,8 @@ lemma tate_eq_zero_of_chi_twist {p} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu :
   · simp +contextual only [MonoidHom.mem_ker, Units.smul_def, val_inv_eq_inv_val, val_mk0,
       Algebra.smul_mul_assoc, smul_comm _ _⁻¹, smul_mul', one_zpow, one_smul, smul_coe_Cp,
       by simpa using hw, implies_true, h]
-  · simp +contextual only [ContinuousMap.toFun_eq_coe, ContinuousMap.sub_apply,
-      ContinuousMap.one_apply, ContinuousMap.coe_smul, ContinuousMap.coe_id, Pi.smul_apply,
+  · simp +contextual only [ContinuousMap.toFun_eq_coe, sub_apply,
+      _root_.one_apply, FunLike.coe_smul, ContinuousMap.coe_id, Pi.smul_apply,
       id_eq, ContinuousMap.id_apply, Function.comp_apply, smul_coe_Cp, Set.mem_Ici]
     norm_cast
     simpa [map_sub, normalizedTrace_minpoly, ← C_1, -map_one] using
@@ -170,9 +172,10 @@ lemma le_of_echelon {A V ι} [CommRing A] [AddCommGroup V] [Module A V] (b :
 fixed, with some a_k = 1, a_i = 0 if u_i ≠ u_k. -/
 lemma le_of_hodgeTate_stable {p} [ThePrime p] {ι} [_root_.Finite ι] {F} (hF : nhds 1 ≤ F) (u :
   ι → ℤ) (W W' : Submodule ℂ_[p] (ι → ℂ_[p])) (hW : ∀ a ∈ W, ∀ᶠ g in F, (fun i ↦
-  (cyclotomicGp g ^ u i).1 • g • a i) ∈ W)
+  (cyclotomicGp g ^ u i).val • g • a i) ∈ W)
   (H : ∀ a k, (↑) ∘ a ∈ W → (∀ i, ‖a i‖ ≤ 1) → (∀ i, u i = u k ∨ a i = 0) → a k = 1 → (∀ i, ∀ᶠ g in
-  F, g (a i) = a i) → (↑) ∘ a ∈ W') : W ≤ W' := le_of_echelon (Pi.basisFun ..).1 fun v hv n h ↦ by
+  F, g (a i) = a i) → (↑) ∘ a ∈ W') : W ≤ W' :=
+  le_of_echelon (Pi.basisFun ..).repr fun v hv n h ↦ by
   obtain ⟨k, z, _⟩ := by simpa [n] using v.support.toFinite.exists_maximalFor (‖v ·‖)
   have M := W.smul_mem (v k)⁻¹ hv
   have e i := by simpa [*, -smul_mul'] using (hW _ M).mono fun _ ↦
@@ -203,6 +206,6 @@ lemma exists_gp_eq_algHom (γ : _ →ₐ[ℤ_[p]] ℂ_[p]) : ∃ s : Gp p, ∀ x
   (γ.extendScalarsOfIsLocalization _ _⁰) _, by simp [restrictNormal', PadicComplex.coe_eq]⟩
 
 variable (Γ) in lemma nhds_one_le_map_nearOne : 𝓝 1 ≤ Filter.map toGp (nearOne Γ) :=
-  (map_comap_of_mem (𝒥.2.1.mem_nhds (one_mem _))).ge
+  (map_comap_of_mem (𝒥.isOpen_range.out.mem_nhds (one_mem _))).ge
 
 end GRH

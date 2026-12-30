@@ -40,17 +40,17 @@ open FirstOrder Cardinal
 /-- The stage cofinality is the cofinality of the initial segment below the stage. -/
 theorem infra_78s_stageCof_eq {ρ : Cardinal.{u}} (i : (Order.succ ρ).ord.ToType) :
     General.stageCof78 i = Order.cof (Set.Iio i) := by
-  change (Ordinal.ToType.toOrd i).1.cof = _
-  let f : Set.Iio i → Set.Iio (Ordinal.ToType.toOrd i).1 := fun j =>
-    ⟨(Ordinal.ToType.toOrd j.1).1, Ordinal.ToType.mk.symm.lt_iff_lt.2 j.2⟩
+  change (Ordinal.ToType.toOrd i).val.cof = _
+  let f : Set.Iio i → Set.Iio (Ordinal.ToType.toOrd i).val := fun j =>
+    ⟨(Ordinal.ToType.toOrd j.val).val, Ordinal.ToType.mk.symm.lt_iff_lt.2 j.property⟩
   have hf : StrictMono f := fun a b hab => by
-    change (Ordinal.ToType.toOrd a.1).1 < (Ordinal.ToType.toOrd b.1).1
+    change (Ordinal.ToType.toOrd a.val).val < (Ordinal.ToType.toOrd b.val).val
     exact Ordinal.ToType.mk.symm.lt_iff_lt.2 hab
   have hfs : Function.Surjective f := by
     intro α
-    refine ⟨⟨infra78Stg i α.1 α.2, infra_78_stg_lt i α.1 α.2⟩, ?_⟩
+    refine ⟨⟨infra78Stg i α.val α.property, infra_78_stg_lt i α.val α.property⟩, ?_⟩
     apply Subtype.ext
-    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk _)).1 = α.1
+    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk _)).val = α.val
     rw [OrderIso.symm_apply_apply]
   have e := (hf.orderIsoOfSurjective f hfs).trans Ordinal.ToType.mk
   rw [OrderIso.cof_congr e, Ordinal.cof_toType]
@@ -82,7 +82,8 @@ theorem infra_78s_st_fodor {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     obtain ⟨J, d, hJ, hd, hPd⟩ := hP i hi
     rw [infra_78s_stageCof_eq] at hi
     have hlim : Order.IsSuccLimit i := infra_78_highcof_limit hμ0 hi
-    have H : ∀ a, ∃ k : Set.Iio i, ∃ y ∈ M.Sb k.1, (M.stY k.1 i (le_of_lt k.2)).mapOcc y = d a := by
+    have H : ∀ a, ∃ k : Set.Iio i, ∃ y ∈ M.Sb k.val,
+        (M.stY k.val i (le_of_lt k.property)).mapOcc y = d a := by
       intro a
       obtain ⟨k, hk, y, hy, hyd⟩ := M.S_cont i hlim (d a) (hd a)
       exact ⟨⟨k, hk⟩, y, hy, hyd⟩
@@ -92,15 +93,15 @@ theorem infra_78s_st_fodor {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     rw [IsCofinal] at hnc
     push Not at hnc
     obtain ⟨m, hm⟩ := hnc
-    have hgm : ∀ a, (g a).1 ≤ m.1 := fun a => le_of_lt (hm _ ⟨a, rfl⟩)
+    have hgm : ∀ a, (g a).val ≤ m.val := fun a => le_of_lt (hm _ ⟨a, rfl⟩)
     obtain ⟨emb⟩ : Nonempty (J ↪ μ.ord.ToType) := by
       rw [← Cardinal.le_def, Cardinal.mk_ord_toType]; exact hJ
     let e : J ≃ Set.range emb := Equiv.ofInjective emb emb.injective
-    let w : Set.range emb → M.Sb m.1 := fun t =>
-      ⟨(M.stY (g (e.symm t)).1 m.1 (hgm _)).mapOcc (y (e.symm t)),
+    let w : Set.range emb → M.Sb m.val := fun t =>
+      ⟨(M.stY (g (e.symm t)).val m.val (hgm _)).mapOcc (y (e.symm t)),
         M.S_mono _ _ (hgm _) ⟨_, hy _, rfl⟩⟩
-    refine ⟨m.1, m.2, Set.range emb, w, J, e, ?_⟩
-    have heq : (M.stY m.1 i (le_of_lt m.2)).mapOcc ∘ (Subtype.val ∘ w) ∘ e = d := by
+    refine ⟨m.val, m.property, Set.range emb, w, J, e, ?_⟩
+    have heq : (M.stY m.val i (le_of_lt m.property)).mapOcc ∘ (Subtype.val ∘ w) ∘ e = d := by
       funext a
       simp only [Function.comp_apply, w]
       rw [← SystemArrow.mapOcc_comp, M.stY_comp, hyd, Equiv.symm_apply_apply]
@@ -110,7 +111,7 @@ theorem infra_78s_st_fodor {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   let L : Type u := Σ m : (Order.succ ρ).ord.ToType, Σ T : Set μ.ord.ToType, (T → M.Sb m)
   let dd : (Order.succ ρ).ord.ToType → L := fun i =>
     if h : μ < General.stageCof78 i then ⟨mf i h, Tf i h, wf i h⟩
-    else ⟨i, ∅, fun t => t.2.elim⟩
+    else ⟨i, ∅, fun t => t.property.elim⟩
   let inS : (Order.succ ρ).ord.ToType → L → Prop := fun j x => x.1 = j
   -- "There are at most ρ^λ = ρ possible lists in the resulting fixed S_j."
   have hcount : ∀ j, #{x : L // inS j x} ≤ ρ := by

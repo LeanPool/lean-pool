@@ -136,7 +136,7 @@ theorem exists_global_finitePrincipalPart_representative
     simpa only [target, ite_eq_left rfl, CharP.cast_eq_zero, neg_zero,
       WithZero.exp_zero] using h
   have hzMem : z ∈ finiteExtensionLocalPoleSpace K L (.inl q) N := by
-    have hxMem : (x : L) ∈ finiteExtensionLocalPoleSpace K L (.inl q) N := x.2
+    have hxMem : (x : L) ∈ finiteExtensionLocalPoleSpace K L (.inl q) N := x.property
     have hzeroLe := finiteExtensionLocalPoleSpace_mono K L (.inl q)
       (Nat.zero_le N)
     have hsubMem := hzeroLe hzsub
@@ -271,7 +271,7 @@ theorem exists_infinityDivisor_finitePlacePrincipalParts_rank
       · subst q'
         have hzOrder : -(N : ℤ) ≤
             finiteExtensionPrincipalDivisor K L (z i : L) (.inl q) := by
-          have hzmem := (z i).2
+          have hzmem := (z i).property
           rw [mem_finiteExtensionLocalPoleSpace_iff] at hzmem
           rcases hzmem with hzero | ⟨_, horder⟩
           · exact (hzNe i hzero).elim
@@ -280,7 +280,7 @@ theorem exists_infinityDivisor_finitePlacePrincipalParts_rank
         by_cases hneg :
             finiteExtensionPrincipalDivisor K L (z i : L) (.inl q) < 0
         · rw [ite_eq_left hneg]
-          simp only [D, Finsupp.add_apply, Finsupp.single_eq_same,
+          simp only [D, add_apply, Finsupp.single_eq_same,
             hEfinite q, add_zero]
           omega
         · rw [ite_eq_right hneg]
@@ -294,7 +294,7 @@ theorem exists_infinityDivisor_finitePlacePrincipalParts_rank
           · simpa using horder
         rw [finiteExtensionPoleDivisor_apply, ite_eq_right (not_lt_of_ge hzOrder)]
         exact hD (.inl q')
-    · simp only [D, Finsupp.add_apply,
+    · simp only [D, add_apply,
         Finsupp.single_eq_of_ne (by simp :
           (Sum.inr P : FiniteExtensionPlace K L) ≠ Sum.inl q),
         zero_add, E, finiteExtensionDivisorInfinityPart_inr, H]
@@ -309,7 +309,7 @@ theorem exists_infinityDivisor_finitePlacePrincipalParts_rank
   have hlocal (x : finiteExtensionRiemannSpace K L D) :
       (x : L) ∈ A := by
     have hx := finiteExtensionRiemannSpace_le_localPoleSpace K L D hD
-      (.inl q) x.2
+      (.inl q) x.property
     simpa only [A, hDq, Int.toNat_natCast] using hx
   let toLocal : finiteExtensionRiemannSpace K L D →ₗ[K] A :=
     LinearMap.codRestrict A
@@ -343,7 +343,7 @@ theorem exists_infinityDivisor_finitePlacePrincipalParts_rank
     rw [Submodule.Quotient.mk_eq_zero]
     change (x : L) ∈ A0
     have hx := finiteExtensionRiemannSpace_le_localPoleSpace K L E hE
-      (.inl q) x.2
+      (.inl q) x.property
     simpa only [A0, hEfinite q, Int.toNat_zero] using hx
   let inclKer : finiteExtensionRiemannSpace K L E →ₗ[K] φ.ker :=
     LinearMap.codRestrict φ.ker incl hinclKer

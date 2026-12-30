@@ -388,10 +388,10 @@ private theorem folded_measure_test {k : ℕ} {Ω : TopologicalSpace.Opens (Fin 
   have hSm := (foldedPatch_isOpen Ω Ψ O hO).measurableSet
   have hA : MeasurableSet (Subtype.val ⁻¹' O : Set D) := by
     obtain ⟨W, hW, rfl⟩ := hO.2.2
-    exact measurable_subtype_coe (hW.measurableSet.inter isClosed_closure.measurableSet)
+    exact measurable_subtypeVal (hW.measurableSet.inter isClosed_closure.measurableSet)
   obtain ⟨C, hC⟩ := hc.exists_bound_of_continuous hφ
   obtain ⟨hI, _, hE⟩ := foldMeasure_integral Ω Ψ O hO α φ (hφ.comp
-      continuous_subtype_val).measurable
+      continuous_subtypeVal).measurable
     ⟨C, fun y _ => hC y⟩
   have hz : ∀ y ∉ S, φ y = 0 :=
     fun y hy => image_eq_zero_of_notMem_tsupport (fun hx => hy (hs hx))
@@ -410,7 +410,7 @@ private theorem folded_measure_test {k : ℕ} {Ω : TopologicalSpace.Opens (Fin 
       _ = ∫ᵛ x, testPull Ψ φ x + testPull Ψ (fun y => φ (reflectLast y)) x ∂<•α := by
         apply VectorMeasure.setIntegral_eq_integral_of_forall_compl_eq_zero hA
         intro x hx
-        rw [h0 x x.2 hx, h0' x x.2 hx, add_zero]
+        rw [h0 x x.property hx, h0' x x.property hx, add_zero]
       _ = _ := VectorMeasure.integral_fun_add hi hi'
 
 private theorem test_energy_pairing {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
@@ -435,7 +435,7 @@ private theorem test_energy_pairing {n : ℕ} {Ω : TopologicalSpace.Opens (Fin 
   have ha : (fun x : ↥(Problem.neumann.carrier Ω) => f x) =ᵐ[α.variation] (fun x => ψ x) := by
     rw [← SignedMeasure.totalVariation_eq_variation]
     apply ae_of_isPolar_exception hDiff
-    exact isPolar_mono (fun x ⟨z, hz, he⟩ => he ▸ ⟨z.2, hz⟩) hq
+    exact isPolar_mono (fun x ⟨z, hz, he⟩ => he ▸ ⟨z.property, hz⟩) hq
   exact ⟨hi.congr ha, hI.trans (VectorMeasure.integral_congr_ae ha)⟩
 
 private noncomputable def chartTestBound (n : ℕ) (p : ℝ) (L₁ L₂ : NNReal) : ℝ :=

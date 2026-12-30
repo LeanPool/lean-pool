@@ -171,7 +171,7 @@ indices gives `v_p(∏) ≤ #{i : Squarefree ∧ p ∣ n+i} = #(BlockDvdIndices 
 lemma sqfreeBlockProduct_factorization_le_count {k n p : ℕ} (hn : 1 ≤ n) :
     (SqfreeBlockProduct k n).factorization p ≤ #(BlockDvdIndices k n p) := by
   unfold SqfreeBlockProduct
-  rw [Nat.factorization_prod (by intro i _; omega), Finset.sum_apply']
+  rw [Nat.factorization_prod (by intro i _; omega), sum_apply]
   -- Each summand: `≤ if p ∣ n+i then 1 else 0`, since the term is squarefree.
   calc ∑ i ∈ SqfreeBlockIndices k n, (n + i).factorization p
       ≤ ∑ i ∈ SqfreeBlockIndices k n, (if p ∣ (n + i) then 1 else 0) := by
@@ -194,14 +194,14 @@ lemma smoothCapacity_factorization (k p : ℕ) :
   unfold SmoothCapacity
   rw [Nat.factorization_prod (fun q hq => by
     have := (Nat.prime_of_mem_primesBelow hq).pos; positivity)]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   by_cases hp : p ∈ Nat.primesBelow k
   · rw [ite_eq_left hp]
     have hpp : p.Prime := Nat.prime_of_mem_primesBelow hp
     rw [Finset.sum_eq_single p
           (fun q hq hqp => by
             have hqp' : q.Prime := Nat.prime_of_mem_primesBelow hq
-            rw [Nat.Prime.factorization_pow hqp', Finsupp.single_apply, ite_eq_right hqp])
+            rw [Nat.Prime.factorization_pow hqp', Finsupp.single_eq_of_ne' hqp])
           (fun h => absurd hp h)]
     rw [Nat.Prime.factorization_pow hpp, Finsupp.single_apply, ite_eq_left rfl]
   · rw [ite_eq_right hp]
@@ -209,7 +209,7 @@ lemma smoothCapacity_factorization (k p : ℕ) :
     intro q hq
     have hqp' : q.Prime := Nat.prime_of_mem_primesBelow hq
     have hne : q ≠ p := by rintro rfl; exact hp hq
-    rw [Nat.Prime.factorization_pow hqp', Finsupp.single_apply, ite_eq_right hne]
+    rw [Nat.Prime.factorization_pow hqp', Finsupp.single_eq_of_ne' hne]
 
 /-! ## Main results -/
 
@@ -303,20 +303,20 @@ lemma L_dvd_factorial (k : ℕ) : L k ∣ Nat.factorial k := by
   unfold L
   rw [Nat.factorization_prod (fun q hq => by
     have := (Nat.prime_of_mem_primesBelow hq).pos; positivity)]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   by_cases hp : p ∈ Nat.primesBelow k
   · have hpp : p.Prime := Nat.prime_of_mem_primesBelow hp
     rw [Finset.sum_eq_single p
       (fun q hq hqp => by
         have hqprime : q.Prime := Nat.prime_of_mem_primesBelow hq
-        rw [Nat.Prime.factorization_pow hqprime, Finsupp.single_apply, ite_eq_right hqp])
+        rw [Nat.Prime.factorization_pow hqprime, Finsupp.single_eq_of_ne' hqp])
       (fun h => absurd hp h)]
     rw [Nat.Prime.factorization_pow hpp, Finsupp.single_apply, ite_eq_left rfl]
     exact div_le_factorization_factorial hpp
   · rw [Finset.sum_eq_zero (fun q hq => by
       have hqprime : q.Prime := Nat.prime_of_mem_primesBelow hq
       have hne : q ≠ p := by rintro rfl; exact hp hq
-      rw [Nat.Prime.factorization_pow hqprime, Finsupp.single_apply, ite_eq_right hne])]
+      rw [Nat.Prime.factorization_pow hqprime, Finsupp.single_eq_of_ne' hne])]
     exact Nat.zero_le _
 
 lemma L_le_factorial (k : ℕ) : L k ≤ Nat.factorial k :=

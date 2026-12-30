@@ -393,6 +393,44 @@ lemma integral_tendsto_of_tendstoUniformly
     _ = ε/2 := by simp
     _ < ε := half_lt_self hε
 
+open scoped Convolution Pointwise in
+omit [NeZero d] in
+private lemma fderiv_zero_off_mollifier_thickening
+    (χ : PhaseSpace d → ℝ)
+    (φ : ℕ → ContDiffBump (0 : PhaseSpace d)) (hrout : ∀ n, (φ n).rOut ≤ 1)
+    (χn : ℕ → PhaseSpace d → ℝ)
+    (hχn : ∀ n, χn n = (φ n).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] χ)
+    (K : Set (PhaseSpace d)) (hK_def : K = tsupport χ + Metric.closedBall 0 1)
+    (hK_compact : IsCompact K) :
+    (∀ z ∉ K, fderiv ℝ χ z = 0) ∧ (∀ n, ∀ z ∉ K, fderiv ℝ (χn n) z = 0) := by
+  -- tsupport χ ⊆ K, and fderiv χ vanishes off K
+  have htsuppχ_K : tsupport χ ⊆ K := by
+    intro z hz
+    rw [hK_def]
+    exact (add_zero z) ▸ Set.add_mem_add hz (by simp : (0:PhaseSpace d) ∈ Metric.closedBall 0 1)
+  have hsuppχ : ∀ z ∉ K, fderiv ℝ χ z = 0 := by
+    intro z hz
+    exact fderiv_of_notMem_tsupport ℝ (fun h => hz (htsuppχ_K h))
+  -- tsupport (χn n) ⊆ K, and fderiv (χn n) vanishes off K
+  have htsuppχn_K : ∀ n, tsupport (χn n) ⊆ K := by
+    intro n
+    have h1 : Function.support (χn n)
+        ⊆ Function.support ((φ n).normed volume) + Function.support χ := by
+      rw [hχn n]
+      exact support_convolution_subset _
+    have h2 : Function.support ((φ n).normed volume) ⊆ Metric.closedBall 0 1 := by
+      rw [(φ n).support_normed_eq]
+      exact Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (hrout n))
+    have h4 : Function.support (χn n) ⊆ K := by
+      refine h1.trans ?_
+      rw [hK_def, add_comm (tsupport χ)]
+      exact Set.add_subset_add h2 (subset_tsupport χ)
+    exact (closure_minimal h4 hK_compact.isClosed)
+  have hsuppχn : ∀ n, ∀ z ∉ K, fderiv ℝ (χn n) z = 0 := by
+    intro n z hz
+    exact fderiv_of_notMem_tsupport ℝ (fun h => hz (htsuppχn_K n h))
+  exact ⟨hsuppχ, hsuppχn⟩
+
 -- #4 (Step 5 interface): the weak evolution equation extended to C¹_c test functions.
 open Filter Topology Metric in
 open scoped Convolution Pointwise in
@@ -476,32 +514,11 @@ theorem weakEvolution_test_C1c_On
   set R_K := max R0 0 with hRK_def
   have hR_K_nn : (0 : ℝ) ≤ R_K := le_max_right _ _
   have hR_K : ∀ z ∈ K, ‖z‖ ≤ R_K := fun z hz => le_trans (hR0 ⟨z, hz, rfl⟩) (le_max_left _ _)
-  -- tsupport χ ⊆ K, and fderiv χ vanishes off K
-  have htsuppχ_K : tsupport χ ⊆ K := by
-    intro z hz
-    rw [hK_def]
-    exact (add_zero z) ▸ Set.add_mem_add hz (by simp : (0:PhaseSpace d) ∈ Metric.closedBall 0 1)
-  have hsuppχ : ∀ z ∉ K, fderiv ℝ χ z = 0 := by
-    intro z hz
-    exact fderiv_of_notMem_tsupport ℝ (fun h => hz (htsuppχ_K h))
-  -- tsupport (χn n) ⊆ K, and fderiv (χn n) vanishes off K
-  have htsuppχn_K : ∀ n, tsupport (χn n) ⊆ K := by
-    intro n
-    have h1 : Function.support (χn n)
-        ⊆ Function.support ((φ n).normed volume) + Function.support χ :=
-      support_convolution_subset _
-    have h2 : Function.support ((φ n).normed volume) ⊆ Metric.closedBall 0 1 := by
-      rw [(φ n).support_normed_eq]
-      refine Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall ?_)
-      rw [hrout n]; rw [div_le_one (by positivity)]; norm_num
-    have h4 : Function.support (χn n) ⊆ K := by
-      refine h1.trans ?_
-      rw [hK_def, add_comm (tsupport χ)]
-      exact Set.add_subset_add h2 (subset_tsupport χ)
-    exact (closure_minimal h4 hK_compact.isClosed)
-  have hsuppχn : ∀ n, ∀ z ∉ K, fderiv ℝ (χn n) z = 0 := by
-    intro n z hz
-    exact fderiv_of_notMem_tsupport ℝ (fun h => hz (htsuppχn_K n h))
+  have hrout_le_one (n : ℕ) : (φ n).rOut ≤ 1 := by
+    rw [hrout n, div_le_one (by positivity)]
+    norm_num
+  obtain ⟨hsuppχ, hsuppχn⟩ :=
+    fderiv_zero_off_mollifier_thickening χ φ hrout_le_one χn (fun _ => rfl) K hK_def hK_compact
   -- partial-gradient projection bounds (X and V), off Helper 2's fderiv difference
   -- field: integrability, bound, continuity — all on the window
   set ε₀ : ℝ := ‖gradW 0‖ + (L : ℝ) * M_ρ with hε₀_def

@@ -81,7 +81,7 @@ theorem mat_diagonal (x : Fin n → R) :
     mat d (diagonal x) = diagonal (mon d x) := by
   ext a b
   simp [mat, subMat_apply, monoEval_affine_diagonal, monoEval_idx,
-    MvPolynomial.coeff_monomial, idx_inj.eq_iff, diagonal_apply]
+    MvPolynomial.coeff_monomial, idx_inj.eq_iff, diagonal_apply, eq_comm (a := b)]
 
 variable [NeZero n]
 
@@ -101,7 +101,8 @@ theorem mon_single : mon d (Pi.single (0 : Fin n) (1 : R)) = Pi.single (hub d) 1
     by_contra! h
     apply hm
     have e : m.val 0 = d :=
-      (Finset.sum_eq_single_of_mem 0 (Finset.mem_univ _) (fun _ _ hi => h _ hi)).symm.trans m.2
+      (Finset.sum_eq_single_of_mem 0 (Finset.mem_univ _) (fun _ _ hi => h _ hi)).symm.trans
+          m.property
     exact Subtype.ext (funext fun i => by
       by_cases hi : i = 0 <;> simp [hub, hi, e, h])
   exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [Pi.single_eq_of_ne hi, zero_pow hp])

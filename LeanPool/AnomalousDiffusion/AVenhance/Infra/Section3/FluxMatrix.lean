@@ -467,9 +467,9 @@ theorem flux_eq_kappa_of_no_odd_active {β : ℝ} (I : Ingredients β)
     funext x
     unfold Ingredients.psiM
     have hterms : (fun k : {k : ℤ // Odd k} =>
-        I.zetaProd m k.1 t * psi β I.Λ m k.1 x) = fun _ => 0 := by
+        I.zetaProd m k.val t * psi β I.Λ m k.val x) = fun _ => 0 := by
       funext k
-      simp [Ingredients.zetaProd, hzero k.1 k.2]
+      simp [Ingredients.zetaProd, hzero k.val k.property]
     rw [hterms]
     simp
   have hfluxfun : (fun x => I.fluxIntegrand κ m t x) =
@@ -515,7 +515,7 @@ theorem flux_offdiag_eq_zero {β : ℝ} (I : Ingredients β) {m : ℕ}
     (hm : 1 ≤ m) (κ t : ℝ) {i j : Fin 2} (hij : i ≠ j) :
     I.flux κ m t i j = 0 := by
   classical
-  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.1 t ≠ 0
+  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.val t ≠ 0
   · rcases hex with ⟨⟨k, hodd⟩, hzk⟩
     have hmod : k % 4 = 1 ∨ k % 4 = 3 := by
       rcases hodd with ⟨n, hn⟩
@@ -549,7 +549,7 @@ theorem flux_diag_ge_kappa {β : ℝ} (I : Ingredients β) {m : ℕ}
     (hm : 1 ≤ m) (κ t : ℝ) (i : Fin 2) :
     κ ≤ I.flux κ m t i i := by
   classical
-  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.1 t ≠ 0
+  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.val t ≠ 0
   · rcases hex with ⟨⟨k, hodd⟩, hzk⟩
     have hmod : k % 4 = 1 ∨ k % 4 = 3 := by
       rcases hodd with ⟨n, hn⟩
@@ -623,7 +623,7 @@ theorem flux_diag_le_kappa_add_amplitude {β : ℝ} (I : Ingredients β)
     I.flux κ m t i i ≤
       κ + a β I.Λ m ^ 2 * epsilon β I.Λ m ^ 4 / (2 * κ) := by
   classical
-  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.1 t ≠ 0
+  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.val t ≠ 0
   · rcases hex with ⟨⟨k, hkodd⟩, hzk⟩
     have hmod : k % 4 = 1 ∨ k % 4 = 3 := by
       rcases hkodd with ⟨n, hn⟩

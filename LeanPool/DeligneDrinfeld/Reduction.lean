@@ -512,7 +512,7 @@ def monomial (s : List Slot) : A K Slot := word (FreeMonoid.ofList s)
   classical
   change (Finsupp.single (FreeMonoid.ofList s) (1 : K)) (FreeMonoid.ofList t)=_
   rw [Finsupp.single_apply]
-  simp only [FreeMonoid.ofList.injEq]
+  simp only [FreeMonoid.ofList.injEq,eq_comm (a:=t) (b:=s)]
 @[simp] theorem coeff_monomial_fun (s : List Slot) : coeff (monomial s)=
     (fun t => if s=t then 1 else 0) := by
   funext t
@@ -2681,7 +2681,7 @@ theorem support_noZero {p : Q} (h : ∀ i, remove i p = 0) :
   cases hi : zeroAt i w.toList with
   | false => rfl
   | true =>
-    simp only [hi,MonoidAlgebra.coeff_zero,Finsupp.zero_apply] at hc
+    simp only [hi,MonoidAlgebra.coeff_zero,zero_apply] at hc
     exact False.elim (hw hc)
 
 /-- The algebra map vanishing on the zero-indexed generator and fixing the remaining

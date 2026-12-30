@@ -191,11 +191,16 @@ theorem eval₂_projectiveDehomogenize
       MvPolynomial.eval₂ f (Fin.cases 1 y) H := by
   rw [show
       Stafford38.Geometry.ProjectiveEquationFormalChart.projectiveDehomogenize H =
-        MvPolynomial.bind₁
+        MvPolynomial.aeval
           (Fin.cases 1 fun i ↦ MvPolynomial.X i) H by rfl]
   change MvPolynomial.eval₂Hom f y
-      (MvPolynomial.bind₁ (Fin.cases 1 fun i ↦ MvPolynomial.X i) H) = _
-  rw [MvPolynomial.eval₂Hom_bind₁]
+      (MvPolynomial.aeval (Fin.cases 1 fun i ↦ MvPolynomial.X i) H) = _
+  rw [MvPolynomial.map_aeval]
+  have hcoeff : (MvPolynomial.eval₂Hom f y).comp
+      (algebraMap k (MvPolynomial (Fin m) k)) = f := by
+    ext a
+    simp
+  rw [hcoeff]
   apply MvPolynomial.eval₂_congr
   intro i
   refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp

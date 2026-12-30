@@ -371,10 +371,10 @@ theorem chartSobolevEmbedding_injective : Function.Injective (A.chartSobolevEmbe
   have hs : ∀ ij,
       (u : A.chartValueGradientL2 μ).snd ij = (w : A.chartValueGradientL2 μ).snd ij := by
     intro ij
-    have hw := w.2 ij
+    have hw := w.property ij
     rw [← (show (u : A.chartValueGradientL2 μ).fst = (w : A.chartValueGradientL2 μ).fst
       from h)] at hw
-    exact Lp.ext ((u.2 ij).unique hw)
+    exact Lp.ext ((u.property ij).unique hw)
   exact Subtype.ext (WithLp.ofLp_injective 2 (Prod.ext h (WithLp.ofLp_injective 2 (funext hs))))
 
 /-! ### The range of the chart Sobolev embedding -/
@@ -388,7 +388,7 @@ theorem mem_range_chartSobolevEmbedding_iff_forall_piece (f : Lp ℂ 2 μ) :
         (fun _ : Fin 1 => Rd.gridBasis E j) (A.pieceLp μ Rd.two_ne_top i f) (g j) := by
   constructor
   · rintro ⟨u, rfl⟩ i
-    exact ⟨fun j => (u : A.chartValueGradientL2 μ).snd (i, j), fun j => u.2 (i, j)⟩
+    exact ⟨fun j => (u : A.chartValueGradientL2 μ).snd (i, j), fun j => u.property (i, j)⟩
   · intro h
     choose g hg using h
     exact ⟨⟨WithLp.toLp 2 (f, WithLp.toLp 2 fun ij => g ij.1 ij.2), fun ij => hg ij.1 ij.2⟩, rfl⟩

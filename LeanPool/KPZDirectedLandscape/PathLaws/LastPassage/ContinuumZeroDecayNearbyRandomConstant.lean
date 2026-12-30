@@ -85,7 +85,7 @@ private theorem zeroDecay_shell_tail {Ω : Type*} [MeasurableSpace Ω]
         mul_le_mul_of_nonneg_left hpow (by positivity)
       _ = R ^ 10 := by dsimp [R]; rw [mul_pow]; ring
   have hexp : R ^ (10 : ℕ) = Real.exp (10 * Real.log R) := by
-    rw [show (10 : ℝ) = ((10 : ℕ) : ℝ) by norm_num, Real.exp_nat_mul, Real.exp_log hRpos]
+    rw [show (10 : ℝ) = ((10 : ℕ) : ℝ) by norm_num, Real.exp_natCast_mul, Real.exp_log hRpos]
   have hgeom : Real.exp (-Real.log R) ≤ ((1 : ℝ) / 2) ^ (n + 1) := by
     rw [Real.exp_neg, Real.exp_log hRpos, one_div, inv_pow]
     dsimp [R]
@@ -300,70 +300,70 @@ theorem zeroDecay_nearby_random_constant (A a : ℝ) (hA : 0 ≤ A) (ha : 0 < a)
         (∀ n, Measurable (C n)) → (∀ n ω, 0 ≤ C n ω) →
         (∀ n (m : ℝ), 0 < m → μ.real {ω | m < C n ω} ≤
           A * b ^ 10 * (2 : ℝ) ^ (6 * (n + 1)) * Real.exp (-a * m ^ ((3 : ℝ) / 2))) →
-        (∀ n, ∀ᵐ ω ∂μ, ∀ p q, (∀ i, |p.1 i| ≤ b) → (∀ i, |q.1 i| ≤ b) →
-          ((2 : ℝ) ^ (n + 1))⁻¹ ≤ p.1 3 - p.1 2 →
-          ((2 : ℝ) ^ (n + 1))⁻¹ ≤ q.1 3 - q.1 2 →
-          0 < ‖p.1 - q.1‖ →
-          ‖p.1 - q.1‖ ≤ (((2 : ℝ) ^ (n + 1))⁻¹) ^ 3 / b ^ 3 →
-          |F ω p - F ω q| ≤ C n ω * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-            (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3)) →
+        (∀ n, ∀ᵐ ω ∂μ, ∀ p q, (∀ i, |p.val i| ≤ b) → (∀ i, |q.val i| ≤ b) →
+          ((2 : ℝ) ^ (n + 1))⁻¹ ≤ p.val 3 - p.val 2 →
+          ((2 : ℝ) ^ (n + 1))⁻¹ ≤ q.val 3 - q.val 2 →
+          0 < ‖p.val - q.val‖ →
+          ‖p.val - q.val‖ ≤ (((2 : ℝ) ^ (n + 1))⁻¹) ^ 3 / b ^ 3 →
+          |F ω p - F ω q| ≤ C n ω * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+            (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3)) →
         ∃ H : Ω → ℝ, Measurable H ∧ (∀ ω, 0 ≤ H ω) ∧
           (∀ m : ℝ, 0 < m → μ.real {ω | m < H ω} ≤ c * Real.exp (-d * m ^ ((3 : ℝ) / 2))) ∧
-          ∀ᵐ ω ∂μ, ∀ p q, (∀ i, |p.1 i| ≤ b) → (∀ i, |q.1 i| ≤ b) →
-            0 < ‖p.1 - q.1‖ →
-            b * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) ≤
-              min (min (p.1 3 - p.1 2) (q.1 3 - q.1 2)) 1 / 2 →
-            |F ω p - F ω q| ≤ H ω * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-              (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((4 : ℝ) / 3) := by
+          ∀ᵐ ω ∂μ, ∀ p q, (∀ i, |p.val i| ≤ b) → (∀ i, |q.val i| ≤ b) →
+            0 < ‖p.val - q.val‖ →
+            b * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) ≤
+              min (min (p.val 3 - p.val 2) (q.val 3 - q.val 2)) 1 / 2 →
+            |F ω p - F ω q| ≤ H ω * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+              (Real.log (‖p.val - q.val‖⁻¹)) ^ ((4 : ℝ) / 3) := by
   obtain ⟨c, d, hc, hd, hconstant⟩ := zeroDecay_random_constant A a hA ha
   refine ⟨c, d, hc, hd, ?_⟩
   intro Ω _ μ _ b hb F C hmeas hnonneg htail hcompact
   obtain ⟨H, hHm, hHn, hHt, hlevels⟩ := hconstant μ b hb C hmeas hnonneg htail
   refine ⟨H, hHm, hHn, hHt, ?_⟩
-  have hcompactAll : ∀ᵐ ω ∂μ, ∀ n, ∀ p q, (∀ i, |p.1 i| ≤ b) → (∀ i, |q.1 i| ≤ b) →
-      ((2 : ℝ) ^ (n + 1))⁻¹ ≤ p.1 3 - p.1 2 →
-      ((2 : ℝ) ^ (n + 1))⁻¹ ≤ q.1 3 - q.1 2 →
-      0 < ‖p.1 - q.1‖ →
-      ‖p.1 - q.1‖ ≤ (((2 : ℝ) ^ (n + 1))⁻¹) ^ 3 / b ^ 3 →
-      |F ω p - F ω q| ≤ C n ω * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-        (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3) := by
+  have hcompactAll : ∀ᵐ ω ∂μ, ∀ n, ∀ p q, (∀ i, |p.val i| ≤ b) → (∀ i, |q.val i| ≤ b) →
+      ((2 : ℝ) ^ (n + 1))⁻¹ ≤ p.val 3 - p.val 2 →
+      ((2 : ℝ) ^ (n + 1))⁻¹ ≤ q.val 3 - q.val 2 →
+      0 < ‖p.val - q.val‖ →
+      ‖p.val - q.val‖ ≤ (((2 : ℝ) ^ (n + 1))⁻¹) ^ 3 / b ^ 3 →
+      |F ω p - F ω q| ≤ C n ω * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+        (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3) := by
     exact ae_all_iff.mpr hcompact
   filter_upwards [hlevels, hcompactAll] with ω hlevel hcomp
   intro p q hp hq hδ hnear
-  let D := min (min (p.1 3 - p.1 2) (q.1 3 - q.1 2)) 1
+  let D := min (min (p.val 3 - p.val 2) (q.val 3 - q.val 2)) 1
   have hD : 0 < D := by
     dsimp [D]
-    exact lt_min (lt_min (sub_pos.mpr p.2) (sub_pos.mpr q.2)) zero_lt_one
+    exact lt_min (lt_min (sub_pos.mpr p.property) (sub_pos.mpr q.property)) zero_lt_one
   obtain ⟨n, hn, hnnear⟩ := zeroDecay_nearby_level hD (min_le_right _ _)
-  have hscale : b * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) ≤ ((2 : ℝ) ^ (n + 1))⁻¹ := hnear.trans hnnear
+  have hscale : b * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) ≤ ((2 : ℝ) ^ (n + 1))⁻¹ := hnear.trans hnnear
   have hcut := zeroDecay_nearby_cutoff n (by linarith : 0 < b) hδ hscale
   have hlog := zeroDecay_nearby_log n (by linarith : 0 < b) hδ hscale
-  have hpD : D ≤ p.1 3 - p.1 2 := (min_le_left _ _).trans (min_le_left _ _)
-  have hqD : D ≤ q.1 3 - q.1 2 := (min_le_left _ _).trans (min_le_right _ _)
+  have hpD : D ≤ p.val 3 - p.val 2 := (min_le_left _ _).trans (min_le_left _ _)
+  have hqD : D ≤ q.val 3 - q.val 2 := (min_le_left _ _).trans (min_le_right _ _)
   have hL : 0 ≤ Real.log ((2 : ℝ) ^ (n + 1) * b) := by
     apply Real.log_nonneg
     have : 1 ≤ (2 : ℝ) ^ (n + 1) := one_le_pow₀ (by norm_num)
     nlinarith
-  have hlogpos : 0 ≤ Real.log (‖p.1 - q.1‖⁻¹) := by linarith
-  have hlogle : Real.log ((2 : ℝ) ^ (n + 1) * b) ≤ Real.log (‖p.1 - q.1‖⁻¹) := by linarith
+  have hlogpos : 0 ≤ Real.log (‖p.val - q.val‖⁻¹) := by linarith
+  have hlogle : Real.log ((2 : ℝ) ^ (n + 1) * b) ≤ Real.log (‖p.val - q.val‖⁻¹) := by linarith
   have hpow := Real.rpow_le_rpow hL hlogle (by norm_num : (0 : ℝ) ≤ 2 / 3)
-  have hcombine : (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3) *
-      (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3) =
-      (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((4 : ℝ) / 3) := by
+  have hcombine : (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3) *
+      (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3) =
+      (Real.log (‖p.val - q.val‖⁻¹)) ^ ((4 : ℝ) / 3) := by
     rw [← Real.rpow_add_of_nonneg hlogpos (by norm_num) (by norm_num)]
     norm_num
   calc
-    _ ≤ C n ω * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-        (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3) :=
+    _ ≤ C n ω * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+        (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3) :=
       hcomp n p q hp hq (hn.trans hpD) (hn.trans hqD) hδ hcut
     _ ≤ (H ω * (Real.log ((2 : ℝ) ^ (n + 1) * b)) ^ ((2 : ℝ) / 3)) *
-        ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-        (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3) := by
+        ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+        (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3) := by
       gcongr
       exact hlevel n
-    _ ≤ (H ω * (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3)) *
-        ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-        (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3) := by
+    _ ≤ (H ω * (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3)) *
+        ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+        (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3) := by
       gcongr
       exact hHn ω
     _ = _ := by rw [← hcombine]; ring

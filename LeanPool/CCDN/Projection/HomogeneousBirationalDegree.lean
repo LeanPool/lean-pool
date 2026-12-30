@@ -36,12 +36,12 @@ private theorem conductor_filtered_finrank_le
     (N : ℕ) :
     Module.finrank K (filteredCoordinateSpace I N) ≤
       Module.finrank K (filteredCoordinateSpace
-        (RingHom.ker (projectionCoordinateMap I a)) (c.totalDegree + N)) := by
+        (RingHom.ker (projectionCoordinateMap I a).toRingHom) (c.totalDegree + N)) := by
   classical
   let := Fintype.ofFinite σ
   let := Fintype.ofFinite τ
   let ψ := projectionCoordinateMap I a
-  let J := RingHom.ker ψ
+  let J := RingHom.ker ψ.toRingHom
   let V := filteredCoordinateSpace I N
   let W := filteredCoordinateSpace J (c.totalDegree + N)
   let b := Module.finBasis K V
@@ -118,15 +118,16 @@ theorem homogeneous_projection_leadingCoeff_eq
     (I : Ideal (MvPolynomial τ K)) [I.IsPrime]
     (hI : IsHomogeneousIdeal I)
     (a : σ → MvPolynomial τ K) (ha : ∀ i, (a i).IsHomogeneous 1)
-    (hd : (filteredHilbertPolynomial (RingHom.ker (projectionCoordinateMap I a))).natDegree =
+    (hd : (filteredHilbertPolynomial
+      (RingHom.ker (projectionCoordinateMap I a).toRingHom)).natDegree =
       (filteredHilbertPolynomial I).natDegree)
     (c : MvPolynomial τ K) (hc : (Ideal.Quotient.mk I) c ≠ 0)
     (hconductor : ∀ x : MvPolynomial τ K ⧸ I, ∃ p : MvPolynomial σ K,
       projectionCoordinateMap I a p = (Ideal.Quotient.mk I) c * x) :
-    (filteredHilbertPolynomial (RingHom.ker (projectionCoordinateMap I a))).leadingCoeff =
+    (filteredHilbertPolynomial (RingHom.ker (projectionCoordinateMap I a).toRingHom)).leadingCoeff =
       (filteredHilbertPolynomial I).leadingCoeff := by
   have hIproper : I ≠ ⊤ := Ideal.IsPrime.ne_top ‹I.IsPrime›
-  have hJproper : RingHom.ker (projectionCoordinateMap I a) ≠ ⊤ :=
+  have hJproper : RingHom.ker (projectionCoordinateMap I a).toRingHom ≠ ⊤ :=
     RingHom.ker_ne_top _
   apply le_antisymm
   · exact filteredHilbertPolynomial_leadingCoeff_le _ _ hJproper hIproper hd

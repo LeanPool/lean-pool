@@ -40,7 +40,7 @@ variable {A : Type} [CommRing A] [StarRing A] {𝔰} {N : A}
 
 lemma exists_toBesselH_eq {h} (hh : h ∈ besselH) (hN : IsUnit N := by simp) : ∃ u, h =
   toBesselH 𝔰 N u := by
-  let M := h.1.1
+  let M := h.val.val
   let T := (𝔰.middleGram N).splitGram
   have fixedColumn i j (small : floorOf j < 𝔰.n) :
       M i j = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) i j :=
@@ -52,7 +52,7 @@ lemma exists_toBesselH_eq {h} (hh : h ∈ besselH) (hN : IsUnit N := by simp) : 
     fixedColumn i _ (by simp [Shape.z, Shape.n])
   have gramAtZ i : T 𝔰.z i = if i = 𝔰.z then -N else 0 := by
     rcases i with i | ((i | ⟨⟩) | i) <;> simp [T, Shape.z, middleGram]
-  have form : Mᴴ * T * M = T := h.2
+  have form : Mᴴ * T * M = T := h.property
   have rowZ j (different : j ≠ 𝔰.z) : M 𝔰.z j = 0 := by
     have left i : (Mᴴ * T) 𝔰.z i = T 𝔰.z i := by
       rw [Matrix.mul_apply, Finset.sum_eq_single 𝔰.z]

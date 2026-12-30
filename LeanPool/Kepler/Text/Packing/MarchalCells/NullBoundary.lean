@@ -1368,7 +1368,7 @@ private theorem p14_k3_branch {V : Set V3} {u0 u1 u2 u3 x : V3}
       vl).toFinset : Set V3))
       (BARV_AFFINE_INDEPENDENT V _ 2 hp (TRUNCATE_SIMPLEX_BARV V 2 3 vl hbvl (by omega)))
       (by rw [hvl1eq, hvl2eq]; intro z hz; simp at hz ⊢; tauto)
-      (by rw [hvl1eq]; exact Set.nonempty_iff_ne_empty.mp ⟨![u0, u1, u2] i, by simp⟩)
+      (by rw [hvl1eq]; exact Set.ne_empty_iff_nonempty.mpr ⟨![u0, u1, u2] i, by simp⟩)
     rw [hvl1eq] at hle
     exact lt_of_le_of_lt hle hhlvl2
   have hω1vl : omegaListN V vl 1 = midpoint ℝ (![u0, u1, u2] i) (![u0, u1, u2] j) := by

@@ -29,8 +29,9 @@ variable {E : Type*} [PseudoMetricSpace E]
 
 lemma arcLengthMeasure_Iic (γ : RectifiableCurve E) (t : ℝ) :
     γ.arcLengthMeasure (Iic t) = ENNReal.ofReal (γ.cumulativeLength t) := by
-  simpa [arcLengthMeasure, lengthFunction] using γ.lengthFunction.measure_Iic
-    γ.cumulativeLength_tendsto_atBot t
+  have hfun : γ.lengthFunction t = γ.cumulativeLength t := rfl
+  rw [arcLengthMeasure, StieltjesFunction.measure_Iic _ γ.cumulativeLength_tendsto_atBot,
+    hfun, sub_zero]
 
 lemma arcLengthMeasure_singleton (γ : RectifiableCurve E) (t : ℝ) :
     γ.arcLengthMeasure {t} = 0 := by
@@ -48,8 +49,10 @@ lemma arcLengthMeasure_compl_Icc (γ : RectifiableCurve E) :
     apply measure_mono_null Iio_subset_Iic_self
     rw [γ.arcLengthMeasure_Iic, γ.cumulativeLength_of_nonpos le_rfl, ENNReal.ofReal_zero]
   have hright : γ.arcLengthMeasure (Ioi 1) = 0 := by
-    simpa [arcLengthMeasure, lengthFunction, cumulativeLength_of_one_le γ le_rfl] using
-      γ.lengthFunction.measure_Ioi γ.cumulativeLength_tendsto_atTop 1
+    have hlen : γ.lengthFunction 1 = γ.length.toReal :=
+      γ.cumulativeLength_of_one_le le_rfl
+    rw [arcLengthMeasure, StieltjesFunction.measure_Ioi _ γ.cumulativeLength_tendsto_atTop,
+      hlen, sub_self, ENNReal.ofReal_zero]
   have heq : (Icc (0 : ℝ) 1)ᶜ = Iio 0 ∪ Ioi 1 := by
     ext t
     simp only [mem_compl_iff, mem_Icc, not_and_or, not_le, mem_union, mem_Iio, mem_Ioi]

@@ -18,7 +18,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.Queues.PinnedPath
 namespace PathLaws.Queues
 
 instance pinnedPathCoeFun : CoeFun PinnedPath (fun _ => ℝ → ℝ) :=
-  ⟨fun f => f.1⟩
+  ⟨fun f => f.val⟩
 
 end PathLaws.Queues
 

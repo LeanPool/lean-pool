@@ -161,7 +161,7 @@ theorem theorem6_lower_eq21 :
   rw [← hl.liminf_eq]
   apply liminf_le_liminf _ hl.isBoundedUnder_ge scaled_error_bddAbove.isCoboundedUnder_ge
   filter_upwards [eventually_ge_atTop (6 : ℝ≥0)] with s hs
-  exact mul_le_mul_of_nonneg_left (fixedWitnessLower_le_error hs) s.property
+  exact mul_le_mul_of_nonneg_left (fixedWitnessLower_le_error hs) s.val_nonneg
 
 theorem theorem6_lower_constant_pos :
     0 < (1 - Real.exp (-2 * Real.pi)) / (64 * Real.exp 1) := by

@@ -37,7 +37,7 @@ noncomputable section
 def normalizedSurfaceOfPunctured
     {R : Type*} [CommRing R] (x : ↥(normalizedPuncturedSurface R)) :
     NormalizedMarkoffSurface R :=
-  ⟨x.1, x.2.1⟩
+  ⟨x.val, x.property.1⟩
 
 /-- The normalized surface point underlying an original punctured point. -/
 def normalizePuncturedPoint
@@ -54,9 +54,9 @@ theorem normalizePuncturedPoint_smul
       normalizedGammaPerm R g (normalizePuncturedPoint z) := by
   have hzinv :
       (normalizationSurfaceEquiv R).symm
-          (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv R z)) = z.1 := by
+          (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv R z)) = z.val := by
     apply Subtype.ext
-    exact (normalizationEquiv R).symm_apply_apply z.1.1
+    exact (normalizationEquiv R).symm_apply_apply z.val.val
   unfold normalizePuncturedPoint
   rw [normalizedGammaPerm_apply, hzinv]
   apply Subtype.ext
@@ -72,13 +72,13 @@ theorem samePuncturedComponent_iff_sameNormalizedComponent
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv R x))
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv R y)) := by
   have hx : (normalizationSurfaceEquiv R).symm
-      (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv R x)) = x.1 := by
+      (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv R x)) = x.val := by
     apply Subtype.ext
-    exact (normalizationEquiv R).symm_apply_apply x.1.1
+    exact (normalizationEquiv R).symm_apply_apply x.val.val
   have hy : (normalizationSurfaceEquiv R).symm
-      (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv R y)) = y.1 := by
+      (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv R y)) = y.val := by
     apply Subtype.ext
-    exact (normalizationEquiv R).symm_apply_apply y.1.1
+    exact (normalizationEquiv R).symm_apply_apply y.val.val
   rw [SameNormalizedComponent, hx, hy]
   constructor
   · rintro ⟨g, hg⟩
@@ -164,13 +164,13 @@ theorem maximalCoordinateRotationOrder_le_rpow_of_not_same_splitCageComponent
     (p : ℕ) [Fact p.Prime] [Invertible (3 : ZMod p)] {δ : ℝ}
     (c x : NormalizedMarkoffSurface (ZMod p))
     (hescape : ∀ z : NormalizedMarkoffSurface (ZMod p),
-      (p : ℝ) ^ δ < maximalCoordinateRotationOrder z.1 →
+      (p : ℝ) ^ δ < maximalCoordinateRotationOrder z.val →
         ∃ y : NormalizedMarkoffSurface (ZMod p),
           SameNormalizedComponent z y ∧ IsInSplitCage p y)
     (hconnected : ∀ y : NormalizedMarkoffSurface (ZMod p),
       IsInSplitCage p y → SameNormalizedComponent c y)
     (hnot : ¬ SameNormalizedComponent c x) :
-    (maximalCoordinateRotationOrder x.1 : ℝ) ≤ (p : ℝ) ^ δ := by
+    (maximalCoordinateRotationOrder x.val : ℝ) ≤ (p : ℝ) ^ δ := by
   by_contra hlarge
   obtain ⟨y, hxy, hyCage⟩ := hescape x (lt_of_not_ge hlarge)
   exact hnot (sameNormalizedComponent_trans (hconnected y hyCage)
@@ -243,32 +243,32 @@ theorem eventually_hasGiantOrbit_of_specializedEstimates
       apply hxNotComponent
       apply (samePuncturedComponent_iff_sameNormalizedComponent c x).2
       simpa [c, xSurface, xNormalized] using hcx
-    have hxMaxSmall : (maximalCoordinateRotationOrder xSurface.1 : ℝ) ≤
+    have hxMaxSmall : (maximalCoordinateRotationOrder xSurface.val : ℝ) ≤
         (p : ℝ) ^ δ :=
       maximalCoordinateRotationOrder_le_rpow_of_not_same_splitCageComponent
         p (normalizedSurfaceOfPunctured cNormalized) xSurface
         (hmiddle p hpMiddle hpThree)
         (fun y hy => hcage p hpCage hpThree _ y hcNormalizedCage hy)
         hxNotNormalized
-    have hfirstReal : (rotationOrder xSurface.1.u1 : ℝ) ≤ (p : ℝ) ^ δ := by
-      have hfirstMax : (rotationOrder xSurface.1.u1 : ℝ) ≤
-          maximalCoordinateRotationOrder xSurface.1 := by
-        exact_mod_cast rotationOrder_first_le_maximalCoordinateRotationOrder xSurface.1
+    have hfirstReal : (rotationOrder xSurface.val.u1 : ℝ) ≤ (p : ℝ) ^ δ := by
+      have hfirstMax : (rotationOrder xSurface.val.u1 : ℝ) ≤
+          maximalCoordinateRotationOrder xSurface.val := by
+        exact_mod_cast rotationOrder_first_le_maximalCoordinateRotationOrder xSurface.val
       exact hfirstMax.trans hxMaxSmall
-    have hsecondReal : (rotationOrder xSurface.1.u2 : ℝ) ≤ (p : ℝ) ^ δ := by
-      have hsecondMax : (rotationOrder xSurface.1.u2 : ℝ) ≤
-          maximalCoordinateRotationOrder xSurface.1 := by
-        exact_mod_cast rotationOrder_second_le_maximalCoordinateRotationOrder xSurface.1
+    have hsecondReal : (rotationOrder xSurface.val.u2 : ℝ) ≤ (p : ℝ) ^ δ := by
+      have hsecondMax : (rotationOrder xSurface.val.u2 : ℝ) ≤
+          maximalCoordinateRotationOrder xSurface.val := by
+        exact_mod_cast rotationOrder_second_le_maximalCoordinateRotationOrder xSurface.val
       exact hsecondMax.trans hxMaxSmall
-    have hfirstCeil : rotationOrder xSurface.1.u1 ≤ Nat.ceil ((p : ℝ) ^ δ) := by
+    have hfirstCeil : rotationOrder xSurface.val.u1 ≤ Nat.ceil ((p : ℝ) ^ δ) := by
       exact_mod_cast hfirstReal.trans (Nat.le_ceil ((p : ℝ) ^ δ))
-    have hsecondCeil : rotationOrder xSurface.1.u2 ≤ Nat.ceil ((p : ℝ) ^ δ) := by
+    have hsecondCeil : rotationOrder xSurface.val.u2 ≤ Nat.ceil ((p : ℝ) ^ δ) := by
       exact_mod_cast hsecondReal.trans (Nat.le_ceil ((p : ℝ) ^ δ))
-    have hfirstCeil' : rotationOrder (toNormalized x.1.1).u1 ≤
+    have hfirstCeil' : rotationOrder (toNormalized x.val.val).u1 ≤
         Nat.ceil ((p : ℝ) ^ δ) := by
       simpa only [xSurface, xNormalized, normalizedSurfaceOfPunctured,
         puncturedNormalizationEquiv_coe] using hfirstCeil
-    have hsecondCeil' : rotationOrder (toNormalized x.1.1).u2 ≤
+    have hsecondCeil' : rotationOrder (toNormalized x.val.val).u2 ≤
         Nat.ceil ((p : ℝ) ^ δ) := by
       simpa only [xSurface, xNormalized, normalizedSurfaceOfPunctured,
         puncturedNormalizationEquiv_coe] using hsecondCeil

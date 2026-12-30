@@ -101,7 +101,7 @@ lemma primitive_zeta {n : ℕ} (hn : n ≠ 0) : IsPrimitiveRoot (zeta n) n := by
 
 lemma zeta_pow {m : ℕ} (hm : m ≠ 0) (n : ℕ) : zeta (m*n) ^ m = zeta n := by
   apply arch.injective
-  rw [map_pow, arch_zeta, arch_zeta, ← Complex.exp_nat_mul, Nat.cast_mul]
+  rw [map_pow, arch_zeta, arch_zeta, ← Complex.exp_natCast_mul, Nat.cast_mul]
   congr 1
   field_simp
 
@@ -116,7 +116,7 @@ lemma cycl_pow (g : GQ) {n : ℕ} {x : QB} (hx : x ^ (p : ℕ) ^ n = 1) :
     g x = x ^ (PadicInt.toZModPow n (cycl p g : ℤ_[p])).val :=
   by
     have (i : ℕ) : HasEnoughRootsOfUnity QB ((p : ℕ)^i) :=
-      ⟨⟨_, primitive_zeta (pow_ne_zero i p.2.ne_zero)⟩, inferInstance⟩
+      ⟨⟨_, primitive_zeta (pow_ne_zero i p.property.ne_zero)⟩, inferInstance⟩
     exact cyclotomicCharacter.spec p g x hx
 
 /-- The mod `p` cyclotomic character of the global Galois group. -/

@@ -79,7 +79,7 @@ private theorem corRate_prescribed_path {F : Measure ℝ≥0} [IsProbabilityMeas
     apply Finset.prod_eq_pow_card
     intro e _
     rw [← Measure.map_apply (measurable_pi_apply e) measurableSet_Iio, (hP.2 e).map_eq]
-  refine (pow_le_pow_right_of_le_one' prob_le_one hc).trans (hA.ge.trans (measure_mono ?_))
+  refine (pow_le_pow_right_of_le_one prob_le_one hc).trans (hA.ge.trans (measure_mono ?_))
   intro ω hω
   have hwalk := corRate_walkCost_le_length γ b (ω := ω) (fun d hd => by
     have he : (⟨d.edge, d.edge_mem⟩ : Edge 1) ∈ S :=
@@ -116,12 +116,12 @@ private theorem corRate_radius_le_l1Norm {k : ℤ} (hk : |k| ≤ 1) (z : Vertex 
 theorem corRate_exists_positive_budget (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ aMax : ℝ, 0 < aMax ∧ ∃ q : ℝ≥0∞, 0 < q ∧
       ∀ (k : ℤ), |k| ≤ 1 → ∀ (z : Vertex 1) (a : ℝ), a < aMax → ∀ n : ℕ,
         q ^ (3 * corRadius k z * n) ≤
-          P (corFreeEvent 0 (n • z) ((n : ℝ) * (μ.1 (point z) - a * corRadius k z))) := by
+          P (corFreeEvent 0 (n • z) ((n : ℝ) * (μ.val (point z) - a * corRadius k z))) := by
   let : IsProbabilityMeasure P := IsIIDWeights.isProbabilityMeasure hP
   obtain ⟨δ, hδ, hgap⟩ := hgap
   let b : ℝ≥0 := minWeight F + ⟨δ / 2, by positivity⟩
@@ -144,7 +144,7 @@ theorem corRate_exists_positive_budget (F : Measure ℝ≥0) [IsProbabilityMeasu
     (mul_le_mul_of_nonneg_right ha.le (Nat.cast_nonneg _)).trans
       (mul_le_mul_of_nonneg_left (corRate_radius_le_l1Norm hk z) (by positivity))
   have ht : (l1Norm (n • z) : ℝ) * b ≤
-      (n : ℝ) * (μ.1 (point z) - a * corRadius k z) := by
+      (n : ℝ) * (μ.val (point z) - a * corRadius k z) := by
     rw [corRate_l1Norm_nsmul, mul_assoc]
     apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
     rw [hb]
@@ -155,7 +155,7 @@ theorem corRate_exists_positive_budget (F : Measure ℝ≥0) [IsProbabilityMeasu
     rw [mul_comm _ (n : ℝ)]
     exact mul_le_mul_of_nonneg_left hn (Nat.cast_nonneg _)
   have hc : l1Norm (n • z) ≤ 3 * corRadius k z * n := by exact_mod_cast hc'
-  exact (pow_le_pow_right_of_le_one' prob_le_one hc).trans
+  exact (pow_le_pow_right_of_le_one prob_le_one hc).trans
     ((corRate_prescribed_path P hP (n • z) b).trans (measure_mono (corFreeEvent_mono _ _ ht)))
 
 end FPPLattice

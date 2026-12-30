@@ -47,19 +47,19 @@ def lower (z : ℤ_[q]) : Reel q := ⟨_,det_lower z⟩
 
 variable (g : Reel q)
 
-lemma det : g.1.det = 1 := g.2
+lemma det : g.val.det = 1 := g.property
 
 end Reel
 
 /-- Deck action, supported at q. -/
 def helm : Reel q →* CX where
-  toFun g := ⟨hereK q g.1,1,by rw [map_one, dpos_hereK, Reel.det]; simp⟩
+  toFun g := ⟨hereK q g.val,1,by rw [map_one, dpos_hereK, Reel.det]; simp⟩
   map_one' := Duo.ext (map_one _) rfl
   map_mul' _ _ := Duo.ext (map_mul (hereK q) _ _) (mul_one _).symm
 
 variable (g : Reel q)
 
-lemma helm_ga : (helm g).ga = hereK q g.1 := rfl
+lemma helm_ga : (helm g).ga = hereK q g.val := rfl
 lemma helm_base : (helm g).base = 1 := rfl
 
 lemma helm_deck {n} (d : ¬ q.val ∣ n) : helm g ∈ deck n := by
@@ -72,7 +72,7 @@ lemma helm_mem : helm g ∈ deck (plinth q) :=
 lemma helm_harbor : helm g ∈ harbor q :=
   Deck.in_harbor (helm_mem g)
 
-lemma wind_helm : wind (helm g) = KA.single q g.1 := by
+lemma wind_helm : wind (helm g) = KA.single q g.val := by
   apply ig_injective
   rw [Deck.ig_wind (helm_mem g),helm_ga,ig_single]
 
@@ -105,7 +105,7 @@ variable (A : Page q)
 
 lemma factor : A.M.factorization q.val = A.n := by
   simp [M,Nat.factorization_mul (NeZero.ne _) (NeZero.ne _),
-    Nat.factorization_eq_zero_of_not_dvd A.tame,q.2.factorization_pow]
+    Nat.factorization_eq_zero_of_not_dvd A.tame,q.property.factorization_pow]
 
 lemma slot : Level.full A.M q = ball q A.n := by
   rw [Level.full_apply,A.factor]
@@ -114,7 +114,7 @@ lemma factor_away {l : Primes} (ne : l ≠ q) :
     A.M.factorization l.val = A.N.factorization l.val := by
   have : l.val ≠ q.val := fun e => ne (Subtype.ext e)
   simp [M,Nat.factorization_mul (NeZero.ne _) (NeZero.ne _),
-    q.2.factorization_pow,this.symm]
+    q.property.factorization_pow,this.symm]
 
 lemma slot_away {l : Primes} (ne : l ≠ q) :
     Level.full A.M l = Level.full A.N l := by
@@ -131,7 +131,7 @@ lemma wind_res {a b} (ha : a ∈ deck A.N) (hb : b ∈ deck A.N)
   exact (KA.res_eq_iff ..).mp
     (by rw [(Level.mem_full ..).mp (Deck.level ha), (Level.mem_full ..).mp (Deck.level hb)]) l
 
-lemma helm_agree {g h : Reel q} (e : Kq.res q A.n g.1 = Kq.res q A.n h.1)
+lemma helm_agree {g h : Reel q} (e : Kq.res q A.n g.val = Kq.res q A.n h.val)
     {x} (hx : x ∈ A.F) : helm g • x = helm h • x :=
   Deck.agree (helm_mem g) (helm_mem h)
     (A.wind_res (helm_deck g A.tame) (helm_deck h A.tame)

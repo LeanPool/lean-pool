@@ -77,7 +77,7 @@ theorem gate_side_crossing {p x₀ x₁ x₂ y₁ y₂ : Pt 1} {θ u n : ℝ}
     have hs' : (s : ℝ) = 1 := by
       have hh := hs.1
       rw [he] at hh
-      nlinarith only [hh, hL, mul_nonneg (sub_nonneg.mpr s.2.2) hL.le]
+      nlinarith only [hh, hL, mul_nonneg (sub_nonneg.mpr s.property.2) hL.le]
     have he' : s = 1 := Subtype.ext hs'
     rw [he', Path.target]
   have hrightS (s : unitInterval) : right s ∈ strip n → right s = x₂ := by
@@ -92,7 +92,7 @@ theorem gate_side_crossing {p x₀ x₁ x₂ y₁ y₂ : Pt 1} {θ u n : ℝ}
       have hh := hs.2
       rw [he] at hh
       exact (mul_eq_zero.mp (le_antisymm (by linarith only [hh])
-        (mul_nonneg s.2.1 hL.le))).resolve_right hL.ne'
+        (mul_nonneg s.property.1 hL.le))).resolve_right hL.ne'
     have he' : s = 0 := Subtype.ext hs'
     rw [he', Path.source]
   let α := (left.trans before).trans (tail.trans right)
@@ -118,9 +118,9 @@ theorem gate_side_crossing {p x₀ x₁ x₂ y₁ y₂ : Pt 1} {θ u n : ℝ}
     exact disjoint_left.mp hα (mem_range_self s) ⟨v, hR.injective hv⟩
   let i : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
   let j : unitInterval := ⟨1 / 2 + (t : ℝ) / 4,
-    by linarith only [t.2.1], by linarith only [t.2.2]⟩
-  have hij : i ≤ j := by change 1 / 2 ≤ 1 / 2 + (t : ℝ) / 4; linarith only [t.2.1]
-  have hj : (j : ℝ) ≤ 3 / 4 := by dsimp [j]; linarith only [t.2.2]
+    by linarith only [t.property.1], by linarith only [t.property.2]⟩
+  have hij : i ≤ j := by change 1 / 2 ≤ 1 / 2 + (t : ℝ) / 4; linarith only [t.property.1]
+  have hj : (j : ℝ) ≤ 3 / 4 := by dsimp [j]; linarith only [t.property.2]
   have middle (s : unitInterval) (hs : i ≤ s) (hs' : (s : ℝ) ≤ 3 / 4) :
       ∃ v : unitInterval, (v : ℝ) = 4 * (s : ℝ) - 2 ∧ α s = tail v := by
     change (1 : ℝ) / 2 ≤ (s : ℝ) at hs
@@ -182,7 +182,7 @@ theorem gate_side_crossing {p x₀ x₁ x₂ y₁ y₂ : Pt 1} {θ u n : ℝ}
         exact hafter v (show (t : ℝ) ≤ (v : ℝ) by linarith only [hs, hv]) (he ▸ hm)
       · obtain ⟨v, hv⟩ := suffix s (lt_of_not_ge hs')
         rw [← hv, hrightS v (hsegS (hv ▸ hm))] at hm
-        apply hafter 1 t.2.2
+        apply hafter 1 t.property.2
         rwa [Path.target]
   · refine ⟨r, hr, ?_, ?_⟩
     · change R (α 0) ∉ closedBall 0 r

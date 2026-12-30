@@ -62,27 +62,27 @@ private theorem edgeDefect_le_two_mul_facetExcess_sub (hX : PolytopeSet X)
     rw [hG]
     exact left_mem_segment ℝ a b
   have hnn : ∀ K' : {K : Face X // K.rank = 2 ∧ a ∈ (K : Set E)},
-      0 ≤ edgeDefect X (K'.1 : Set E) := fun K' ↦ by
-    obtain ⟨c, hc, d, -, -, hG'⟩ := (Face.rank_eq_two_iff hX K'.1).1 K'.2.1
+      0 ≤ edgeDefect X (K'.val : Set E) := fun K' ↦ by
+    obtain ⟨c, hc, d, -, -, hG'⟩ := (Face.rank_eq_two_iff hX K'.val).1 K'.property.1
     rw [hG']
-    exact hX.edgeDefect_nonneg h4 hc ⟨K'.1, K'.2.1, hG'⟩
+    exact hX.edgeDefect_nonneg h4 hc ⟨K'.val, K'.property.1, hG'⟩
   have := Finset.single_le_sum (fun K' _ ↦ hnn K') (Finset.mem_univ (⟨K, hK, hKa⟩ :
     {K : Face X // K.rank = 2 ∧ a ∈ (K : Set E)}))
   rwa [hG] at this
 
 /-- The edge defect `δ_K` of a face `K` of rank `2` is nonnegative. -/
 private theorem edgeDefect_face_nonneg (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4)
-    (K : {K : Face X // K.rank = 2}) : 0 ≤ edgeDefect X (K.1 : Set E) := by
-  obtain ⟨c, hc, d, -, -, hG⟩ := (Face.rank_eq_two_iff hX K.1).1 K.2
+    (K : {K : Face X // K.rank = 2}) : 0 ≤ edgeDefect X (K.val : Set E) := by
+  obtain ⟨c, hc, d, -, -, hG⟩ := (Face.rank_eq_two_iff hX K.val).1 K.property
   rw [hG]
-  exact hX.edgeDefect_nonneg h4 hc ⟨K.1, K.2, hG⟩
+  exact hX.edgeDefect_nonneg h4 hc ⟨K.val, K.property, hG⟩
 
 /-- The sum of the edge terms of the remainder identities is nonnegative. -/
 private theorem finsum_edgeTerm_nonneg' (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) :
-    0 ≤ ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.1 : Set E) *
-      ((∑ᶠ x ∈ extremePoints ℝ (K.1 : Set E), degreeExcess X x) -
-        2 * edgeDefect X (K.1 : Set E)) :=
+    0 ≤ ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.val : Set E) *
+      ((∑ᶠ x ∈ extremePoints ℝ (K.val : Set E), degreeExcess X x) -
+        2 * edgeDefect X (K.val : Set E)) :=
   finsum_nonneg (hX.edgeTerm_nonneg h4)
 
 /-! ### Tier 1: equality, on labels -/
@@ -118,10 +118,10 @@ theorem packing_charge_eq_iff (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan
       simp only [mem_insert_iff, mem_singleton_iff, Prod.mk.injEq] at this
       rcases this with ⟨-, h⟩ | ⟨-, h⟩ | ⟨-, h⟩ <;> rw [h] <;> norm_num
     have hδ : ∑ᶠ K : {K : Face X // K.rank = 2},
-        edgeDefect X (K.1 : Set E) * (edgeDefect X (K.1 : Set E) - 1) = 0 := by
+        edgeDefect X (K.val : Set E) * (edgeDefect X (K.val : Set E) - 1) = 0 := by
       refine finsum_eq_zero_of_forall_eq_zero fun K ↦ ?_
-      obtain ⟨a, ha, b, -, -, hG⟩ := (Face.rank_eq_two_iff hX K.1).1 K.2
-      have hE : IsEdge X a b := ⟨K.1, K.2, hG⟩
+      obtain ⟨a, ha, b, -, -, hG⟩ := (Face.rank_eq_two_iff hX K.val).1 K.property
+      have hE : IsEdge X a b := ⟨K.val, K.property, hG⟩
       have h1 := hX.edgeDefect_le_two_mul_facetExcess_sub h4 ha hE
       have h2 := hX.edgeDefect_le_degreeExcess h4 ha hE
       have h3 := hX.edgeDefect_face_nonneg h4 K
@@ -170,12 +170,12 @@ theorem packing_defect_eq_iff (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan
       have hw' := hX.extremePoints_finite.mem_toFinset.1 hw
       exact (defectTerm_eq_zero_iff (hX.degreeExcess_nonneg h4 hw')
         (hX.facetExcess_eq_zero_of_degreeExcess_eq_zero h4 hw')).2 (by simpa using hall w hw')
-    have hT : ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.1 : Set E) *
-        ((∑ᶠ x ∈ extremePoints ℝ (K.1 : Set E), degreeExcess X x) -
-          2 * edgeDefect X (K.1 : Set E)) = 0 := by
+    have hT : ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.val : Set E) *
+        ((∑ᶠ x ∈ extremePoints ℝ (K.val : Set E), degreeExcess X x) -
+          2 * edgeDefect X (K.val : Set E)) = 0 := by
       refine finsum_eq_zero_of_forall_eq_zero fun K ↦ ?_
-      obtain ⟨a, ha, b, hb, hab, hG⟩ := (Face.rank_eq_two_iff hX K.1).1 K.2
-      have hE : IsEdge X a b := ⟨K.1, K.2, hG⟩
+      obtain ⟨a, ha, b, hb, hab, hG⟩ := (Face.rank_eq_two_iff hX K.val).1 K.property
+      have hE : IsEdge X a b := ⟨K.val, K.property, hG⟩
       have h1 := hX.edgeDefect_le_degreeExcess h4 ha hE
       have h2 := hX.edgeDefect_le_degreeExcess h4 hb hE.symm
       have h3 := hX.edgeDefect_face_nonneg h4 K
@@ -404,12 +404,12 @@ private theorem figure_counts (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan
     refine Subset.antisymm (Ψ top).isFaceOf.isExtreme.subset ?_
     have : (⟨Y, IsFaceOf.self hY.convex⟩ : Face Y) ≤ Ψ top := by
       have h1 := Ψ.monotone (show (Ψ.symm ⟨Y, IsFaceOf.self hY.convex⟩) ≤ top from
-        (Ψ.symm _).2.2)
+        (Ψ.symm _).property.2)
       rwa [Ψ.apply_symm_apply] at h1
     exact this
   have hne : Y.Nonempty := by
     rw [← hYtop]
-    refine nonempty_iff_ne_empty.2 fun h ↦ ?_
+    refine ne_empty_iff_nonempty.1 fun h ↦ ?_
     have := (Face.rank_eq_zero_iff (Ψ top)).2 h
     omega
   refine ⟨hne, ?_, ?_, ?_⟩

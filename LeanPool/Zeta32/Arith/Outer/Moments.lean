@@ -73,7 +73,7 @@ lemma bernoulli'_VG (m : ℕ) : VG p (bernoulli' m) (-1) := by
     · rw [bernoulli'_eq_zero_of_odd hodd h1]; exact VG.zero _
     · have hm : m = 1 := by obtain ⟨k, hk⟩ := hodd; omega
       subst hm
-      rw [bernoulli'_one]
+      rw [bernoulli'_one, ← one_div]
       have h2 := VG_inv_prime (p := p) Nat.prime_two
       push_cast at h2
       exact h2.mono (by split_ifs <;> norm_num)
@@ -92,7 +92,7 @@ lemma bernoulli'_VG_small (hp2 : p ≠ 2) {m : ℕ} (hm : m < p - 1) : VG p (ber
     · rw [bernoulli'_eq_zero_of_odd hodd h1]; exact VG.zero _
     · have hm : m = 1 := by obtain ⟨k, hk⟩ := hodd; omega
       subst hm
-      rw [bernoulli'_one]
+      rw [bernoulli'_one, ← one_div]
       have h2 := VG_inv_prime (p := p) Nat.prime_two
       push_cast at h2
       simpa [show (2:ℕ) ≠ p from fun h => hp2 h.symm] using h2

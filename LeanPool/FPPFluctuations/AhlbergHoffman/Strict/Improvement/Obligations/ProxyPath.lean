@@ -76,17 +76,8 @@ private theorem proxy_tail_of_threshold {Ω : Type*} [MeasurableSpace Ω]
     refine prob_le_one.trans (ENNReal.ofReal_one.symm.le.trans (ENNReal.ofReal_le_ofReal ?_))
     exact h₁.trans (mul_le_mul_of_nonneg_right hCexp (Real.exp_pos _).le)
 
-/-- The bounded-length raw minimizer is a physical proxy path for the passage time (Part V,
-Proposition 2.3).
--/
-theorem proxy_path
-    (P : Measure Config) [IsProbabilityMeasure P]
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hPF : IsIIDWeights P F) (p : ℝ) (hp : 1 < p)
-    (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞)
-    (hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
-    (μ : PlaneNorm) (hμ : IsShapeNorm P μ)
-    :
+/-- The conclusion of `proxy_path`. -/
+private abbrev ProxyPathConclusion (P : Measure Config) : Prop :=
     ∃ K₀ : ℕ, 1 ≤ K₀ ∧ ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       (∀ R : ℕ, 1 ≤ R → ∀ z : ℤ × ℤ, z.1.natAbs + z.2.natAbs = R →
         Integrable (fun ω => (boundedMinimum ω 0 z (K₀ * R)).toReal) P ∧
@@ -97,7 +88,40 @@ theorem proxy_path
       (∀ ε : ℝ, 0 < ε → ∃ R₀ : ℕ, ∀ R : ℕ, R₀ ≤ R → 1 ≤ R → ∀ z : ℤ × ℤ,
         z.1.natAbs + z.2.natAbs = R →
           (∫ ω, (boundedMinimum ω 0 z (K₀ * R)).toReal ∂P) - (meanPassage P z).toReal ≤ ε ∧
-          ∫ ω, |(boundedMinimum ω 0 z (K₀ * R)).toReal - (meanPassage P z).toReal| ∂P ≤ ε * R) := by
+          ∫ ω, |(boundedMinimum ω 0 z (K₀ * R)).toReal - (meanPassage P z).toReal| ∂P ≤ ε * R)
+
+private theorem proxy_path_core_hbase (P : Measure Config) (w : ℝ) (hw0 : 0 ≤ w) (k : ℕ)
+    (hbase0 : ∀ (R : ℕ), 1 ≤ R → ∀ (z : ℤ × ℤ), z.1.natAbs + z.2.natAbs = R → (Measurable fun (ω :
+        Config) ↦ boundedMinimum ω 0 z (521 * k * R)) ∧ (∀ (ω : Config), boundedMinimum ω 0 z (521
+        * k * R) < ∞) ∧ ∫⁻ (ω : Config), boundedMinimum ω 0 z (521 * k * R) ∂P ≤ ENNReal.ofReal w
+        * (↑R : ℝ≥0∞)) :
+    ∀ (R : ℕ), 1 ≤ R → ∀ (z : ℤ × ℤ), z.1.natAbs + z.2.natAbs = R → Integrable (fun (ω : Config) ↦
+        (boundedMinimum ω 0 z (521 * k * R)).toReal) P ∧ (meanPassage P z).toReal ≤ ∫ (ω :
+        Config), (boundedMinimum ω 0 z (521 * k * R)).toReal ∂P ∧ ∫ (ω : Config), (boundedMinimum
+        ω 0 z (521 * k * R)).toReal ∂P ≤ w * (↑R : ℝ) := by
+  intro R hR1 z hz
+  obtain ⟨hmeasC, -, hlint⟩ := hbase0 R hR1 z hz
+  have hCfin : ∫⁻ ω, boundedMinimum ω 0 z (521 * k * R) ∂P ≠ ⊤ :=
+    ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.natCast_ne_top R))
+      hlint
+  obtain ⟨hint, hge⟩ := ProxyPath.integrable_toReal_and_mean_le
+    (T := fun ω => (passageTime ω 0 z : ℝ≥0∞)) hmeasC
+    (fun ω => CappedMinimumPassage.passageTime_le_boundedMinimum ω 0 z _) hCfin
+  refine ⟨hint, hge, ?_⟩
+  rw [integral_toReal hmeasC.aemeasurable (ae_lt_top hmeasC hCfin)]
+  calc (∫⁻ ω, boundedMinimum ω 0 z (521 * k * R) ∂P).toReal
+      ≤ (ENNReal.ofReal w * (R : ℝ≥0∞)).toReal :=
+        ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.natCast_ne_top R))
+          hlint
+    _ = w * R := by rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hw0, ENNReal.toReal_natCast]
+
+/-- The proof of `proxy_path`, stated with names for its long hypotheses and its conclusion. -/
+private theorem proxy_path_core (P : Measure Config) [IsProbabilityMeasure P] (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hPF : IsIIDWeights P F) (p : ℝ) (hp : 1 < p)
+    (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞) (hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
+    (μ : PlaneNorm) (hμ : IsShapeNorm P μ) :
+    ProxyPathConclusion P := by
+  unfold ProxyPathConclusion
   classical
   -- the constants: `w = E W_b`, `ε₀, c₁, C₁` of `cheapLongPaths`, `k₀` of `cappedMinimum_passage`,
   -- and `k ≥ k₀`
@@ -136,21 +160,7 @@ theorem proxy_path
       Integrable (fun ω => (boundedMinimum ω 0 z (521 * k * R)).toReal) P ∧
       (meanPassage P z).toReal ≤ ∫ ω, (boundedMinimum ω 0 z (521 * k * R)).toReal ∂P ∧
       ∫ ω, (boundedMinimum ω 0 z (521 * k * R)).toReal ∂P ≤ w * R := by
-    intro R hR1 z hz
-    obtain ⟨hmeasC, -, hlint⟩ := hbase0 R hR1 z hz
-    have hCfin : ∫⁻ ω, boundedMinimum ω 0 z (521 * k * R) ∂P ≠ ⊤ :=
-      ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.natCast_ne_top R))
-        hlint
-    obtain ⟨hint, hge⟩ := ProxyPath.integrable_toReal_and_mean_le
-      (T := fun ω => (passageTime ω 0 z : ℝ≥0∞)) hmeasC
-      (fun ω => CappedMinimumPassage.passageTime_le_boundedMinimum ω 0 z _) hCfin
-    refine ⟨hint, hge, ?_⟩
-    rw [integral_toReal hmeasC.aemeasurable (ae_lt_top hmeasC hCfin)]
-    calc (∫⁻ ω, boundedMinimum ω 0 z (521 * k * R) ∂P).toReal
-        ≤ (ENNReal.ofReal w * (R : ℝ≥0∞)).toReal :=
-          ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.natCast_ne_top R))
-            hlint
-      _ = w * R := by rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hw0, ENNReal.toReal_natCast]
+    exact proxy_path_core_hbase P w hw0 k hbase0
   -- the capped bounded minimum `F` for every `R ≥ 1`: measurable, finite, of mean at most `w R`
   have hFfacts : ∀ R : ℕ, 1 ≤ R → ∀ z : ℤ × ℤ, z.1.natAbs + z.2.natAbs = R →
       ∀ M : ℝ≥0, M = (R : ℝ≥0) ^ (1 / 4 : ℝ) →
@@ -306,5 +316,29 @@ theorem proxy_path
     have hsmall := hR₂ R hRR₂ hR1
     have hmean' := hmean
     nlinarith
+
+/-- The bounded-length raw minimizer is a physical proxy path for the passage time (Part V,
+Proposition 2.3).
+-/
+theorem proxy_path
+    (P : Measure Config) [IsProbabilityMeasure P]
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hPF : IsIIDWeights P F) (p : ℝ) (hp : 1 < p)
+    (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞)
+    (hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
+    (μ : PlaneNorm) (hμ : IsShapeNorm P μ)
+    :
+    ∃ K₀ : ℕ, 1 ≤ K₀ ∧ ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
+      (∀ R : ℕ, 1 ≤ R → ∀ z : ℤ × ℤ, z.1.natAbs + z.2.natAbs = R →
+        Integrable (fun ω => (boundedMinimum ω 0 z (K₀ * R)).toReal) P ∧
+        0 ≤ (∫ ω, (boundedMinimum ω 0 z (K₀ * R)).toReal ∂P) - (meanPassage P z).toReal ∧
+        (∫ ω, (boundedMinimum ω 0 z (K₀ * R)).toReal ∂P) - (meanPassage P z).toReal ≤ C ∧
+        P {ω | (passageTime ω 0 z : ℝ) < (meanPassage P z).toReal - C * (R : ℝ) ^ (7 / 8 : ℝ)} ≤
+          ENNReal.ofReal (C * Real.exp (-(c * (R : ℝ) ^ (1 / 4 : ℝ))))) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ R₀ : ℕ, ∀ R : ℕ, R₀ ≤ R → 1 ≤ R → ∀ z : ℤ × ℤ,
+        z.1.natAbs + z.2.natAbs = R →
+          (∫ ω, (boundedMinimum ω 0 z (K₀ * R)).toReal ∂P) - (meanPassage P z).toReal ≤ ε ∧
+          ∫ ω, |(boundedMinimum ω 0 z (K₀ * R)).toReal - (meanPassage P z).toReal| ∂P ≤ ε * R) :=
+  proxy_path_core P F hPF p hp hMoment hAtom μ hμ
 
 end AhlbergHoffman.Strict.Improvement

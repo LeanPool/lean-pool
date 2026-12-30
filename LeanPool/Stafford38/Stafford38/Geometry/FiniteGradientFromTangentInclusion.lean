@@ -61,23 +61,23 @@ theorem exists_fin_gradient_identity_of_mem_affineConormalSpace
     (y xi : Fin m → k)
     (hxi : coordinateCovector xi ∈ affineConormalSpace y I) :
     ∃ (r : ℕ) (equations : Fin r → I) (coefficients : Fin r → k),
-      ∀ i, xi i = ∑ j, coefficients j * differentialAt y (equations j).1 i := by
+      ∀ i, xi i = ∑ j, coefficients j * differentialAt y (equations j).val i := by
   classical
   obtain ⟨c, hc⟩ :=
     coordinate_mem_affineConormalSpace_exists_finsupp y xi I hxi
   let ι := {f : I // f ∈ c.support}
   let e : ι ≃ Fin (Fintype.card ι) := Fintype.equivFin ι
-  let equations : Fin (Fintype.card ι) → I := fun j ↦ (e.symm j).1
-  let coefficients : Fin (Fintype.card ι) → k := fun j ↦ c (e.symm j).1
+  let equations : Fin (Fintype.card ι) → I := fun j ↦ (e.symm j).val
+  let coefficients : Fin (Fintype.card ι) → k := fun j ↦ c (e.symm j).val
   refine ⟨Fintype.card ι, equations, coefficients, fun i ↦ ?_⟩
   rw [hc i]
   calc
-    ∑ f ∈ c.support, c f * differentialAt y f.1 i =
-        ∑ f : ι, c f.1 * differentialAt y f.1.1 i := by
+    ∑ f ∈ c.support, c f * differentialAt y f.val i =
+        ∑ f : ι, c f.val * differentialAt y f.val.val i := by
           exact Finset.sum_subtype c.support (by simp)
-            (fun f ↦ c f * differentialAt y f.1 i)
+            (fun f ↦ c f * differentialAt y f.val i)
     _ = ∑ j : Fin (Fintype.card ι),
-        coefficients j * differentialAt y (equations j).1 i := by
+        coefficients j * differentialAt y (equations j).val i := by
           exact Fintype.sum_equiv e _ _ (fun f ↦ by
             simp [coefficients, equations])
 

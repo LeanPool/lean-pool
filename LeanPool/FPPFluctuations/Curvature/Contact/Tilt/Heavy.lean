@@ -159,7 +159,7 @@ theorem exists_heavy_geodesic_of_useful (F : Measure ℝ≥0) [IsProbabilityMeas
         (2 : ℝ≥0∞)⁻¹ ≤ P {ω | ∃ γ : (latticeGraph 1).Walk 0 w, γ.IsPath ∧
           walkCost ω γ = passageTime ω 0 w ∧ (γ.length : ℝ) ≤ C₀ * n ∧
           c₂ * n ≤ (heavyCount v ω γ : ℝ) ∧
-          (walkCost ω γ : ℝ) ≤ μ.1 (point w) + (n : ℝ) ^ (3 / 5 : ℝ)} := by
+          (walkCost ω γ : ℝ) ≤ μ.val (point w) + (n : ℝ) ^ (3 / 5 : ℝ)} := by
   have hW := hU.assumptionW
   obtain ⟨v, hv, htail, c, hc, hcmp⟩ := exists_strictComparison_of_useful F hU
   obtain ⟨a, k, K, ha, hk, hK, hcheap⟩ :=
@@ -202,15 +202,15 @@ theorem exists_heavy_geodesic_of_useful (F : Measure ℝ≥0) [IsProbabilityMeas
   have hm := (hmean P hP μ hμ 0 w hw.symm).2
   have hmp := (hmeanp P hP μp hμp 0 w hw.symm).1
   rw [point_zero, sub_zero] at hm hmp
-  have hupper : m + C * (Real.sqrt (r * 8) + 8) ≤ μ.1 (point w) + e := by
+  have hupper : m + C * (Real.sqrt (r * 8) + 8) ≤ μ.val (point w) + e := by
     have hh := tilt_error_le hM.le hC.le hn₁ (norm_nonneg _) hw₂ herr
-    change m ≤ μ.1 (point w) + M * Real.sqrt r * Real.log (2 + r) at hm
-    change _ ≤ μ.1 (point w) + (n : ℝ) ^ (3 / 5 : ℝ)
+    change m ≤ μ.val (point w) + M * Real.sqrt r * Real.log (2 + r) at hm
+    change _ ≤ μ.val (point w) + (n : ℝ) ^ (3 / 5 : ℝ)
     linarith only [hh, hm]
-  have hlower : μp.1 (point w) - e ≤ mp - Cp * (Real.sqrt (r * 8) + 8) := by
+  have hlower : μp.val (point w) - e ≤ mp - Cp * (Real.sqrt (r * 8) + 8) := by
     have hh := tilt_error_le (M := 0) le_rfl hCp.le hn₁ (norm_nonneg _) hw₂ herrp
     simp only [zero_mul, zero_add] at hh
-    change μp.1 (point w) ≤ mp at hmp
+    change μp.val (point w) ≤ mp at hmp
     dsimp only [e]
     linarith only [hh, hmp]
   have hD : P D ≤ ENNReal.ofReal (1 / 8) := by
@@ -227,7 +227,7 @@ theorem exists_heavy_geodesic_of_useful (F : Measure ℝ≥0) [IsProbabilityMeas
     exact mul_le_mul_of_nonneg_left (Nat.le_ceil _) hk.le
   let G := {ω | ∃ γ : (latticeGraph 1).Walk 0 w, γ.IsPath ∧
     walkCost ω γ = passageTime ω 0 w ∧ (γ.length : ℝ) ≤ A * n ∧
-    c / 8 * n ≤ (heavyCount v ω γ : ℝ) ∧ (walkCost ω γ : ℝ) ≤ μ.1 (point w) + e}
+    c / 8 * n ≤ (heavyCount v ω γ : ℝ) ∧ (walkCost ω γ : ℝ) ≤ μ.val (point w) + e}
   apply corSavings_measure_half_of_compl (tilt_heavy_event_measurable w v _ _ _)
   have hae := CurvatureVariance.ae_exists_isPath_walkCost_eq_passageTime le_rfl F hW.2 P hP
   have hsub : Gᶜ ≤ᵐ[P] D ∪ (Dp ∪ J) := by
@@ -241,10 +241,10 @@ theorem exists_heavy_geodesic_of_useful (F : Measure ℝ≥0) [IsProbabilityMeas
       le_of_not_gt hωD
     have hdevp : |(passageTime (bumpConfig v ω) 0 w : ℝ) - mp| ≤ Cp * (Real.sqrt (r * 8) + 8) :=
       le_of_not_gt hωDp
-    have hcost : (walkCost ω γ : ℝ) ≤ μ.1 (point w) + e := by
+    have hcost : (walkCost ω γ : ℝ) ≤ μ.val (point w) + e := by
       rw [hgeo]
       linarith only [(le_abs_self _).trans hdev, hupper]
-    have hplus : μp.1 (point w) - e ≤ (passageTime (bumpConfig v ω) 0 w : ℝ) := by
+    have hplus : μp.val (point w) - e ≤ (passageTime (bumpConfig v ω) 0 w : ℝ) := by
       linarith only [(neg_le_abs _).trans hdevp, hlower]
     have hheavy := passageTime_bumpConfig_sub_walkCost_le_heavyCount v ω γ
     have hnorm := mul_le_mul_of_nonneg_left hw₁ hc.le
@@ -257,7 +257,7 @@ theorem exists_heavy_geodesic_of_useful (F : Measure ℝ≥0) [IsProbabilityMeas
         1) |>.trans_eq
         (Real.rpow_one _)
       have hcost' : (walkCost ω γ : ℝ) ≤ (4 * B + 1) * n := by
-        change μ.1 (point w) ≤ B * r at hμw
+        change μ.val (point w) ≤ B * r at hμw
         linarith only [hcost, hμw, he, mul_le_mul_of_nonneg_left hw₂ hB]
       refine ⟨w, γ, hγ, hl, hcost'.trans ?_⟩
       calc

@@ -355,8 +355,9 @@ private theorem positiveBesovPartialNormTwo_bddAbove_of_parent_bddAbove {d : ℕ
         (D.card : ℝ) * (2 * B) ^ 2 :=
       mul_le_mul_of_nonneg_left havg_le_Bsq hcard_nonneg
     have hdesc : (D.card : ℝ) * descendantsAverage Q j F = ∑ S ∈ D, F S := by
+      have hne : ((descendantsAtDepth Q j).card : ℝ) ≠ 0 := hcard_pos.ne'
       dsimp [descendantsAverage, D]
-      field_simp [ne_of_gt hcard_pos]
+      field_simp
     rwa [hdesc] at hmul
   have hterm_le_sum : F R ≤ ∑ S ∈ D, F S := by
     exact Finset.single_le_sum

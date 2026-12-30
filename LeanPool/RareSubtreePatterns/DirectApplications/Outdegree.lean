@@ -270,6 +270,7 @@ theorem large_outdegree_of_general (h1 : PoissonApproximationStatement) {μ : PM
     hdM.congr' (Eventually.of_forall fun n => by simp [leafCount_star (hd n)])
       EventuallyEq.rfl
   -- (C): `sup_ℓ A_n(ℓ) ≤ μ_{d_n}² = o((n / M_n) μ_{d_n}²)`
+  have : Nonempty {ℓ : ℕ // 1 ≤ ℓ} := ⟨⟨1, le_rfl⟩⟩
   have hsup : (fun n => ⨆ ℓ : {ℓ : ℕ // 1 ≤ ℓ},
         pairProb μ (fun j T => Embeds (completeTree j 1) T) d n ℓ) =o[admissibleSizes μ]
       (fun n => (n : ℝ) / M n * markProb μ (fun j T => Embeds (completeTree j 1) T) d n ^ 2) := by
@@ -283,7 +284,7 @@ theorem large_outdegree_of_general (h1 : PoissonApproximationStatement) {μ : PM
       hπ n
     have hsup_le : (⨆ ℓ : {ℓ : ℕ // 1 ≤ ℓ},
         pairProb μ (fun j T => Embeds (completeTree j 1) T) d n ℓ) ≤ (μ (d n)).toReal ^ 2 :=
-      ciSup_le fun ℓ => pairProb_star_le μ hd n ℓ.2
+      ciSup_le fun ℓ => pairProb_star_le μ hd n ℓ.property
     have hsup_nonneg : 0 ≤ ⨆ ℓ : {ℓ : ℕ // 1 ≤ ℓ},
         pairProb μ (fun j T => Embeds (completeTree j 1) T) d n ℓ :=
       Real.iSup_nonneg fun ℓ => measureReal_nonneg

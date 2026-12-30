@@ -26,15 +26,14 @@ lemma ord_p (v : V K) : v.ord (v.p : ℕ) = v.e := by
   have he : (v.asIdeal.under ℤ).map (algebraMap ℤ (𝓞 K)) =
       Ideal.span {((v.p : ℕ) : 𝓞 K)} := by
     rw [v.under_eq, Ideal.map_span, Set.image_singleton, map_natCast]
-  have hi : Ideal.span {((v.p : ℕ) : 𝓞 K)} ≠ ⊥ := by simp [v.p.2.ne_zero]
-  rw [v.ord_count (Nat.cast_ne_zero.mpr v.p.2.ne_zero), V.e,
+  have hi : Ideal.span {((v.p : ℕ) : 𝓞 K)} ≠ ⊥ := by simp [v.p.property.ne_zero]
+  rw [v.ord_count (Nat.cast_ne_zero.mpr v.p.property.ne_zero), V.e,
     Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (v.asIdeal.under ℤ) v.asIdeal
       (by rwa [he]), he,
     ← map_natCast (algebraMap (𝓞 K) K), ← FractionalIdeal.coeIdeal_span_singleton,
     FractionalIdeal.count_coeIdeal K v hi]
-  have h := congrArg Ideal.absNorm (v.maxPowDividing_eq_pow_multiplicity hi)
-  rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing, map_pow, map_pow] at h
-  exact congrArg _ ((pow_right_strictMono₀ v.one_lt_q).injective h)
+  have := v.isPrime
+  rw [Ideal.count_associates_factors_eq_multiplicity]
 
 open scoped Classical in
 /-- The embedding of `K` into `QL p` determined by the embedding `a`. -/
@@ -46,7 +45,7 @@ omit [NumberField K]
 open scoped Classical in
 lemma bound_here (a : Emb K) (x : 𝓞 K) : ‖here p a x‖ ≤ 1 :=
   (integral_iff p _).mp (IsIntegral.tower_top
-    ((isIntegral_algHom_iff (here p a).toIntAlgHom (here p a).injective).mpr x.2))
+    ((isIntegral_algHom_iff (here p a).toIntAlgHom (here p a).injective).mpr x.property))
 
 open scoped Classical in
 /-- The reduction map from the ring of integers of `K` to the residue field, along the embedding
@@ -82,7 +81,7 @@ def label (a : Emb K) : V K :=
     intro h
     have := p_mem p a
     rw [h, Ideal.mem_bot] at this
-    exact Nat.cast_ne_zero.mpr p.2.ne_zero this⟩
+    exact Nat.cast_ne_zero.mpr p.property.ne_zero this⟩
 
 open scoped Classical in
 lemma label_ideal (a : Emb K) : (label p a).asIdeal = RingHom.ker (spot p a) := by rfl
@@ -94,8 +93,8 @@ lemma label_smul (a : Emb K) (g : GLoc p) : label p (loc p g • a) = label p a 
 
 open scoped Classical in
 lemma prime_label (a : Emb K) : (label p a).p = p :=
-  Subtype.ext (((Nat.dvd_prime p.2).mp (((label p a).mem_asIdeal_natCast _).mp
-    (p_mem p a))).resolve_left (label p a).p.2.ne_one)
+  Subtype.ext (((Nat.dvd_prime p.property).mp (((label p a).mem_asIdeal_natCast _).mp
+    (p_mem p a))).resolve_left (label p a).p.property.ne_one)
 
 open scoped Classical in
 lemma unit_integral (a : Emb K) {x : K} (hx : x ≠ 0)
@@ -128,7 +127,8 @@ theorem norm_pow_p (a : Emb K) {x : K} (hx : x ≠ 0) :
     rw [prime_label] at this
     exact this
   have h₁ := pow_ne_zero v.e hx
-  have h₂ := zpow_ne_zero (v.ord x) (show ((p : ℕ) : K) ≠ 0 from Nat.cast_ne_zero.mpr p.2.ne_zero)
+  have h₂ := zpow_ne_zero (v.ord x) (show ((p : ℕ) : K) ≠ 0 from Nat.cast_ne_zero.mpr
+      p.property.ne_zero)
   have u := unit p a (div_ne_zero h₁ h₂) (by
     change divisor _ v = 0
     rw [divisor_div h₁ h₂, divisor_pow, divisor_zpow]

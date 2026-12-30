@@ -292,7 +292,7 @@ theorem eq_prod_pi_of_compact_weighted_coordinate_laws_provider
     (hweighted : ∀ (j : Fin n)
       (h : ((Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ)) → ℝ)
       (hh : isCompactC1Test
-        (U ×ˢ coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.1)) h),
+        (U ×ˢ coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.val)) h),
       (∀ z, 0 ≤ h z) →
       Integrable (fun z => h (coordinateComplement j z)) μ ∧
         weightedLaw μ (fun z => z.2 j)
@@ -312,21 +312,21 @@ theorem eq_prod_pi_of_compact_weighted_coordinate_laws_provider
       μ.map (fun z => (coordinateComplement j z, z.2 j)) =
         (μ.map (coordinateComplement j)).prod (ν j) := by
     intro j
-    let C := U ×ˢ coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.1)
+    let C := U ×ˢ coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.val)
     let F := fun z : (Fin d → ℝ) × (Fin n → ℝ) => (coordinateComplement j z, z.2 j)
     have hC : IsOpen C := hU.prod (by
-      have hset : coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.1) =
-          Set.pi univ (fun i : {i : Fin n // i ≠ j} => V i.1) := by
+      have hset : coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.val) =
+          Set.pi univ (fun i : {i : Fin n // i ≠ j} => V i.val) := by
         ext x; simp only [coordinateDomain, mem_ofPred_eq, mem_pi, mem_univ, true_implies]
       rw [hset]
-      exact isOpen_set_pi finite_univ (fun i _ => hV i.1))
+      exact isOpen_set_pi finite_univ (fun i _ => hV i.val))
     have hF : Measurable F := by unfold F coordinateComplement; fun_prop
     have hcomp : Measurable (coordinateComplement (E := Fin d → ℝ) j) := by
       unfold coordinateComplement; fun_prop
     have hdom : ∀ᵐ z ∂μ.map F, z.1 ∈ C ∧ z.2 ∈ V j := by
       apply (ae_map_iff hF.aemeasurable (hC.measurableSet.prod (hV j).measurableSet)).mpr
       filter_upwards [hμ] with z hz
-      exact ⟨⟨hz.1, fun i => hz.2 i.1⟩, hz.2 j⟩
+      exact ⟨⟨hz.1, fun i => hz.2 i.val⟩, hz.2 j⟩
     have heq := eq_prod_of_compact_weighted_laws_aux C (V j) hC (hV j)
       (μ.map F) (ν j) hdom (hν j) (by
         intro h hh hn
@@ -367,20 +367,20 @@ theorem eq_prod_pi_of_compact_weighted_coordinate_laws_provider
             exact (Measure.map_apply measurable_fst hA).symm
         | @insert j S hj ih =>
             let Q : Set ((Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ)) :=
-              {z | z.1 ∈ A ∧ ∀ i : {i : Fin n // i ≠ j}, i.1 ∈ S → z.2 i ∈ D i.1}
+              {z | z.1 ∈ A ∧ ∀ i : {i : Fin n // i ≠ j}, i.val ∈ S → z.2 i ∈ D i.val}
             have hQ : MeasurableSet Q := by
               have he : {z : (Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ) |
-                  ∀ i : {i : Fin n // i ≠ j}, i.1 ∈ S → z.2 i ∈ D i.1} =
-                  ⋂ i : {i : Fin n // i ≠ j}, ⋂ (_ : i.1 ∈ S),
-                    ((fun z : (Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ) => z.2 i) ⁻¹' D i.1) := by
+                  ∀ i : {i : Fin n // i ≠ j}, i.val ∈ S → z.2 i ∈ D i.val} =
+                  ⋂ i : {i : Fin n // i ≠ j}, ⋂ (_ : i.val ∈ S),
+                    ((fun z : (Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ) => z.2 i) ⁻¹' D i.val) := by
                 ext z
                 simp only [mem_ofPred_eq, mem_iInter, mem_preimage]
               change MeasurableSet ((Prod.fst ⁻¹' A) ∩ {z : (Fin d → ℝ) × ({i : Fin n // i ≠ j}
-                → ℝ) | ∀ i : {i : Fin n // i ≠ j}, i.1 ∈ S → z.2 i ∈ D i.1})
+                → ℝ) | ∀ i : {i : Fin n // i ≠ j}, i.val ∈ S → z.2 i ∈ D i.val})
               rw [he]
               exact (measurable_fst hA).inter (MeasurableSet.iInter fun i =>
                 MeasurableSet.iInter fun _ => ((measurable_pi_apply i).comp measurable_snd) (hDm
-                  i.1))
+                  i.val))
             have hcomp : Measurable (coordinateComplement (E := Fin d → ℝ) j) := by
               unfold coordinateComplement; fun_prop
             have hF : Measurable (fun z : (Fin d → ℝ) × (Fin n → ℝ) =>
@@ -391,14 +391,14 @@ theorem eq_prod_pi_of_compact_weighted_coordinate_laws_provider
             have hQS : coordinateComplement j ⁻¹' Q =
                 {z | z.1 ∈ A ∧ ∀ i ∈ S, z.2 i ∈ D i} := by
               ext z
-              change (z.1 ∈ A ∧ ∀ i : {i : Fin n // i ≠ j}, i.1 ∈ S → z.2 i.1 ∈ D i.1) ↔ _
+              change (z.1 ∈ A ∧ ∀ i : {i : Fin n // i ≠ j}, i.val ∈ S → z.2 i.val ∈ D i.val) ↔ _
               constructor
               · rintro ⟨hz, h⟩
                 refine ⟨hz, fun i hi => h ⟨i, ?_⟩ hi⟩
                 intro hij
                 exact hj (hij ▸ hi)
               · rintro ⟨hz, h⟩
-                exact ⟨hz, fun i hi => h i.1 hi⟩
+                exact ⟨hz, fun i hi => h i.val hi⟩
             have hleft : (fun z : (Fin d → ℝ) × (Fin n → ℝ) =>
                 (coordinateComplement j z, z.2 j)) ⁻¹' (Q ×ˢ D j) =
                 {z | z.1 ∈ A ∧ ∀ i ∈ insert j S, z.2 i ∈ D i} := by

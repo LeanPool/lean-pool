@@ -48,8 +48,8 @@ theorem classical_of_law {L : Law m} (hL : L.Valid) :
       Integrable (fun ω => passageTimeReal ω 0 x) L.P ∧
       IsAbsOs L.P 1 (C * Real.sqrt (oneNorm x))
         (fun ω => passageTimeReal ω 0 x - ∫ ω', passageTimeReal ω' 0 x ∂L.P) ∧
-      0 ≤ (∫ ω, passageTimeReal ω 0 x ∂L.P) - L.μ.1 (point x) ∧
-      (∫ ω, passageTimeReal ω 0 x ∂L.P) - L.μ.1 (point x) ≤
+      0 ≤ (∫ ω, passageTimeReal ω 0 x ∂L.P) - L.μ.val (point x) ∧
+      (∫ ω, passageTimeReal ω 0 x ∂L.P) - L.μ.val (point x) ≤
         C * Real.sqrt (oneNorm x * Real.log (2 + oneNorm x)) := by
   have := hL.probF
   have := hL.probP
@@ -67,7 +67,7 @@ theorem classical_of_law {L : Law m} (hL : L.Valid) :
   refine ⟨max (max Cos Cm) C₀, lt_max_of_lt_left (lt_max_of_lt_left hCos0), fun x hx => ?_⟩
   obtain ⟨hT, htail⟩ := htails x hx
   have hr1 : (1 : ℝ) ≤ oneNorm x := one_le_oneNorm hx
-  have hμle : L.μ.1 (point x) ≤ ∫ ω, passageTimeReal ω 0 x ∂L.P :=
+  have hμle : L.μ.val (point x) ≤ ∫ ω, passageTimeReal ω 0 x ∂L.P :=
     le_meanTime (IsIIDWeights.measurePreserving_translate hL.iid)
       (IsIIDWeights.integrable_passageTime hL.iid hF) hL.timeConstant x
   have hφ : Real.sqrt (Real.log 3) ≤ Real.sqrt (oneNorm x * Real.log (2 + oneNorm x)) := by
@@ -93,7 +93,7 @@ theorem classical_of_law {L : Law m} (hL : L.Valid) :
         refine Real.sqrt_le_sqrt (mul_le_mul hnorm ?_ hlog.le (by linarith))
         exact Real.log_le_log (by linarith) (by linarith)
       have hC : Cm ≤ max (max Cos Cm) C₀ := le_max_of_le_left (le_max_right _ _)
-      calc (∫ ω, passageTimeReal ω 0 x ∂L.P) - L.μ.1 (point x)
+      calc (∫ ω, passageTimeReal ω 0 x ∂L.P) - L.μ.val (point x)
           ≤ Cm * Real.sqrt (‖point x‖ * Real.log ‖point x‖) := by
             simp only [passageTimeReal]; linarith
         _ ≤ max (max Cos Cm) C₀ * Real.sqrt (oneNorm x * Real.log (2 + oneNorm x)) :=
@@ -104,10 +104,10 @@ theorem classical_of_law {L : Law m} (hL : L.Valid) :
       have hET : ∫ ω, passageTimeReal ω 0 x ∂L.P ≤ ((m : ℝ) + 1) * m₁ :=
         (IsIIDWeights.integral_passageTime_le hL.iid hF 0 x).trans
           (mul_le_mul_of_nonneg_right hr hm₁0)
-      have hμ0 : 0 ≤ L.μ.1 (point x) := apply_nonneg _ _
+      have hμ0 : 0 ≤ L.μ.val (point x) := apply_nonneg _ _
       have hsq3 : 0 < Real.sqrt (Real.log 3) := Real.sqrt_pos.2 hlog3
       have hC : C₀ ≤ max (max Cos Cm) C₀ := le_max_right _ _
-      calc (∫ ω, passageTimeReal ω 0 x ∂L.P) - L.μ.1 (point x)
+      calc (∫ ω, passageTimeReal ω 0 x ∂L.P) - L.μ.val (point x)
           ≤ ((m : ℝ) + 1) * m₁ := by linarith
         _ = C₀ * Real.sqrt (Real.log 3) := by rw [hC₀]; field_simp
         _ ≤ max (max Cos Cm) C₀ * Real.sqrt (oneNorm x * Real.log (2 + oneNorm x)) :=

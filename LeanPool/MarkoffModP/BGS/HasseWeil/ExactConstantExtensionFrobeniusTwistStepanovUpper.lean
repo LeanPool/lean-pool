@@ -133,9 +133,9 @@ theorem exists_uniform_frobeniusTwistField_squareFieldStepanov_budget
   have hstepanov :=
     finiteExtensionRationalPlaceCount_le_squareFieldStepanov_of_finitePlaceRiemann
       K C F budget hcard (hbudget g).1 (fun Q poleOrder => by
-        have h := (hbudget g).2 Q.1 poleOrder
-        have hdeg : finiteExtensionPlaceDegree C F (.inl Q.1) = 1 := Q.2
-        change poleOrder * finiteExtensionPlaceDegree C F (.inl Q.1) + 1 ≤ _ at h
+        have h := (hbudget g).2 Q.val poleOrder
+        have hdeg : finiteExtensionPlaceDegree C F (.inl Q.val) = 1 := Q.property
+        change poleOrder * finiteExtensionPlaceDegree C F (.inl Q.val) + 1 ≤ _ at h
         rw [hdeg, Nat.mul_one] at h
         exact h) hlarge
   calc
@@ -194,12 +194,12 @@ theorem frobeniusTwistFieldRationalPlaceCount_le_squareField_of_genus
     genus_frobeniusTwistField_eq_original C S N hExact hdiv g
   have hriemann : ∀ (Q : FiniteExtensionRationalFinitePlace C F) m,
       m + 1 ≤ Module.finrank C
-          (finiteExtensionOnePointRiemannSpace C F (.inl Q.1) m) +
+          (finiteExtensionOnePointRiemannSpace C F (.inl Q.val) m) +
         MarkoffRiemannRoch.FunctionField.genus C N := by
     intro Q m
     have h := finiteExtension_onePoint_riemann_lower_of_genus
-      C F (.inl Q.1) m
-    simpa only [Q.2, Nat.mul_one, hgenus] using h
+      C F (.inl Q.val) m
+    simpa only [Q.property, Nat.mul_one, hgenus] using h
   have hstepanov :=
     finiteExtensionRationalPlaceCount_le_squareFieldStepanov_of_finitePlaceRiemann
       K C F (MarkoffRiemannRoch.FunctionField.genus C N) hcard hExactF hriemann hlarge

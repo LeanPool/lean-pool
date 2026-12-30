@@ -46,7 +46,7 @@ theorem ordinalSupportOf_card {K : AbstractElementaryClass.{u}} (E : OrderPresen
     rw [mk_fin, lift_natCast]
     exact (natCast_lt_aleph0 (n := _)).le
   have hfin (t : Set β.ToType) (ht : t.Finite) : #t ≤ (ℵ₀ : Cardinal.{u}) :=
-    ht.lt_aleph0.le
+    ht.mk_lt_aleph0.le
   dsimp [ordinalSupportOf]
   have hper (x : (E.obj I).carrier) :
       #(⋃ p ∈ Set.range (supportTermOf E x).pos,

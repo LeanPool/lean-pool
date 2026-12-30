@@ -46,7 +46,7 @@ theorem essLocal_slices_memLp_of_euclidean_essSup
     hU.comp measurable_prodMk_right
   have hscalar : MemLp (fun x : Vec3 =>
       vec3EuclideanNorm (U (x, t))) (3 : ℝ≥0∞) volume :=
-    lt_of_le_of_lt ht hbound
+    (memLp_iff_eLpNorm_of_ne_zero three_ne_zero).mpr (lt_of_le_of_lt ht hbound)
   apply hscalar.of_le hslice.aestronglyMeasurable
   filter_upwards with x
   simpa only [Real.norm_eq_abs,

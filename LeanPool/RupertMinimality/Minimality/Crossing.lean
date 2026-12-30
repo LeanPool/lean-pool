@@ -206,7 +206,7 @@ theorem exists_pos_weights_of_mem_intrinsicInterior (W : Finset ℝ³) {x : ℝ�
   obtain ⟨y, hy, rfl⟩ := mem_intrinsicInterior.mp hx
   have hmemA : ∀ ε : ℝ, (y : ℝ³) + ε • ((y : ℝ³) - c) ∈ affineSpan ℝ s := fun ε => by
     have := AffineSubspace.vadd_mem_of_mem_direction
-      (Submodule.smul_mem _ ε (AffineSubspace.vsub_mem_direction y.2 hcA)) y.2
+      (Submodule.smul_mem _ ε (AffineSubspace.vsub_mem_direction y.property hcA)) y.property
     simpa [vadd_eq_add, vsub_eq_sub, add_comm] using this
   let γ : ℝ → affineSpan ℝ s := fun ε => ⟨(y : ℝ³) + ε • ((y : ℝ³) - c), hmemA ε⟩
   have hγc : Continuous γ := by

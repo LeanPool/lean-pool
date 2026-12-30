@@ -33,8 +33,8 @@ theorem rescaledMelon_normalized_fixed_time_tails (L R : ℝ) (t : Icc L R)
         (rescaledMelonNormalizedWindow L R)
       P.real {X | K < X 0 t} < δ ∧ P.real {X | X 0 t < -K} < δ := by
   -- Choose one threshold for both actual fixed-time tails.
-  obtain ⟨U, hU⟩ := rescaledBrownianMelonLaw_top_upper_tail t.1 δ hδ
-  obtain ⟨D, hD, htail⟩ := rescaledBrownianMelonLaw_rank_lower_tail t.1 0 δ hδ
+  obtain ⟨U, hU⟩ := rescaledBrownianMelonLaw_top_upper_tail t.val δ hδ
+  obtain ⟨D, hD, htail⟩ := rescaledBrownianMelonLaw_rank_lower_tail t.val 0 δ hδ
   refine ⟨max (U : ℝ) D / Real.sqrt 2, ?_⟩
   filter_upwards [(tendsto_add_atTop_nat 1).eventually hU,
     (tendsto_add_atTop_nat 1).eventually htail] with m hu hd
@@ -46,7 +46,7 @@ theorem rescaledMelon_normalized_fixed_time_tails (L R : ℝ) (t : Icc L R)
   have hs : 0 < Real.sqrt 2 := by positivity
   -- Pull back each normalized evaluation and compare using √2 > 0.
   have hmapU : (μ.map F).real {X | max (U : ℝ) D / Real.sqrt 2 < X 0 t} ≤
-      μ.real {X | (U : ℝ) < X 0 t.1} := by
+      μ.real {X | (U : ℝ) < X 0 t.val} := by
     have hm : MeasurableSet {X : Fin (m + 2) → C(Icc L R, ℝ) | max (U : ℝ) D / Real.sqrt 2 < X 0 t}
       :=
       measurableSet_lt measurable_const ((ContinuousMap.measurable_eval t).comp (measurable_pi_apply
@@ -54,10 +54,10 @@ theorem rescaledMelon_normalized_fixed_time_tails (L R : ℝ) (t : Icc L R)
     rw [measureReal_def, Measure.map_apply (measurable_rescaledMelonNormalizedWindow L R) hm]
     apply ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono ?_)
     intro X hX
-    change max (U : ℝ) D / Real.sqrt 2 < X 0 t.1 / Real.sqrt 2 at hX
+    change max (U : ℝ) D / Real.sqrt 2 < X 0 t.val / Real.sqrt 2 at hX
     exact lt_of_le_of_lt (le_max_left _ _) ((div_lt_div_iff_of_pos_right hs).mp hX)
   have hmapD : (μ.map F).real {X | X 0 t < -(max (U : ℝ) D / Real.sqrt 2)} ≤
-      μ.real {X | X ⟨0, hr⟩ t.1 ≤ -D} := by
+      μ.real {X | X ⟨0, hr⟩ t.val ≤ -D} := by
     have hm : MeasurableSet {X : Fin (m + 2) → C(Icc L R, ℝ) | X 0 t < -(max (U : ℝ) D / Real.sqrt
       2)} :=
       measurableSet_lt ((ContinuousMap.measurable_eval t).comp (measurable_pi_apply 0))
@@ -65,8 +65,8 @@ theorem rescaledMelon_normalized_fixed_time_tails (L R : ℝ) (t : Icc L R)
     rw [measureReal_def, Measure.map_apply (measurable_rescaledMelonNormalizedWindow L R) hm]
     apply ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono ?_)
     intro X hX
-    change X 0 t.1 / Real.sqrt 2 < -(max (U : ℝ) D / Real.sqrt 2) at hX
-    have : X 0 t.1 < -max (U : ℝ) D := by
+    change X 0 t.val / Real.sqrt 2 < -(max (U : ℝ) D / Real.sqrt 2) at hX
+    have : X 0 t.val < -max (U : ℝ) D := by
       rw [← neg_div] at hX
       exact (div_lt_div_iff_of_pos_right hs).mp hX
     exact (this.trans_le (neg_le_neg (le_max_right _ _))).le
@@ -81,7 +81,7 @@ theorem rescaledMelon_normalized_compact_max_tail (A : ℝ) (hA : 0 < A)
       let P : Measure (Fin (m + 2) → C(Icc (-(L : ℝ) - 1) ((L : ℝ) + 3), ℝ)) :=
         (rescaledBrownianMelonLaw ⟨m + 2, by omega⟩).toMeasure.map
           (rescaledMelonNormalizedWindow (-(L : ℝ) - 1) ((L : ℝ) + 3))
-      P.real {X | M < sSup (X 0 '' {t : Icc (-(L : ℝ) - 1) ((L : ℝ) + 3) | t.1 ∈ Icc (-A) A})} < ε
+      P.real {X | M < sSup (X 0 '' {t : Icc (-(L : ℝ) - 1) ((L : ℝ) + 3) | t.val ∈ Icc (-A) A})} < ε
         := by
   -- Enlarge the physical window to the integer window required by Lemma 5.1.
   obtain ⟨L, hL⟩ := exists_nat_ge A
@@ -101,7 +101,7 @@ theorem rescaledMelon_normalized_rank_lower_tail (L R : ℝ) (t : Icc L R)
             (rescaledMelonNormalizedWindow L R)
         P.real {X | X ⟨rank, hr⟩ t < -K} < δ := by
   -- Pull the actual fixed-rank tail through the normalized window map.
-  obtain ⟨D, hD, htail⟩ := rescaledBrownianMelonLaw_rank_lower_tail t.1 rank δ hδ
+  obtain ⟨D, hD, htail⟩ := rescaledBrownianMelonLaw_rank_lower_tail t.val rank δ hδ
   refine ⟨D / Real.sqrt 2, div_nonneg hD (Real.sqrt_nonneg _), ?_⟩
   filter_upwards [(tendsto_add_atTop_nat 1).eventually htail] with m hd
   obtain ⟨_, hr, hd⟩ := hd
@@ -116,11 +116,11 @@ theorem rescaledMelon_normalized_rank_lower_tail (L R : ℝ) (t : Icc L R)
       measurable_const
   have hb : (μ.map (rescaledMelonNormalizedWindow L R)).real
       {X | X ⟨rank, hr⟩ t < -(D / Real.sqrt 2)} ≤
-      μ.real {X | X ⟨rank, hr⟩ t.1 ≤ -D} := by
+      μ.real {X | X ⟨rank, hr⟩ t.val ≤ -D} := by
     rw [measureReal_def, Measure.map_apply (measurable_rescaledMelonNormalizedWindow L R) hm]
     apply ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono ?_)
     intro X hX
-    change X ⟨rank, hr⟩ t.1 / Real.sqrt 2 < -(D / Real.sqrt 2) at hX
+    change X ⟨rank, hr⟩ t.val / Real.sqrt 2 < -(D / Real.sqrt 2) at hX
     rw [← neg_div] at hX
     exact ((div_lt_div_iff_of_pos_right hs).mp hX).le
   exact hb.trans_lt hd
@@ -140,7 +140,7 @@ theorem rescaledMelon_stopping_good_event (k : ℕ) (_hk : 1 ≤ k)
             (rescaledMelonNormalizedWindow (-(L : ℝ) - 1) ((L : ℝ) + 3))
         let tl : Icc (-(L : ℝ) - 1) ((L : ℝ) + 3) := ⟨-A, by linarith, by linarith⟩
         let tr : Icc (-(L : ℝ) - 1) ((L : ℝ) + 3) := ⟨A, by linarith, by linarith⟩
-        1 - ε ≤ P.real {X | sSup (X 0 '' {t | t.1 ∈ Icc (-A) A}) ≤ M ∧
+        1 - ε ≤ P.real {X | sSup (X 0 '' {t | t.val ∈ Icc (-A) A}) ≤ M ∧
           -M ≤ X ⟨k, hr⟩ tl ∧ -M ≤ X ⟨k, hr⟩ tr} := by
   classical
   obtain ⟨L, hL, R, htop⟩ := rescaledMelon_normalized_compact_max_tail A hA (ε / 4) (by positivity)
@@ -162,7 +162,7 @@ theorem rescaledMelon_stopping_good_event (k : ℕ) (_hk : 1 ≤ k)
   let : IsProbabilityMeasure P := (Measure.isProbabilityMeasure_map_iff
     (measurable_rescaledMelonNormalizedWindow a b).aemeasurable).2
       (rescaledBrownianMelonLaw ⟨m + 2, by omega⟩).prop
-  let K : Set (Icc a b) := {t | t.1 ∈ Icc (-A) A}
+  let K : Set (Icc a b) := {t | t.val ∈ Icc (-A) A}
   let T : Set (Fin (m + 2) → C(Icc a b, ℝ)) := {X | sSup (X 0 '' K) ≤ M}
   let B : Set (Fin (m + 2) → C(Icc a b, ℝ)) := {X | X ⟨k, hi⟩ tl < -M}
   let D' : Set (Fin (m + 2) → C(Icc a b, ℝ)) := {X | X ⟨k, hi⟩ tr < -M}
@@ -172,12 +172,12 @@ theorem rescaledMelon_stopping_good_event (k : ℕ) (_hk : 1 ≤ k)
     dsimp [K]
     constructor <;> linarith⟩
   have hT : MeasurableSet T := by
-    have heq : T = ⋂ t : K, {X | X 0 t.1 ≤ M} := by
+    have heq : T = ⋂ t : K, {X | X 0 t.val ≤ M} := by
       ext X
       simp only [T, mem_ofPred_eq, mem_iInter]
       constructor
       · intro h t
-        apply (le_csSup (s := X 0 '' K) ?_ ⟨t.1, t.2, rfl⟩).trans h
+        apply (le_csSup (s := X 0 '' K) ?_ ⟨t.val, t.property, rfl⟩).trans h
         exact ((isCompact_range (X 0).continuous).bddAbove).mono (by rintro _ ⟨s, _, rfl⟩; exact ⟨s,
           rfl⟩)
       · intro h
@@ -187,7 +187,7 @@ theorem rescaledMelon_stopping_good_event (k : ℕ) (_hk : 1 ≤ k)
     rw [heq]
     apply IsClosed.measurableSet
     refine isClosed_iInter fun t => ?_
-    exact isClosed_le ((continuous_eval_const t.1).comp (continuous_apply 0)) continuous_const
+    exact isClosed_le ((continuous_eval_const t.val).comp (continuous_apply 0)) continuous_const
   have hB : MeasurableSet B := measurableSet_lt
     ((ContinuousMap.measurable_eval tl).comp (measurable_pi_apply _)) measurable_const
   have hD : MeasurableSet D' := measurableSet_lt

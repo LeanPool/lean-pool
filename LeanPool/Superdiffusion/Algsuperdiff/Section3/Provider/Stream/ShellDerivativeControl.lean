@@ -93,12 +93,12 @@ theorem matrixDerivativeNorm_le_iff (D : ShellField.MatrixDerivative d) (C : ℝ
     change sSup (Set.range fun o : Option {v : Vec d // vecNorm v ≤ 1} =>
       match o with
       | none => (0 : ℝ)
-      | some v => matrixOperatorNorm (D v.1)) ≤ C
+      | some v => matrixOperatorNorm (D v.val)) ≤ C
     refine csSup_le (Set.range_nonempty _) ?_
     rintro r ⟨o, rfl⟩
     cases o with
     | none => exact hC
-    | some v => exact h v.1 v.2
+    | some v => exact h v.val v.property
 
 /-- The exact induced first-derivative norm is positively homogeneous. -/
 theorem matrixDerivativeNorm_smul_of_nonneg {c : ℝ} (hc : 0 ≤ c)
@@ -180,7 +180,7 @@ private theorem unitOpenCubeSup_bddAbove {f : Vec d → ℝ} (hf : Continuous f)
     BddAbove (Set.range fun o : Option (ShellField.UnitOpenCubePoint d) =>
       match o with
       | none => (0 : ℝ)
-      | some x => f x.1) := by
+      | some x => f x.val) := by
   have hK : IsCompact (Metric.closedBall
       (cubeCenter (originCube d 0)) (cubeRadius (originCube d 0))) :=
     isCompact_closedBall _ _
@@ -190,29 +190,29 @@ private theorem unitOpenCubeSup_bddAbove {f : Vec d → ℝ} (hf : Continuous f)
   cases o with
   | none => exact le_max_left _ _
   | some x =>
-      have hx : x.1 ∈ Metric.closedBall
+      have hx : x.val ∈ Metric.closedBall
           (cubeCenter (originCube d 0)) (cubeRadius (originCube d 0)) := by
         apply Metric.ball_subset_closedBall
         rw [ball_cubeCenter_eq_openCubeSet]
-        exact x.2
-      have hfx : f x.1 ≤ C := by
-        simpa only [Real.norm_eq_abs, abs_of_nonneg (hfn x.1)] using hC x.1 hx
+        exact x.property
+      have hfx : f x.val ≤ C := by
+        simpa only [Real.norm_eq_abs, abs_of_nonneg (hfn x.val)] using hC x.val hx
       exact hfx.trans (le_max_right _ _)
 
 private theorem le_unitOpenCubeSup {f : Vec d → ℝ} (hf : Continuous f)
     (hfn : ∀ x : Vec d, 0 ≤ f x) (x : ShellField.UnitOpenCubePoint d) :
-    f x.1 ≤ sSup (Set.range fun o : Option (ShellField.UnitOpenCubePoint d) =>
+    f x.val ≤ sSup (Set.range fun o : Option (ShellField.UnitOpenCubePoint d) =>
       match o with
       | none => (0 : ℝ)
-      | some y => f y.1) :=
+      | some y => f y.val) :=
   le_csSup (unitOpenCubeSup_bddAbove hf hfn) ⟨some x, rfl⟩
 
 private theorem unitOpenCubeSup_le {f : Vec d → ℝ} {C : ℝ} (hC : 0 ≤ C)
-    (h : ∀ x : ShellField.UnitOpenCubePoint d, f x.1 ≤ C) :
+    (h : ∀ x : ShellField.UnitOpenCubePoint d, f x.val ≤ C) :
     sSup (Set.range fun o : Option (ShellField.UnitOpenCubePoint d) =>
       match o with
       | none => (0 : ℝ)
-      | some y => f y.1) ≤ C := by
+      | some y => f y.val) ≤ C := by
   refine csSup_le (Set.range_nonempty _) ?_
   rintro r ⟨o, rfl⟩
   cases o with
@@ -228,7 +228,7 @@ theorem matrixDerivativeNorm_deriv_le_unitCubeDerivNorm (j : ShellField d)
   change _ ≤ sSup (Set.range fun o : Option (ShellField.UnitOpenCubePoint d) =>
     match o with
     | none => (0 : ℝ)
-    | some z => ShellField.matrixDerivativeNorm (ShellField.deriv j z.1))
+    | some z => ShellField.matrixDerivativeNorm (ShellField.deriv j z.val))
   exact le_unitOpenCubeSup
     (ShellField.matrixDerivativeNorm_continuous.comp (ShellField.deriv j).continuous)
     (fun z => ShellField.matrixDerivativeNorm_nonneg (ShellField.deriv j z))
@@ -248,10 +248,10 @@ theorem unitCubeDerivNorm_le_iff (j : ShellField d) (C : ℝ) :
     change sSup (Set.range fun o : Option (ShellField.UnitOpenCubePoint d) =>
       match o with
       | none => (0 : ℝ)
-      | some z => ShellField.matrixDerivativeNorm (ShellField.deriv j z.1)) ≤ C
+      | some z => ShellField.matrixDerivativeNorm (ShellField.deriv j z.val)) ≤ C
     exact unitOpenCubeSup_le
       (f := fun y : Vec d => ShellField.matrixDerivativeNorm (ShellField.deriv j y))
-      hC (fun z => h z.1 z.2)
+      hC (fun z => h z.val z.property)
 
 /-- The J2 second-derivative unit-cube norm dominates the exact twice-induced
 derivative norm at every point of the literal open unit cube. -/
@@ -273,7 +273,7 @@ theorem unitCubeSecondDerivNorm_le_iff' (j : ShellField d) (C : ℝ) :
   · rintro ⟨hC, h⟩
     exact ⟨hC, fun y hy => h ⟨y, hy⟩⟩
   · rintro ⟨hC, h⟩
-    exact ⟨hC, fun z => h z.1 z.2⟩
+    exact ⟨hC, fun z => h z.val z.property⟩
 
 /-! ## Amplitude scaling of the unit-cube derivative norms -/
 

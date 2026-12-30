@@ -210,7 +210,7 @@ theorem exists_linear_form_notMem [Infinite K] {ι : Type*} [Finite ι]
       hi ▸ Submodule.mem_top
     exact hmem
   obtain ⟨x, hx⟩ := Submodule.exists_forall_notMem_of_forall_ne_top V hV
-  exact ⟨x, x.2, fun i hi ↦ hx i hi⟩
+  exact ⟨x, x.property, fun i hi ↦ hx i hi⟩
 
 /-! #### A02.f: dimension zero forces a power of `𝔪ₙ` -/
 
@@ -283,11 +283,12 @@ theorem exists_linear_forms_quotDim_sup_eq_zero [Infinite K] :
       have hfin : S.Finite :=
         (Ideal.finite_minimalPrimes_of_isNoetherianRing _ J).subset fun p hp ↦ hp.1
       have := hfin.to_subtype
-      obtain ⟨y₀, hy₀1, hy₀⟩ := exists_linear_form_notMem (fun p : S ↦ p.1) fun p hle ↦ by
-        have := p.2.1.1.1
-        have hph := IsHomogeneous.minimalPrimes_isHomogeneous _ hJh p.2.1
-        exact p.2.2 (le_antisymm (le_idealOfVars_of_isHomogeneous_of_ne_top p.2.1.1.1.ne_top hph)
-          hle)
+      obtain ⟨y₀, hy₀1, hy₀⟩ := exists_linear_form_notMem (fun p : S ↦ p.val) fun p hle ↦ by
+        have := p.property.1.1.1
+        have hph := IsHomogeneous.minimalPrimes_isHomogeneous _ hJh p.property.1
+        exact p.property.2
+          (le_antisymm (le_idealOfVars_of_isHomogeneous_of_ne_top p.property.1.1.1.ne_top hph)
+            hle)
       have hlt : quotDim (J ⊔ Ideal.span {y₀}) < quotDim J :=
         quotDim_sup_span_singleton_lt hJ hJh hpos hy₀1 fun p hp hpm ↦ hy₀ ⟨p, hp, hpm⟩
       have hJ₁ : J ⊔ Ideal.span {y₀} ≠ ⊤ := by

@@ -7,6 +7,7 @@ Authors: Yuhao Lei
 module
 
 public import LeanPool.SharpSingularity.NearDual.LocalDefs
+import Mathlib.Data.Fintype.CardEmbedding
 
 /-!
 # Relabelling the exterior: the double count over embeddings

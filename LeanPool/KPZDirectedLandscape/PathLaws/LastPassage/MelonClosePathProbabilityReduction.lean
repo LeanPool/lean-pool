@@ -38,13 +38,13 @@ their values at zero preserves both extremal optimizers, by
 theorem extremalOptimizers_nonnegative_increments {k : ℕ} (f : RowProfiles k)
     (xy : TimeInterval) (hx : 0 ≤ xy.val.1) :
     let g : RowProfiles k := fun i => ⟨fun t => f i (Real.toNNReal t) - f i 0,
-      ((f i).continuous.comp (continuous_subtype_val.comp continuous_real_toNNReal)).sub
+      ((f i).continuous.comp (NNReal.continuous_coe.comp continuous_real_toNNReal)).sub
         continuous_const⟩
     leastOptimizer g xy = leastOptimizer f xy ∧
       greatestOptimizer g xy = greatestOptimizer f xy := by
   dsimp only
   let g : RowProfiles k := fun i => ⟨fun t => f i (Real.toNNReal t) - f i 0,
-    ((f i).continuous.comp (continuous_subtype_val.comp continuous_real_toNNReal)).sub
+    ((f i).continuous.comp (NNReal.continuous_coe.comp continuous_real_toNNReal)).sub
       continuous_const⟩
   -- Every endpoint of every feasible tuple lies in the nonnegative window.
   have hl (t : jumpSimplex k xy) : pathLength g xy t = pathLength f xy t := by
@@ -242,7 +242,7 @@ theorem melon_close_path_finite_probability_bound
       leastOptimizer (G ω) v = leastOptimizer (F ω) v ∧
         greatestOptimizer (G ω) v = greatestOptimizer (F ω) v := by
     have hg : G ω = fun j => ⟨fun t => F ω j (Real.toNNReal t) - F ω j 0,
-        ((F ω j).continuous.comp (continuous_subtype_val.comp continuous_real_toNNReal)).sub
+        ((F ω j).continuous.comp (NNReal.continuous_coe.comp continuous_real_toNNReal)).sub
           continuous_const⟩ := by
       funext j
       ext t

@@ -122,7 +122,7 @@ lemma branch {c : ℂ} {U : Set ℂ} (hU : IsOpen U) (hs : IsSimplyConnected U) 
     RayL.exists_log hU hs (h := fun w => w - c) (by fun_prop) fun w hw h =>
       hc (sub_eq_zero.1 h ▸ hw)
   have h1 : ∀ w ∈ U, f c (exp (L w / 2)) = w := fun w hw => by
-    rw [f_eq, ← Complex.exp_nat_mul,
+    rw [f_eq, ← Complex.exp_natCast_mul,
       show ((2 : ℕ) : ℂ) * (L w / 2) = L w by push_cast; ring, he w hw];
     ring
   have hd : DifferentiableOn ℂ (fun w => exp (L w / 2)) U := (hL.div_const 2).cexp

@@ -27,11 +27,12 @@ variable (k N) (W R R' : Type) [CommRing W] [IsLocalRing W] [CommRing R] [CommRi
   (φ : R →+* R')
 attribute [local simp ←] prod_pow_eq_pow_sum add_assoc coeff_map Quotient.eq_zero_iff_dvd
 attribute [local simp] polyOfCoeffs exponentOf Finsupp.weight_eq_sum prod_prod_type_right
-  Fintype.prod_ite_zero prod_univ_sum sum_prod_type_right diagonal_apply linSubst_mul map_bind₁
+  Fintype.prod_ite_zero prod_univ_sum sum_prod_type_right diagonal_apply linSubst_mul
+      map_aeval_eq_aeval_map_map
   AlgHom.ext_iff smul_eq_C_mul
 
 /-- For natural r, the labelling of indices b in {0,…,k−1} equal to 0 if b < r and 1 otherwise. -/
-def twoBlock r (b : Fin k) := ite (b.1 < r) 0 1
+def twoBlock r (b : Fin k) := ite (b.val < r) 0 1
 
 /-- Twisting data: p prime, P = p^o₀ ≥ 5, W with P^N residues, alternately even and odd ring maps
 ι_s: W → R (s in ℤ/N, the letters), ι_{s+1} ≡ ι_s^P mod p, and w² = p in R. -/
@@ -73,7 +74,7 @@ def map := {T with
 /-- The homomorphism sending g in GL_k(W) to the matrix g_s over R: ι_s(g) if the letter s is
 even, ι_s of the inverse transpose if s is odd. -/
 @[simps -isSimp] def letterMatrix := MonoidHom.mk ⟨fun g : GL (Fin k) W ↦
-  (ite (T.isEven s) ↑g g⁻¹.1ᵀ).map (T.ι s), by simp⟩ (by bound)
+  (ite (T.isEven s) ↑g g⁻¹.valᵀ).map (T.ι s), by simp⟩ (by bound)
 
 /-- The action of GL_k(W) on polynomials in the variables x_{bs}: g sends x_{bs} to ∑_c
 (g_s)_{cb} x_{cs}, with g_s = `TwistingData.letterMatrix` s g. -/
@@ -139,7 +140,7 @@ include T in lemma finite_residueField : Finite (ResidueField W) := by grind [Na
 
 lemma p_dvd_letterMatrix_of_mem_parahoric (hg : g ∈ parahoric W τ) i j (h : ite (T.isEven s)
   (τ i < τ j) (τ j < τ i)) : ↑T.p ∣ T.letterMatrix s g i j := ((isUnit_one_sub_self_of_mem_nonunits
-  _ (pow_mem_of_mem _ ((residue_eq_zero_iff (ite (T.isEven s) _ g⁻¹.1ᵀ i j)).1 (by
+  _ (pow_mem_of_mem _ ((residue_eq_zero_iff (ite (T.isEven s) _ g⁻¹.valᵀ i j)).1 (by
   split_ifs at * <;> apply_rules [inv_mem hg])) (T.q - 1) (by grind))).map (T.ι s)).dvd_mul_right.1
   (by simpa [letterMatrix, mul_sub, mul_pow_sub_one, T.prime.ne_zero] using
   T.frobenius_pow_congr N ..)
@@ -150,8 +151,9 @@ lemma polyAction_X : T.polyAction g (X x) = ∑ b,
   C (T.letterMatrix x.2 g b x.1) * X (b, x.2) := by simp
 
 lemma diagonal_pow_depth (x : R) : diagonal (x ^ T.depth k n r ·) = kroneckerPi fun s ↦
-  symPowMatrix n (diagonal (n := Fin k) (x ^ T.deepIndicator r ⟨·, s⟩)) := by ext; simp [apply_ite,
-  -aeval_eq_bind₁, aeval_monomial, C_mul_X_eq_monomial, monomial_pow, ← monomial_sum_prod]; grind
+  symPowMatrix n (diagonal (n := Fin k) (x ^ T.deepIndicator r ⟨·, s⟩)) := by
+  ext; simp [apply_ite, aeval_monomial, C_mul_X_eq_monomial, monomial_pow,
+    ← monomial_sum_prod]; grind
 
 /-- For a coefficient vector F, g sends ∑_β F(β) x^β to ∑_β (ρ(g)F)(β) x^β: the matrix ρ(g) =
 `TwistingData.letterRep` n g represents the action on forms of degree n in each letter. -/

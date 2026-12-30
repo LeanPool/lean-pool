@@ -43,7 +43,7 @@ theorem continuous_massiveHeatKernel_convolution_of_weighted_past
   have hab : a ≤ b := by dsimp [a, b]; linarith
   let g₀ : SpaceTime → ℝ := fun w => g ((projIcc a b hab w.1 : ℝ), w.2)
   have hg₀ : Continuous g₀ := hg.comp
-    (((continuous_subtype_val.comp continuous_projIcc).comp continuous_fst).prodMk continuous_snd)
+    (((continuous_subtypeVal.comp continuous_projIcc).comp continuous_fst).prodMk continuous_snd)
   have hbdd : BddAbove (range fun w : SpaceTime => ‖g₀ w‖) := by
     obtain ⟨B, hB⟩ := (isCompact_Icc.prod
       (isCompact_univ : IsCompact (univ : Set Torus3))).bddAbove_image hg.norm.continuousOn

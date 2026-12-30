@@ -50,7 +50,7 @@ theorem sigmaBar_inv_le_growth_branch
       2 * Real.sqrt ((Disorder.cstar M)⁻¹ * M.gamma) *
         (3 : ℝ) ^ (-(M.gamma * (j : ℝ))) := by
   have hsigma : 0 < (Annealed.sigmaBar M j : ℝ) :=
-    (Annealed.sigmaBar M j).2
+    (Annealed.sigmaBar M j).property
   have hc : 0 < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hg : 0 < M.gamma := M.shellPrefix.gamma_pos
   have hcg : 0 < Disorder.cstar M * M.gamma⁻¹ :=
@@ -123,7 +123,7 @@ theorem sigmaBar_inv_mul_sigmaBar_inv_le_framed_wave_coefficient
   have hiBound := sigmaBar_inv_le_growth_branch M hS hi
   have hjBound := sigmaBar_inv_le_growth_branch M hS (hji.trans hi)
   have hjInv : 0 ≤ (Annealed.sigmaBar M j : ℝ)⁻¹ :=
-    (inv_pos.mpr (Annealed.sigmaBar M j).2).le
+    (inv_pos.mpr (Annealed.sigmaBar M j).property).le
   have hiRhs : 0 ≤
       2 * Real.sqrt ((Disorder.cstar M)⁻¹ * M.gamma) *
         (3 : ℝ) ^ (-(M.gamma * (i : ℝ))) := by positivity

@@ -201,7 +201,7 @@ private theorem
 private theorem SpecialPeriods.Triangle.fromDisc_holomorphic (a : ℍ) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fromDisc a) := by
   have hc : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z : SpecialPeriods.Disc => SpecialPeriods.cayley a z) :=
-    (SpecialPeriods.cayley_contDiffOn (a : ℂ)).contMDiffOn.comp_contMDiff contMDiff_subtype_val
+    (SpecialPeriods.cayley_contDiffOn (a : ℂ)).contMDiffOn.comp_contMDiff contMDiff_subtypeVal
       (fun z => z.property)
   intro z
   exact
@@ -1793,7 +1793,7 @@ private theorem SpecialPeriods.Triangle.identityTestSet_preimage_matrixGroup :
 private instance SpecialPeriods.Triangle.matrixGroup_discrete : DiscreteTopology matrixGroup := by
   apply discreteTopology_of_isOpen_singleton_one
   rw [← identityTestSet_preimage_matrixGroup]
-  exact identityTestSet_isOpen.preimage continuous_subtype_val
+  exact identityTestSet_isOpen.preimage continuous_subtypeVal
 
 private theorem
     SpecialPeriods.Triangle.matrixGroup_isClosed : IsClosed (matrixGroup : Set (SL(2, ℝ))) :=
@@ -2371,7 +2371,7 @@ private theorem
     SpecialPeriods.Triangle.translationSubgroupMap_continuous (Γ : Subgroup (SL(2, ℝ))) :
     Continuous (translationSubgroupMap Γ) := by
   apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
-  exact shimizuTranslation_continuous.comp continuous_subtype_val
+  exact shimizuTranslation_continuous.comp continuous_subtypeVal
 
 private instance SpecialPeriods.Triangle.translationSubgroup_discrete (Γ : Subgroup (SL(2, ℝ)))
     [DiscreteTopology Γ] : DiscreteTopology (translationSubgroup Γ) :=
@@ -3273,7 +3273,7 @@ private theorem SpecialPeriods.Triangle.cuspQHorodisc_eq_iff (Y : ℝ) (z w : ho
 private theorem SpecialPeriods.Triangle.cuspQHorodisc_holomorphic (Y : ℝ) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (cuspQHorodisc Y) := by
   have h : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z : horodisc Y => cuspQ (z : ℍ)) :=
-    cuspQ_holomorphic.comp contMDiff_subtype_val
+    cuspQ_holomorphic.comp contMDiff_subtypeVal
   intro z
   have hi :
     ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ω (fun w : horodisc Y => (cuspQHorodisc Y w : ℂ)) z ↔
@@ -3654,7 +3654,7 @@ private theorem SpecialPeriods.Triangle.cuspFullForward_continuousAt_openInclusi
       funext q
       exact cuspFullForward_openInclusion Y hY q q.property
     rw [he]
-    exact continuous_subtype_val.comp (cuspImageHomeomorph Y hY).continuous
+    exact continuous_subtypeVal.comp (cuspImageHomeomorph Y hY).continuous
   exact hc.continuousAt ((cuspImage Y).isOpen.mem_nhds hq)
 
 private theorem
@@ -3702,7 +3702,7 @@ private theorem SpecialPeriods.Triangle.cuspFullInverse_continuousAt_of_mem (Y :
     rw [he]
     exact
       SpecialPeriods.triangleOpenInclusion_isOpenEmbedding.continuous.comp
-        (continuous_subtype_val.comp (cuspImageHomeomorph Y hY).symm.continuous)
+        (continuous_subtypeVal.comp (cuspImageHomeomorph Y hY).symm.continuous)
   exact hc.continuousAt ((puncturedCuspBall Y).isOpen.mem_nhds hz)
 
 private theorem SpecialPeriods.Triangle.cuspFullInverse_continuousAt_zero (Y : ℝ) (hY : width ≤ Y) :
@@ -4481,7 +4481,7 @@ attribute [local instance] SpecialPeriods.triangleGeometricAction
     SpecialPeriods.triangleGeometricAction_continuous in
 private theorem
     SpecialPeriods.triangleRegularToOrbit_continuous : Continuous triangleRegularToOrbit :=
-  (triangleOrbitProjection_continuous.comp continuous_subtype_val).quotient_lift _
+  (triangleOrbitProjection_continuous.comp continuous_subtypeVal).quotient_lift _
 
 attribute [local instance] SpecialPeriods.triangleGeometricAction
     SpecialPeriods.triangleGeometricAction_properlyDiscontinuous
@@ -4501,7 +4501,7 @@ attribute [local instance] SpecialPeriods.triangleGeometricAction
 private theorem
     SpecialPeriods.triangleRegularToOrbit_isOpenMap : IsOpenMap triangleRegularToOrbit :=
   IsOpenMap.of_comp triangleRegularProject_covering.continuous triangleRegularProject_surjective
-    (triangleOrbitProjection_isOpenMap.comp triangleRegularDomain.isOpen.isOpenMap_subtype_val)
+    (triangleOrbitProjection_isOpenMap.comp triangleRegularDomain.isOpen.isOpenMap_subtypeVal)
 
 attribute [local instance] SpecialPeriods.triangleGeometricAction
     SpecialPeriods.triangleGeometricAction_properlyDiscontinuous
@@ -5005,7 +5005,7 @@ private theorem SpecialPeriods.Triangle.cayleyBallToDisc_fromDisc (a : ℍ) (r :
 private theorem SpecialPeriods.Triangle.cayleyBallToDisc_holomorphic (a : ℍ) (r : ℝ) (hr : 0 < r) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (cayleyBallToDisc a r hr) := by
   have hc : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z : cayleyBall a r => cayleyCoordinate a z / (r : ℂ)) :=
-    ((cayleyCoordinate_holomorphic a).comp contMDiff_subtype_val).div₀ contMDiff_const
+    ((cayleyCoordinate_holomorphic a).comp contMDiff_subtypeVal).div₀ contMDiff_const
       (fun _ => Complex.ofReal_ne_zero.mpr hr.ne')
   intro z
   exact (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..).mp (hc z)
@@ -5013,7 +5013,7 @@ private theorem SpecialPeriods.Triangle.cayleyBallToDisc_holomorphic (a : ℍ) (
 private theorem SpecialPeriods.Triangle.cayleyBallDiscScale_holomorphic (r : ℝ) (hr : 0 < r)
     (hr1 : r ≤ 1) : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (cayleyBallDiscScale r hr hr1) := by
   have hc : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z : SpecialPeriods.Disc => (r : ℂ) * z) :=
-    contMDiff_const.mul contMDiff_subtype_val
+    contMDiff_const.mul contMDiff_subtypeVal
   intro z
   exact (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..).mp (hc z)
 
@@ -5484,7 +5484,7 @@ private theorem SpecialPeriods.TriangleQuotientPower.discPower_isOpenMap (m : �
   let : NeZero m := ⟨hm.ne'⟩
   have h : IsOpenMap (fun z : SpecialPeriods.Disc => (z : ℂ) ^ m) :=
     (Complex.isOpenQuotientMap_pow m).isOpenMap.comp
-      SpecialPeriods.unitDisc.isOpen.isOpenMap_subtype_val
+      SpecialPeriods.unitDisc.isOpen.isOpenMap_subtypeVal
   exact h.subtype_mk _
 
 private theorem SpecialPeriods.TriangleQuotientPower.map_pow_smul {H Y : Type*} [Group H]

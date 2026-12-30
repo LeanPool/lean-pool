@@ -92,7 +92,7 @@ theorem iid_apply_of_mem_typeClass
         (mem_support_empiricalPMF_iff hn t a).2 (Nat.pos_of_ne_zero hc)
       have hp : 0 < (p a).toReal :=
         ENNReal.toReal_pos ((p.mem_support_iff a).1 (hs hqa)) (p.apply_ne_top a)
-      rw [Real.exp_nat_mul, Real.exp_log hp]
+      rw [Real.exp_natCast_mul, Real.exp_log hp]
   have hgroup :
       (∏ i, (p (x i)).toReal) = ∏ a, (p a).toReal ^ t.val a := by
     have hc : symbolCount x = t.val :=

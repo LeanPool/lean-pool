@@ -1007,7 +1007,7 @@ private theorem local_congr (s : Order.Script G α) (v : G.V) (x y : List Bool) 
   have hr : (∀ e ∈ s.reads v, f e ≠ none) ↔ ∀ e ∈ s.reads v, g e ≠ none :=
     forall₂_congr fun e he => by rw [h e (s.incident _ _ he)]
   have hv : (s.reads v).filterMap f = (s.reads v).filterMap g :=
-    List.filterMap_congr fun e he => h e (s.incident _ _ he)
+    List.filterMap_congr rfl fun e he => h e (s.incident _ _ he)
   simp only [Order.Script.localValue, hc, hr, hv]
 
 open Classical in

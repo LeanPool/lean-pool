@@ -51,36 +51,26 @@ private theorem quantile_order_antisymm (a b : ℕ → Lattice)
 uniquely to the printed real parameter interval by taking the least upper
 bound of all smaller rational quantiles, with agreement at rational times.
 Strong Existence, public source lines 762–766 and 823–830. -/
-theorem exists_unique_real_quantile_family_left_supremum
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
+theorem exists_unique_real_quantile_family_left_supremum (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (P : Measure ProcessSample) [IsProbabilityMeasure P]
     (hMarginal : P.map processEnvironment = environmentLaw μ)
     (B : Lattice → Lattice → ProcessSample → ℝ)
     (hB : IsGeneralizedBusemann P processShift processEnvironment B)
     (u : Lattice) :
-    let κ : Kernel Environment (ℕ → Lattice) :=
-      condDistrib
+    let κ : Kernel Environment (ℕ → Lattice) := condDistrib
         (fun s : ProcessSample => rightmostCocyclePath (fun x y => B x y s) u)
         processEnvironment P
-    ∀ᵐ ω ∂environmentLaw μ,
-      ∃ Q : ∀ r : ℚ, 0 ≤ r → r ≤ 1 → (ℕ → Lattice),
-        (∀ (r : ℚ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1),
-          IsLocallyRightmostGeodesic ω u (Q r hr0 hr1) ∧
-          (∀ γ : ℕ → Lattice,
-            IsLocallyRightmostGeodesic ω u γ →
-            (pathSoutheastLE (Q r hr0 hr1) γ ↔
-              ENNReal.ofReal (r : ℝ) ≤
+    ∀ᵐ ω ∂environmentLaw μ, ∃ Q : ∀ r : ℚ, 0 ≤ r → r ≤ 1 → (ℕ → Lattice),
+        (∀ (r : ℚ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1), IsLocallyRightmostGeodesic ω u (Q r hr0 hr1) ∧
+          (∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ →
+            (pathSoutheastLE (Q r hr0 hr1) γ ↔ ENNReal.ofReal (r : ℝ) ≤
                 κ ω {η : ℕ → Lattice | pathSoutheastLE η γ})) ∧
-          (∀ γ : ℕ → Lattice,
-            IsLocallyRightmostGeodesic ω u γ →
-            (pathSoutheastLE (Q r hr0 hr1) γ ↔
-              ∀ (v : ℚ) (hv0 : 0 ≤ v) (hv1 : v ≤ 1), v < r →
+          (∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ →
+            (pathSoutheastLE (Q r hr0 hr1) γ ↔ ∀ (v : ℚ) (hv0 : 0 ≤ v) (hv1 : v ≤ 1), v < r →
                 pathSoutheastLE (Q v hv0 hv1) γ))) ∧
-        ∃! q : ∀ s : ℝ, 0 ≤ s → s ≤ 1 → (ℕ → Lattice),
-          (∀ (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s ≤ 1),
+        ∃! q : ∀ s : ℝ, 0 ≤ s → s ≤ 1 → (ℕ → Lattice), (∀ (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s ≤ 1),
             IsLocallyRightmostGeodesic ω u (q s hs0 hs1) ∧
-            (∀ γ : ℕ → Lattice,
-              IsLocallyRightmostGeodesic ω u γ →
+            (∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ →
               (pathSoutheastLE (q s hs0 hs1) γ ↔
                 ∀ (r : ℚ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1), (r : ℝ) < s →
                   pathSoutheastLE (Q r hr0 hr1) γ))) ∧
@@ -88,35 +78,25 @@ theorem exists_unique_real_quantile_family_left_supremum
             (hreal0 : (0 : ℝ) ≤ (r : ℝ)) (hreal1 : (r : ℝ) ≤ 1),
             q (r : ℝ) hreal0 hreal1 = Q r hr0 hr1) := by
   classical
-  let κ : Kernel Environment (ℕ → Lattice) :=
-    condDistrib
+  let κ : Kernel Environment (ℕ → Lattice) := condDistrib
       (fun s : ProcessSample => rightmostCocyclePath (fun x y => B x y s) u)
       processEnvironment P
   -- Source step 1: retain one rational family on its single common event.
-  have hRationalAE :=
-    exists_unique_rational_quantile_family_left_supremum μ P hMarginal B hB u
+  have hRationalAE := exists_unique_rational_quantile_family_left_supremum μ P hMarginal B hB u
   filter_upwards [hRationalAE] with ω hRationalω
   obtain ⟨Q, hQSource, _hQSourceUnique⟩ := hRationalω
-  have hQProperties :
-      ∀ (r : ℚ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1),
+  have hQProperties : ∀ (r : ℚ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1),
         IsLocallyRightmostGeodesic ω u (Q r hr0 hr1) ∧
-        (∀ γ : ℕ → Lattice,
-          IsLocallyRightmostGeodesic ω u γ →
-          (pathSoutheastLE (Q r hr0 hr1) γ ↔
-            ENNReal.ofReal (r : ℝ) ≤
-              κ ω {η : ℕ → Lattice | pathSoutheastLE η γ})) ∧
-        (∀ γ : ℕ → Lattice,
-          IsLocallyRightmostGeodesic ω u γ →
-          (pathSoutheastLE (Q r hr0 hr1) γ ↔
-            ∀ (v : ℚ) (hv0 : 0 ≤ v) (hv1 : v ≤ 1), v < r →
-              pathSoutheastLE (Q v hv0 hv1) γ)) := by
+        (∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ → (pathSoutheastLE (Q r hr0 hr1) γ ↔
+            ENNReal.ofReal (r : ℝ) ≤ κ ω {η : ℕ → Lattice | pathSoutheastLE η γ})) ∧
+        (∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ → (pathSoutheastLE (Q r hr0 hr1) γ ↔
+            ∀ (v : ℚ) (hv0 : 0 ≤ v) (hv1 : v ≤ 1), v < r → pathSoutheastLE (Q v hv0 hv1) γ)) := by
     intro r hr0 hr1
     have hSource := hQSource.1 r hr0 hr1
     refine ⟨hSource.1, ?_, ?_⟩
     · exact hSource.2.2.2
     · exact hQSource.2 r hr0 hr1
-  have hQzeroBelow (γ : ℕ → Lattice)
-      (hγ : IsLocallyRightmostGeodesic ω u γ) :
+  have hQzeroBelow (γ : ℕ → Lattice) (hγ : IsLocallyRightmostGeodesic ω u γ) :
       pathSoutheastLE (Q 0 (by norm_num) (by norm_num)) γ := by
     apply ((hQProperties 0 (by norm_num) (by norm_num)).2.2 γ hγ).mpr
     intro r hr0 _hr1 hrNegative
@@ -158,9 +138,7 @@ theorem exists_unique_real_quantile_family_left_supremum
   have hPointwiseSupremum (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
       ∃! q : ℕ → Lattice,
         IsLocallyRightmostGeodesic ω u q ∧
-        (∀ γ : ℕ → Lattice,
-          IsLocallyRightmostGeodesic ω u γ →
-          (pathSoutheastLE q γ ↔
+        (∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ → (pathSoutheastLE q γ ↔
             ∀ (r : ℚ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1), (r : ℝ) < s →
               pathSoutheastLE (Q r hr0 hr1) γ)) := by
     by_cases hsZero : s = 0
@@ -192,9 +170,7 @@ theorem exists_unique_real_quantile_family_left_supremum
       obtain ⟨q, hSupremum, hSupremumUnique⟩ :=
         exists_unique_geodesic_supremum ω u (F s)
           (hFNonempty s hPositive) (hFValid s)
-      have hqCharacterization :
-          ∀ γ : ℕ → Lattice,
-            IsLocallyRightmostGeodesic ω u γ →
+      have hqCharacterization : ∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ →
             (pathSoutheastLE q γ ↔
               ∀ (r : ℚ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1), (r : ℝ) < s →
                 pathSoutheastLE (Q r hr0 hr1) γ) := by
@@ -232,9 +208,7 @@ theorem exists_unique_real_quantile_family_left_supremum
     fun s hs0 hs1 => Classical.choose (hPointwiseSupremum s hs0 hs1).exists
   have hqProperties (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
       IsLocallyRightmostGeodesic ω u (q s hs0 hs1) ∧
-      (∀ γ : ℕ → Lattice,
-        IsLocallyRightmostGeodesic ω u γ →
-        (pathSoutheastLE (q s hs0 hs1) γ ↔
+      (∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ → (pathSoutheastLE (q s hs0 hs1) γ ↔
           ∀ (r : ℚ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1), (r : ℝ) < s →
             pathSoutheastLE (Q r hr0 hr1) γ)) := by
     exact Classical.choose_spec (hPointwiseSupremum s hs0 hs1).exists
@@ -259,9 +233,7 @@ theorem exists_unique_real_quantile_family_left_supremum
         intro v hv0 hv1 hvRational
         have hvReal : (v : ℝ) < (r : ℝ) := by exact_mod_cast hvRational
         exact hBelow v hv0 hv1 hvReal
-    have hQHasRealProperty :
-        IsLocallyRightmostGeodesic ω u (Q r hr0 hr1) ∧
-          (∀ γ : ℕ → Lattice,
+    have hQHasRealProperty : IsLocallyRightmostGeodesic ω u (Q r hr0 hr1) ∧ (∀ γ : ℕ → Lattice,
             IsLocallyRightmostGeodesic ω u γ →
             (pathSoutheastLE (Q r hr0 hr1) γ ↔
               ∀ (v : ℚ) (hv0 : 0 ≤ v) (hv1 : v ≤ 1),

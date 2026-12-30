@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.Algebra.MvPolynomial.Coeff
+public import Mathlib.LinearAlgebra.Matrix.Vec
 public import Mathlib.RingTheory.Finiteness.Lattice
 public import LeanPool.GeneralizedRiemannHypothesis.New.TwistedHecke.DeepFormCost
 
@@ -47,7 +48,7 @@ variable {k D : ℕ} {W O σ : Type} [CommRing W] [IsLocalRing W] [CommRing O] (
 /-- For ι: W → O and a in GL_k(W), the O-algebra endomorphism of polynomials in the entries of a
 generic k×k matrix x given by substituting ι(a⁻¹) x ι(a) for x. -/
 noncomputable def ClassMean.conjSubst (a : GL (Fin k) W) :=
-  linSubst (a⁻¹.1ᵀ.kroneckerMap (ι · * ι ·) a.1)
+  linSubst (a⁻¹.valᵀ.kroneckerMap (ι · * ι ·) a.val)
 
 lemma ClassMean.map_C_mul_mul_C {ν} (A B : Matrix σ σ O) (X : Matrix σ σ (MvPolynomial ν O))
     (l : Dual O _) : (A.map C * X * B.map C).map l = A * X.map l * B := ext
@@ -61,7 +62,7 @@ takes a unit value, the vectors (ι(b^γ)) over monomials γ of degree n, for b 
 unit, span everything over O. -/
 lemma ClassMean.eq_top_of_eval_monomial n {e d} (hd : d.IsHomogeneous e) (hW : n + e ≤ .card
     (ResidueField W)) {b} (hb : IsUnit (eval b d)) {p : Submodule O (Monomials σ n → O)}
-    (hp : ∀ b, IsUnit (eval b d) → (ι <| eval b <| monomial ·.1 1) ∈ p) : p = ⊤ := by
+    (hp : ∀ b, IsUnit (eval b d) → (ι <| eval b <| monomial ·.val 1) ∈ p) : p = ⊤ := by
   let q := p.comap (σ₁₂ := ι) ⟨⟨(ι ∘ ·), by simp⟩, by simp⟩
   simpa [q, Pi.single, Function.comp_update, eq_top_iff_forall_basis_mem (Pi.basisFun ..)] using
     subsingleton_tensorProduct.1
@@ -172,30 +173,30 @@ lemma ClassMean.exists_mean {p : ℕ} (pp : p.Prime) (hp : ¬IsUnit (p : O)) f (
     let g := kroneckerPi fun _ : Fin d ↦ Y.map (·.map ι)
     have H m t α w : (g m t).coeff α ≠ 0 → α.weight w = ∑ l, (w (t l, m l) : ℝ) := by
       simp +contextual [g, Y, kroneckerPi, ↓C_mul_X_eq_monomial, weight, eq_comm]
-    let S := (Pi.basisFun O (Monomials _ d)).constr O fun γ ↦ g.map (·.coeff γ.1)
+    let S := (Pi.basisFun O (Monomials _ d)).constr O fun γ ↦ g.map (·.coeff γ.val)
     have E (l : Dual ..) : S (l <| monomial · 1) = g.map l := ext fun m t ↦ by
       simp [Matrix.sum_apply, S, mul_comm,
         ← congr(l $(sum_monomials_eq_of_isHomogeneous (by simpa [weight_eq_sum] using H m t · 1)))]
     have hv b : _ = kroneckerPi fun _ ↦ (Y.map (eval b)).map ι :=
       (E (aeval (ι ∘ b)).toLinearMap).trans (ext (by simp [g, kroneckerPi]))
-    have L (a : levi W τ) : Y.map (eval (vec a.1)) = a.1 :=
-      ext (by simp_all [Y, apply_ite, a.2 _])
+    have L (a : levi W τ) : Y.map (eval (vec a.val)) = a.val :=
+      ext (by simp_all [Y, apply_ite, a.property _])
     choose ev he using (mem_range.2 ⟨_, L · ▸ hv _⟩)
     have sp p (hp' : ∀ {c} a, S c = S (ev a) → c ∈ p) := eq_top_of_eval_monomial ι d (Y.det_apply' ▸
       IsHomogeneous.sum _ _ _ fun _ _ ↦ .C_mul
         (.prod _ _ 1 (by solve_by_elim [isHomogeneous_C_mul_X]))
       _) (by simp; lia) (by simpa using L 1 ▸ isUnits_det_units 1) (by simpa using! fun b h ↦ (hp' _
       ((hv b).trans (he ⟨.mk'' _ h, by clear * -; simp_all [Y, levi]⟩).symm)))
-    let N := ⨆ t, (toLin'.1.flip (Pi.single t (ite (P (∑ l, x (t l))) 1 0)) ∘ₗ S).range
+    let N := ⨆ t, (toLin'.toLinearMap.flip (Pi.single t (ite (P (∑ l, x (t l))) 1 0)) ∘ₗ S).range
     obtain ⟨m, _, q, hq, hq'⟩ := iSup_le_iff.1 (le_refl N),
       @free_of_flat_of_isLocalRing O N _ _ _ _ _ (Flat.flat_iff_torsion_eq_bot_of_isBezout.2
         (isTorsionFree_iff_torsion_eq_bot.1 inferInstance)),
       exists_invariant_diagonal_form (Fin k × Fin k) pp hp f
-    let K := pi fun γ : Monomials _ d ↦ (lcoeff O γ.1).smulRight (q γ.1)
+    let K := pi fun γ : Monomials _ d ↦ (lcoeff O γ.val).smulRight (q γ.val)
     have hK α : S (K (monomial α 1)) = _ :=
       congr(S $(by simp [K]; lia)).trans (E (q α • lcoeff O α))
     have adj (a : levi W τ) :
-        S ∘ₗ K ∘ₗ (conjSubst ι a.1).toLinearMap =
+        S ∘ₗ K ∘ₗ (conjSubst ι a.val).toLinearMap =
           mulLeftRight O (S (ev a), S (ev a⁻¹)) ∘ₗ S ∘ₗ K := by
       apply linearMap_ext
       intro α
@@ -207,12 +208,12 @@ lemma ClassMean.exists_mean {p : ℕ} (pp : p.Prime) (hp : ¬IsUnit (p : O)) f (
       congr!
       simp only [kroneckerPi, MonoidWithZeroHom.map_ite_one_zero, map_apply, of_apply,
         map_mul, map_X, linSubst, transpose_apply, kroneckerMap_apply, ← C_mul',
-        Fintype.sum_prod_type, aeval_eq_bind₁, Matrix.mul_apply, ← mul_assoc, mul_ite, mul_one,
-        mul_zero, univ.sum_mul, ← ext_iff, map_prod, bind₁_X_right, Finset.mul_sum, Y]
+        Fintype.sum_prod_type, Matrix.mul_apply, ← mul_assoc, mul_ite, mul_one,
+        mul_zero, univ.sum_mul, ← ext_iff, map_prod, aeval_X, Finset.mul_sum, Y]
       congr! 3
-      grind [a.2 _, inv_mem a.2 _]
+      grind [a.property _, inv_mem a.property _]
     let ρ : _ →ₗ[O] End O N := ⟨⟨(S · |>.toLin'.restrict (id ((sp ((N.compatibleMaps N).comap
-      (toLin'.1 ∘ₗ S)) fun a _ ↦ iSup_le fun v ↦ range_le_iff_comap.2 (sp _ fun b _ ↦
+      (toLin'.toLinearMap ∘ₗ S)) fun a _ ↦ iSup_le fun v ↦ range_le_iff_comap.2 (sp _ fun b _ ↦
       m v ⟨ev (a * b), by simp [*]⟩)).ge ⟨⟩))), by simp⟩, by simp⟩
     have ρValue (c : Monomials (Fin k × Fin k) d → O) (y : N) :
         (ρ c y).val = S c *ᵥ y.val := rfl
@@ -267,12 +268,12 @@ lemma ClassMean.exists_mean {p : ℕ} (pp : p.Prime) (hp : ¬IsUnit (p : O)) f (
         rw [← Matrix.mulVec_single_one]
         exact columns j
       have mapsTo (v : (Fin (d : ℕ) → Fin k) → O) : toLin' A v ∈ N :=
-        ((range_toLin' A).trans_le (span_le.2 columnRange)) ⟨v, rfl⟩
+        ((range_mulVecLin A).trans_le (span_le.2 columnRange)) ⟨v, rfl⟩
       let restricted := codRestrict N (toLin' A) mapsTo
       have traceRestriction : trace O N (ρ (K (monomial α 1))) = trace O _ (toLin' A) :=
         trace_comp_comm' N.subtype restricted
       have traceFull : trace O _ (toLin' A) = Matrix.trace (g.map (q α • lcoeff O α)) := by
-        rw [Matrix.trace_toLin'_eq]
+        rw [toLin'_apply', Matrix.trace_mulVecLin_eq]
         exact congrArg Matrix.trace (hK α)
       change κ (monomial α 1) + trace O N (ρ (K (monomial α 1))) = _
       rw [u α h, traceRestriction, traceFull, traceEntries α,
@@ -333,7 +334,7 @@ lemma ClassMean.exists_mean {p : ℕ} (pp : p.Prime) (hp : ¬IsUnit (p : O)) f (
               simp [basisVector, selected, coeffZero]
             · simp [basisVector, selected]
           simp only [form, LinearMap.comp_apply, columnMap_apply, columnZero, map_zero]
-        refine ⟨columnFor c, subset_span ⟨_, a⁻¹.2, form, formZero, ?_⟩, rfl⟩
+        refine ⟨columnFor c, subset_span ⟨_, a⁻¹.property, form, formZero, ?_⟩, rfl⟩
         apply LinearMap.ext
         intro f
         simp only [coordinate, form, LinearMap.comp_apply, LinearMap.compr₂_apply,
@@ -343,7 +344,7 @@ lemma ClassMean.exists_mean {p : ℕ} (pp : p.Prime) (hp : ¬IsUnit (p : O)) f (
         simp only [columnMap_apply, ρValue, columnValue]
         simpa only [equals, Matrix.mulVec_mulVec] using
           congrArg (fun M ↦ M *ᵥ basisVector) (adjoint f)
-      exact (mem_map.1 (rangeTarget (b j).2)).elim fun y ⟨hy, equal⟩ ↦
+      exact (mem_map.1 (rangeTarget (b j).property)).elim fun y ⟨hy, equal⟩ ↦
         (Subtype.ext equal : y = b j) ▸ hy
     have traceSum : trace O N ∘ₗ ρ ∘ₗ K = ∑ j, coordinate j (b j) := by
       exact trace_comp_eq_sum_coords b (ρ ∘ₗ K)

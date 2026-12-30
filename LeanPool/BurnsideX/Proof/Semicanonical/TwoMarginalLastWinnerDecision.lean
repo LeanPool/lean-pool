@@ -18,7 +18,10 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
-theorem rank_last_prefix_winner_choice_eq_before_two_marginal_neighbors (m n : ℕ) (hm : 2 ≤ m)
+section
+
+variable
+    (m n : ℕ) (hm : 2 ≤ m)
     (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ) (hr : 2 ≤ r)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
@@ -91,7 +94,18 @@ theorem rank_last_prefix_winner_choice_eq_before_two_marginal_neighbors (m n : �
     (hMarginal : ∃ l q, cost ⟨K, hGhost⟩ l false q < 78)
     (hOtherGhost : K < M)
     (hOtherMarginal : ∃ l q, otherCost ⟨K, hOtherGhost⟩ l false q < 78)
-    (j : Fin K) (hLast : j.val + 1 = K) : choice j.val = otherChoice j.val := by
+    (j : Fin K) (hLast : j.val + 1 = K)
+
+include m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice otherChoice hRun
+    hOtherRun hKN hKM hCube hGhost hMarginal hOtherGhost hOtherMarginal j hLast in
+theorem rank_last_prefix_winner_choice_eq_before_two_marginal_neighbors :
+    choice j.val = otherChoice j.val := by
   classical
   let oldJ := Fin.castLE hKN j
   let newJ := Fin.castLE hKM j
@@ -249,5 +263,7 @@ theorem rank_last_prefix_winner_choice_eq_before_two_marginal_neighbors (m n : �
     remF capF rightF midF pF d₁F d₂F d₃F eF tailF hF hremF hcapF hbodyF hlongF
     remG capG rightG midG pG d₁G d₂G d₃G eG tailG hG hremG hcapG hbodyG hlongG
     hBaselineDisplacement hTie
+
+end
 
 end BurnsideX.Proof

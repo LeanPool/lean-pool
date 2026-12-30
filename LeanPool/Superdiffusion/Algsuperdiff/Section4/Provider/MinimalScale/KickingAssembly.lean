@@ -135,7 +135,7 @@ theorem exists_cesaro_dThree_bound (M : ABKModel d) (s : {s : ℝ // 0 < s})
           (2 * stepThreeFlucConst d *
               ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma) *
             ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2)) := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hs1 : (s : ℝ) ≤ 1 := by linarith only [hs2]
   have halpha : (0 : ℝ) < (s : ℝ) / 4 := by linarith only [hs0]
   have hmn0 : (0 : ℝ) < ((m - n : ℤ) : ℝ) := by
@@ -201,26 +201,16 @@ Xdet Xfluc` split (the reading the proved apparatus consumes).
 
 `s^{−7/2} = ((√s)⁷)⁻¹` and `s^{−9/2} = ((√s)⁹)⁻¹`, so no `rpow` appears in
 either envelope. -/
-theorem exists_goodScaleKicking (d : ℕ) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ M : ABKModel d, M.gamma ≤ C⁻¹ ^ 10 * Disorder.cstar M ^ 10 →
-        ∀ s : {s : ℝ // 0 < s}, 8 * M.gamma ≤ (s : ℝ) → (s : ℝ) ≤ 1 / 4 →
-          ∀ n m : ℤ, n < m →
-            ∃ Xdet Xfluc : Cutoff.CutoffSample d → ℝ,
-              (∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
-                  (((m - n).toNat : ℝ≥0∞) + 1)⁻¹ *
-                      ∑ k ∈ Finset.Icc n m,
-                        Set.indicator (goodEventBase M (cgEllipLowerConstant d) k s 1)
-                          (fun omega' => fluxCorrectedErrorObservableSup M k s omega')
-                          omega ≤
-                    ENNReal.ofReal (Xdet omega + Xfluc omega)) ∧
-              (∀ omega, Xdet omega ≤
-                C * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹ *
-                  Real.sqrt M.gamma)) ∧
-              IsBigO (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2) Xfluc
-                (C * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ *
-                    Real.sqrt M.gamma) *
-                  ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2)) := by
+theorem exists_goodScaleKicking (d : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ M : ABKModel d, M.gamma ≤ C⁻¹ ^ 10 *
+    Disorder.cstar M ^ 10 → ∀ s : {s : ℝ // 0 < s}, 8 * M.gamma ≤ (s : ℝ) → (s : ℝ) ≤ 1 / 4 → ∀ n
+    m : ℤ, n < m → ∃ Xdet Xfluc : Cutoff.CutoffSample d → ℝ, (∀ᵐ omega ∂(Cutoff.cutoffSampleLaw
+    M).toMeasure, (((m - n).toNat : ℝ≥0∞) + 1)⁻¹ * ∑ k ∈ Finset.Icc n m, Set.indicator
+    (goodEventBase M (cgEllipLowerConstant d) k s 1) (fun omega' =>
+    fluxCorrectedErrorObservableSup M k s omega') omega ≤ ENNReal.ofReal (Xdet omega + Xfluc
+    omega)) ∧ (∀ omega, Xdet omega ≤ C * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹
+    * Real.sqrt M.gamma)) ∧ IsBigO (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2) Xfluc (C *
+    ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma) * ((m - n : ℤ)
+    : ℝ) ^ (-(1 : ℝ) / 2)) := by
   obtain ⟨CD, hCD, hdec⟩ := exists_dDecomposition_absorbed d
   obtain ⟨C1, hC1, hd1⟩ := exists_stepOne_d1_bound d
   have hs2d : (0 : ℝ) ≤ stepTwoDetConst := stepTwoDetConst_nonneg
@@ -242,7 +232,7 @@ theorem exists_goodScaleKicking (d : ℕ) :
   have hnm' : n ≤ m := hnm.le
   have hgam0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcs0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hs1 : (s : ℝ) ≤ 1 := by linarith only [hs4]
   have hs12 : (s : ℝ) ≤ 1 / 2 := by linarith only [hs4]
   have halpha : (0 : ℝ) < (s : ℝ) / 4 := by linarith only [hs0]
@@ -276,12 +266,10 @@ theorem exists_goodScaleKicking (d : ℕ) :
     linarith only [hCD, h1, h2]
   have hregD : M.gamma ≤ CD⁻¹ ^ 10 * Disorder.cstar M ^ 10 := by
     refine hreg.trans (mul_le_mul_of_nonneg_right ?_ (pow_nonneg hcs0.le 10))
-    exact pow_le_pow_left₀ (inv_nonneg.2 (lt_of_lt_of_le hCD hCDle).le)
-      (inv_anti₀ hCD hCDle) 10
+    exact pow_le_pow_left₀ (inv_nonneg.2 (lt_of_lt_of_le hCD hCDle).le) (inv_anti₀ hCD hCDle) 10
   have hreg1 : M.gamma ≤ C1⁻¹ ^ 10 * Disorder.cstar M ^ 10 := by
     refine hreg.trans (mul_le_mul_of_nonneg_right ?_ (pow_nonneg hcs0.le 10))
-    exact pow_le_pow_left₀ (inv_nonneg.2 (lt_of_lt_of_le hC1 hC1le).le)
-      (inv_anti₀ hC1 hC1le) 10
+    exact pow_le_pow_left₀ (inv_nonneg.2 (lt_of_lt_of_le hC1 hC1le).le) (inv_anti₀ hC1 hC1le) 10
   -- the three endpoints
   obtain ⟨X1det, X1fluc, hdom1, hdet1, hfluc1⟩ :=
     hd1 M hreg1 s hs8 hs4 (cgEllipLowerConstant d) n m hnm'
@@ -294,8 +282,7 @@ theorem exists_goodScaleKicking (d : ℕ) :
     have hdecall : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure, ∀ k : ℤ,
         Set.indicator (goodEventBase M (cgEllipLowerConstant d) k s 1)
             (fun omega' => fluxCorrectedErrorObservableSup M k s omega') omega ≤
-          ENNReal.ofReal CD *
-            (dOne M (cgEllipLowerConstant d) s k omega + dTwo M s k omega +
+          ENNReal.ofReal CD * (dOne M (cgEllipLowerConstant d) s k omega + dTwo M s k omega +
               dThree M s k omega +
               ENNReal.ofReal ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹ *
                 Real.sqrt M.gamma)) :=
@@ -357,8 +344,7 @@ theorem exists_goodScaleKicking (d : ℕ) :
         ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2) := by
       refine mul_nonneg (mul_nonneg ?_ hE9) hNm0
       linarith only [hs3f]
-    have hrpow : ((m - n + 1 : ℤ) : ℝ) ^ (-(1 : ℝ) / 2) ≤
-        ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2) := by
+    have hrpow : ((m - n + 1 : ℤ) : ℝ) ^ (-(1 : ℝ) / 2) ≤ ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2) := by
       refine rpow_neg_half_le_rpow_neg_half hmn0 ?_
       have h : (m - n : ℤ) ≤ m - n + 1 := by omega
       exact_mod_cast h
@@ -368,8 +354,7 @@ theorem exists_goodScaleKicking (d : ℕ) :
       refine hfluc1.mono_scale ?_
       have hbase : C1 * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹ *
           Real.sqrt M.gamma) ≤
-          C1 * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ *
-            Real.sqrt M.gamma) :=
+          C1 * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma) :=
         mul_le_mul_of_nonneg_left (envSeven_le_envNine M s hs1) hC1.le
       have hmn10 : (0 : ℝ) ≤ ((m - n + 1 : ℤ) : ℝ) := by
         have h : (0 : ℤ) ≤ m - n + 1 := by omega
@@ -381,15 +366,11 @@ theorem exists_goodScaleKicking (d : ℕ) :
     have hmul := IsBigO.const_mul (c := CD) hCD.le hsum
     refine hmul.mono_scale ?_
     -- the triangle constant and the coefficient bookkeeping
-    set S : ℝ := C1 *
-        ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma) *
-        ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2) +
-      2 * stepTwoConst *
-        ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma) *
-        ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2) +
-      2 * stepThreeFlucConst d *
-        ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma) *
-        ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2) with hSdef
+    set S : ℝ := C1 * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt
+      M.gamma) * ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2) + 2 * stepTwoConst * ((Disorder.cstar M)⁻¹ *
+      ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma) * ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2)
+      + 2 * stepThreeFlucConst d * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ *
+      Real.sqrt M.gamma) * ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2) with hSdef
     have hS0 : (0 : ℝ) ≤ S := by
       rw [hSdef]
       linarith only [ha1, ha2, ha3]

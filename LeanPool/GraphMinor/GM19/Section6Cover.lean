@@ -75,11 +75,12 @@ theorem exists_first_edge (Γ : Painting S) {Θ L : Set S} (hΘ : Θ ∈ cuffs S
   have h10 : (1 : 𝕀) ≠ 0 := one_ne_zero
   have hone : (1 : 𝕀) ∈ φ ⁻¹' Γ.V \ {0} := ⟨show φ 1 ∈ Γ.V by rw [h1]; exact hw, h10⟩
   obtain ⟨t₀, ht₀, hmin⟩ := Set.exists_min_image _ id hT ⟨1, hone⟩
-  have hpos : (0 : ℝ) < t₀ := lt_of_le_of_ne t₀.2.1 fun h => ht₀.2 (Subtype.ext h.symm)
+  have hpos : (0 : ℝ) < t₀ := lt_of_le_of_ne t₀.property.1 fun h => ht₀.2 (Subtype.ext h.symm)
   let ψ : ℝ → S := fun x => φ (projIcc 0 1 zero_le_one x)
   have hψ : Continuous ψ := hφ.continuous.comp continuous_projIcc
-  have hval : ∀ {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) t₀), ψ x = φ ⟨x, hx.1.le, hx.2.le.trans t₀.2.2⟩ :=
-    fun {x} hx => congrArg φ (projIcc_of_mem _ ⟨hx.1.le, hx.2.le.trans t₀.2.2⟩)
+  have hval : ∀ {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) t₀), ψ x = φ ⟨x, hx.1.le,
+      hx.2.le.trans t₀.property.2⟩ :=
+    fun {x} hx => congrArg φ (projIcc_of_mem _ ⟨hx.1.le, hx.2.le.trans t₀.property.2⟩)
   have hpc : IsPathConnected (ψ '' Ioo (0 : ℝ) t₀) :=
     ((convex_Ioo _ _).isPathConnected (nonempty_Ioo.mpr hpos)).image hψ
   have hinΘ : ψ '' Ioo (0 : ℝ) t₀ ⊆ Θ := by
@@ -89,7 +90,7 @@ theorem exists_first_edge (Γ : Painting S) {Θ L : Set S} (hΘ : Θ ∈ cuffs S
     rintro _ ⟨x, hx, rfl⟩
     refine ⟨Γ.bd_subset (cuff_sub_bd hΘ (hinΘ ⟨x, hx, rfl⟩)), fun hV => ?_⟩
     rw [hval hx] at hV
-    have hmem : (⟨x, hx.1.le, hx.2.le.trans t₀.2.2⟩ : 𝕀) ∈ φ ⁻¹' Γ.V \ {0} :=
+    have hmem : (⟨x, hx.1.le, hx.2.le.trans t₀.property.2⟩ : 𝕀) ∈ φ ⁻¹' Γ.V \ {0} :=
       ⟨hV, fun h => hx.1.ne' (congrArg Subtype.val h)⟩
     exact absurd (hmin _ hmem) (not_le.mpr hx.2)
   obtain ⟨e, he, hsupe⟩ := exists_arcComp_superset hpc hsub

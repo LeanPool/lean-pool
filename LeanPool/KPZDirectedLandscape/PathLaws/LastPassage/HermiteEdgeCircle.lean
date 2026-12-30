@@ -244,7 +244,7 @@ theorem hermiteCirclePhase_integrand (n : ℕ) (x r θ : ℝ) (hr : r ≠ 0) :
     ring
   have hp : Complex.exp (((n : ℂ) * (θ : ℂ)) * Complex.I) =
       Complex.exp ((θ : ℂ) * Complex.I) ^ n := by
-    rw [mul_assoc, Complex.exp_nat_mul]
+    rw [mul_assoc, Complex.exp_natCast_mul]
   have hr' : (r : ℂ) ≠ 0 := by exact_mod_cast hr
   have hz : Complex.exp ((θ : ℂ) * Complex.I) ≠ 0 := Complex.exp_ne_zero _
   -- Cancel the radius and angular factors in the Cauchy denominator.

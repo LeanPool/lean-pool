@@ -99,7 +99,7 @@ theorem inv_one_add_delta_pow_le_exp_neg_half_mul
     ((1 + delta)⁻¹) ^ k ≤ Real.exp (-((1 / 2 : ℝ) * delta)) ^ k :=
       pow_le_pow_left₀ (by positivity : 0 ≤ (1 + delta)⁻¹) hbase k
     _ = Real.exp (-((1 / 2 : ℝ) * delta * (k : ℝ))) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
 

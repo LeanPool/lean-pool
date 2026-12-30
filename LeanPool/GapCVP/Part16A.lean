@@ -114,10 +114,8 @@ private theorem paperVariableArityPhysicalExplicitGridOrder_value_eq_evaluation
         (Fin.cast
           (physicalInterpolationExplicitGridCardinality_eq
             formula) index) := by
-  simp only [sourceFormulaExplicitGridOrder, sourceFormulaGridOrder,
-    Equiv.trans_apply, finCongr_apply]
-  rw [sourceFormulaGridWordOrder_apply_val]
-  congr 1
+  exact sourceFormulaGridWordOrder_apply_val _ _
+    (Fin.cast (physicalInterpolationExplicitGridCardinality_eq formula) index)
 
 private theorem paperVariableArityPhysicalOrdinarySourceRowMoment_eq_family
     (formula : ThreeCNF)
@@ -610,10 +608,10 @@ private theorem physicalSourceColumnExplicitGridPosition_val
         physGridCard formula := by
   have genuine := sourceCoordinateGridWordRank
     (encodeThreeCNF formula).length formula column
-  simpa only [sourceFormulaExplicitGridOrder, Equiv.symm_trans, finCongr_symm, Equiv.trans_apply,
-      finCongr_apply, Fin.val_cast, physicalFormulaFieldCardinality_eq_card,
-          physicalFormulaGridCardinality_eq_card] using
-      genuine
+  change ((GapCVP.BinarySourceCoordinateOrder.sourceFormulaGridOrder
+    (encodeThreeCNF formula).length (srcFormula formula)).symm _).val = _
+  simpa only [physicalFormulaFieldCardinality_eq_card,
+    physicalFormulaGridCardinality_eq_card] using genuine
 
 end PhysicalShiftedSourceColumnGridProjection
 

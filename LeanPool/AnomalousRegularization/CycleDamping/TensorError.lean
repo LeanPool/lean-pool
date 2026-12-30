@@ -137,7 +137,7 @@ theorem half_power_eq_exp (n : ℕ) :
   have he : Real.exp (-Real.log 2) = (1 / 2 : ℝ) := by
     rw [Real.exp_neg, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
     norm_num
-  rw [mul_comm (-Real.log 2), Real.exp_nat_mul, he, ENNReal.ofReal_pow (by norm_num),
+  rw [mul_comm (-Real.log 2), Real.exp_natCast_mul, he, ENNReal.ofReal_pow (by norm_num),
     ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 2)]
   norm_num
 
@@ -494,8 +494,8 @@ theorem shear_square_amplitude {α q : ℝ} {Λ m : ℕ} {ν : ℝ}
 theorem cell_shear_covariance {α q : ℝ} {Λ m : ℕ} {ν : ℝ}
     (hΛ : 1 ≤ Λ) (hν : 0 < ν) (k : {k : ℤ // Odd k}) (y₀ : Vec 2) (i j : Fin 2) :
     (∫ z in unitCube,
-      ocShearVel α q Λ m k.1 (y₀ + ocEpsilon q Λ m • z) i *
-        ocShearVel α q Λ m k.1 (y₀ + ocEpsilon q Λ m • z) j) =
+      ocShearVel α q Λ m k.val (y₀ + ocEpsilon q Λ m • z) i *
+        ocShearVel α q Λ m k.val (y₀ + ocEpsilon q Λ m • z) j) =
       (ocMu q Λ m ν * ocHStar α q Λ m ν) * ocPi k i j := by
   have he := AVRegularity.Construction.Stream.ocEpsilon_pos (q := q) (n := m) hΛ
   have hphase (z : Vec 2) (a : Fin 2) :
@@ -514,11 +514,11 @@ theorem cell_shear_covariance {α q : ℝ} {Λ m : ℕ} {ν : ℝ}
     rw [integral_const_mul, cell_cosine_sq_mean]
     convert shear_square_amplitude (α := α) (q := q) (m := m) hΛ hν using 1
     ring
-  rcases CycleReference.odd_int_mod_four k.2 with h1 | h3
+  rcases CycleReference.odd_int_mod_four k.property with h1 | h3
   · fin_cases i <;> fin_cases j <;>
       norm_num [CycleReference.ocShearVel_horizontal h1, ocPi, h1]
     simpa only [← pow_two, mul_one, Pi.add_apply, Pi.smul_apply, smul_eq_mul] using hmean 0
-  · have h1 : ¬ k.1 % 4 = 1 := by omega
+  · have h1 : ¬ k.val % 4 = 1 := by omega
     fin_cases i <;> fin_cases j <;>
       norm_num [CycleReference.ocShearVel_vertical h3, ocPi, h1]
     simpa only [neg_mul_neg, ← pow_two, mul_one, Pi.add_apply, Pi.smul_apply, smul_eq_mul] using
@@ -1025,31 +1025,31 @@ theorem reference_term_time_bounds {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
 theorem reference_term_unique {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) (y : Vec 2)
     (k j : {k : ℤ // Odd k})
-    (hk : ocCutoff α q Λ m k.1 t • ocPulseCorrector α q Λ ζ m ν k.1 t y ≠ 0)
-    (hj : ocCutoff α q Λ m j.1 t • ocPulseCorrector α q Λ ζ m ν j.1 t y ≠ 0) :
+    (hk : ocCutoff α q Λ m k.val t • ocPulseCorrector α q Λ ζ m ν k.val t y ≠ 0)
+    (hj : ocCutoff α q Λ m j.val t • ocPulseCorrector α q Λ ζ m ν j.val t y ≠ 0) :
     k = j := by
-  have hkt := reference_term_time_bounds hΛ hζ ν k.1 t y hk
-  have hjt := reference_term_time_bounds hΛ hζ ν j.1 t y hj
+  have hkt := reference_term_time_bounds hΛ hζ ν k.val t y hk
+  have hjt := reference_term_time_bounds hΛ hζ ν j.val t y hj
   have hτ := AVRegularity.Construction.Stream.ocTau_pos (α := α) (q := q) (m := m) hΛ
-  have hkj : (k.1 : ℝ) < (j.1 : ℝ) + 2 := by
+  have hkj : (k.val : ℝ) < (j.val : ℝ) + 2 := by
     apply (mul_lt_mul_iff_of_pos_right hτ).mp
     linarith
-  have hjk : (j.1 : ℝ) < (k.1 : ℝ) + 2 := by
+  have hjk : (j.val : ℝ) < (k.val : ℝ) + 2 := by
     apply (mul_lt_mul_iff_of_pos_right hτ).mp
     linarith
-  have hki : k.1 < j.1 + 2 := by exact_mod_cast hkj
-  have hji : j.1 < k.1 + 2 := by exact_mod_cast hjk
-  rcases k.2 with ⟨a, ha⟩
-  rcases j.2 with ⟨b, hb⟩
+  have hki : k.val < j.val + 2 := by exact_mod_cast hkj
+  have hji : j.val < k.val + 2 := by exact_mod_cast hjk
+  rcases k.property with ⟨a, ha⟩
+  rcases j.property with ⟨b, hb⟩
   apply Subtype.ext
   omega
 
 theorem reference_corrector_single {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) (y : Vec 2)
     (k : {k : ℤ // Odd k})
-    (hk : ocCutoff α q Λ m k.1 t • ocPulseCorrector α q Λ ζ m ν k.1 t y ≠ 0) :
+    (hk : ocCutoff α q Λ m k.val t • ocPulseCorrector α q Λ ζ m ν k.val t y ≠ 0) :
     ocRefCorrector α q Λ ζ m ν t y =
-      ocCutoff α q Λ m k.1 t • ocPulseCorrector α q Λ ζ m ν k.1 t y := by
+      ocCutoff α q Λ m k.val t • ocPulseCorrector α q Λ ζ m ν k.val t y := by
   unfold ocRefCorrector
   apply tsum_eq_single k
   intro j hj

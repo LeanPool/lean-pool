@@ -88,7 +88,7 @@ private theorem scLargeUpper_chord_indep {F : Measure ℝ≥0} [IsProbabilityMea
 
 private theorem scLargeUpper_chord_cover (F : Measure ℝ≥0) (α a c : ℝ) (μ : PtNorm 1)
     (n k : ℕ) (y : ℤ) (hk : k ≠ 0) (hnk : 4 ≤ (n : ℝ) / k) (ht : |(y : ℝ) / n| ≤ 2)
-    {Q : ℝ} (hQ₀ : 0 < Q) (hR : (k : ℝ) * (3 * μ.1 (pt2 0 1)) ≤ Q / 8) :
+    {Q : ℝ} (hQ₀ : 0 < Q) (hR : (k : ℝ) * (3 * μ.val (pt2 0 1)) ≤ Q / 8) :
     let t := (y : ℝ) / n
     let p := scLargeUpperVertex n k y
     let centre (i : Fin k) := (scLargeUpperLength n k i : ℝ) *
@@ -98,7 +98,7 @@ private theorem scLargeUpper_chord_cover (F : Measure ℝ≥0) (α a c : ℝ) (�
     {ω | Q / 4 < (passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ t} ⊆
       {ω | (1 : ℝ) / 8 < ∑ i, max 0 (E i ω)} := by
   intro t p centre U E
-  let R : ℝ := (k : ℝ) * (3 * μ.1 (pt2 0 1))
+  let R : ℝ := (k : ℝ) * (3 * μ.val (pt2 0 1))
   let d : ℝ := 1 / 8
   intro ω hω
   have hp := scLargeUpper_passage_le_sum p ω k
@@ -171,7 +171,7 @@ theorem sc_large_upper_of_atom_lt_half
   let X₀ := max Xg (2 * (1 + D) / (b * M δ))
   let ε₀ := κ / (2 * k * b * ((k : ℝ) ^ ρ * d))
   have hε₀ : 0 < ε₀ := by dsimp [ε₀]; positivity
-  let R : ℝ := (k : ℝ) * (3 * μ.1 (pt2 0 1))
+  let R : ℝ := (k : ℝ) * (3 * μ.val (pt2 0 1))
   have he : ∀ᶠ n : ℕ in atTop, 8 * R / q ≤ (n : ℝ) ^ ρ :=
     ((tendsto_rpow_atTop hρ).comp tendsto_natCast_atTop_atTop).eventually_ge_atTop _
   obtain ⟨N, hN⟩ := eventually_atTop.mp he

@@ -64,13 +64,13 @@ theorem infra_11_10_tb_common (K : AbstractElementaryClass.{u})
     fun s hs => Cardinal.le_def _ _ |>.mp (((mk_subtype_le _).trans hι.le).trans (hgr s hs).ge)
   let e : ∀ s (hs : s ∈ L), {i // lab i = s} ↪ g.complementaryPiece s hs := fun s hs =>
     (he s hs).some
-  let mU : ∀ i, ((Gb.G U).vertex (lab i)).carrier := fun i => (e (lab i) (hlab i) ⟨i, rfl⟩).1
+  let mU : ∀ i, ((Gb.G U).vertex (lab i)).carrier := fun i => (e (lab i) (hlab i) ⟨i, rfl⟩).val
   refine ⟨U, g, hgp, hgr.rootRich, mU,
     ⟨fun s hs => g.complementaryPiece s hs, fun s hs => Set.disjoint_sdiff_right,
       fun s hs => Set.union_sdiff_cancel (g.extends_piece s hs),
-      fun i => (e (lab i) (hlab i) ⟨i, rfl⟩).2⟩, ?_⟩
-  let ψ : (Σ s : {s // s ∈ L}, {i // lab i = s.1}) → Σ t, ((Gb.G U).vertex t).carrier :=
-    fun p => ⟨p.1.1, (e p.1.1 p.1.2 p.2).1⟩
+      fun i => (e (lab i) (hlab i) ⟨i, rfl⟩).property⟩, ?_⟩
+  let ψ : (Σ s : {s // s ∈ L}, {i // lab i = s.val}) → Σ t, ((Gb.G U).vertex t).carrier :=
+    fun p => ⟨p.1.val, (e p.1.val p.1.property p.2).val⟩
   have hψ : Function.Injective ψ := by
     rintro ⟨⟨s, hs⟩, a⟩ ⟨⟨s', hs'⟩, a'⟩ h
     obtain ⟨rfl, h2⟩ := Sigma.mk.inj_iff.mp h
@@ -79,7 +79,7 @@ theorem infra_11_10_tb_common (K : AbstractElementaryClass.{u})
     rfl
   intro i j hij
   have := hψ (a₁ := ⟨⟨lab i, hlab i⟩, ⟨i, rfl⟩⟩) (a₂ := ⟨⟨lab j, hlab j⟩, ⟨j, rfl⟩⟩) hij
-  exact congrArg (fun p => p.2.1) this
+  exact congrArg (fun p => p.2.val) this
 
 end
 end AEC

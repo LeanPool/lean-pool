@@ -119,7 +119,7 @@ theorem localizedTwoBlockSpecialization_eq_zero_iff_exists_parameter_mul
       ∃ y : LocalizedTwoBlockRing D S q,
         (localizedTwoBlockIdeal D S q).ringCon.mk'
             (OreLocalization.numeratorRingHom (MulOpposite.op D.c)) * y = z := by
-  induction z using Quotient.inductionOn' with
+  induction z using Quotient.inductionOn with
   | _ x =>
     constructor
     · intro hx

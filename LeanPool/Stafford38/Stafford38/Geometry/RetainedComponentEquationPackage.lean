@@ -51,13 +51,13 @@ theorem projectiveDehomogenize_map
     projectiveDehomogenize (n := m)
         (MvPolynomial.map coeff H) =
       MvPolynomial.map coeff (projectiveDehomogenize H) := by
-  change MvPolynomial.bind₁ (Fin.cases 1 fun j ↦ MvPolynomial.X j)
+  change MvPolynomial.aeval (Fin.cases 1 fun j ↦ MvPolynomial.X j)
       (MvPolynomial.map coeff H) =
     MvPolynomial.map coeff
-      (MvPolynomial.bind₁ (Fin.cases 1 fun j ↦ MvPolynomial.X j) H)
-  rw [MvPolynomial.map_bind₁]
+      (MvPolynomial.aeval (Fin.cases 1 fun j ↦ MvPolynomial.X j) H)
+  rw [MvPolynomial.map_aeval_eq_aeval_map_map]
   apply congrArg (fun g ↦
-    MvPolynomial.bind₁ g (MvPolynomial.map coeff H))
+    MvPolynomial.aeval g (MvPolynomial.map coeff H))
   funext a
   refine Fin.cases ?_ (fun j ↦ ?_) a <;> simp
 

@@ -99,7 +99,7 @@ theorem analyticIndexOfComponents_eq_analyticIndex [PreconnectedSpace M] :
         invFun := into
         left_inv x := Subtype.ext rfl
         right_inv _ := rfl }
-      contMDiff_toFun := contMDiff_subtype_val
+      contMDiff_toFun := contMDiff_subtypeVal
       contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U into).mp contMDiff_id }
     -- Its cotangent lift is the actual component inclusion, with identity native derivative.
     have hinv (x : M) : mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
@@ -108,7 +108,7 @@ theorem analyticIndexOfComponents_eq_analyticIndex [PreconnectedSpace M] :
       have h := mfderiv_comp (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
         (I' := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
         (I'' := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) x
-        ((contMDiff_subtype_val (U := U) (n := ∞)).mdifferentiable (by simp) (e.symm x))
+        ((contMDiff_subtypeVal (U := U) (n := ∞)).mdifferentiable (by simp) (e.symm x))
         (e.symm.contMDiff.mdifferentiable (by simp) x)
       change mfderiv _ _ (id : M → M) x = _ at h
       rw [mfderiv_id, mfderiv_openSubtypeVal] at h

@@ -94,10 +94,10 @@ solution on a finite interval. -/
     (ρ : CKN.Leray.RegMollifierProfile) (ε : ℝ) (hε : 0 < ε)
     (a : Vec3 → Vec3) (ha : IsInJ a) (T : ℝ) :
     C(CKN.Leray.RegularizedMildTimeInterval T, RealVectorL2) :=
-  ⟨fun t => CKN.Leray.regR12Curve ρ ε hε a ha t.1,
+  ⟨fun t => CKN.Leray.regR12Curve ρ ε hε a ha t.val,
     (CKN.Leray.regularizedGlobalMildCurve_continuous ρ ε hε _
       (CKN.Leray.regUniformMollifiedInitial_mildJData ρ ε hε ha)).comp
-        continuous_subtype_val⟩
+        continuous_subtypeVal⟩
 
 /-- The high-Bessel Fourier tensor frequency trajectory. -/
 @[expose] def lpsRegR12HighTensorFreq
@@ -152,7 +152,7 @@ theorem lps_regR12Pressure_fourier_high_ae
       CKN.Leray.regularisedBesselSobolevToL2CLM
         ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v t) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha t.1))
+          (CKN.Leray.regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Icc 0 T) :
     (Lp.fourierTransformₗᵢ L2Vec3 ℂ
       (CKN.Leray.pressureL2Operator (CKN.Leray.complexifyTensorL2

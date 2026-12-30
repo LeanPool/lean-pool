@@ -197,7 +197,7 @@ lemma lev_jordan : JordanBdry (Lev K Θ r) :=
   have hrc : (r : ℂ) ≠ 0 := by exact_mod_cast hr0.ne'
   have hn : ∀ u : sphere (0 : ℂ) 1, ‖(r : ℂ) * u‖ = r := fun u => by
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hr0.le,
-      mem_sphere_zero_iff_norm.1 u.2, mul_one]
+      mem_sphere_zero_iff_norm.1 u.property, mul_one]
   refine ⟨fun u => φ (r * u), ?_, fun u v h => ?_, ?_⟩
   · exact
       X.φ_diff.continuousOn.comp_continuous (by fun_prop) fun u =>

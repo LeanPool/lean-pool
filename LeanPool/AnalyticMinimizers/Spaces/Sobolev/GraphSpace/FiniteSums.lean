@@ -30,7 +30,7 @@ theorem sum_derivIndex_one {n : ℕ} {M : Type*} [AddCommMonoid M]
     (f : DerivIndex n 1 → M) :
     (∑ a, f a) = f (baseIndex n 1) + ∑ i : Fin n, f (singleDerivIndex n i) := by
   classical
-  change (∑ a : Σ m : Fin 2, Sym (Fin n) m.1, f a) = _
+  change (∑ a : Σ m : Fin 2, Sym (Fin n) m.val, f a) = _
   rw [Fintype.sum_sigma, Fin.sum_univ_two]
   congr 1
   · have hidx :
@@ -39,7 +39,7 @@ theorem sum_derivIndex_one {n : ℕ} {M : Type*} [AddCommMonoid M]
       apply Sigma.ext rfl
       apply heq_of_eq
       apply Sym.ext
-      exact Multiset.card_eq_zero.mp (default : Sym (Fin n) 0).2
+      exact Multiset.card_eq_zero.mp (default : Sym (Fin n) 0).property
     change (∑ q : Sym (Fin n) 0, f ⟨(0 : Fin 2), q⟩) = f (baseIndex n 1)
     rw [Fintype.sum_unique, hidx]
   · exact (Fintype.sum_equiv (Sym.oneEquiv : Fin n ≃ Sym (Fin n) 1)

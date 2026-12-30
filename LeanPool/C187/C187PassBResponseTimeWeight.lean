@@ -49,7 +49,7 @@ theorem weight_hasDerivAt_succ {ω : ℝ} (hω : ω ≠ 0) (a t : ℝ) (k : ℕ)
   convert h using 1
   · rfl
   · have hExp : Real.exp (-(a + 2 * ω) * t) = Real.exp (-a * t) * Real.exp (-ω * t) ^ 2 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       norm_cast
       ring

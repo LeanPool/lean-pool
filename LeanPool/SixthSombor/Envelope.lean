@@ -104,7 +104,7 @@ theorem envelope {V : Type} (s : Finset V) (c : V → ℕ) {n k b : ℕ}
       Best n k ∧ (∑ v ∈ s, c v) = s.card * k) := by
   by_cases he : s = ∅
   · simp [he, (best_pos hn hb).le, (best_pos hn hb).ne]
-  have hcard := card_pos.mpr (nonempty_iff_ne_empty.mpr he)
+  have hcard := card_pos.mpr (ne_empty_iff_nonempty.mp he)
   have hkn : k < n := by omega
   by_cases h₀ : k = 0
   · have hz : (∑ v ∈ s, c v) = 0 := by simpa [h₀] using hcut
@@ -145,7 +145,7 @@ theorem envelope {V : Type} (s : Finset V) (c : V → ℕ) {n k b : ℕ}
     linarith [mul_neg_of_pos_of_neg hdp (sub_neg.mpr hl)]
   · have ht : (s.card : ℝ) * (∑ v ∈ s, g D (c v)) < (s.card : ℝ) * candidate n b := by
       rw [mul_sum]
-      have h := sum_lt_sum_of_nonempty (nonempty_iff_ne_empty.mpr he)
+      have h := sum_lt_sum_of_nonempty (ne_empty_iff_nonempty.mp he)
         (fun v hv => low_step hn hb hk hkn (hd v hv) hstep)
       rw [sum_const, nsmul_eq_mul, ← hs] at h
       exact h

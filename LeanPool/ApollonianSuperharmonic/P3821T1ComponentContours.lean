@@ -66,23 +66,36 @@ private theorem loop_of_path :
     obtain ⟨n, hn⟩ := Circle.exp_eq_exp.mp hxy
     have hdiff : (x : ℝ) - (y : ℝ) = (n : ℝ) := by
       nlinarith [Real.pi_pos]
-    have hnlo : -1 ≤ n := by exact_mod_cast (by linarith [x.2.1, y.2.2] : (-1 : ℝ) ≤ n)
-    have hnhi : n ≤ 1 := by exact_mod_cast (by linarith [x.2.2, y.2.1] : (n : ℝ) ≤ 1)
+    have hnlo : -1 ≤ n := by
+      exact_mod_cast (by linarith [x.property.1, y.property.2] : (-1 : ℝ) ≤ n)
+    have hnhi : n ≤ 1 := by exact_mod_cast (by linarith [x.property.2, y.property.1] : (n : ℝ) ≤ 1)
     have hcases : n = -1 ∨ n = 0 ∨ n = 1 := by omega
     rcases hcases with rfl | rfl | rfl
-    · have hx : x = 0 := Subtype.ext (by change (x : ℝ) = 0; norm_num at hdiff; linarith [x.2.1,
-        y.2.2])
-      have hy : y = 1 := Subtype.ext (by change (y : ℝ) = 1; norm_num at hdiff; linarith [x.2.1,
-          y.2.2])
+    · have hx : x = 0 := Subtype.ext (by
+        change (x : ℝ) = 0
+        norm_num at hdiff
+        linarith [x.property.1,
+        y.property.2])
+      have hy : y = 1 := Subtype.ext (by
+        change (y : ℝ) = 1
+        norm_num at hdiff
+        linarith [x.property.1,
+          y.property.2])
       simpa [hx, hy] using hf
     · congr 1
       apply Subtype.ext
       norm_num at hdiff
       linarith
-    · have hx : x = 1 := Subtype.ext (by change (x : ℝ) = 1; norm_num at hdiff; linarith [x.2.2,
-        y.2.1])
-      have hy : y = 0 := Subtype.ext (by change (y : ℝ) = 0; norm_num at hdiff; linarith [x.2.2,
-          y.2.1])
+    · have hx : x = 1 := Subtype.ext (by
+        change (x : ℝ) = 1
+        norm_num at hdiff
+        linarith [x.property.2,
+        y.property.1])
+      have hy : y = 0 := Subtype.ext (by
+        change (y : ℝ) = 0
+        norm_num at hdiff
+        linarith [x.property.2,
+          y.property.1])
       simpa [hx, hy] using hf.symm
   let g : Circle → ℂ := fun z => f (Classical.choose (hsurj z))
   have hcomp : g ∘ e = f := by
@@ -308,32 +321,32 @@ private theorem cycles_of_perm :
   intro E typeclassInstance0 typeclassInstance1 σ hσ
   classical
   let J := {c : Equiv.Perm E // c ∈ σ.cycleFactorsFinset}
-  have hnon (c : J) : c.val.support.Nonempty :=
-    (Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.nonempty_support
+  have hnon (c : J) : c.val.supportFinset.Nonempty :=
+    (Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.nonempty_supportFinset
   let base (c : J) : E := Classical.choose (hnon c)
-  have hb (c : J) : base c ∈ c.val.support := Classical.choose_spec (hnon c)
+  have hb (c : J) : base c ∈ c.val.supportFinset := Classical.choose_spec (hnon c)
   let L (c : J) : List E := σ.toList (base c)
   have hcycle (c : J) : c.val = σ.cycleOf (base c) :=
     Equiv.Perm.cycle_is_cycleOf (hb c) c.property
-  have hL (c : J) : (L c).toFinset = c.val.support := by
+  have hL (c : J) : (L c).toFinset = c.val.supportFinset := by
     ext e
     simp only [L, List.mem_toFinset, Equiv.Perm.mem_toList_iff,
-      hcycle c, Equiv.Perm.mem_support_cycleOf_iff]
+      hcycle c, Equiv.Perm.mem_supportFinset_cycleOf_iff]
   have hprop (c : J) : (L c).Nodup ∧ L c ≠ [] ∧
       ∀ e (he : e ∈ L c), (L c).next e he = σ e := by
     refine ⟨σ.nodup_toList _, ?_, ?_⟩
     · exact fun hnil => (hσ (base c))
-        (Equiv.Perm.notMem_support.mp (σ.toList_eq_nil_iff.mp hnil))
+        (Equiv.Perm.notMem_supportFinset_iff.mp (σ.toList_eq_nil_iff.mp hnil))
     · exact fun e he => σ.next_toList_eq_apply (base c) e he
-  have hcover : σ.cycleFactorsFinset.biUnion Equiv.Perm.support = Finset.univ := by
+  have hcover : σ.cycleFactorsFinset.biUnion Equiv.Perm.supportFinset = Finset.univ := by
     ext e
     simp only [Finset.mem_biUnion, Finset.mem_univ, iff_true]
-    exact Equiv.Perm.mem_support_iff_mem_support_of_mem_cycleFactorsFinset.mp
-      (Equiv.Perm.mem_support.mpr (hσ e))
+    exact Equiv.Perm.mem_supportFinset_iff_mem_supportFinset_of_mem_cycleFactorsFinset.mp
+      (Equiv.Perm.mem_supportFinset_iff.mpr (hσ e))
   have hdisj : (σ.cycleFactorsFinset : Set (Equiv.Perm E)).PairwiseDisjoint
-      Equiv.Perm.support := by
+      Equiv.Perm.supportFinset := by
     intro c hc d hd hcd
-    exact (σ.cycleFactorsFinset_pairwise_disjoint hc hd hcd).disjoint_support
+    exact (σ.cycleFactorsFinset_pairwise_disjoint hc hd hcd).disjoint_supportFinset
   have hsum (f : E → ℝ) : ∑ c : J, ((L c).map f).sum = ∑ e, f e := by
     have hlist (l : List E) (hl : l.Nodup) : (l.map f).sum = ∑ e ∈ l.toFinset, f e := by
       induction l with
@@ -342,13 +355,13 @@ private theorem cycles_of_perm :
           simp only [List.nodup_cons] at hl
           simp [List.toFinset_cons, ih hl.2, hl.1]
     calc
-      ∑ c : J, ((L c).map f).sum = ∑ c : J, ∑ e ∈ c.val.support, f e := by
+      ∑ c : J, ((L c).map f).sum = ∑ c : J, ∑ e ∈ c.val.supportFinset, f e := by
         apply Finset.sum_congr rfl
         intro c _
         rw [hlist _ (hprop c).1, hL c]
-      _ = ∑ c ∈ σ.cycleFactorsFinset, ∑ e ∈ c.support, f e := by
+      _ = ∑ c ∈ σ.cycleFactorsFinset, ∑ e ∈ c.supportFinset, f e := by
         exact (Finset.sum_subtype σ.cycleFactorsFinset (fun _ => Iff.rfl)
-          (fun c => ∑ e ∈ c.support, f e)).symm
+          (fun c => ∑ e ∈ c.supportFinset, f e)).symm
       _ = ∑ e, f e := by rw [← Finset.sum_biUnion hdisj, hcover]
   let eqv : Fin (Fintype.card J) ≃ J := (Fintype.equivFin J).symm
   refine ⟨Fintype.card J, fun j => L (eqv j), fun j => hprop (eqv j), ?_⟩
@@ -656,7 +669,7 @@ private theorem edge_box :
       Zsqrtd.im_add, Zsqrtd.re_sub, Zsqrtd.im_sub, Zsqrtd.re_one, Zsqrtd.im_one,
       Int.cast_add, Int.cast_sub, Int.cast_one]
   all_goals repeat' apply And.intro
-  all_goals nlinarith [t.2.1, t.2.2]
+  all_goals nlinarith [t.property.1, t.property.2]
 
 private theorem shift_exists :
     ∀ (a : ℝ), ∀ (b : ℝ), ∃ (s : ℝ), (0 : ℝ) < s ∧ s < (1 : ℝ) ∧ (∀ (n : ℤ), a - s ≠ (↑n : ℝ)) ∧
@@ -917,7 +930,7 @@ private theorem edge_not_openbox :
           Matrix.cons_val_zero, zero_add, Matrix.cons_val_one, map_add, map_one,
           Complex.add_im, Complex.one_im, add_zero, corner] at hx
       rw [← GaussianInt.intCast_im v, ← GaussianInt.intCast_im a] at hx
-      nlinarith [t₀.2.1, t₀.2.2]
+      nlinarith [t₀.property.1, t₀.property.2]
     have h2 : (a.im : ℝ) < (v.im : ℝ) + 1 := by
       have hx := hv.2.2.2
       rw [segment_im] at hx
@@ -925,7 +938,7 @@ private theorem edge_not_openbox :
           Matrix.cons_val_one, map_add, map_one, Complex.add_im, Complex.one_im, add_zero,
           GaussianInt.intCast_im, corner] at hx
       rw [← GaussianInt.intCast_im a, ← GaussianInt.intCast_im v] at hx
-      nlinarith [t₀.2.1, t₀.2.2]
+      nlinarith [t₀.property.1, t₀.property.2]
     have h1' : v.im < a.im := by exact_mod_cast h1
     have h2' : a.im < v.im + 1 := by exact_mod_cast h2
     omega
@@ -937,7 +950,7 @@ private theorem edge_not_openbox :
           Complex.one_re, Fin.reduceAdd, Matrix.cons_val, GaussianInt.re_toComplex,
           Int.cast_zero, add_zero, corner] at hx
       rw [← GaussianInt.intCast_re v, ← GaussianInt.intCast_re a] at hx
-      nlinarith [t₀.2.1, t₀.2.2]
+      nlinarith [t₀.property.1, t₀.property.2]
     have h2 : (a.re : ℝ) + 1 < (v.re : ℝ) + 1 := by
       have hx := hv.2.1
       rw [segment_re] at hx
@@ -946,7 +959,7 @@ private theorem edge_not_openbox :
           Fin.reduceAdd, Matrix.cons_val, GaussianInt.re_toComplex, Int.cast_zero, add_zero,
           GaussianInt.intCast_re, corner] at hx
       rw [← GaussianInt.intCast_re a, ← GaussianInt.intCast_re v] at hx
-      nlinarith [t₀.2.1, t₀.2.2]
+      nlinarith [t₀.property.1, t₀.property.2]
     have h1' : v.re < a.re + 1 := by exact_mod_cast h1
     have h2' : a.re + 1 < v.re + 1 := by exact_mod_cast h2
     omega
@@ -957,7 +970,7 @@ private theorem edge_not_openbox :
           map_add, map_one, Complex.add_im, Complex.one_im, add_zero,
           GaussianInt.im_toComplex, Int.cast_one, Fin.isValue, Fin.reduceAdd, corner] at hx
       rw [← GaussianInt.intCast_im v, ← GaussianInt.intCast_im a] at hx
-      nlinarith [t₀.2.1, t₀.2.2]
+      nlinarith [t₀.property.1, t₀.property.2]
     have h2 : (a.im : ℝ) + 1 < (v.im : ℝ) + 1 := by
       have hx := hv.2.2.2
       rw [segment_im] at hx
@@ -965,7 +978,7 @@ private theorem edge_not_openbox :
           Complex.add_im, Complex.one_im, add_zero, GaussianInt.im_toComplex, Int.cast_one,
           Fin.isValue, Fin.reduceAdd, GaussianInt.intCast_im, corner] at hx
       rw [← GaussianInt.intCast_im a, ← GaussianInt.intCast_im v] at hx
-      nlinarith [t₀.2.1, t₀.2.2]
+      nlinarith [t₀.property.1, t₀.property.2]
     have h1' : v.im < a.im + 1 := by exact_mod_cast h1
     have h2' : a.im + 1 < v.im + 1 := by exact_mod_cast h2
     omega
@@ -976,7 +989,7 @@ private theorem edge_not_openbox :
           map_add, Complex.add_re, GaussianInt.re_toComplex, Int.cast_zero, add_zero,
           Fin.isValue, Fin.reduceAdd, Matrix.cons_val_zero, corner] at hx
       rw [← GaussianInt.intCast_re v, ← GaussianInt.intCast_re a] at hx
-      nlinarith [t₀.2.1, t₀.2.2]
+      nlinarith [t₀.property.1, t₀.property.2]
     have h2 : (a.re : ℝ) < (v.re : ℝ) + 1 := by
       have hx := hv.2.1
       rw [segment_re] at hx
@@ -984,7 +997,7 @@ private theorem edge_not_openbox :
           GaussianInt.re_toComplex, Int.cast_zero, add_zero, Fin.isValue, Fin.reduceAdd,
           Matrix.cons_val_zero, GaussianInt.intCast_re, corner] at hx
       rw [← GaussianInt.intCast_re a, ← GaussianInt.intCast_re v] at hx
-      nlinarith [t₀.2.1, t₀.2.2]
+      nlinarith [t₀.property.1, t₀.property.2]
     have h1' : v.re < a.re := by exact_mod_cast h1
     have h2' : a.re < v.re + 1 := by exact_mod_cast h2
     omega
@@ -1047,16 +1060,16 @@ private theorem open_segment :
   rw [segment_re, segment_im, center_re, center_im]
   exact ⟨(by simpa [center_re] using (open_convex_bounds r.re (GridCellCenter u).re (u.re : ℝ)
       ((u.re : ℝ) + 1) (v : ℝ)
-      hr.1 hc.1 hr.2.1 hc.2.1 v.2.1 v.2.2).1),
+      hr.1 hc.1 hr.2.1 hc.2.1 v.property.1 v.property.2).1),
     (by simpa [center_re] using (open_convex_bounds r.re (GridCellCenter u).re (u.re : ℝ) ((u.re
         : ℝ) + 1) (v : ℝ)
-      hr.1 hc.1 hr.2.1 hc.2.1 v.2.1 v.2.2).2),
+      hr.1 hc.1 hr.2.1 hc.2.1 v.property.1 v.property.2).2),
     (by simpa [center_im] using (open_convex_bounds r.im (GridCellCenter u).im (u.im : ℝ) ((u.im
         : ℝ) + 1) (v : ℝ)
-      hr.2.2.1 hc.2.2.1 hr.2.2.2 hc.2.2.2 v.2.1 v.2.2).1),
+      hr.2.2.1 hc.2.2.1 hr.2.2.2 hc.2.2.2 v.property.1 v.property.2).1),
     (by simpa [center_im] using (open_convex_bounds r.im (GridCellCenter u).im (u.im : ℝ) ((u.im
         : ℝ) + 1) (v : ℝ)
-      hr.2.2.1 hc.2.2.1 hr.2.2.2 hc.2.2.2 v.2.1 v.2.2).2)⟩
+      hr.2.2.1 hc.2.2.1 hr.2.2.2 hc.2.2.2 v.property.1 v.property.2).2)⟩
 
 private theorem cell_index :
     let openbox (u : GaussianInt) (z : ℂ) : Prop :=
@@ -1182,9 +1195,9 @@ private theorem scaled_edge_in_V :
   let w : ℂ := Path.segment A B v
   have hwA : ‖w - A‖ ≤ h := by
     change ‖(v : ℝ) • (B - A) + A - A‖ ≤ h
-    rw [add_sub_cancel_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg v.2.1]
+    rw [add_sub_cancel_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg v.property.1]
     calc
-      (v : ℝ) * ‖B - A‖ ≤ 1 * ‖B - A‖ := mul_le_mul_of_nonneg_right v.2.2 (norm_nonneg _)
+      (v : ℝ) * ‖B - A‖ ≤ 1 * ‖B - A‖ := mul_le_mul_of_nonneg_right v.property.2 (norm_nonneg _)
       _ ≤ h := by simpa using hAB
   have hnear : ‖(h : ℂ) * e + o - w‖ ≤ 2 * h := by
     calc
@@ -1391,9 +1404,9 @@ private theorem segment_ball :
   classical
   intro η εp εq h a b hab v ε hε
   change ‖(v : ℝ) • (b - a) + a - a‖ < ε
-  rw [add_sub_cancel_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg v.2.1]
+  rw [add_sub_cancel_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg v.property.1]
   calc
-    (v : ℝ) * ‖b - a‖ ≤ 1 * ‖b - a‖ := mul_le_mul_of_nonneg_right v.2.2 (norm_nonneg _)
+    (v : ℝ) * ‖b - a‖ ≤ 1 * ‖b - a‖ := mul_le_mul_of_nonneg_right v.property.2 (norm_nonneg _)
     _ ≤ h := by simpa using hab
     _ < ε := hε
 

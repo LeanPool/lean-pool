@@ -300,7 +300,7 @@ i.e. `(ω, u) ↦ H ω u` is square-integrable over the product. -/
 lemma compensatorH_memLp_prod {t : ℝ} (ht : 0 < t) :
     MeasureTheory.MemLp (fun p : Ω × ℝ => H p.1 p.2) 2
       (P.prod (volume.restrict (Set.Icc (0 : ℝ) t))) := by
-  rw [MeasureTheory.memLp_iff, MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+  rw [MeasureTheory.memLp_iff_lintegral_rpow_eNorm_lt_top
     (f := fun p : Ω × ℝ => H p.1 p.2) (by norm_num : (2 : ℝ≥0∞) ≠ 0)
     (by simp : (2 : ℝ≥0∞) ≠ ⊤) h_meas.aestronglyMeasurable,
     show (2 : ℝ≥0∞).toReal = 2 from by simp]
@@ -413,7 +413,8 @@ lemma masterApprox_compensator_tendsto_L1 {t : ℝ} (ht : 0 ≤ t) :
       have hGsq_int : MeasureTheory.Integrable (fun p => (Gp n p) ^ 2) (P.prod ν) :=
         MeasureTheory.MemLp.integrable_sq
           (show MeasureTheory.MemLp (Gp n) 2 (P.prod ν) from
-            MeasureTheory.memLp_iff.mpr (hfin2 (Gp n) (hGp_meas n)
+            (MeasureTheory.memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)).mpr
+              (hfin2 (Gp n) (hGp_meas n)
               (eval_lintegral_sq_finite
                 (masterApprox ℱ H h_meas h_progMeas h_sq_int_global n) t).ne))
       have hHsq_int : MeasureTheory.Integrable (fun p => (Hp p) ^ 2) (P.prod ν) :=

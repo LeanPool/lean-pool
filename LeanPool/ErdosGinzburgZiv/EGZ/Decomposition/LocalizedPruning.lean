@@ -147,9 +147,9 @@ open Classical in
 theorem cumulativeWeight_below (x : (decomposition Φ anchor S hne hp).flag.Node)
     (hx : x ≤ anchorNode Φ anchor S hne hp) :
     (decomposition Φ anchor S hne hp).cumulativeWeight x =
-      restrictWeight (Φ.cumulativeWeight x.1) S := by
+      restrictWeight (Φ.cumulativeWeight x.val) S := by
   rw [((prunedWeights Φ anchor S hne).rebuildData hp).decomposition_cumulativeWeight x]
-  exact funext (cumulative_below Φ anchor S x.1 hx)
+  exact funext (cumulative_below Φ anchor S x.val hx)
 
 open Classical in
 theorem decomposition_retainedMass_loss :

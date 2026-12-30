@@ -69,10 +69,10 @@ def componentDiffeomorph (c : ConnectedComponents M) :
   right_inv y := Subtype.ext (e.apply_symm_apply y.val)
   contMDiff_toFun := by
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-    exact e.contMDiff.comp contMDiff_subtype_val
+    exact e.contMDiff.comp contMDiff_subtypeVal
   contMDiff_invFun := by
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-    exact e.symm.contMDiff.comp contMDiff_subtype_val
+    exact e.symm.contMDiff.comp contMDiff_subtypeVal
 
 /-- Cotangent transport on a component commutes with its actual ambient inclusion. -/
 theorem cotangentDiffeomorph_componentDiffeomorph (c : ConnectedComponents M)
@@ -90,11 +90,11 @@ theorem cotangentDiffeomorph_componentDiffeomorph (c : ConnectedComponents M)
         mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
           e.symm y.val := by
     have hleft := mfderiv_comp y
-      ((contMDiff_subtype_val (U := U) (n := ∞)).mdifferentiable (by simp) (d.symm y))
+      ((contMDiff_subtypeVal (U := U) (n := ∞)).mdifferentiable (by simp) (d.symm y))
       (d.symm.mdifferentiable (by simp) y)
     have hright := mfderiv_comp y
       (e.symm.mdifferentiable (by simp) y.val)
-      ((contMDiff_subtype_val (U := V) (n := ∞)).mdifferentiable (by simp) y)
+      ((contMDiff_subtypeVal (U := V) (n := ∞)).mdifferentiable (by simp) y)
     rw [mfderiv_openSubtypeVal] at hleft
     rw [mfderiv_openSubtypeVal] at hright
     apply ContinuousLinearMap.ext

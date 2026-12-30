@@ -53,7 +53,7 @@ lemma mul (hx : WidthLE x h) (hy : WidthLE y k) : WidthLE (x * y) (h + k) := by
 
 lemma pow (hx : WidthLE x h) (n : ℕ) : WidthLE (x ^ n) (n * h) := by
   intro σ
-  rw [map_pow, norm_pow, Real.exp_nat_mul]
+  rw [map_pow, norm_pow, Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (norm_nonneg _) (hx σ) _
 
 lemma add_of_le (hx : WidthLE x h) (hy : WidthLE y k) {u : ℝ}

@@ -117,7 +117,7 @@ theorem basisPolynomialLift_coefficientBound {ι : Type*} (b : Basis κ ℝ K)
   classical
   intro α i
   rw [basisPolynomialLift_coefficients]
-  simp only [map_sum, Finsupp.finsetSum_apply, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  simp only [map_sum, sum_apply, map_smul, smul_apply, smul_eq_mul]
   calc
     |∑ k, b.equivFun x k * e.repr (coefficients (S k) α) i| ≤
         ∑ k, |b.equivFun x k * e.repr (coefficients (S k) α) i| :=
@@ -145,7 +145,7 @@ theorem basisPolynomialLift_coefficientGrid [Finite κ] {ι : Type*} (b : Basis 
   convert h using 1
   ext i
   rw [basisPolynomialLift_coefficients]
-  simp only [map_sum, Finsupp.finsetSum_apply, map_smul, Finsupp.smul_apply,
+  simp only [map_sum, sum_apply, map_smul, smul_apply,
     Finset.sum_apply, Pi.smul_apply]
 
 end VectorPolynomial
@@ -182,7 +182,7 @@ theorem basisPolynomialLift_adjoint (b : Basis κ ℝ K) (A : PolynomialGroup σ
   apply b.ext
   intro k
   simp only [basisPolynomialLift_basis, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, dualAdjointRealLinearEquiv_apply]
+    LinearEquiv.coe_toLinearMap, dualAdjointRealLinearEquiv_apply]
 
 omit [Fintype κ] in
 theorem basisPolynomialLift_adjoint_residual [Finite κ] (b : Basis κ ℝ K)
@@ -576,9 +576,9 @@ theorem FormalCorrectionProperty.list_prod
     refine ⟨?_, (gradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1)).zero_mem, ?_⟩
     · intro α
       change coefficients (0 : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) α ∈ U
-      simp only [map_zero, Finsupp.zero_apply, zero_mem]
+      simp only [map_zero, zero_apply, zero_mem]
     · change coefficients (0 : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) 0 = 0
-      simp only [map_zero, Finsupp.zero_apply]
+      simp only [map_zero, zero_apply]
   | cons r rs ih =>
     exact (hrs r List.mem_cons_self).mul hgraded (ih (fun x hx =>
       hrs x (List.mem_cons_of_mem r hx)))

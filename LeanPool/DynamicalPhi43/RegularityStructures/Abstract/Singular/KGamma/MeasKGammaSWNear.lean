@@ -99,7 +99,7 @@ theorem measurable_indicator_kGammaS_of_lt_win_near (hJ : M.IsJointMeasurable) (
   have hn : Measurable ((timeSlab T).indicator fun x => M.nVecS h P γ f x) := by
     have e : (timeSlab T).indicator (fun x => M.nVecS h P γ f x) = fun x =>
         ∑ k : PolyIndex N', if polyDeg N' k < γ + 2 then
-          (((timeSlab T).indicator (fun x => M.nCoeffS h f x k.1) x) / multiFactorial k.1) •
+          (((timeSlab T).indicator (fun x => M.nCoeffS h f x k.val) x) / multiFactorial k.val) •
             (Pi.single (P.emb k) 1 : ι → ℝ) else 0 := by
       funext x
       by_cases hx : x ∈ timeSlab T
@@ -109,8 +109,8 @@ theorem measurable_indicator_kGammaS_of_lt_win_near (hJ : M.IsJointMeasurable) (
     rw [e]
     refine Finset.measurable_sum _ fun k _ => ?_
     split_ifs with hk
-    · exact (((M.measurable_indicator_nCoeffS_of_lt_win_near hJ hh hc S hfm k.1
-      fun x hx => hS x hx k.1 hk).div_const _)).smul_const _
+    · exact (((M.measurable_indicator_nCoeffS_of_lt_win_near hJ hh hc S hfm k.val
+      fun x hx => hS x hx k.val hk).div_const _)).smul_const _
     · exact measurable_const
   have e : (timeSlab T).indicator (fun x => M.kGammaS h P I γ f x) = fun x =>
       (timeSlab T).indicator (fun x => I (f x)) x +

@@ -122,9 +122,9 @@ p2m_export "ModularCurve" "IsUnimodularRow.isUnit_or_isUnit"
 
 private noncomputable def isUnitSubtypeEquivUnits (M : Type*) [Monoid M] :
     { z : M // IsUnit z } ≃ Mˣ where
-  toFun z := z.2.unit
+  toFun z := z.property.unit
   invFun u := ⟨u, u.isUnit⟩
-  left_inv z := Subtype.ext z.2.unit_spec
+  left_inv z := Subtype.ext z.property.unit_spec
   right_inv u := Units.ext u.isUnit.unit_spec
 
 private theorem card_not_isUnit_zmod_prime_pow {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
@@ -153,7 +153,7 @@ private theorem card_projectiveLine_prime_pow (p k : ℕ) (hp : p.Prime) (hk : k
   have : NeZero (p ^ k) := ⟨pow_ne_zero k hp.pos.ne'⟩
   let f : ZMod (p ^ k) ⊕ { z : ZMod (p ^ k) // ¬IsUnit z } → ProjectiveLine (ZMod (p ^ k)) :=
     fun s => Sum.rec (fun t => ⟦⟨(1, t), isUnimodularRow_one_left t⟩⟧)
-      (fun m => ⟦⟨(m.1, 1), isUnimodularRow_one_right m.1⟩⟧) s
+      (fun m => ⟦⟨(m.val, 1), isUnimodularRow_one_right m.val⟩⟧) s
   have hbij : Function.Bijective f := by
     constructor
     · rintro (t | m) (t' | m') hff
@@ -164,36 +164,36 @@ private theorem card_projectiveLine_prime_pow (p k : ℕ) (hp : p.Prime) (hk : k
         rw [h1', one_mul] at h2'
         exact congrArg Sum.inl h2'
       · obtain ⟨u, h1, _⟩ := Quotient.exact hff
-        have h1' : (u : ZMod (p ^ k)) * 1 = m'.1 := h1
-        exact absurd (h1' ▸ (u.isUnit.mul isUnit_one)) m'.2
+        have h1' : (u : ZMod (p ^ k)) * 1 = m'.val := h1
+        exact absurd (h1' ▸ (u.isUnit.mul isUnit_one)) m'.property
       · obtain ⟨u, h1, _⟩ := Quotient.exact hff
-        have h1' : (u : ZMod (p ^ k)) * m.1 = 1 := h1
-        exact absurd ⟨⟨m.1, u, (mul_comm m.1 u).trans h1', h1'⟩, rfl⟩ m.2
+        have h1' : (u : ZMod (p ^ k)) * m.val = 1 := h1
+        exact absurd ⟨⟨m.val, u, (mul_comm m.val u).trans h1', h1'⟩, rfl⟩ m.property
       · obtain ⟨u, h1, h2⟩ := Quotient.exact hff
-        have h1' : (u : ZMod (p ^ k)) * m.1 = m'.1 := h1
+        have h1' : (u : ZMod (p ^ k)) * m.val = m'.val := h1
         have h2' : (u : ZMod (p ^ k)) * 1 = 1 := h2
         rw [mul_one] at h2'
         rw [h2', one_mul] at h1'
         exact congrArg Sum.inr (Subtype.ext h1')
     · intro q
       obtain ⟨v, rfl⟩ := Quotient.exists_rep q
-      by_cases ha : IsUnit v.1.1
-      · refine ⟨Sum.inl ((ha.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.1.2), Quotient.sound ⟨ha.unit, ?_, ?_⟩⟩
-        · change (ha.unit : ZMod (p ^ k)) * 1 = v.1.1
+      by_cases ha : IsUnit v.val.1
+      · refine ⟨Sum.inl ((ha.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.val.2), Quotient.sound ⟨ha.unit, ?_, ?_⟩⟩
+        · change (ha.unit : ZMod (p ^ k)) * 1 = v.val.1
           rw [mul_one, ha.unit_spec]
-        · change (ha.unit : ZMod (p ^ k)) * ((ha.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.1.2) = v.1.2
+        · change (ha.unit : ZMod (p ^ k)) * ((ha.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.val.2) = v.val.2
           rw [Units.mul_inv_cancel_left]
-      · have hc : IsUnit v.1.2 := (v.2.isUnit_or_isUnit hp hk).resolve_left ha
-        have hm : ¬IsUnit ((hc.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.1.1) := fun hcon => by
-          have : IsUnit ((hc.unit : ZMod (p ^ k)) * ((hc.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.1.1)) :=
+      · have hc : IsUnit v.val.2 := (v.property.isUnit_or_isUnit hp hk).resolve_left ha
+        have hm : ¬IsUnit ((hc.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.val.1) := fun hcon => by
+          have : IsUnit ((hc.unit : ZMod (p ^ k)) * ((hc.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.val.1)) :=
             hc.unit.isUnit.mul hcon
           rw [Units.mul_inv_cancel_left] at this
           exact ha this
-        refine ⟨Sum.inr ⟨(hc.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.1.1, hm⟩,
+        refine ⟨Sum.inr ⟨(hc.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.val.1, hm⟩,
           Quotient.sound ⟨hc.unit, ?_, ?_⟩⟩
-        · change (hc.unit : ZMod (p ^ k)) * ((hc.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.1.1) = v.1.1
+        · change (hc.unit : ZMod (p ^ k)) * ((hc.unit⁻¹ : (ZMod (p ^ k))ˣ) * v.val.1) = v.val.1
           rw [Units.mul_inv_cancel_left]
-        · change (hc.unit : ZMod (p ^ k)) * 1 = v.1.2
+        · change (hc.unit : ZMod (p ^ k)) * 1 = v.val.2
           rw [mul_one, hc.unit_spec]
   rw [← Nat.card_eq_of_bijective f hbij, Nat.card_sum, Nat.card_eq_fintype_card, ZMod.card,
     card_not_isUnit_zmod_prime_pow hp hk]
@@ -231,10 +231,10 @@ private theorem card_projectiveLine_mul (M N : ℕ) [NeZero M] [NeZero N] (h : M
       obtain ⟨hM, hN⟩ := Prod.mk.injEq .. ▸ hvw
       obtain ⟨u₁, h1M, h2M⟩ := Quotient.exact hM
       obtain ⟨u₂, h1N, h2N⟩ := Quotient.exact hN
-      have h1M' : (u₁ : ZMod M) * crtFst M N h v.1.1 = crtFst M N h w.1.1 := h1M
-      have h2M' : (u₁ : ZMod M) * crtFst M N h v.1.2 = crtFst M N h w.1.2 := h2M
-      have h1N' : (u₂ : ZMod N) * crtSnd M N h v.1.1 = crtSnd M N h w.1.1 := h1N
-      have h2N' : (u₂ : ZMod N) * crtSnd M N h v.1.2 = crtSnd M N h w.1.2 := h2N
+      have h1M' : (u₁ : ZMod M) * crtFst M N h v.val.1 = crtFst M N h w.val.1 := h1M
+      have h2M' : (u₁ : ZMod M) * crtFst M N h v.val.2 = crtFst M N h w.val.2 := h2M
+      have h1N' : (u₂ : ZMod N) * crtSnd M N h v.val.1 = crtSnd M N h w.val.1 := h1N
+      have h2N' : (u₂ : ZMod N) * crtSnd M N h v.val.2 = crtSnd M N h w.val.2 := h2N
       have hUmul : e.symm (↑u₁, ↑u₂) * e.symm (↑u₁⁻¹, ↑u₂⁻¹) = 1 := by
         rw [← map_mul, Prod.mk_mul_mk, Units.mul_inv, Units.mul_inv]
         exact map_one e.symm
@@ -251,34 +251,34 @@ private theorem card_projectiveLine_mul (M N : ℕ) [NeZero M] [NeZero N] (h : M
           _ = ((e z').1, (e z').2) := by rw [hz1, hz2]
           _ = e z' := rfl
       exact Quotient.sound ⟨⟨e.symm (↑u₁, ↑u₂), e.symm (↑u₁⁻¹, ↑u₂⁻¹), hUmul, hUmul'⟩,
-        key v.1.1 w.1.1 h1M' h1N', key v.1.2 w.1.2 h2M' h2N'⟩
+        key v.val.1 w.val.1 h1M' h1N', key v.val.2 w.val.2 h2M' h2N'⟩
     · rintro ⟨x, y⟩
       obtain ⟨a, rfl⟩ := Quotient.exists_rep x
       obtain ⟨b, rfl⟩ := Quotient.exists_rep y
-      obtain ⟨xa, ya, hab⟩ := a.2
-      obtain ⟨xb, yb, hbb⟩ := b.2
-      have hglue : IsUnimodularRow (e.symm (a.1.1, b.1.1)) (e.symm (a.1.2, b.1.2)) := by
+      obtain ⟨xa, ya, hab⟩ := a.property
+      obtain ⟨xb, yb, hbb⟩ := b.property
+      have hglue : IsUnimodularRow (e.symm (a.val.1, b.val.1)) (e.symm (a.val.2, b.val.2)) := by
         refine ⟨e.symm (xa, xb), e.symm (ya, yb), ?_⟩
         rw [← map_mul, ← map_mul, ← map_add, Prod.mk_mul_mk, Prod.mk_mul_mk, Prod.mk_add_mk,
           hab, hbb]
         exact map_one e.symm
-      refine ⟨⟦⟨(e.symm (a.1.1, b.1.1), e.symm (a.1.2, b.1.2)), hglue⟩⟧, ?_⟩
-      have e1 : crtFst M N h (e.symm (a.1.1, b.1.1)) = a.1.1 := by
+      refine ⟨⟦⟨(e.symm (a.val.1, b.val.1), e.symm (a.val.2, b.val.2)), hglue⟩⟧, ?_⟩
+      have e1 : crtFst M N h (e.symm (a.val.1, b.val.1)) = a.val.1 := by
         rw [crtFst_apply, RingEquiv.apply_symm_apply]
-      have e2 : crtFst M N h (e.symm (a.1.2, b.1.2)) = a.1.2 := by
+      have e2 : crtFst M N h (e.symm (a.val.2, b.val.2)) = a.val.2 := by
         rw [crtFst_apply, RingEquiv.apply_symm_apply]
-      have e3 : crtSnd M N h (e.symm (a.1.1, b.1.1)) = b.1.1 := by
+      have e3 : crtSnd M N h (e.symm (a.val.1, b.val.1)) = b.val.1 := by
         rw [crtSnd_apply, RingEquiv.apply_symm_apply]
-      have e4 : crtSnd M N h (e.symm (a.1.2, b.1.2)) = b.1.2 := by
+      have e4 : crtSnd M N h (e.symm (a.val.2, b.val.2)) = b.val.2 := by
         rw [crtSnd_apply, RingEquiv.apply_symm_apply]
       refine congrArg₂ Prod.mk (Quotient.sound ⟨1, ?_, ?_⟩) (Quotient.sound ⟨1, ?_, ?_⟩)
-      · change (1 : ZMod M) * crtFst M N h (e.symm (a.1.1, b.1.1)) = a.1.1
+      · change (1 : ZMod M) * crtFst M N h (e.symm (a.val.1, b.val.1)) = a.val.1
         rw [one_mul, e1]
-      · change (1 : ZMod M) * crtFst M N h (e.symm (a.1.2, b.1.2)) = a.1.2
+      · change (1 : ZMod M) * crtFst M N h (e.symm (a.val.2, b.val.2)) = a.val.2
         rw [one_mul, e2]
-      · change (1 : ZMod N) * crtSnd M N h (e.symm (a.1.1, b.1.1)) = b.1.1
+      · change (1 : ZMod N) * crtSnd M N h (e.symm (a.val.1, b.val.1)) = b.val.1
         rw [one_mul, e3]
-      · change (1 : ZMod N) * crtSnd M N h (e.symm (a.1.2, b.1.2)) = b.1.2
+      · change (1 : ZMod N) * crtSnd M N h (e.symm (a.val.2, b.val.2)) = b.val.2
         rw [one_mul, e4]
   rw [Nat.card_eq_of_bijective F hbij, Nat.card_prod]
 

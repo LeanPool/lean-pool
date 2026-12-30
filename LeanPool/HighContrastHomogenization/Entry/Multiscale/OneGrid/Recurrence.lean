@@ -138,7 +138,7 @@ private theorem averaging_term_power_bound (d Q : ℕ) (h : ℤ) (Δ a0 u M : �
     congr 1
     ring
   have e2 : (Real.exp Δ) ^ Q = Real.exp ((Q : ℝ) * Δ) :=
-    (Real.exp_nat_mul Δ (Q)).symm
+    (Real.exp_natCast_mul Q Δ).symm
   have hreassoc : a0 =
       ((Q : ℝ) * (3 : ℝ) ^ ((d : ℝ) / 2) *
           (1 + (2 * (d : ℝ)) ^ ((Q : ℝ))⁻¹)) *
@@ -308,7 +308,7 @@ theorem parent_child_powered (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ S
   have e3 : (Real.exp ((1 - ((bigQ d γ : ℝ))⁻¹) * Δ)) ^ bigQ d γ =
       Real.exp (((bigQ d γ : ℝ) - 1) * Δ) := by
     have hQR0 : (bigQ d γ : ℝ) ≠ 0 := by exact_mod_cast hQne
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     rw [← mul_assoc, mul_sub, mul_one, mul_inv_cancel₀ hQR0]
   have e4 : ((Real.exp Δ - 1) ^ ((bigQ d γ : ℝ))⁻¹) ^ bigQ d γ = Real.exp Δ - 1 :=

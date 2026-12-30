@@ -107,8 +107,8 @@ def rowsSub (W : Submodule (ZMod 2) (Vec s)) : Submodule (ZMod 2) (VMat p s) whe
 `Fin s → U` (reading column by column). -/
 noncomputable def colsSubEquiv (U : Submodule (ZMod 2) (Vec p)) :
     ↥(colsSub (s := s) U) ≃ₗ[ZMod 2] (Fin s → U) where
-  toFun X := fun j => ⟨colOf X.1 j, X.2 j⟩
-  invFun f := ⟨fun ij => (f ij.2).1 ij.1, fun j => (f j).2⟩
+  toFun X := fun j => ⟨colOf X.val j, X.property j⟩
+  invFun f := ⟨fun ij => (f ij.2).val ij.1, fun j => (f j).property⟩
   left_inv X := by ext ⟨i, j⟩; rfl
   right_inv f := by ext j i; rfl
   map_add' X Y := by ext j i; rfl
@@ -118,8 +118,8 @@ noncomputable def colsSubEquiv (U : Submodule (ZMod 2) (Vec p)) :
 `Fin p → W` (reading row by row). -/
 noncomputable def rowsSubEquiv (W : Submodule (ZMod 2) (Vec s)) :
     ↥(rowsSub (p := p) (s := s) W) ≃ₗ[ZMod 2] (Fin p → W) where
-  toFun X := fun i => ⟨rowOf X.1 i, X.2 i⟩
-  invFun f := ⟨fun ij => (f ij.1).1 ij.2, fun i => (f i).2⟩
+  toFun X := fun i => ⟨rowOf X.val i, X.property i⟩
+  invFun f := ⟨fun ij => (f ij.1).val ij.2, fun i => (f i).property⟩
   left_inv X := by ext ⟨i, j⟩; rfl
   right_inv f := by ext i j; rfl
   map_add' X Y := by ext i j; rfl
@@ -328,22 +328,22 @@ theorem finrank_colsRows (U : Submodule (ZMod 2) (Vec p)) (W : Submodule (ZMod 2
       intro k _
       rw [Pi.smul_apply, smul_eq_mul]
     rw [hfun]
-    exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (show u k ∈ U from (bu k).2)
+    exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (show u k ∈ U from (bu k).property)
   have hrowW : ∀ f : Fin (Module.finrank (ZMod 2) U) → W,
       ∀ i, rowOf (vee u fun kj => ((f kj.1 : W) : Vec s) kj.2) i ∈ W := by
     intro f i
     refine rowOf_mem_of_wedge_rowOf_mem hcoords (fun j => hcolW f j) (fun k => ?_) i
     rw [wedge_vee hL]
-    exact (f k).2
+    exact (f k).property
   have he : ↥(colsSub (s := s) U ⊓ rowsSub (s := s) W) ≃ₗ[ZMod 2]
       (Fin (Module.finrank (ZMod 2) U) → W) :=
     { toFun := fun X => fun k =>
-        ⟨rowOf (wedge L X.1) k, rowOf_wedge_mem (X := X.1) (fun i => X.2.2 i) k⟩
+        ⟨rowOf (wedge L X.val) k, rowOf_wedge_mem (X := X.val) (fun i => X.property.2 i) k⟩
       invFun := fun f => ⟨vee u (fun kj => ((f kj.1 : W) : Vec s) kj.2), hcolW f, hrowW f⟩
       left_inv := by
         intro X
         apply Subtype.ext
-        exact vee_wedge_of_coords hcoords (fun j => X.2.1 j)
+        exact vee_wedge_of_coords hcoords (fun j => X.property.1 j)
       right_inv := by
         intro f
         funext k
@@ -356,14 +356,14 @@ theorem finrank_colsRows (U : Submodule (ZMod 2) (Vec p)) (W : Submodule (ZMod 2
         funext k
         apply Subtype.ext
         funext j
-        change wedge L (X.1 + Y.1) (k, j) = wedge L X.1 (k, j) + wedge L Y.1 (k, j)
+        change wedge L (X.val + Y.val) (k, j) = wedge L X.val (k, j) + wedge L Y.val (k, j)
         rw [map_add, Pi.add_apply]
       map_smul' := by
         intro c X
         funext k
         apply Subtype.ext
         funext j
-        change wedge L (c • X.1) (k, j) = c * wedge L X.1 (k, j)
+        change wedge L (c • X.val) (k, j) = c * wedge L X.val (k, j)
         rw [map_smul, Pi.smul_apply, smul_eq_mul] }
   rw [he.finrank_eq, Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ,
     Fintype.card_fin]

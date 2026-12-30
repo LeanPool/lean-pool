@@ -41,7 +41,7 @@ variable {G P : Graph α β} (Γ : GraphDrawing G EuclideanPlane)
 theorem graphDrawingEdgeSet_mem {e : β} (he : e ∈ E(G)) : graphDrawingEdgeSet Γ e ∈ Γ.drawing.E
   := by
   rw [graphDrawingEdgeSet_eq Γ he]
-  exact (Γ.iso.edgeEquiv ⟨e, he⟩).2
+  exact (Γ.iso.edgeEquiv ⟨e, he⟩).property
 
 theorem eq_of_mem_edgeSet {e f : β} (he : e ∈ E(G)) (hf : f ∈ E(G)) {x : EuclideanPlane}
     (hxe : x ∈ graphDrawingEdgeSet Γ e) (hxf : x ∈ graphDrawingEdgeSet Γ f) : e = f := by
@@ -57,12 +57,12 @@ theorem edgeSet_disjoint_V {e : β} (he : e ∈ E(G)) {x : EuclideanPlane}
 
 theorem vertexPt_mem_V {v : α} (hv : v ∈ V(G)) : vertexPt Γ v ∈ Γ.drawing.V := by
   rw [← vertexEquiv_eq_vertexPt Γ ⟨v, hv⟩]
-  exact (Γ.iso.vertexEquiv ⟨v, hv⟩).2
+  exact (Γ.iso.vertexEquiv ⟨v, hv⟩).property
 
 theorem exists_vertexPt_of_mem_V {x : EuclideanPlane} (hx : x ∈ Γ.drawing.V) :
     ∃ v ∈ V(G), x = vertexPt Γ v := by
   let w := Γ.iso.vertexEquiv.symm ⟨x, hx⟩
-  refine ⟨w.1, w.2, ?_⟩
+  refine ⟨w.val, w.property, ?_⟩
   rw [← vertexEquiv_eq_vertexPt Γ w]
   simp [w]
 
@@ -723,15 +723,15 @@ theorem exists_lawn_of_short_path {Q : Graph α β} {a b : α} (hS : IsShortPath
 theorem exists_earFamily :
     ∃ (Q : {L // IsLawn P_pres L} → Graph α β) (a b : {L // IsLawn P_pres L} → α)
       (A B : {L // IsLawn P_pres L} → Set EuclideanPlane),
-      EarFamily P_pres.Δ₀ univ (fun i => graphDrawingSubgraphU P_pres.Γ (Q i)) (fun i => i.1) A B
+      EarFamily P_pres.Δ₀ univ (fun i => graphDrawingSubgraphU P_pres.Γ (Q i)) (fun i => i.val) A B
         (fun i => vertexPt P_pres.Γ (a i)) (fun i => vertexPt P_pres.Γ (b i)) ∧
-      ∀ i, IsProminenceWithDisc P_pres (Q i) i.1 ∧ IsShortPath N (Q i) (a i) (b i) := by
+      ∀ i, IsProminenceWithDisc P_pres (Q i) i.val ∧ IsShortPath N (Q i) (a i) (b i) := by
   have h : ∀ i : {L // IsLawn P_pres L}, ∃ (Q : Graph α β) (a b : α)
-      (A B : Set EuclideanPlane), IsProminenceWithDisc P_pres Q i.1 ∧ IsShortPath N Q a b ∧
-      EarData P_pres.Δ₀ (graphDrawingSubgraphU P_pres.Γ Q) i.1 A B
+      (A B : Set EuclideanPlane), IsProminenceWithDisc P_pres Q i.val ∧ IsShortPath N Q a b ∧
+      EarData P_pres.Δ₀ (graphDrawingSubgraphU P_pres.Γ Q) i.val A B
         (vertexPt P_pres.Γ a) (vertexPt P_pres.Γ b) := by
     intro i
-    obtain ⟨Q, hQ⟩ := i.2
+    obtain ⟨Q, hQ⟩ := i.property
     obtain ⟨a, b, A, B, hS, E⟩ := C.exists_ear_of_prominence hQ
     exact ⟨Q, a, b, A, B, hQ, hS, E⟩
   choose Q a b A B h₁ h₂ h₃ using h
@@ -743,7 +743,7 @@ theorem exists_earFamily :
     exact toFinite _
   refine ⟨Q, a, b, A, B, ⟨hfin, fun i _ => h₃ i, ?_⟩, fun i => ⟨h₁ i, h₂ i⟩⟩
   intro i _ j _ hij x hx
-  have hne : i.1 ≠ j.1 := fun h => hij (Subtype.ext h)
+  have hne : i.val ≠ j.val := fun h => hij (Subtype.ext h)
   obtain ⟨v, ⟨hv, hv'⟩, hxv⟩ := C.lawn_inter_subset (h₁ i) (h₁ j) hne hx
   rw [(h₂ i).path.pathEnds_eq] at hv
   rw [(h₂ j).path.pathEnds_eq] at hv'
@@ -764,7 +764,7 @@ theorem exists_earFamily :
 
 omit C in
 theorem wallDisc_eq :
-    wallDisc P_pres = P_pres.Δ₀ ∪ ⋃ i ∈ (univ : Set {L // IsLawn P_pres L}), i.1 := by
+    wallDisc P_pres = P_pres.Δ₀ ∪ ⋃ i ∈ (univ : Set {L // IsLawn P_pres L}), i.val := by
   unfold wallDisc
   congr 1
   ext x
@@ -800,7 +800,7 @@ theorem wall_subset :
   refine (F.isClosedDisc_union C.disc₀).2.trans (union_subset_union_right _ ?_)
   refine iUnion₂_subset fun i _ => ?_
   exact subset_biUnion_of_mem (u := fun P => graphDrawingSubgraphU P_pres.Γ P)
-    (s := {P | IsProminence P_pres P}) ⟨i.1, (hF i).1⟩ |>.trans (by
+    (s := {P | IsProminence P_pres P}) ⟨i.val, (hF i).1⟩ |>.trans (by
       intro x hx
       obtain ⟨P, hP, hxP⟩ := mem_iUnion₂.mp hx
       exact mem_iUnion₂.mpr ⟨P, hP, hxP⟩)
@@ -872,7 +872,8 @@ theorem internal_edge_subset_lawn_of_middle {Q : Graph α β} {L : Set Euclidean
   have hmbar : m ∉ N.Ω₀.bar := disjoint_left.mp hS.disj ⟨hmV, hmn⟩
   have hmG : m ∈ V(N.G) := hlink.left_mem
   have hmΔ := C.vertexPt_not_mem hmG hmbar
-  have hmo : vertexPt P_pres.Γ m ∉ P_pres.Δ₀ ∪ ⋃ j ∈ (univ : Set {L // IsLawn P_pres L}) \ {i}, j.1
+  have hmo : vertexPt P_pres.Γ m ∉ P_pres.Δ₀ ∪ ⋃ j ∈ (univ : Set {L // IsLawn P_pres L}) \ {i},
+      j.val
     := by
     rintro (h | h)
     · exact hmΔ h
@@ -899,7 +900,7 @@ theorem internal_edge_subset_lawn_of_middle {Q : Graph α β} {L : Set Euclidean
       graphDrawingVertexSet_subset_closure_edge P_pres.Γ hlink
         ((mem_vertexSet_iff P_pres.Γ hmG).mpr rfl)
     obtain ⟨y, hyN, hye⟩ := mem_closure_iff.mp hcl N' hN' hmN
-    have hyW : y ∈ P_pres.Δ₀ ∪ ⋃ j ∈ (univ : Set {L // IsLawn P_pres L}), j.1 := by
+    have hyW : y ∈ P_pres.Δ₀ ∪ ⋃ j ∈ (univ : Set {L // IsLawn P_pres L}), j.val := by
       rw [← wallDisc_eq]
       exact interior_subset (hi.2 hye)
     exact h hye (hsub ⟨hyN, hyW⟩)

@@ -19,6 +19,7 @@ import Mathlib.MeasureTheory.Integral.Asymptotics
 import Mathlib.MeasureTheory.Order.Group.Lattice
 import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.NumberTheory.LSeries.Nonvanishing
+public import Mathlib.Analysis.Analytic.Uniqueness
 
 /-!
 Adapted from PrimeNumberTheoremAnd revision

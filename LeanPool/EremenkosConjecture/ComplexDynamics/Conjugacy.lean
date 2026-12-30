@@ -80,7 +80,7 @@ theorem normalSequence_conjugate (H : ℂ ≃ₜ ℂ) (f : ℂ → ℂ) {U : Set
   let i : H '' U → U := fun z => ⟨H.symm z, by
     obtain ⟨w, hw, he⟩ := z.property
     simpa only [← he, H.symm_apply_apply] using hw⟩
-  have hi : Continuous i := (H.symm.continuous.comp continuous_subtype_val).subtype_mk _
+  have hi : Continuous i := (H.symm.continuous.comp continuous_subtypeVal).subtype_mk _
   have hH : UniformContinuous H.onePointCongr :=
     CompactSpace.uniformContinuous_of_continuous H.onePointCongr.continuous
   refine ⟨ψ, hψ, H.onePointCongr ∘ g ∘ i, ?_⟩

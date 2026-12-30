@@ -201,7 +201,9 @@ theorem coe_coordinate_order_symbol (n : ℕ) :
   by_cases hm : Finsupp.single (.inl (0 : Fin (n + 1))) 1 = m
   · subst m
     simp [monomialWeight, orderWeight, fibreWeight]
-  · simp [hm]
+  · have hm' : ¬m = Finsupp.single (.inl (0 : Fin (n + 1))) 1 :=
+      fun hEq => hm (Eq.symm hEq)
+    simp [hm']
 
 /-- Conditional scheme-level axis avoidance: the order initial ideal together
 with the distinguished coordinate generates the unit ideal. -/
@@ -286,7 +288,7 @@ theorem canonical_orderCharacteristicSupport_disjoint_coordinate_zeroLocus
       Ideal.span {MvPolynomial.X (.inl (0 : Fin (n + 1)))} ≤ p.asIdeal :=
     sup_le hp (Ideal.span_le.mpr hpx)
   rw [htop] at hle
-  exact p.2.ne_top (top_unique hle)
+  exact p.isPrime.ne_top (top_unique hle)
 
 
 end

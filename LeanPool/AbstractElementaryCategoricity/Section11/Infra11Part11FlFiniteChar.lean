@@ -44,15 +44,16 @@ theorem infra_11_11_fl_finite_char {K : AbstractElementaryClass.{u}} {n : ℕ}
     fun y hy => hy.2
   let E := hfin.toFinset
   let enum : Fin E.card ≃ E := E.equivFin.symm
-  refine ⟨E.card, fun l => Classical.choose (hpre _ (hfin.mem_toFinset.1 (enum l).2)),
-    fun l => (Classical.choose_spec (hpre _ (hfin.mem_toFinset.1 (enum l).2))).1, F, ?_, hFfin, hF⟩
+  refine ⟨E.card, fun l => Classical.choose (hpre _ (hfin.mem_toFinset.1 (enum l).property)),
+    fun l => (Classical.choose_spec (hpre _ (hfin.mem_toFinset.1 (enum l).property))).1,
+      F, ?_, hFfin, hF⟩
   intro y hy
   rcases hFA hy with hyP | hyD
   · refine Or.inl ⟨enum.symm ⟨y, hfin.mem_toFinset.2 (show y ∈ F ∩ g.onVertex s '' Z.inP s from
     ⟨hy, hyP⟩)⟩, ?_⟩
     have h := (Classical.choose_spec (hpre _ (hfin.mem_toFinset.1
       (enum (enum.symm ⟨y, hfin.mem_toFinset.2 (show y ∈ F ∩ g.onVertex s '' Z.inP s from ⟨hy,
-        hyP⟩)⟩)).2))).2
+        hyP⟩)⟩)).property))).2
     exact h.trans (congrArg Subtype.val (Equiv.apply_symm_apply enum _))
   · exact Or.inr hyD
 

@@ -144,26 +144,26 @@ lemma exists_nat_cofinal_rat {s : Set ℚ} (hne : s.Nonempty) (hup : ∀ q ∈ s
     ∃ f : ℕ → ℚ, (∀ n, f n ∈ s) ∧ StrictMono f ∧ ∀ q ∈ s, ∃ n, q < f n := by
   have : Nonempty s := ⟨hne.choose, hne.choose_spec⟩
   obtain ⟨e, he⟩ := exists_surjective_nat s
-  have step : ∀ (prev : ℚ) (_hp : prev ∈ s) (n : ℕ), ∃ r, r ∈ s ∧ max prev (e n).1 < r := by
+  have step : ∀ (prev : ℚ) (_hp : prev ∈ s) (n : ℕ), ∃ r, r ∈ s ∧ max prev (e n).val < r := by
     intro prev hp n
-    have hmem : max prev (e n).1 ∈ s := by
-      rcases le_total prev (e n).1 with hle | hle
+    have hmem : max prev (e n).val ∈ s := by
+      rcases le_total prev (e n).val with hle | hle
       · rw [max_eq_right hle]
-        exact (e n).2
+        exact (e n).property
       · rw [max_eq_left hle]
         exact hp
     obtain ⟨r, hr, hlt⟩ := hup _ hmem
     exact ⟨r, hr, hlt⟩
   let fAux : ℕ → s :=
     Nat.rec (e 0) (fun n prev =>
-      ⟨Classical.choose (step prev.1 prev.2 n),
-        (Classical.choose_spec (step prev.1 prev.2 n)).1⟩)
-  let f : ℕ → ℚ := fun n => (fAux n).1
-  have hf : ∀ n, f n ∈ s := fun n => (fAux n).2
+      ⟨Classical.choose (step prev.val prev.property n),
+        (Classical.choose_spec (step prev.val prev.property n)).1⟩)
+  let f : ℕ → ℚ := fun n => (fAux n).val
+  have hf : ∀ n, f n ∈ s := fun n => (fAux n).property
   have hsucc : ∀ n, f n < f (n + 1) := by
     intro n
-    have spec := Classical.choose_spec (step (fAux n).1 (fAux n).2 n)
-    exact (le_max_left (fAux n).1 (e n).1).trans_lt spec.2
+    have spec := Classical.choose_spec (step (fAux n).val (fAux n).property n)
+    exact (le_max_left (fAux n).val (e n).val).trans_lt spec.2
   have hstrict : StrictMono f := by
     intro a b hab
     induction b with
@@ -176,9 +176,9 @@ lemma exists_nat_cofinal_rat {s : Set ℚ} (hne : s.Nonempty) (hup : ∀ q ∈ s
   refine ⟨f, hf, hstrict, ?_⟩
   intro q hq
   obtain ⟨n, hn⟩ := he ⟨q, hq⟩
-  have spec := Classical.choose_spec (step (fAux n).1 (fAux n).2 n)
-  have hlt : (e n).1 < f (n + 1) := (le_max_right (fAux n).1 (e n).1).trans_lt spec.2
-  rw [show (e n).1 = q from congrArg Subtype.val hn] at hlt
+  have spec := Classical.choose_spec (step (fAux n).val (fAux n).property n)
+  have hlt : (e n).val < f (n + 1) := (le_max_right (fAux n).val (e n).val).trans_lt spec.2
+  rw [show (e n).val = q from congrArg Subtype.val hn] at hlt
   exact ⟨n + 1, hlt⟩
 
 open Classical in
@@ -186,26 +186,26 @@ lemma exists_nat_coinitial_rat {s : Set ℚ} (hne : s.Nonempty) (hdown : ∀ q �
     ∃ f : ℕ → ℚ, (∀ n, f n ∈ s) ∧ StrictAnti f ∧ ∀ q ∈ s, ∃ n, f n < q := by
   have : Nonempty s := ⟨hne.choose, hne.choose_spec⟩
   obtain ⟨e, he⟩ := exists_surjective_nat s
-  have step : ∀ (prev : ℚ) (_hp : prev ∈ s) (n : ℕ), ∃ r, r ∈ s ∧ r < min prev (e n).1 := by
+  have step : ∀ (prev : ℚ) (_hp : prev ∈ s) (n : ℕ), ∃ r, r ∈ s ∧ r < min prev (e n).val := by
     intro prev hp n
-    have hmem : min prev (e n).1 ∈ s := by
-      rcases le_total prev (e n).1 with hle | hle
+    have hmem : min prev (e n).val ∈ s := by
+      rcases le_total prev (e n).val with hle | hle
       · rw [min_eq_left hle]
         exact hp
       · rw [min_eq_right hle]
-        exact (e n).2
+        exact (e n).property
     obtain ⟨r, hr, hlt⟩ := hdown _ hmem
     exact ⟨r, hr, hlt⟩
   let fAux : ℕ → s :=
     Nat.rec (e 0) (fun n prev =>
-      ⟨Classical.choose (step prev.1 prev.2 n),
-        (Classical.choose_spec (step prev.1 prev.2 n)).1⟩)
-  let f : ℕ → ℚ := fun n => (fAux n).1
-  have hf : ∀ n, f n ∈ s := fun n => (fAux n).2
+      ⟨Classical.choose (step prev.val prev.property n),
+        (Classical.choose_spec (step prev.val prev.property n)).1⟩)
+  let f : ℕ → ℚ := fun n => (fAux n).val
+  have hf : ∀ n, f n ∈ s := fun n => (fAux n).property
   have hsucc : ∀ n, f (n + 1) < f n := by
     intro n
-    have spec := Classical.choose_spec (step (fAux n).1 (fAux n).2 n)
-    exact spec.2.trans_le (min_le_left (fAux n).1 (e n).1)
+    have spec := Classical.choose_spec (step (fAux n).val (fAux n).property n)
+    exact spec.2.trans_le (min_le_left (fAux n).val (e n).val)
   have hstrict : StrictAnti f := by
     intro a b hab
     induction b with
@@ -218,9 +218,9 @@ lemma exists_nat_coinitial_rat {s : Set ℚ} (hne : s.Nonempty) (hdown : ∀ q �
   refine ⟨f, hf, hstrict, ?_⟩
   intro q hq
   obtain ⟨n, hn⟩ := he ⟨q, hq⟩
-  have spec := Classical.choose_spec (step (fAux n).1 (fAux n).2 n)
-  have hlt : f (n + 1) < (e n).1 := spec.2.trans_le (min_le_right (fAux n).1 (e n).1)
-  rw [show (e n).1 = q from congrArg Subtype.val hn] at hlt
+  have spec := Classical.choose_spec (step (fAux n).val (fAux n).property n)
+  have hlt : f (n + 1) < (e n).val := spec.2.trans_le (min_le_right (fAux n).val (e n).val)
+  rw [show (e n).val = q from congrArg Subtype.val hn] at hlt
   exact ⟨n + 1, hlt⟩
 
 open Classical in
@@ -286,7 +286,7 @@ lemma gamma_subsingleton (hδ : δ = 0) : Subsingleton (Gamma δ) := by
   refine ⟨fun x y => ?_⟩
   apply ofColex.injective
   ext i
-  exact (not_lt_of_ge (bot_le (a := i.1)) i.2).elim
+  exact (not_lt_of_ge (bot_le (a := i.val)) i.property).elim
 
 open Classical in
 /-- The zero ordinal as an index of a nonempty ordinal segment. -/
@@ -357,7 +357,7 @@ lemma no_gamma_between (hδ : (0 : _root_.Ordinal.{u}) < δ) (g x : Gamma δ) :
   have hre : x - (g - leastPos hδ) = leastPos hδ + (x - g) := by
     apply ofColex.injective
     ext i
-    simp [sub_eq_add_neg, Finsupp.add_apply, neg_neg, add_left_comm]
+    simp [sub_eq_add_neg, neg_neg, add_left_comm]
   have hsmall : x - (g - leastPos hδ) < leastPos hδ := by simpa [hre] using hsum
   have hpos : 0 < x - (g - leastPos hδ) := gamma_sub_pos_of_lt hlo
   exact (leastPos_least hδ hpos).not_gt hsmall
@@ -449,13 +449,13 @@ lemma supported_cofinality (T : Set (Gamma δ)) (hSne : {g | g ∉ T}.Nonempty)
     apply le_setCofinality
     intro u hu huco
     let pos : Set (HOrder δ) := {a | a ∈ u ∧ 0 < a}
-    let f : {a // a ∈ pos} → Gamma δ := fun a => rankOf a.1 a.2.2.ne'
+    let f : {a // a ∈ pos} → Gamma δ := fun a => rankOf a.val a.property.2.ne'
     let ranks : Set (Gamma δ) := range f
     have hrsub : ranks ⊆ S := by
       intro g hg
       obtain ⟨a, rfl⟩ := hg
       intro hT
-      exact (hu a.2.1) (rankOf a.1 a.2.2.ne') (coeff_rank_ne_zero a.2.2) hT
+      exact (hu a.property.1) (rankOf a.val a.property.2.ne') (coeff_rank_ne_zero a.property.2) hT
     have hrcof : ∀ s ∈ S, ∃ g ∈ ranks, s ≤ g := by
       intro s hs
       obtain ⟨a, ha, hsa⟩ := huco (basisQ s) (supportedOn_basis hs)
@@ -783,8 +783,7 @@ lemma horder_least_balanced (c : Cut (HOrder δ)) (hc : Cut.IsInteriorNonprincip
     have hupper_le : ∀ z ∈ c.upper, ∃ n, bump l g (f n) ≤ z :=
       upper_ge_bump_seq c hl f (fun p hp => hco p hp)
     have hbump_upper : ∀ n, bump l g (f n) ∈ c.upper := by
-      intro n
-      rcases hFiber_side c hmin l (f n) with hL | hU
+      intro n; rcases hFiber_side c hmin l (f n) with hL | hU
       · exact False.elim ((hf n) hL)
       · exact hU (bump_mem_hFiber l g (f n))
     have hci : setCoinitiality c.upper = ℵ₀ :=
@@ -951,7 +950,7 @@ open Classical in
 lemma neg_sub_neg_H (a b : HOrder δ) : (-a) - (-b) = b - a := by
   apply ofColex.injective
   ext i
-  simp [sub_eq_add_neg, Finsupp.add_apply, neg_neg, add_comm]
+  simp [sub_eq_add_neg, neg_neg, add_comm]
 
 open Classical in
 lemma lt_sub_of_add_lt {a b c : HOrder δ} (h : a + b < c) : a < c - b := by
@@ -1179,10 +1178,10 @@ lemma lower_character_bounded (c : Cut (HOrder δ)) (hc : Cut.IsInteriorNonprinc
   have hpair : ∀ g, g ∈ idx → ∃ l, ∃ hl : l ∈ c.lower, ∃ r, ∃ hr : r ∈ c.upper,
       rankOf (r - l) (HOrder.sub_pos_of_lt (c.ordered l hl r hr)).ne' = g :=
     fun g hg => hidx hg
-  let pick : {g // g ∈ idx} → HOrder δ := fun g => Classical.choose (hpair g.1 g.2)
+  let pick : {g // g ∈ idx} → HOrder δ := fun g => Classical.choose (hpair g.val g.property)
   have pick_spec : ∀ g : {g // g ∈ idx}, ∃ hl : pick g ∈ c.lower, ∃ r, ∃ hr : r ∈ c.upper,
-      rankOf (r - pick g) (HOrder.sub_pos_of_lt (c.ordered (pick g) hl r hr)).ne' = g.1 :=
-    fun g => Classical.choose_spec (hpair g.1 g.2)
+      rankOf (r - pick g) (HOrder.sub_pos_of_lt (c.ordered (pick g) hl r hr)).ne' = g.val :=
+    fun g => Classical.choose_spec (hpair g.val g.property)
   have hpick_cof : ∀ x ∈ c.lower, ∃ y ∈ range pick, x ≤ y := by
     intro x hx
     obtain ⟨tb, htb, hstrict⟩ := hbound x hx
@@ -1206,11 +1205,11 @@ lemma lower_character_bounded (c : Cut (HOrder δ)) (hc : Cut.IsInteriorNonprinc
       · exact h
       · exact (hsmall (le_of_eq h.symm)).elim
       · exact (hsmall h.le).elim
-    let bound : {x // x ∈ u} → Gamma δ := fun x => Classical.choose (hbound x.1 (hu x.2))
+    let bound : {x // x ∈ u} → Gamma δ := fun x => Classical.choose (hbound x.val (hu x.property))
     have hBsub : range bound ⊆ hCrossing c := by
       intro g hg
       obtain ⟨x, rfl⟩ := hg
-      exact (Classical.choose_spec (hbound x.1 (hu x.2))).1
+      exact (Classical.choose_spec (hbound x.val (hu x.property))).1
     have hBlt : #(range bound) < setCoinitiality (hCrossing c) := lt_of_le_of_lt mk_range_le hlt
     have hex : ∃ g, g ∈ hCrossing c ∧ ∀ y ∈ range bound, g < y := by
       by_contra hall

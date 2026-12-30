@@ -45,6 +45,11 @@ private theorem divideBySqrtTwo_toLinearMap :
   rfl
 
 open Classical in
+private theorem divideBySqrtTwo_apply (z : ℂ) :
+    divideBySqrtTwo z = (Real.sqrt 2)⁻¹ • z :=
+  rfl
+
+open Classical in
 private theorem det_divideBySqrtTwo :
     LinearMap.det (divideBySqrtTwo : ℂ ≃L[ℝ] ℂ).toLinearMap = 2⁻¹ := by
   rw [divideBySqrtTwo_toLinearMap, LinearMap.det_smul]
@@ -184,14 +189,14 @@ noncomputable def radialMixedSpaceUnit
     rw [mixedSpaceOfRealSpace_apply, mixedSpaceOfRealSpace_apply]
     apply Prod.ext
     · funext w
-      simp [hq w.1]
+      simp [hq w.val]
     · funext w
       simp_all
   inv_val := by
     rw [mixedSpaceOfRealSpace_apply, mixedSpaceOfRealSpace_apply]
     apply Prod.ext
     · funext w
-      simp [hq w.1]
+      simp [hq w.val]
     · funext w
       simp_all
 
@@ -231,22 +236,22 @@ theorem inner_traceRadialScale
       inner ℝ v (traceRadialScale K q hq z) := by
   suffices
     (∑ w : {w : InfinitePlace K // IsReal w},
-        (WithLp.fst z).ofLp w * (q w.1 * (WithLp.fst v).ofLp w)) +
+        (WithLp.fst z).ofLp w * (q w.val * (WithLp.fst v).ofLp w)) +
       ∑ w : {w : InfinitePlace K // IsComplex w},
         (((WithLp.snd z).ofLp w).re *
             (Real.sqrt 2 *
-              (q w.1 * divideBySqrtTwo ((WithLp.snd v).ofLp w)).re) +
+              (q w.val * divideBySqrtTwo ((WithLp.snd v).ofLp w)).re) +
           ((WithLp.snd z).ofLp w).im *
             (Real.sqrt 2 *
-              (q w.1 * divideBySqrtTwo ((WithLp.snd v).ofLp w)).im)) =
+              (q w.val * divideBySqrtTwo ((WithLp.snd v).ofLp w)).im)) =
       (∑ w : {w : InfinitePlace K // IsReal w},
-          q w.1 * (WithLp.fst z).ofLp w * (WithLp.fst v).ofLp w) +
+          q w.val * (WithLp.fst z).ofLp w * (WithLp.fst v).ofLp w) +
         ∑ w : {w : InfinitePlace K // IsComplex w},
           (Real.sqrt 2 *
-              (q w.1 * divideBySqrtTwo ((WithLp.snd z).ofLp w)).re *
+              (q w.val * divideBySqrtTwo ((WithLp.snd z).ofLp w)).re *
               ((WithLp.snd v).ofLp w).re +
             Real.sqrt 2 *
-              (q w.1 * divideBySqrtTwo ((WithLp.snd z).ofLp w)).im *
+              (q w.val * divideBySqrtTwo ((WithLp.snd z).ofLp w)).im *
               ((WithLp.snd v).ofLp w).im) by
     simpa [traceRadialScale, traceToMixed, unscaleComplexCoordinates,
       mixedEmbedding.euclidean.toMixed, mixedSpaceOfRealSpace_apply,
@@ -258,7 +263,7 @@ theorem inner_traceRadialScale
   · grind
   · apply Finset.sum_congr rfl
     intro w _
-    simp [divideBySqrtTwo]
+    simp [divideBySqrtTwo_apply]
     ring
 
 open Classical in
@@ -278,17 +283,17 @@ theorem traceRadialScale_symm_apply
   · funext w
     have hw := congrFun (congrArg Prod.fst h) w
     change (traceToMixed K ((traceRadialScale K q hq).symm v)).1 w =
-      (q w.1)⁻¹ * (traceToMixed K v).1 w
+      (q w.val)⁻¹ * (traceToMixed K v).1 w
     change (traceToMixed K v).1 w =
-      q w.1 * (traceToMixed K ((traceRadialScale K q hq).symm v)).1 w at hw
+      q w.val * (traceToMixed K ((traceRadialScale K q hq).symm v)).1 w at hw
     rw [hw]
     simp_all
   · funext w
     have hw := congrFun (congrArg Prod.snd h) w
     change (traceToMixed K ((traceRadialScale K q hq).symm v)).2 w =
-      ((↑((q w.1)⁻¹) : ℂ) * (traceToMixed K v).2 w)
+      ((↑((q w.val)⁻¹) : ℂ) * (traceToMixed K v).2 w)
     change (traceToMixed K v).2 w =
-      (q w.1 : ℂ) *
+      (q w.val : ℂ) *
         (traceToMixed K ((traceRadialScale K q hq).symm v)).2 w at hw
     rw [hw]
     simp_all
@@ -301,11 +306,11 @@ theorem traceConjugation_traceRadialScale
       traceRadialScale K q hq (traceConjugation K v) := by
   suffices
     (fun w ↦ (Real.sqrt 2 : ℂ) *
-        ((q w.1 : ℂ) *
+        ((q w.val : ℂ) *
           starRingEnd ℂ (divideBySqrtTwo ((WithLp.snd v).ofLp w)))) =
       (ContinuousLinearEquiv.piCongrRight
         (fun _ ↦ divideBySqrtTwo)).symm
-          ((fun w ↦ (q w.1 : ℂ)) *
+          ((fun w ↦ (q w.val : ℂ)) *
             (ContinuousLinearEquiv.piCongrRight
               (fun _ ↦ divideBySqrtTwo))
                 (fun w ↦ starRingEnd ℂ ((WithLp.snd v).ofLp w))) by
@@ -318,7 +323,7 @@ theorem traceConjugation_traceRadialScale
   funext w
   rw [ContinuousLinearEquiv.piCongrRight_symm_apply,
     divideBySqrtTwo_symm_apply]
-  simp [divideBySqrtTwo]
+  simp [divideBySqrtTwo_apply]
 
 open Classical in
 /-- A shape ideal lattice used in the Odlyzko-bound argument. -/
@@ -465,11 +470,11 @@ theorem norm_sq_traceRadialScale_traceEmbedding
   suffices
     ‖WithLp.toLp 2
         (WithLp.toLp 2
-            ((fun w ↦ q w.1) * (mixedEmbedding K x).1),
+            ((fun w ↦ q w.val) * (mixedEmbedding K x).1),
           WithLp.toLp 2
             ((ContinuousLinearEquiv.piCongrRight
               (fun _ ↦ divideBySqrtTwo)).symm
-                ((fun w ↦ (q w.1 : ℂ)) * (mixedEmbedding K x).2)))‖ ^ 2 =
+                ((fun w ↦ (q w.val : ℂ)) * (mixedEmbedding K x).2)))‖ ^ 2 =
       2 * ∑ w : InfinitePlace K, (w x) ^ 2 * (q w) ^ 2 by
     simpa [traceRadialScale, traceEmbedding, traceToMixed,
       unscaleComplexCoordinates, mixedEmbedding.euclidean.toMixed,
@@ -486,20 +491,20 @@ theorem norm_sq_traceRadialScale_traceEmbedding
     divideBySqrtTwo_symm_apply]
   change
     (∑ w : {w : InfinitePlace K // IsReal w},
-        |q w.1 * embedding_of_isReal w.2 x| ^ 2) +
+        |q w.val * embedding_of_isReal w.property x| ^ 2) +
       ∑ w : {w : InfinitePlace K // IsComplex w},
-        ‖Real.sqrt 2 • ((q w.1 : ℂ) * w.1.embedding x)‖ ^ 2 =
+        ‖Real.sqrt 2 • ((q w.val : ℂ) * w.val.embedding x)‖ ^ 2 =
       2 * ∑ w : InfinitePlace K, (w x) ^ 2 * (q w) ^ 2
   simp only [_root_.norm_smul, Real.norm_eq_abs,
     abs_of_nonneg (Real.sqrt_nonneg 2), norm_mul,
     Complex.norm_real, abs_mul]
   have hreal :
       (∑ w : {w : InfinitePlace K // IsReal w},
-        (|q w.1| * |embedding_of_isReal w.2 x|) ^ 2) = 0 := by
+        (|q w.val| * |embedding_of_isReal w.property x|) ^ 2) = 0 := by
     apply Finset.sum_eq_zero
     intro w _
     exact False.elim
-      (not_isReal_iff_isComplex.mpr (IsTotallyComplex.isComplex w.1) w.2)
+      (not_isReal_iff_isComplex.mpr (IsTotallyComplex.isComplex w.val) w.property)
   rw [hreal, zero_add]
   rw [← Equiv.sum_comp
     (Equiv.subtypeUnivEquiv (fun w : InfinitePlace K ↦ IsTotallyComplex.isComplex w))]
@@ -647,14 +652,14 @@ def nonzeroIdealElementEquivSingletonCompl
     nonzeroIdealElement K J ≃
       {x : ↥(J : Ideal (𝓞 K)) // x ∉ ({0} : Finset ↥(J : Ideal (𝓞 K)))} where
   toFun x :=
-    ⟨⟨x.1, x.2.1⟩, by
+    ⟨⟨x.val, x.property.1⟩, by
       simp only [Finset.mem_singleton]
       intro hx
-      exact x.2.2 (congrArg Subtype.val hx)⟩
+      exact x.property.2 (congrArg Subtype.val hx)⟩
   invFun x :=
-    ⟨x.1.1, x.1.2, by
+    ⟨x.val.val, x.val.property, by
       intro hx
-      apply x.2
+      apply x.property
       simp_all⟩
   left_inv x := by
     simp
@@ -732,9 +737,9 @@ private theorem radialMixedSpaceUnit_toLinearMap
         (mixedSpace K)).toLinearMap =
       LinearMap.prodMap
         (LinearMap.pi (fun w ↦
-          (q w.1 • LinearMap.id).comp (LinearMap.proj w)))
+          (q w.val • LinearMap.id).comp (LinearMap.proj w)))
         (LinearMap.pi (fun w ↦
-          (q w.1 • LinearMap.id).comp (LinearMap.proj w))) := by
+          (q w.val • LinearMap.id).comp (LinearMap.proj w))) := by
   apply LinearMap.ext
   intro x
   apply Prod.ext
@@ -749,8 +754,8 @@ theorem det_radialMixedSpaceUnit
     LinearMap.det
         ((radialMixedSpaceUnit K q hq).mulLeftLinearEquiv ℝ
           (mixedSpace K)).toLinearMap =
-      (∏ w : {w : InfinitePlace K // IsReal w}, q w.1) *
-        ∏ w : {w : InfinitePlace K // IsComplex w}, (q w.1) ^ 2 := by
+      (∏ w : {w : InfinitePlace K // IsReal w}, q w.val) *
+        ∏ w : {w : InfinitePlace K // IsComplex w}, (q w.val) ^ 2 := by
   rw [radialMixedSpaceUnit_toLinearMap,
     LinearMap.det_prodMap, LinearMap.det_pi, LinearMap.det_pi]
   simp [LinearMap.det_smul]
@@ -759,8 +764,8 @@ open Classical in
 theorem det_traceRadialScale
     (q : InfinitePlace K → ℝ) (hq : ∀ w, q w ≠ 0) :
     LinearMap.det (traceRadialScale K q hq).toLinearMap =
-      (∏ w : {w : InfinitePlace K // IsReal w}, q w.1) *
-        ∏ w : {w : InfinitePlace K // IsComplex w}, (q w.1) ^ 2 := by
+      (∏ w : {w : InfinitePlace K // IsReal w}, q w.val) *
+        ∏ w : {w : InfinitePlace K // IsComplex w}, (q w.val) ^ 2 := by
   let r :=
     ((radialMixedSpaceUnit K q hq).mulLeftLinearEquiv ℝ
       (mixedSpace K)).toLinearMap
@@ -776,8 +781,8 @@ theorem covolume_shapeIdealLattice
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (q : InfinitePlace K → ℝ) (hq : ∀ w, q w ≠ 0) :
     ZLattice.covolume (shapeIdealLattice K I q hq) =
-      |(∏ w : {w : InfinitePlace K // IsReal w}, q w.1) *
-        ∏ w : {w : InfinitePlace K // IsComplex w}, (q w.1) ^ 2| *
+      |(∏ w : {w : InfinitePlace K // IsReal w}, q w.val) *
+        ∏ w : {w : InfinitePlace K // IsComplex w}, (q w.val) ^ 2| *
         (FractionalIdeal.absNorm
           (I : FractionalIdeal (𝓞 K)⁰ K) * √|discr K|) := by
   have hsymm :
@@ -820,14 +825,14 @@ theorem covolume_shapeIdealLattice_expMapBasis
   rw [covolume_shapeIdealLattice]
   have hreal :
       (∏ w : {w : InfinitePlace K // IsReal w},
-        mixedEmbedding.fundamentalCone.expMapBasis y w.1) = 1 := by
+        mixedEmbedding.fundamentalCone.expMapBasis y w.val) = 1 := by
     apply Finset.prod_eq_one
     intro w _
     exact False.elim
-      (not_isReal_iff_isComplex.mpr (IsTotallyComplex.isComplex w.1) w.2)
+      (not_isReal_iff_isComplex.mpr (IsTotallyComplex.isComplex w.val) w.property)
   have hcomplex :
       (∏ w : {w : InfinitePlace K // IsComplex w},
-          (mixedEmbedding.fundamentalCone.expMapBasis y w.1) ^ 2) =
+          (mixedEmbedding.fundamentalCone.expMapBasis y w.val) ^ 2) =
         (∏ w : InfinitePlace K,
           mixedEmbedding.fundamentalCone.expMapBasis y w) ^ 2 := by
     rw [← Finset.prod_pow]

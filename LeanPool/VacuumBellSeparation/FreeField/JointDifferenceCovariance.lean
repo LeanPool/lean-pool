@@ -47,18 +47,18 @@ theorem jointComponent_test_separation {s : ℝ} (hs : 600 ≤ s)
 theorem jointDifferenceKernelOperator_pairing_component {μ s : ℝ}
     (hμ : 0 < μ) (hs : 600 ≤ s) (a b : Fin 2)
     (u v : SourceTestSpace hμ (jointSourceRegion s))
-    (hu : u.1 ∈ localizedTimeZeroSources (ball (jointCenterIndex s a) 1))
-    (hv : v.1 ∈ localizedTimeZeroSources (ball (jointCenterIndex s b) 1)) :
+    (hu : u.val ∈ localizedTimeZeroSources (ball (jointCenterIndex s a) 1))
+    (hv : v.val ∈ localizedTimeZeroSources (ball (jointCenterIndex s b) 1)) :
     inner ℝ (u : SourceHilbert hμ (jointSourceRegion s))
       (jointDifferenceKernelOperator hμ hs (v : SourceHilbert hμ (jointSourceRegion s))) =
-        if a = b then 0 else -timeZeroFourierCovariance μ u.1 v.1 := by
-  have huf : Function.support u.1.1.1 ⊆ closedBall (jointCenterIndex s a) 1 :=
+        if a = b then 0 else -timeZeroFourierCovariance μ u.val v.val := by
+  have huf : Function.support u.val.1.val ⊆ closedBall (jointCenterIndex s a) 1 :=
     ((subset_tsupport _).trans hu.1).trans ball_subset_closedBall
-  have hug : Function.support u.1.2.1 ⊆ closedBall (jointCenterIndex s a) 1 :=
+  have hug : Function.support u.val.2.val ⊆ closedBall (jointCenterIndex s a) 1 :=
     ((subset_tsupport _).trans hu.2).trans ball_subset_closedBall
-  have hvf : Function.support v.1.1.1 ⊆ closedBall (jointCenterIndex s b) 1 :=
+  have hvf : Function.support v.val.1.val ⊆ closedBall (jointCenterIndex s b) 1 :=
     ((subset_tsupport _).trans hv.1).trans ball_subset_closedBall
-  have hvg : Function.support v.1.2.1 ⊆ closedBall (jointCenterIndex s b) 1 :=
+  have hvg : Function.support v.val.2.val ⊆ closedBall (jointCenterIndex s b) 1 :=
     ((subset_tsupport _).trans hv.2).trans ball_subset_closedBall
   unfold jointDifferenceKernelOperator jointErrorOperator
   rw [add_apply, inner_add_right,
@@ -67,24 +67,24 @@ theorem jointDifferenceKernelOperator_pairing_component {μ s : ℝ}
   by_cases hab : a = b
   · simp only [ite_eq_left hab, add_zero]
   · simp only [ite_eq_right hab]
-    have hff (x y : EuclideanSpace ℝ (Fin 3)) (hx : u.1.1.1 x ≠ 0) (hy : v.1.1.1 y ≠ 0) :
+    have hff (x y : EuclideanSpace ℝ (Fin 3)) (hx : u.val.1.val x ≠ 0) (hy : v.val.1.val y ≠ 0) :
         (1 : ℝ) ≤ ‖x - y‖ := jointComponent_test_separation hs a b hab x y (huf hx) (hvf hy)
-    have hgg (x y : EuclideanSpace ℝ (Fin 3)) (hx : u.1.2.1 x ≠ 0) (hy : v.1.2.1 y ≠ 0) :
+    have hgg (x y : EuclideanSpace ℝ (Fin 3)) (hx : u.val.2.val x ≠ 0) (hy : v.val.2.val y ≠ 0) :
         (1 : ℝ) ≤ ‖x - y‖ := jointComponent_test_separation hs a b hab x y (hug hx) (hvg hy)
     have hfi : Integrable (fun p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
-        spatialFieldBesselKernel μ (p.1 - p.2) * u.1.1.1 p.1 * v.1.1.1 p.2) := by
+        spatialFieldBesselKernel μ (p.1 - p.2) * u.val.1.val p.1 * v.val.1.val p.2) := by
       have h := (integrable_spatialFieldKernel_pairing hμ (by norm_num : (0 : ℝ) < 1)
-        u.1.1 v.1.1 hff).re
+        u.val.1 v.val.1 hff).re
       simp only [RCLike.re_eq_complex_re, ← Complex.ofReal_mul, Complex.ofReal_re] at h
       exact h
     have hgi : Integrable (fun p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
-        spatialMomentumBesselKernel μ (p.1 - p.2) * u.1.2.1 p.1 * v.1.2.1 p.2) := by
+        spatialMomentumBesselKernel μ (p.1 - p.2) * u.val.2.val p.1 * v.val.2.val p.2) := by
       have h := (integrable_spatialMomentumKernel_pairing hμ (by norm_num : (0 : ℝ) < 1)
-        u.1.2 v.1.2 hgg).re
+        u.val.2 v.val.2 hgg).re
       simp only [RCLike.re_eq_complex_re, ← Complex.ofReal_mul, Complex.ofReal_re] at h
       exact h
     rw [timeZeroFourierCovariance_eq_bessel_kernel hμ (by norm_num : (0 : ℝ) < 1)
-      u.1 v.1 hff hgg, ← MeasureTheory.Measure.volume_eq_prod, integral_add hfi hgi]
+      u.val v.val hff hgg, ← MeasureTheory.Measure.volume_eq_prod, integral_add hfi hgi]
     ring
 
 /-- No inverse of regional synthesis is assumed: all four inputs are
@@ -92,8 +92,8 @@ literal regional test sources in the original total covariance norm. -/
 theorem jointDifferenceKernelOperator_pairing_sum {μ s : ℝ}
     (hμ : 0 < μ) (hs : 600 ≤ s)
     (u v : Fin 2 → SourceTestSpace hμ (jointSourceRegion s))
-    (hu : ∀ i, (u i).1 ∈ localizedTimeZeroSources (ball (jointCenterIndex s i) 1))
-    (hv : ∀ i, (v i).1 ∈ localizedTimeZeroSources (ball (jointCenterIndex s i) 1)) :
+    (hu : ∀ i, (u i).val ∈ localizedTimeZeroSources (ball (jointCenterIndex s i) 1))
+    (hv : ∀ i, (v i).val ∈ localizedTimeZeroSources (ball (jointCenterIndex s i) 1)) :
     inner ℝ ((u 0 : SourceHilbert hμ (jointSourceRegion s)) + (u 1 : SourceHilbert hμ
       (jointSourceRegion s)))
       (jointDifferenceKernelOperator hμ hs

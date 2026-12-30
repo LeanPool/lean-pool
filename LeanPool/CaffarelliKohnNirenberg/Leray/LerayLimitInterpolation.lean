@@ -49,11 +49,11 @@ private theorem lerayLimit_interpolation_bound
     exact ENNReal.ofReal_div_of_pos hBeta
   have hf₁ : MemLp (fun x => ‖d x‖ ^ theta) (ENNReal.ofReal p1) μ := by
     rw [hp1coe]
-    have h := hLow.norm_rpow_div (ENNReal.ofReal theta)
+    have h := hLow.norm_rpow_div (q := ENNReal.ofReal theta) (by norm_num) (by finiteness)
     simpa [ENNReal.toReal_ofReal hTheta.le] using h
   have hf₂ : MemLp (fun x => ‖d x‖ ^ beta) (ENNReal.ofReal p2) μ := by
     rw [hp2coe]
-    have h := hHigh.norm_rpow_div (ENNReal.ofReal beta)
+    have h := hHigh.norm_rpow_div (q := ENNReal.ofReal beta) (by norm_num) (by finiteness)
     simpa [ENNReal.toReal_ofReal hBeta.le] using h
   have hnorm₁ : eLpNorm' (fun x => ‖d x‖ ^ theta) p1 μ = eLpNorm' d 2 μ ^ theta := by
     have hpow := eLpNorm'_norm_rpow (μ := μ) d p1 theta hTheta
@@ -119,7 +119,7 @@ theorem lerayLimit_strongLp_of_strongL2_and_uniform_high
     h2half.mono fun _ hn => lt_of_le_of_lt hn (by norm_num)
   obtain ⟨n₀, hn₀⟩ := h2lt.exists
   have hDiffMem₀ : MemLp (F n₀ - G) (ENNReal.ofReal 2) μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact lt_trans hn₀ (by norm_num)
   have hGeq : G = F n₀ - (F n₀ - G) := by
     funext x
@@ -134,7 +134,7 @@ theorem lerayLimit_strongLp_of_strongL2_and_uniform_high
   obtain ⟨B, hBTop, hB⟩ := hbound
   have hFhigh (n : ℕ) :
       MemLp (F n) (ENNReal.ofReal (10 / 3 : ℝ)) μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact lt_of_le_of_lt (hB n) hBTop
   have hmeasure : TendstoInMeasure μ F atTop G :=
     tendstoInMeasure_of_tendsto_eLpNorm
@@ -152,7 +152,7 @@ theorem lerayLimit_strongLp_of_strongL2_and_uniform_high
     liminf_le_of_frequently_le' <|
       (Eventually.of_forall fun i => hB (ns i)).frequently
   have hGhigh : MemLp G (ENNReal.ofReal (10 / 3 : ℝ)) μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact lt_of_le_of_lt (hFatou.trans hliminf) hBTop
   have hDiffHigh (n : ℕ) :
       MemLp (F n - G) (ENNReal.ofReal (10 / 3 : ℝ)) μ :=

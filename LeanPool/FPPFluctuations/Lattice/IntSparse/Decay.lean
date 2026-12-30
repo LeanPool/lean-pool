@@ -100,7 +100,7 @@ theorem int_sparse_exists_geometric_bound {b θ : ℝ} (hb : 0 < b) (hθ : 0 < �
         (Real.rpow_nonneg hv0 _) hl1)
   have hlin (n : ℕ) : (n : ℝ) * (q - 1) ≤ q ^ n :=
     (le_add_of_nonneg_left zero_le_one).trans (one_add_mul_sub_le_pow (by linarith only [hq]) n)
-  rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
   apply Real.exp_le_exp.mpr
   have hd'' := mul_le_mul_of_nonneg_left ((hlin d).trans hd') (by positivity : 0 ≤ b / 4)
   have hm'' := mul_le_mul_of_nonneg_left ((hlin m).trans hm') (by positivity : 0 ≤ b / 4)

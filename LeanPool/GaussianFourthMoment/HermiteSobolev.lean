@@ -107,7 +107,7 @@ theorem coordPartial_hermitePiFun (i : ι) (a : ι → ℕ) (x : ι → ℝ) :
     show P.derivative.eval (x i) = (a i : ℝ) * aeval (x i) (Polynomial.hermite (a i - 1)) by
       dsimp only [P]
       rw [Polynomial.derivative_map, Polynomial.derivative_hermite, Polynomial.eval_map_algebraMap]
-      simp [nsmul_eq_mul]]
+      simp]
   split_ifs with h0
   · simp [h0]
   · obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero h0
@@ -140,7 +140,7 @@ theorem classicalSkorokhodDiv_single_hermitePiFun (i : ι) (a : ι → ℕ) (x :
       x i * aeval (x i) (Polynomial.hermite (a i)) -
         (a i : ℝ) * aeval (x i) (Polynomial.hermite (a i - 1)) := by
     rw [Polynomial.hermite_succ, Polynomial.derivative_hermite]
-    simp [map_sub, map_mul, nsmul_eq_mul]
+    simp [map_sub, map_mul]
   change x i * hermitePiFun a x - coordPartial i (hermitePiFun a) x = _
   rw [coordPartial_hermitePiFun, hfac_a, hermitePiFun_factor i a (a i + 1) x, hrec]
   have hfac_succ : ((a i + 1).factorial : ℝ) = ((a i + 1 : ℕ) : ℝ) * ((a i).factorial : ℝ) := by
@@ -234,7 +234,7 @@ private lemma hasSum_degree_mul_norm_sq {F : Lp ℝ 2 γ^[ι]} {G : ι → Lp �
     fun i ↦ by
       rw [← hasSum_update_succ_iff i (f := fun a : ι → ℕ ↦ (a i : ℝ) * ‖B.repr F a‖ ^ 2)
         (fun a ha ↦ by simp [ha])]
-      refine (B.hasSum_norm_sq_inner (G i)).congr_fun fun b ↦ ?_
+      refine (B.hasSum_norm_inner_sq (G i)).congr_fun fun b ↦ ?_
       rw [← B.repr_apply_apply, hFG.gaussianHermitePiBasis_repr_eq i b, Function.update_self,
         norm_mul, mul_pow, Real.norm_of_nonneg (Real.sqrt_nonneg _),
         Real.sq_sqrt (Nat.cast_nonneg _)]

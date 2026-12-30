@@ -92,7 +92,7 @@ theorem pause_fibres {α Y : Type*} (l : List α) (hl : l ≠ []) (keep : α →
   let scaled := fun x : I => (x : ℝ) * l.length
   let B := fun d : Fin l.length => scaled ⁻¹' Icc (d.val : ℝ) (d.val + 1 : ℝ)
   have closed (d : Fin l.length) : IsClosed (B d) :=
-    isClosed_Icc.preimage (continuous_subtype_val.mul continuous_const)
+    isClosed_Icc.preimage (continuous_subtypeVal.mul continuous_const)
   have covers (x : I) (_ : x ∈ uIcc s t) : ∃ d, x ∈ B d :=
     unit_cover _ hn (scaled x) (mul_nonneg x.property.1 hp.le)
       (mul_le_of_le_one_left hp.le x.property.2)

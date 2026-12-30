@@ -841,7 +841,7 @@ private theorem boost_two_thirds_to_pac (X : Type u) [MeasurableSpace X]
     -- Key: boosted_majority k f depends on k and Fin k.
     -- We show: boosted_majority k f = boosted_majority k' g when k = k' and f, g agree pointwise
     have hbm : ∀ {k k'} (hk : k = k') (f : Fin k → Bool) (g : Fin k' → Bool),
-        (∀ j : Fin k, f j = g ⟨j, hk ▸ j.2⟩) → boosted_majority k f = boosted_majority k' g := by
+        (∀ j : Fin k, f j = g ⟨j, hk ▸ j.isLt⟩) → boosted_majority k f = boosted_majority k' g := by
       intros k k' hk f g hfg; subst hk; exact congrArg (boosted_majority k) (funext hfg)
     apply hbm hsqrt'
     intro j
@@ -853,7 +853,7 @@ private theorem boost_two_thirds_to_pac (X : Type u) [MeasurableSpace X]
     -- We need: L.learn S₁ x = L.learn S₂ x where S₁ : Fin(blk) → ... and S₂ : Fin(n) → ...
     -- Use a helper that casts the learn input
     have hlearn_cast : ∀ {m m'} (hm : m = m') (S : Fin m → X × Bool) (S' : Fin m' → X × Bool),
-        (∀ i : Fin m, S i = S' ⟨i, hm ▸ i.2⟩) → L.learn S x = L.learn S' x := by
+        (∀ i : Fin m, S i = S' ⟨i, hm ▸ i.isLt⟩) → L.learn S x = L.learn S' x := by
       intros m m' hm S S' hS; subst hm; exact congrArg (L.learn · x) (funext hS)
     apply hlearn_cast hblk'
     intro ⟨i, hi⟩
@@ -861,7 +861,7 @@ private theorem boost_two_thirds_to_pac (X : Type u) [MeasurableSpace X]
     -- Goal: (ω ⟨j*n+i, _⟩, c (ω ⟨j*n+i, _⟩)) = (ω ⟨i+n*j, _⟩, c (ω ⟨i+n*j, _⟩))
     -- The Fin values have the same .val (j*n+i = i+n*j by ring)
     -- So the Fins are equal by proof irrelevance, and hence the pairs are equal
-    simp only [show j.1 * n + i = i + n * j.1 from by ring]
+    simp only [show j.val * n + i = i + n * j.val from by ring]
   -- Step 3e: Error set equality
   have herr_set_eq : ∀ (ω : Fin ((n + 1) * n) → X),
       {x | L'.learn (fun i => (ω i, c (ω i))) x ≠ c x} =

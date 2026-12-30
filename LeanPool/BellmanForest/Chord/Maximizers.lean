@@ -84,9 +84,9 @@ theorem isClosed_ordered (continuous : Continuous γ) {first second : ℝ → �
       (Complex.continuous_re.comp pathContinuous)).add
       ((Real.continuous_sin.comp angleContinuous).mul (Complex.continuous_im.comp pathContinuous))
   have earlyContinuous : Continuous fun point : ℝ × (span × span) => (point.2.1 : ℝ) :=
-    (continuous_fst.comp continuous_snd).subtype_val
+    (continuous_fst.comp continuous_snd).subtypeVal
   have lateContinuous : Continuous fun point : ℝ × (span × span) => (point.2.2 : ℝ) :=
-    (continuous_snd.comp continuous_snd).subtype_val
+    (continuous_snd.comp continuous_snd).subtypeVal
   set graph : Set (ℝ × (span × span)) :=
     (⋂ other ∈ span, {point | pair (heading (first point.1)) (γ other) ≤
         pair (heading (first point.1)) (γ point.2.1)}) ∩

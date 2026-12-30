@@ -151,7 +151,7 @@ private theorem uc_integrableOn_of_l2
   have hfinite : IsFiniteMeasure (volume.restrict Q) :=
     ⟨by simpa using hQ⟩
   have hfLp : MemLp f (2 : ℝ≥0∞) (volume.restrict Q) := by
-    apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+    apply (memLp_iff_lintegral_rpow_eNorm_lt_top
       (p := (2 : ℝ≥0∞)) (μ := volume.restrict Q)
       (by norm_num) (by norm_num) hfmeas).2
     simpa using hL2

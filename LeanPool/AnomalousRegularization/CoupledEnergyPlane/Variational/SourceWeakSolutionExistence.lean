@@ -44,7 +44,7 @@ theorem exists_sourceProjectedEvolution_with_highTimeBound (K : ι → ℕ) (Kma
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -57,7 +57,7 @@ theorem exists_sourceProjectedEvolution_with_highTimeBound (K : ι → ℕ) (Kma
     (hvm : Measurable (fun p : Set.Icc a b × Vec 2 => v p.1 p.2))
     (hAm : ∀ i j d, Measurable (fun p : Set.Icc a b × Vec 2 => A i j d p.1 p.2)) :
     ∃ u : C(Set.Icc a b, ProjectedFamily h),
-      (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.1,
+      (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.val,
         projectedOperator
           ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hC hA).reindex
             (clampPoint a b hab)) N ν s (extendCurve hab u s) + projectedSource N F g s) ∧
@@ -145,7 +145,7 @@ theorem exists_sourcePlaneGalerkin_weakSubsequence (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -160,7 +160,7 @@ theorem exists_sourcePlaneGalerkin_weakSubsequence (K : ι → ℕ) (Kmax : ℕ)
     ∃ (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
       (W : PlaneHighTime (h := h) K a b) (φ : ℕ → ℕ), StrictMono φ ∧
       (∃ R : ℝ, ∀ N, ‖higherBandBochner N K a b hab (u N)‖ ≤ R) ∧
-      (∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+      (∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
         projectedOperator
           ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hC hA).reindex
             (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s) ∧
@@ -175,7 +175,7 @@ theorem exists_sourcePlaneGalerkin_weakSubsequence (K : ι → ℕ) (Kmax : ℕ)
           Filter.atTop (nhds (ell W))) := by
   classical
   let P (N : ℕ) (u : C(Set.Icc a b, ProjectedFamily h)) :=
-    (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.1,
+    (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hC hA).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab u s) + projectedSource N F g s) ∧
@@ -231,7 +231,7 @@ theorem exists_sourcePlaneContinuousCarriers (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -307,7 +307,7 @@ theorem exists_sourcePlaneWeakSolution (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))

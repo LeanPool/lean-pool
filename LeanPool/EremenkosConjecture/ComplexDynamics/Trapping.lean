@@ -31,7 +31,7 @@ theorem mem_juliaSet_of_escape_of_closure_trappedSet {f : ℂ → ℂ}
   obtain ⟨ψ, hψ, g, hg⟩ := hnormal id strictMono_id
   have hgc : Continuous g := hg.continuous
     (Filter.Eventually.frequently (Filter.Eventually.of_forall fun n =>
-      OnePoint.continuous_coe.comp ((hf.iterate (ψ n)).comp continuous_subtype_val)))
+      OnePoint.continuous_coe.comp ((hf.iterate (ψ n)).comp continuous_subtypeVal)))
   let S : Set RiemannSphere := (fun w : ℂ => (w : RiemannSphere)) '' B
   have hS : IsClosed S := (hB.image OnePoint.continuous_coe).isClosed
   have hpoint : ∀ w : U, Tendsto (fun n => sphericalIterate f (ψ n) w) atTop (𝓝 (g w)) :=
@@ -41,7 +41,7 @@ theorem mem_juliaSet_of_escape_of_closure_trappedSet {f : ℂ → ℂ}
     apply hS.mem_of_tendsto (hpoint w)
     exact (hψ.tendsto_atTop.eventually hw).mono fun n hn => ⟨(f^[ψ n]) w, hn, rfl⟩
   have hcl : (⟨z, hzU⟩ : U) ∈ closure (((↑) : U → ℂ) ⁻¹' trappedSet f B) :=
-    hU.isOpenMap_subtype_val.preimage_closure_subset_closure_preimage hacc
+    hU.isOpenMap_subtypeVal.preimage_closure_subset_closure_preimage hacc
   have hmem : g ⟨z, hzU⟩ ∈ S := closure_minimal hsub (hS.preimage hgc) hcl
   have heq : g ⟨z, hzU⟩ = (∞ : RiemannSphere) :=
     tendsto_nhds_unique (hpoint ⟨z, hzU⟩)

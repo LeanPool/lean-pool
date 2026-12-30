@@ -46,8 +46,8 @@ and the clock of the first window onto those of the second. -/
 theorem occurrence_reindex {p q : ParametrizedWalk} {l r l' r' : ℝ} (hlr : l < r) (hlr' : l' < r')
     (h : occurrenceRecord p l r = occurrenceRecord q l' r') :
     ∃ κ : ℤ, l' = l + κ ∧ r' = r + κ ∧
-      (∀ j ∈ Finset.Icc ⌊l⌋ ⌈r⌉, q.1.1 (j + κ) = p.1.1 j) ∧
-      (∀ u ∈ Icc l r, q.1.2 (u + κ) = p.1.2 u) := by
+      (∀ j ∈ Finset.Icc ⌊l⌋ ⌈r⌉, q.val.1 (j + κ) = p.val.1 j) ∧
+      (∀ u ∈ Icc l r, q.val.2 (u + κ) = p.val.2 u) := by
   have h2 := congrArg Prod.snd h
   rw [Roads.occurrenceRecord_list hlr, Roads.occurrenceRecord_list hlr'] at h2
   have hfc : ⌊l⌋ < ⌈r⌉ := Int.floor_lt_ceil_of_lt hlr
@@ -61,7 +61,7 @@ theorem occurrence_reindex {p q : ParametrizedWalk} {l r l' r' : ℝ} (hlr : l <
     intro k hk
     exact (List.map_inj_left.mp h2) k (List.mem_range.mpr hk)
   have key : ∀ k < (⌈r⌉ - ⌊l⌋).toNat,
-      p.1.1 (⌊l⌋ + k) = q.1.1 (⌊l'⌋ + k) ∧ p.1.1 (⌊l⌋ + k + 1) = q.1.1 (⌊l'⌋ + k + 1) ∧
+      p.val.1 (⌊l⌋ + k) = q.val.1 (⌊l'⌋ + k) ∧ p.val.1 (⌊l⌋ + k + 1) = q.val.1 (⌊l'⌋ + k + 1) ∧
       max l ((⌊l⌋ + k : ℤ) : ℝ) - ((⌊l⌋ + k : ℤ) : ℝ) = max l' ((⌊l'⌋ + k : ℤ) : ℝ) - ((⌊l'⌋ + k :
       ℤ) : ℝ) ∧
       min r (((⌊l⌋ + k : ℤ) : ℝ) + 1) - ((⌊l⌋ + k : ℤ) : ℝ) = min r' (((⌊l'⌋ + k : ℤ) : ℝ) + 1) -
@@ -174,10 +174,11 @@ edges of `p` in the window. -/
 structure WindowAgree (p q : ParametrizedWalk) (ω ω' : Config) (A B : ℝ) (κ : ℤ) : Prop where
   cut : cutParameter q A = cutParameter p A + κ
   last : lastParameter q B = lastParameter p B + κ
-  vertex : ∀ j ∈ Finset.Icc ⌊cutParameter p A⌋ ⌈lastParameter p B⌉, q.1.1 (j + κ) = p.1.1 j
-  clock : ∀ u ∈ Icc (cutParameter p A) (lastParameter p B), q.1.2 (u + κ) = p.1.2 u
+  vertex : ∀ j ∈ Finset.Icc ⌊cutParameter p A⌋ ⌈lastParameter p B⌉, q.val.1 (j + κ) = p.val.1 j
+  clock : ∀ u ∈ Icc (cutParameter p A) (lastParameter p B), q.val.2 (u + κ) = p.val.2 u
   weight : ∀ j ∈ Finset.Ico ⌊cutParameter p A⌋ ⌈lastParameter p B⌉,
-    ω' ⟨s(p.1.1 j, p.1.1 (j + 1)), p.2.1 j⟩ = ω ⟨s(p.1.1 j, p.1.1 (j + 1)), p.2.1 j⟩
+    ω' ⟨s(p.val.1 j, p.val.1 (j + 1)), p.property.1 j⟩ = ω ⟨s(p.val.1 j, p.val.1 (j + 1)),
+        p.property.1 j⟩
 
 variable {p q : ParametrizedWalk} {ω ω' : Config} {A B lo hi : ℝ} {κ : ℤ}
 
@@ -209,8 +210,9 @@ theorem WindowAgree.symm (h : WindowAgree p q ω ω' A B κ) : WindowAgree q p �
     have hv1 := h.vertex (j + -κ + 1) (Finset.mem_Icc.mpr ⟨by omega, by omega⟩)
     rw [show j + -κ + κ = j by omega] at hv0
     rw [show j + -κ + 1 + κ = j + 1 by omega] at hv1
-    have he : (⟨s(q.1.1 j, q.1.1 (j + 1)), q.2.1 j⟩ : Edge) = ⟨s(p.1.1 (j + -κ), p.1.1 (j + -κ +
-    1)), p.2.1 _⟩ := by
+    have he : (⟨s(q.val.1 j, q.val.1 (j + 1)),
+        q.property.1 j⟩ : Edge) = ⟨s(p.val.1 (j + -κ), p.val.1 (j + -κ +
+    1)), p.property.1 _⟩ := by
       apply Subtype.ext
       change s(_, _) = s(_, _)
       rw [hv0, hv1]
@@ -285,8 +287,8 @@ theorem WindowAgree.cost_eq (h : WindowAgree p q ω ω' A B κ) {a b : ℝ}
       omega
     have hv0 := h.vertex k (Finset.mem_Icc.mpr ⟨hk1, by omega⟩)
     have hv1 := h.vertex (k + 1) (Finset.mem_Icc.mpr ⟨by omega, hk2⟩)
-    have he : (⟨s(q.1.1 (k + κ), q.1.1 (k + κ + 1)), q.2.1 (k + κ)⟩ : Edge) =
-        ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ := by
+    have he : (⟨s(q.val.1 (k + κ), q.val.1 (k + κ + 1)), q.property.1 (k + κ)⟩ : Edge) =
+        ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ := by
       apply Subtype.ext
       change s(_, _) = s(_, _)
       rw [hv0, show k + κ + 1 = (k + 1) + κ by omega, hv1]
@@ -319,8 +321,8 @@ and the
 excess from the first cut of the integer part of the level. -/
 def triplesOf (hh : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p : ParametrizedWalk) (lo hi : ℝ) :
     Set (Plane × ℝ × ℝ) :=
-  {z | ∃ u : ℝ, lo ≤ p.1.2 u ∧ p.1.2 u ≤ hi ∧
-    z = (walkPoint p u, p.1.2 u, forwardExcess hh n ω p (cutParameter p ⌊p.1.2 u⌋) u)}
+  {z | ∃ u : ℝ, lo ≤ p.val.2 u ∧ p.val.2 u ≤ hi ∧
+    z = (walkPoint p u, p.val.2 u, forwardExcess hh n ω p (cutParameter p ⌊p.val.2 u⌋) u)}
 
 theorem WindowAgree.triples_subset (h : WindowAgree p q ω ω' (lo - 1) (hi + 1) κ) (hh : Plane →L[ℝ]
 ℝ)
@@ -332,13 +334,13 @@ theorem WindowAgree.triples_subset (h : WindowAgree p q ω ω' (lo - 1) (hi + 1)
     have := clock_monotone p (not_lt.mp hcon)
     rw [clock_lastParameter] at this
     linarith
-  have hcl : q.1.2 (u + κ) = p.1.2 u := h.clock u ⟨hu1, hu2.le⟩
+  have hcl : q.val.2 (u + κ) = p.val.2 u := h.clock u ⟨hu1, hu2.le⟩
   refine ⟨u + κ, by rw [hcl]; exact hlo, by rw [hcl]; exact hhi, ?_⟩
   rw [hcl, h.walkPoint_eq hu1 hu2]
-  have hfl1 : p.1.2 u - 1 < ⌊p.1.2 u⌋ := Int.sub_one_lt_floor _
-  have hfl2 : (⌊p.1.2 u⌋ : ℝ) ≤ p.1.2 u := Int.floor_le _
-  have hcut := h.cutParameter_eq (t := (⌊p.1.2 u⌋ : ℝ)) ⟨by linarith, by linarith⟩
-  have hcu : cutParameter p ⌊p.1.2 u⌋ ≤ u := (cutParameter_le_iff p _ _).mpr hfl2
+  have hfl1 : p.val.2 u - 1 < ⌊p.val.2 u⌋ := Int.sub_one_lt_floor _
+  have hfl2 : (⌊p.val.2 u⌋ : ℝ) ≤ p.val.2 u := Int.floor_le _
+  have hcut := h.cutParameter_eq (t := (⌊p.val.2 u⌋ : ℝ)) ⟨by linarith, by linarith⟩
+  have hcu : cutParameter p ⌊p.val.2 u⌋ ≤ u := (cutParameter_le_iff p _ _).mpr hfl2
   rw [hcut, h.forwardExcess_eq hh n (cutParameter_mono p (by linarith)) hcu hu2]
 
 theorem WindowAgree.triples_eq (h : WindowAgree p q ω ω' (lo - 1) (hi + 1) κ) (hh : Plane →L[ℝ] ℝ)
@@ -352,7 +354,8 @@ a `WindowAgree`. -/
 theorem windowAgree_of_record_eq {p q : ParametrizedWalk} {ω ω' : Config} {A B : ℝ} (hAB : A < B)
     (hrec : roadRecord p A B hAB.le = roadRecord q A B hAB.le)
     (hw : ∀ j ∈ Finset.Ico ⌊cutParameter p A⌋ ⌈lastParameter p B⌉,
-      ω' ⟨s(p.1.1 j, p.1.1 (j + 1)), p.2.1 j⟩ = ω ⟨s(p.1.1 j, p.1.1 (j + 1)), p.2.1 j⟩) :
+      ω' ⟨s(p.val.1 j, p.val.1 (j + 1)), p.property.1 j⟩ = ω ⟨s(p.val.1 j, p.val.1 (j + 1)),
+          p.property.1 j⟩) :
     ∃ κ : ℤ, WindowAgree p q ω ω' A B κ := by
   rw [roadRecord_eq_occurrenceRecord, roadRecord_eq_occurrenceRecord] at hrec
   obtain ⟨κ, h1, h2, h3, h4⟩ := occurrence_reindex (cut_lt_last hAB) (cut_lt_last hAB) hrec

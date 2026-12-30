@@ -317,7 +317,7 @@ theorem dist_h_h {z z' : Shat} (hz : z ∈ H.V) (hz' : z' ∈ H.V) :
   · obtain rfl := h.patchH.subsingleton_of_empty h.rep₂ hB hz hz'
     rw [D.dist_self]
     exact Nat.zero_le _
-  · obtain ⟨b, hb⟩ := nonempty_iff_ne_empty.mpr hB
+  · obtain ⟨b, hb⟩ := ne_empty_iff_nonempty.mp hB
     have hU := h.patchH.U_subset h.rep₂ ⟨b, hb⟩
     have := h.patchH.dist_le (by have := h.rep₀; omega) h.rep₂ (a := D.rad.atomOf z) (b
       := D.rad.atomOf z')
@@ -350,7 +350,7 @@ theorem isPreconnected_union {k : ℕ} : IsPreconnected (nearZone D H k ∪ (A �
     by_cases hB : B = ∅
     · rw [hB, union_empty]
       exact hzone
-    · obtain ⟨b, hb⟩ := nonempty_iff_ne_empty.mpr hB
+    · obtain ⟨b, hb⟩ := ne_empty_iff_nonempty.mp hB
       obtain ⟨v, hv⟩ := h.patchH.2.2.1
       have hvU := H.V_subset_U hv
       exact hzone.union v (hzH hvU) (h.patchH.U_subset h.rep₂ ⟨b,
@@ -363,7 +363,7 @@ theorem isPreconnected_union {k : ℕ} : IsPreconnected (nearZone D H k ∪ (A �
     by_cases hA : A = ∅
     · rw [hA, union_empty]
       exact h₁
-    · obtain ⟨b, hb⟩ := nonempty_iff_ne_empty.mpr hA
+    · obtain ⟨b, hb⟩ := ne_empty_iff_nonempty.mp hA
       exact h₁.union y hyz (h.patchC.U_subset h.rep₁ ⟨b, hb⟩ (C.V_subset_U h.y_mem))
         (h.patchC.isPreconnected h.rep₁)
   have he : nearZone D H k ∪ (A ∪ B) = (nearZone D H k ∪ B) ∪ A := by

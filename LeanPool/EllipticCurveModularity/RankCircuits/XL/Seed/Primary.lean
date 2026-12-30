@@ -80,7 +80,7 @@ private lemma lower {v : V K} (hv : v ∈ F.bad)
   let f : D K →+ D K :=
     { toFun := fun I ↦ I - I v • divisor (u : K)
       map_zero' := by simp
-      map_add' := by intros; rw [Finsupp.add_apply,add_smul]; abel }
+      map_add' := by intros; rw [add_apply,add_smul]; abel }
   refine ⟨q.comp f, fun x n ↦ ?_, fun I h ↦ ?_⟩
   · let b := divisor (x : K) v
     let y := x / u^b

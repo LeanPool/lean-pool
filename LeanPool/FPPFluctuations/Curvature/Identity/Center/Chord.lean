@@ -23,7 +23,7 @@ namespace FPPCurvature
 open CurvatureVariance FPPLattice Filter
 
 private theorem center_abs_deriv_slopeCost_le (μ : PtNorm 1) (t : ℝ) :
-    |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) := by
+    |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) := by
   rw [← Real.norm_eq_abs]
   exact norm_deriv_le_of_lip' (apply_nonneg _ _) (Eventually.of_forall fun x => by
     simpa only [Real.norm_eq_abs] using abs_slopeCost_sub_le μ x t)
@@ -31,7 +31,7 @@ private theorem center_abs_deriv_slopeCost_le (μ : PtNorm 1) (t : ℝ) :
 /-- Rounding the transverse increment changes the tangent-profile cost by a bounded amount
 per unit of rounding error, uniformly in the positive lag. -/
 theorem center_profileK_round_bound (μ : PtNorm 1) (t : ℝ) {l : ℝ} (hl : 0 < l) (w d : ℝ) :
-    |profileK μ t l (w + d) - profileK μ t l w| ≤ 2 * μ.1 (pt2 0 1) * |d| := by
+    |profileK μ t l (w + d) - profileK μ t l w| ≤ 2 * μ.val (pt2 0 1) * |d| := by
   rw [profileK_eq μ t hl.ne', profileK_eq μ t hl.ne']
   let a := slopeCost μ (t + (w + d) / l) - slopeCost μ (t + w / l)
   have he : l * (slopeCost μ (t + (w + d) / l) - slopeCost μ t) -
@@ -47,7 +47,7 @@ theorem center_profileK_round_bound (μ : PtNorm 1) (t : ℝ) {l : ℝ} (hl : 0 
     _ ≤ l * |a| + |deriv (slopeCost μ) t| * |d| := by
       simpa only [abs_neg, abs_mul, abs_of_pos hl] using abs_add_le (l * a)
         (-(deriv (slopeCost μ) t * d))
-    _ ≤ l * (μ.1 (pt2 0 1) * (|d| / l)) + μ.1 (pt2 0 1) * |d| :=
+    _ ≤ l * (μ.val (pt2 0 1) * (|d| / l)) + μ.val (pt2 0 1) * |d| :=
       add_le_add (mul_le_mul_of_nonneg_left ha hl.le)
         (mul_le_mul_of_nonneg_right (center_abs_deriv_slopeCost_le μ t) (abs_nonneg d))
     _ = _ := by field_simp; ring
@@ -60,10 +60,10 @@ theorem center_chord_padding_budget (μ : PtNorm 1) (t : ℝ)
     (hK : 0 ≤ profileK μ t l w)
     (h : (1 - ε) * profileK μ t (l + L) (w + (L * (w / l) + δ)) - E₁ ≤
       (1 + ε) * profileK μ t L (L * (w / l) + δ) + E₂ + A) :
-    (1 - 3 * ε) * profileK μ t l w - (E₁ + E₂ + 2 * μ.1 (pt2 0 1)) ≤ A := by
+    (1 - 3 * ε) * profileK μ t l w - (E₁ + E₂ + 2 * μ.val (pt2 0 1)) ≤ A := by
   have hl := hL.trans_le hLl
   have hll := add_pos hl hL
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   have hround {s : ℝ} (hs : 0 < s) (v : ℝ) :
       |profileK μ t s (v + δ) - profileK μ t s v| ≤ V :=

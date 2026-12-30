@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.Switch.Compactness
+import Mathlib.Data.Finsupp.Encodable
 
 /-! # Small Primes -/
 

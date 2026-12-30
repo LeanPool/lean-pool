@@ -61,7 +61,7 @@ theorem exists_spt {W : ℕ → List Letter} {a : ℕ × ℂ} (ha : a ∈ Dsk W)
 
 /-- The pasting relation on the discs. -/
 def wordSetoid (W : ℕ → List Letter) : Setoid (Dsk W) :=
-  ⟨fun a b => PRel W a.1 b.1, ⟨fun _ => .refl _, fun h => .symm _ _ h, fun h h'
+  ⟨fun a b => PRel W a.val b.val, ⟨fun _ => .refl _, fun h => .symm _ _ h, fun h h'
     => .trans _ _ _ h h'⟩⟩
 
 /-- The quotient of the discs of `W` by the pasting relation. -/
@@ -82,12 +82,12 @@ theorem presents_wordMap {W : ℕ → List Letter} (h0 : (Dsk W).Nonempty) : Pre
   · rw [continuousOn_iff_continuous_domRestrict]
     have e : (Dsk W).domRestrict (wordMap h0) = Quotient.mk (wordSetoid W) := by
       funext a
-      exact wordMap_of_mem h0 a.2
+      exact wordMap_of_mem h0 a.property
     rw [e]
     exact continuous_quotient_mk'
   · refine eq_univ_of_forall fun x => ?_
     obtain ⟨a, rfl⟩ := Quotient.exists_rep x
-    exact ⟨a.1, a.2, wordMap_of_mem h0 a.2⟩
+    exact ⟨a.val, a.property, wordMap_of_mem h0 a.property⟩
   · rw [wordMap_of_mem h0 ha, wordMap_of_mem h0 hb]
     exact ⟨fun h => Quotient.exact h, fun h => Quotient.sound h⟩
 
@@ -170,7 +170,7 @@ theorem finite_class (hW : FinW W) (hP : IsPaired W) {a : ℕ × ℂ} (ha : a �
 
 /-- The pasting relation is closed. -/
 theorem isClosed_prel (hW : FinW W) (hP : IsPaired W) :
-    IsClosed {p : Dsk W × Dsk W | PRel W p.1.1 p.2.1} := by
+    IsClosed {p : Dsk W × Dsk W | PRel W p.1.val p.2.val} := by
   classical
   let Cn := crn W
   have hCn : Cn.Finite := finite_crn hW
@@ -180,30 +180,30 @@ theorem isClosed_prel (hW : FinW W) (hP : IsPaired W) :
   have hkey : ∀ a ∈ Dsk W, ∀ b, a ∉ Cn → PRel W a b → b = a ∨ Stp W a b :=
     fun a ha b hna hr => prel_of_not_crn hP ha hna hr
   let R1 : Set (Dsk W × Dsk W) := {p | p.1 = p.2}
-  let R2 : Set (Dsk W × Dsk W) := {p | Stp W p.1.1 p.2.1}
-  let R3 : Set (Dsk W × Dsk W) := {p | p.1.1 ∈ Cn ∧ p.2.1 ∈ Cn ∧ PRel W p.1.1 p.2.1}
+  let R2 : Set (Dsk W × Dsk W) := {p | Stp W p.1.val p.2.val}
+  let R3 : Set (Dsk W × Dsk W) := {p | p.1.val ∈ Cn ∧ p.2.val ∈ Cn ∧ PRel W p.1.val p.2.val}
   have hR2 : IsClosed R2 := by
-    have hc : Continuous fun p : Dsk W × Dsk W => (p.1.1, p.2.1) := by fun_prop
+    have hc : Continuous fun p : Dsk W × Dsk W => (p.1.val, p.2.val) := by fun_prop
     exact (isCompact_stp hW).isClosed.preimage hc
   have hR3 : R3.Finite := by
-    have hinj : InjOn (fun p : Dsk W × Dsk W => (p.1.1, p.2.1)) R3 := fun p _ q _ he => by
+    have hinj : InjOn (fun p : Dsk W × Dsk W => (p.1.val, p.2.val)) R3 := fun p _ q _ he => by
       obtain ⟨h1, h2⟩ := Prod.mk.inj he
       exact Prod.ext (Subtype.ext h1) (Subtype.ext h2)
     exact Set.Finite.of_finite_image ((hCn.prod hCn).subset (by
       rintro _ ⟨p, hp, rfl⟩
       exact ⟨hp.1, hp.2.1⟩)) hinj
-  have e : {p : Dsk W × Dsk W | PRel W p.1.1 p.2.1} = R1 ∪ R2 ∪ R3 := by
+  have e : {p : Dsk W × Dsk W | PRel W p.1.val p.2.val} = R1 ∪ R2 ∪ R3 := by
     ext ⟨a, b⟩
     constructor
     · intro hr
-      have hr' : PRel W a.1 b.1 := hr
-      by_cases ha : a.1 ∈ Cn
-      · by_cases hb : b.1 ∈ Cn
+      have hr' : PRel W a.val b.val := hr
+      by_cases ha : a.val ∈ Cn
+      · by_cases hb : b.val ∈ Cn
         · exact .inr ⟨ha, hb, hr'⟩
-        · rcases hkey b.1 b.2 a.1 hb (.symm _ _ hr') with h | h
+        · rcases hkey b.val b.property a.val hb (.symm _ _ hr') with h | h
           · exact .inl (.inl (Subtype.ext h))
           · exact .inl (.inr (hsym _ _ h))
-      · rcases hkey a.1 a.2 b.1 ha hr' with h | h
+      · rcases hkey a.val a.property b.val ha hr' with h | h
         · exact .inl (.inl (Subtype.ext h.symm))
         · exact .inl (.inr h)
     · rintro ((h | h) | h)

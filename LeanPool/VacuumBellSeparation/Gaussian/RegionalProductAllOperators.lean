@@ -42,7 +42,7 @@ theorem mem_span_effects_of_mem_closed_starSubalgebra
     have hy1 : y ≤ (1 : S) := by
       apply (CStarAlgebra.norm_le_one_iff_of_nonneg y hy.1).mp
       simpa only [Metric.mem_closedBall, dist_zero_right] using hy.2
-    exact Submodule.subset_span ⟨y.2, hy0, hy1⟩
+    exact Submodule.subset_span ⟨y.property, hy0, hy1⟩
   | zero => exact K.zero_mem
   | add y z hy hz ihy ihz => exact K.add_mem ihy ihz
   | smul c y hy ih => exact K.smul_mem c ih

@@ -102,7 +102,7 @@ theorem exists_linearIndependent_subcone [Finite I] (A : I → E) {x : E}
   obtain ⟨w, hw⟩ := (Submodule.mem_span_range_iff_exists_fun (Nonneg ℝ)).mp hx
   obtain ⟨s, _, hs, v, hv, heq⟩ :=
     exists_nonneg_representation_linearIndependent A Finset.univ
-      (fun i ↦ (w i : ℝ)) (fun i _ ↦ (w i).property)
+      (fun i ↦ (w i : ℝ)) (fun i _ ↦ (w i).val_nonneg)
   refine ⟨s, hs, ?_⟩
   have hsum : (∑ i ∈ s, v i • A i) = x := by
     exact heq.trans (by simpa only [← Nonneg.coe_smul] using hw)

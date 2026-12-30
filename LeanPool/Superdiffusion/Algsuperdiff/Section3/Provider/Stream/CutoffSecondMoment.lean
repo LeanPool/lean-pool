@@ -244,10 +244,10 @@ theorem integral_frobeniusMass_finiteShellIncrement (M : ABKModel d) (n m : ℤ)
 full-measure cutoff carrier. -/
 theorem integral_cutoffSampleLaw_comp_val (M : ABKModel d) {f : ShellSeq d → ℝ}
     (hf : Measurable f) :
-    ∫ omega : CutoffSample d, f omega.1 ∂(cutoffSampleLaw M).toMeasure =
+    ∫ omega : CutoffSample d, f omega.val ∂(cutoffSampleLaw M).toMeasure =
       ∫ omega : ShellSeq d, f omega ∂M.P.toMeasure := by
   conv_rhs => rw [← map_cutoffSampleLaw_val M]
-  exact (integral_map measurable_subtype_coe.aemeasurable
+  exact (integral_map measurable_subtypeVal.aemeasurable
     hf.aestronglyMeasurable).symm
 
 /-! ## The lower-infinite limit -/
@@ -286,17 +286,17 @@ envelope. -/
 private theorem abs_finiteLowerCutoff_entry_le_cutoffLocalControl (ell m : ℤ)
     (q : ℕ) (omega : CutoffSample d) {x : Vec d}
     (hx : x ∈ openCubeSet (originCube d ell)) (i l : Fin d) :
-    |finiteLowerCutoff m q omega.1 x i l| ≤ cutoffLocalControl ell m omega := by
+    |finiteLowerCutoff m q omega.val x i l| ≤ cutoffLocalControl ell m omega := by
   rw [finiteLowerCutoff_apply_entry_eq_sum_range_desc]
-  calc |∑ r ∈ Finset.range q, omega.1 (m - (r : ℤ)) x i l|
-      ≤ ∑ r ∈ Finset.range q, |omega.1 (m - (r : ℤ)) x i l| :=
+  calc |∑ r ∈ Finset.range q, omega.val (m - (r : ℤ)) x i l|
+      ≤ ∑ r ∈ Finset.range q, |omega.val (m - (r : ℤ)) x i l| :=
         Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ r ∈ Finset.range q, localCubeControl ell (omega.1 (m - (r : ℤ))) :=
+    _ ≤ ∑ r ∈ Finset.range q, localCubeControl ell (omega.val (m - (r : ℤ))) :=
         Finset.sum_le_sum fun r _ =>
-          abs_entry_le_localCubeControl ell (omega.1 (m - (r : ℤ))) hx i l
-    _ ≤ ∑' r : ℕ, localCubeControl ell (omega.1 (m - (r : ℤ))) :=
+          abs_entry_le_localCubeControl ell (omega.val (m - (r : ℤ))) hx i l
+    _ ≤ ∑' r : ℕ, localCubeControl ell (omega.val (m - (r : ℤ))) :=
         (summable_cutoffLocalControl ell m omega).sum_le_tsum _
-          (fun r _ => localCubeControl_nonneg ell (omega.1 (m - (r : ℤ))))
+          (fun r _ => localCubeControl_nonneg ell (omega.val (m - (r : ℤ))))
     _ = cutoffLocalControl ell m omega := rfl
 
 /-- The finite lower truncations converge to the genuine cutoff in Frobenius
@@ -304,20 +304,20 @@ mass, pointwise on the public carrier. -/
 private theorem tendsto_frobeniusMass_finiteLowerCutoff (ell m : ℤ)
     (omega : CutoffSample d) {x : Vec d}
     (hx : x ∈ openCubeSet (originCube d ell)) :
-    Tendsto (fun q : ℕ => matrixFrobeniusNormSq (finiteLowerCutoff m q omega.1 x))
+    Tendsto (fun q : ℕ => matrixFrobeniusNormSq (finiteLowerCutoff m q omega.val x))
       atTop (nhds (matrixFrobeniusNormSq (cutoff m omega x))) := by
   have hentry : ∀ i l : Fin d,
-      Tendsto (fun q : ℕ => finiteLowerCutoff m q omega.1 x i l) atTop
+      Tendsto (fun q : ℕ => finiteLowerCutoff m q omega.val x i l) atTop
         (nhds (cutoff m omega x i l)) := by
     intro i l
-    have hsum : Summable (fun r : ℕ => omega.1 (m - (r : ℤ)) x i l) := by
+    have hsum : Summable (fun r : ℕ => omega.val (m - (r : ℤ)) x i l) := by
       refine (summable_cutoffLocalControl ell m omega).of_norm_bounded fun r => ?_
       simpa only [Real.norm_eq_abs] using
-        abs_entry_le_localCubeControl ell (omega.1 (m - (r : ℤ))) hx i l
+        abs_entry_le_localCubeControl ell (omega.val (m - (r : ℤ))) hx i l
     simpa only [finiteLowerCutoff_apply_entry_eq_sum_range_desc,
       cutoff_apply_entry] using hsum.hasSum.tendsto_sum_nat
   change Tendsto (fun q : ℕ =>
-    ∑ i : Fin d, ∑ l : Fin d, finiteLowerCutoff m q omega.1 x i l ^ 2) atTop
+    ∑ i : Fin d, ∑ l : Fin d, finiteLowerCutoff m q omega.val x i l ^ 2) atTop
     (nhds (∑ i : Fin d, ∑ l : Fin d, cutoff m omega x i l ^ 2))
   exact tendsto_finsetSum _ fun i _ =>
     tendsto_finsetSum _ fun l _ => (hentry i l).pow 2
@@ -327,7 +327,7 @@ moment. -/
 private theorem integral_frobeniusMass_finiteLowerCutoff (M : ABKModel d) (m : ℤ)
     (q : ℕ) (x : Vec d) :
     ∫ omega : CutoffSample d,
-        matrixFrobeniusNormSq (finiteLowerCutoff m q omega.1 x)
+        matrixFrobeniusNormSq (finiteLowerCutoff m q omega.val x)
         ∂(cutoffSampleLaw M).toMeasure =
       ∑ k ∈ Finset.Ioc (m - (q : ℤ)) m, (3 : ℝ) ^ (2 * M.gamma * (k : ℝ)) *
         (Disorder.cstarPlus M * Real.log 3) := by
@@ -415,7 +415,7 @@ theorem integral_frobeniusMass_cutoff (M : ABKModel d) (m : ℤ) (x : Vec d) :
   obtain ⟨ell, hx⟩ := exists_mem_openCubeSet_originCube x
   have hmeas : ∀ q : ℕ, AEStronglyMeasurable
       (fun omega : CutoffSample d =>
-        matrixFrobeniusNormSq (finiteLowerCutoff m q omega.1 x))
+        matrixFrobeniusNormSq (finiteLowerCutoff m q omega.val x))
       (cutoffSampleLaw M).toMeasure := by
     intro q
     have hrewrite : ∀ omega : ShellSeq d,
@@ -430,10 +430,10 @@ theorem integral_frobeniusMass_cutoff (M : ABKModel d) (m : ℤ) (x : Vec d) :
       have := measurable_frobeniusMass_finsetSum (d := d)
         (Finset.Ioc (m - (q : ℤ)) m) x
       simpa only [hrewrite] using this
-    exact (hbase.comp measurable_subtype_coe).aestronglyMeasurable
+    exact (hbase.comp measurable_subtypeVal).aestronglyMeasurable
   have hdct : Tendsto
       (fun q : ℕ => ∫ omega : CutoffSample d,
-        matrixFrobeniusNormSq (finiteLowerCutoff m q omega.1 x)
+        matrixFrobeniusNormSq (finiteLowerCutoff m q omega.val x)
         ∂(cutoffSampleLaw M).toMeasure)
       atTop (nhds (∫ omega : CutoffSample d,
         matrixFrobeniusNormSq (cutoff m omega x)
@@ -447,11 +447,11 @@ theorem integral_frobeniusMass_cutoff (M : ABKModel d) (m : ℤ) (x : Vec d) :
         tendsto_frobeniusMass_finiteLowerCutoff ell m omega hx)
     rw [Real.norm_eq_abs,
       abs_of_nonneg (matrixFrobeniusNormSq_nonneg
-        (finiteLowerCutoff m q omega.1 x))]
+        (finiteLowerCutoff m q omega.val x))]
     exact matrixFrobeniusNormSq_le_of_abs_entry_le fun i l =>
       abs_finiteLowerCutoff_entry_le_cutoffLocalControl ell m q omega hx i l
   have hvalue : ∀ q : ℕ, ∫ omega : CutoffSample d,
-      matrixFrobeniusNormSq (finiteLowerCutoff m q omega.1 x)
+      matrixFrobeniusNormSq (finiteLowerCutoff m q omega.val x)
       ∂(cutoffSampleLaw M).toMeasure =
         Disorder.cstarPlus M * Kgamma M.gamma / 2 *
           ((3 : ℝ) ^ (2 * M.gamma * (m : ℝ)) -

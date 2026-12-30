@@ -196,7 +196,8 @@ lemma exact_triangle F : Exact (pullbackAlong (G := F) S.g) (pullbackAlong S.f) 
   Exact (comp (F := F) h.extClass.toTotalH) (pullbackAlong S.g) := let L := contravariant h F
   ⟨exact_precomp (.inr ⟨_, _, (L.exact_f_g ..).1 <| · ..⟩),
     exact_precomp (.inr ⟨_, _, (L.exact_g_delta ..).1 <| · ..⟩), exact_precomp @(Nat.rec (.inl <|
-    (map_eq_zero_iff _ L.7).1 <| · ..) fun _ _ ↦ (.inr ⟨_, _, (L.exact_delta_f ..).1 <| · ..⟩))⟩
+    (map_eq_zero_iff _ L.injective_f).1 <| · ..) fun _ _ ↦
+    (.inr ⟨_, _, (L.exact_delta_f ..).1 <| · ..⟩))⟩
 
 /-- The Yoneda isomorphism from G(c) to the total Ext(ℤ[h_c], G), which is concentrated in
 degree 0; here h_c = Hom(c, −). -/

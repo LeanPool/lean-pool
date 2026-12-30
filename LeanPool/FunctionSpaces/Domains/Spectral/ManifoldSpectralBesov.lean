@@ -129,7 +129,7 @@ theorem chartSobolevEmbedding_chartLiftSobolevLinear (k : Fin A.n) (U : H^{1}(E)
   have h := LinearEquiv.ofInjective_apply
     (A.chartSobolevEmbedding μ : A.chartSobolev μ →ₗ[ℂ] Lp ℂ 2 μ)
     (h := A.chartSobolevEmbedding_injective) (A.chartLiftSobolevLinear μ k U)
-  rw [chartLiftSobolevLinear, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [chartLiftSobolevLinear, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply] at h
   exact h.symm
 

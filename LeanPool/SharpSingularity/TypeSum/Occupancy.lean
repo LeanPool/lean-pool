@@ -39,16 +39,16 @@ theorem card_agree_on (m : ℕ) [NeZero m] (U : Finset (Fin n)) (f : Fin n → Z
   classical
   -- such words are determined by their values off `U`
   have e : {x : Fin n → ZMod m // ∀ i ∈ U, x i = f i} ≃ ({i // i ∉ U} → ZMod m) :=
-    { toFun := fun x i => x.1 i.1
+    { toFun := fun x i => x.val i.val
       invFun := fun y => ⟨fun i => if h : i ∈ U then f i else y ⟨i, h⟩, fun i hi => by simp [hi]⟩
       left_inv := fun x => by
         ext i
         by_cases h : i ∈ U
-        · simp [h, x.2 i h]
+        · simp [h, x.property i h]
         · simp [h]
       right_inv := fun y => by
         ext i
-        simp [i.2] }
+        simp [i.property] }
   rw [← Fintype.card_subtype, Fintype.card_congr e, Fintype.card_fun, ZMod.card,
     Fintype.card_subtype_compl, Fintype.card_fin, Fintype.card_coe]
 

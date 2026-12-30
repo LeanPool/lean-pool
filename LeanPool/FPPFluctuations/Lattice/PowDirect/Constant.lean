@@ -46,9 +46,9 @@ private theorem pow_direct_constant_test (μ : PtNorm 1) (A B : ℝ) (hA : 0 < A
         ‖point (γ.getVert i₁) - point (γ.getVert j)‖ ≤ 3 * r →
         ‖point (γ.getVert i₂) - point (γ.getVert j)‖ ≤ 3 * r →
         ‖point (γ.getVert i₃) - point (γ.getVert j)‖ ≤ 3 * r →
-        μ.1 (point (γ.getVert i₂) - point (γ.getVert i₁)) +
-          μ.1 (point (γ.getVert i₃) - point (γ.getVert i₂)) -
-          μ.1 (point (γ.getVert i₃) - point (γ.getVert i₁)) ≤
+        μ.val (point (γ.getVert i₂) - point (γ.getVert i₁)) +
+          μ.val (point (γ.getVert i₃) - point (γ.getVert i₂)) -
+          μ.val (point (γ.getVert i₃) - point (γ.getVert i₁)) ≤
             r * ((18 * A + 3) * (1 / Real.log r ^ (20 : ℕ))) := by
   have hB₀ : 0 < B := zero_lt_one.trans_le hB
   have hlim : Tendsto (fun r : ℝ => (Real.log r) ^ (-20 : ℝ)) atTop (𝓝 0) :=
@@ -108,7 +108,8 @@ private theorem pow_direct_constant_test (μ : PtNorm 1) (A B : ℝ) (hA : 0 < A
   nlinarith only [hhA, hthree]
 
 theorem pow_forwardAt_of_regularFrom
-    (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ
+        (1 / 4))
     (K : ℕ) (A : ℝ) (hA : 0 < A) :
     ∃ η : ℝ, 0 < η ∧ ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m →
       ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
@@ -165,7 +166,7 @@ theorem pow_forwardAt_of_regularFrom
       have hh := mul_le_mul_of_nonneg_right (min_le_right (κ / 2) η₀) (abs_nonneg ((u : ℝ) - v))
       linarith only [hh])) hnear hbox'
   let v (i : ℕ) := point (γ.getVert (max i j)) - point (γ.getVert (min i j))
-  let L := fderiv ℝ (fun w => μ.1 w)
+  let L := fderiv ℝ (fun w => μ.val w)
   have ht₀ : pt2 1 t ≠ 0 := by
     intro ht'
     have hh := congrArg (fun w : Pt 1 => w.fst) ht'
@@ -175,7 +176,7 @@ theorem pow_forwardAt_of_regularFrom
       ‖L (v i) - L (pt2 1 t)‖ ≤ θ / 2 := by
     have hnpos : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
     have hv : 0 < ‖v i‖ := by linarith only [hnpos, hi']
-    have hupper : (μ.1 (v i) - L (pt2 1 t) (v i)) / ‖v i‖ ≤ 4 * δ := by
+    have hupper : (μ.val (v i) - L (pt2 1 t) (v i)) / ‖v i‖ ≤ 4 * δ := by
       apply (div_le_iff₀ hv).mpr
       exact (hmacro' i).trans (by nlinarith only [mul_le_mul_of_nonneg_left hi' hδ.le])
     have hlo := sub_nonneg.mpr (fderiv_apply_le_norm μ ht₀ (hC1.1 _ ht₀) (v i))

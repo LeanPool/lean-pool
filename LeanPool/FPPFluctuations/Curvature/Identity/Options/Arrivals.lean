@@ -23,7 +23,7 @@ open CurvatureVariance FPPLattice SimpleGraph
 
 private noncomputable def prefixPrice (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerProblem) (J : Cls)
     (ω : Config 1) (c : ℕ) (y : ℤ) (p : (x : ℤ) × OptionsLayerWalk L 0 c x y) : EReal :=
-  arrival μ t L pr J ω 0 p.1 + (kernelCost μ t ω p.2.1 : EReal)
+  arrival μ t L pr J ω 0 p.1 + (kernelCost μ t ω p.2.val : EReal)
 
 private theorem options_prefix_iInf_ne_bot (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerProblem)
     (J : Cls) (ω : Config 1) (c : ℕ) (y : ℤ) :
@@ -40,7 +40,7 @@ private theorem options_prefix_iInf_ne_bot (μ : PtNorm 1) (t : ℝ) (L : ℕ) (
   · rename_i hz
     rw [← EReal.coe_add, EReal.coe_le_coe_iff]
     have h := hB ⟨z, hz, rfl⟩
-    have hc : 0 ≤ (walkCost ω π.1 : ℝ) := NNReal.coe_nonneg _
+    have hc : 0 ≤ (walkCost ω π.val : ℝ) := NNReal.coe_nonneg _
     dsimp [f] at h
     dsimp [C, p]
     push_cast
@@ -55,7 +55,7 @@ private theorem options_arrival_eq_prefix_iInf (μ : PtNorm 1) (t : ℝ) (L : �
   | zero =>
     refine le_antisymm ?_ ?_
     · refine le_iInf fun ⟨z, π⟩ => ?_
-      obtain ⟨he, hπ⟩ := options_layerWalk_same_cut π.1 π.2
+      obtain ⟨he, hπ⟩ := options_layerWalk_same_cut π.val π.property
       have hy : z = y := congrArg (fun u : Vertex 1 => u.2 0) he
       subst z
       simp only [prefixPrice, hπ, Walk.copy_rfl_rfl, options_kernelCost_nil, EReal.coe_zero,
@@ -67,7 +67,7 @@ private theorem options_arrival_eq_prefix_iInf (μ : PtNorm 1) (t : ℝ) (L : �
   | succ c ih =>
     simp only [arrival]
     let f (z : ℤ) := prefixPrice μ t L pr J ω c z
-    let g (z : ℤ) (q : OptionsLayerWalk L c (c + 1) z y) := (kernelCost μ t ω q.1 : EReal)
+    let g (z : ℤ) (q : OptionsLayerWalk L c (c + 1) z y) := (kernelCost μ t ω q.val : EReal)
     have hstep : ∀ z : ℤ, arrival μ t L pr J ω c z + layerKernel μ t L c ω z y =
         ⨅ a, ⨅ b, f z a + g z b := by
       intro z
@@ -80,7 +80,7 @@ private theorem options_arrival_eq_prefix_iInf (μ : PtNorm 1) (t : ℝ) (L : �
         refine le_iInf fun b => ?_
         dsimp only [g]
         rw [kernelCost, EReal.coe_le_coe_iff]
-        linarith only [NNReal.coe_nonneg (walkCost ω b.1)]
+        linarith only [NNReal.coe_nonneg (walkCost ω b.val)]
     have hj : (0 : ℤ) ≤ c := Int.natCast_nonneg c
     have hk : (c : ℤ) ≤ c + 1 := le_add_of_nonneg_right zero_le_one
     rw [iInf_congr hstep]
@@ -90,7 +90,8 @@ private theorem options_arrival_eq_prefix_iInf (μ : PtNorm 1) (t : ℝ) (L : �
       refine (iInf_le _ z).trans ((iInf₂_le ⟨x, a⟩ b).trans_eq ?_)
       simp only [f, g, prefixPrice, hab, options_kernelCost_append, EReal.coe_add, add_assoc]
     · refine le_iInf fun z => le_iInf₂ fun ⟨x, a⟩ b => ?_
-      let p : OptionsLayerWalk L 0 (c + 1) x y := ⟨a.1.append b.1, a.2.append hj hk b.2⟩
+      let p : OptionsLayerWalk L 0 (c + 1) x y := ⟨a.val.append b.val,
+          a.property.append hj hk b.property⟩
       have h := iInf_le (fun p => prefixPrice μ t L pr J ω (c + 1) y p) ⟨x, p⟩
       simpa only [f, g, p, prefixPrice, options_kernelCost_append, EReal.coe_add, add_assoc] using h
 

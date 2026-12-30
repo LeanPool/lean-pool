@@ -34,16 +34,16 @@ theorem good_at_dpt {l : ℕ} {g : M.Φ}
 open Classical in
 theorem u_bounds (d : ℕ) (k : ℤ) (r : ℕ) (f : M.Φ) {kF : ℤ}
     (hF : M.flagTree.key (d + 1 + r) f = kF) :
-    (kF : ℝ) / 2 ^ (r + 1) - k ≤ (M.F.flagSlope f.1 - scA M (d, k)) / wcA (d, k) ∧
-      (M.F.flagSlope f.1 - scA M (d, k)) / wcA (d, k) < ((kF : ℝ) + 1) / 2 ^ (r + 1) - k := by
-  have e : (M.F.flagSlope f.1 - M.θ) / cw (d + 1 + r) =
-      ((M.F.flagSlope f.1 - scA M (d, k)) / wcA (d, k) + k) * 2 ^ (r + 1) := by
+    (kF : ℝ) / 2 ^ (r + 1) - k ≤ (M.F.flagSlope f.val - scA M (d, k)) / wcA (d, k) ∧
+      (M.F.flagSlope f.val - scA M (d, k)) / wcA (d, k) < ((kF : ℝ) + 1) / 2 ^ (r + 1) - k := by
+  have e : (M.F.flagSlope f.val - M.θ) / cw (d + 1 + r) =
+      ((M.F.flagSlope f.val - scA M (d, k)) / wcA (d, k) + k) * 2 ^ (r + 1) := by
     unfold cw scA wcA
     dsimp only
     rw [show d + 1 + r = d + (r + 1) by omega, pow_add]
     field_simp
     ring
-  have h : cidx M.θ (d + 1 + r) (M.F.flagSlope f.1) = kF := hF
+  have h : cidx M.θ (d + 1 + r) (M.F.flagSlope f.val) = kF := hF
   rw [cidx, Int.floor_eq_iff, e] at h
   have hP : (0 : ℝ) < 2 ^ (r + 1) := by positivity
   obtain ⟨h1, h2⟩ := h
@@ -55,15 +55,15 @@ open Classical in
 theorem mass_bound {l : ℕ} {g : M.Φ} {a : ℝ} (U : Set ℝ) (t : Finset M.Φ)
     (hm : a * M.flagTree.cmP M.pt (dpt M σ (l + 1) g) g ≤ M.flagTree.mass t)
     (ht : ∀ f ∈ t, f ∈ M.flagTree.cellP M.pt (dpt M σ (l + 1) g) g ∧
-      (M.F.flagSlope f.1 - scA M (cF M σ (l + 1) g)) / wcA (cF M σ (l + 1) g) ∈ U)
+      (M.F.flagSlope f.val - scA M (cF M σ (l + 1) g)) / wcA (cF M σ (l + 1) g) ∈ U)
     (s1 s2 : Finset M.Φ)
     (h1 : ∀ f, f ∈ s1 ↔
-      (M.pt f = M.pt g ∧ cellA M σ (l + 1) (M.F.flagSlope f.1) = cF M σ (l + 1) g))
-    (h2 : ∀ f, (M.pt f = M.pt g ∧ cellA M σ (l + 1) (M.F.flagSlope f.1) = cF M σ (l + 1) g ∧
-      (M.F.flagSlope f.1 - scA M (cF M σ (l + 1) g)) / wcA (cF M σ (l + 1) g) ∈ U) → f ∈ s2) :
+      (M.pt f = M.pt g ∧ cellA M σ (l + 1) (M.F.flagSlope f.val) = cF M σ (l + 1) g))
+    (h2 : ∀ f, (M.pt f = M.pt g ∧ cellA M σ (l + 1) (M.F.flagSlope f.val) = cF M σ (l + 1) g ∧
+      (M.F.flagSlope f.val - scA M (cF M σ (l + 1) g)) / wcA (cF M σ (l + 1) g) ∈ U) → f ∈ s2) :
     a * ∑ f ∈ s1, (treeInput M σ).μ f ≤ ∑ f ∈ s2, (treeInput M σ).μ f := by
   have hcell : ∀ f, f ∈ M.flagTree.cellP M.pt (dpt M σ (l + 1) g) g ↔
-      (M.pt f = M.pt g ∧ cellA M σ (l + 1) (M.F.flagSlope f.1) = cF M σ (l + 1) g) := by
+      (M.pt f = M.pt g ∧ cellA M σ (l + 1) (M.F.flagSlope f.val) = cF M σ (l + 1) g) := by
     intro f
     rw [M.flagTree.mem_cellP M.pt, cellA_flag, cF_eq_iff_key]
   have e1 : ∑ f ∈ s1, (treeInput M σ).μ f = M.flagTree.cmP M.pt (dpt M σ (l + 1) g) g := by

@@ -269,6 +269,33 @@ theorem integrand_pullback (ch : IsPipeChart b0 X t₁ T) {θ : ℝ → Vec 2 �
   congr 1
   ring
 
+private theorem pipeDrift_coordinate_abs_le (ch : IsPipeChart b0 X t₁ T) {B : ℝ}
+    (hbB : ∀ t x, ‖b t x‖ ≤ B) (hb0B : ∀ t x, ‖b0 t x‖ ≤ B)
+    {t : ℝ} (ht : t ∈ Set.Icc (t₁ - 8 * T) t₁) (y : Vec 2) (j : Fin 2) :
+    |pipeDrift b b0 X t₁ (t, y) j| ≤ 5 * |B| := by
+  have hw : ‖b t (X t y t₁) - b0 t (X t y t₁)‖ ≤ 2 * B := by
+    have := norm_sub_le (b t (X t y t₁)) (b0 t (X t y t₁))
+    linarith [hbB t (X t y t₁), hb0B t (X t y t₁)]
+  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hbB 0 0)
+  have h1 : vecNormSq ((pipeJac X t₁ (t, y))⁻¹.mulVec (b t (X t y t₁) - b0 t (X t y t₁))) ≤
+      9 / 4 * vecNormSq (b t (X t y t₁) - b0 t (X t y t₁)) :=
+    pipeJac_inv_close ch ht y (b t (X t y t₁) - b0 t (X t y t₁))
+  have h2 := vecNormSq_le_two_mul_norm_sq (b t (X t y t₁) - b0 t (X t y t₁))
+  have h3 : ‖b t (X t y t₁) - b0 t (X t y t₁)‖ ^ 2 ≤ (2 * B) ^ 2 :=
+    pow_le_pow_left₀ (norm_nonneg _) hw 2
+  have h4 : vecNormSq (pipeDrift b b0 X t₁ (t, y)) ≤ (5 * |B|) ^ 2 := by
+    have : (5 * |B|) ^ 2 = 25 * B ^ 2 := by rw [mul_pow, sq_abs]; ring
+    have h5 : (pipeDrift b b0 X t₁ (t, y)) = (pipeJac X t₁ (t, y))⁻¹.mulVec
+      (b t (X t y t₁) - b0 t (X t y t₁)) := rfl
+    rw [this, h5]
+    nlinarith
+  have h6 := norm_le_sqrt_vecNormSq (pipeDrift b b0 X t₁ (t, y))
+  have h7 : Real.sqrt (vecNormSq (pipeDrift b b0 X t₁ (t, y))) ≤ 5 * |B| :=
+    Real.sqrt_le_iff.2 ⟨by positivity, h4⟩
+  have h8 := norm_le_pi_norm (pipeDrift b b0 X t₁ (t, y)) j
+  rw [Real.norm_eq_abs] at h8
+  exact h8.trans (h6.trans h7)
+
 theorem pipe_pullback_weak_core (ch : IsPipeChart b0 X t₁ T) (hT : 0 < T) {B : ℝ}
     (hbm : Measurable fun p : ℝ × Vec 2 => b p.1 p.2)
     (hb0m : Measurable fun p : ℝ × Vec 2 => b0 p.1 p.2)
@@ -382,30 +409,8 @@ theorem pipe_pullback_weak_core (ch : IsPipeChart b0 X t₁ T) (hT : 0 < T) {B :
     fin_cases j
     · exact (h0 p).trans (le_max_left _ _)
     · exact (h1 p).trans (le_max_right _ _)
-  have hVb : ∀ p ∈ S, ∀ j : Fin 2, |pipeDrift b b0 X t₁ p j| ≤ 5 * |B| := by
-    rintro ⟨t, y⟩ hp j
-    have hw : ‖b t (X t y t₁) - b0 t (X t y t₁)‖ ≤ 2 * B := by
-      have := norm_sub_le (b t (X t y t₁)) (b0 t (X t y t₁))
-      linarith [hbB t (X t y t₁), hb0B t (X t y t₁)]
-    have hB0 : 0 ≤ B := (norm_nonneg _).trans (hbB 0 0)
-    have h1 : vecNormSq ((pipeJac X t₁ (t, y))⁻¹.mulVec (b t (X t y t₁) - b0 t (X t y t₁))) ≤
-        9 / 4 * vecNormSq (b t (X t y t₁) - b0 t (X t y t₁)) :=
-      pipeJac_inv_close ch (hSw _ hp) y (b t (X t y t₁) - b0 t (X t y t₁))
-    have h2 := vecNormSq_le_two_mul_norm_sq (b t (X t y t₁) - b0 t (X t y t₁))
-    have h3 : ‖b t (X t y t₁) - b0 t (X t y t₁)‖ ^ 2 ≤ (2 * B) ^ 2 :=
-      pow_le_pow_left₀ (norm_nonneg _) hw 2
-    have h4 : vecNormSq (pipeDrift b b0 X t₁ (t, y)) ≤ (5 * |B|) ^ 2 := by
-      have : (5 * |B|) ^ 2 = 25 * B ^ 2 := by rw [mul_pow, sq_abs]; ring
-      have h5 : (pipeDrift b b0 X t₁ (t, y)) = (pipeJac X t₁ (t, y))⁻¹.mulVec
-        (b t (X t y t₁) - b0 t (X t y t₁)) := rfl
-      rw [this, h5]
-      nlinarith
-    have h6 := norm_le_sqrt_vecNormSq (pipeDrift b b0 X t₁ (t, y))
-    have h7 : Real.sqrt (vecNormSq (pipeDrift b b0 X t₁ (t, y))) ≤ 5 * |B| :=
-      Real.sqrt_le_iff.2 ⟨by positivity, h4⟩
-    have h8 := norm_le_pi_norm (pipeDrift b b0 X t₁ (t, y)) j
-    rw [Real.norm_eq_abs] at h8
-    exact h8.trans (h6.trans h7)
+  have hVb : ∀ p ∈ S, ∀ j : Fin 2, |pipeDrift b b0 X t₁ p j| ≤ 5 * |B| :=
+    fun p hp j => pipeDrift_coordinate_abs_le ch hbB hb0B (hSw p hp) p.2 j
   have hid : Integrable (fun p => U p * vecDot (pipeDrift b b0 X t₁ p) (stSpaceGrad ζ p))
       (volume.restrict S) := by
     refine hUint.mul_bdd (c := 2 * (5 * |B|) * Cg) ?_ ?_

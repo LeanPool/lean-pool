@@ -585,7 +585,7 @@ lemma card_le_of_chain_log (g : ℤ → ℝ) (hg : ∀ j j', j ≤ j' → g j' �
     rw [hm, Nat.cast_sub this]; push_cast; ring
   have h2 : (1 - τ) ^ m ≤ Real.exp (-τ) ^ m :=
     pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp (-τ)]) m
-  rw [← Real.exp_nat_mul] at h2
+  rw [← Real.exp_natCast_mul] at h2
   have h3 : θ / W ≤ Real.exp (m * (-τ)) := by
     rw [div_le_iff₀ hW0]; nlinarith
   have h4 : Real.log (θ / W) ≤ m * (-τ) := (Real.log_le_iff_le_exp (div_pos hθ hW0)).2 h3

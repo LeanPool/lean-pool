@@ -91,7 +91,7 @@ private lemma slope_le [Fintype κ] [Nonempty κ]
     (hs : marks x ⊆ marks y ∪ D.support) :
     ∃ n : ℕ, slope x ≤ n • (slope y + D) := by
   refine ⟨(deg (slope x)).toNat, fun P => ?_⟩
-  rw [Finsupp.smul_apply, nsmul_eq_mul, Finsupp.add_apply]
+  rw [smul_apply, nsmul_eq_mul, add_apply]
   have hy : 0 ≤ slope y P := (show 0 ≤ slope y from spread_nonneg _) P
   rcases le_or_gt (slope x P) 0 with h | h
   · exact h.trans (mul_nonneg (Int.natCast_nonneg _) (add_nonneg hy (hD P)))

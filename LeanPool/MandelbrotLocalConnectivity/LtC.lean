@@ -185,7 +185,7 @@ theorem transverseB {T : TuningData} (hG : Ly.Graphs) (hR : HC.RenormCopy T)
   refine ⟨univ, isOpen_univ, subset_univ _, fun U Q Tc W Ψ Eq hW hU => ?_⟩
   exact
     transverse_core hG (by omega) hy₀ H.ql hy hA (τ := pt T w i)
-      (continuous_subtype_val.comp (T.continuous_comp _)) rfl
+      (continuous_subtypeVal.comp (T.continuous_comp _)) rfl
       (fun U Q g ψ φ R a1 a2 a3 a4 a5 a6 => near_pt hR hF hp H hA a1 a2 a3 a4 a5 a6) Eq hW
       fun z hz => (hU hz).2
 

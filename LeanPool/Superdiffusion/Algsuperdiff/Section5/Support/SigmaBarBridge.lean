@@ -70,7 +70,7 @@ theorem generatorSigmaBar_close_to_sigmaBar_of_approx (d : ℕ) (cstar : ℝ)
       _ ≤ _ := abs_sub _ _
   have hfactor : 0 ≤ Real.sqrt M.gamma * |Real.log M.gamma| :=
     mul_nonneg (Real.sqrt_nonneg _) (abs_nonneg _)
-  have hcanonicalPos : 0 < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hcanonicalPos : 0 < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hgenBase := mul_le_mul_of_nonneg_right
     (le_max_left Cgen (Cind * cstar⁻¹ ^ (2 : ℕ))) hfactor
   have hindBase := mul_le_mul_of_nonneg_right

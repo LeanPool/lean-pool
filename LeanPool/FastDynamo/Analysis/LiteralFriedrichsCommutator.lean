@@ -140,7 +140,7 @@ theorem abs_component_sub_le {v : Torus 3 → R3} {L : ℝ≥0} (hv : LipschitzW
     _ ≤ ‖v (x - literalTorusPoint z) - v x‖ := PiLp.norm_apply_le _ j
     _ = dist (v (x - literalTorusPoint z)) (v x) := (dist_eq_norm _ _).symm
     _ ≤ L * dist (x - literalTorusPoint z) x := hv.dist_le_mul _ _
-    _ ≤ L * ‖z‖ := mul_le_mul_of_nonneg_left (dist_sub_literalTorusPoint_le x z) L.2
+    _ ≤ L * ‖z‖ := mul_le_mul_of_nonneg_left (dist_sub_literalTorusPoint_le x z) L.coe_nonneg
 
 /-- **Translations almost commute with Lipschitz multipliers**:
 `‖τ_z (v_j f) − v_j τ_z f‖ ≤ L ‖z‖ ‖f‖`, since pointwise
@@ -377,7 +377,7 @@ theorem sum_integral_kernel_smul_curry_apply (v : Torus 3 → R3) (hv : Continuo
         (componentCommutatorField v hv j g).curry z) x =
       ∑ j : Fin 3, ∫ z, ((fderiv ℝ (mollifierKernel δ) z (EuclideanSpace.single j 1) : ℝ) : ℂ) •
         ((v (x - literalTorusPoint z) j - v x j : ℝ) : ℂ) • g (x - literalTorusPoint z) := by
-  rw [ContinuousMap.sum_apply]
+  rw [sum_apply]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [← ContinuousMap.evalCLM_apply (R := ℂ),
     ← ContinuousLinearMap.integral_comp_comm _ (integrable_kernel_smul_curry δ j _)]

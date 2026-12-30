@@ -464,19 +464,19 @@ theorem circuits_of_small (hS : IsClosedSurface S) (hf : RegionFacts Γ Γ')
   set N := boundaryDrawing Γ' (PaintingOrDrawing.regionsIncludingEdge Γ' A) with hN
   have hNs : N.IsSubdrawing Γ' := Drawing.span_isSubdrawing Γ' _ _
   have hex : ∀ e : A.edgeSet, ∃ C : Drawing S, C.IsCircuit ∧ C.IsSubdrawing N ∧
-      C.length < 2 * θ ∧ e.1 ⊆ ins C := by
+      C.length < 2 * θ ∧ e.val ⊆ ins C := by
     intro e
-    have heΓ : e.1 ∈ Γ.E := Γ.toHypergraph_edgeSet ▸ hsep.left_le.edgeSet_subset e.2
+    have heΓ : e.val ∈ Γ.E := Γ.toHypergraph_edgeSet ▸ hsep.left_le.edgeSet_subset e.property
     obtain ⟨hp, hd, hU, x, hx⟩ := Γ.edge_props heΓ
-    have hoff : ∀ y ∈ e.1, y ∉ Γ'.U := fun y hy hyU => by
+    have hoff : ∀ y ∈ e.val, y ∉ Γ'.U := fun y hy hyU => by
       have : y ∈ Γ.U ∩ Γ'.U := ⟨hU hy, hyU⟩
       rw [hrad] at this
       exact disjoint_left.mp hd hy this
     have hr : connectedComponentIn (univ \ Γ'.U) x ∈ Γ'.R :=
       (mem_R_iff Γ').mpr ⟨x, hoff x hx, rfl⟩
-    have hsub : e.1 ⊆ connectedComponentIn (univ \ Γ'.U) x :=
+    have hsub : e.val ⊆ connectedComponentIn (univ \ Γ'.U) x :=
       hp.subset_connectedComponentIn hx fun y hy => ⟨mem_univ y, hoff y hy⟩
-    obtain ⟨C, hC, hCs, hl, hin⟩ := hsm.2 _ ⟨hr, e.1, e.2, hsub⟩
+    obtain ⟨C, hC, hCs, hl, hin⟩ := hsm.2 _ ⟨hr, e.val, e.property, hsub⟩
     exact ⟨C, hC, hCs, hl, hsub.trans hin⟩
   choose C' hC' using hex
   have : Fintype A.edgeSet := A.edgeSet_finite.fintype

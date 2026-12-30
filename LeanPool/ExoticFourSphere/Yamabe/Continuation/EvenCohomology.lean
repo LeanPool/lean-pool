@@ -48,7 +48,7 @@ public theorem even
     BasedMap.model Acyclic acyclic_unit acyclic_prod loop b sphere cover
   let j : p.ker →ₜ* E := {
     toFun := fun x => f (i x)
-    continuous_toFun := continuous_subtype_val.comp (f.continuous.comp i.continuous)
+    continuous_toFun := continuous_subtypeVal.comp (f.continuous.comp i.continuous)
     map_one' := by rw [map_one, map_one]; rfl
     map_mul' x y := by rw [map_mul, map_mul]; rfl
   }

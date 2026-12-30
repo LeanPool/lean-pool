@@ -165,7 +165,7 @@ private theorem harmonicApproximationProvider_comparisonBounds1 :
   have hQ1s : (0 : ℝ) ≤ Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   have hsig : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   have hflux3 : (0 : ℝ) ≤ Support.fluxCorrectedErrorRepresentative M L (n + 3)
       ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) :=
     Support.fluxCorrectedErrorRepresentative_nonneg _ _ _ _ _
@@ -198,6 +198,67 @@ private theorem harmonicApproximationProvider_comparisonBounds1 :
     exact hbase.symm
   exact ⟨hS4, hS6, hS7, hS19, hR3n, hQ1s, hsig, hflux3, hflux2, hcoef0, hgradint, h3mul⟩
 
+/-- The enlarged constant of the provider dominates every constant which it absorbs. -/
+private theorem harmonicApproximationProvider_constant {kap C0 CE : ℝ} (hkap : 0 < kap)
+    (hC0 : 0 < C0) (hCE : 0 < CE) :
+    2 ≤ max ((1 + kap * (CE * (1 / 2))) * C0) (max 2 CE) ∧
+      CE ≤ max ((1 + kap * (CE * (1 / 2))) * C0) (max 2 CE) ∧
+      (1 + kap * (CE * (1 / 2))) * C0 ≤ max ((1 + kap * (CE * (1 / 2))) * C0) (max 2 CE) ∧
+      C0 ≤ max ((1 + kap * (CE * (1 / 2))) * C0) (max 2 CE) ∧
+      0 < max ((1 + kap * (CE * (1 / 2))) * C0) (max 2 CE) := by
+  have hfac1 : (1 : ℝ) ≤ 1 + kap * (CE * (1 / 2)) := by
+    have : (0 : ℝ) < kap * (CE * (1 / 2)) := by positivity
+    linarith only [this]
+  have hle2 : (2 : ℝ) ≤ max ((1 + kap * (CE * (1 / 2))) * C0) (max 2 CE) :=
+    le_trans (le_max_left 2 CE) (le_max_right _ _)
+  exact ⟨hle2, le_trans (le_max_right 2 CE) (le_max_right _ _), le_max_left _ _,
+    le_trans (le_mul_of_one_le_left hC0.le hfac1) (le_max_left _ _),
+    lt_of_lt_of_le (by norm_num) hle2⟩
+
+/-- The smallness hypotheses at a constant `C` give those at the smaller constants `C0` and `CE`,
+together with the bounds on the tolerance `C⁻¹ * s ^ 4` used on the good event. -/
+private theorem harmonicApproximationProvider_smallness {d : ℕ} (M : ABKModel d)
+    {s C C0 CE : ℝ} (hC0pos : 0 < C0) (hCEpos : 0 < CE) (hCpos : 0 < C) (hle2 : 2 ≤ C)
+    (hleCE : CE ≤ C) (hCle : C0 ≤ C) (hs : 0 < s) (hs1 : s ≤ 1)
+    (hgam1 : M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ))
+    (hgam2 : M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
+      Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (C⁻¹ * s ^ (4 : ℕ))) :
+    M.gamma ≤ C0⁻¹ * Disorder.cstar M ^ (10 : ℕ) ∧
+      M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
+        Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (C0⁻¹ * s ^ (4 : ℕ)) ∧
+      0 ≤ C⁻¹ * s ^ (4 : ℕ) ∧ C⁻¹ * s ^ (4 : ℕ) ≤ 1 / 2 ∧
+      C⁻¹ * s ^ (4 : ℕ) ≤ C0⁻¹ * s ^ (4 : ℕ) ∧
+      M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
+        Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2) ∧
+      M.gamma ≤ CE⁻¹ * Disorder.cstar M ^ (10 : ℕ) := by
+  have hc : (0 : ℝ) ≤ Disorder.cstar M ^ (10 : ℕ) := by positivity
+  have hpre : (0 : ℝ) ≤ Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) :=
+    mul_nonneg (Real.rpow_nonneg (by linarith only [hs]) _) (by positivity)
+  have hepC0 : C⁻¹ * s ^ (4 : ℕ) ≤ C0⁻¹ * s ^ (4 : ℕ) := clauseEpsilon_anti hC0pos hCle hs.le
+  have hephalf : C⁻¹ * s ^ (4 : ℕ) ≤ 1 / 2 := clauseEpsilon_le_half hle2 hs.le hs1
+  exact ⟨hgam1.trans (mul_le_mul_of_nonneg_right (inv_anti₀ hC0pos hCle) hc),
+    hgam2.trans (mul_le_mul_of_nonneg_left hepC0 hpre), clauseEpsilon_nonneg hCpos hs.le, hephalf,
+    hepC0, funding_le_of_epsilon_le hs hephalf hgam2,
+    hgam1.trans (mul_le_mul_of_nonneg_right (inv_anti₀ hCEpos hleCE) hc)⟩
+
+/-- The widened Gagliardo coefficient is absorbed by the enlarged constant as soon as the error
+factor `E` is capped by `CE / 2`. -/
+private theorem harmonicApproximationProvider_widenedCoefficient {kap C0 CE C E A B : ℝ}
+    (hkap : 0 < kap) (hC0 : 0 < C0) (hE : 0 ≤ E) (hEcap : E ≤ CE * (1 / 2)) (hA : 0 ≤ A)
+    (hB : 0 ≤ B) (hC : (1 + kap * (CE * (1 / 2))) * C0 ≤ C) :
+    ENNReal.ofReal (C0 * A * B) + ENNReal.ofReal (C0 * kap * A * E * B) ≤
+      ENNReal.ofReal (C * A * B) := by
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hcoefle : C0 * (1 + kap * E) ≤ C := by
+    have hkE : kap * E ≤ kap * (CE * (1 / 2)) := mul_le_mul_of_nonneg_left hEcap hkap.le
+    have hstep : C0 * (1 + kap * E) ≤ C0 * (1 + kap * (CE * (1 / 2))) :=
+      mul_le_mul_of_nonneg_left (by linarith only [hkE]) hC0.le
+    linarith only [hstep, hC, mul_comm C0 (1 + kap * (CE * (1 / 2)))]
+  calc C0 * A * B + C0 * kap * A * E * B = C0 * (1 + kap * E) * (A * B) := by ring
+    _ ≤ C * (A * B) := mul_le_mul_of_nonneg_right hcoefle (mul_nonneg hA hB)
+    _ = C * A * B := by ring
+
 /-- **`l.harmonic.approximation.good.scales`, the provider — unconditional.**
 
 The harmonic-approximation display on good scales, with the general clause's
@@ -207,160 +268,111 @@ at the `n+2` window, multiplied by the clause's own coarse-graining error factor
 declined on that one row (`ProviderBoundaryErrorWeighted`,
 `RebaseSealDistanceErrorWeighted`) and then applying the fractional Poincaré
 split of `GradHSplit`. -/
-theorem harmonic_approximation_provider (d : ℕ) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
-        M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
-        M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
-            Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (C⁻¹ * s ^ (4 : ℕ)) →
-        ∀ hs : 0 < s,
-        ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m →
-          ∀ x z : HCPolySupport.Vec d,
-            x ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            z ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            (fun y => x + y) '' HCPolySupport.openCubeSet (HCPolySupport.originCube d n) ⊆
-              ((fun y => z + y) ''
-                  HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 1))) ∩
-                HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
-              ∀ (u h : HCPolySupport.H1Function
-                    (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)))
-                (g : HCPolySupport.Vec d → HCPolySupport.Vec d),
-                Algsuperdiff.Section4.Support.IsDirichletSolutionOn
-                    (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
-                    (HCPolySupport.originCube d m) u h g →
-                MeasureTheory.MemLp g 2
-                    (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 g) 2
-                    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
-                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 h.grad) 2
-                    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
-                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                ∀ (v : HCPolySupport.H1Function
-                      ((fun y => x + y) ''
-                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n)))
-                  (w : HCPolySupport.H10Function
-                      ((fun y => x + y) ''
-                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n))),
-                  Algsuperdiff.Section4.Support.IsWeaklyHarmonicOn
-                      ((fun y => x + y) ''
-                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n)) v →
-                  (∀ y, v.toFun y = u.toFun y - w.toH1Function.toFun y) →
-                  (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) →
-                  (Set.indicator
-                        (Algsuperdiff.Frozen.Section4.goodEventAt M
-                          (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 3) z
-                          ⟨s / 8, by linarith only [hs]⟩ (C⁻¹ * s ^ (4 : ℕ)))
-                        (fun _omega' =>
+theorem harmonic_approximation_provider (d : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ (M : ABKModel d) (s : ℝ), s ∈
+    Set.Icc (64 * M.gamma) 1 → M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) → M.gamma * |Real.log
+    M.gamma| ^ (2 : ℕ) ≤ Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (C⁻¹ * s ^
+    (4 : ℕ)) → ∀ hs : 0 < s, ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m → ∀ x z : HCPolySupport.Vec d, x ∈
+    HCPolySupport.openCubeSet (HCPolySupport.originCube d m) → z ∈ HCPolySupport.openCubeSet
+    (HCPolySupport.originCube d m) → (fun y => x + y) '' HCPolySupport.openCubeSet
+    (HCPolySupport.originCube d n) ⊆ ((fun y => z + y) '' HCPolySupport.openCubeSet
+    (HCPolySupport.originCube d (n + 1))) ∩ HCPolySupport.openCubeSet (HCPolySupport.originCube d
+    m) → ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure, ∀ (u h : HCPolySupport.H1Function
+    (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) (g : HCPolySupport.Vec d →
+    HCPolySupport.Vec d), Algsuperdiff.Section4.Support.IsDirichletSolutionOn
+    (Cutoff.coefficientCutoff M.nu L omega).toCoeffField (HCPolySupport.originCube d m) u h g →
+    MeasureTheory.MemLp g 2 (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+    (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) → MeasureTheory.MemLp
+    (HCPolySupport.Gagliardo.gagliardoKernel s 2 g) 2
+    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn (HCPolySupport.openCubeSet
+    (HCPolySupport.originCube d m))) → MeasureTheory.MemLp
+    (HCPolySupport.Gagliardo.gagliardoKernel s 2 h.grad) 2
+    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn (HCPolySupport.openCubeSet
+    (HCPolySupport.originCube d m))) → ∀ (v : HCPolySupport.H1Function ((fun y => x + y) ''
+    HCPolySupport.openCubeSet (HCPolySupport.originCube d n))) (w : HCPolySupport.H10Function
+    ((fun y => x + y) '' HCPolySupport.openCubeSet (HCPolySupport.originCube d n))),
+    Algsuperdiff.Section4.Support.IsWeaklyHarmonicOn ((fun y => x + y) ''
+    HCPolySupport.openCubeSet (HCPolySupport.originCube d n)) v → (∀ y, v.toFun y = u.toFun y -
+    w.toH1Function.toFun y) → (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) → (Set.indicator
+    (Algsuperdiff.Frozen.Section4.goodEventAt M
+    (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 3) z ⟨s / 8, by linarith only
+    [hs]⟩ (C⁻¹ * s ^ (4 : ℕ))) (fun _omega' =>
                           MeasureTheory.eLpNorm (fun y => u.toFun y - v.toFun y) 2
                             (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
                               ((fun y => x + y) ''
                                 HCPolySupport.openCubeSet (HCPolySupport.originCube d n))))
                         omega ≤
-                      ENNReal.ofReal
-                          (C * Real.rpow s (-(4 : ℝ)) *
+                      ENNReal.ofReal (C * Real.rpow s (-(4 : ℝ)) *
                             Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative M L
                               (n + 3) ⟨s / 8, by linarith only [hs]⟩
                               (Cutoff.translateCutoffSample z omega)) *
-                        (MeasureTheory.eLpNorm
-                            (fun y =>
-                              u.toFun y -
-                                HCPolySupport.volumeAverage
-                                  (((fun y' => z + y') ''
+                        (MeasureTheory.eLpNorm (fun y =>
+                              u.toFun y - HCPolySupport.volumeAverage (((fun y' => z + y') ''
                                       HCPolySupport.openCubeSet
                                         (HCPolySupport.originCube d (n + 3))) ∩
                                     HCPolySupport.openCubeSet (HCPolySupport.originCube d m))
                                   u.toFun)
                             2
                             (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                              (((fun y' => z + y') ''
-                                  HCPolySupport.openCubeSet
+                              (((fun y' => z + y') '' HCPolySupport.openCubeSet
                                     (HCPolySupport.originCube d (n + 3))) ∩
                                 HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) +
-                          ENNReal.ofReal
-                            (Real.rpow s (-(3 / 2 : ℝ)) *
-                              Real.rpow (3 : ℝ) (n : ℝ) *
-                              ‖HCPolySupport.volumeAverageVec
-                                  (((fun y' => z + y') ''
+                          ENNReal.ofReal (Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
+                              ‖HCPolySupport.volumeAverageVec (((fun y' => z + y') ''
                                       HCPolySupport.openCubeSet
                                         (HCPolySupport.originCube d (n + 2))) ∩
                                     HCPolySupport.openCubeSet (HCPolySupport.originCube d m))
                                   h.grad‖)) +
-                        ENNReal.ofReal
-                            (C * Real.rpow s (-(7 : ℝ)) *
+                        ENNReal.ofReal (C * Real.rpow s (-(7 : ℝ)) *
                               (Annealed.sigmaBar M n : ℝ)⁻¹ *
                               Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ))) *
                           Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
-                            (((fun y' => z + y') ''
-                                HCPolySupport.openCubeSet
+                            (((fun y' => z + y') '' HCPolySupport.openCubeSet
                                   (HCPolySupport.originCube d (n + 3))) ∩
                               HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) s g +
-                        ENNReal.ofReal
-                            (C * Real.rpow s (-(6 : ℝ)) *
+                        ENNReal.ofReal (C * Real.rpow s (-(6 : ℝ)) *
                               Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ))) *
                           Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
-                            (((fun y' => z + y') ''
-                                HCPolySupport.openCubeSet
+                            (((fun y' => z + y') '' HCPolySupport.openCubeSet
                                   (HCPolySupport.originCube d (n + 3))) ∩
                               HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) s
                             h.grad +
-                        ENNReal.ofReal
-                            (C * Real.rpow s (-(6 : ℝ)) *
-                              Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative M L
-                                (n + 3) ⟨s / 8, by linarith only [hs]⟩
-                                (Cutoff.translateCutoffSample z omega) *
-                              Real.rpow (3 : ℝ) (n : ℝ) *
-                              ‖HCPolySupport.volumeAverageVec
-                                  (((fun y' => z + y') ''
-                                      HCPolySupport.openCubeSet
-                                        (HCPolySupport.originCube d (n + 2))) ∩
-                                    HCPolySupport.openCubeSet (HCPolySupport.originCube d m))
-                                  h.grad‖)) ∧
-                    ((((fun y' => z + y') ''
-                            HCPolySupport.openCubeSet
-                              (HCPolySupport.originCube d (n + 2))) ∩
-                          frontier
-                            (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) =
-                        ∅) →
-                      Set.indicator
-                          (Algsuperdiff.Frozen.Section4.goodEventAt M
-                            (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 2) z
-                            ⟨s / 8, by linarith only [hs]⟩ (1 / 2))
-                          (fun _omega' =>
+                        ENNReal.ofReal (C * Real.rpow s (-(6 : ℝ)) *
+                            Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative M L (n
+                            + 3) ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z
+                            omega) * Real.rpow (3 : ℝ) (n : ℝ) * ‖HCPolySupport.volumeAverageVec
+                            (((fun y' => z + y') '' HCPolySupport.openCubeSet
+                            (HCPolySupport.originCube d (n + 2))) ∩ HCPolySupport.openCubeSet
+                            (HCPolySupport.originCube d m)) h.grad‖)) ∧
+                    ((((fun y' => z + y') '' HCPolySupport.openCubeSet (HCPolySupport.originCube d
+                      (n + 2))) ∩ frontier (HCPolySupport.openCubeSet (HCPolySupport.originCube d
+                      m)) = ∅) → Set.indicator (Algsuperdiff.Frozen.Section4.goodEventAt M
+                      (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 2) z ⟨s / 8, by
+                      linarith only [hs]⟩ (1 / 2)) (fun _omega' =>
                             MeasureTheory.eLpNorm (fun y => u.toFun y - v.toFun y) 2
                               (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
                                 ((fun y => x + y) ''
                                   HCPolySupport.openCubeSet (HCPolySupport.originCube d n))))
                           omega ≤
-                        ENNReal.ofReal
-                            (C * Real.rpow s (-(4 : ℝ)) *
+                        ENNReal.ofReal (C * Real.rpow s (-(4 : ℝ)) *
                               Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative M L
                                 (n + 2) ⟨s / 8, by linarith only [hs]⟩
                                 (Cutoff.translateCutoffSample z omega)) *
-                          MeasureTheory.eLpNorm
-                            (fun y =>
-                              u.toFun y -
-                                HCPolySupport.volumeAverage
-                                  (((fun y' => z + y') ''
+                          MeasureTheory.eLpNorm (fun y =>
+                              u.toFun y - HCPolySupport.volumeAverage (((fun y' => z + y') ''
                                       HCPolySupport.openCubeSet
                                         (HCPolySupport.originCube d (n + 2))) ∩
                                     HCPolySupport.openCubeSet (HCPolySupport.originCube d m))
                                   u.toFun)
                             2
                             (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                              (((fun y' => z + y') ''
-                                  HCPolySupport.openCubeSet
+                              (((fun y' => z + y') '' HCPolySupport.openCubeSet
                                     (HCPolySupport.originCube d (n + 2))) ∩
                                 HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) +
-                          ENNReal.ofReal
-                              (C * Real.rpow s (-(19 / 2 : ℝ)) *
+                          ENNReal.ofReal (C * Real.rpow s (-(19 / 2 : ℝ)) *
                                 (Annealed.sigmaBar M n : ℝ)⁻¹ *
                                 Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ))) *
                             Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
-                              (((fun y' => z + y') ''
-                                  HCPolySupport.openCubeSet
+                              (((fun y' => z + y') '' HCPolySupport.openCubeSet
                                     (HCPolySupport.originCube d (n + 2))) ∩
                                 HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) s g)
     := by
@@ -369,51 +381,13 @@ theorem harmonic_approximation_provider (d : ℕ) :
     exists_harmonicApproximation_provider_of_boundaryClauseReal_errorWeighted d
       (exists_boundaryClauseReal_errorWeighted d)
   obtain ⟨CE, hCEpos, hcapE⟩ := ae_errorRepresentative_le_harmonicSlot_addThree d
-  have hkappos : 0 < gradHSplitConst d := gradHSplitConst_pos d
-  have hfac1 : (1 : ℝ) ≤ 1 + gradHSplitConst d * (CE * (1 / 2)) := by
-    have : (0 : ℝ) < gradHSplitConst d * (CE * (1 / 2)) := by positivity
-    linarith only [this]
-  have hle2 : (2 : ℝ) ≤ max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE) :=
-    le_trans (le_max_left 2 CE) (le_max_right _ _)
-  have hleCE : CE ≤ max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE) :=
-    le_trans (le_max_right 2 CE) (le_max_right _ _)
-  have hleK : (1 + gradHSplitConst d * (CE * (1 / 2))) * C0 ≤
-      max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE) := le_max_left _ _
-  have hCle : C0 ≤ max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE) :=
-    le_trans (le_mul_of_one_le_left hC0pos.le hfac1) hleK
-  have hCpos : (0 : ℝ) <
-      max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE) :=
-    lt_of_lt_of_le (by norm_num) hle2
+  obtain ⟨hle2, hleCE, hleK, hCle, hCpos⟩ :=
+    harmonicApproximationProvider_constant (gradHSplitConst_pos d) hC0pos hCEpos
   refine ⟨max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE), hCpos, ?_⟩
   intro M s hsIcc hgam1 hgam2 hs L m n hmL hnm x z hx hz hsub
   have hs1 : s ≤ 1 := hsIcc.2
-  have hinvle : (max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE))⁻¹ ≤ C0⁻¹ :=
-    inv_anti₀ hC0pos hCle
-  -- the two hoisted hypotheses, read at the smaller constant
-  have hgam1' : M.gamma ≤ C0⁻¹ * Disorder.cstar M ^ (10 : ℕ) := by
-    have hc : (0 : ℝ) ≤ Disorder.cstar M ^ (10 : ℕ) := by positivity
-    exact hgam1.trans (mul_le_mul_of_nonneg_right hinvle hc)
-  have hgam2' : M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
-      Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (C0⁻¹ * s ^ (4 : ℕ)) := by
-    have hpre : (0 : ℝ) ≤ Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) :=
-      mul_nonneg (Real.rpow_nonneg (by linarith only [hs]) _) (by positivity)
-    have hstep : (max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE))⁻¹ *
-        s ^ (4 : ℕ) ≤ C0⁻¹ * s ^ (4 : ℕ) :=
-      mul_le_mul_of_nonneg_right hinvle (by positivity)
-    exact hgam2.trans (mul_le_mul_of_nonneg_left hstep hpre)
-  -- the `(1/2)`-slot reads that the caps step consumes
-  have hep0 : (0 : ℝ) ≤
-      (max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE))⁻¹ * s ^ (4 : ℕ) :=
-    clauseEpsilon_nonneg hCpos hs.le
-  have hephalf : (max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE))⁻¹ *
-      s ^ (4 : ℕ) ≤ 1 / 2 := clauseEpsilon_le_half hle2 hs.le hs1
-  have hepC0 : (max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE))⁻¹ *
-      s ^ (4 : ℕ) ≤ C0⁻¹ * s ^ (4 : ℕ) := clauseEpsilon_anti hC0pos hCle hs.le
-  have hfundHalf : M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
-      Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2) :=
-    funding_le_of_epsilon_le hs hephalf hgam2
-  have hregimeCE : M.gamma ≤ CE⁻¹ * Disorder.cstar M ^ (10 : ℕ) :=
-    hgam1.trans (mul_le_mul_of_nonneg_right (inv_anti₀ hCEpos hleCE) (by positivity))
+  obtain ⟨hgam1', hgam2', hep0, hephalf, hepC0, hfundHalf, hregimeCE⟩ :=
+    harmonicApproximationProvider_smallness M hC0pos hCEpos hCpos hle2 hleCE hCle hs hs1 hgam1 hgam2
   filter_upwards [hmain M s hsIcc hgam1' hgam2' hs L m n hmL hnm x z hx hz hsub,
     hcapE M s hsIcc hregimeCE hfundHalf hs n z] with omega homega hcapw
   intro u h g hdir hg2 hgG hhG v w hharm hval hgrad
@@ -425,23 +399,19 @@ theorem harmonic_approximation_provider (d : ℕ) :
   · refine indicator_le_of_mem ?_
     intro hmemC
     have hmem0 := Algsuperdiff.Section4.Provider.GoodEvents.goodEventAt_mono_ep M
-      (Support.cgEllipLowerConstant d) (n + 3) z ⟨s / 8, by linarith only [hs]⟩
-      hep0 hepC0 hmemC
+      (Support.cgEllipLowerConstant d) (n + 3) z ⟨s / 8, by linarith only [hs]⟩ hep0 hepC0 hmemC
     have hmemHalf := Algsuperdiff.Section4.Provider.GoodEvents.goodEventAt_mono_ep M
-      (Support.cgEllipLowerConstant d) (n + 3) z ⟨s / 8, by linarith only [hs]⟩
-      hep0 hephalf hmemC
+      (Support.cgEllipLowerConstant d) (n + 3) z ⟨s / 8, by linarith only [hs]⟩ hep0 hephalf hmemC
     have hErepCap : Support.fluxCorrectedErrorRepresentative M L (n + 3)
         ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) ≤
         CE * (1 / 2) := hcapw hmemHalf L (le_trans hnm hmL)
     rw [Set.indicator_of_mem hmem0] at hgen
     refine le_trans hgen ?_
-    refine flatLeg_absorb
-      (F := ENNReal.ofReal (C0 * Real.rpow s (-(6 : ℝ)) *
+    refine flatLeg_absorb (F := ENNReal.ofReal (C0 * Real.rpow s (-(6 : ℝ)) *
         Support.fluxCorrectedErrorRepresentative M L (n + 3)
           ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) *
         Real.rpow (3 : ℝ) (n : ℝ) *
-        ‖volumeAverageVec
-            ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
+        ‖volumeAverageVec ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
               openCubeSet (originCube d m))) h.grad‖))
       (G := ENNReal.ofReal (C0 * gradHSplitConst d * Real.rpow s (-(6 : ℝ)) *
         Support.fluxCorrectedErrorRepresentative M L (n + 3)
@@ -451,93 +421,44 @@ theorem harmonic_approximation_provider (d : ℕ) :
     · exact mul_le_mul_left (ENNReal.ofReal_le_ofReal (mul_four_mono hCle hS7 hsig hQ1s)) _
     · -- the fractional Poincaré split, applied to the `𝓔`-multiplied leg
       have hsplit := eLpNorm_windowThree_le_volumeAverageVec_windowTwo_add_gagliardo
-        (n := n) (m := m) (x := x) (z := z) (s := s) (f := h.grad) hz hnm hs.le hs1 hsub
-        hgradint
+        (n := n) (m := m) (x := x) (z := z) (s := s) (f := h.grad) hz hnm hs.le hs1 hsub hgradint
       have hring : C0 * Real.rpow s (-(6 : ℝ)) *
           Support.fluxCorrectedErrorRepresentative M L (n + 3)
             ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) *
-          Real.rpow (3 : ℝ) (n : ℝ) *
-          (gradHSplitConst d * Real.rpow (3 : ℝ) ((n : ℝ) * s)) =
+          Real.rpow (3 : ℝ) (n : ℝ) * (gradHSplitConst d * Real.rpow (3 : ℝ) ((n : ℝ) * s)) =
           C0 * gradHSplitConst d * Real.rpow s (-(6 : ℝ)) *
             Support.fluxCorrectedErrorRepresentative M L (n + 3)
               ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) *
             Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) := by
         rw [← h3mul]
         ring
-      calc ENNReal.ofReal (C0 * Real.rpow s (-(6 : ℝ)) *
-            Support.fluxCorrectedErrorRepresentative M L (n + 3)
-              ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) *
-            Real.rpow (3 : ℝ) (n : ℝ)) *
-            eLpNorm h.grad 2 (Support.normalizedVolumeMeasureOn
-              ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
-                openCubeSet (originCube d m))))
-          ≤ ENNReal.ofReal (C0 * Real.rpow s (-(6 : ℝ)) *
-              Support.fluxCorrectedErrorRepresentative M L (n + 3)
-                ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) *
-              Real.rpow (3 : ℝ) (n : ℝ)) *
-              (ENNReal.ofReal ‖volumeAverageVec
-                  ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
-                    openCubeSet (originCube d m))) h.grad‖ +
-                ENNReal.ofReal (gradHSplitConst d * Real.rpow (3 : ℝ) ((n : ℝ) * s)) *
-                  Support.normalizedGagliardoESeminormOn
-                    ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
-                      openCubeSet (originCube d m))) s h.grad) :=
-            mul_le_mul_right hsplit _
-        _ = ENNReal.ofReal (C0 * Real.rpow s (-(6 : ℝ)) *
-                Support.fluxCorrectedErrorRepresentative M L (n + 3)
-                  ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) *
-                Real.rpow (3 : ℝ) (n : ℝ) *
-                ‖volumeAverageVec
-                    ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
-                      openCubeSet (originCube d m))) h.grad‖) +
-              ENNReal.ofReal (C0 * gradHSplitConst d * Real.rpow s (-(6 : ℝ)) *
-                  Support.fluxCorrectedErrorRepresentative M L (n + 3)
-                    ⟨s / 8, by linarith only [hs]⟩
-                    (Cutoff.translateCutoffSample z omega) *
-                  Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ))) *
-                Support.normalizedGagliardoESeminormOn
-                  ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
-                    openCubeSet (originCube d m))) s h.grad := by
+      calc ENNReal.ofReal (C0 * Real.rpow s (-(6 : ℝ)) * Support.fluxCorrectedErrorRepresentative
+          M L (n + 3) ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) *
+          Real.rpow (3 : ℝ) (n : ℝ)) * eLpNorm h.grad 2 (Support.normalizedVolumeMeasureOn ((((fun
+          y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩ openCubeSet (originCube d m)))) ≤
+          ENNReal.ofReal (C0 * Real.rpow s (-(6 : ℝ)) * Support.fluxCorrectedErrorRepresentative M
+          L (n + 3) ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) *
+          Real.rpow (3 : ℝ) (n : ℝ)) * (ENNReal.ofReal ‖volumeAverageVec ((((fun y' => z + y') ''
+          openCubeSet (originCube d (n + 2))) ∩ openCubeSet (originCube d m))) h.grad‖ +
+          ENNReal.ofReal (gradHSplitConst d * Real.rpow (3 : ℝ) ((n : ℝ) * s)) *
+          Support.normalizedGagliardoESeminormOn ((((fun y' => z + y') '' openCubeSet (originCube
+          d (n + 3))) ∩ openCubeSet (originCube d m))) s h.grad) := mul_le_mul_right hsplit _
+        _ = ENNReal.ofReal (C0 * Real.rpow s (-(6 : ℝ)) * Support.fluxCorrectedErrorRepresentative
+            M L (n + 3) ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) *
+            Real.rpow (3 : ℝ) (n : ℝ) * ‖volumeAverageVec ((((fun y' => z + y') '' openCubeSet
+            (originCube d (n + 2))) ∩ openCubeSet (originCube d m))) h.grad‖) + ENNReal.ofReal (C0
+            * gradHSplitConst d * Real.rpow s (-(6 : ℝ)) *
+            Support.fluxCorrectedErrorRepresentative M L (n + 3) ⟨s / 8, by linarith only [hs]⟩
+            (Cutoff.translateCutoffSample z omega) * Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ))) *
+            Support.normalizedGagliardoESeminormOn ((((fun y' => z + y') '' openCubeSet
+            (originCube d (n + 3))) ∩ openCubeSet (originCube d m))) s h.grad := by
             rw [mul_add, ← ENNReal.ofReal_mul hcoef0, ← mul_assoc,
               ← ENNReal.ofReal_mul hcoef0, hring]
     · -- the widened Gagliardo coefficient: H the discard is taken, on the event
-      rw [← ENNReal.ofReal_add (mul_nonneg (mul_nonneg hC0pos.le hS6) hQ1s)
-        (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hC0pos.le hkappos.le) hS6)
-          hflux3) hQ1s)]
-      refine ENNReal.ofReal_le_ofReal ?_
-      have hb : (0 : ℝ) ≤ Real.rpow s (-(6 : ℝ)) * Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) :=
-        mul_nonneg hS6 hQ1s
-      have hcoefle : C0 * (1 + gradHSplitConst d *
-          Support.fluxCorrectedErrorRepresentative M L (n + 3)
-            ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega)) ≤
-          max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE) := by
-        have hkap := mul_le_mul_of_nonneg_left hErepCap hkappos.le
-        have hstep : C0 * (1 + gradHSplitConst d *
-            Support.fluxCorrectedErrorRepresentative M L (n + 3)
-              ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega)) ≤
-            C0 * (1 + gradHSplitConst d * (CE * (1 / 2))) :=
-          mul_le_mul_of_nonneg_left (by linarith only [hkap]) hC0pos.le
-        have hcomm : C0 * (1 + gradHSplitConst d * (CE * (1 / 2))) =
-            (1 + gradHSplitConst d * (CE * (1 / 2))) * C0 := by ring
-        linarith only [hstep, hcomm, hleK]
-      have hmul := mul_le_mul_of_nonneg_right hcoefle hb
-      calc C0 * Real.rpow s (-(6 : ℝ)) * Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) +
-            C0 * gradHSplitConst d * Real.rpow s (-(6 : ℝ)) *
-              Support.fluxCorrectedErrorRepresentative M L (n + 3)
-                ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) *
-              Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ))
-          = C0 * (1 + gradHSplitConst d *
-              Support.fluxCorrectedErrorRepresentative M L (n + 3)
-                ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega)) *
-              (Real.rpow s (-(6 : ℝ)) * Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ))) := by
-            ring
-        _ ≤ max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE) *
-              (Real.rpow s (-(6 : ℝ)) * Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ))) := hmul
-        _ = max ((1 + gradHSplitConst d * (CE * (1 / 2))) * C0) (max 2 CE) *
-              Real.rpow s (-(6 : ℝ)) * Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) := by ring
+      exact harmonicApproximationProvider_widenedCoefficient (gradHSplitConst_pos d) hC0pos hflux3
+        hErepCap hS6 hQ1s hleK
     · refine ENNReal.ofReal_le_ofReal ?_
-      exact mul_le_mul_of_nonneg_right (mul_four_mono hCle hS6 hflux3 hR3n)
-        (norm_nonneg _)
+      exact mul_le_mul_of_nonneg_right (mul_four_mono hCle hS6 hflux3 hR3n) (norm_nonneg _)
   · intro hfront
     refine le_trans (hint hfront) ?_
     refine add_le_add ?_ ?_

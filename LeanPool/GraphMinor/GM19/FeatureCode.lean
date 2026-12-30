@@ -41,7 +41,7 @@ abbrev ArcIx (inner : I → Prop) : Type := {s : I × Bool // inner s.1 ∨ s.2 
 
 /-- The arc with a given index. -/
 def liftArc {Y : Type*} {inner : I → Prop} (ξ η : I → ℝ → Y) (s : ArcIx inner) : ℝ → Y
-  := if s.1.2 then η s.1.1 else ξ s.1.1
+  := if s.val.2 then η s.val.1 else ξ s.val.1
 
 section form
 
@@ -52,14 +52,14 @@ the arcs in the order of `Ls`. -/
 def PieceForm (γ : J → ℝ → Y) (W : Set Y) (a b : ℕ) (Ls : List (List (J × Bool))) : Prop :=
   ∃ f : ℕ × ℂ → W, Presents (sW (ew a b Ls.length)) f ∧
     (∀ i < Ls.length, ∀ (p : ℕ) (s : J) (e : Bool), (Ls.getD i [])[p]? = some (s, e) → ∀ u ∈ Icc
-      (0 : ℝ) 1, (holeP a b Ls.length f i (pos (Ls.getD i []).length p u)).1 = γ s (ofs e u)) ∧
+      (0 : ℝ) 1, (holeP a b Ls.length f i (pos (Ls.getD i []).length p u)).val = γ s (ofs e u)) ∧
     ∀ s, γ s 0 ∈ W ↔ ∃ i < Ls.length, ∃ (p : ℕ) (e : Bool), (Ls.getD i [])[p]? = some (s, e)
 
 /-- Two parts with the same form are homeomorphic, by a map that keeps the arcs. -/
 theorem homeo_of_pieceForm [T2Space Y] {Y' : Type*} [TopologicalSpace Y'] [T2Space Y'] {γ : J → ℝ
   → Y} {γ' : J → ℝ → Y'} {W : Set Y} {W' : Set Y'} {a b : ℕ}
     {Ls : List (List (J × Bool))} (h : PieceForm γ W a b Ls) (h' : PieceForm γ' W' a b Ls) :
-    ∃ e : W ≃ₜ W', ∀ s, γ s 0 ∈ W → ∀ u ∈ Icc (0 : ℝ) 1, ∀ x : W, x.1 = γ s u → (e x).1 = γ' s u
+    ∃ e : W ≃ₜ W', ∀ s, γ s 0 ∈ W → ∀ u ∈ Icc (0 : ℝ) 1, ∀ x : W, x.val = γ s u → (e x).val = γ' s u
       := by
   obtain ⟨f, h₁, h₂, h₃⟩ := h
   obtain ⟨f', h₁', h₂', h₃'⟩ := h'
@@ -94,28 +94,28 @@ theorem exists_pieceForm [Finite J] {γ : J → ℝ → Y} (hS : IsSurface Y)
     (isPreconnected_Icc.image _ (hγ.cont s)).subset_isClopen hW ⟨_, mem_image_of_mem _ hu, hs⟩
       (mem_image_of_mem _ h01)
   let J' := {s : J // γ s 0 ∈ W}
-  let γ' : J' → ℝ → W := fun s u ↦ if h : γ s.1 u ∈ W then ⟨_, h⟩ else ⟨_, s.2⟩
-  have hγ' : ∀ (s : J'), ∀ u ∈ Icc (0 : ℝ) 1, (γ' s u).1 = γ s.1 u := fun s u hu ↦ by
-    simp only [γ', hin s.1 s.2 u hu, dite_eq_left]
+  let γ' : J' → ℝ → W := fun s u ↦ if h : γ s.val u ∈ W then ⟨_, h⟩ else ⟨_, s.property⟩
+  have hγ' : ∀ (s : J'), ∀ u ∈ Icc (0 : ℝ) 1, (γ' s u).val = γ s.val u := fun s u hu ↦ by
+    simp only [γ', hin s.val s.property u hu, dite_eq_left]
   have hB : BoundaryArcs γ' := by
     refine ⟨fun s ↦ ?_, fun s u hu v hv he ↦ ?_, fun s u hu ↦ ?_, fun s s' u hu v hv he ↦ ?_,
       fun y hy ↦ ?_⟩
     · rw [IsInducing.subtypeVal.continuousOn_iff]
-      exact (hγ.cont s.1).congr fun u hu ↦ hγ' s u hu
-    · refine hγ.inj s.1 hu hv ?_
+      exact (hγ.cont s.val).congr fun u hu ↦ hγ' s u hu
+    · refine hγ.inj s.val hu hv ?_
       rw [← hγ' s u hu, ← hγ' s v hv, he]
     · refine (mem_bd_sub hW.isOpen).mpr ?_
       rw [hγ' s u hu]
-      exact hγ.bd s.1 u hu
+      exact hγ.bd s.val u hu
     · have hu' : u ∈ Icc (0 : ℝ) 1 := ⟨hu.1.le, hu.2.le⟩
       have hv' : v ∈ Icc (0 : ℝ) 1 := ⟨hv.1.le, hv.2.le⟩
-      obtain ⟨h₁, h₂⟩ := hγ.disj s.1 s'.1 u hu v hv (by rw [← hγ' s u hu', ← hγ' s' v hv', he])
+      obtain ⟨h₁, h₂⟩ := hγ.disj s.val s'.val u hu v hv (by rw [← hγ' s u hu', ← hγ' s' v hv', he])
       exact ⟨Subtype.ext h₁, h₂⟩
-    · obtain ⟨s, u, hu, hsu⟩ := hγ.cover y.1 ((mem_bd_sub hW.isOpen).mp hy)
-      have hs : γ s 0 ∈ W := hin' s u hu (hsu ▸ y.2)
+    · obtain ⟨s, u, hu, hsu⟩ := hγ.cover y.val ((mem_bd_sub hW.isOpen).mp hy)
+      have hs : γ s 0 ∈ W := hin' s u hu (hsu ▸ y.property)
       exact ⟨⟨s, hs⟩, u, hu, Subtype.ext ((hγ' ⟨s, hs⟩ u hu).trans hsu)⟩
   obtain ⟨f, L, hF, hc₁, hc₂⟩ := exists_form hSW e hB
-  let L' : ℕ → List (J × Bool) := fun i ↦ (L i).map fun x ↦ (x.1.1, x.2)
+  let L' : ℕ → List (J × Bool) := fun i ↦ (L i).map fun x ↦ (x.1.val, x.2)
   let Ls := (List.range c).map L'
   have hlen : Ls.length = c := by simp [Ls]
   have hget : ∀ i < c, Ls.getD i [] = L' i := fun i hi ↦ by
@@ -126,7 +126,7 @@ theorem exists_pieceForm [Finite J] {γ : J → ℝ → Y} (hS : IsSurface Y)
     rw [List.getElem?_map] at h
     obtain ⟨x, hx, he⟩ := Option.map_eq_some_iff.mp h
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
-    exact ⟨x.1.2, hx⟩
+    exact ⟨x.1.property, hx⟩
   refine ⟨a, b, Ls, ⟨f, hlen.symm ▸ hF.pres, fun i hi p s e' hg u hu ↦ ?_, fun s ↦ ⟨fun hs ↦ ?_,
     ?_⟩⟩, hlen.trans_le (hc₁.trans hcard), fun l hl ↦ ?_⟩
   · rw [hlen] at hi ⊢
@@ -160,7 +160,7 @@ variable {S : Type u} [TopologicalSpace S] [T2Space S] {inner : I → Prop} {b :
 omit [TopologicalSpace S] [T2Space S] in
 theorem liftArc_psi {Y : Type u} {ψ : Y → S} {ξ η : I → ℝ → Y} (hξ : ∀ i, ∀ u ∈ Icc (0 : ℝ) 1, ψ
   (ξ i u) = extI (b i) u) (hη : ∀ i, ∀ u ∈ Icc (0 : ℝ) 1, ψ (η i u) = extI (b i) u)
-    (s : ArcIx inner) {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) : ψ (liftArc ξ η s u) = extI (b s.1.1) u
+    (s : ArcIx inner) {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) : ψ (liftArc ξ η s u) = extI (b s.val.1) u
       := by
   unfold liftArc
   split_ifs
@@ -179,7 +179,7 @@ theorem boundaryArcs_of_cut {Y : Type u} [TopologicalSpace Y] {ψ : Y → S} {ξ
     split_ifs
     · exact hc.cη _
     · exact hc.cξ _
-  · have h₁ : extI (b s.1.1) u = extI (b s.1.1) v := by rw [← hp s hu, ← hp s hv, he]
+  · have h₁ : extI (b s.val.1) u = extI (b s.val.1) v := by rw [← hp s hu, ← hp s hv, he]
     exact extI_injOn (hb.arc _).2 hu hv h₁
   · unfold liftArc
     split_ifs
@@ -187,7 +187,7 @@ theorem boundaryArcs_of_cut {Y : Type u} [TopologicalSpace Y] {ψ : Y → S} {ξ
     · exact hc.bdξ _ u hu
   · have hu' : u ∈ Icc (0 : ℝ) 1 := ⟨hu.1.le, hu.2.le⟩
     have hv' : v ∈ Icc (0 : ℝ) 1 := ⟨hv.1.le, hv.2.le⟩
-    have h₁ : extI (b s.1.1) u = extI (b s'.1.1) v := by rw [← hp s hu', ← hp s' hv', he]
+    have h₁ : extI (b s.val.1) u = extI (b s'.val.1) v := by rw [← hp s hu', ← hp s' hv', he]
     rcases hb.meet _ _ u v hu' hv' h₁ with ⟨h₂, rfl⟩ | ⟨h₂, -⟩
     · refine ⟨?_, rfl⟩
       obtain ⟨⟨i, t⟩, hs⟩ := s
@@ -321,8 +321,8 @@ theorem homeo_of_code {b b' : I → 𝕀 → S} {κ : Set (PieceCode inner)} (hb
       (mem_image_of_mem _ hu) (mem_image_of_mem _ h01)
   have hmatch : ∀ x : Y, ∃ (x' : Y') (e : connectedComponent x ≃ₜ connectedComponent x'),
     (∀ s, γ s 0 ∈ connectedComponent x ↔ γ' s 0 ∈ connectedComponent x') ∧
-      ∀ s, γ s 0 ∈ connectedComponent x → ∀ u ∈ Icc (0 : ℝ) 1, ∀ z : connectedComponent x, z.1
-        = γ s u → (e z).1 = γ' s u := fun x ↦ by
+      ∀ s, γ s 0 ∈ connectedComponent x → ∀ u ∈ Icc (0 : ℝ) 1, ∀ z : connectedComponent x, z.val
+        = γ s u → (e z).val = γ' s u := fun x ↦ by
     obtain ⟨k, hk, hf⟩ := h₁ x
     obtain ⟨x', hf'⟩ := h₂' k hk
     obtain ⟨e, he⟩ := homeo_of_pieceForm hf hf'
@@ -351,8 +351,8 @@ theorem homeo_of_code {b b' : I → 𝕀 → S} {κ : Set (PieceCode inner)} (hb
   have hmem : ∀ x, x ∈ connectedComponent (rp x) := fun x ↦ by
     rw [hcp]
     exact mem_connectedComponent
-  let H : Y → Y' := fun x ↦ (E (rp x) ⟨x, hmem x⟩).1
-  have hH : ∀ z p (hz : z ∈ connectedComponent p), rp z = p → H z = (E p ⟨z, hz⟩).1 := by
+  let H : Y → Y' := fun x ↦ (E (rp x) ⟨x, hmem x⟩).val
+  have hH : ∀ z p (hz : z ∈ connectedComponent p), rp z = p → H z = (E p ⟨z, hz⟩).val := by
     rintro z _ hz rfl
     rfl
   have hHγ : ∀ s, ∀ u ∈ Icc (0 : ℝ) 1, H (γ s u) = γ' s u := fun s u hu ↦ by
@@ -369,10 +369,10 @@ theorem homeo_of_code {b b' : I → 𝕀 → S} {κ : Set (PieceCode inner)} (hb
       rw [continuousOn_iff_continuous_domRestrict]
       have e₁ : (connectedComponent p).domRestrict H = Subtype.val ∘ E p := by
         funext z
-        refine hH z.1 p z.2 ?_
-        exact hrpc ((connectedComponent_eq z.2).symm.trans (hcp x₀))
+        refine hH z.val p z.property ?_
+        exact hrpc ((connectedComponent_eq z.property).symm.trans (hcp x₀))
       rw [e₁]
-      exact continuous_subtype_val.comp (E p).continuous
+      exact continuous_subtypeVal.comp (E p).continuous
     exact hcont.continuousAt (hop.mem_nhds hx₀)
   have hpick : ∀ x, ∃ s, γ' s 0 ∈ connectedComponent (T (rp x)) ∧ γ s 0 ∈ connectedComponent (rp x)
     := fun x ↦ by
@@ -380,15 +380,15 @@ theorem homeo_of_code {b b' : I → 𝕀 → S} {κ : Set (PieceCode inner)} (hb
     exact ⟨s, (hT _ s).mp hs, hs⟩
   have hinj : Injective H := fun x z he ↦ by
     have h₄ : connectedComponent (T (rp x)) = connectedComponent (T (rp z)) := by
-      have h₅ : H x ∈ connectedComponent (T (rp x)) := (E (rp x) ⟨x, hmem x⟩).2
-      have h₆ : H x ∈ connectedComponent (T (rp z)) := he ▸ (E (rp z) ⟨z, hmem z⟩).2
+      have h₅ : H x ∈ connectedComponent (T (rp x)) := (E (rp x) ⟨x, hmem x⟩).property
+      have h₆ : H x ∈ connectedComponent (T (rp z)) := he ▸ (E (rp z) ⟨z, hmem z⟩).property
       rw [connectedComponent_eq h₅, connectedComponent_eq h₆]
     obtain ⟨s, hs₁, hs₂⟩ := hpick x
     have hs₃ : γ s 0 ∈ connectedComponent (rp z) := (hT _ s).mpr (h₄ ▸ hs₁)
     have h₅ : connectedComponent (rp x) = connectedComponent (rp z) := by
       rw [connectedComponent_eq hs₂, connectedComponent_eq hs₃]
     have h₆ : rp x = rp z := hrpc (by rw [← hcp x, ← hcp z, h₅])
-    have hxz : (E (rp z) ⟨x, h₆ ▸ hmem x⟩).1 = (E (rp z) ⟨z, hmem z⟩).1 := by
+    have hxz : (E (rp z) ⟨x, h₆ ▸ hmem x⟩).val = (E (rp z) ⟨z, hmem z⟩).val := by
       rw [← hH x (rp z) (h₆ ▸ hmem x) h₆]
       exact he
     have := (E (rp z)).injective (Subtype.ext hxz)
@@ -402,9 +402,9 @@ theorem homeo_of_code {b b' : I → 𝕀 → S} {κ : Set (PieceCode inner)} (hb
       rw [connectedComponent_eq hs₁, ← connectedComponent_eq hs₃]
       exact mem_connectedComponent
     obtain ⟨z, hz⟩ := (E p).surjective ⟨y', h₅⟩
-    refine ⟨z.1, ?_⟩
-    have h₆ : rp z.1 = p := hrpc ((connectedComponent_eq z.2).symm.trans (hcp x₀))
-    rw [hH z.1 p z.2 h₆]
+    refine ⟨z.val, ?_⟩
+    have h₆ : rp z.val = p := hrpc ((connectedComponent_eq z.property).symm.trans (hcp x₀))
+    rw [hH z.val p z.property h₆]
     exact congrArg Subtype.val hz
   let G : Y ≃ₜ Y' := Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective H ⟨hinj, hsurj⟩) hHc
   have hGv : ∀ y, G y = H y := fun _ ↦ rfl
@@ -430,7 +430,7 @@ theorem finite_boundedCodes [Finite I] (B N : ℕ) : (boundedCodes inner B N).Fi
     := hT₂.image _
   refine ((Set.finite_Iic B).prod ((Set.finite_Iic B).prod hT₃)).subset ?_
   rintro ⟨a, b, Ls⟩ ⟨h₁, h₂, h₃, h₄⟩
-  refine ⟨h₁, h₂, Ls.attach.map (fun l ↦ ⟨l.1, h₄ l.1 l.2⟩), by simpa using h₃, ?_⟩
+  refine ⟨h₁, h₂, Ls.attach.map (fun l ↦ ⟨l.val, h₄ l.val l.property⟩), by simpa using h₃, ?_⟩
   simp
 
 /-- **Finitely many codes.** -/
@@ -451,7 +451,7 @@ theorem finite_codes [Finite I] (hS : IsSurface S) [ConnectedSpace S] (inner : I
   have hA := boundaryArcs_of_cut hb hc
   have hbdS : ∀ y, ψ y ∈ bd S → y ∈ bd Y := fun y hy ↦ by
     obtain ⟨i, v, hv⟩ := hb.cover _ hy
-    have hv' : (v : ℝ) ∈ Icc (0 : ℝ) 1 := v.2
+    have hv' : (v : ℝ) ∈ Icc (0 : ℝ) 1 := v.property
     have h₁ : ψ y = ψ (ξ i v) := by rw [hc.hξ i v hv', extI_coe, hv]
     rcases fib_bd hc h₁ with h₂ | h₂
     · rw [h₂]
@@ -495,7 +495,7 @@ theorem finite_codes [Finite I] (hS : IsSurface S) [ConnectedSpace S] (inner : I
     have huniv := hclopen.eq_univ ⟨ψ x, mem_image_of_mem _ mem_connectedComponent⟩
     have hempty : (connectedComponent x)ᶜ = ∅ := by
       by_contra hne
-      obtain ⟨y, hy⟩ := nonempty_iff_ne_empty.mpr hne
+      obtain ⟨y, hy⟩ := ne_empty_iff_nonempty.mp hne
       have hψy : ψ y ∈ ψ '' (connectedComponent x)ᶜ := mem_image_of_mem _ hy
       rw [← hcompl, huniv] at hψy
       exact hψy (mem_univ _)

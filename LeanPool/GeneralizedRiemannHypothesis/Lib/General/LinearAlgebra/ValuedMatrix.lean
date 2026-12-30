@@ -84,7 +84,7 @@ lemma exists_gl_map_eq_of_fixed {ψ : R →+* S} (inj : (⇑ψ).Injective) (fix 
   choose N a using (fix _ congr($h · ·)); choose M b using (fix _ congr($h⁻¹ · ·))
   use .mkOfMulEqOne (of N) (of M) (map_injective inj (by
     simp only [Matrix.map_mul, one_classical, map_zero, map_one, Matrix.map_one]
-    convert g.3 <;> aesop)),
+    convert g.val_inv <;> aesop)),
     GeneralLinearGroup.ext a
 
 @[simp] lemma twistedNorm_diagGL (d : n → Sˣ) p : twistedNorm (.map σ) p (diagGL d) =
@@ -96,9 +96,9 @@ numbers x_i, one for each row index i, then g is conjugate by an invertible matr
 diagonal matrix with entries x_i. -/
 lemma isConj_diagonal_of_isRoot_charpoly {x : n ↪ ℂ} (hg : ∀ i, g.charpoly.IsRoot (x i)) :
   IsConj (diagonal x) g := by
-  choose v hv using (g.charpoly_toLin' ▸ hg · |> (hasEigenvalue_iff_isRoot_charpoly ..).2
+  choose v hv using (g.charpoly_mulVecLin ▸ hg · |> (hasEigenvalue_iff_isRoot_charpoly ..).2
     |>.exists_hasEigenvector)
-  use (linearIndependent_col_iff_isUnit.1 (eigenvectors_linearIndependent' _ _ x.2 v hv)).unit
+  use (linearIndependent_col_iff_isUnit.1 (eigenvectors_linearIndependent' _ _ x.inj' v hv)).unit
   ext; simpa [mul_comm] using! congrFun (hv _).apply_eq_smul.symm _
 
 /-- Sylvester's law of inertia: if hᴴ diag(s) h = diag(t) for signs s, t and a complex matrix h,
@@ -122,9 +122,9 @@ lemma v_matrix_mul_le {m l} {A : Matrix m n F} {B : Matrix n l F} {c d} (hA : �
 /-- Over a field F with a valuation v into the value group ℤᵐ⁰, an invertible matrix g lies in
 GL_n(𝒪_F) if and only if all its entries have valuation at most 1 and v(det g) = 1. -/
 lemma mem_intGL_iff_det {g} : g ∈ intGL n 𝒪[F] ↔ (∀ a b, v (g a b) ≤ 1) ∧
-    v g.1.det = 1 := have {A} := 𝒪[F].subtype.map_det (n := n) A ▸
+    v g.val.det = 1 := have {A} := 𝒪[F].subtype.map_det (n := n) A ▸
     (Valuation.integer.integers v).isUnit_iff_valuation_eq_one
-  ⟨fun ⟨k, h⟩ ↦ h ▸ ⟨(k · · |>.2), this.1 (by simp)⟩,
+  ⟨fun ⟨k, h⟩ ↦ h ▸ ⟨(k · · |>.property), this.1 (by simp)⟩,
     fun ⟨a, b⟩ ↦ ⟨.mk'' (⟨_, a · ·⟩) (this.2 b), by aesop⟩⟩
 
 end GRH

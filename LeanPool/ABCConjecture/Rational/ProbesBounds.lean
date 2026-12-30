@@ -87,7 +87,7 @@ lemma norm_h (ℓ) (hg : ∀ x, ‖F.g ℓ x‖ ≤ exp (F.n ℓ x)) :
   rw [Nat.cast_sum, exp_sum]
   refine (Finset.norm_prod_le ..).trans (Finset.prod_le_prod₀ (by intros; positivity) ?_)
   intro x _
-  rw [Nat.cast_mul, exp_nat_mul]
+  rw [Nat.cast_mul, exp_natCast_mul]
   exact (norm_pow_le ..).trans (pow_le_pow_left₀ (norm_nonneg _) (hg x) _)
 
 private lemma norm_translate {w d : ℝ} {z : σ → ℤ} (hw : 0 ≤ w)
@@ -101,7 +101,7 @@ private lemma norm_translate {w d : ℝ} {z : σ → ℤ} (hw : 0 ≤ w)
     linarith only [hz i, one_le_exp hw,
       mul_le_mul_of_nonneg_left (add_one_le_exp 2) (exp_pos w).le]
   refine (norm_bind₁_le_pow (one_le_exp (by positivity)) hX P).trans ?_
-  rw [← exp_nat_mul, show (w + 3) * d = d + d * (w + 2) by ring, exp_add]
+  rw [← exp_natCast_mul, show (w + 3) * d = d + d * (w + 2) by ring, exp_add]
   gcongr
 
 /-- The raw archimedean bound per block. -/

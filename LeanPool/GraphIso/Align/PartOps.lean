@@ -159,7 +159,7 @@ theorem po_mem_blk_iff {x : Array ℕ × Array (List ℕ)} {v w : Fin m} :
     w ∈ (decPart m x).blk v ↔ w.val ∈ blkL m x.2 v.val := by
   change w ∈ setOf m (x.2.getD v.val []) ↔ _
   rw [mem_setOf, po_mem_blkL]
-  exact ⟨fun h => ⟨w.2, h⟩, fun h => h.2⟩
+  exact ⟨fun h => ⟨w.isLt, h⟩, fun h => h.2⟩
 
 /-- The block list depends only on the block. -/
 theorem po_blkL_congr {x : Array ℕ × Array (List ℕ)} {v w : Fin m}
@@ -441,7 +441,7 @@ theorem po_swapD_valid {v w : ℕ} (hv : v < m) (hw : w < m) : (swapD m v w).Val
 theorem po_denote_swapD {v w : ℕ} (hv : v < m) (hw : w < m) :
     PermData.denote m (swapD m v w) = Equiv.swap (⟨v, hv⟩ : Fin m) ⟨w, hw⟩ := by
   ext z
-  rw [PermData.val_denote_apply (po_swapD_valid hv hw), po_get_swapD z.2, Equiv.swap_apply_def,
+  rw [PermData.val_denote_apply (po_swapD_valid hv hw), po_get_swapD z.isLt, Equiv.swap_apply_def,
     Equiv.swap_apply_def]
   by_cases h₁ : z.val = v <;> by_cases h₂ : z.val = w <;> simp [h₁, h₂, Fin.ext_iff]
   split_ifs <;> simp
@@ -558,8 +558,8 @@ theorem po_exchD_exch {L L' : List ℕ} (h : ExchOK m L L') :
     rw [← e, po_get_exch_L' h hi]
     exact List.getElem_mem _
   · rw [po_mem_finOfL] at h₁ h₂
-    exact Fin.ext (by rw [val, po_get_exch_out h u.2 h₁ h₂])
-  · exact Fin.ext (by rw [val, val, po_get_exch_invol h u.2])
+    exact Fin.ext (by rw [val, po_get_exch_out h u.isLt h₁ h₂])
+  · exact Fin.ext (by rw [val, val, po_get_exch_invol h u.isLt])
 
 theorem po_card_finOfL {L : List ℕ} (hn : L.Nodup) (hlt : ∀ u ∈ L, u < m) :
     (finOfL m L).card = L.length := by
@@ -596,7 +596,7 @@ theorem po_mem_of_rel {K : Subgroup (Perm (Fin m))} {R : Fin m → Fin m → Pro
     (hK : ∀ v w, v ≠ w → R v w → Equiv.swap v w ∈ K) :
     ∀ σ : Perm (Fin m), (∀ u, R u (σ u)) → σ ∈ K := by
   intro σ
-  induction h : σ.support.card using Nat.strong_induction_on generalizing σ with
+  induction h : σ.supportFinset.card using Nat.strong_induction_on generalizing σ with
   | _ n ih =>
     intro hσ
     by_cases h1 : σ = 1
@@ -606,7 +606,7 @@ theorem po_mem_of_rel {K : Subgroup (Perm (Fin m))} {R : Fin m → Fin m → Pro
         simp only [not_exists, ne_eq, not_not] at hc
         exact h1 (Equiv.ext hc)
       set τ := Equiv.swap v (σ v) * σ with hτ
-      have hlt : τ.support.card < n := h ▸ Perm.card_support_swap_mul hv
+      have hlt : τ.supportFinset.card < n := h ▸ Perm.card_supportFinset_swap_mul hv
       have hτR : ∀ u, R u (τ u) := by
         intro u
         rw [hτ, Perm.mul_apply, Equiv.swap_apply_def]
@@ -1280,7 +1280,8 @@ theorem po_iso_correct (hx : IsColPart univ t (decPart m x))
     exact List.mem_flatMap.2 ⟨pr, hpr, po_mem_zip_getElem hj (hlen pr hpr ▸ hj)⟩
   rw [po_smul_eq_iff]
   intro u
-  have hu : u.val ∈ matchingSource m x prs := (po_src_perm hx h1).symm.subset (List.mem_range.2 u.2)
+  have hu : u.val ∈ matchingSource m x prs :=
+      (po_src_perm hx h1).symm.subset (List.mem_range.2 u.isLt)
   obtain ⟨pr, hpr, hu'⟩ := List.mem_flatMap.1 hu
   obtain ⟨j, hj, e⟩ := List.getElem_of_mem hu'
   have hpr1 : pr.1 ∈ repsD m x.2 := h1.subset (List.mem_map_of_mem hpr)

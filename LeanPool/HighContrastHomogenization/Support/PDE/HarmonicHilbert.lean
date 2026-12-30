@@ -123,7 +123,7 @@ theorem mem_potential {M : PotentialSolenoidalL2Data U}
     {hEll : IsEllipticFieldOn lam Lam U a}
     (z : Space (U := U) (a := a) M hEll) :
     vectorField z ∈ M.potential := by
-  have hz := z.2
+  have hz := z.property
   change (z : HilbertVectorL2 U) ∈
     (M.potential.comap (hilbertVectorL2ToVectorL2 (U := U))) ⊓
       (M.solenoidal.comap
@@ -134,7 +134,7 @@ theorem mem_solenoidal {M : PotentialSolenoidalL2Data U}
     {hEll : IsEllipticFieldOn lam Lam U a}
     (z : Space (U := U) (a := a) M hEll) :
     coeffVectorField z ∈ M.solenoidal := by
-  have hz := z.2
+  have hz := z.property
   change (z : HilbertVectorL2 U) ∈
     (M.potential.comap (hilbertVectorL2ToVectorL2 (U := U))) ⊓
       (M.solenoidal.comap

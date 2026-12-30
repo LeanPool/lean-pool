@@ -198,8 +198,8 @@ def restrictToAddSubgroup (Z : Subring K) (C : AddSubgroup G)
   let xf : HahnSeries.CardSuppLTField (G := G) (R := K) (κ := κ) :=
     ⟨HahnSeries.filter (· ∈ C) (x : K⟦G⟧),
       (HahnSeries.mem_cardSuppLTSubfield (Γ := G) (R := K) (κ := κ)).mpr
-        ((HahnSeries.cardSupp_mono (HahnSeries.support_filter_subset _ _)).trans_lt x.1.2)⟩
-  have hxmem := (HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2
+        ((HahnSeries.cardSupp_mono (HahnSeries.support_filter_subset _ _)).trans_lt x.val.property)⟩
+  have hxmem := (HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property
   exact ⟨xf, by
     rw [HahnSeries.mem_cardSuppLTTruncationIntegerPart]
     refine ⟨(HahnSeries.support_filter_subset _ _).trans hxmem.1, ?_⟩
@@ -245,8 +245,8 @@ theorem dvd_of_restriction_factorization
     (heq : HahnSeries.filter (· ∈ C) (x : K⟦G⟧) = (q * w : K⟦G⟧)) :
     q ∣ x := by
   have hqraw : (q : K⟦G⟧) ≠ 0 := fun h ↦ hq0 (Subtype.ext (Subtype.ext h))
-  have hxmem := (HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2
-  have hwmem := (HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp w.2
+  have hxmem := (HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property
+  have hwmem := (HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp w.property
   obtain ⟨v, hv, hv0, hxv⟩ :=
     HahnSeries.ConvexRestriction.exists_integral_cofactor hC Z hqsupp hqraw
       hxmem.1 hwmem.1 hwmem.2 heq
@@ -305,13 +305,13 @@ theorem exists_factorization_by_restriction
       (∀ g ∈ (w : K⟦G⟧).support, g ≠ 0 → g ∉ C) ∧
       (∀ g ∈ (w : K⟦G⟧).support, g ≠ 0 →
         ArchimedeanClass.mk g ∈ ArchimedeanClass.mk '' (b : K⟦G⟧).support) := by
-  have hbmem := (HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp b.2
+  have hbmem := (HahnSeries.mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp b.property
   obtain ⟨wraw, hws, hw0, hwC, hwocc, hfac⟩ :=
     HahnSeries.ConvexRestriction.exists_complementary_factor hC hbmem.1 hne
   let tf : HahnSeries.CardSuppLTField (G := G) (R := K) (κ := κ) :=
     ⟨HahnSeries.filter (· ∈ C) (b : K⟦G⟧),
       (HahnSeries.mem_cardSuppLTSubfield (Γ := G) (R := K) (κ := κ)).mpr
-        ((HahnSeries.cardSupp_mono (HahnSeries.support_filter_subset _ _)).trans_lt b.1.2)⟩
+        ((HahnSeries.cardSupp_mono (HahnSeries.support_filter_subset _ _)).trans_lt b.val.property)⟩
   have ht0 : (tf : K⟦G⟧).coeff 0 = (b : K⟦G⟧).coeff 0 := by
     rw [HahnSeries.coeff_filter, ite_eq_left C.zero_mem]
   let t : HahnSeries.cardSuppLTTruncationIntegerPart (G := G) (R := K) (κ := κ) Z :=

@@ -255,7 +255,7 @@ theorem nativeChain_recenter (i : ℕ) (p : ℤ) (h : Vec 2) :
     (nativeChain i p).recenter D h = ⟨i - 1, [p], 0 + h, []⟩ := rfl
 
 theorem isAdmissibleChain_nativeChain_recenter {i : ℕ} (hi : 1 ≤ i) (hj : j₀ ≤ i) (p : OddSlot)
-    (h : Vec 2) : IsAdmissibleChain D b j₀ i p.1 ((nativeChain i p.1).recenter D h) := by
+    (h : Vec 2) : IsAdmissibleChain D b j₀ i p.val ((nativeChain i p.val).recenter D h) := by
   rw [nativeChain_recenter]
   refine ⟨?_, ?_, rfl, rfl, ?_, ?_, ?_⟩
   · change i - 1 + 0 + 1 = i
@@ -264,7 +264,7 @@ theorem isAdmissibleChain_nativeChain_recenter {i : ℕ} (hi : 1 ≤ i) (hj : j�
     omega
   · intro x hx
     rw [List.mem_singleton.mp hx]
-    exact p.2
+    exact p.property
   · intro n hn
     exact absurd hn (by simp)
   · intro n hn
@@ -279,37 +279,38 @@ theorem quietPhaseBlind_of_finerHistory (hb : 0 < b) (hΛ : 1 ≤ D.Λ) (hζ : I
     (hU : IsHistoryQuiet D Mtop G.level U) (hF : FinerHistoryInvariant G P Mtop) :
     QuietPhaseBlind G P U := by
   intro v u γ p ch t ht htp k hk hkt n hn z z' f
-  obtain ⟨h1, -, h3, h4, -, -, -⟩ := ch.2
-  have hl : ch.1.WellSlotted := h3
-  have hctx : ch.1.ctxLevel = G.level := h1
-  have hslot : ch.1.slot = p.1 := h4
+  obtain ⟨h1, -, h3, h4, -, -, -⟩ := ch.property
+  have hl : ch.val.WellSlotted := h3
+  have hctx : ch.val.ctxLevel = G.level := h1
+  have hslot : ch.val.slot = p.val := h4
   have hz : ∀ u r, u ∈ availInterval D Mtop (G.level + 1) k →
       r ∈ availInterval D Mtop (G.level + 1) k →
-      ∀ θ, D.relDisp ch.1.ctxLevel ch.1.slot u r θ = 0 := by
+      ∀ θ, D.relDisp ch.val.ctxLevel ch.val.slot u r θ = 0 := by
     intro u r hu hr θ
     rw [hctx, hslot]
-    exact relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt p.2 hu hr θ
-  have hsk : D.slotAnchor (ch.1.ctxLevel + 1) k ∈ availInterval D Mtop (G.level + 1) k := by
+    exact relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt p.property hu hr θ
+  have hsk : D.slotAnchor (ch.val.ctxLevel + 1) k ∈ availInterval D Mtop (G.level + 1) k := by
     rw [hctx]
     exact slotAnchor_mem_availInterval D Mtop (G.level + 1) k
   have htk : t ∈ availInterval D Mtop (G.level + 1) k := mem_availInterval_of_ocCutoff D hΛ hkt
-  have h0 : ∀ θ, D.relDisp ch.1.ctxLevel ch.1.slot (D.slotAnchor (ch.1.ctxLevel + 1) k) t θ = 0 :=
+  have h0 : ∀ θ, D.relDisp ch.val.ctxLevel ch.val.slot (D.slotAnchor
+    (ch.val.ctxLevel + 1) k) t θ = 0 :=
     hz _ _ hsk htk
   let A : StageCtx D b j₀ (G.level + 1) ⟨k, hk⟩ :=
-    ⟨_, isAdmissibleChain_appendChild hb hΛ ch.2 hk hkt htp z h0⟩
+    ⟨_, isAdmissibleChain_appendChild hb hΛ ch.property hk hkt htp z h0⟩
   let A' : StageCtx D b j₀ (G.level + 1) ⟨k, hk⟩ :=
-    ⟨_, isAdmissibleChain_appendChild hb hΛ ch.2 hk hkt htp z' h0⟩
-  have hsame : SameHistoryGeometry D Mtop (G.level + 1) k A.1 A'.1 := by
+    ⟨_, isAdmissibleChain_appendChild hb hΛ ch.property hk hkt htp z' h0⟩
+  have hsame : SameHistoryGeometry D Mtop (G.level + 1) k A.val A'.val := by
     intro s hs
     have hs0 := hz _ _ hs hsk
-    refine ⟨appendChild_famMap_phase D ch.1 hl k t z z' h0 hs0, ?_⟩
-    have h2 := appendChild_geom_snd_phase D ch.1 hl k t z z' h0
-    change ((ch.1.appendChild D k t z).geom D).1 s ((ch.1.appendChild D k t z).geom D).2.1
-        ((ch.1.appendChild D k t z).geom D).2.2 =
-      ((ch.1.appendChild D k t z').geom D).1 s ((ch.1.appendChild D k t z').geom D).2.1
-        ((ch.1.appendChild D k t z').geom D).2.2
-    rw [congrArg Prod.fst h2, congrArg Prod.snd h2, appendChild_anchor D ch.1 hl k t z']
-    exact appendChild_geom_fst_phase D ch.1 hl k t z z' h0 hs0 _
+    refine ⟨appendChild_famMap_phase D ch.val hl k t z z' h0 hs0, ?_⟩
+    have h2 := appendChild_geom_snd_phase D ch.val hl k t z z' h0
+    change ((ch.val.appendChild D k t z).geom D).1 s ((ch.val.appendChild D k t z).geom D).2.1
+        ((ch.val.appendChild D k t z).geom D).2.2 =
+      ((ch.val.appendChild D k t z').geom D).1 s ((ch.val.appendChild D k t z').geom D).2.1
+        ((ch.val.appendChild D k t z').geom D).2.2
+    rw [congrArg Prod.fst h2, congrArg Prod.snd h2, appendChild_anchor D ch.val hl k t z']
+    exact appendChild_geom_fst_phase D ch.val hl k t z z' h0 hs0 _
   exact hF v u γ n hn ⟨k, hk⟩ A A' hsame t
     (GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero (Construction.Stream.ocTau_pos hΛ) hkt) f
 
@@ -320,20 +321,20 @@ theorem quietReanchors_of_finerHistory (hb : 0 < b) (hΛ : 1 ≤ D.Λ) (hζ : Is
     (hF : FinerHistoryInvariant G P Mtop) : QuietReanchors G P U := by
   intro v u γ p q _ t ht htp htq k hk hkt n hn Y z f
   set Yp := renewalTransition D G.level p q Y
-  set chp := (nativeChain G.level p.1).recenter D Yp
-  set chq := (nativeChain G.level q.1).recenter D Y
+  set chp := (nativeChain G.level p.val).recenter D Yp
+  set chq := (nativeChain G.level q.val).recenter D Y
   have hap := isAdmissibleChain_nativeChain_recenter (D := D) (b := b) hi hj p Yp
   have haq := isAdmissibleChain_nativeChain_recenter (D := D) (b := b) hi hj q Y
   have hlp : chp.WellSlotted := hap.2.2.1
   have hlq : chq.WellSlotted := haq.2.2.1
   have hctxp : chp.ctxLevel = G.level := hap.1
   have hctxq : chq.ctxLevel = G.level := haq.1
-  have hslotp : chp.slot = p.1 := hap.2.2.2.1
-  have hslotq : chq.slot = q.1 := haq.2.2.2.1
+  have hslotp : chp.slot = p.val := hap.2.2.2.1
+  have hslotq : chq.slot = q.val := haq.2.2.2.1
   have hzr : ∀ (c : OddSlot) u r, u ∈ availInterval D Mtop (G.level + 1) k →
       r ∈ availInterval D Mtop (G.level + 1) k →
-      ∀ θ, D.relDisp G.level c.1 u r θ = 0 :=
-    fun c u r hu hr θ => relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt c.2 hu hr θ
+      ∀ θ, D.relDisp G.level c.val u r θ = 0 :=
+    fun c u r hu hr θ => relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt c.property hu hr θ
   have hsk : D.slotAnchor (G.level + 1) k ∈ availInterval D Mtop (G.level + 1) k :=
     slotAnchor_mem_availInterval D Mtop (G.level + 1) k
   have htk : t ∈ availInterval D Mtop (G.level + 1) k := mem_availInterval_of_ocCutoff D hΛ hkt
@@ -349,11 +350,11 @@ theorem quietReanchors_of_finerHistory (hb : 0 < b) (hΛ : 1 ≤ D.Λ) (hζ : Is
   have hgp := appendChild_geom_quiet D chp hlp k t z h0p
   have hgq := appendChild_geom_quiet D chq hlq k t z h0q
   have hlev : G.level - 1 + 1 = G.level := by omega
-  have hgeomp : chp.geom D = (D.flowOf (G.level - 1), 0 + Yp, D.slotAnchor G.level p.1) := by
-    change (D.flowOf (G.level - 1), 0 + Yp, D.slotAnchor (G.level - 1 + 1) p.1) = _
+  have hgeomp : chp.geom D = (D.flowOf (G.level - 1), 0 + Yp, D.slotAnchor G.level p.val) := by
+    change (D.flowOf (G.level - 1), 0 + Yp, D.slotAnchor (G.level - 1 + 1) p.val) = _
     rw [hlev]
-  have hgeomq : chq.geom D = (D.flowOf (G.level - 1), 0 + Y, D.slotAnchor G.level q.1) := by
-    change (D.flowOf (G.level - 1), 0 + Y, D.slotAnchor (G.level - 1 + 1) q.1) = _
+  have hgeomq : chq.geom D = (D.flowOf (G.level - 1), 0 + Y, D.slotAnchor G.level q.val) := by
+    change (D.flowOf (G.level - 1), 0 + Y, D.slotAnchor (G.level - 1 + 1) q.val) = _
     rw [hlev]
   rw [hgeomp, hctxp, hslotp] at hgp
   rw [hgeomq, hctxq, hslotq] at hgq
@@ -373,7 +374,7 @@ theorem quietReanchors_of_finerHistory (hb : 0 < b) (hΛ : 1 ≤ D.Λ) (hζ : Is
     rw [appendChild_anchor D chp hlp k t z, hctxp]
   have hancq : ((chq.appendChild D k t z).geom D).2.2 = D.slotAnchor (G.level + 1) k := by
     rw [appendChild_anchor D chq hlq k t z, hctxq]
-  have hsame : SameHistoryGeometry D Mtop (G.level + 1) k A.1 A'.1 := by
+  have hsame : SameHistoryGeometry D Mtop (G.level + 1) k A.val A'.val := by
     intro s hs
     refine ⟨famMap_congr D h2 fun y => ?_, ?_⟩
     · rw [hanc, hancq]; exact h1 s hs y

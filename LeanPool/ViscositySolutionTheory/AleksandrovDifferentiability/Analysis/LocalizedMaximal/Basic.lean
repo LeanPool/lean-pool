@@ -315,10 +315,10 @@ theorem exists_sourceRationalIntervalEnumeration :
     infer_instance
   rcases exists_surjective_nat SourceRationalAdmissibleInterval with ⟨e, he⟩
   refine
-    ⟨fun k : ℕ => ((e k).1.1 : ℝ), fun k : ℕ => ((e k).1.2 : ℝ), ?_⟩
+    ⟨fun k : ℕ => ((e k).val.1 : ℝ), fun k : ℕ => ((e k).val.2 : ℝ), ?_⟩
   constructor
   · intro k
-    exact (e k).2
+    exact (e k).property
   · intro q r hqr hsub
     rcases he ⟨(q, r), hqr, hsub⟩ with ⟨k, hk⟩
     refine ⟨k, ?_, ?_⟩

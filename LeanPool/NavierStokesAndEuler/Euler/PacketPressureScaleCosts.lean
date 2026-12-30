@@ -403,7 +403,7 @@ theorem badCost_bound (J : ℕ) (hJ : 3 ≤ J) (Cθ CM CMn CHn c : ℝ)
       (mul_nonneg hCe (exp_pos _).le)
   have hexp : (exp z)^2*(exp (c*z))^degree*exp (-x n/8) =
       exp (-(1/8)*(x n/j^0)+((degree : ℝ)*c+2)*z) := by
-    rw [← exp_nat_mul,← exp_nat_mul,← exp_add,← exp_add]
+    rw [← exp_natCast_mul,← exp_natCast_mul,← exp_add,← exp_add]
     congr 1
     simp only [pow_zero,div_one]
     ring

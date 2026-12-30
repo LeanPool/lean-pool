@@ -58,7 +58,7 @@ end
 theorem smulRight {a : X → E →L[ℝ] ℝ} {b : X → F}
     (ha : SmoothWithin n a s x) (hb : SmoothWithin n b s x) :
     SmoothWithin n (fun z => (a z).smulRight (b z)) s x :=
-  (ha.clm (ContinuousLinearMap.smulRightL ℝ E F)).clm_apply hb
+  (ha.clm (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F)).clm_apply hb
 
 @[jet]
 theorem clm_pi {ι : Type*} [Fintype ι] {V : ι → Type*}

@@ -71,9 +71,9 @@ theorem rapidityFourier_translation_toLp (η : ℝ)
   rw [rapidityTranslation_toLp, rapidityFourier_toLp, rapidityFourier_toLp,
     rapidityBoostMultiplier]
   apply Lp.ext
-  filter_upwards [(𝓕 (f.compSubConstCLM ℂ (η • e₁))).coeFn_toLp 2 rapidityMeasure,
+  filter_upwards [(𝓕 (f.compSubConstCLM ℂ (η • e₁))).coeFn_toLp two_ne_zero rapidityMeasure,
     lpMultiplication_ae rapidityMeasure (rapidityBoostPhase η) (memLp_rapidityBoostPhase η)
-      ((𝓕 f).toLp 2 rapidityMeasure), (𝓕 f).coeFn_toLp 2 rapidityMeasure]
+      ((𝓕 f).toLp 2 rapidityMeasure), (𝓕 f).coeFn_toLp two_ne_zero rapidityMeasure]
     with ξ hf hm hbase
   rw [hf, hm, hbase, fourier_compSubConst_rapidity]
 

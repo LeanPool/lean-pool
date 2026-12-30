@@ -28,9 +28,10 @@ namespace FPPLattice
 open CurvatureVariance CurvatureVariance.Infra.FPP MeasureTheory ProbabilityTheory Filter Set
 open scoped NNReal ENNReal Topology BigOperators
 
-/-- Uniform compact strip approximation, conditional on the single-pair estimate from P-DIRS. -/
-theorem apertureRecord_stripKernel_close_of_inputs
-    (h_exists_measure_stripTime_gt_passageTime_add_le_of_bounds : ∀ (F : Measure ℝ≥0)
+/-- The statement assumed as `h_exists_measure_stripTime_gt_passageTime_add_le_of_bounds` in
+`apertureRecord_stripKernel_close_of_inputs`. -/
+private abbrev ExistsMeasureStripTimeGtPassageTimeAddLeOfBoundsInput : Prop :=
+    ∀ (F : Measure ℝ≥0)
       [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
@@ -46,8 +47,51 @@ theorem apertureRecord_stripKernel_close_of_inputs
           P {ω | (passageTime ω (vtx a i) (vtx (a + n) j) : ℝ≥0∞) +
               ENNReal.ofReal (C * Real.log n ^ C) < stripTime a (a + n) ω (vtx a i) (vtx (a + n)
                 j)} ≤
-            ENNReal.ofReal (Cq * (n : ℝ) ^ (-q)))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            ENNReal.ofReal (Cq * (n : ℝ) ^ (-q))
+
+private theorem apertureRecord_stripKernel_close_of_inputs_core_hcard (N : ℕ → ℤ) (B : ℝ)
+    (_hB : (0 : ℝ) < B) :
+    let M : ℝ := B + (2 : ℝ)
+    ∀ (j : ℕ) (_hNj : (2 : ℝ) ≤ (↑(N j) : ℝ)),
+    let m : ℕ := (N j).toNat
+    ∀ (_hN2 : (2 : ℤ) ≤ N j) (_hm : (↑m : ℤ) = N j) (_hm2 : (2 : ℕ) ≤ m),
+    let R : ℤ := ⌈M * (↑m : ℝ)⌉
+    let I : Finset ℤ := Finset.Icc (-R) R
+    ∀ (_hR : (0 : ℤ) ≤ R),
+    (↑I.card : ℝ) ≤ ((2 : ℝ) * M + (3 : ℝ)) * (↑m : ℝ) := by
+  intro M j hNj m hN2 hm hm2 R I hR
+  dsimp only [I]
+  rw [← Int.cast_natCast, Int.card_Icc_of_le (a := -R) (b := R) (by omega)]
+  push_cast
+  have hb := Int.ceil_lt_add_one (M * (m : ℝ))
+  change (R : ℝ) < M * m + 1 at hb
+  have hm1 : 1 ≤ (m : ℝ) := by exact_mod_cast (show 1 ≤ m by omega)
+  linarith only [hb, hm1]
+
+private theorem apertureRecord_stripKernel_close_of_inputs_core_part2 (N : ℕ → ℤ) (B K : ℝ) :
+    let M : ℝ := B + (2 : ℝ)
+    ∀ (j : ℕ) (_hNj : (2 : ℝ) ≤ (↑(N j) : ℝ)),
+    let m : ℕ := (N j).toNat
+    ∀ (_hN2 : (2 : ℤ) ≤ N j) (_hm : (↑m : ℤ) = N j) (_hmR : (↑m : ℝ) = (↑(N j) : ℝ))
+      (_hmp : (0 : ℝ) < (↑m : ℝ)),
+    ENNReal.ofReal ((((2 : ℝ) * M + (3 : ℝ)) * (↑m : ℝ)) ^ (2 : ℕ) * (K * (↑m : ℝ) ^ (-3 : ℝ))) =
+        ENNReal.ofReal (((2 : ℝ) * M + (3 : ℝ)) ^ (2 : ℕ) * K * (↑(N j) : ℝ) ^ (-1 : ℝ)) := by
+  intro M j hNj m hN2 hm hmR hmp
+  congr 1
+  rw [← hmR, mul_pow]
+  calc
+    _ = (2 * M + 3) ^ 2 * K * ((m : ℝ) ^ 2 * (m : ℝ) ^ (-3 : ℝ)) := by ring
+    _ = _ := by
+      congr 1
+      rw [← Real.rpow_natCast, show (↑(2 : ℕ) : ℝ) = 2 by norm_num, ← Real.rpow_add hmp]
+      norm_num
+
+/-- The proof of `apertureRecord_stripKernel_close_of_inputs`, stated with names for its long
+hypotheses. -/
+private theorem apertureRecord_stripKernel_close_of_inputs_core
+    (h_exists_measure_stripTime_gt_passageTime_add_le_of_bounds :
+      ExistsMeasureStripTimeGtPassageTimeAddLeOfBoundsInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
     (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
@@ -55,9 +99,8 @@ theorem apertureRecord_stripKernel_close_of_inputs
     (hG : ∀ v : ℝ, |v| ≤ r →
       d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
         slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ))
-    (S : ApertureRecordSeq P μ t₀) (hQ : ∀ j, 0 < S.Q j)
-    (N : ℕ → ℤ) (h : ℝ) (hh : 0 < h) (hN : Tendsto (fun j => (N j : ℝ) / S.n j) atTop (𝓝 h))
-    (B ε : ℝ) (hB : 0 < B) (hε : 0 < ε) :
+    (S : ApertureRecordSeq P μ t₀) (hQ : ∀ j, 0 < S.Q j) (N : ℕ → ℤ) (h : ℝ) (hh : 0 < h)
+    (hN : Tendsto (fun j => (N j : ℝ) / S.n j) atTop (𝓝 h)) (B ε : ℝ) (hB : 0 < B) (hε : 0 < ε) :
     Tendsto (fun j => let c := S.chart hQ j
       P {ω | ∃ i k : ℤ, |(c.coords μ (vtx 0 i)).2| ≤ B ∧
         |(c.coords μ (vtx (N j) k)).2| ≤ B ∧
@@ -225,13 +268,7 @@ theorem apertureRecord_stripKernel_close_of_inputs
     exact_mod_cast (show (0 : ℝ) ≤ (R : ℝ) from (by dsimp only [M]; positivity : 0 ≤
       M * (m : ℝ)).trans (Int.le_ceil _))
   have hcard : (I.card : ℝ) ≤ (2 * M + 3) * m := by
-    dsimp only [I]
-    rw [← Int.cast_natCast, Int.card_Icc_of_le (a := -R) (b := R) (by omega)]
-    push_cast
-    have hb := Int.ceil_lt_add_one (M * (m : ℝ))
-    change (R : ℝ) < M * m + 1 at hb
-    have hm1 : 1 ≤ (m : ℝ) := by exact_mod_cast (show 1 ≤ m by omega)
-    linarith only [hb, hm1]
+    exact apertureRecord_stripKernel_close_of_inputs_core_hcard N B hB j hNj hN2 hm hm2 hR
   have hcardJ : (J.card : ℝ) ≤ ((2 * M + 3) * m) ^ 2 := by
     have hh := Finset.card_filter_le (I ×ˢ I) G
     rw [Finset.card_product, ← sq] at hh
@@ -247,14 +284,46 @@ theorem apertureRecord_stripKernel_close_of_inputs
       rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
       exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hcardJ (by positivity))
     _ = _ := by
-      congr 1
-      rw [← hmR, mul_pow]
-      calc
-        _ = (2 * M + 3) ^ 2 * K * ((m : ℝ) ^ 2 * (m : ℝ) ^ (-3 : ℝ)) := by ring
-        _ = _ := by
-          congr 1
-          rw [← Real.rpow_natCast, show (↑(2 : ℕ) : ℝ) = 2 by norm_num, ← Real.rpow_add hmp]
-          norm_num
+      exact apertureRecord_stripKernel_close_of_inputs_core_part2 N B K j hNj hN2 hm hmR hmp
+
+/-- Uniform compact strip approximation, conditional on the single-pair estimate from P-DIRS. -/
+theorem apertureRecord_stripKernel_close_of_inputs
+    (h_exists_measure_stripTime_gt_passageTime_add_le_of_bounds : ∀ (F : Measure ℝ≥0)
+      [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (t₀ : ℝ) (_ht₀ : |t₀| ≤ 1)
+      (d₀ D₀ b₀ δ r : ℝ) (_hd₀ : 0 < d₀) (_hD₀ : 0 < D₀) (_hδ : 1 / 2 < δ) (_hδ₁ : δ ≤
+        1) (_hr : 0 < r)
+      (_hG : ∀ v : ℝ, |v| ≤ r →
+        d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
+          slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ))
+      (α L : ℝ) (_hα : 0 < α) (_hL : 0 < L),
+      ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, 0 < q → ∃ Cq : ℝ, 0 < Cq ∧
+        ∀ n : ℕ, 2 ≤ n → ∀ a i j : ℤ, |((j : ℝ) - i) / n - t₀| ≤ L * (n : ℝ) ^ (-α) →
+          P {ω | (passageTime ω (vtx a i) (vtx (a + n) j) : ℝ≥0∞) +
+              ENNReal.ofReal (C * Real.log n ^ C) < stripTime a (a + n) ω (vtx a i) (vtx (a + n)
+                j)} ≤
+            ENNReal.ofReal (Cq * (n : ℝ) ^ (-q)))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
+    (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
+    (hG : ∀ v : ℝ, |v| ≤ r →
+      d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
+        slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ))
+    (S : ApertureRecordSeq P μ t₀) (hQ : ∀ j, 0 < S.Q j)
+    (N : ℕ → ℤ) (h : ℝ) (hh : 0 < h) (hN : Tendsto (fun j => (N j : ℝ) / S.n j) atTop (𝓝 h))
+    (B ε : ℝ) (hB : 0 < B) (hε : 0 < ε) :
+    Tendsto (fun j => let c := S.chart hQ j
+      P {ω | ∃ i k : ℤ, |(c.coords μ (vtx 0 i)).2| ≤ B ∧
+        |(c.coords μ (vtx (N j) k)).2| ≤ B ∧
+        (((c.freeKernel μ (N j) ω i k + ε : ℝ) : EReal) < c.stripKernel μ (N j) ω i k)})
+      atTop (𝓝 0) :=
+  apertureRecord_stripKernel_close_of_inputs_core
+    h_exists_measure_stripTime_gt_passageTime_add_le_of_bounds F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀
+    b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG S hQ N h hh hN B ε hB hε
 
 /-- Splitting a walk at a visit gives two free lower comparisons with telescoping centering. -/
 theorem ApertureChart.reduced_free_add_le_walkCost (c : ApertureChart) (μ : PtNorm 1) (b : ℝ)

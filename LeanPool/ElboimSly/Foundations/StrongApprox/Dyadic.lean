@@ -155,9 +155,9 @@ theorem Rroot_moment (L : ℕ) :
     have e1 : Real.exp (Rroot L ω / 4) = Real.exp (u / 4) * Real.exp (|ω.2.1| / 4) := by
       rw [← Real.exp_add]; congr 1; unfold Rroot; ring
     have e2 : Real.exp (u / 2) = Real.exp (u / 4) ^ 2 := by
-      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have e3 : Real.exp (1 / 2 * |ω.2.1|) = Real.exp (|ω.2.1| / 4) ^ 2 := by
-      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have e4 : Real.exp (u / 2) ≤ Real.exp u := Real.exp_le_exp.2 (by linarith)
     have hle : Real.exp (Rroot L ω / 4) ≤ (Real.exp u + Real.exp (1 / 2 * |ω.2.1|)) / 2 := by
       rw [e1]
@@ -230,9 +230,9 @@ theorem psi_tail_real (L : ℕ) (x : ℝ) :
   have hc : theta0 * c3 = Real.log 2 + 2 * theta0 * 2000000000 + 2 * Real.log 5 := by
     unfold c3; field_simp
   have h5 : (5 : ℝ) ^ (2 * L) = Real.exp (((2 * L : ℕ) : ℝ) * Real.log 5) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   have h2 : ((2 : ℝ) ^ L)⁻¹ = Real.exp (-((L : ℝ) * Real.log 2)) := by
-    rw [Real.exp_neg, Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    rw [Real.exp_neg, Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   rw [h5, h2]
   have : Real.exp (-(theta0 * (c3 * L + x / 4))) * Real.exp (theta0 * 2000000000 * ((2 * L : ℕ)
     : ℝ))

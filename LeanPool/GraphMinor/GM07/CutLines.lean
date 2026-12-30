@@ -118,9 +118,9 @@ theorem exists_lift_arc [CompactSpace Y] [T2Space Y] [T2Space S] {B : Set S} {θ
     · have h1 : θ x ∈ Bᶜ := ht ▸ hoff t h0
       exact hθ.2.2.1 h1 (show θ y ∈ Bᶜ from he ▸ h1) he
   have : CompactSpace (closure W) := isCompact_iff_compactSpace.mp hTc
-  let j : closure W → S := fun z => θ z.1
-  have hj : Continuous j := hθ.1.comp continuous_subtype_val
-  have hji : Function.Injective j := fun x y he => Subtype.ext (hinj x.2 y.2 he)
+  let j : closure W → S := fun z => θ z.val
+  have hj : Continuous j := hθ.1.comp continuous_subtypeVal
+  have hji : Function.Injective j := fun x y he => Subtype.ext (hinj x.property y.property he)
   have hemb := hj.isClosedEmbedding hji
   choose z hzT hz using hon
   let b' : 𝕀 → closure W := fun t => ⟨z t, hzT t⟩
@@ -129,7 +129,7 @@ theorem exists_lift_arc [CompactSpace Y] [T2Space Y] [T2Space S] {B : Set S} {θ
     have : j ∘ b' = a := funext hz
     rw [this]
     exact ha.1
-  refine ⟨fun t => z t, ⟨continuous_subtype_val.comp hb', fun s t he => ha.2 ?_⟩, hz⟩
+  refine ⟨fun t => z t, ⟨continuous_subtypeVal.comp hb', fun s t he => ha.2 ?_⟩, hz⟩
   have he' : z s = z t := he
   rw [← hz s, ← hz t, he']
 

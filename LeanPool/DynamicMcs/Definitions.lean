@@ -144,9 +144,9 @@ def mcsLoop (G : UGraph n) (chosen : Finset (Vert n)) (k : ℕ)
         intro hc
         have hcard : chosen.card = n := by simp [hc]
         omega
-      let p := (greedyPick G chosen hchosen).1
+      let p := (greedyPick G chosen hchosen).val
       have hp : p ∉ chosen := by
-        exact (Finset.mem_sdiff.mp (greedyPick G chosen hchosen).2.1).2
+        exact (Finset.mem_sdiff.mp (greedyPick G chosen hchosen).property.1).2
       have hins : (insert p chosen).card = chosen.card + 1 := by
         exact Finset.card_insert_of_notMem hp
       p :: mcsLoop G (insert p chosen) km (by omega)

@@ -85,47 +85,47 @@ theorem nIn_le_m : L.nIn ≤ L.m := Nat.le_add_right _ _
 def πA : Fin L.m := ⟨0, by unfold m nIn; omega⟩
 
 /-- The cell wires of the window `A`. -/
-def vA (j : Fin L.ℓ) : Fin L.m := ⟨1 + j, by have := j.2; unfold m nIn; omega⟩
+def vA (j : Fin L.ℓ) : Fin L.m := ⟨1 + j, by have := j.isLt; unfold m nIn; omega⟩
 
 /-- The parity wire of the window `B`. -/
 def πB : Fin L.m := ⟨L.ℓ + 1, by unfold m nIn; omega⟩
 
 /-- The cell wires of the window `B`. -/
-def vB (j : Fin L.ℓ) : Fin L.m := ⟨L.ℓ + 1 + 1 + j, by have := j.2; unfold m nIn; omega⟩
+def vB (j : Fin L.ℓ) : Fin L.m := ⟨L.ℓ + 1 + 1 + j, by have := j.isLt; unfold m nIn; omega⟩
 
 /-- The parity wire of the window `C`. -/
 def πC : Fin L.m := ⟨L.ℓ + 1 + (L.ℓ + 1), by unfold m nIn; omega⟩
 
 /-- The wires of an index of `O`, after the parity wire of the window `C`. -/
 def vO (j : Fin L.oW) : Fin L.m :=
-  ⟨L.ℓ + 1 + (L.ℓ + 1) + 1 + j, by have := j.2; unfold m nIn; omega⟩
+  ⟨L.ℓ + 1 + (L.ℓ + 1) + 1 + j, by have := j.isLt; unfold m nIn; omega⟩
 
 /-- The wires of the `k`-th witness index. -/
 def vW (k : Fin 3) (j : Fin L.r) : Fin L.m :=
   ⟨L.ℓ + 1 + (L.ℓ + 1) + (L.oW + 1) + k * L.r + j, by
-    have hk := k.2; have hj := j.2
+    have hk := k.isLt; have hj := j.isLt
     have : k * L.r + j < 3 * L.r := by nlinarith
     unfold m nIn; omega⟩
 
 /-- The six sign wires, in the order of the windows and witness blocks: `A, B, C, w₁, w₂, w₃`. -/
 def sgn (k : Fin 6) : Fin L.m :=
-  ⟨L.ℓ + 1 + (L.ℓ + 1) + (L.oW + 1) + 3 * L.r + k, by have := k.2; unfold m nIn; omega⟩
+  ⟨L.ℓ + 1 + (L.ℓ + 1) + (L.oW + 1) + 3 * L.r + k, by have := k.isLt; unfold m nIn; omega⟩
 
 /-- Inside an index of `O`: the cell of the first linear answer. -/
-def oA (j : Fin L.ℓ) : Fin L.oW := ⟨j, by have := j.2; unfold oW; omega⟩
+def oA (j : Fin L.ℓ) : Fin L.oW := ⟨j, by have := j.isLt; unfold oW; omega⟩
 
 /-- Inside an index of `O`: the cell of the second linear answer. -/
-def oB (j : Fin L.ℓ) : Fin L.oW := ⟨L.ℓ + j, by have := j.2; unfold oW; omega⟩
+def oB (j : Fin L.ℓ) : Fin L.oW := ⟨L.ℓ + j, by have := j.isLt; unfold oW; omega⟩
 
 /-- Inside an index of `O`: the cell of the `k`-th copy. -/
 def oL (k : Fin 3) (j : Fin L.dm) : Fin L.oW :=
   ⟨L.ℓ + L.ℓ + k * L.dm + j, by
-    have hk := k.2; have hj := j.2
+    have hk := k.isLt; have hj := j.isLt
     have : k * L.dm + j < 3 * L.dm := by nlinarith
     unfold oW; omega⟩
 
 /-- Inside an index of `O`: the six signs of the equation, `ε_A, ε_B, ε₁, ε₂, ε₃, ε₀`. -/
-def oSgn (k : Fin 6) : Fin L.oW := ⟨L.ℓ + L.ℓ + 3 * L.dm + k, by have := k.2; unfold oW; omega⟩
+def oSgn (k : Fin 6) : Fin L.oW := ⟨L.ℓ + L.ℓ + 3 * L.dm + k, by have := k.isLt; unfold oW; omega⟩
 
 @[simp] theorem val_πA : (L.πA : ℕ) = 0 := rfl
 @[simp] theorem val_vA (j : Fin L.ℓ) : (L.vA j : ℕ) = 1 + j := rfl

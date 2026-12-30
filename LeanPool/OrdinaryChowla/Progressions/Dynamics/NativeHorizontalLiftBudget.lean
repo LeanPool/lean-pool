@@ -108,7 +108,7 @@ theorem imageDefiningHeight_le_exp (d n H : ℕ) {p : ℝ} (hp : 0 ≤ p)
   have hpow : (((H * rationalKernelHeight n H) ^ d : ℕ) : ℝ) ≤ Real.exp ((p + 2) ^ 9) := by
     rw [Nat.cast_pow, Nat.cast_mul]
     apply (pow_le_pow_left₀ (by positivity) hbase d).trans
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     calc
       (d : ℝ) * (p + 2) ^ 8 ≤ (p + 2) * (p + 2) ^ 8 := mul_le_mul_of_nonneg_right

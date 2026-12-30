@@ -48,19 +48,19 @@ variable {w : E}
 /-- The segment face of the edge `[w, w']` of `X`, as a face of rank `2` through `w`. -/
 private noncomputable def edgeFace (X : Set E) (w : E) (w' : {w' // IsEdge X w w'}) :
     {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} :=
-  ⟨⟨segment ℝ w w'.1, (isEdge_iff_isFaceOf_segment.1 w'.2).2⟩,
-    (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 w'.2).1,
-    left_mem_segment ℝ w w'.1⟩
+  ⟨⟨segment ℝ w w'.val, (isEdge_iff_isFaceOf_segment.1 w'.property).2⟩,
+    (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 w'.property).1,
+    left_mem_segment ℝ w w'.val⟩
 
 private theorem edgeFace_injective (X : Set E) (w : E) : Function.Injective (edgeFace X w) := by
   intro w1 w2 h
-  have hseg : segment ℝ w w1.1 = segment ℝ w w2.1 :=
-    congrArg (fun K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} ↦ (K.1 : Set E)) h
-  have hmem : w1.1 ∈ extremePoints ℝ (segment ℝ w w2.1) := by
+  have hseg : segment ℝ w w1.val = segment ℝ w w2.val :=
+    congrArg (fun K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} ↦ (K.val : Set E)) h
+  have hmem : w1.val ∈ extremePoints ℝ (segment ℝ w w2.val) := by
     rw [← hseg, extremePoints_segment]
     exact mem_insert_of_mem _ rfl
   rw [extremePoints_segment, mem_insert_iff, mem_singleton_iff] at hmem
-  exact Subtype.ext (hmem.resolve_left (isEdge_iff_isFaceOf_segment.1 w1.2).1.symm)
+  exact Subtype.ext (hmem.resolve_left (isEdge_iff_isFaceOf_segment.1 w1.property).1.symm)
 
 /-- The edges of `X` through a vertex `w` are in bijection with the neighbours of `w`. -/
 private theorem edgeFace_bijective (hX : PolytopeSet X) (hw : w ∈ extremePoints ℝ X) :
@@ -80,14 +80,14 @@ theorem facetExcess_le_charge (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan
   have hNfin : N.Finite := hX.extremePoints_finite.subset (hNV.trans sdiff_subset)
   -- the corner identity, summed over the neighbours of `w`
   have hcorner := hX.two_mul_facetExcess_sub_degreeExcess h4 hw
-  have hstep : ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}, edgeDefect X (K.1 : Set E) ≤
+  have hstep : ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}, edgeDefect X (K.val : Set E) ≤
       ∑ᶠ x ∈ N, degreeExcess X x := by
     have : Finite {w' // IsEdge X w w'} := hNfin.to_subtype
     rw [← finsum_comp_equiv (Equiv.ofBijective _ (edgeFace_bijective hX hw)),
       ← finsum_set_coe_eq_finsum_mem]
     refine finsum_le_finsum (Set.toFinite _) (Set.toFinite _) fun x ↦ ?_
-    have hx : IsEdge X x.1 w := x.2.symm
-    have := hX.edgeDefect_le_degreeExcess h4 x.2.mem_extremePoints_right hx
+    have hx : IsEdge X x.val w := x.property.symm
+    have := hX.edgeDefect_le_degreeExcess h4 x.property.mem_extremePoints_right hx
     rw [segment_symm] at this
     exact this
   have hsub : ∑ᶠ x ∈ N, degreeExcess X x ≤ 2 * charge X - degreeExcess X w := by
@@ -257,11 +257,11 @@ private theorem exists_counts (h : IsPyramid X R a) (h4 : finrank ℝ (vectorSpa
     have hfl := hXp.natCard_flag_pair_eq_finsum 0 3
     have hfl' : (Nat.card {p : Face X × Face X //
         p.1.rank = 1 ∧ p.2.rank = 4 ∧ p.1 ≤ p.2} : ℤ) =
-        ∑ᶠ G : {G : Face X // G.rank = 4}, ((extremePoints ℝ (G.1 : Set E)).ncard : ℤ) := by
+        ∑ᶠ G : {G : Face X // G.rank = 4}, ((extremePoints ℝ (G.val : Set E)).ncard : ℤ) := by
       have := congrArg (Nat.cast : ℕ → ℤ) hfl
       rw [Nat.cast_finsum] at this
       refine this.trans (finsum_congr fun G ↦ ?_)
-      exact_mod_cast (G.1.isFaceOf.polytopeSet hXp).natCard_rank_eq_one
+      exact_mod_cast (G.val.isFaceOf.polytopeSet hXp).natCard_rank_eq_one
     rw [hfl', finsum_subtype_eq_sum_ite (fun G : Face X ↦ G.rank = 4)
       (fun G ↦ ((extremePoints ℝ (G : Set E)).ncard : ℤ))]
     have hsum := h.sum_face_eq

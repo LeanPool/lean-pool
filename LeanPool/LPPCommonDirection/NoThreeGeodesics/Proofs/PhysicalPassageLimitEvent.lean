@@ -39,7 +39,7 @@ theorem exists_passage_limit_event_of_absolute_moment
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ)
     (hMoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) (ξ : Direction) :
     ∃ Ωξ : Set WeightEnvironment,
       MeasurableSet Ωξ ∧ Ωξ ⊆ P.event ∧ weightLaw μ Ωξ = 1 ∧
@@ -56,8 +56,8 @@ theorem exists_passage_limit_event_of_absolute_moment
       hRec, _hWithin, _hCross, hBelow, hAbove, _hContinuity,
       hBranch, hExtreme, hInterval, hSqueeze⟩ :=
     exists_coupled_busemann_process_and_fixed_direction_squeeze μ hμ hMoment
-  have hShapeEq : g₀ = g.1 :=
-    shapeCandidates_eq μ g₀ g.1 hShape₀.1 hShape.1 hShape₀.2.1 hShape.2.1
+  have hShapeEq : g₀ = g.val :=
+    shapeCandidates_eq μ g₀ g.val hShape₀.1 hShape.1 hShape₀.2.1 hShape.2.1
       hShape₀.2.2.2 hShape.2.2.2
   subst g₀
   let : IsProbabilityMeasure Q := ⟨hQProb⟩
@@ -73,23 +73,23 @@ theorem exists_passage_limit_event_of_absolute_moment
       hBranch hSqueeze ξ
   -- The nested endpoint support used by the squeeze also supports the original direction.
   have hUnion (η : Direction) :
-      supportFacesUnion g.1 (hL η) (hR η) = gFace g η := by
+      supportFacesUnion g.val (hL η) (hR η) = gFace g η := by
     rw [supportFacesUnion,
       ← Proof.gFace_eq_supportFace μ g hShape η (hL η) (hExtreme η).1,
       ← Proof.gFace_eq_supportFace μ g hShape η (hR η) (hExtreme η).2.1,
       Set.union_self]
   have hRightFace (η : Direction) : faceRight η ∈ gFace g η := by
-    have hSelf : η ∈ supportFacesUnion g.1 (hL η) (hR η) :=
+    have hSelf : η ∈ supportFacesUnion g.val (hL η) (hR η) :=
       Or.inl (hExtreme η).1
     have hBounds := (hInterval η η).mp hSelf
     rw [← hUnion η]
     exact (hInterval η (faceRight η)).mpr ⟨hBounds.1.trans hBounds.2, le_rfl⟩
   have hNestedFace : faceRight (faceRight ξ) ∈ gFace g ξ :=
     (hRightFace (faceRight ξ)).trans (hRightFace ξ)
-  have hSupport : SupportsAt g.1 ξ (hR (faceRight (faceRight ξ))).1 := by
-    change ξ ∈ supportFace g.1 (hR (faceRight (faceRight ξ)))
+  have hSupport : SupportsAt g.val ξ (hR (faceRight (faceRight ξ))).val := by
+    change ξ ∈ supportFace g.val (hR (faceRight (faceRight ξ)))
     rw [← show gFace g (faceRight (faceRight ξ)) =
-        supportFace g.1 (hR (faceRight (faceRight ξ))) from
+        supportFace g.val (hR (faceRight (faceRight ξ))) from
       Proof.gFace_eq_supportFace μ g hShape _ _ (hExtreme _).2.1]
     exact hNestedFace.symm
   let A : Set WeightEnvironment := {ω | ∀ v : ℕ → Lattice,
@@ -147,7 +147,7 @@ theorem exists_fixed_direction_passage_limit_event
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) (ξ : Direction) :
     ∃ Ωξ : Set WeightEnvironment,
       MeasurableSet Ωξ ∧ Ωξ ⊆ P.event ∧ weightLaw μ Ωξ = 1 ∧

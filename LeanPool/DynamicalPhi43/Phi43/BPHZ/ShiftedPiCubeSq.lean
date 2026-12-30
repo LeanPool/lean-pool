@@ -97,9 +97,24 @@ private theorem measurable_rawPsiIncrement (N : ℕ) {Ω : Type u} [MeasurableSp
     exact Finset.measurable_sum _ fun i _ => (hm i).mul measurable_const
   exact (measurable_hairerIPsiRecentred N hξ x y).add hsum
 
+private theorem parabolic_scaleDist_symm (x y : ParabolicSpace) :
+    parabolicSemigroup.scaleDist x y = parabolicSemigroup.scaleDist y x := by
+  calc
+    parabolicSemigroup.scaleDist x y = parabolicNorm (y - x) := (parabolicNorm_sub_prod x y).symm
+    _ = parabolicNorm (x - y) := parabolicNorm_sub_comm y x
+    _ = parabolicSemigroup.scaleDist y x := parabolicNorm_sub_prod y x
+
+private theorem spatial_difference_le_scaleDist (x y : ParabolicSpace) (i : Fin 3) :
+    |y.2 i - x.2 i| ≤ parabolicSemigroup.scaleDist y x := by
+  calc
+    |y.2 i - x.2 i| = |x.2 i - y.2 i| := abs_sub_comm _ _
+    _ ≤ parabolicNorm (x.1 - y.1, x.2 - y.2) :=
+      abs_snd_le_parabolicNorm (x.1 - y.1) (x.2 - y.2) i
+    _ = parabolicSemigroup.scaleDist y x := parabolicNorm_sub_prod y x
+
 private theorem rawPsiIncrement_lintegral_enorm_pow_le (N : ℕ)
     {ρ : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ) (κ : Kappa)
-    {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ},
@@ -121,24 +136,19 @@ private theorem rawPsiIncrement_lintegral_enorm_pow_le (N : ℕ)
   let d : ℝ := parabolicSemigroup.scaleDist y x
   have hd0 : 0 ≤ d := parabolicSemigroup.scaleDist_nonneg y x
   have he0 : 0 ≤ homogeneity κ .iPsiCube + κbar / 2 := by
-    have hk := κ.2.1
-    have hk' := κ.2.2
+    have hk := κ.property.1
+    have hk' := κ.property.2
     simp only [homogeneity]
     linarith
   have he1 : homogeneity κ .iPsiCube + κbar / 2 ≤ 1 := by
-    have hk := κ.2.1
+    have hk := κ.property.1
     simp only [homogeneity]
     linarith
   have heR : homogeneity κ .iPsiCube + κbar / 2 ≤ homogeneity κ .iPsi + κbar := by
-    have hk := κ.2.1
+    have hk := κ.property.1
     simp only [homogeneity]
     linarith
-  have hdist : parabolicSemigroup.scaleDist x y = parabolicSemigroup.scaleDist y x := by
-    calc
-      parabolicSemigroup.scaleDist x y = parabolicNorm (y - x) :=
-        (parabolicNorm_sub_prod x y).symm
-      _ = parabolicNorm (x - y) := parabolicNorm_sub_comm y x
-      _ = parabolicSemigroup.scaleDist y x := parabolicNorm_sub_prod y x
+  have hdist := parabolic_scaleDist_symm x y
   have hmR : Measurable (fun ω => hairerIPsiRecentred N ξ ω x y) :=
     measurable_hairerIPsiRecentred N hξ x y
   have hmG : ∀ i : Fin 3, Measurable (fun ω =>
@@ -152,13 +162,7 @@ private theorem rawPsiIncrement_lintegral_enorm_pow_le (N : ℕ)
   have hmGS : Measurable (fun ω => ∑ i : Fin 3,
       (y.2 i - x.2 i) * gammaFullGrad N ξ i (spaceTimeProj x) ω) := by
     exact Finset.measurable_sum _ fun i _ => hmG i
-  have hcoord : ∀ i : Fin 3, |y.2 i - x.2 i| ≤ d := by
-    intro i
-    have hi := abs_snd_le_parabolicNorm (x.1 - y.1) (x.2 - y.2) i
-    calc
-      |y.2 i - x.2 i| = |x.2 i - y.2 i| := abs_sub_comm _ _
-      _ ≤ parabolicNorm (x.1 - y.1, x.2 - y.2) := hi
-      _ = d := by rw [parabolicNorm_sub_prod y x]
+  have hcoord := spatial_difference_le_scaleDist x y
   have hnear : ∀ hd : d ≤ 1,
       ∫⁻ ω, ‖rawPsiIncrement N ξ ω x y‖ₑ ^ q ∂P ≤
         ENNReal.ofReal (C * d ^ (homogeneity κ .iPsiCube + κbar / 2)) ^ q := by
@@ -180,7 +184,7 @@ private theorem rawPsiIncrement_lintegral_enorm_pow_le (N : ℕ)
                 exact congrArg (fun z : ℝ => ‖z‖ₑ ^ q)
                   (congrFun heq ω)
         _ ≤ ENNReal.ofReal (CR * d ^ (homogeneity κ .iPsi + κbar)) ^ q := by
-          have hePsi : homogeneity κ .iPsi = 3 / 2 - κ.1 := by
+          have hePsi : homogeneity κ .iPsi = 3 / 2 - κ.val := by
             simp only [homogeneity]
           simpa [d, hePsi] using hRxy
     have hGi : ∀ i : Fin 3,
@@ -189,7 +193,7 @@ private theorem rawPsiIncrement_lintegral_enorm_pow_le (N : ℕ)
       intro i
       have hi := hG hW hε hξ i (spaceTimeProj x)
       have hi' := lintegral_enorm_pow_const_mul_le (y.2 i - x.2 i) hi
-      refine hi'.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
+      refine hi'.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
       have hcoeff : |y.2 i - x.2 i| * CG ≤ d * CG :=
         mul_le_mul_of_nonneg_right (hcoord i) hCG
       simpa [mul_comm] using hcoeff
@@ -229,7 +233,7 @@ private theorem rawPsiIncrement_lintegral_enorm_pow_le (N : ℕ)
               exact hsum
         _ = ENNReal.ofReal (CR * d ^ (homogeneity κ .iPsi + κbar) +
             3 * (CG * d)) ^ q := by ring_nf
-    refine hsum'.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
+    refine hsum'.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
     have hpowR : d ^ (homogeneity κ .iPsi + κbar) ≤
         d ^ (homogeneity κ .iPsiCube + κbar / 2) :=
       Real.rpow_le_rpow_of_exponent_ge' hd0 hd he0 heR
@@ -284,7 +288,7 @@ private theorem rawPsiIncrement_lintegral_enorm_pow_le (N : ℕ)
         _ ≤ ENNReal.ofReal (CF + CF) ^ q := hfar
     have hpow : 1 ≤ d ^ (homogeneity κ .iPsiCube + κbar / 2) :=
       Real.one_le_rpow hd1 he0
-    refine hfar'.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
+    refine hfar'.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
     dsimp [C]
     calc
       CF + CF ≤ (CR + 3 * CG + 2 * CF) * 1 := by linarith
@@ -338,7 +342,7 @@ private theorem increment_coefficient_le_of_distance_le_one {d m CR CG CF regula
 private theorem rawPsiIncrement_sub_lintegral_enorm_pow_le (N : ℕ)
     {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ')
     (κ : Kappa) {κbar θ : ℝ} (hκb0 : 0 ≤ κbar) (hθ : 0 < θ)
-    (hκθ : κbar + θ ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    (hκθ : κbar + θ ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ}
       {ξ ξ' : Ω → SpaceTime → ℝ},
@@ -348,11 +352,11 @@ private theorem rawPsiIncrement_sub_lintegral_enorm_pow_le (N : ℕ)
         ∫⁻ ω, ‖rawPsiIncrement N ξ ω x y - rawPsiIncrement N ξ' ω x y‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C * (max ε ε') ^ θ *
             parabolicSemigroup.scaleDist y x ^ (homogeneity κ .iPsiCube + κbar / 2)) ^ q := by
-  have hθκ : θ < κ.1 - κbar := by
-    have hk := κ.2.1
+  have hθκ : θ < κ.val - κbar := by
+    have hk := κ.property.1
     linarith
   have hθ1 : θ ≤ 1 / 4 := by
-    have hk := κ.2.2
+    have hk := κ.property.2
     linarith
   obtain ⟨CR, hCR, hR⟩ := gammaPsiTaylor_sub_gap_lintegral_le.{u} N hρ hρ' hκb0 hθ hθκ hq
   obtain ⟨CG, hCG, hG⟩ := gammaFull_grad_sub_lintegral_le.{u} N hρ hρ' hθ hθ1 hq
@@ -371,33 +375,22 @@ private theorem rawPsiIncrement_sub_lintegral_enorm_pow_le (N : ℕ)
     dsimp [m]
     exact Real.rpow_nonneg (le_max_of_le_left hε.1.le) _
   have he0 : 0 ≤ homogeneity κ .iPsiCube + κbar / 2 := by
-    have hk := κ.2.1
-    have hk' := κ.2.2
+    have hk := κ.property.1
+    have hk' := κ.property.2
     simp only [homogeneity]
     linarith
   have he1 : homogeneity κ .iPsiCube + κbar / 2 ≤ 1 := by
-    have hk := κ.2.1
+    have hk := κ.property.1
     simp only [homogeneity]
     linarith
   have heR : homogeneity κ .iPsiCube + κbar / 2 ≤ homogeneity κ .iPsi + κbar := by
-    have hk := κ.2.1
+    have hk := κ.property.1
     simp only [homogeneity]
     linarith
-  have hePsi : homogeneity κ .iPsi = 3 / 2 - κ.1 := by
+  have hePsi : homogeneity κ .iPsi = 3 / 2 - κ.val := by
     simp only [homogeneity]
-  have hdist : parabolicSemigroup.scaleDist x y = parabolicSemigroup.scaleDist y x := by
-    calc
-      parabolicSemigroup.scaleDist x y = parabolicNorm (y - x) :=
-        (parabolicNorm_sub_prod x y).symm
-      _ = parabolicNorm (x - y) := parabolicNorm_sub_comm y x
-      _ = parabolicSemigroup.scaleDist y x := parabolicNorm_sub_prod y x
-  have hcoord : ∀ i : Fin 3, |y.2 i - x.2 i| ≤ d := by
-    intro i
-    have hi := abs_snd_le_parabolicNorm (x.1 - y.1) (x.2 - y.2) i
-    calc
-      |y.2 i - x.2 i| = |x.2 i - y.2 i| := abs_sub_comm _ _
-      _ ≤ parabolicNorm (x.1 - y.1, x.2 - y.2) := hi
-      _ = d := by rw [parabolicNorm_sub_prod y x]
+  have hdist := parabolic_scaleDist_symm x y
+  have hcoord := spatial_difference_le_scaleDist x y
   have hmR : Measurable (fun ω =>
       hairerIPsiRecentred N ξ ω x y - hairerIPsiRecentred N ξ' ω x y) :=
     (measurable_hairerIPsiRecentred N hξ x y).sub
@@ -445,7 +438,7 @@ private theorem rawPsiIncrement_sub_lintegral_enorm_pow_le (N : ℕ)
       intro i
       have hi := hG hW hε hε' hξ hξ' i (spaceTimeProj x)
       have hi' := lintegral_enorm_pow_const_mul_le (y.2 i - x.2 i) hi
-      refine hi'.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
+      refine hi'.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
       calc
         |y.2 i - x.2 i| * (CG * m) ≤ d * (CG * m) :=
           mul_le_mul_of_nonneg_right (hcoord i) (mul_nonneg hCG hm0)
@@ -495,7 +488,7 @@ private theorem rawPsiIncrement_sub_lintegral_enorm_pow_le (N : ℕ)
             (CG * m * d + CG * m * d + CG * m * d)) ^ q := hsum
         _ = ENNReal.ofReal (CR * m * d ^ (homogeneity κ .iPsi + κbar) +
             3 * (CG * m * d)) ^ q := by ring_nf
-    refine hsum'.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
+    refine hsum'.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
     exact increment_coefficient_le_of_distance_le_one hd0 hd hm0 hCR hCG hCF he0 he1 heR
   by_cases hd : d ≤ 1
   · exact hnear hd
@@ -530,7 +523,7 @@ private theorem rawPsiIncrement_sub_lintegral_enorm_pow_le (N : ℕ)
       simpa only [← two_mul, mul_assoc, m] using hfar
     have hpow : 1 ≤ d ^ (homogeneity κ .iPsiCube + κbar / 2) :=
       Real.one_le_rpow hd1 he0
-    refine hfar'.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
+    refine hfar'.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
     dsimp [C]
     calc
       2 * CF * m ≤ (CR + 3 * CG + 2 * CF) * m := by
@@ -591,7 +584,7 @@ private theorem shiftedRpow_two_mul {d : ℝ} (hd : 0 ≤ d) (e : ℝ) :
 
 private theorem shiftedCubeValue_lintegral_enorm_pow_le (N : ℕ)
     {ρ : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ) (κ : Kappa)
-    {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) {B : ℝ} (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ},
@@ -623,7 +616,7 @@ private theorem shiftedCubeValue_lintegral_enorm_pow_le (N : ℕ)
   have hscalar' : ∫⁻ ω, ‖3 * c.1 * rawPsiIncrement N ξ ω x y‖ₑ ^ (2 * q) ∂P ≤
       ENNReal.ofReal (3 * B * parabolicSemigroup.scaleDist y x ^
         (homogeneity κ .iPsiCube + κbar / 2) * CR) ^ (2 * q) := by
-    refine hscalar.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) _)
+    refine hscalar.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) _)
     have hd := parabolicSemigroup.scaleDist_nonneg y x
     have hm : 0 ≤ parabolicSemigroup.scaleDist y x ^
         (homogeneity κ .iPsiCube + κbar / 2) := Real.rpow_nonneg hd _
@@ -650,7 +643,7 @@ private theorem shiftedCubeValue_lintegral_enorm_pow_le (N : ℕ)
     hmV.aestronglyMeasurable
     ((measurable_rawPsiIncrement N hξ x y).const_mul (3 * c.1)).aestronglyMeasurable
     hVxy hscalar' ha hb
-  refine hsum.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) _)
+  refine hsum.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) _)
   dsimp [C]
   calc
     CV * parabolicSemigroup.scaleDist y x ^
@@ -670,7 +663,7 @@ private theorem shiftedCubeValue_lintegral_enorm_pow_le (N : ℕ)
 private theorem shiftedCubeValue_sub_lintegral_enorm_pow_le (N : ℕ)
     {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ')
     (κ : Kappa) {κbar θ : ℝ} (hκb0 : 0 ≤ κbar) (hθ : 0 < θ)
-    (hκθ : κbar + θ ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) {B : ℝ} (hB : 0 ≤ B) :
+    (hκθ : κbar + θ ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) {B : ℝ} (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ}
       {ξ ξ' : Ω → SpaceTime → ℝ},
@@ -686,16 +679,16 @@ private theorem shiftedCubeValue_sub_lintegral_enorm_pow_le (N : ℕ)
           ENNReal.ofReal (C * ((max ε ε') ^ θ + ‖c - c'‖) *
             parabolicSemigroup.scaleDist y x ^
               (homogeneity κ .iPsiCube + κbar / 2)) ^ (2 * q) := by
-  have hθκ : θ ≤ κ.1 := by
-    have hk := κ.2.1
+  have hθκ : θ ≤ κ.val := by
+    have hk := κ.property.1
     linarith
-  have hκb : κbar ≤ κ.1 / 2 := by
+  have hκb : κbar ≤ κ.val / 2 := by
     linarith
   have hκb0' : 0 ≤ κbar / 2 := by linarith
-  have hκb' : κbar / 2 ≤ κ.1 / 2 := by
+  have hκb' : κbar / 2 ≤ κ.val / 2 := by
     linarith
   have hθ1 : θ ≤ 1 / 4 := by
-    have hk := κ.2.2
+    have hk := κ.property.2
     linarith
   obtain ⟨CV, hCV, hV⟩ := gammaWickCube_sub_lintegral_enorm_pow_le_all.{u} N hρ hρ'
     (κ := κ) (κbar := κbar / 2) (θ := θ) hκb0' hκb' hθ hθκ
@@ -720,8 +713,8 @@ private theorem shiftedCubeValue_sub_lintegral_enorm_pow_le (N : ℕ)
     exact Real.rpow_nonneg (le_max_of_le_left hε.1.le) _
   have hn0 : 0 ≤ n := norm_nonneg _
   have he0 : 0 ≤ homogeneity κ .iPsiCube + κbar / 2 := by
-    have hk := κ.2.1
-    have hk' := κ.2.2
+    have hk := κ.property.1
+    have hk' := κ.property.2
     simp only [homogeneity]
     linarith
   have hdE : 0 ≤ d ^ (homogeneity κ .iPsiCube + κbar / 2) :=
@@ -746,7 +739,7 @@ private theorem shiftedCubeValue_sub_lintegral_enorm_pow_le (N : ℕ)
       (rawPsiIncrement N ξ ω x y - rawPsiIncrement N ξ' ω x y)‖ₑ ^ (2 * q) ∂P ≤
       ENNReal.ofReal (3 * B * m * d ^
         (homogeneity κ .iPsiCube + κbar / 2) * CR) ^ (2 * q) := by
-    refine hscalarR.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) _)
+    refine hscalarR.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) _)
     have hcoef : 0 ≤ CR * m * d ^
         (homogeneity κ .iPsiCube + κbar / 2) := by positivity
     calc
@@ -762,7 +755,7 @@ private theorem shiftedCubeValue_sub_lintegral_enorm_pow_le (N : ℕ)
       rawPsiIncrement N ξ' ω x y‖ₑ ^ (2 * q) ∂P ≤
       ENNReal.ofReal (3 * n * d ^
         (homogeneity κ .iPsiCube + κbar / 2) * CR') ^ (2 * q) := by
-    refine hscalarD.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) _)
+    refine hscalarD.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) _)
     have hcoef : 0 ≤ CR' * d ^
         (homogeneity κ .iPsiCube + κbar / 2) := by positivity
     calc
@@ -817,7 +810,7 @@ private theorem shiftedCubeValue_sub_lintegral_enorm_pow_le (N : ℕ)
         3 * (c.1 - c'.1) * rawPsiIncrement N ξ' ω x y)‖ₑ ^ (2 * q) by
           funext ω
           rw [congrFun hident ω]]
-  refine hlast.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) _)
+  refine hlast.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) _)
   have hcoef1 : 0 ≤ CV * m * d ^
       (homogeneity κ .iPsiCube + κbar / 2) +
       3 * B * m * d ^ (homogeneity κ .iPsiCube + κbar / 2) * CR := by positivity
@@ -880,14 +873,14 @@ private theorem measurable_rawPsiIncrement_uncurry (N : ℕ)
 
 theorem regPi_iPsiCubeSq_shift_lintegral_enorm_pow_le (N : ℕ)
     {ρ : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ}
-    (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q)
+    (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q)
     {B : ℝ} (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧ PiShiftSingleBound.{u} N ρ κ κbar q Symbol.iPsiCubeSq B C := by
   obtain ⟨CA, hCA, hA⟩ := shiftedCubeValue_lintegral_enorm_pow_le.{u} N hρ κ
     hκb0 hκb (q := q) hq hB
   have hs : 0 ≤ homogeneity κ .iPsiCubeSq + κbar := by
-    have hk := κ.2.1
-    have hk' := κ.2.2
+    have hk := κ.property.1
+    have hk' := κ.property.2
     simp only [homogeneity]
     linarith
   obtain ⟨CS, hCS, hM⟩ := lintegral_enorm_semigroup_apply_pow_le.{u} hq hs
@@ -932,7 +925,7 @@ theorem regPi_iPsiCubeSq_shift_lintegral_enorm_pow_le (N : ℕ)
 theorem regPi_iPsiCubeSq_shift_sub_lintegral_enorm_pow_le (N : ℕ)
     {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ')
     (κ : Kappa) {κbar θ : ℝ} (hκb0 : 0 ≤ κbar) (hθ : 0 < θ)
-    (hκθ : κbar + θ ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) {B : ℝ} (hB : 0 ≤ B) :
+    (hκθ : κbar + θ ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) {B : ℝ} (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧ PiShiftSubBound.{u} N ρ ρ' κ κbar θ q Symbol.iPsiCubeSq B C := by
   obtain ⟨CA, hCA, hA⟩ := shiftedCubeValue_lintegral_enorm_pow_le.{u} N hρ κ
     hκb0 (by linarith) (q := q) hq hB
@@ -941,8 +934,8 @@ theorem regPi_iPsiCubeSq_shift_sub_lintegral_enorm_pow_le (N : ℕ)
   obtain ⟨CD, hCD, hD⟩ := shiftedCubeValue_sub_lintegral_enorm_pow_le.{u} N hρ hρ' κ
     hκb0 hθ hκθ (q := q) hq hB
   have hs : 0 ≤ homogeneity κ .iPsiCubeSq + κbar := by
-    have hk := κ.2.1
-    have hk' := κ.2.2
+    have hk := κ.property.1
+    have hk' := κ.property.2
     simp only [homogeneity]
     linarith
   obtain ⟨CS, hCS, hM⟩ := lintegral_enorm_semigroup_apply_pow_le.{u} hq hs
@@ -1056,14 +1049,14 @@ theorem regPi_iPsiCubeSq_shift_sub_lintegral_enorm_pow_le (N : ℕ)
         3 * c.1 * rawPsiIncrement N ξ ω x y‖ₑ ^ (2 * q) ∂P ≤
         ENNReal.ofReal (DA * parabolicSemigroup.scaleDist y x ^
           (homogeneity κ .iPsiCube + κbar / 2)) ^ (2 * q) := by
-      refine h2.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) _)
+      refine h2.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) _)
       exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hCA')
         (Real.rpow_nonneg hdy _)
     have h3' : ∫⁻ ω, ‖gammaWickCube N ρ' ε' ξ' (spaceTimeProj x) (spaceTimeProj y) ω -
         3 * c'.1 * rawPsiIncrement N ξ' ω x y‖ₑ ^ (2 * q) ∂P ≤
         ENNReal.ofReal (DA * parabolicSemigroup.scaleDist y x ^
           (homogeneity κ .iPsiCube + κbar / 2)) ^ (2 * q) := by
-      refine h3.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) _)
+      refine h3.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) _)
       exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hCA)
         (Real.rpow_nonneg hdy _)
     have hmfy : Measurable (fun ω => gammaWickCube N ρ ε ξ (spaceTimeProj x)
@@ -1080,7 +1073,7 @@ theorem regPi_iPsiCubeSq_shift_sub_lintegral_enorm_pow_le (N : ℕ)
       (by positivity : 0 ≤ CD * (m + n) *
         parabolicSemigroup.scaleDist y x ^ (homogeneity κ .iPsiCube + κbar / 2))
       h1 h2' h3'
-    refine hsq.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) _)
+    refine hsq.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) _)
     have heq : 2 * (CD * (m + n) * parabolicSemigroup.scaleDist y x ^
         (homogeneity κ .iPsiCube + κbar / 2)) *
         (DA * parabolicSemigroup.scaleDist y x ^

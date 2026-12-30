@@ -115,11 +115,11 @@ omit [T2Space X] in
 theorem exists_line_emb {L : Set X} {a b : X} (h : IsLineWithEnds L a b) :
     ∃ φ : 𝕀 → X, IsEmbedding φ ∧ range φ = L ∧ φ 0 = a ∧ φ 1 = b := by
   obtain ⟨g, h0, h1⟩ := h
-  refine ⟨fun t => (g t).1, IsEmbedding.subtypeVal.comp g.isEmbedding, ?_, h0, h1⟩
+  refine ⟨fun t => (g t).val, IsEmbedding.subtypeVal.comp g.isEmbedding, ?_, h0, h1⟩
   ext x
   constructor
   · rintro ⟨t, rfl⟩
-    exact (g t).2
+    exact (g t).property
   · intro hx
     exact ⟨g.symm ⟨x, hx⟩, by simp⟩
 
@@ -161,10 +161,10 @@ theorem exists_rest_line {F f : Set X} {a b : X} (hF : IsOArc F) (hab : a ≠ b)
     rcases (hU ▸ hx.1 : x ∈ A₁ ∪ A₂) with h | h
     · by_cases hxa : x = a
       · obtain ⟨g, h0, -⟩ := h₂
-        exact hxa ▸ h0 ▸ (g 0).2
+        exact hxa ▸ h0 ▸ (g 0).property
       by_cases hxb : x = b
       · obtain ⟨g, -, h0⟩ := h₂
-        exact hxb ▸ h0 ▸ (g 1).2
+        exact hxb ▸ h0 ▸ (g 1).property
       exact absurd (line_filled h₁ hf hsub ha.1 hb.1 h hxa hxb) hx.2
     · exact h
   have hsub : f ⊆ A₁ ∪ A₂ := hU ▸ hfF
@@ -267,7 +267,7 @@ theorem exists_cuff_angle {Y : Type} [TopologicalSpace Y] {g : Y → X} (hg : Co
       := by
   let c : Y → Circle := fun y => f.symm ⟨g y, hgΘ y⟩
   have hc : Continuous c := f.symm.continuous.comp (hg.subtype_mk hgΘ)
-  have hf : ∀ y, ((f (c y)).1 : X) = g y := fun y => by simp [c]
+  have hf : ∀ y, ((f (c y)).val : X) = g y := fun y => by simp [c]
   let u : Y → Circle := fun y => c y * Circle.exp (-(α + Real.pi))
   have hu : Continuous u := hc.mul continuous_const
   have hcu : ∀ y, Circle.exp (α + Real.pi) * u y = c y := fun y => by
@@ -287,10 +287,10 @@ theorem exists_cuff_angle {Y : Type} [TopologicalSpace Y] {g : Y → X} (hg : Co
       Complex.mem_slitPlane_iff_arg.mpr ⟨harg y, Circle.coe_ne_zero _⟩
     exact ContinuousAt.comp (g := Complex.arg) (f := fun y => ((u y : Circle) : ℂ))
       (Complex.continuousAt_arg hs)
-      (continuous_subtype_val.comp hu).continuousAt
+      (continuous_subtypeVal.comp hu).continuousAt
   · linarith [Complex.neg_pi_lt_arg (u y : ℂ)]
   · linarith [lt_of_le_of_ne (Complex.arg_le_pi (u y : ℂ)) (harg y)]
-  · change (f (Circle.exp _)).1 = g y
+  · change (f (Circle.exp _)).val = g y
     rw [Circle.exp_add, Circle.exp_arg, hcu y]
     exact hf y
 
@@ -336,20 +336,22 @@ theorem precedes_of_dirAgrees {s e e' : Set X} {γs γe γe' : List X} (hs : clo
   have hpi := Real.pi_pos
   obtain ⟨α, hα⟩ : ∃ α, cuffPoint f α = p := by
     refine ⟨Complex.arg (f.symm ⟨p, hpΘ⟩), ?_⟩
-    change (f (Circle.exp _)).1 = p
+    change (f (Circle.exp _)).val = p
     rw [Circle.exp_arg]
     simp
-  let φ : 𝕀 → X := fun t => (g t).1
-  let φ' : 𝕀 → X := fun t => (g' t).1
+  let φ : 𝕀 → X := fun t => (g t).val
+  let φ' : 𝕀 → X := fun t => (g' t).val
   have hφ : IsEmbedding φ := IsEmbedding.subtypeVal.comp g.isEmbedding
   have hφ' : IsEmbedding φ' := IsEmbedding.subtypeVal.comp g'.isEmbedding
-  have hrange : ∀ {g₀ : 𝕀 ≃ₜ closure s}, s ⊆ range fun t => (g₀ t).1 := by
+  have hrange : ∀ {g₀ : 𝕀 ≃ₜ closure s}, s ⊆ range fun t => (g₀ t).val := by
     intro g₀ x hx
     exact ⟨g₀.symm ⟨x, subset_closure hx⟩, by simp⟩
-  obtain ⟨θ, hθc, hθr, hθ⟩ := exists_cuff_angle f hφ.continuous (fun t => hs (g t).2) (α := α)
-    fun t h => hp (by rw [← hα, ← h]; exact (g t).2)
-  obtain ⟨θ', hθc', hθr', hθ'⟩ := exists_cuff_angle f hφ'.continuous (fun t => hs (g' t).2) (α := α)
-    fun t h => hp (by rw [← hα, ← h]; exact (g' t).2)
+  obtain ⟨θ, hθc, hθr, hθ⟩ := exists_cuff_angle f hφ.continuous (fun t => hs (g t).property) (α :=
+      α)
+    fun t h => hp (by rw [← hα, ← h]; exact (g t).property)
+  obtain ⟨θ', hθc', hθr', hθ'⟩ := exists_cuff_angle f hφ'.continuous (fun t => hs (g' t).property)
+      (α := α)
+    fun t h => hp (by rw [← hα, ← h]; exact (g' t).property)
   have hinj : Function.Injective θ := fun x y h => hφ.injective (by rw [← hθ, ← hθ, h])
   have hinj' : Function.Injective θ' := fun x y h => hφ'.injective (by rw [← hθ', ← hθ', h])
   have he0 : θ 0 = θ' 0 := by

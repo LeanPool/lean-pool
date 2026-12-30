@@ -57,7 +57,7 @@ theorem abPos_sub_le_abDist (g : RoadGeometry f) (n : ℕ+) (z z' : ℤ × ℤ) 
 /-- The clock at the center of the row `k` on the wall `W_j` is its nominal level `y_k - j s`. -/
 theorem clock_wallCenter {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (j k : ℤ)
     (x : World π.U (Bool × ℤ)) :
-    (copyWalk π (gridRoad g n 0 (true, j)) x).1.2 (wallCenter π 0 j k x) =
+    (copyWalk π (gridRoad g n 0 (true, j)) x).val.2 (wallCenter π 0 j k x) =
       rowHeight g k - (j : ℝ) * (g.s : ℝ) - 0 :=
   AhlbergHoffman.Strict.Roads.clock_cutParameter _ _
 

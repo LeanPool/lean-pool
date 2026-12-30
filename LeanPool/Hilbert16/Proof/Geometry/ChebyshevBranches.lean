@@ -186,6 +186,62 @@ private theorem extrema_and_cardinalities (s : ℕ) (b : ℝ) (t : ℕ → ℝ) 
   exact ⟨Set.finite_range fmin, by simpa using Set.ncard_range_of_injective hfmin,
     Set.finite_range fmax, by simpa using Set.ncard_range_of_injective hfmax⟩
 
+private theorem extended_branch_monotonicity
+    (s : ℕ) (hs : 2 ≤ s) (b : ℝ) (t r : ℕ → ℝ) (q : ℝ → ℝ)
+    (ht0 : t 0 = 1) (htend : t (2 * s) = -1)
+    (hr0 : r 0 = b) (hrend : r (2 * s) = -b)
+    (hri : ∀ i, 0 < i → i < 2 * s → r i = t i)
+    (htbound : ∀ i, -1 ≤ t i ∧ t i ≤ 1)
+    (heven : Function.Even q) (hext : StrictMonoOn q (Set.Ici 1))
+    (hbranch : ∀ k < 2 * s,
+      (Even k → StrictMonoOn q (Set.Icc (t (k + 1)) (t k))) ∧
+      (Odd k → StrictAntiOn q (Set.Icc (t (k + 1)) (t k))))
+    (k : ℕ) (hk : k < 2 * s) :
+    (Even k → StrictMonoOn q (Set.Icc (r (k + 1)) (r k))) ∧
+    (Odd k → StrictAntiOn q (Set.Icc (r (k + 1)) (r k))) := by
+  have hleft : StrictAntiOn q (Set.Iic (-1)) := by
+    intro x hx y hy hxy
+    change x ≤ -1 at hx
+    change y ≤ -1 at hy
+    rw [← heven x, ← heven y]
+    exact hext (by change 1 ≤ -y; linarith) (by change 1 ≤ -x; linarith)
+      (neg_lt_neg hxy)
+  by_cases hk0 : k = 0
+  · subst k
+    have hc : StrictMonoOn q (Set.Icc (t 1) 1) := by
+      have h := (hbranch 0 (by omega)).1 (by exact ⟨0, rfl⟩)
+      change StrictMonoOn q (Set.Icc (t 1) (t 0)) at h
+      rwa [ht0] at h
+    have ht1 : t 1 ≤ 1 := (htbound 1).2
+    have hu := hc.union hext (show IsGreatest (Set.Icc (t 1) 1) 1 from
+      ⟨⟨ht1, le_rfl⟩, fun _ hx ↦ hx.2⟩) isLeast_Ici
+    rw [show r (0+1) = t 1 by exact hri 1 (by omega) (by omega), hr0]
+    constructor
+    · intro _; apply hu.mono
+      intro x hx
+      rcases le_total x 1 with hx1 | h1x
+      · exact Or.inl ⟨hx.1, hx1⟩
+      · exact Or.inr h1x
+    · intro ho; obtain ⟨j,hj⟩ := ho; omega
+  · by_cases hkn : k+1 = 2*s
+    · have ho : Odd k := ⟨s-1, by omega⟩
+      have hc := (hbranch k hk).2 ho
+      change StrictAntiOn q (Set.Icc (t (k+1)) (t k)) at hc
+      rw [hkn, htend] at hc
+      have hu := hleft.union hc isGreatest_Iic
+        (show IsLeast (Set.Icc (-1) (t k)) (-1) from
+          ⟨⟨le_rfl, (htbound k).1⟩, fun _ hx ↦ hx.1⟩)
+      rw [hkn, hrend, hri k (by omega) hk]
+      constructor
+      · intro he; exact False.elim (Nat.not_even_iff_odd.mpr ho he)
+      · intro _; apply hu.mono
+        intro x hx
+        rcases le_total x (-1) with hx1 | h1x
+        · exact Or.inl hx1
+        · exact Or.inr ⟨h1x, hx.2⟩
+    · rw [hri k (by omega) hk, hri (k+1) (by omega) (by omega)]
+      exact ⟨(hbranch k hk).1, (hbranch k hk).2⟩
+
 /-- The complete branch decomposition of the source square `q = (T_s/2)^2`.
 
 Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §2.1, line 170,
@@ -373,51 +429,8 @@ theorem chebyshev_branches (s : ℕ) (hs : 2 ≤ s) :
         linarith [(htbound i).1]
       · rw [hri i (by omega) (by omega), hri j (by omega) (by omega)]
         exact horder' hi hj hij
-  have hleft : StrictAntiOn q (Set.Iic (-1)) := by
-    intro x hx y hy hxy
-    change x ≤ -1 at hx
-    change y ≤ -1 at hy
-    rw [← heven x, ← heven y]
-    exact hext (by change 1 ≤ -y; linarith) (by change 1 ≤ -x; linarith)
-      (neg_lt_neg hxy)
-  have hrbranch (k : ℕ) (hk : k < 2*s) :
-      (Even k → StrictMonoOn q (Set.Icc (r (k+1)) (r k))) ∧
-      (Odd k → StrictAntiOn q (Set.Icc (r (k+1)) (r k))) := by
-    by_cases hk0 : k = 0
-    · subst k
-      have hc : StrictMonoOn q (Set.Icc (t 1) 1) := by
-        have h := (hbranch 0 (by omega)).1 (by exact ⟨0, rfl⟩)
-        change StrictMonoOn q (Set.Icc (t 1) (t 0)) at h
-        rwa [ht0] at h
-      have ht1 : t 1 ≤ 1 := (htbound 1).2
-      have hu := hc.union hext (show IsGreatest (Set.Icc (t 1) 1) 1 from
-        ⟨⟨ht1, le_rfl⟩, fun _ hx ↦ hx.2⟩) isLeast_Ici
-      rw [show r (0+1) = t 1 by exact hri 1 (by omega) (by omega), hr0]
-      constructor
-      · intro _; apply hu.mono
-        intro x hx
-        rcases le_total x 1 with hx1 | h1x
-        · exact Or.inl ⟨hx.1, hx1⟩
-        · exact Or.inr h1x
-      · intro ho; obtain ⟨j,hj⟩ := ho; omega
-    · by_cases hkn : k+1 = 2*s
-      · have ho : Odd k := ⟨s-1, by omega⟩
-        have hc := (hbranch k hk).2.1 ho
-        change StrictAntiOn q (Set.Icc (t (k+1)) (t k)) at hc
-        rw [hkn, htend] at hc
-        have hu := hleft.union hc isGreatest_Iic
-          (show IsLeast (Set.Icc (-1) (t k)) (-1) from
-            ⟨⟨le_rfl, (htbound k).1⟩, fun _ hx ↦ hx.1⟩)
-        rw [hkn, hrend, hri k (by omega) hk]
-        constructor
-        · intro he; exact False.elim (Nat.not_even_iff_odd.mpr ho he)
-        · intro _; apply hu.mono
-          intro x hx
-          rcases le_total x (-1) with hx1 | h1x
-          · exact Or.inl hx1
-          · exact Or.inr ⟨h1x, hx.2⟩
-      · rw [hri k (by omega) hk, hri (k+1) (by omega) (by omega)]
-        exact ⟨(hbranch k hk).1, (hbranch k hk).2.1⟩
+  have hrbranch := extended_branch_monotonicity s hs b t r q ht0 htend hr0 hrend hri
+    htbound heven hext (fun k hk ↦ ⟨(hbranch k hk).1, (hbranch k hk).2.1⟩)
   refine ⟨heven b, hqb, hrorder, ?_, ?_⟩
   · intro k hk
     have hrlo : r (k+1) ≤ t (k+1) := by

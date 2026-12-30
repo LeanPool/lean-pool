@@ -57,8 +57,8 @@ lemma continuous_slabTime_on (X : Setting m) {b : ℝ} (hb : X.IsUpperBound b)
   apply LipschitzWith.of_dist_le_mul
   intro q q'
   rw [Real.dist_eq, Real.coe_toNNReal _ (by positivity)]
-  refine (abs_slabTime_sub_le X hb sl ω (hI q.1.2) (hI' q.2.2) (hI q'.1.2)
-    (hI' q'.2.2)).trans ?_
+  refine (abs_slabTime_sub_le X hb sl ω (hI q.1.property) (hI' q.2.property) (hI q'.1.property)
+    (hI' q'.2.property)).trans ?_
   have h1 : dist (q.1 : Pt m) q'.1 ≤ dist q q' :=
     (Subtype.dist_eq _ _).symm.le.trans (by rw [Prod.dist_eq]; exact le_max_left _ _)
   have h2 : dist (q.2 : Pt m) q'.2 ≤ dist q q' :=
@@ -70,7 +70,7 @@ lemma continuous_abs_slabTime_sub_dist {X : Setting m} {b : ℝ} (hb : X.IsUpper
     (sl : Slab m) (ω : X.Ω) {I I' : Set (Pt m)} (hI : I ⊆ sl.set) (hI' : I' ⊆ sl.set) :
     Continuous fun q : I × I' => |X.slabTime b sl ω q.1 q.2 - dist (q.1 : Pt m) q.2| := by
   have h1 : Continuous fun q : I × I' => ((q.1 : Pt m), (q.2 : Pt m)) :=
-    (continuous_subtype_val.comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd)
+    (continuous_subtypeVal.comp continuous_fst).prodMk (continuous_subtypeVal.comp continuous_snd)
   exact ((continuous_slabTime_on X hb sl ω hI hI').sub (continuous_dist.comp h1)).abs
 
 /-- **End of the proof of Proposition `prop:profiles` for `s ≤ N/4`**: the profile bound for the

@@ -137,7 +137,7 @@ theorem exists_missing_cut {n : ℕ} {δ : ℝ}
     (hcap : (PathLaws.LastPassage.AiryBridgeRepresentationLaw.componentRows a (i, 0)).card ≤ m)
     (hsize : m < j.val + 1 - i.val) :
     ∃ (r : ℕ) (_hir : i.val ≤ r) (hrj : r < j.val),
-      PathLaws.LastPassage.AiryBridgeGraph.adjacency δ x.1
+      PathLaws.LastPassage.AiryBridgeGraph.adjacency δ x.val
         (⟨r, by omega⟩, 0) (⟨r + 1, by omega⟩, 0) ≠ true := by
   classical
   -- If every cut is present, every rank in the interval lies in the component.
@@ -149,7 +149,7 @@ theorem exists_missing_cut {n : ℕ} {δ : ℝ}
     have hq' := Finset.mem_Icc.mp hq
     apply (PathLaws.LastPassage.AiryBridgeRepresentationLaw.mem_componentRows_iff_walk
       a (i, 0) x q).2
-    apply (PathLaws.LastPassage.AiryBridgeComponents.walk_iff_all_cuts δ x.1 0 hq'.1).2
+    apply (PathLaws.LastPassage.AiryBridgeComponents.walk_iff_all_cuts δ x.val 0 hq'.1).2
     intro r hir hrq
     exact hmissing r hir (by have := hq'.2; omega)
   -- The finite interval has too many rows for the component cap.
@@ -168,7 +168,7 @@ theorem exists_eligibleCut_of_component_cap {k m : ℕ} (Δ : ℝ) (hΔ : 0 < Δ
     (x : PathLaws.LastPassage.AiryBridgeRepresentationLaw.LegalFiber (5 * Δ) a)
     (hcap : (PathLaws.LastPassage.AiryBridgeRepresentationLaw.componentRows a
       (⟨k - 1, by omega⟩, 0)).card ≤ m) :
-    ∃ i : Fin (2 * k), k ≤ i.val ∧ eligibleCut Δ x.1 i := by
+    ∃ i : Fin (2 * k), k ≤ i.val ∧ eligibleCut Δ x.val i := by
   -- The prescribed interval contains more rows than the component cap.
   let p : Fin (2 * k) := ⟨k - 1, by omega⟩
   let q : Fin (2 * k) := ⟨3 * k / 2 - 1, by omega⟩
@@ -178,19 +178,19 @@ theorem exists_eligibleCut_of_component_cap {k m : ℕ} (Δ : ℝ) (hΔ : 0 < Δ
   let i : Fin (2 * k) := ⟨r + 1, by have := q.isLt; omega⟩
   let u : Fin (2 * k) := ⟨r, by have := q.isLt; omega⟩
   -- A missing edge excludes both endpoint gap tests.
-  have hgaps : ¬ (|x.1 u 0 - x.1 i 0| ≤ 5 * Δ ∨
-      |x.1 u 1 - x.1 i 1| ≤ 5 * Δ) := by
+  have hgaps : ¬ (|x.val u 0 - x.val i 0| ≤ 5 * Δ ∨
+      |x.val u 1 - x.val i 1| ≤ 5 * Δ) := by
     intro h
     apply hedge
     simp only [PathLaws.LastPassage.AiryBridgeGraph.adjacency, decide_eq_true_eq]
     exact ⟨trivial, Or.inl ⟨trivial, h⟩⟩
-  have hgap0 : 5 * Δ < x.1 u 0 - x.1 i 0 := by
-    have ho : x.1 i 0 < x.1 u 0 := x.2.2 0 (by change r < r + 1; omega)
+  have hgap0 : 5 * Δ < x.val u 0 - x.val i 0 := by
+    have ho : x.val i 0 < x.val u 0 := x.property.2 0 (by change r < r + 1; omega)
     have hh := not_or.mp hgaps
     rw [abs_of_pos (sub_pos.mpr ho)] at hh
     linarith [hh.1]
-  have hgap1 : 5 * Δ < x.1 u 1 - x.1 i 1 := by
-    have ho : x.1 i 1 < x.1 u 1 := x.2.2 1 (by change r < r + 1; omega)
+  have hgap1 : 5 * Δ < x.val u 1 - x.val i 1 := by
+    have ho : x.val i 1 < x.val u 1 := x.property.2 1 (by change r < r + 1; omega)
     have hh := not_or.mp hgaps
     rw [abs_of_pos (sub_pos.mpr ho)] at hh
     linarith [hh.2]
@@ -217,14 +217,14 @@ theorem maximalCut_good_grid {k m : ℕ} (Δ : ℝ) (hΔ : 0 < Δ)
     (x : PathLaws.LastPassage.AiryBridgeRepresentationLaw.LegalFiber (5 * Δ) a)
     (hcap : (PathLaws.LastPassage.AiryBridgeRepresentationLaw.componentRows a
       (⟨k - 1, by omega⟩, 0)).card ≤ m) :
-    k ≤ (maximalCut Δ x.1 hk).val ∧ eligibleCut Δ x.1 (maximalCut Δ x.1 hk) := by
+    k ≤ (maximalCut Δ x.val hk).val ∧ eligibleCut Δ x.val (maximalCut Δ x.val hk) := by
   -- The missing-cut argument supplies a candidate in the upper part of the window.
   obtain ⟨i, hi, hel⟩ := exists_eligibleCut_of_component_cap Δ hΔ hk hm a x hcap
-  have hs : (Finset.univ.filter (eligibleCut Δ x.1)).Nonempty :=
+  have hs : (Finset.univ.filter (eligibleCut Δ x.val)).Nonempty :=
     ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hel⟩⟩
   -- Maximality transfers the lower rank bound to the selected candidate.
-  exact ⟨le_trans hi (maximalCut_maximal Δ x.1 hk hs i hel),
-    maximalCut_eligible Δ x.1 hk hs⟩
+  exact ⟨le_trans hi (maximalCut_maximal Δ x.val hk hs i hel),
+    maximalCut_eligible Δ x.val hk hs⟩
 
 open Classical in
 /-- Dauvergne–Virág's good-grid specialization with the source's lower bound
@@ -240,8 +240,8 @@ theorem maximalCut_good_grid_of_all_component_caps {k m : ℕ} (Δ : ℝ)
     (x : PathLaws.LastPassage.AiryBridgeRepresentationLaw.LegalFiber (5 * Δ) a)
     (hcaps : ∀ v : PathLaws.LastPassage.AiryBridgeGraph.Vertex (2 * k) 1,
       (PathLaws.LastPassage.AiryBridgeRepresentationLaw.componentRows a v).card ≤ m) :
-    k ≤ (maximalCut Δ x.1 (by omega)).val ∧
-      eligibleCut Δ x.1 (maximalCut Δ x.1 (by omega)) := by
+    k ≤ (maximalCut Δ x.val (by omega)).val ∧
+      eligibleCut Δ x.val (maximalCut Δ x.val (by omega)) := by
   -- The physical row k is zero-based index k - 1 in the first cell.
   have hcap := hcaps (⟨k - 1, by omega⟩, 0)
   -- Apply the established local missing-cut and maximality argument.

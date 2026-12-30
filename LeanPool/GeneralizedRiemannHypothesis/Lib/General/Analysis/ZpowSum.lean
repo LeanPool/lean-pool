@@ -113,6 +113,10 @@ lemma sobolev_trace {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {g : �
             2 * inner ℝ (g x) (g' x) * (x - ε) + ‖g x‖ ^ 2 = 0)
   all_goals simp (disch := positivity) [field, *]
 
+local instance {I : Type*} [Finite I] : ContinuousSMul ℝ (EuclideanSpace ℂ I) := by
+  let := Fintype.ofFinite I
+  exact IsBoundedSMul.continuousSMul
+
 /-- Let measurable f_i(x, ω), i words in L, have ‖∂_d f_i‖ ≤ Λ∑_l ‖f_{li}‖ on the cube [0, ε]^D,
 0 < ε ≤ 1, for almost all ω. If ∫∫‖f_i‖² ≤ K on the cube for |i| ≤ |D|, then ∫‖f_∅(0, ω)‖² ≤
 (2(1+(|L|Λ)²)/ε)^{|D|}K. -/
@@ -151,11 +155,27 @@ lemma sobolev_chain {Ω I L D} [MeasurableSpace Ω] {σ : Measure Ω} [SFinite �
       grw [estimate, estimate]
       · exact finish.le
       all_goals grind
-    grw [lmarginal, ← restrict_pi_pi, setLIntegral_mono' _ fun y _ ↦
+    grw [lmarginal, ← restrict_pi_pi, setLIntegral_mono' _ fun y hy ↦
       (lintegral_mono_ae (hd.mono fun ω hd ↦
         (sobolev_trace hε hε' (hd i d (updateFinset 0 _ y) · ∘ by
-          simp_all [Pi.le_def, updateFinset_def]
-          grind)).trans_eq' (by congr; simp [e, updateFinset]))).trans_eq
+          simp_all only [mem_Icc, and_imp]
+          intro ht0 htε
+          constructor
+          · intro a
+            by_cases had : a = d
+            · simpa [had] using ht0
+            · rw [Function.update_of_ne had]
+              by_cases has : a ∈ s
+              · simpa [updateFinset, has] using (hy ⟨a, has⟩ (by simp)).1
+              · simp [updateFinset, has]
+          · intro a
+            by_cases had : a = d
+            · simpa [had] using htε
+            · rw [Function.update_of_ne had]
+              by_cases has : a ∈ s
+              · simpa [updateFinset, has] using (hy ⟨a, has⟩ (by simp)).2
+              · simpa [updateFinset, has] using hε.le)).trans_eq'
+          (by congr; simp [e, updateFinset]))).trans_eq
         (lintegral_lintegral_swap (by fun_prop)), restrict_pi_pi, sq_sum_le_card_mul_sum_sq]
     all_goals first
       | (solve | simp (disch := intros; with_unfolding_all first | positivity | fun_prop)
@@ -172,7 +192,7 @@ lemma sobolev_chain {Ω I L D} [MeasurableSpace Ω] {σ : Measure Ω} [SFinite �
 algebraically closed field k lies in the kernel of some k-algebra homomorphism A → k. -/
 lemma nullstellensatz_exists_le_ker {k A} [Field k] [IsAlgClosed k] [CommRing A] [Algebra k A]
     [f : Algebra.FiniteType k A] {J} (n : J ≠ ⊤)
-    : ∃ o : A →ₐ[k] k, J ≤ RingHom.ker o := have ⟨m, _, j⟩ := J.exists_le_maximal n
+    : ∃ o : A →ₐ[k] k, J ≤ RingHom.ker (o : A →+* k) := have ⟨m, _, j⟩ := J.exists_le_maximal n
   have := @finite_of_finite_type_of_isJacobsonRing k _ _ (Quotient.field m) _ _ _
   ⟨IsAlgClosed.lift.comp (Quotient.mkₐ k m), (by simp [Quotient.eq_zero_iff_mem.2, @j · ·])⟩
 

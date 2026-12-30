@@ -143,15 +143,15 @@ theorem detrended_clock_readout_unique (s : ℝ)
   classical
   apply ProbabilityMeasure.toMeasure_injective
   let R : (F : Finset ℕ) → Measure (F → ℝ) :=
-    fun F => P.toMeasure.map (fun z i => z i.1)
-  have heq (F : Finset ℕ) : P.toMeasure.map (fun z (i : F) => z i.1) =
-      Q.toMeasure.map (fun z (i : F) => z i.1) := by
+    fun F => P.toMeasure.map (fun z i => z i.val)
+  have heq (F : Finset ℕ) : P.toMeasure.map (fun z (i : F) => z i.val) =
+      Q.toMeasure.map (fun z (i : F) => z i.val) := by
     let e := Fintype.equivFin F
-    let rank : Fin 1 → Fin (Fintype.card F) → ℕ := fun _ j => (e.symm j).1
+    let rank : Fin 1 → Fin (Fintype.card F) → ℕ := fun _ j => (e.symm j).val
     let N := F.sup id
     have hN : ∀ i j, rank i j < N + 1 := by
       intro i j
-      have h := Finset.le_sup (f := id) (e.symm j).2
+      have h := Finset.le_sup (f := id) (e.symm j).property
       dsimp only [id] at h
       dsimp only [rank, N]
       omega
@@ -167,7 +167,7 @@ theorem detrended_clock_readout_unique (s : ℝ)
     have hm' := congrArg (fun M : ProbabilityMeasure (Fin (1 * Fintype.card F) → ℝ) =>
       M.toMeasure.map recover) hm
     simp only [ProbabilityMeasure.toMeasure_map, Measure.map_map hr hd] at hm'
-    have hcomp : recover ∘ read = (fun z (i : F) => z i.1) := by
+    have hcomp : recover ∘ read = (fun z (i : F) => z i.val) := by
       funext z i
       simp only [Function.comp_def, recover, read, Equiv.symm_apply_apply, rank, sub_add_cancel]
     simpa only [hcomp] using hm'

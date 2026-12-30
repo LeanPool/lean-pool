@@ -34,7 +34,7 @@ open CurvatureVariance FPPLattice SimpleGraph CurvatureVariance.Infra.FPP
 private theorem rate_indep_restrict {ι : Type*} {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     {P : Measure (Config 1)} (hP : IsIIDWeights P F)
     (S : ι → Set (Edge 1)) (hS : Pairwise fun i j => Disjoint (S i) (S j)) :
-    iIndepFun (fun (i : ι) (ω : Config 1) (e : S i) => ω e.1) P := by
+    iIndepFun (fun (i : ι) (ω : Config 1) (e : S i) => ω e.val) P := by
   let edge : (i : ι) × S i → Edge 1 := fun k => k.2
   have hinj : Function.Injective edge := by
     rintro ⟨i, e⟩ ⟨j, f⟩ heq
@@ -46,13 +46,13 @@ private theorem rate_indep_restrict {ι : Type*} {F : Measure ℝ≥0} [IsProbab
     exact congrArg (Sigma.mk i) (Subtype.ext hval)
   have hflat : Measurable (fun ω : Config 1 => fun k => ω (edge k)) :=
     measurable_pi_iff.mpr fun _ => measurable_pi_apply _
-  have hmeas (i : ι) : Measurable (fun (ω : Config 1) (e : S i) => ω e.1) :=
+  have hmeas (i : ι) : Measurable (fun (ω : Config 1) (e : S i) => ω e.val) :=
     measurable_pi_iff.mpr fun _ => measurable_pi_apply _
   rw [IsIIDWeights.eq_infinitePi hP, iIndepFun_iff_map_fun_eq_infinitePi_map hmeas]
   change (Measure.infinitePi fun _ : Edge 1 => F).map
     ((MeasurableEquiv.piCurry (fun (i : ι) (_ : S i) => ℝ≥0)) ∘ (fun ω k => ω (edge k))) =
     Measure.infinitePi (fun i => (Measure.infinitePi fun _ : Edge 1 => F).map
-      (fun ω (e : S i) => ω e.1))
+      (fun ω (e : S i) => ω e.val))
   rw [← Measure.map_map (MeasurableEquiv.measurable _) hflat,
     Measure.map_infinitePi_infinitePi_of_inj hinj,
     Measure.infinitePi_map_piCurry (fun (i : ι) (_ : S i) => F)]
@@ -122,15 +122,15 @@ private theorem rate_indep_trials {F : Measure ℝ≥0} [IsProbabilityMeasure F]
   apply (rate_indep_restrict hP S hS).meas_iInter
   intro i
   let E := rate_trial μ t L (c i) (c ((i : ℕ) + 1)) (x i) (x ((i : ℕ) + 1)) R A
-  change MeasurableSet[MeasurableSpace.comap (fun (ω : Config 1) (e : S i) => ω e.1) _] E
+  change MeasurableSet[MeasurableSpace.comap (fun (ω : Config 1) (e : S i) => ω e.val) _] E
   refine ⟨rate_extend (S i) ⁻¹' E, (rate_measurable_trial ..).preimage (rate_measurable_extend _),
     ?_⟩
   ext ω
   have he {e : Edge 1} (hlo : c i ≤ layerOf L e) (hhi : layerOf L e < c ((i : ℕ) + 1)) :
-      rate_extend (S i) (fun d => ω d.1) e = ω e := by
+      rate_extend (S i) (fun d => ω d.val) e = ω e := by
     classical
     exact dite_eq_left (show e ∈ S i from ⟨hlo, hhi⟩)
-  change rate_extend (S i) (fun d => ω d.1) ∈ E ↔ ω ∈ E
+  change rate_extend (S i) (fun d => ω d.val) ∈ E ↔ ω ∈ E
   constructor
   · rintro ⟨p, hp, hcost⟩
     exact ⟨p, hp, rate_reducedCost_congr p hp.1 (fun _ => he) ▸ hcost⟩

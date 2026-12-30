@@ -118,9 +118,9 @@ theorem blockVecDot_gaugedPrincipalLoadShell_blockDiag (sigma : PositiveScalar)
   set b : Vec d := e + cubeAverageVec R (neumannFluxField sigma omega n m e' (wN omega))
     with hb
   set H : Mat d := freshShellCubeAverage R omega n m with hH
-  have hs0 : (0 : ℝ) < Real.sqrt (sigma : ℝ) := Real.sqrt_pos.2 sigma.2
+  have hs0 : (0 : ℝ) < Real.sqrt (sigma : ℝ) := Real.sqrt_pos.2 sigma.property
   have hs : Real.sqrt (sigma : ℝ) * Real.sqrt (sigma : ℝ) = (sigma : ℝ) :=
-    Real.mul_self_sqrt sigma.2.le
+    Real.mul_self_sqrt sigma.property.le
   have hP : principalPz sigma omega n m e e' R (wD omega) (wN omega)
       = (inverseSqrtLoad sigma a, sqrtLoad sigma b) := by
     refine Prod.ext ?_ ?_
@@ -140,7 +140,7 @@ theorem blockVecDot_gaugedPrincipalLoadShell_blockDiag (sigma : PositiveScalar)
           = (Real.sqrt (sigma : ℝ) * Real.sqrt (sigma : ℝ)) * ((sigma : ℝ))⁻¹ := by
             ring
         _ = (sigma : ℝ) * ((sigma : ℝ))⁻¹ := by rw [hs]
-        _ = 1 := mul_inv_cancel₀ (ne_of_gt sigma.2)
+        _ = 1 := mul_inv_cancel₀ (ne_of_gt sigma.property)
     rw [hcoef]
     abel
   rw [hload, hX2, blockVecDot_blockMatVecMul_blockDiag_smul_one]
@@ -160,7 +160,7 @@ theorem blockVecDot_gaugedPrincipalLoadShell_blockDiag (sigma : PositiveScalar)
   have hsq' : (Real.sqrt (sigma : ℝ)) ^ 2 = (sigma : ℝ) := by
     rw [sq]; exact hs
   rw [hsq, hsq']
-  have hne : ((sigma : ℝ)) ≠ 0 := ne_of_gt sigma.2
+  have hne : ((sigma : ℝ)) ≠ 0 := ne_of_gt sigma.property
   field_simp
 
 /-- At the zero flux direction the flux leg field of `e.Pz.def` is the bare

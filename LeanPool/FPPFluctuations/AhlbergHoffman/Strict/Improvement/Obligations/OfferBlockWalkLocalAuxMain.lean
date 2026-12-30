@@ -44,9 +44,9 @@ theorem pairEnds_bounds (L : ℕ) (m : ℤ) (c : Fin 4) :
     m * blockLength L ≤ (pairEnds L m c).1 ∧ (pairEnds L m c).1 ≤ m * blockLength L + 12 * (L : ℤ) ∧
       m * blockLength L + 24 * (L : ℤ) ≤ (pairEnds L m c).2 ∧
       (pairEnds L m c).2 ≤ m * blockLength L + 36 * (L : ℤ) := by
-  have hc := c.2
-  have h1 : (c.1 / 2 : ℕ) = 0 ∨ (c.1 / 2 : ℕ) = 1 := by omega
-  have h2 : (c.1 % 2 : ℕ) = 0 ∨ (c.1 % 2 : ℕ) = 1 := by omega
+  have hc := c.isLt
+  have h1 : (c.val / 2 : ℕ) = 0 ∨ (c.val / 2 : ℕ) = 1 := by omega
+  have h2 : (c.val % 2 : ℕ) = 0 ∨ (c.val % 2 : ℕ) = 1 := by omega
   unfold pairEnds blockLength blockShift
   rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> simp only [h1, h2] <;> push_cast <;>
     constructor <;>

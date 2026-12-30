@@ -36,7 +36,7 @@ theorem exists_compact_exhaustion_of_open_real
   let J : ℕ → Set ℝ := fun n => Subtype.val '' E n
   refine ⟨J, ?_, ?_, ?_, ?_, ?_⟩
   · intro n
-    exact (E.isCompact n).image continuous_subtype_val
+    exact (E.isCompact n).image continuous_subtypeVal
   · intro n t ht
     rcases ht with ⟨s, hs, rfl⟩
     exact s.property
@@ -47,7 +47,7 @@ theorem exists_compact_exhaustion_of_open_real
     have hsInterior : s ∈ interior (E (n + 1)) :=
       E.subset_interior_succ n hs
     have hopen : IsOpen (Subtype.val '' interior (E (n + 1))) :=
-      hI.isOpenMap_subtype_val _ isOpen_interior
+      hI.isOpenMap_subtypeVal _ isOpen_interior
     have hsubset : Subtype.val '' interior (E (n + 1)) ⊆ J (n + 1) :=
       image_mono interior_subset
     exact mem_interior_iff_mem_nhds.mpr
@@ -88,7 +88,7 @@ theorem compact_time_subset_compact_interval
   · refine ⟨1, 0, ?_, ?_⟩
     · simp [hTempty]
     · simp
-  · have hTne : T.Nonempty := Set.nonempty_iff_ne_empty.mpr hTempty
+  · have hTne : T.Nonempty := Set.ne_empty_iff_nonempty.mp hTempty
     obtain ⟨a, ha⟩ := hT.exists_isLeast hTne
     obtain ⟨b, hb⟩ := hT.exists_isGreatest hTne
     refine ⟨a, b, ?_, hI.out (hTI ha.1) (hTI hb.1)⟩

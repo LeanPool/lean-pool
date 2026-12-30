@@ -160,7 +160,7 @@ theorem complement_component_meets_domain (K U : Set ℂ)
     exact (closure_minimal hCU hU.isClosed_compl hw.1) (hKU hwK)
   have heq : connectedComponentIn Kᶜ z = univ :=
     (frontier_eq_empty_iff.mp hfront).resolve_left
-      (nonempty_iff_ne_empty.mp ⟨z, mem_connectedComponentIn hz⟩)
+      (Set.ne_empty_iff_nonempty.mpr ⟨z, mem_connectedComponentIn hz⟩)
   obtain ⟨w, hw⟩ := hne
   exact hCU (heq.symm ▸ mem_univ w) hw
 
@@ -208,7 +208,7 @@ theorem isConnected_compl_image_domain_homeomorph
     IsConnected ((fun z : U => (e z : ℂ)) '' ((↑) ⁻¹' K))ᶜ := by
   let φ : U → ℂ := fun z => (e z : ℂ)
   let L : Set ℂ := φ '' ((↑) ⁻¹' K)
-  have hφ : Continuous φ := continuous_subtype_val.comp e.continuous
+  have hφ : Continuous φ := continuous_subtypeVal.comp e.continuous
   have hφinj : Injective φ := Subtype.val_injective.comp e.injective
   have hLK : IsCompact L :=
     (Topology.IsInducing.subtypeVal.isCompact_preimage' hK
@@ -217,7 +217,7 @@ theorem isConnected_compl_image_domain_homeomorph
   apply (isConnected_compl_iff_domain_diff L V hLK hV hVc hLV).mpr
   have hd := (isConnected_compl_iff_domain_diff K U hK hU hUc hKU).mp hfull
   have hp : IsConnected (((↑) : U → ℂ) ⁻¹' (U \ K)) :=
-    hd.preimage_of_isOpenMap Subtype.val_injective hU.isOpenMap_subtype_val
+    hd.preimage_of_isOpenMap Subtype.val_injective hU.isOpenMap_subtypeVal
       (by simpa only [Subtype.range_coe] using (sdiff_subset : U \ K ⊆ U))
   have heq : φ '' (((↑) : U → ℂ) ⁻¹' (U \ K)) = V \ L := by
     ext w

@@ -17,6 +17,11 @@ public section
 
 namespace LPPDifferentiability
 
+private theorem min_slope_le_half (a : ℝ) : min a (1 - a) ≤ (1 / 2 : ℝ) := by
+  have h₁ := min_le_left a (1 - a)
+  have h₂ := min_le_right a (1 - a)
+  linarith
+
 /-- One level net has a central reachable point and an actual path from
 every signed endpoint in the original interval. The net is common to all
 endpoints, while the point and path witnesses may depend on the endpoint. -/
@@ -91,10 +96,7 @@ theorem exists_forward_middle_net_attachments
     let L : ℝ := rhoU - a * (m : ℝ) + (m : ℝ) / 4
     let U : ℝ := rhoU - a * (m : ℝ) + 3 * (m : ℝ) / 4
     let g : ℝ := min a (1 - a) * (m : ℝ) / 2
-    have htheta : min a (1 - a) ≤ (1 / 2 : ℝ) := by
-      have h₁ := min_le_left a (1 - a)
-      have h₂ := min_le_right a (1 - a)
-      linarith
+    have htheta := min_slope_le_half a
     have hthetaPos : 0 < min a (1 - a) := lt_min ha (by linarith [ha1])
     have hmnonneg : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
     have hgapBound : g ≤ (m : ℝ) / 4 := by

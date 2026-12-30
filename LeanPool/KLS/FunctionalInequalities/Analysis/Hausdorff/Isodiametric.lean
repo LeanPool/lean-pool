@@ -54,7 +54,7 @@ theorem isodiametric (S : Set V) (hS : Bornology.IsBounded S) :
       ENNReal.ofReal_one]
     refine (measure_mono (Set.subset_univ _)).trans ?_
     have hb := (stdOrthonormalBasis ℝ V).toBasis.addHaar_self
-    have hne : (parallelepiped ((stdOrthonormalBasis ℝ V).toBasis)).Nonempty :=
+    have hne : (parallelepiped ℝ ((stdOrthonormalBasis ℝ V).toBasis)).Nonempty :=
       ⟨0, 0, by simp, by simp⟩
     rw [Subsingleton.eq_univ_of_nonempty hne] at hb
     exact

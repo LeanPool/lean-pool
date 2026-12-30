@@ -662,8 +662,9 @@ private theorem helper_continuation_1518.{u_1, u_2} :
   have returnPrefixLength : returnPrefix.length = firstOutside.val - 1 := by
     have prefixBound := rootedCycle.length_takeUntil_le_length hgRooted
     apply rootedIsCycle.getVert_injOn
-      (by simp only [Set.mem_ofPred_eq]; exact ⟨returnPrefixPositive, prefixBound⟩)
-      (by simp only [Set.mem_ofPred_eq]; constructor <;> omega)
+      (x₁ := returnPrefix.length) (x₂ := firstOutside.val - 1)
+      (Set.mem_Ioc.mpr ⟨returnPrefixPositive, prefixBound⟩)
+      (Set.mem_Ioc.mpr (by constructor <;> omega))
     exact (rootedCycle.getVert_length_takeUntil hgRooted).trans hgAt.symm
   have returnPathOnCycle : ∀ z ∈ returnPath.support,
       z ∈ cycleP.walk.support := by

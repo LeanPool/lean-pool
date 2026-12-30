@@ -101,7 +101,7 @@ theorem isRegular_iff_isPretransitive_aut (hG : G.IsConnected) :
     refine ⟨hG, fun g hg d hd => Equiv.ext fun e => ?_⟩
     obtain ⟨τ, rfl⟩ := h.exists_smul_eq d e
     change g ((τ : Perm D) d) = (τ : Perm D) d
-    rw [← G.commute_of_mem_aut τ.2 hg, hd]
+    rw [← G.commute_of_mem_aut τ.property hg, hd]
 
 /-- For a finite nonempty connected flag system, regular iff it has `Nat.card D`
 automorphisms. -/
@@ -110,7 +110,7 @@ theorem isRegular_iff_natCard_aut [Finite D] [Nonempty D] (hG : G.IsConnected) :
   obtain ⟨d₀⟩ := ‹Nonempty D›
   set f : G.aut → D := fun σ => (σ : Perm D) d₀
   have hf : Function.Injective f := fun σ τ h =>
-    Subtype.ext (G.eq_of_mem_aut_of_apply_eq hG σ.2 τ.2 d₀ h)
+    Subtype.ext (G.eq_of_mem_aut_of_apply_eq hG σ.property τ.property d₀ h)
   rw [isRegular_iff_isPretransitive_aut G hG]
   constructor
   · intro h
@@ -292,7 +292,7 @@ theorem nonempty_iso_ofMonodromy [Nonempty D] (hG : G.IsRegular) :
   have hinj : Function.Injective f := by
     intro g h hgh
     have hmem : (h : Perm D)⁻¹ * g ∈ G.monodromy :=
-      G.monodromy.mul_mem (G.monodromy.inv_mem h.2) g.2
+      G.monodromy.mul_mem (G.monodromy.inv_mem h.property) g.property
     have := hG.2 _ hmem d₀ (by
       change (h : Perm D)⁻¹ ((g : Perm D) d₀) = d₀
       change (g : Perm D) d₀ = (h : Perm D) d₀ at hgh

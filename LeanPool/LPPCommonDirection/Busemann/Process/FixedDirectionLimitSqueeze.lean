@@ -54,24 +54,24 @@ theorem exists_common_fixed_ray_bounds_event
     (hIntMinus : ∀ h : SupportTilt g, ∀ x y, Integrable (Bminus h x y) P)
     (hIntPlus : ∀ h : SupportTilt g, ∀ x y, Integrable (Bplus h x y) P)
     (hMeanMinus : ∀ h : SupportTilt g, ∀ i : Fin 2,
-      (∫ s, Bminus h 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.1 i)
+      (∫ s, Bminus h 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.val i)
     (hMeanPlus : ∀ h : SupportTilt g, ∀ i : Fin 2,
-      (∫ s, Bplus h 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.1 i)
+      (∫ s, Bplus h 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.val i)
     (hL hR : InteriorDirection → SupportTilt g)
     (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (leftEndpoint ξ).1.1 ≤ η.1.1 ∧
-          η.1.1 ≤ (rightEndpoint ξ).1.1)
+        (leftEndpoint ξ).val.1 ≤ η.val.1 ∧
+          η.val.1 ≤ (rightEndpoint ξ).val.1)
     (C : Set ProcessSample) (hCMeas : MeasurableSet C) (hCProb : P C = 1)
     (q p : ℕ → InteriorDirection)
     (t u : ℕ → ℕ → InteriorDirection)
-    (ht : ∀ j k, (rightEndpoint (q j)).1.1 < (t j k).1.1)
-    (hu : ∀ j k, (u j k).1.1 < (leftEndpoint (p j)).1.1) :
+    (ht : ∀ j k, (rightEndpoint (q j)).val.1 < (t j k).val.1)
+    (hu : ∀ j k, (u j k).val.1 < (leftEndpoint (p j)).val.1) :
     ∃ E : Set ProcessSample, MeasurableSet E ∧ E ⊆ C ∧ P E = 1 ∧
       ∀ s ∈ E, ∀ j k,
         (∀ x : Lattice, ∀ v : ℕ → ℕ × ℕ,
@@ -201,29 +201,29 @@ theorem right_two_level_continuity
     (s : ProcessSample)
     (hLower : ∀ h : SupportTilt g, ∀ x y : Lattice,
       ∀ hs : ℕ → SupportTilt g,
-        (∀ n, (hs n).1.1 < h.1.1) → Tendsto hs atTop (𝓝 h) →
+        (∀ n, (hs n).val.1 < h.val.1) → Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bminus h x y s)) ∧
           Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s)))
     (hUpper : ∀ h : SupportTilt g, ∀ x y : Lattice,
       ∀ hs : ℕ → SupportTilt g,
-        (∀ n, h.1.1 < (hs n).1.1) → Tendsto hs atTop (𝓝 h) →
+        (∀ n, h.val.1 < (hs n).val.1) → Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bplus h x y s)) ∧
           Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s)))
     (hL hR : InteriorDirection → SupportTilt g)
     (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (leftEndpoint ξ).1.1 ≤ η.1.1 ∧
-          η.1.1 ≤ (rightEndpoint ξ).1.1)
+        (leftEndpoint ξ).val.1 ≤ η.val.1 ∧
+          η.val.1 ≤ (rightEndpoint ξ).val.1)
     (ξ : InteriorDirection) (q : ℕ → InteriorDirection)
-    (hqside : ∀ j, (rightEndpoint ξ).1.1 < (q j).1.1)
+    (hqside : ∀ j, (rightEndpoint ξ).val.1 < (q j).val.1)
     (hqlim : Tendsto q atTop (𝓝 (rightEndpoint ξ)))
     (t : ℕ → ℕ → InteriorDirection)
-    (htside : ∀ j k, (rightEndpoint (q j)).1.1 < (t j k).1.1)
+    (htside : ∀ j k, (rightEndpoint (q j)).val.1 < (t j k).val.1)
     (htlim : ∀ j, Tendsto (t j) atTop (𝓝 (rightEndpoint (q j))))
     (x y : Lattice) :
     (∀ j, Tendsto (fun k => Bplus (hR (t j k)) x y s) atTop
@@ -241,7 +241,7 @@ theorem right_two_level_continuity
       g hgcont hconc hhom hL hR hExtreme (rightEndpoint (q j)) (t j)
       (fun k => by exact_mod_cast (htside j k).le) (htlim j)
     have horder (k : ℕ) :
-        (hR (rightEndpoint (q j))).1.1 ≤ (hR (t j k)).1.1 :=
+        (hR (rightEndpoint (q j))).val.1 ≤ (hR (t j k)).val.1 :=
       support_first_coord_le_of_direction_lt g hhom
         (rightEndpoint (q j)) (t j k)
         (hR (rightEndpoint (q j))) (hR (t j k))
@@ -253,7 +253,7 @@ theorem right_two_level_continuity
     g hgcont hconc hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval
     (rightEndpoint ξ) q hqlim (fun j => by exact_mod_cast (hqside j).le)
   have hEndpointOrder (j : ℕ) :
-      (rightEndpoint (rightEndpoint ξ)).1.1 ≤ (rightEndpoint (q j)).1.1 :=
+      (rightEndpoint (rightEndpoint ξ)).val.1 ≤ (rightEndpoint (q j)).val.1 :=
     (extreme_endpoints_mono g hhom hL hR leftEndpoint rightEndpoint
       hExtreme hInterval (rightEndpoint ξ) (q j)
       (hqside j).le).2
@@ -263,22 +263,22 @@ theorem right_two_level_continuity
     (fun j => rightEndpoint (q j))
     (fun j => by exact_mod_cast hEndpointOrder j) hEndpoint
   have horder (j : ℕ) :
-      (hR (rightEndpoint (rightEndpoint ξ))).1.1 ≤
-        (hR (rightEndpoint (q j))).1.1 := by
+      (hR (rightEndpoint (rightEndpoint ξ))).val.1 ≤
+        (hR (rightEndpoint (q j))).val.1 := by
     by_cases heq : rightEndpoint (rightEndpoint ξ) = rightEndpoint (q j)
     · simp only [heq, le_refl]
-    · have hstrict : ((rightEndpoint (rightEndpoint ξ)).1.1 : ℝ) <
-          ((rightEndpoint (q j)).1.1 : ℝ) := by
-        have hle : ((rightEndpoint (rightEndpoint ξ)).1.1 : ℝ) ≤
-          ((rightEndpoint (q j)).1.1 : ℝ) := by exact_mod_cast hEndpointOrder j
+    · have hstrict : ((rightEndpoint (rightEndpoint ξ)).val.1 : ℝ) <
+          ((rightEndpoint (q j)).val.1 : ℝ) := by
+        have hle : ((rightEndpoint (rightEndpoint ξ)).val.1 : ℝ) ≤
+          ((rightEndpoint (q j)).val.1 : ℝ) := by exact_mod_cast hEndpointOrder j
         exact lt_of_le_of_ne hle (by
           intro hh
           have hdir : rightEndpoint (rightEndpoint ξ) = rightEndpoint (q j) := by
             apply Subtype.ext
             apply Prod.ext
             · exact NNReal.coe_injective hh
-            · have hsum1 := (rightEndpoint (rightEndpoint ξ)).2.2.2
-              have hsum2 := (rightEndpoint (q j)).2.2.2
+            · have hsum1 := (rightEndpoint (rightEndpoint ξ)).property.2.2
+              have hsum2 := (rightEndpoint (q j)).property.2.2
               exact NNReal.coe_injective (by linarith only [hsum1, hsum2, hh])
           exact heq hdir)
       exact support_first_coord_le_of_direction_lt g hhom
@@ -301,29 +301,29 @@ theorem left_two_level_continuity
     (s : ProcessSample)
     (hLower : ∀ h : SupportTilt g, ∀ x y : Lattice,
       ∀ hs : ℕ → SupportTilt g,
-        (∀ n, (hs n).1.1 < h.1.1) → Tendsto hs atTop (𝓝 h) →
+        (∀ n, (hs n).val.1 < h.val.1) → Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bminus h x y s)) ∧
           Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s)))
     (hUpper : ∀ h : SupportTilt g, ∀ x y : Lattice,
       ∀ hs : ℕ → SupportTilt g,
-        (∀ n, h.1.1 < (hs n).1.1) → Tendsto hs atTop (𝓝 h) →
+        (∀ n, h.val.1 < (hs n).val.1) → Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bplus h x y s)) ∧
           Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s)))
     (hL hR : InteriorDirection → SupportTilt g)
     (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (leftEndpoint ξ).1.1 ≤ η.1.1 ∧
-          η.1.1 ≤ (rightEndpoint ξ).1.1)
+        (leftEndpoint ξ).val.1 ≤ η.val.1 ∧
+          η.val.1 ≤ (rightEndpoint ξ).val.1)
     (ξ : InteriorDirection) (p : ℕ → InteriorDirection)
-    (hpside : ∀ j, (p j).1.1 < (leftEndpoint ξ).1.1)
+    (hpside : ∀ j, (p j).val.1 < (leftEndpoint ξ).val.1)
     (hplim : Tendsto p atTop (𝓝 (leftEndpoint ξ)))
     (u : ℕ → ℕ → InteriorDirection)
-    (huside : ∀ j k, (u j k).1.1 < (leftEndpoint (p j)).1.1)
+    (huside : ∀ j k, (u j k).val.1 < (leftEndpoint (p j)).val.1)
     (hulim : ∀ j, Tendsto (u j) atTop (𝓝 (leftEndpoint (p j))))
     (x y : Lattice) :
     (∀ j, Tendsto (fun k => Bminus (hL (u j k)) x y s) atTop
@@ -341,7 +341,7 @@ theorem left_two_level_continuity
       g hgcont hconc hhom hL hR hExtreme (leftEndpoint (p j)) (u j)
       (fun k => by exact_mod_cast (huside j k).le) (hulim j)
     have horder (k : ℕ) :
-        (hL (u j k)).1.1 ≤ (hL (leftEndpoint (p j))).1.1 :=
+        (hL (u j k)).val.1 ≤ (hL (leftEndpoint (p j))).val.1 :=
       support_first_coord_le_of_direction_lt g hhom
         (u j k) (leftEndpoint (p j))
         (hL (u j k)) (hL (leftEndpoint (p j)))
@@ -353,7 +353,7 @@ theorem left_two_level_continuity
     g hgcont hconc hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval
     (leftEndpoint ξ) p hplim (fun j => by exact_mod_cast (hpside j).le)
   have hEndpointOrder (j : ℕ) :
-      (leftEndpoint (p j)).1.1 ≤ (leftEndpoint (leftEndpoint ξ)).1.1 :=
+      (leftEndpoint (p j)).val.1 ≤ (leftEndpoint (leftEndpoint ξ)).val.1 :=
     (extreme_endpoints_mono g hhom hL hR leftEndpoint rightEndpoint
       hExtreme hInterval (p j) (leftEndpoint ξ)
       (hpside j).le).1
@@ -363,22 +363,22 @@ theorem left_two_level_continuity
     (fun j => leftEndpoint (p j))
     (fun j => by exact_mod_cast hEndpointOrder j) hEndpoint
   have horder (j : ℕ) :
-      (hL (leftEndpoint (p j))).1.1 ≤
-        (hL (leftEndpoint (leftEndpoint ξ))).1.1 := by
+      (hL (leftEndpoint (p j))).val.1 ≤
+        (hL (leftEndpoint (leftEndpoint ξ))).val.1 := by
     by_cases heq : leftEndpoint (p j) = leftEndpoint (leftEndpoint ξ)
     · simp only [heq, le_refl]
-    · have hstrict : ((leftEndpoint (p j)).1.1 : ℝ) <
-          ((leftEndpoint (leftEndpoint ξ)).1.1 : ℝ) := by
-        have hle : ((leftEndpoint (p j)).1.1 : ℝ) ≤
-          ((leftEndpoint (leftEndpoint ξ)).1.1 : ℝ) := by exact_mod_cast hEndpointOrder j
+    · have hstrict : ((leftEndpoint (p j)).val.1 : ℝ) <
+          ((leftEndpoint (leftEndpoint ξ)).val.1 : ℝ) := by
+        have hle : ((leftEndpoint (p j)).val.1 : ℝ) ≤
+          ((leftEndpoint (leftEndpoint ξ)).val.1 : ℝ) := by exact_mod_cast hEndpointOrder j
         exact lt_of_le_of_ne hle (by
           intro hh
           have hdir : leftEndpoint (p j) = leftEndpoint (leftEndpoint ξ) := by
             apply Subtype.ext
             apply Prod.ext
             · exact NNReal.coe_injective hh
-            · have hsum1 := (leftEndpoint (p j)).2.2.2
-              have hsum2 := (leftEndpoint (leftEndpoint ξ)).2.2.2
+            · have hsum1 := (leftEndpoint (p j)).property.2.2
+              have hsum2 := (leftEndpoint (leftEndpoint ξ)).property.2.2
               exact NNReal.coe_injective (by linarith only [hsum1, hsum2, hh])
           exact heq hdir)
       exact support_first_coord_le_of_direction_lt g hhom

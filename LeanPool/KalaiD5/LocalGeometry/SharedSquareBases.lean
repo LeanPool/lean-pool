@@ -118,10 +118,10 @@ private theorem ncard_extremePoints_le_three_of_pyramid (hX : PolytopeSet X) {Q 
   have := hQP.finite_face
   have : Fintype {K : Face (Q : Set E) // K.rank = 3} := Fintype.ofFinite _
   set f : {K : Face (Q : Set E) // K.rank = 3} → ℤ :=
-    fun K ↦ ((extremePoints ℝ (K.1 : Set E)).ncard : ℤ) - 3 with hf
+    fun K ↦ ((extremePoints ℝ (K.val : Set E)).ncard : ℤ) - 3 with hf
   have hnonneg : ∀ K, 0 ≤ f K := fun K ↦ by
-    have := rank_le_ncard_extremePoints hQP K.1
-    have h3 := K.2
+    have := rank_le_ncard_extremePoints hQP K.val
+    have h3 := K.property
     simp only [hf]
     omega
   have hsum : ∑ K, f K = 1 := by
@@ -337,14 +337,14 @@ private theorem exists_square_of_mem {K : Set E} (hK : PolytopeSet K)
   let lvl : Face K → Finset (Fin 3) := fun C ↦
     Finset.univ.filter fun i ↦ ∃ a : Fin 3 × Fin 2, a.1 = i ∧ ι a ∈ (C : Set E)
   have hlvl : ∀ C : {C : Face K // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4},
-      ∃ i i' : Fin 3, i ≠ i' ∧ lvl C.1 = {i, i'} ∧
-        extremePoints ℝ (C.1 : Set E) = ι '' {a | a.1 ∈ lvl C.1} := by
+      ∃ i i' : Fin 3, i ≠ i' ∧ lvl C.val = {i, i'} ∧
+        extremePoints ℝ (C.val : Set E) = ι '' {a | a.1 ∈ lvl C.val} := by
     intro C
-    obtain ⟨i, i', hii, hCV⟩ := (hsq C.1 C.2.1).1 C.2.2
-    have hmem : ∀ a : Fin 3 × Fin 2, ι a ∈ (C.1 : Set E) ↔ a.1 = i ∨ a.1 = i' := fun a ↦ by
+    obtain ⟨i, i', hii, hCV⟩ := (hsq C.val C.property.1).1 C.property.2
+    have hmem : ∀ a : Fin 3 × Fin 2, ι a ∈ (C.val : Set E) ↔ a.1 = i ∨ a.1 = i' := fun a ↦ by
       rw [← hV, hCV]
       exact ⟨fun ⟨b, hb, hba⟩ ↦ hinj hba ▸ hb, fun h ↦ ⟨a, h, rfl⟩⟩
-    have hl : lvl C.1 = {i, i'} := by
+    have hl : lvl C.val = {i, i'} := by
       ext j
       simp only [lvl, Finset.mem_filter, Finset.mem_univ, true_and, hmem, Finset.mem_insert,
         Finset.mem_singleton]
@@ -354,18 +354,18 @@ private theorem exists_square_of_mem {K : Set E} (hK : PolytopeSet K)
     simp only [Finset.mem_insert, Finset.mem_singleton]
   let Φ : {C : Face K // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4} →
       {P : Finset (Fin 3) // P.card = 2} := fun C ↦
-    ⟨lvl C.1, by
+    ⟨lvl C.val, by
       obtain ⟨i, i', hii, hl, -⟩ := hlvl C
       rw [hl, Finset.card_pair hii]⟩
   have hinjΦ : Function.Injective Φ := by
     intro C C' h
-    have hl : lvl C.1 = lvl C'.1 := congrArg Subtype.val h
+    have hl : lvl C.val = lvl C'.val := congrArg Subtype.val h
     obtain ⟨-, -, -, -, hC⟩ := hlvl C
     obtain ⟨-, -, -, -, hC'⟩ := hlvl C'
-    have hVe : extremePoints ℝ (C.1 : Set E) = extremePoints ℝ (C'.1 : Set E) := by
+    have hVe : extremePoints ℝ (C.val : Set E) = extremePoints ℝ (C'.val : Set E) := by
       rw [hC, hC', hl]
     exact Subtype.ext (SetLike.coe_injective (PolytopeSet.eq_of_extremePoints_eq
-      (C.1.isFaceOf.polytopeSet hK) (C'.1.isFaceOf.polytopeSet hK) hVe))
+      (C.val.isFaceOf.polytopeSet hK) (C'.val.isFaceOf.polytopeSet hK) hVe))
   have hcard : Nat.card {P : Finset (Fin 3) // P.card = 2} = 3 := by
     rw [Nat.card_eq_fintype_card]
     decide
@@ -375,9 +375,9 @@ private theorem exists_square_of_mem {K : Set E} (hK : PolytopeSet K)
   obtain ⟨b, rfl⟩ := hrange.symm.subset hy
   obtain ⟨P, hPc, ha, hb⟩ := hP2 a.1 b.1
   obtain ⟨S, hS⟩ := hbij.2 ⟨P, hPc⟩
-  have hSP : lvl S.1 = P := congrArg Subtype.val hS
+  have hSP : lvl S.val = P := congrArg Subtype.val hS
   obtain ⟨-, -, -, -, hSV⟩ := hlvl S
-  refine ⟨S.1, S.2.1, S.2.2, ?_, ?_⟩
+  refine ⟨S.val, S.property.1, S.property.2, ?_, ?_⟩
   · rw [← hV, hSV, hSP]
     exact ⟨a, ha, rfl⟩
   · rw [← hV, hSV, hSP]

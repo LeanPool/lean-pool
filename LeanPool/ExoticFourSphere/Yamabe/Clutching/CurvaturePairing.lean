@@ -126,7 +126,7 @@ theorem delta_cycle (A₀ A₁ A₂ : Connection X G) (x) :
 
 theorem square_apply (a : Form X (Lie G) 1) (x) (v : Fin 2 → E) :
     square G a x v = Lie.ad G (a x ![v 0]) (a x ![v 1]) := by
-  rw [square, ContinuousAlternatingMap.smul_apply, Alternating.wedge_one_one,
+  rw [square, smul_apply, Alternating.wedge_one_one,
     Lie.ad_skew G _ (Alternating.to1 (a x) (v 0)),
     Alternating.apply_eq_to1 _ ![v 0], Alternating.apply_eq_to1 _ ![v 1],
     Matrix.cons_val_zero, Matrix.cons_val_zero]
@@ -166,7 +166,7 @@ theorem four_eval (v : Fin 4 → E) : P.characteristicForm B A s x v =
     4 * (P.pair (F ![v 0, v 1]) (F ![v 2, v 3]) -
          P.pair (F ![v 0, v 2]) (F ![v 1, v 3]) +
          P.pair (F ![v 0, v 3]) (F ![v 1, v 2])) := by
-  rw [characteristicForm, Pi.smul_apply, ContinuousAlternatingMap.smul_apply, w,
+  rw [characteristicForm, Pi.smul_apply, smul_apply, w,
     Alternating.wedge_two_two,
     P.symm (B.curvatureWithin A s x ![v 2, v 3]), P.symm (B.curvatureWithin A s x ![v 1, v 3]),
     P.symm (B.curvatureWithin A s x ![v 1, v 2]), smul_eq_mul]
@@ -180,7 +180,7 @@ theorem edge_eval (v : Fin 3 → E) : P.transgressionForm B A₀ A₁ s x v =
     2 * (P.pair (a (v 0)) (K ![v 1, v 2]) +
          P.pair (a (v 1)) (K ![v 2, v 0]) +
          P.pair (a (v 2)) (K ![v 0, v 1])) := by
-  rw [transgressionForm, Pi.smul_apply, ContinuousAlternatingMap.smul_apply, w,
+  rw [transgressionForm, Pi.smul_apply, smul_apply, w,
     Alternating.wedge_one_two]
   have flip (K : Alternating E (Lie G) 2) : K ![v 0, v 2] = - K ![v 2, v 0] := by
     have ht : ![v 0,v 2] = ![v 2,v 0] ∘ Equiv.swap 0 1 := by
@@ -218,9 +218,9 @@ theorem triv_eval (_hx : x ∈ s) (_hs : UniqueDiffOnLeaves s) (v : Fin 3 → E)
   apply P.triv_eval_aux
   have hδ : delta G 0 A = fun y => Alternating.of1 (A y) := by funext y; simp [delta]
   intro u w
-  rw [Bundle.curvatureWithin_zero_one, zero_add, ContinuousAlternatingMap.sub_apply,
+  rw [Bundle.curvatureWithin_zero_one, zero_add, sub_apply,
     Bundle.one_curvatureWithin_apply,
-    ContinuousAlternatingMap.smul_apply, square_apply, hδ]
+    smul_apply, square_apply, hδ]
   simp only [Alternating.of1_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
   module
 

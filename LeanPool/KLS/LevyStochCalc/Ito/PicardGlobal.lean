@@ -205,7 +205,8 @@ theorem lintegral_sq_iSup_globalPatch_lt_top {Y : ℕ → ℝ → Ω → (Fin n 
   refine lt_of_le_of_lt (lintegral_mono_ae ?_) (hYS ⌈T'⌉₊ T' hT')
   filter_upwards [hagree] with ω hω
   refine le_of_eq (iSup_congr fun t => ?_)
-  rw [hω ⌈T'⌉₊ (t : ℝ) ⟨t.2.1, t.2.2.trans ((Nat.le_ceil T').trans (by linarith))⟩]
+  rw [hω ⌈T'⌉₊ (t : ℝ) ⟨t.property.left,
+    t.property.right.trans ((Nat.le_ceil T').trans (by linarith))⟩]
 
 omit [MeasurableSpace E] [SigmaFinite ν] [IsProbabilityMeasure P] in
 /-- The glued path map is almost surely càdlàg on the SDE time domain. -/

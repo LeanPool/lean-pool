@@ -75,12 +75,12 @@ theorem identDistrib_of_brownian_add_provider
   -- Continuous paths are determined by their finite evaluations.
   apply eq_of_finset_eval_map_eq_on_dense _ _ Set.univ dense_univ
   intro F
-  let e : C(ℝ, ℝ) → F → ℝ := fun w i => w i.1.1
+  let e : C(ℝ, ℝ) → F → ℝ := fun w i => w i.val.val
   have hm : Measurable e := Measurable.of_eval fun i => ContinuousMap.measurable_eval _
   have hf := identDistrib_of_gaussian_add_provider P Q
     (fun ω => e (S ω)) (fun ω => e (V ω))
     (fun ω => e (S' ω)) (fun ω => e (V' ω))
-    (is_two_sided_brownian_with_drift_finite_laws_provider P S d m hS (fun i : F => i.1.1)).1
+    (is_two_sided_brownian_with_drift_finite_laws_provider P S d m hS (fun i : F => i.val.val)).1
     (hi.comp hm) (hm.comp_aemeasurable hV) (hm.comp_aemeasurable hV')
     (hInd.comp hm hm) (hInd'.comp hm hm) (hSum.comp hm)
   rw [AEMeasurable.map_map_of_aemeasurable hm.aemeasurable hV,
@@ -303,7 +303,7 @@ theorem polynomial_brownian_envelope_dyadic_tail
         (8 * ∑' k : ℕ, Real.exp (-((2 : ℝ) ^ (2 * (θ : ℝ) - 1)) ^ k / 8)) *
           Real.exp (-(v ^ 2) / 8)) := by
   let r := (2 : ℝ) ^ (2 * (θ : ℝ) - 1)
-  have hr : 1 < r := Real.one_lt_rpow (by norm_num) (by linarith only [θ.2.1])
+  have hr : 1 < r := Real.one_lt_rpow (by norm_num) (by linarith only [θ.property.1])
   -- R `B_poly`: split each dyadic interval into its two Brownian half-lines.
   let Bp (i : Fin (n + 1)) (ω : Ω) : C(ℝ≥0, ℝ) :=
     ⟨fun t => B i ω t, (B i ω).continuous.comp NNReal.continuous_coe⟩

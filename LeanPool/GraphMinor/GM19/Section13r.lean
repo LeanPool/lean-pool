@@ -180,6 +180,26 @@ theorem edge_nonempty {e : Set Shat} (he : e ∈ D.rad.G.E) : e.Nonempty := by
   have hx : x ∈ closure e ∩ D.rad.G.V := by rw [hcap]; exact .inl rfl
   exact closure_nonempty_iff.mp ⟨x, hx.1⟩
 
+private theorem false_of_ends_hlong (hfan : D.IsFan W H ρ r f₁ f₂ A₁ A₂ T) (y : Shat) (g : Set Shat)
+    (hg : (Drawing.toGraph D.rad.G).IsLink g r y) (v' : Shat)
+    (O₁ : GraphWalk (Drawing.toGraph D.rad.G) y v') (hO₁len : 1 ≤ O₁.length)
+    (L' : GraphWalk (Drawing.toGraph D.rad.G) v' h)
+    (hb : (A₁.append T).length ≤ L'.length ∧ ((A₁.append T).length = L'.length → v' ∈ Painting.hatV
+      cap D.P.Γ)) (sl₁ : (A₁.append T).length ≤ ρ ∧ ρ ≤ (A₁.append T).length + 1) :
+    ρ + 2 ≤ (GraphWalk.cons hg O₁).length + L'.length := by
+  classical
+  have hc : (GraphWalk.cons hg O₁).length = O₁.length + 1 := rfl
+  rw [hc]
+  have hl : (A₁.append T).length + 1 ≤ L'.length ∨ 2 ≤ O₁.length := by
+    by_contra hn
+    push Not at hn
+    have hone : O₁.length = 1 := by omega
+    have heq : (A₁.append T).length = L'.length := by omega
+    have hpar := D.even_length_walk (GraphWalk.cons hg O₁)
+    rw [hc, hone] at hpar
+    exact hfan.r_mem.2 ((hpar.mp (by decide)).mpr (hb.2 heq))
+  omega
+
 /-- The heart of step (7): the outer arc is long and the inner arc is a short chord of `D_v`. -/
 theorem false_of_ends (hf : D.IsFar W H ρ r Δv Dv ord' 𝒯' F Δ₀ C Δ h)
   (hfan : D.IsFan W H ρ r f₁ f₂ A₁ A₂ T) (hC : D.IsFanCircuit r f₁ f₂ A₁ A₂ Dv)
@@ -266,18 +286,8 @@ theorem false_of_ends (hf : D.IsFar W H ρ r Δv Dv ord' 𝒯' F Δ₀ C Δ h)
   have hb := IsSpokeWalk.le_walk_of_bd hW hbdS hinn hK₁ L' hv'V hv'bd
   have sl₁ := hW.spoke_length hK₁
   have sl₂ := hW.spoke_length hK₂
-  have hlong : ρ + 2 ≤ (GraphWalk.cons hg O₁).length + L'.length := by
-    have hc : (GraphWalk.cons hg O₁).length = O₁.length + 1 := rfl
-    rw [hc]
-    have hl : (A₁.append T).length + 1 ≤ L'.length ∨ 2 ≤ O₁.length := by
-      by_contra hn
-      push Not at hn
-      have hone : O₁.length = 1 := by omega
-      have heq : (A₁.append T).length = L'.length := by omega
-      have hpar := D.even_length_walk (GraphWalk.cons hg O₁)
-      rw [hc, hone] at hpar
-      exact hfan.r_mem.2 ((hpar.mp (by decide)).mpr (hb.2 heq))
-    omega
+  have hlong : ρ + 2 ≤ (GraphWalk.cons hg O₁).length + L'.length :=
+    false_of_ends_hlong hfan y g hg v' O₁ hO₁len L' hb sl₁
   have hLm : ∀ e ∈ L'.edges, e ∈ O₂.edges ∨ e ∈ Y₁.edges ∨ e ∈ T.edges := fun e he ↦ by
     have := hLe e he
     rwa [GraphWalk.edges_append, List.mem_append, GraphWalk.edges_append, List.mem_append] at this

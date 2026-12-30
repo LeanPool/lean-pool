@@ -6,6 +6,7 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.Topology.ExtendFrom
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import LeanPool.MandelbrotLocalConnectivity.AmpFinal
 public import LeanPool.MandelbrotLocalConnectivity.Surface
@@ -260,7 +261,7 @@ structure LHtp (F : Set S) (K : ℝ × ℝ → S) : Prop where
 
 /-- a continuous function on `[0,1]` as a path -/
 def pathOf (γ : ℝ → S) (h : ContinuousOn γ (Icc 0 1)) : C(I, S) :=
-  ⟨fun t => γ t, h.comp_continuous continuous_subtype_val fun t => t.2⟩
+  ⟨fun t => γ t, h.comp_continuous continuous_subtypeVal fun t => t.property⟩
 
 lemma op_pathOf {γ : ℝ → S} (h : ContinuousOn γ (Icc 0 1)) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : op (pathOf γ h) t = γ t :=
@@ -270,8 +271,8 @@ lemma proper_pathOf {γ : ℝ → S} (h : ContinuousOn γ (Icc 0 1)) (h0 : γ 0 
     (h2 : ∀ t ∈ Ioo (0 : ℝ) 1, γ t ∉ F) : Proper F (pathOf γ h) :=
   ⟨h0, h1, fun t ht ht' =>
     h2 t
-      ⟨lt_of_le_of_ne t.2.1 fun h => ht (Subtype.ext h.symm),
-        lt_of_le_of_ne t.2.2 fun h => ht' (Subtype.ext h)⟩⟩
+      ⟨lt_of_le_of_ne t.property.1 fun h => ht (Subtype.ext h.symm),
+        lt_of_le_of_ne t.property.2 fun h => ht' (Subtype.ext h)⟩⟩
 
 lemma proper_op {a : C(I, S)} (h : Proper F a) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     op a t ∉ F := by
@@ -288,9 +289,11 @@ lemma LHtp.hom {K : ℝ × ℝ → S} (h : LHtp F K) {a b : C(I, S)}
     (h0 : ∀ t ∈ Icc (0 : ℝ) 1, K (0, t) = op a t)
     (h1 : ∀ t ∈ Icc (0 : ℝ) 1, K (1, t) = op b t) : Hom F a b :=
   AmpFinal.hom_iff.2
-    ⟨⟨fun q => K (q.1, q.2), h.cont.comp_continuous (by fun_prop) fun q => ⟨q.1.2, q.2.2⟩⟩,
-      fun t => (h0 t t.2).trans (op_coe a t), fun t => (h1 t t.2).trans (op_coe b t),
-      fun s => proper_pathOf (h.slice s.2) (h.zero s s.2) (h.one s s.2) (h.avoid s s.2)⟩
+    ⟨⟨fun q => K (q.1, q.2), h.cont.comp_continuous (by fun_prop) fun q => ⟨q.1.property,
+        q.2.property⟩⟩,
+      fun t => (h0 t t.property).trans (op_coe a t), fun t => (h1 t t.property).trans (op_coe b t),
+      fun s => proper_pathOf (h.slice s.property) (h.zero s s.property) (h.one s s.property)
+          (h.avoid s s.property)⟩
 
 /-- a compact family of points in an open set at time `0` stays in it for a short time -/
 lemma tube {K : ℝ × ℝ → S} (hK : ContinuousOn K (Icc 0 1 ×ˢ Icc 0 1)) {c : ℝ}
@@ -299,11 +302,11 @@ lemma tube {K : ℝ × ℝ → S} (hK : ContinuousOn K (Icc 0 1 ×ˢ Icc 0 1)) {
     ∃ δ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, |t - c| < δ → K (s, t) ∈ O :=
   by
   let k : I × I → S := fun q => K (q.1, q.2)
-  have hk : Continuous k := hK.comp_continuous (by fun_prop) fun q => ⟨q.1.2, q.2.2⟩
+  have hk : Continuous k := hK.comp_continuous (by fun_prop) fun q => ⟨q.1.property, q.2.property⟩
   obtain ⟨u, v, -, hv, h1, h2, h3⟩ :=
     generalized_tube_lemma (isCompact_univ (X := I))
       (isCompact_singleton (x := (⟨c, hc⟩ : I))) (hO.preimage hk)
-      (by rintro ⟨s, t⟩ ⟨-, ht⟩; obtain rfl : t = ⟨c, hc⟩ := ht; exact h s s.2)
+      (by rintro ⟨s, t⟩ ⟨-, ht⟩; obtain rfl : t = ⟨c, hc⟩ := ht; exact h s s.property)
   obtain ⟨δ, hδ, h4⟩ := Metric.isOpen_iff.1 hv ⟨c, hc⟩ (h2 rfl)
   exact
     ⟨δ, hδ, fun s hs t ht hd =>
@@ -1076,12 +1079,12 @@ lemma Good.cases {a : C(I, S)} {ε : ℝ} (hε : 0 < ε)
     ⟨mul_nonneg (div_nonneg hu hv.le) hε.le,
       mul_le_of_le_one_left hε.le ((div_le_one hv).2 huv)⟩
   rcases le_or_gt (t : ℝ) t₀ with h1 | h1
-  · refine Or.inr ⟨_, _, h.ini t h1, q _ _ t.2.1 h1 h.h0, Or.inl ⟨h1, ?_, rfl⟩⟩
+  · refine Or.inr ⟨_, _, h.ini t h1, q _ _ t.property.1 h1 h.h0, Or.inl ⟨h1, ?_, rfl⟩⟩
     have := X.right _ (sub_int h.r0.1); rwa [h.r0.2] at this
   rcases le_or_gt (1 - t₁) (t : ℝ) with h2 | h2
   · refine
       Or.inr
-        ⟨_, _, h.fin t h2, q _ _ (by linarith [t.2.2]) (by linarith) h.h1,
+        ⟨_, _, h.fin t h2, q _ _ (by linarith [t.property.2]) (by linarith) h.h1,
           Or.inr ⟨h2, ?_, rfl⟩⟩
     have := X.right _ (sub_int h.r1.1); rwa [h.r1.2] at this
   · exact Or.inl ⟨(h.mid t h1 h2).1, ⟨h1, h2⟩, (h.mid t h1 h2).2⟩
@@ -1529,33 +1532,34 @@ lemma lift_cov {G : ℂ → ℂ} {F : Set ℂ} (hG : IsCoveringMapOn G Fᶜ) {H 
   set Y : Set ℂ := Fᶜ
   have cov : IsCoveringMap (Y.restrictPreimage G) := hG.isCoveringMap_restrictPreimage
   let h : C(I × Ioo (0 : ℝ) 1, Y) :=
-    ⟨fun q => ⟨H (q.1.1, q.2.1), ha _ q.1.2 _ q.2.2⟩,
-      Continuous.subtype_mk (hH.comp_continuous (by fun_prop) fun q => ⟨q.1.2, q.2.2⟩) _⟩
-  have hlY : ∀ x : Ioo (0 : ℝ) 1, γ x.1 ∈ G ⁻¹' Y := fun x => by
-    rw [mem_preimage, h0 _ x.2]; exact ha _ i0 _ x.2
+    ⟨fun q => ⟨H (q.1.val, q.2.val), ha _ q.1.property _ q.2.property⟩,
+      Continuous.subtype_mk (hH.comp_continuous (by fun_prop) fun q => ⟨q.1.property,
+          q.2.property⟩) _⟩
+  have hlY : ∀ x : Ioo (0 : ℝ) 1, γ x.val ∈ G ⁻¹' Y := fun x => by
+    rw [mem_preimage, h0 _ x.property]; exact ha _ i0 _ x.property
   let l : C(Ioo (0 : ℝ) 1, G ⁻¹' Y) :=
-    ⟨fun x => ⟨γ x.1, hlY x⟩,
-      Continuous.subtype_mk (hγ.comp_continuous continuous_subtype_val fun x => x.2) hlY⟩
+    ⟨fun x => ⟨γ x.val, hlY x⟩,
+      Continuous.subtype_mk (hγ.comp_continuous continuous_subtypeVal fun x => x.property) hlY⟩
   have H0 : ∀ a, h (0, a) = Y.restrictPreimage G (l a) := fun a =>
-    Subtype.ext (h0 _ a.2).symm
+    Subtype.ext (h0 _ a.property).symm
   set M := cov.liftHomotopy h l H0
   have M1 := cov.liftHomotopy_lifts h l H0
   have M2 := cov.liftHomotopy_zero h l H0
   let L : ℝ × ℝ → ℂ := fun q =>
-    if h : q.1 ∈ Icc (0 : ℝ) 1 ∧ q.2 ∈ Ioo (0 : ℝ) 1 then (M (⟨q.1, h.1⟩, ⟨q.2, h.2⟩)).1
+    if h : q.1 ∈ Icc (0 : ℝ) 1 ∧ q.2 ∈ Ioo (0 : ℝ) 1 then (M (⟨q.1, h.1⟩, ⟨q.2, h.2⟩)).val
     else 0
   have e :
     ∀ q (h : q.1 ∈ Icc (0 : ℝ) 1 ∧ q.2 ∈ Ioo (0 : ℝ) 1),
-      L q = (M (⟨q.1, h.1⟩, ⟨q.2, h.2⟩)).1 :=
+      L q = (M (⟨q.1, h.1⟩, ⟨q.2, h.2⟩)).val :=
     fun q h => dite_eq_left h
   refine ⟨L, ?_, fun q hq => ?_, fun x hx => ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
     have :
       Continuous fun q : (Icc (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1 : Set (ℝ × ℝ)) =>
-        (M (⟨q.1.1, q.2.1⟩, ⟨q.1.2, q.2.2⟩)).1 :=
+        (M (⟨q.val.1, q.property.1⟩, ⟨q.val.2, q.property.2⟩)).val :=
       by fun_prop
     convert this with q
-    exact e _ q.2
+    exact e _ q.property
   · rw [e q hq]; exact congrArg Subtype.val (congrFun M1 (⟨q.1, hq.1⟩, ⟨q.2, hq.2⟩))
   · rw [e (0, x) ⟨i0, hx⟩]; exact congrArg Subtype.val (M2 ⟨x, hx⟩)
 
@@ -2320,15 +2324,15 @@ theorem lift_hom_model (l : ℕ) (x x₀ : C(I, Sph))
       (m1.comp (by fun_prop) fun t ht => ⟨i0, ht⟩)
       (x.continuous.comp continuous_projIcc).continuousOn Ioo_subset_Icc_self cl_seg ht
   let J : C(I × I, Sph) :=
-    ⟨fun q => M (q.1, q.2), m1.comp_continuous (by fun_prop) fun q => ⟨q.1.2, q.2.2⟩⟩
+    ⟨fun q => M (q.1, q.2), m1.comp_continuous (by fun_prop) fun q => ⟨q.1.property, q.2.property⟩⟩
   have hJ : ∀ s t : I, fS a (J (s, t)) = K (s, t) := fun s t =>
     by
-    have := m3 ((s : ℝ), (t : ℝ)) ⟨s.2, t.2⟩
+    have := m3 ((s : ℝ), (t : ℝ)) ⟨s.property, t.property⟩
     simp only [k, prI] at this; exact this
   refine
     ⟨J.curry 1, AmpFinal.hom_iff.2 ⟨J, fun t => ?_, fun t => rfl, fun s => ?_⟩,
       ContinuousMap.ext fun t => ?_⟩
-  · exact (m0 t t.2).trans (by rw [prI])
+  · exact (m0 t t.property).trans (by rw [prI])
   · have hf :
       ∀ t,
         J (s, t) ∈ (sys hS hBJ a p φ H).Fl (l + 1) ↔ K (s, t) ∈ (sys hS hBJ a p φ H).Fl l :=
@@ -2485,7 +2489,7 @@ lemma disks1 : ∃ g, Disks (D1 a p) g :=
       Set.disjoint_left.2 fun x hx => by
         rintro ⟨y, hy, rfl⟩
         obtain rfl := key i j _ hx y hy (Prim.f_neg _ _)
-        exact neg_disj hS hBJ H j.2 hy hx
+        exact neg_disj hS hBJ H j.property hy hx
     rintro (i | i) (j | j) hij
     · exact hC.disj _ _ fun h => hij (h ▸ rfl)
     · exact k2 i j
@@ -5474,30 +5478,31 @@ lemma lift_par {A Y : Set ℂ} (hG : IsCoveringMapOn G Y) {H : ℝ × ℂ → �
   classical
   have cov : IsCoveringMap (Y.restrictPreimage G) := hG.isCoveringMap_restrictPreimage
   let h : C(I × A, Y) :=
-    ⟨fun q => ⟨H (q.1.1, q.2.1), ha _ q.1.2 _ q.2.2⟩,
-      Continuous.subtype_mk (hH.comp_continuous (by fun_prop) fun q => ⟨q.1.2, q.2.2⟩) _⟩
-  have hlY : ∀ x : A, x.1 ∈ G ⁻¹' Y := fun x => by
-    rw [mem_preimage, h0 _ x.2]
-    exact ha _ i0 _ x.2
+    ⟨fun q => ⟨H (q.1.val, q.2.val), ha _ q.1.property _ q.2.property⟩,
+      Continuous.subtype_mk (hH.comp_continuous (by fun_prop) fun q => ⟨q.1.property,
+          q.2.property⟩) _⟩
+  have hlY : ∀ x : A, x.val ∈ G ⁻¹' Y := fun x => by
+    rw [mem_preimage, h0 _ x.property]
+    exact ha _ i0 _ x.property
   let l : C(A, G ⁻¹' Y) :=
-    ⟨fun x => ⟨x.1, hlY x⟩, Continuous.subtype_mk continuous_subtype_val hlY⟩
+    ⟨fun x => ⟨x.val, hlY x⟩, Continuous.subtype_mk continuous_subtypeVal hlY⟩
   have H0 : ∀ a, h (0, a) = Y.restrictPreimage G (l a) := fun a =>
-    Subtype.ext (h0 a.1 a.2).symm
+    Subtype.ext (h0 a.val a.property).symm
   set M := cov.liftHomotopy h l H0
   have M1 := cov.liftHomotopy_lifts h l H0
   have M2 := cov.liftHomotopy_zero h l H0
   let L : ℝ × ℂ → ℂ := fun q =>
-    if h : q.1 ∈ Icc (0 : ℝ) 1 ∧ q.2 ∈ A then (M (⟨q.1, h.1⟩, ⟨q.2, h.2⟩)).1 else 0
-  have e : ∀ q (h : q.1 ∈ Icc (0 : ℝ) 1 ∧ q.2 ∈ A), L q = (M (⟨q.1, h.1⟩, ⟨q.2, h.2⟩)).1 :=
+    if h : q.1 ∈ Icc (0 : ℝ) 1 ∧ q.2 ∈ A then (M (⟨q.1, h.1⟩, ⟨q.2, h.2⟩)).val else 0
+  have e : ∀ q (h : q.1 ∈ Icc (0 : ℝ) 1 ∧ q.2 ∈ A), L q = (M (⟨q.1, h.1⟩, ⟨q.2, h.2⟩)).val :=
     fun q h => dite_eq_left h
   refine ⟨L, ?_, fun s hs x hx => ?_, fun x hx => ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
     have :
       Continuous fun q : (Icc (0 : ℝ) 1 ×ˢ A : Set (ℝ × ℂ)) =>
-        (M (⟨q.1.1, q.2.1⟩, ⟨q.1.2, q.2.2⟩)).1 :=
+        (M (⟨q.val.1, q.property.1⟩, ⟨q.val.2, q.property.2⟩)).val :=
       by fun_prop
     convert this with q
-    exact e _ q.2
+    exact e _ q.property
   · rw [e (s, x) ⟨hs, hx⟩]; exact congrArg Subtype.val (congrFun M1 (⟨s, hs⟩, ⟨x, hx⟩))
   · rw [e (0, x) ⟨i0, hx⟩]; exact congrArg Subtype.val (M2 ⟨x, hx⟩)
 
@@ -5668,14 +5673,14 @@ theorem Collar.lift (hG : IsCoveringMapOn G (interior F)ᶜ) (hc : Continuous G)
         ⟨G ⁻¹' interior F, preimage_mono interior_subset, isOpen_interior.preimage hc, h⟩)
   have mN : ∀ {x}, x ∈ G ⁻¹' N \ interior (G ⁻¹' F) → x ∈ As G F N := fun hx =>
     ⟨hx.1, hi hx.2⟩
-  have r1 : ContinuousOn (fun q : Cs G F N r × ℝ => E (q.1.1, q.2)) (univ ×ˢ Icc 0 1) :=
+  have r1 : ContinuousOn (fun q : Cs G F N r × ℝ => E (q.1.val, q.2)) (univ ×ˢ Icc 0 1) :=
     b1.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
-      fun q hq => ⟨q.1.2, hq.2⟩
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).continuousOn
+      fun q hq => ⟨q.1.property, hq.2⟩
   have r2 : ContinuousOn (fun x => r (G x)) (G ⁻¹' N \ interior (G ⁻¹' F)) :=
     X.r_cont.comp hc.continuousOn fun x hx => mN hx
   suffices h :
-    Collar (G ⁻¹' F) (G ⁻¹' N) (fun q : Cs G F N r × ℝ => E (q.1.1, q.2)) θ'
+    Collar (G ⁻¹' F) (G ⁻¹' N) (fun q : Cs G F N r × ℝ => E (q.1.val, q.2)) θ'
       (fun x => r (G x))
     from ⟨_, _, _, _, _, h⟩
   refine
@@ -5685,9 +5690,9 @@ theorem Collar.lift (hG : IsCoveringMapOn G (interior F)ᶜ) (hc : Continuous G)
       r_pos := fun x hx => X.r_pos (G x) hx, right := fun x hx => ?_,
       left := fun c ρ hρ => ?_, front := fun x hx => X.front ⟨hx.1, hi hx.2⟩,
       nhd := fun δ hδ => ?_ }
-  · rw [mem_preimage, b2 c.1 c.2 0 i0]; exact X.e_zero _
-  · have := X.e_pos (θ (G c.1)) ρ hρ
-    rw [← b2 c.1 c.2 ρ (Ioc_subset_Icc_self hρ)] at this; exact this
+  · rw [mem_preimage, b2 c.val c.property 0 i0]; exact X.e_zero _
+  · have := X.e_pos (θ (G c.val)) ρ hρ
+    rw [← b2 c.val c.property ρ (Ioc_subset_Icc_self hρ)] at this; exact this
   · obtain ⟨W, w1, w2, w3⟩ : ∃ W, IsOpen W ∧ F ⊆ W ∧ G ⁻¹' W ⊆ O :=
       ⟨(G '' Oᶜ)ᶜ, (hcl _ hO.isClosed_compl).isOpen_compl, fun w hw => by
         rintro ⟨z, hz, rfl⟩; exact hz (hF hw), fun z hz => by
@@ -5697,25 +5702,26 @@ theorem Collar.lift (hG : IsCoveringMapOn G (interior F)ᶜ) (hc : Continuous G)
     exact
       ⟨δ, d1, fun c ρ hρ hd =>
         w3
-          (by rw [mem_preimage, b2 c.1 c.2 ρ (Ioc_subset_Icc_self hρ)]; exact d2 _ ρ hρ hd)⟩
+          (by rw [mem_preimage,
+                b2 c.val c.property ρ (Ioc_subset_Icc_self hρ)]; exact d2 _ ρ hρ hd)⟩
   · rw [continuousOn_iff_continuous_domRestrict]
     have h1 :
       Continuous fun x : (G ⁻¹' N \ interior (G ⁻¹' F) : Set ℂ) =>
-        (⟨o x.1, o2 (mN x.2)⟩ : Cs G F N r) :=
-      Continuous.subtype_mk (o1.comp_continuous continuous_subtype_val fun x => mN x.2) _
-    exact h1.congr fun x => (ht _ (mN x.2)).symm
+        (⟨o x.val, o2 (mN x.property)⟩ : Cs G F N r) :=
+      Continuous.subtype_mk (o1.comp_continuous continuous_subtypeVal fun x => mN x.property) _
+    exact h1.congr fun x => (ht _ (mN x.property)).symm
   · rw [ht x (mN hx)]; exact b3 x (mN hx)
-  · have hg := b2 c.1 c.2 ρ hρ
-    have hl := X.left (θ (G c.1)) ρ hρ
+  · have hg := b2 c.val c.property ρ hρ
+    have hl := X.left (θ (G c.val)) ρ hρ
     refine ⟨?_, by rw [hg]; exact hl.2⟩
-    have hx' : E (c.1, ρ) ∈ As G F N :=
+    have hx' : E (c.val, ρ) ∈ As G F N :=
       by
       rw [As, mem_preimage, hg]
       refine ⟨?_, X.e_int hρ⟩
       rcases hρ.1.eq_or_lt with h | h
       · rw [← h]; exact X.front ⟨X.e_zero _, X.e_int i0⟩
       · exact (X.e_pos _ ρ ⟨h, hρ.2⟩).1
-    rw [ht _ hx']; exact Subtype.ext (b4 c.1 c.2 ρ hρ)
+    rw [ht _ hx']; exact Subtype.ext (b4 c.val c.property ρ hρ)
   · obtain ⟨O, o1, o2, o3⟩ := X.nhd δ hδ
     exact ⟨G ⁻¹' O, o1.preimage hc, preimage_mono o2, fun x hx => o3 _ hx⟩
 
@@ -5836,10 +5842,10 @@ theorem not_trivial {h k : ℂ → ℂ} {𝒦 U : Set ℂ} {t : ℕ} (X : Ident 
   have pi : ∀ u ∈ Ioo (0 : ℝ) 1, pr u ≠ 0 ∧ pr u ≠ 1 := fun u hu => by
     have : (pr u : ℝ) = u := by simp only [pr]; rw [projIcc_of_mem _ (Ioo_subset_Icc_self hu)]
     exact ⟨fun h => hu.1.ne' (by rw [← this, h]; rfl), fun h => hu.2.ne (by rw [← this, h]; rfl)⟩
-  have ns : ∀ s : I, s * s₀ ≠ 1 := fun s h => b2 (le_antisymm s₀.2.2 (by
+  have ns : ∀ s : I, s * s₀ ≠ 1 := fun s h => b2 (le_antisymm s₀.property.2 (by
     have h3 : (s : ℝ) * s₀ = 1 := congrArg Subtype.val h
     change (1 : ℝ) ≤ s₀
-    nlinarith [s.2.2, s₀.2.1, s.2.1]))
+    nlinarith [s.property.2, s₀.property.1, s.property.1]))
   have Jn : ∀ s, ∀ u ∈ Ioo (0 : ℝ) 1, J (s, u) ∉ M.Fl t := fun s u hu => (h1 _ (ns _)).2.2 _ (pi u
       hu).1 (pi u hu).2
   have Ji : ∀ s, ∀ u ∈ Ioo (0 : ℝ) 1, J (s, u) ≠ OnePoint.infty := fun s u hu h => Jn s u hu (h ▸

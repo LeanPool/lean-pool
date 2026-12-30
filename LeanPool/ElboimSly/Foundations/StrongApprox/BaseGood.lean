@@ -39,7 +39,7 @@ theorem Sfun_eq_Sdef {d N : ℕ} (a : SA d N) (v : Dir d) (J : Fin N) :
     Sfun a v ((J : ℕ) + 1) = Sdef (a v) J := by
   unfold Sfun Sdef
   refine Finset.sum_bij (fun m hm => (⟨m, by
-      have := Finset.mem_range.1 hm; have := J.2; omega⟩ : Fin N)) ?_ ?_ ?_ ?_
+      have := Finset.mem_range.1 hm; have := J.isLt; omega⟩ : Fin N)) ?_ ?_ ?_ ?_
   · intro m hm
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.le_def]
     have := Finset.mem_range.1 hm; omega
@@ -50,7 +50,7 @@ theorem Sfun_eq_Sdef {d N : ℕ} (a : SA d N) (v : Dir d) (J : Fin N) :
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.le_def] at hp
     exact Finset.mem_range.2 (by omega)
   · intro m hm
-    have : (m : ℕ) < N := by have := Finset.mem_range.1 hm; have := J.2; omega
+    have : (m : ℕ) < N := by have := Finset.mem_range.1 hm; have := J.isLt; omega
     simp [this]
 
 theorem Sfun_eq_Sdef' {d N : ℕ} (a : SA d N) (v : Dir d) {j : ℕ} (h1 : 1 ≤ j) (h2 : j ≤ N) :
@@ -84,10 +84,10 @@ theorem good_bound (ν : Measure (Dir d × ℝ)) (Xs : ℕ → Fin d → ℝ) (B
   have hjN : j ≤ N := max_le hN (Nat.ceil_le.2 ht)
   have htj : (t : ℝ) ≤ j := le_trans (Nat.le_ceil _) (by exact_mod_cast le_max_right _ _)
   have hjt : (j : ℝ) - t ≤ 1 := by
-    have h1 : (⌈(t : ℝ)⌉₊ : ℝ) < t + 1 := Nat.ceil_lt_add_one t.2
+    have h1 : (⌈(t : ℝ)⌉₊ : ℝ) < t + 1 := Nat.ceil_lt_add_one t.val_nonneg
     have h2 : (j : ℝ) = max 1 (⌈(t : ℝ)⌉₊ : ℝ) := by rw [hj]; push_cast; rfl
     rw [h2]
-    have : (0 : ℝ) ≤ t := t.2
+    have : (0 : ℝ) ≤ t := t.val_nonneg
     rcases max_cases (1 : ℝ) (⌈(t : ℝ)⌉₊ : ℝ) with ⟨h3, _⟩ | ⟨h3, _⟩ <;> rw [h3] <;> linarith
   have hsplit : Xr d ν t - √2 • Bf t = (Xr d ν t - Xr d ν j) +
       ((Xr d ν j - √2 • Bf (j : ℝ≥0)) + (√2 • Bf (j : ℝ≥0) - √2 • Bf t)) := by abel
@@ -96,7 +96,7 @@ theorem good_bound (ν : Measure (Dir d × ℝ)) (Xs : ℕ → Fin d → ℝ) (B
     rw [norm_sub_rev]
     refine lt_of_le_of_lt (norm_le_sum_abs _) ?_
     have hjN' : (j : ℝ) ≤ N := by exact_mod_cast hjN
-    exact hA2 t j t.2 htj hjN' hjt
+    exact hA2 t j t.val_nonneg htj hjN' hjt
   have h2 : ‖Xr d ν j - √2 • Bf (j : ℝ≥0)‖ < 2 * a := by
     refine (pi_norm_lt_iff (by linarith)).2 fun i => ?_
     rw [Real.norm_eq_abs]

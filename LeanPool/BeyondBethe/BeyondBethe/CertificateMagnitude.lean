@@ -318,7 +318,7 @@ theorem certificateLog_abs_le_of_feasibleApproximateKKT
           (Real.exp 1) ^ n :=
         pow_le_pow_left₀ (preSmoothingBase_pos _).le
           preSmoothingBase_explicit_le_exp_one n
-      _ = Real.exp (n : ℝ) := by rw [← Real.exp_nat_mul]; norm_num
+      _ = Real.exp (n : ℝ) := by rw [← Real.exp_natCast_mul]; norm_num
   have hPExp : P ≤ Real.exp ((n : ℝ) + qlog) := by
     calc
       P ≤ (preSmoothingBase (explicitCertifiedEpsilon : ℝ)) ^ n * qvalue := by
@@ -423,7 +423,7 @@ theorem explicitOptimizerCertificateLog_abs_le
           (Real.exp 1) ^ n :=
         pow_le_pow_left₀ (preSmoothingBase_pos _).le
           preSmoothingBase_explicit_le_exp_one n
-      _ = Real.exp (n : ℝ) := by rw [← Real.exp_nat_mul]; norm_num
+      _ = Real.exp (n : ℝ) := by rw [← Real.exp_natCast_mul]; norm_num
   have hPExp : P ≤ Real.exp ((n : ℝ) + qlog) := by
     calc
       P ≤ (preSmoothingBase (explicitCertifiedEpsilon : ℝ)) ^ n * qvalue := by

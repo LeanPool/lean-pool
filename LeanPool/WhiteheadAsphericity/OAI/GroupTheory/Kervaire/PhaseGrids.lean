@@ -91,7 +91,7 @@ theorem sum_fract_grid (d : ℕ) (hd : 0 < d) (x : ℝ) (hx : 0 ≤ x ∧ x < 1)
 @[simp] theorem scalarRotation_nat_mul (x : ℝ) (d : ℕ) :
     scalarRotation ((d : ℝ)*x) = scalarRotation x ^ d := by
   unfold scalarRotation
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring
@@ -130,7 +130,7 @@ theorem sum_vectorPhase_grid (U : Operator H) (hU : U ∈ unitary (Operator H))
       (vectorMeasure U ξ) := by
     apply Integrable.mono' (integrable_const (1 : ℝ))
       (measurable_phase.comp ((continuous_const.mul
-        continuous_subtype_val).measurable)).aestronglyMeasurable
+        continuous_subtypeVal).measurable)).aestronglyMeasurable
     filter_upwards [] with z
     change |phase _| ≤ 1
     rw [abs_of_nonneg (phase_nonneg _)]
@@ -138,7 +138,7 @@ theorem sum_vectorPhase_grid (U : Operator H) (hU : U ∈ unitary (Operator H))
   rw [← integral_finsetSum _ (fun j _ => hi j)]
   have hp : Integrable (fun z : spectrum ℂ U => phase ((z : ℂ)^d)) (vectorMeasure U ξ) := by
     apply Integrable.mono' (integrable_const (1 : ℝ))
-      (measurable_phase.comp (continuous_subtype_val.pow d).measurable).aestronglyMeasurable
+      (measurable_phase.comp (continuous_subtypeVal.pow d).measurable).aestronglyMeasurable
     filter_upwards [] with z
     change |phase _| ≤ 1
     rw [abs_of_nonneg (phase_nonneg _)]

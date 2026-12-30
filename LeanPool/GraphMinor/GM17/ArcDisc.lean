@@ -100,7 +100,7 @@ theorem arc_disc_data {F Δ : Set S} {n₁ n₂ : S} (hS : IsSurface S) (hF : Is
   obtain ⟨I', hI', hu', hi'⟩ := oarc_split ((cuff_statement.{0} S hS).2.2 _ hΘ) hI hIΘ
   have hsubΔ : discBd Δ ⊆ Δ := by
     rintro _ ⟨z, -, rfl⟩
-    exact z.2
+    exact z.property
   have hIΔ : I ⊆ Δ := fun z hz => hsubΔ (hu ▸ .inr hz)
   have hint : ∀ x ∈ Δ, x ∉ discBd Δ → Δ ∈ 𝓝 x := fun x hx hn =>
     Filter.mem_of_superset ((hΔ.isOpen_discInt hman).mem_nhds ⟨hx, hn⟩) sdiff_subset

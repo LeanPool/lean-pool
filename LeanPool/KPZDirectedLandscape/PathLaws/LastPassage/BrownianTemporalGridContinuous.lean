@@ -106,8 +106,8 @@ theorem continuous_temporalGridLinear {Z : Type*} [TopologicalSpace Z]
     obtain ⟨i, hi⟩ := temporalGrid_cell_cover N p.2 p.2.property.1 p.2.property.2
     exact Set.mem_iUnion.mpr ⟨i, hi⟩
   · intro i
-    exact (isClosed_le continuous_const (continuous_subtype_val.comp continuous_snd)).inter
-      (isClosed_le (continuous_subtype_val.comp continuous_snd) continuous_const)
+    exact (isClosed_le continuous_const (continuous_subtypeVal.comp continuous_snd)).inter
+      (isClosed_le (continuous_subtypeVal.comp continuous_snd) continuous_const)
   · intro i
     -- On each cell the global function equals its explicit continuous formula.
     have hc : Continuous (fun p : Z × TemporalGridInterval N =>

@@ -471,7 +471,8 @@ private theorem difference_flux_L1_bound {μ : Measure X} (F : ℕ → X → X)
   let L := (⨆ j, eLpNorm (fun x => len (F j x)) 1 μ).toReal
   refine ⟨L, ENNReal.toReal_nonneg, fun j => ?_⟩
   have hj := le_iSup (fun i => eLpNorm (fun x => len (F i x)) 1 μ) j
-  have hm : MemLp (fun x => len (F j x)) 1 μ := hj.trans_lt hF
+  have hm : MemLp (fun x => len (F j x)) 1 μ :=
+    (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 (hj.trans_lt hF)
   have h := ENNReal.toReal_mono hF.ne hj
   rw [eLpNorm_one_eq_lintegral_eNorm hm.aestronglyMeasurable,
     ← integral_norm_eq_lintegral_eNorm hm.aestronglyMeasurable] at h

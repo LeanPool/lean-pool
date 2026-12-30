@@ -349,7 +349,7 @@ theorem PolytopeSet.finsum_Icc_neg_one_pow_rank {X : Set E} (hX : PolytopeSet X)
     have h1 : (Ψ G').rank + F.rank = G.rank := hΨ G'
     have h2 := Face.rank_strictMono hX hFG
     obtain ⟨y, hy⟩ : ((Ψ G' : Face Y) : Set E).Nonempty := by
-      refine nonempty_iff_ne_empty.2 fun h0 ↦ ?_
+      refine ne_empty_iff_nonempty.1 fun h0 ↦ ?_
       have := (Face.rank_eq_zero_iff _).2 h0
       omega
     exact ⟨y, (Ψ G').isFaceOf.isExtreme.subset hy⟩

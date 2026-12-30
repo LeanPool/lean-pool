@@ -52,7 +52,7 @@ theorem exists_periods : ∃ l : Music →ₗ[ℂ] Symb ℂ, ∀ f : Music, Cusp
     toFun f := {
       toFun k := Tone.bars ((f:Music) k)
       equivariance g k := by
-        rw [Sect.equiv, Tone.Cusp.bars_move (f.2 k)]
+        rw [Sect.equiv, Tone.Cusp.bars_move (f.property k)]
       smooth := (f:Music).smooth.mono fun _ h k => congrArg Tone.bars (h k)
     }
     map_add' f g := Sect.ext fun _ => map_add Tone.bars _ _

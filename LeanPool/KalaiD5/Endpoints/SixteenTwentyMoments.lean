@@ -229,7 +229,7 @@ private theorem exists_endpoint
     intro π
     induction π using Quotient.inductionOn with
     | h G =>
-      obtain ⟨h0, -, -, hg⟩ := facet_bounds hX hfull hc h5 h16 h64 hA hpyr G.2
+      obtain ⟨h0, -, -, hg⟩ := facet_bounds hX hfull hc h5 h16 h64 hA hpyr G.property
       exact ⟨h0, hg⟩
   rw [finsum_eq_sum_of_fintype] at hB hS hGX
   have hsum : ∑ π : AntipodalPairs X 5, (2 * pairLift facetSurplus facetSurplus_neg π -
@@ -355,7 +355,7 @@ private theorem charge_le_facetSurplus {F : Face X} (hF : F.rank = 5)
         (extremePoints ℝ (S : Set E)).ncard) ≤ 0 := by
     refine Finset.sum_nonpos fun S _ ↦ ?_
     have : Nat.card {K : Face (S : Set E) // K.rank = 3} ≤ (extremePoints ℝ (S : Set E)).ncard :=
-      hθ (F.ofFace S.1) S.2 S.1.isFaceOf.isExtreme.subset
+      hθ (F.ofFace S.val) S.property S.val.isFaceOf.isExtreme.subset
     omega
   obtain ⟨-, -, h3, -⟩ := facet_bounds hX hfull hc h5 h16 h64 hA hpyr hF
   exact h3 (by linarith)
@@ -394,7 +394,7 @@ theorem CentralAt.charge_eq_facetSurplus_of_sixteen_twenty [FiniteDimensional �
       0 ≤ pairLift facetSurplus facetSurplus_neg π - pairCharge π := by
     intro π
     induction π using Quotient.inductionOn with
-    | h G => exact sub_nonneg.2 (hue G.1 G.2)
+    | h G => exact sub_nonneg.2 (hue G.val G.property)
   have hU' : chargeSum X = ∑ π : AntipodalPairs X 5, pairCharge π := by
     rw [chargeSum, finsum_eq_sum_of_fintype]
   rw [finsum_eq_sum_of_fintype] at hS

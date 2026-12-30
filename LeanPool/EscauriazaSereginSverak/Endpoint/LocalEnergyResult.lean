@@ -291,8 +291,7 @@ theorem localEnergyIdentity_of_essLocalData
       (volume.restrict (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
     (hp : AEStronglyMeasurable p
       (volume.restrict (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
-    (hL2 : essSup
-      (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1, ‖u (x, t)‖ₑ ^ (2 : ℝ))
+    (hL2 : essSup (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1, ‖u (x, t)‖ₑ ^ (2 : ℝ))
       (volume.restrict (Ioo (-1) 0)) < ⊤)
     (henergy : (∫⁻ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
       ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤)
@@ -302,34 +301,25 @@ theorem localEnergyIdentity_of_essLocalData
       ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
       (volume.restrict (Ioo (-1) 0)) < ⊤)
     (hgrad : ∀ᵐ t ∂(volume.restrict (Ioo (-1) 0)), ∀ i : Fin 3,
-      HasWeakGradientOn (vec3Ball (0 : Vec3) 1)
-        (fun x => u (x, t) i) (fun x => Du (x, t) i))
-    (hS2 : ∀ ψ : ParabolicPoint → ℝ,
-      ψ ∈ spaceTimeTestFunction (V := ℝ)
+      HasWeakGradientOn (vec3Ball (0 : Vec3) 1) (fun x => u (x, t) i) (fun x => Du (x, t) i))
+    (hS2 : ∀ ψ : ParabolicPoint → ℝ, ψ ∈ spaceTimeTestFunction (V := ℝ)
         (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
         ∑ i : Fin 3, u z i * spatialPartial ψ i z = 0)
-    (hS3 : ∀ φ : ParabolicPoint → Vec3,
-      φ ∈ spaceTimeTestFunction (V := Vec3)
+    (hS3 : ∀ φ : ParabolicPoint → Vec3, φ ∈ spaceTimeTestFunction (V := Vec3)
         (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
-        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
-          - ∑ i : Fin 3, ∑ j : Fin 3,
+        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z) - ∑ i : Fin 3, ∑ j : Fin 3,
               u z i * u z j * spatialPartial (fun y => φ y i) j z
-          + ∑ i : Fin 3, ∑ j : Fin 3,
-              Du z i j * spatialPartial (fun y => φ y i) j z
+          + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
           - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
           - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i) = 0)
     {ψ : Vec3 × ℝ → ℝ}
-    (hψ : ψ ∈ spaceTimeTestFunction (V := ℝ)
-      (vec3Ball (0 : Vec3) r) (Ioo (-1) 0)) :
-    2 * ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) r) (Ioo (-1) 0),
-        spatialGradientSq u Du z * ψ z =
-      ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) r) (Ioo (-1) 0),
-        (vec3EuclideanNorm (u z)) ^ 2 *
+    (hψ : ψ ∈ spaceTimeTestFunction (V := ℝ) (vec3Ball (0 : Vec3) r) (Ioo (-1) 0)) :
+    2 * ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) r) (Ioo (-1) 0), spatialGradientSq u Du z * ψ z =
+      ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) r) (Ioo (-1) 0), (vec3EuclideanNorm (u z)) ^ 2 *
             (timePartial ψ z + ∑ i, spatialSecondPartial ψ i i z) +
-          ((vec3EuclideanNorm (u z)) ^ 2 + 2 * p z) *
-            ∑ i, u z i * spatialPartial ψ i z := by
+          ((vec3EuclideanNorm (u z)) ^ 2 + 2 * p z) * ∑ i, u z i * spatialPartial ψ i z := by
   let Ωr : Set Vec3 := vec3Ball (0 : Vec3) r
   let I : Set ℝ := Ioo (-1) 0
   let Q : Set (Vec3 × ℝ) := Ωr ×ˢ I
@@ -337,51 +327,41 @@ theorem localEnergyIdentity_of_essLocalData
   let Kp : Set ParabolicPoint := tsupport (show ParabolicPoint → ℝ from ψ)
   let U : Set (Vec3 × ℝ) := localEnergyUnitProductCylinder
   let u0 : Vec3 × ℝ → Vec3 := fun z i => localEnergyVelocityZeroExtension u i z
-  let g0 : Vec3 × ℝ → Fin 3 → Fin 3 → ℝ :=
-    fun z i j => localEnergyGradientZeroExtension Du i j z
+  let g0 : Vec3 × ℝ → Fin 3 → Fin 3 → ℝ := fun z i j => localEnergyGradientZeroExtension Du i j z
   let p0 : Vec3 × ℝ → ℝ := localEnergyPressureZeroExtension p
   let ψP : ParabolicPoint → ℝ := show ParabolicPoint → ℝ from ψ
-  let F : Vec3 × ℝ → ℝ :=
-    localEnergyLimitExpandedBaseIntegrand u0 (fun _ _ _ => 0) g0 p0 ψP
+  let F : Vec3 × ℝ → ℝ := localEnergyLimitExpandedBaseIntegrand u0 (fun _ _ _ => 0) g0 p0 ψP
   let Hprod : Vec3 × ℝ → ℝ := localEnergyIdentityDensityProduct u Du p ψ
-  let Hpara : ParabolicPoint → ℝ :=
-    fun z => Hprod (parabolicHomeomorph z)
+  let Hpara : ParabolicPoint → ℝ := fun z => Hprod (parabolicHomeomorph z)
   have hQsub : Q ⊆ U := by
     simpa [Q, U, Ωr] using localEnergySmallCylinderSubsetUnit hr1
   have hψU : tsupport ψ ⊆ U := by
     intro z hz
     exact hQsub (hψ.2.2 hz)
   have hdata := suitableData_of_essLocalData hr1 hu hDu hp hL2 henergy hpLp hgrad
-  have hS3base : ∀ φ : ParabolicPoint → Vec3,
-      φ ∈ spaceTimeTestFunction (V := Vec3)
+  have hS3base : ∀ φ : ParabolicPoint → Vec3, φ ∈ spaceTimeTestFunction (V := Vec3)
         (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
-        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
-          - ∑ i : Fin 3, ∑ j : Fin 3,
+        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z) - ∑ i : Fin 3, ∑ j : Fin 3,
               u z i * u z j * spatialPartial (fun y => φ y i) j z
-          + ∑ i : Fin 3, ∑ j : Fin 3,
-              Du z i j * spatialPartial (fun y => φ y i) j z
+          + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
           - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z) = 0 := by
     intro φ hφ
     simpa using hS3 φ hφ
   have hglobal := localEnergy_mollifiedBase_integral_limit_zero
     hu hDu henergy hpLp hL3 hgrad hS2 hS3base hψ.1 hψ.2.1 hψU
-  have hpoint := localEnergyExpandedBaseEqualsIndicator
-    (u := u) (Du := Du) (p := p) hr1 hψ
+  have hpoint := localEnergyExpandedBaseEqualsIndicator (u := u) (Du := Du) (p := p) hr1 hψ
   have hKmeas : MeasurableSet K := isClosed_tsupport ψ |>.measurableSet
   have hFset : ∫ z, F z ∂(volume : Measure (Vec3 × ℝ)) =
       ∫ z in K, Hprod z ∂(volume : Measure (Vec3 × ℝ)) := by
     calc
-      _ = ∫ z, K.indicator Hprod z
-          ∂(volume : Measure (Vec3 × ℝ)) :=
+      _ = ∫ z, K.indicator Hprod z ∂(volume : Measure (Vec3 × ℝ)) :=
             integral_congr_ae (Filter.Eventually.of_forall hpoint)
       _ = _ := integral_indicator hKmeas
   have hKintD : IntegrableOn
       (fun z : ParabolicPoint => spatialGradientSq u Du z * ψP z) Kp volume := by
-    simpa [Kp, ψP] using
-      dissipation_integrand_integrableOn_of_data hdata hψ
-  have hKintR : IntegrableOn
-      (fun z : ParabolicPoint =>
+    simpa [Kp, ψP] using dissipation_integrand_integrableOn_of_data hdata hψ
+  have hKintR : IntegrableOn (fun z : ParabolicPoint =>
         (vec3EuclideanNorm (u z)) ^ 2 *
             (timePartial ψP z + ∑ i, spatialSecondPartial ψP i i z) +
           ((vec3EuclideanNorm (u z)) ^ 2 + 2 * p z) *

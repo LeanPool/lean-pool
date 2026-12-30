@@ -262,26 +262,26 @@ theorem continuous_laplaceUpperBarrier (hCbdd : Bornology.IsBounded C)
     Continuous (laplaceUpperBarrier C R A g) := by
   have hPc := isCompact_exteriorSphereParams hCbdd (n := n) R
   have : CompactSpace (exteriorSphereParams C R) := isCompact_iff_compactSpace.mp hPc
-  have h1 : Continuous fun q : Point n × exteriorSphereParams C R => g q.2.1.1 :=
-    hgc.comp_continuous (continuous_fst.comp (continuous_subtype_val.comp continuous_snd))
-      fun q => frontier_subset_closure q.2.2.1
+  have h1 : Continuous fun q : Point n × exteriorSphereParams C R => g q.2.val.1 :=
+    hgc.comp_continuous (continuous_fst.comp (continuous_subtypeVal.comp continuous_snd))
+      fun q => frontier_subset_closure q.2.property.1
   have h2 : Continuous fun q : Point n × exteriorSphereParams C R =>
-      laplaceBarrierProfile (laplaceBarrierRate n R) R q.2.1 q.1 :=
+      laplaceBarrierProfile (laplaceBarrierRate n R) R q.2.val q.1 :=
     Continuous.laplaceBarrierProfile _ R
-      (f := fun q : Point n × exteriorSphereParams C R => q.2.1) (h := fun q => q.1)
-      (continuous_subtype_val.comp continuous_snd) continuous_fst
+      (f := fun q : Point n × exteriorSphereParams C R => q.2.val) (h := fun q => q.1)
+      (continuous_subtypeVal.comp continuous_snd) continuous_fst
   have hf : Continuous fun q : Point n × exteriorSphereParams C R =>
-      laplaceBarrierBranch R A g q.2.1 q.1 :=
+      laplaceBarrierBranch R A g q.2.val q.1 :=
     h1.add (continuous_const.mul h2)
   have h := isCompact_univ.continuous_sInf
-    (f := fun x (q : exteriorSphereParams C R) => laplaceBarrierBranch R A g q.1 x) hf
+    (f := fun x (q : exteriorSphereParams C R) => laplaceBarrierBranch R A g q.val x) hf
   have himg : ∀ x : Point n,
       (fun p => laplaceBarrierBranch R A g p x) '' exteriorSphereParams C R =
-        (fun q : exteriorSphereParams C R => laplaceBarrierBranch R A g q.1 x) '' Set.univ := by
+        (fun q : exteriorSphereParams C R => laplaceBarrierBranch R A g q.val x) '' Set.univ := by
     intro x
     rw [Set.image_univ, Set.image_eq_range]
   have hfun : laplaceUpperBarrier C R A g = fun x => sInf
-      ((fun q : exteriorSphereParams C R => laplaceBarrierBranch R A g q.1 x) '' Set.univ) := by
+      ((fun q : exteriorSphereParams C R => laplaceBarrierBranch R A g q.val x) '' Set.univ) := by
     funext x
     rw [← himg]
     rfl

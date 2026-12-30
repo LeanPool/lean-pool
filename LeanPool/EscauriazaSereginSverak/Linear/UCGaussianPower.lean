@@ -37,7 +37,7 @@ theorem uc_exp_neg_div_le_pow
       x ^ n ≤ (Real.exp x) ^ n :=
         pow_le_pow_left₀ hx.le hbase _
       _ = Real.exp (b / t) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         dsimp [x]
         field_simp

@@ -27,7 +27,7 @@ variable {E : Type*} [Field E] [CMType E] {n} [Fintype n]
 /-- For a compact set B of adeles there is an integer c such that, for every integer e < c, an
 element a of E that lies in B after multiplication by 2^{−e} at the infinite places is zero. -/
 lemma exists_eq_zero_of_zpow_mul_mem {B} (hB : IsCompact B) : ∃ c : ℤ, ∀ e < c,
-    ∀ {a : E}, (twoAtInfinity E ^ (-e)).1 * a ∈ B → a = 0 :=
+    ∀ {a : E}, (twoAtInfinity E ^ (-e)).val * a ∈ B → a = 0 :=
   have F := isCovolOneLattice_ratAdeles.finite_preimage (isCompact_closedBall_prod_integral.mul hB)
   ((F.div F).preimage_embedding Nat.castEmbedding).exists_notMem.imp' (-↑·) fun N h e k a l ↦ by
     refine by_contra (h ⟨_, ⟨N * ↑(twoAtInfinity E ^ e), ?_, _, l, by simp [mul_assoc]⟩, _,
@@ -47,13 +47,14 @@ lemma exists_eq_zero_of_zpow_mul_mem {B} (hB : IsCompact B) : ∃ c : ℤ, ∀ e
 /-- For a CM field E, a compact set M of n × n matrices over the adeles of E and a real c > 0,
 the set of A in GL_n(𝔸) with matrix in M and idele module |det A| ≥ c is compact. -/
 lemma isCompact_setOf_le_ideleAbs_det {M} (hM : IsCompact M) {c} (hc : 0 < c) :
-    IsCompact {A : GL n (𝔸 E) | A.1 ∈ M ∧ c ≤ ideleAbs A.det} := by refine ((pow_unbounded_of_one_lt
+    IsCompact {A : GL n (𝔸 E) | A.val ∈ M ∧ c ≤ ideleAbs A.det} := by
+        refine ((pow_unbounded_of_one_lt
       (_ / c) ?_).elim fun N hN ↦ (isClosedEmbedding_embedProduct.isCompact_preimage ((hM.prod
       (isCompact_closedBall_prod_integral.mul ((isCovolOneLattice_ratAdeles.finite_preimage
   ((hM.image_auto (det · * twoAtInfinity E ^ N)).mul isCompact_closedBall_prod_integral)).image
   (toAdele ·⁻¹)).isCompact)).image_auto fun (A, b) ↦ (A, .op ((twoAtInfinity E ^ N * b) •
   A.adjugate)))).of_isClosed_subset
-  ((IsClosed.preimage (f := fun A : GL n (𝔸 E) ↦ A.1) (by fun_prop) hM.isClosed).inter
+  ((IsClosed.preimage (f := fun A : GL n (𝔸 E) ↦ A.val) (by fun_prop) hM.isClosed).inter
   (IsClosed.preimage (f := fun A : GL n (𝔸 E) ↦ ideleAbs A.det) (by fun_prop) isClosed_Ici))
   fun (A : GL n _) ⟨a, d⟩ ↦ (exists_ne_zero_inv_mulVec_mem
   (.scalar (Fin 1) A.det * dyadicDiag N) (by
@@ -70,9 +71,9 @@ lemma isCompact_setOf_le_ideleAbs_det {M} (hM : IsCompact M) {c} (hc : 0 < c) :
 attribute [local simp ←] Matrix.map_mul map_inv map_zpow
 
 lemma exists_compact_gram_entry {M K} (hM : IsCompact M) (hK : IsCompact K) : ∃ B, IsCompact B ∧
-  ∀ {J : Matrix n n E} {y x Y}, y.1ᴴ * J.map toAdele * y.1 ∈ K → Y ∈ profileBases M x y → ∀ i j,
-  (twoAtInfinity E ^ (-(x i + x j))).1 * (Y.1ᴴ * J * Y) i j ∈ B :=
-  ⟨_, isCompact_iUnion fun p ↦ (hM.prod hK).image_auto fun (A, B) ↦ (A.1ᴴ * B * A) p.1 p.2,
+  ∀ {J : Matrix n n E} {y x Y}, y.valᴴ * J.map toAdele * y.val ∈ K → Y ∈ profileBases M x y → ∀ i j,
+  (twoAtInfinity E ^ (-(x i + x j))).val * (Y.valᴴ * J * Y) i j ∈ B :=
+  ⟨_, isCompact_iUnion fun p ↦ (hM.prod hK).image_auto fun (A, B) ↦ (A.valᴴ * B * A) p.1 p.2,
   fun h u i j ↦ ⟨_, ⟨(i, j), rfl⟩, (_, _), ⟨u, h⟩, by ext <;> simp [↓gram_mul_of_gram_eq
   (gram_mul_of_gram_eq (gram_inv_of_gram_eq rfl) _), dyadicDiag, twoAtInfinity, field, zpow_add₀]⟩⟩
 
@@ -94,15 +95,15 @@ E^n have (Y*JY)_{ij} = 0 when d_i, d_j ≠ 1, ((W⁻¹y)_f, y⁻¹Z) ∈ C, (d, 
 (Y*J)⁻¹, Z = W·diag d. -/
 lemma exists_finite_gram {K} (hK : IsCompact K) : ∃ F C, Set.Finite F ∧ IsCompact C ∧ ∀ J y,
   star y * J.map toAdele * y ∈ K → ∃ (Y : GL n E) (d : n → E), let W := (star Y * J)⁻¹
-  let Z := W.1 * diagonal d
-  (∀ i j : {i // d i ≠ 1}, (Y.1ᴴ * J * Y.1) i j = 0) ∧ ((W⁻¹.map toAdele * y).map (.snd ..),
-  y⁻¹.1 * Z.map toAdele) ∈ C ∧ (d, Zᴴ * J * Z) ∈ F := by
+  let Z := W.val * diagonal d
+  (∀ i j : {i // d i ≠ 1}, (Y.valᴴ * J * Y.val) i j = 0) ∧ ((W⁻¹.map toAdele * y).map (.snd ..),
+  y⁻¹.val * Z.map toAdele) ∈ C ∧ (d, Zᴴ * J * Z) ∈ F := by
   choose M _ hM x Y hY _ using exists_isCompact_profileBases E n
   choose _ hB t using exists_compact_gram_entry hM (hK.image_auto val)
   choose d hd using exists_eq_zero_of_zpow_mul_mem hB
   have : Continuous (.snd .. : 𝔸 E →+* _) := continuous_snd
   have hC := (((hM.image_auto star).mul hK).prod (isCompact_closedBall_prod_integral (E := E)
-    (2⁻¹ ^ (d / 2))).matrix).image_auto fun (A, Δ) ↦ (A.map (.snd ..), A⁻¹.1 * Δ)
+    (2⁻¹ ^ (d / 2))).matrix).image_auto fun (A, Δ) ↦ (A.map (.snd ..), A⁻¹.val * Δ)
   refine ⟨_, _, .prod (finite_range (mulIndicator · 0)) (instLatMatrix𝔸RatM.finite_preimage
     ((hC.prod hK).image_auto fun ((_, A), S) ↦ Aᴴ * S * A)), hC, fun J y f ↦ ⟨_, (x y ⁻¹' Iio
     (d / 2)).mulIndicator 0, (hd _ (by grind [mulIndicator]) <| t ⟨_, f, rfl⟩ (hY y) · ·),

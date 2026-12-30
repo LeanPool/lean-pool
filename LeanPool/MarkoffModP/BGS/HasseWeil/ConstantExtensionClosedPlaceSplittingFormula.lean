@@ -159,8 +159,8 @@ theorem exactConstantExtensionPresentedFinitePlaceFiber_natCard_eq_gcd_of_downst
   let q₀ := e.symm Q₀
   have hselected :=
     exactConstantExtensionPresentedFinitePlaceFiber_natCard_eq_gcd
-      C S N hExact q₀.1
-  simpa only [q₀.2] using hselected
+      C S N hExact q₀.val
+  simpa only [q₀.property] using hselected
 
 end FinitePresentation
 
@@ -236,6 +236,12 @@ local instance splittingFormulaOldNormalizationConstantTower :
 local instance splittingFormulaTensorReciprocalPolynomialAlgebra :
     Algebra S[X] (S ⊗[C] integralClosure C[X] N) :=
   infinityBridgeTensorPolynomialAlgebra C S N
+
+/-- The scalar action of `S[X]` on `(S ⊗[C] integralClosure C[X] N)` given by its algebra
+    structure. -/
+local instance splittingFormulaTensorReciprocalPolynomialSMul :
+    SMul S[X] (S ⊗[C] integralClosure C[X] N) :=
+  Algebra.toSMul
 
 variable (hExact : algebraicClosure C N =
   (⊥ : IntermediateField C N))
@@ -328,9 +334,9 @@ noncomputable def exactConstantExtensionPresentedUpstairsInfinityPlaceEquiv :
     ⟨o, inferInstance, ho⟩
   let second : {q : IsDedekindDomain.HeightOneSpectrum A //
         q.asIdeal.under S[X] = o} ≃ o.primesOver A :=
-    { toFun := fun q => ⟨q.1.asIdeal, q.1.isPrime, ⟨q.2.symm⟩⟩
+    { toFun := fun q => ⟨q.val.asIdeal, q.val.isPrime, ⟨q.property.symm⟩⟩
       invFun := fun P => ⟨primeOverHeightOne origin P, by
-        exact (Ideal.over_def P.1 o).symm⟩
+        exact (Ideal.over_def P.val o).symm⟩
       left_inv := by
         intro q
         apply Subtype.ext
@@ -379,7 +385,7 @@ theorem exactConstantExtensionPresentedUpstairsInfinityPlaceEquiv_apply
     exactConstantExtensionPresentedUpstairsInfinityPlaceEquiv
         C S N hExact q =
       exactConstantExtensionUpstairsInfinityPlace
-        C S N hExact q.1 q.2 := by
+        C S N hExact q.val q.property := by
   let E := ExactConstantExtension C N S
   let : Field E := exactConstantExtensionField C N S hExact
   let : Algebra (RatFunc S) E :=
@@ -405,7 +411,7 @@ theorem exactConstantExtensionPresentedInfinityPlaceFiber_natCard_eq_gcd_of_down
     (P : FiniteExtensionInfinityPlace C N) →
       Nat.card {q : ExactConstantExtensionPresentedInfinityPlace C S N //
         exactConstantExtensionDownstairsInfinityPlace
-          C S N q.1 q.2 = P} =
+          C S N q.val q.property = P} =
         Nat.gcd (Module.finrank C S)
           (finiteExtensionPlaceDegree C N (.inr P)) := by
   let : Fintype C := Fintype.ofFinite C
@@ -441,8 +447,8 @@ theorem exactConstantExtensionPresentedInfinityPlaceFiber_natCard_eq_gcd_of_down
   let q₀ := e.symm Q₀
   have hselected :=
     exactConstantExtensionPresentedInfinityPlaceFiber_natCard_eq_gcd
-      C S N hExact q₀.1
-  simpa only [q₀.2] using hselected
+      C S N hExact q₀.val
+  simpa only [q₀.property] using hselected
 
 end InfinityPresentation
 
@@ -541,7 +547,7 @@ theorem exactConstantExtensionPresentedUpstairsPlaceEquiv_apply
             C S N hExact q) =
         Sum.inr
           (exactConstantExtensionUpstairsInfinityPlace
-            C S N hExact q.1 q.2)
+            C S N hExact q.val q.property)
       exact congrArg Sum.inr
         (exactConstantExtensionPresentedUpstairsInfinityPlaceEquiv_apply
           C S N hExact q)
@@ -592,7 +598,7 @@ theorem exactConstantExtensionPresentedPlaceFiber_natCard_eq_gcd_of_downstairs :
                 change Sum.inr _ = Sum.inl P at hq
                 exact (Sum.inr_ne_inl hq).elim
           invFun := fun q =>
-            ⟨.inl q.1, congrArg Sum.inl q.2⟩
+            ⟨.inl q.val, congrArg Sum.inl q.property⟩
           left_inv := by
             intro q
             apply Subtype.ext
@@ -624,7 +630,7 @@ theorem exactConstantExtensionPresentedPlaceFiber_natCard_eq_gcd_of_downstairs :
             C S N hExact q = .inr P} ≃
           {q : ExactConstantExtensionPresentedInfinityPlace C S N //
             exactConstantExtensionDownstairsInfinityPlace
-              C S N q.1 q.2 = P} :=
+              C S N q.val q.property = P} :=
         { toFun := fun q => by
             rcases q with ⟨q, hq⟩
             cases q with
@@ -635,7 +641,7 @@ theorem exactConstantExtensionPresentedPlaceFiber_natCard_eq_gcd_of_downstairs :
                 refine ⟨q, ?_⟩
                 exact Sum.inr.inj hq
           invFun := fun q =>
-            ⟨.inr q.1, congrArg Sum.inr q.2⟩
+            ⟨.inr q.val, congrArg Sum.inr q.property⟩
           left_inv := by
             intro q
             apply Subtype.ext
@@ -655,7 +661,7 @@ theorem exactConstantExtensionPresentedPlaceFiber_natCard_eq_gcd_of_downstairs :
               C S N hExact q = .inr P} =
             Nat.card {q : ExactConstantExtensionPresentedInfinityPlace C S N //
               exactConstantExtensionDownstairsInfinityPlace
-                C S N q.1 q.2 = P} := Nat.card_congr e
+                C S N q.val q.property = P} := Nat.card_congr e
         _ = Nat.gcd (Module.finrank C S)
             (finiteExtensionPlaceDegree C N (.inr P)) :=
           exactConstantExtensionPresentedInfinityPlaceFiber_natCard_eq_gcd_of_downstairs
@@ -747,16 +753,16 @@ theorem exactConstantExtensionClosedPlaceExtensionCount_eq
   let eLE : UpLE ≃ ActualLE :=
     Equiv.subtypeEquiv e (fun _ => Iff.rfl)
   let : Fintype UpLE := Fintype.ofEquiv ActualLE eLE.symm
-  let UpDvd := {q : UpLE // upDegree q.1 ∣ level}
+  let UpDvd := {q : UpLE // upDegree q.val ∣ level}
   let ActualDvd := {Q : ActualLE //
-    finiteExtensionPlaceDegree S E Q.1 ∣ level}
+    finiteExtensionPlaceDegree S E Q.val ∣ level}
   let eDvd : UpDvd ≃ ActualDvd :=
     Equiv.subtypeEquiv eLE (fun _ => Iff.rfl)
   have hsumPresented :
-      (∑ q : UpDvd, upDegree q.1.1) =
+      (∑ q : UpDvd, upDegree q.val.val) =
         ∑ P : {P : BaseLE //
-          baseDegree P.1 ∣ Module.finrank C S * level},
-          baseDegree P.1.1 := by
+          baseDegree P.val ∣ Module.finrank C S * level},
+          baseDegree P.val.val := by
     apply sum_degree_dvd_eq_sum_degree_dvd_of_div_gcd_fibers
       down baseDegree upDegree (Module.finrank C S) level
       Module.finrank_pos hlevelPos
@@ -773,9 +779,9 @@ theorem exactConstantExtensionClosedPlaceExtensionCount_eq
       exact exactConstantExtensionPresentedPlaceFiber_natCard_eq_gcd_of_downstairs
         C S N hExact P
   have hsumEquiv :
-      (∑ q : UpDvd, upDegree q.1.1) =
+      (∑ q : UpDvd, upDegree q.val.val) =
         ∑ Q : ActualDvd,
-          finiteExtensionPlaceDegree S E Q.1.1 := by
+          finiteExtensionPlaceDegree S E Q.val.val := by
     apply Fintype.sum_equiv eDvd
     intro q
     rfl

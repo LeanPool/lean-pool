@@ -150,8 +150,8 @@ theorem tendsto_geometricScaledLaw {t : ℝ} (ht : 0 ≤ t) (n : TASEP.Positive 
   by_cases h : t = 0
   · subst t
     have hc := (scaledPrefix_tendsto_zero hn).tendsto
-    have hlim : (⟨geometricSequence.map (fun _ : ℕ → ℕ => (0 : ℝ)), inferInstance⟩ :
-        ProbabilityMeasure ℝ) = ⟨gaussianReal 0 (Real.toNNReal (2 * 0)), inferInstance⟩ := by
+    have hlim : (geometricSequence.map (fun _ : ℕ → ℕ => (0 : ℝ))).toProbabilityMeasure =
+        ⟨gaussianReal 0 (Real.toNNReal (2 * 0)), inferInstance⟩ := by
       apply ProbabilityMeasure.toMeasure_injective
       change geometricSequence.map (fun _ : ℕ → ℕ => (0 : ℝ)) = _
       simp [Measure.map_const, gaussianReal_zero_var]
@@ -161,8 +161,8 @@ theorem tendsto_geometricScaledLaw {t : ℝ} (ht : 0 ≤ t) (n : TASEP.Positive 
     apply ProbabilityMeasure.toMeasure_injective
     exact scaledPrefix_law n ε
   · have hc := (scaledPrefix_tendsto_positive (lt_of_le_of_ne ht (Ne.symm h)) hn).tendsto
-    have hlim : (⟨(gaussianReal 0 2).map (fun x : ℝ => Real.sqrt t * x), inferInstance⟩ :
-        ProbabilityMeasure ℝ) = ⟨gaussianReal 0 (Real.toNNReal (2 * t)), inferInstance⟩ := by
+    have hlim : ((gaussianReal 0 2).map (fun x : ℝ => Real.sqrt t * x)).toProbabilityMeasure =
+        ⟨gaussianReal 0 (Real.toNNReal (2 * t)), inferInstance⟩ := by
       apply ProbabilityMeasure.toMeasure_injective
       change (gaussianReal 0 2).map (fun x : ℝ => Real.sqrt t * x) = _
       rw [gaussianReal_map_const_mul, mul_zero]

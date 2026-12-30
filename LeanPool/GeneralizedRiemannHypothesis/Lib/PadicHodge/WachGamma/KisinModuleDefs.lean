@@ -51,7 +51,8 @@ deriving instance IsScalarTower R R' for DiagTensor ρ
 instance : DistribMulAction (FrobGroup Γ) (DiagTensor ρ) :=
   .compHom (_ ⊗ ρ) ((actionRep _ WittCFlat (.id _)).tprod (ρ.ρ.comp FrobGroup.snd))
 
-instance : SMulCommClass (FrobGroup Γ) ℤ_[p] (DiagTensor ρ) := ⟨fun _ ↦ (TensorProduct.map ..).2⟩
+instance : SMulCommClass (FrobGroup Γ) ℤ_[p] (DiagTensor ρ) :=
+    ⟨fun _ ↦ (TensorProduct.map ..).map_smul'⟩
 
 /-- For a Z_p-linear map f: T → T', the W(C^♭)-linear map 1 ⊗ f from W(C^♭) ⊗ T to W(C^♭) ⊗ T'. -/
 def map : DiagTensor ρ →ₗ[WittCFlat] DiagTensor ρ' := f.baseChange _
@@ -123,7 +124,8 @@ lemma TateTwist.smallPart_spec {m} {ρ : Rep ℤ_[p] Γ} (h : ∀ y, ∀ᶠ h in
     ((tensorQuotEquivQuotSMul ..).apply_eq_iff_eq.symm.trans (comm.trans SModEq.sub_mem))
   simp_all only [sub_eq_iff_eq_add, SetLike.mem_coe, smul_top_eq_map, map_span,
     Set.image_singleton, map_pow, map_natCast, LinearEquiv.refl_toLinearMap, LinearMap.flip_apply,
-    mk_apply, LinearMap.id_coe, id_eq, LinearEquiv.coe_coe, TensorProduct.lid_tmul, one_smul,
+    mk_apply, LinearMap.id_coe, id_eq, LinearEquiv.coe_toLinearMap, TensorProduct.lid_tmul,
+        one_smul,
     ← algebraMap_eq_smul_one, Submodule.restrictScalars_mem, mem_span_singleton, map_zero,
     s.exists, DiagTensor.smul_mk, phi_smul_wittCFlat, snd_φ, map_one, one_apply_eq_self,
     ← DiagTensor.mk.map_sub₂, mk_surjective.exists,
@@ -184,11 +186,12 @@ instance : Invertible (card Letter : ℤ_[p]) := IsUnit.invertible (.of_map Padi
   simp [↓card_eq_nat_card, Letter, Nat.card_units, NeZero.pos]))
 
 /-- The permutation i ↦ i^p of the letters, the units of the field with p^f elements. -/
-def letterFrob : Equiv.Perm Letter := (Units.mapEquiv (frobeniusEquiv _ p).toMulEquiv).1
+def letterFrob : Equiv.Perm Letter := (Units.mapEquiv (frobeniusEquiv _ p).toMulEquiv).toEquiv
 
 /-- The multiplicative map sending a letter to its Teichmüller lift in the Witt vectors of the
 field with p^f elements, viewed in the ring S of the chart. -/
-def letterTeich : Letter →* k.S := (algebraMap ..).1.comp ((teichmuller p).comp (Units.coeHom _))
+def letterTeich : Letter →* k.S :=
+    (algebraMap ..).toMonoidHom.comp ((teichmuller p).comp (Units.coeHom _))
 
 /-- The elements ζ of O with ζ^q = 1, where q = p^f − 1 is the number of letters of the chart. -/
 abbrev LetterRoot O [Monoid O] := {ζ : O // ζ ^ .card Letter = 1}
@@ -215,7 +218,7 @@ structure JumpLattice (O : Coeffs) extends toGalLattice : GalLattice O Γ where
   /-- the lattice is crystalline on `Γ'` and has its jumps at the embedding `g` in `embJumps g` -/
   inClass : InClass (.map Γ'.subtype ⊤) ⊥ embJumps toGalLattice
   /-- `U i` contains `embJumps g` for the embeddings `g` above the letter `i` -/
-  embJumps_subset {g i} : g O.ζ = (theta (letterTeich i)).1 → embJumps g ⊆ U i
+  embJumps_subset {g i} : g O.ζ = (theta (letterTeich i)).val → embJumps g ⊆ U i
 
 variable {k O} {L : JumpLattice O} (L' : JumpLattice O) (i : Letter) (l a : ℕ) (u : ℤ)
 
@@ -244,7 +247,7 @@ abbrev Functional := L.Ambient →ₗ[Ainf] BdR
 
 /-- The set of A_inf-linear maps μ: W(C^♭) ⊗ L → B_dR that are Γ'-equivariant on 1 ⊗ L, that is,
 μ(1 ⊗ gt) = g·μ(1 ⊗ t). -/
-def forms := {μ : L.Functional | ∀ t (g : k.Γ'), μ (.mk 1 (L.ρ g t)) = toGp g.1 • μ (.mk 1 t)}
+def forms := {μ : L.Functional | ∀ t (g : k.Γ'), μ (.mk 1 (L.ρ g t)) = toGp g.val • μ (.mk 1 t)}
 
 lemma frobGroup_smul_smul (m : FrobGroup Γ) (r : Ainf) (x : L.Ambient) : m • r • x =
   (m • r) • m • x := smul_distrib_smul ..
@@ -279,7 +282,7 @@ def frobKisinAinf := L.kisinAinf.comap (semilinearAct (φ ^ l)⁻¹)
 
 /-- The module M = `Lift.KummerChart.JumpLattice.kisinAinf` with all φ^a E inverted: the x in W(C^♭)
 ⊗ L that some finite product of the φ^a E multiplies into M. -/
-def kisinLocAinf := saturateBy (.closure (range (k.frobE · |>.1))) L.kisinAinf
+def kisinLocAinf := saturateBy (.closure (range (k.frobE · |>.val))) L.kisinAinf
 
 /-- The Kisin module N with all φ^a E inverted: the x in W(C^♭) ⊗ L that some product of the φ^a
 E multiplies into N. -/
@@ -290,7 +293,7 @@ abbrev Hom := L.ρ.IntertwiningMap L'.ρ
 
 /-- For an equivariant map F : L → L', the W(C^♭)-linear map W(C^♭)⊗L → W(C^♭)⊗L' obtained by
 extension of scalars. -/
-abbrev Hom.wittMap {L'} (F : Hom L') := L.wittMap _ F.1
+abbrev Hom.wittMap {L'} (F : Hom L') := L.wittMap _ F.toLinearMap
 
 /-- Scalar multiplication on L by the root of unity ζ of the coefficient ring O, as an
 equivariant map from L to itself. -/
@@ -328,7 +331,7 @@ def jumpBound :=
 /-- For an A_inf-linear μ: W(C^♭) ⊗ L → B_dR, the map μ ∘ φ^{−a}, semilinear along
 `Lift.phiInvToBdR` a: A_inf → B_dR, which is φ^{−a} followed by the structure map. -/
 def valueAt (μ : L.Functional) : L.Ambient →ₛₗ[phiInvToBdR a] BdR :=
-  ⟨μ.1.comp (semilinearAct (φ ^ a)⁻¹).1, by simp [phiInvToBdR, smul_def']⟩
+  ⟨μ.toAddHom.comp (semilinearAct (φ ^ a)⁻¹).toAddHom, by simp [phiInvToBdR, smul_def']⟩
 
 end JumpLattice
 

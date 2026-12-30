@@ -74,7 +74,7 @@ def forgetSplitCardSuppLTIntegerPartRingHom
     rw [mem_truncationIntegerPart]
     rw [mem_innerIntegerPartSubring_iff]
     have hy := (mem_truncationIntegerPart (Γ := u.stratum c)
-      (R := CardSuppLTField (G := ↥(ball K c)) (R := R) (κ := κ))).mp y.2
+      (R := CardSuppLTField (G := ↥(ball K c)) (R := R) (κ := κ))).mp y.property
     rw [coeff_forgetCardSuppLTInnerCoefficients (K := K) (R := R) (κ := κ)]
     exact (mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp hy⟩
   map_one' := Subtype.ext (map_one
@@ -182,7 +182,7 @@ def forgetCardSuppLTFixedIntegerPartRingHom
     cardSuppLTFixedIntegerPartSubring (K := K) (κ := κ) c Z →+*
       fixedIntegerPartSubring (K := K) (G := G) (R := R) c Z where
   toFun x := ⟨CardSuppLTTruncationIntegerPart.toTruncationIntegerPartRingHom Z
-    (x : cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z), x.2⟩
+    (x : cardSuppLTTruncationIntegerPart (G := G) (R := R) (κ := κ) Z), x.property⟩
   map_one' := by
     apply Subtype.ext
     change CardSuppLTTruncationIntegerPart.toTruncationIntegerPartRingHom
@@ -297,7 +297,7 @@ theorem cardSupp_unsplit_forgetSplitCardSuppLTIntegerPart_lt
     dsimp only [yFull]
     rw [coeff_forgetCardSuppLTInnerCoefficients]
     exact ((yBounded :
-      (CardSuppLTField (G := ↥(ball K c)) (R := R) (κ := κ))⟦u.stratum c⟧).coeff s).2
+      (CardSuppLTField (G := ↥(ball K c)) (R := R) (κ := κ))⟦u.stratum c⟧).coeff s).property
   have hflat : (HahnSeries.iterateRingEquiv
       (yFull : (R⟦ball K c⟧)⟦u.stratum c⟧)).cardSupp < κ :=
     HahnSeries.cardSupp_iterateRingEquiv_lt_of_isRegular Fact.out
@@ -335,7 +335,7 @@ def unsplitCardSuppLTIntegerPart
         rw [mem_cardSuppLTTruncationIntegerPart]
         exact ⟨support_subset ((xFull : truncationIntegerPart G Z) : Nonpositive G R),
           (mem_truncationIntegerPart (Γ := G) (R := R)).mp
-            (xFull : truncationIntegerPart G Z).2⟩⟩
+            (xFull : truncationIntegerPart G Z).property⟩⟩
   refine ⟨xBounded, ?_⟩
   change CardSuppLTTruncationIntegerPart.toTruncationIntegerPartRingHom Z xBounded ∈
     fixedIntegerPartSubring (K := K) (G := G) (R := R) c Z
@@ -346,7 +346,7 @@ def unsplitCardSuppLTIntegerPart
     apply Subtype.ext
     rw [CardSuppLTTruncationIntegerPart.coe_toNonpositiveRingHom]
   rw [hx]
-  exact xFull.2
+  exact xFull.property
 
 /-- Forgetting the source bound after bounded unsplitting recovers the full unsplit. -/
 theorem forget_unsplitCardSuppLTIntegerPart

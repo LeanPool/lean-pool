@@ -84,7 +84,7 @@ theorem enum (F : Finset ℝ) (hF : ∀ y ∈ F, y ∈ Ico (0 : ℝ) 1) {N : ℕ
       rw [Finset.range_orderEmbOfFin]; exact hy
     refine ⟨i + ⌊y⌋ * N, ?_⟩
     have h5 : ((i : ℤ) + ⌊y⌋ * N) / N = ⌊y⌋ ∧ ((i : ℤ) + ⌊y⌋ * N) % N = i :=
-      (Int.ediv_emod_unique hN').2 ⟨by ring, by omega, by exact_mod_cast i.2⟩
+      (Int.ediv_emod_unique hN').2 ⟨by ring, by omega, by exact_mod_cast i.isLt⟩
     have h6 : (⟨(((i : ℤ) + ⌊y⌋ * N) % N).toNat, hm _⟩ : Fin N) = i :=
       Fin.ext (by simp only [h5.2]; simp)
     simp only [x, h6, h5.1, hi]; exact Int.fract_add_floor y
@@ -294,7 +294,7 @@ theorem touch (k : Pt p q) :
     NormedSpace.unbounded_univ ℝ ℂ ((N.cpt k).isBounded.subset h)
   have hint : interior (K k) = ∅ := by
     by_contra hne
-    obtain ⟨w, hw⟩ := nonempty_iff_ne_empty.2 hne
+    obtain ⟨w, hw⟩ := ne_empty_iff_nonempty.1 hne
     have hd : ∀ z ∈ (frontier (K k))ᶜ, z ∈ interior (K k) ∪ (K k)ᶜ := fun z hz =>
       by
       by_cases h : z ∈ K k

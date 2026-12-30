@@ -62,11 +62,11 @@ theorem weakTendsto_of_local {R : ℕ → LocalProductCurrent n U q} {R₀ : Loc
   choose! V hVU hxV hV using hloc
   intro γ φ
   let ι := (U : Set E)
-  obtain ⟨s, ψ, hφ⟩ := exists_sum_extTest (fun i : ι => V i) (fun i => hVU i i.2)
+  obtain ⟨s, ψ, hφ⟩ := exists_sum_extTest (fun i : ι => V i) (fun i => hVU i i.property)
     (fun x hx => ⟨⟨x, hx⟩, hxV x hx⟩) φ
   rw [hφ]
   simp only [map_sum]
-  exact tendsto_finsetSum _ fun i _ => hV i i.2 γ (ψ i)
+  exact tendsto_finsetSum _ fun i _ => hV i i.property γ (ψ i)
 
 end Local
 

@@ -34,20 +34,20 @@ open PositiveEndpointOptimization LacunaryMiddleRange LacunaryMiddleOperator
 /-- A selected cell cannot be disjoint from the actual support of the
 original input: otherwise its norm average would be zero. -/
 theorem stoppingCell_exists_mem_support {f : ℝ → ℂ} (c : stoppingCell f) :
-    ∃ y : ℝ, y ∈ c.1.interval (rootLength f) ∧ f y ≠ 0 := by
+    ∃ y : ℝ, y ∈ c.val.interval (rootLength f) ∧ f y ≠ 0 := by
   by_contra hn
   push Not at hn
-  have hz : (∫ y in c.1.interval (rootLength f), ‖f y‖) = 0 :=
+  have hz : (∫ y in c.val.interval (rootLength f), ‖f y‖) = 0 :=
     setIntegral_eq_zero_of_forall_eq_zero fun y hy ↦ by rw [hn y hy, norm_zero]
   have hc := stoppingCell_lower_average c
   rw [DyadicCell.normAverage, dyadicNormAverage_eq rootLength_pos] at hc
-  change 1 < (∫ y in c.1.interval (rootLength f), ‖f y‖) /
-    dyadicLength (rootLength f) c.1.depth at hc
+  change 1 < (∫ y in c.val.interval (rootLength f), ‖f y‖) /
+    dyadicLength (rootLength f) c.val.depth at hc
   rw [hz, zero_div] at hc
   exact (by norm_num1 : ¬ (1 : ℝ) < 0) hc
 
 theorem stoppingCell_length_le_rootLength {f : ℝ → ℂ} (c : stoppingCell f) :
-    dyadicLength (rootLength f) c.1.depth ≤ rootLength f := by
+    dyadicLength (rootLength f) c.val.depth ≤ rootLength f := by
   unfold dyadicLength
   exact div_le_self rootLength_pos.le (one_le_pow₀ (by norm_num1))
 
@@ -61,10 +61,10 @@ theorem stoppingBadUnion_subset_Icc_of_support_subset
   obtain ⟨y, hy, hfy⟩ := stoppingCell_exists_mem_support c
   have hyR := abs_le.mp (hR y hfy)
   have hlen := stoppingCell_length_le_rootLength c
-  change (c.1.index : ℝ) * dyadicLength (rootLength f) c.1.depth ≤ x ∧
-    x < ((c.1.index : ℝ) + 1) * dyadicLength (rootLength f) c.1.depth at hc
-  change (c.1.index : ℝ) * dyadicLength (rootLength f) c.1.depth ≤ y ∧
-    y < ((c.1.index : ℝ) + 1) * dyadicLength (rootLength f) c.1.depth at hy
+  change (c.val.index : ℝ) * dyadicLength (rootLength f) c.val.depth ≤ x ∧
+    x < ((c.val.index : ℝ) + 1) * dyadicLength (rootLength f) c.val.depth at hc
+  change (c.val.index : ℝ) * dyadicLength (rootLength f) c.val.depth ≤ y ∧
+    y < ((c.val.index : ℝ) + 1) * dyadicLength (rootLength f) c.val.depth at hy
   constructor <;> linarith only [hyR, hlen, hc, hy]
 
 /-- Compact support of the original input confines every function supported

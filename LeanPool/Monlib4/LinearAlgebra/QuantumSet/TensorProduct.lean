@@ -135,7 +135,8 @@ theorem comul_real [hA : QuantumSet A] :
     AlgEquiv.TensorProduct.map_toLinearMap,
     ← TensorProduct.comm_symm_map, ← Coalgebra.comul_eq_mul_adjoint]
   simp_rw [LinearMap.comp_assoc, ← LinearMap.comp_assoc _ _ (TensorProduct.map _ _),
-    (QuantumSet.modAut_isCoalgHom _).2, LinearMap.comp_assoc, ← AlgEquiv.trans_toLinearMap,
+    (QuantumSet.modAut_isCoalgHom _).map_comp_comul, LinearMap.comp_assoc, ←
+        AlgEquiv.trans_toLinearMap,
     starAlgebra.modAut_trans, neg_sub_left, add_comm,
     QuantumSet.tensorProduct.k_eq₁, neg_add_cancel, starAlgebra.modAut_zero]
   rfl

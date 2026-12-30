@@ -9,6 +9,7 @@ module
 
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.Algebra.Ring.GeomSum
 public import LeanPool.Dart.Proofs.Radicals.MatrixJacobson
 public import LeanPool.Dart.Proofs.RingProperties.P73.PolynomialIdeal
 

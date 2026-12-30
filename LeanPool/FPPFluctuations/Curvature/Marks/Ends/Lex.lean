@@ -154,11 +154,11 @@ RSample)
     (hW : IsLexOptimal μ t L pr .A ω W) (hV : IsLexOptimal μ t L pr .B ω V)
     (hw : W.y₀ ∈ pr.grp .A) (hv : V.y₀ ∈ pr.grp .B)
     (huniq : ∃! X : FullWalk L pr.m, IsLexOptimal μ t L pr .A ω X)
-    {e : Edge 1} (heW : e.1 ∈ W.walk.edges) (heV : e.1 ∈ V.walk.edges) (hei : layerOf L e < i) :
+    {e : Edge 1} (heW : e.val ∈ W.walk.edges) (heV : e.val ∈ V.walk.edges) (hei : layerOf L e < i) :
     walkCutHeight L i W.walk = walkCutHeight L i V.walk := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     obtain ⟨hlo, hhi, pW, qW, hwe, hpW, hqW⟩ := ends_split_at_edge W.layered he heW
     obtain ⟨_, _, pV, qV, hve, hpV, hqV⟩ := ends_split_at_edge V.layered he heV
     have hWV := approach_append_overlapping_layer hlo hhi hpW hqV

@@ -117,17 +117,20 @@ private theorem ridge_of_prismPacket (hX : PolytopeSet X)
   let Sq := {C : Face (R : Set E) // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4}
   have := Fintype.ofFinite F
   have := Fintype.ofFinite Sq
-  have hCR : ∀ C : Sq, R.ofFace C.1 ≤ R := fun C z hz ↦ C.1.isFaceOf.isExtreme.subset hz
+  have hCR : ∀ C : Sq, R.ofFace C.val ≤ R := fun C z hz ↦ C.val.isFaceOf.isExtreme.subset hz
   -- the mates of the three squares, four distinct facets with `R`
-  choose G hG hQG hGR hG5 using fun C : Sq ↦ hpack (R.ofFace C.1) C.2.1 C.2.2 (hCR C)
+  choose G hG hQG hGR hG5 using fun C : Sq ↦ hpack (R.ofFace C.val) C.property.1 C.property.2
+      (hCR C)
   let m : Sq → F := fun C ↦ ⟨G C, hG C⟩
   have hm : Function.Injective m := by
     intro C C' h
     have h' : G C = G C' := congrArg Subtype.val h
     have e₁ := Face.coe_inter_eq_of_rank_eq_add_one hX (hQG C) (hCR C)
-      (by rw [hG C, Face.rank_ofFace, C.2.1]) (by rw [hR, Face.rank_ofFace, C.2.1]) (hGR C)
+      (by rw [hG C, Face.rank_ofFace, C.property.1]) (by rw [hR, Face.rank_ofFace,
+                                                           C.property.1]) (hGR C)
     have e₂ := Face.coe_inter_eq_of_rank_eq_add_one hX (hQG C') (hCR C')
-      (by rw [hG C', Face.rank_ofFace, C'.2.1]) (by rw [hR, Face.rank_ofFace, C'.2.1]) (hGR C')
+      (by rw [hG C', Face.rank_ofFace, C'.property.1]) (by rw [hR, Face.rank_ofFace,
+                                                             C'.property.1]) (hGR C')
     rw [h'] at e₁
     exact Subtype.ext (SetLike.coe_injective (e₁.symm.trans e₂))
   let R' : F := ⟨R, hR⟩
@@ -139,15 +142,16 @@ private theorem ridge_of_prismPacket (hX : PolytopeSet X)
   let a : F → ℤ := fun K ↦ ((extremePoints ℝ ((K : Face X) : Set E)).ncard : ℤ) - 4
   let b : F → ℤ := fun K ↦ (Nat.card {C : Face ((K : Face X) : Set E) // C.rank = 3} : ℤ) - 4
   have ha0 : ∀ K : F, 0 ≤ a K := fun K ↦ by
-    have hKP : PolytopeSet ((K : Face X) : Set E) := K.1.isFaceOf.polytopeSet hX
-    have h := hKP.finrank_vectorSpan_add_one_le_ncard (K.1.nonempty_of_rank_eq_add_one (k := 3) K.2)
-    rw [K.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.2] at h
+    have hKP : PolytopeSet ((K : Face X) : Set E) := K.val.isFaceOf.polytopeSet hX
+    have h := hKP.finrank_vectorSpan_add_one_le_ncard (K.val.nonempty_of_rank_eq_add_one (k :=
+        3) K.property)
+    rw [K.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.property] at h
     simp only [a]
     omega
   have hab : ∀ K : F, a K ≤ 2 * b K := fun K ↦ by
-    have hKP : PolytopeSet ((K : Face X) : Set E) := K.1.isFaceOf.polytopeSet hX
+    have hKP : PolytopeSet ((K : Face X) : Set E) := K.val.isFaceOf.polytopeSet hX
     have h := hKP.ridgeMoment_nonneg_of_finrank_eq_three
-      (K.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.2)
+      (K.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.property)
     simp only [a, b]
     linarith
   have hsa : ∑ K, a K = 4 * vertexSurplus X - 4 * facetSurplus X + charge X + flagDefect X := by
@@ -209,7 +213,7 @@ private theorem ridge_of_prismPacket (hX : PolytopeSet X)
     rw [hP, Finset.mem_insert, Finset.mem_image] at hKP
     rcases hKP with h | ⟨C, -, h⟩
     · exact Or.inl (congrArg Subtype.val h)
-    · refine Or.inr ⟨R.ofFace C.1, C.2.1, C.2.2, hCR C, ?_⟩
+    · refine Or.inr ⟨R.ofFace C.val, C.property.1, C.property.2, hCR C, ?_⟩
       rw [← show G C = K from congrArg Subtype.val h]
       exact hQG C
 

@@ -85,8 +85,9 @@ lemma stable (r : Dance G A) : (F.tor r).Stable (r.fixed F.Q) := by
 open scoped Classical in
 lemma tor_cop (p : Nat.Primes) : Nat.Coprime (Nat.card (ZMod p)ˣ) p := by
   rw [Nat.card_eq_fintype_card,Fintype.card_units,ZMod.card]
-  exact ((p.2.coprime_iff_not_dvd).mpr (Nat.not_dvd_of_pos_of_lt (Nat.sub_pos_of_lt p.2.one_lt)
-    (Nat.sub_lt p.2.pos Nat.one_pos))).symm
+  exact ((p.property.coprime_iff_not_dvd).mpr (Nat.not_dvd_of_pos_of_lt
+      (Nat.sub_pos_of_lt p.property.one_lt)
+    (Nat.sub_lt p.property.pos Nat.one_pos))).symm
 
 variable [Finite G]
 
@@ -99,7 +100,7 @@ lemma borel (hs : F.Sun r) (h : Pale p A) (a : r.Airy F.Q) :
   have bij := a.bij F.ord h hf
   let b := r.breeze F.Q f
   let d := f.comp (r.delta F.q)
-  let c (u) : F.Q := ⟨_,F.norm u _ F.q.2⟩
+  let c (u) : F.Q := ⟨_,F.norm u _ F.q.property⟩
   let r' := (F.tor r).sub (F.stable r)
   have eq (x) (u) :
       d ((F.tor r) u x) = r' u (b x (c u) - f x) := by
@@ -112,7 +113,8 @@ lemma borel (hs : F.Sun r) (h : Pale p A) (a : r.Airy F.Q) :
     rw [r.mul, r.mul, r.act_inv]
   have size : logSize A / p = logSize (r.fixed F.Q) := by
     rw [logSize,logSize,Nat.card_congr (.ofBijective _ bij),Nat.card_fun,F.ord,
-      Nat.cast_pow,Real.log_pow,mul_comm,mul_div_cancel_right₀ _ (by exact_mod_cast p.2.ne_zero)]
+      Nat.cast_pow,Real.log_pow,mul_comm,mul_div_cancel_right₀ _
+          (by exact_mod_cast p.property.ne_zero)]
   rw [size,eq_sub_iff_add_eq]
   refine (logSize_ses (i := AddSubgroup.inclusion (F.to_tor r))
     (j := d.comp ((F.tor r).still.subtype)) (fun _ _ h ↦ ?_) ?_ ?_).symm
@@ -134,7 +136,7 @@ lemma borel (hs : F.Sun r) (h : Pale p A) (a : r.Airy F.Q) :
       simp [c1]
     · intro u _ ne
       have cu : c u ≠ F.q := fun eq ↦ ne (Subtype.ext
-        ((F.orbit _ F.q.2 F.ne).unique (congrArg Subtype.val eq) (by simp)))
+        ((F.orbit _ F.q.property F.ne).unique (congrArg Subtype.val eq) (by simp)))
       rw [eq,hfx,sub_zero,hx]
       simp only [ite_eq_right cu,map_zero]
     · simp
@@ -144,21 +146,21 @@ lemma borel (hs : F.Sun r) (h : Pale p A) (a : r.Airy F.Q) :
       have ex : x = (f x).val := by
         apply bij.injective
         funext g
-        rw [breeze_apply (f x).val,(f x).2 _ g.2]
+        rw [breeze_apply (f x).val,(f x).property _ g.property]
         change b x g = f ((r.fixed F.Q).subtype (f x))
         rw [hf]
         by_cases hg : g.val = 1
         · rw [breeze_apply,hg,r.one]
-        obtain ⟨u,hu⟩ := (F.orbit _ g.2 hg).exists
+        obtain ⟨u,hu⟩ := (F.orbit _ g.property hg).exists
         have eu := eq x u
         rw [still_mem.mp hx,hz,show c u = g from Subtype.ext hu] at eu
         exact sub_eq_zero.mp (r'.injective u (eu.symm.trans (map_zero _).symm))
-      have hq : x ∈ r.fixed F.Q := by rw [ex]; exact (f x).2
+      have hq : x ∈ r.fixed F.Q := by rw [ex]; exact (f x).property
       exact ⟨⟨_,F.in_B hs hq hx⟩,rfl⟩
     · rintro ⟨y,hy⟩
       rw [← hy]
       change f (r F.q y.val - y.val) = 0
-      rw [y.2 _ (F.tq F.q.2),sub_self,map_zero]
+      rw [y.property _ (F.tq F.q.property),sub_self,map_zero]
 
 open scoped Classical in
 /-- The endomorphism `a ↦ a + ∑ q ∈ Q, q w a`. -/
@@ -213,14 +215,14 @@ open scoped Classical in
 lemma stein_size (h : Pale p A) (r : Dance G A) :
     logSize (r.fixed F.B) = logSize (F.stein r) + logSize r.still := by
   have := h.fin
-  let d := ((F.roll r).comp (r.fixed F.B).subtype).codRestrict _ (fun x ↦ F.roll_mem x.2)
+  let d := ((F.roll r).comp (r.fixed F.B).subtype).codRestrict _ (fun x ↦ F.roll_mem x.property)
   have le : F.stein r ≤ r.fixed F.B := inf_le_left
   refine logSize_ses (i := AddSubgroup.inclusion le) (j := d)
     (fun _ _ eq ↦ Subtype.ext (congrArg (r.fixed _).subtype eq)) ?_ ?_
-  · exact fun x ↦ ⟨⟨x,fun g _ ↦ still_mem.mp x.2 g⟩,Subtype.ext (F.roll_still h x.2)⟩
+  · exact fun x ↦ ⟨⟨x,fun g _ ↦ still_mem.mp x.property g⟩,Subtype.ext (F.roll_still h x.property)⟩
   · intro x; rw [Subtype.ext_iff]
     change F.roll r x.val = 0 ↔ _
-    exact ⟨fun hx ↦ ⟨⟨_,x.2,hx⟩,rfl⟩,by rintro ⟨a,rfl⟩; exact a.2.2⟩
+    exact ⟨fun hx ↦ ⟨⟨_,x.property,hx⟩,rfl⟩,by rintro ⟨a,rfl⟩; exact a.property.2⟩
 
 open scoped Classical in
 lemma stein_lift (h : Pale p A) (hs : F.Sun r)
@@ -235,7 +237,7 @@ lemma stein_lift (h : Pale p A) (hs : F.Sun r)
     rw [roll_apply,← eq_neg_iff_add_eq_zero] at ky
     exact ⟨⟨_,r.sweep_fixed F.Q a⟩,
       show i (r.sweep _ a) = y from by rw [u.map_sweep,ha,map_neg,← ky]⟩)
-  have bx := F.in_B hs x.2 (fun g hg ↦ congrArg (r.fixed F.Q).subtype (hx g hg))
+  have bx := F.in_B hs x.property (fun g hg ↦ congrArg (r.fixed F.Q).subtype (hx g hg))
   change i x.val = y at ex
   have rr := F.roll_mem bx
   refine ⟨x.val - F.roll r x.val, ⟨(r.fixed _).sub_mem bx (fun g _ ↦ still_mem.mp rr g),?_⟩,?_⟩

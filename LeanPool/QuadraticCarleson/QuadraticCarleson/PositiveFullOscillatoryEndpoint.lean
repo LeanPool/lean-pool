@@ -47,11 +47,11 @@ theorem paperOscillatoryMaximal_add_le {f g : ℝ → ℂ}
       paperOscillatoryMaximal g x := by
   apply iSup_le
   intro lam
-  rw [paperOscillatoryAction_add_of_integrable lam.1 lam.2 hf hg]
+  rw [paperOscillatoryAction_add_of_integrable lam.val lam.property hf hg]
   apply (eNorm_add_le _ _).trans
   exact add_le_add
-    (le_iSup (fun μ : {μ : ℝ // μ ≠ 0} ↦ ‖paperOscillatoryAction μ.1 μ.2 f x‖ₑ) lam)
-    (le_iSup (fun μ : {μ : ℝ // μ ≠ 0} ↦ ‖paperOscillatoryAction μ.1 μ.2 g x‖ₑ) lam)
+    (le_iSup (fun μ : {μ : ℝ // μ ≠ 0} ↦ ‖paperOscillatoryAction μ.val μ.property f x‖ₑ) lam)
+    (le_iSup (fun μ : {μ : ℝ // μ ≠ 0} ↦ ‖paperOscillatoryAction μ.val μ.property g x‖ₑ) lam)
 
 theorem paperOscillatoryMaximal_le_good_add_bad {f : ℝ → ℂ}
     (hf : Measurable f) (hfi : Integrable f) (x : ℝ) :

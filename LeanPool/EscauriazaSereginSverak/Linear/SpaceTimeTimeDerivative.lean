@@ -813,7 +813,7 @@ theorem hasSectionwiseTimeWeakDeriv_of_hasSpaceTimeWeakDerivs
   have htests : ∀ᵐ x ∂(volume.restrict B), ∀ n,
       ∀ ψ : {ψ : IntervalTestWithSupport τ n // ψ ∈ S n},
         ∀ i : Fin 3,
-          sectionTimePairing (τ := τ) w Dtw i ψ.1.toFun x = 0 := by
+          sectionTimePairing (τ := τ) w Dtw i ψ.val.toFun x = 0 := by
     rw [ae_all_iff]
     intro n
     let : Countable {ψ : IntervalTestWithSupport τ n // ψ ∈ S n} := hScount n
@@ -821,7 +821,7 @@ theorem hasSectionwiseTimeWeakDeriv_of_hasSpaceTimeWeakDerivs
     intro ψ
     rw [ae_all_iff]
     intro i
-    exact ae_sectionTimePairing_eq_zero hB hτ hderiv ψ.1 i
+    exact ae_sectionTimePairing_eq_zero hB hτ hderiv ψ.val i
   filter_upwards [htests, hDtwSectionLp, ae_restrict_mem hB.measurableSet]
     with x hxTests hxDtw hxB
   intro i

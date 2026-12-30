@@ -76,7 +76,7 @@ theorem one_le_pressure_of_axial_lintegrals (X : Setting.{u} 1) (hnorm : X.IsNor
       ((hS k hk).trans (pow_le_pow_left₀ (zero_le (a := S)) hSq' k))
     rw [← ENNReal.ofReal_pow hq.le] at h
     have he := (ENNReal.ofReal_le_ofReal_iff (pow_nonneg hq.le k)).mp h
-    rw [← Real.exp_log hq, ← Real.exp_nat_mul] at he
+    rw [← Real.exp_log hq, ← Real.exp_natCast_mul] at he
     apply (mul_le_mul_iff_right₀ hkR).mp
     calc
       (k : ℝ) * f k = θ * ((t - 1 - X.mean t) / A) := by

@@ -166,7 +166,7 @@ theorem BandOrderedGeneralInteriorStarClassification
     have hAB := (count.2.2.2 (central_pairing hc)).2 hk
     have precursor := P4339T1PrecursorSupportGeometry C₀ q cfg T cert
     by_contra hcurvature
-    have hO : cert.O.cells.Nonempty := Finset.nonempty_iff_ne_empty.mpr
+    have hO : cert.O.cells.Nonempty := Finset.ne_empty_iff_nonempty.symm.mpr
       (fun hempty => hcurvature (precursor.2.1.mp hempty))
     have hOlattice : LatticeTile cert.O := precursor.2.2.2.1 hO
     have hOquarter : QuarterTurnSymmetric cert.O :=

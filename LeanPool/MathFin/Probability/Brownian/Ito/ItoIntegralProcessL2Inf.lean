@@ -113,7 +113,7 @@ theorem itoProcessL2Inf_aeStronglyMeasurable (t : ℝ≥0) (hBmeas : ∀ u, Meas
       (itoProcessL2Inf hB t hBmeas f : Ω → ℝ) μ := by
   rw [itoProcessL2Inf_apply]
   exact mem_lpMeas_iff_aestronglyMeasurable.mp
-    (condExpL2 ℝ ℝ ((natFiltration hBmeas).le t) (itoIntegralL2 hB hBmeas f)).2
+    (condExpL2 ℝ ℝ ((natFiltration hBmeas).le t) (itoIntegralL2 hB hBmeas f)).property
 
 /-- **The Itô-isometry contraction.** `‖(f●B)_t‖ ≤ ‖f‖`: conditional expectation is
 an L² contraction and the terminal integral is an isometry (`itoIntegralL2_norm`). -/
@@ -135,7 +135,7 @@ theorem condExp_itoSimple_eq (T t : ℝ≥0) (hBmeas : ∀ u, Measurable (B u))
       =ᵐ[μ] fun ω ↦ itoSimpleProcess hBmeas V t ω := by
   have hT'eq : itoSimpleProcess hBmeas V (max t T) = itoSimple hBmeas V :=
     itoSimpleProcess_eq_itoSimple hBmeas V fun p hp ↦ (hVT p hp).trans (le_max_right t T)
-  simpa only [hT'eq] using (itoSimpleProcess_isMartingale hB hBmeas V).2 t (max t T)
+  simpa only [hT'eq] using (itoSimpleProcess_isMartingale hB hBmeas V).condExp_ae_eq
       (le_max_left t T)
 
 /-- **Simple-process increment-independence.** For a simple

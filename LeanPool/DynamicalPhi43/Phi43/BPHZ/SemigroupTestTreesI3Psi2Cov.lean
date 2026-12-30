@@ -226,18 +226,7 @@ theorem i3Psi2Cov_bound_global {B : ℝ} (hB : 0 ≤ B) :
             mul_le_mul_of_nonneg_left bN2 (by norm_num)
         _ = _ := by ring)
     (by exact bCh)
-  have e : 12 * Q (z - z') ^ 2 * (∫ w, ∫ v, i3PsiPrincipal K Q z z' w v) +
-      72 * Q (z - z') * (∫ w, ∫ v, i3PsiChain K Q z z' z' z w v) +
-      36 * (∫ w, ∫ v, i3Psi2N1 K Q z z' w v) +
-      (72 * Q (z - z') * (∫ w, ∫ v, i3PsiChain K Q z z' z z' w v) +
-        144 * (∫ w, ∫ v, i3Psi2N2 K Q z z' w v)) + i3Psi2Chaos1Total K Q c z z' =
-      12 * Q (z - z') ^ 2 * (∫ w, ∫ v, i3PsiPrincipal K Q z z' w v) +
-      72 * Q (z - z') * (∫ w, ∫ v, i3PsiChain K Q z z' z' z w v) +
-      36 * (∫ w, ∫ v, i3Psi2N1 K Q z z' w v) +
-      72 * Q (z - z') * (∫ w, ∫ v, i3PsiChain K Q z z' z z' w v) +
-      144 * (∫ w, ∫ v, i3Psi2N2 K Q z z' w v) + i3Psi2Chaos1Total K Q c z z' := by ring
-  rw [e]
-  exact key
+  simpa only [add_assoc] using key
 
 end RegularityStructures
 

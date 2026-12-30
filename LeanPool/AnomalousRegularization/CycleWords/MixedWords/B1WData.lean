@@ -165,7 +165,7 @@ theorem stageExp_momentIndices_sub {n : ℕ} {β : ℕ × ℕ} (hβ : β ∈ mom
   omega
 
 theorem stageExp_sum_subtype_ite {S : Finset (ℕ × ℕ)} {τ : ℕ × ℕ} (hτ : τ ∈ S)
-    (c : {β // β ∈ S} → Prop) [DecidablePred c] (hc : ∀ β', c β' ↔ β'.1 = τ)
+    (c : {β // β ∈ S} → Prop) [DecidablePred c] (hc : ∀ β', c β' ↔ β'.val = τ)
     (f : {β // β ∈ S} → ℂ) :
     ∑ β' : {β // β ∈ S}, (if c β' then f β' else 0) = f ⟨τ, hτ⟩ := by
   rw [Finset.sum_eq_single (⟨τ, hτ⟩ : {β // β ∈ S})]
@@ -237,7 +237,7 @@ theorem stageExp_same_sum
       simp only [apply_ite Complex.ofReal, Complex.ofReal_one, Complex.ofReal_zero, ite_mul,
         one_mul, zero_mul]
       simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-      have hβ := i.2.2.1.2
+      have hβ := i.2.2.1.property
       have m1 : ((b1wMom i).1 - 2, (b1wMom i).2) ∈
           momentIndices (b1wLevelMoments m Ks i.1) := by
         simpa [b1wMom] using stageExp_momentIndices_sub hβ 2 0
@@ -288,11 +288,11 @@ theorem stageExp_letterTransform_eq
     (b : Fin (Module.finrank ℝ (h x))) (i' : B1WIndex ι h Nw m Ks) (r : ℝ) (φ : Vec 2 → ℂ) :
     b1wLetterTransform F θ (⟨l.succ, x, β, b⟩ : B1WIndex ι h Nw m Ks) i' r φ = fun z =>
       if i'.1 = l.castSucc then
-        -((((β.1).1 : ℝ) : ℂ) * b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b)
-            ((β.1.1 - 1, β.1.2)) 0 r φ i' z) -
-          (((β.1).2 : ℝ) : ℂ) * b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b)
-            (β.1.1, β.1.2 - 1) 1 r φ i' z -
-          ∑ k : Fin 2, b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b) β.1 k r
+        -((((β.val).1 : ℝ) : ℂ) * b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b)
+            ((β.val.1 - 1, β.val.2)) 0 r φ i' z) -
+          (((β.val).2 : ℝ) : ℂ) * b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b)
+            (β.val.1, β.val.2 - 1) 1 r φ i' z -
+          ∑ k : Fin 2, b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b) β.val k r
             (fibreCovDeriv (-θ) k φ) i' z
       else 0 := by
   funext z
@@ -321,31 +321,32 @@ theorem stageExp_letter_pair
       (fibreCovDeriv (-θ) k φ)) {Gs : Vec 2 → ℝ} (hGs : Integrable Gs) :
     stagePair θ Gs (b1wLetterTransform F θ (⟨l.succ, x, β, b⟩ : B1WIndex ι h Nw m Ks) i' r φ) =
       if i'.1 = l.castSucc then
-        -((((β.1).1 : ℝ) : ℂ) * stagePair θ Gs (b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x)
+        -((((β.val).1 : ℝ) : ℂ) * stagePair θ Gs (b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x)
           b)
-            ((β.1.1 - 1, β.1.2)) 0 r φ i')) -
-          (((β.1).2 : ℝ) : ℂ) * stagePair θ Gs (b1wLetterPart F θ l x
-            (stdOrthonormalBasis ℝ (h x) b) (β.1.1, β.1.2 - 1) 1 r φ i') -
-          ∑ k : Fin 2, stagePair θ Gs (b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b) β.1 k r
-            (fibreCovDeriv (-θ) k φ) i')
+            ((β.val.1 - 1, β.val.2)) 0 r φ i')) -
+          (((β.val).2 : ℝ) : ℂ) * stagePair θ Gs (b1wLetterPart F θ l x
+            (stdOrthonormalBasis ℝ (h x) b) (β.val.1, β.val.2 - 1) 1 r φ i') -
+          ∑ k : Fin 2, stagePair θ Gs (b1wLetterPart F θ l x
+            (stdOrthonormalBasis ℝ (h x) b) β.val k r (fibreCovDeriv (-θ) k φ) i')
       else 0 := by
   rw [stageExp_letterTransform_eq]
   by_cases hC : i'.1 = l.castSucc
   · simp only [hC, ite_true]
     have e0 := stageExp_letterPart_mem F hord θ l x (stdOrthonormalBasis ℝ (h x) b)
-      (β.1.1 - 1, β.1.2) 0 r hr φ hφ hφp i'
+      (β.val.1 - 1, β.val.2) 0 r hr φ hφ hφp i'
     have e1 := stageExp_letterPart_mem F hord θ l x (stdOrthonormalBasis ℝ (h x) b)
-      (β.1.1, β.1.2 - 1) 1 r hr φ hφ hφp i'
-    have ek : ∀ k, b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b) β.1 k r
+      (β.val.1, β.val.2 - 1) 1 r hr φ hφ hφp i'
+    have ek : ∀ k, b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b) β.val k r
         (fibreCovDeriv (-θ) k φ) i' ∈ stageTests := fun k =>
-      stageExp_letterPart_mem F hord θ l x (stdOrthonormalBasis ℝ (h x) b) β.1 k r hr _ (hD k)
+      stageExp_letterPart_mem F hord θ l x (stdOrthonormalBasis ℝ (h x) b) β.val k r hr _ (hD k)
         (isZ2Periodic_fibreCovDeriv hφp _ k) i'
-    have hA : (fun z => -((((β.1).1 : ℝ) : ℂ) * b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x)
+    have hA : (fun z => -((((β.val).1 : ℝ) : ℂ) * b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x)
       b)
-            ((β.1.1 - 1, β.1.2)) 0 r φ i' z)) ∈ stageTests :=
+            ((β.val.1 - 1, β.val.2)) 0 r φ i' z)) ∈ stageTests :=
       stageTests_neg_mem (stageTests_const_mul_mem _ e0)
-    have hB : (fun z => (((β.1).2 : ℝ) : ℂ) * b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b)
-            ((β.1.1, β.1.2 - 1)) 1 r φ i' z) ∈ stageTests := stageTests_const_mul_mem _ e1
+    have hB : (fun z => (((β.val).2 : ℝ) : ℂ) * b1wLetterPart F θ l x
+        (stdOrthonormalBasis ℝ (h x) b) ((β.val.1, β.val.2 - 1)) 1 r φ i' z) ∈ stageTests :=
+      stageTests_const_mul_mem _ e1
     have hAB := stageTests_sub_mem hA hB
     have hS := stageTests_sum_mem (Finset.univ : Finset (Fin 2)) _ fun k _ => ek k
     rw [stagePair_sub_test θ hGs hAB hS, stagePair_sub_test θ hGs hA hB,
@@ -372,27 +373,27 @@ theorem stageExp_letter_sum
     ∑ i' : B1WIndex ι h Nw m Ks, stagePair θ (fun y => momentWeight (b1wMom i') y *
         inner ℝ (b1wVec i') (planeValue (F.u i'.1 i'.2.1 r) y))
       (b1wLetterTransform F θ (⟨l.succ, x, β, b⟩ : B1WIndex ι h Nw m Ks) i' r φ) =
-      -((((β.1).1 : ℝ) : ℂ) * b1wLetterExpansion F θ l x (stdOrthonormalBasis ℝ (h x) b)
-            (β.1.1 - 1, β.1.2) 0 r φ) -
-        (((β.1).2 : ℝ) : ℂ) * b1wLetterExpansion F θ l x (stdOrthonormalBasis ℝ (h x) b)
-          (β.1.1, β.1.2 - 1) 1 r φ -
-        ∑ k : Fin 2, b1wLetterExpansion F θ l x (stdOrthonormalBasis ℝ (h x) b) β.1 k r
+      -((((β.val).1 : ℝ) : ℂ) * b1wLetterExpansion F θ l x (stdOrthonormalBasis ℝ (h x) b)
+            (β.val.1 - 1, β.val.2) 0 r φ) -
+        (((β.val).2 : ℝ) : ℂ) * b1wLetterExpansion F θ l x (stdOrthonormalBasis ℝ (h x) b)
+          (β.val.1, β.val.2 - 1) 1 r φ -
+        ∑ k : Fin 2, b1wLetterExpansion F θ l x (stdOrthonormalBasis ℝ (h x) b) β.val k r
           (fibreCovDeriv (-θ) k φ) := by
   have hG : ∀ i' : B1WIndex ι h Nw m Ks, Integrable (fun y => momentWeight (b1wMom i') y *
       inner ℝ (b1wVec i') (planeValue (F.u i'.1 i'.2.1 r) y)) :=
     fun i' => stageExp_integrable_moment F hM i'.1 i'.2.1 r hr _ _
-  have hβ := β.2
-  have hb1 : ((β.1.1 - 1, β.1.2) : ℕ × ℕ).1 + (β.1.1 - 1, β.1.2).2 ≤ b1wLevelMoments m Ks l.succ :=
-    by
+  have hβ := β.property
+  have hb1 : ((β.val.1 - 1, β.val.2) : ℕ × ℕ).1 + (β.val.1 - 1, β.val.2).2 ≤
+      b1wLevelMoments m Ks l.succ := by
     simp only [momentIndices, Finset.mem_filter] at hβ
     simp only
     omega
-  have hb2 : ((β.1.1, β.1.2 - 1) : ℕ × ℕ).1 + (β.1.1, β.1.2 - 1).2 ≤ b1wLevelMoments m Ks l.succ :=
-    by
+  have hb2 : ((β.val.1, β.val.2 - 1) : ℕ × ℕ).1 + (β.val.1, β.val.2 - 1).2 ≤
+      b1wLevelMoments m Ks l.succ := by
     simp only [momentIndices, Finset.mem_filter] at hβ
     simp only
     omega
-  have hb3 : β.1.1 + β.1.2 ≤ b1wLevelMoments m Ks l.succ := by
+  have hb3 : β.val.1 + β.val.2 ≤ b1wLevelMoments m Ks l.succ := by
     simp only [momentIndices, Finset.mem_filter] at hβ
     exact hβ.2
   simp only [Fin.sum_univ_two]
@@ -433,12 +434,12 @@ theorem stageExp_letterTransform_mem
   by_cases hC : i'.1 = l.castSucc
   · simp only [hC, ite_true]
     have e0 := stageExp_letterPart_mem F hord θ l x (stdOrthonormalBasis ℝ (h x) b)
-      (β.1.1 - 1, β.1.2) 0 r hr φ hφ hφp i'
+      (β.val.1 - 1, β.val.2) 0 r hr φ hφ hφp i'
     have e1 := stageExp_letterPart_mem F hord θ l x (stdOrthonormalBasis ℝ (h x) b)
-      (β.1.1, β.1.2 - 1) 1 r hr φ hφ hφp i'
-    have ek : ∀ k, b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b) β.1 k r
+      (β.val.1, β.val.2 - 1) 1 r hr φ hφ hφp i'
+    have ek : ∀ k, b1wLetterPart F θ l x (stdOrthonormalBasis ℝ (h x) b) β.val k r
         (fibreCovDeriv (-θ) k φ) i' ∈ stageTests := fun k =>
-      stageExp_letterPart_mem F hord θ l x (stdOrthonormalBasis ℝ (h x) b) β.1 k r hr _ (hD k)
+      stageExp_letterPart_mem F hord θ l x (stdOrthonormalBasis ℝ (h x) b) β.val k r hr _ (hD k)
         (isZ2Periodic_fibreCovDeriv hφp _ k) i'
     exact stageTests_sub_mem (stageTests_sub_mem (stageTests_neg_mem
       (stageTests_const_mul_mem _ e0)) (stageTests_const_mul_mem _ e1))
@@ -699,9 +700,9 @@ theorem b1wScale_eq_zero_of_le (π : ι → ℝ) {ϖ : ℝ} (ηg : ℝ)
     rcases mul_eq_zero.1 h0 with h1 | h1
     · exfalso
       have hp : 0 < π i'.2.1 ^ (-(1 / 2 : ℝ)) := Real.rpow_pos_of_pos (hπ _) _
-      have hf : 0 < ((i'.2.2.1.1.1.factorial * i'.2.2.1.1.2.factorial : ℕ) : ℝ) := by positivity
-      have : 0 < π i'.2.1 ^ (-(1 / 2 : ℝ)) * ϖ ^ (i'.2.2.1.1.1 + i'.2.2.1.1.2) /
-          ((i'.2.2.1.1.1.factorial * i'.2.2.1.1.2.factorial : ℕ) : ℝ) := by positivity
+      have hf : 0 < ((i'.2.2.1.val.1.factorial * i'.2.2.1.val.2.factorial : ℕ) : ℝ) := by positivity
+      have : 0 < π i'.2.1 ^ (-(1 / 2 : ℝ)) * ϖ ^ (i'.2.2.1.val.1 + i'.2.2.1.val.2) /
+          ((i'.2.2.1.val.1.factorial * i'.2.2.1.val.2.factorial : ℕ) : ℝ) := by positivity
       linarith
     · exact inv_eq_zero.1 h1
   rw [b1wAmp_eq_zero_of_le ηg letters hjj hA, inv_zero, mul_zero]
@@ -890,8 +891,8 @@ theorem b1wScale_level_zero_sq {ι : Type u} {h : ι → Type v} [∀ i, NormedA
     (letters : Fin Nw → CycleLetter ι h D) (i : B1WIndex ι h Nw m Ks) (hi : i.1 = 0)
     (hπ : 0 < π i.2.1) :
     ‖b1wScale π ϖ ηg letters i‖ ^ 2 = (π i.2.1)⁻¹ *
-      (ϖ ^ (i.2.2.1.1.1 + i.2.2.1.1.2) /
-        ((i.2.2.1.1.1.factorial * i.2.2.1.1.2.factorial : ℕ) : ℝ)) ^ 2 := by
+      (ϖ ^ (i.2.2.1.val.1 + i.2.2.1.val.2) /
+        ((i.2.2.1.val.1.factorial * i.2.2.1.val.2.factorial : ℕ) : ℝ)) ^ 2 := by
   have hA : b1wAmp ηg letters i.1 = 1 := by
     rw [hi]
     unfold b1wAmp
@@ -915,7 +916,7 @@ theorem b1w_level_zero_norms (hL : LevelZeroDataStatement.{v}) {K : ScalarConsta
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁) (m : ℕ)
     (Ks : Fin Nw → ℕ) (θ : Vec 2) (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ)
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))
@@ -982,7 +983,7 @@ theorem b1w_level_succ_zero {K : ScalarConstants} {g₁ : ℝ}
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁) (m : ℕ)
     (Ks : Fin Nw → ℕ) (θ : Vec 2) (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ)
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))
@@ -991,7 +992,7 @@ theorem b1w_level_succ_zero {K : ScalarConstants} {g₁ : ℝ}
   refine Lp.ext ?_
   filter_upwards [cellRawTrace_ae _ F.a (hmem i F.a ha), hval i F.a ha,
     frame_initial_level_succ F θ i.1 hi i.2.1 (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2)
-      i.2.2.1.1, Lp.coeFn_zero ℂ 2 (volume.restrict AVenhance.unitCube)] with z h1 h2 h3 h4
+      i.2.2.1.val, Lp.coeFn_zero ℂ 2 (volume.restrict AVenhance.unitCube)] with z h1 h2 h3 h4
   rw [h1, h2, h3, h4]
 
 end Frame
@@ -1095,7 +1096,7 @@ omit [Fintype ι] [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (
 theorem b1wSt_level_zero {m : ℕ} {Ks : Fin Nw → ℕ} (x : ι)
     (β : {β : ℕ × ℕ // β ∈ momentIndices (b1wLevelMoments m Ks 0)})
     (e : Fin (Module.finrank ℝ (h x))) :
-    b1wSt (⟨0, x, (β, e)⟩ : B1WIndex ι h Nw m Ks) = (β.1.1 + β.1.2) * (Nw + 1) := by
+    b1wSt (⟨0, x, (β, e)⟩ : B1WIndex ι h Nw m Ks) = (β.val.1 + β.val.2) * (Nw + 1) := by
   unfold b1wSt b1wDeg
   simp [b1wPrefix_zero]
 
@@ -1106,7 +1107,7 @@ theorem b1w_stage_data_le (hL : LevelZeroDataStatement.{v}) {K : ScalarConstants
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁) (m : ℕ)
     (Ks : Fin Nw → ℕ) (θ : Vec 2) (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ)
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))
@@ -1118,11 +1119,11 @@ theorem b1w_stage_data_le (hL : LevelZeroDataStatement.{v}) {K : ScalarConstants
     cellScalarCLM (b1wScale F.π F.ϖ F.ηg F.letters i) (cellRawTrace (Dθ i) F.a) with hW
   set N := b1wLevelMoments m Ks 0 with hN
   set a : {β : ℕ × ℕ // β ∈ momentIndices N} → ℝ := fun β =>
-    if (β.1.1 + β.1.2) * (Nw + 1) = k then b1wDataTerm F.π F.ϖ F.φ θ β.1 else 0 with ha
+    if (β.val.1 + β.val.2) * (Nw + 1) = k then b1wDataTerm F.π F.ϖ F.φ θ β.val else 0 with ha
   have ha0 : ∀ β, 0 ≤ a β := fun β => by
     simp only [ha]
     split_ifs
-    · exact b1wDataTerm_nonneg F.π hϖ F.φ θ β.1
+    · exact b1wDataTerm_nonneg F.π hϖ F.φ θ β.val
     · exact le_rfl
   -- the higher levels vanish
   have hsucc : ∀ (j : Fin Nw) y, W ⟨j.succ, y⟩ = 0 := by
@@ -1144,9 +1145,9 @@ theorem b1w_stage_data_le (hL : LevelZeroDataStatement.{v}) {K : ScalarConstants
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun β _ => ?_
     simp only [b1wSt_level_zero]
-    by_cases hc : (β.1.1 + β.1.2) * (Nw + 1) = k
+    by_cases hc : (β.val.1 + β.val.2) * (Nw + 1) = k
     · simp only [hc, ite_true, ha]
-      exact (b1w_level_zero_norms hL F m Ks θ Dθ hval hmem β.1 β.2).2
+      exact (b1w_level_zero_norms hL F m Ks θ Dθ hval hmem β.val β.property).2
     · simp [hc, ha]
   have hsq : ∑ β : {β : ℕ × ℕ // β ∈ momentIndices N}, a β ^ 2 ≤
       (∑ β : {β : ℕ × ℕ // β ∈ momentIndices N}, a β) ^ 2 :=

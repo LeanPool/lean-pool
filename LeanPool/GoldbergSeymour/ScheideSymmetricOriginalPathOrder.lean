@@ -131,7 +131,7 @@ private theorem helper_branch_436.{u_1, u_2} :
           rw [show p.getVert i4.val = Sum.inr R.f2 by simpa [i4] using hj4,
             hcase] at hretAdj
           have hretAdj' : Incident G y R.f2 ∧
-              (phi R.f2 = some d.1 ∨ phi R.f2 = some beta) := by
+              (phi R.f2 = some d.val ∨ phi R.f2 = some beta) := by
             simpa [H, ir, TwoColorIncidenceGraph] using hretAdj
           exact hretAdj'.1
         have hy : y = R.v2 ∨ y = R.u2 := by
@@ -301,7 +301,7 @@ private theorem helper_branch_524.{u_1, u_2} :
           rw [show p.getVert i4.val = Sum.inr R.f1 by simpa [i4] using hj0,
             hcase] at hretAdj
           have hretAdj' : Incident G y R.f1 ∧
-              (phi R.f1 = some d.1 ∨ phi R.f1 = some beta) := by
+              (phi R.f1 = some d.val ∨ phi R.f1 = some beta) := by
             simpa [H, ir, TwoColorIncidenceGraph] using hretAdj
           exact hretAdj'.1
         have hy : y = R.v1 ∨ y = R.u1 := by
@@ -387,7 +387,7 @@ private theorem helper_startNeighborUnique_582.{u_1, u_2} :
   | inr e =>
       rw [hxcase] at hx
       rcases (by simpa [H, TwoColorIncidenceGraph] using hx) with ⟨hve, hec⟩
-      have hedelta : phi e = some d.1 :=
+      have hedelta : phi e = some d.val :=
         hec.resolve_right (hbetaAbsent e hve)
       cases hnext : p.getVert 1 with
       | inl w =>
@@ -397,7 +397,7 @@ private theorem helper_startNeighborUnique_582.{u_1, u_2} :
           rw [hnext] at hfirst
           rcases (by simpa [H, TwoColorIncidenceGraph] using hfirst) with
             ⟨hvf, hfc⟩
-          have hfdelta : phi f = some d.1 :=
+          have hfdelta : phi f = some d.val :=
             hfc.resolve_right (hbetaAbsent f hvf)
           have hef : e = f := by
             by_contra hne
@@ -492,7 +492,7 @@ private theorem helper_continuation_644.{u_1, u_2} :
       insideNonempty qv w hwX hqvw hafter hqvlt qf hqfval hqadj'
   obtain ⟨f, hqff, hwf, hfcolor⟩ : ∃ f : E,
       p.getVert qf.val = Sum.inr f ∧ Incident G w f ∧
-        (phi f = some d.1 ∨ phi f = some beta) := by
+        (phi f = some d.val ∨ phi f = some beta) := by
     cases hnext : p.getVert qf.val with
     | inl a =>
         exfalso
@@ -520,7 +520,7 @@ private theorem helper_continuation_644.{u_1, u_2} :
         refine ⟨a, rfl, ?_⟩
         rw [hnext] at hfxadj'
         have hfxadj'' : Incident G a f ∧
-            (phi f = some d.1 ∨ phi f = some beta) := by
+            (phi f = some d.val ∨ phi f = some beta) := by
           simpa [H, TwoColorIncidenceGraph] using hfxadj'
         exact hfxadj''.1
     | inr e =>
@@ -536,13 +536,13 @@ private theorem helper_continuation_644.{u_1, u_2} :
   have hfBoundary : f ∈ BoundaryEdges G X := by
     simp only [BoundaryEdges, Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨w, hwX, x, hxX, hfends⟩
-  have hfdelta : phi f = some d.1 := by
+  have hfdelta : phi f = some d.val := by
     rcases hfcolor with hfd | hfb
     · exact hfd
     · exact False.elim ((hclosed (f := f) (c := beta) (v := v)
         hfBoundary hvX hfb) hbeta)
   have hwExit : ScheideExitVertex T phi w := by
-    exact ⟨v, beta, d.1, hvX, hbeta, d.2, z, p, hp, qv, hqvw, hwX,
+    exact ⟨v, beta, d.val, hvX, hbeta, d.property, z, p, hp, qv, hqvw, hwX,
       by simpa [X] using hafter⟩
   have hwExits : w ∈ ScheideExitVertices T phi := by
     simp only [ScheideExitVertices, Finset.mem_filter, Finset.mem_univ, true_and]
@@ -566,7 +566,7 @@ private theorem helper_continuation_644.{u_1, u_2} :
     rintro (hw0 | hw1)
     · exact baseBlockNe 0 (hay.trans hw0)
     · exact baseBlockNe 1 (hay.trans hw1)
-  have hfColorBoundaryZ : f ∈ BoundaryColorEdges G phi Z d.1 := by
+  have hfColorBoundaryZ : f ∈ BoundaryColorEdges G phi Z d.val := by
     simp only [BoundaryColorEdges, Finset.mem_filter]
     refine ⟨?_, hfdelta⟩
     simp only [BoundaryEdges, Finset.mem_filter, Finset.mem_univ, true_and]
@@ -772,14 +772,14 @@ theorem ScheideSymmetricOriginalPathOrder {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (R : ScheideReplacementData G k e0 phi T C D d) :
     ∀ (beta : Fin k) (v z : V)
-      (p : (TwoColorIncidenceGraph G phi d.1 beta).Walk (Sum.inl v) (Sum.inl z)),
+      (p : (TwoColorIncidenceGraph G phi d.val beta).Walk (Sum.inl v) (Sum.inl z)),
     v ∈
         TreeSequenceVertexSet T \
           {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1} →
     beta ∈ MissingColors G phi v →
     beta ∈ TreeFreeColors phi T →
     beta ≠ C.gamma (D.gammaIndex d) →
-    ScheideDefectiveChainPath T phi d.1 beta v z p →
+    ScheideDefectiveChainPath T phi d.val beta v z p →
     ∃ (h : E) (i0 i1 i2 i3 i4 qv qf : Fin (p.length + 1)),
     phi h = some beta ∧
       G.ends h = s(R.u1, R.u2) ∧
@@ -811,7 +811,7 @@ theorem ScheideSymmetricOriginalPathOrder {V E : Type*}
   let Z := X \
     {C.blockVertex (D.gammaIndex d) 0,
       C.blockVertex (D.gammaIndex d) 1}
-  let H := TwoColorIncidenceGraph G phi d.1 beta
+  let H := TwoColorIncidenceGraph G phi d.val beta
   have hvZ : v ∈ Z := by simpa [Z, X] using hv
   have hvX : v ∈ X := (Finset.mem_sdiff.mp hvZ).1
   have hproper : IsProperEdgeColoring G phi :=
@@ -829,24 +829,24 @@ theorem ScheideSymmetricOriginalPathOrder {V E : Type*}
     simp only [BoundaryEdges, Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨R.v2, (Finset.mem_sdiff.mp R.v2_in_remainder).1,
       R.u2, R.u2_outside, R.f2_ends⟩
-  have hdeltaBeta : d.1 ≠ beta := by
+  have hdeltaBeta : d.val ≠ beta := by
     intro hdb
-    have hn := hclosed (f := R.f1) (c := d.1) (v := v)
+    have hn := hclosed (f := R.f1) (c := d.val) (v := v)
       hf1Boundary hvX R.f1_color
     exact hn (hdb ▸ hbeta)
   obtain ⟨h, hhcolor, hhends⟩ :=
     ScheideReplacementInternalMissing G k e0 phi T C D d R beta
       hbetaGamma ⟨v, hv, hbeta⟩
   have hf1ColorBoundary :
-      R.f1 ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.1 := by
+      R.f1 ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.val := by
     simp only [BoundaryColorEdges, Finset.mem_filter]
     exact ⟨by simpa [X] using hf1Boundary, R.f1_color⟩
   have hf2ColorBoundary :
-      R.f2 ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.1 := by
+      R.f2 ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.val := by
     simp only [BoundaryColorEdges, Finset.mem_filter]
     exact ⟨by simpa [X] using hf2Boundary, R.f2_color⟩
   have hchain := ScheideDefectiveChainBoundaryEdges G k e0 phi T
-    C.globally_maximum d.1 beta d.2 hfree v hvX hbeta z p hp
+    C.globally_maximum d.val beta d.property hfree v hvX hbeta z p hp
   have hf1Support : Sum.inr R.f1 ∈ p.support :=
     (hchain R.f1).mp hf1ColorBoundary |>.2
   have hf2Support : Sum.inr R.f2 ∈ p.support :=
@@ -862,7 +862,7 @@ theorem ScheideSymmetricOriginalPathOrder {V E : Type*}
   have hf1Component :
       H.connectedComponentMk (Sum.inr R.f1) =
         H.connectedComponentMk (Sum.inl v) := by
-    change Sum.inr R.f1 ∈ TwoColorComponent G phi d.1 beta (Sum.inl v)
+    change Sum.inr R.f1 ∈ TwoColorComponent G phi d.val beta (Sum.inl v)
     rw [← hp.2.2.2]
     exact hf1Support
   have hu1Component :
@@ -884,7 +884,7 @@ theorem ScheideSymmetricOriginalPathOrder {V E : Type*}
       H.connectedComponentMk x = H.connectedComponentMk (Sum.inl v) →
         x ∈ p.support := by
     intro x hx
-    have hx' : x ∈ TwoColorComponent G phi d.1 beta (Sum.inl v) := hx
+    have hx' : x ∈ TwoColorComponent G phi d.val beta (Sum.inl v) := hx
     rw [← hp.2.2.2] at hx'
     exact hx'
   have hu1Support : Sum.inl R.u1 ∈ p.support :=

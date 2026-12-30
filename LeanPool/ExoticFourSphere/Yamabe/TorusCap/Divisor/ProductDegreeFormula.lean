@@ -454,8 +454,8 @@ theorem persists (h : Sweep a b F i)
   refine ⟨hq.toIsolatedLocus, ?_⟩
   exact absDegree?_family (f := fun q : Metric.ball p r => F q) (K := fun q => K q)
     (fun q => ⟨_, h.glob q⟩)
-    (fun q x => (h.familyC q x).comp_param continuous_subtype_val.continuousAt)
-    (fun q => (hK q).comp continuous_subtype_val.continuousAt)
+    (fun q x => (h.familyC q x).comp_param continuous_subtypeVal.continuousAt)
+    (fun q => (hK q).comp continuous_subtypeVal.continuousAt)
     ⟨p, Metric.mem_ball_self hr⟩ ⟨q, hqr⟩
 
 theorem regular (h : Sweep a b F i)

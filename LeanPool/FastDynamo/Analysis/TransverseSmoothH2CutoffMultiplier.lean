@@ -811,6 +811,29 @@ def laplacianDefect (b : TransverseC3H2) :
         (scalarMultiplierApply (transverseH2Embedding b)).comp
           packageLaplacian)
 
+/-- Pointwise value of a second-order defect combination of continuous linear maps. -/
+private theorem secondOrderDefect_apply {P E : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℂ P] [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (T V L : P →L[ℂ] E) (G : Fin 2 → P →L[ℂ] E) (x : P) :
+    (T + (-1 : ℂ) • (V + (2 : ℂ) • (∑ j : Fin 2, G j) + L)) x =
+      T x - (V x + (2 : ℂ) • (∑ j : Fin 2, G j x) + L x) := by
+  simp only [neg_smul, one_smul, ← sub_eq_add_neg, sub_apply, add_apply, smul_apply, sum_apply]
+
+/-- The second-order product-rule defect of a package `x`, written out at a field `b`. -/
+theorem laplacianDefect_apply (b : TransverseC3H2) (x : SecondOrderCutoffPackage) :
+    laplacianDefect b x =
+      transverseLaplacianFromH2 (packageDomainMul x b) -
+        (scalarVectorMulTransverse (packageValue x) (transverseLaplacianFromH2 b) +
+          (2 : ℂ) • (∑ j : Fin 2,
+            scalarVectorMulTransverse (packageGradientCoord j x)
+              (transverseDerivFromH2 j b)) +
+          scalarVectorMulTransverse (packageLaplacian x) (transverseH2Embedding b)) :=
+  secondOrderDefect_apply
+    (transverseLaplacianFromH2.comp (packageDomainApply b))
+    ((scalarMultiplierApply (transverseLaplacianFromH2 b)).comp packageValue)
+    ((scalarMultiplierApply (transverseH2Embedding b)).comp packageLaplacian)
+    (fun j ↦ (scalarMultiplierApply (transverseDerivFromH2 j b)).comp (packageGradientCoord j)) x
+
 /-- The zeroth-order product-rule defect vanishes on a single-frequency package: for the
 monomial `c e_n` the `H²` multiplier followed by the `L²` embedding equals multiplication
 by the `L∞` value. -/
@@ -851,15 +874,12 @@ multiplier `c e_n`. -/
 theorem laplacianDefect_coefficient
     (n : TransverseFrequency) (c : ℂ) (b : TransverseC3H2) :
     laplacianDefect b (coefficientSecondOrderPackage n c) = 0 := by
-  simp only [laplacianDefect, packageDomainApply, scalarMultiplierApply,
-    coefficientSecondOrderPackage, packageDomainMul_apply,
-    packageValue_apply, packageGradientCoord_apply,
-    packageLaplacian_apply, add_apply, smul_apply, one_smul, neg_smul,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply,
-    sum_apply]
+  rw [laplacianDefect_apply]
+  simp only [coefficientSecondOrderPackage, packageDomainMul_apply, packageValue_apply,
+    packageGradientCoord_apply, packageLaplacian_apply]
   rw [transverseLaplacianFromH2_polynomialH2Multiplier,
     polynomialLaplacianProductMap_apply]
-  exact add_neg_cancel _
+  exact sub_self _
 
 /-- Since `embeddingDefect b` is a continuous linear map killing every single-frequency
 term, it also kills the summed package: the completed multiplier still agrees with
@@ -965,15 +985,8 @@ def summableFourierPeriodicSecondOrderCutoff
                 (transverseDerivFromH2 j b)) +
             scalarVectorMulTransverse
               (packageLaplacian (completedSecondOrderPackage a))
-              (transverseH2Embedding b)) = 0 := by
-      simp only [laplacianDefect, packageDomainApply,
-        scalarMultiplierApply, packageDomainMul_apply,
-        packageValue_apply, packageGradientCoord_apply,
-        packageLaplacian_apply, add_apply, smul_apply, one_smul, neg_smul,
-        ContinuousLinearMap.comp_apply,
-        ContinuousLinearMap.apply_apply, sum_apply] at h
-      rw [← sub_eq_add_neg] at h
-      exact h
+              (transverseH2Embedding b)) = 0 :=
+      (laplacianDefect_apply b _).symm.trans h
     exact sub_eq_zero.mp h'
 
 end TransverseSmoothH2CutoffMultiplier

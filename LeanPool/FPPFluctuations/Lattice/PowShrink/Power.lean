@@ -105,14 +105,14 @@ theorem pow_shrink_tangent_power (μ : PtNorm 1) (hd : Differentiable ℝ (slope
 
 /-- The exponential width bound gives uniform power control of the inverse support map. -/
 theorem pow_shrink_circle_power (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (hC1 : IsC1HolderOnCircle μ (1 / 4))
-    (hs : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hr : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hs : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hr : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {C α : ℝ} (hC : 0 < C) (hα : 0 < α)
     (hwidth : ∀ᶠ l : ℝ in atTop, ∀ t : Icc (-1 : ℝ) 1, powWidth μ t l ≤ C * Real.exp (-α * l)) :
     ∃ A : ℝ, 0 < A ∧ ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-      ∀ d : ℝ, 0 < d → ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) e'‖ ≤ d →
+      ∀ d : ℝ, 0 < d → ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) e'‖ ≤ d →
         ‖e - e'‖ ≤ A * d ^ α := by
   obtain ⟨θ, hθ, hchart⟩ := pow_shrink_circle_le_width μ hS hC1 hs hr
   obtain ⟨l₀, hl₀⟩ := eventually_atTop.mp hwidth

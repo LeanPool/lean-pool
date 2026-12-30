@@ -165,21 +165,21 @@ theorem
   let S : Finset (TriadicCube d) := descendantsAtScaleScaleColorClass Q k c
   by_cases hS : S.Nonempty
   · let Y : {R : TriadicCube d // R ∈ S} → RegCoeffField d → ℝ :=
-      fun R => X R.1
+      fun R => X R.val
     have h_indep : ProbabilityTheory.iIndepFun Y P := by
       exact iIndepFun_descendantsAtScaleScaleColorClass_of_restrictionUnitRangeDependentLaw
         (Q := Q) (k := k) (c := c) (P := P) hP
-        (fun R => hX_local R.1 R.2)
+        (fun R => hX_local R.val R.property)
     have h_aemeas : ∀ R, AEMeasurable (Y R) P := by
       intro R
-      exact hX_aemeas R.1 R.2
+      exact hX_aemeas R.val R.property
     have hY :
         ∀ R ∈ S.attach, IsBigO P (gammaSigma σ) (Y R) K := by
       intro R _hR
-      exact hX R.1 R.2
+      exact hX R.val R.property
     have h_meanY : ∀ R ∈ S.attach, ∫ a, Y R a ∂P = 0 := by
       intro R _hR
-      exact h_mean R.1 R.2
+      exact h_mean R.val R.property
     have hS_attach : S.attach.Nonempty := by
       simpa using hS
     have hsum_eq :

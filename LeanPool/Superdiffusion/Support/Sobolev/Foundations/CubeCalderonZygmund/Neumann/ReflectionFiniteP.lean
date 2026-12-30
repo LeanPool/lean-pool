@@ -228,7 +228,8 @@ theorem memLp_openCubeSet_succ_originCube_cubeCoordinateFoldReflectedVectorField
         (cubeCoordinateFoldReflectedVectorField (originCube d m) G x))
       p.exponent
       (volume.restrict (openCubeSet (originCube d (m + 1)))) := by
-  rw [memLp_iff, eLpNorm_openCubeSet_succ_originCube_cubeCoordinateFoldReflectedVectorField]
+  rw [memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans p.one_lt).ne',
+    eLpNorm_openCubeSet_succ_originCube_cubeCoordinateFoldReflectedVectorField]
   refine ENNReal.mul_lt_top ?_ hG.eLpNorm_lt_top
   exact ENNReal.rpow_lt_top_of_nonneg (by positivity) (by simp)
 

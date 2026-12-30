@@ -10,6 +10,7 @@ module
 public import Mathlib.Data.Set.PowersetCard
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-! # Compound matrices and multiplicativity of minors -/
 

@@ -337,24 +337,18 @@ private theorem sharp_cap_numeric {P x ln k M₀ N Sb Su SG S l2 cP r L₀ : ℝ
 /-- **Sharp permanent cap, general form.** For `√n ≥ 2^60` and `log n ≥ L₀`, where the
 rational conditions on `L₀`, `r` and `cP` hold, every bounded-box partition of width at most
 `(1019/250) h` with `per A < I_p(A)` has `log per A < cP √n log n`. -/
-private theorem sharp_cap_core {L₀ r cP : ℝ} (hr0 : 0 ≤ r)
-    (hl0 : (7364 / 10000 : ℝ) ≤ r * (L₀ / 4 - 40 * (6931471808 / 10 ^ 10) - 5 / 3))
-    (hl1 : (7364 / 10000 : ℝ) + ((1019 / 250) ^ 2 / (7 / 8) / (2575 / 1000) - 1) ≤
-      r * (L₀ / 4 - 1539 / 1000 - 5 / 3))
-    (hκ : 0 < 1 - 1 / 10 ^ 7 - r)
-    (hcP : 0 ≤ (1 - 1 / 10 ^ 7 - r) * cP - 1 / 2)
-    (hfin : (18381 / 10000 : ℝ) + 15732 / 10000 * (21804 / 10000) + r * (1001 / 1000) ≤
-      ((1 - 1 / 10 ^ 7 - r) * cP - 1 / 2) * L₀)
-    {n : ℕ} (hx : (2 : ℝ) ^ 60 ≤ √(n : ℝ)) (hL : L₀ ≤ Real.log n)
-    (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.PosSemidef) (hdiag : ∀ i, A i i = 1)
-    (p : Nat.Partition n)
-    (hh : (YoungDiagram.ofPartition p).colLen 0 * (YoungDiagram.ofPartition p).colLen 0 ≤ n)
-    (hrow : ∀ i < (YoungDiagram.ofPartition p).colLen 0,
-      (YoungDiagram.ofPartition p).colLen 0 ≤ (YoungDiagram.ofPartition p).rowLen i)
-    (hWh : ((YoungDiagram.ofPartition p).rowLen 0 : ℝ) ≤
-      (1019 / 250 : ℝ) * ((YoungDiagram.ofPartition p).colLen 0 : ℝ))
-    (hlt : A.permanent.re < (normImmanant p A).re) :
-    Real.log A.permanent.re < cP * √(n : ℝ) * Real.log n := by
+private theorem sharp_cap_core {L₀ r cP : ℝ} (hr0 : 0 ≤ r) (hl0 : (7364 / 10000 : ℝ) ≤ r * (L₀ / 4
+    - 40 * (6931471808 / 10 ^ 10) - 5 / 3)) (hl1 : (7364 / 10000 : ℝ) + ((1019 / 250) ^ 2 / (7 /
+    8) / (2575 / 1000) - 1) ≤ r * (L₀ / 4 - 1539 / 1000 - 5 / 3)) (hκ : 0 < 1 - 1 / 10 ^ 7 - r)
+    (hcP : 0 ≤ (1 - 1 / 10 ^ 7 - r) * cP - 1 / 2) (hfin : (18381 / 10000 : ℝ) + 15732 / 10000 *
+    (21804 / 10000) + r * (1001 / 1000) ≤ ((1 - 1 / 10 ^ 7 - r) * cP - 1 / 2) * L₀) {n : ℕ} (hx :
+    (2 : ℝ) ^ 60 ≤ √(n : ℝ)) (hL : L₀ ≤ Real.log n) (A : Matrix (Fin n) (Fin n) ℂ) (hA :
+    A.PosSemidef) (hdiag : ∀ i, A i i = 1) (p : Nat.Partition n) (hh : (YoungDiagram.ofPartition
+    p).colLen 0 * (YoungDiagram.ofPartition p).colLen 0 ≤ n) (hrow : ∀ i <
+    (YoungDiagram.ofPartition p).colLen 0, (YoungDiagram.ofPartition p).colLen 0 ≤
+    (YoungDiagram.ofPartition p).rowLen i) (hWh : ((YoungDiagram.ofPartition p).rowLen 0 : ℝ) ≤
+    (1019 / 250 : ℝ) * ((YoungDiagram.ofPartition p).colLen 0 : ℝ)) (hlt : A.permanent.re <
+    (normImmanant p A).re) : Real.log A.permanent.re < cP * √(n : ℝ) * Real.log n := by
   have hx0 : 0 < √(n : ℝ) := lt_of_lt_of_le (by norm_num) hx
   have hn0 : (0 : ℝ) < n := Real.sqrt_pos.1 hx0
   have hn1 : 1 ≤ n := by exact_mod_cast hn0
@@ -407,23 +401,19 @@ private theorem sharp_cap_core {L₀ r cP : ℝ} (hr0 : 0 ≤ r)
   have hsum : ∑ i ∈ range ((YoungDiagram.ofPartition p).colLen 0),
       ((YoungDiagram.ofPartition p).rowLen i : ℝ) = n := by
     rw [← Nat.cast_sum, ← YoungAux.card_eq_sum_rowLen _ le_rfl, YoungDiagram.card_ofPartition]
-  have hsq : ∑ i ∈ range ((YoungDiagram.ofPartition p).colLen 0),
-      ((YoungDiagram.ofPartition p).rowLen i : ℝ) ^ 2 ≤
-        (1019 / 250 + 1) * ((YoungDiagram.ofPartition p).colLen 0 : ℝ) * n -
-          1019 / 250 * ((YoungDiagram.ofPartition p).colLen 0 : ℝ) ^ 3 := by
+  have hsq : ∑ i ∈ range ((YoungDiagram.ofPartition p).colLen 0), ((YoungDiagram.ofPartition
+      p).rowLen i : ℝ) ^ 2 ≤ (1019 / 250 + 1) * ((YoungDiagram.ofPartition p).colLen 0 : ℝ) * n -
+      1019 / 250 * ((YoungDiagram.ofPartition p).colLen 0 : ℝ) ^ 3 := by
     set h : ℕ := (YoungDiagram.ofPartition p).colLen 0 with hhdef
-    have hpt : ∀ i ∈ range h, ((YoungDiagram.ofPartition p).rowLen i : ℝ) ^ 2 ≤
-        (1019 / 250 + 1) * (h : ℝ) * (YoungDiagram.ofPartition p).rowLen i -
-          1019 / 250 * (h : ℝ) ^ 2 := by
+    have hpt : ∀ i ∈ range h, ((YoungDiagram.ofPartition p).rowLen i : ℝ) ^ 2 ≤ (1019 / 250 + 1) *
+        (h : ℝ) * (YoungDiagram.ofPartition p).rowLen i - 1019 / 250 * (h : ℝ) ^ 2 := by
       intro i hi
       have hi' : i < h := Finset.mem_range.1 hi
-      have hlo : (h : ℝ) ≤ (YoungDiagram.ofPartition p).rowLen i := by
-        exact_mod_cast hrow i hi'
+      have hlo : (h : ℝ) ≤ (YoungDiagram.ofPartition p).rowLen i := by exact_mod_cast hrow i hi'
       have hhi : ((YoungDiagram.ofPartition p).rowLen i : ℝ) ≤
           (YoungDiagram.ofPartition p).rowLen 0 := by
         exact_mod_cast (YoungDiagram.ofPartition p).rowLen_anti 0 i (Nat.zero_le _)
-      have hhi' : ((YoungDiagram.ofPartition p).rowLen i : ℝ) ≤ 1019 / 250 * h :=
-        hhi.trans hWh
+      have hhi' : ((YoungDiagram.ofPartition p).rowLen i : ℝ) ≤ 1019 / 250 * h := hhi.trans hWh
       nlinarith [mul_nonneg (sub_nonneg.2 hlo) (sub_nonneg.2 hhi')]
     calc _ ≤ ∑ i ∈ range h, ((1019 / 250 + 1) * (h : ℝ) *
           (YoungDiagram.ofPartition p).rowLen i - 1019 / 250 * (h : ℝ) ^ 2) := sum_le_sum hpt
@@ -491,8 +481,7 @@ private theorem sharp_cap_core {L₀ r cP : ℝ} (hr0 : 0 ≤ r)
   have hlogc : Real.log (2575 / 1000 : ℝ) ≤ 1 - 1 / ((1019 / 250) ^ 2 / (7 / 8)) := by
     have he := Real.exp_one_gt_d9
     have he0 := Real.exp_pos 1
-    have h1 := Real.log_le_sub_one_of_pos
-      (show (0 : ℝ) < 2575 / 1000 / Real.exp 1 by positivity)
+    have h1 := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2575 / 1000 / Real.exp 1 by positivity)
     rw [Real.log_div (by norm_num) he0.ne', Real.log_exp] at h1
     have h2 : 2575 / 1000 / Real.exp 1 ≤ 2575 / 1000 / 2.7182818283 :=
       div_le_div_of_nonneg_left (by norm_num) (by norm_num) he.le
@@ -525,12 +514,11 @@ private theorem sharp_cap_core {L₀ r cP : ℝ} (hr0 : 0 ≤ r)
     rw [hlogM₁]
     linarith only [hlogC, hL]
   have hαnn : ∀ j, 0 ≤ α j := hA.eigenvalues_nonneg
-  have hSum : cφ * β₂ * ∑ j, (min (α j) M₁ - 1) ^ 2 +
-      ∑ j, (if M₁ < α j then W * Real.log (α j / M₁) - (α j - M₁) else 0) ≤
-      cφ * β₂ * ∑ j, (if α j ≤ 8 then (α j - 1) ^ 2 else 0) +
-        2 * (cφ * β₂) * M₀ * ∑ j, (if 2 * 2 < α j then α j - 2 * 2 else 0) +
-        r * ∑ j, (if M₀ < α j then max 0 ((1 + α j) * Real.log (1 + α j) +
-          α j * (-(ln / 4)) - (1 + Real.eulerMascheroniConstant) * α j) else 0) := by
+  have hSum : cφ * β₂ * ∑ j, (min (α j) M₁ - 1) ^ 2 + ∑ j, (if M₁ < α j then W * Real.log (α j /
+      M₁) - (α j - M₁) else 0) ≤ cφ * β₂ * ∑ j, (if α j ≤ 8 then (α j - 1) ^ 2 else 0) + 2 * (cφ *
+      β₂) * M₀ * ∑ j, (if 2 * 2 < α j then α j - 2 * 2 else 0) + r * ∑ j, (if M₀ < α j then max 0
+      ((1 + α j) * Real.log (1 + α j) + α j * (-(ln / 4)) - (1 + Real.eulerMascheroniConstant) * α
+      j) else 0) := by
     rw [mul_sum, mul_sum, mul_sum, mul_sum, ← sum_add_distrib, ← sum_add_distrib,
       ← sum_add_distrib]
     exact sum_le_sum fun j _ => pointwise_cap (hαnn j) hk0 hr0 hM₀8 hM₀₁ hkM hWA
@@ -549,17 +537,15 @@ private theorem sharp_cap_core {L₀ r cP : ℝ} (hr0 : 0 ≤ r)
   have hSu : (1 / 12 : ℝ) * (8 / 1037) * ∑ j, (if 2 * 2 < α j then α j - 2 * 2 else 0) ≤ P := by
     refine le_trans ?_ hUT
     exact mul_le_mul_of_nonneg_right (by linarith only [hg]) hSu0
-  have hx' : (1001 : ℝ) ^ 2 ≤ √(n : ℝ) := by
-    rw [← hxdef]; exact le_trans (by norm_num) hx
+  have hx' : (1001 : ℝ) ^ 2 ≤ √(n : ℝ) := by rw [← hxdef]; exact le_trans (by norm_num) hx
   have hSG := gauss_tail_bound hA hdiag hx' M₀
   rw [← hxdef, ← hlndef] at hSG
   have hN : (n : ℝ) * cφ * β₂ ≤ 15732 / 10000 * (21804 / 10000) * x := by
     have e : (n : ℝ) * cφ * β₂ = cφ * β₂ * x * x := by rw [← hxx]; ring
     rw [e]
     exact mul_le_mul_of_nonneg_right hkx hx0.le
-  exact sharp_cap_numeric hP0 hx hk0 hkx hM₀def
-    (lt_of_lt_of_le hPI (hgen.trans_eq (add_assoc _ _ _))) hl2pi
-    hN hSum hSb0 hSb hSu0 hSu hSG hr0 hL hκ hcP hfin
+  exact sharp_cap_numeric hP0 hx hk0 hkx hM₀def (lt_of_lt_of_le hPI (hgen.trans_eq (add_assoc _ _
+    _))) hl2pi hN hSum hSb0 hSb hSu0 hSu hSG hr0 hL hκ hcP hfin
 
 /-! ### The explicit caps -/
 

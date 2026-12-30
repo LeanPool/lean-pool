@@ -82,7 +82,7 @@ namespace R8
 def gens (L : Type*) [Field L] (N : ℕ) : Finset (LaurentSeries L) := by
   classical
   exact Finset.univ.image fun d : {d // d ∈ N.divisors} =>
-    @jqNModC L _ d.1 ⟨Nat.ne_of_gt (Nat.pos_of_mem_divisors d.2)⟩
+    @jqNModC L _ d.val ⟨Nat.ne_of_gt (Nat.pos_of_mem_divisors d.property)⟩
 
 theorem mem_gens_iff (L : Type*) [Field L] (N : ℕ) [NeZero N] (x : LaurentSeries L) :
     x ∈ gens L N ↔ ∃ (d : ℕ) (_ : NeZero d), d ∣ N ∧ x = jqNModC L d := by
@@ -91,7 +91,8 @@ theorem mem_gens_iff (L : Type*) [Field L] (N : ℕ) [NeZero N] (x : LaurentSeri
   constructor
   · intro hx
     obtain ⟨d, -, rfl⟩ := Finset.mem_image.mp hx
-    exact ⟨d.1, ⟨Nat.ne_of_gt (Nat.pos_of_mem_divisors d.2)⟩, Nat.dvd_of_mem_divisors d.2, rfl⟩
+    exact ⟨d.val, ⟨Nat.ne_of_gt (Nat.pos_of_mem_divisors d.property)⟩,
+        Nat.dvd_of_mem_divisors d.property, rfl⟩
   · rintro ⟨d, hd, hdN, rfl⟩
     exact Finset.mem_image.mpr ⟨⟨d, Nat.mem_divisors.mpr ⟨hdN, NeZero.ne N⟩⟩, Finset.mem_univ _,
       rfl⟩

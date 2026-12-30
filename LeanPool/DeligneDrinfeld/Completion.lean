@@ -60,7 +60,7 @@ theorem sum_pieces (wt : α → ℕ) (p : FreeLieAlgebra R α) :
   apply MonoidAlgebra.ext
   apply Finsupp.ext
   intro w
-  simp only [MonoidAlgebra.coeff_sum,Finsupp.finsetSum_apply,WordGrading.piece,project_coeff]
+  simp only [MonoidAlgebra.coeff_sum,sum_apply,WordGrading.piece,project_coeff]
   by_cases hw : degree wt w∈weightSupport wt p
   · simp only [Finset.sum_ite_eq,hw,ite_true]
   · have hz : (embed p).coeff w=0 := by

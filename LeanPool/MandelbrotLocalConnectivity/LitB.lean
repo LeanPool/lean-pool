@@ -64,8 +64,8 @@ lemma image_conj (c : ℂ) (i : ℕ) (K : Set ℂ) :
 lemma simply_pre {U : Set ℂ} (h : IsSimplyConnected U) : IsSimplyConnected (σ ⁻¹' U) :=
   by
   have e : (σ ⁻¹' U : Set ℂ) ≃ₜ U :=
-    { toFun := fun z => ⟨σ z, z.2⟩,
-      invFun := fun z => ⟨σ z, by change σ (σ z) ∈ U; rw [ss]; exact z.2⟩
+    { toFun := fun z => ⟨σ z, z.property⟩,
+      invFun := fun z => ⟨σ z, by change σ (σ z) ∈ U; rw [ss]; exact z.property⟩
       left_inv := fun z => Subtype.ext (ss z), right_inv := fun z => Subtype.ext (ss z)
       continuous_toFun := by fun_prop, continuous_invFun := by fun_prop }
   have := h.simplyConnectedSpace

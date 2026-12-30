@@ -355,19 +355,19 @@ theorem whittaker_energy_nonneg (N : ℕ) (x : TodaState N)
 /-- O'Connell, equation `if`: either oriented edge is bounded by the full
 triangular energy. -/
 theorem whittaker_energy_edge_le (N : ℕ) (x : TodaState N)
-    (u : TriangleCoordinates N) (k : Fin N) (i : Fin (k.1 + 1)) :
+    (u : TriangleCoordinates N) (k : Fin N) (i : Fin (k.val + 1)) :
     Real.exp (u ⟨k, i⟩ - triangleEntry N x u k.succ i.castSucc) ≤
         whittakerEnergy N x u ∧
       Real.exp (triangleEntry N x u k.succ i.succ - u ⟨k, i⟩) ≤
         whittakerEnergy N x u := by
   have hrow :
-      (∑ j : Fin (k.1 + 1),
+      (∑ j : Fin (k.val + 1),
         (Real.exp (u ⟨k, j⟩ - triangleEntry N x u k.succ j.castSucc) +
           Real.exp (triangleEntry N x u k.succ j.succ - u ⟨k, j⟩))) ≤
         whittakerEnergy N x u := by
     unfold whittakerEnergy
     apply Finset.single_le_sum (f := fun q : Fin N =>
-      ∑ j : Fin (q.1 + 1),
+      ∑ j : Fin (q.val + 1),
         (Real.exp (u ⟨q, j⟩ - triangleEntry N x u q.succ j.castSucc) +
           Real.exp (triangleEntry N x u q.succ j.succ - u ⟨q, j⟩)))
     · intro q _
@@ -377,10 +377,10 @@ theorem whittaker_energy_edge_le (N : ℕ) (x : TodaState N)
   have hedge :
       Real.exp (u ⟨k, i⟩ - triangleEntry N x u k.succ i.castSucc) +
         Real.exp (triangleEntry N x u k.succ i.succ - u ⟨k, i⟩) ≤
-      ∑ j : Fin (k.1 + 1),
+      ∑ j : Fin (k.val + 1),
         (Real.exp (u ⟨k, j⟩ - triangleEntry N x u k.succ j.castSucc) +
           Real.exp (triangleEntry N x u k.succ j.succ - u ⟨k, j⟩)) := by
-    apply Finset.single_le_sum (f := fun j : Fin (k.1 + 1) =>
+    apply Finset.single_le_sum (f := fun j : Fin (k.val + 1) =>
       Real.exp (u ⟨k, j⟩ - triangleEntry N x u k.succ j.castSucc) +
         Real.exp (triangleEntry N x u k.succ j.succ - u ⟨k, j⟩))
     · intro j _
@@ -392,8 +392,8 @@ theorem whittaker_energy_edge_le (N : ℕ) (x : TodaState N)
 /-- O'Connell, equation `if`: a triangular entry is controlled by the boundary
 norm plus one copy of the energy for each remaining row. -/
 theorem triangle_entry_abs_le (N : ℕ) (x : TodaState N)
-    (u : TriangleCoordinates N) (k : Fin (N + 1)) (i : Fin (k.1 + 1)) :
-    |triangleEntry N x u k i| ≤ ‖x‖ + (N - k.1 : ℕ) * whittakerEnergy N x u := by
+    (u : TriangleCoordinates N) (k : Fin (N + 1)) (i : Fin (k.val + 1)) :
+    |triangleEntry N x u k i| ≤ ‖x‖ + (N - k.val : ℕ) * whittakerEnergy N x u := by
   have hrows : ∀ (r : ℕ) (hr : r ≤ N) (j : Fin (r + 1)),
       |triangleEntry N x u ⟨r, Nat.lt_succ_of_le hr⟩ j| ≤
         ‖x‖ + (N - r : ℕ) * whittakerEnergy N x u := by
@@ -403,7 +403,7 @@ theorem triangle_entry_abs_le (N : ℕ) (x : TodaState N)
       intro j
       simpa only [triangleEntry, lt_self_iff_false, dite_false, Nat.sub_self,
         Nat.cast_zero, zero_mul, add_zero, Real.norm_eq_abs] using
-        norm_le_pi_norm x ⟨j.1, j.2⟩
+        norm_le_pi_norm x ⟨j.val, j.isLt⟩
     | @of_succ r hr ih =>
       intro j
       -- Follow the two edges to the next row, using the induction bounds there.
@@ -427,17 +427,17 @@ theorem triangle_entry_abs_le (N : ℕ) (x : TodaState N)
       rw [abs_le] at hleft hright ⊢
       constructor <;> dsimp only [Fin.val_mk] at * <;> linarith only
         [hleft.2, hright.1, hl, hr']
-  exact hrows k.1 (Nat.le_of_lt_succ k.2) i
+  exact hrows k.val (Nat.le_of_lt_succ k.isLt) i
 
 /-- O'Connell, equation `if`: every free triangular coordinate is controlled
 uniformly by the boundary norm and the triangular energy. -/
 theorem whittaker_coordinate_abs_le (N : ℕ) (x : TodaState N)
-    (u : TriangleCoordinates N) (a : Σ k : Fin N, Fin (k.1 + 1)) :
+    (u : TriangleCoordinates N) (a : Σ k : Fin N, Fin (k.val + 1)) :
     |u a| ≤ ‖x‖ + (N : ℝ) * whittakerEnergy N x u := by
   have h := triangle_entry_abs_le N x u a.1.castSucc a.2
-  simp only [triangleEntry, Fin.val_castSucc, dite_eq_left a.1.2] at h
-  have hcoeff : ((N - a.1.1 : ℕ) : ℝ) ≤ (N : ℝ) := by
-    exact_mod_cast Nat.sub_le N a.1.1
+  simp only [triangleEntry, Fin.val_castSucc, dite_eq_left a.1.isLt] at h
+  have hcoeff : ((N - a.1.val : ℕ) : ℝ) ≤ (N : ℝ) := by
+    exact_mod_cast Nat.sub_le N a.1.val
   exact h.trans (add_le_add (le_refl ‖x‖)
     (mul_le_mul_of_nonneg_right hcoeff (whittaker_energy_nonneg N x u)))
 
@@ -446,14 +446,14 @@ linear bound in the energy, with a positive constant depending only on rank. -/
 theorem whittaker_sum_abs_le (N : ℕ) (x : TodaState N)
     (u : TriangleCoordinates N) :
     (∑ a, |u a|) ≤
-      ((Fintype.card (Σ k : Fin N, Fin (k.1 + 1)) + 1 : ℕ) : ℝ) *
+      ((Fintype.card (Σ k : Fin N, Fin (k.val + 1)) + 1 : ℕ) : ℝ) *
         (N + 1 : ℕ) * (‖x‖ + whittakerEnergy N x u) := by
   have hs := Finset.sum_le_sum fun a (_ : a ∈ Finset.univ) =>
     whittaker_coordinate_abs_le N x u a
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hs
   have hE := whittaker_energy_nonneg N x u
   have hx := norm_nonneg x
-  have hd : (0 : ℝ) ≤ Fintype.card (Σ k : Fin N, Fin (k.1 + 1)) := by positivity
+  have hd : (0 : ℝ) ≤ Fintype.card (Σ k : Fin N, Fin (k.val + 1)) := by positivity
   have hN : (0 : ℝ) ≤ N := by positivity
   push_cast
   nlinarith only [hs, hE, hx, hd, hN, mul_nonneg hd hx, mul_nonneg hN hx,
@@ -466,9 +466,9 @@ theorem whittaker_weight_le (N : ℕ) (x : TodaState N)
     Real.exp (-a * whittakerEnergy N x u) ≤
       Real.exp (a * ‖x‖) * ∏ i,
         Real.exp (-(a /
-          (((Fintype.card (Σ k : Fin N, Fin (k.1 + 1)) + 1 : ℕ) : ℝ) *
+          (((Fintype.card (Σ k : Fin N, Fin (k.val + 1)) + 1 : ℕ) : ℝ) *
             (N + 1 : ℕ))) * |u i|) := by
-  let C : ℝ := ((Fintype.card (Σ k : Fin N, Fin (k.1 + 1)) + 1 : ℕ) : ℝ) *
+  let C : ℝ := ((Fintype.card (Σ k : Fin N, Fin (k.val + 1)) + 1 : ℕ) : ℝ) *
     (N + 1 : ℕ)
   have hC : 0 < C := by dsimp only [C]; positivity
   change Real.exp (-a * whittakerEnergy N x u) ≤
@@ -486,7 +486,7 @@ last row and free coordinates. -/
 theorem contDiff_whittaker_energy (N : ℕ) :
     ContDiff ℝ ∞ (fun p : TodaState N × TriangleCoordinates N =>
       whittakerEnergy N p.1 p.2) := by
-  have hentry (k : Fin (N + 1)) (i : Fin (k.1 + 1)) :
+  have hentry (k : Fin (N + 1)) (i : Fin (k.val + 1)) :
       ContDiff ℝ ∞ (fun p : TodaState N × TriangleCoordinates N =>
         triangleEntry N p.1 p.2 k i) := by
     unfold triangleEntry
@@ -497,7 +497,7 @@ theorem contDiff_whittaker_energy (N : ℕ) :
   apply ContDiff.sum
   intro i _
   have hcoord : ContDiff ℝ ∞ (fun p : TodaState N × TriangleCoordinates N => p.2 ⟨k, i⟩) :=
-    (contDiff_apply ℝ (fun _ : Σ j : Fin N, Fin (j.1 + 1) => ℝ) ⟨k, i⟩).comp contDiff_snd
+    (contDiff_apply ℝ (fun _ : Σ j : Fin N, Fin (j.val + 1) => ℝ) ⟨k, i⟩).comp contDiff_snd
   exact (hcoord.sub (hentry k.succ i.castSucc)).exp.add
     ((hentry k.succ i.succ).sub hcoord).exp
 
@@ -510,7 +510,7 @@ theorem norm_iteratedFDeriv_whittaker_energy_le (N : ℕ) (u : TriangleCoordinat
     apply (ContinuousLinearMap.proj j : TodaState N →L[ℝ] ℝ).opNorm_le_bound zero_le_one
     intro y
     simpa only [one_mul, ContinuousLinearMap.proj_apply] using norm_le_pi_norm y j
-  have hleft (k : Fin N) (i : Fin (k.1 + 1)) :
+  have hleft (k : Fin N) (i : Fin (k.val + 1)) :
       ‖iteratedFDeriv ℝ n (fun y =>
         Real.exp (u ⟨k, i⟩ - triangleEntry N y u k.succ i.castSucc)) x‖ ≤
         Real.exp (u ⟨k, i⟩ - triangleEntry N x u k.succ i.castSucc) := by
@@ -522,9 +522,9 @@ theorem norm_iteratedFDeriv_whittaker_energy_le (N : ℕ) (u : TriangleCoordinat
     · simpa only [neg_apply, ContinuousLinearMap.proj_apply,
         neg_add_eq_sub, add_comm, Fin.val_castSucc] using
         PathLaws.norm_iteratedFDeriv_exp_affine_le
-          (-(ContinuousLinearMap.proj ⟨i.1, by omega⟩ : TodaState N →L[ℝ] ℝ))
+          (-(ContinuousLinearMap.proj ⟨i.val, by omega⟩ : TodaState N →L[ℝ] ℝ))
           (by rw [norm_neg]; exact hproj _) (u ⟨k, i⟩) n x
-  have hright (k : Fin N) (i : Fin (k.1 + 1)) :
+  have hright (k : Fin N) (i : Fin (k.val + 1)) :
       ‖iteratedFDeriv ℝ n (fun y =>
         Real.exp (triangleEntry N y u k.succ i.succ - u ⟨k, i⟩)) x‖ ≤
         Real.exp (triangleEntry N x u k.succ i.succ - u ⟨k, i⟩) := by
@@ -535,13 +535,13 @@ theorem norm_iteratedFDeriv_whittaker_energy_le (N : ℕ) (u : TriangleCoordinat
           (by simp only [norm_zero, zero_le_one]) _ n x
     · simpa only [ContinuousLinearMap.proj_apply, sub_eq_add_neg, Fin.val_succ] using
         PathLaws.norm_iteratedFDeriv_exp_affine_le
-          (ContinuousLinearMap.proj ⟨i.1 + 1, by omega⟩ : TodaState N →L[ℝ] ℝ)
+          (ContinuousLinearMap.proj ⟨i.val + 1, by omega⟩ : TodaState N →L[ℝ] ℝ)
           (hproj _) (-u ⟨k, i⟩) n x
-  have hcl (k : Fin N) (i : Fin (k.1 + 1)) : ContDiff ℝ ∞ (fun y : TodaState N =>
+  have hcl (k : Fin N) (i : Fin (k.val + 1)) : ContDiff ℝ ∞ (fun y : TodaState N =>
       Real.exp (u ⟨k, i⟩ - triangleEntry N y u k.succ i.castSucc)) := by
     unfold triangleEntry
     split <;> fun_prop
-  have hcr (k : Fin N) (i : Fin (k.1 + 1)) : ContDiff ℝ ∞ (fun y : TodaState N =>
+  have hcr (k : Fin N) (i : Fin (k.val + 1)) : ContDiff ℝ ∞ (fun y : TodaState N =>
       Real.exp (triangleEntry N y u k.succ i.succ - u ⟨k, i⟩)) := by
     unfold triangleEntry
     split <;> fun_prop

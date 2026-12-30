@@ -126,7 +126,7 @@ lemma axialCoordinate_lowerSemicircle (p : 0 < r) (w : x.val.im < 0) : LocalDiff
       show x.val.re^2 < 1 from by
       nlinarith [re_sq_add_im_sq x]))
  filter_upwards [show ∀ᶠy:unitCircle in 𝓝 x,y.val.im < 0 from
-    (Complex.continuous_im.comp continuous_subtype_val).continuousAt.eventually (gt_mem_nhds w)]
+    (Complex.continuous_im.comp continuous_subtypeVal).continuousAt.eventually (gt_mem_nhds w)]
       with y t
  change lowerSemicircle _ = y
  rw[h, lowerSemicircle_at t]

@@ -36,7 +36,7 @@ theorem log_ge_1e12 {x : ℝ} (hx : 1e12 ≤ x) : 27 ≤ Real.log x := by
   have h : (27 : ℝ) ≤ Real.log 1e12 := by
     rw [Real.le_log_iff_exp_le (by norm_num)]
     have h1 := Real.exp_one_lt_d9
-    have : Real.exp 27 = Real.exp 1 ^ 27 := by rw [← Real.exp_nat_mul]; norm_num
+    have : Real.exp 27 = Real.exp 1 ^ 27 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [this]
     calc Real.exp 1 ^ 27 ≤ (2.7182818286 : ℝ) ^ 27 := pow_le_pow_left₀ (Real.exp_pos 1).le h1.le 27
       _ ≤ 1e12 := by norm_num

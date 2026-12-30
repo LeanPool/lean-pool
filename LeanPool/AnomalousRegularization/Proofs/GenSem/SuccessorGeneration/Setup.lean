@@ -377,7 +377,7 @@ theorem paramsC_mem_carrierC {D : OCData} (hΛ : 1 ≤ D.Λ) {b : ℝ} (hb : 0 <
   refine ⟨?_, ⟨fun k => ⟨?_, ?_⟩, ?_⟩⟩
   · simp only [RealChain.paramsC, Complex.ofReal_im, abs_zero, Finset.sum_const_zero]
     exact mul_pos (by norm_num) he
-  · have := hc k.1 k.2
+  · have := hc k.val k.isLt
     simpa [RealChain.paramsC, RealChain.data] using this
   · simpa [RealChain.paramsC] using hb1
   · simpa [RealChain.paramsC] using hb2
@@ -762,8 +762,8 @@ theorem paramsN_snoc (A A' : RealChain) (cs : List ChainChild) (c : ChainChild)
   have hn : A.children.length = cs.length + 1 := by simp [hc]
   refine Prod.ext rfl (Prod.ext ?_ rfl)
   funext k
-  have hk : (k : ℕ) < cs.length + 1 := hn ▸ k.2
-  have hA : A.children[(k : ℕ)]'k.2 = (cs ++ [c])[(k : ℕ)]'(by simpa using hk) :=
+  have hk : (k : ℕ) < cs.length + 1 := hn ▸ k.isLt
+  have hA : A.children[(k : ℕ)]'k.isLt = (cs ++ [c])[(k : ℕ)]'(by simpa using hk) :=
     List.getElem_of_eq hc _
   have hn' : cs.length + 1 = A.children.length := hn.symm
   rcases Nat.lt_succ_iff_lt_or_eq.mp hk with hlt | heq
@@ -853,7 +853,7 @@ theorem exists_liftGenSetup (D : OCData) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile
     (hedge : ∀ A, IsAdmissibleChain D b j₀ m k A →
       ∀ τ ∈ Icc (D.slotStart m k / D.cellScaleSq m)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m),
-      ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ),
+      ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ),
         γ ∈ (familyLiftData D m k A ρ (edge A)).edge v u d → ∀ α c,
           ContDiffOn ℝ (R : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => γ.coeff α τ p.1 p.2 c)
             (ladderOmega D b j₀ m k A ρ ×ˢ univ))
@@ -881,6 +881,8 @@ theorem exists_liftGenSetup (D : OCData) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile
         LiftRegular (familyLiftData D m k A ρ e') C' w τ hh n R' := fun A hA =>
     exists_cutoff_lift_data D m k hA.2.2.1 ρ hlam (edge A) (isOpen_ladderOmega D b j₀ m k A ρ)
       (zero_mem_ladderOmega hζ hA ρ) (hC A hA) hRX hRZ (hedge A hA)
+  let : Nonempty (ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ)) :=
+    ⟨fun _ _ _ _ _ _ _ _ _ => 0⟩
   choose! r hr hrΩ e' C' hagree hCeq hloc hreg using key
   have hkap : ∀ i, 0 < D.kap i := EntryWeakProofs.weakData_kap_pos D hΛ hζ hκ
   refine ⟨e', C', fun A => Metric.ball 0 (r A), ?_, fun A hA => ⟨Metric.isOpen_ball,

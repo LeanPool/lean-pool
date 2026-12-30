@@ -168,7 +168,7 @@ theorem square_log_level_sum (K c m : ℝ) (hK : 0 ≤ K)
     summable_geometric_of_norm_lt_one hq_norm
   have hexp_pow (k : ℕ) :
       Real.exp (-A * (k : ℝ)) = Real.exp (-A) ^ k := by
-    rw [mul_comm, Real.exp_nat_mul]
+    rw [mul_comm, Real.exp_natCast_mul]
   -- Factor the level terms into a geometric series.
   have hterm :
       (fun k : ℕ =>

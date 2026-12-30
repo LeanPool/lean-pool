@@ -139,7 +139,7 @@ theorem hyperplaneRadius_nonneg (n : ℕ) (w : zeroSumHyperplane n) :
 theorem continuous_hyperplaneRadius (n : ℕ) : Continuous (hyperplaneRadius n) := by
   unfold hyperplaneRadius configurationNormSq
   exact (continuous_finsetSum _ (fun i _ => Complex.continuous_normSq.comp
-    ((continuous_apply i).comp continuous_subtype_val))).const_mul _
+    ((continuous_apply i).comp continuous_subtypeVal))).const_mul _
 
 theorem vandermondeDensity_real_smul (n : ℕ) (t : ℝ) (ht : 0 ≤ t)
     (z : Configuration n) :
@@ -193,7 +193,7 @@ theorem recenteredPolynomialMeasure_unitSublevel_lt_top (n : ℕ) (hn : 0 < n) :
     recenteredPolynomialMeasure n ((hyperplaneRadius n) ⁻¹' Iic 1) < ⊤ := by
   have hc := isCompact_hyperplaneRadius_unitSublevel n hn
   have hf : Continuous (fun w : zeroSumHyperplane n => vandermondeWeight w.val) :=
-    Complex.continuous_normSq.comp (continuous_vandermonde.comp continuous_subtype_val)
+    Complex.continuous_normSq.comp (continuous_vandermonde.comp continuous_subtypeVal)
   have hi : IntegrableOn (fun w : zeroSumHyperplane n => vandermondeWeight w.val)
       ((hyperplaneRadius n) ⁻¹' Iic 1) (recenteredVolume n) :=
     hf.continuousOn.integrableOn_compact hc
@@ -220,7 +220,7 @@ theorem recenteredPolynomialMeasure_smul (n : ℕ) (hn : 0 < n)
       ENNReal.ofReal (t ^ (2 * recenteredGammaShape n)) * recenteredPolynomialMeasure n s := by
   unfold recenteredPolynomialMeasure
   have hf : Measurable (fun w : zeroSumHyperplane n => vandermondeDensity w.val) :=
-    (measurable_vandermondeDensity (n := n)).comp measurable_subtype_coe
+    (measurable_vandermondeDensity (n := n)).comp measurable_subtypeVal
   have hhom : ∀ r : ℝ, 0 < r → ∀ w : zeroSumHyperplane n,
       vandermondeDensity ((r • w).val) =
         ENNReal.ofReal (r ^ (2 * vandermondeDegree n)) * vandermondeDensity w.val := by
@@ -268,7 +268,7 @@ theorem recenteredGinibreMeasure_gaussian_tilt (n : ℕ) (hn : 0 < n) :
   rw [hν]
   unfold recenteredPolynomialMeasure
   have hv : Measurable (fun w : zeroSumHyperplane n => vandermondeDensity w.val) :=
-    (measurable_vandermondeDensity (n := n)).comp measurable_subtype_coe
+    (measurable_vandermondeDensity (n := n)).comp measurable_subtypeVal
   have he : Measurable (fun w => ENNReal.ofReal (Real.exp (-hyperplaneRadius n w))) :=
     ENNReal.measurable_ofReal.comp ((Real.continuous_exp.comp (continuous_hyperplaneRadius
         n).neg).measurable)

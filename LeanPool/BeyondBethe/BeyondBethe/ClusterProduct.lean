@@ -83,7 +83,7 @@ noncomputable def permutationGlobalClusterChoiceEquiv
   toFun σ := ⟨permutationClusterChoice C σ,
     permutationClusterChoice_global C σ⟩
   invFun f :=
-    (Equiv.ofBijective (clusterChoiceMap C f.1) f.2).symm.trans C.rows
+    (Equiv.ofBijective (clusterChoiceMap C f.val) f.property).symm.trans C.rows
   left_inv σ := by
     apply Equiv.ext
     intro j
@@ -123,14 +123,14 @@ theorem clusterChoiceExponent_apply
       ((Finset.univ : Finset (Fin (C.size c))).filter
         (fun k ↦ f c k = j)).card := by
   classical
-  simp only [clusterChoiceExponent, Finsupp.coe_finsetSum, Finset.sum_apply,
+  simp only [clusterChoiceExponent, FunLike.coe_sum, Finset.sum_apply,
     Finsupp.single_apply, Prod.mk.injEq, Finset.sum_boole, Nat.cast_id]
   rw [Finset.sum_eq_single c]
   · congr 1
     ext k
-    simp
+    simp [eq_comm]
   · intro b _ hbc
-    simp [hbc]
+    simp [Ne.symm hbc]
   · simp
 
 /-- A cluster-choice monomial lies in the selector support exactly when the
@@ -173,7 +173,7 @@ theorem exists_selectorExponent_eq_iff_global
       have hnonempty :
           ((Finset.univ : Finset (Fin (C.size (h j)))).filter
             (fun k ↦ f (h j) k = j)).Nonempty := by
-        rw [Finset.nonempty_iff_ne_empty]
+        rw [← Finset.ne_empty_iff_nonempty]
         intro hempty
         rw [hempty] at hone
         simp at hone
@@ -317,7 +317,7 @@ theorem clusterChoiceWeight_permutation
 
 theorem sum_globalClusterChoiceWeight_eq_permanent
     {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (C : RowClustering n) :
-    (∑ f : GlobalClusterChoice C, clusterChoiceWeight A C f.1) =
+    (∑ f : GlobalClusterChoice C, clusterChoiceWeight A C f.val) =
       Matrix.permanent A := by
   rw [Matrix.permanent]
   symm
@@ -325,13 +325,13 @@ theorem sum_globalClusterChoiceWeight_eq_permanent
     (∑ σ : Equiv.Perm (Fin n), ∏ j, A (σ j) j) =
         ∑ σ : Equiv.Perm (Fin n),
           clusterChoiceWeight A C
-            (permutationGlobalClusterChoiceEquiv C σ).1 := by
+            (permutationGlobalClusterChoiceEquiv C σ).val := by
               apply Finset.sum_congr rfl
               intro σ _
               exact (clusterChoiceWeight_permutation A C σ).symm
-    _ = ∑ f : GlobalClusterChoice C, clusterChoiceWeight A C f.1 :=
+    _ = ∑ f : GlobalClusterChoice C, clusterChoiceWeight A C f.val :=
       Equiv.sum_comp (permutationGlobalClusterChoiceEquiv C)
-        (fun f ↦ clusterChoiceWeight A C f.1)
+        (fun f ↦ clusterChoiceWeight A C f.val)
 
 /-- The polynomial for one row cluster.  Its monomials inject the rows in the
 cluster into distinct columns.  For clusters of sizes one and two these are,
@@ -474,7 +474,9 @@ theorem coefficientInnerProduct_rowClusterProduct_eq_permanent
   classical
   rw [coefficientInnerProduct_columnSelector,
     rowClusterProduct_eq_sum_choices]
-  simp_rw [coeff_sum, coeff_monomial]
+  simp_rw [coeff_sum, coeff_monomial,
+    show ∀ h f, (selectorExponent h = clusterChoiceExponent C f) ↔
+      clusterChoiceExponent C f = selectorExponent h from fun _ _ ↦ eq_comm]
   rw [Finset.sum_comm]
   calc
     (∑ f : ClusterChoice C, ∑ h : Fin n → C.Cluster,
@@ -490,7 +492,7 @@ theorem coefficientInnerProduct_rowClusterProduct_eq_permanent
                 sum_selector_matches_choice_of_global C f _ hg]
             · rw [ite_eq_right hg,
                 sum_selector_matches_choice_of_not_global C f _ hg]
-    _ = ∑ f : GlobalClusterChoice C, clusterChoiceWeight A C f.1 := by
+    _ = ∑ f : GlobalClusterChoice C, clusterChoiceWeight A C f.val := by
           apply Finset.sum_subtype
           intro f
           simp

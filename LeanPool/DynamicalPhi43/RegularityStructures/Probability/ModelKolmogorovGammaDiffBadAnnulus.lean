@@ -82,169 +82,145 @@ theorem gammaDiffBadLeftStepSupAnnulus_le
       (fun c e hde hci hej u v => hdet₁ c e hde hci hej ω u v)
       (fun c e hde hci hej u v => hdet₂ c e hde hci hej ω u v)
       (fun c e hde hci hej u v => hdiff c e hde hci hej ω u v)
-    calc
-      _ ≤ ∑ k ∈ gammaBadIntermediate 𝒯 D i j, (
-          ENNReal.ofReal (d * parabolicSemigroup.scaleDist
-            (hsParabolicCellRepresentative S (N + l + 1) a)
-            (hsParabolicCellRepresentative S (N + l + 1) b) ^
-              (𝒯.deg i - 𝒯.deg k)) *
-            ENNReal.ofReal (C * parabolicSemigroup.scaleDist
-            (hsParabolicCellRepresentative S (N + l)
-              (hsParabolicCellParent S (N + l) a))
-            (hsParabolicCellRepresentative S (N + l + 1) a) ^
-              (𝒯.deg k - 𝒯.deg j)) +
+    refine hbad.trans (Finset.sum_le_sum ?_)
+    intro k hk
+    have hmem := Finset.mem_filter.mp (Finset.mem_filter.mp hk).1
+    have hjk : 𝒯.deg j < 𝒯.deg k := hmem.2.1
+    have hki : 𝒯.deg k < 𝒯.deg i := hmem.2.2
+    have hscale := ofReal_mul_rpow_le_dyadic_scales
+      (C := C * d) (A := 24) (B := 4)
+      (a := 𝒯.deg i - 𝒯.deg k)
+      (b := 𝒯.deg k - 𝒯.deg j) (r := 1) (N := N) (l := l)
+      (mul_nonneg hC hd) (by norm_num) (by norm_num)
+      (parabolicNorm_nonneg _) (parabolicNorm_nonneg _)
+      (by linarith) (by linarith)
+      (by simpa [div_eq_mul_inv] using hgeom.1)
+      (by simpa [div_eq_mul_inv] using hgeom.2)
+    have hscale'' := hscale
+    simp only [pow_one, Nat.cast_one, one_mul] at hscale''
+    have hdegree : β = (𝒯.deg i - 𝒯.deg k) +
+        (𝒯.deg k - 𝒯.deg j) := by rw [hβ]; ring
+    have hfine : dyadicBase l ^ (𝒯.deg k - 𝒯.deg j) ≤
+        dyadicBase l ^ r := by
+      apply ENNReal.rpow_le_rpow_of_exponent_ge
+      · unfold dyadicBase
+        exact pow_le_one₀ (by positivity) (by norm_num)
+      · exact hgap k hjk hki
+    have hbase :
+        ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
+          4 ^ (𝒯.deg k - 𝒯.deg j)) *
+          dyadicBase N ^ β * dyadicBase l ^
+            (𝒯.deg k - 𝒯.deg j) =
+        ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
+          4 ^ (𝒯.deg k - 𝒯.deg j)) *
+          dyadicBase N ^ ((𝒯.deg i - 𝒯.deg k) +
+            (𝒯.deg k - 𝒯.deg j)) * dyadicBase l ^
+            (𝒯.deg k - 𝒯.deg j) := by rw [hdegree]
+    have hprod₁ :
+        ENNReal.ofReal (d * parabolicSemigroup.scaleDist
+          (hsParabolicCellRepresentative S (N + l + 1) a)
+          (hsParabolicCellRepresentative S (N + l + 1) b) ^
+            (𝒯.deg i - 𝒯.deg k)) *
           ENNReal.ofReal (C * parabolicSemigroup.scaleDist
+          (hsParabolicCellRepresentative S (N + l)
+            (hsParabolicCellParent S (N + l) a))
+          (hsParabolicCellRepresentative S (N + l + 1) a) ^
+            (𝒯.deg k - 𝒯.deg j)) =
+        ENNReal.ofReal (C * d *
+          parabolicSemigroup.scaleDist
             (hsParabolicCellRepresentative S (N + l + 1) a)
             (hsParabolicCellRepresentative S (N + l + 1) b) ^
-              (𝒯.deg i - 𝒯.deg k)) *
-            ENNReal.ofReal (d * parabolicSemigroup.scaleDist
+              (𝒯.deg i - 𝒯.deg k) *
+          parabolicSemigroup.scaleDist
             (hsParabolicCellRepresentative S (N + l)
               (hsParabolicCellParent S (N + l) a))
             (hsParabolicCellRepresentative S (N + l + 1) a) ^
-              (𝒯.deg k - 𝒯.deg j))) := hbad
-      _ ≤ ∑ k ∈ gammaBadIntermediate 𝒯 D i j,
-          2 * ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
+              (𝒯.deg k - 𝒯.deg j)) := by
+      have hfirst : 0 ≤ d * parabolicSemigroup.scaleDist
+          (hsParabolicCellRepresentative S (N + l + 1) a)
+          (hsParabolicCellRepresentative S (N + l + 1) b) ^
+            (𝒯.deg i - 𝒯.deg k) :=
+        mul_nonneg hd (Real.rpow_nonneg
+          (parabolicSemigroup.scaleDist_nonneg _ _) _)
+      rw [← ENNReal.ofReal_mul hfirst]
+      congr 1
+      ring_nf
+    have hprod₂ :
+        ENNReal.ofReal (C * parabolicSemigroup.scaleDist
+          (hsParabolicCellRepresentative S (N + l + 1) a)
+          (hsParabolicCellRepresentative S (N + l + 1) b) ^
+            (𝒯.deg i - 𝒯.deg k)) *
+          ENNReal.ofReal (d * parabolicSemigroup.scaleDist
+          (hsParabolicCellRepresentative S (N + l)
+            (hsParabolicCellParent S (N + l) a))
+          (hsParabolicCellRepresentative S (N + l + 1) a) ^
+            (𝒯.deg k - 𝒯.deg j)) =
+        ENNReal.ofReal (C * d *
+          parabolicSemigroup.scaleDist
+            (hsParabolicCellRepresentative S (N + l + 1) a)
+            (hsParabolicCellRepresentative S (N + l + 1) b) ^
+              (𝒯.deg i - 𝒯.deg k) *
+          parabolicSemigroup.scaleDist
+            (hsParabolicCellRepresentative S (N + l)
+              (hsParabolicCellParent S (N + l) a))
+            (hsParabolicCellRepresentative S (N + l + 1) a) ^
+              (𝒯.deg k - 𝒯.deg j)) := by
+      rw [← ENNReal.ofReal_mul]
+      · congr 1
+        ring
+      · exact mul_nonneg hC (Real.rpow_nonneg
+          (parabolicSemigroup.scaleDist_nonneg _ _) _)
+    have hone :
+        ENNReal.ofReal (C * d *
+          parabolicSemigroup.scaleDist
+            (hsParabolicCellRepresentative S (N + l + 1) a)
+            (hsParabolicCellRepresentative S (N + l + 1) b) ^
+              (𝒯.deg i - 𝒯.deg k) *
+          parabolicSemigroup.scaleDist
+            (hsParabolicCellRepresentative S (N + l)
+              (hsParabolicCellParent S (N + l) a))
+            (hsParabolicCellRepresentative S (N + l + 1) a) ^
+              (𝒯.deg k - 𝒯.deg j)) ≤
+        ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
+          4 ^ (𝒯.deg k - 𝒯.deg j)) *
+          dyadicBase N ^ ((𝒯.deg i - 𝒯.deg k) +
+            (𝒯.deg k - 𝒯.deg j)) * dyadicBase l ^
+            (𝒯.deg k - 𝒯.deg j) := hscale''
+    have hone' :
+        ENNReal.ofReal (C * d *
+          parabolicSemigroup.scaleDist
+            (hsParabolicCellRepresentative S (N + l + 1) a)
+            (hsParabolicCellRepresentative S (N + l + 1) b) ^
+              (𝒯.deg i - 𝒯.deg k) *
+          parabolicSemigroup.scaleDist
+            (hsParabolicCellRepresentative S (N + l)
+              (hsParabolicCellParent S (N + l) a))
+            (hsParabolicCellRepresentative S (N + l + 1) a) ^
+              (𝒯.deg k - 𝒯.deg j)) ≤
+        ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
+          4 ^ (𝒯.deg k - 𝒯.deg j)) *
+          dyadicBase N ^ β * dyadicBase l ^ r := by
+      calc
+        _ ≤ ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
             4 ^ (𝒯.deg k - 𝒯.deg j)) *
-            dyadicBase N ^ β * dyadicBase l ^ r := by
-        refine Finset.sum_le_sum ?_
-        intro k hk
-        have hmem := Finset.mem_filter.mp (Finset.mem_filter.mp hk).1
-        have hjk : 𝒯.deg j < 𝒯.deg k := hmem.2.1
-        have hki : 𝒯.deg k < 𝒯.deg i := hmem.2.2
-        have hscale := ofReal_mul_rpow_le_dyadic_scales
-          (C := C * d) (A := 24) (B := 4)
-          (a := 𝒯.deg i - 𝒯.deg k)
-          (b := 𝒯.deg k - 𝒯.deg j) (r := 1) (N := N) (l := l)
-          (mul_nonneg hC hd) (by norm_num) (by norm_num)
-          (parabolicNorm_nonneg _) (parabolicNorm_nonneg _)
-          (by linarith) (by linarith)
-          (by simpa [div_eq_mul_inv] using hgeom.1)
-          (by simpa [div_eq_mul_inv] using hgeom.2)
-        have hscale'' := hscale
-        simp only [pow_one, Nat.cast_one, one_mul] at hscale''
-        have hdegree : β = (𝒯.deg i - 𝒯.deg k) +
-            (𝒯.deg k - 𝒯.deg j) := by rw [hβ]; ring
-        have hfine : dyadicBase l ^ (𝒯.deg k - 𝒯.deg j) ≤
-            dyadicBase l ^ r := by
-          apply ENNReal.rpow_le_rpow_of_exponent_ge
-          · unfold dyadicBase
-            exact pow_le_one₀ (by positivity) (by norm_num)
-          · exact hgap k hjk hki
-        have hbase :
-            ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
-              4 ^ (𝒯.deg k - 𝒯.deg j)) *
-              dyadicBase N ^ β * dyadicBase l ^
-                (𝒯.deg k - 𝒯.deg j) =
-            ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
-              4 ^ (𝒯.deg k - 𝒯.deg j)) *
-              dyadicBase N ^ ((𝒯.deg i - 𝒯.deg k) +
-                (𝒯.deg k - 𝒯.deg j)) * dyadicBase l ^
-                (𝒯.deg k - 𝒯.deg j) := by rw [hdegree]
-        have hprod₁ :
-            ENNReal.ofReal (d * parabolicSemigroup.scaleDist
-              (hsParabolicCellRepresentative S (N + l + 1) a)
-              (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                (𝒯.deg i - 𝒯.deg k)) *
-              ENNReal.ofReal (C * parabolicSemigroup.scaleDist
-              (hsParabolicCellRepresentative S (N + l)
-                (hsParabolicCellParent S (N + l) a))
-              (hsParabolicCellRepresentative S (N + l + 1) a) ^
-                (𝒯.deg k - 𝒯.deg j)) =
-            ENNReal.ofReal (C * d *
-              parabolicSemigroup.scaleDist
-                (hsParabolicCellRepresentative S (N + l + 1) a)
-                (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                  (𝒯.deg i - 𝒯.deg k) *
-              parabolicSemigroup.scaleDist
-                (hsParabolicCellRepresentative S (N + l)
-                  (hsParabolicCellParent S (N + l) a))
-                (hsParabolicCellRepresentative S (N + l + 1) a) ^
-                  (𝒯.deg k - 𝒯.deg j)) := by
-          have hfirst : 0 ≤ d * parabolicSemigroup.scaleDist
-              (hsParabolicCellRepresentative S (N + l + 1) a)
-              (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                (𝒯.deg i - 𝒯.deg k) :=
-            mul_nonneg hd (Real.rpow_nonneg
-              (parabolicSemigroup.scaleDist_nonneg _ _) _)
-          rw [← ENNReal.ofReal_mul hfirst]
-          congr 1
-          ring_nf
-        have hprod₂ :
-            ENNReal.ofReal (C * parabolicSemigroup.scaleDist
-              (hsParabolicCellRepresentative S (N + l + 1) a)
-              (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                (𝒯.deg i - 𝒯.deg k)) *
-              ENNReal.ofReal (d * parabolicSemigroup.scaleDist
-              (hsParabolicCellRepresentative S (N + l)
-                (hsParabolicCellParent S (N + l) a))
-              (hsParabolicCellRepresentative S (N + l + 1) a) ^
-                (𝒯.deg k - 𝒯.deg j)) =
-            ENNReal.ofReal (C * d *
-              parabolicSemigroup.scaleDist
-                (hsParabolicCellRepresentative S (N + l + 1) a)
-                (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                  (𝒯.deg i - 𝒯.deg k) *
-              parabolicSemigroup.scaleDist
-                (hsParabolicCellRepresentative S (N + l)
-                  (hsParabolicCellParent S (N + l) a))
-                (hsParabolicCellRepresentative S (N + l + 1) a) ^
-                  (𝒯.deg k - 𝒯.deg j)) := by
-          rw [← ENNReal.ofReal_mul]
-          · congr 1
-            ring
-          · exact mul_nonneg hC (Real.rpow_nonneg
-              (parabolicSemigroup.scaleDist_nonneg _ _) _)
-        have hone :
-            ENNReal.ofReal (C * d *
-              parabolicSemigroup.scaleDist
-                (hsParabolicCellRepresentative S (N + l + 1) a)
-                (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                  (𝒯.deg i - 𝒯.deg k) *
-              parabolicSemigroup.scaleDist
-                (hsParabolicCellRepresentative S (N + l)
-                  (hsParabolicCellParent S (N + l) a))
-                (hsParabolicCellRepresentative S (N + l + 1) a) ^
-                  (𝒯.deg k - 𝒯.deg j)) ≤
-            ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
-              4 ^ (𝒯.deg k - 𝒯.deg j)) *
-              dyadicBase N ^ ((𝒯.deg i - 𝒯.deg k) +
-                (𝒯.deg k - 𝒯.deg j)) * dyadicBase l ^
-                (𝒯.deg k - 𝒯.deg j) := hscale''
-        have hone' :
-            ENNReal.ofReal (C * d *
-              parabolicSemigroup.scaleDist
-                (hsParabolicCellRepresentative S (N + l + 1) a)
-                (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                  (𝒯.deg i - 𝒯.deg k) *
-              parabolicSemigroup.scaleDist
-                (hsParabolicCellRepresentative S (N + l)
-                  (hsParabolicCellParent S (N + l) a))
-                (hsParabolicCellRepresentative S (N + l + 1) a) ^
-                  (𝒯.deg k - 𝒯.deg j)) ≤
-            ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
-              4 ^ (𝒯.deg k - 𝒯.deg j)) *
-              dyadicBase N ^ β * dyadicBase l ^ r := by
-          calc
-            _ ≤ ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
-                4 ^ (𝒯.deg k - 𝒯.deg j)) *
-                dyadicBase N ^ ((𝒯.deg i - 𝒯.deg k) +
-                  (𝒯.deg k - 𝒯.deg j)) * dyadicBase l ^
-                  (𝒯.deg k - 𝒯.deg j) := hone
-            _ = ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
-                4 ^ (𝒯.deg k - 𝒯.deg j)) * dyadicBase N ^ β *
-                dyadicBase l ^ (𝒯.deg k - 𝒯.deg j) := hbase.symm
-            _ ≤ _ := by gcongr
-        calc
-          _ ≤ (ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
-                4 ^ (𝒯.deg k - 𝒯.deg j)) * dyadicBase N ^ β *
-                dyadicBase l ^ r) +
-              (ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
-                4 ^ (𝒯.deg k - 𝒯.deg j)) * dyadicBase N ^ β *
-                dyadicBase l ^ r) := add_le_add
-            (hprod₁ ▸ (hone' : _)) (hprod₂ ▸ (hone' : _))
-          _ = 2 * ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
-                4 ^ (𝒯.deg k - 𝒯.deg j)) * dyadicBase N ^ β *
-                dyadicBase l ^ r := by ring
+            dyadicBase N ^ ((𝒯.deg i - 𝒯.deg k) +
+              (𝒯.deg k - 𝒯.deg j)) * dyadicBase l ^
+              (𝒯.deg k - 𝒯.deg j) := hone
+        _ = ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
+            4 ^ (𝒯.deg k - 𝒯.deg j)) * dyadicBase N ^ β *
+            dyadicBase l ^ (𝒯.deg k - 𝒯.deg j) := hbase.symm
+        _ ≤ _ := by gcongr
+    calc
+      _ ≤ (ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
+            4 ^ (𝒯.deg k - 𝒯.deg j)) * dyadicBase N ^ β *
+            dyadicBase l ^ r) +
+          (ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
+            4 ^ (𝒯.deg k - 𝒯.deg j)) * dyadicBase N ^ β *
+            dyadicBase l ^ r) := add_le_add
+        (hprod₁ ▸ (hone' : _)) (hprod₂ ▸ (hone' : _))
+      _ = 2 * ENNReal.ofReal (C * d * 24 ^ (𝒯.deg i - 𝒯.deg k) *
+            4 ^ (𝒯.deg k - 𝒯.deg j)) * dyadicBase N ^ β *
+            dyadicBase l ^ r := by ring
   · simp only [ite_eq_right hnear]
     exact bot_le
 
@@ -301,164 +277,138 @@ theorem gammaDiffBadRightStepSupAnnulus_le
       (fun c e hde hci hej u v => hdet₁ c e hde hci hej ω u v)
       (fun c e hde hci hej u v => hdet₂ c e hde hci hej ω u v)
       (fun c e hde hci hej u v => hdiff c e hde hci hej ω u v)
-    calc
-      _ ≤ ∑ k ∈ gammaBadIntermediate 𝒯 D i j, (
-          ENNReal.ofReal (d * parabolicSemigroup.scaleDist
-            (hsParabolicCellRepresentative S (N + l + 1) b)
-            (hsParabolicCellRepresentative S (N + l)
-              (hsParabolicCellParent S (N + l) b)) ^
-              (𝒯.deg i - 𝒯.deg k)) *
-            ENNReal.ofReal (C * parabolicSemigroup.scaleDist
-            (hsParabolicCellRepresentative S (N + l)
-              (hsParabolicCellParent S (N + l) a))
-            (hsParabolicCellRepresentative S (N + l + 1) b) ^
-              (𝒯.deg k - 𝒯.deg j)) +
-          ENNReal.ofReal (C * parabolicSemigroup.scaleDist
-            (hsParabolicCellRepresentative S (N + l + 1) b)
-            (hsParabolicCellRepresentative S (N + l)
-              (hsParabolicCellParent S (N + l) b)) ^
-              (𝒯.deg i - 𝒯.deg k)) *
-            ENNReal.ofReal (d * parabolicSemigroup.scaleDist
-            (hsParabolicCellRepresentative S (N + l)
-              (hsParabolicCellParent S (N + l) a))
-            (hsParabolicCellRepresentative S (N + l + 1) b) ^
-              (𝒯.deg k - 𝒯.deg j))) := hbad
-      _ ≤ ∑ k ∈ gammaBadIntermediate 𝒯 D i j,
-          2 * ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
-            4 ^ (𝒯.deg i - 𝒯.deg k)) *
-            dyadicBase N ^ β * dyadicBase l ^ r := by
-        refine Finset.sum_le_sum ?_
-        intro k hk
-        have hmem := Finset.mem_filter.mp (Finset.mem_filter.mp hk).1
-        have hjk : 𝒯.deg j < 𝒯.deg k := hmem.2.1
-        have hki : 𝒯.deg k < 𝒯.deg i := hmem.2.2
-        have hscale := ofReal_mul_rpow_le_dyadic_scales
-          (C := C * d) (A := 24) (B := 4)
-          (d := parabolicNorm
+    refine hbad.trans (Finset.sum_le_sum ?_)
+    intro k hk
+    have hmem := Finset.mem_filter.mp (Finset.mem_filter.mp hk).1
+    have hjk : 𝒯.deg j < 𝒯.deg k := hmem.2.1
+    have hki : 𝒯.deg k < 𝒯.deg i := hmem.2.2
+    have hscale := ofReal_mul_rpow_le_dyadic_scales
+      (C := C * d) (A := 24) (B := 4)
+      (d := parabolicNorm
+        (hsParabolicCellRepresentative S (N + l)
+          (hsParabolicCellParent S (N + l) a) -
+        hsParabolicCellRepresentative S (N + l + 1) b))
+      (e := parabolicNorm
+        (hsParabolicCellRepresentative S (N + l + 1) b -
+        hsParabolicCellRepresentative S (N + l)
+          (hsParabolicCellParent S (N + l) b)))
+      (a := 𝒯.deg k - 𝒯.deg j)
+      (b := 𝒯.deg i - 𝒯.deg k) (r := 1) (N := N) (l := l)
+      (mul_nonneg hC hd) (by norm_num) (by norm_num)
+      (parabolicNorm_nonneg _) (parabolicNorm_nonneg _)
+      (by linarith) (by linarith)
+      (by
+        have hc : parabolicNorm
             (hsParabolicCellRepresentative S (N + l)
               (hsParabolicCellParent S (N + l) a) -
-            hsParabolicCellRepresentative S (N + l + 1) b))
-          (e := parabolicNorm
-            (hsParabolicCellRepresentative S (N + l + 1) b -
-            hsParabolicCellRepresentative S (N + l)
-              (hsParabolicCellParent S (N + l) b)))
-          (a := 𝒯.deg k - 𝒯.deg j)
-          (b := 𝒯.deg i - 𝒯.deg k) (r := 1) (N := N) (l := l)
-          (mul_nonneg hC hd) (by norm_num) (by norm_num)
-          (parabolicNorm_nonneg _) (parabolicNorm_nonneg _)
-          (by linarith) (by linarith)
-          (by
-            have hc : parabolicNorm
-                (hsParabolicCellRepresentative S (N + l)
-                  (hsParabolicCellParent S (N + l) a) -
-                hsParabolicCellRepresentative S (N + l + 1) b) ≤
-                24 / (2 : ℝ) ^ N := by
-              exact hnear.trans (by gcongr; norm_num)
-            simpa [div_eq_mul_inv] using hc)
-          (by
-            simpa [parabolicNorm_sub_comm, div_eq_mul_inv] using hgeom.2)
-        simp only [pow_one, Nat.cast_one, one_mul] at hscale
-        have hdegree : β = (𝒯.deg k - 𝒯.deg j) +
-            (𝒯.deg i - 𝒯.deg k) := by rw [hβ]; ring
-        rw [← hdegree] at hscale
-        have hfine : dyadicBase l ^ (𝒯.deg i - 𝒯.deg k) ≤
-            dyadicBase l ^ r := by
-          apply ENNReal.rpow_le_rpow_of_exponent_ge
-          · unfold dyadicBase
-            exact pow_le_one₀ (by positivity) (by norm_num)
-          · exact hgap k hjk hki
-        have hscale' := hscale.trans (by gcongr)
-        let fine := parabolicSemigroup.scaleDist
+            hsParabolicCellRepresentative S (N + l + 1) b) ≤
+            24 / (2 : ℝ) ^ N := by
+          exact hnear.trans (by gcongr; norm_num)
+        simpa [div_eq_mul_inv] using hc)
+      (by
+        simpa [parabolicNorm_sub_comm, div_eq_mul_inv] using hgeom.2)
+    simp only [pow_one, Nat.cast_one, one_mul] at hscale
+    have hdegree : β = (𝒯.deg k - 𝒯.deg j) +
+        (𝒯.deg i - 𝒯.deg k) := by rw [hβ]; ring
+    rw [← hdegree] at hscale
+    have hfine : dyadicBase l ^ (𝒯.deg i - 𝒯.deg k) ≤
+        dyadicBase l ^ r := by
+      apply ENNReal.rpow_le_rpow_of_exponent_ge
+      · unfold dyadicBase
+        exact pow_le_one₀ (by positivity) (by norm_num)
+      · exact hgap k hjk hki
+    have hscale' := hscale.trans (by gcongr)
+    let fine := parabolicSemigroup.scaleDist
+      (hsParabolicCellRepresentative S (N + l + 1) b)
+      (hsParabolicCellRepresentative S (N + l) (hsParabolicCellParent S (N + l) b)) ^
+        (𝒯.deg i - 𝒯.deg k)
+    let coarse := parabolicSemigroup.scaleDist
+      (hsParabolicCellRepresentative S (N + l) (hsParabolicCellParent S (N + l) a))
+      (hsParabolicCellRepresentative S (N + l + 1) b) ^ (𝒯.deg k - 𝒯.deg j)
+    have hfine_nonneg : 0 ≤ fine := Real.rpow_nonneg (parabolicSemigroup.scaleDist_nonneg _ _) _
+    have hprod₁ : ENNReal.ofReal (d * fine) * ENNReal.ofReal (C * coarse) =
+        ENNReal.ofReal (C * d * coarse * fine) := by
+      rw [← ENNReal.ofReal_mul (mul_nonneg hd hfine_nonneg)]
+      congr 1
+      ring
+    have hprod₂ : ENNReal.ofReal (C * fine) * ENNReal.ofReal (d * coarse) =
+        ENNReal.ofReal (C * d * coarse * fine) := by
+      rw [← ENNReal.ofReal_mul (mul_nonneg hC hfine_nonneg)]
+      congr 1
+      ring
+    have hterm₁ :
+        ENNReal.ofReal (d * parabolicSemigroup.scaleDist
           (hsParabolicCellRepresentative S (N + l + 1) b)
-          (hsParabolicCellRepresentative S (N + l) (hsParabolicCellParent S (N + l) b)) ^
-            (𝒯.deg i - 𝒯.deg k)
-        let coarse := parabolicSemigroup.scaleDist
-          (hsParabolicCellRepresentative S (N + l) (hsParabolicCellParent S (N + l) a))
-          (hsParabolicCellRepresentative S (N + l + 1) b) ^ (𝒯.deg k - 𝒯.deg j)
-        have hfine_nonneg : 0 ≤ fine := Real.rpow_nonneg (parabolicSemigroup.scaleDist_nonneg _ _) _
-        have hprod₁ : ENNReal.ofReal (d * fine) * ENNReal.ofReal (C * coarse) =
-            ENNReal.ofReal (C * d * coarse * fine) := by
-          rw [← ENNReal.ofReal_mul (mul_nonneg hd hfine_nonneg)]
-          congr 1
-          ring
-        have hprod₂ : ENNReal.ofReal (C * fine) * ENNReal.ofReal (d * coarse) =
-            ENNReal.ofReal (C * d * coarse * fine) := by
-          rw [← ENNReal.ofReal_mul (mul_nonneg hC hfine_nonneg)]
-          congr 1
-          ring
-        have hterm₁ :
-            ENNReal.ofReal (d * parabolicSemigroup.scaleDist
-              (hsParabolicCellRepresentative S (N + l + 1) b)
-              (hsParabolicCellRepresentative S (N + l)
-                (hsParabolicCellParent S (N + l) b)) ^
-                (𝒯.deg i - 𝒯.deg k)) *
-              ENNReal.ofReal (C * parabolicSemigroup.scaleDist
+          (hsParabolicCellRepresentative S (N + l)
+            (hsParabolicCellParent S (N + l) b)) ^
+            (𝒯.deg i - 𝒯.deg k)) *
+          ENNReal.ofReal (C * parabolicSemigroup.scaleDist
+          (hsParabolicCellRepresentative S (N + l)
+            (hsParabolicCellParent S (N + l) a))
+          (hsParabolicCellRepresentative S (N + l + 1) b) ^
+            (𝒯.deg k - 𝒯.deg j)) ≤
+        ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
+          4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
+          dyadicBase l ^ r := by
+      calc
+        _ = ENNReal.ofReal (C * d *
+            parabolicSemigroup.scaleDist
               (hsParabolicCellRepresentative S (N + l)
                 (hsParabolicCellParent S (N + l) a))
               (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                (𝒯.deg k - 𝒯.deg j)) ≤
-            ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
-              4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
-              dyadicBase l ^ r := by
-          calc
-            _ = ENNReal.ofReal (C * d *
-                parabolicSemigroup.scaleDist
-                  (hsParabolicCellRepresentative S (N + l)
-                    (hsParabolicCellParent S (N + l) a))
-                  (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                    (𝒯.deg k - 𝒯.deg j) *
-                parabolicSemigroup.scaleDist
-                  (hsParabolicCellRepresentative S (N + l + 1) b)
-                  (hsParabolicCellRepresentative S (N + l)
-                    (hsParabolicCellParent S (N + l) b)) ^
-                    (𝒯.deg i - 𝒯.deg k)) := hprod₁
-            _ ≤ ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
-                4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
-                dyadicBase l ^ (𝒯.deg i - 𝒯.deg k) := by
-              simpa [parabolicSemigroup] using hscale'
-            _ ≤ _ := by gcongr
-        have hterm₂ :
-            ENNReal.ofReal (C * parabolicSemigroup.scaleDist
+                (𝒯.deg k - 𝒯.deg j) *
+            parabolicSemigroup.scaleDist
               (hsParabolicCellRepresentative S (N + l + 1) b)
               (hsParabolicCellRepresentative S (N + l)
                 (hsParabolicCellParent S (N + l) b)) ^
-                (𝒯.deg i - 𝒯.deg k)) *
-              ENNReal.ofReal (d * parabolicSemigroup.scaleDist
+                (𝒯.deg i - 𝒯.deg k)) := hprod₁
+        _ ≤ ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
+            4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
+            dyadicBase l ^ (𝒯.deg i - 𝒯.deg k) := by
+          simpa [parabolicSemigroup] using hscale'
+        _ ≤ _ := by gcongr
+    have hterm₂ :
+        ENNReal.ofReal (C * parabolicSemigroup.scaleDist
+          (hsParabolicCellRepresentative S (N + l + 1) b)
+          (hsParabolicCellRepresentative S (N + l)
+            (hsParabolicCellParent S (N + l) b)) ^
+            (𝒯.deg i - 𝒯.deg k)) *
+          ENNReal.ofReal (d * parabolicSemigroup.scaleDist
+          (hsParabolicCellRepresentative S (N + l)
+            (hsParabolicCellParent S (N + l) a))
+          (hsParabolicCellRepresentative S (N + l + 1) b) ^
+            (𝒯.deg k - 𝒯.deg j)) ≤
+        ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
+          4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
+          dyadicBase l ^ r := by
+      calc
+        _ = ENNReal.ofReal (C * d *
+            parabolicSemigroup.scaleDist
               (hsParabolicCellRepresentative S (N + l)
                 (hsParabolicCellParent S (N + l) a))
               (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                (𝒯.deg k - 𝒯.deg j)) ≤
-            ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
-              4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
-              dyadicBase l ^ r := by
-          calc
-            _ = ENNReal.ofReal (C * d *
-                parabolicSemigroup.scaleDist
-                  (hsParabolicCellRepresentative S (N + l)
-                    (hsParabolicCellParent S (N + l) a))
-                  (hsParabolicCellRepresentative S (N + l + 1) b) ^
-                    (𝒯.deg k - 𝒯.deg j) *
-                parabolicSemigroup.scaleDist
-                  (hsParabolicCellRepresentative S (N + l + 1) b)
-                  (hsParabolicCellRepresentative S (N + l)
-                    (hsParabolicCellParent S (N + l) b)) ^
-                    (𝒯.deg i - 𝒯.deg k)) := hprod₂
-            _ ≤ ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
-                4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
-                dyadicBase l ^ (𝒯.deg i - 𝒯.deg k) := by
-              simpa [parabolicSemigroup] using hscale'
-            _ ≤ _ := by gcongr
-        calc
-          _ ≤ (ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
-                4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
-                dyadicBase l ^ r) +
-              (ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
-                4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
-                dyadicBase l ^ r) := add_le_add
-            hterm₁ hterm₂
-          _ = 2 * ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
-                4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
-                dyadicBase l ^ r := by ring
+                (𝒯.deg k - 𝒯.deg j) *
+            parabolicSemigroup.scaleDist
+              (hsParabolicCellRepresentative S (N + l + 1) b)
+              (hsParabolicCellRepresentative S (N + l)
+                (hsParabolicCellParent S (N + l) b)) ^
+                (𝒯.deg i - 𝒯.deg k)) := hprod₂
+        _ ≤ ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
+            4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
+            dyadicBase l ^ (𝒯.deg i - 𝒯.deg k) := by
+          simpa [parabolicSemigroup] using hscale'
+        _ ≤ _ := by gcongr
+    calc
+      _ ≤ (ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
+            4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
+            dyadicBase l ^ r) +
+          (ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
+            4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
+            dyadicBase l ^ r) := add_le_add
+        hterm₁ hterm₂
+      _ = 2 * ENNReal.ofReal (C * d * 24 ^ (𝒯.deg k - 𝒯.deg j) *
+            4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
+            dyadicBase l ^ r := by ring
   · simp only [ite_eq_right hnear]
     exact bot_le
 

@@ -26,7 +26,8 @@ open NormedField Space IsUltrametricDist Matrix Function PolyRep
 variable {E n} [Field E] [CMType E] [Fintype n] {κ e p} [Fact p.Prime] (g d : Gf E n)
   (σ : E →+* ℂ_[p]) {k}
 
-lemma adeleExtension_mem_intGL (hk : k ∈ integralAbove n p) : .map (adeleExtension σ) k.1 ∈ intGL n
+lemma adeleExtension_mem_intGL (hk : k ∈ integralAbove n p) : .map (adeleExtension σ) k.val ∈ intGL
+    n
   valuation.integer := mem_intGL.2 (by convert mem_intGL.1 (hk (placeOfEmb σ) (by simp)) <;>
   exact (exists_placeOfEmb_extension σ).choose_spec.2.2.2.le_one_iff_le_one)
 
@@ -68,7 +69,7 @@ lemma weylGauge_sum_le : 0 ≤ C → (∀ a ∈ s, weylGauge κ e g (f a) ≤ C)
 
 /-- The bound c for the form φ read at d: the gauge of φ(g) at gd and ι is at most c for every
 g. -/
-def GaugeLe := ∀ g, weylGauge κ e (g * d) (φ.1 g) ≤ c
+def GaugeLe := ∀ g, weylGauge κ e (g * d) (φ.val g) ≤ c
 
 /-- The valuation ring O_ι ⊂ ℂ of complex numbers whose image under ι : ℂ → ℂ_p has absolute
 value at most 1. -/
@@ -84,13 +85,13 @@ noncomputable def integralFormsAt (S : Submodule ℂ (AlgForm n κ e)) (d : Gf E
         simpa [weylGauge, mulVec_add] using (norm_add_le_max _ _).trans (max_le (hφ g) (hψ g))
       zero_mem' := by simp [GaugeLe, weylGauge]
       smul_mem' a φ hφ g := (weylGauge_smul (g * d) a).trans_le
-        ((mul_le_of_le_one_left (norm_nonneg _) a.2).trans (hφ g)) }
+        ((mul_le_of_le_one_left (norm_nonneg _) a.property).trans (hφ g)) }
 
 lemma Kf_le_localLevel {S} : Kf E n ≤ localLevel n S := fun _ h w _ ↦ mem_Kf_iff.1 h w
 
-lemma weylGauge_le_one_of_integralAbove (h : ∀ g ∈ integralAbove n p, ∀ i, ‖ιₚ (φ.1 g i)‖ ≤ 1) g :
-  weylGauge κ e g (φ.1 g) ≤ 1 :=
-  by cases exists_mul_mem_integralAbove p g 1; rw [← weylGauge_embFin, ← φ.2.2,
+lemma weylGauge_le_one_of_integralAbove (h : ∀ g ∈ integralAbove n p, ∀ i, ‖ιₚ (φ.val g i)‖ ≤ 1) g :
+  weylGauge κ e g (φ.val g) ≤ 1 :=
+  by cases exists_mul_mem_integralAbove p g 1; rw [← weylGauge_embFin, ← φ.property.2,
   weylGauge_le_one_iff] <;> tauto
 
 variable {T} {n : _} [Fintype T] [Fintype n] {κ : T → _} (σ : ℂ ≃+* ℂ)
@@ -129,7 +130,7 @@ delta form attached to χ, x, v has, at every point g, gauge at ι at most the g
 x. -/
 lemma weylGauge_deltaForm_le [hK : IsLevel K] (hχ : ∀ k,
   IsOfFinOrder (χ k)) {p} [Fact p.Prime] [PadicPlace p] {x v g} : weylGauge κ e g
-  ((deltaForm stdEmbFin (Space.weightRep κ e _) χ x v).1.1 g) ≤ weylGauge κ e x v := by
+  ((deltaForm stdEmbFin (Space.weightRep κ e _) χ x v).val.val g) ≤ weylGauge κ e x v := by
   simp only [deltaForm, MonoidHom.mem_range, exists_apply_eq_apply, true_and, Subtype.forall,
     stdSpace_J, MonoidHom.coe_range, mem_classAut, Subtype.exists, LinearMap.codRestrict_apply,
     LinearMap.pi_apply, LinearMap.coe_sum, Finset.sum_apply]
@@ -140,7 +141,7 @@ lemma weylGauge_deltaForm_le [hK : IsLevel K] (hχ : ∀ k,
     · have normOne (k : K) : ‖ιₚ (χ k)‖ = 1 := (ιₚ.isOfFinOrder (hχ k)).norm_eq_one
       simp only [mul_assoc, LinearMap.smul_apply, weylGauge_smul, normOne, one_mul,
         ← weylGauge_embFin x ‹_›⁻¹, map_inv,
-        ← weylGauge_mul (_ * x) (Kf_le_localLevel (hK.1 ‹_›)), mul_inv_cancel_left,
+        ← weylGauge_mul (_ * x) (Kf_le_localLevel (hK.le ‹_›)), mul_inv_cancel_left,
         inv_mul_cancel_left, Std.le_refl]
     · simp [weylGauge]
 
@@ -148,7 +149,7 @@ lemma weylGauge_deltaForm_le [hK : IsLevel K] (hχ : ∀ k,
 any g of the delta form δ_x(v) on U(I_n) satisfies ‖σ δ_x(v)(g)‖² ≤ |Aut(x)|²·‖σ v‖² in the
 Gram norm. -/
 lemma weylNormSq_deltaForm_le (hχ : ∀ k, IsOfFinOrder (χ k)) (σ : ℂ ≃+* ℂ) x v g :
-  weylNormSq (σ ∘ (deltaForm stdEmbFin (Space.weightRep κ e _) χ x v).1.1 g) ≤
+  weylNormSq (σ ∘ (deltaForm stdEmbFin (Space.weightRep κ e _) χ x v).val.val g) ≤
   Nat.card (classAut stdEmbFin.range K x) ^ 2 * weylNormSq (σ ∘ v) := by
   rw [← Real.sqrt_le_sqrt_iff (by bound)]
   simp only [deltaForm, MonoidHom.mem_range, exists_apply_eq_apply, true_and, Subtype.forall,

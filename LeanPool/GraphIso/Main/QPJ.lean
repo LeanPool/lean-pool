@@ -522,10 +522,10 @@ theorem mainSolve_qpJ (hQ : QPHypJ K T C C' j) {xy : StrData × StrData} {w : Wi
       rw [hden]
       exact hinv
     · intro g _ u hu
-      have hu' : u.val < N := u.2
+      have hu' : u.val < N := u.isLt
       exact absurd (show N ≤ u.val from hu) (by omega)
     · intro g _ hg
-      exact Equiv.ext fun j => hg j j.2
+      exact Equiv.ext fun j => hg j j.isLt
     · intro L hL
       cases hL
   have hd : MiniDom N N (2 * N)

@@ -278,7 +278,7 @@ theorem vectorPhase_involution (U : Operator H) (hU : U ∈ unitary (Operator H)
   let hN := isStarNormal_of_mem_unitary hU
   let f : C(spectrum ℂ U, ℝ) :=
     ⟨fun z => (1 - (z : ℂ).re) / 4,
-      (continuous_const.sub (Complex.continuous_re.comp continuous_subtype_val)).div_const _⟩
+      (continuous_const.sub (Complex.continuous_re.comp continuous_subtypeVal)).div_const _⟩
   have he : (fun z : spectrum ℂ U => phase z) = f := by
     funext z
     rcases spectrum_involution hUU z with hz | hz

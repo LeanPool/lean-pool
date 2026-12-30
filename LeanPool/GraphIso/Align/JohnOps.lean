@@ -145,7 +145,7 @@ theorem jo_base {J : JEmb Γ} (hJ : JHyp J) {S : Set (Perm Γ)}
     (hcell : ∀ A ∈ J.Λ, ∀ a ∈ A, ∀ b ∈ A, a ≠ b → swap a b ∈ S)
     (hrest : ∀ a b : Γ, a ∉ J.V0 → (∀ A ∈ J.Λ, a ∉ A) → b ∉ J.V0 → (∀ A ∈ J.Λ, b ∉ A) →
       a ≠ b → swap a b ∈ S) :
-    ∀ (n : ℕ) (σ : Perm Γ), σ.support.card = n → σ • J = J → (∀ A ∈ J.Λ, σ • A = A) →
+    ∀ (n : ℕ) (σ : Perm Γ), σ.supportFinset.card = n → σ • J = J → (∀ A ∈ J.Λ, σ • A = A) →
       σ ∈ Subgroup.closure S := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -185,7 +185,7 @@ theorem jo_base {J : JEmb Γ} (hJ : JHyp J) {S : Set (Perm Γ)}
   have hτJ : (swap a (σ a) * σ) • J = J := by rw [mul_smul, hσ, hS _ hsw.1]
   have hτc : ∀ A ∈ J.Λ, (swap a (σ a) * σ) • A = A := fun A hA => by
     rw [mul_smul, hc A hA, hsw.2 A hA]
-  have hτ := ih _ (hn ▸ Equiv.Perm.card_support_swap_mul ha) _ rfl hτJ hτc
+  have hτ := ih _ (hn ▸ Equiv.Perm.card_supportFinset_swap_mul ha) _ rfl hτJ hτc
   have : σ = swap a (σ a) * (swap a (σ a) * σ) := by
     rw [← mul_assoc, swap_mul_self, one_mul]
   rw [this]
@@ -549,8 +549,8 @@ theorem jperm_valid (h : JMapHyp m d d' π π' ρ ρ') : (jperm m d d' π π' ρ
 
 theorem jperm_apply (h : JMapHyp m d d' π π' ρ ρ') (x : Fin m) :
     (PermData.denote m (jperm m d d' π π' ρ ρ') x).val = jmap d d' π ρ x.val := by
-  have := Graph.act_denote_ofFun (jmap_invPair h) x.2
-  rwa [Sims.act_of_lt _ x.2] at this
+  have := Graph.act_denote_ofFun (jmap_invPair h) x.isLt
+  rwa [Sims.act_of_lt _ x.isLt] at this
 
 /-- A point outside `V0` goes outside `V0'`. -/
 theorem jmap_not_V0 (h : JMapHyp m d d' π π' ρ ρ') {u : ℕ} (hu : u < m) (hV : u ∉ d.1) :
@@ -592,11 +592,11 @@ theorem jperm_V0 (h : JMapHyp m d d' π π' ρ ρ') :
     exact (jmap_V0 h hx).1
   · intro hy
     have hlt := h.v'.v0_lt _ hy
-    refine ⟨⟨jmap d' d π' ρ' y.val, jmap_lt h.symm y.2⟩, ?_, ?_⟩
+    refine ⟨⟨jmap d' d π' ρ' y.val, jmap_lt h.symm y.isLt⟩, ?_, ?_⟩
     · rw [mem_setOf]; exact (jmap_V0 h.symm hy).1
     · apply Fin.ext
       rw [Perm.smul_def, jperm_apply h]
-      exact jmap_left h.symm y.2
+      exact jmap_left h.symm y.isLt
 
 theorem jperm_famOf (h : JMapHyp m d d' π π' ρ ρ') :
     PermData.denote m (jperm m d d' π π' ρ ρ') • famOf m d.2.1 = famOf m d'.2.1 := by
@@ -639,7 +639,7 @@ theorem jperm_f (h : JMapHyp m d d' π π' ρ ρ') (x : Fin m) :
   rw [jdec_f, jdec_f, jperm_apply h]
   by_cases hV : x.val ∈ d.1
   · rw [famIdx_congr (jmap_V0 h hV).2, jperm_famIdx h (h.v.f_lt _ hV)]
-  · rw [h.v.trim _ hV, h.v'.trim _ (jmap_not_V0 h x.2 hV)]
+  · rw [h.v.trim _ hV, h.v'.trim _ (jmap_not_V0 h x.isLt hV)]
     simp [famIdx]
 
 /-- **The general map carries the embedding of `d` to that of `d'`.** -/
@@ -891,18 +891,18 @@ theorem johnGensD_closure (hv : JValid m d) :
     rw [Finset.mem_range] at hi
     rw [cellAt, mem_setOf] at ha hb
     refine ⟨swapPD m a.val b.val, mem_johnGensD.2 (Or.inl ⟨_, getD_mem_cell hi, a.val, b.val,
-      mem_pairsD.2 ⟨ha, hb, fun e => hab (Fin.ext e.symm)⟩, rfl⟩), denote_swapPD a.2 b.2⟩
+      mem_pairsD.2 ⟨ha, hb, fun e => hab (Fin.ext e.symm)⟩, rfl⟩), denote_swapPD a.isLt b.isLt⟩
   · intro a b haV hac hbV hbc hab
     have hr : ∀ x : Fin m, x ∉ (jdec m d).V0 → (∀ A ∈ (jdec m d).Λ, x ∉ A) →
         x.val ∈ jrest m d := fun x hxV hxc => by
       rw [jdec_V0, mem_setOf] at hxV
-      refine mem_jrest.2 ⟨x.2, hxV, jcell_none.2 fun i hi hxi => hxc (cellAt m d.2.1 i) ?_ ?_⟩
+      refine mem_jrest.2 ⟨x.isLt, hxV, jcell_none.2 fun i hi hxi => hxc (cellAt m d.2.1 i) ?_ ?_⟩
       · rw [jdec_Λ, famOf_eq_image]
         exact Finset.mem_image.2 ⟨i, Finset.mem_range.2 hi, rfl⟩
       · rw [cellAt, mem_setOf]; exact hxi
     refine ⟨swapPD m a.val b.val, mem_johnGensD.2 (Or.inr (Or.inl ⟨a.val, b.val,
       mem_pairsD.2 ⟨hr a haV hac, hr b hbV hbc, fun e => hab (Fin.ext e.symm)⟩, rfl⟩)),
-      denote_swapPD a.2 b.2⟩
+      denote_swapPD a.isLt b.isLt⟩
   · intro σ hσ A hA hσA
     have hΛ := ((jo_smul_eq_iff σ _).1 hσ).2.1
     have hσAΛ : σ • A ∈ (jdec m d).Λ := by
@@ -1126,9 +1126,9 @@ theorem famOf_val_card (hv : JValid m d) :
     rw [List.nodup_iff_injective_get]
     intro a b hab
     simp only [List.get_eq_getElem, List.getElem_map] at hab
-    have := jcells_distinct hv a (by simpa using a.2) b (by simpa using b.2)
-    rw [List.getD_eq_getElem _ _ (by simpa using a.2),
-      List.getD_eq_getElem _ _ (by simpa using b.2)] at this
+    have := jcells_distinct hv a (by simpa using a.isLt) b (by simpa using b.isLt)
+    rw [List.getD_eq_getElem _ _ (by simpa using a.isLt),
+      List.getD_eq_getElem _ _ (by simpa using b.isLt)] at this
     exact Fin.ext (by simpa using this hab)
   rw [famOf, List.toFinset_val, List.dedup_eq_self.2 hnd, Multiset.map_coe, List.map_map]
   congr 1
@@ -1155,7 +1155,7 @@ theorem jrest_card :
         exact jcell_none.1 hc i (Finset.mem_range.1 hi) hxA
     · rintro ⟨x, hx, rfl⟩
       obtain ⟨-, hV, hc⟩ := Finset.mem_filter.1 hx
-      refine ⟨x.2, by rw [jdec_V0, mem_setOf] at hV; exact hV, jcell_none.2 fun i hi hxi => ?_⟩
+      refine ⟨x.isLt, by rw [jdec_V0, mem_setOf] at hV; exact hV, jcell_none.2 fun i hi hxi => ?_⟩
       refine hc (cellAt m d.2.1 i) ?_ (by rw [cellAt, mem_setOf]; exact hxi)
       rw [jdec_Λ, famOf_eq_image]
       exact Finset.mem_image.2 ⟨i, Finset.mem_range.2 hi, rfl⟩

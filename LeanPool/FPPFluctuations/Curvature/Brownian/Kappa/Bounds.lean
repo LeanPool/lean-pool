@@ -281,8 +281,10 @@ private theorem kappa_eventual_small_power {a : ℝ} (M : ℝ) (ha : 0 < a)
   rw [mul_zero] at h
   exact h.eventually (eventually_le_nhds (by norm_num : (0 : ℝ) < 1 / 4))
 
-theorem response_coeff_bounds_of_useful_of_inputs
-    (h_response_formula_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_response_formula_of_useful` in
+`response_coeff_bounds_of_useful_of_inputs`. -/
+private abbrev ResponseFormulaOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ ζ a θ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a ∧ 0 < θ ∧ 0 < C ∧ ∃ k₀ : ℕ,
@@ -298,10 +300,11 @@ theorem response_coeff_bounds_of_useful_of_inputs
         κ * ∫ ω, φ ((groupValue (k ^ 19) m (respTilt μ k t x) IA fA 0 ω -
             groupValue (k ^ 19) m (respTilt μ k t x) IB fB 0 ω) /
               scaleR μ ((k : ℝ) ^ 20) t) ∂P| ≤
-        C * ((k : ℝ) ^ 20) ^ (-θ))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+        C * ((k : ℝ) ^ 20) ^ (-θ)
+
+/-- The conclusion of `response_coeff_bounds_of_useful_of_inputs`. -/
+private abbrev ResponseCoeffBoundsOfUsefulOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) : Prop :=
     ∃ ζ a θ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a ∧ 0 < θ ∧ 0 < C ∧ ∃ k₀ : ℕ,
       ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → 1 ≤ respShift μ k t ∧ ∃ κ : ℝ,
       -(C * ((k : ℝ) ^ 20) ^ (-(min (min a θ) (1 / 200)))) ≤ κ ∧ κ ≤ C ∧
@@ -316,7 +319,107 @@ theorem response_coeff_bounds_of_useful_of_inputs
         κ * ∫ ω, φ ((groupValue (k ^ 19) m (respTilt μ k t x) IA fA 0 ω -
             groupValue (k ^ 19) m (respTilt μ k t x) IB fB 0 ω) /
               scaleR μ ((k : ℝ) ^ 20) t) ∂P| ≤
-        C * ((k : ℝ) ^ 20) ^ (-θ) := by
+        C * ((k : ℝ) ^ 20) ^ (-θ)
+
+private theorem response_coeff_bounds_of_useful_of_inputs_core_hG (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config (1 : ℕ)))
+    (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ))
+    (_hμ : IsTimeConstant P μ) (ζ : ℝ) (kR : ℕ) (c : ℝ) (_hc : (0 : ℝ) < c) (kU kO : ℕ) (CJ : ℝ)
+    (hCJ : (0 : ℝ) < CJ) (kJ : ℕ)
+    (hJ : ∀ (k : ℕ), kJ ≤ k → ∀ (t : ℝ), |t| ≤ (1 : ℝ) → ∀ (m : ℕ), respLayers ζ k ≤ m → m < (2 :
+        ℕ) * respLayers ζ k → ∀ (x : ℝ), |x| ≤ (1 : ℝ) →
+        have G := fun (ω : Config (1 : ℕ)) (y : ℤ) ↦ |(layeredProfile (k ^ (19 : ℕ)) m (respTilt μ
+            k t x) ω y).toReal - (corLinearExit (0 : ℤ) (↑(m * k ^ (19 : ℕ)) : ℤ) (respTilt μ k t
+            x) y ω).toReal|;
+        have Y := ⌊((↑k : ℝ) ^ (20 : ℕ)) ^ (2 : ℝ)⌋;
+        Integrable (fun (ω : Config (1 : ℕ)) ↦ (⨆ (y : ↥(Finset.Icc (-Y) Y)), G ω (↑y : ℤ)) ^ (2 :
+        ℝ)) P ∧ ∫ (ω : Config (1 : ℕ)), (⨆ (y : ↥(Finset.Icc (-Y) Y)), G ω (↑y : ℤ)) ^ (2 : ℝ) ∂P
+        ≤ CJ * (((↑k : ℝ) ^ (20 : ℕ)) ^ (1 / 12 : ℝ)) ^ (2 : ℝ)) (B : ℝ) (hB : (0 : ℝ) ≤ B)
+    (hinc : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (N : ℕ), (1 : ℕ) ≤ N → ∀ (s : ℤ),
+        have q := deriv (slopeCost μ) t;
+        have X := fun (ω : Config (1 : ℕ)) ↦ (regFlat μ t q (0 : ℤ) (↑N : ℤ) (0 : ℤ) ω).toReal -
+            (regFlat μ t q (0 : ℤ) (↑N : ℤ) s ω).toReal;
+        Integrable (fun (ω : Config (1 : ℕ)) ↦ X ω ^ (2 : ℕ)) P ∧ ∫ (ω : Config (1 : ℕ)), X ω ^ (2
+        : ℕ) ∂P ≤ B * |(↑s : ℝ)|) (D : ℝ)
+    (hD : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (s : ℝ), (1 : ℝ) ≤ s → scaleW μ s t ≤ D * s) :
+    let U : ℝ := B + (4 : ℝ) * CJ + (1 : ℝ)
+    ∀ (K : ℕ) (k : ℕ) (_hk : max K (max kR (max kU (max kO kJ))) ≤ k) (t : ℝ) (_ht : |t| ≤ (1 : ℝ))
+      (_hDn : D ≤ (↑k : ℝ) ^ (20 : ℕ)) (_hk₂ : (2 : ℕ) ≤ k)
+      (_hmargin : |deriv (slopeCost μ) t| + (1 : ℝ) / scaleR μ ((↑k : ℝ) ^ (20 : ℕ)) t ≤ ((↑μ :
+          Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ)) - c),
+    let n : ℝ := (↑k : ℝ) ^ (20 : ℕ)
+    let W : ℝ := scaleW μ n t
+    let p : ℝ := n ^ (1 / 6 : ℝ)
+    let m : ℕ := respLayers ζ k
+    let L : ℕ := k ^ (19 : ℕ)
+    let q : ℝ := deriv (slopeCost μ) t
+    ∀ (_hn : (1 : ℝ) ≤ n) (_hn₀ : (0 : ℝ) < n) (_hp : (1 : ℝ) ≤ p) (_hm : (1 : ℕ) ≤ m)
+      (_hm' : m < (2 : ℕ) * m) (_hL : (2 : ℕ) ≤ L) (_hN : (2 : ℕ) ≤ m * L)
+      (_hq : respTilt μ k t (0 : ℝ) = q) (_ht' : |t| ≤ (5 / 4 : ℝ))
+      (_hqmargin : |q| ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ)) -
+          c)
+      (_hF : ∀ (i : ℤ), ∀ᵐ (ω : Config (1 : ℕ)) ∂P, ⊥ < regFlat μ t q (0 : ℤ) (↑(m * L) : ℤ) i ω ∧
+          regFlat μ t q (0 : ℤ) (↑(m * L) : ℤ) i ω < ⊤),
+    let G : ℤ → ℝ := fun (i : ℤ) ↦ (∫ (ω : Config (1 : ℕ)), ((layeredProfile L m q ω (0 :
+        ℤ)).toReal - (layeredProfile L m q ω i).toReal) ^ (2 : ℕ) ∂P) / (2 : ℝ)
+    ∀ (i : ℤ) (_hi₀ : (0 : ℝ) ≤ (↑i : ℝ)) (_hi : (↑i : ℝ) ≤ W),
+    G i ≤ U * ((↑i : ℝ) + p) := by
+  intro U K k hk t ht hDn hk₂ hmargin n W p m L q hn hn₀ hp hm hm' hL hN hq ht' hqmargin hF G i
+    hi₀ hi
+  let V := ⌊n ^ (2 : ℝ)⌋
+  let gap (ω : Config 1) (j : ℤ) := |(layeredProfile L m q ω j).toReal -
+    (corLinearExit 0 ((m * L : ℕ) : ℤ) q j ω).toReal|
+  let H (ω : Config 1) := (⨆ j : Finset.Icc (-V) V, gap ω j) ^ 2
+  have hWn : W ≤ n ^ (2 : ℝ) := by
+    rw [Real.rpow_two]
+    exact (hD t ht' n hn).trans (by nlinarith only [mul_le_mul_of_nonneg_right hDn hn₀.le])
+  have hV : 0 ≤ V := Int.floor_nonneg.mpr (by positivity)
+  have hdom (j : ℤ) (hj : j = 0 ∨ j = i) (ω : Config 1) :
+      ((layeredProfile L m q ω j).toReal -
+        (corLinearExit 0 ((m * L : ℕ) : ℤ) q j ω).toReal) ^ 2 ≤ H ω := by
+    have hj₀ : 0 ≤ j := by
+      rcases hj with rfl | rfl
+      · exact le_rfl
+      · exact_mod_cast hi₀
+    have hjV : j ≤ V := Int.le_floor.mpr (by
+      rcases hj with rfl | rfl
+      · rw [Int.cast_zero]
+        positivity
+      · exact hi.trans hWn)
+    have hmem : j ∈ Finset.Icc (-V) V := Finset.mem_Icc.mpr ⟨by omega, hjV⟩
+    rw [← sq_abs]
+    exact pow_le_pow_left₀ (abs_nonneg _) (le_ciSup (Finite.bddAbove_range
+      (fun z : Finset.Icc (-V) V => gap ω z)) ⟨j, hmem⟩) 2
+  have hjoin := hJ k (by omega) t ht m le_rfl hm' 0 (by norm_num)
+  simp only [hq, Real.rpow_two] at hjoin
+  have hH : Integrable H P := by simpa only [H, V, gap, L, n, Real.rpow_two] using hjoin.1
+  have hHI : (∫ ω, H ω ∂P) ≤ CJ * p := by
+    have heq : (n ^ (1 / 12 : ℝ)) ^ (2 : ℕ) = p := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hn₀.le]
+      congr 1
+      norm_num
+    rw [← heq]
+    simpa only [H, V, gap, L, n, Real.rpow_two] using hjoin.2
+  obtain ⟨hiI, hI⟩ := hinc t ht' (m * L) (by omega) i
+  rw [abs_of_nonneg hi₀] at hI
+  have hh := kappa_join_increment P μ t L m (by omega) i hF H hH hdom hiI
+  change G i ≤ _ at hh
+  calc
+    G i ≤ B * (i : ℝ) + 4 * (CJ * p) := hh.trans (by linarith only [hI, hHI])
+    _ ≤ U * ((i : ℝ) + p) := by
+      have h₁ := mul_le_mul_of_nonneg_right (show B ≤ U by dsimp [U]; linarith only [hCJ]) hi₀
+      have h₂ := mul_le_mul_of_nonneg_right
+        (show 4 * CJ ≤ U by dsimp [U]; linarith only [hB]) (zero_le_one.trans hp)
+      linarith only [h₁, h₂, show U * ((i : ℝ) + p) = U * (i : ℝ) + U * p by ring]
+
+/-- The proof of `response_coeff_bounds_of_useful_of_inputs`, stated with names for its long
+hypotheses and its conclusion. -/
+private theorem response_coeff_bounds_of_useful_of_inputs_core
+    (h_response_formula_of_useful : ResponseFormulaOfUsefulInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ResponseCoeffBoundsOfUsefulOfInputsConclusion P μ := by
+  unfold ResponseCoeffBoundsOfUsefulOfInputsConclusion
   obtain ⟨ζ, a, θ, CR, hζ, hζ', ha, hθ, hCR, kR, hR⟩ :=
     h_response_formula_of_useful F hU P hP μ hμ
   obtain ⟨c, Cd, hc, hCd, kU, hU'⟩ := resp_units_of_useful F hU P hP μ hμ
@@ -391,7 +494,7 @@ theorem response_coeff_bounds_of_useful_of_inputs
   have hN : 2 ≤ m * L := hL.trans (by simpa only [one_mul] using Nat.mul_le_mul_right L hm)
   have hq : respTilt μ k t 0 = q := by rw [respTilt, zero_div, add_zero]
   have ht' : |t| ≤ 5 / 4 := ht.trans (by norm_num)
-  have hqmargin : |q| ≤ μ.1 (pt2 0 1) - c :=
+  have hqmargin : |q| ≤ μ.val (pt2 0 1) - c :=
     (le_add_of_nonneg_right (one_div_nonneg.mpr (FPPLattice.Provider.scaleR_spec μ hn₀
     t).1.le)).trans hmargin
   have hF (i : ℤ) : ∀ᵐ ω ∂P, ⊥ < regFlat μ t q 0 (m * L : ℕ) i ω ∧
@@ -402,51 +505,9 @@ theorem response_coeff_bounds_of_useful_of_inputs
     (∫ ω, ((layeredProfile L m q ω 0).toReal - (layeredProfile L m q ω i).toReal) ^ 2 ∂P) / 2
   have hG₀ (i : ℤ) : 0 ≤ G i := div_nonneg (integral_nonneg (fun _ => sq_nonneg _)) (by norm_num)
   have hG (i : ℤ) (hi₀ : 0 ≤ (i : ℝ)) (hi : (i : ℝ) ≤ W) : G i ≤ U * ((i : ℝ) + p) := by
-    let V := ⌊n ^ (2 : ℝ)⌋
-    let gap (ω : Config 1) (j : ℤ) := |(layeredProfile L m q ω j).toReal -
-      (corLinearExit 0 ((m * L : ℕ) : ℤ) q j ω).toReal|
-    let H (ω : Config 1) := (⨆ j : Finset.Icc (-V) V, gap ω j) ^ 2
-    have hWn : W ≤ n ^ (2 : ℝ) := by
-      rw [Real.rpow_two]
-      exact (hD t ht' n hn).trans (by nlinarith only [mul_le_mul_of_nonneg_right hDn hn₀.le])
-    have hV : 0 ≤ V := Int.floor_nonneg.mpr (by positivity)
-    have hdom (j : ℤ) (hj : j = 0 ∨ j = i) (ω : Config 1) :
-        ((layeredProfile L m q ω j).toReal -
-          (corLinearExit 0 ((m * L : ℕ) : ℤ) q j ω).toReal) ^ 2 ≤ H ω := by
-      have hj₀ : 0 ≤ j := by
-        rcases hj with rfl | rfl
-        · exact le_rfl
-        · exact_mod_cast hi₀
-      have hjV : j ≤ V := Int.le_floor.mpr (by
-        rcases hj with rfl | rfl
-        · rw [Int.cast_zero]
-          positivity
-        · exact hi.trans hWn)
-      have hmem : j ∈ Finset.Icc (-V) V := Finset.mem_Icc.mpr ⟨by omega, hjV⟩
-      rw [← sq_abs]
-      exact pow_le_pow_left₀ (abs_nonneg _) (le_ciSup (Finite.bddAbove_range
-        (fun z : Finset.Icc (-V) V => gap ω z)) ⟨j, hmem⟩) 2
-    have hjoin := hJ k (by omega) t ht m le_rfl hm' 0 (by norm_num)
-    simp only [hq, Real.rpow_two] at hjoin
-    have hH : Integrable H P := by simpa only [H, V, gap, L, n, Real.rpow_two] using hjoin.1
-    have hHI : (∫ ω, H ω ∂P) ≤ CJ * p := by
-      have heq : (n ^ (1 / 12 : ℝ)) ^ (2 : ℕ) = p := by
-        rw [← Real.rpow_natCast, ← Real.rpow_mul hn₀.le]
-        congr 1
-        norm_num
-      rw [← heq]
-      simpa only [H, V, gap, L, n, Real.rpow_two] using hjoin.2
-    obtain ⟨hiI, hI⟩ := hinc t ht' (m * L) (by omega) i
-    rw [abs_of_nonneg hi₀] at hI
-    have hh := kappa_join_increment P μ t L m (by omega) i hF H hH hdom hiI
-    change G i ≤ _ at hh
-    calc
-      G i ≤ B * (i : ℝ) + 4 * (CJ * p) := hh.trans (by linarith only [hI, hHI])
-      _ ≤ U * ((i : ℝ) + p) := by
-        have h₁ := mul_le_mul_of_nonneg_right (show B ≤ U by dsimp [U]; linarith only [hCJ]) hi₀
-        have h₂ := mul_le_mul_of_nonneg_right
-          (show 4 * CJ ≤ U by dsimp [U]; linarith only [hB]) (zero_le_one.trans hp)
-        linarith only [h₁, h₂, show U * ((i : ℝ) + p) = U * (i : ℝ) + U * p by ring]
+    exact response_coeff_bounds_of_useful_of_inputs_core_hG F hU P hP μ hμ ζ kR c hc kU kO CJ hCJ
+      kJ hJ B hB hinc D hD K k hk t ht hDn hk₂ hmargin hn hn₀ hp hm hm' hL hN hq ht' hqmargin hF i
+      hi₀ hi
   -- Moving the lower start from 0 to −d changes the separation from i to i+d.
   have hstep (j : ℕ) (hj : j < J) :
       |(G (s₀ + ((j + 1 : ℕ) : ℤ) * d) - G (s₀ + (j : ℤ) * d)) -
@@ -517,5 +578,43 @@ theorem response_coeff_bounds_of_useful_of_inputs
   · intro m' hmlo hmhi x hx IA IB hIA hIB hwin hsep fA fB φ hφ hLip
     exact (hresp m' hmlo hmhi x hx IA IB hIA hIB hwin hsep fA fB φ hφ hLip).trans
       (mul_le_mul_of_nonneg_right hC (Real.rpow_nonneg hn₀.le _))
+
+theorem response_coeff_bounds_of_useful_of_inputs
+    (h_response_formula_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ ζ a θ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a ∧ 0 < θ ∧ 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → 1 ≤ respShift μ k t ∧ ∃ κ : ℝ,
+      ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
+      ∀ IA IB : Finset ℤ, IA.Nonempty → IB.Nonempty →
+      (∀ y ∈ IA ∪ IB, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ a * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ IA, ∀ y' ∈ IB,
+        ((k : ℝ) ^ 20) ^ (-a) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      ∀ fA fB : ℤ → ℝ, ∀ φ : ℝ → ℝ, (∀ c, |φ c| ≤ 1) → LipschitzWith 1 φ →
+      |responseFunctional P (k ^ 19) m (respShift μ k t) (respTilt μ k t x)
+          (scaleR μ ((k : ℝ) ^ 20) t) IA IB fA fB φ -
+        κ * ∫ ω, φ ((groupValue (k ^ 19) m (respTilt μ k t x) IA fA 0 ω -
+            groupValue (k ^ 19) m (respTilt μ k t x) IB fB 0 ω) /
+              scaleR μ ((k : ℝ) ^ 20) t) ∂P| ≤
+        C * ((k : ℝ) ^ 20) ^ (-θ))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ ζ a θ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a ∧ 0 < θ ∧ 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → 1 ≤ respShift μ k t ∧ ∃ κ : ℝ,
+      -(C * ((k : ℝ) ^ 20) ^ (-(min (min a θ) (1 / 200)))) ≤ κ ∧ κ ≤ C ∧
+      ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
+      ∀ IA IB : Finset ℤ, IA.Nonempty → IB.Nonempty →
+      (∀ y ∈ IA ∪ IB, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ a * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ IA, ∀ y' ∈ IB,
+        ((k : ℝ) ^ 20) ^ (-a) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      ∀ fA fB : ℤ → ℝ, ∀ φ : ℝ → ℝ, (∀ c, |φ c| ≤ 1) → LipschitzWith 1 φ →
+      |responseFunctional P (k ^ 19) m (respShift μ k t) (respTilt μ k t x)
+          (scaleR μ ((k : ℝ) ^ 20) t) IA IB fA fB φ -
+        κ * ∫ ω, φ ((groupValue (k ^ 19) m (respTilt μ k t x) IA fA 0 ω -
+            groupValue (k ^ 19) m (respTilt μ k t x) IB fB 0 ω) /
+              scaleR μ ((k : ℝ) ^ 20) t) ∂P| ≤
+        C * ((k : ℝ) ^ 20) ^ (-θ) :=
+  response_coeff_bounds_of_useful_of_inputs_core h_response_formula_of_useful F hU P hP μ hμ
 
 end FPPCurvature

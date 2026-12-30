@@ -365,7 +365,6 @@ theorem TorsionPad.assemblyStep : TorsionPad where
       simp only [mul_eq_zero, Nat.cast_eq_zero, NeZero.ne, false_or] at e
       rw [← map_one (algebraMap ℤ ℂ), aeval_algebraMap_apply_eq_algebraMap_eval,
         algebraMap_int_eq, Int.coe_castRingHom] at e
-      dsimp only at e
       exact_mod_cast e
     · intro A hA hne
       obtain ⟨v, hv₀, hv, rfl⟩ : ∃ v : Row N, v 0 = 0 ∧ v ≠ 0 ∧ stdAddChar (v 1) = A := by

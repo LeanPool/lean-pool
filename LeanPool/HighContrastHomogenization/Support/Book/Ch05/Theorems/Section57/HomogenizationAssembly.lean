@@ -585,9 +585,7 @@ factors appearing in the deterministic Ch3 theorem. -/
 theorem exists_homogenizationComparison_controlledFactors_interpolated_expLogSq
     {d : ℕ} [NeZero d]
     (params : QuantitativeCoarseGrainedEllipticityParams d) :
-    ∃ Ccg α : ℝ, 0 < Ccg ∧ 0 < α ∧
-      α < max params.sUpper params.sLower ∧
-      ∀ {σ τ s r : ℝ}, 0 < σ →
+    ∃ Ccg α : ℝ, 0 < Ccg ∧ 0 < α ∧ α < max params.sUpper params.sLower ∧ ∀ {σ τ s r : ℝ}, 0 < σ →
         max params.sUpper params.sLower < τ / 2 →
         α < τ / 2 →
         τ ≤ 1 →
@@ -605,13 +603,9 @@ theorem exists_homogenizationComparison_controlledFactors_interpolated_expLogSq
             (hStruct : Ch04.RestrictionStructuralLaw P)
             (hΓ : GammaSigmaCoarseGrainedEllipticity P hP hStruct),
             hΓ.sigma = σ → hΓ.params = params →
-            ∃ X : RegCoeffField d → ℝ,
-              IsBigO P (gammaSigma η) X
-                (Real.exp
+            ∃ X : RegCoeffField d → ℝ, IsBigO P (gammaSigma η) X (Real.exp
                   (Cscale * (Real.log (2 + hΓ.thetaHat)) ^ (2 : ℕ))) ∧
-              (∀ aω, 1 ≤ X aω) ∧
-                ∀ᵐ aω ∂P,
-                  ∀ (ha : Ch04.AELocallyUniformlyEllipticField aω)
+              (∀ aω, 1 ≤ X aω) ∧ ∀ᵐ aω ∂P, ∀ (ha : Ch04.AELocallyUniformlyEllipticField aω)
                     {m j : ℕ} {g : Vec d → Vec d},
                     (w : assemblyComparisonDatum hP hStruct hΓ aω ha m g) →
                     X aω ≤ (3 : ℝ) ^ m →
@@ -652,19 +646,13 @@ theorem exists_homogenizationComparison_controlledFactors_interpolated_expLogSq
     hEbase (σ := σ) (τ := τ) (r := r / 2) (q := 2)
       hσ_pos hτ_half hατ_half hτ_le_one hrq₂ hδq₂
       (by norm_num : (0 : ℝ) < 2)
-  let Cscale : ℝ :=
-    4 * max 0
-      (Real.log
-        ((3 * Real.log (2 : ℝ)) ^
+  let Cscale : ℝ := 4 * max 0 (Real.log ((3 * Real.log (2 : ℝ)) ^
           (min (finiteQuenchedTailExponent d σ τ)
             (finiteQuenchedTailExponent d σ (τ / 2)))⁻¹)) +
       max C₁ C₂
   have hCscale_pos : 0 < Cscale := by
     dsimp [Cscale]
-    have hnonneg :
-        0 ≤ 4 * max 0
-          (Real.log
-            ((3 * Real.log (2 : ℝ)) ^
+    have hnonneg : 0 ≤ 4 * max 0 (Real.log ((3 * Real.log (2 : ℝ)) ^
               (min (finiteQuenchedTailExponent d σ τ)
                 (finiteQuenchedTailExponent d σ (τ / 2)))⁻¹)) := by
       positivity
@@ -678,10 +666,7 @@ theorem exists_homogenizationComparison_controlledFactors_interpolated_expLogSq
   obtain ⟨X₂, hX₂O, hX₂_one, hX₂ae⟩ :=
     hLaw₂ hP hStruct hΓ hσ_eq hparams
   let X : RegCoeffField d → ℝ := fun aω => max (X₁ aω) (X₂ aω)
-  have hXO :
-      IsBigO P
-        (gammaSigma
-          (min (finiteQuenchedTailExponent d σ τ)
+  have hXO : IsBigO P (gammaSigma (min (finiteQuenchedTailExponent d σ τ)
             (finiteQuenchedTailExponent d σ (τ / 2))))
         X
         (Real.exp
@@ -715,10 +700,7 @@ theorem exists_homogenizationComparison_controlledFactors_interpolated_expLogSq
       (2 * Real.sqrt ((Fintype.card (BlockCoord d) : ℝ) ^ (2 : ℕ)))
   let A : ℝ := max Cresp Cneg * Real.rpow (3 : ℝ) (τ / 2)
   let R : ℝ := Real.sqrt (((3 : ℝ) ^ m / X aω) ^ (-α))
-  let G₁ : ℝ :=
-    Real.rpow
-      (Ch02.geometricDiscount r 1 *
-        (Ch02.geometricDiscount (r - τ / 2) 1)⁻¹)
+  let G₁ : ℝ := Real.rpow (Ch02.geometricDiscount r 1 * (Ch02.geometricDiscount (r - τ / 2) 1)⁻¹)
       (1 / (1 : ℝ))
   let G₂ : ℝ :=
     Real.rpow

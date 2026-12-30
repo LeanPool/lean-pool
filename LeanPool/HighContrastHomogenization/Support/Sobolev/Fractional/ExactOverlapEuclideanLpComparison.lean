@@ -85,10 +85,10 @@ private theorem cubeScaleFactor_div_pow_eq_sourceZPow_vectorP {d : ℕ}
 private theorem exactOverlapDepthWeight_rpow_eq_directWeight {d : ℕ}
     (Q : TriadicCube d) (s : FractionalOrder) (p : FiniteLpExponent)
     (j : ℕ) :
-    (exactOverlapDepthWeight Q s.1 j) ^ p.exponent.toReal =
+    (exactOverlapDepthWeight Q s.val j) ^ p.exponent.toReal =
       ENNReal.ofReal
         (Real.rpow 3
-          (-(s.1 * p.exponent.toReal *
+          (-(s.val * p.exponent.toReal *
             (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) := by
   unfold exactOverlapDepthWeight exactOverlapSourceDepth
   rw [← ENNReal.rpow_mul]
@@ -97,10 +97,10 @@ private theorem exactOverlapDepthWeight_rpow_eq_directWeight {d : ℕ}
   rw [ENNReal.ofReal_rpow_of_pos (by norm_num : 0 < (3 : ℝ))]
   congr 1
   let r : ℝ := ((Q.scale - (j : ℤ) : ℤ) : ℝ)
-  change ((3 : ℝ) ^ (-r * s.1 * p.exponent.toReal)) =
-    Real.rpow 3 (-(s.1 * p.exponent.toReal * r))
-  have hexp : -r * s.1 * p.exponent.toReal =
-      -(s.1 * p.exponent.toReal * r) := by ring
+  change ((3 : ℝ) ^ (-r * s.val * p.exponent.toReal)) =
+    Real.rpow 3 (-(s.val * p.exponent.toReal * r))
+  have hexp : -r * s.val * p.exponent.toReal =
+      -(s.val * p.exponent.toReal * r) := by ring
   rw [hexp]
   rfl
 
@@ -113,14 +113,14 @@ noncomputable def cubeEuclideanPositiveBesovOverlapPowerEnergy {d : ℕ}
   exact ∑' j : ℕ,
     ENNReal.ofReal
         (Real.rpow 3
-          (-(s.1 * p.exponent.toReal *
+          (-(s.val * p.exponent.toReal *
             (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
       ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹ *
         (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
           (eLpNorm
             (fun x => HilbertVec.ofVec
-              (F x - ScalarOverlap.cubeAverageVec S.1 F))
-            p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^
+              (F x - ScalarOverlap.cubeAverageVec S.val F))
+            p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^
               p.exponent.toReal)
 
 /-- The canonical direct overlap seminorm to the exact finite `p` power is
@@ -137,14 +137,14 @@ theorem cubeEuclideanPositiveBesovOverlapESeminorm_rpow_eq_powerEnergy
   change ((∑' j : ℕ,
     ENNReal.ofReal
         (Real.rpow 3
-          (-(s.1 * p.exponent.toReal *
+          (-(s.val * p.exponent.toReal *
             (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
       ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹ *
         (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
           (eLpNorm
             (fun x => HilbertVec.ofVec
-              (F x - ScalarOverlap.cubeAverageVec S.1 F))
-            p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^
+              (F x - ScalarOverlap.cubeAverageVec S.val F))
+            p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^
               p.exponent.toReal)) ^ (p.exponent.toReal)⁻¹) ^
       p.exponent.toReal = _
   exact ENNReal.rpow_inv_rpow (finiteLpExponent_toReal_pos p).ne' _
@@ -196,7 +196,7 @@ theorem cubeEuclideanPositiveBesovOverlapESeminorm_congr_ae {d : ℕ}
   refine tsum_congr fun j => ?_
   refine congrArg (HMul.hMul _) ?_
   refine Finset.sum_congr rfl fun S _ => ?_
-  rw [euclideanOverlapLocalENorm_congr_ae p S.2 hFG]
+  rw [euclideanOverlapLocalENorm_congr_ae p S.property hFG]
 
 theorem exactOverlapScalarPIntegrableOfEuclideanField {d : ℕ}
     (Q : TriadicCube d) (p : FiniteLpExponent) (F : CubeEuclideanLpField Q p)
@@ -228,14 +228,14 @@ noncomputable def cubeEuclideanCoordinateOverlapPowerEnergy {d : ℕ}
   exact ∑' j : ℕ,
     ENNReal.ofReal
         (Real.rpow 3
-          (-(s.1 * p.exponent.toReal *
+          (-(s.val * p.exponent.toReal *
             (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
       ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹ *
         (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
           ∑ i : Fin d,
             (eLpNorm
-              (fun x => F x i - ScalarOverlap.cubeAverage S.1 (fun y => F y i))
-              p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^
+              (fun x => F x i - ScalarOverlap.cubeAverage S.val (fun y => F y i))
+              p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^
                 p.exponent.toReal)
 
 private theorem exactScalarOverlapP_rpow_eq_coordinateSeries {d : ℕ}
@@ -247,13 +247,13 @@ private theorem exactScalarOverlapP_rpow_eq_coordinateSeries {d : ℕ}
       ∑' j : ℕ,
         ENNReal.ofReal
             (Real.rpow 3
-              (-(s.1 * p.exponent.toReal *
+              (-(s.val * p.exponent.toReal *
                 (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
           ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹ *
             (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
               (eLpNorm
-                (fun x => F x i - ScalarOverlap.cubeAverage S.1 (fun y => F y i))
-                p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^
+                (fun x => F x i - ScalarOverlap.cubeAverage S.val (fun y => F y i))
+                p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^
                   p.exponent.toReal) := by
   rw [exactOverlapScalarPSeminorm_rpow_eq_tsum_depthEnergy]
   apply tsum_congr
@@ -262,22 +262,23 @@ private theorem exactScalarOverlapP_rpow_eq_coordinateSeries {d : ℕ}
   unfold exactOverlapDepthAverage
   have hsum :
       (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
-        (exactOverlapLocalOscillation S.1 (ENNReal.ofReal p.exponent.toReal)
+        (exactOverlapLocalOscillation S.val (ENNReal.ofReal p.exponent.toReal)
           (fun x => F x i)
-          ((exactOverlapScalarPIntegrableOfEuclideanField Q p F i).overlap j S.1 S.2)) ^
+          ((exactOverlapScalarPIntegrableOfEuclideanField Q p F i).overlap j S.val S.property)) ^
             p.exponent.toReal) =
         (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
           (eLpNorm
-            (fun x => F x i - ScalarOverlap.cubeAverage S.1 (fun y => F y i))
-            p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^
+            (fun x => F x i - ScalarOverlap.cubeAverage S.val (fun y => F y i))
+            p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^
               p.exponent.toReal) := by
         apply Finset.sum_congr rfl
         intro S _
         rw [exactOverlapLocalOscillation_eq]
         have hmean :
-            exactOverlapLocalMean S.1 (fun x => F x i)
-                ((exactOverlapScalarPIntegrableOfEuclideanField Q p F i).overlap j S.1 S.2) =
-              ScalarOverlap.cubeAverage S.1 (fun x => F x i) := by
+            exactOverlapLocalMean S.val (fun x => F x i)
+                ((exactOverlapScalarPIntegrableOfEuclideanField Q p F i).overlap j S.val S.property)
+                    =
+              ScalarOverlap.cubeAverage S.val (fun x => F x i) := by
           rw [exactOverlapLocalMean_eq,
             ScalarOverlap.cubeAverage_eq_integral_normalizedCubeMeasure]
         rw [hmean]
@@ -299,7 +300,7 @@ theorem cubeEuclideanCoordinateOverlapPowerEnergy_eq_exact {d : ℕ}
   let w : ℕ → ℝ≥0∞ := fun j =>
     ENNReal.ofReal
       (Real.rpow 3
-        (-(s.1 * p.exponent.toReal *
+        (-(s.val * p.exponent.toReal *
           (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
       ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹
   let L : ℕ → TriadicCube d → Fin d → ℝ≥0∞ := fun j S i =>
@@ -307,31 +308,31 @@ theorem cubeEuclideanCoordinateOverlapPowerEnergy_eq_exact {d : ℕ}
       (fun x => F x i - ScalarOverlap.cubeAverage S (fun y => F y i))
       p.exponent (ScalarOverlap.normalizedCubeMeasure S)) ^ p.exponent.toReal
   have hswap : ∀ j : ℕ,
-      w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => ∑ i, L j S.1 i) =
+      w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => ∑ i, L j S.val i) =
         ∑ i : Fin d, w j *
-          (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => L j S.1 i) := by
+          (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => L j S.val i) := by
     intro j
     rw [Finset.sum_comm]
     rw [← Finset.mul_sum]
   change (∑' j : ℕ,
-      w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => ∑ i, L j S.1 i)) = _
+      w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => ∑ i, L j S.val i)) = _
   calc
     (∑' j : ℕ,
-        w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => ∑ i, L j S.1 i)) =
+        w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => ∑ i, L j S.val i)) =
       ∑' j : ℕ, ∑ i : Fin d, w j *
-        (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => L j S.1 i) := by
+        (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => L j S.val i) := by
         apply tsum_congr
         exact hswap
     _ = ∑' j : ℕ, ∑' i : Fin d, w j *
-        (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => L j S.1 i) := by
+        (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => L j S.val i) := by
       apply tsum_congr
       intro j
       rw [tsum_fintype]
     _ = ∑' i : Fin d, ∑' j : ℕ, w j *
-        (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => L j S.1 i) :=
+        (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => L j S.val i) :=
       tsum_comm
     _ = ∑ i : Fin d, ∑' j : ℕ, w j *
-        (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => L j S.1 i) := by
+        (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => L j S.val i) := by
       rw [tsum_fintype]
     _ = ∑ i : Fin d,
         (exactOverlapFiniteSeminorm (exactOverlapScalarPParameters s p) Q
@@ -428,7 +429,7 @@ theorem cubeEuclideanCoordinateOverlapPowerEnergy_le_dimension_mul_overlap
   let w : ℕ → ℝ≥0∞ := fun j =>
     ENNReal.ofReal
       (Real.rpow 3
-        (-(s.1 * p.exponent.toReal *
+        (-(s.val * p.exponent.toReal *
           (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
       ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹
   let C : ℕ → TriadicCube d → ℝ≥0∞ := fun j S =>
@@ -441,41 +442,41 @@ theorem cubeEuclideanCoordinateOverlapPowerEnergy_le_dimension_mul_overlap
       (fun x => HilbertVec.ofVec (F x - ScalarOverlap.cubeAverageVec S F))
       p.exponent (ScalarOverlap.normalizedCubeMeasure S)) ^ p.exponent.toReal
   have hcenter : ∀ j : ℕ,
-      (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1) ≤
+      (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val) ≤
         (d : ℝ≥0∞) *
-          (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1) := by
+          (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val) := by
     intro j
     calc
-      (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1) ≤
+      (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val) ≤
         (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
-          (d : ℝ≥0∞) * V j S.1) := by
+          (d : ℝ≥0∞) * V j S.val) := by
         apply Finset.sum_le_sum
         intro S _
-        exact coordinate_overlap_local_power_le_dimension_mul_vector S.1 p F
+        exact coordinate_overlap_local_power_le_dimension_mul_vector S.val p F
       _ = (d : ℝ≥0∞) *
-          (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1) := by
+          (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val) := by
         rw [← Finset.mul_sum]
   change (∑' j : ℕ,
-      w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1)) ≤
+      w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val)) ≤
         (d : ℝ≥0∞) * ∑' j : ℕ,
-          w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1)
+          w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val)
   calc
     (∑' j : ℕ,
-        w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1)) ≤
+        w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val)) ≤
       ∑' j : ℕ, (d : ℝ≥0∞) *
-        (w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1)) := by
+        (w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val)) := by
         apply tsum_le_tsum
         intro j
         calc
-          w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1) ≤
+          w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val) ≤
             w j * ((d : ℝ≥0∞) *
-              (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1)) :=
+              (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val)) :=
             mul_le_mul_right (hcenter j) _
           _ = (d : ℝ≥0∞) *
-              (w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1)) := by
+              (w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val)) := by
             ring
     _ = (d : ℝ≥0∞) * ∑' j : ℕ,
-        w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1) :=
+        w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val) :=
       ENNReal.tsum_mul_left
 
 /-- One scalar exact-overlap seminorm is controlled by the direct Euclidean
@@ -575,7 +576,7 @@ theorem cubeEuclideanOverlapPowerEnergy_le_coordinate_mul
   let w : ℕ → ℝ≥0∞ := fun j =>
     ENNReal.ofReal
       (Real.rpow 3
-        (-(s.1 * p.exponent.toReal *
+        (-(s.val * p.exponent.toReal *
           (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
       ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹
   let C : ℕ → TriadicCube d → ℝ≥0∞ := fun j S =>
@@ -589,38 +590,38 @@ theorem cubeEuclideanOverlapPowerEnergy_le_coordinate_mul
       p.exponent (ScalarOverlap.normalizedCubeMeasure S)) ^ p.exponent.toReal
   let K := cubeCoordinateGagliardoComparisonConstant d p
   have hcenter : ∀ j : ℕ,
-      (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1) ≤
-        K * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1) := by
+      (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val) ≤
+        K * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val) := by
     intro j
     calc
-      (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1) ≤
-        (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => K * C j S.1) := by
+      (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val) ≤
+        (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => K * C j S.val) := by
         apply Finset.sum_le_sum
         intro S _
-        exact vector_overlap_local_power_le_coordinate_mul S.1 p F hF
-      _ = K * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1) := by
+        exact vector_overlap_local_power_le_coordinate_mul S.val p F hF
+      _ = K * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val) := by
         rw [← Finset.mul_sum]
   change (∑' j : ℕ,
-      w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1)) ≤
+      w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val)) ≤
         K * ∑' j : ℕ,
-          w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1)
+          w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val)
   calc
     (∑' j : ℕ,
-        w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1)) ≤
+        w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val)) ≤
       ∑' j : ℕ, K *
-        (w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1)) := by
+        (w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val)) := by
         apply tsum_le_tsum
         intro j
         calc
-          w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.1) ≤
+          w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => V j S.val) ≤
             w j * (K *
-              (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1)) :=
+              (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val)) :=
             mul_le_mul_right (hcenter j) _
           _ = K *
-              (w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1)) := by
+              (w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val)) := by
             ring
     _ = K * ∑' j : ℕ,
-        w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.1) :=
+        w j * (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => C j S.val) :=
       ENNReal.tsum_mul_left
 
 private theorem coordinate_exactOverlapPowerEnergy_le_overlapBesov_mul_gagliardo
@@ -635,7 +636,7 @@ private theorem coordinate_exactOverlapPowerEnergy_le_overlapBesov_mul_gagliardo
           (fun x => F x i) (exactOverlapScalarPIntegrableOfEuclideanField Q p F i)) ^
             p.exponent.toReal) ≤
       ∑ i : Fin d, (2 * 3 ^ d) *
-        (Gagliardo.cubeGagliardoESeminorm Q s.1 p.exponent (fun x => F x i)) ^
+        (Gagliardo.cubeGagliardoESeminorm Q s.val p.exponent (fun x => F x i)) ^
           p.exponent.toReal := by
         apply Finset.sum_le_sum
         intro i _
@@ -656,7 +657,7 @@ private theorem coordinate_gagliardoPowerEnergy_le_lower_mul_exactOverlap
     cubeEuclideanCoordinateExactOverlapPowerEnergy
   calc
     (∑ i : Fin d,
-        (Gagliardo.cubeGagliardoESeminorm Q s.1 p.exponent (fun x => F x i)) ^
+        (Gagliardo.cubeGagliardoESeminorm Q s.val p.exponent (fun x => F x i)) ^
           p.exponent.toReal) ≤
       ∑ i : Fin d, (Gagliardo.gagliardoBesovLowerConstant d) ^ p.exponent.toReal *
         (exactOverlapFiniteSeminorm (exactOverlapScalarPParameters s p) Q

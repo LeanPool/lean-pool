@@ -171,7 +171,7 @@ private theorem bounded_cutoff_products
       eLpNorm_mono_ae_real ((Lp.aestronglyMeasurable (U j).value).smul
         ((PiLp.continuous_toLp 2 _).comp_aestronglyMeasurable hHc.aestronglyMeasurable)) (hprod j)
     have hGg : eLpNorm (⇑(M (Gs j)).grad) P μ ≤ ENNReal.ofReal Cg := by
-      have hle : ‖(M (Gs j)).grad‖ ≤ Cg := (WithLp.norm_snd_le (x := (M (Gs j)).1)).trans (hCg j)
+      have hle : ‖(M (Gs j)).grad‖ ≤ Cg := (WithLp.norm_snd_le (x := (M (Gs j)).val)).trans (hCg j)
       have h := ENNReal.ofReal_le_ofReal hle
       rwa [Lp.norm_def, ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top _)] at h
     rw [eLpNorm_congr_ae hg]
@@ -179,7 +179,7 @@ private theorem bounded_cutoff_products
       ((eLpNorm_add_le hP).trans (add_le_add (hA j) hZ))
       (by rwa [eLpNorm_neg]))
   obtain ⟨Cp, _, hCp⟩ := eq_poincare Ω hΩb hΩc hΩL p
-  have hPoinc (j : ℕ) := (hCp p hp hpn le_rfl).1 _ (wJ j).2
+  have hPoinc (j : ℕ) := (hCp p hp hpn le_rfl).1 _ (wJ j).property
   let C := (ENNReal.ofReal Cp * S).toReal + S.toReal
   have hwBd (j : ℕ) : ‖wJ j‖ ≤ C := by
     refine (sobolev_norm_le_add (wJ j : SobolevSpace Ω p)).trans (add_le_add ?_ ?_)
@@ -329,9 +329,10 @@ theorem trace (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     filter_upwards [hgrad] with x hx
     have ht := ((PiLp.continuous_toLp 2 _).tendsto (Gu x)).comp hx
     exact ht.const_smul _
-  have hgLp : MemLp ugrad P μ := (eLpNorm_le_of_tendstoInMeasure
-    (Eventually.of_forall fun j => (hA j).2) (tendstoInMeasure_of_tendsto_ae
-      (fun j => (hA j).1) hga) (fun j => (hA j).1)).trans_lt hAt
+  have hgLp : MemLp ugrad P μ :=
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))).2 <|
+      (eLpNorm_le_of_tendstoInMeasure (Eventually.of_forall fun j => (hA j).2)
+        (tendstoInMeasure_of_tendsto_ae (fun j => (hA j).1) hga) (fun j => (hA j).1)).trans_lt hAt
   have hgI : MemLp Gu P (volume.restrict (I : Set (Fin n → ℝ))) := by
     refine (memLp_congr_ae ?_).1 ((EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp'
       (hgLp.mono_measure hμI))

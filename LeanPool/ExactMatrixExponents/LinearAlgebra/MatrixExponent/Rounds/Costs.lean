@@ -344,7 +344,7 @@ theorem estimate_nonneg (q : C.Slot) : 0 ≤ C.estimate bin q := by
   · exact push_nonneg _ _ P.charge_nonneg _
 
 open scoped Classical in
-theorem arity (v : (C.stations bin).V) : (C.stations bin).arity v ≤ C.estimate bin v.1 := by
+theorem arity (v : (C.stations bin).V) : (C.stations bin).arity v ≤ C.estimate bin v.val := by
   refine (arity_coarsen (before P) (C.seat bin) v.val).trans ?_
   unfold push
   rw [Fintype.sum_sum_type]
@@ -433,11 +433,11 @@ theorem count_slots (s : Finset C.V) (i : Cell a) (p : (C.stations bin).V → Pr
     (hp : ∀ v, p v → (C.place bin v).1 ∈ s ∧ (C.place bin v).2 = i) :
     Fintype.card {v // p v} ≤ s.card * (D + 1) := by
   let f (v : {v // p v}) : s × Option (Fin D) :=
-    (⟨(C.place bin v.1).1, (hp _ v.2).1⟩, v.1.val.2)
+    (⟨(C.place bin v.val).1, (hp _ v.property).1⟩, v.val.val.2)
   have inj : Function.Injective f := by
     intro v w he
     have ha := congrArg (fun t : s × Option (Fin D) => t.1.val) he
-    have hz := (hp _ v.2).2.trans (hp _ w.2).2.symm
+    have hz := (hp _ v.property).2.trans (hp _ w.property).2.symm
     have hb := congrArg Prod.snd he
     exact Subtype.ext (Subtype.ext (Prod.ext (C.site.injective (Prod.ext ha hz)) hb))
   simpa [Fintype.card_prod] using Fintype.card_le_of_injective f inj
@@ -447,7 +447,7 @@ open scoped Classical in
 private theorem width_pos {G : Diagram F x y} {v w : G.V} (h : 0 < G.width v w) :
     ∃ e, G.source e = v ∧ G.target e = w := by
   obtain ⟨e⟩ := Fintype.card_pos_iff.mp h
-  exact ⟨e.1, e.2⟩
+  exact ⟨e.val, e.property⟩
 
 open scoped Classical in
 private theorem contacts (v : (C.stations bin).V) :
@@ -475,7 +475,7 @@ abbrev padded (R : ℕ) := (C.stations bin).pad R
 
 open scoped Classical in
 theorem arity_padded (hg : g < D) (hR : R * D ^ 2 ≤ T) (v : (C.stations bin).V) :
-    ((C.padded bin R).arity v : ℝ) ≤ C.estimate bin v.1 + 4 * T := by
+    ((C.padded bin R).arity v : ℝ) ≤ C.estimate bin v.val + 4 * T := by
   have hm : 2 * R * ((g + 1) * (D + 1)) ≤ 4 * T := calc
     _ ≤ 2 * R * (D * (2 * D)) := by gcongr <;> omega
     _ = 4 * (R * D ^ 2) := by ring
@@ -487,7 +487,7 @@ theorem arity_padded (hg : g < D) (hR : R * D ^ 2 ≤ T) (v : (C.stations bin).V
 
 open scoped Classical in
 private theorem sum_slots (f : C.Slot → ℝ) (hf : ∀ z, 0 ≤ f z) :
-    (∑ v : (C.stations bin).V, f v.1) ≤ ∑ z, f z := by
+    (∑ v : (C.stations bin).V, f v.val) ≤ ∑ z, f z := by
   let e : (C.stations bin).V ↪ C.Slot := Function.Embedding.subtype _
   change (∑ v : (C.stations bin).V, f (e v)) ≤ _
   rw [← sum_map]
@@ -504,7 +504,7 @@ theorem padded_mass (hg : g < D) (hR : R * D ^ 2 ≤ T) (p : C.V × Cell a) :
   refine le_trans ?_ ((C.sum_slots bin f hf).trans ?_)
   · apply sum_le_sum
     intro v _
-    by_cases h : C.site v.1.1 = p
+    by_cases h : C.site v.val.1 = p
     · simpa only [f, place, h, ite_true] using C.arity_padded bin hg hR v
     · simp only [f, place, h, ite_false, le_refl]
   rw [Fintype.sum_prod_type]
@@ -536,7 +536,7 @@ theorem padded_squares (hg : g < D) (hR : R * D ^ 2 ≤ T)
     have he := C.arity_padded bin hg hR v
     have := pow_le_pow_left₀ (Nat.cast_nonneg _) he 2
     unfold f
-    nlinarith only [this, sq_nonneg (C.estimate bin v.1 - 4 * T)]
+    nlinarith only [this, sq_nonneg (C.estimate bin v.val - 4 * T)]
   have hL : 0 ≤ L := by
     have hn : (0 : ℝ) ≤ (Fintype.card C.A : ℝ) * D * T := by positivity
     linarith [C.size]
@@ -582,8 +582,8 @@ def Cells.input {P : Board F x y h} (C : Cells P a g D T L)
   have fixed : Fintype.card {v : G.V // ¬mobile v} ≤ Fintype.card C.A := by
     apply Fintype.card_le_of_injective (fun v : {v : G.V // ¬mobile v} => v.val.val.1)
     intro v w he
-    exact Subtype.ext (Subtype.ext (Prod.ext he ((not_ne_iff.mp v.2).trans (not_ne_iff.mp
-      w.2).symm)))
+    exact Subtype.ext (Subtype.ext (Prod.ext he ((not_ne_iff.mp v.property).trans (not_ne_iff.mp
+      w.property).symm)))
   have hsize (m : ℕ) (hm : m ≤ Fintype.card C.A) : (m : ℝ) * D * T ≤ 10000 * L := calc
     _ ≤ (Fintype.card C.A : ℝ) * D * T := by gcongr
     _ ≤ _ := C.size.trans (by linarith)

@@ -46,8 +46,8 @@ def remVecG (M : Model 𝒯 parabolicSemigroup) (r : ParabolicSpace → ℝ) {N'
     (P : PolynomialSector 𝒯 N') (γ : ℝ) (f : ParabolicSpace → ι → ℝ) (x : ParabolicSpace) :
     ι → ℝ :=
   ∑ k : PolyIndex N', if polyDeg N' k < γ + 2 then
-    (M.remPairing f (fun y => lineIter (multiDirs k.1) r (x - y)) /
-      multiFactorial k.1) • (Pi.single (P.emb k) 1 : ι → ℝ) else 0
+    (M.remPairing f (fun y => lineIter (multiDirs k.val) r (x - y)) /
+      multiFactorial k.val) • (Pi.single (P.emb k) 1 : ι → ℝ) else 0
 
 end Model
 

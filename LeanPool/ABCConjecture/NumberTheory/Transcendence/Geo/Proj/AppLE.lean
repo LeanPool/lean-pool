@@ -100,7 +100,7 @@ theorem appLE_hom_ext (hU : IsAffineOpen U) {f g : X ⟶ Y}
 theorem exists_appLE (hU : IsAffineOpen U) (φ : Γ(Y, U) ⟶ Γ(X, ⊤)) :
     ∃ f : X ⟶ Y, ∃ hf : ⊤ ≤ f ⁻¹ᵁ U, f.appLE U ⊤ hf = φ := by
   let g := X.toSpecΓ ≫ Spec.map φ ≫ hU.isoSpec.inv
-  refine ⟨g ≫ U.ι, fun x _ ↦ (g x).2, ?_⟩
+  refine ⟨g ≫ U.ι, fun x _ ↦ (g x).property, ?_⟩
   rw [← Hom.appLE_appTop _ _ _ U.ι_preimage_self.ge, ← U.topIso_inv_eq_appLE]
   dsimp only [g]
   rw [Hom.comp_appTop, Hom.comp_appTop, hU.isoSpec_inv_appTop, toSpecΓ_appTop]

@@ -54,7 +54,7 @@ theorem DE1_lintegral_le_of_ae_supp {n : ℕ} {E : Type*} [NormedAddCommGroup E]
 /-- The gradient norm of a Sobolev element is at most its graph norm. -/
 theorem DE1_norm_grad_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : ‖w.grad‖ ≤ ‖w‖ :=
-  WithLp.norm_snd_le (x := w.1)
+  WithLp.norm_snd_le (x := w.val)
 
 /-- The `Lᵖ` seminorm of an `Lᵖ` element bounded in norm by `M`. -/
 theorem DE1_eLpNorm_le {n : ℕ} {E : Type*} [NormedAddCommGroup E] {p : ℝ}
@@ -134,7 +134,7 @@ theorem DE1_exists_subseq_ae {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
   have hW : ∀ j (i : Fin n) (φ : (Fin n → ℝ) → ℝ), ContDiff ℝ ∞ φ → HasCompactSupport φ →
       ∫ x, V j x * fderiv ℝ φ x (Pi.single i 1) = -∫ x, G j i x * φ x := by
     intro j i φ hφ hc
-    obtain ⟨-, -, h3⟩ := (u j).2 i φ hφ hc (by simp)
+    obtain ⟨-, -, h3⟩ := (u j).property i φ hφ hc (by simp)
     have e1 : ∀ g : (Fin n → ℝ) → ℝ, ∫ x in
         ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ)), g x = ∫ x, g x :=
       fun g => by rw [TopologicalSpace.Opens.coe_top, Measure.restrict_univ]

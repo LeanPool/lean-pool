@@ -57,7 +57,7 @@ def infra119SchemeAmalgam (Gd : GLSchemeData W D n L) {μ : Cardinal.{u}}
           ∃ g : GeometricArrow K (Gd.G Y) (Gd.G Z), g.IsPointed (Gd.P Y) (Gd.P Z) ∧
             (∀ t, Function.Bijective (g.onVertex t)) ∧
             (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
-            ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1
+            ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.val = (e s hs y).val
 
 /-- A stage of the back-and-forth (aec.tex 4492 "Maintain the invariant"): an object `U` of
 `G_L` over `X` with arrows into both targets over `X`; the complementary pieces `C` of `X → U`
@@ -100,7 +100,7 @@ structure Infra119Stage (Gd : GLSchemeData W D n L) {μ : Cardinal.{u}} {hμ : �
   C_y : ∀ s (hs : s ∈ L) x, x ∈ C s hs → uy.onVertex s x ∈ CY s hs
   C_z : ∀ s (hs : s ∈ L) x, x ∈ C s hs → uz.onVertex s x ∈ CZ s hs
   C_e : ∀ s (hs : s ∈ L) x (hx : x ∈ C s hs),
-    (e s hs ⟨uy.onVertex s x, C_y s hs x hx⟩).1 = uz.onVertex s x
+    (e s hs ⟨uy.onVertex s x, C_y s hs x hx⟩).val = uz.onVertex s x
 
 /-- The later stage `B` extends the earlier stage `A`: the coherent isomorphisms agree
 (aec.tex 4496 "these countably many coherent isomorphisms"). -/

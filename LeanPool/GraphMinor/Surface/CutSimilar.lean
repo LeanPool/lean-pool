@@ -262,9 +262,9 @@ theorem similar_conn {S : Type u} [TopologicalSpace S] (hS : IsSurface S) [hconn
 open Classical in
 /-- A map of a clopen part, extended by the identity. -/
 noncomputable def extId {S : Type*} {W : Set S} (γ : W → W) (x : S) : S := if h : x ∈ W then
-  (γ ⟨x, h⟩).1 else x
+  (γ ⟨x, h⟩).val else x
 
-theorem extId_mem {S : Type*} {W : Set S} (γ : W → W) (x : W) : extId γ x.1 = (γ x).1 := by
+theorem extId_mem {S : Type*} {W : Set S} (γ : W → W) (x : W) : extId γ x.val = (γ x).val := by
   simp [extId]
 
 theorem extId_not {S : Type*} {W : Set S} (γ : W → W) {x : S} (h : x ∉ W) : extId γ x = x := by
@@ -279,19 +279,19 @@ theorem continuous_extId {S : Type*} [TopologicalSpace S] {W : Set S} (hW : IsCl
   · have h1 : ContinuousAt (extId γ ∘ (Subtype.val : W → S)) ⟨x, h⟩ := by
       have : extId γ ∘ (Subtype.val : W → S) = Subtype.val ∘ γ := funext fun y => extId_mem γ y
       rw [this]
-      exact (continuous_subtype_val.comp hγ).continuousAt
+      exact (continuous_subtypeVal.comp hγ).continuousAt
     exact (hW.2.isOpenEmbedding_subtypeVal.continuousAt_iff).mp h1
   · have h2 : IsOpen Wᶜ := hW.1.isOpen_compl
     have h1 : ContinuousAt (extId γ ∘ (Subtype.val : (Wᶜ : Set S) → S)) ⟨x, h⟩ := by
       have : extId γ ∘ (Subtype.val : (Wᶜ : Set S) → S) = Subtype.val := funext fun y
-        => extId_not γ y.2
+        => extId_not γ y.property
       rw [this]
-      exact continuous_subtype_val.continuousAt
+      exact continuous_subtypeVal.continuousAt
     exact (h2.isOpenEmbedding_subtypeVal.continuousAt_iff).mp h1
 
 /-- A homeomorphism of a clopen part, extended by the identity. -/
 theorem exists_extend {S : Type*} [TopologicalSpace S] {W : Set S} (hW : IsClopen W) (α : W ≃ₜ W) :
-    ∃ β : S ≃ₜ S, (∀ x : W, β x = (α x).1) ∧ ∀ x ∉ W, β x = x := by
+    ∃ β : S ≃ₜ S, (∀ x : W, β x = (α x).val) ∧ ∀ x ∉ W, β x = x := by
   have inv : ∀ (γ δ : W → W), (∀ y, γ (δ y) = y) → ∀ x, extId γ (extId δ x) = x := by
     intro γ δ h x
     by_cases hx : x ∈ W
@@ -324,8 +324,8 @@ theorem similar_comp {S : Type u} [TopologicalSpace S] (hS : IsSurface S) (x : S
   have hF' : IsProperIArc (Subtype.val ⁻¹' F : Set (connectedComponent x)) := by
     refine ⟨⟨s, hsW⟩, ⟨t, htW⟩, fun he => hst (congrArg Subtype.val he), ?_, ?_⟩
     · ext y
-      have h3 : y ∈ bd (connectedComponent x) ↔ y.1 ∈ bd S := mem_bd_sub hW.2
-      have h4 := Set.ext_iff.mp hb y.1
+      have h3 : y ∈ bd (connectedComponent x) ↔ y.val ∈ bd S := mem_bd_sub hW.2
+      have h4 := Set.ext_iff.mp hb y.val
       simp only [mem_inter_iff, mem_insert_iff, mem_singleton_iff, mem_preimage, h3,
         Subtype.ext_iff]
       simpa using h4

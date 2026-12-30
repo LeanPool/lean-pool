@@ -861,15 +861,11 @@ theorem sobolevFamily_smooth_approx {ι : Type*} [Fintype ι] {m : ℕ}
   have hcutDmem (n : ℕ) (i : ι) (α : List (Fin 3)) (hα : α.length ≤ m) :
       MemLp (cutD n i α) 2 volume := by
     simpa only [Measure.restrict_univ] using (hcut n i).memL2 α hα
-  have hepsPos (k : ℕ) : 0 < eps k := by
-    simp only [one_div, inv_pos, eps]
-    positivity
+  have hepsPos (k : ℕ) : 0 < eps k := by simp only [one_div, inv_pos, eps]; positivity
   have hepsLim : Tendsto eps atTop (𝓝 0) := by
     change Tendsto (fun k : ℕ => 1 / ((k : ℝ) + 1)) atTop (𝓝 0)
     exact tendsto_one_div_add_atTop_nhds_zero_nat
-  have hdeltaPos (n : ℕ) : 0 < delta n := by
-    simp only [one_div, inv_pos, delta]
-    positivity
+  have hdeltaPos (n : ℕ) : 0 < delta n := by simp only [one_div, inv_pos, delta]; positivity
   have hdeltaLim : Tendsto delta atTop (𝓝 0) := by
     change Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0)
     exact tendsto_one_div_add_atTop_nhds_zero_nat

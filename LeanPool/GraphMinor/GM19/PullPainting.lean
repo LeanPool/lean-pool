@@ -51,7 +51,7 @@ structure PullData (Γ : Painting S) (K : Drawing S) (ψ : S₁ → S) : Prop wh
   surface : IsSurface S
   frag : IsCuttingFragment S K S₁ ψ
   inter : Γ.U ∩ K.U ⊆ Γ.V ∩ K.V
-  two : ∀ C : cuffs S₁, ∃ p ∈ pullV Γ K ψ ∩ C.1, ∃ q ∈ pullV Γ K ψ ∩ C.1, p ≠ q
+  two : ∀ C : cuffs S₁, ∃ p ∈ pullV Γ K ψ ∩ C.val, ∃ q ∈ pullV Γ K ψ ∩ C.val, p ≠ q
 
 /-- The lifts of the inner edges of `Γ`. -/
 def liftPieces (Γ : Painting S) (ψ : S₁ → S) : Set (Set S₁) :=
@@ -129,7 +129,8 @@ theorem arcComponentsIn_eq : arcComponentsIn (pullU Γ ψ \ pullV Γ K ψ) = pul
   have hR := d.isOpen_R
   have hbd := d.isClosed_bd
   have har := fun {p} (hp : p ∈ arcComponentsIn (bd S₁ \ pullV Γ K ψ)) ↦
-    exists_arc_of_mem hSur (fun C ↦ ((cuff_statement S₁ hSur).2.2 C.1 C.2).some) d.finite_pullV
+    exists_arc_of_mem hSur (fun C ↦ ((cuff_statement S₁ hSur).2.2 C.val C.property).some)
+        d.finite_pullV
       d.two hp
   refine arcComponentsIn_of_pieces d.finite_pieces ?_ ?_ ?_ ?_
   · rintro p (hp | ⟨e, he, hb, hne, rfl⟩)
@@ -215,7 +216,7 @@ noncomputable def edgeHomeo (he : e ∈ Γ.E) (hsub : e ⊆ IsCuttingFragment.R 
   d.frag.homeoClosure d.isClosed_bd d.isOpen_R hsub (fun _ hv ↦ Γ.isConnectedNear he hv)
 
 theorem edgeHomeo_apply (he : e ∈ Γ.E) (hsub : e ⊆ IsCuttingFragment.R ψ)
-    (x : ↥(closure (ψ ⁻¹' e))) : (d.edgeHomeo he hsub x).1 = ψ x.1 := rfl
+    (x : ↥(closure (ψ ⁻¹' e))) : (d.edgeHomeo he hsub x).val = ψ x.val := rfl
 
 /-- The ends of a lifted line are the points of `tilde` of the lift. -/
 theorem lineEnds_closure (he : e ∈ Γ.E) (hsub : e ⊆ IsCuttingFragment.R ψ)
@@ -230,20 +231,20 @@ theorem lineEnds_closure (he : e ∈ Γ.E) (hsub : e ⊆ IsCuttingFragment.R ψ)
     have hu : ψ u ∈ tilde e := by
       rw [← hends]
       refine ⟨ψ w, f.trans H, ?_, ?_⟩
-      · change (H (f 0)).1 = ψ u
+      · change (H (f 0)).val = ψ u
         rw [d.edgeHomeo_apply he hsub, hf₀]
-      · change (H (f 1)).1 = ψ w
+      · change (H (f 1)).val = ψ w
         rw [d.edgeHomeo_apply he hsub, hf₁]
     rw [← himg] at hu
     obtain ⟨x, hx, hxu⟩ := hu
-    have hucl : u ∈ closure (ψ ⁻¹' e) := hf₀ ▸ (f 0).2
+    have hucl : u ∈ closure (ψ ⁻¹' e) := hf₀ ▸ (f 0).property
     exact hinj hx.1 hucl hxu ▸ hx
   · intro hu
     have hv : ψ u ∈ tilde e := himg ▸ mem_image_of_mem ψ hu
     rw [← hends] at hv
     obtain ⟨w, g, hg₀, hg₁⟩ := hv
-    refine ⟨(H.symm (g 1)).1, g.trans H.symm, ?_, rfl⟩
-    change (H.symm (g 0)).1 = u
+    refine ⟨(H.symm (g 1)).val, g.trans H.symm, ?_, rfl⟩
+    change (H.symm (g 0)).val = u
     refine hinj (Subtype.property _) hu.1 ?_
     rw [← d.edgeHomeo_apply he hsub, Homeomorph.apply_symm_apply, hg₀]
 
@@ -325,7 +326,8 @@ omit [T2Space S] in
 theorem exists_ends {p : Set S₁} (hp : p ∈ arcComponentsIn (bd S₁ \ pullV Γ K ψ)) :
     ∃ u v, u ≠ v ∧ tilde p = {u, v} ∧ IsLineWithEnds (closure p) u v := by
   have hSur := d.frag.isSurface
-  let par : ∀ C : cuffs S₁, Circle ≃ₜ C.1 := fun C ↦ ((cuff_statement S₁ hSur).2.2 C.1 C.2).some
+  let par : ∀ C : cuffs S₁, Circle ≃ₜ C.val :=
+      fun C ↦ ((cuff_statement S₁ hSur).2.2 C.val C.property).some
   obtain ⟨C, a, b, hab, hub, rfl, -, -, -⟩ := exists_arc_of_mem hSur par d.finite_pullV d.two hp
   have hL := isLine_arcOf (par C) hab hub
   exact ⟨_, _, (GM20.line_facts hL).1, tilde_arcOf (par C) hab hub, hL⟩

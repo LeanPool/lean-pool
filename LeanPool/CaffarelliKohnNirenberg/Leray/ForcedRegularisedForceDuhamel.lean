@@ -69,8 +69,9 @@ theorem continuousAt_forcedForceIntegrand (h : ℝ → RealVectorL2) {s t₀ : �
       Subtype.ext (max_eq_left (sub_pos.2 hlt).le)
     have hheat := heatSemigroup_continuousAt (sub_pos.2 hlt).le w
     have hG : ContinuousAt (fun t => realPartVectorL2
-        (heatSemigroup (φ t).1 (φ t).2 w)) t₀ := by
-      have h1 : ContinuousAt (fun τ : {τ : ℝ // 0 ≤ τ} => heatSemigroup τ.1 τ.2 w) (φ t₀) := by
+        (heatSemigroup (φ t).val (φ t).property w)) t₀ := by
+      have h1 : ContinuousAt
+          (fun τ : {τ : ℝ // 0 ≤ τ} => heatSemigroup τ.val τ.property w) (φ t₀) := by
         rw [hφ0]; exact hheat
       exact realPartVectorL2.continuous.continuousAt.comp (h1.comp hφ.continuousAt)
     refine hG.congr ?_

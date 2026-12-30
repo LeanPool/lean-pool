@@ -70,7 +70,7 @@ theorem twist_in_tail {N δ : ℝ} (hn : 1 ≤ N) (hl : 56 ≤ Real.log N) (q : 
 theorem order_in_tail {N : ℝ} (hn : 0 < N) (hl : 56 ≤ Real.log N) :
     minorOrder N = 4900 * (Real.log N) ^ 4 := by
   have he := Real.exp_le_exp.mpr hl
-  rw [Real.exp_log hn, show (56 : ℝ) = (56 : ℕ) * (1 : ℝ) by norm_num, Real.exp_nat_mul] at he
+  rw [Real.exp_log hn, show (56 : ℝ) = (56 : ℕ) * (1 : ℝ) by norm_num, Real.exp_natCast_mul] at he
   have hbase : (2.7 : ℝ) ≤ Real.exp 1 := by linarith only [Real.exp_one_gt_d9]
   have hx : (10 : ℝ) ^ 20 ≤ N := (le_trans (by norm_num : (10 : ℝ) ^ 20 ≤ 2.7 ^ 56)
     (pow_le_pow_left₀ (by norm_num) hbase 56)).trans he

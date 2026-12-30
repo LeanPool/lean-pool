@@ -245,7 +245,8 @@ private abbrev ymainFinishMatchingChangesuccess
                         (k ^ 19) (cut i) (rowLayers L (↑r : ℝ) i) (base i) f b
                         (boxes i j) ((T i j).toFun (ω κ, u))
 
-private theorem ymain_finish_matching_change :
+/-- The conclusion of `ymain_finish_matching_change`. -/
+private abbrev YmainFinishMatchingChangeConclusion : Prop :=
     ∀ (F : Measure ℝ≥0) [probabilityF : IsProbabilityMeasure F] (μ : PtNorm 1) (c₁ : ℝ) (uStar :
       ℝ) (ε : ℝ) (Cε : ℝ) (lam : ℝ) (h₀ : ℝ) (B₀ : ℝ) (Cpl : ℝ) (Bpl : ℝ) (Z : ℝ) (D₁ : ℝ) (C₁ :
       ℝ) (kb : ℕ),
@@ -260,21 +261,13 @@ private theorem ymain_finish_matching_change :
     ∀ (Hbar : ℝ),
     let Hs : ℝ := max Hbar (Dc + 1);
     ∀ (kw : ℕ),
-    (∀ (k : ℕ),
-        kw ≤ k → ∀ (t : ℝ), |t| ≤ 1 → ∀ (s : ℝ), (↑k : ℝ) ^ 19 ≤ s → 1 ≤ scaleW μ s t) →
+    (∀ (k : ℕ), kw ≤ k → ∀ (t : ℝ), |t| ≤ 1 → ∀ (s : ℝ), (↑k : ℝ) ^ 19 ≤ s → 1 ≤ scaleW μ s t) →
     ∀ (ka : ℕ),
-    (∀ (k : ℕ),
-        ka ≤ k →
-          ∀ (t : ℝ),
-            |t| ≤ 1 →
-              ∀ (pr : LayerProblem) (o : Site)
-                (c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ ξ ξ' b : ℝ) (r : ℕ) (ω : RSample),
-                SampleInput μ t k pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ ξ ξ' b r o ω →
-                  ∃ (π : Cls → FullWalk (k ^ 19) pr.m),
-                    IsApproachWitness μ t (k ^ 19) (respShift μ k t) pr o
-                      (Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleR μ (↑(k ^ 19) : ℝ) t)
-                      (Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleW μ (↑(k ^ 19) : ℝ) t) ω
-                      π) →
+    (∀ (k : ℕ), ka ≤ k → ∀ (t : ℝ), |t| ≤ 1 → ∀ (pr : LayerProblem) (o : Site) (c₁ uStar ε Cε lam
+        Z Cpl Bpl D₁ D₀ ξ ξ' b : ℝ) (r : ℕ) (ω : RSample), SampleInput μ t k pr c₁ uStar ε Cε lam
+        Z Cpl Bpl D₁ D₀ ξ ξ' b r o ω → ∃ (π : Cls → FullWalk (k ^ 19) pr.m), IsApproachWitness μ t
+        (k ^ 19) (respShift μ k t) pr o (Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleR μ (↑(k ^
+        19) : ℝ) t) (Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleW μ (↑(k ^ 19) : ℝ) t) ω π) →
     ∀ (ξ : ℝ) (δ₁ : ℝ) (ks : ℕ),
     (@ymainFinishMatchingChangesep μ c₁ uStar ε Cε lam h₀ Cpl Bpl Z D₁ D₀ B ξ δ₁ ks) →
     let δ : ℝ := min δ₁ (1 / 2);
@@ -323,13 +316,10 @@ private theorem ymain_finish_matching_change :
     (respLayers (h₀ / 100) k ≤ pr.m) →
     (pr.m < 2 * respLayers (h₀ / 100) k) →
     (∀ (J : Cls), (pr.grp J).Nonempty) →
-    (∀ (J : Cls),
-        ∀ y ∈ pr.grp J,
-          |(↑y : ℝ)| ≤ ((↑k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((↑k : ℝ) ^ 20) t) →
-    (∀ y ∈ pr.grp Cls.A,
-        ∀ y' ∈ pr.grp Cls.B,
-          ((↑k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((↑k : ℝ) ^ 20) t ≤
-            (↑y' : ℝ) - (↑y : ℝ)) →
+    (∀ (J : Cls), ∀ y ∈ pr.grp J, |(↑y : ℝ)| ≤ ((↑k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((↑k : ℝ)
+        ^ 20) t) →
+    (∀ y ∈ pr.grp Cls.A, ∀ y' ∈ pr.grp Cls.B, ((↑k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((↑k :
+        ℝ) ^ 20) t ≤ (↑y' : ℝ) - (↑y : ℝ)) →
     (∀ (J : Cls), ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) →
     (∀ (J : Cls), ∃ y ∈ pr.grp J, pr.price J y = 0) →
     ∀ (o : Site),
@@ -353,16 +343,12 @@ private theorem ymain_finish_matching_change :
     let channel : Fin 4 → Set (Edge 1) := fun (i : Fin 4) ↦ channelRegion μ t (↑r : ℝ) L (cut i)
       (layers i) (base i) Dc;
     ∀ (N : Fin 4 → ℕ) (boxes : (i : Fin 4) → Fin (N i) → Set (Vertex 1)),
-    ∀ (T : (i : Fin 4) →
-        (j : Fin (N i)) →
-          LocalChange (fun (_ : Edge 1) ↦ F) (edgesWithin (k ^ 19) (boxes i j))
-            (ENNReal.ofReal C)),
+    ∀ (T : (i : Fin 4) → (j : Fin (N i)) → LocalChange (fun (_ : Edge 1) ↦ F) (edgesWithin (k ^
+        19) (boxes i j)) (ENNReal.ofReal C)),
     (∀ (i : Fin 4), (↑(N i) : ℝ) ≤ C) →
-    (∀ (i : Fin 4) (j : Fin (N i)),
-        edgesWithin (k ^ 19) (boxes i j) ⊆
-          channelRegion μ t (↑r : ℝ) (k ^ 19) (cut i) (rowLayers L (↑r : ℝ) i) (base i) Dc) →
-    (∀ (i : Fin 4) (j : Fin (N i)),
-        (T i j).ReadsOutside (edgesWithin (k ^ 19) (boxes i j))ᶜ) →
+    (∀ (i : Fin 4) (j : Fin (N i)), edgesWithin (k ^ 19) (boxes i j) ⊆ channelRegion μ t (↑r : ℝ)
+        (k ^ 19) (cut i) (rowLayers L (↑r : ℝ) i) (base i) Dc) →
+    (∀ (i : Fin 4) (j : Fin (N i)), (T i j).ReadsOutside (edgesWithin (k ^ 19) (boxes i j))ᶜ) →
     ∀ (Pass : Fin 4 → Set (Fin 2 → Config 1)) (PassFresh : Fin 4 → Set ((Fin 2 → Config 1) ×
       Fresh)),
     (@ymainFinishMatchingChangesuccess F μ Dc Hs δ b j εv C k t r L gain x cut base N boxes T Pass
@@ -372,113 +358,85 @@ private theorem ymain_finish_matching_change :
       Fintype.card_prod])).trans (Fintype.equivFin I).symm;
     let env : Fin 4 → Bool → PairSample → Fin 2 → Edge 1 → ℝ≥0 := fun (i : Fin 4) (g : Bool) ↦
       yMainEnvironments swap a (yMainInner i) g;
-    (∀ (i : Fin 4) {p : Edge 1},
-        p ∈ channel i → ((WeightKind.primary, p) ∈ swap ↔ yMainInner i = true)) →
-    (∀ (i : Fin 4) (g : Bool) (z : PairSample) (κ κ' : Fin 2),
-        ∀ p ∈ channel i, env i g z κ p = env i g z κ' p) →
+    (∀ (i : Fin 4) {p : Edge 1}, p ∈ channel i → ((WeightKind.primary, p) ∈ swap ↔ yMainInner i =
+        true)) →
+    (∀ (i : Fin 4) (g : Bool) (z : PairSample) (κ κ' : Fin 2), ∀ p ∈ channel i, env i g z κ p =
+        env i g z κ' p) →
     let pass : Fin 4 → Bool → Set PairSample := fun (i : Fin 4) (g : Bool) ↦ env i g ⁻¹' Pass i;
     let embed : Bool → Edge 1 → Bool × RCoord := fun (g : Bool) (p : Edge 1) ↦ yMainAligned a g
       (WeightKind.primary, p);
     let support : Fin 4 → Bool → Set (Bool × RCoord) := fun (i : Fin 4) (g : Bool) ↦ embed g ''
       channel i;
     ∀ (hsub : ⋃ (i : Fin 8), support ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2 ⊆ region),
-    ∀ (lifted : (i : Fin 4) →
-        (g : Bool) →
-          Fin (N i) →
-            LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1) (support i g)
-              (ENNReal.ofReal C)),
-    (∀ (i : Fin 4) (g : Bool) (entry : Fin (N i))
-      (q : (Bool × RCoord → ℝ≥0) × Fresh),
-        ∀ c ∉ embed g '' edgesWithin L (boxes i entry),
-          (lifted i g entry).toFun q c = q.1 c) →
-    (∀ (i : Fin 4) (g : Bool) (entry : Fin (N i))
-      (q : PairSample × Fresh) (p : Edge 1),
-        (lifted i g entry).toFun q (embed g p) =
-          (T i entry).toFun (fun (y : Edge 1) ↦ q.1 (embed g y), q.2) p) →
+    ∀ (lifted : (i : Fin 4) → (g : Bool) → Fin (N i) → LocalChange (fun (c : Bool × RCoord) ↦
+        coordLaw F c.2.1) (support i g) (ENNReal.ofReal C)),
+    (∀ (i : Fin 4) (g : Bool) (entry : Fin (N i)) (q : (Bool × RCoord → ℝ≥0) × Fresh), ∀ c ∉ embed
+      g '' edgesWithin L (boxes i entry), (lifted i g entry).toFun q c = q.1 c) →
+    (∀ (i : Fin 4) (g : Bool) (entry : Fin (N i)) (q : PairSample × Fresh) (p : Edge 1), (lifted i
+      g entry).toFun q (embed g p) = (T i entry).toFun (fun (y : Edge 1) ↦ q.1 (embed g y), q.2)
+      p) →
     let Test : Set PairSample := ⋂ (i : Fin 8), pass ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I)
       i).2;
     (MeasurableSet Test) →
     (ENNReal.ofReal (1 - η) ≤ (pairLaw F : Set PairSample → ℝ≥0∞) Test) →
-    (IsDeterminedOutside
-        (pairRegion
-            {c : RCoord |
-              1 / 2 * (↑r : ℝ) ≤ |(edgeMidpoint c.2).1 - (↑o₀.1 : ℝ)| ∧
-                |(edgeMidpoint c.2).1 - (↑o₀.1 : ℝ)| ≤ 2 * (↑r : ℝ)}
-            a)ᶜ
-        Test) →
+    (IsDeterminedOutside (pairRegion {c : RCoord | 1 / 2 * (↑r : ℝ) ≤ |(edgeMidpoint c.2).1 -
+        (↑o₀.1 : ℝ)| ∧ |(edgeMidpoint c.2).1 - (↑o₀.1 : ℝ)| ≤ 2 * (↑r : ℝ)} a)ᶜ Test) →
     let Wit : Type := (g : Bool) → Cls → FullWalk L (problem g).m;
     let cutAt : Bool → ℝ → ℤ := fun (g : Bool) (u : ℝ) ↦ scaledCut L (↑r : ℝ) (site g) u;
     let Y : Wit → Bool → ℝ → Cls → ℝ :=
-      fun (w : Wit) (g : Bool) (u : ℝ) (J : Cls) ↦
-        witY μ t L d (problem g) (site g) (↑r : ℝ) (w g) J (cutAt g u);
+      fun (w : Wit) (g : Bool) (u : ℝ) (J : Cls) ↦ witY μ t L d (problem g) (site g) (↑r : ℝ) (w
+        g) J (cutAt g u);
     let X : PairSample → Wit → Bool → ℝ → Cls → ℝ :=
-      fun (z : PairSample) (w : Wit) (g : Bool) (u : ℝ) (J : Cls) ↦
-        witX μ t L (problem g) (site g) (sampleOf g z) (w g) J (cutAt g u);
+      fun (z : PairSample) (w : Wit) (g : Bool) (u : ℝ) (J : Cls) ↦ witX μ t L (problem g) (site
+        g) (sampleOf g z) (w g) J (cutAt g u);
     let Zcost : PairSample → Wit → Bool → ℝ → Cls → ℝ :=
-      fun (z : PairSample) (w : Wit) (g : Bool) (u : ℝ) (J : Cls) ↦
-        witZ μ t L (problem g) (site g) (sampleOf g z) (w g) J (cutAt g u);
+      fun (z : PairSample) (w : Wit) (g : Bool) (u : ℝ) (J : Cls) ↦ witZ μ t L (problem g) (site
+        g) (sampleOf g z) (w g) J (cutAt g u);
     let ρ : ℝ := Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl;
     let approaches : Wit → PairSample → Prop :=
-      fun (w : Wit) (z : PairSample) ↦
-        ∀ (g : Bool),
-          IsApproachWitness μ t L d (problem g) (site g) (ρ * scaleR μ (↑L : ℝ) t)
-            (ρ * scaleW μ (↑L : ℝ) t) (sampleOf g z) (w g);
+      fun (w : Wit) (z : PairSample) ↦ ∀ (g : Bool), IsApproachWitness μ t L d (problem g) (site
+        g) (ρ * scaleR μ (↑L : ℝ) t) (ρ * scaleW μ (↑L : ℝ) t) (sampleOf g z) (w g);
     let curve : Wit → (i : Fin 4) → Bool → Fin (yMainRowCount i) → ℝ → ℝ :=
       fun (w : Wit) (i : Fin 4) (g : Bool) (l : Fin (yMainRowCount i)) (u : ℝ) ↦
         let ends : ℝ × ℝ :=
-          yMainRowHeights (Y w g (-2)) (Y w g (-1 / 2)) (Y w g (1 / 2) Cls.A)
-            (Y w g 2 Cls.A) i l;
-        lerp ends.1 ends.2 (u / rowLength i) - rowShift μ t L d (↑r : ℝ) o i;
+          yMainRowHeights (Y w g (-2)) (Y w g (-1 / 2)) (Y w g (1 / 2) Cls.A) (Y w g 2 Cls.A) i l;
+            lerp ends.1 ends.2 (u / rowLength i) - rowShift μ t L d (↑r : ℝ) o i;
     let offset : PairSample → Wit → (i : Fin 4) → Bool → Fin (yMainRowCount i) → ℝ :=
-      fun (z : PairSample) (w : Wit) (i : Fin 4) (g : Bool) ↦
-        yMainRowOffsets (scaleR μ (↑r : ℝ) t) (X z w g (-2)) (X z w g (-1 / 2))
-          (Zcost z w g (1 / 2) Cls.A) (Zcost z w g 2 Cls.A) i;
+      fun (z : PairSample) (w : Wit) (i : Fin 4) (g : Bool) ↦ yMainRowOffsets (scaleR μ (↑r : ℝ)
+        t) (X z w g (-2)) (X z w g (-1 / 2)) (Zcost z w g (1 / 2) Cls.A) (Zcost z w g 2 Cls.A) i;
     let Good : Wit → (i : Fin 4) → Bool → Fin (N i) → Set (PairSample × Fresh) :=
-      fun (w : Wit) (i : Fin 4) (g : Bool) (entry : Fin (N i)) ↦
-        {q : PairSample × Fresh |
-          approaches w q.1 ∧
-            ∀ (κ : Fin 2),
-              ChannelPrescribes μ t (↑r : ℝ) (rowLength i) (gain i) Hs εv L (cut i)
-                (layers i) (base i) (curve w i g) (offset q.1 w i g) (boxes i entry)
-                ((T i entry).toFun (env i g q.1 κ, q.2))};
-    ∀ (U : LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1)
-        (⋃ (i : Fin 8), support ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2)
-        (ENNReal.ofReal C ^ 8)),
+      fun (w : Wit) (i : Fin 4) (g : Bool) (entry : Fin (N i)) ↦ {q : PairSample × Fresh |
+        approaches w q.1 ∧ ∀ (κ : Fin 2), ChannelPrescribes μ t (↑r : ℝ) (rowLength i) (gain i) Hs
+        εv L (cut i) (layers i) (base i) (curve w i g) (offset q.1 w i g) (boxes i entry) ((T i
+        entry).toFun (env i g q.1 κ, q.2))};
+    ∀ (U : LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1) (⋃ (i : Fin 8), support ((ix :
+        Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2) (ENNReal.ofReal C ^ 8)),
     ∀ (E : Set ((Bool × RCoord → ℝ≥0) × Fresh)),
     (U.IsDecreasing) →
     (MeasurableSet E) →
-    (∀ (z : Bool × RCoord → ℝ≥0) (u : Fresh),
-        (z, u) ∈ E →
-          ∃ (w : Wit) (j : (i : Fin 8) → Fin (N ((ix : Fin 8 → I) i).1)) (v : Fresh),
-            (∀ (i : Fin 8),
-                (z, yMainFresh 8 v i) ∈
-                  Good w ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2 (j i)) ∧
-              ∀ (i : Fin 8),
-                ∀ x ∈ support ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2,
-                  U.toFun (z, u) x =
-                    (lifted ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2 (j i)).toFun
-                      (z, yMainFresh 8 v i) x) →
-    (∀ (w : Wit) (z : Bool × RCoord → ℝ≥0),
-        (∏ i : Fin 8,
-              (freshLaw : Set Fresh → ℝ≥0∞)
-                {u : Fresh |
-                  ∃ (j : Fin (N ((ix : Fin 8 → I) i).1)),
-                    (z, u) ∈ Good w ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2 j}) /
-            ∏ i : Fin 8, (↑(N ((ix : Fin 8 → I) i).1) : ℝ≥0∞) ≤
-          (freshLaw : Set Fresh → ℝ≥0∞) {u : Fresh | (z, u) ∈ E}) →
+    (∀ (z : Bool × RCoord → ℝ≥0) (u : Fresh), (z, u) ∈ E → ∃ (w : Wit) (j : (i : Fin 8) → Fin (N
+        ((ix : Fin 8 → I) i).1)) (v : Fresh), (∀ (i : Fin 8), (z, yMainFresh 8 v i) ∈ Good w ((ix
+        : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2 (j i)) ∧ ∀ (i : Fin 8), ∀ x ∈ support ((ix : Fin
+        8 → I) i).1 ((ix : Fin 8 → I) i).2, U.toFun (z, u) x = (lifted ((ix : Fin 8 → I) i).1 ((ix
+        : Fin 8 → I) i).2 (j i)).toFun (z, yMainFresh 8 v i) x) →
+    (∀ (w : Wit) (z : Bool × RCoord → ℝ≥0), (∏ i : Fin 8, (freshLaw : Set Fresh → ℝ≥0∞) {u : Fresh
+        | ∃ (j : Fin (N ((ix : Fin 8 → I) i).1)), (z, u) ∈ Good w ((ix : Fin 8 → I) i).1 ((ix :
+        Fin 8 → I) i).2 j}) / ∏ i : Fin 8, (↑(N ((ix : Fin 8 → I) i).1) : ℝ≥0∞) ≤ (freshLaw : Set
+        Fresh → ℝ≥0∞) {u : Fresh | (z, u) ∈ E}) →
     let U' : LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1) region (ENNReal.ofReal C ^
       8) := U.mono hsub;
     (U'.ReadsOutside regionᶜ) →
-    ∃ (Test : Set PairSample) (T :
-      LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1)
-        (pairRegion
-          (changeRegion t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) D
-            (siteVertex (k ^ 19) (respShift μ k t) o))
-          (siteShift (k ^ 19) (respShift μ k t) o ō))
-        (ENNReal.ofReal C ^ 8))
-      (E : Set (PairSample × Fresh)),
-      IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b ((2 : ℝ)⁻¹ ^ j)
-        η pstar (ENNReal.ofReal C ^ 8) (∑ i : Fin 4, gain i) r o ō Test T E := by
+    ∃ (Test : Set PairSample) (T : LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1)
+      (pairRegion (changeRegion t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) D (siteVertex (k ^ 19) (respShift
+      μ k t) o)) (siteShift (k ^ 19) (respShift μ k t) o ō)) (ENNReal.ofReal C ^ 8)) (E : Set
+      (PairSample × Fresh)), IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ
+      ξ' b ((2 : ℝ)⁻¹ ^ j) η pstar (ENNReal.ofReal C ^ 8) (∑ i : Fin 4, gain i) r o ō Test T E
+
+/-- The proof of `ymain_finish_matching_change`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem ymain_finish_matching_change_core :
+    YmainFinishMatchingChangeConclusion := by
+  unfold YmainFinishMatchingChangeConclusion
   intro F probabilityF μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ C₁ kb hbnd D₀bar D₀ Dbar B Dc D hDcD
     Hbar Hs kw hwidth ka happ ξ δ₁ ks hsep δ bbar b ξ' hbar j₀ j η h hhsmall εv C kc kf hframe Cn
     pstar k t ht r hr hkw' hka' hkb' hks' hkf' hk₂ hkpos L d hL s hs hrs hrs' hW hQ gain hgainLow
@@ -678,6 +636,479 @@ private theorem ymain_finish_matching_change :
     exact hframe k hkf' t ht r hr x hx pr hpr hm hm' hgrp hheight hspacing hprice hzero o ho ō hō
       gain _ w z changed ζ e f (fun i => ⟨hgainLow i, hgainHigh i⟩) hf
 
+private theorem ymain_finish_matching_change :
+    ∀ (F : Measure ℝ≥0) [probabilityF : IsProbabilityMeasure F] (μ : PtNorm 1) (c₁ : ℝ) (uStar :
+      ℝ) (ε : ℝ) (Cε : ℝ) (lam : ℝ) (h₀ : ℝ) (B₀ : ℝ) (Cpl : ℝ) (Bpl : ℝ) (Z : ℝ) (D₁ : ℝ) (C₁ :
+      ℝ) (kb : ℕ),
+    (@ymainFinishMatchingChangebnd μ c₁ uStar ε Cε lam h₀ Cpl Bpl Z D₁ C₁ kb) →
+    ∀ (D₀bar : ℝ),
+    let D₀ : ℝ := max D₁ D₀bar;
+    ∀ (Dbar : ℝ),
+    let B : ℝ := max 1 C₁;
+    let Dc : ℝ := 4 * B + 1;
+    let D : ℝ := max Dbar (max (Dc + 7) (max (2 * D₁ + 3) (D₀ + 2)));
+    (Dc + 3 ≤ D) →
+    ∀ (Hbar : ℝ),
+    let Hs : ℝ := max Hbar (Dc + 1);
+    ∀ (kw : ℕ),
+    (∀ (k : ℕ), kw ≤ k → ∀ (t : ℝ), |t| ≤ 1 → ∀ (s : ℝ), (↑k : ℝ) ^ 19 ≤ s → 1 ≤ scaleW μ s t) →
+    ∀ (ka : ℕ),
+    (∀ (k : ℕ), ka ≤ k → ∀ (t : ℝ), |t| ≤ 1 → ∀ (pr : LayerProblem) (o : Site) (c₁ uStar ε Cε lam
+        Z Cpl Bpl D₁ D₀ ξ ξ' b : ℝ) (r : ℕ) (ω : RSample), SampleInput μ t k pr c₁ uStar ε Cε lam
+        Z Cpl Bpl D₁ D₀ ξ ξ' b r o ω → ∃ (π : Cls → FullWalk (k ^ 19) pr.m), IsApproachWitness μ t
+        (k ^ 19) (respShift μ k t) pr o (Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleR μ (↑(k ^
+        19) : ℝ) t) (Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleW μ (↑(k ^ 19) : ℝ) t) ω π) →
+    ∀ (ξ : ℝ) (δ₁ : ℝ) (ks : ℕ),
+    (@ymainFinishMatchingChangesep μ c₁ uStar ε Cε lam h₀ Cpl Bpl Z D₁ D₀ B ξ δ₁ ks) →
+    let δ : ℝ := min δ₁ (1 / 2);
+    ∀ (bbar : ℝ),
+    let b : ℝ := min bbar (1 / 8);
+    ∀ (ξ' : ℝ) (hbar : ℝ),
+    (ℕ) →
+    ∀ (j : ℕ) (η : ℝ),
+    let h : ℝ := (2 : ℝ)⁻¹ ^ j;
+    ((2 : ℝ)⁻¹ ^ j < 1 / 16) →
+    let εv : ℝ := min hbar (δ / 40);
+    ∀ (C : ℝ),
+    (ℕ) →
+    ∀ (kf : ℕ),
+    (@ymainFinishMatchingChangeframe μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ D₀ B D Hs ξ b ξ' h εv
+      C kf) →
+    let Cn : ℝ := max 1 C;
+    let pstar : ℝ := (1 / 2 / Cn) ^ 8;
+    ∀ (k : ℕ) (t : ℝ),
+    (|t| ≤ 1) →
+    ∀ (r : ℕ),
+    (r ∈ markRadii h₀ k) →
+    (kw ≤ k) →
+    (ka ≤ k) →
+    (kb ≤ k) →
+    (ks ≤ k) →
+    (kf ≤ k) →
+    (2 ≤ k) →
+    (0 < k) →
+    let L : ℕ := k ^ 19;
+    let d : ℕ := respShift μ k t;
+    (0 < L) →
+    ∀ (s : ℕ),
+    (0 < s) →
+    (r = 2 * s * k ^ 19) →
+    ((↑r : ℝ) = 2 * (↑s : ℝ) * (↑L : ℝ)) →
+    (1 ≤ scaleW μ (↑r : ℝ) t) →
+    (0 < scaleR μ (↑r : ℝ) t) →
+    ∀ (gain : Fin 4 → ℝ),
+    (∀ (i : Fin 4), 10 * Hs ≤ gain i) →
+    (∀ (i : Fin 4), gain i ≤ C) →
+    ∀ (x : ℝ),
+    (|x| ≤ 1) →
+    ∀ (pr : LayerProblem),
+    (pr.q = respTilt μ k t x) →
+    (respLayers (h₀ / 100) k ≤ pr.m) →
+    (pr.m < 2 * respLayers (h₀ / 100) k) →
+    (∀ (J : Cls), (pr.grp J).Nonempty) →
+    (∀ (J : Cls), ∀ y ∈ pr.grp J, |(↑y : ℝ)| ≤ ((↑k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((↑k : ℝ)
+        ^ 20) t) →
+    (∀ y ∈ pr.grp Cls.A, ∀ y' ∈ pr.grp Cls.B, ((↑k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((↑k :
+        ℝ) ^ 20) t ≤ (↑y' : ℝ) - (↑y : ℝ)) →
+    (∀ (J : Cls), ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) →
+    (∀ (J : Cls), ∃ y ∈ pr.grp J, pr.price J y = 0) →
+    ∀ (o : Site),
+    (o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m) →
+    ∀ (ō : Site),
+    (ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k)) →
+    let ref : LayerProblem := refProblem μ t (h₀ / 100) k;
+    let problem : Bool → LayerProblem := fun (g : Bool) ↦ pairProblem pr ref g;
+    let site : Bool → Site := fun (g : Bool) ↦ pairSite o ō g;
+    let a : Vertex 1 := siteShift L d o ō;
+    let o₀ : Vertex 1 := siteVertex L d o;
+    let swap : Set RCoord := scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) 1 D o₀;
+    let hole : Set RCoord := scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D o₀;
+    let region : Set (Bool × RCoord) := pairRegion (changeRegion t (↑r : ℝ) (scaleW μ (↑r : ℝ) t)
+      D o₀) a;
+    let cut : Fin 4 → ℤ := fun (i : Fin 4) ↦ rowCut L (↑r : ℝ) o i;
+    let layers : Fin 4 → ℕ := fun (i : Fin 4) ↦ rowLayers L (↑r : ℝ) i;
+    let base : Fin 4 → ℤ := fun (i : Fin 4) ↦ rowBase t L d (↑r : ℝ) o i;
+    let band : Fin 4 → Set (Edge 1) := fun (i : Fin 4) ↦ layerBand L (cut i) (cut i + (↑(layers i)
+      : ℤ));
+    let channel : Fin 4 → Set (Edge 1) := fun (i : Fin 4) ↦ channelRegion μ t (↑r : ℝ) L (cut i)
+      (layers i) (base i) Dc;
+    ∀ (N : Fin 4 → ℕ) (boxes : (i : Fin 4) → Fin (N i) → Set (Vertex 1)),
+    ∀ (T : (i : Fin 4) → (j : Fin (N i)) → LocalChange (fun (_ : Edge 1) ↦ F) (edgesWithin (k ^
+        19) (boxes i j)) (ENNReal.ofReal C)),
+    (∀ (i : Fin 4), (↑(N i) : ℝ) ≤ C) →
+    (∀ (i : Fin 4) (j : Fin (N i)), edgesWithin (k ^ 19) (boxes i j) ⊆ channelRegion μ t (↑r : ℝ)
+        (k ^ 19) (cut i) (rowLayers L (↑r : ℝ) i) (base i) Dc) →
+    (∀ (i : Fin 4) (j : Fin (N i)), (T i j).ReadsOutside (edgesWithin (k ^ 19) (boxes i j))ᶜ) →
+    ∀ (Pass : Fin 4 → Set (Fin 2 → Config 1)) (PassFresh : Fin 4 → Set ((Fin 2 → Config 1) ×
+      Fresh)),
+    (@ymainFinishMatchingChangesuccess F μ Dc Hs δ b j εv C k t r L gain x cut base N boxes T Pass
+        PassFresh) →
+    let I : Type := Fin 4 × Bool;
+    let ix : Fin 8 ≃ I := (finCongr (show 8 = Fintype.card I by simp [I,
+      Fintype.card_prod])).trans (Fintype.equivFin I).symm;
+    let env : Fin 4 → Bool → PairSample → Fin 2 → Edge 1 → ℝ≥0 := fun (i : Fin 4) (g : Bool) ↦
+      yMainEnvironments swap a (yMainInner i) g;
+    (∀ (i : Fin 4) {p : Edge 1}, p ∈ channel i → ((WeightKind.primary, p) ∈ swap ↔ yMainInner i =
+        true)) →
+    (∀ (i : Fin 4) (g : Bool) (z : PairSample) (κ κ' : Fin 2), ∀ p ∈ channel i, env i g z κ p =
+        env i g z κ' p) →
+    let pass : Fin 4 → Bool → Set PairSample := fun (i : Fin 4) (g : Bool) ↦ env i g ⁻¹' Pass i;
+    let embed : Bool → Edge 1 → Bool × RCoord := fun (g : Bool) (p : Edge 1) ↦ yMainAligned a g
+      (WeightKind.primary, p);
+    let support : Fin 4 → Bool → Set (Bool × RCoord) := fun (i : Fin 4) (g : Bool) ↦ embed g ''
+      channel i;
+    ∀ (hsub : ⋃ (i : Fin 8), support ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2 ⊆ region),
+    ∀ (lifted : (i : Fin 4) → (g : Bool) → Fin (N i) → LocalChange (fun (c : Bool × RCoord) ↦
+        coordLaw F c.2.1) (support i g) (ENNReal.ofReal C)),
+    (∀ (i : Fin 4) (g : Bool) (entry : Fin (N i)) (q : (Bool × RCoord → ℝ≥0) × Fresh), ∀ c ∉ embed
+      g '' edgesWithin L (boxes i entry), (lifted i g entry).toFun q c = q.1 c) →
+    (∀ (i : Fin 4) (g : Bool) (entry : Fin (N i)) (q : PairSample × Fresh) (p : Edge 1), (lifted i
+      g entry).toFun q (embed g p) = (T i entry).toFun (fun (y : Edge 1) ↦ q.1 (embed g y), q.2)
+      p) →
+    let Test : Set PairSample := ⋂ (i : Fin 8), pass ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I)
+      i).2;
+    (MeasurableSet Test) →
+    (ENNReal.ofReal (1 - η) ≤ (pairLaw F : Set PairSample → ℝ≥0∞) Test) →
+    (IsDeterminedOutside (pairRegion {c : RCoord | 1 / 2 * (↑r : ℝ) ≤ |(edgeMidpoint c.2).1 -
+        (↑o₀.1 : ℝ)| ∧ |(edgeMidpoint c.2).1 - (↑o₀.1 : ℝ)| ≤ 2 * (↑r : ℝ)} a)ᶜ Test) →
+    let Wit : Type := (g : Bool) → Cls → FullWalk L (problem g).m;
+    let cutAt : Bool → ℝ → ℤ := fun (g : Bool) (u : ℝ) ↦ scaledCut L (↑r : ℝ) (site g) u;
+    let Y : Wit → Bool → ℝ → Cls → ℝ :=
+      fun (w : Wit) (g : Bool) (u : ℝ) (J : Cls) ↦ witY μ t L d (problem g) (site g) (↑r : ℝ) (w
+        g) J (cutAt g u);
+    let X : PairSample → Wit → Bool → ℝ → Cls → ℝ :=
+      fun (z : PairSample) (w : Wit) (g : Bool) (u : ℝ) (J : Cls) ↦ witX μ t L (problem g) (site
+        g) (sampleOf g z) (w g) J (cutAt g u);
+    let Zcost : PairSample → Wit → Bool → ℝ → Cls → ℝ :=
+      fun (z : PairSample) (w : Wit) (g : Bool) (u : ℝ) (J : Cls) ↦ witZ μ t L (problem g) (site
+        g) (sampleOf g z) (w g) J (cutAt g u);
+    let ρ : ℝ := Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl;
+    let approaches : Wit → PairSample → Prop :=
+      fun (w : Wit) (z : PairSample) ↦ ∀ (g : Bool), IsApproachWitness μ t L d (problem g) (site
+        g) (ρ * scaleR μ (↑L : ℝ) t) (ρ * scaleW μ (↑L : ℝ) t) (sampleOf g z) (w g);
+    let curve : Wit → (i : Fin 4) → Bool → Fin (yMainRowCount i) → ℝ → ℝ :=
+      fun (w : Wit) (i : Fin 4) (g : Bool) (l : Fin (yMainRowCount i)) (u : ℝ) ↦
+        let ends : ℝ × ℝ :=
+          yMainRowHeights (Y w g (-2)) (Y w g (-1 / 2)) (Y w g (1 / 2) Cls.A) (Y w g 2 Cls.A) i l;
+            lerp ends.1 ends.2 (u / rowLength i) - rowShift μ t L d (↑r : ℝ) o i;
+    let offset : PairSample → Wit → (i : Fin 4) → Bool → Fin (yMainRowCount i) → ℝ :=
+      fun (z : PairSample) (w : Wit) (i : Fin 4) (g : Bool) ↦ yMainRowOffsets (scaleR μ (↑r : ℝ)
+        t) (X z w g (-2)) (X z w g (-1 / 2)) (Zcost z w g (1 / 2) Cls.A) (Zcost z w g 2 Cls.A) i;
+    let Good : Wit → (i : Fin 4) → Bool → Fin (N i) → Set (PairSample × Fresh) :=
+      fun (w : Wit) (i : Fin 4) (g : Bool) (entry : Fin (N i)) ↦ {q : PairSample × Fresh |
+        approaches w q.1 ∧ ∀ (κ : Fin 2), ChannelPrescribes μ t (↑r : ℝ) (rowLength i) (gain i) Hs
+        εv L (cut i) (layers i) (base i) (curve w i g) (offset q.1 w i g) (boxes i entry) ((T i
+        entry).toFun (env i g q.1 κ, q.2))};
+    ∀ (U : LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1) (⋃ (i : Fin 8), support ((ix :
+        Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2) (ENNReal.ofReal C ^ 8)),
+    ∀ (E : Set ((Bool × RCoord → ℝ≥0) × Fresh)),
+    (U.IsDecreasing) →
+    (MeasurableSet E) →
+    (∀ (z : Bool × RCoord → ℝ≥0) (u : Fresh), (z, u) ∈ E → ∃ (w : Wit) (j : (i : Fin 8) → Fin (N
+        ((ix : Fin 8 → I) i).1)) (v : Fresh), (∀ (i : Fin 8), (z, yMainFresh 8 v i) ∈ Good w ((ix
+        : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2 (j i)) ∧ ∀ (i : Fin 8), ∀ x ∈ support ((ix : Fin
+        8 → I) i).1 ((ix : Fin 8 → I) i).2, U.toFun (z, u) x = (lifted ((ix : Fin 8 → I) i).1 ((ix
+        : Fin 8 → I) i).2 (j i)).toFun (z, yMainFresh 8 v i) x) →
+    (∀ (w : Wit) (z : Bool × RCoord → ℝ≥0), (∏ i : Fin 8, (freshLaw : Set Fresh → ℝ≥0∞) {u : Fresh
+        | ∃ (j : Fin (N ((ix : Fin 8 → I) i).1)), (z, u) ∈ Good w ((ix : Fin 8 → I) i).1 ((ix :
+        Fin 8 → I) i).2 j}) / ∏ i : Fin 8, (↑(N ((ix : Fin 8 → I) i).1) : ℝ≥0∞) ≤ (freshLaw : Set
+        Fresh → ℝ≥0∞) {u : Fresh | (z, u) ∈ E}) →
+    let U' : LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1) region (ENNReal.ofReal C ^
+      8) := U.mono hsub;
+    (U'.ReadsOutside regionᶜ) →
+    ∃ (Test : Set PairSample) (T : LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1)
+      (pairRegion (changeRegion t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) D (siteVertex (k ^ 19) (respShift
+      μ k t) o)) (siteShift (k ^ 19) (respShift μ k t) o ō)) (ENNReal.ofReal C ^ 8)) (E : Set
+      (PairSample × Fresh)), IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ
+      ξ' b ((2 : ℝ)⁻¹ ^ j) η pstar (ENNReal.ofReal C ^ 8) (∑ i : Fin 4, gain i) r o ō Test T E :=
+  ymain_finish_matching_change_core
+
+/-- The conclusion of `ymain_compose_channel_changes`. -/
+private abbrev YmainComposeChannelChangesConclusion : Prop :=
+    ∀ (F : Measure ℝ≥0) [probabilityF : IsProbabilityMeasure F] (P : Measure (Config 1)) (μ :
+      PtNorm 1) (c₁ : ℝ) (uStar : ℝ) (ε : ℝ) (Cε : ℝ) (lam : ℝ) (h₀ : ℝ) (B₀ : ℝ) (Cpl : ℝ) (Bpl :
+      ℝ) (Z : ℝ) (D₁ : ℝ) (C₁ : ℝ) (kb : ℕ),
+    (@ymainFinishMatchingChangebnd μ c₁ uStar ε Cε lam h₀ Cpl Bpl Z D₁ C₁ kb) →
+    ∀ (D₀bar : ℝ),
+    let D₀ : ℝ := max D₁ D₀bar;
+    ∀ (Dbar : ℝ),
+    let B : ℝ := max 1 C₁;
+    let Dc : ℝ := 4 * B + 1;
+    let D : ℝ := max Dbar (max (Dc + 7) (max (2 * D₁ + 3) (D₀ + 2)));
+    (Dc + 3 ≤ D) →
+    ∀ (Hbar : ℝ),
+    let Hs : ℝ := max Hbar (Dc + 1);
+    ∀ (kw : ℕ),
+    (∀ (k : ℕ),
+        kw ≤ k → ∀ (t : ℝ), |t| ≤ 1 → ∀ (s : ℝ), (↑k : ℝ) ^ 19 ≤ s → 1 ≤ scaleW μ s t) →
+    ∀ (ka : ℕ),
+    (∀ (k : ℕ),
+        ka ≤ k →
+          ∀ (t : ℝ),
+            |t| ≤ 1 →
+              ∀ (pr : LayerProblem) (o : Site)
+                (c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ ξ ξ' b : ℝ) (r : ℕ) (ω : RSample),
+                SampleInput μ t k pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ ξ ξ' b r o ω →
+                  ∃ (π : Cls → FullWalk (k ^ 19) pr.m),
+                    IsApproachWitness μ t (k ^ 19) (respShift μ k t) pr o
+                      (Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleR μ (↑(k ^ 19) : ℝ) t)
+                      (Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleW μ (↑(k ^ 19) : ℝ) t) ω
+                      π) →
+    ∀ (ξ : ℝ) (δ₁ : ℝ) (ks : ℕ),
+    (@ymainFinishMatchingChangesep μ c₁ uStar ε Cε lam h₀ Cpl Bpl Z D₁ D₀ B ξ δ₁ ks) →
+    let δ : ℝ := min δ₁ (1 / 2);
+    ∀ (bbar : ℝ),
+    let b : ℝ := min bbar (1 / 8);
+    ∀ (ξ' : ℝ) (hbar : ℝ),
+    (ℕ) →
+    ∀ (j : ℕ) (η : ℝ),
+    let h : ℝ := (2 : ℝ)⁻¹ ^ j;
+    ((2 : ℝ)⁻¹ ^ j < 1 / 16) →
+    let εv : ℝ := min hbar (δ / 40);
+    ∀ (C : ℝ),
+    (ℕ) →
+    ∀ (kf : ℕ),
+    (@ymainFinishMatchingChangeframe μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ D₀ B D Hs ξ b ξ' h εv
+      C kf) →
+    let Cn : ℝ := max 1 C;
+    let pstar : ℝ := (1 / 2 / Cn) ^ 8;
+    ∀ (k : ℕ) (t : ℝ),
+    (|t| ≤ 1) →
+    ∀ (r : ℕ),
+    (r ∈ markRadii h₀ k) →
+    (kw ≤ k) →
+    (ka ≤ k) →
+    (kb ≤ k) →
+    (ks ≤ k) →
+    (kf ≤ k) →
+    (2 ≤ k) →
+    (0 < k) →
+    let L : ℕ := k ^ 19;
+    let d : ℕ := respShift μ k t;
+    (0 < L) →
+    ∀ (s : ℕ),
+    (0 < s) →
+    (r = 2 * s * k ^ 19) →
+    ((↑r : ℝ) = 2 * (↑s : ℝ) * (↑L : ℝ)) →
+    (1 ≤ scaleW μ (↑r : ℝ) t) →
+    (0 < scaleR μ (↑r : ℝ) t) →
+    ∀ (gain : Fin 4 → ℝ),
+    (∀ (i : Fin 4), 10 * Hs ≤ gain i) →
+    (∀ (i : Fin 4), gain i ≤ C) →
+    ∀ (x : ℝ),
+    (|x| ≤ 1) →
+    ∀ (pr : LayerProblem),
+    (pr.q = respTilt μ k t x) →
+    (respLayers (h₀ / 100) k ≤ pr.m) →
+    (pr.m < 2 * respLayers (h₀ / 100) k) →
+    (∀ (J : Cls), (pr.grp J).Nonempty) →
+    (∀ (J : Cls),
+        ∀ y ∈ pr.grp J,
+          |(↑y : ℝ)| ≤ ((↑k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((↑k : ℝ) ^ 20) t) →
+    (∀ y ∈ pr.grp Cls.A,
+        ∀ y' ∈ pr.grp Cls.B,
+          ((↑k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((↑k : ℝ) ^ 20) t ≤
+            (↑y' : ℝ) - (↑y : ℝ)) →
+    (∀ (J : Cls), ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) →
+    (∀ (J : Cls), ∃ y ∈ pr.grp J, pr.price J y = 0) →
+    ∀ (o : Site),
+    (o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m) →
+    ∀ (ō : Site),
+    (ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k)) →
+    let ref : LayerProblem := refProblem μ t (h₀ / 100) k;
+    let _problem : Bool → LayerProblem := fun (g : Bool) ↦ pairProblem pr ref g;
+    let _site : Bool → Site := fun (g : Bool) ↦ pairSite o ō g;
+    let a : Vertex 1 := siteShift L d o ō;
+    let o₀ : Vertex 1 := siteVertex L d o;
+    let swap : Set RCoord := scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) 1 D o₀;
+    let _hole : Set RCoord := scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D o₀;
+    let region : Set (Bool × RCoord) := pairRegion (changeRegion t (↑r : ℝ) (scaleW μ (↑r : ℝ) t)
+      D o₀) a;
+    let cut : Fin 4 → ℤ := fun (i : Fin 4) ↦ rowCut L (↑r : ℝ) o i;
+    let layers : Fin 4 → ℕ := fun (i : Fin 4) ↦ rowLayers L (↑r : ℝ) i;
+    let base : Fin 4 → ℤ := fun (i : Fin 4) ↦ rowBase t L d (↑r : ℝ) o i;
+    let _band : Fin 4 → Set (Edge 1) := fun (i : Fin 4) ↦ layerBand L (cut i) (cut i + (↑(layers i)
+      : ℤ));
+    let channel : Fin 4 → Set (Edge 1) := fun (i : Fin 4) ↦ channelRegion μ t (↑r : ℝ) L (cut i)
+      (layers i) (base i) Dc;
+    ∀ (N : Fin 4 → ℕ) (boxes : (i : Fin 4) → Fin (N i) → Set (Vertex 1)),
+    ∀ (T : (i : Fin 4) →
+        (j : Fin (N i)) →
+          LocalChange (fun (_ : Edge 1) ↦ F) (edgesWithin (k ^ 19) (boxes i j))
+            (ENNReal.ofReal C)),
+    (∀ (i : Fin 4), (↑(N i) : ℝ) ≤ C) →
+    (∀ (i : Fin 4) (j : Fin (N i)),
+        edgesWithin (k ^ 19) (boxes i j) ⊆
+          channelRegion μ t (↑r : ℝ) (k ^ 19) (cut i) (rowLayers L (↑r : ℝ) i) (base i) Dc) →
+    (∀ (i : Fin 4) (j : Fin (N i)),
+        (T i j).ReadsOutside (edgesWithin (k ^ 19) (boxes i j))ᶜ) →
+    ∀ (Pass : Fin 4 → Set (Fin 2 → Config 1)) (PassFresh : Fin 4 → Set ((Fin 2 → Config 1) ×
+      Fresh)),
+    (@ymainFinishMatchingChangesuccess F μ Dc Hs δ b j εv C k t r L gain x cut base N boxes T Pass
+        PassFresh) →
+    let I : Type := Fin 4 × Bool;
+    let ix : Fin 8 ≃ I := (finCongr (show 8 = Fintype.card I by simp [I,
+      Fintype.card_prod])).trans (Fintype.equivFin I).symm;
+    let env : Fin 4 → Bool → PairSample → Fin 2 → Edge 1 → ℝ≥0 := fun (i : Fin 4) (g : Bool) ↦
+      yMainEnvironments swap a (yMainInner i) g;
+    (∀ (i : Fin 4) (g : Bool) (κ : Fin 2),
+        MeasurePreserving (fun (z : PairSample) ↦ env i g z κ) (pairLaw F) P) →
+    (∀ (i : Fin 4) {p : Edge 1},
+        p ∈ channel i → ((WeightKind.primary, p) ∈ swap ↔ yMainInner i = true)) →
+    (∀ (i : Fin 4) (g : Bool) (z : PairSample) (κ κ' : Fin 2),
+        ∀ p ∈ channel i, env i g z κ p = env i g z κ' p) →
+    let pass : Fin 4 → Bool → Set PairSample := fun (i : Fin 4) (g : Bool) ↦ env i g ⁻¹' Pass i;
+    ∀ (hNpos : ∀ (i : Fin 4), NeZero (N i)),
+    let _local121 : ∀ (i : Fin 8), NeZero (N ((ix : Fin 8 → I) i).1) := fun (i : Fin 8) ↦ hNpos
+      ((ix : Fin 8 → I) i).1;
+    let embed : Bool → Edge 1 → Bool × RCoord := fun (g : Bool) (p : Edge 1) ↦ yMainAligned a g
+      (WeightKind.primary, p);
+    let support : Fin 4 → Bool → Set (Bool × RCoord) := fun (i : Fin 4) (g : Bool) ↦ embed g ''
+      channel i;
+    (Pairwise fun (i j : Fin 8) ↦
+        Disjoint (support ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2)
+          (support ((ix : Fin 8 → I) j).1 ((ix : Fin 8 → I) j).2)) →
+    (⋃ (i : Fin 8), support ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I) i).2 ⊆ region) →
+    ∀ (lifted : (i : Fin 4) →
+        (g : Bool) →
+          Fin (N i) →
+            LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1) (support i g)
+              (ENNReal.ofReal C)),
+    (∀ (i : Fin 4) (g : Bool) (entry : Fin (N i)), (lifted i g entry).IsDecreasing) →
+    (∀ (i : Fin 4) (g : Bool) (entry : Fin (N i)),
+        (lifted i g entry).ReadsOutside (support i g)ᶜ) →
+    (∀ (i : Fin 4) (g : Bool) (entry : Fin (N i))
+      (q : (Bool × RCoord → ℝ≥0) × Fresh),
+        ∀ c ∉ embed g '' edgesWithin L (boxes i entry),
+          (lifted i g entry).toFun q c = q.1 c) →
+    (∀ (i : Fin 4) (g : Bool) (entry : Fin (N i))
+      (q : PairSample × Fresh) (p : Edge 1),
+        (lifted i g entry).toFun q (embed g p) =
+          (T i entry).toFun (fun (y : Edge 1) ↦ q.1 (embed g y), q.2) p) →
+    let Test : Set PairSample := ⋂ (i : Fin 8), pass ((ix : Fin 8 → I) i).1 ((ix : Fin 8 → I)
+      i).2;
+    (MeasurableSet Test) →
+    (ENNReal.ofReal (1 - η) ≤ (pairLaw F : Set PairSample → ℝ≥0∞) Test) →
+    (IsDeterminedOutside
+        (pairRegion
+            {c : RCoord |
+              1 / 2 * (↑r : ℝ) ≤ |(edgeMidpoint c.2).1 - (↑o₀.1 : ℝ)| ∧
+                |(edgeMidpoint c.2).1 - (↑o₀.1 : ℝ)| ≤ 2 * (↑r : ℝ)}
+            a)ᶜ
+        Test) →
+    ∃ (Test : Set PairSample) (T :
+      LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1)
+        (pairRegion
+          (changeRegion t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) D
+            (siteVertex (k ^ 19) (respShift μ k t) o))
+          (siteShift (k ^ 19) (respShift μ k t) o ō))
+        (ENNReal.ofReal C ^ 8))
+      (E : Set (PairSample × Fresh)),
+      IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b ((2 : ℝ)⁻¹ ^ j)
+        η pstar (ENNReal.ofReal C ^ 8) (∑ i : Fin 4, gain i) r o ō Test T E
+
+/-- The proof of `ymain_compose_channel_changes`, stated with names for its long hypotheses and
+its conclusion. -/
+private theorem ymain_compose_channel_changes_core :
+    YmainComposeChannelChangesConclusion := by
+  unfold YmainComposeChannelChangesConclusion
+  intro F probabilityF P μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ C₁ kb hbnd D₀bar D₀ Dbar B Dc D
+    hDcD Hbar Hs kw hwidth ka happ ξ δ₁ ks hsep δ bbar b ξ' hbar j₀ j η h hhsmall εv C kc kf
+    hframe Cn pstar k t ht r hr hkw' hka' hkb' hks' hkf' hk₂ hkpos L d hL s hs hrs hrs' hW hQ gain
+    hgainLow hgainHigh x hx pr hpr hm hm' hgrp hheight hspacing hprice hzero o ho ō hō ref problem
+    site a o₀ swap hole region cut layers base band channel N boxes T hN hbox hread Pass PassFresh
+    hsuccess I ix env henv hside henvEq pass hNpos local121 embed support hsupports hsub lifted
+    hliftDec hliftRead hliftFixed hliftAct Test hTestM hTestProb hTestLocal
+  let _ : Finite Cls :=
+    Finite.of_injective (fun J => match J with | .A => false | .B => true)
+      (by intro J J' hJ; cases J <;> cases J' <;> first | rfl | nomatch hJ)
+  let Wit := (g : Bool) → Cls → FullWalk L (problem g).m
+  let _ : ∀ g : Bool, Countable (Cls → FullWalk L (problem g).m) := fun g => by
+    let _ := yMain_fullWalk_countable L (problem g).m
+    infer_instance
+  let _ : Countable Wit := by
+    dsimp only [Wit]
+    infer_instance
+  let cutAt (g : Bool) (u : ℝ) := scaledCut L r (site g) u
+  let Y (w : Wit) (g : Bool) (u : ℝ) (J : Cls) :=
+    witY μ t L d (problem g) (site g) r (w g) J (cutAt g u)
+  let X (z : PairSample) (w : Wit) (g : Bool) (u : ℝ) (J : Cls) :=
+    witX μ t L (problem g) (site g) (sampleOf g z) (w g) J (cutAt g u)
+  let Zcost (z : PairSample) (w : Wit) (g : Bool) (u : ℝ) (J : Cls) :=
+    witZ μ t L (problem g) (site g) (sampleOf g z) (w g) J (cutAt g u)
+  let ρ := Cpl * Real.log ((k : ℝ) ^ 20) ^ Bpl
+  let approaches (w : Wit) (z : PairSample) :=
+    ∀ g, IsApproachWitness μ t L d (problem g) (site g) (ρ * scaleR μ L t)
+      (ρ * scaleW μ L t) (sampleOf g z) (w g)
+  let curve (w : Wit) (i : Fin 4) (g : Bool) (l : Fin (yMainRowCount i)) (u : ℝ) :=
+    let ends := yMainRowHeights (Y w g (-2)) (Y w g (-1 / 2)) (Y w g (1 / 2) .A) (Y w g 2 .A) i l
+    lerp ends.1 ends.2 (u / rowLength i) - rowShift μ t L d r o i
+  let offset (z : PairSample) (w : Wit) (i : Fin 4) (g : Bool) :=
+    yMainRowOffsets (scaleR μ r t) (X z w g (-2)) (X z w g (-1 / 2))
+      (Zcost z w g (1 / 2) .A) (Zcost z w g 2 .A) i
+  let Good (w : Wit) (i : Fin 4) (g : Bool) (entry : Fin (N i)) : Set (PairSample × Fresh) :=
+    {q | approaches w q.1 ∧ ∀ κ, ChannelPrescribes μ t r (rowLength i) (gain i) Hs εv
+      L (cut i) (layers i) (base i) (curve w i g) (offset q.1 w i g) (boxes i entry)
+        ((T i entry).toFun (env i g q.1 κ, q.2))}
+  have hGoodM (w : Wit) (i : Fin 4) (g : Bool) (entry : Fin (N i)) :
+      MeasurableSet (Good w i g entry) := by
+    have hmA : MeasurableSet {q : PairSample × Fresh | approaches w q.1} := by
+      unfold approaches
+      rw [Set.ofPred_forall]
+      exact MeasurableSet.iInter fun g => ((measurable_sampleOf g).comp measurable_fst)
+        (yMain_measurable_approach μ t L d (problem g) (site g) _ _ (w g))
+    have hmX (u : ℝ) (J : Cls) : Measurable (fun q : PairSample × Fresh => X q.1 w g u J) :=
+      (yMain_measurable_witX μ t L (problem g) (site g) (w g) J (cutAt g u)).comp
+        ((measurable_sampleOf g).comp measurable_fst)
+    have hmZ (u : ℝ) (J : Cls) : Measurable (fun q : PairSample × Fresh => Zcost q.1 w g u J) :=
+      (yMain_measurable_witZ μ t L (problem g) (site g) (w g) J (cutAt g u)).comp
+        ((measurable_sampleOf g).comp measurable_fst)
+    have hmOffset (l : Fin (yMainRowCount i)) :
+        Measurable (fun q : PairSample × Fresh => offset q.1 w i g l) := by
+      unfold offset yMainRowOffsets
+      split
+      · exact ((hmX (-2) _).neg).div_const _
+      split
+      · exact (hmX (-1 / 2) _).div_const _
+      split
+      · exact (hmZ (1 / 2) .A).div_const _
+      · exact ((hmZ 2 .A).neg).div_const _
+    dsimp only [Good]
+    rw [Set.ofPred_and]
+    refine hmA.inter ?_
+    rw [Set.ofPred_forall]
+    refine MeasurableSet.iInter fun κ => ?_
+    let changeInput (q : PairSample × Fresh) : Config 1 × Fresh := (env i g q.1 κ, q.2)
+    have hInputM : Measurable changeInput :=
+      ((henv i g κ).measurable.comp measurable_fst).prodMk measurable_snd
+    have hOutputM : Measurable ((T i entry).toFun ∘ changeInput) :=
+      (T i entry).measurable_toFun.comp hInputM
+    exact yMain_measurable_prescribes μ t r (rowLength i) (gain i) Hs εv L (cut i) (layers i) (base
+    i)
+      (curve w i g) (fun l (q : PairSample × Fresh) => offset q.1 w i g l) (boxes i entry)
+      ((T i entry).toFun ∘ changeInput) hmOffset hOutputM
+  obtain ⟨U, E, hUdec, hUread, hEM, hEact, hEprob⟩ :=
+    yMain_exists_product_mix (ν := fun c : Bool × RCoord => coordLaw F c.2.1) (W := Wit) 8 (fun i =>
+    N (ix i).1)
+      (fun i => support (ix i).1 (ix i).2) (ENNReal.ofReal C)
+      (fun i entry => lifted (ix i).1 (ix i).2 entry) hsupports
+      (fun i entry => hliftDec (ix i).1 (ix i).2 entry)
+      (fun i entry => hliftRead (ix i).1 (ix i).2 entry)
+      (fun w i entry => Good w (ix i).1 (ix i).2 entry) (fun w i => hGoodM w (ix i).1 (ix i).2)
+  let U' := U.mono hsub
+  have hU'read : U'.ReadsOutside regionᶜ := by
+    intro q q' hf he p hp
+    by_cases hpu : p ∈ ⋃ i : Fin 8, support (ix i).1 (ix i).2
+    · exact hUread q q' hf (fun c hc => he c (not_not_intro (hsub (not_not.mp hc)))) p hpu
+    · exact (U.apply_of_notMem q p hpu).trans
+        ((he p (not_not_intro hp)).trans (U.apply_of_notMem q' p hpu).symm)
+  exact @ymain_finish_matching_change F inferInstance μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ C₁ kb
+    hbnd D₀bar Dbar hDcD Hbar kw hwidth ka happ ξ δ₁ ks hsep bbar ξ' hbar j₀ j η hhsmall C kc kf
+    hframe k t ht r hr hkw' hka' hkb' hks' hkf' hk₂ hkpos hL s hs hrs hrs' hW hQ gain hgainLow
+    hgainHigh x hx pr hpr hm hm' hgrp hheight hspacing hprice hzero o ho ō hō N boxes T hN hbox
+    hread Pass PassFresh hsuccess hside henvEq hsub lifted hliftFixed hliftAct hTestM hTestProb
+    hTestLocal U E hUdec hEM hEact hEprob hU'read
+
 private theorem ymain_compose_channel_changes :
     ∀ (F : Measure ℝ≥0) [probabilityF : IsProbabilityMeasure F] (P : Measure (Config 1)) (μ :
       PtNorm 1) (c₁ : ℝ) (uStar : ℝ) (ε : ℝ) (Cε : ℝ) (lam : ℝ) (h₀ : ℝ) (B₀ : ℝ) (Cpl : ℝ) (Bpl :
@@ -859,103 +1290,304 @@ private theorem ymain_compose_channel_changes :
         (ENNReal.ofReal C ^ 8))
       (E : Set (PairSample × Fresh)),
       IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b ((2 : ℝ)⁻¹ ^ j)
-        η pstar (ENNReal.ofReal C ^ 8) (∑ i : Fin 4, gain i) r o ō Test T E := by
-  intro F probabilityF P μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ C₁ kb hbnd D₀bar D₀ Dbar B Dc D
-    hDcD Hbar Hs kw hwidth ka happ ξ δ₁ ks hsep δ bbar b ξ' hbar j₀ j η h hhsmall εv C kc kf
-    hframe Cn pstar k t ht r hr hkw' hka' hkb' hks' hkf' hk₂ hkpos L d hL s hs hrs hrs' hW hQ gain
-    hgainLow hgainHigh x hx pr hpr hm hm' hgrp hheight hspacing hprice hzero o ho ō hō ref problem
-    site a o₀ swap hole region cut layers base band channel N boxes T hN hbox hread Pass PassFresh
-    hsuccess I ix env henv hside henvEq pass hNpos local121 embed support hsupports hsub lifted
-    hliftDec hliftRead hliftFixed hliftAct Test hTestM hTestProb hTestLocal
-  let _ : Finite Cls :=
-    Finite.of_injective (fun J => match J with | .A => false | .B => true)
-      (by intro J J' hJ; cases J <;> cases J' <;> first | rfl | nomatch hJ)
-  let Wit := (g : Bool) → Cls → FullWalk L (problem g).m
-  let _ : ∀ g : Bool, Countable (Cls → FullWalk L (problem g).m) := fun g => by
-    let _ := yMain_fullWalk_countable L (problem g).m
+        η pstar (ENNReal.ofReal C ^ 8) (∑ i : Fin 4, gain i) r o ō Test T E :=
+  ymain_compose_channel_changes_core
+
+/-- The conclusion of `ymain_assemble_row_tests`. -/
+private abbrev YmainAssembleRowTestsConclusion : Prop :=
+    ∀ (F : Measure ℝ≥0) [_probabilityF : IsProbabilityMeasure F] (P : Measure (Config 1))
+      [_probabilityP : IsProbabilityMeasure P],
+    (IsIIDWeights P F) →
+    ∀ (μ : PtNorm 1) (c₁ : ℝ) (uStar : ℝ) (ε : ℝ) (Cε : ℝ) (lam : ℝ) (h₀ : ℝ) (B₀ : ℝ) (Cpl : ℝ)
+      (Bpl : ℝ) (Z : ℝ) (D₁ : ℝ) (C₁ : ℝ) (kb : ℕ),
+    (@ymainFinishMatchingChangebnd μ c₁ uStar ε Cε lam h₀ Cpl Bpl Z D₁ C₁ kb) →
+    ∀ (D₀bar : ℝ),
+    let D₀ : ℝ := max D₁ D₀bar;
+    ∀ (Dbar : ℝ),
+    let B : ℝ := max 1 C₁;
+    let Dc : ℝ := 4 * B + 1;
+    let D : ℝ := max Dbar (max (Dc + 7) (max (2 * D₁ + 3) (D₀ + 2)));
+    (Dc + 3 ≤ D) →
+    (2 ≤ Dc) →
+    ∀ (Hbar : ℝ),
+    let Hs : ℝ := max Hbar (Dc + 1);
+    ∀ (kw : ℕ),
+    (∀ (k : ℕ),
+        kw ≤ k → ∀ (t : ℝ), |t| ≤ 1 → ∀ (s : ℝ), (↑k : ℝ) ^ 19 ≤ s → 1 ≤ scaleW μ s t) →
+    ∀ (ka : ℕ),
+    (∀ (k : ℕ),
+        ka ≤ k →
+          ∀ (t : ℝ),
+            |t| ≤ 1 →
+              ∀ (pr : LayerProblem) (o : Site)
+                (c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ ξ ξ' b : ℝ) (r : ℕ) (ω : RSample),
+                SampleInput μ t k pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ ξ ξ' b r o ω →
+                  ∃ (π : Cls → FullWalk (k ^ 19) pr.m),
+                    IsApproachWitness μ t (k ^ 19) (respShift μ k t) pr o
+                      (Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleR μ (↑(k ^ 19) : ℝ) t)
+                      (Cpl * Real.log ((↑k : ℝ) ^ 20) ^ Bpl * scaleW μ (↑(k ^ 19) : ℝ) t) ω
+                      π) →
+    ∀ (ξ : ℝ) (δ₁ : ℝ) (ks : ℕ),
+    (@ymainFinishMatchingChangesep μ c₁ uStar ε Cε lam h₀ Cpl Bpl Z D₁ D₀ B ξ δ₁ ks) →
+    let δ : ℝ := min δ₁ (1 / 2);
+    ∀ (bbar : ℝ),
+    let b : ℝ := min bbar (1 / 8);
+    ∀ (ξ' : ℝ) (hbar : ℝ),
+    (ℕ) →
+    ∀ (j : ℕ) (η : ℝ),
+    (0 < η) →
+    let h : ℝ := (2 : ℝ)⁻¹ ^ j;
+    ((2 : ℝ)⁻¹ ^ j < 1 / 16) →
+    let εv : ℝ := min hbar (δ / 40);
+    let ηc : ℝ := min (η / 8) (1 / 2);
+    ∀ (C : ℝ),
+    (ℕ) →
+    ∀ (kf : ℕ),
+    (@ymainFinishMatchingChangeframe μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ D₀ B D Hs ξ b ξ' h εv C
+      kf) →
+    let Cn : ℝ := max 1 C;
+    let pstar : ℝ := (1 / 2 / Cn) ^ 8;
+    ∀ (k : ℕ) (t : ℝ),
+    (|t| ≤ 1) →
+    ∀ (r : ℕ),
+    (r ∈ markRadii h₀ k) →
+    (kw ≤ k) →
+    (ka ≤ k) →
+    (kb ≤ k) →
+    (ks ≤ k) →
+    (kf ≤ k) →
+    (2 ≤ k) →
+    (0 < k) →
+    let L : ℕ := k ^ 19;
+    let d : ℕ := respShift μ k t;
+    (0 < L) →
+    ∀ (s : ℕ),
+    (0 < s) →
+    (r = 2 * s * k ^ 19) →
+    ((↑r : ℝ) = 2 * (↑s : ℝ) * (↑L : ℝ)) →
+    (1 ≤ scaleW μ (↑r : ℝ) t) →
+    (0 < scaleR μ (↑r : ℝ) t) →
+    ∀ (gain : Fin 4 → ℝ),
+    (∀ (i : Fin 4), 10 * Hs ≤ gain i) →
+    (∀ (i : Fin 4), gain i ≤ C) →
+    ∀ (x : ℝ),
+    (|x| ≤ 1) →
+    ∀ (pr : LayerProblem),
+    (pr.q = respTilt μ k t x) →
+    (respLayers (h₀ / 100) k ≤ pr.m) →
+    (pr.m < 2 * respLayers (h₀ / 100) k) →
+    (∀ (J : Cls), (pr.grp J).Nonempty) →
+    (∀ (J : Cls),
+        ∀ y ∈ pr.grp J,
+          |(↑y : ℝ)| ≤ ((↑k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((↑k : ℝ) ^ 20) t) →
+    (∀ y ∈ pr.grp Cls.A,
+        ∀ y' ∈ pr.grp Cls.B,
+          ((↑k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((↑k : ℝ) ^ 20) t ≤
+            (↑y' : ℝ) - (↑y : ℝ)) →
+    (∀ (J : Cls), ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) →
+    (∀ (J : Cls), ∃ y ∈ pr.grp J, pr.price J y = 0) →
+    ∀ (o : Site),
+    (o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m) →
+    ∀ (ō : Site),
+    (ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k)) →
+    let ref : LayerProblem := refProblem μ t (h₀ / 100) k;
+    let _problem : Bool → LayerProblem := fun (g : Bool) ↦ pairProblem pr ref g;
+    let _site : Bool → Site := fun (g : Bool) ↦ pairSite o ō g;
+    let a : Vertex 1 := siteShift L d o ō;
+    let o₀ : Vertex 1 := siteVertex L d o;
+    let _swap : Set RCoord := scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) 1 D o₀;
+    let _hole : Set RCoord := scaledBox t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) h D o₀;
+    let _region : Set (Bool × RCoord) := pairRegion (changeRegion t (↑r : ℝ) (scaleW μ (↑r : ℝ) t)
+      D o₀) a;
+    let cut : Fin 4 → ℤ := fun (i : Fin 4) ↦ rowCut L (↑r : ℝ) o i;
+    let layers : Fin 4 → ℕ := fun (i : Fin 4) ↦ rowLayers L (↑r : ℝ) i;
+    let base : Fin 4 → ℤ := fun (i : Fin 4) ↦ rowBase t L d (↑r : ℝ) o i;
+    let _band : Fin 4 → Set (Edge 1) := fun (i : Fin 4) ↦ layerBand L (cut i) (cut i + (↑(layers i)
+      : ℤ));
+    let _channel : Fin 4 → Set (Edge 1) := fun (i : Fin 4) ↦ channelRegion μ t (↑r : ℝ) L (cut i)
+      (layers i) (base i) Dc;
+    ∀ (N : Fin 4 → ℕ) (boxes : (i : Fin 4) → Fin (N i) → Set (Vertex 1)),
+    ∀ (T : (i : Fin 4) →
+        (j : Fin (N i)) →
+          LocalChange (fun (_ : Edge 1) ↦ F) (edgesWithin (k ^ 19) (boxes i j))
+            (ENNReal.ofReal C)),
+    (∀ (i : Fin 4), (↑(N i) : ℝ) ≤ C) →
+    (∀ (i : Fin 4) (j : Fin (N i)),
+        edgesWithin (k ^ 19) (boxes i j) ⊆
+          channelRegion μ t (↑r : ℝ) (k ^ 19) (cut i) (rowLayers L (↑r : ℝ) i) (base i) Dc) →
+    (∀ (i : Fin 4) (j : Fin (N i)), (T i j).IsDecreasing) →
+    (∀ (i : Fin 4) (j : Fin (N i)),
+        (T i j).ReadsOutside (edgesWithin (k ^ 19) (boxes i j))ᶜ) →
+    ∀ (Pass : Fin 4 → Set (Fin 2 → Config 1)) (PassFresh : Fin 4 → Set ((Fin 2 → Config 1) ×
+      Fresh)),
+    (∀ (i : Fin 4), MeasurableSet (Pass i)) →
+    (∀ (i : Fin 4) (Pm : Measure (Fin 2 → Config 1)),
+        IsProbabilityMeasure Pm →
+          (∀ (κ : Fin 2), Measure.map (fun (ω : Fin 2 → Config 1) ↦ ω κ) Pm = P) →
+            (Pm : Set (Fin 2 → Config 1) → ℝ≥0∞) (Pass i)ᶜ ≤ ENNReal.ofReal ηc) →
+    (∀ (i : Fin 4) (ω ω' : Fin 2 → Config 1),
+        (∀ (κ : Fin 2),
+            ∀ e ∈ layerBand (k ^ 19) (cut i) (cut i + (↑(rowLayers L (↑r : ℝ) i) : ℤ)),
+              ω κ e = ω' κ e) →
+          (ω ∈ Pass i ↔ ω' ∈ Pass i)) →
+    (@ymainFinishMatchingChangesuccess F μ Dc Hs δ b j εv C k t r L gain x cut base N boxes T Pass
+        PassFresh) →
+    ∃ (Test : Set PairSample) (T :
+      LocalChange (fun (c : Bool × RCoord) ↦ coordLaw F c.2.1)
+        (pairRegion
+          (changeRegion t (↑r : ℝ) (scaleW μ (↑r : ℝ) t) D
+            (siteVertex (k ^ 19) (respShift μ k t) o))
+          (siteShift (k ^ 19) (respShift μ k t) o ō))
+        (ENNReal.ofReal C ^ 8))
+      (E : Set (PairSample × Fresh)),
+      IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b ((2 : ℝ)⁻¹ ^ j)
+        η pstar (ENNReal.ofReal C ^ 8) (∑ i : Fin 4, gain i) r o ō Test T E
+
+/-- The proof of `ymain_assemble_row_tests`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem ymain_assemble_row_tests_core :
+    YmainAssembleRowTestsConclusion := by
+  unfold YmainAssembleRowTestsConclusion
+  intro F probabilityF P probabilityP hP μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ C₁ kb hbnd D₀bar
+    D₀ Dbar B Dc D hDcD hDc Hbar Hs kw hwidth ka happ ξ δ₁ ks hsep δ bbar b ξ' hbar j₀ j η hη h
+    hhsmall εv ηc C kc kf hframe Cn pstar k t ht r hr hkw' hka' hkb' hks' hkf' hk₂ hkpos L d hL s
+    hs hrs hrs' hW hQ gain hgainLow hgainHigh x hx pr hpr hm hm' hgrp hheight hspacing hprice
+    hzero o ho ō hō ref problem site a o₀ swap hole region cut layers base band channel N boxes T
+    hN hbox hdec hread Pass PassFresh hpassM hpassProb hpassLocal hsuccess
+  let _ : IsProbabilityMeasure (pairLaw F) := by
+    unfold pairLaw
     infer_instance
-  let _ : Countable Wit := by
-    dsimp only [Wit]
-    infer_instance
-  let cutAt (g : Bool) (u : ℝ) := scaledCut L r (site g) u
-  let Y (w : Wit) (g : Bool) (u : ℝ) (J : Cls) :=
-    witY μ t L d (problem g) (site g) r (w g) J (cutAt g u)
-  let X (z : PairSample) (w : Wit) (g : Bool) (u : ℝ) (J : Cls) :=
-    witX μ t L (problem g) (site g) (sampleOf g z) (w g) J (cutAt g u)
-  let Zcost (z : PairSample) (w : Wit) (g : Bool) (u : ℝ) (J : Cls) :=
-    witZ μ t L (problem g) (site g) (sampleOf g z) (w g) J (cutAt g u)
-  let ρ := Cpl * Real.log ((k : ℝ) ^ 20) ^ Bpl
-  let approaches (w : Wit) (z : PairSample) :=
-    ∀ g, IsApproachWitness μ t L d (problem g) (site g) (ρ * scaleR μ L t)
-      (ρ * scaleW μ L t) (sampleOf g z) (w g)
-  let curve (w : Wit) (i : Fin 4) (g : Bool) (l : Fin (yMainRowCount i)) (u : ℝ) :=
-    let ends := yMainRowHeights (Y w g (-2)) (Y w g (-1 / 2)) (Y w g (1 / 2) .A) (Y w g 2 .A) i l
-    lerp ends.1 ends.2 (u / rowLength i) - rowShift μ t L d r o i
-  let offset (z : PairSample) (w : Wit) (i : Fin 4) (g : Bool) :=
-    yMainRowOffsets (scaleR μ r t) (X z w g (-2)) (X z w g (-1 / 2))
-      (Zcost z w g (1 / 2) .A) (Zcost z w g 2 .A) i
-  let Good (w : Wit) (i : Fin 4) (g : Bool) (entry : Fin (N i)) : Set (PairSample × Fresh) :=
-    {q | approaches w q.1 ∧ ∀ κ, ChannelPrescribes μ t r (rowLength i) (gain i) Hs εv
-      L (cut i) (layers i) (base i) (curve w i g) (offset q.1 w i g) (boxes i entry)
-        ((T i entry).toFun (env i g q.1 κ, q.2))}
-  have hGoodM (w : Wit) (i : Fin 4) (g : Bool) (entry : Fin (N i)) :
-      MeasurableSet (Good w i g entry) := by
-    have hmA : MeasurableSet {q : PairSample × Fresh | approaches w q.1} := by
-      unfold approaches
-      rw [Set.ofPred_forall]
-      exact MeasurableSet.iInter fun g => ((measurable_sampleOf g).comp measurable_fst)
-        (yMain_measurable_approach μ t L d (problem g) (site g) _ _ (w g))
-    have hmX (u : ℝ) (J : Cls) : Measurable (fun q : PairSample × Fresh => X q.1 w g u J) :=
-      (yMain_measurable_witX μ t L (problem g) (site g) (w g) J (cutAt g u)).comp
-        ((measurable_sampleOf g).comp measurable_fst)
-    have hmZ (u : ℝ) (J : Cls) : Measurable (fun q : PairSample × Fresh => Zcost q.1 w g u J) :=
-      (yMain_measurable_witZ μ t L (problem g) (site g) (w g) J (cutAt g u)).comp
-        ((measurable_sampleOf g).comp measurable_fst)
-    have hmOffset (l : Fin (yMainRowCount i)) :
-        Measurable (fun q : PairSample × Fresh => offset q.1 w i g l) := by
-      unfold offset yMainRowOffsets
-      split
-      · exact ((hmX (-2) _).neg).div_const _
-      split
-      · exact (hmX (-1 / 2) _).div_const _
-      split
-      · exact (hmZ (1 / 2) .A).div_const _
-      · exact ((hmZ 2 .A).neg).div_const _
-    dsimp only [Good]
-    rw [Set.ofPred_and]
-    refine hmA.inter ?_
-    rw [Set.ofPred_forall]
-    refine MeasurableSet.iInter fun κ => ?_
-    let changeInput (q : PairSample × Fresh) : Config 1 × Fresh := (env i g q.1 κ, q.2)
-    have hInputM : Measurable changeInput :=
-      ((henv i g κ).measurable.comp measurable_fst).prodMk measurable_snd
-    have hOutputM : Measurable ((T i entry).toFun ∘ changeInput) :=
-      (T i entry).measurable_toFun.comp hInputM
-    exact yMain_measurable_prescribes μ t r (rowLength i) (gain i) Hs εv L (cut i) (layers i) (base
-    i)
-      (curve w i g) (fun l (q : PairSample × Fresh) => offset q.1 w i g l) (boxes i entry)
-      ((T i entry).toFun ∘ changeInput) hmOffset hOutputM
-  obtain ⟨U, E, hUdec, hUread, hEM, hEact, hEprob⟩ :=
-    yMain_exists_product_mix (ν := fun c : Bool × RCoord => coordLaw F c.2.1) (W := Wit) 8 (fun i =>
-    N (ix i).1)
-      (fun i => support (ix i).1 (ix i).2) (ENNReal.ofReal C)
-      (fun i entry => lifted (ix i).1 (ix i).2 entry) hsupports
-      (fun i entry => hliftDec (ix i).1 (ix i).2 entry)
-      (fun i entry => hliftRead (ix i).1 (ix i).2 entry)
-      (fun w i entry => Good w (ix i).1 (ix i).2 entry) (fun w i => hGoodM w (ix i).1 (ix i).2)
-  let U' := U.mono hsub
-  have hU'read : U'.ReadsOutside regionᶜ := by
-    intro q q' hf he p hp
-    by_cases hpu : p ∈ ⋃ i : Fin 8, support (ix i).1 (ix i).2
-    · exact hUread q q' hf (fun c hc => he c (not_not_intro (hsub (not_not.mp hc)))) p hpu
-    · exact (U.apply_of_notMem q p hpu).trans
-        ((he p (not_not_intro hp)).trans (U.apply_of_notMem q' p hpu).symm)
-  exact @ymain_finish_matching_change F inferInstance μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ C₁ kb
-    hbnd D₀bar Dbar hDcD Hbar kw hwidth ka happ ξ δ₁ ks hsep bbar ξ' hbar j₀ j η hhsmall C kc kf
-    hframe k t ht r hr hkw' hka' hkb' hks' hkf' hk₂ hkpos hL s hs hrs hrs' hW hQ gain hgainLow
+  -- Each row uses the same gain and list for both samples, with separate fresh choices.
+  let I := Fin 4 × Bool
+  let ix : Fin 8 ≃ I :=
+    (finCongr (show 8 = Fintype.card I by simp [I, Fintype.card_prod])).trans (Fintype.equivFin
+    I).symm
+  let env (i : Fin 4) (g : Bool) := yMainEnvironments swap a (yMainInner i) g
+  have henv (i : Fin 4) (g : Bool) (κ : Fin 2) :
+      MeasurePreserving (fun z => env i g z κ) (pairLaw F) P :=
+    yMain_environments_marginal F P hP swap a (yMainInner i) g κ
+  have henvM (i : Fin 4) (g : Bool) : Measurable (env i g) :=
+    Measurable.of_eval fun κ => (henv i g κ).measurable
+  have hside (i : Fin 4) {p : Edge 1} (hp : p ∈ channel i) :
+      (WeightKind.primary, p) ∈ swap ↔ yMainInner i = true := by
+    have hW' : 1 ≤ scaleW μ (2 * s * L) t := hrs' ▸ hW
+    simp only [channel, swap, cut, layers, base, o₀, hrs'] at hp ⊢
+    exact yMain_channel_mem_swap hL s d o μ t Dc D i hW' hDcD hp
+  have henvEq (i : Fin 4) (g : Bool) (z : PairSample) (κ κ' : Fin 2)
+      (p : Edge 1) (hp : p ∈ channel i) : env i g z κ p = env i g z κ' p :=
+    (yMain_environments_agree a (yMainInner i) g z κ (hside i hp)).trans
+      (yMain_environments_agree a (yMainInner i) g z κ' (hside i hp)).symm
+  let pass (i : Fin 4) (g : Bool) := env i g ⁻¹' Pass i
+  have hpass (i : Fin 4) (g : Bool) : (pairLaw F) (pass i g)ᶜ ≤ ENNReal.ofReal ηc := by
+    let Pm := (pairLaw F).map (env i g)
+    have hPm : IsProbabilityMeasure Pm := by
+      dsimp only [Pm]
+      infer_instance
+    have hmarg (κ : Fin 2) : Pm.map (fun ω => ω κ) = P := by
+      dsimp only [Pm]
+      rw [Measure.map_map (measurable_pi_apply κ) (henvM i g)]
+      exact (henv i g κ).map_eq
+    rw [show (pass i g)ᶜ = env i g ⁻¹' (Pass i)ᶜ from rfl,
+      ← Measure.map_apply (henvM i g) (hpassM i).compl]
+    exact hpassProb i Pm hPm hmarg
+  have hNpos (i : Fin 4) : NeZero (N i) := by
+    have hlt : ENNReal.ofReal ηc < 1 :=
+      (ENNReal.ofReal_le_ofReal (min_le_right _ _)).trans_lt (by norm_num)
+    have hp : (pairLaw F) (pass i false) ≠ 0 := by
+      intro hz
+      have hm := measure_add_measure_compl (μ := pairLaw F) (henvM i false (hpassM i))
+      rw [hz, zero_add, measure_univ] at hm
+      exact (not_lt_of_ge (hm ▸ hpass i false)) hlt
+    obtain ⟨z, hz⟩ := nonempty_of_measure_ne_zero hp
+    obtain ⟨hf, hentry⟩ := hsuccess i (env i false z) hz (henvEq i false z)
+    obtain ⟨v, hv⟩ := nonempty_of_measure_ne_zero
+      (ne_of_gt ((by norm_num : (0 : ℝ≥0∞) < 1 / 2).trans_le hf))
+    have hdata : IsChannelData Dc δ (rowLength i) (fun (_ : Fin 1) (_ : ℝ) => 0) (fun _ => 0) := by
+      have hd : 0 ≤ Dc := (by norm_num : (0 : ℝ) ≤ 2).trans hDc
+      refine ⟨by decide, by decide, fun _ _ _ => by simpa only [abs_zero] using hd,
+        fun _ => LipschitzWith.const 0 |>.weaken zero_le |>.lipschitzOnWith, ?_,
+        fun _ => by simpa only [abs_zero] using hd⟩
+      intro l l' hll
+      exact (not_lt_of_ge (le_of_eq (Subsingleton.elim l' l)) hll).elim
+    obtain ⟨entry, _⟩ := hentry v hv 1 _ _ hdata
+    exact ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt entry.isLt)⟩
+  let _ : ∀ i : Fin 8, NeZero (N (ix i).1) := fun i => hNpos (ix i).1
+  let embed (g : Bool) (p : Edge 1) := yMainAligned a g (WeightKind.primary, p)
+  let support (i : Fin 4) (g : Bool) := embed g '' channel i
+  have hsupports : Pairwise fun i j : Fin 8 => Disjoint
+      (support (ix i).1 (ix i).2) (support (ix j).1 (ix j).2) := by
+    have hd := yMain_channel_supports_disjoint hL s d o a μ t Dc
+    intro i j hij
+    change Disjoint (embed (ix i).2 '' channel (ix i).1) (embed (ix j).2 '' channel (ix j).1)
+    simp only [channel, cut, layers, base, hrs']
+    exact hd (fun h => hij (ix.injective h))
+  have hsub : (⋃ i : Fin 8, support (ix i).1 (ix i).2) ⊆ region := by
+    intro c hc
+    obtain ⟨i, p, hp, rfl⟩ := mem_iUnion.mp hc
+    have hW' : 1 ≤ scaleW μ (2 * s * L) t := hrs' ▸ hW
+    simp only [channel, cut, layers, base, hrs'] at hp
+    simp only [embed, region, o₀, hrs']
+    exact yMain_aligned_channel_change hL s d o a μ t Dc D (ix i).1 (ix i).2 hW' hDcD hp
+  have hembed (g : Bool) (p : Edge 1) :
+      (g, (WeightKind.primary, edgeShift (if g then a else 0) p)) = embed g p := by
+    cases g
+    · congr 2
+      apply Subtype.ext
+      change Sym2.map (· + (0 : Vertex 1)) p.val = p.val
+      simp only [add_zero, Sym2.map_id', id_eq]
+    · rfl
+  have hlift (i : Fin 4) (g : Bool) (entry : Fin (N i)) :
+      ∃ V : LocalChange (fun c : Bool × RCoord => coordLaw F c.2.1)
+          (support i g) (ENNReal.ofReal C),
+        V.IsDecreasing ∧ V.ReadsOutside (support i g)ᶜ ∧
+        (∀ q c, c ∉ embed g '' edgesWithin L (boxes i entry) → V.toFun q c = q.1 c) ∧
+        ∀ (q : PairSample × Fresh) (p : Edge 1),
+          V.toFun q (embed g p) = (T i entry).toFun (fun y => q.1 (embed g y), q.2) p := by
+    have he : (fun p : Edge 1 => (g, (WeightKind.primary, edgeShift (if g then a else 0) p))) =
+        embed g := funext (hembed g)
+    unfold support
+    rw [← he]
+    exact yMain_lift_row_change F g (if g then a else 0) (hbox i entry) (T i entry)
+      (hdec i entry) (hread i entry)
+  choose lifted hliftDec hliftRead hliftFixed hliftAct using hlift
+  let Test := ⋂ i : Fin 8, pass (ix i).1 (ix i).2
+  have hTestM : MeasurableSet Test :=
+    MeasurableSet.iInter fun i => henvM (ix i).1 (ix i).2 (hpassM (ix i).1)
+  have hTestProb : ENNReal.ofReal (1 - η) ≤ pairLaw F Test := by
+    rw [ENNReal.ofReal_sub 1 hη.le, ENNReal.ofReal_one]
+    apply yMain_test_inter_measure (pairLaw F) 8 _ (fun i => henvM _ _ (hpassM (ix i).1))
+    have hle (i : Fin 8) := (hpass (ix i).1 (ix i).2).trans
+      (ENNReal.ofReal_le_ofReal (min_le_left (η / 8) (1 / 2)))
+    calc
+      _ ≤ ∑ _ : Fin 8, ENNReal.ofReal (η / 8) := Finset.sum_le_sum fun i _ => hle i
+      _ = ENNReal.ofReal η := by
+        rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin,
+          ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity)]
+        congr 1
+        ring
+  have hTestLocal : IsDeterminedOutside
+      (pairRegion {c | (1 : ℝ) / 2 * r ≤ |(edgeMidpoint c.2).1 - ((o₀.1 : ℤ) : ℝ)| ∧
+        |(edgeMidpoint c.2).1 - ((o₀.1 : ℤ) : ℝ)| ≤ 2 * r} a)ᶜ Test := by
+    intro z z' he
+    simp only [Test, mem_iInter]
+    apply forall_congr'
+    intro i
+    apply hpassLocal (ix i).1
+    intro κ p hp
+    apply yMain_environments_congr
+    intro g
+    apply he
+    apply not_not_intro
+    simp only [cut, hrs'] at hp
+    simp only [o₀, hrs']
+    exact yMain_aligned_row_annulus hL s d o a (ix i).1 g hp
+  -- A countable union over the shared walk witnesses gives a measurable success event.
+  exact @ymain_compose_channel_changes F inferInstance P μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ C₁
+    kb hbnd D₀bar Dbar hDcD Hbar kw hwidth ka happ ξ δ₁ ks hsep bbar ξ' hbar j₀ j η hhsmall C kc
+    kf hframe k t ht r hr hkw' hka' hkb' hks' hkf' hk₂ hkpos hL s hs hrs hrs' hW hQ gain hgainLow
     hgainHigh x hx pr hpr hm hm' hgrp hheight hspacing hprice hzero o ho ō hō N boxes T hN hbox
-    hread Pass PassFresh hsuccess hside henvEq hsub lifted hliftFixed hliftAct hTestM hTestProb
-    hTestLocal U E hUdec hEM hEact hEprob hU'read
+    hread Pass PassFresh hsuccess henv hside henvEq hNpos hsupports hsub lifted hliftDec hliftRead
+    hliftFixed hliftAct hTestM hTestProb hTestLocal
 
 private theorem ymain_assemble_row_tests :
     ∀ (F : Measure ℝ≥0) [_probabilityF : IsProbabilityMeasure F] (P : Measure (Config 1))
@@ -1104,247 +1736,75 @@ private theorem ymain_assemble_row_tests :
         (ENNReal.ofReal C ^ 8))
       (E : Set (PairSample × Fresh)),
       IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b ((2 : ℝ)⁻¹ ^ j)
-        η pstar (ENNReal.ofReal C ^ 8) (∑ i : Fin 4, gain i) r o ō Test T E := by
-  intro F probabilityF P probabilityP hP μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ C₁ kb hbnd D₀bar
-    D₀ Dbar B Dc D hDcD hDc Hbar Hs kw hwidth ka happ ξ δ₁ ks hsep δ bbar b ξ' hbar j₀ j η hη h
-    hhsmall εv ηc C kc kf hframe Cn pstar k t ht r hr hkw' hka' hkb' hks' hkf' hk₂ hkpos L d hL s
-    hs hrs hrs' hW hQ gain hgainLow hgainHigh x hx pr hpr hm hm' hgrp hheight hspacing hprice
-    hzero o ho ō hō ref problem site a o₀ swap hole region cut layers base band channel N boxes T
-    hN hbox hdec hread Pass PassFresh hpassM hpassProb hpassLocal hsuccess
-  let _ : IsProbabilityMeasure (pairLaw F) := by
-    unfold pairLaw
-    infer_instance
-  -- Each row uses the same gain and list for both samples, with separate fresh choices.
-  let I := Fin 4 × Bool
-  let ix : Fin 8 ≃ I :=
-    (finCongr (show 8 = Fintype.card I by simp [I, Fintype.card_prod])).trans (Fintype.equivFin
-    I).symm
-  let env (i : Fin 4) (g : Bool) := yMainEnvironments swap a (yMainInner i) g
-  have henv (i : Fin 4) (g : Bool) (κ : Fin 2) :
-      MeasurePreserving (fun z => env i g z κ) (pairLaw F) P :=
-    yMain_environments_marginal F P hP swap a (yMainInner i) g κ
-  have henvM (i : Fin 4) (g : Bool) : Measurable (env i g) :=
-    Measurable.of_eval fun κ => (henv i g κ).measurable
-  have hside (i : Fin 4) {p : Edge 1} (hp : p ∈ channel i) :
-      (WeightKind.primary, p) ∈ swap ↔ yMainInner i = true := by
-    have hW' : 1 ≤ scaleW μ (2 * s * L) t := hrs' ▸ hW
-    simp only [channel, swap, cut, layers, base, o₀, hrs'] at hp ⊢
-    exact yMain_channel_mem_swap hL s d o μ t Dc D i hW' hDcD hp
-  have henvEq (i : Fin 4) (g : Bool) (z : PairSample) (κ κ' : Fin 2)
-      (p : Edge 1) (hp : p ∈ channel i) : env i g z κ p = env i g z κ' p :=
-    (yMain_environments_agree a (yMainInner i) g z κ (hside i hp)).trans
-      (yMain_environments_agree a (yMainInner i) g z κ' (hside i hp)).symm
-  let pass (i : Fin 4) (g : Bool) := env i g ⁻¹' Pass i
-  have hpass (i : Fin 4) (g : Bool) : (pairLaw F) (pass i g)ᶜ ≤ ENNReal.ofReal ηc := by
-    let Pm := (pairLaw F).map (env i g)
-    have hPm : IsProbabilityMeasure Pm := by
-      dsimp only [Pm]
-      infer_instance
-    have hmarg (κ : Fin 2) : Pm.map (fun ω => ω κ) = P := by
-      dsimp only [Pm]
-      rw [Measure.map_map (measurable_pi_apply κ) (henvM i g)]
-      exact (henv i g κ).map_eq
-    rw [show (pass i g)ᶜ = env i g ⁻¹' (Pass i)ᶜ from rfl,
-      ← Measure.map_apply (henvM i g) (hpassM i).compl]
-    exact hpassProb i Pm hPm hmarg
-  have hNpos (i : Fin 4) : NeZero (N i) := by
-    have hlt : ENNReal.ofReal ηc < 1 :=
-      (ENNReal.ofReal_le_ofReal (min_le_right _ _)).trans_lt (by norm_num)
-    have hp : (pairLaw F) (pass i false) ≠ 0 := by
-      intro hz
-      have hm := measure_add_measure_compl (μ := pairLaw F) (henvM i false (hpassM i))
-      rw [hz, zero_add, measure_univ] at hm
-      exact (not_lt_of_ge (hm ▸ hpass i false)) hlt
-    obtain ⟨z, hz⟩ := nonempty_of_measure_ne_zero hp
-    obtain ⟨hf, hentry⟩ := hsuccess i (env i false z) hz (henvEq i false z)
-    obtain ⟨v, hv⟩ := nonempty_of_measure_ne_zero
-      (ne_of_gt ((by norm_num : (0 : ℝ≥0∞) < 1 / 2).trans_le hf))
-    have hdata : IsChannelData Dc δ (rowLength i) (fun (_ : Fin 1) (_ : ℝ) => 0) (fun _ => 0) := by
-      have hd : 0 ≤ Dc := (by norm_num : (0 : ℝ) ≤ 2).trans hDc
-      refine ⟨by decide, by decide, fun _ _ _ => by simpa only [abs_zero] using hd,
-        fun _ => LipschitzWith.const 0 |>.weaken zero_le |>.lipschitzOnWith, ?_,
-        fun _ => by simpa only [abs_zero] using hd⟩
-      intro l l' hll
-      exact (not_lt_of_ge (le_of_eq (Subsingleton.elim l' l)) hll).elim
-    obtain ⟨entry, _⟩ := hentry v hv 1 _ _ hdata
-    exact ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt entry.isLt)⟩
-  let _ : ∀ i : Fin 8, NeZero (N (ix i).1) := fun i => hNpos (ix i).1
-  let embed (g : Bool) (p : Edge 1) := yMainAligned a g (WeightKind.primary, p)
-  let support (i : Fin 4) (g : Bool) := embed g '' channel i
-  have hsupports : Pairwise fun i j : Fin 8 => Disjoint
-      (support (ix i).1 (ix i).2) (support (ix j).1 (ix j).2) := by
-    have hd := yMain_channel_supports_disjoint hL s d o a μ t Dc
-    intro i j hij
-    change Disjoint (embed (ix i).2 '' channel (ix i).1) (embed (ix j).2 '' channel (ix j).1)
-    simp only [channel, cut, layers, base, hrs']
-    exact hd (fun h => hij (ix.injective h))
-  have hsub : (⋃ i : Fin 8, support (ix i).1 (ix i).2) ⊆ region := by
-    intro c hc
-    obtain ⟨i, p, hp, rfl⟩ := mem_iUnion.mp hc
-    have hW' : 1 ≤ scaleW μ (2 * s * L) t := hrs' ▸ hW
-    simp only [channel, cut, layers, base, hrs'] at hp
-    simp only [embed, region, o₀, hrs']
-    exact yMain_aligned_channel_change hL s d o a μ t Dc D (ix i).1 (ix i).2 hW' hDcD hp
-  have hembed (g : Bool) (p : Edge 1) :
-      (g, (WeightKind.primary, edgeShift (if g then a else 0) p)) = embed g p := by
-    cases g
-    · congr 2
-      apply Subtype.ext
-      change Sym2.map (· + (0 : Vertex 1)) p.1 = p.1
-      simp only [add_zero, Sym2.map_id', id_eq]
-    · rfl
-  have hlift (i : Fin 4) (g : Bool) (entry : Fin (N i)) :
-      ∃ V : LocalChange (fun c : Bool × RCoord => coordLaw F c.2.1)
-          (support i g) (ENNReal.ofReal C),
-        V.IsDecreasing ∧ V.ReadsOutside (support i g)ᶜ ∧
-        (∀ q c, c ∉ embed g '' edgesWithin L (boxes i entry) → V.toFun q c = q.1 c) ∧
-        ∀ (q : PairSample × Fresh) (p : Edge 1),
-          V.toFun q (embed g p) = (T i entry).toFun (fun y => q.1 (embed g y), q.2) p := by
-    have he : (fun p : Edge 1 => (g, (WeightKind.primary, edgeShift (if g then a else 0) p))) =
-        embed g := funext (hembed g)
-    unfold support
-    rw [← he]
-    exact yMain_lift_row_change F g (if g then a else 0) (hbox i entry) (T i entry)
-      (hdec i entry) (hread i entry)
-  choose lifted hliftDec hliftRead hliftFixed hliftAct using hlift
-  let Test := ⋂ i : Fin 8, pass (ix i).1 (ix i).2
-  have hTestM : MeasurableSet Test :=
-    MeasurableSet.iInter fun i => henvM (ix i).1 (ix i).2 (hpassM (ix i).1)
-  have hTestProb : ENNReal.ofReal (1 - η) ≤ pairLaw F Test := by
-    rw [ENNReal.ofReal_sub 1 hη.le, ENNReal.ofReal_one]
-    apply yMain_test_inter_measure (pairLaw F) 8 _ (fun i => henvM _ _ (hpassM (ix i).1))
-    have hle (i : Fin 8) := (hpass (ix i).1 (ix i).2).trans
-      (ENNReal.ofReal_le_ofReal (min_le_left (η / 8) (1 / 2)))
-    calc
-      _ ≤ ∑ _ : Fin 8, ENNReal.ofReal (η / 8) := Finset.sum_le_sum fun i _ => hle i
-      _ = ENNReal.ofReal η := by
-        rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin,
-          ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity)]
-        congr 1
-        ring
-  have hTestLocal : IsDeterminedOutside
-      (pairRegion {c | (1 : ℝ) / 2 * r ≤ |(edgeMidpoint c.2).1 - ((o₀.1 : ℤ) : ℝ)| ∧
-        |(edgeMidpoint c.2).1 - ((o₀.1 : ℤ) : ℝ)| ≤ 2 * r} a)ᶜ Test := by
-    intro z z' he
-    simp only [Test, mem_iInter]
-    apply forall_congr'
-    intro i
-    apply hpassLocal (ix i).1
-    intro κ p hp
-    apply yMain_environments_congr
-    intro g
-    apply he
-    apply not_not_intro
-    simp only [cut, hrs'] at hp
-    simp only [o₀, hrs']
-    exact yMain_aligned_row_annulus hL s d o a (ix i).1 g hp
-  -- A countable union over the shared walk witnesses gives a measurable success event.
-  exact @ymain_compose_channel_changes F inferInstance P μ c₁ uStar ε Cε lam h₀ B₀ Cpl Bpl Z D₁ C₁
-    kb hbnd D₀bar Dbar hDcD Hbar kw hwidth ka happ ξ δ₁ ks hsep bbar ξ' hbar j₀ j η hhsmall C kc
-    kf hframe k t ht r hr hkw' hka' hkb' hks' hkf' hk₂ hkpos hL s hs hrs hrs' hW hQ gain hgainLow
-    hgainHigh x hx pr hpr hm hm' hgrp hheight hspacing hprice hzero o ho ō hō N boxes T hN hbox
-    hread Pass PassFresh hsuccess henv hside henvEq hNpos hsupports hsub lifted hliftDec hliftRead
-    hliftFixed hliftAct hTestM hTestProb hTestLocal
+        η pstar (ENNReal.ofReal C ^ 8) (∑ i : Fin 4, gain i) r o ō Test T E :=
+  ymain_assemble_row_tests_core
 
 /-- The matching change of y:main, conditional on the channel construction and the deterministic
 splice. The gains are fixed before the problem data and both sites. -/
-theorem matchChange_exists_of_useful_of_inputs
-    (h_channel_main : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
-    (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000)
-    (m : ℕ) (D δ₀ H ε η₀ : ℝ) (_hD : 2 ≤ D) (_hδ₀ : 0 < δ₀) (_hδ₀' : δ₀ < 1) (_hH : D + 1 ≤ H)
-    (_hε : 0 < ε) (_hε' : ε < δ₀ / 20) (_hη₀ : 0 < η₀),
-    ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
-      ∀ r ∈ markRadii h₀ k, ∀ α : ℝ, (α = 1 ∨ α = 1 / 2) →
-      ∀ ℓ : ℕ, ((ℓ : ℝ) * (k ^ 19 : ℕ) = α * r) →
-      ∃ S : ℝ, 10 * H ≤ S ∧ S ≤ C ∧
-      ∀ (i₀ y₀ : ℤ), ∃ (N : ℕ) (V : Fin N → Set (Vertex 1))
-        (T : ∀ j : Fin N, LocalChange (fun _ : Edge 1 => F) (edgesWithin (k ^ 19) (V j))
-          (ENNReal.ofReal C)),
-        (N : ℝ) ≤ C ∧
-        (∀ j, edgesWithin (k ^ 19) (V j) ⊆ channelRegion μ t r (k ^ 19) i₀ ℓ y₀ D) ∧
-        (∀ j, (T j).IsDecreasing) ∧
-        (∀ j, (T j).ReadsOutside (edgesWithin (k ^ 19) (V j))ᶜ) ∧
-      ∃ (Pass : Set (Fin m → Config 1)) (E : Set ((Fin m → Config 1) × Fresh)),
-        MeasurableSet Pass ∧ MeasurableSet E ∧
-        (∀ Pm : Measure (Fin m → Config 1), IsProbabilityMeasure Pm →
-          (∀ κ, Pm.map (fun ω => ω κ) = P) → Pm Passᶜ ≤ ENNReal.ofReal η₀) ∧
-        (∀ ω ω' : Fin m → Config 1,
-          (∀ κ, ∀ e ∈ layerBand (k ^ 19) i₀ (i₀ + ℓ), ω κ e = ω' κ e) →
-          (ω ∈ Pass ↔ ω' ∈ Pass)) ∧
-        (∀ ω ω' : Fin m → Config 1, ∀ u : Fresh,
-          (∀ κ, ∀ e ∈ layerBand (k ^ 19) i₀ (i₀ + ℓ), ω κ e = ω' κ e) →
-          ((ω, u) ∈ E ↔ (ω', u) ∈ E)) ∧
-        ∀ ω ∈ Pass, (∀ κ κ', ∀ e ∈ channelRegion μ t r (k ^ 19) i₀ ℓ y₀ D, ω κ e = ω κ' e) →
-          1 / 2 ≤ freshLaw {u | (ω, u) ∈ E} ∧
-          ∀ u, (ω, u) ∈ E → ∀ (c : ℕ) (f : Fin c → ℝ → ℝ) (b : Fin c → ℝ),
-            IsChannelData D δ₀ α f b → ∃ j : Fin N, ∀ κ,
-              ChannelPrescribes μ t r α S H ε (k ^ 19) i₀ ℓ y₀ f b (V j)
-                ((T j).toFun (ω κ, u)))
-    (h_matchConclusionAt_of_frame : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
-    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
-    ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ B₀ : ℝ, 0 < B₀ → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl →
-    ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ →
- ∃ D₀bar : ℝ, ∀ D₀ : ℝ, D₀bar ≤ D₀ → D₁ ≤ D₀ → ∃ Dbar : ℝ,
-    ∀ D : ℝ, Dbar ≤ D → D₀ + 2 ≤ D → ∃ Hbar : ℝ, ∀ Hs : ℝ, Hbar ≤ Hs →
-    ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ bbar : ℝ, 0 < bbar ∧ ∀ b : ℝ, 0 < b → b ≤ bbar → b < 1 / 4 →
-    ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ hbar : ℝ, 0 < hbar ∧ ∀ h εv : ℝ, 0 < h → h ≤ hbar →
-    h < 1 / 16 → (∃ j : ℕ, h = (2 : ℝ)⁻¹ ^ j) → 0 < εv → εv ≤ hbar → ∀ Smax : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ,
-    k₀ ≤ k →
-    ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x →
-      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
-      (∀ J, (pr.grp J).Nonempty) →
-      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
-      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
-        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
-      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
-    ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
-    ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
-    ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1))
-      (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m)
-      (z z' ζ : PairSample) (e f : Bool),
-      (∀ i, 10 * Hs ≤ S i ∧ S i ≤ Smax) →
-      MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
-      ζ
-        e f →
-      MatchConclusionAt μ t k h₀ B₀ pr D h b (∑ i, S i) r o ō z
-        (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
-          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ) e f)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
-    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
-    ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ B₀ : ℝ, 0 < B₀ → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl →
-    ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ → ∃ D₀ D : ℝ, D₁ ≤ D₀ ∧ D₀ + 2 ≤ D ∧ 2 * D₁ + 2 < D ∧
-    ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ b : ℝ, 0 < b ∧ b < 1 / 4 ∧
-    ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ j₀ : ℕ, 4 ≤ j₀ ∧ ∀ j : ℕ, j₀ ≤ j →
-    ∀ η : ℝ, 0 < η → ∃ (pstar : ℝ) (CT : ℝ≥0∞) (k₀ : ℕ), 0 < pstar ∧ CT ≠ ⊤ ∧
-    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∃ Sstar : ℝ,
-    ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x →
-      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
-      (∀ J, (pr.grp J).Nonempty) →
-      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
-      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
-        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
-      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
-    ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
-    ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
-      ∃ (Test : Set PairSample)
-        (T : LocalChange (fun c : Bool × RCoord => coordLaw F c.2.1)
-          (pairRegion (changeRegion t r (scaleW μ r t) D (siteVertex (k ^ 19) (respShift μ k t) o))
-            (siteShift (k ^ 19) (respShift μ k t) o ō)) CT)
-        (E : Set (PairSample × Fresh)),
-        IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b
-          ((2 : ℝ)⁻¹ ^ j) η pstar CT Sstar r o ō Test T E := by
+theorem matchChange_exists_of_useful_of_inputs (h_channel_main : ∀ (F : Measure ℝ≥0)
+ [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+ (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (h₀ : ℝ) (_hh₀ : 0 < h₀)
+ (_hh₀' : h₀ < 1 / 10000) (m : ℕ) (D δ₀ H ε η₀ : ℝ) (_hD : 2 ≤ D) (_hδ₀ : 0 < δ₀) (_hδ₀' : δ₀ < 1)
+ (_hH : D + 1 ≤ H) (_hε : 0 < ε) (_hε' : ε < δ₀ / 20) (_hη₀ : 0 < η₀), ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
+ ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ α : ℝ, (α = 1 ∨ α = 1 / 2) → ∀ ℓ :
+ ℕ, ((ℓ : ℝ) * (k ^ 19 : ℕ) = α * r) → ∃ S : ℝ, 10 * H ≤ S ∧ S ≤ C ∧ ∀ (i₀ y₀ : ℤ), ∃ (N : ℕ)
+ (V : Fin N → Set (Vertex 1)) (T : ∀ j : Fin N, LocalChange (fun _ : Edge 1 => F)
+ (edgesWithin (k ^ 19) (V j)) (ENNReal.ofReal C)), (N : ℝ) ≤ C ∧
+ (∀ j, edgesWithin (k ^ 19) (V j) ⊆ channelRegion μ t r (k ^ 19) i₀ ℓ y₀ D) ∧
+ (∀ j, (T j).IsDecreasing) ∧ (∀ j, (T j).ReadsOutside (edgesWithin (k ^ 19) (V j))ᶜ) ∧ ∃
+ (Pass : Set (Fin m → Config 1)) (E : Set ((Fin m → Config 1) × Fresh)), MeasurableSet Pass ∧
+ MeasurableSet E ∧ (∀ Pm : Measure (Fin m → Config 1), IsProbabilityMeasure Pm →
+ (∀ κ, Pm.map (fun ω => ω κ) = P) → Pm Passᶜ ≤ ENNReal.ofReal η₀) ∧ (∀ ω ω' : Fin m → Config 1,
+ (∀ κ, ∀ e ∈ layerBand (k ^ 19) i₀ (i₀ + ℓ), ω κ e = ω' κ e) → (ω ∈ Pass ↔ ω' ∈ Pass)) ∧ (∀ ω ω' :
+ Fin m → Config 1, ∀ u : Fresh, (∀ κ, ∀ e ∈ layerBand (k ^ 19) i₀ (i₀ + ℓ), ω κ e = ω' κ e) →
+ ((ω, u) ∈ E ↔ (ω', u) ∈ E)) ∧ ∀ ω ∈ Pass,
+ (∀ κ κ', ∀ e ∈ channelRegion μ t r (k ^ 19) i₀ ℓ y₀ D, ω κ e = ω κ' e) → 1 / 2 ≤ freshLaw
+ {u | (ω, u) ∈ E} ∧ ∀ u, (ω, u) ∈ E → ∀ (c : ℕ) (f : Fin c → ℝ → ℝ) (b : Fin c → ℝ), IsChannelData
+ D δ₀ α f b → ∃ j : Fin N, ∀ κ, ChannelPrescribes μ t r α S H ε (k ^ 19) i₀ ℓ y₀ f b (V j)
+ ((T j).toFun (ω κ, u))) (h_matchConclusionAt_of_frame : ∀ (F : Measure ℝ≥0)
+ [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+ (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ), ∀ c₁ uStar : ℝ, 0 < c₁ → 0 <
+ uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ :
+ ℝ, 0 < lam₀ ∧ ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ → ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ B₀ : ℝ, 0 <
+ B₀ → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl → ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ → ∃ D₀bar : ℝ, ∀ D₀ :
+ ℝ, D₀bar ≤ D₀ → D₁ ≤ D₀ → ∃ Dbar : ℝ, ∀ D : ℝ, Dbar ≤ D → D₀ + 2 ≤ D → ∃ Hbar : ℝ, ∀ Hs : ℝ, Hbar
+ ≤ Hs → ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ bbar : ℝ, 0 < bbar ∧ ∀ b : ℝ, 0 < b → b ≤ bbar → b < 1 / 4 → ∀
+ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ hbar : ℝ, 0 < hbar ∧ ∀ h εv : ℝ, 0 < h → h ≤ hbar → h < 1 / 16 →
+ (∃ j : ℕ, h = (2 : ℝ)⁻¹ ^ j) → 0 < εv → εv ≤ hbar → ∀ Smax : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t :
+ ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem, pr.q = respTilt μ k t
+ x → respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+ (∀ J, (pr.grp J).Nonempty) →
+ (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) → (∀
+ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B, ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤
+ (y' : ℝ) - y) → (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0)
+ → ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19)
+ (respShift μ k t) (respLayers (h₀ / 100) k), ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1))
+ (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m)
+ (z z' ζ : PairSample) (e f : Bool), (∀ i, 10 * Hs ≤ S i ∧ S i ≤ Smax) → MatchFrame μ t k h₀ pr c₁
+ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z' ζ e f → MatchConclusionAt μ t
+ k h₀ B₀ pr D h b (∑ i, S i) r o ō z (completion
+ (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
+ (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ) e f) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+ (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+ (μ : PtNorm 1) (hμ : IsTimeConstant P μ) : ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃
+ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧ ∀ lam : ℝ, 0
+ < lam → lam ≤ lam₀ → ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ B₀ : ℝ, 0 < B₀ → ∀ Cpl Bpl : ℝ, 0 <
+ Cpl → 0 < Bpl → ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ → ∃ D₀ D : ℝ, D₁ ≤ D₀ ∧ D₀ + 2 ≤ D ∧ 2 * D₁ + 2
+ < D ∧ ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ b : ℝ, 0 < b ∧ b < 1 / 4 ∧ ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ j₀ : ℕ,
+ 4 ≤ j₀ ∧ ∀ j : ℕ, j₀ ≤ j → ∀ η : ℝ, 0 < η → ∃ (pstar : ℝ) (CT : ℝ≥0∞) (k₀ : ℕ), 0 < pstar ∧ CT ≠
+ ⊤ ∧ ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∃ Sstar : ℝ, ∀ x : ℝ, |x| ≤ 1 → ∀
+ pr : LayerProblem, pr.q = respTilt μ k t x → respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 *
+ respLayers (h₀ / 100) k → (∀ J, (pr.grp J).Nonempty) →
+ (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) → (∀
+ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B, ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤
+ (y' : ℝ) - y) → (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0)
+ → ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19)
+ (respShift μ k t) (respLayers (h₀ / 100) k), ∃ (Test : Set PairSample) (T : LocalChange
+ (fun c : Bool × RCoord => coordLaw F c.2.1) (pairRegion
+ (changeRegion t r (scaleW μ r t) D (siteVertex (k ^ 19) (respShift μ k t) o))
+ (siteShift (k ^ 19) (respShift μ k t) o ō)) CT) (E : Set (PairSample × Fresh)), IsMatchChange F μ
+ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b ((2 : ℝ)⁻¹ ^ j) η pstar CT Sstar r o ō
+ Test T E := by
   classical
   intro c₁ uStar hc₁ huStar huStar'
   obtain ⟨εb, hεb, hbnd⟩ := witness_bounds_of_useful F hU P hP μ hμ c₁ uStar hc₁ huStar huStar'
@@ -1374,13 +1834,10 @@ theorem matchChange_exists_of_useful_of_inputs
   let B := max 1 C₁
   let Dc := 4 * B + 1
   let D := max Dbar (max (Dc + 7) (max (2 * D₁ + 3) (D₀ + 2)))
-  have hD₁' : 2 * D₁ + 2 < D :=
-    (by linarith : 2 * D₁ + 2 < 2 * D₁ + 3).trans_le
+  have hD₁' : 2 * D₁ + 2 < D := (by linarith : 2 * D₁ + 2 < 2 * D₁ + 3).trans_le
       ((le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
-  have hD₀' : D₀ + 2 ≤ D :=
-    (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
-  have hDcD : Dc + 3 ≤ D :=
-    (by linarith : Dc + 3 ≤ Dc + 7).trans
+  have hD₀' : D₀ + 2 ≤ D := (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
+  have hDcD : Dc + 3 ≤ D := (by linarith : Dc + 3 ≤ Dc + 7).trans
       ((le_max_left _ _).trans (le_max_right _ _))
   have hDc : 2 ≤ Dc := by dsimp [Dc]; linarith only [le_max_left 1 C₁]
   obtain ⟨Hbar, hframe⟩ := hframe D (le_max_left _ _) hD₀'
@@ -1415,8 +1872,7 @@ theorem matchChange_exists_of_useful_of_inputs
   obtain ⟨C, hC, kc, hchannel⟩ :=
     h_channel_main F hU P hP μ hμ h₀ hh₀ hh₀' 2 Dc δ Hs εv ηc hDc hδ hδ'
       (le_max_right _ _) hεv hεvsmall hηc
-  obtain ⟨kf, hframe⟩ :=
-    hframe h εv hh hh' hhsmall ⟨j, rfl⟩ hεv (min_le_left _ _) C
+  obtain ⟨kf, hframe⟩ := hframe h εv hh hh' hhsmall ⟨j, rfl⟩ hεv (min_le_left _ _) C
   let k₀ := max kw (max ka (max kb (max ks (max kc kf))))
   let Cn := max 1 C
   let pstar := ((1 / 2 : ℝ) / Cn) ^ 8

@@ -6,9 +6,9 @@ the *dependency cone* (everything it transitively uses) and the *dependent
 cone* (everything that transitively uses it). Both exclude the node itself.
 
 Cones are accumulated over the SCC condensation as Python integer bitsets:
-components come out of Tarjan dependencies-first, so one forward pass unions
-each component's members with the cones of the components it depends on,
-and one backward pass does the same for dependents. Cycles (mutual
+components come out of Tarjan dependencies-first, so one forward pass adds each
+component's cone to those of the components that depend on it, and one backward
+pass does the same for its dependencies. Cycles (mutual
 recursion) therefore count every other member of the cycle in both cones.
 
 Only the sizes are kept. A whole cone per component takes a number of bits
@@ -55,33 +55,36 @@ def _neighbor_components(
 
 def _component_cone_sizes(
     components: list[list[int]],
-    component_of: list[int],
-    neighbors: list[list[int]],
+    users: list[list[int]],
     order: range,
-    pass_bits: int,
+    window: int,
 ) -> list[int]:
-    """Count each component's members and all they reach through ``neighbors``.
+    """Count each component's members and all the nodes that it reaches.
 
-    ``order`` must list every component after all components reachable from
-    it through ``neighbors``.
+    ``users`` lists the components that reach a component in one step, and
+    ``order`` has every component before its users. A cone is handed to the users
+    and dropped, and in most windows most cones are empty and cost nothing.
     """
     sizes = [0] * len(components)
-    if not components:
-        return sizes
-    touched = _neighbor_components(components, component_of, neighbors)
-    window = max(1, pass_bits // len(components))
-    for start in range(0, len(component_of), window):
-        stop = start + window
+    node_count = sum(len(members) for members in components)
+    rank_of = [0] * node_count
+    for rank, component_index in enumerate(order):
+        for node in components[component_index]:
+            rank_of[node] = rank
+    for start in range(0, node_count, window):
+        nodes = range(start, min(start + window, node_count))
         cones = [0] * len(components)
-        for component_index in order:
-            bits = 0
-            for node in components[component_index]:
-                if start <= node < stop:
-                    bits |= 1 << (node - start)
-            for neighbor_component in touched[component_index]:
-                bits |= cones[neighbor_component]
-            cones[component_index] = bits
-            sizes[component_index] += bits.bit_count()
+        for node in nodes:
+            cones[order[rank_of[node]]] |= 1 << (node - start)
+        # No component before the window's first one reaches the window.
+        for rank in range(min(rank_of[start : nodes.stop]), len(order)):
+            component_index = order[rank]
+            bits = cones[component_index]
+            if bits:
+                sizes[component_index] += bits.bit_count()
+                for user in users[component_index]:
+                    cones[user] |= bits
+                cones[component_index] = 0
     return sizes
 
 
@@ -106,16 +109,15 @@ def compute_cone_metrics(
             component_of[node] = component_index
     forward = range(len(components))
     backward = range(len(components) - 1, -1, -1)
+    window = max(1, pass_bits // max(1, len(components)))
+    used_by = _neighbor_components(components, component_of, dependents)
+    uses = _neighbor_components(components, component_of, dependencies)
+    dependency_sizes = _component_cone_sizes(components, used_by, forward, window)
+    dependent_sizes = _component_cone_sizes(components, uses, backward, window)
     # A component's count includes its own members, hence the node itself.
-    dependency_sizes = _component_cone_sizes(
-        components, component_of, dependencies, forward, pass_bits
-    )
     dependency_cone_sizes = [
         dependency_sizes[component_of[node]] - 1 for node in range(node_count)
     ]
-    dependent_sizes = _component_cone_sizes(
-        components, component_of, dependents, backward, pass_bits
-    )
     return ConeMetrics(
         dependent_counts=[len(nodes) for nodes in dependents],
         dependency_cone_sizes=dependency_cone_sizes,

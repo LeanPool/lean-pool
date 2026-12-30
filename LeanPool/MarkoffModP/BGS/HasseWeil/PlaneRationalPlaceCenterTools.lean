@@ -61,7 +61,7 @@ theorem mem_valuationSubring_of_aeval_eq_zero_of_leadingCoeff_isUnit
     rw [Units.smul_def, map_smul, hGRoot, smul_zero]
   have hintegral : IsIntegral V x := ⟨H, hHMonic, hHRoot⟩
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hintegral
-  exact hy ▸ y.2
+  exact hy ▸ y.property
 
 /-- A polynomial relation between integral coordinates descends to their residue classes. -/
 theorem eval_pair_eq_zero_of_residue_coordinates
@@ -113,9 +113,9 @@ theorem exists_centered_coordinate_hom_of_residue
     (hι : ∀ j, ι (planeCurveCoordinate f j) = algebraMap V E (![xv, yv] j))
     (hroot : MvPolynomial.eval₂ (algebraMap K E) ![(xv : E), (yv : E)] f = 0)
     (z : AffinePlaneCurvePoint f)
-    (hfirst : algebraMap K (IsLocalRing.maximalIdeal V).ResidueField z.1.1 =
+    (hfirst : algebraMap K (IsLocalRing.maximalIdeal V).ResidueField z.val.1 =
       algebraMap V (IsLocalRing.maximalIdeal V).ResidueField xv)
-    (hsecond : algebraMap K (IsLocalRing.maximalIdeal V).ResidueField z.1.2 =
+    (hsecond : algebraMap K (IsLocalRing.maximalIdeal V).ResidueField z.val.2 =
       algebraMap V (IsLocalRing.maximalIdeal V).ResidueField yv) :
     ∃ φ : PlaneCurveCoordinateRing f →+* V,
       (∀ r, ((φ r : V) : E) = ι r) ∧
@@ -215,8 +215,8 @@ theorem valuationSubring_eq_dominating_of_residue_center
     Localization.subalgebra.isLocalization_ofField E
       m.asIdeal.primeCompl m.asIdeal.primeCompl_le_nonZeroDivisors
   let eW : Wsub ≃+* W :=
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
+    { toFun := fun x => ⟨x.val, x.property⟩
+      invFun := fun x => ⟨x.val, x.property⟩
       left_inv := fun x => Subtype.ext rfl
       right_inv := fun x => Subtype.ext rfl
       map_add' := fun _ _ => rfl

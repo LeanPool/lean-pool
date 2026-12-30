@@ -51,12 +51,12 @@ theorem Infra86Ready.small_cover_doubled
   let t := inY ⁻¹' Set.range xs
   have hs : #s ≤ ν := by
     have h : #s ≤ #(Set.range xs) :=
-      mk_le_of_injective (f := fun x : s => (⟨inX x.1, x.2⟩ : Set.range xs))
+      mk_le_of_injective (f := fun x : s => (⟨inX x.val, x.property⟩ : Set.range xs))
         (fun a b hab => Subtype.ext (hinX (congrArg Subtype.val hab)))
     exact h.trans (mk_range_le.trans hι)
   have ht : #t ≤ ν := by
     have h : #t ≤ #(Set.range xs) :=
-      mk_le_of_injective (f := fun x : t => (⟨inY x.1, x.2⟩ : Set.range xs))
+      mk_le_of_injective (f := fun x : t => (⟨inY x.val, x.property⟩ : Set.range xs))
         (fun a b hab => Subtype.ext (hinY (congrArg Subtype.val hab)))
     exact h.trans (mk_range_le.trans hι)
   obtain ⟨N, m, hlevel, hs', ht'⟩ := ready.small_cover hν M hνT hMT hνM s t hs ht

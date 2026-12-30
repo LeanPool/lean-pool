@@ -14,6 +14,8 @@ public import LeanPool.AtiyahSinger.Geometry.SmoothBundlePullback
 public import LeanPool.AtiyahSinger.Topology.BundleIsoHomotopy
 public import LeanPool.AtiyahSinger.Topology.ModelBundleTopology
 
+import LeanPool.AtiyahSinger.Geometry.EquivariantBundleMapApproximation
+
 /-!
 # Equivariant relative smoothing of actual bundle isomorphisms
 
@@ -127,24 +129,12 @@ theorem Iso.exists_equivariant_smooth_homotopy_relative
   obtain ⟨h⟩ := nonempty_smoothHermitianMetric (n := n) (r := r) E
   obtain ⟨k⟩ := nonempty_smoothHermitianMetric (n := n) (r := q) F
   -- The original smooth Gram matrices give continuity without replacing any fiber norm.
-  have hHquad := continuous_pairing_self_real h
-  have hKquad := continuous_pairing_self_real k
-  let H (x : M) : Seminorm ℂ (E x) := by
-    let : InnerProductSpace.Core ℂ (E x) := h.toCore x
-    exact @normSeminorm ℂ (E x) _
-      InnerProductSpace.Core.toNormedAddCommGroup.toSeminormedAddCommGroup
-      InnerProductSpace.Core.toNormedSpace
-  let K (x : M) : Seminorm ℂ (F x) := by
-    let : InnerProductSpace.Core ℂ (F x) := k.toCore x
-    exact @normSeminorm ℂ (F x) _
-      InnerProductSpace.Core.toNormedAddCommGroup.toSeminormedAddCommGroup
-      InnerProductSpace.Core.toNormedSpace
+  let H := smoothMetricSeminorm h
+  let K := smoothMetricSeminorm k
   have hH (x : M) (v : E x) : H x v = Real.sqrt (h.pairing x v v).re := rfl
   have hK (x : M) (v : F x) : K x v = Real.sqrt (k.pairing x v v).re := rfl
-  have hHc : Continuous (fun z : TotalSpace Unit E ↦ H z.proj z.snd) :=
-    hHquad.sqrt
-  have hKc : Continuous (fun z : TotalSpace Unit F ↦ K z.proj z.snd) :=
-    hKquad.sqrt
+  have hHc := (continuous_pairing_self_real h).sqrt
+  have hKc := (continuous_pairing_self_real k).sqrt
   obtain ⟨d, hd, hdc, hmargin⟩ := exists_continuous_isomorphism_margin (n := n) a H K hHc hKc
     (fun x v hv ↦ by rw [hH, Real.sqrt_pos]; exact h.pairing_self_pos x v hv)
     (fun x v hv ↦ by rw [hK, Real.sqrt_pos]; exact k.pairing_self_pos x v hv)

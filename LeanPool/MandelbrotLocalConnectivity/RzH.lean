@@ -41,7 +41,7 @@ variable {c : ℂ} {n : ℕ → ℕ} {N : ℕ} {t t' : ℕ → ℝ} {ρ y : ℕ 
 abbrev J₁ (n : ℕ → ℕ) (N i : ℕ) := {l : ℕ // l < n N ∧ l % n N ≠ i % n N}
 
 instance (n : ℕ → ℕ) (N i : ℕ) : Finite (J₁ n N i) :=
-  Finite.of_injective (fun i => (⟨i.1, i.2.1⟩ : Fin (n N))) fun i j h =>
+  Finite.of_injective (fun i => (⟨i.val, i.property.1⟩ : Fin (n N))) fun i j h =>
     Subtype.ext (by simpa using h)
 
 section data
@@ -51,13 +51,13 @@ def ai₁ (l : J₁ n N i) : Set ℂ := Bsh c (n N) (n (N + 1)) l
 /-- The cusp of that first-level bush. -/
 def zi₁ (l : J₁ n N i) : ℂ := cu c (n (N + 1)) (y (N + 1)) l
 /-- The external angle selected at that first-level cusp. -/
-def fi₁ (l : J₁ n N i) : ℝ := 2 ^ (l.1 + (n (N + 1) - 1)) * t (N + 1)
+def fi₁ (l : J₁ n N i) : ℝ := 2 ^ (l.val + (n (N + 1) - 1)) * t (N + 1)
 /-- The bush corresponding to an excluded hole of the chosen bush. -/
-def ai₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : Set ℂ := Yp c (n N) (n (N + 1)) (n (N + 2)) i j.1
+def ai₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : Set ℂ := Yp c (n N) (n (N + 1)) (n (N + 2)) i j.val
 /-- The cusp of the next-level bush at that hole. -/
-def zi₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : ℂ := cu c (n (N + 2)) (y (N + 2)) (kap (n N) i j.1)
+def zi₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : ℂ := cu c (n (N + 2)) (y (N + 2)) (kap (n N) i j.val)
 /-- The external angle at the next-level cusp of the chosen bush. -/
-def fi₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : ℝ := 2 ^ (kap (n N) i j.1 + (n (N + 2) - 1)) * t (N + 2)
+def fi₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : ℝ := 2 ^ (kap (n N) i j.val + (n (N + 2) - 1)) * t (N + 2)
 /-- the removed sets -/
 def Sl₁ : Set ℂ := SltR c (ai₁ c n N i) (zi₁ c n N y i) (fi₁ n N t i)
 /-- The excluded bushes from the two levels with their landing rays and high-potential region. -/
@@ -80,10 +80,10 @@ lemma slti₁ (i : ℕ) : SltD c (ai₁ c n N i) (zi₁ c n N y i) (fi₁ n N t 
   obtain ⟨y', K, S⟩ := exists_nst C
   have L := S.lv (N + 1) (by omega) (by omega)
   exact
-    ⟨L.dyn, fun i => (bsh_c C' i.1).cpt, fun i => (bsh_c C' i.1).conn.isPreconnected,
-      fun i => cu_mem C' i.1, fun i =>
+    ⟨L.dyn, fun i => (bsh_c C' i.val).cpt, fun i => (bsh_c C' i.val).conn.isPreconnected,
+      fun i => cu_mem C' i.val, fun i =>
       by
-      have := L.ld_u (i.1 + (n (N + 1) - 1))
+      have := L.ld_u (i.val + (n (N + 1) - 1))
       rwa [Function.iterate_add_apply] at this⟩
 
 lemma slti₂ (i : ℕ) {q : ℕ} (k : ZMod q) :
@@ -101,7 +101,7 @@ lemma slti₂ (i : ℕ) {q : ℕ} (k : ZMod q) :
   · exact H.mem i
   · exact cu_mem C _
   · exact H.land i
-  · have := L.ld_u (kap (n N) i j.1 + (n (N + 2) - 1))
+  · have := L.ld_u (kap (n N) i j.val + (n (N + 2) - 1))
     rwa [Function.iterate_add_apply] at this
 
 omit C in
@@ -123,7 +123,7 @@ lemma wi_sub_o {q : ℕ} (k : ZMod q) : WDi c n N t y i k ⊆ ODi c n N t y i :=
 /-- the bush `i` avoids the first set -/
 lemma xi_off {z : ℂ} (hz : z ∈ Bsh c (n N) (n (N + 1)) i) : z ∉ Sl₁ c n N t y i := by
   have C' : Chain c (N + 1) n t t' ρ y := pred' C (by omega)
-  exact (slti₁ C i).off (bsh_fill C i hz) fun l h => l.2.2 ((bsh_mem C' h).1 hz)
+  exact (slti₁ C i).off (bsh_fill C i hz) fun l h => l.property.2 ((bsh_mem C' h).1 hz)
 
 lemma αi_mem : cu c (n (N + 1)) (y (N + 1)) i ∈ Bsh c (n N) (n (N + 1)) i :=
   cu_mem (pred' C (by omega) : Chain c (N + 1) n t t' ρ y) i
@@ -167,8 +167,8 @@ lemma qi_off {k : ZMod q} {z : ℂ} (hz : z ∈ Qp c (n N) (n (N + 1)) i k) :
   refine (slti₂ C i k).off (bsh_fill C i hz1) ?_
   rintro (l | j) h
   · exact xi_off C hz1 (Or.inr (mem_iUnion.2 ⟨l, Or.inl h⟩))
-  · have h2 := yp_sub (N := N + 1) C (by omega) (i := i) j.1 h
-    have h3 := qp_meet (N := N + 1) C (by omega) hq (i := i) (Ne.symm j.2) ⟨hz, h2⟩
+  · have h2 := yp_sub (N := N + 1) C (by omega) (i := i) j.val h
+    have h3 := qp_meet (N := N + 1) C (by omega) hq (i := i) (Ne.symm j.property) ⟨hz, h2⟩
     have h4 : z = cu c (n (N + 1)) (y (N + 1)) i := h3
     exact cu_off C (by omega) i (h4 ▸ yp_lit C _ h)
 
@@ -294,38 +294,38 @@ theorem shi_off (h1 : 1 ≤ i) (h2 : i ≤ n N) (j : ZMod q) {x u : ℝ}
   obtain ⟨l, h4 | h4⟩ := mem_iUnion.1 h3
   · refine hf ?_
     rcases l with l | l
-    · exact bsh_fill C l.1 h4
+    · exact bsh_fill C l.val h4
     · exact lit_fill C (yp_lit C _ h4)
   rcases l with l | l
   · -- a ray at another cusp
     have C' : Chain c (N + 1) n t t' ρ y := pred' C (by omega)
     have hl : Ld (Rb c) (fi₁ n N t i l) (zi₁ c n N y i l) := (slti₁ C i).land l
-    have e2 : zi₁ c n N y i l = (f c)^[l.1 + (n (N + 1) - 1)] (y (N + 1)) := by
+    have e2 : zi₁ c n N y i l = (f c)^[l.val + (n (N + 1) - 1)] (y (N + 1)) := by
       rw [zi₁, cu, Function.iterate_add_apply]
     rcases hd with hd | hd
     · have :=
-        L.star_strip hk.le (j := l.1 + (n (N + 1) - 1)) (θ := fi₁ n N t i l) (by rwa [← e2])
+        L.star_strip hk.le (j := l.val + (n (N + 1) - 1)) (θ := fi₁ n N t i l) (by rwa [← e2])
       rw [← e2] at this
       exact disjoint_left.1 this hd h4
     · rw [hd] at h4
-      refine ray_ray X (bsh_fill C l.1 ((slti₁ C i).mem l)) (fun e => ?_) hl hα hu' h4
+      refine ray_ray X (bsh_fill C l.val ((slti₁ C i).mem l)) (fun e => ?_) hl hα hu' h4
       exact
-        l.2.2
-          ((bsh_mem C' (cu_mem C' l.1)).1
+        l.property.2
+          ((bsh_mem C' (cu_mem C' l.val)).1
             (by change zi₁ c n N y i l ∈ _; rw [e]; exact αi_mem C))
   · -- a ray at the base point of another hole
-    obtain ⟨g2, g3, g4⟩ := zi_strip C hq h1 h2 S l.1
-    have g1 := kap_lt hq h1 h2 l.1
+    obtain ⟨g2, g3, g4⟩ := zi_strip C hq h1 h2 S l.val
+    have g1 := kap_lt hq h1 h2 l.val
     have hl : Ld (Rb c) (fi₂ n N t i l) (zi₂ c n N y i l) := H.land (Sum.inr l)
     have h5 := L.ray_strip g1.le g3 g2 hl h4
     rcases hd with hd | hd
-    · have hne : kap (n N) i l.1 - 1 ≠ k := fun h =>
-        l.2
+    · have hne : kap (n N) i l.val - 1 ≠ k := fun h =>
+        l.property
           (by
             have hκ : ∀ j' : ZMod q, 1 ≤ kap (n N) i j' := fun j' =>
               h1.trans (Nat.le_add_right _ _)
-            have h6 := hκ l.1; have h7 := hκ j
-            have h8 : kap (n N) i l.1 = kap (n N) i j := by omega
+            have h6 := hκ l.val; have h7 := hκ j
+            have h8 : kap (n N) i l.val = kap (n N) i j := by omega
             exact kap_inj (p := n N) (i := i) (h1.trans h2) (by rw [h8]))
       exact disjoint_left.1 (L.strip_disj hne g1 hk) h5 hd
     · rw [hd] at h4; exact ray_ray X g3 (eα ▸ g4 k) hl hα hu' h4

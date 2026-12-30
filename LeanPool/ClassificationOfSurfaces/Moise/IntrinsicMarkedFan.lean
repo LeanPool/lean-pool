@@ -71,10 +71,10 @@ variable {K : IntrinsicTwoComplex} (M : K.EdgeMarking)
 /-- The marked points carried by one global abstract edge. -/
 noncomputable def edgeMarks (e : K.Edge) : Finset K.realization := by
   classical
-  exact M.points.filter fun p ↦ p ∈ K.faceCarrier e.1
+  exact M.points.filter fun p ↦ p ∈ K.faceCarrier e.val
 
 theorem mem_edgeMarks_iff (e : K.Edge) (p : K.realization) :
-    p ∈ M.edgeMarks e ↔ p ∈ M.points ∧ p ∈ K.faceCarrier e.1 := by
+    p ∈ M.edgeMarks e ↔ p ∈ M.points ∧ p ∈ K.faceCarrier e.val := by
   classical
   exact Finset.mem_filter
 
@@ -97,16 +97,16 @@ dependent proof terms in the finite sorting relation. -/
 noncomputable def edgeParameterValue (_ : K.EdgeMarking)
     (e : K.Edge) (p : K.realization) : ℝ := by
   classical
-  exact if hp : p ∈ K.faceCarrier e.1 then (K.edgeParameter e p hp : ℝ) else 0
+  exact if hp : p ∈ K.faceCarrier e.val then (K.edgeParameter e p hp : ℝ) else 0
 
 theorem edgeParameterValue_eq (e : K.Edge) {p : K.realization}
-    (hp : p ∈ K.faceCarrier e.1) :
+    (hp : p ∈ K.faceCarrier e.val) :
     M.edgeParameterValue e p = (K.edgeParameter e p hp : ℝ) := by
   simp only [edgeParameterValue, dite_eq_left hp]
 
 /-- The total parameter remains injective when restricted to its intended edge carrier. -/
 theorem edgeParameterValue_injOn (e : K.Edge) :
-    Set.InjOn (M.edgeParameterValue e) (K.faceCarrier e.1) := by
+    Set.InjOn (M.edgeParameterValue e) (K.faceCarrier e.val) := by
   intro p hp q hq hpq
   have hparam :
       K.edgeParameter e p hp = K.edgeParameter e q hq := by
@@ -124,26 +124,26 @@ abbrev EdgeMark (e : K.Edge) := {p // p ∈ M.edgeMarks e}
 
 /-- The `edgeMarkParameter` declaration. -/
 noncomputable def edgeMarkParameter (e : K.Edge) (p : M.EdgeMark e) : ℝ :=
-  M.edgeParameterValue e p.1
+  M.edgeParameterValue e p.val
 
 theorem edgeMarkParameter_injective (e : K.Edge) :
     Function.Injective (M.edgeMarkParameter e) := by
   intro p q hpq
-  have hp : p.1 ∈ K.faceCarrier e.1 :=
-    ((M.mem_edgeMarks_iff e p.1).mp p.2).2
-  have hq : q.1 ∈ K.faceCarrier e.1 :=
-    ((M.mem_edgeMarks_iff e q.1).mp q.2).2
+  have hp : p.val ∈ K.faceCarrier e.val :=
+    ((M.mem_edgeMarks_iff e p.val).mp p.property).2
+  have hq : q.val ∈ K.faceCarrier e.val :=
+    ((M.mem_edgeMarks_iff e q.val).mp q.property).2
   have hparam :
-      K.edgeParameter e p.1 hp = K.edgeParameter e q.1 hq := by
+      K.edgeParameter e p.val hp = K.edgeParameter e q.val hq := by
     apply Subtype.ext
     simpa only [edgeMarkParameter, M.edgeParameterValue_eq e hp,
       M.edgeParameterValue_eq e hq] using hpq
   apply Subtype.ext
   calc
-    p.1 = K.edgePath e (K.edgeParameter e p.1 hp) :=
-      (K.edgePath_edgeParameter e p.1 hp).symm
-    _ = K.edgePath e (K.edgeParameter e q.1 hq) := congrArg _ hparam
-    _ = q.1 := K.edgePath_edgeParameter e q.1 hq
+    p.val = K.edgePath e (K.edgeParameter e p.val hp) :=
+      (K.edgePath_edgeParameter e p.val hp).symm
+    _ = K.edgePath e (K.edgeParameter e q.val hq) := congrArg _ hparam
+    _ = q.val := K.edgePath_edgeParameter e q.val hq
 
 /-- The `edgeMarkLE` declaration. -/
 def edgeMarkLE (e : K.Edge) (p q : M.EdgeMark e) : Prop :=
@@ -178,7 +178,7 @@ theorem mem_edgeMarkList_iff (e : K.Edge) (p : K.realization) :
     Finset.mem_attach]
   constructor
   · rintro ⟨q, -, rfl⟩
-    exact q.2
+    exact q.property
   · intro hp
     exact ⟨⟨p, hp⟩, trivial, rfl⟩
 
@@ -202,7 +202,7 @@ theorem edgeFirstPoint_ne_edgeSecondPoint (e : K.Edge) :
     K.edgeFirstPoint e ≠ K.edgeSecondPoint e := by
   intro h
   have hcoord := congrArg
-    (fun p : K.realization ↦ p.1 (K.edgeFirst e)) h
+    (fun p : K.realization ↦ p.val (K.edgeFirst e)) h
   simp [edgeFirstPoint, edgeSecondPoint, edgeVertexPoint,
     K.edgeFirst_ne_edgeSecond e] at hcoord
 
@@ -237,10 +237,10 @@ theorem two_le_edgeMarkList_length (e : K.Edge) :
   simp [edgeSecondPoint, edgeVertexPoint]
 
 theorem edgeParameterValue_mem_Icc (e : K.Edge) {p : K.realization}
-    (hp : p ∈ K.faceCarrier e.1) :
+    (hp : p ∈ K.faceCarrier e.val) :
     M.edgeParameterValue e p ∈ Set.Icc (0 : ℝ) 1 := by
   rw [M.edgeParameterValue_eq e hp]
-  exact (K.edgeParameter e p hp).2
+  exact (K.edgeParameter e p hp).property
 
 theorem edgeMarkList_first_parameter (e : K.Edge) :
     M.edgeParameterValue e
@@ -252,7 +252,7 @@ theorem edgeMarkList_first_parameter (e : K.Edge) :
     dsimp only [L]
     have := M.two_le_edgeMarkList_length e
     omega⟩
-  have hfirstEdge : L.get first ∈ K.faceCarrier e.1 :=
+  have hfirstEdge : L.get first ∈ K.faceCarrier e.val :=
     ((M.mem_edgeMarks_iff e _).mp
       ((M.mem_edgeMarkList_iff e _).mp (List.get_mem L first))).2
   have hnonneg := (M.edgeParameterValue_mem_Icc e hfirstEdge).1
@@ -265,12 +265,12 @@ theorem edgeMarkList_first_parameter (e : K.Edge) :
       simpa only [L, first, hk] using
         M.edgeParameter_edgeFirstPoint e |>.le
     · have hlt : first < k := by
-        have hk0 : k.1 ≠ 0 := by
+        have hk0 : k.val ≠ 0 := by
           intro hk0
           apply hkfirst
           apply Fin.ext
           simpa only [first] using hk0
-        change 0 < k.1
+        change 0 < k.val
         omega
       have h := (M.edgeMarkList_pairwise_parameter_le e).rel_get_of_lt hlt
       rw [hk, M.edgeParameter_edgeFirstPoint e] at h
@@ -288,7 +288,7 @@ theorem edgeMarkList_last_parameter (e : K.Edge) :
     dsimp only [L]
     have := M.two_le_edgeMarkList_length e
     omega⟩
-  have hlastEdge : L.get last ∈ K.faceCarrier e.1 :=
+  have hlastEdge : L.get last ∈ K.faceCarrier e.val :=
     ((M.mem_edgeMarks_iff e _).mp
       ((M.mem_edgeMarkList_iff e _).mp (List.get_mem L last))).2
   have hupper := (M.edgeParameterValue_mem_Icc e hlastEdge).2
@@ -301,12 +301,12 @@ theorem edgeMarkList_last_parameter (e : K.Edge) :
       simpa only [L, last, hk] using
         M.edgeParameter_edgeSecondPoint e |>.ge
     · have hlt : k < last := by
-        have hkne : k.1 ≠ L.length - 1 := by
+        have hkne : k.val ≠ L.length - 1 := by
           intro hkne
           apply hklast
           apply Fin.ext
           simpa only [last] using hkne
-        change k.1 < L.length - 1
+        change k.val < L.length - 1
         omega
       have h := (M.edgeMarkList_pairwise_parameter_le e).rel_get_of_lt hlt
       rw [hk, M.edgeParameter_edgeSecondPoint e] at h
@@ -319,15 +319,15 @@ abbrev EdgeInterval (e : K.Edge) := Fin ((M.edgeMarkList e).length - 1)
 /-- The `edgeIntervalFirst` declaration. -/
 noncomputable def edgeIntervalFirst (e : K.Edge) (j : M.EdgeInterval e) :
     K.realization :=
-  (M.edgeMarkList e).get ⟨j.1, by
-    have := j.2
+  (M.edgeMarkList e).get ⟨j.val, by
+    have := j.isLt
     omega⟩
 
 /-- The `edgeIntervalSecond` declaration. -/
 noncomputable def edgeIntervalSecond (e : K.Edge) (j : M.EdgeInterval e) :
     K.realization :=
-  (M.edgeMarkList e).get ⟨j.1 + 1, by
-    have := j.2
+  (M.edgeMarkList e).get ⟨j.val + 1, by
+    have := j.isLt
     omega⟩
 
 theorem edgeIntervalFirst_mem_edgeMarks (e : K.Edge)
@@ -345,14 +345,14 @@ theorem edgeIntervalSecond_mem_edgeMarks (e : K.Edge)
 /-- The first endpoint of a marked edge interval lies on the underlying geometric edge. -/
 theorem edgeIntervalFirst_mem_faceCarrier (e : K.Edge)
     (j : M.EdgeInterval e) :
-    M.edgeIntervalFirst e j ∈ K.faceCarrier e.1 :=
+    M.edgeIntervalFirst e j ∈ K.faceCarrier e.val :=
   ((M.mem_edgeMarks_iff e _).mp
     (M.edgeIntervalFirst_mem_edgeMarks e j)).2
 
 /-- The second endpoint of a marked edge interval lies on the underlying geometric edge. -/
 theorem edgeIntervalSecond_mem_faceCarrier (e : K.Edge)
     (j : M.EdgeInterval e) :
-    M.edgeIntervalSecond e j ∈ K.faceCarrier e.1 :=
+    M.edgeIntervalSecond e j ∈ K.faceCarrier e.val :=
   ((M.mem_edgeMarks_iff e _).mp
     (M.edgeIntervalSecond_mem_edgeMarks e j)).2
 
@@ -374,7 +374,7 @@ theorem edgeInterval_eq_of_first_eq (e : K.Edge)
   apply Fin.ext
   have hindex := (M.edgeMarkList_nodup e).injective_get h
   exact congrArg
-    (fun i : Fin (M.edgeMarkList e).length ↦ i.1) hindex
+    (fun i : Fin (M.edgeMarkList e).length ↦ i.val) hindex
 
 /-- The second marked endpoint determines a consecutive interval uniquely. -/
 theorem edgeInterval_eq_of_second_eq (e : K.Edge)
@@ -383,9 +383,9 @@ theorem edgeInterval_eq_of_second_eq (e : K.Edge)
     a = b := by
   apply Fin.ext
   have hindex := (M.edgeMarkList_nodup e).injective_get h
-  have hval : a.1 + 1 = b.1 + 1 :=
+  have hval : a.val + 1 = b.val + 1 :=
     congrArg
-      (fun i : Fin (M.edgeMarkList e).length ↦ i.1) hindex
+      (fun i : Fin (M.edgeMarkList e).length ↦ i.val) hindex
   omega
 
 /-- Three consecutive intervals on one ordered marked edge which all meet at the same marked
@@ -422,10 +422,10 @@ theorem edgeInterval_parameter_lt (e : K.Edge)
   have hle :
       M.edgeParameterValue e (M.edgeIntervalFirst e j) ≤
         M.edgeParameterValue e (M.edgeIntervalSecond e j) := by
-    let a : Fin (M.edgeMarkList e).length := ⟨j.1, by omega⟩
-    let b : Fin (M.edgeMarkList e).length := ⟨j.1 + 1, by omega⟩
+    let a : Fin (M.edgeMarkList e).length := ⟨j.val, by omega⟩
+    let b : Fin (M.edgeMarkList e).length := ⟨j.val + 1, by omega⟩
     exact (M.edgeMarkList_pairwise_parameter_le e).rel_get_of_lt
-      (Fin.mk_lt_mk.mpr (Nat.lt_succ_self j.1))
+      (Fin.mk_lt_mk.mpr (Nat.lt_succ_self j.val))
   exact lt_of_le_of_ne hle fun hEq ↦
     M.edgeIntervalFirst_ne_second e j
       (M.edgeParameterValue_injOn e
@@ -437,7 +437,7 @@ theorem edgeInterval_parameter_lt (e : K.Edge)
 /-- At an abstract endpoint of an old edge there is only one incident consecutive interval on
 that edge. -/
 theorem edgeInterval_eq_of_common_vertex_endpoint (e : K.Edge)
-    (a b : M.EdgeInterval e) (v : K.UsedVertex) (hve : v.1 ∈ e.1)
+    (a b : M.EdgeInterval e) (v : K.UsedVertex) (hve : v.val ∈ e.val)
     (ha : K.vertexPoint v = M.edgeIntervalFirst e a ∨
       K.vertexPoint v = M.edgeIntervalSecond e a)
     (hb : K.vertexPoint v = M.edgeIntervalFirst e b ∨
@@ -492,20 +492,20 @@ theorem edgeInterval_eq_of_common_vertex_endpoint (e : K.Edge)
 /-- Earlier consecutive intervals on one globally ordered edge end no later than later intervals
 begin. -/
 theorem edgeIntervalSecond_parameter_le_first_of_lt (e : K.Edge)
-    (a b : M.EdgeInterval e) (hab : a.1 < b.1) :
+    (a b : M.EdgeInterval e) (hab : a.val < b.val) :
     M.edgeParameterValue e (M.edgeIntervalSecond e a) ≤
       M.edgeParameterValue e (M.edgeIntervalFirst e b) := by
   let L := M.edgeMarkList e
-  let ka : Fin L.length := ⟨a.1 + 1, by
-    have ha := a.2
+  let ka : Fin L.length := ⟨a.val + 1, by
+    have ha := a.isLt
     dsimp only [L]
     omega⟩
-  let kb : Fin L.length := ⟨b.1, by
-    have hb := b.2
+  let kb : Fin L.length := ⟨b.val, by
+    have hb := b.isLt
     dsimp only [L]
     omega⟩
   have hle : ka ≤ kb := by
-    change a.1 + 1 ≤ b.1
+    change a.val + 1 ≤ b.val
     omega
   rcases hle.eq_or_lt with heq | hlt
   · change M.edgeParameterValue e (L.get ka) ≤
@@ -526,7 +526,7 @@ theorem edgeInterval_eq_of_parameter_mem_Ioo (e : K.Edge)
       (M.edgeParameterValue e (M.edgeIntervalSecond e b))) :
     a = b := by
   apply Fin.ext
-  rcases lt_trichotomy a.1 b.1 with hab | hab | hba
+  rcases lt_trichotomy a.val b.val with hab | hab | hba
   · have hsep := M.edgeIntervalSecond_parameter_le_first_of_lt e a b hab
     exact False.elim ((not_lt_of_ge (ha.2.trans_le hsep).le) hb.1)
   · exact hab
@@ -553,7 +553,7 @@ theorem edgeInterval_endpoints_eq_of_edge_eq_of_parameter_mem_Ioo
 
 /-- Every point of an abstract edge lies between two consecutive global marks. -/
 theorem exists_edgeInterval_containing (e : K.Edge) (p : K.realization)
-    (hp : p ∈ K.faceCarrier e.1) :
+    (hp : p ∈ K.faceCarrier e.val) :
     ∃ j : M.EdgeInterval e,
       M.edgeParameterValue e (M.edgeIntervalFirst e j) ≤
         M.edgeParameterValue e p ∧
@@ -585,8 +585,8 @@ theorem not_edgeMark_parameter_mem_Ioo (e : K.Edge)
   have hpList : p ∈ M.edgeMarkList e :=
     (M.mem_edgeMarkList_iff e p).mpr hp
   obtain ⟨k, hk⟩ := List.get_of_mem hpList
-  by_cases hkLeft : k.1 ≤ j.1
-  · let a : Fin (M.edgeMarkList e).length := ⟨j.1, by omega⟩
+  by_cases hkLeft : k.val ≤ j.val
+  · let a : Fin (M.edgeMarkList e).length := ⟨j.val, by omega⟩
     have hka : k ≤ a := hkLeft
     have hparam :
         M.edgeParameterValue e (M.edgeMarkList e |>.get k) ≤
@@ -599,8 +599,8 @@ theorem not_edgeMark_parameter_mem_Ioo (e : K.Edge)
       · exact (M.edgeMarkList_pairwise_parameter_le e).rel_get_of_lt hLt
     rw [hk] at hparam
     exact (not_lt_of_ge hparam) hpOpen.1
-  · have hjk : j.1 + 1 ≤ k.1 := by omega
-    let b : Fin (M.edgeMarkList e).length := ⟨j.1 + 1, by omega⟩
+  · have hjk : j.val + 1 ≤ k.val := by omega
+    let b : Fin (M.edgeMarkList e).length := ⟨j.val + 1, by omega⟩
     have hbk : b ≤ k := hjk
     have hparam :
         M.edgeParameterValue e (M.edgeMarkList e |>.get b) ≤
@@ -621,27 +621,27 @@ noncomputable def faceCenter (t : K.Face) : K.realization :=
   K.faceStandardMap t (K.faceCenterSimplex t)
 
 theorem faceCenter_mem_faceCarrier (t : K.Face) :
-    K.faceCenter t ∈ K.faceCarrier t.1 := by
+    K.faceCenter t ∈ K.faceCarrier t.val := by
   intro v hv
   rw [faceCenter, K.faceStandardMap_val,
-    extendFaceCoordinates_of_notMem t.1 _ hv]
+    extendFaceCoordinates_of_notMem t.val _ hv]
 
-theorem faceCenter_coordinate (t : K.Face) {v : K.Vertex} (hv : v ∈ t.1) :
-    (K.faceCenter t).1 v = 1 / 3 := by
+theorem faceCenter_coordinate (t : K.Face) {v : K.Vertex} (hv : v ∈ t.val) :
+    (K.faceCenter t).val v = 1 / 3 := by
   rw [faceCenter, K.faceStandardMap_val,
-    extendFaceCoordinates_of_mem t.1 _ hv]
+    extendFaceCoordinates_of_mem t.val _ hv]
   rfl
 
 /-- A barycentric face center is not a vertex point. -/
 theorem faceCenter_ne_vertexPoint (t : K.Face) (v : K.UsedVertex) :
     K.faceCenter t ≠ K.vertexPoint v := by
   intro h
-  have hcoord := congrArg (fun x : K.realization ↦ x.1 v.1) h
-  by_cases hvt : v.1 ∈ t.1
+  have hcoord := congrArg (fun x : K.realization ↦ x.val v.val) h
+  by_cases hvt : v.val ∈ t.val
   · rw [K.faceCenter_coordinate t hvt] at hcoord
     norm_num [vertexPoint] at hcoord
-  · have hzero : (K.faceCenter t).1 v.1 = 0 :=
-      K.faceCenter_mem_faceCarrier t v.1 hvt
+  · have hzero : (K.faceCenter t).val v.val = 0 :=
+      K.faceCenter_mem_faceCarrier t v.val hvt
     rw [hzero] at hcoord
     norm_num [vertexPoint] at hcoord
 
@@ -652,76 +652,76 @@ theorem faceCenter_injective : Function.Injective K.faceCenter := by
   apply Finset.eq_of_subset_of_card_le
   · intro v hvt
     by_contra hvu
-    have huZero : (K.faceCenter u).1 v = 0 :=
+    have huZero : (K.faceCenter u).val v = 0 :=
       K.faceCenter_mem_faceCarrier u v hvu
     have hcoord := congrArg
-      (fun p : K.realization ↦ p.1 v) htu
+      (fun p : K.realization ↦ p.val v) htu
     rw [K.faceCenter_coordinate t hvt, huZero] at hcoord
     norm_num at hcoord
-  · rw [K.faces_card t.1 t.2, K.faces_card u.1 u.2]
+  · rw [K.faces_card t.val t.property, K.faces_card u.val u.property]
 
 /-- A barycentric face center cannot lie on any abstract edge of the intrinsic complex. -/
 theorem faceCenter_ne_mem_edgeCarrier (t : K.Face) (e : K.Edge)
-    {p : K.realization} (hp : p ∈ K.faceCarrier e.1) :
+    {p : K.realization} (hp : p ∈ K.faceCarrier e.val) :
     K.faceCenter t ≠ p := by
   intro htp
-  have hsub : t.1 ⊆ e.1 := by
+  have hsub : t.val ⊆ e.val := by
     intro v hvt
     by_contra hve
-    have hpZero : p.1 v = 0 := hp v hve
+    have hpZero : p.val v = 0 := hp v hve
     have hcoord := congrArg
-      (fun q : K.realization ↦ q.1 v) htp
+      (fun q : K.realization ↦ q.val v) htp
     rw [K.faceCenter_coordinate t hvt, hpZero] at hcoord
     norm_num at hcoord
   have hcard :=
     Finset.card_le_card hsub
-  rw [K.faces_card t.1 t.2, K.card_of_mem_edges e.2] at hcard
+  rw [K.faces_card t.val t.property, K.card_of_mem_edges e.property] at hcard
   omega
 
 /-- Two abstract edges which contain the same two distinct intrinsic points are equal. -/
 theorem edge_eq_of_two_distinct_common_points (e d : K.Edge)
-    {p q : K.realization} (hpE : p ∈ K.faceCarrier e.1)
-    (hpD : p ∈ K.faceCarrier d.1) (hqE : q ∈ K.faceCarrier e.1)
-    (hqD : q ∈ K.faceCarrier d.1) (hpq : p ≠ q) :
+    {p q : K.realization} (hpE : p ∈ K.faceCarrier e.val)
+    (hpD : p ∈ K.faceCarrier d.val) (hqE : q ∈ K.faceCarrier e.val)
+    (hqD : q ∈ K.faceCarrier d.val) (hpq : p ≠ q) :
     e = d := by
   by_contra hed
-  have hinterLe : (e.1 ∩ d.1).card ≤ 1 := by
+  have hinterLe : (e.val ∩ d.val).card ≤ 1 := by
     by_contra hle
-    have hinterTwo : (e.1 ∩ d.1).card = 2 := by
+    have hinterTwo : (e.val ∩ d.val).card = 2 := by
       have hupper :=
         Finset.card_le_card
-          (Finset.inter_subset_left : e.1 ∩ d.1 ⊆ e.1)
-      rw [K.card_of_mem_edges e.2] at hupper
+          (Finset.inter_subset_left : e.val ∩ d.val ⊆ e.val)
+      rw [K.card_of_mem_edges e.property] at hupper
       omega
-    have heqE : e.1 ∩ d.1 = e.1 :=
+    have heqE : e.val ∩ d.val = e.val :=
       Finset.eq_of_subset_of_card_le Finset.inter_subset_left (by
-        rw [K.card_of_mem_edges e.2, hinterTwo])
-    have heqD : e.1 ∩ d.1 = d.1 :=
+        rw [K.card_of_mem_edges e.property, hinterTwo])
+    have heqD : e.val ∩ d.val = d.val :=
       Finset.eq_of_subset_of_card_le Finset.inter_subset_right (by
-        rw [K.card_of_mem_edges d.2, hinterTwo])
+        rw [K.card_of_mem_edges d.property, hinterTwo])
     exact hed (Subtype.ext (heqE.symm.trans heqD))
-  have hpInter : p ∈ K.faceCarrier (e.1 ∩ d.1) := by
+  have hpInter : p ∈ K.faceCarrier (e.val ∩ d.val) := by
     rw [← K.faceCarrier_inter]
     exact ⟨hpE, hpD⟩
-  have hnonempty : (e.1 ∩ d.1).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+  have hnonempty : (e.val ∩ d.val).Nonempty := by
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hempty
     rw [hempty, K.faceCarrier_empty] at hpInter
     exact hpInter
-  have hinterOne : (e.1 ∩ d.1).card = 1 := by
+  have hinterOne : (e.val ∩ d.val).card = 1 := by
     have hpos := Finset.card_pos.mpr hnonempty
     omega
   obtain ⟨v, hv⟩ := Finset.card_eq_one.mp hinterOne
   let t : K.Face := ⟨K.edgeParent e, K.edgeParent_mem e⟩
-  have hvt : v ∈ t.1 := by
+  have hvt : v ∈ t.val := by
     apply K.edge_subset_parent e
     apply Finset.inter_subset_left
     rw [hv]
     exact Finset.mem_singleton_self v
-  let vt : t.1 := ⟨v, hvt⟩
+  let vt : t.val := ⟨v, hvt⟩
   have hpSingle : p ∈ K.faceCarrier ({v} : Finset K.Vertex) := by
     rwa [hv] at hpInter
-  have hqInter : q ∈ K.faceCarrier (e.1 ∩ d.1) := by
+  have hqInter : q ∈ K.faceCarrier (e.val ∩ d.val) := by
     rw [← K.faceCarrier_inter]
     exact ⟨hqE, hqD⟩
   have hqSingle : q ∈ K.faceCarrier ({v} : Finset K.Vertex) := by
@@ -732,7 +732,7 @@ theorem edge_eq_of_two_distinct_common_points (e d : K.Edge)
       (K.eq_facePoint_of_mem_faceCarrier_singleton t vt q hqSingle).symm
 
 theorem intrinsicFaceVertex_add_two_not_mem_faceEdge (t : K.Face) (i : ZMod 3) :
-    K.faceVertex t (i + 2) ∉ (K.faceEdge t i).1 := by
+    K.faceVertex t (i + 2) ∉ (K.faceEdge t i).val := by
   rw [K.faceEdge_val]
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
   constructor
@@ -741,13 +741,13 @@ theorem intrinsicFaceVertex_add_two_not_mem_faceEdge (t : K.Face) (i : ZMod 3) :
     simpa only [add_assoc, show (1 : ZMod 3) + 1 = 2 by decide] using h.symm
 
 theorem faceCenter_ne_mem_faceEdge (t : K.Face) (i : ZMod 3)
-    {p : K.realization} (hp : p ∈ K.faceCarrier (K.faceEdge t i).1) :
+    {p : K.realization} (hp : p ∈ K.faceCarrier (K.faceEdge t i).val) :
     K.faceCenter t ≠ p := by
   intro h
   have hcoord := congrArg
-    (fun q : K.realization ↦ q.1 (K.faceVertex t (i + 2))) h
+    (fun q : K.realization ↦ q.val (K.faceVertex t (i + 2))) h
   have hzero :
-      p.1 (K.faceVertex t (i + 2)) = 0 :=
+      p.val (K.faceVertex t (i + 2)) = 0 :=
     hp _ (K.intrinsicFaceVertex_add_two_not_mem_faceEdge t i)
   rw [K.faceCenter_coordinate t (K.faceVertex_mem t (i + 2)), hzero] at hcoord
   norm_num at hcoord
@@ -771,11 +771,11 @@ theorem fanFaceVertices_card (f : M.FanFace) :
     (M.fanFaceVertices f).card = 3 := by
   let e := K.faceEdge f.1 f.2.1
   have hfirstEdge :
-      M.edgeIntervalFirst e f.2.2 ∈ K.faceCarrier e.1 :=
+      M.edgeIntervalFirst e f.2.2 ∈ K.faceCarrier e.val :=
     ((M.mem_edgeMarks_iff e _).mp
       (M.edgeIntervalFirst_mem_edgeMarks e f.2.2)).2
   have hsecondEdge :
-      M.edgeIntervalSecond e f.2.2 ∈ K.faceCarrier e.1 :=
+      M.edgeIntervalSecond e f.2.2 ∈ K.faceCarrier e.val :=
     ((M.mem_edgeMarks_iff e _).mp
       (M.edgeIntervalSecond_mem_edgeMarks e f.2.2)).2
   have hcfirst :
@@ -872,7 +872,7 @@ theorem fanFaceVertices_pair_eq_of_three_same_parent_endpoint
   change t = w at hfh
   subst u
   subst w
-  have hpEdgeI : p ∈ K.faceCarrier (K.faceEdge t i).1 := by
+  have hpEdgeI : p ∈ K.faceCarrier (K.faceEdge t i).val := by
     rcases hf with hf | hf
     · rw [hf]
       exact ((M.mem_edgeMarks_iff (K.faceEdge t i) _).mp
@@ -880,7 +880,7 @@ theorem fanFaceVertices_pair_eq_of_three_same_parent_endpoint
     · rw [hf]
       exact ((M.mem_edgeMarks_iff (K.faceEdge t i) _).mp
         (M.edgeIntervalSecond_mem_edgeMarks (K.faceEdge t i) a)).2
-  have hpEdgeJ : p ∈ K.faceCarrier (K.faceEdge t j).1 := by
+  have hpEdgeJ : p ∈ K.faceCarrier (K.faceEdge t j).val := by
     rcases hg with hg | hg
     · rw [hg]
       exact ((M.mem_edgeMarks_iff (K.faceEdge t j) _).mp
@@ -888,7 +888,7 @@ theorem fanFaceVertices_pair_eq_of_three_same_parent_endpoint
     · rw [hg]
       exact ((M.mem_edgeMarks_iff (K.faceEdge t j) _).mp
         (M.edgeIntervalSecond_mem_edgeMarks (K.faceEdge t j) b)).2
-  have hpEdgeK : p ∈ K.faceCarrier (K.faceEdge t k).1 := by
+  have hpEdgeK : p ∈ K.faceCarrier (K.faceEdge t k).val := by
     rcases hh with hh | hh
     · rw [hh]
       exact ((M.mem_edgeMarks_iff (K.faceEdge t k) _).mp
@@ -898,21 +898,21 @@ theorem fanFaceVertices_pair_eq_of_three_same_parent_endpoint
         (M.edgeIntervalSecond_mem_edgeMarks (K.faceEdge t k) d)).2
   by_cases hpVertex : K.IsGraphVertexPoint p
   · obtain ⟨v, hpv⟩ := hpVertex
-    have hvi : v.1 ∈ (K.faceEdge t i).1 := by
+    have hvi : v.val ∈ (K.faceEdge t i).val := by
       apply (K.vertexPoint_mem_faceCarrier_iff v _).mp
       rwa [← hpv]
-    have hvj : v.1 ∈ (K.faceEdge t j).1 := by
+    have hvj : v.val ∈ (K.faceEdge t j).val := by
       apply (K.vertexPoint_mem_faceCarrier_iff v _).mp
       rwa [← hpv]
-    have hvk : v.1 ∈ (K.faceEdge t k).1 := by
+    have hvk : v.val ∈ (K.faceEdge t k).val := by
       apply (K.vertexPoint_mem_faceCarrier_iff v _).mp
       rwa [← hpv]
-    have hvt : v.1 ∈ t.1 :=
+    have hvt : v.val ∈ t.val :=
       K.faceEdge_subset_face t i hvi
     obtain ⟨l, hl⟩ := K.exists_faceVertex_eq_of_mem t hvt
-    have sideCases (r : ZMod 3) (hvr : v.1 ∈ (K.faceEdge t r).1) :
+    have sideCases (r : ZMod 3) (hvr : v.val ∈ (K.faceEdge t r).val) :
         r = l ∨ r = l + 2 := by
-      have hmem : K.faceVertex t l ∈ (K.faceEdge t r).1 := by
+      have hmem : K.faceVertex t l ∈ (K.faceEdge t r).val := by
         rwa [hl]
       simp only [K.faceEdge_val, Finset.mem_insert,
         Finset.mem_singleton] at hmem
@@ -967,26 +967,26 @@ theorem fanFaceVertices_pair_eq_of_three_same_parent_endpoint
       subst d
       exact Or.inr (Or.inr rfl)
   · have hpNot :
-        ∀ v : {v // v ∈ t.1}, p ≠ K.facePoint t v := by
+        ∀ v : {v // v ∈ t.val}, p ≠ K.facePoint t v := by
       intro v hp
       apply hpVertex
-      refine ⟨⟨v.1, t.1, t.2, v.2⟩, ?_⟩
+      refine ⟨⟨v.val, t.val, t.property, v.property⟩, ?_⟩
       exact hp
     have hijEdge :
         K.faceEdge t i = K.faceEdge t j := by
       apply Subtype.ext
       exact K.eq_of_card_two_of_mem_faceCarriers_not_vertex t
         (K.faceEdge_subset_face t i) (K.faceEdge_subset_face t j)
-        (K.card_of_mem_edges (K.faceEdge t i).2)
-        (K.card_of_mem_edges (K.faceEdge t j).2)
+        (K.card_of_mem_edges (K.faceEdge t i).property)
+        (K.card_of_mem_edges (K.faceEdge t j).property)
         hpEdgeI hpEdgeJ hpNot
     have hikEdge :
         K.faceEdge t i = K.faceEdge t k := by
       apply Subtype.ext
       exact K.eq_of_card_two_of_mem_faceCarriers_not_vertex t
         (K.faceEdge_subset_face t i) (K.faceEdge_subset_face t k)
-        (K.card_of_mem_edges (K.faceEdge t i).2)
-        (K.card_of_mem_edges (K.faceEdge t k).2)
+        (K.card_of_mem_edges (K.faceEdge t i).property)
+        (K.card_of_mem_edges (K.faceEdge t k).property)
         hpEdgeI hpEdgeK hpNot
     have hij : i = j := K.faceEdge_injective t hijEdge
     have hik : i = k := K.faceEdge_injective t hikEdge
@@ -1004,13 +1004,13 @@ theorem fanFaceVertices_pair_eq_of_three_same_parent_endpoint
 /-- Every geometric vertex of a marked fan triangle lies in its parent old face. -/
 theorem fanVertex_mem_faceCarrier (f : M.FanFace) {p : K.realization}
     (hp : p ∈ M.fanFaceVertices f) :
-    p ∈ K.faceCarrier f.1.1 := by
+    p ∈ K.faceCarrier f.1.val := by
   simp only [fanFaceVertices, Finset.mem_insert, Finset.mem_singleton] at hp
   rcases hp with rfl | rfl | rfl
   · exact K.faceCenter_mem_faceCarrier f.1
   · have hpEdge :
         M.edgeIntervalFirst (K.faceEdge f.1 f.2.1) f.2.2 ∈
-          K.faceCarrier (K.faceEdge f.1 f.2.1).1 :=
+          K.faceCarrier (K.faceEdge f.1 f.2.1).val :=
       ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
         (M.edgeIntervalFirst_mem_edgeMarks
           (K.faceEdge f.1 f.2.1) f.2.2)).2
@@ -1019,7 +1019,7 @@ theorem fanVertex_mem_faceCarrier (f : M.FanFace) {p : K.realization}
       hvt (K.faceEdge_subset_face f.1 f.2.1 hve)
   · have hpEdge :
         M.edgeIntervalSecond (K.faceEdge f.1 f.2.1) f.2.2 ∈
-          K.faceCarrier (K.faceEdge f.1 f.2.1).1 :=
+          K.faceCarrier (K.faceEdge f.1 f.2.1).val :=
       ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
         (M.edgeIntervalSecond_mem_edgeMarks
           (K.faceEdge f.1 f.2.1) f.2.2)).2
@@ -1050,7 +1050,7 @@ theorem fanVertex_univ (f : M.FanFace) :
   classical
   ext p
   simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
-  have hp := p.2
+  have hp := p.property
   simp only [fanFaceVertices, Finset.mem_insert, Finset.mem_singleton] at hp
   rcases hp with hp | hp | hp
   · exact Or.inl (Subtype.ext hp)
@@ -1062,7 +1062,7 @@ theorem fanCenterVertex_ne_first (f : M.FanFace) :
   intro h
   have hpEdge :
       M.edgeIntervalFirst (K.faceEdge f.1 f.2.1) f.2.2 ∈
-        K.faceCarrier (K.faceEdge f.1 f.2.1).1 :=
+        K.faceCarrier (K.faceEdge f.1 f.2.1).val :=
     ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
       (M.edgeIntervalFirst_mem_edgeMarks
         (K.faceEdge f.1 f.2.1) f.2.2)).2
@@ -1074,7 +1074,7 @@ theorem fanCenterVertex_ne_second (f : M.FanFace) :
   intro h
   have hpEdge :
       M.edgeIntervalSecond (K.faceEdge f.1 f.2.1) f.2.2 ∈
-        K.faceCarrier (K.faceEdge f.1 f.2.1).1 :=
+        K.faceCarrier (K.faceEdge f.1 f.2.1).val :=
     ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
       (M.edgeIntervalSecond_mem_edgeMarks
         (K.faceEdge f.1 f.2.1) f.2.2)).2
@@ -1093,57 +1093,57 @@ noncomputable def fanFaceMap (f : M.FanFace) :
   classical
   intro x
   let z : K.Vertex → ℝ := fun v ↦
-    ∑ p, x p * p.1.1 v
-  refine ⟨z, ⟨?_, ?_⟩, ⟨f.1.1, f.1.2, ?_⟩⟩
+    ∑ p, x p * p.val.val v
+  refine ⟨z, ⟨?_, ?_⟩, ⟨f.1.val, f.1.property, ?_⟩⟩
   · intro v
     dsimp only [z]
     exact Finset.sum_nonneg fun p _ ↦
-      mul_nonneg (x.2.1 p) (p.1.2.1.1 v)
+      mul_nonneg (x.property.1 p) (p.val.property.1.1 v)
   · dsimp only [z]
     calc
-      ∑ v, ∑ p, x p * p.1.1 v =
-          ∑ p, ∑ v, x p * p.1.1 v := Finset.sum_comm
-      _ = ∑ p, x p * ∑ v, p.1.1 v := by
+      ∑ v, ∑ p, x p * p.val.val v =
+          ∑ p, ∑ v, x p * p.val.val v := Finset.sum_comm
+      _ = ∑ p, x p * ∑ v, p.val.val v := by
         apply Finset.sum_congr rfl
         intro p _
         rw [Finset.mul_sum]
       _ = ∑ p, x p := by
         apply Finset.sum_congr rfl
         intro p _
-        rw [p.1.2.1.2, mul_one]
-      _ = 1 := x.2.2
+        rw [p.val.property.1.2, mul_one]
+      _ = 1 := x.property.2
   · intro v hv
     dsimp only [z]
     apply Finset.sum_eq_zero
     intro p _
-    rw [M.fanVertex_mem_faceCarrier f p.2 v hv, mul_zero]
+    rw [M.fanVertex_mem_faceCarrier f p.property v hv, mul_zero]
 
 /-- Coordinates of a marked fan map without unfolding its realization certificates. -/
 theorem fanFaceMap_val (f : M.FanFace)
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f}) :
-    (M.fanFaceMap f x).1 = (fun v ↦ ∑ p, x p * p.1.1 v) := by
+    (M.fanFaceMap f x).val = (fun v ↦ ∑ p, x p * p.val.val v) := by
   simp only [fanFaceMap]
 
 theorem fanFaceMap_mem_faceCarrier (f : M.FanFace)
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f}) :
-    M.fanFaceMap f x ∈ K.faceCarrier f.1.1 := by
+    M.fanFaceMap f x ∈ K.faceCarrier f.1.val := by
   classical
   intro v hv
   rw [M.fanFaceMap_val]
-  change (∑ p, x p * p.1.1 v) = 0
+  change (∑ p, x p * p.val.val v) = 0
   apply Finset.sum_eq_zero
   intro p _
-  rw [M.fanVertex_mem_faceCarrier f p.2 v hv, mul_zero]
+  rw [M.fanVertex_mem_faceCarrier f p.property v hv, mul_zero]
 
 theorem fanFaceMap_vertex (f : M.FanFace)
     (p : {p // p ∈ M.fanFaceVertices f}) :
-    M.fanFaceMap f (stdSimplex.vertex p) = p.1 := by
+    M.fanFaceMap f (stdSimplex.vertex p) = p.val := by
   classical
   apply Subtype.ext
   funext v
   rw [M.fanFaceMap_val]
   change (∑ q, (stdSimplex.vertex p :
-      stdSimplex ℝ {p // p ∈ M.fanFaceVertices f}) q * q.1.1 v) = p.1.1 v
+      stdSimplex ℝ {p // p ∈ M.fanFaceVertices f}) q * q.val.val v) = p.val.val v
   rw [Finset.sum_eq_single p]
   · simp only [stdSimplex.vertex_coe, Pi.single_eq_same, one_mul]
   · intro q _ hqp
@@ -1154,7 +1154,7 @@ theorem fanFaceMap_vertex (f : M.FanFace)
 
 theorem fanVertex_val_injective (f : M.FanFace) :
     Function.Injective
-      (fun p : {p // p ∈ M.fanFaceVertices f} ↦ p.1.1) := by
+      (fun p : {p // p ∈ M.fanFaceVertices f} ↦ p.val.val) := by
   intro p q hpq
   apply Subtype.ext
   apply Subtype.ext
@@ -1163,7 +1163,7 @@ theorem fanVertex_val_injective (f : M.FanFace) :
 /-- The three geometric vertices of a marked fan triangle are affinely independent. -/
 theorem affineIndependent_fanVertex_val (f : M.FanFace) :
     AffineIndependent ℝ
-      (fun p : {p // p ∈ M.fanFaceVertices f} ↦ p.1.1) := by
+      (fun p : {p // p ∈ M.fanFaceVertices f} ↦ p.val.val) := by
   classical
   let c := M.fanCenterVertex f
   let p := M.fanFirstVertex f
@@ -1172,43 +1172,43 @@ theorem affineIndependent_fanVertex_val (f : M.FanFace) :
   let H : AffineSubspace ℝ (K.Vertex → ℝ) :=
     (LinearMap.ker (LinearMap.proj opposite)).toAffineSubspace
   have hpEdge :
-      p.1 ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).1 := by
+      p.val ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).val := by
     exact ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
       (M.edgeIntervalFirst_mem_edgeMarks
         (K.faceEdge f.1 f.2.1) f.2.2)).2
   have hqEdge :
-      q.1 ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).1 := by
+      q.val ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).val := by
     exact ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
       (M.edgeIntervalSecond_mem_edgeMarks
         (K.faceEdge f.1 f.2.1) f.2.2)).2
-  have hpH : p.1.1 ∈ H := by
-    change p.1.1 opposite = 0
+  have hpH : p.val.val ∈ H := by
+    change p.val.val opposite = 0
     exact hpEdge opposite
       (K.intrinsicFaceVertex_add_two_not_mem_faceEdge f.1 f.2.1)
-  have hqH : q.1.1 ∈ H := by
-    change q.1.1 opposite = 0
+  have hqH : q.val.val ∈ H := by
+    change q.val.val opposite = 0
     exact hqEdge opposite
       (K.intrinsicFaceVertex_add_two_not_mem_faceEdge f.1 f.2.1)
-  have hcH : c.1.1 ∉ H := by
+  have hcH : c.val.val ∉ H := by
     intro hc
-    have hzero : c.1.1 opposite = 0 := hc
-    have hone : c.1.1 opposite = 1 / 3 := by
+    have hzero : c.val.val opposite = 0 := hc
+    have hone : c.val.val opposite = 1 / 3 := by
       simpa only [c, fanCenterVertex, opposite] using
         K.faceCenter_coordinate f.1 (K.faceVertex_mem f.1 (f.2.1 + 2))
     linarith
-  have hpq : p.1.1 ≠ q.1.1 := by
+  have hpq : p.val.val ≠ q.val.val := by
     intro hpq
     exact M.fanFirstVertex_ne_second f
       (M.fanVertex_val_injective f hpq)
-  have hthree : AffineIndependent ℝ ![p.1.1, q.1.1, c.1.1] :=
+  have hthree : AffineIndependent ℝ ![p.val.val, q.val.val, c.val.val] :=
     affineIndependent_of_ne_of_mem_of_mem_of_notMem hpq hpH hqH hcH
   let source :=
-    fun r : {r // r ∈ M.fanFaceVertices f} ↦ r.1.1
+    fun r : {r // r ∈ M.fanFaceVertices f} ↦ r.val.val
   have hrange : Set.range source = Set.range ![source p, source q, source c] := by
     ext z
     constructor
     · rintro ⟨r, rfl⟩
-      have hr := r.2
+      have hr := r.property
       simp only [fanFaceVertices, Finset.mem_insert, Finset.mem_singleton] at hr
       rcases hr with hr | hr | hr
       · have hrc : r = c := Subtype.ext hr
@@ -1240,7 +1240,7 @@ theorem fanFaceMap_injective (f : M.FanFace) :
     Function.Injective (M.fanFaceMap f) := by
   intro x y hxy
   apply simplex_eq_of_weighted_sum_eq_of_affineIndependent
-    (fun p : {p // p ∈ M.fanFaceVertices f} ↦ p.1.1)
+    (fun p : {p // p ∈ M.fanFaceVertices f} ↦ p.val.val)
     (M.affineIndependent_fanVertex_val f)
   exact (M.fanFaceMap_val f x).symm.trans
     ((congrArg Subtype.val hxy).trans (M.fanFaceMap_val f y))
@@ -1253,7 +1253,7 @@ theorem continuous_fanFaceMap (f : M.FanFace) :
   intro v
   apply continuous_finsetSum
   intro p _
-  exact ((continuous_apply p).comp continuous_subtype_val).mul continuous_const
+  exact ((continuous_apply p).comp continuous_subtypeVal).mul continuous_const
 
 /-- Each marked fan face is embedded in the intrinsic realization. -/
 theorem isEmbedding_fanFaceMap (f : M.FanFace) :
@@ -1264,9 +1264,9 @@ theorem isEmbedding_fanFaceMap (f : M.FanFace) :
 /-- The three distinguished fan weights sum to one. -/
 theorem fanWeights_sum (f : M.FanFace)
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f}) :
-    x.1 (M.fanCenterVertex f) +
-        x.1 (M.fanFirstVertex f) +
-      x.1 (M.fanSecondVertex f) = 1 := by
+    x.val (M.fanCenterVertex f) +
+        x.val (M.fanFirstVertex f) +
+      x.val (M.fanSecondVertex f) = 1 := by
   classical
   let c := M.fanCenterVertex f
   let p := M.fanFirstVertex f
@@ -1276,7 +1276,7 @@ theorem fanWeights_sum (f : M.FanFace)
       M.fanCenterVertex_ne_second f]
   have hpNot : p ∉ ({q} : Finset _) := by
     simp [p, q, M.fanFirstVertex_ne_second f]
-  have hsum := x.2.2
+  have hsum := x.property.2
   rw [M.fanVertex_univ f, Finset.sum_insert hcNot,
     Finset.sum_insert hpNot, Finset.sum_singleton] at hsum
   simpa only [add_assoc] using hsum
@@ -1291,28 +1291,28 @@ noncomputable def fanBaseSimplexPath (f : M.FanFace)
     (stdSimplex.vertex a :
       {p // p ∈ M.fanFaceVertices f} → ℝ)
     (stdSimplex.vertex b :
-      {p // p ∈ M.fanFaceVertices f} → ℝ) r.1
+      {p // p ∈ M.fanFaceVertices f} → ℝ) r.val
   exact ⟨x, (convex_stdSimplex ℝ _).lineMap_mem
-    (stdSimplex.vertex a).2 (stdSimplex.vertex b).2 r.2⟩
+    (stdSimplex.vertex a).property (stdSimplex.vertex b).property r.property⟩
 
 @[simp] theorem fanBaseSimplexPath_apply_first (f : M.FanFace)
     (r : Set.Icc (0 : ℝ) 1) :
-    M.fanBaseSimplexPath f r (M.fanFirstVertex f) = 1 - r.1 := by
+    M.fanBaseSimplexPath f r (M.fanFirstVertex f) = 1 - r.val := by
   let a := M.fanFirstVertex f
   let b := M.fanSecondVertex f
   have hab : a ≠ b := M.fanFirstVertex_ne_second f
-  change (M.fanBaseSimplexPath f r).1 a = 1 - r.1
+  change (M.fanBaseSimplexPath f r).val a = 1 - r.val
   dsimp only [fanBaseSimplexPath]
   rw [AffineMap.lineMap_apply_module]
   simp [a, b, hab]
 
 @[simp] theorem fanBaseSimplexPath_apply_second (f : M.FanFace)
     (r : Set.Icc (0 : ℝ) 1) :
-    M.fanBaseSimplexPath f r (M.fanSecondVertex f) = r.1 := by
+    M.fanBaseSimplexPath f r (M.fanSecondVertex f) = r.val := by
   let a := M.fanFirstVertex f
   let b := M.fanSecondVertex f
   have hab : a ≠ b := M.fanFirstVertex_ne_second f
-  change (M.fanBaseSimplexPath f r).1 b = r.1
+  change (M.fanBaseSimplexPath f r).val b = r.val
   dsimp only [fanBaseSimplexPath]
   rw [AffineMap.lineMap_apply_module]
   simp [a, b, hab]
@@ -1325,7 +1325,7 @@ noncomputable def fanBaseSimplexPath (f : M.FanFace)
   let c := M.fanCenterVertex f
   have hca : c ≠ a := M.fanCenterVertex_ne_first f
   have hcb : c ≠ b := M.fanCenterVertex_ne_second f
-  change (M.fanBaseSimplexPath f r).1 c = 0
+  change (M.fanBaseSimplexPath f r).val c = 0
   dsimp only [fanBaseSimplexPath]
   rw [AffineMap.lineMap_apply_module]
   simp [a, b, c, hca, hcb]
@@ -1335,27 +1335,27 @@ noncomputable def fanSimplexLineMap (f : M.FanFace)
     (x y : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f})
     (r : Set.Icc (0 : ℝ) 1) :
     stdSimplex ℝ {p // p ∈ M.fanFaceVertices f} :=
-  ⟨AffineMap.lineMap x.1 y.1 r.1,
-    (convex_stdSimplex ℝ _).lineMap_mem x.2 y.2 r.2⟩
+  ⟨AffineMap.lineMap x.val y.val r.val,
+    (convex_stdSimplex ℝ _).lineMap_mem x.property y.property r.property⟩
 
 theorem fanFaceMap_simplexLineMap (f : M.FanFace)
     (x y : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f})
     (r : Set.Icc (0 : ℝ) 1) :
-    (M.fanFaceMap f (M.fanSimplexLineMap f x y r)).1 =
-      AffineMap.lineMap (M.fanFaceMap f x).1
-        (M.fanFaceMap f y).1 r.1 := by
+    (M.fanFaceMap f (M.fanSimplexLineMap f x y r)).val =
+      AffineMap.lineMap (M.fanFaceMap f x).val
+        (M.fanFaceMap f y).val r.val := by
   classical
   funext v
   simp only [fanFaceMap_val, fanSimplexLineMap,
     AffineMap.lineMap_apply_module, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-  change (∑ p, (((1 - r.1) • x.1 + r.1 • y.1) p) * p.1.1 v) =
-    (1 - r.1) * ∑ p, x p * p.1.1 v +
-      r.1 * ∑ p, y p * p.1.1 v
+  change (∑ p, (((1 - r.val) • x.val + r.val • y.val) p) * p.val.val v) =
+    (1 - r.val) * ∑ p, x p * p.val.val v +
+      r.val * ∑ p, y p * p.val.val v
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   calc
-    (∑ p, ((1 - r.1) * x p + r.1 * y p) * p.1.1 v) =
-        ∑ p, ((1 - r.1) * (x p * p.1.1 v) +
-          r.1 * (y p * p.1.1 v)) := by
+    (∑ p, ((1 - r.val) * x p + r.val * y p) * p.val.val v) =
+        ∑ p, ((1 - r.val) * (x p * p.val.val v) +
+          r.val * (y p * p.val.val v)) := by
       apply Finset.sum_congr rfl
       intro p _
       ring
@@ -1378,7 +1378,7 @@ theorem fanFaceMap_mem_baseEdge_of_center_eq_zero
     (f : M.FanFace)
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f})
     (hxCenter : x (M.fanCenterVertex f) = 0) :
-    M.fanFaceMap f x ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).1 := by
+    M.fanFaceMap f x ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).val := by
   classical
   let c := M.fanCenterVertex f
   let p := M.fanFirstVertex f
@@ -1389,27 +1389,27 @@ theorem fanFaceMap_mem_baseEdge_of_center_eq_zero
   have hpNot : p ∉ ({q} : Finset _) := by
     simp [p, q, M.fanFirstVertex_ne_second f]
   have hpEdge :
-      p.1 ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).1 := by
+      p.val ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).val := by
     exact ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
       (M.edgeIntervalFirst_mem_edgeMarks
         (K.faceEdge f.1 f.2.1) f.2.2)).2
   have hqEdge :
-      q.1 ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).1 := by
+      q.val ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).val := by
     exact ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
       (M.edgeIntervalSecond_mem_edgeMarks
         (K.faceEdge f.1 f.2.1) f.2.2)).2
   intro v hv
   rw [M.fanFaceMap_val]
-  change (∑ z, x z * z.1.1 v) = 0
+  change (∑ z, x z * z.val.val v) = 0
   rw [M.fanVertex_univ f, Finset.sum_insert hcNot,
     Finset.sum_insert hpNot, Finset.sum_singleton]
-  change x c * c.1.1 v + (x p * p.1.1 v + x q * q.1.1 v) = 0
+  change x c * c.val.val v + (x p * p.val.val v + x q * q.val.val v) = 0
   rw [show x c = 0 from hxCenter, hpEdge v hv, hqEdge v hv]
   ring
 
 theorem fanBasePath_mem_baseEdge (f : M.FanFace)
     (r : Set.Icc (0 : ℝ) 1) :
-    M.fanBasePath f r ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).1 := by
+    M.fanBasePath f r ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).val := by
   apply M.fanFaceMap_mem_baseEdge_of_center_eq_zero f
   exact M.fanBaseSimplexPath_apply_center f r
 
@@ -1421,10 +1421,10 @@ theorem edgeParameterValue_fanFaceMap_of_center_eq_zero
     M.edgeParameterValue (K.faceEdge f.1 f.2.1) (M.fanFaceMap f x) =
       x (M.fanFirstVertex f) *
           M.edgeParameterValue (K.faceEdge f.1 f.2.1)
-            (M.fanFirstVertex f).1 +
+            (M.fanFirstVertex f).val +
         x (M.fanSecondVertex f) *
           M.edgeParameterValue (K.faceEdge f.1 f.2.1)
-            (M.fanSecondVertex f).1 := by
+            (M.fanSecondVertex f).val := by
   classical
   let e := K.faceEdge f.1 f.2.1
   let c := M.fanCenterVertex f
@@ -1435,20 +1435,20 @@ theorem edgeParameterValue_fanFaceMap_of_center_eq_zero
       M.fanCenterVertex_ne_second f]
   have hpNot : p ∉ ({q} : Finset _) := by
     simp [p, q, M.fanFirstVertex_ne_second f]
-  have hpEdge : p.1 ∈ K.faceCarrier e.1 := by
+  have hpEdge : p.val ∈ K.faceCarrier e.val := by
     exact ((M.mem_edgeMarks_iff e _).mp
       (M.edgeIntervalFirst_mem_edgeMarks e f.2.2)).2
-  have hqEdge : q.1 ∈ K.faceCarrier e.1 := by
+  have hqEdge : q.val ∈ K.faceCarrier e.val := by
     exact ((M.mem_edgeMarks_iff e _).mp
       (M.edgeIntervalSecond_mem_edgeMarks e f.2.2)).2
-  have hmapEdge : M.fanFaceMap f x ∈ K.faceCarrier e.1 :=
+  have hmapEdge : M.fanFaceMap f x ∈ K.faceCarrier e.val :=
     M.fanFaceMap_mem_baseEdge_of_center_eq_zero f x hxCenter
   rw [M.edgeParameterValue_eq e hmapEdge,
     K.edgeParameter_eq_secondCoordinate]
   rw [M.fanFaceMap_val]
-  change (∑ z, x z * z.1.1 (K.edgeSecond e)) =
-    x p * M.edgeParameterValue e p.1 +
-      x q * M.edgeParameterValue e q.1
+  change (∑ z, x z * z.val.val (K.edgeSecond e)) =
+    x p * M.edgeParameterValue e p.val +
+      x q * M.edgeParameterValue e q.val
   rw [M.fanVertex_univ f, Finset.sum_insert hcNot,
     Finset.sum_insert hpNot, Finset.sum_singleton]
   rw [show x c = 0 from hxCenter, zero_mul, zero_add,
@@ -1460,7 +1460,7 @@ theorem edgeParameterValue_fanFaceMap_of_center_eq_zero
 /-- Every point of a globally marked edge lies on one consecutive fan base. -/
 theorem exists_fanBasePath_eq_of_mem_faceEdge
     (t : K.Face) (i : ZMod 3) {p : K.realization}
-    (hp : p ∈ K.faceCarrier (K.faceEdge t i).1) :
+    (hp : p ∈ K.faceCarrier (K.faceEdge t i).val) :
     ∃ j : M.EdgeInterval (K.faceEdge t i),
       ∃ r : Set.Icc (0 : ℝ) 1,
         M.fanBasePath ⟨t, i, j⟩ r = p := by
@@ -1487,7 +1487,7 @@ theorem exists_fanBasePath_eq_of_mem_faceEdge
     M.fanBaseSimplexPath_apply_second ⟨t, i, j⟩ r] at hformula
   change M.edgeParameterValue e (M.fanBasePath ⟨t, i, j⟩ r) = z
   rw [show M.edgeParameterValue e (M.fanBasePath ⟨t, i, j⟩ r) =
-      (1 - r.1) * a + r.1 * b by
+      (1 - r.val) * a + r.val * b by
     simpa only [fanBasePath, Function.comp_apply, fanFirstVertex,
       fanSecondVertex, e, a, b] using hformula]
   dsimp only [r]
@@ -1499,10 +1499,10 @@ end EdgeMarking
 /-- The standard face chart detects membership in each cyclic intrinsic edge. -/
 theorem facePlaneHomeomorph_mem_edge_iff
     (t : K.Face) (i : ZMod 3) {p : K.realization}
-    (hp : p ∈ K.faceCarrier t.1) :
-    (K.facePlaneHomeomorph t ⟨p, hp⟩).1 ∈
+    (hp : p ∈ K.faceCarrier t.val) :
+    (K.facePlaneHomeomorph t ⟨p, hp⟩).val ∈
         standardTriangleCircle.edgeSegment i ↔
-      p ∈ K.faceCarrier (K.faceEdge t i).1 := by
+      p ∈ K.faceCarrier (K.faceEdge t i).val := by
   constructor
   · intro hchart
     rw [← K.facePlaneHomeomorph_image_edge t i] at hchart
@@ -1511,7 +1511,7 @@ theorem facePlaneHomeomorph_mem_edge_iff
       apply (K.facePlaneHomeomorph t).injective
       apply Subtype.ext
       exact hxchart.symm
-    have hval : p = x.1 := congrArg Subtype.val hpx
+    have hval : p = x.val := congrArg Subtype.val hpx
     rw [hval]
     exact hxEdge
   · intro hpEdge
@@ -1521,22 +1521,22 @@ theorem facePlaneHomeomorph_mem_edge_iff
 /-- The barycentric center maps to the interior of the standard triangle. -/
 theorem facePlaneCenter_mem_interior (t : K.Face) :
     (K.facePlaneHomeomorph t
-      ⟨K.faceCenter t, K.faceCenter_mem_faceCarrier t⟩).1 ∈
+      ⟨K.faceCenter t, K.faceCenter_mem_faceCarrier t⟩).val ∈
         interior standardTrianglePlaneComplex.support := by
   let c := K.facePlaneHomeomorph t
     ⟨K.faceCenter t, K.faceCenter_mem_faceCarrier t⟩
   have hclosed : IsClosed standardTrianglePlaneComplex.support :=
     standardTrianglePlaneComplex_isTriangle.isCompact.isClosed
   by_contra hc
-  have hcFrontier : c.1 ∈ frontier standardTrianglePlaneComplex.support := by
+  have hcFrontier : c.val ∈ frontier standardTrianglePlaneComplex.support := by
     rw [hclosed.frontier_eq]
-    exact ⟨c.2, hc⟩
-  have hcCircle : c.1 ∈ standardTriangleCircle.carrier := by
+    exact ⟨c.property, hc⟩
+  have hcCircle : c.val ∈ standardTriangleCircle.carrier := by
     rw [standardTriangleCircle_carrier, ← standardTrianglePlaneComplex_support]
     exact hcFrontier
   obtain ⟨i, hci⟩ := Set.mem_iUnion.mp hcCircle
   change ZMod 3 at i
-  have hcEdge : K.faceCenter t ∈ K.faceCarrier (K.faceEdge t i).1 :=
+  have hcEdge : K.faceCenter t ∈ K.faceCarrier (K.faceEdge t i).val :=
     (K.facePlaneHomeomorph_mem_edge_iff t i
       (K.faceCenter_mem_faceCarrier t)).mp hci
   exact (K.faceCenter_ne_mem_faceEdge t i hcEdge) rfl
@@ -1545,13 +1545,13 @@ theorem facePlaneCenter_mem_interior (t : K.Face) :
 intrinsic barycentric coordinates. -/
 theorem face_val_eq_lineMap_of_plane_eq
     (t : K.Face) (p q : K.ClosedFace t) (r : ℝ)
-    (hplane : (K.facePlaneHomeomorph t p).1 =
+    (hplane : (K.facePlaneHomeomorph t p).val =
       AffineMap.lineMap
         (K.facePlaneHomeomorph t
-          ⟨K.faceCenter t, K.faceCenter_mem_faceCarrier t⟩).1
-        (K.facePlaneHomeomorph t q).1 r) :
-    p.1.1 =
-      AffineMap.lineMap (K.faceCenter t).1 q.1.1 r := by
+          ⟨K.faceCenter t, K.faceCenter_mem_faceCarrier t⟩).val
+        (K.facePlaneHomeomorph t q).val r) :
+    p.val.val =
+      AffineMap.lineMap (K.faceCenter t).val q.val.val r := by
   let c : K.ClosedFace t :=
     ⟨K.faceCenter t, K.faceCenter_mem_faceCarrier t⟩
   have hpInv := K.facePlaneHomeomorph_symm_val t
@@ -1562,19 +1562,19 @@ theorem face_val_eq_lineMap_of_plane_eq
     (K.facePlaneHomeomorph t q)
   rw [(K.facePlaneHomeomorph t).symm_apply_apply] at hpInv hcInv hqInv
   calc
-    p.1.1 = K.facePlaneInverseAffine t
-        (K.facePlaneHomeomorph t p).1 := hpInv
+    p.val.val = K.facePlaneInverseAffine t
+        (K.facePlaneHomeomorph t p).val := hpInv
     _ = K.facePlaneInverseAffine t
         (AffineMap.lineMap
-          (K.facePlaneHomeomorph t c).1
-          (K.facePlaneHomeomorph t q).1 r) := by rw [hplane]
+          (K.facePlaneHomeomorph t c).val
+          (K.facePlaneHomeomorph t q).val r) := by rw [hplane]
     _ = AffineMap.lineMap
         (K.facePlaneInverseAffine t
-          (K.facePlaneHomeomorph t c).1)
+          (K.facePlaneHomeomorph t c).val)
         (K.facePlaneInverseAffine t
-          (K.facePlaneHomeomorph t q).1) r := by
+          (K.facePlaneHomeomorph t q).val) r := by
       rw [AffineMap.apply_lineMap]
-    _ = AffineMap.lineMap (K.faceCenter t).1 q.1.1 r := by
+    _ = AffineMap.lineMap (K.faceCenter t).val q.val.val r := by
       rw [← hcInv, ← hqInv]
 
 namespace EdgeMarking
@@ -1583,7 +1583,7 @@ variable {K : IntrinsicTwoComplex} (M : K.EdgeMarking)
 
 /-- The marked fan triangles over one old face cover that entire closed face. -/
 theorem exists_fanFaceMap_eq_of_mem_faceCarrier
-    (t : K.Face) {p : K.realization} (hp : p ∈ K.faceCarrier t.1) :
+    (t : K.Face) {p : K.realization} (hp : p ∈ K.faceCarrier t.val) :
     ∃ i : ZMod 3, ∃ j : M.EdgeInterval (K.faceEdge t i),
       ∃ x : stdSimplex ℝ {q // q ∈ M.fanFaceVertices ⟨t, i, j⟩},
         M.fanFaceMap ⟨t, i, j⟩ x = p := by
@@ -1595,7 +1595,7 @@ theorem exists_fanFaceMap_eq_of_mem_faceCarrier
   obtain ⟨y, hyFrontier, hpSegment⟩ := exists_frontier_endpoint
     standardTrianglePlaneComplex_isTriangle.convex
     standardTrianglePlaneComplex_isTriangle.isCompact
-    (K.facePlaneCenter_mem_interior t) pPlane.2
+    (K.facePlaneCenter_mem_interior t) pPlane.property
     standardTrianglePlaneComplex_isTriangle.frontier_nonempty
   have hclosed : IsClosed standardTrianglePlaneComplex.support :=
     standardTrianglePlaneComplex_isTriangle.isCompact.isClosed
@@ -1611,8 +1611,8 @@ theorem exists_fanFaceMap_eq_of_mem_faceCarrier
     exact hyFrontier
   obtain ⟨i, hyEdge⟩ := Set.mem_iUnion.mp hyCircle
   change ZMod 3 at i
-  have hqEdge : qClosed.1 ∈ K.faceCarrier (K.faceEdge t i).1 := by
-    apply (K.facePlaneHomeomorph_mem_edge_iff t i qClosed.2).mp
+  have hqEdge : qClosed.val ∈ K.faceCarrier (K.faceEdge t i).val := by
+    apply (K.facePlaneHomeomorph_mem_edge_iff t i qClosed.property).mp
     rw [hqPlane]
     exact hyEdge
   obtain ⟨j, s, hbase⟩ :=
@@ -1626,32 +1626,32 @@ theorem exists_fanFaceMap_eq_of_mem_faceCarrier
   let base := M.fanBaseSimplexPath f s
   let x := M.fanSimplexLineMap f center base rIcc
   refine ⟨i, j, x, ?_⟩
-  have hplane : (K.facePlaneHomeomorph t pClosed).1 =
+  have hplane : (K.facePlaneHomeomorph t pClosed).val =
       AffineMap.lineMap
-        (K.facePlaneHomeomorph t cClosed).1
-        (K.facePlaneHomeomorph t qClosed).1 r := by
+        (K.facePlaneHomeomorph t cClosed).val
+        (K.facePlaneHomeomorph t qClosed).val r := by
     calc
-      (K.facePlaneHomeomorph t pClosed).1 = pPlane.1 := rfl
-      _ = AffineMap.lineMap cPlane.1 y r := hrPlane.symm
+      (K.facePlaneHomeomorph t pClosed).val = pPlane.val := rfl
+      _ = AffineMap.lineMap cPlane.val y r := hrPlane.symm
       _ = AffineMap.lineMap
-          (K.facePlaneHomeomorph t cClosed).1
-          (K.facePlaneHomeomorph t qClosed).1 r := by
+          (K.facePlaneHomeomorph t cClosed).val
+          (K.facePlaneHomeomorph t qClosed).val r := by
         rw [hqPlane]
   have hpVal := K.face_val_eq_lineMap_of_plane_eq t
     pClosed qClosed r hplane
-  have hbaseMap : M.fanFaceMap f base = qClosed.1 := by
+  have hbaseMap : M.fanFaceMap f base = qClosed.val := by
     simpa only [fanBasePath, Function.comp_apply, f, base] using hbase
   apply Subtype.ext
   calc
-    (M.fanFaceMap f x).1 =
+    (M.fanFaceMap f x).val =
         AffineMap.lineMap
-          (M.fanFaceMap f center).1
-          (M.fanFaceMap f base).1 r :=
+          (M.fanFaceMap f center).val
+          (M.fanFaceMap f base).val r :=
       M.fanFaceMap_simplexLineMap f center base rIcc
-    _ = AffineMap.lineMap (K.faceCenter t).1 qClosed.1.1 r := by
+    _ = AffineMap.lineMap (K.faceCenter t).val qClosed.val.val r := by
       rw [M.fanFaceMap_vertex f (M.fanCenterVertex f), hbaseMap]
       rfl
-    _ = p.1 := hpVal.symm
+    _ = p.val := hpVal.symm
 
 /-- The normalized parameter of the base point obtained by projecting away from the cone
 center. -/
@@ -1665,8 +1665,8 @@ noncomputable def fanNormalizedBaseParameter (f : M.FanFace)
   change x (M.fanCenterVertex f) +
       x (M.fanFirstVertex f) +
     x (M.fanSecondVertex f) = 1 at hsum
-  have hsecondNonneg := x.2.1 (M.fanSecondVertex f)
-  have hfirstNonneg := x.2.1 (M.fanFirstVertex f)
+  have hsecondNonneg := x.property.1 (M.fanSecondVertex f)
+  have hfirstNonneg := x.property.1 (M.fanFirstVertex f)
   refine ⟨x (M.fanSecondVertex f) / d, ?_, ?_⟩
   · exact div_nonneg hsecondNonneg hd.le
   · apply (div_le_one hd).mpr
@@ -1731,9 +1731,9 @@ base projection. -/
 theorem fanFaceMap_eq_lineMap_normalizedBase (f : M.FanFace)
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f})
     (hxCenter : x (M.fanCenterVertex f) < 1) :
-    (M.fanFaceMap f x).1 =
-      AffineMap.lineMap (K.faceCenter f.1).1
-        (M.fanFaceMap f (M.fanNormalizedBasePoint f x hxCenter)).1
+    (M.fanFaceMap f x).val =
+      AffineMap.lineMap (K.faceCenter f.1).val
+        (M.fanFaceMap f (M.fanNormalizedBasePoint f x hxCenter)).val
         (1 - x (M.fanCenterVertex f)) := by
   classical
   let c := M.fanCenterVertex f
@@ -1748,24 +1748,24 @@ theorem fanFaceMap_eq_lineMap_normalizedBase (f : M.FanFace)
     simp [p, q, M.fanFirstVertex_ne_second f]
   funext v
   rw [M.fanFaceMap_val]
-  change (∑ r, x r * r.1.1 v) = _
+  change (∑ r, x r * r.val.val v) = _
   rw [M.fanVertex_univ f, Finset.sum_insert hcNot,
     Finset.sum_insert hpNot, Finset.sum_singleton,
     AffineMap.lineMap_apply_module]
   rw [M.fanFaceMap_val]
-  change x c * c.1.1 v + (x p * p.1.1 v + x q * q.1.1 v) =
-    (1 - d) * (K.faceCenter f.1).1 v +
-      d * (∑ r, M.fanNormalizedBasePoint f x hxCenter r * r.1.1 v)
+  change x c * c.val.val v + (x p * p.val.val v + x q * q.val.val v) =
+    (1 - d) * (K.faceCenter f.1).val v +
+      d * (∑ r, M.fanNormalizedBasePoint f x hxCenter r * r.val.val v)
   rw [M.fanVertex_univ f, Finset.sum_insert hcNot,
     Finset.sum_insert hpNot, Finset.sum_singleton,
     M.fanNormalizedBasePoint_apply_center f x hxCenter,
     M.fanNormalizedBasePoint_apply_first f x hxCenter,
     M.fanNormalizedBasePoint_apply_second f x hxCenter]
-  change x c * c.1.1 v + (x p * p.1.1 v + x q * q.1.1 v) =
-    (1 - d) * (K.faceCenter f.1).1 v +
-      d * (0 * c.1.1 v +
-        (x p / d * p.1.1 v + x q / d * q.1.1 v))
-  have hcval : c.1.1 = (K.faceCenter f.1).1 := rfl
+  change x c * c.val.val v + (x p * p.val.val v + x q * q.val.val v) =
+    (1 - d) * (K.faceCenter f.1).val v +
+      d * (0 * c.val.val v +
+        (x p / d * p.val.val v + x q / d * q.val.val v))
+  have hcval : c.val.val = (K.faceCenter f.1).val := rfl
   rw [hcval]
   dsimp only [d, c] at hd ⊢
   field_simp [hd]
@@ -1774,22 +1774,22 @@ theorem fanFaceMap_eq_lineMap_normalizedBase (f : M.FanFace)
 /-- The coordinate opposite a fan base is exactly one third of the cone-center weight. -/
 theorem fanFaceMap_opposite (f : M.FanFace)
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f}) :
-    (M.fanFaceMap f x).1 (K.faceVertex f.1 (f.2.1 + 2)) =
+    (M.fanFaceMap f x).val (K.faceVertex f.1 (f.2.1 + 2)) =
       x (M.fanCenterVertex f) / 3 := by
   classical
   let c := M.fanCenterVertex f
   let opposite := K.faceVertex f.1 (f.2.1 + 2)
   rw [M.fanFaceMap_val]
-  change (∑ p, x p * p.1.1 opposite) = x c / 3
+  change (∑ p, x p * p.val.val opposite) = x c / 3
   rw [Finset.sum_eq_single c]
-  · have hc : c.1.1 opposite = 1 / 3 := by
+  · have hc : c.val.val opposite = 1 / 3 := by
       simpa only [c, fanCenterVertex, opposite] using
         K.faceCenter_coordinate f.1
           (K.faceVertex_mem f.1 (f.2.1 + 2))
     rw [hc]
     ring
   · intro p _ hpc
-    have hp := p.2
+    have hp := p.property
     simp only [fanFaceVertices, Finset.mem_insert,
       Finset.mem_singleton] at hp
     rcases hp with hp | hp | hp
@@ -1797,7 +1797,7 @@ theorem fanFaceMap_opposite (f : M.FanFace)
     · rw [mul_eq_zero]
       apply Or.inr
       have hpEdge :
-          p.1 ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).1 := by
+          p.val ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).val := by
         simpa only [hp] using
           ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
             (M.edgeIntervalFirst_mem_edgeMarks
@@ -1807,7 +1807,7 @@ theorem fanFaceMap_opposite (f : M.FanFace)
     · rw [mul_eq_zero]
       apply Or.inr
       have hpEdge :
-          p.1 ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).1 := by
+          p.val ∈ K.faceCarrier (K.faceEdge f.1 f.2.1).val := by
         simpa only [hp] using
           ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
             (M.edgeIntervalSecond_mem_edgeMarks
@@ -1823,10 +1823,10 @@ theorem fanCenterWeight_eq_zero_of_mem_baseEdge
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f})
     (hx :
       M.fanFaceMap f x ∈
-        K.faceCarrier (K.faceEdge f.1 f.2.1).1) :
+        K.faceCarrier (K.faceEdge f.1 f.2.1).val) :
     x (M.fanCenterVertex f) = 0 := by
   have hopposite :
-      (M.fanFaceMap f x).1 (K.faceVertex f.1 (f.2.1 + 2)) = 0 :=
+      (M.fanFaceMap f x).val (K.faceVertex f.1 (f.2.1 + 2)) = 0 :=
     hx _ (K.intrinsicFaceVertex_add_two_not_mem_faceEdge f.1 f.2.1)
   rw [M.fanFaceMap_opposite] at hopposite
   linarith
@@ -1836,21 +1836,21 @@ theorem fanFaceMap_faceVertex_lower_bound (f : M.FanFace)
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f})
     (i : ZMod 3) :
     x (M.fanCenterVertex f) / 3 ≤
-      (M.fanFaceMap f x).1 (K.faceVertex f.1 i) := by
+      (M.fanFaceMap f x).val (K.faceVertex f.1 i) := by
   classical
   let c := M.fanCenterVertex f
-  have hcValue : c.1.1 (K.faceVertex f.1 i) = 1 / 3 := by
+  have hcValue : c.val.val (K.faceVertex f.1 i) = 1 / 3 := by
     simpa only [c, fanCenterVertex] using
       K.faceCenter_coordinate f.1 (K.faceVertex_mem f.1 i)
   have hterm :
-      x c * c.1.1 (K.faceVertex f.1 i) ≤
-        ∑ p, x p * p.1.1 (K.faceVertex f.1 i) :=
+      x c * c.val.val (K.faceVertex f.1 i) ≤
+        ∑ p, x p * p.val.val (K.faceVertex f.1 i) :=
     Finset.single_le_sum
-      (fun p _ ↦ mul_nonneg (x.2.1 p) (p.1.2.1.1 _))
+      (fun p _ ↦ mul_nonneg (x.property.1 p) (p.val.property.1.1 _))
       (Finset.mem_univ c)
   rw [M.fanFaceMap_val]
   change x c / 3 ≤
-    ∑ p, x p * p.1.1 (K.faceVertex f.1 i)
+    ∑ p, x p * p.val.val (K.faceVertex f.1 i)
   rw [hcValue] at hterm
   simpa only [c, div_eq_mul_inv, one_mul] using hterm
 
@@ -1878,9 +1878,9 @@ theorem fanCenterWeight_eq_of_faceMap_eq_of_parent_eq
     apply (div_le_div_iff_of_pos_right (by norm_num : (0 : ℝ) < 3)).mp
     calc
       y (M.fanCenterVertex ⟨t, j, b⟩) / 3 ≤
-          (M.fanFaceMap ⟨t, j, b⟩ y).1
+          (M.fanFaceMap ⟨t, j, b⟩ y).val
             (K.faceVertex t (i + 2)) := hyAtX
-      _ = (M.fanFaceMap ⟨t, i, a⟩ x).1
+      _ = (M.fanFaceMap ⟨t, i, a⟩ x).val
             (K.faceVertex t (i + 2)) := congrFun hval (K.faceVertex t (i + 2)) |>.symm
       _ = x (M.fanCenterVertex ⟨t, i, a⟩) / 3 := hxOpp
   have hleXY :
@@ -1889,9 +1889,9 @@ theorem fanCenterWeight_eq_of_faceMap_eq_of_parent_eq
     apply (div_le_div_iff_of_pos_right (by norm_num : (0 : ℝ) < 3)).mp
     calc
       x (M.fanCenterVertex ⟨t, i, a⟩) / 3 ≤
-          (M.fanFaceMap ⟨t, i, a⟩ x).1
+          (M.fanFaceMap ⟨t, i, a⟩ x).val
             (K.faceVertex t (j + 2)) := hxAtY
-      _ = (M.fanFaceMap ⟨t, j, b⟩ y).1
+      _ = (M.fanFaceMap ⟨t, j, b⟩ y).val
             (K.faceVertex t (j + 2)) := congrFun hval (K.faceVertex t (j + 2))
       _ = y (M.fanCenterVertex ⟨t, j, b⟩) / 3 := hyOpp
   exact le_antisymm hleXY hleYX
@@ -1919,9 +1919,9 @@ theorem edgeParameterValue_fanFaceMap_mem_Ioo_of_center_eq_zero
     M.edgeParameterValue (K.faceEdge f.1 f.2.1) (M.fanFaceMap f x) ∈
       Set.Ioo
         (M.edgeParameterValue (K.faceEdge f.1 f.2.1)
-          (M.fanFirstVertex f).1)
+          (M.fanFirstVertex f).val)
         (M.edgeParameterValue (K.faceEdge f.1 f.2.1)
-          (M.fanSecondVertex f).1) := by
+          (M.fanSecondVertex f).val) := by
   have hformula :=
     M.edgeParameterValue_fanFaceMap_of_center_eq_zero f x hxCenter
   have hsum := M.fanBaseWeights_sum_of_center_eq_zero f x hxCenter
@@ -1930,9 +1930,9 @@ theorem edgeParameterValue_fanFaceMap_mem_Ioo_of_center_eq_zero
   let z := M.edgeParameterValue (K.faceEdge f.1 f.2.1)
     (M.fanFaceMap f x)
   let a := M.edgeParameterValue (K.faceEdge f.1 f.2.1)
-    (M.fanFirstVertex f).1
+    (M.fanFirstVertex f).val
   let b := M.edgeParameterValue (K.faceEdge f.1 f.2.1)
-    (M.fanSecondVertex f).1
+    (M.fanSecondVertex f).val
   let α := x (M.fanFirstVertex f)
   let β := x (M.fanSecondVertex f)
   have hzLeft : z = a + β * (b - a) := by
@@ -1963,7 +1963,7 @@ theorem fanFaceMap_not_mem_points_of_center_zero_of_base_weights_pos
     M.fanFaceMap f x ∉ M.points := by
   intro hxMarked
   let e := K.faceEdge f.1 f.2.1
-  have hxEdge : M.fanFaceMap f x ∈ K.faceCarrier e.1 :=
+  have hxEdge : M.fanFaceMap f x ∈ K.faceCarrier e.val :=
     M.fanFaceMap_mem_baseEdge_of_center_eq_zero f x hxCenter
   have hxEdgeMark : M.fanFaceMap f x ∈ M.edgeMarks e :=
     (M.mem_edgeMarks_iff e _).mpr ⟨hxMarked, hxEdge⟩
@@ -1981,9 +1981,9 @@ theorem fanFaceMap_mem_edgePath_image_Ioo_of_center_zero_of_base_weights_pos
     (hxSecond : 0 < x (M.fanSecondVertex f)) :
     M.fanFaceMap f x ∈
       K.edgePath (K.faceEdge f.1 f.2.1) ''
-        {r : Set.Icc (0 : ℝ) 1 | 0 < r.1 ∧ r.1 < 1} := by
+        {r : Set.Icc (0 : ℝ) 1 | 0 < r.val ∧ r.val < 1} := by
   let e := K.faceEdge f.1 f.2.1
-  have hxEdge : M.fanFaceMap f x ∈ K.faceCarrier e.1 :=
+  have hxEdge : M.fanFaceMap f x ∈ K.faceCarrier e.val :=
     M.fanFaceMap_mem_baseEdge_of_center_eq_zero f x hxCenter
   let r := K.edgeParameter e (M.fanFaceMap f x) hxEdge
   refine ⟨r, ?_, K.edgePath_edgeParameter e _ hxEdge⟩
@@ -1991,11 +1991,11 @@ theorem fanFaceMap_mem_edgePath_image_Ioo_of_center_zero_of_base_weights_pos
     M.edgeParameterValue_fanFaceMap_mem_Ioo_of_center_eq_zero
       f x hxCenter hxFirst hxSecond
   have hfirstEdge :
-      (M.fanFirstVertex f).1 ∈ K.faceCarrier e.1 :=
+      (M.fanFirstVertex f).val ∈ K.faceCarrier e.val :=
     ((M.mem_edgeMarks_iff e _).mp
       (M.edgeIntervalFirst_mem_edgeMarks e f.2.2)).2
   have hsecondEdge :
-      (M.fanSecondVertex f).1 ∈ K.faceCarrier e.1 :=
+      (M.fanSecondVertex f).val ∈ K.faceCarrier e.val :=
     ((M.mem_edgeMarks_iff e _).mp
       (M.edgeIntervalSecond_mem_edgeMarks e f.2.2)).2
   have hfirstIcc :=
@@ -2019,110 +2019,110 @@ theorem fanCenterWeight_eq_zero_of_faceMap_eq_of_parent_ne
   apply le_antisymm
   · apply le_of_not_gt
     intro hxCenter
-    have hsubset : f.1.1 ⊆ g.1.1 := by
+    have hsubset : f.1.val ⊆ g.1.val := by
       intro v hvf
       by_contra hvg
-      let vf : f.1.1 := ⟨v, hvf⟩
+      let vf : f.1.val := ⟨v, hvf⟩
       let k : Fin 3 := (K.faceVertexEquiv f.1).symm vf
       let i : ZMod 3 := (ZMod.finEquiv 3) k
       have hi : K.faceVertex f.1 i = v := by
         change ((K.faceVertexEquiv f.1)
-          ((ZMod.finEquiv 3).symm ((ZMod.finEquiv 3) k))).1 = v
+          ((ZMod.finEquiv 3).symm ((ZMod.finEquiv 3) k))).val = v
         rw [(ZMod.finEquiv 3).symm_apply_apply,
           (K.faceVertexEquiv f.1).apply_symm_apply]
       have hlower := M.fanFaceMap_faceVertex_lower_bound f x i
       have hzero :
-          (M.fanFaceMap g y).1 (K.faceVertex f.1 i) = 0 :=
+          (M.fanFaceMap g y).val (K.faceVertex f.1 i) = 0 :=
         M.fanFaceMap_mem_faceCarrier g y _ (by simpa only [hi] using hvg)
       have hcoord := congrArg
-        (fun z : K.realization ↦ z.1 (K.faceVertex f.1 i)) hxy
+        (fun z : K.realization ↦ z.val (K.faceVertex f.1 i)) hxy
       rw [hcoord, hzero] at hlower
       nlinarith
-    have hval : f.1.1 = g.1.1 :=
+    have hval : f.1.val = g.1.val :=
       Finset.eq_of_subset_of_card_le hsubset (by
-        rw [K.faces_card f.1.1 f.1.2, K.faces_card g.1.1 g.1.2])
+        rw [K.faces_card f.1.val f.1.property, K.faces_card g.1.val g.1.property])
     exact hfg (Subtype.ext hval)
-  · exact x.2.1 _
+  · exact x.property.1 _
 
 /-- A fan point lying in a distinct old parent face has zero cone-center weight. -/
 theorem fanCenterWeight_eq_zero_of_mem_faceCarrier_of_parent_ne
     (f : M.FanFace) (g : K.Face) (hfg : f.1 ≠ g)
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f})
-    (hxg : M.fanFaceMap f x ∈ K.faceCarrier g.1) :
+    (hxg : M.fanFaceMap f x ∈ K.faceCarrier g.val) :
     x (M.fanCenterVertex f) = 0 := by
   apply le_antisymm
   · apply le_of_not_gt
     intro hxCenter
-    have hsubset : f.1.1 ⊆ g.1 := by
+    have hsubset : f.1.val ⊆ g.val := by
       intro v hvf
       by_contra hvg
-      let vf : f.1.1 := ⟨v, hvf⟩
+      let vf : f.1.val := ⟨v, hvf⟩
       let k : Fin 3 := (K.faceVertexEquiv f.1).symm vf
       let i : ZMod 3 := (ZMod.finEquiv 3) k
       have hi : K.faceVertex f.1 i = v := by
         change ((K.faceVertexEquiv f.1)
-          ((ZMod.finEquiv 3).symm ((ZMod.finEquiv 3) k))).1 = v
+          ((ZMod.finEquiv 3).symm ((ZMod.finEquiv 3) k))).val = v
         rw [(ZMod.finEquiv 3).symm_apply_apply,
           (K.faceVertexEquiv f.1).apply_symm_apply]
       have hlower := M.fanFaceMap_faceVertex_lower_bound f x i
       have hzero :
-          (M.fanFaceMap f x).1 (K.faceVertex f.1 i) = 0 :=
+          (M.fanFaceMap f x).val (K.faceVertex f.1 i) = 0 :=
         hxg _ (by simpa only [hi] using hvg)
       rw [hzero] at hlower
       nlinarith
-    have hval : f.1.1 = g.1 :=
+    have hval : f.1.val = g.val :=
       Finset.eq_of_subset_of_card_le hsubset (by
-        rw [K.faces_card f.1.1 f.1.2, K.faces_card g.1 g.2])
+        rw [K.faces_card f.1.val f.1.property, K.faces_card g.val g.property])
     exact hfg (Subtype.ext hval)
-  · exact x.2.1 _
+  · exact x.property.1 _
 
 /-- Extended coordinates of a marked fan triangle are the sum of its three vertex-weight
 spikes. -/
 theorem extendFaceCoordinates_fanFace (f : M.FanFace)
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f}) :
     extendFaceCoordinates (M.fanFaceVertices f) x =
-      Pi.single (M.fanCenterVertex f).1
+      Pi.single (M.fanCenterVertex f).val
           (x (M.fanCenterVertex f)) +
-        Pi.single (M.fanFirstVertex f).1
+        Pi.single (M.fanFirstVertex f).val
           (x (M.fanFirstVertex f)) +
-        Pi.single (M.fanSecondVertex f).1
+        Pi.single (M.fanSecondVertex f).val
           (x (M.fanSecondVertex f)) := by
   classical
   let c := M.fanCenterVertex f
   let p := M.fanFirstVertex f
   let q := M.fanSecondVertex f
-  have hcp : c.1 ≠ p.1 := fun h ↦
+  have hcp : c.val ≠ p.val := fun h ↦
     M.fanCenterVertex_ne_first f (Subtype.ext h)
-  have hcq : c.1 ≠ q.1 := fun h ↦
+  have hcq : c.val ≠ q.val := fun h ↦
     M.fanCenterVertex_ne_second f (Subtype.ext h)
-  have hpq : p.1 ≠ q.1 := fun h ↦
+  have hpq : p.val ≠ q.val := fun h ↦
     M.fanFirstVertex_ne_second f (Subtype.ext h)
   funext v
-  by_cases hvc : v = c.1
+  by_cases hvc : v = c.val
   · subst v
-    have hcMem : c.1 ∈ M.fanFaceVertices f := c.2
+    have hcMem : c.val ∈ M.fanFaceVertices f := c.property
     rw [extendFaceCoordinates_of_mem _ _ hcMem]
-    have hcEq : (⟨c.1, hcMem⟩ :
+    have hcEq : (⟨c.val, hcMem⟩ :
         {z // z ∈ M.fanFaceVertices f}) = c := Subtype.ext rfl
     rw [hcEq]
     simp only [Pi.add_apply, Pi.single_eq_same, ne_eq, hcp, not_false_eq_true, Pi.single_eq_of_ne,
       add_zero, hcq,
     c, p, q]
-  by_cases hvp : v = p.1
+  by_cases hvp : v = p.val
   · subst v
-    have hpMem : p.1 ∈ M.fanFaceVertices f := p.2
+    have hpMem : p.val ∈ M.fanFaceVertices f := p.property
     rw [extendFaceCoordinates_of_mem _ _ hpMem]
-    have hpEq : (⟨p.1, hpMem⟩ :
+    have hpEq : (⟨p.val, hpMem⟩ :
         {z // z ∈ M.fanFaceVertices f}) = p := Subtype.ext rfl
     rw [hpEq]
     simp only [Pi.add_apply, ne_eq, hcp, not_false_eq_true, Pi.single_eq_of_ne', Pi.single_eq_same,
       zero_add, hpq,
     Pi.single_eq_of_ne, add_zero, p, c, q]
-  by_cases hvq : v = q.1
+  by_cases hvq : v = q.val
   · subst v
-    have hqMem : q.1 ∈ M.fanFaceVertices f := q.2
+    have hqMem : q.val ∈ M.fanFaceVertices f := q.property
     rw [extendFaceCoordinates_of_mem _ _ hqMem]
-    have hqEq : (⟨q.1, hqMem⟩ :
+    have hqEq : (⟨q.val, hqMem⟩ :
         {z // z ∈ M.fanFaceVertices f}) = q := Subtype.ext rfl
     rw [hqEq]
     simp only [Pi.add_apply, ne_eq, hcq, not_false_eq_true, Pi.single_eq_of_ne', hpq, add_zero,
@@ -2145,24 +2145,24 @@ theorem fanEndpointData_of_center_eq_zero_of_not_base_weights_pos
     (hxCenter : x (M.fanCenterVertex f) = 0)
     (hxNot : ¬(0 < x (M.fanFirstVertex f) ∧
       0 < x (M.fanSecondVertex f))) :
-    ((M.fanFaceMap f x).1 = (M.fanFirstVertex f).1 ∧
+    ((M.fanFaceMap f x).val = (M.fanFirstVertex f).val ∧
       extendFaceCoordinates (M.fanFaceVertices f) x =
-        Pi.single (M.fanFirstVertex f).1 1) ∨
-    ((M.fanFaceMap f x).1 = (M.fanSecondVertex f).1 ∧
+        Pi.single (M.fanFirstVertex f).val 1) ∨
+    ((M.fanFaceMap f x).val = (M.fanSecondVertex f).val ∧
       extendFaceCoordinates (M.fanFaceVertices f) x =
-        Pi.single (M.fanSecondVertex f).1 1) := by
+        Pi.single (M.fanSecondVertex f).val 1) := by
   classical
   have hsum := M.fanBaseWeights_sum_of_center_eq_zero f x hxCenter
-  have hxFirstNonneg := x.2.1 (M.fanFirstVertex f)
-  have hxSecondNonneg := x.2.1 (M.fanSecondVertex f)
+  have hxFirstNonneg := x.property.1 (M.fanFirstVertex f)
+  have hxSecondNonneg := x.property.1 (M.fanSecondVertex f)
   by_cases hxFirst : x (M.fanFirstVertex f) = 0
   · right
     have hxSecond : x (M.fanSecondVertex f) = 1 := by
       rw [hxFirst, zero_add] at hsum
       exact hsum
-    have hxCenter' : x.1 (M.fanCenterVertex f) = 0 := hxCenter
-    have hxFirst' : x.1 (M.fanFirstVertex f) = 0 := hxFirst
-    have hxSecond' : x.1 (M.fanSecondVertex f) = 1 := hxSecond
+    have hxCenter' : x.val (M.fanCenterVertex f) = 0 := hxCenter
+    have hxFirst' : x.val (M.fanFirstVertex f) = 0 := hxFirst
+    have hxSecond' : x.val (M.fanSecondVertex f) = 1 := hxSecond
     have hxVertex : x = stdSimplex.vertex (M.fanSecondVertex f) := by
       apply Subtype.ext
       funext v
@@ -2195,9 +2195,9 @@ theorem fanEndpointData_of_center_eq_zero_of_not_base_weights_pos
     have hxFirstOne : x (M.fanFirstVertex f) = 1 := by
       rw [hxSecond, add_zero] at hsum
       exact hsum
-    have hxCenter' : x.1 (M.fanCenterVertex f) = 0 := hxCenter
-    have hxFirstOne' : x.1 (M.fanFirstVertex f) = 1 := hxFirstOne
-    have hxSecond' : x.1 (M.fanSecondVertex f) = 0 := hxSecond
+    have hxCenter' : x.val (M.fanCenterVertex f) = 0 := hxCenter
+    have hxFirstOne' : x.val (M.fanFirstVertex f) = 1 := hxFirstOne
+    have hxSecond' : x.val (M.fanSecondVertex f) = 0 := hxSecond
     have hxVertex : x = stdSimplex.vertex (M.fanFirstVertex f) := by
       apply Subtype.ext
       funext v
@@ -2271,17 +2271,17 @@ theorem fanExtendedCoordinates_eq_of_faceMap_eq_of_center_zero_of_base_weights_p
       hedge f.2.2 g.2.2
       (by simpa only [fanFirstVertex, fanSecondVertex, e] using hxIoo)
       hyIoo'
-  have hfirstVal : (M.fanFirstVertex f).1 = (M.fanFirstVertex g).1 := by
+  have hfirstVal : (M.fanFirstVertex f).val = (M.fanFirstVertex g).val := by
     simpa only [fanFirstVertex, e, d] using hends.1
-  have hsecondVal : (M.fanSecondVertex f).1 = (M.fanSecondVertex g).1 := by
+  have hsecondVal : (M.fanSecondVertex f).val = (M.fanSecondVertex g).val := by
     simpa only [fanSecondVertex, e, d] using hends.2
   have hfirstParameter :
-      M.edgeParameterValue e (M.fanFirstVertex f).1 =
-        M.edgeParameterValue d (M.fanFirstVertex g).1 := by
+      M.edgeParameterValue e (M.fanFirstVertex f).val =
+        M.edgeParameterValue d (M.fanFirstVertex g).val := by
     rw [hedge, hfirstVal]
   have hsecondParameter :
-      M.edgeParameterValue e (M.fanSecondVertex f).1 =
-        M.edgeParameterValue d (M.fanSecondVertex g).1 := by
+      M.edgeParameterValue e (M.fanSecondVertex f).val =
+        M.edgeParameterValue d (M.fanSecondVertex g).val := by
     rw [hedge, hsecondVal]
   have hxSum := M.fanBaseWeights_sum_of_center_eq_zero f x hxCenter
   have hySum := M.fanBaseWeights_sum_of_center_eq_zero g y hyCenter
@@ -2291,76 +2291,76 @@ theorem fanExtendedCoordinates_eq_of_faceMap_eq_of_center_zero_of_base_weights_p
     M.edgeParameterValue_fanFaceMap_of_center_eq_zero g y hyCenter
   change M.edgeParameterValue e (M.fanFaceMap f x) =
       x (M.fanFirstVertex f) *
-          M.edgeParameterValue e (M.fanFirstVertex f).1 +
+          M.edgeParameterValue e (M.fanFirstVertex f).val +
         x (M.fanSecondVertex f) *
-          M.edgeParameterValue e (M.fanSecondVertex f).1 at hxFormula
+          M.edgeParameterValue e (M.fanSecondVertex f).val at hxFormula
   change M.edgeParameterValue d (M.fanFaceMap g y) =
       y (M.fanFirstVertex g) *
-          M.edgeParameterValue d (M.fanFirstVertex g).1 +
+          M.edgeParameterValue d (M.fanFirstVertex g).val +
         y (M.fanSecondVertex g) *
-          M.edgeParameterValue d (M.fanSecondVertex g).1 at hyFormula
+          M.edgeParameterValue d (M.fanSecondVertex g).val at hyFormula
   have hstrict := M.edgeInterval_parameter_lt e f.2.2
-  change M.edgeParameterValue e (M.fanFirstVertex f).1 <
-    M.edgeParameterValue e (M.fanSecondVertex f).1 at hstrict
+  change M.edgeParameterValue e (M.fanFirstVertex f).val <
+    M.edgeParameterValue e (M.fanSecondVertex f).val at hstrict
   have hxNormalized :
       M.edgeParameterValue e (M.fanFaceMap f x) =
-        M.edgeParameterValue e (M.fanFirstVertex f).1 +
+        M.edgeParameterValue e (M.fanFirstVertex f).val +
           x (M.fanSecondVertex f) *
-            (M.edgeParameterValue e (M.fanSecondVertex f).1 -
-              M.edgeParameterValue e (M.fanFirstVertex f).1) := by
+            (M.edgeParameterValue e (M.fanSecondVertex f).val -
+              M.edgeParameterValue e (M.fanFirstVertex f).val) := by
     calc
       M.edgeParameterValue e (M.fanFaceMap f x) =
           x (M.fanFirstVertex f) *
-              M.edgeParameterValue e (M.fanFirstVertex f).1 +
+              M.edgeParameterValue e (M.fanFirstVertex f).val +
             x (M.fanSecondVertex f) *
-              M.edgeParameterValue e (M.fanSecondVertex f).1 := hxFormula
+              M.edgeParameterValue e (M.fanSecondVertex f).val := hxFormula
       _ = (x (M.fanFirstVertex f) + x (M.fanSecondVertex f)) *
-              M.edgeParameterValue e (M.fanFirstVertex f).1 +
+              M.edgeParameterValue e (M.fanFirstVertex f).val +
             x (M.fanSecondVertex f) *
-              (M.edgeParameterValue e (M.fanSecondVertex f).1 -
-                M.edgeParameterValue e (M.fanFirstVertex f).1) := by ring
+              (M.edgeParameterValue e (M.fanSecondVertex f).val -
+                M.edgeParameterValue e (M.fanFirstVertex f).val) := by ring
       _ = _ := by rw [hxSum, one_mul]
   have hyNormalized :
       M.edgeParameterValue d (M.fanFaceMap g y) =
-        M.edgeParameterValue d (M.fanFirstVertex g).1 +
+        M.edgeParameterValue d (M.fanFirstVertex g).val +
           y (M.fanSecondVertex g) *
-            (M.edgeParameterValue d (M.fanSecondVertex g).1 -
-              M.edgeParameterValue d (M.fanFirstVertex g).1) := by
+            (M.edgeParameterValue d (M.fanSecondVertex g).val -
+              M.edgeParameterValue d (M.fanFirstVertex g).val) := by
     calc
       M.edgeParameterValue d (M.fanFaceMap g y) =
           y (M.fanFirstVertex g) *
-              M.edgeParameterValue d (M.fanFirstVertex g).1 +
+              M.edgeParameterValue d (M.fanFirstVertex g).val +
             y (M.fanSecondVertex g) *
-              M.edgeParameterValue d (M.fanSecondVertex g).1 := hyFormula
+              M.edgeParameterValue d (M.fanSecondVertex g).val := hyFormula
       _ = (y (M.fanFirstVertex g) + y (M.fanSecondVertex g)) *
-              M.edgeParameterValue d (M.fanFirstVertex g).1 +
+              M.edgeParameterValue d (M.fanFirstVertex g).val +
             y (M.fanSecondVertex g) *
-              (M.edgeParameterValue d (M.fanSecondVertex g).1 -
-                M.edgeParameterValue d (M.fanFirstVertex g).1) := by ring
+              (M.edgeParameterValue d (M.fanSecondVertex g).val -
+                M.edgeParameterValue d (M.fanFirstVertex g).val) := by ring
       _ = _ := by rw [hySum, one_mul]
   have hyNormalized' :
       M.edgeParameterValue e (M.fanFaceMap f x) =
-        M.edgeParameterValue e (M.fanFirstVertex f).1 +
+        M.edgeParameterValue e (M.fanFirstVertex f).val +
           y (M.fanSecondVertex g) *
-            (M.edgeParameterValue e (M.fanSecondVertex f).1 -
-              M.edgeParameterValue e (M.fanFirstVertex f).1) := by
+            (M.edgeParameterValue e (M.fanSecondVertex f).val -
+              M.edgeParameterValue e (M.fanFirstVertex f).val) := by
     calc
       M.edgeParameterValue e (M.fanFaceMap f x) =
           M.edgeParameterValue d (M.fanFaceMap g y) := hparameter
-      _ = M.edgeParameterValue d (M.fanFirstVertex g).1 +
+      _ = M.edgeParameterValue d (M.fanFirstVertex g).val +
           y (M.fanSecondVertex g) *
-            (M.edgeParameterValue d (M.fanSecondVertex g).1 -
-              M.edgeParameterValue d (M.fanFirstVertex g).1) := hyNormalized
+            (M.edgeParameterValue d (M.fanSecondVertex g).val -
+              M.edgeParameterValue d (M.fanFirstVertex g).val) := hyNormalized
       _ = _ := by rw [← hfirstParameter, ← hsecondParameter]
   have hsecondWeight :
       x (M.fanSecondVertex f) = y (M.fanSecondVertex g) := by
     have hmul :
         x (M.fanSecondVertex f) *
-            (M.edgeParameterValue e (M.fanSecondVertex f).1 -
-              M.edgeParameterValue e (M.fanFirstVertex f).1) =
+            (M.edgeParameterValue e (M.fanSecondVertex f).val -
+              M.edgeParameterValue e (M.fanFirstVertex f).val) =
           y (M.fanSecondVertex g) *
-            (M.edgeParameterValue e (M.fanSecondVertex f).1 -
-              M.edgeParameterValue e (M.fanFirstVertex f).1) := by
+            (M.edgeParameterValue e (M.fanSecondVertex f).val -
+              M.edgeParameterValue e (M.fanFirstVertex f).val) := by
       linarith [hxNormalized, hyNormalized']
     exact mul_right_cancel₀ (sub_ne_zero.mpr (ne_of_gt hstrict)) hmul
   have hfirstWeight :
@@ -2381,13 +2381,13 @@ theorem fanFaceMap_mem_points_of_center_zero_of_not_base_weights_pos
     M.fanFaceMap f x ∈ M.points := by
   rcases M.fanEndpointData_of_center_eq_zero_of_not_base_weights_pos
       f x hxCenter hxNot with hxEnd | hxEnd
-  · have hmap : M.fanFaceMap f x = (M.fanFirstVertex f).1 :=
+  · have hmap : M.fanFaceMap f x = (M.fanFirstVertex f).val :=
       Subtype.ext hxEnd.1
     rw [hmap]
     exact ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
       (M.edgeIntervalFirst_mem_edgeMarks
         (K.faceEdge f.1 f.2.1) f.2.2)).1
-  · have hmap : M.fanFaceMap f x = (M.fanSecondVertex f).1 :=
+  · have hmap : M.fanFaceMap f x = (M.fanSecondVertex f).val :=
       Subtype.ext hxEnd.1
     rw [hmap]
     exact ((M.mem_edgeMarks_iff (K.faceEdge f.1 f.2.1) _).mp
@@ -2438,29 +2438,29 @@ theorem fanExtendedCoordinates_eq_of_faceMap_eq_of_center_zero
     · rcases M.fanEndpointData_of_center_eq_zero_of_not_base_weights_pos
           g y hyCenter hyNot with hyEnd | hyEnd
       · have hvFun :
-            (M.fanFirstVertex f).1.1 = (M.fanFirstVertex g).1.1 :=
+            (M.fanFirstVertex f).val.val = (M.fanFirstVertex g).val.val :=
           hxEnd.1.symm.trans ((congrArg Subtype.val hxy).trans hyEnd.1)
-        have hv : (M.fanFirstVertex f).1 = (M.fanFirstVertex g).1 :=
+        have hv : (M.fanFirstVertex f).val = (M.fanFirstVertex g).val :=
           Subtype.ext hvFun
         rw [hxEnd.2, hyEnd.2, hv]
       · have hvFun :
-            (M.fanFirstVertex f).1.1 = (M.fanSecondVertex g).1.1 :=
+            (M.fanFirstVertex f).val.val = (M.fanSecondVertex g).val.val :=
           hxEnd.1.symm.trans ((congrArg Subtype.val hxy).trans hyEnd.1)
-        have hv : (M.fanFirstVertex f).1 = (M.fanSecondVertex g).1 :=
+        have hv : (M.fanFirstVertex f).val = (M.fanSecondVertex g).val :=
           Subtype.ext hvFun
         rw [hxEnd.2, hyEnd.2, hv]
     · rcases M.fanEndpointData_of_center_eq_zero_of_not_base_weights_pos
           g y hyCenter hyNot with hyEnd | hyEnd
       · have hvFun :
-            (M.fanSecondVertex f).1.1 = (M.fanFirstVertex g).1.1 :=
+            (M.fanSecondVertex f).val.val = (M.fanFirstVertex g).val.val :=
           hxEnd.1.symm.trans ((congrArg Subtype.val hxy).trans hyEnd.1)
-        have hv : (M.fanSecondVertex f).1 = (M.fanFirstVertex g).1 :=
+        have hv : (M.fanSecondVertex f).val = (M.fanFirstVertex g).val :=
           Subtype.ext hvFun
         rw [hxEnd.2, hyEnd.2, hv]
       · have hvFun :
-            (M.fanSecondVertex f).1.1 = (M.fanSecondVertex g).1.1 :=
+            (M.fanSecondVertex f).val.val = (M.fanSecondVertex g).val.val :=
           hxEnd.1.symm.trans ((congrArg Subtype.val hxy).trans hyEnd.1)
-        have hv : (M.fanSecondVertex f).1 = (M.fanSecondVertex g).1 :=
+        have hv : (M.fanSecondVertex f).val = (M.fanSecondVertex g).val :=
           Subtype.ext hvFun
         rw [hxEnd.2, hyEnd.2, hv]
 
@@ -2491,13 +2491,13 @@ theorem fanNormalizedBaseFaceMap_eq_of_same_parent
   apply Subtype.ext
   funext v
   have hline :
-      AffineMap.lineMap (K.faceCenter t).1
+      AffineMap.lineMap (K.faceCenter t).val
           (M.fanFaceMap ⟨t, i, a⟩
-            (M.fanNormalizedBasePoint ⟨t, i, a⟩ x hxCenter)).1
+            (M.fanNormalizedBasePoint ⟨t, i, a⟩ x hxCenter)).val
           (1 - cx) =
-        AffineMap.lineMap (K.faceCenter t).1
+        AffineMap.lineMap (K.faceCenter t).val
           (M.fanFaceMap ⟨t, j, b⟩
-            (M.fanNormalizedBasePoint ⟨t, j, b⟩ y hyCenter)).1
+            (M.fanNormalizedBasePoint ⟨t, j, b⟩ y hyCenter)).val
           (1 - cy) := by
     rw [← hxLine, ← hyLine]
     exact congrArg Subtype.val hxy
@@ -2516,7 +2516,7 @@ theorem extendFaceCoordinates_eq_center_add_smul_normalizedBase
     (x : stdSimplex ℝ {p // p ∈ M.fanFaceVertices f})
     (hxCenter : x (M.fanCenterVertex f) < 1) :
     extendFaceCoordinates (M.fanFaceVertices f) x =
-      Pi.single (M.fanCenterVertex f).1
+      Pi.single (M.fanCenterVertex f).val
           (x (M.fanCenterVertex f)) +
         (1 - x (M.fanCenterVertex f)) •
           extendFaceCoordinates (M.fanFaceVertices f)
@@ -2524,22 +2524,22 @@ theorem extendFaceCoordinates_eq_center_add_smul_normalizedBase
   classical
   let d := 1 - x (M.fanCenterVertex f)
   have hd : d ≠ 0 := (sub_pos.mpr hxCenter).ne'
-  have hfirst : d • Pi.single (M.fanFirstVertex f).1
+  have hfirst : d • Pi.single (M.fanFirstVertex f).val
         (x (M.fanFirstVertex f) / d) =
-      Pi.single (M.fanFirstVertex f).1
+      Pi.single (M.fanFirstVertex f).val
         (x (M.fanFirstVertex f)) := by
     funext v
-    by_cases hv : (M.fanFirstVertex f).1 = v
+    by_cases hv : (M.fanFirstVertex f).val = v
     · simp only [hv, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul]
       exact mul_div_cancel₀ _ hd
     · simp only [Pi.smul_apply, ne_eq, hv, not_false_eq_true, Pi.single_eq_of_ne', smul_eq_mul,
         mul_zero]
-  have hsecond : d • Pi.single (M.fanSecondVertex f).1
+  have hsecond : d • Pi.single (M.fanSecondVertex f).val
         (x (M.fanSecondVertex f) / d) =
-      Pi.single (M.fanSecondVertex f).1
+      Pi.single (M.fanSecondVertex f).val
         (x (M.fanSecondVertex f)) := by
     funext v
-    by_cases hv : (M.fanSecondVertex f).1 = v
+    by_cases hv : (M.fanSecondVertex f).val = v
     · simp only [hv, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul]
       exact mul_div_cancel₀ _ hd
     · simp [hv]
@@ -2552,20 +2552,20 @@ theorem extendFaceCoordinates_eq_center_add_smul_normalizedBase
   dsimp only [d] at hfirst hsecond
   rw [smul_add, smul_add, Pi.single_zero, smul_zero, zero_add]
   change
-    Pi.single (M.fanCenterVertex f).1
+    Pi.single (M.fanCenterVertex f).val
           (x (M.fanCenterVertex f)) +
-        Pi.single (M.fanFirstVertex f).1
+        Pi.single (M.fanFirstVertex f).val
           (x (M.fanFirstVertex f)) +
-      Pi.single (M.fanSecondVertex f).1
+      Pi.single (M.fanSecondVertex f).val
           (x (M.fanSecondVertex f)) =
-      Pi.single (M.fanCenterVertex f).1
+      Pi.single (M.fanCenterVertex f).val
           (x (M.fanCenterVertex f)) +
         ((1 - x (M.fanCenterVertex f)) •
-            Pi.single (M.fanFirstVertex f).1
+            Pi.single (M.fanFirstVertex f).val
               (x (M.fanFirstVertex f) /
                 (1 - x (M.fanCenterVertex f))) +
           (1 - x (M.fanCenterVertex f)) •
-            Pi.single (M.fanSecondVertex f).1
+            Pi.single (M.fanSecondVertex f).val
               (x (M.fanSecondVertex f) /
                 (1 - x (M.fanCenterVertex f))))
   rw [hfirst, hsecond, add_assoc]
@@ -2592,10 +2592,10 @@ theorem fanExtendedCoordinates_eq_of_faceMap_eq_of_same_parent
   change y (M.fanCenterVertex ⟨t, j, b⟩) +
       y (M.fanFirstVertex ⟨t, j, b⟩) +
     y (M.fanSecondVertex ⟨t, j, b⟩) = 1 at hySum
-  have hxFirstNonneg := x.2.1 (M.fanFirstVertex ⟨t, i, a⟩)
-  have hxSecondNonneg := x.2.1 (M.fanSecondVertex ⟨t, i, a⟩)
-  have hyFirstNonneg := y.2.1 (M.fanFirstVertex ⟨t, j, b⟩)
-  have hySecondNonneg := y.2.1 (M.fanSecondVertex ⟨t, j, b⟩)
+  have hxFirstNonneg := x.property.1 (M.fanFirstVertex ⟨t, i, a⟩)
+  have hxSecondNonneg := x.property.1 (M.fanSecondVertex ⟨t, i, a⟩)
+  have hyFirstNonneg := y.property.1 (M.fanFirstVertex ⟨t, j, b⟩)
+  have hySecondNonneg := y.property.1 (M.fanSecondVertex ⟨t, j, b⟩)
   change 0 ≤ x (M.fanFirstVertex ⟨t, i, a⟩) at hxFirstNonneg
   change 0 ≤ x (M.fanSecondVertex ⟨t, i, a⟩) at hxSecondNonneg
   change 0 ≤ y (M.fanFirstVertex ⟨t, j, b⟩) at hyFirstNonneg
@@ -2637,14 +2637,14 @@ theorem fanExtendedCoordinates_eq_of_faceMap_eq_of_same_parent
         (M.fanNormalizedBasePoint_apply_center ⟨t, j, b⟩ y hyCenter)
     calc
       extendFaceCoordinates (M.fanFaceVertices ⟨t, i, a⟩) x =
-          Pi.single (M.fanCenterVertex ⟨t, i, a⟩).1
+          Pi.single (M.fanCenterVertex ⟨t, i, a⟩).val
               (x (M.fanCenterVertex ⟨t, i, a⟩)) +
             (1 - x (M.fanCenterVertex ⟨t, i, a⟩)) •
               extendFaceCoordinates (M.fanFaceVertices ⟨t, i, a⟩)
                 (M.fanNormalizedBasePoint ⟨t, i, a⟩ x hxCenter) :=
         M.extendFaceCoordinates_eq_center_add_smul_normalizedBase
           ⟨t, i, a⟩ x hxCenter
-      _ = Pi.single (M.fanCenterVertex ⟨t, j, b⟩).1
+      _ = Pi.single (M.fanCenterVertex ⟨t, j, b⟩).val
               (y (M.fanCenterVertex ⟨t, j, b⟩)) +
             (1 - y (M.fanCenterVertex ⟨t, j, b⟩)) •
               extendFaceCoordinates (M.fanFaceVertices ⟨t, j, b⟩)
@@ -2697,12 +2697,12 @@ abbrev FanVertex := {p : K.realization // p ∈ M.fanVertices}
 /-- Include the three local vertices of one fan face in the global used-vertex type. -/
 noncomputable def fanVertexEmbedding (f : M.FanFace) :
     {p // p ∈ M.fanFaceVertices f} ↪ M.FanVertex where
-  toFun p := ⟨p.1, Finset.mem_biUnion.mpr
-    ⟨f, Finset.mem_univ f, p.2⟩⟩
+  toFun p := ⟨p.val, Finset.mem_biUnion.mpr
+    ⟨f, Finset.mem_univ f, p.property⟩⟩
   inj' := by
     intro p q hpq
     apply Subtype.ext
-    exact congrArg (fun z : M.FanVertex ↦ z.1) hpq
+    exact congrArg (fun z : M.FanVertex ↦ z.val) hpq
 
 /-- The three vertices of a marked fan face, regarded as global used vertices. -/
 noncomputable def globalFanFaceVertices (f : M.FanFace) :
@@ -2711,15 +2711,15 @@ noncomputable def globalFanFaceVertices (f : M.FanFace) :
 
 theorem mem_globalFanFaceVertices_iff (f : M.FanFace) (v : M.FanVertex) :
     v ∈ M.globalFanFaceVertices f ↔
-      v.1 ∈ M.fanFaceVertices f := by
+      v.val ∈ M.fanFaceVertices f := by
   constructor
   · intro hv
     obtain ⟨p, -, hp⟩ := Finset.mem_map.mp hv
-    have hval : p.1 = v.1 := congrArg Subtype.val hp
+    have hval : p.val = v.val := congrArg Subtype.val hp
     rw [← hval]
-    exact p.2
+    exact p.property
   · intro hv
-    let p : {p // p ∈ M.fanFaceVertices f} := ⟨v.1, hv⟩
+    let p : {p // p ∈ M.fanFaceVertices f} := ⟨v.val, hv⟩
     apply Finset.mem_map.mpr
     refine ⟨p, Finset.mem_attach _ _, ?_⟩
     apply Subtype.ext
@@ -2738,14 +2738,14 @@ noncomputable def globalFanSecond (f : M.FanFace) : M.FanVertex :=
   M.fanVertexEmbedding f (M.fanSecondVertex f)
 
 @[simp] theorem globalFanCenter_val (f : M.FanFace) :
-    (M.globalFanCenter f).1 = K.faceCenter f.1 := rfl
+    (M.globalFanCenter f).val = K.faceCenter f.1 := rfl
 
 @[simp] theorem globalFanFirst_val (f : M.FanFace) :
-    (M.globalFanFirst f).1 =
+    (M.globalFanFirst f).val =
       M.edgeIntervalFirst (K.faceEdge f.1 f.2.1) f.2.2 := rfl
 
 @[simp] theorem globalFanSecond_val (f : M.FanFace) :
-    (M.globalFanSecond f).1 =
+    (M.globalFanSecond f).val =
       M.edgeIntervalSecond (K.faceEdge f.1 f.2.1) f.2.2 := rfl
 
 theorem globalFanFaceVertices_eq (f : M.FanFace) :
@@ -2813,11 +2813,11 @@ theorem eq_globalFanBase_of_card_two_of_subset_of_center_notMem
 noncomputable def fanFaceVertexEquiv (f : M.FanFace) :
     {v // v ∈ M.globalFanFaceVertices f} ≃
       {p // p ∈ M.fanFaceVertices f} where
-  toFun v := ⟨v.1.1,
-    (M.mem_globalFanFaceVertices_iff f v.1).mp v.2⟩
-  invFun p := ⟨⟨p.1, Finset.mem_biUnion.mpr
-      ⟨f, Finset.mem_univ f, p.2⟩⟩,
-    (M.mem_globalFanFaceVertices_iff f _).mpr p.2⟩
+  toFun v := ⟨v.val.val,
+    (M.mem_globalFanFaceVertices_iff f v.val).mp v.property⟩
+  invFun p := ⟨⟨p.val, Finset.mem_biUnion.mpr
+      ⟨f, Finset.mem_univ f, p.property⟩⟩,
+    (M.mem_globalFanFaceVertices_iff f _).mpr p.property⟩
   left_inv v := by
     apply Subtype.ext
     apply Subtype.ext
@@ -2828,7 +2828,7 @@ noncomputable def fanFaceVertexEquiv (f : M.FanFace) :
 
 @[simp] theorem fanFaceVertexEquiv_apply_val (f : M.FanFace)
     (v : {v // v ∈ M.globalFanFaceVertices f}) :
-    (M.fanFaceVertexEquiv f v).1 = v.1.1 := rfl
+    (M.fanFaceVertexEquiv f v).val = v.val.val := rfl
 
 /-- Relabel a simplex on global fan vertices as a simplex on geometric points. -/
 noncomputable def fanRelabelSimplex (f : M.FanFace)
@@ -2840,11 +2840,11 @@ theorem fanRelabel_extended_apply (f : M.FanFace)
     (x : stdSimplex ℝ {v // v ∈ M.globalFanFaceVertices f})
     (v : M.FanVertex) :
     extendFaceCoordinates (M.fanFaceVertices f)
-        (M.fanRelabelSimplex f x) v.1 =
+        (M.fanRelabelSimplex f x) v.val =
       extendFaceCoordinates (M.globalFanFaceVertices f) x v := by
   classical
   by_cases hv : v ∈ M.globalFanFaceVertices f
-  · have hp : v.1 ∈ M.fanFaceVertices f :=
+  · have hp : v.val ∈ M.fanFaceVertices f :=
       (M.mem_globalFanFaceVertices_iff f v).mp hv
     rw [extendFaceCoordinates_of_mem _ _ hp,
       extendFaceCoordinates_of_mem _ _ hv]
@@ -2853,16 +2853,16 @@ theorem fanRelabel_extended_apply (f : M.FanFace)
     let q : {q // q ∈ M.globalFanFaceVertices f} := ⟨v, hv⟩
     have hfilter : Finset.univ.filter
         (fun z : {z // z ∈ M.globalFanFaceVertices f} ↦
-          M.fanFaceVertexEquiv f z = ⟨v.1, hp⟩) = {q} := by
+          M.fanFaceVertexEquiv f z = ⟨v.val, hp⟩) = {q} := by
       ext z
       simp only [Finset.mem_filter, Finset.mem_univ, true_and,
         Finset.mem_singleton]
       constructor
       · intro hz
-        have hactual : z.1.1 = q.1.1 := by
+        have hactual : z.val.val = q.val.val := by
           simpa only [M.fanFaceVertexEquiv_apply_val f] using
             congrArg
-              (fun w : {p // p ∈ M.fanFaceVertices f} ↦ w.1) hz
+              (fun w : {p // p ∈ M.fanFaceVertices f} ↦ w.val) hz
         exact Subtype.ext (Subtype.ext hactual)
       · intro hz
         subst z
@@ -2870,7 +2870,7 @@ theorem fanRelabel_extended_apply (f : M.FanFace)
         rfl
     rw [hfilter]
     simp only [Finset.sum_singleton, q]
-  · have hp : v.1 ∉ M.fanFaceVertices f :=
+  · have hp : v.val ∉ M.fanFaceVertices f :=
       fun hp ↦ hv ((M.mem_globalFanFaceVertices_iff f v).mpr hp)
     rw [extendFaceCoordinates_of_notMem _ _ hp,
       extendFaceCoordinates_of_notMem _ _ hv]
@@ -2890,7 +2890,7 @@ theorem fanRelabel_extended_eq_iff
     funext v
     rw [← M.fanRelabel_extended_apply f x v,
       ← M.fanRelabel_extended_apply g y v,
-      congrFun h v.1]
+      congrFun h v.val]
   · intro h
     funext p
     by_cases hpf : p ∈ M.fanFaceVertices f
@@ -2939,7 +2939,7 @@ theorem range_globalFanFaceMap (f : M.FanFace) :
 
 theorem globalFanFaceMap_mem_faceCarrier (f : M.FanFace)
     (x : stdSimplex ℝ {v // v ∈ M.globalFanFaceVertices f}) :
-    M.globalFanFaceMap f x ∈ K.faceCarrier f.1.1 :=
+    M.globalFanFaceMap f x ∈ K.faceCarrier f.1.val :=
   M.fanFaceMap_mem_faceCarrier f (M.fanRelabelSimplex f x)
 
 /-- The affine map that evaluates global fan-vertex coordinates in the old intrinsic barycentric
@@ -2947,11 +2947,11 @@ space. -/
 noncomputable def fanBarycentricAffine :
     (M.FanVertex → ℝ) →ᵃ[ℝ] (K.Vertex → ℝ) :=
   (∑ v : M.FanVertex,
-    (LinearMap.proj v).smulRight (v.1.1 : K.Vertex → ℝ)).toAffineMap
+    (LinearMap.proj v).smulRight (v.val.val : K.Vertex → ℝ)).toAffineMap
 
 @[simp] theorem fanBarycentricAffine_apply (z : M.FanVertex → ℝ) :
     M.fanBarycentricAffine z =
-      fun k ↦ ∑ v : M.FanVertex, z v * v.1.1 k := by
+      fun k ↦ ∑ v : M.FanVertex, z v * v.val.val k := by
   funext k
   simp only [fanBarycentricAffine, Finset.univ_eq_attach, LinearMap.coe_toAffineMap,
     LinearMap.coe_sum,
@@ -2962,52 +2962,52 @@ noncomputable def fanBarycentricAffine :
 theorem globalFanFaceMap_val_eq_fanBarycentricAffine
     (f : M.FanFace)
     (x : stdSimplex ℝ {v // v ∈ M.globalFanFaceVertices f}) :
-    (M.globalFanFaceMap f x).1 =
+    (M.globalFanFaceMap f x).val =
       M.fanBarycentricAffine
         (extendFaceCoordinates (M.globalFanFaceVertices f) x) := by
   classical
   funext k
-  change (M.fanFaceMap f (M.fanRelabelSimplex f x)).1 k = _
+  change (M.fanFaceMap f (M.fanRelabelSimplex f x)).val k = _
   rw [M.fanFaceMap_val]
   change (∑ p : {p // p ∈ M.fanFaceVertices f},
-      M.fanRelabelSimplex f x p * p.1.1 k) =
+      M.fanRelabelSimplex f x p * p.val.val k) =
     M.fanBarycentricAffine
       (extendFaceCoordinates (M.globalFanFaceVertices f) x) k
   rw [M.fanBarycentricAffine_apply]
   change (∑ p : {p // p ∈ M.fanFaceVertices f},
-      M.fanRelabelSimplex f x p * p.1.1 k) =
+      M.fanRelabelSimplex f x p * p.val.val k) =
     ∑ v : M.FanVertex,
-      extendFaceCoordinates (M.globalFanFaceVertices f) x v * v.1.1 k
+      extendFaceCoordinates (M.globalFanFaceVertices f) x v * v.val.val k
   have hsupport :
       (∑ v : M.FanVertex,
-          extendFaceCoordinates (M.globalFanFaceVertices f) x v * v.1.1 k) =
+          extendFaceCoordinates (M.globalFanFaceVertices f) x v * v.val.val k) =
         ∑ v ∈ M.globalFanFaceVertices f,
-          extendFaceCoordinates (M.globalFanFaceVertices f) x v * v.1.1 k := by
+          extendFaceCoordinates (M.globalFanFaceVertices f) x v * v.val.val k := by
     symm
     apply Finset.sum_subset (Finset.subset_univ _)
     intro v _ hv
     rw [extendFaceCoordinates_of_notMem _ _ hv, zero_mul]
   rw [hsupport]
   rw [← sum_attach_mul_eq_sum_extendFaceCoordinates
-    (M.globalFanFaceVertices f) x (fun v ↦ v.1.1 k)]
+    (M.globalFanFaceVertices f) x (fun v ↦ v.val.val k)]
   let e := M.fanFaceVertexEquiv f
   calc
     (∑ p : {p // p ∈ M.fanFaceVertices f},
-        M.fanRelabelSimplex f x p * p.1.1 k) =
+        M.fanRelabelSimplex f x p * p.val.val k) =
       ∑ v : {v // v ∈ M.globalFanFaceVertices f},
-        M.fanRelabelSimplex f x (e v) * (e v).1.1 k :=
+        M.fanRelabelSimplex f x (e v) * (e v).val.val k :=
       (e.sum_comp
-        (fun p ↦ M.fanRelabelSimplex f x p * p.1.1 k)).symm
+        (fun p ↦ M.fanRelabelSimplex f x p * p.val.val k)).symm
     _ = ∑ v : {v // v ∈ M.globalFanFaceVertices f},
-        x v * v.1.1.1 k := by
+        x v * v.val.val.val k := by
       apply Finset.sum_congr rfl
       intro v _
-      have hweight := M.fanRelabel_extended_apply f x v.1
+      have hweight := M.fanRelabel_extended_apply f x v.val
       change extendFaceCoordinates (M.fanFaceVertices f)
-          (M.fanRelabelSimplex f x) (e v).1 =
-        extendFaceCoordinates (M.globalFanFaceVertices f) x v.1 at hweight
-      rw [extendFaceCoordinates_of_mem _ _ (e v).2,
-        extendFaceCoordinates_of_mem _ _ v.2] at hweight
+          (M.fanRelabelSimplex f x) (e v).val =
+        extendFaceCoordinates (M.globalFanFaceVertices f) x v.val at hweight
+      rw [extendFaceCoordinates_of_mem _ _ (e v).property,
+        extendFaceCoordinates_of_mem _ _ v.property] at hweight
       rw [hweight]
       rfl
 
@@ -3022,8 +3022,8 @@ theorem fanFaceMap_eq_of_extendedCoordinates_eq
   apply Subtype.ext
   funext v
   rw [M.fanFaceMap_val, M.fanFaceMap_val]
-  change (∑ p, x p * p.1.1 v) = ∑ p, y p * p.1.1 v
-  exact sum_extendFaceCoordinates_eq_of_eq x y hxy (fun p ↦ p.1 v)
+  change (∑ p, x p * p.val.val v) = ∑ p, y p * p.val.val v
+  exact sum_extendFaceCoordinates_eq_of_eq x y hxy (fun p ↦ p.val v)
 
 /-- Equal global fan coordinates are sufficient for equality of geometric images. -/
 theorem globalFanFaceMap_eq_of_extendedCoordinates_eq
@@ -3089,11 +3089,11 @@ private theorem oldFaceEdge_eq_of_globalFanBase_eq (f g : M.FanFace)
     K.faceEdge f.1 f.2.1 = K.faceEdge g.1 g.2.1 := by
   let E := K.faceEdge f.1 f.2.1
   let D := K.faceEdge g.1 g.2.1
-  let p₀ := (M.globalFanFirst f).1
-  let p₁ := (M.globalFanSecond f).1
-  have hp₀E : p₀ ∈ K.faceCarrier E.1 :=
+  let p₀ := (M.globalFanFirst f).val
+  let p₁ := (M.globalFanSecond f).val
+  have hp₀E : p₀ ∈ K.faceCarrier E.val :=
     ((M.mem_edgeMarks_iff E _).mp (M.edgeIntervalFirst_mem_edgeMarks E f.2.2)).2
-  have hp₁E : p₁ ∈ K.faceCarrier E.1 :=
+  have hp₁E : p₁ ∈ K.faceCarrier E.val :=
     ((M.mem_edgeMarks_iff E _).mp (M.edgeIntervalSecond_mem_edgeMarks E f.2.2)).2
   have hp₀Pair : M.globalFanFirst f ∈
       ({M.globalFanFirst g, M.globalFanSecond g} : Finset M.FanVertex) := by
@@ -3104,15 +3104,15 @@ private theorem oldFaceEdge_eq_of_globalFanBase_eq (f g : M.FanFace)
     rw [← hbase]
     simp only [Finset.mem_insert, Finset.mem_singleton, or_true]
   simp only [Finset.mem_insert, Finset.mem_singleton] at hp₀Pair hp₁Pair
-  have hp₀D : p₀ ∈ K.faceCarrier D.1 := by
-    change (M.globalFanFirst f).1 ∈ K.faceCarrier D.1
+  have hp₀D : p₀ ∈ K.faceCarrier D.val := by
+    change (M.globalFanFirst f).val ∈ K.faceCarrier D.val
     rcases hp₀Pair with hp₀Pair | hp₀Pair
     · rw [congrArg Subtype.val hp₀Pair]
       exact ((M.mem_edgeMarks_iff D _).mp (M.edgeIntervalFirst_mem_edgeMarks D g.2.2)).2
     · rw [congrArg Subtype.val hp₀Pair]
       exact ((M.mem_edgeMarks_iff D _).mp (M.edgeIntervalSecond_mem_edgeMarks D g.2.2)).2
-  have hp₁D : p₁ ∈ K.faceCarrier D.1 := by
-    change (M.globalFanSecond f).1 ∈ K.faceCarrier D.1
+  have hp₁D : p₁ ∈ K.faceCarrier D.val := by
+    change (M.globalFanSecond f).val ∈ K.faceCarrier D.val
     rcases hp₁Pair with hp₁Pair | hp₁Pair
     · rw [congrArg Subtype.val hp₁Pair]
       exact ((M.mem_edgeMarks_iff D _).mp (M.edgeIntervalFirst_mem_edgeMarks D g.2.2)).2
@@ -3165,9 +3165,9 @@ theorem globalFanFaceFamily_edge_valence
     have incidentData (g : M.FanFace)
         (heg : e ⊆ M.globalFanFaceVertices g) :
         f₀.1 = g.1 ∧
-          (p.1 =
+          (p.val =
               M.edgeIntervalFirst (K.faceEdge g.1 g.2.1) g.2.2 ∨
-            p.1 =
+            p.val =
               M.edgeIntervalSecond (K.faceEdge g.1 g.2.1) g.2.2) := by
       have hcMem := heg hcenter
       rw [M.globalFanFaceVertices_eq g] at hcMem
@@ -3192,7 +3192,7 @@ theorem globalFanFaceFamily_edge_valence
     have hd₁ := incidentData f₁ he₁
     have hd₂ := incidentData f₂ he₂
     rcases M.fanFaceVertices_pair_eq_of_three_same_parent_endpoint
-        f₀ f₁ f₂ p.1 hd₁.1 hd₂.1 hd₀.2 hd₁.2 hd₂.2 with
+        f₀ f₁ f₂ p.val hd₁.1 hd₂.1 hd₀.2 hd₁.2 hd₂.2 with
       h₀₁ | h₀₂ | h₁₂
     · exact hs₀₁ (global_eq_of_local_eq h₀₁)
     · exact hs₀₂ (global_eq_of_local_eq h₀₂)
@@ -3268,27 +3268,27 @@ theorem globalFanFaceFamily_edge_valence
         M.globalFanFaceVertices_eq f₂, hc, hbase₁₂]
     let E := K.faceEdge f₀.1 f₀.2.1
     have hf₀Incident :
-        f₀.1.1 ∈ K.faces.filter fun t ↦ E.1 ⊆ t := by
+        f₀.1.val ∈ K.faces.filter fun t ↦ E.val ⊆ t := by
       apply Finset.mem_filter.mpr
-      exact ⟨f₀.1.2, K.faceEdge_subset_face f₀.1 f₀.2.1⟩
+      exact ⟨f₀.1.property, K.faceEdge_subset_face f₀.1 f₀.2.1⟩
     have hf₁Incident :
-        f₁.1.1 ∈ K.faces.filter fun t ↦ E.1 ⊆ t := by
+        f₁.1.val ∈ K.faces.filter fun t ↦ E.val ⊆ t := by
       apply Finset.mem_filter.mpr
-      refine ⟨f₁.1.2, ?_⟩
-      change (K.faceEdge f₀.1 f₀.2.1).1 ⊆ f₁.1.1
+      refine ⟨f₁.1.property, ?_⟩
+      change (K.faceEdge f₀.1 f₀.2.1).val ⊆ f₁.1.val
       rw [hedge₀₁]
       exact K.faceEdge_subset_face f₁.1 f₁.2.1
     have hf₂Incident :
-        f₂.1.1 ∈ K.faces.filter fun t ↦ E.1 ⊆ t := by
+        f₂.1.val ∈ K.faces.filter fun t ↦ E.val ⊆ t := by
       apply Finset.mem_filter.mpr
-      refine ⟨f₂.1.2, ?_⟩
-      change (K.faceEdge f₀.1 f₀.2.1).1 ⊆ f₂.1.1
+      refine ⟨f₂.1.property, ?_⟩
+      change (K.faceEdge f₀.1 f₀.2.1).val ⊆ f₂.1.val
       rw [hedge₀₂]
       exact K.faceEdge_subset_face f₂.1 f₂.2.1
     have hparentThree :
-        2 < (K.faces.filter fun t ↦ E.1 ⊆ t).card := by
+        2 < (K.faces.filter fun t ↦ E.val ⊆ t).card := by
       apply Finset.two_lt_card_iff.mpr
-      refine ⟨f₀.1.1, f₁.1.1, f₂.1.1,
+      refine ⟨f₀.1.val, f₁.1.val, f₂.1.val,
         hf₀Incident, hf₁Incident, hf₂Incident, ?_, ?_, ?_⟩
       · intro h
         exact hparent₀₁ (Subtype.ext h)
@@ -3296,7 +3296,7 @@ theorem globalFanFaceFamily_edge_valence
         exact hparent₀₂ (Subtype.ext h)
       · intro h
         exact hparent₁₂ (Subtype.ext h)
-    have hbound := hK E.1 E.2
+    have hbound := hK E.val E.property
     omega
 
 /-- The compact intrinsic complex underlying the global marked fan has surface edge valence. -/
@@ -3332,7 +3332,7 @@ theorem markedFanLocallyFiniteTriangleComplex_support :
     M.markedFanLocallyFiniteTriangleComplex.support = Set.univ := by
   apply Set.eq_univ_of_forall
   intro p
-  rcases p.2.2 with ⟨t, ht, hpt⟩
+  rcases p.property.2 with ⟨t, ht, hpt⟩
   let T : K.Face := ⟨t, ht⟩
   obtain ⟨i, j, x, hx⟩ :=
     M.exists_fanFaceMap_eq_of_mem_faceCarrier T hpt
@@ -3396,14 +3396,14 @@ noncomputable def markedFanSubdivision : K.Subdivision where
     intro x hx
     have heval := L.compactEval_eq_faceMap f x hx
     have hhomeo :
-        (M.markedFanHomeomorph x).1 =
-          (L.compactEval x).1 :=
+        (M.markedFanHomeomorph x).val =
+          (L.compactEval x).val :=
       congrArg Subtype.val
         (M.markedFanHomeomorph_apply x)
     rw [hhomeo, heval]
     change (M.globalFanFaceMap f
       (L.restrictToFace (M.globalFanFaceVertices f)
-        ⟨x.1, x.2.1⟩ hx)).1 = M.fanBarycentricAffine x.1
+        ⟨x.val, x.property.1⟩ hx)).val = M.fanBarycentricAffine x.val
     rw [M.globalFanFaceMap_val_eq_fanBarycentricAffine]
     apply congrArg M.fanBarycentricAffine
     funext v
@@ -3421,7 +3421,7 @@ noncomputable def markedFanSubdivision : K.Subdivision where
     rw [L.compactIntrinsic_faces] at hs
     obtain ⟨f, -, rfl⟩ := Finset.mem_image.mp hs
     change M.FanFace at f
-    refine ⟨f.1.1, f.1.2, ?_⟩
+    refine ⟨f.1.val, f.1.property, ?_⟩
     intro x hx
     have heval := L.compactEval_eq_faceMap f x hx
     have hhomeo :
@@ -3431,7 +3431,7 @@ noncomputable def markedFanSubdivision : K.Subdivision where
     rw [hhomeo, heval]
     change M.globalFanFaceMap f
       (L.restrictToFace (M.globalFanFaceVertices f)
-        ⟨x.1, x.2.1⟩ hx) ∈ K.faceCarrier f.1.1
+        ⟨x.val, x.property.1⟩ hx) ∈ K.faceCarrier f.1.val
     exact M.globalFanFaceMap_mem_faceCarrier f _
 
 end EdgeMarking

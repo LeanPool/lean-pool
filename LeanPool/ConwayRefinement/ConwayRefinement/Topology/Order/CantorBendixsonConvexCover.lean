@@ -164,13 +164,13 @@ theorem exists_disjoint_convex_cover_with_rank_lt_center_within
     intro z w he
     have h1 : (z : G) ∈ B w := by rw [← he]; exact hBmem z
     have h2 : (w : G) ∈ B z := by rw [he]; exact hBmem w
-    exact le_antisymm ((hidx w).2.1 z z.2.1 h1) ((hidx z).2.1 w w.2.1 h2)
+    exact le_antisymm ((hidx w).2.1 z z.property.1 h1) ((hidx z).2.1 w w.property.1 h2)
   -- Step 3: the maximal cosets.
   let X : Set G := {p : G | ∃ hp : p ∈ (s : Set G) ∩ W,
     ∀ v : T, B ⟨p, hp⟩ ⊆ B v → B v = B ⟨p, hp⟩}
   have hXs : X ⊆ (s : Set G) ∩ W := fun p hp ↦ hp.choose
-  let C : X → Set G := fun x ↦ B ⟨(x : G), hXs x.2⟩
-  have hCmax : ∀ x : X, ∀ v : T, C x ⊆ B v → B v = C x := fun x ↦ x.2.choose_spec
+  let C : X → Set G := fun x ↦ B ⟨(x : G), hXs x.property⟩
+  have hCmax : ∀ x : X, ∀ v : T, C x ⊆ B v → B v = C x := fun x ↦ x.property.choose_spec
   have hCmem : ∀ x : X, (x : G) ∈ C x := fun x ↦ hBmem _
   -- Disjointness of distinct maximal cosets.
   have hdisj : ∀ x y : X, x ≠ y → Disjoint (C x) (C y) := by
@@ -178,13 +178,13 @@ theorem exists_disjoint_convex_cover_with_rank_lt_center_within
     rw [Set.disjoint_left]
     intro q hqx hqy
     have hxyG : (x : G) ≠ (y : G) := fun h ↦ hxy (Subtype.ext h)
-    rcases le_total (idx ⟨(x : G), hXs x.2⟩) (idx ⟨(y : G), hXs y.2⟩) with h | h
-    · have hsub := hnest ⟨(y : G), hXs y.2⟩ ⟨(x : G), hXs x.2⟩ h q hqy hqx
-      have heq := hCmax y ⟨(x : G), hXs x.2⟩ hsub
-      exact hxyG (hcenter_eq ⟨(x : G), hXs x.2⟩ ⟨(y : G), hXs y.2⟩ heq)
-    · have hsub := hnest ⟨(x : G), hXs x.2⟩ ⟨(y : G), hXs y.2⟩ h q hqx hqy
-      have heq := hCmax x ⟨(y : G), hXs y.2⟩ hsub
-      exact hxyG (hcenter_eq ⟨(y : G), hXs y.2⟩ ⟨(x : G), hXs x.2⟩ heq).symm
+    rcases le_total (idx ⟨(x : G), hXs x.property⟩) (idx ⟨(y : G), hXs y.property⟩) with h | h
+    · have hsub := hnest ⟨(y : G), hXs y.property⟩ ⟨(x : G), hXs x.property⟩ h q hqy hqx
+      have heq := hCmax y ⟨(x : G), hXs x.property⟩ hsub
+      exact hxyG (hcenter_eq ⟨(x : G), hXs x.property⟩ ⟨(y : G), hXs y.property⟩ heq)
+    · have hsub := hnest ⟨(x : G), hXs x.property⟩ ⟨(y : G), hXs y.property⟩ h q hqx hqy
+      have heq := hCmax x ⟨(y : G), hXs y.property⟩ hsub
+      exact hxyG (hcenter_eq ⟨(y : G), hXs y.property⟩ ⟨(x : G), hXs x.property⟩ heq).symm
   -- Coverage: the least-level coset through a point is maximal.
   have hcov : (s : Set G) ∩ W ⊆ ⋃ x : X, C x := by
     intro p hp
@@ -198,7 +198,7 @@ theorem exists_disjoint_convex_cover_with_rank_lt_center_within
         rw [hwidx]
         exact WellFoundedLT.min_le (s := covIdx) (x := idx v) ⟨v, rfl, hpv⟩
       exact le_antisymm (hnest v w hmv p hpv hpw) hsub
-    have hwX : (w : G) ∈ X := ⟨w.2, hwmax⟩
+    have hwX : (w : G) ∈ X := ⟨w.property, hwmax⟩
     exact Set.mem_iUnion.mpr ⟨⟨(w : G), hwX⟩, hpw⟩
   -- Order separation from disjointness and convexity.
   have hconv : ∀ x : X, (C x).OrdConnected := fun x ↦ hcoset_conv _ _
@@ -236,9 +236,9 @@ theorem exists_disjoint_convex_cover_with_rank_lt_center_within
         (s.isClosed.isOpen_compl.mem_nhds hzsc)
       exact hyc (hXs hyX).1
   exact ⟨X, C, hXs, hCmem, fun x ↦ hcoset_open _ _, hconv,
-    fun x ↦ (hidx ⟨(x : G), hXs x.2⟩).1, hdisj, hord, hcov,
-    fun x z hz ↦ (hidx ⟨(x : G), hXs x.2⟩).2.1 z hz.1 hz.2,
-    fun x z hz hne ↦ (hidx ⟨(x : G), hXs x.2⟩).2.2 z hz.1 hz.2 hne, hdiscrete⟩
+    fun x ↦ (hidx ⟨(x : G), hXs x.property⟩).1, hdisj, hord, hcov,
+    fun x z hz ↦ (hidx ⟨(x : G), hXs x.property⟩).2.1 z hz.1 hz.2,
+    fun x z hz hne ↦ (hidx ⟨(x : G), hXs x.property⟩).2.2 z hz.1 hz.2 hne, hdiscrete⟩
 
 /-- The disjoint convex cover of the whole closed set, obtained by taking the open region to be
 `univ`. -/

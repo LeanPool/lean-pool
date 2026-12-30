@@ -46,7 +46,10 @@ lemma integerCoefficientHeight_scaledHomogenize_one {n : ℕ} (d : ℕ)
         simp only [scaledHomogenize, coeff_sum]
         apply Finset.sum_eq_zero
         intro k _
-        simp only [coeff_monomial, ite_eq_right (fun h => hm ⟨k, h⟩)]
+        simp only [coeff_monomial]
+        split_ifs with h
+        · exact (hm ⟨k, h.symm⟩).elim
+        · rfl
       rw [hz, Int.cast_zero, abs_zero]
       positivity
   have hlower : (integerCoefficientHeight f : ℝ) ≤

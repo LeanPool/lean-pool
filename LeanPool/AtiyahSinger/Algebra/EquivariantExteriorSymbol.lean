@@ -59,7 +59,7 @@ theorem exteriorAction_mem_evenOdd (g : G) (i : ZMod 2) (a : ExteriorAlgebra ℂ
   have hparity : (CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ V) i).map
       F.toLinearMap ≤ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ V) i := by
     simp only [CliffordAlgebra.evenOdd, Submodule.map_iSup, Submodule.map_pow]
-    exact iSup_mono (fun n ↦ pow_le_pow_left' hrange n.val)
+    exact iSup_mono (fun n ↦ pow_le_pow_left hrange n.val)
   exact (Submodule.map_le_iff_le_comap.mp hparity) ha
 
 /-- The original exterior action restricted to one of its actual parity subspaces. -/

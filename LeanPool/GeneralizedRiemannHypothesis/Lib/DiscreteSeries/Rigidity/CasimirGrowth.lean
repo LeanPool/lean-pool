@@ -27,6 +27,8 @@ Casimir grows along the filtration, so the lowest K-type occurs once. -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Int Calc Complex ComplexOrder Finset Fintype GlModule InnerProductSpace Module Sgn Submodule
 
 variable {n} [Fintype n] {H I} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype I] (ε : n →
@@ -69,7 +71,7 @@ lemma HCParam.IsKHighest.casimirK_bound_of_highest {J : I → End ℂ H} (hx : l
   z ∧ ⟪ρ.word w x, z⟫_ℂ ≠ 0) → w.length ≤ s → β ≤ α * l.casimirKValue (wordWeight ν w)) :
   β * ∑ i, ‖J i y‖ ^ 2 ≤ α * re (∑ i, ⟪J i y, J i (ρ.casimirK ε y)⟫_ℂ) := hJ.elim fun D ⟨k, i⟩ ↦ by
   let A := α • D * ρ.casimirK ε - β • D
-  let B := U.orthogonalProjectionOnto.1 ∘ₗ A.domRestrict U
+  let B := U.orthogonalProjectionOnto.toLinearMap ∘ₗ A.domRestrict U
   have S : B.IsSymmetric :=
     fun _ ↦ by simp [B, A, ← inner_conj_symm (D _), ← i, hJ.sum_inner_casimirK h]
   suffices B.IsPositive by simpa [B, A, ← i, sq] using this.re_inner_nonneg_right ⟨_, hy⟩
@@ -211,7 +213,7 @@ private lemma exists_filtration_detector {n : Type} [Fintype n] {H : Type*}
     let F := ρ.filtration ε x
     have r {s a X} : a ∈ (F (s + 1))ᗮ → ρ X a ∈ (F s)ᗮ := by simp_all [F, ρ.apply_eq_sum X,
       mem_orthogonal', h.1, E_mem_filtration_succ]
-    have := hx.finite_filtration h; let P := (F 0).starProjection.1
+    have := hx.finite_filtration h; let P := (F 0).starProjection.toLinearMap
     have pc c d (e : ε c = ε d) v : P (ρ.E c d v) = ρ.E c d (P v) := by
       apply eq_starProjection_of_mem_of_inner_eq_zero <;>
         simp_all [P, F, ← map_sub, h.1, ↓starProjection_inner_eq_zero]

@@ -2736,10 +2736,8 @@ theorem P2968_T2_ScheideOrderNineBlockCompletion {V E : Type*}
     (hgraphHeight : ScheideGraphHeight G = 5)
     (hlenX : X.length = 8) (hheightX : Q.height = 5)
     (d0 d1 : Fin k)
-    (hd0missing : d0 ∈ MissingColors G psi
-      (X.vertex ⟨0, by omega⟩))
-    (m : Fin 5) (hd1missing : d1 ∈ MissingColors G psi
-      (X.vertex ⟨m.val, by omega⟩))
+    (hd0missing : d0 ∈ MissingColors G psi (X.vertex ⟨0, by omega⟩))
+    (m : Fin 5) (hd1missing : d1 ∈ MissingColors G psi (X.vertex ⟨m.val, by omega⟩))
     (hd0alpha : d0 ≠ Q.alpha) (hd0beta : d0 ≠ Q.beta)
     (hd1alpha : d1 ≠ Q.alpha) (hd1beta : d1 ≠ Q.beta)
     (hd10 : d1 ≠ d0)
@@ -2749,37 +2747,26 @@ theorem P2968_T2_ScheideOrderNineBlockCompletion {V E : Type*}
     (hx1color : psi x1 = some d0) (hx2color : psi x2 = some d0)
     (hlinkBends : G.ends linkB = s(z1, z2))
     (hlinkBcolor : psi linkB = some Q.beta)
-    (hlast0ends : G.ends last0 =
-      s(X.vertex ⟨7, by omega⟩, X.vertex ⟨8, by omega⟩))
+    (hlast0ends : G.ends last0 = s(X.vertex ⟨7, by omega⟩, X.vertex ⟨8, by omega⟩))
     (hlast0color : psi last0 = some d0)
-    (hlastAends : G.ends lastA =
-      s(X.vertex ⟨7, by omega⟩, X.vertex ⟨8, by omega⟩))
+    (hlastAends : G.ends lastA = s(X.vertex ⟨7, by omega⟩, X.vertex ⟨8, by omega⟩))
     (hlastAcolor : psi lastA = some Q.alpha)
-    (hlastBends : G.ends lastB =
-      s(X.vertex ⟨7, by omega⟩, X.vertex ⟨8, by omega⟩))
+    (hlastBends : G.ends lastB = s(X.vertex ⟨7, by omega⟩, X.vertex ⟨8, by omega⟩))
     (hlastBcolor : psi lastB = some Q.beta)
-    (hfirstOrient :
-      (X.edge ⟨4, by omega⟩ = x1 ∧ X.vertex ⟨5, by omega⟩ = z1 ∧
+    (hfirstOrient : (X.edge ⟨4, by omega⟩ = x1 ∧ X.vertex ⟨5, by omega⟩ = z1 ∧
         X.edge ⟨5, by omega⟩ = x2 ∧ X.vertex ⟨6, by omega⟩ = z2) ∨
       (X.edge ⟨4, by omega⟩ = x2 ∧ X.vertex ⟨5, by omega⟩ = z2 ∧
         X.edge ⟨5, by omega⟩ = x1 ∧ X.vertex ⟨6, by omega⟩ = z1))
-    (hsecondColor : ∀ j : Fin 2,
-      psi (X.edge ⟨6 + j.val, by omega⟩) = some d1) :
+    (hsecondColor : ∀ j : Fin 2, psi (X.edge ⟨6 + j.val, by omega⟩) = some d1) :
     ∃ (_ : BalancedGlobalMaximumTriple Q) (_ : X.length = 8)
       (_ : Q.height = 5) (gamma : Fin 2 → Fin k),
       Function.Injective gamma ∧
-      (∀ (i : Fin 2) (j : Fin 2),
-        ∃ q : Fin 5,
-          G.ends (X.edge ⟨4 + 2 * i.val + j.val, by omega⟩) =
-            s(X.vertex ⟨q.val, by omega⟩,
-              X.vertex ⟨5 + 2 * i.val + j.val, by omega⟩)) ∧
-      (∀ (i : Fin 2) (j : Fin 2),
-        psi (X.edge ⟨4 + 2 * i.val + j.val, by omega⟩) =
+      (∀ (i : Fin 2) (j : Fin 2), ∃ q : Fin 5, G.ends (X.edge ⟨4 + 2 * i.val + j.val, by omega⟩) =
+            s(X.vertex ⟨q.val, by omega⟩, X.vertex ⟨5 + 2 * i.val + j.val, by omega⟩)) ∧
+      (∀ (i : Fin 2) (j : Fin 2), psi (X.edge ⟨4 + 2 * i.val + j.val, by omega⟩) =
           some (gamma i)) ∧
-      (∀ i : Fin 2, ∃ q : Fin 5,
-        gamma i ∈ MissingColors G psi (X.vertex ⟨q.val, by omega⟩)) ∧
-      (∀ i : Fin 4, 1 ≤ i.val →
-        ∀ c : Fin k, psi (X.edge ⟨i.val, by omega⟩) = some c →
+      (∀ i : Fin 2, ∃ q : Fin 5, gamma i ∈ MissingColors G psi (X.vertex ⟨q.val, by omega⟩)) ∧
+      (∀ i : Fin 4, 1 ≤ i.val → ∀ c : Fin k, psi (X.edge ⟨i.val, by omega⟩) = some c →
           ∀ r : Fin 2, c ≠ gamma r) := by
   classical
   let : DecidableEq V := Classical.decEq V
@@ -2813,28 +2800,21 @@ theorem P2968_T2_ScheideOrderNineBlockCompletion {V E : Type*}
       hbalX hgraphHeight hlenX hheightX d0 d1 hd0missing hd0beta hd1alpha hd1beta hd10 x1 x2 linkB
       last0 lastB z1 z2 hx1ends hx2ends hx1color hx2color hlinkBends hlinkBcolor hlast0color
       hlastBcolor hfirstOrient hYne hCne hCcolor hlast0 hlastB hproperX
-  have localizeZero {eZ : E} (rho : PartialEdgeColoring E k)
-      (Z : TreeSequence G eZ)
+  have localizeZero {eZ : E} (rho : PartialEdgeColoring E k) (Z : TreeSequence G eZ)
       (RZ : NormalGlobalMaximumTriple G k eZ rho Z)
       (hbalZ : BalancedGlobalMaximumTriple RZ)
       (hlenZ : Z.length = 8) (hheightZ : RZ.height = 5)
       (d : Fin k)
-      (hdmissing : d ∈ MissingColors G rho
-        (Z.vertex ⟨0, by omega⟩))
+      (hdmissing : d ∈ MissingColors G rho (Z.vertex ⟨0, by omega⟩))
       (hdalpha : d ≠ RZ.alpha) (hdbeta : d ≠ RZ.beta)
       (lastAZ lastBZ : E)
-      (hlastAZends : G.ends lastAZ =
-        s(Z.vertex ⟨7, by omega⟩, Z.vertex ⟨8, by omega⟩))
+      (hlastAZends : G.ends lastAZ = s(Z.vertex ⟨7, by omega⟩, Z.vertex ⟨8, by omega⟩))
       (hlastAZcolor : rho lastAZ = some RZ.alpha)
-      (hlastBZends : G.ends lastBZ =
-        s(Z.vertex ⟨7, by omega⟩, Z.vertex ⟨8, by omega⟩))
+      (hlastBZends : G.ends lastBZ = s(Z.vertex ⟨7, by omega⟩, Z.vertex ⟨8, by omega⟩))
       (hlastBZcolor : rho lastBZ = some RZ.beta)
-      (hcolors : ∀ j : Fin 2,
-        rho (Z.edge ⟨6 + j.val, by omega⟩) = some d)
-      (honeCross : ∃ j : Fin 2, ∃ q : Fin 5,
-        G.ends (Z.edge ⟨6 + j.val, by omega⟩) =
-          s(Z.vertex ⟨q.val, by omega⟩,
-            Z.vertex ⟨7 + j.val, by omega⟩)) :
+      (hcolors : ∀ j : Fin 2, rho (Z.edge ⟨6 + j.val, by omega⟩) = some d)
+      (honeCross : ∃ j : Fin 2, ∃ q : Fin 5, G.ends (Z.edge ⟨6 + j.val, by omega⟩) =
+          s(Z.vertex ⟨q.val, by omega⟩, Z.vertex ⟨7 + j.val, by omega⟩)) :
       ∀ j : Fin 2, ∃ q : Fin 5,
         G.ends (Z.edge ⟨6 + j.val, by omega⟩) =
           s(Z.vertex ⟨q.val, by omega⟩,

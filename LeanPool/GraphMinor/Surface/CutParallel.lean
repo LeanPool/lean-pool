@@ -45,7 +45,7 @@ universe u
 /-- A circle can be parametrized to start at a given point. -/
 theorem exists_based {T : Type*} [TopologicalSpace T] {C : Set T} (φ₀ : Circle ≃ₜ C) {b : T}
   (hb : b ∈ C) :
-    ∃ φ : Circle ≃ₜ C, (φ (ee 0)).1 = b := by
+    ∃ φ : Circle ≃ₜ C, (φ (ee 0)).val = b := by
   refine ⟨(Homeomorph.mulLeft (φ₀.symm ⟨b, hb⟩)).trans φ₀, ?_⟩
   have e : ee 0 = 1 := by simp [ee]
   simp [e]
@@ -63,9 +63,10 @@ theorem exists_param (c : Circle) : ∃ u ∈ Ico (0 : ℝ) 1, ee u = c := by
 theorem exists_null_lift {S : Type u} [TopologicalSpace S] {α : S ≃ₜ S}
   (hα : HasNullSignature α) {D : Set S} (hD : D ∈ cuffs S)
     (hO : IsOArc D) {b : S} (hb : b ∈ D) (hab : α b = b) :
-    ∃ (φ : Circle ≃ₜ D) (l : ℝ → ℝ), (φ (ee 0)).1 = b ∧ Continuous l ∧ StrictMono l ∧ l 0 = 0 ∧ l 1
+    ∃ (φ : Circle ≃ₜ D) (l : ℝ → ℝ), (φ (ee 0)).val = b ∧ Continuous l ∧ StrictMono l ∧ l 0 = 0 ∧
+        l 1
       = 1 ∧
-      ∀ u, α (φ (ee u)).1 = (φ (ee (l u))).1 := by
+      ∀ u, α (φ (ee u)).val = (φ (ee (l u))).val := by
   obtain ⟨φ₀⟩ := id hO
   obtain ⟨φ, h0⟩ := exists_based φ₀ hb
   obtain ⟨h, ⟨l₀, c₀, m₀, hl⟩, hh⟩ := hα D φ hD
@@ -285,7 +286,7 @@ theorem exists_gap_map [CompactSpace Y] (hS : IsSurface S) (hψ : IsCutting ψ F
   obtain ⟨m, cm, hm⟩ := exists_lift φ (η := fun v => ψ (T (p + v * (q - p)))) (cc.comp
     (continuous_const.add (continuous_id.mul continuous_const))).continuousOn (fun v hv
       => hsub ⟨_, mem0 v hv, rfl⟩)
-  set θ : ℝ → S := fun x => (φ (ee x)).1 with hθ
+  set θ : ℝ → S := fun x => (φ (ee x)).val with hθ
   set k₀ : ℝ → ℝ := fun u => m ((u - p) / (q - p)) with hk₀
   have mem1 : ∀ u ∈ Icc p q, (u - p) / (q - p) ∈ Icc (0 : ℝ) 1 := fun u hu => by
     constructor
@@ -520,13 +521,13 @@ theorem exists_tau [CompactSpace Y] (hS : IsSurface S) (hψ : IsCutting ψ F)
       obtain ⟨v, hv, rfl⟩ := h5 ⟨l1, l2⟩
       exact ⟨v, ⟨hp.trans hv.1.le, hv.2.le.trans hq⟩, rfl⟩
   have hcont : ContinuousOn τ (Icc 0 1) := by
-    let f : Icc (0 : ℝ) 1 → Icc (0 : ℝ) 1 := fun u => ⟨τ u.1, t1 u.1 u.2⟩
-    have fm : StrictMono f := fun x y hxy => hmono x.2 y.2 hxy
+    let f : Icc (0 : ℝ) 1 → Icc (0 : ℝ) 1 := fun u => ⟨τ u.val, t1 u.val u.property⟩
+    have fm : StrictMono f := fun x y hxy => hmono x.property y.property hxy
     have fs : Surjective f := fun w => by
-      obtain ⟨u, hu, h2⟩ := hsurj w.1 w.2
+      obtain ⟨u, hu, h2⟩ := hsurj w.val w.property
       exact ⟨⟨u, hu⟩, Subtype.ext h2⟩
     have fc : Continuous f := (fm.orderIsoOfSurjective f fs).continuous
-    exact continuousOn_iff_continuous_domRestrict.mpr (continuous_subtype_val.comp fc)
+    exact continuousOn_iff_continuous_domRestrict.mpr (continuous_subtypeVal.comp fc)
   have m0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
   have m1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
   refine ⟨τ, hcont, hmono, t2 0 m0 hE0, t2 1 m1 hE1, fun u hu => ⟨t1 u hu, t2 u hu, fun h => ?_⟩⟩
@@ -549,13 +550,14 @@ theorem cuff_move (hY : IsSurface Y) (hS : IsSurface S) (hψ : IsCutting ψ F)
   have hCb : C ⊆ bd Y := by
     obtain ⟨x, hx, rfl⟩ := hC
     exact connectedComponentIn_subset _ _
-  set T : ℝ → Y := fun u => (φ (ee u)).1 with hTdef
-  have hT : Continuous T := continuous_subtype_val.comp (φ.continuous.comp continuous_ee)
+  set T : ℝ → Y := fun u => (φ (ee u)).val with hTdef
+  have hT : Continuous T := continuous_subtypeVal.comp (φ.continuous.comp continuous_ee)
   have hT1 : T 1 = T 0 := by simp only [hTdef, ee_one]
   have hT0 : T 0 = z₀ := h0
   have hinj : InjOn T (Ioo 0 1) := fun x hx y hy he =>
     ee_injOn (Ioo_subset_Ico_self hx) (Ioo_subset_Ico_self hy) (φ.injective (Subtype.ext he))
-  obtain ⟨τ, c1, c2, c3, c4, c5⟩ := exists_tau hS hψ hF hb hα hs ht hT (fun u => hCb (φ (ee u)).2)
+  obtain ⟨τ, c1, c2, c3, c4,
+      c5⟩ := exists_tau hS hψ hF hb hα hs ht hT (fun u => hCb (φ (ee u)).property)
     (by rw [hT0]; exact hz0) (by rw [hT1, hT0]; exact hz0) hinj
   obtain ⟨G, g1, g2⟩ := exists_move_loop hY hC hU hCU φ c1 c2 (by rw [c3, c4]; norm_num)
   refine ⟨G, fun z hzC => ?_, g2⟩
@@ -566,7 +568,7 @@ theorem cuff_move (hY : IsSurface Y) (hS : IsSurface S) (hψ : IsCutting ψ F)
   have e2 : G z = T (τ u) := by
     rw [← e1]
     exact g1 u hI
-  refine ⟨e2 ▸ (φ (ee (τ u))).2, fun h => ?_, fun h => ?_⟩
+  refine ⟨e2 ▸ (φ (ee (τ u))).property, fun h => ?_, fun h => ?_⟩
   · rw [e2, c7 (e1 ▸ h), e1]
   · rw [e2, ← e1]
     exact c8 (e1 ▸ h)
@@ -583,29 +585,29 @@ theorem cuff_move_off (hY : IsSurface Y) (hS : IsSurface S) (hψ : IsCutting ψ 
   have hCb : C ⊆ bd Y := by
     obtain ⟨x, hx, rfl⟩ := hC
     exact connectedComponentIn_subset _ _
-  set j : Circle → S := fun x => ψ (φ x).1 with hj
-  have cj : Continuous j := hψ.1.comp (continuous_subtype_val.comp φ.continuous)
+  set j : Circle → S := fun x => ψ (φ x).val with hj
+  have cj : Continuous j := hψ.1.comp (continuous_subtypeVal.comp φ.continuous)
   have ij : Injective j := fun x y he =>
-    φ.injective (Subtype.ext (hψ.2.2.1 (hoff _ (φ x).2) (hoff _ (φ y).2) he))
+    φ.injective (Subtype.ext (hψ.2.2.1 (hoff _ (φ x).property) (hoff _ (φ y).property) he))
   have hce : IsClosedEmbedding j := cj.isClosedEmbedding ij
   have hX : IsOArc (range j) := ⟨hce.isEmbedding.toHomeomorph⟩
   have hb : range j ⊆ bd S := by
     rintro _ ⟨x, rfl⟩
-    exact bd_of_bd hψ hF (hCb (φ x).2) (hoff _ (φ x).2)
+    exact bd_of_bd hψ hF (hCb (φ x).property) (hoff _ (φ x).property)
   have hsub := (isPreconnected_range cj).subset_connectedComponentIn (mem_range_self 1) hb
   have hD : connectedComponentIn (bd S) (j 1) ∈ cuffs S := ⟨_, hb (mem_range_self 1), rfl⟩
   obtain ⟨φD⟩ := hcuff.2.2 _ hD
   have heq := oarc_eq φD hX hsub
   let φ' : Circle ≃ₜ connectedComponentIn (bd S) (j 1) := hce.isEmbedding.toHomeomorph.trans
     (Homeomorph.setCongr heq)
-  have hφ' : ∀ x, (φ' x).1 = j x := fun _ => rfl
+  have hφ' : ∀ x, (φ' x).val = j x := fun _ => rfl
   obtain ⟨h, hp, hh⟩ := hα _ φ' hD
   obtain ⟨G, g1, g2⟩ := move_cuff Y C U φ h hY hC hU hCU hp
   refine ⟨G, fun z hzC => ?_, g2⟩
-  have e1 : (φ (φ.symm ⟨z, hzC⟩)).1 = z := by simp
+  have e1 : (φ (φ.symm ⟨z, hzC⟩)).val = z := by simp
   set x := φ.symm ⟨z, hzC⟩
-  have e2 : G z = (φ (h x)).1 := by rw [← e1]; exact g1 x
-  refine ⟨e2 ▸ (φ (h x)).2, fun h' => absurd h' (hoff z hzC), fun _ => ?_⟩
+  have e2 : G z = (φ (h x)).val := by rw [← e1]; exact g1 x
+  refine ⟨e2 ▸ (φ (h x)).property, fun h' => absurd h' (hoff z hzC), fun _ => ?_⟩
   rw [e2, ← e1]
   exact ((hh x).trans (hφ' _)).symm
 
@@ -778,12 +780,12 @@ theorem parallelArcs : ParallelArcsStatement.{u} := by
   let αW : connectedComponent s ≃ₜ connectedComponent s := α.subtype (p :=
     (· ∈ connectedComponent s)) (q := (· ∈ connectedComponent s))
     fun x => ⟨keep α hs x, fun h => by simpa using keep α.symm hsym _ h⟩
-  have hαW : ∀ x, (αW x).1 = α x.1 := fun _ => rfl
+  have hαW : ∀ x, (αW x).val = α x.val := fun _ => rfl
   have hbW : (Subtype.val ⁻¹' F' : Set (connectedComponent s)) ∩ bd (connectedComponent s)
     = {⟨s, hsW⟩, ⟨t, htW⟩} := by
     ext y
-    have h3 : y ∈ bd (connectedComponent s) ↔ y.1 ∈ bd S := mem_bd_sub hW.2
-    have h4 := Set.ext_iff.mp hb' y.1
+    have h3 : y ∈ bd (connectedComponent s) ↔ y.val ∈ bd S := mem_bd_sub hW.2
+    have h4 := Set.ext_iff.mp hb' y.val
     simp only [mem_inter_iff, mem_insert_iff, mem_singleton_iff, mem_preimage, h3, Subtype.ext_iff]
     simpa using h4
   have hlW : IsLineWithEnds (Subtype.val ⁻¹' F' : Set (connectedComponent s)) ⟨s, hsW⟩ ⟨t, htW⟩
@@ -801,9 +803,9 @@ theorem parallelArcs : ParallelArcsStatement.{u} := by
       rintro _ ⟨y, hy, rfl⟩
       obtain ⟨x, hx, rfl⟩ := hC
       exact (mem_bd_sub hW.2).mp (connectedComponentIn_subset _ _ hy)
-    have hx0 : (hatC φ 1).1 ∈ (Subtype.val '' C : Set S) := (hatC φ 1).2
+    have hx0 : (hatC φ 1).val ∈ (Subtype.val '' C : Set S) := (hatC φ 1).property
     have hsubC := hO.isPreconnected.subset_connectedComponentIn hx0 hbC
-    have hD : connectedComponentIn (bd S) (hatC φ 1).1 ∈ cuffs S := ⟨_, hbC hx0, rfl⟩
+    have hD : connectedComponentIn (bd S) (hatC φ 1).val ∈ cuffs S := ⟨_, hbC hx0, rfl⟩
     obtain ⟨φD⟩ := hcuff.2.2 _ hD
     have heq := oarc_eq φD hO hsubC
     obtain ⟨h, hp, hh⟩ := hα _ (hatC φ) (heq ▸ hD)
@@ -814,7 +816,7 @@ theorem parallelArcs : ParallelArcsStatement.{u} := by
     · rintro ⟨x, hx, rfl⟩
       exact hαF ▸ mem_image_of_mem α hx
     · intro hy
-      obtain ⟨x, hx, e⟩ := hαF.symm ▸ (show y.1 ∈ F' from hy)
+      obtain ⟨x, hx, e⟩ := hαF.symm ▸ (show y.val ∈ F' from hy)
       exact ⟨⟨x, hsub hx⟩, hx, Subtype.ext e⟩
   obtain ⟨βW, h1, h2⟩ := parallel_conn hW1 (s := ⟨s, hsW⟩) (t := ⟨t, htW⟩) (fun he => hne
     (congrArg Subtype.val he)) hbW hlW himg

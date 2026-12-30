@@ -74,7 +74,7 @@ private lemma partialCoordinateEval_ker_lt {K : Type*} [Field K] (c : Fin 3 → 
     intro h
     have := DFunLike.congr_fun h j
     simp at this
-  simp [hsingle] at hc
+  simp at hc
 
 /-- Fixing all three coordinates gives a prime ideal of height at least three. -/
 private lemma three_le_height_coordinate_kernel {K : Type*} [Field K] (c : Fin 3 → K) :

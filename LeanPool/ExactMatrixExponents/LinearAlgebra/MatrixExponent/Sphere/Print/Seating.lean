@@ -599,8 +599,8 @@ theorem place_term (z : A → F) (e : A ⊕ Unit → ℕ) (i : A) (g : ℕ) :
   let f (j : A) (x : V.leg j) (w : Level 1 g) : Level 1 (e' j) :=
     ⟨if j = i then w.val else (fromOld j x).val, by
       by_cases h : j = i
-      · subst j; simpa [e'] using w.2
-      · simpa [h, e'] using (fromOld j x).2⟩
+      · subst j; simpa [e'] using w.property
+      · simpa [h, e'] using (fromOld j x).property⟩
   change U.Restricts V
   apply local_sum U V i c f
   · intro j hj x a b

@@ -45,7 +45,7 @@ private theorem memlpTwoIff (x : ℕ → ℝ) : Memℓp x 2 ↔ IsSquareSummable
 /-- View a square-summable real sequence as a Hilbert-space vector. -/
 def toL2 (x : ℕ → ℝ) (hx : IsSquareSummable x) :
     lp (fun _ : ℕ ↦ ℝ) 2 :=
-  ⟨(x : PreLp (fun _ : ℕ ↦ ℝ)), (by exact (memlpTwoIff x).2 hx)⟩
+  ⟨x, (by exact (memlpTwoIff x).2 hx)⟩
 
 private theorem l2Norm_toL2 (x : ℕ → ℝ) (hx : IsSquareSummable x) :
     l2Norm x = ‖toL2 x hx‖ := by
@@ -126,7 +126,7 @@ private theorem canonicalPairing_bound (D : StrongPairingData)
     rw [lp.inner_eq_tsum] at h
     rw [← l2Norm_toL2 p.2 hp.1,
       ← l2Norm_toL2 (q.1 - centralizer q.2) hq.2] at h
-    simpa only [toL2, RCLike.inner_apply, conj_trivial, mul_comm] using h
+    simpa only [toL2, lp.coe_mk, RCLike.inner_apply, conj_trivial, mul_comm, x, b] using h
   rw [canonicalPairing_decomp D p q hp hq]
   calc
     |_ - _| ≤ |∑' n, (p.1 n * q.2 n - p.2 n * centralizer q.2 n)| +
@@ -301,7 +301,7 @@ def pairingContinuousLinearMap (D : StrongPairingData) :
       _ = (5 / c ^ 2) * ‖z‖ * ‖w‖ := by field_simp)
 
 private theorem fromL2SquareSummable (x : L2) : IsSquareSummable (fun n ↦ x n) :=
-  (memlpTwoIff (fun n ↦ x n)).1 x.2
+  (memlpTwoIff (fun n ↦ x n)).1 x.memℓp'
 
 private theorem centralizer_zeroS : centralizer (0 : ℕ → ℝ) = 0 := by
   funext n
@@ -591,7 +591,7 @@ private theorem pairing_ker_eq_zero (D : StrongPairingData) (z : CanonicalRealKa
     rw [pairing_section_right, lp.inner_eq_tsum]
     apply tsum_congr
     intro n
-    simp only [u, toL2, RCLike.inner_apply, conj_trivial]
+    simp only [u, toL2, lp.coe_mk, RCLike.inner_apply, conj_trivial]
     rw [congr_fun hsecond n]
     simp only [Pi.zero_apply, zero_mul, sub_zero]
   have huinner : inner ℝ u u = 0 := by
@@ -787,7 +787,7 @@ theorem canonicalL2Inclusion_injective :
   intro x y hxy
   have hcoordinates := congrArg canonicalRealKaltonPeckPresentation.coordinates hxy
   rw [canonicalL2Inclusion_coordinates, canonicalL2Inclusion_coordinates] at hcoordinates
-  apply Subtype.ext
+  apply lp.ext
   exact congrArg Prod.fst hcoordinates
 
 /-- The canonical Kalton--Peck space is infinite-dimensional.
@@ -808,7 +808,7 @@ theorem canonicalL2Inclusion_range :
   apply le_antisymm
   · rintro z ⟨x, rfl⟩
     change canonicalL2Quotient (canonicalL2Inclusion x) = 0
-    apply Subtype.ext
+    apply lp.ext
     funext n
     rw [canonicalL2Quotient_apply, canonicalL2Inclusion_coordinates]
     rfl
@@ -818,7 +818,7 @@ theorem canonicalL2Inclusion_range :
         (canonicalRealKaltonPeckPresentation.coordinates z).2 = 0 := by
       funext n
       have hn := congrArg (fun y : CanonicalL2 ↦ y n) hz
-      simpa only [canonicalL2Quotient_apply, lp.coeFn_zero, Pi.zero_apply] using hn
+      simpa only [canonicalL2Quotient_apply, FunLike.coe_zero, Pi.zero_apply] using hn
     obtain ⟨x, hx⟩ := vector_eq_kernelVector_of_second_eq_zero z hsecond
     refine ⟨x, ?_⟩
     exact hx.symm
@@ -1427,7 +1427,7 @@ private lemma rawBlockTransform_inner (w : ℕ → ℕ → ℝ)
   rw [lp.inner_eq_tsum, lp.inner_eq_tsum] at h
   rw [← rawBlockTransform_eq_isometry w hw x hx,
     ← rawBlockTransform_eq_isometry w hw y hy] at h
-  simpa only [RCLike.inner_apply, conj_trivial, toL2, mul_comm] using h
+  simpa only [RCLike.inner_apply, conj_trivial, toL2, lp.coe_mk, mul_comm] using h
 
 private lemma canonicalPairing_blockTargetPair_of_finite
     (w : ℕ → ℕ → ℝ) (hw : IsSuccessiveNormalizedBlockSequence w)

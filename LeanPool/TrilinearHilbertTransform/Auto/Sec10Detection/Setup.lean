@@ -839,7 +839,7 @@ theorem torusLift_ne_zero_shift {F : ℝ → ℂ} (hsupp : ∀ y, F y ≠ 0 → 
   have hqF : torusLift F ((u + s : ℝ) : AddCircle (16 : ℝ)) = F q := rfl
   have hq0 : q ∈ Set.Ico (0 : ℝ) 1 := hsupp q (by rw [← hqF]; exact h)
   have hqmem : q ∈ Set.Ioc (-8 : ℝ) (-8 + 16) :=
-    (AddCircle.equivIoc (16 : ℝ) (-8) ((u + s : ℝ) : AddCircle (16 : ℝ))).2
+    (AddCircle.equivIoc (16 : ℝ) (-8) ((u + s : ℝ) : AddCircle (16 : ℝ))).property
   have hcq : ((q : ℝ) : AddCircle (16 : ℝ)) = ((u + s : ℝ) : AddCircle (16 : ℝ)) :=
     AddCircle.coe_equivIoc
   have hqs : q = u + s := by
@@ -978,7 +978,7 @@ theorem prod_fin_four_perm {M : Type*} [CommMonoid M] (φ : Fin 4 → M) {a b c 
 section TorusSixteenBound
 
 theorem measurable_torusLift {F : ℝ → ℂ} (hF : Measurable F) : Measurable (torusLift F) :=
-  hF.comp (measurable_subtype_coe.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
+  hF.comp (measurable_subtypeVal.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
 
 theorem norm_torusLift_le {F : ℝ → ℂ} {M : ℝ} (hF : ∀ y, ‖F y‖ ≤ M) (x : AddCircle (16 : ℝ)) :
     ‖torusLift F x‖ ≤ M := hF _
@@ -1263,7 +1263,7 @@ theorem kernel_character_term_bound {a₀ r : ℝ} (hr : 0 < r) (f : Fin 4 → �
     intro j y h; by_contra hy; exact h (Set.indicator_of_notMem hy _)
   have hP := integrable_progression_four (fun j => (hf j).indicator measurableSet_Ico) hGb hGs
   have hchm : Measurable (fun z : ℝ × ℝ => (Real.fourierChar (θ + α * z.1 + β * z.2) : ℂ)) :=
-    (continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp (by fun_prop)
+    (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp (by fun_prop)
   have hΦ := hP.bdd_mul (c := 1) hchm.aestronglyMeasurable
     (Filter.Eventually.of_forall fun z => by simp)
   rw [progression_integral_rescale hr a₀ _ hΦ]
@@ -1288,9 +1288,9 @@ theorem kernel_character_term_bound {a₀ r : ℝ} (hr : 0 < r) (f : Fin 4 → �
     refine Measurable.mul ?_ (((hf j).comp (measurable_const.add
       (measurable_const.mul measurable_id))).indicator measurableSet_Ico)
     split_ifs
-    · exact (continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp
+    · exact (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp
         (by fun_prop)
-    · exact (continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp
+    · exact (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp
         (by fun_prop)
     · exact measurable_const
   have hFs : ∀ j u, F j u ≠ 0 → u ∈ Set.Ico (0 : ℝ) 1 := by
@@ -1393,7 +1393,7 @@ theorem vonNeumann_local_bounded {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 
   have hPi : Integrable Pf :=
     integrable_progression_four (fun j => (hf j).indicator measurableSet_Ico) hGb hGs
   have hEm (v : Fin 2 → ℤ) : Measurable (E v) :=
-    (continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp (by fun_prop)
+    (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp (by fun_prop)
   have hEPi (v : Fin 2 → ℤ) : Integrable (fun z => E v z * Pf z) :=
     hPi.bdd_mul (c := 1) (hEm v).aestronglyMeasurable
       (Filter.Eventually.of_forall fun z => by simp [hE])
@@ -2014,17 +2014,15 @@ theorem norm_le_of_enorm_le_four {x : ℂ} {W α β γ ε : ℝ} (hW : 0 ≤ W) 
 
 /-- Blueprint lem:detection, lines 1465-1467: clipping the three opponents of `R`
 at height `B` changes the local form by at most `3 C C₁ B^{-(q-2)/q}`. -/
-theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
-    {w : ℝ × ℝ → ℂ} (hw : IsAdmissibleLocalKernel κ a₀ r w) (f : Fin 4 → ℝ → ℂ)
-    (hf : ∀ j, Measurable (f j)) {jR ih ku lv : Fin 4}
-    (h1 : jR ≠ ih) (h2 : jR ≠ ku) (h3 : jR ≠ lv) (h4 : ih ≠ ku) (h5 : ih ≠ lv) (h6 : ku ≠ lv)
-    {q C₁ B : ℝ} (hq : 2 < q) (hC₁ : 0 ≤ C₁) (hB1 : 1 ≤ B)
-    (hR : eLpNorm (f jR) 2 (normalizedIntervalMeasure a₀ r) ≤ ENNReal.ofReal C₁)
-    (hh : eLpNorm (f ih) (ENNReal.ofReal q) (normalizedIntervalMeasure a₀ r) ≤ 1)
-    (hu : eLpNorm (f ku) 2 (normalizedIntervalMeasure a₀ r) ≤ 1)
-    (hv : eLpNorm (f lv) 2 (normalizedIntervalMeasure a₀ r) ≤ 1) :
-    ‖localProgressionForm r w f‖ ≤ ‖localProgressionForm r w (clipExcept B jR f)‖ +
-      3 * (localFormUniformConstant κ * (C₁ * B ^ (-(q - 2) / q) * 1 * 1)) := by
+theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w : ℝ × ℝ → ℂ} (hw :
+    IsAdmissibleLocalKernel κ a₀ r w) (f : Fin 4 → ℝ → ℂ) (hf : ∀ j, Measurable (f j)) {jR ih ku
+    lv : Fin 4} (h1 : jR ≠ ih) (h2 : jR ≠ ku) (h3 : jR ≠ lv) (h4 : ih ≠ ku) (h5 : ih ≠ lv) (h6 :
+    ku ≠ lv) {q C₁ B : ℝ} (hq : 2 < q) (hC₁ : 0 ≤ C₁) (hB1 : 1 ≤ B) (hR : eLpNorm (f jR) 2
+    (normalizedIntervalMeasure a₀ r) ≤ ENNReal.ofReal C₁) (hh : eLpNorm (f ih) (ENNReal.ofReal q)
+    (normalizedIntervalMeasure a₀ r) ≤ 1) (hu : eLpNorm (f ku) 2 (normalizedIntervalMeasure a₀ r)
+    ≤ 1) (hv : eLpNorm (f lv) 2 (normalizedIntervalMeasure a₀ r) ≤ 1) : ‖localProgressionForm r w
+    f‖ ≤ ‖localProgressionForm r w (clipExcept B jR f)‖ + 3 * (localFormUniformConstant κ * (C₁ *
+    B ^ (-(q - 2) / q) * 1 * 1)) := by
   set ν := normalizedIntervalMeasure a₀ r with hν
   have : IsProbabilityMeasure ν := normalizedIntervalMeasure_probability a₀ hr
   set W' := localFormUniformConstant κ with hW'
@@ -2061,8 +2059,7 @@ theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
       (fun y => norm_truncateNorm_le B g y)
   have hdf (g : ℝ → ℂ) (hg : Measurable g) :
       eLpNorm (g - truncateNorm B g) 2 ν ≤ eLpNorm g 2 ν := by
-    refine eLpNorm_mono (hg.sub (truncateNorm_measurable hg B)).aestronglyMeasurable
-      (fun y => ?_)
+    refine eLpNorm_mono (hg.sub (truncateNorm_measurable hg B)).aestronglyMeasurable (fun y => ?_)
     rw [Pi.sub_apply]
     unfold truncateNorm
     by_cases hy : y ∈ {y | ‖g y‖ ≤ B}
@@ -2081,10 +2078,8 @@ theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
   set! e3 := Function.update f2 lv (v - vB) with he3
   have hf1m := measurable_update_slot hf ih (truncateNorm_measurable hhm B)
   have hf2m := measurable_update_slot hf1m ku (truncateNorm_measurable hum B)
-  have hf1fin := eLpNorm_update_ne_top hfin ih
-    (ne_top_of_le_ne_top (hfin ih) (htr h hhm))
-  have hf2fin := eLpNorm_update_ne_top hf1fin ku
-    (ne_top_of_le_ne_top (hfin ku) (htr u hum))
+  have hf1fin := eLpNorm_update_ne_top hfin ih (ne_top_of_le_ne_top (hfin ih) (htr h hhm))
+  have hf2fin := eLpNorm_update_ne_top hf1fin ku (ne_top_of_le_ne_top (hfin ku) (htr u hum))
   have hf1ku : f1 ku = u := by rw [hf1, Function.update_of_ne h4.symm]
   have hf2lv : f2 lv = v := by
     rw [hf2, Function.update_of_ne h6.symm, hf1, Function.update_of_ne h5.symm]
@@ -2176,8 +2171,7 @@ theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
     rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal (by linarith)
   have hq'1' : (1 : ENNReal) ≤ ENNReal.ofReal q' := by
     rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hq'1
-  have he1b : ‖localProgressionForm r w e1‖ ≤
-      W' * (C₁ * B ^ (-(q - 2) / q) * 1 * 1) := by
+  have he1b : ‖localProgressionForm r w e1‖ ≤ W' * (C₁ * B ^ (-(q - 2) / q) * 1 * 1) := by
     have hb := localProgressionForm_enorm_le_slots hr hw e1
       (measurable_update_slot hf ih (hhm.sub (truncateNorm_measurable hhm B)))
       h1 h2 h3 h4 h5 h6 2 2 2 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -2186,8 +2180,7 @@ theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
       Function.update_of_ne h5.symm] at hb
     exact norm_le_of_enorm_le_four hW0 hC₁ hBe zero_le_one zero_le_one hb hR htail1
       (hu.trans_eq ENNReal.ofReal_one.symm) (hv.trans_eq ENNReal.ofReal_one.symm)
-  have he2b : ‖localProgressionForm r w e2‖ ≤
-      W' * (C₁ * 1 * B ^ (-(q - 2) / q) * 1) := by
+  have he2b : ‖localProgressionForm r w e2‖ ≤ W' * (C₁ * 1 * B ^ (-(q - 2) / q) * 1) := by
     have hb := localProgressionForm_enorm_le_slots hr hw e2
       (measurable_update_slot hf1m ku (hum.sub (truncateNorm_measurable hum B)))
       h1 h2 h3 h4 h5 h6 2 (ENNReal.ofReal q) (ENNReal.ofReal q') 2 (by norm_num) hq1' hq'1'
@@ -2198,8 +2191,7 @@ theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
     exact norm_le_of_enorm_le_four hW0 hC₁ zero_le_one hBe zero_le_one hb hR
       (hhBq.trans_eq ENNReal.ofReal_one.symm) (htail2 u hum hu)
       (hv.trans_eq ENNReal.ofReal_one.symm)
-  have he3b : ‖localProgressionForm r w e3‖ ≤
-      W' * (C₁ * 1 * 1 * B ^ (-(q - 2) / q)) := by
+  have he3b : ‖localProgressionForm r w e3‖ ≤ W' * (C₁ * 1 * 1 * B ^ (-(q - 2) / q)) := by
     have hb := localProgressionForm_enorm_le_slots hr hw e3
       (measurable_update_slot hf2m lv (hvm.sub (truncateNorm_measurable hvm B)))
       h1 h2 h3 h4 h5 h6 2 (ENNReal.ofReal q) 2 (ENNReal.ofReal q') (by norm_num) hq1'
@@ -2270,7 +2262,7 @@ theorem localProgressionForm_update_sum {κ : LocalKernelClass} {a₀ r : ℝ} (
       have hm : MemLp (fun x => ∑ j ∈ s, c j * φ j x) 2 (normalizedIntervalMeasure a₀ r) :=
         memLp_finsetSum s fun j _ =>
           (MemLp.const_mul (show MemLp (φ j) 2 (normalizedIntervalMeasure a₀ r) from
-            (hφf j).lt_top) (c j))
+            (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (hφf j).lt_top) (c j))
       exact hm.eLpNorm_ne_top
     have hci : Measurable (c i • φ i) := (hφ i).const_smul _
     have hcif : eLpNorm (c i • φ i) 2 (normalizedIntervalMeasure a₀ r) ≠ ⊤ := by
@@ -2319,7 +2311,8 @@ theorem fin4_eq_of_distinct : ∀ jR ig kb lc j : Fin 4, jR ≠ ig → jR ≠ kb
 theorem memLp_Ico_of_normalized {a₀ r : ℝ} (hr : 0 < r) {g : ℝ → ℂ}
     (hg : eLpNorm g 2 (normalizedIntervalMeasure a₀ r) ≠ ⊤) :
     MemLp g 2 (volume.restrict (Set.Ico a₀ (a₀ + r))) := by
-  have h : MemLp g 2 (normalizedIntervalMeasure a₀ r) := hg.lt_top
+  have h : MemLp g 2 (normalizedIntervalMeasure a₀ r) :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr hg.lt_top
   refine h.of_measure_le_smul (c := ENNReal.ofReal r) ENNReal.ofReal_ne_top ?_
   rw [normalizedIntervalMeasure, smul_smul, ← ENNReal.ofReal_mul hr.le, mul_inv_cancel₀ hr.ne',
     ENNReal.ofReal_one, one_smul]
@@ -2329,7 +2322,7 @@ theorem sqrt_normalized_le_of_eLpNorm {a₀ r : ℝ} (hr : 0 < r) {g : ℝ → �
     (hC : 0 ≤ C) (hg : eLpNorm g 2 (normalizedIntervalMeasure a₀ r) ≤ ENNReal.ofReal C) :
     Real.sqrt (r⁻¹ * ∫ y in Set.Ico a₀ (a₀ + r), ‖g y‖ ^ 2) ≤ C := by
   have hm : MemLp g 2 (normalizedIntervalMeasure a₀ r) :=
-    lt_of_le_of_lt hg ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_of_le_of_lt hg ENNReal.ofReal_lt_top)
   rw [hm.eLpNorm_eq_integral_rpow_norm (by norm_num) (by norm_num)] at hg
   have hX : 0 ≤ ∫ a, ‖g a‖ ^ (2 : ENNReal).toReal ∂normalizedIntervalMeasure a₀ r :=
     integral_nonneg fun _ => by positivity
@@ -2491,7 +2484,8 @@ theorem detection_structured_slot (κ : LocalKernelClass) :
   set! G : ℝ → ℂ := fun x => ∑ i ∈ s, cc i * φ i x with hGdef
   have hGm : Measurable G := Finset.measurable_sum _ fun i _ => measurable_const.mul (hφm i)
   have hGL : MemLp G 2 ν := memLp_finsetSum s fun i _ =>
-    (show MemLp (φ i) 2 ν from (hφf i).lt_top).const_mul (cc i)
+    (show MemLp (φ i) 2 ν from
+      (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (hφf i).lt_top).const_mul (cc i)
   -- the almost everywhere decomposition of `g'`
   have hae : g' =ᵐ[ν] G + U + V := by
     rw [hνμ]
@@ -2639,7 +2633,7 @@ theorem pow (hY : 1 ≤ Y) (ha0 : 0 ≤ a) (ha : QPLe Y K a) (n : ℕ) :
     QPLe Y (n * K + K) (a ^ n) := by
   unfold QPLe at *
   refine (pow_le_pow_left₀ ha0 ha n).trans ?_
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   have h1 : Y ^ K ≤ Y ^ (n * K + K) := pow_le_pow_right₀ hY (by omega)
   have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
@@ -2997,7 +2991,8 @@ theorem exists_large_retained_term {τ : Type*} (cf X : τ → ℂ) (size : τ �
 theorem memLp_Icc_of_normalized {a₀ r : ℝ} (hr : 0 < r) {g : ℝ → ℂ}
     (hg : eLpNorm g 2 (normalizedIntervalMeasure a₀ r) ≠ ⊤) :
     MemLp g 2 (volume.restrict (Set.Icc a₀ (a₀ + r))) := by
-  have h : MemLp g 2 (normalizedIntervalMeasure a₀ r) := hg.lt_top
+  have h : MemLp g 2 (normalizedIntervalMeasure a₀ r) :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr hg.lt_top
   refine h.of_measure_le_smul (c := ENNReal.ofReal r) ENNReal.ofReal_ne_top ?_
   rw [normalizedIntervalMeasure, smul_smul, ← ENNReal.ofReal_mul hr.le, mul_inv_cancel₀ hr.ne',
     ENNReal.ofReal_one, one_smul]
@@ -3025,7 +3020,8 @@ theorem integral_indicator_norm_le_of_eLpNorm {a₀ r : ℝ} (hr : 0 < r) {g : �
   refine ⟨hint.integrable_indicator measurableSet_Icc, ?_⟩
   have hνi : Integrable g ν := by
     refine ⟨hgm.aestronglyMeasurable, ?_⟩
-    have : MemLp g 2 ν := lt_of_le_of_lt hg ENNReal.ofReal_lt_top
+    have : MemLp g 2 ν :=
+      (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_of_le_of_lt hg ENNReal.ofReal_lt_top)
     exact (this.integrable (by norm_num)).2
   have h1 : ∫ y, ‖g y‖ ∂ν ≤ C := by
     have hl : ENNReal.ofReal (∫ y, ‖g y‖ ∂ν) ≤ ENNReal.ofReal C := by

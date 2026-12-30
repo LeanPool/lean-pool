@@ -131,7 +131,7 @@ lemma natCard_subtype_isMonochromaticOn_le (s : Finset (Fin n)) :
       Fintype.card_fin] at this
     omega
   calc _ ≤ Nat.card (Bool × ({x // ¬p x} → Bool)) :=
-        Nat.card_le_card_of_injective (fun C => (C.2.choose, fun x => C.1 x))
+        Nat.card_le_card_of_injective (fun C => (C.property.choose, fun x => C.val x))
           fun ⟨C1, h1⟩ ⟨C2, h2⟩ h => by
             simp only [Prod.mk.injEq, funext_iff] at h
             exact Subtype.ext <| funext fun x => if hx : p x then
@@ -174,14 +174,14 @@ lemma natCard_subtype_existsMonochromaticOn_le (k : ℕ) :
       n.choose k * (2 * 2 ^ (n.choose 2 - k.choose 2)) := by
   classical
   let β : {s : Finset (Fin n) // s.card = k} → Type :=
-    fun s => {C : TwoColoring (Fin n) // IsMonochromaticOn C s.1}
+    fun s => {C : TwoColoring (Fin n) // IsMonochromaticOn C s.val}
   calc _ ≤ Nat.card (Sigma β) :=
-        Nat.card_le_card_of_injective (fun C => (⟨⟨C.2.choose, C.2.choose_spec.1⟩,
-            C.1, C.2.choose_spec.2⟩ : Sigma β))
-          fun _ _ heq => Subtype.ext (by simpa using congrArg (fun x : Sigma β => x.2.1) heq)
+        Nat.card_le_card_of_injective (fun C => (⟨⟨C.property.choose, C.property.choose_spec.1⟩,
+            C.val, C.property.choose_spec.2⟩ : Sigma β))
+          fun _ _ heq => Subtype.ext (by simpa using congrArg (fun x : Sigma β => x.2.val) heq)
     _ = ∑ a, Nat.card (β a) := Nat.card_sigma
     _ ≤ ∑ _a : {s : Finset (Fin n) // s.card = k}, 2 * 2 ^ (n.choose 2 - k.choose 2) :=
-        sum_le_sum fun a _ => a.2 ▸ natCard_subtype_isMonochromaticOn_le a.1
+        sum_le_sum fun a _ => a.property ▸ natCard_subtype_isMonochromaticOn_le a.val
     _ = _ := by simp [Fintype.card_finset_len]
 
 /-! ### The lower bound -/

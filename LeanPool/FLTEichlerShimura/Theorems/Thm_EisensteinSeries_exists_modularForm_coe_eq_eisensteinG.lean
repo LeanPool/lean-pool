@@ -97,9 +97,9 @@ lemma vecMul_mem_congrSet {a : Fin 2 → ZMod N} {v : Fin 2 → ℤ} (hv : v ∈
   rfl
 
 def congrSetEquiv (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) : congrSet N a ≃ congrSet N (a ᵥ* γ) where
-  toFun v := ⟨v.1 ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ), vecMul_mem_congrSet v.2 γ⟩
-  invFun v := ⟨v.1 ᵥ* ((γ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ), by
-      have := vecMul_mem_congrSet v.2 γ⁻¹
+  toFun v := ⟨v.val ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ), vecMul_mem_congrSet v.property γ⟩
+  invFun v := ⟨v.val ᵥ* ((γ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ), by
+      have := vecMul_mem_congrSet v.property γ⁻¹
       rw [Matrix.vecMul_vecMul, ← Matrix.SpecialLinearGroup.coe_mul] at this
       simpa only [map_inv, mul_inv_cancel, Matrix.SpecialLinearGroup.coe_one, Matrix.vecMul_one]
         using this⟩
@@ -159,11 +159,11 @@ lemma eisensteinG_tendstoLocallyUniformlyOn (hk : 3 ≤ k) (a : Fin 2 → ZMod N
 theorem eisensteinGSIF_mdifferentiable (hk : 3 ≤ k) (a : Fin 2 → ZMod N) :
     MDiff (eisensteinGSIF N k a) := by
   intro τ
-  suffices DifferentiableAt ℂ (↑ₕeisensteinGSIF N k a) τ.1 by
+  suffices DifferentiableAt ℂ (↑ₕeisensteinGSIF N k a) τ.coe by
     convert!
       MDifferentiableAt.comp τ (DifferentiableAt.mdifferentiableAt this) τ.mdifferentiable_coe
     exact funext fun z => (comp_ofComplex (eisensteinGSIF N k a) z).symm
-  refine DifferentiableOn.differentiableAt ?_ (isOpen_upperHalfPlaneSet.mem_nhds τ.2)
+  refine DifferentiableOn.differentiableAt ?_ (isOpen_upperHalfPlaneSet.mem_nhds τ.coe_im_pos)
   exact (eisensteinG_tendstoLocallyUniformlyOn hk a).differentiableOn
     (Eventually.of_forall fun s => DifferentiableOn.fun_sum
     fun _ _ => eisSummand_extension_differentiableOn _ _) isOpen_upperHalfPlaneSet

@@ -39,24 +39,24 @@ variable {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction nf nA
 /-- The constant parts of the momenta of the parametric lines on a loop, numbered by `ι`. -/
 noncomputable def pVec {m : ℕ} (ι : LoopLine C ≃ Fin (m + 1)) (pOut pIn : Fin nf → Fin 4 → ℝ)
     (kIn : Fin nA → Fin 4 → ℝ) : Fin (m + 1) → Fin 4 → ℝ :=
-  fun i => extPart C pOut pIn kIn (ι.symm i).1.line
+  fun i => extPart C pOut pIn kIn (ι.symm i).val.line
 
 /-- The mass of a parametric line: the flavoring mass on a fermion line, `mγ` and `Λ` on the
 two members of a photon pair. -/
 def qMass (P : Params) (φ : Flavoring κ) : PLine C → ℝ
-  | .inl f => P.mass (φ.1 f.1)
+  | .inl f => P.mass (φ.val f.val)
   | .inr (_, 0) => P.mγ
   | .inr (_, 1) => P.Λ
 
 /-- The masses of the parametric lines on a loop, numbered by `ι`. -/
 def pMass (P : Params) (φ : Flavoring κ) {m : ℕ} (ι : LoopLine C ≃ Fin (m + 1)) :
     Fin (m + 1) → ℝ :=
-  fun i => qMass P φ (ι.symm i).1
+  fun i => qMass P φ (ι.symm i).val
 
 theorem lineMomentum₂_eq_lineMomentum {m : ℕ} (ι : LoopLine C ≃ Fin (m + 1))
     (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (ℓ : Fin 2 → Fin 4 → ℝ)
     (q : LoopLine C) :
-    lineMomentum₂ C pOut pIn kIn ℓ q.1.line =
+    lineMomentum₂ C pOut pIn kIn ℓ q.val.line =
       lineMomentum (castLoopMatrix (pMat ι)) (pVec ι pOut pIn kIn) (ι q) ℓ := by
   rw [lineMomentum₂_eq_loopCoeff]
   funext μ
@@ -84,7 +84,7 @@ open scoped Classical in
 noncomputable def offLoopFactor (C : Contraction nf nA κ) (P : Params) (φ : Flavoring κ)
     (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) : ℂ :=
   ∏ q : {q : PLine C // ¬ edgeLoop (lineData C) (edgeOf q.line) = true},
-    (propDenom (qMass P φ q.1) P.ε (extPart C pOut pIn kIn q.1.line))⁻¹
+    (propDenom (qMass P φ q.val) P.ε (extPart C pOut pIn kIn q.val.line))⁻¹
 
 /-- **The amplitude denominator in the parametric lines**: a constant times the product of the
 line denominators of the parametric lines on a loop. -/
@@ -100,7 +100,7 @@ theorem amplitudeDenominator_eq (P : Params) (φ : Flavoring κ) {m : ℕ}
     (fun q : PLine C => edgeLoop (lineData C) (edgeOf q.line) = true), mul_comm]
   congr 1
   · refine Finset.prod_congr rfl fun q _ => ?_
-    rw [qDen, lineMomentum₂_eq_extPart _ _ _ _ _ (by simpa using q.2)]
+    rw [qDen, lineMomentum₂_eq_extPart _ _ _ _ _ (by simpa using q.property)]
   · refine Fintype.prod_equiv ι _ _ fun q => ?_
     rw [qDen, lineMomentum₂_eq_lineMomentum ι, lineDenom_eq_propDenom]
     simp [pMass]

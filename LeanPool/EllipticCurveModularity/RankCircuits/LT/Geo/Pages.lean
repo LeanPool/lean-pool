@@ -48,7 +48,7 @@ def contribution (l : Label t) : ℂ :=
 
 private theorem page_zero (l) (x)
     (hz : ∀ r, s.Flag l r → f (s.sight a r x) = 0) : s.page a f l x = 0 := by
-  rw [page,tsum_congr (g := fun _ => 0) (fun r => hz _ r.2),tsum_zero]
+  rw [page,tsum_congr (g := fun _ => 0) (fun r => hz _ r.property),tsum_zero]
 
 theorem missing {q} (no : ¬∃ δ, s.Solves q δ) (m) :
     Integrable (s.page a f (q,m)) (room K a) ∧ s.contribution a f (q,m) = 0 := by
@@ -98,7 +98,7 @@ theorem collect (ground : FloorAt K a)
 private theorem pairings {q δ} (sol : s.Solves q δ) (m) :
     ∃ h : {r // s.Flag (q,m) r} → Latch K, (∀ r, s.wind (δ,m) (h r) = r.val) ∧
       Function.Bijective (fun p : _ × Mast q => s.sling q p.2 * h p.1) := by
-  have hc (r : {r // s.Flag (q,m) r}) := (s.flag_fiber sol m r.val).mp r.2
+  have hc (r : {r // s.Flag (q,m) r}) := (s.flag_fiber sol m r.val).mp r.property
   choose h he using hc
   have hw r z : s.wind (δ,m) (s.sling q z * h r) = r.val :=
     ((s.line_fiber sol m _ _).mpr ⟨z,rfl⟩).symm.trans (he r)

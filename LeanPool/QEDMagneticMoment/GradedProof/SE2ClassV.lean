@@ -73,8 +73,8 @@ theorem v_ends : (Line.ends (.inl vf1 : Line repV)) = (0, 1) ∧
   decide +kernel
 
 theorem v_ext (v : Fin 4) :
-    ((∃ t : Wick.FermionVertex kindsGggg, t.1 = v ∧ repV.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ t : Wick.FermionVertex kindsGggg, t.1 = v ∧ repV.1.1 (.inl 0) = .inr t) ↔ v = 1) := by
+    ((∃ t : Wick.FermionVertex kindsGggg, t.val = v ∧ repV.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ t : Wick.FermionVertex kindsGggg, t.val = v ∧ repV.val.1 (.inl 0) = .inr t) ↔ v = 1) := by
   revert v
   decide +kernel
 

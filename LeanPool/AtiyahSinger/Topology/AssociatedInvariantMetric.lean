@@ -140,7 +140,7 @@ theorem continuous_associatedEquivariantMetricCore
   have hu : Continuous u := by
     apply continuous_snd.comp
     apply eT.toOpenPartialHomeomorph.continuousOn.comp_continuous
-      (H.continuous_toFun.comp (continuous_sum_fst.comp continuous_subtype_val))
+      (H.continuous_toFun.comp (continuous_sum_fst.comp continuous_subtypeVal))
     intro w
     apply eT.mem_source.mpr
     simp only [hTb, hprojB, Function.comp_apply]
@@ -150,7 +150,7 @@ theorem continuous_associatedEquivariantMetricCore
   have hv : Continuous v := by
     apply continuous_snd.comp
     apply eT.toOpenPartialHomeomorph.continuousOn.comp_continuous
-      (H.continuous_toFun.comp (continuous_sum_snd.comp continuous_subtype_val))
+      (H.continuous_toFun.comp (continuous_sum_snd.comp continuous_subtypeVal))
     intro w
     apply eT.mem_source.mpr
     simp only [hTb, hprojB, Function.comp_apply]

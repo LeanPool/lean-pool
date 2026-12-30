@@ -458,39 +458,12 @@ theorem weaklyDLI_of_not_exp_growth (S : ArithmeticSequence)
   set R : ℕ := max m R₀
   refine ⟨blockStart S.q (kseq R), fun n hn => ?_⟩
   -- Find `r ≥ R` such that `N_{k_r} ≤ n < N_{k_{r+1}}`.
-  have hex_gt : ∃ t : ℕ, n < blockStart S.q (kseq t) := by
-    refine ⟨n + 1, ?_⟩
-    have h1 : n + 1 ≤ kseq (n + 1) := hk_strictMono.id_le (n + 1)
-    have h2 : kseq (n + 1) ≤ blockStart S.q (kseq (n + 1)) := le_blockStart S (kseq (n + 1))
-    omega
-  classical
-  set t₀ : ℕ := Nat.find hex_gt
-  have ht₀_gt : n < blockStart S.q (kseq t₀) := Nat.find_spec hex_gt
-  have ht₀_pos : 0 < t₀ := by
-    by_contra h0
-    have hteq : t₀ = 0 := by omega
-    rw [hteq] at ht₀_gt
-    have hR0 : blockStart S.q (kseq 0) ≤ blockStart S.q (kseq R) :=
-      blockStart_mono S (hk_strictMono.monotone (Nat.zero_le R))
-    omega
-  set r : ℕ := t₀ - 1
-  have hr_succ : r + 1 = t₀ := by omega
-  have hn_lo : blockStart S.q (kseq r) ≤ n := by
-    have hlt : r < t₀ := by omega
-    have hnot_lt := Nat.find_min hex_gt hlt
-    omega
-  have hn_hi : n < blockStart S.q (kseq (r + 1)) := by
-    rw [hr_succ]
-    exact ht₀_gt
-  have hr_ge_R : R ≤ r := by
-    by_contra hlt
-    push Not at hlt
-    have hle1 : r + 1 ≤ R := Nat.succ_le_of_lt hlt
-    have hle2 : blockStart S.q (kseq (r + 1)) ≤ blockStart S.q (kseq R) :=
-      blockStart_mono S (hk_strictMono.monotone hle1)
-    omega
+  have hstarts : StrictMono (fun r => blockStart S.q (kseq r)) :=
+    (blockStart_strictMono S).comp hk_strictMono
+  obtain ⟨r, hr_ge_R, hn_lo, hn_hi⟩ := hstarts.tendsto_atTop.exists_le_lt_succ hn
   have hm_le_r : m ≤ r := le_trans (le_max_left m R₀) hr_ge_R
   have hR₀_le_r : R₀ ≤ r := le_trans (le_max_right m R₀) hr_ge_R
+  classical
   -- Every `x ∈ L(A - m) ∩ {0, ..., n}` belongs to `[0, N_{uprev r + 1}) ∪ [N_{k_r}, N_{u_r + 1})`.
   have hsub_fin :
       (Finset.range (n + 1)).filter (fun x => x ∈ liftedSet S (shiftedBack (Set.range useq) m)) ⊆
@@ -502,7 +475,7 @@ theorem weaklyDLI_of_not_exp_growth (S : ArithmeticSequence)
     rcases hxlift with ⟨j, hjshift, hlo, hhi⟩
     rcases hjshift with ⟨i, hi_eq⟩
     -- Earlier selected blocks fit in the prefix, and later ones start past n.
-    rcases lt_trichotomy i r with hiltr | rfl | higtr
+    rcases lt_trichotomy i r with hiltr | heq | higtr
     · left
       -- `j ≤ useq i ≤ useq (r - 1) = uprev r`, so `N_{j + 1} ≤ N_{uprev r + 1}`.
       obtain ⟨r', hr'⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : r ≠ 0)
@@ -516,6 +489,7 @@ theorem weaklyDLI_of_not_exp_growth (S : ArithmeticSequence)
         blockStart_mono S (Nat.succ_le_succ hj_le)
       exact lt_of_lt_of_le hhi hN_le
     · right
+      subst i
       -- `i = r`, `j + m = useq r = kseq r + (r + 1)` and `m ≤ r`, so `kseq r ≤ j ≤ useq r`.
       have hkr_le_j : kseq r ≤ j := by
         have := hu_eq r

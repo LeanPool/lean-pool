@@ -36,7 +36,7 @@ theorem measurable_and_measureReal_exists_all_bad_natural_site_family_le
     (hSeparatedIndep : ∀ T : Finset (ℕ × ℕ),
       (∀ u ∈ T, ∀ v ∈ T, u ≠ v →
         k < Nat.dist u.1 v.1 ∨ k < Nat.dist u.2 v.2) →
-      iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.1) P)
+      iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.val) P)
     {ι : Type*}
     (W : Finset ι) (B : ι → Finset (ℕ × ℕ))
     (hSize : ∀ i ∈ W, m ≤ 8 * (B i).card) :

@@ -159,7 +159,7 @@ theorem increasingCDFQuantile_continuousOn (F : ℝ → ℝ) (a : ℝ)
     (hm : StrictMonoOn F (Ioi a)) (hr : F '' Ioi a = Ioo 0 1) :
     ContinuousOn (increasingCDFQuantile F a hm hr) (Ioo 0 1) := by
   apply continuousOn_iff_continuous_domRestrict.mpr
-  have hc := continuous_subtype_val.comp
+  have hc := continuous_subtypeVal.comp
     (increasingCDFOrderIso F a hm hr).toHomeomorph.symm.continuous
   convert hc using 1
   funext u
@@ -211,7 +211,7 @@ theorem increasingCDFQuantileOn_continuousOn (F : ℝ → ℝ) (s : Set ℝ) [Or
     (hm : StrictMonoOn F s) (hr : F '' s = Ioo 0 1) :
     ContinuousOn (increasingCDFQuantileOn F s hm hr) (Ioo 0 1) := by
   apply continuousOn_iff_continuous_domRestrict.mpr
-  have hc := continuous_subtype_val.comp
+  have hc := continuous_subtypeVal.comp
     (increasingCDFOrderIsoOn F s hm hr).toHomeomorph.symm.continuous
   convert hc using 1
   funext u

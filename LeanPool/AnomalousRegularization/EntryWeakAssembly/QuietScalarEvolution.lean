@@ -112,7 +112,7 @@ theorem weak_scalar_torus_exists_unique {ν ρ a b : ℝ} {v : ℝ → Vec 2 →
   obtain ⟨V, hV⟩ := hd.bounded
   have hg := Providers.coupled_energy_torus (h := fun _ : Fin 1 => E) a b hab ρ hd.radius_pos
     ν hd.nu_pos v ⟨V, fun z hz x => hV z hz x⟩
-    (hd.measurable.comp ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd))
+    (hd.measurable.comp ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd))
     hd.smooth hd.div
     hd.periodic hd.amplitude hd.base hd.length
     hd.amplitude_nonneg hd.base_ge hd.length_pos Q
@@ -149,7 +149,7 @@ theorem weak_scalar_torus_restarted_energy {ν ρ a b : ℝ} {v : ℝ → Vec 2 
   obtain ⟨V, hV⟩ := hd.bounded
   have he := (Providers.coupled_energy_torus (h := fun _ : Fin 1 => E) s t hst ρ hd.radius_pos
     ν hd.nu_pos v ⟨V, fun z hz x => hV z (hsub hz) x⟩
-    (hd.measurable.comp ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd))
+    (hd.measurable.comp ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd))
     (fun z hz => hd.smooth z (hsub hz)) (fun z hz => hd.div z (hsub hz))
     (fun z hz => hd.periodic z (hsub hz)) hd.amplitude hd.base hd.length
     hd.amplitude_nonneg hd.base_ge hd.length_pos Q
@@ -309,7 +309,7 @@ theorem weak_scalar_torus_short_smoothing {ν ρ a b : ℝ} {v : ℝ → Vec 2 �
   have hc (j : ℕ) (hj : j ≤ Q) : ContinuousOn (energy j) (Icc a b) := by
     simpa only [energy, dite_eq_left hj, Function.comp_def] using
       ((CycleComparison.Coarse.continuous_factorialNormSq ρ _).comp
-        continuous_subtype_val).comp_continuousOn
+        continuous_subtypeVal).comp_continuousOn
           ((truncateTorusHk (E := E) hj).continuous.comp_continuousOn (hs.1 0))
   have hn (j : ℕ) (hj : j ≤ Q) (z : ℝ) (_hz : z ∈ Icc a b) : 0 ≤ energy j z := by
     simp only [energy, dite_eq_left hj]
@@ -437,7 +437,7 @@ theorem weak_scalar_transport_path_memLp {ν ρ a b : ℝ}
   exact plainTransportCarrierPath_memLp (fun _ : Unit => 0) a b v hd.smooth hd.periodic
     (fun _ _ => weakScalarDriftC hd) (fun t ht _ l x => weakScalarDrift_zero_bound hd t ht l x)
     hab 1 zero_lt_one
-    (hd.measurable.comp ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd))
+    (hd.measurable.comp ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd))
     (max 0 hd.bounded.choose) (le_max_left _ _)
     (fun t ht x => (hd.bounded.choose_spec t ht x).trans (le_max_right _ _))
     (fun _ => w) (fun _ => hw) ()

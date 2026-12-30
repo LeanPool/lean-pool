@@ -111,7 +111,7 @@ private theorem decreased_warp_second_linkage
   obtain ⟨i₀, hi₀_last⟩ := exists_last_eq_of_ncard_le hinter_fin' hcard₂.le P hdisj
     hn₀_mem_inter
   have hn₀_not_A₂ : π.nodeVertex n₀ ∉ A₂.vertexSet :=
-    fun h => hn₀_not_c₀ (hsep.right_le.1 h)
+    fun h => hn₀_not_c₀ (hsep.right_le.vertexSet_subset h)
   have hn₀_sup : π.nodeVertex n₀ ∈ (P i₀).walk.support :=
     (congrArg (fun z => z ∈ (P i₀).walk.support) hi₀_last).mp (P i₀).walk.end_mem_support
   obtain ⟨hfirst, _⟩ :=
@@ -163,10 +163,7 @@ private theorem indented_cell_union_is_small
   have hinc₁ : A₁.Inc e x := (inc_iff_of_le hsep.left_le he₁).2 hinc₀
   exact A₁.vertex_mem_of_inc hinc₁
 
-private theorem cell_linkage_from_warp
-    {α : Type u}
-    {β : Type v}
-    {G : Hypergraph α β}
+private theorem cell_linkage_from_warp {α : Type u} {β : Type v} {G : Hypergraph α β}
     {𝒯 : Set (Hypergraph α β × Hypergraph α β)}
     {θ : ℕ}
     {p : ℕ}
@@ -174,16 +171,8 @@ private theorem cell_linkage_from_warp
     (π : Portrayal G)
     (htrue : π.IsTrue 𝒯)
     (hred : π.IsRedundant 𝒯 θ (2 * p + 3))
-    (hwarp : π.warp ≤ p)
-    (hθ : 4 * p + 5 < θ)
-    {Θ : Set π.S}
-    {c₀ : Set π.S}
-    (hΘ : Θ ∈ cuffs π.S)
-    (hc₀ : c₀ ∈ π.Γ.C)
-    (hc₀_Θ : (c₀ ∩ Θ).Nonempty)
-    {n₁ : π.S}
-    {n₂ : π.S}
-    (hn₁_tc : n₁ ∈ tilde c₀)
+    (hwarp : π.warp ≤ p) (hθ : 4 * p + 5 < θ) {Θ : Set π.S} {c₀ : Set π.S} (hΘ : Θ ∈ cuffs π.S)
+    (hc₀ : c₀ ∈ π.Γ.C) (hc₀_Θ : (c₀ ∩ Θ).Nonempty) {n₁ : π.S} {n₂ : π.S} (hn₁_tc : n₁ ∈ tilde c₀)
     (hn₂_tc : n₂ ∈ tilde c₀)
     (hne : n₁ ≠ n₂)
     (hno_int : ¬∃ c ∈ π.Γ.C, ¬(c ∩ bd π.S).Nonempty ∧ tilde c₀ ⊆ tilde c)
@@ -209,16 +198,14 @@ private theorem cell_linkage_from_warp
   intro A₁ A₂ hsep hbp₁ hbp₂
   by_contra hlt
   push Not at hlt
-  have hsep_le : (A₁.vertexSet ∩ A₂.vertexSet).ncard ≤ π.warpAt Θ :=
-    Nat.lt_succ_iff.mp hlt
-  obtain ⟨n₀, hn₀, Γ', hind⟩ :=
-    (indentedBorderPainting_props h𝒯 π htrue hred hwarp hθ
+  have hsep_le : (A₁.vertexSet ∩ A₂.vertexSet).ncard ≤ π.warpAt Θ := Nat.lt_succ_iff.mp hlt
+  obtain ⟨n₀, hn₀, Γ', hind⟩ := (indentedBorderPainting_props h𝒯 π htrue hred hwarp hθ
       hΘ hc₀ hc₀_Θ hne htc₀).1 hno_int
   obtain ⟨c_star, hc_star, hn₀_tc_star⟩ := hnode_cell n₀ hn₀.1
   have hn₀_in_c_star : π.nodeVertex n₀ ∈ (π.cellGraph c_star).vertexSet :=
     π.p2 c_star hc_star n₀ ⟨hn₀_tc_star, hdom ▸ hn₀.1⟩
   have hn₀_in_G : π.nodeVertex n₀ ∈ G.vertexSet :=
-    (π.cellGraph_le c_star hc_star).1 hn₀_in_c_star
+    (π.cellGraph_le c_star hc_star).vertexSet_subset hn₀_in_c_star
   have hn₀_not_c₀ : π.nodeVertex n₀ ∉ (π.cellGraph c₀).vertexSet := by
     rw [internal_nodeVertex_mem_cellGraph_iff π hdom hnode_cell hn₀ hc₀, htc₀]
     rintro (rfl | rfl)
@@ -247,9 +234,9 @@ private theorem cell_linkage_from_warp
       (π.cellsUnion {c₀}).vertexSet ∪ {π.nodeVertex n₀} := by
     rw [hcells_c₀_V]
     rintro x ((hx₁ | rfl) | (hx₂ | rfl))
-    · exact Or.inl (hsep.left_le.1 hx₁)
+    · exact Or.inl (hsep.left_le.vertexSet_subset hx₁)
     · exact Or.inr rfl
-    · exact Or.inl (hsep.right_le.1 hx₂)
+    · exact Or.inl (hsep.right_le.vertexSet_subset hx₂)
     · exact Or.inr rfl
   have hE_union : A₁'.edgeSet ∪ A₂'.edgeSet = (π.cellsUnion {c₀}).edgeSet := by
     rw [hcells_c₀_E]
@@ -258,8 +245,7 @@ private theorem cell_linkage_from_warp
     Set.disjoint_iff_inter_eq_empty.mpr hsep.edgeSet_inter_eq
   have hbp₁' : π.borderPlus n₁ ⊆ A₁'.vertexSet := fun x hx => Or.inl (hbp₁ hx)
   have hbp₂' : π.borderPlus n₂ ⊆ A₂'.vertexSet := fun x hx => Or.inl (hbp₂ hx)
-  have hn₀_mem_inter : π.nodeVertex n₀ ∈ A₁'.vertexSet ∩ A₂'.vertexSet :=
-    ⟨Or.inr rfl, Or.inr rfl⟩
+  have hn₀_mem_inter : π.nodeVertex n₀ ∈ A₁'.vertexSet ∩ A₂'.vertexSet := ⟨Or.inr rfl, Or.inr rfl⟩
   have hinter_sdiff : (A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n₀} =
       A₁.vertexSet ∩ A₂.vertexSet := by
     ext x
@@ -272,11 +258,12 @@ private theorem cell_linkage_from_warp
       · exact (hne₀ hEq₁).elim
       · exact (hne₀ hEq₁).elim
     · rintro ⟨hx₁, hx₂⟩
-      exact ⟨⟨Or.inl hx₁, Or.inl hx₂⟩, fun hEq => hn₀_not_c₀ (hEq ▸ hsep.left_le.1 hx₁)⟩
+      exact ⟨⟨Or.inl hx₁, Or.inl hx₂⟩,
+          fun hEq => hn₀_not_c₀ (hEq ▸ hsep.left_le.vertexSet_subset hx₁)⟩
   have hbs_sub : (A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n₀} ⊆
       (π.cellGraph c₀).vertexSet := by
     rw [hinter_sdiff]
-    exact inter_subset_left.trans hsep.left_le.1
+    exact inter_subset_left.trans hsep.left_le.vertexSet_subset
   have hbs_star_le : ((A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n₀}).ncard ≤
       π.warpAt Θ := by
     rw [hinter_sdiff]
@@ -288,15 +275,15 @@ private theorem cell_linkage_from_warp
     intro A hA_le hA_sep
     let A' := addVertexSubhypergraph A (π.nodeVertex n₀)
     have hle_union : A' ≤ π.cellGraph c₀ ∪ π.cellGraph c_star := by
-      refine ⟨?_, hA_le.2.trans subset_union_left, fun e he => ?_⟩
+      refine ⟨?_, hA_le.edgeSet_subset.trans subset_union_left, fun e he => ?_⟩
       · rintro x (hxA | rfl)
-        · exact Or.inl (hA_le.1 hxA)
+        · exact Or.inl (hA_le.vertexSet_subset hxA)
         · exact Or.inr hn₀_in_c_star
       · ext x
         change (π.cellGraph c₀).Inc e x ∨ (π.cellGraph c_star).Inc e x ↔ A.Inc e x
-        have he₀ : e ∈ (π.cellGraph c₀).edgeSet := hA_le.2 he
+        have he₀ : e ∈ (π.cellGraph c₀).edgeSet := hA_le.edgeSet_subset he
         have hinc₀ : (π.cellGraph c₀).Inc e x ↔ A.Inc e x := by
-          have := congrArg (x ∈ ·) (hA_le.3 e he)
+          have := congrArg (x ∈ ·) (hA_le.ends_eq e he)
           exact this.to_iff
         refine ⟨fun h => h.elim hinc₀.mp (fun h_star => ?_), fun h => Or.inl (hinc₀.mpr h)⟩
         have he_star : e ∈ (π.cellGraph c_star).edgeSet :=
@@ -314,16 +301,14 @@ private theorem cell_linkage_from_warp
             (inc_iff_of_le (π.cellGraph_le c₀ hc₀) he₀).2 hinc
           exact Or.inl (Or.inr (hA_sep x hxA ⟨e, ⟨he₀, he_not_A⟩, hinc₀⟩))
         · have hx_att₀ : x ∈ attachments G (π.cellGraph c₀) :=
-            ⟨hA_le.1 hxA, e, ⟨heG, he₀⟩, hinc⟩
+            ⟨hA_le.vertexSet_subset hxA, e, ⟨heG, he₀⟩, hinc⟩
           have hx_ov := π.attachments_cellGraph_subset_otherVertices hc₀ hx_att₀
           rcases hx_ov.2 with ⟨d, hd, hdc₀, hxd⟩
           exact Or.inl (Or.inl (border_cell_vertex_mem_borderPlus_of_mem_other π
             hc₀ hbd₀ htc₀ hx_ov.1 hd hdc₀ hxd))
       · exact Or.inr rfl
-    have hbp₁_fin : (π.borderPlus n₁).Finite :=
-      (π.cellGraph c₀).vertexSet_finite.subset hbp₁_sub
-    have hbp₂_fin : (π.borderPlus n₂).Finite :=
-      (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub
+    have hbp₁_fin : (π.borderPlus n₁).Finite := (π.cellGraph c₀).vertexSet_finite.subset hbp₁_sub
+    have hbp₂_fin : (π.borderPlus n₂).Finite := (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub
     have hinter_fin : (A₁.vertexSet ∩ A₂.vertexSet).Finite :=
       A₁.vertexSet_finite.subset inter_subset_left
     have hfin_rhs : (((π.borderPlus n₁ ∪ π.borderPlus n₂) ∪
@@ -333,8 +318,7 @@ private theorem cell_linkage_from_warp
       have h1 := ncard_le_ncard hatt_sub hfin_rhs
       have h2 := ncard_union_le ((π.borderPlus n₁ ∪ π.borderPlus n₂) ∪
         (A₁.vertexSet ∩ A₂.vertexSet)) {π.nodeVertex n₀}
-      have h3 := ncard_union_le (π.borderPlus n₁ ∪ π.borderPlus n₂)
-        (A₁.vertexSet ∩ A₂.vertexSet)
+      have h3 := ncard_union_le (π.borderPlus n₁ ∪ π.borderPlus n₂) (A₁.vertexSet ∩ A₂.vertexSet)
       have h4 := ncard_union_le (π.borderPlus n₁) (π.borderPlus n₂)
       have h5 := ncard_singleton (π.nodeVertex n₀)
       have hbp₁_c := ncard_borderPlus_le_warpAt_succ π hΘ hn₁_Θ
@@ -358,9 +342,8 @@ private theorem cell_linkage_from_warp
     obtain ⟨i₀, hi₀_last⟩ := exists_last_eq_of_ncard_le hinter_fin' hcard₂.le P hdisj
       hn₀_mem_inter
     have hn₀_not_A₁ : π.nodeVertex n₀ ∉ A₁.vertexSet :=
-      fun h => hn₀_not_c₀ (hsep.left_le.1 h)
-    have hn₀_sup : π.nodeVertex n₀ ∈ (P i₀).walk.support :=
-      hi₀_last ▸ (P i₀).walk.end_mem_support
+      fun h => hn₀_not_c₀ (hsep.left_le.vertexSet_subset h)
+    have hn₀_sup : π.nodeVertex n₀ ∈ (P i₀).walk.support := hi₀_last ▸ (P i₀).walk.end_mem_support
     obtain ⟨hfirst, _⟩ :=
       first_eq_last_of_mem_walk_not_mem_vertexSet A₁ hn₀_not_A₁ (P i₀).walk hn₀_sup
     exfalso
@@ -696,8 +679,7 @@ $\alpha'(c_1)$ and $\alpha'(c_2)$ are swapped relative to $\tilde{c}_1 = \{n_1, 
 $\tilde{c}_2 = \{n_2, n_3\}$ and the verification on page 186; we assign the edgeless hypergraph
 on $\beta(n_1+) \cup \{\gamma(n_3)\}$ to $c_1$ and $\alpha(c_0) \cup \alpha(c_3)$ to $c_2$, matching
 the verification on page 186. -/
-theorem theorem_9_4_proof
-    {α : Type u} {β : Type v} {G : Hypergraph α β}
+theorem theorem_9_4_proof {α : Type u} {β : Type v} {G : Hypergraph α β}
     {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ}
     (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
     (htrue : π.IsTrue 𝒯)
@@ -707,18 +689,13 @@ theorem theorem_9_4_proof
     {Θ : Set π.S} (hΘ : Θ ∈ cuffs π.S) {n₁ : π.S} (hn₁ : n₁ ∈ π.Γ.N ∩ Θ) :
     (π.borderSet n₁).ncard = π.warpAt Θ := by
   have : T2Space π.S := π.isSurface.2.1
-  have hdom : π.domγ = π.Γ.N :=
-    theorem_8_4_proof
-      h𝒯 π htrue hred hwarp hθ
-  obtain ⟨_, _, hnode_cell⟩ :=
-    theorem_8_2_proof
-      h𝒯 π htrue hred hwarp hθ
+  have hdom : π.domγ = π.Γ.N := theorem_8_4_proof h𝒯 π htrue hred hwarp hθ
+  obtain ⟨_, _, hnode_cell⟩ := theorem_8_2_proof h𝒯 π htrue hred hwarp hθ
   have hΘ_arc : IsOArc Θ := (cuff_statement.{0} π.S π.isSurface).2.2 Θ hΘ
   have hΘ_bd : Θ ⊆ bd π.S := by
     rcases hΘ with ⟨x₀, _, rfl⟩
     exact connectedComponentIn_subset (bd π.S) x₀
-  have hbs₁_le : (π.borderSet n₁).ncard ≤ π.warpAt Θ :=
-    π.ncard_borderSet_le_warpAt hΘ hΘ_arc hn₁
+  have hbs₁_le : (π.borderSet n₁).ncard ≤ π.warpAt Θ := π.ncard_borderSet_le_warpAt hΘ hΘ_arc hn₁
   refine le_antisymm hbs₁_le ?_
   by_contra hlt_bs₁
   push Not at hlt_bs₁
@@ -728,12 +705,12 @@ theorem theorem_9_4_proof
   rcases hn₁_range with ⟨idx, hidx_eq⟩
   have hk_ge2 : 2 ≤ k := E.two_le
   have hk_pos : 0 < k := by omega
-  let idx' : Fin k := ⟨(idx.1 + 1) % k, Nat.mod_lt _ hk_pos⟩
+  let idx' : Fin k := ⟨(idx.val + 1) % k, Nat.mod_lt _ hk_pos⟩
   have hidx_ne : idx ≠ idx' := by
     intro hEq
-    have hval : idx.1 = (idx.1 + 1) % k := congrArg Fin.val hEq
-    have hi_lt : idx.1 < k := idx.2
-    by_cases hlast : idx.1 + 1 = k
+    have hval : idx.val = (idx.val + 1) % k := congrArg Fin.val hEq
+    have hi_lt : idx.val < k := idx.isLt
+    by_cases hlast : idx.val + 1 = k
     · rw [hlast, Nat.mod_self] at hval; omega
     · rw [Nat.mod_eq_of_lt (by omega)] at hval; omega
   let c₀ := E.cell idx
@@ -762,12 +739,10 @@ theorem theorem_9_4_proof
     omega
   rcases hex_c₃ with ⟨c₃, hc₃, hint₃, htc₀_sub₃⟩
   have hc₀_ne_c₃ : c₀ ≠ c₃ := fun h => hint₃ (h ▸ hbd₀)
-  have hcard₃ : (tilde c₃).ncard = 3 :=
-    (theorem_8_8_proof
+  have hcard₃ : (tilde c₃).ncard = 3 := (theorem_8_8_proof
       h𝒯 π htrue hred hwarp hθ hc₀ hc₃ hc₀_ne_c₃ htc₀_sub₃).2
   have htc₃_fin : (tilde c₃).Finite := π.Γ.finite_tilde_cell hc₃
-  obtain ⟨n₃, hn₃_tc₃, hn₃_not_pair⟩ :=
-    three_node_cell_has_node_outside_pair π n₂ hne₁₂ c₃ hcard₃
+  obtain ⟨n₃, hn₃_tc₃, hn₃_not_pair⟩ := three_node_cell_has_node_outside_pair π n₂ hne₁₂ c₃ hcard₃
   simp only [mem_insert_iff, mem_singleton_iff, not_or] at hn₃_not_pair
   have hn₁_ne_n₃ : n₁ ≠ n₃ := Ne.symm hn₃_not_pair.1
   have hn₂_ne_n₃ : n₂ ≠ n₃ := Ne.symm hn₃_not_pair.2
@@ -781,8 +756,7 @@ theorem theorem_9_4_proof
       c₀ n₂ htc₀ hne₁₂ hn₁_tc₀ hn₁_bd hn₂_bd c₃ hc₃ hint₃ hcard₃ htc₃_fin n₃ hn₃_tc₃
       hn₃_not_pair hn₁_ne_n₃ hn₂_ne_n₃ htc₃ hn₃_N
   have hn₃ : n₃ ∈ π.Γ.N \ bd π.S := ⟨hn₃_N, hn₃_not_bd⟩
-  obtain ⟨Γ', hind⟩ :=
-    (indentedBorderPainting_props h𝒯 π htrue hred hwarp hθ
+  obtain ⟨Γ', hind⟩ := (indentedBorderPainting_props h𝒯 π htrue hred hwarp hθ
       hΘ hc₀ hc₀_Θ hne₁₂ htc₀).2 c₃ hc₃ hint₃ n₃ hn₃ htc₃
   have hbp₁_sub_c₀ : π.borderPlus n₁ ⊆ (π.cellGraph c₀).vertexSet :=
     π.borderPlus_subset_cellGraph hc₀ hbd₀ hn₁_tc₀
@@ -803,7 +777,7 @@ theorem theorem_9_4_proof
     exact enlarged_cell_contains_border_and_third_node (α := α) (β := β) (G := G) π (n₁ := n₁) c₀
       c₃ n₃ hbp₁_sub_c₀ hn₃_in_c₃ A₂' hA₂'_eq
   have hbp₁_n₃_sub_G : π.borderPlus n₁ ∪ {π.nodeVertex n₃} ⊆ G.vertexSet :=
-    hbp₁_n₃_sub_A₂'.trans hA₂'_le.1
+    hbp₁_n₃_sub_A₂'.trans hA₂'_le.vertexSet_subset
   let A₁' := edgelessSubhypergraph G (π.borderPlus n₁ ∪ {π.nodeVertex n₃}) hbp₁_n₃_sub_G
   have hA₁'_le : A₁' ≤ G := edgelessSubhypergraph_le G _ hbp₁_n₃_sub_G
   have hV_union : (π.cellsUnion {c₀, c₃}).vertexSet ⊆ A₁'.vertexSet ∪ A₂'.vertexSet :=
@@ -811,8 +785,7 @@ theorem theorem_9_4_proof
   have hV_sub : A₁'.vertexSet ∪ A₂'.vertexSet ⊆
       (π.cellsUnion {c₀, c₃}).vertexSet ∪ {π.nodeVertex n₃} :=
     (union_subset hbp₁_n₃_sub_A₂' Subset.rfl).trans subset_union_left
-  have hE_union : A₁'.edgeSet ∪ A₂'.edgeSet = (π.cellsUnion {c₀, c₃}).edgeSet :=
-    empty_union _
+  have hE_union : A₁'.edgeSet ∪ A₂'.edgeSet = (π.cellsUnion {c₀, c₃}).edgeSet := empty_union _
   have hE_disj : Disjoint A₁'.edgeSet A₂'.edgeSet := disjoint_bot_left
   have hbp₁' : π.borderPlus n₁ ⊆ A₁'.vertexSet := subset_union_left
   have hbp₂' : π.borderPlus n₂ ⊆ A₂'.vertexSet := by
@@ -820,8 +793,7 @@ theorem theorem_9_4_proof
     exact fun x hx => Or.inl (hbp₂_sub_c₀ hx)
   have hinter_eq : A₁'.vertexSet ∩ A₂'.vertexSet = π.borderPlus n₁ ∪ {π.nodeVertex n₃} :=
     inter_eq_left.mpr hbp₁_n₃_sub_A₂'
-  have hn₃_mem_inter : π.nodeVertex n₃ ∈ A₁'.vertexSet ∩ A₂'.vertexSet :=
-    hinter_eq ▸ Or.inr rfl
+  have hn₃_mem_inter : π.nodeVertex n₃ ∈ A₁'.vertexSet ∩ A₂'.vertexSet := hinter_eq ▸ Or.inr rfl
   have hinter_sdiff : (A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n₃} = π.borderPlus n₁ := by
     rw [hinter_eq, union_sdiff_distrib, sdiff_self, union_empty]
     exact sdiff_eq_self_iff_disjoint.mpr (disjoint_singleton_left.mpr
@@ -835,10 +807,8 @@ theorem theorem_9_4_proof
   have hbs_star_le : ((A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n₃}).ncard ≤ π.warpAt Θ :=
     hinter_sdiff ▸ hbp₁_le_q
   have hw_le : π.warpAt Θ ≤ p := (π.warpAt_le_warp hΘ).trans hwarp
-  have hbp₁_fin : (π.borderPlus n₁).Finite :=
-    (π.cellGraph c₀).vertexSet_finite.subset hbp₁_sub_c₀
-  have hbp₂_fin : (π.borderPlus n₂).Finite :=
-    (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub_c₀
+  have hbp₁_fin : (π.borderPlus n₁).Finite := (π.cellGraph c₀).vertexSet_finite.subset hbp₁_sub_c₀
+  have hbp₂_fin : (π.borderPlus n₂).Finite := (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub_c₀
   have hsmall₁ : ∃ B, (A₁', B) ∈ 𝒯 := by
     have hA₁'_le_union : A₁' ≤ π.cellGraph c₀ ∪ π.cellGraph c₃ := by
       rw [← hA₂'_eq]
@@ -1013,75 +983,387 @@ private theorem other_cell_vertices_on_boundary
         · exact Or.inr (Or.inr hw_n₃)
   · exact Or.inr (Or.inl hw_n₂)
 
+/-- Border sets at different cuffs stay disjoint after a border cell is split. -/
+private theorem split_border_cells_borderSet_disjoint {α : Type u} {β : Type v}
+    {G : Hypergraph α β} (π : Portrayal G) {Θ : Set π.S} {c₀ : Set π.S} (hΘ : Θ ∈ cuffs π.S)
+    (hc₀ : c₀ ∈ π.Γ.C) {n₁ : π.S} {n₂ : π.S} (hdom : π.domγ = π.Γ.N) (hbd₀ : (c₀ ∩ bd π.S).Nonempty)
+    (htc₀ : tilde c₀ = {n₁, n₂}) (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ) (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ)
+    (A₁ : Hypergraph α β) (A₂ : Hypergraph α β) (hsep : (π.cellGraph c₀).IsSeparation A₁ A₂)
+    (bs' : π.S → Set α) (hbs'_n₁ : bs' n₁ = (A₁.vertexSet ∩ A₂.vertexSet) \ {π.nodeVertex n₁})
+    (hbs'_other : ∀ (n : π.S), n ≠ n₁ → bs' n = π.borderSet n) :
+    ∀ Θ₁ ∈ cuffs π.S, ∀ Θ₂ ∈ cuffs π.S, Θ₁ ≠ Θ₂ → ∀ m₁ ∈ π.Γ.N ∩ Θ₁, ∀ m₂ ∈ π.Γ.N ∩ Θ₂,
+      Disjoint (bs' m₁) (bs' m₂) := by
+  intro Θ₁ hΘ₁ Θ₂ hΘ₂ hne_Θ m₁ hm₁ m₂ hm₂
+  refine Set.disjoint_left.mpr fun w hw₁ hw₂ => ?_
+  by_cases hm₁_n₁ : m₁ = n₁
+  · have hΘ₁_eq : Θ₁ = Θ := by
+      rcases hΘ₁ with ⟨x₁, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
+      exact (connectedComponentIn_eq (hm₁_n₁ ▸ hm₁.2)).trans
+        (connectedComponentIn_eq hn₁_Θ.2).symm
+    have hm₂_ne_n₁ : m₂ ≠ n₁ := fun h =>
+      hne_Θ (hΘ₁_eq.trans (by
+        rcases hΘ₂ with ⟨x₂, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
+        exact (connectedComponentIn_eq hn₁_Θ.2).trans
+          (connectedComponentIn_eq (h ▸ hm₂.2)).symm))
+    rw [hm₁_n₁, hbs'_n₁] at hw₁
+    rw [hbs'_other m₂ hm₂_ne_n₁] at hw₂
+    have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.vertexSet_subset hw₁.1.1
+    have hΘ₂_bd : Θ₂ ⊆ bd π.S := by
+      rcases hΘ₂ with ⟨x₂, _, rfl⟩; exact connectedComponentIn_subset _ x₂
+    have hbp := border_cell_vertex_inter_borderPlus_subset π hc₀ hbd₀ htc₀
+      ⟨hm₂.1, hΘ₂_bd hm₂.2⟩ hw_c₀ (Or.inl hw₂)
+    rcases hbp with (hbs₁ | ⟨_, hEq⟩) | (hbs₂ | ⟨_, hEq⟩)
+    · exact Set.disjoint_left.mp
+        (π.p4_disjoint Θ hΘ Θ₂ hΘ₂ (hΘ₁_eq ▸ hne_Θ) n₁ hn₁_Θ m₂ hm₂) hbs₁ hw₂
+    · have hn₁_not_Θ₂ : n₁ ∉ Θ₂ := fun h =>
+        hne_Θ (hΘ₁_eq.trans (by
+          rcases hΘ₂ with ⟨x₂, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
+          exact (connectedComponentIn_eq hn₁_Θ.2).trans
+            (connectedComponentIn_eq h).symm))
+      exact π.p4_notMem Θ₂ hΘ₂ m₂ hm₂ n₁ (hdom ▸ hn₁_Θ.1) hn₁_not_Θ₂ (hEq ▸ hw₂)
+    · exact Set.disjoint_left.mp
+        (π.p4_disjoint Θ hΘ Θ₂ hΘ₂ (hΘ₁_eq ▸ hne_Θ) n₂ hn₂_Θ m₂ hm₂) hbs₂ hw₂
+    · have hn₂_not_Θ₂ : n₂ ∉ Θ₂ := fun h =>
+        hne_Θ (hΘ₁_eq.trans (by
+          rcases hΘ₂ with ⟨x₂, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
+          exact (connectedComponentIn_eq hn₂_Θ.2).trans
+            (connectedComponentIn_eq h).symm))
+      exact π.p4_notMem Θ₂ hΘ₂ m₂ hm₂ n₂ (hdom ▸ hn₂_Θ.1) hn₂_not_Θ₂ (hEq ▸ hw₂)
+  · by_cases hm₂_n₁ : m₂ = n₁
+    · have hΘ₂_eq : Θ₂ = Θ := by
+        rcases hΘ₂ with ⟨x₂, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
+        exact (connectedComponentIn_eq (hm₂_n₁ ▸ hm₂.2)).trans
+          (connectedComponentIn_eq hn₁_Θ.2).symm
+      rw [hbs'_other m₁ hm₁_n₁] at hw₁
+      rw [hm₂_n₁, hbs'_n₁] at hw₂
+      have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.vertexSet_subset hw₂.1.1
+      have hΘ₁_bd : Θ₁ ⊆ bd π.S := by
+        rcases hΘ₁ with ⟨x₁, _, rfl⟩; exact connectedComponentIn_subset _ x₁
+      have hbp := border_cell_vertex_inter_borderPlus_subset π hc₀ hbd₀ htc₀
+        ⟨hm₁.1, hΘ₁_bd hm₁.2⟩ hw_c₀ (Or.inl hw₁)
+      rcases hbp with (hbs₁ | ⟨_, hEq⟩) | (hbs₂ | ⟨_, hEq⟩)
+      · exact Set.disjoint_left.mp
+          (π.p4_disjoint Θ₁ hΘ₁ Θ hΘ (hΘ₂_eq ▸ hne_Θ) m₁ hm₁ n₁ hn₁_Θ) hw₁ hbs₁
+      · have hn₁_not_Θ₁ : n₁ ∉ Θ₁ := fun h =>
+          hne_Θ (by
+            rcases hΘ₁ with ⟨x₁, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
+            exact ((connectedComponentIn_eq h).trans
+              (connectedComponentIn_eq hn₁_Θ.2).symm).trans hΘ₂_eq.symm)
+        exact π.p4_notMem Θ₁ hΘ₁ m₁ hm₁ n₁ (hdom ▸ hn₁_Θ.1) hn₁_not_Θ₁ (hEq ▸ hw₁)
+      · exact Set.disjoint_left.mp
+          (π.p4_disjoint Θ₁ hΘ₁ Θ hΘ (hΘ₂_eq ▸ hne_Θ) m₁ hm₁ n₂ hn₂_Θ) hw₁ hbs₂
+      · have hn₂_not_Θ₁ : n₂ ∉ Θ₁ := fun h =>
+          hne_Θ (by
+            rcases hΘ₁ with ⟨x₁, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
+            exact ((connectedComponentIn_eq h).trans
+              (connectedComponentIn_eq hn₂_Θ.2).symm).trans hΘ₂_eq.symm)
+        exact π.p4_notMem Θ₁ hΘ₁ m₁ hm₁ n₂ (hdom ▸ hn₂_Θ.1) hn₂_not_Θ₁ (hEq ▸ hw₁)
+    · rw [hbs'_other m₁ hm₁_n₁] at hw₁
+      rw [hbs'_other m₂ hm₂_n₁] at hw₂
+      exact Set.disjoint_left.mp (π.p4_disjoint Θ₁ hΘ₁ Θ₂ hΘ₂ hne_Θ m₁ hm₁ m₂ hm₂) hw₁ hw₂
+
+/-- After a border cell is split, a vertex shared by a border cell and another cell is attached to
+an end of the border cell. -/
+private theorem split_border_cells_shared_vertex_mem {α : Type u} {β : Type v}
+    {G : Hypergraph α β} (π : Portrayal G) {c₀ : Set π.S} (hc₀ : c₀ ∈ π.Γ.C) {n₁ : π.S} {n₂ : π.S}
+    (hne : n₁ ≠ n₂) (hbd₀ : (c₀ ∩ bd π.S).Nonempty) (htc₀ : tilde c₀ = {n₁, n₂})
+    (A₁ : Hypergraph α β) (A₂ : Hypergraph α β) (hsep : (π.cellGraph c₀).IsSeparation A₁ A₂)
+    (hbp₁_A₁ : π.borderPlus n₁ ⊆ A₁.vertexSet) (hbp₂_A₂ : π.borderPlus n₂ ⊆ A₂.vertexSet)
+    (c₁ : Set π.S) (hc₁ : c₁ ∈ π.Γ.C) (hc₁_ne_c₀ : c₁ ≠ c₀) (n₃ : π.S) (hne₁₃ : n₁ ≠ n₃)
+    (htc₁ : tilde c₁ = {n₁, n₃})
+    (hd_iff : ∀ d ∈ π.Γ.C, (d ∩ bd π.S).Nonempty → (n₁ ∈ tilde d ↔ d = c₀ ∨ d = c₁))
+    (hbd₁ : (c₁ ∩ bd π.S).Nonempty) (cellG' : Set π.S → Hypergraph α β) (bs' : π.S → Set α)
+    (bp' : π.S → Set α) (hbp_def : bp' = fun n => {v | v ∈ bs' n ∨ n ∈ π.domγ ∧ v = π.nodeVertex n})
+    (hcellG'_c₀ : cellG' c₀ = A₂) (hcellG'_c₁ : cellG' c₁ = A₁ ∪ π.cellGraph c₁)
+    (hcellG'_other : ∀ c ∈ π.Γ.C \ {c₀, c₁}, cellG' c = π.cellGraph c)
+    (hbp'_n₁ : bp' n₁ = A₁.vertexSet ∩ A₂.vertexSet)
+    (hbp'_other : ∀ (n : π.S), n ≠ n₁ → bp' n = π.borderPlus n)
+    (hw_c₀_other : ∀ w ∈ (π.cellGraph c₀).vertexSet, ∀ d ∈ π.Γ.C \ {c₀, c₁}, w ∈ (π.cellGraph
+      d).vertexSet → w ∈ bp' n₁ ∨ w ∈ π.borderPlus n₂ ∨ w ∈ π.borderPlus n₃) :
+    ∀ d ∈ π.Γ.C, (d ∩ bd π.S).Nonempty → ∀ w ∈ (cellG' d).vertexSet,
+      (∃ d' ∈ π.Γ.C, d' ≠ d ∧ w ∈ (cellG' d').vertexSet) →
+      ∃ n ∈ tilde d, w ∈ bs' n ∨ (n ∈ π.domγ ∧ w = π.nodeVertex n) := by
+  rintro d hd hbd_d w hwd ⟨d', hd', hne_d, hwd'⟩
+  change ∃ n ∈ tilde d, w ∈ {v | v ∈ bs' n ∨ n ∈ π.domγ ∧ v = π.nodeVertex n}
+  simp_rw [← congrFun hbp_def]
+  by_cases hd_c₀ : d = c₀
+  · rw [hd_c₀] at hwd hne_d ⊢
+    rw [hcellG'_c₀] at hwd
+    have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.right_le.vertexSet_subset hwd
+    have hw_cases : w ∈ bp' n₁ ∨ w ∈ π.borderPlus n₂ := by
+      by_cases hd'_c₁ : d' = c₁
+      · rw [hd'_c₁, hcellG'_c₁] at hwd'
+        rcases hwd' with hwA₁ | hwc₁
+        · exact Or.inl (hbp'_n₁ ▸ ⟨hwA₁, hwd⟩)
+        · rcases border_cell_vertex_mem_borderPlus_of_mem_other π hc₀ hbd₀ htc₀
+            hw_c₀ hc₁ hc₁_ne_c₀ hwc₁ with hw_n₁ | hw_n₂
+          · exact Or.inl (hbp'_n₁ ▸ ⟨hbp₁_A₁ hw_n₁, hwd⟩)
+          · exact Or.inr hw_n₂
+      · have hd'_diff : d' ∈ π.Γ.C \ {c₀, c₁} :=
+          ⟨hd', by rintro (h | h) <;> [exact hne_d h; exact hd'_c₁ h]⟩
+        rw [hcellG'_other d' hd'_diff] at hwd'
+        rcases border_cell_vertex_mem_borderPlus_of_mem_other π hc₀ hbd₀ htc₀
+          hw_c₀ hd' hne_d hwd' with hw_n₁ | hw_n₂
+        · exact Or.inl (hbp'_n₁ ▸ ⟨hbp₁_A₁ hw_n₁, hwd⟩)
+        · exact Or.inr hw_n₂
+    rcases hw_cases with hw₁ | hw₂
+    · exact ⟨n₁, htc₀ ▸ Or.inl rfl, hw₁⟩
+    · exact ⟨n₂, htc₀ ▸ Or.inr rfl, (hbp'_other n₂ hne.symm) ▸ hw₂⟩
+  · by_cases hd_c₁ : d = c₁
+    · rw [hd_c₁] at hwd hne_d ⊢
+      rw [hcellG'_c₁] at hwd
+      have hw_cases : w ∈ bp' n₁ ∨ w ∈ π.borderPlus n₃ := by
+        by_cases hd'_c₀ : d' = c₀
+        · rw [hd'_c₀, hcellG'_c₀] at hwd'
+          rcases hwd with hwA₁ | hwc₁
+          · exact Or.inl (hbp'_n₁ ▸ ⟨hwA₁, hwd'⟩)
+          · rcases border_cell_vertex_mem_borderPlus_of_mem_other π hc₁ hbd₁ htc₁
+              hwc₁ hc₀ hc₁_ne_c₀.symm (hsep.right_le.vertexSet_subset hwd') with hw_n₁ | hw_n₃
+            · exact Or.inl (hbp'_n₁ ▸ ⟨hbp₁_A₁ hw_n₁, hwd'⟩)
+            · exact Or.inr hw_n₃
+        · have hd'_diff : d' ∈ π.Γ.C \ {c₀, c₁} :=
+            ⟨hd', by rintro (h | h) <;> [exact hd'_c₀ h; exact hne_d h]⟩
+          rw [hcellG'_other d' hd'_diff] at hwd'
+          rcases hwd with hwA₁ | hwc₁
+          · rcases hw_c₀_other w (hsep.left_le.vertexSet_subset hwA₁) d' hd'_diff hwd' with
+              hw₁ | hw_n₂ | hw_n₃
+            · exact Or.inl hw₁
+            · exact Or.inl (hbp'_n₁ ▸ ⟨hwA₁, hbp₂_A₂ hw_n₂⟩)
+            · exact Or.inr hw_n₃
+          · rcases border_cell_vertex_mem_borderPlus_of_mem_other π hc₁ hbd₁ htc₁
+              hwc₁ hd' hne_d hwd' with hw_n₁ | hw_n₃
+            · rcases hw_c₀_other w (hsep.left_le.vertexSet_subset (hbp₁_A₁ hw_n₁)) d' hd'_diff
+                  hwd' with
+                hw₁ | hw_n₂ | hw_n₃
+              · exact Or.inl hw₁
+              · exact Or.inl (hbp'_n₁ ▸ ⟨hbp₁_A₁ hw_n₁, hbp₂_A₂ hw_n₂⟩)
+              · exact Or.inr hw_n₃
+            · exact Or.inr hw_n₃
+      rcases hw_cases with hw₁ | hw₃
+      · exact ⟨n₁, htc₁ ▸ Or.inl rfl, hw₁⟩
+      · exact ⟨n₃, htc₁ ▸ Or.inr rfl, (hbp'_other n₃ hne₁₃.symm) ▸ hw₃⟩
+    · have hd_diff : d ∈ π.Γ.C \ {c₀, c₁} :=
+        ⟨hd, by rintro (rfl | rfl) <;> contradiction⟩
+      rw [hcellG'_other d hd_diff] at hwd
+      have hex_c' : ∃ c' ∈ π.Γ.C, c' ≠ d ∧ w ∈ (π.cellGraph c').vertexSet := by
+        by_cases hd'_c₀ : d' = c₀
+        · rw [hd'_c₀, hcellG'_c₀] at hwd'
+          exact ⟨c₀, hc₀, Ne.symm hd_c₀, hsep.right_le.vertexSet_subset hwd'⟩
+        · by_cases hd'_c₁ : d' = c₁
+          · rw [hd'_c₁, hcellG'_c₁] at hwd'
+            rcases hwd' with hwA₁ | hwc₁
+            · exact ⟨c₀, hc₀, Ne.symm hd_c₀, hsep.left_le.vertexSet_subset hwA₁⟩
+            · exact ⟨c₁, hc₁, Ne.symm hd_c₁, hwc₁⟩
+          · have hd'_diff : d' ∈ π.Γ.C \ {c₀, c₁} :=
+              ⟨hd', by rintro (rfl | rfl) <;> contradiction⟩
+            rw [hcellG'_other d' hd'_diff] at hwd'
+            exact ⟨d', hd', hne_d, hwd'⟩
+      obtain ⟨m, hm_td, hwm⟩ := π.p6 d hd hbd_d w hwd hex_c'
+      have hm_ne_n₁ : m ≠ n₁ := fun h =>
+        hd_diff.2 ((hd_iff d hd hbd_d).mp (h ▸ hm_td))
+      exact ⟨m, hm_td, (hbp'_other m hm_ne_n₁) ▸ hwm⟩
+
+/-- The crossing condition for four nodes in order on a cuff is preserved when a border cell is
+split. -/
+private theorem split_border_cells_mem_of_inOrder {α : Type u} {β : Type v}
+    {G : Hypergraph α β} (π : Portrayal G) {Θ : Set π.S} {c₀ : Set π.S} (hΘ : Θ ∈ cuffs π.S)
+    (hc₀ : c₀ ∈ π.Γ.C) (hc₀_Θ : (c₀ ∩ Θ).Nonempty) {n₁ : π.S} {n₂ : π.S} [T2Space π.S]
+    (hbd₀ : (c₀ ∩ bd π.S).Nonempty) (htc₀ : tilde c₀ = {n₁, n₂}) (hΘ_bd : Θ ⊆ bd π.S)
+    (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ) (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ) (A₁ : Hypergraph α β) (A₂ : Hypergraph α β)
+    (hsep : (π.cellGraph c₀).IsSeparation A₁ A₂) (hbp₁_A₁ : π.borderPlus n₁ ⊆ A₁.vertexSet)
+    (hbp₂_A₂ : π.borderPlus n₂ ⊆ A₂.vertexSet) (bs' : π.S → Set α) (bp' : π.S → Set α)
+    (hbp_def : bp' = fun n => {v | v ∈ bs' n ∨ n ∈ π.domγ ∧ v = π.nodeVertex n})
+    (hbp'_n₁ : bp' n₁ = A₁.vertexSet ∩ A₂.vertexSet)
+    (hbp'_other : ∀ (n : π.S), n ≠ n₁ → bp' n = π.borderPlus n)
+    (h_inOrder_eq : ∀ {Θ₁ : Set π.S} {a b d_n : π.S}, a ≠ b → d_n ≠ a → GM19.InOrderOn Θ₁ a b a d_n
+      → False) :
+    ∀ Θ₁ ∈ cuffs π.S, ∀ m₁ ∈ π.Γ.N ∩ Θ₁, ∀ m₂ ∈ π.Γ.N ∩ Θ₁, ∀ m₃ ∈ π.Γ.N ∩ Θ₁, ∀ m₄ ∈ π.Γ.N ∩ Θ₁,
+      GM19.InOrderOn Θ₁ m₁ m₂ m₃ m₄ → ∀ w : α,
+      (w ∈ bs' m₁ ∨ (m₁ ∈ π.domγ ∧ w = π.nodeVertex m₁)) →
+      (w ∈ bs' m₃ ∨ (m₃ ∈ π.domγ ∧ w = π.nodeVertex m₃)) →
+      (w ∈ bs' m₂ ∨ (m₂ ∈ π.domγ ∧ w = π.nodeVertex m₂)) ∨
+        (w ∈ bs' m₄ ∨ (m₄ ∈ π.domγ ∧ w = π.nodeVertex m₄)) := by
+  intro Θ₁ hΘ₁ m₁ hm₁ m₂ hm₂ m₃ hm₃ m₄ hm₄ hord w hw₁ hw₃
+  change w ∈ {v | v ∈ bs' m₂ ∨ m₂ ∈ π.domγ ∧ v = π.nodeVertex m₂} ∨
+    w ∈ {v | v ∈ bs' m₄ ∨ m₄ ∈ π.domγ ∧ v = π.nodeVertex m₄}
+  have hleft : w ∈ bp' m₁ := (congrFun hbp_def m₁).symm ▸ hw₁
+  have hright : w ∈ bp' m₃ := (congrFun hbp_def m₃).symm ▸ hw₃
+  simp_rw [← congrFun hbp_def]
+  have hp7_aux : ∀ a b c d_n : π.S,
+      a ∈ π.Γ.N ∩ Θ₁ → b ∈ π.Γ.N ∩ Θ₁ → c ∈ π.Γ.N ∩ Θ₁ → d_n ∈ π.Γ.N ∩ Θ₁ →
+      a ≠ b → b ≠ c → c ≠ d_n → d_n ≠ a →
+      GM19.InOrderOn Θ₁ a b c d_n →
+      (a = n₁ ∨ b = n₁ ∨ (a ≠ n₁ ∧ b ≠ n₁ ∧ c ≠ n₁ ∧ d_n ≠ n₁)) →
+      w ∈ bp' a → w ∈ bp' c →
+      w ∈ bp' b ∨ w ∈ bp' d_n := by
+    intro a b c d_n ha hb hc hd_n hab hbc hcd hda hord' hcases hwa hwc
+    rcases hcases with ha_eq | hb_eq | ⟨ha_ne, hb_ne, hc_ne, hd_ne⟩
+    · have hΘ₁_eq : Θ₁ = Θ := by
+        rcases hΘ₁ with ⟨x₁, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
+        exact (connectedComponentIn_eq (ha_eq ▸ ha.2)).trans
+          (connectedComponentIn_eq hn₁_Θ.2).symm
+      rw [ha_eq] at hab hda hord' hwa
+      rw [hΘ₁_eq] at hb hc hd_n hord'
+      have hb_ne : b ≠ n₁ := Ne.symm hab
+      have hd_ne : d_n ≠ n₁ := hda
+      have hc_ne : c ≠ n₁ := fun h => h_inOrder_eq hab hda (h ▸ hord')
+      rw [hbp'_other b hb_ne, hbp'_other d_n hd_ne]
+      rw [hbp'_other c hc_ne] at hwc
+      rw [hbp'_n₁] at hwa
+      have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.vertexSet_subset hwa.1
+      have hbp_u := border_cell_vertex_inter_borderPlus_subset π hc₀ hbd₀ htc₀
+        ⟨hc.1, hΘ_bd hc.2⟩ hw_c₀ hwc
+      have hn₁_cl : n₁ ∈ closure c₀ := (htc₀ ▸ Or.inl rfl : n₁ ∈ tilde c₀).1
+      rcases hbp_u with hw_n₁ | hw_n₂
+      · exact π.p7 Θ hΘ n₁ hn₁_Θ b hb c hc d_n hd_n hord' w hw_n₁ hwc
+      · have hn₂_cl : n₂ ∈ closure c₀ ∩ Θ := ⟨(htc₀ ▸ Or.inr rfl : n₂ ∈ tilde c₀).1, hn₂_Θ.2⟩
+        have hord₂ := inOrderOn_of_mem_closure_border_cell_left π.Γ hΘ hc₀ hc₀_Θ
+          hab hbc hcd hda hb.1 hd_n.1 hn₁_cl hord' hn₂_cl
+        exact π.p7 Θ hΘ n₂ hn₂_Θ b hb c hc d_n hd_n hord₂ w hw_n₂ hwc
+    · have hΘ₁_eq : Θ₁ = Θ := by
+        rcases hΘ₁ with ⟨x₁, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
+        exact (connectedComponentIn_eq (hb_eq ▸ hb.2)).trans
+          (connectedComponentIn_eq hn₁_Θ.2).symm
+      rw [hb_eq] at hab hbc hord' ⊢
+      rw [hΘ₁_eq] at ha hc hd_n hord'
+      have ha_ne : a ≠ n₁ := hab
+      have hc_ne : c ≠ n₁ := Ne.symm hbc
+      have hd_ne : d_n ≠ n₁ := fun h =>
+        h_inOrder_eq hbc ha_ne (h ▸ inOrderOn_cyclic hord')
+      rw [hbp'_n₁, hbp'_other d_n hd_ne]
+      rw [hbp'_other a ha_ne] at hwa
+      rw [hbp'_other c hc_ne] at hwc
+      have hn₁_cl : n₁ ∈ closure c₀ := (htc₀ ▸ Or.inl rfl : n₁ ∈ tilde c₀).1
+      have hn₂_cl : n₂ ∈ closure c₀ ∩ Θ := ⟨(htc₀ ▸ Or.inr rfl : n₂ ∈ tilde c₀).1, hn₂_Θ.2⟩
+      have hord₂ := inOrderOn_of_mem_closure_border_cell_mid π.Γ hΘ hc₀ hc₀_Θ
+        hab hbc hcd hda ha.1 hc.1 hn₁_cl hord' hn₂_cl
+      have hp₁ := π.p7 Θ hΘ a ha n₁ hn₁_Θ c hc d_n hd_n hord' w hwa hwc
+      have hp₂ := π.p7 Θ hΘ a ha n₂ hn₂_Θ c hc d_n hd_n hord₂ w hwa hwc
+      rcases hp₁ with hw_n₁ | hw_d
+      · rcases hp₂ with hw_n₂ | hw_d
+        · exact Or.inl ⟨hbp₁_A₁ hw_n₁, hbp₂_A₂ hw_n₂⟩
+        · exact Or.inr hw_d
+      · exact Or.inr hw_d
+    · rw [hbp'_other b hb_ne, hbp'_other d_n hd_ne]
+      rw [hbp'_other a ha_ne] at hwa
+      rw [hbp'_other c hc_ne] at hwc
+      exact π.p7 Θ₁ hΘ₁ a ha b hb c hc d_n hd_n hord' w hwa hwc
+  by_cases h12 : m₁ = m₂
+  · exact Or.inl (h12 ▸ hleft)
+  by_cases h23 : m₂ = m₃
+  · exact Or.inl (h23.symm ▸ hright)
+  by_cases h34 : m₃ = m₄
+  · exact Or.inr (h34 ▸ hright)
+  by_cases h41 : m₄ = m₁
+  · exact Or.inr (h41.symm ▸ hleft)
+  by_cases hm₁_n₁ : m₁ = n₁
+  · exact hp7_aux m₁ m₂ m₃ m₄ hm₁ hm₂ hm₃ hm₄ h12 h23 h34 h41 hord (Or.inl hm₁_n₁) hleft hright
+  by_cases hm₂_n₁ : m₂ = n₁
+  · exact hp7_aux m₁ m₂ m₃ m₄ hm₁ hm₂ hm₃ hm₄ h12 h23 h34 h41 hord
+      (Or.inr (Or.inl hm₂_n₁)) hleft hright
+  by_cases hm₃_n₁ : m₃ = n₁
+  · exact (hp7_aux m₃ m₄ m₁ m₂ hm₃ hm₄ hm₁ hm₂ h34 h41 h12 h23
+      (inOrderOn_cyclic2 hord) (Or.inl hm₃_n₁) hright hleft).symm
+  by_cases hm₄_n₁ : m₄ = n₁
+  · exact (hp7_aux m₃ m₄ m₁ m₂ hm₃ hm₄ hm₁ hm₂ h34 h41 h12 h23
+      (inOrderOn_cyclic2 hord) (Or.inr (Or.inl hm₄_n₁)) hright hleft).symm
+  exact hp7_aux m₁ m₂ m₃ m₄ hm₁ hm₂ hm₃ hm₄ h12 h23 h34 h41 hord
+    (Or.inr (Or.inr ⟨hm₁_n₁, hm₂_n₁, hm₃_n₁, hm₄_n₁⟩)) hleft hright
+
+open Classical in
+/-- Cell graphs of distinct cells stay edge-disjoint after a border cell is split. -/
+private theorem split_border_cells_edgeSet_disjoint {α : Type u} {β : Type v}
+    {G : Hypergraph α β} (π : Portrayal G) {c₀ : Set π.S} (hc₀ : c₀ ∈ π.Γ.C) (A₁ : Hypergraph α β)
+    (A₂ : Hypergraph α β) (hsep : (π.cellGraph c₀).IsSeparation A₁ A₂) (c₁ : Set π.S)
+    (hc₁ : c₁ ∈ π.Γ.C) (hc₁_ne_c₀ : c₁ ≠ c₀) (cellG' : Set π.S → Hypergraph α β)
+    (hcellG'_c₀ : cellG' c₀ = A₂) (hcellG'_c₁ : cellG' c₁ = A₁ ∪ π.cellGraph c₁)
+    (hcellG'_other : ∀ c ∈ π.Γ.C \ {c₀, c₁}, cellG' c = π.cellGraph c) :
+    ∀ d₁ ∈ π.Γ.C, ∀ d₂ ∈ π.Γ.C, d₁ ≠ d₂ → Disjoint (cellG' d₁).edgeSet (cellG' d₂).edgeSet := by
+  intro d₁ hd₁ d₂ hd₂ hne_d
+  have hsub_E : ∀ d ∈ π.Γ.C, (cellG' d).edgeSet ⊆
+      if d = c₀ then A₂.edgeSet else if d = c₁ then A₁.edgeSet ∪ (π.cellGraph c₁).edgeSet
+      else (π.cellGraph d).edgeSet := by
+    intro d hd
+    by_cases hd₀ : d = c₀
+    · simp [hd₀, hcellG'_c₀]
+    · by_cases hd₁' : d = c₁
+      · simp [hd₁', hc₁_ne_c₀, hcellG'_c₁]
+      · simp [hd₀, hd₁', hcellG'_other d ⟨hd, by rintro (rfl | rfl) <;> contradiction⟩]
+  refine Set.disjoint_left.mpr fun e he₁ he₂ => ?_
+  have h1 := hsub_E d₁ hd₁ he₁
+  have h2 := hsub_E d₂ hd₂ he₂
+  revert h1 h2
+  split_ifs <;> intro h1 h2
+  · exact hne_d (by subst_vars; rfl)
+  · rcases h2 with h2A₁ | h2c₁
+    · exact Set.disjoint_left.mp
+        (Set.disjoint_iff_inter_eq_empty.mpr hsep.edgeSet_inter_eq) h2A₁ h1
+    · exact Set.disjoint_left.mp
+        (π.p1_disjoint c₀ hc₀ c₁ hc₁ hc₁_ne_c₀.symm) (hsep.right_le.edgeSet_subset h1) h2c₁
+  · exact Set.disjoint_left.mp
+      (π.p1_disjoint c₀ hc₀ d₂ hd₂ (by subst_vars; exact Ne.symm ‹_›))
+      (hsep.right_le.edgeSet_subset h1) h2
+  · rcases h1 with h1A₁ | h1c₁
+    · exact Set.disjoint_left.mp
+        (Set.disjoint_iff_inter_eq_empty.mpr hsep.edgeSet_inter_eq) h1A₁ h2
+    · exact Set.disjoint_left.mp
+        (π.p1_disjoint c₁ hc₁ c₀ hc₀ hc₁_ne_c₀) h1c₁ (hsep.right_le.edgeSet_subset h2)
+  · exact hne_d (by subst_vars; rfl)
+  · rcases h1 with h1A₁ | h1c₁
+    · exact Set.disjoint_left.mp
+        (π.p1_disjoint c₀ hc₀ d₂ hd₂ (by subst_vars; exact Ne.symm ‹_›))
+        (hsep.left_le.edgeSet_subset h1A₁) h2
+    · exact Set.disjoint_left.mp
+        (π.p1_disjoint c₁ hc₁ d₂ hd₂ (by subst_vars; exact Ne.symm ‹_›))
+        h1c₁ h2
+  · exact Set.disjoint_left.mp
+      (π.p1_disjoint d₁ hd₁ c₀ hc₀ (by subst_vars; assumption))
+      h1 (hsep.right_le.edgeSet_subset h2)
+  · rcases h2 with h2A₁ | h2c₁
+    · exact Set.disjoint_left.mp
+        (π.p1_disjoint d₁ hd₁ c₀ hc₀ (by subst_vars; assumption))
+        h1 (hsep.left_le.edgeSet_subset h2A₁)
+    · exact Set.disjoint_left.mp
+        (π.p1_disjoint d₁ hd₁ c₁ hc₁ (by subst_vars; assumption))
+        h1 h2c₁
+  · exact Set.disjoint_left.mp (π.p1_disjoint d₁ hd₁ d₂ hd₂ hne_d) h1 h2
+
 open Classical in
 private noncomputable abbrev split_adjacent_border_cells_portrayal
-    {α : Type u}
-    {β : Type v}
-    {G : Hypergraph α β}
-    (π : Portrayal G)
-    {Θ : Set π.S}
-    {c₀ : Set π.S}
-    (hΘ : Θ ∈ cuffs π.S)
-    (hc₀ : c₀ ∈ π.Γ.C)
-    (hc₀_Θ : (c₀ ∩ Θ).Nonempty)
-    {n₁ : π.S}
-    {n₂ : π.S}
-    (hn₁_tc : n₁ ∈ tilde c₀)
-    (hn₂_tc : n₂ ∈ tilde c₀)
-    (hne : n₁ ≠ n₂)
-    [T2Space π.S]
-    (hdom : π.domγ = π.Γ.N)
-    (hnode_cell : ∀ n ∈ π.Γ.N, ∃ c ∈ π.Γ.C, n ∈ tilde c)
+    {α : Type u} {β : Type v} {G : Hypergraph α β} (π : Portrayal G) {Θ : Set π.S} {c₀ : Set π.S}
+    (hΘ : Θ ∈ cuffs π.S) (hc₀ : c₀ ∈ π.Γ.C) (hc₀_Θ : (c₀ ∩ Θ).Nonempty) {n₁ : π.S} {n₂ : π.S}
+    (hn₁_tc : n₁ ∈ tilde c₀) (hn₂_tc : n₂ ∈ tilde c₀) (hne : n₁ ≠ n₂) [T2Space π.S]
+    (hdom : π.domγ = π.Γ.N) (hnode_cell : ∀ n ∈ π.Γ.N, ∃ c ∈ π.Γ.C, n ∈ tilde c)
     (hsub_cuff₀ : closure c₀ ∩ bd π.S ⊆ Θ ∧ c₀ ∩ bd π.S = c₀ ∩ Θ ∧ closure c₀ ∩ bd π.S = closure
       c₀ ∩ Θ ∧ tilde c₀ ⊆ π.Γ.N ∩ Θ ∧ ∀ Θ' ∈ cuffs π.S, (c₀ ∩ Θ').Nonempty → Θ' = Θ)
-    (hbd₀ : (c₀ ∩ bd π.S).Nonempty)
-    (u₀ : π.S)
-    (v₀ : π.S)
-    (htc₀_uv : tilde c₀ = {u₀, v₀})
+    (hbd₀ : (c₀ ∩ bd π.S).Nonempty) (u₀ : π.S) (v₀ : π.S) (htc₀_uv : tilde c₀ = {u₀, v₀})
     (hL₀ : IsLineWithEnds (closure c₀ ∩ bd π.S) u₀ v₀)
-    (hL₀_int : c₀ ∩ bd π.S = (closure c₀ ∩ bd π.S) \ {u₀, v₀})
-    (htc₀ : tilde c₀ = {n₁, n₂})
-    (hΘ_bd : Θ ⊆ bd π.S)
-    (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ)
-    (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ)
+    (hL₀_int : c₀ ∩ bd π.S = (closure c₀ ∩ bd π.S) \ {u₀, v₀}) (htc₀ : tilde c₀ = {n₁, n₂})
+    (hΘ_bd : Θ ⊆ bd π.S) (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ) (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ)
     (hbs₁_sub : π.borderSet n₁ ⊆ (π.cellGraph c₀).vertexSet)
     (hbp₂_sub : π.borderPlus n₂ ⊆ (π.cellGraph c₀).vertexSet)
-    (hn₁_in_c₀ : π.nodeVertex n₁ ∈ (π.cellGraph c₀).vertexSet)
-    (A₁ : Hypergraph α β)
-    (A₂ : Hypergraph α β)
-    (hsep : (π.cellGraph c₀).IsSeparation A₁ A₂)
+    (hn₁_in_c₀ : π.nodeVertex n₁ ∈ (π.cellGraph c₀).vertexSet) (A₁ : Hypergraph α β)
+    (A₂ : Hypergraph α β) (hsep : (π.cellGraph c₀).IsSeparation A₁ A₂)
     (hlt_q : ((A₁ ∩ A₂).vertexSet \ {π.nodeVertex n₁}).ncard < π.warpAt Θ)
-    (hbp₁_A₁ : π.borderPlus n₁ ⊆ A₁.vertexSet)
-    (hbp₂_A₂ : π.borderPlus n₂ ⊆ A₂.vertexSet)
-    (hn₁_mem_inter : π.nodeVertex n₁ ∈ A₁.vertexSet ∩ A₂.vertexSet)
-    (c₁ : Set π.S)
-    (hc₁ : c₁ ∈ π.Γ.C)
-    (hc₁_Θ : (c₁ ∩ Θ).Nonempty)
-    (hc₁_ne_c₀ : c₁ ≠ c₀)
-    (n₃ : π.S)
-    (hne₁₃ : n₁ ≠ n₃)
-    (htc₁ : tilde c₁ = {n₁, n₃})
+    (hbp₁_A₁ : π.borderPlus n₁ ⊆ A₁.vertexSet) (hbp₂_A₂ : π.borderPlus n₂ ⊆ A₂.vertexSet)
+    (hn₁_mem_inter : π.nodeVertex n₁ ∈ A₁.vertexSet ∩ A₂.vertexSet) (c₁ : Set π.S)
+    (hc₁ : c₁ ∈ π.Γ.C) (hc₁_Θ : (c₁ ∩ Θ).Nonempty) (hc₁_ne_c₀ : c₁ ≠ c₀) (n₃ : π.S)
+    (hne₁₃ : n₁ ≠ n₃) (htc₁ : tilde c₁ = {n₁, n₃})
     (hd_iff : ∀ d ∈ π.Γ.C, (d ∩ bd π.S).Nonempty → (n₁ ∈ tilde d ↔ d = c₀ ∨ d = c₁))
     (hneighbors : ∀ m ∈ π.Γ.N ∩ Θ, m ≠ n₁ → ∀ v ∈ π.borderPlus n₁, v ∈ π.borderPlus m → v ∈
       π.borderPlus n₂ ∨ v ∈ π.borderPlus n₃)
     (hsub_cuff₁ : closure c₁ ∩ bd π.S ⊆ Θ ∧ c₁ ∩ bd π.S = c₁ ∩ Θ ∧ closure c₁ ∩ bd π.S = closure
       c₁ ∩ Θ ∧ tilde c₁ ⊆ π.Γ.N ∩ Θ ∧ ∀ Θ' ∈ cuffs π.S, (c₁ ∩ Θ').Nonempty → Θ' = Θ)
-    (hbd₁ : (c₁ ∩ bd π.S).Nonempty)
-    (hn₁_tc₁ : n₁ ∈ tilde c₁)
-    (hn₃_tc₁ : n₃ ∈ tilde c₁)
-    (hn₃_Θ : n₃ ∈ π.Γ.N ∩ Θ)
-    (cellG' : Set π.S → Hypergraph α β)
-    (bs' : π.S → Set α)
+    (hbd₁ : (c₁ ∩ bd π.S).Nonempty) (hn₁_tc₁ : n₁ ∈ tilde c₁) (hn₃_tc₁ : n₃ ∈ tilde c₁)
+    (hn₃_Θ : n₃ ∈ π.Γ.N ∩ Θ) (cellG' : Set π.S → Hypergraph α β) (bs' : π.S → Set α)
     (bp' : π.S → Set α)
     (hbp_def : bp' = fun n => {v | v ∈ bs' n ∨ n ∈ π.domγ ∧ v = π.nodeVertex n})
-    (hcellG'_c₀ : cellG' c₀ = A₂)
-    (hcellG'_c₁ : cellG' c₁ = A₁ ∪ π.cellGraph c₁)
+    (hcellG'_c₀ : cellG' c₀ = A₂) (hcellG'_c₁ : cellG' c₁ = A₁ ∪ π.cellGraph c₁)
     (hcellG'_other : ∀ c ∈ π.Γ.C \ {c₀, c₁}, cellG' c = π.cellGraph c)
     (hbs'_n₁ : bs' n₁ = (A₁.vertexSet ∩ A₂.vertexSet) \ {π.nodeVertex n₁})
     (hbs'_other : ∀ (n : π.S), n ≠ n₁ → bs' n = π.borderSet n)
     (hbp'_n₁ : bp' n₁ = A₁.vertexSet ∩ A₂.vertexSet)
-    (hbp'_other : ∀ (n : π.S), n ≠ n₁ → bp' n = π.borderPlus n)
-    (hA₁_le_G : A₁ ≤ G)
+    (hbp'_other : ∀ (n : π.S), n ≠ n₁ → bp' n = π.borderPlus n) (hA₁_le_G : A₁ ≤ G)
     (hcellG'_le : ∀ c ∈ π.Γ.C, cellG' c ≤ G)
     (hw_c₀_other : ∀ w ∈ (π.cellGraph c₀).vertexSet, ∀ d ∈ π.Γ.C \ {c₀, c₁}, w ∈ (π.cellGraph
       d).vertexSet → w ∈ bp' n₁ ∨ w ∈ π.borderPlus n₂ ∨ w ∈ π.borderPlus n₃)
@@ -1098,7 +1380,7 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
     borderSet_subset := fun n hn => by
       by_cases hn_n₁ : n = n₁
       · rw [hn_n₁, hbs'_n₁]
-        exact sdiff_subset.trans (inter_subset_left.trans hA₁_le_G.1)
+        exact sdiff_subset.trans (inter_subset_left.trans hA₁_le_G.vertexSet_subset)
       · rw [hbs'_other n hn_n₁]
         exact π.borderSet_subset n hn
     domγ := π.domγ
@@ -1130,54 +1412,8 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
         · refine ⟨c, hc, ?_⟩
           rw [hcellG'_other c ⟨hc, by rintro (rfl | rfl) <;> contradiction⟩]
           exact hec
-    p1_disjoint := fun d₁ hd₁ d₂ hd₂ hne_d => by
-      have hsub_E : ∀ d ∈ π.Γ.C, (cellG' d).edgeSet ⊆
-          if d = c₀ then A₂.edgeSet else if d = c₁ then A₁.edgeSet ∪ (π.cellGraph c₁).edgeSet
-          else (π.cellGraph d).edgeSet := by
-        intro d hd
-        by_cases hd₀ : d = c₀
-        · simp [hd₀, hcellG'_c₀]
-        · by_cases hd₁' : d = c₁
-          · simp [hd₁', hc₁_ne_c₀, hcellG'_c₁]
-          · simp [hd₀, hd₁', hcellG'_other d ⟨hd, by rintro (rfl | rfl) <;> contradiction⟩]
-      refine Set.disjoint_left.mpr fun e he₁ he₂ => ?_
-      have h1 := hsub_E d₁ hd₁ he₁
-      have h2 := hsub_E d₂ hd₂ he₂
-      revert h1 h2
-      split_ifs <;> intro h1 h2
-      · exact hne_d (by subst_vars; rfl)
-      · rcases h2 with h2A₁ | h2c₁
-        · exact Set.disjoint_left.mp
-            (Set.disjoint_iff_inter_eq_empty.mpr hsep.edgeSet_inter_eq) h2A₁ h1
-        · exact Set.disjoint_left.mp
-            (π.p1_disjoint c₀ hc₀ c₁ hc₁ hc₁_ne_c₀.symm) (hsep.right_le.2 h1) h2c₁
-      · exact Set.disjoint_left.mp
-          (π.p1_disjoint c₀ hc₀ d₂ hd₂ (by subst_vars; exact Ne.symm ‹_›))
-          (hsep.right_le.2 h1) h2
-      · rcases h1 with h1A₁ | h1c₁
-        · exact Set.disjoint_left.mp
-            (Set.disjoint_iff_inter_eq_empty.mpr hsep.edgeSet_inter_eq) h1A₁ h2
-        · exact Set.disjoint_left.mp
-            (π.p1_disjoint c₁ hc₁ c₀ hc₀ hc₁_ne_c₀) h1c₁ (hsep.right_le.2 h2)
-      · exact hne_d (by subst_vars; rfl)
-      · rcases h1 with h1A₁ | h1c₁
-        · exact Set.disjoint_left.mp
-            (π.p1_disjoint c₀ hc₀ d₂ hd₂ (by subst_vars; exact Ne.symm ‹_›))
-            (hsep.left_le.2 h1A₁) h2
-        · exact Set.disjoint_left.mp
-            (π.p1_disjoint c₁ hc₁ d₂ hd₂ (by subst_vars; exact Ne.symm ‹_›))
-            h1c₁ h2
-      · exact Set.disjoint_left.mp
-          (π.p1_disjoint d₁ hd₁ c₀ hc₀ (by subst_vars; assumption))
-          h1 (hsep.right_le.2 h2)
-      · rcases h2 with h2A₁ | h2c₁
-        · exact Set.disjoint_left.mp
-            (π.p1_disjoint d₁ hd₁ c₀ hc₀ (by subst_vars; assumption))
-            h1 (hsep.left_le.2 h2A₁)
-        · exact Set.disjoint_left.mp
-            (π.p1_disjoint d₁ hd₁ c₁ hc₁ (by subst_vars; assumption))
-            h1 h2c₁
-      · exact Set.disjoint_left.mp (π.p1_disjoint d₁ hd₁ d₂ hd₂ hne_d) h1 h2
+    p1_disjoint := split_border_cells_edgeSet_disjoint π hc₀ A₁ A₂ hsep c₁ hc₁ hc₁_ne_c₀ cellG'
+      hcellG'_c₀ hcellG'_c₁ hcellG'_other
     p2 := fun c hc n hn => by
       by_cases hc_c₀ : c = c₀
       · rw [hc_c₀] at hn ⊢
@@ -1221,81 +1457,9 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
             hc_diff.2 ((hd_iff c hc hbd_c).mp (h ▸ hn_tc))
           rw [hcellG'_other c hc_diff, hbs'_other n hn_ne_n₁]
           exact π.p3_subset c hc hbd_c n hn_tc
-    p4_disjoint := fun Θ₁ hΘ₁ Θ₂ hΘ₂ hne_Θ m₁ hm₁ m₂ hm₂ => by
-      have hsub_bs : ∀ m ∈ π.Γ.N ∩ bd π.S,
-          bs' m ⊆ if m = n₁ then (π.cellGraph c₀).vertexSet else π.borderSet m := by
-        intro m _
-        by_cases hm_n₁ : m = n₁
-        · simp only [hm_n₁, ↓reduceIte, hbs'_n₁]
-          exact sdiff_subset.trans (inter_subset_left.trans hsep.left_le.1)
-        · simp [hm_n₁, hbs'_other m hm_n₁]
-      refine Set.disjoint_left.mpr fun w hw₁ hw₂ => ?_
-      by_cases hm₁_n₁ : m₁ = n₁
-      · have hΘ₁_eq : Θ₁ = Θ := by
-          rcases hΘ₁ with ⟨x₁, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
-          exact (connectedComponentIn_eq (hm₁_n₁ ▸ hm₁.2)).trans
-            (connectedComponentIn_eq hn₁_Θ.2).symm
-        have hm₂_ne_n₁ : m₂ ≠ n₁ := fun h =>
-          hne_Θ (hΘ₁_eq.trans (by
-            rcases hΘ₂ with ⟨x₂, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
-            exact (connectedComponentIn_eq hn₁_Θ.2).trans
-              (connectedComponentIn_eq (h ▸ hm₂.2)).symm))
-        rw [hm₁_n₁, hbs'_n₁] at hw₁
-        rw [hbs'_other m₂ hm₂_ne_n₁] at hw₂
-        have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.1 hw₁.1.1
-        have hΘ₂_bd : Θ₂ ⊆ bd π.S := by
-          rcases hΘ₂ with ⟨x₂, _, rfl⟩; exact connectedComponentIn_subset _ x₂
-        have hbp := border_cell_vertex_inter_borderPlus_subset π hc₀ hbd₀ htc₀
-          ⟨hm₂.1, hΘ₂_bd hm₂.2⟩ hw_c₀ (Or.inl hw₂)
-        rcases hbp with (hbs₁ | ⟨_, hEq⟩) | (hbs₂ | ⟨_, hEq⟩)
-        · exact Set.disjoint_left.mp
-            (π.p4_disjoint Θ hΘ Θ₂ hΘ₂ (hΘ₁_eq ▸ hne_Θ) n₁ hn₁_Θ m₂ hm₂) hbs₁ hw₂
-        · have hn₁_not_Θ₂ : n₁ ∉ Θ₂ := fun h =>
-            hne_Θ (hΘ₁_eq.trans (by
-              rcases hΘ₂ with ⟨x₂, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
-              exact (connectedComponentIn_eq hn₁_Θ.2).trans
-                (connectedComponentIn_eq h).symm))
-          exact π.p4_notMem Θ₂ hΘ₂ m₂ hm₂ n₁ (hdom ▸ hn₁_Θ.1) hn₁_not_Θ₂ (hEq ▸ hw₂)
-        · exact Set.disjoint_left.mp
-            (π.p4_disjoint Θ hΘ Θ₂ hΘ₂ (hΘ₁_eq ▸ hne_Θ) n₂ hn₂_Θ m₂ hm₂) hbs₂ hw₂
-        · have hn₂_not_Θ₂ : n₂ ∉ Θ₂ := fun h =>
-            hne_Θ (hΘ₁_eq.trans (by
-              rcases hΘ₂ with ⟨x₂, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
-              exact (connectedComponentIn_eq hn₂_Θ.2).trans
-                (connectedComponentIn_eq h).symm))
-          exact π.p4_notMem Θ₂ hΘ₂ m₂ hm₂ n₂ (hdom ▸ hn₂_Θ.1) hn₂_not_Θ₂ (hEq ▸ hw₂)
-      · by_cases hm₂_n₁ : m₂ = n₁
-        · have hΘ₂_eq : Θ₂ = Θ := by
-            rcases hΘ₂ with ⟨x₂, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
-            exact (connectedComponentIn_eq (hm₂_n₁ ▸ hm₂.2)).trans
-              (connectedComponentIn_eq hn₁_Θ.2).symm
-          rw [hbs'_other m₁ hm₁_n₁] at hw₁
-          rw [hm₂_n₁, hbs'_n₁] at hw₂
-          have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.1 hw₂.1.1
-          have hΘ₁_bd : Θ₁ ⊆ bd π.S := by
-            rcases hΘ₁ with ⟨x₁, _, rfl⟩; exact connectedComponentIn_subset _ x₁
-          have hbp := border_cell_vertex_inter_borderPlus_subset π hc₀ hbd₀ htc₀
-            ⟨hm₁.1, hΘ₁_bd hm₁.2⟩ hw_c₀ (Or.inl hw₁)
-          rcases hbp with (hbs₁ | ⟨_, hEq⟩) | (hbs₂ | ⟨_, hEq⟩)
-          · exact Set.disjoint_left.mp
-              (π.p4_disjoint Θ₁ hΘ₁ Θ hΘ (hΘ₂_eq ▸ hne_Θ) m₁ hm₁ n₁ hn₁_Θ) hw₁ hbs₁
-          · have hn₁_not_Θ₁ : n₁ ∉ Θ₁ := fun h =>
-              hne_Θ (by
-                rcases hΘ₁ with ⟨x₁, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
-                exact ((connectedComponentIn_eq h).trans
-                  (connectedComponentIn_eq hn₁_Θ.2).symm).trans hΘ₂_eq.symm)
-            exact π.p4_notMem Θ₁ hΘ₁ m₁ hm₁ n₁ (hdom ▸ hn₁_Θ.1) hn₁_not_Θ₁ (hEq ▸ hw₁)
-          · exact Set.disjoint_left.mp
-              (π.p4_disjoint Θ₁ hΘ₁ Θ hΘ (hΘ₂_eq ▸ hne_Θ) m₁ hm₁ n₂ hn₂_Θ) hw₁ hbs₂
-          · have hn₂_not_Θ₁ : n₂ ∉ Θ₁ := fun h =>
-              hne_Θ (by
-                rcases hΘ₁ with ⟨x₁, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
-                exact ((connectedComponentIn_eq h).trans
-                  (connectedComponentIn_eq hn₂_Θ.2).symm).trans hΘ₂_eq.symm)
-            exact π.p4_notMem Θ₁ hΘ₁ m₁ hm₁ n₂ (hdom ▸ hn₂_Θ.1) hn₂_not_Θ₁ (hEq ▸ hw₁)
-        · rw [hbs'_other m₁ hm₁_n₁] at hw₁
-          rw [hbs'_other m₂ hm₂_n₁] at hw₂
-          exact Set.disjoint_left.mp (π.p4_disjoint Θ₁ hΘ₁ Θ₂ hΘ₂ hne_Θ m₁ hm₁ m₂ hm₂) hw₁ hw₂
+    p4_disjoint :=
+      split_border_cells_borderSet_disjoint π hΘ hc₀ hdom hbd₀ htc₀ hn₁_Θ hn₂_Θ A₁ A₂ hsep
+        bs' hbs'_n₁ hbs'_other
     p4_notMem := fun Θ₁ hΘ₁ m₁ hm₁ m₂ hm₂ hnot => by
       by_cases hm₁_n₁ : m₁ = n₁
       · have hΘ₁_eq : Θ₁ = Θ := by
@@ -1305,7 +1469,7 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
         rw [hm₁_n₁, hbs'_n₁]
         intro hmem
         exact nodeVertex_notMem_border_cellGraph_of_notMem_cuff π hdom hnode_cell
-          hΘ hc₀ hc₀_Θ htc₀ (hdom ▸ hm₂) (hΘ₁_eq ▸ hnot) (hsep.left_le.1 hmem.1.1)
+          hΘ hc₀ hc₀_Θ htc₀ (hdom ▸ hm₂) (hΘ₁_eq ▸ hnot) (hsep.left_le.vertexSet_subset hmem.1.1)
       · rw [hbs'_other m₁ hm₁_n₁]
         exact π.p4_notMem Θ₁ hΘ₁ m₁ hm₁ m₂ hm₂ hnot
     p5 := fun d hd hint_d w hwd ⟨d', hd', hne_d, hwd'⟩ => by
@@ -1315,182 +1479,25 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
       have hex_c' : ∃ c' ∈ π.Γ.C, c' ≠ d ∧ w ∈ (π.cellGraph c').vertexSet := by
         by_cases hd'_c₀ : d' = c₀
         · rw [hd'_c₀, hcellG'_c₀] at hwd'
-          exact ⟨c₀, hc₀, Ne.symm ( fun h => hd_diff.2 (Or.inl h) ), hsep.right_le.1 hwd'⟩
+          exact ⟨c₀, hc₀, Ne.symm ( fun h => hd_diff.2 (Or.inl h) ),
+              hsep.right_le.vertexSet_subset hwd'⟩
         · by_cases hd'_c₁ : d' = c₁
           · rw [hd'_c₁, hcellG'_c₁] at hwd'
             rcases hwd' with hwA₁ | hwc₁
-            · exact ⟨c₀, hc₀, Ne.symm (fun h => hd_diff.2 (Or.inl h)), hsep.left_le.1 hwA₁⟩
+            · exact ⟨c₀, hc₀, Ne.symm (fun h => hd_diff.2 (Or.inl h)),
+                  hsep.left_le.vertexSet_subset hwA₁⟩
             · exact ⟨c₁, hc₁, Ne.symm (fun h => hd_diff.2 (Or.inr h)), hwc₁⟩
           · have hd'_diff : d' ∈ π.Γ.C \ {c₀, c₁} :=
               ⟨hd', by rintro (rfl | rfl) <;> contradiction⟩
             rw [hcellG'_other d' hd'_diff] at hwd'
             exact ⟨d', hd', hne_d, hwd'⟩
       exact π.p5 d hd hint_d w hwd hex_c'
-    p6 := fun d hd hbd_d w hwd ⟨d', hd', hne_d, hwd'⟩ => by
-      change ∃ n ∈ tilde d, w ∈ {v | v ∈ bs' n ∨ n ∈ π.domγ ∧ v = π.nodeVertex n}
-      simp_rw [← congrFun hbp_def]
-      by_cases hd_c₀ : d = c₀
-      · rw [hd_c₀] at hwd hne_d ⊢
-        rw [hcellG'_c₀] at hwd
-        have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.right_le.1 hwd
-        have hw_cases : w ∈ bp' n₁ ∨ w ∈ π.borderPlus n₂ := by
-          by_cases hd'_c₁ : d' = c₁
-          · rw [hd'_c₁, hcellG'_c₁] at hwd'
-            rcases hwd' with hwA₁ | hwc₁
-            · exact Or.inl (hbp'_n₁ ▸ ⟨hwA₁, hwd⟩)
-            · rcases border_cell_vertex_mem_borderPlus_of_mem_other π hc₀ hbd₀ htc₀
-                hw_c₀ hc₁ hc₁_ne_c₀ hwc₁ with hw_n₁ | hw_n₂
-              · exact Or.inl (hbp'_n₁ ▸ ⟨hbp₁_A₁ hw_n₁, hwd⟩)
-              · exact Or.inr hw_n₂
-          · have hd'_diff : d' ∈ π.Γ.C \ {c₀, c₁} :=
-              ⟨hd', by rintro (h | h) <;> [exact hne_d h; exact hd'_c₁ h]⟩
-            rw [hcellG'_other d' hd'_diff] at hwd'
-            rcases border_cell_vertex_mem_borderPlus_of_mem_other π hc₀ hbd₀ htc₀
-              hw_c₀ hd' hne_d hwd' with hw_n₁ | hw_n₂
-            · exact Or.inl (hbp'_n₁ ▸ ⟨hbp₁_A₁ hw_n₁, hwd⟩)
-            · exact Or.inr hw_n₂
-        rcases hw_cases with hw₁ | hw₂
-        · exact ⟨n₁, htc₀ ▸ Or.inl rfl, hw₁⟩
-        · exact ⟨n₂, htc₀ ▸ Or.inr rfl, (hbp'_other n₂ hne.symm) ▸ hw₂⟩
-      · by_cases hd_c₁ : d = c₁
-        · rw [hd_c₁] at hwd hne_d ⊢
-          rw [hcellG'_c₁] at hwd
-          have hw_cases : w ∈ bp' n₁ ∨ w ∈ π.borderPlus n₃ := by
-            by_cases hd'_c₀ : d' = c₀
-            · rw [hd'_c₀, hcellG'_c₀] at hwd'
-              rcases hwd with hwA₁ | hwc₁
-              · exact Or.inl (hbp'_n₁ ▸ ⟨hwA₁, hwd'⟩)
-              · rcases border_cell_vertex_mem_borderPlus_of_mem_other π hc₁ hbd₁ htc₁
-                  hwc₁ hc₀ hc₁_ne_c₀.symm (hsep.right_le.1 hwd') with hw_n₁ | hw_n₃
-                · exact Or.inl (hbp'_n₁ ▸ ⟨hbp₁_A₁ hw_n₁, hwd'⟩)
-                · exact Or.inr hw_n₃
-            · have hd'_diff : d' ∈ π.Γ.C \ {c₀, c₁} :=
-                ⟨hd', by rintro (h | h) <;> [exact hd'_c₀ h; exact hne_d h]⟩
-              rw [hcellG'_other d' hd'_diff] at hwd'
-              rcases hwd with hwA₁ | hwc₁
-              · rcases hw_c₀_other w (hsep.left_le.1 hwA₁) d' hd'_diff hwd' with
-                  hw₁ | hw_n₂ | hw_n₃
-                · exact Or.inl hw₁
-                · exact Or.inl (hbp'_n₁ ▸ ⟨hwA₁, hbp₂_A₂ hw_n₂⟩)
-                · exact Or.inr hw_n₃
-              · rcases border_cell_vertex_mem_borderPlus_of_mem_other π hc₁ hbd₁ htc₁
-                  hwc₁ hd' hne_d hwd' with hw_n₁ | hw_n₃
-                · rcases hw_c₀_other w (hsep.left_le.1 (hbp₁_A₁ hw_n₁)) d' hd'_diff hwd' with
-                    hw₁ | hw_n₂ | hw_n₃
-                  · exact Or.inl hw₁
-                  · exact Or.inl (hbp'_n₁ ▸ ⟨hbp₁_A₁ hw_n₁, hbp₂_A₂ hw_n₂⟩)
-                  · exact Or.inr hw_n₃
-                · exact Or.inr hw_n₃
-          rcases hw_cases with hw₁ | hw₃
-          · exact ⟨n₁, htc₁ ▸ Or.inl rfl, hw₁⟩
-          · exact ⟨n₃, htc₁ ▸ Or.inr rfl, (hbp'_other n₃ hne₁₃.symm) ▸ hw₃⟩
-        · have hd_diff : d ∈ π.Γ.C \ {c₀, c₁} :=
-            ⟨hd, by rintro (rfl | rfl) <;> contradiction⟩
-          rw [hcellG'_other d hd_diff] at hwd
-          have hex_c' : ∃ c' ∈ π.Γ.C, c' ≠ d ∧ w ∈ (π.cellGraph c').vertexSet := by
-            by_cases hd'_c₀ : d' = c₀
-            · rw [hd'_c₀, hcellG'_c₀] at hwd'
-              exact ⟨c₀, hc₀, Ne.symm hd_c₀, hsep.right_le.1 hwd'⟩
-            · by_cases hd'_c₁ : d' = c₁
-              · rw [hd'_c₁, hcellG'_c₁] at hwd'
-                rcases hwd' with hwA₁ | hwc₁
-                · exact ⟨c₀, hc₀, Ne.symm hd_c₀, hsep.left_le.1 hwA₁⟩
-                · exact ⟨c₁, hc₁, Ne.symm hd_c₁, hwc₁⟩
-              · have hd'_diff : d' ∈ π.Γ.C \ {c₀, c₁} :=
-                  ⟨hd', by rintro (rfl | rfl) <;> contradiction⟩
-                rw [hcellG'_other d' hd'_diff] at hwd'
-                exact ⟨d', hd', hne_d, hwd'⟩
-          obtain ⟨m, hm_td, hwm⟩ := π.p6 d hd hbd_d w hwd hex_c'
-          have hm_ne_n₁ : m ≠ n₁ := fun h =>
-            hd_diff.2 ((hd_iff d hd hbd_d).mp (h ▸ hm_td))
-          exact ⟨m, hm_td, (hbp'_other m hm_ne_n₁) ▸ hwm⟩
-    p7 := by
-      intro Θ₁ hΘ₁ m₁ hm₁ m₂ hm₂ m₃ hm₃ m₄ hm₄ hord w hw₁ hw₃
-      change w ∈ {v | v ∈ bs' m₂ ∨ m₂ ∈ π.domγ ∧ v = π.nodeVertex m₂} ∨
-        w ∈ {v | v ∈ bs' m₄ ∨ m₄ ∈ π.domγ ∧ v = π.nodeVertex m₄}
-      have hleft : w ∈ bp' m₁ := (congrFun hbp_def m₁).symm ▸ hw₁
-      have hright : w ∈ bp' m₃ := (congrFun hbp_def m₃).symm ▸ hw₃
-      simp_rw [← congrFun hbp_def]
-      have hp7_aux : ∀ a b c d_n : π.S,
-          a ∈ π.Γ.N ∩ Θ₁ → b ∈ π.Γ.N ∩ Θ₁ → c ∈ π.Γ.N ∩ Θ₁ → d_n ∈ π.Γ.N ∩ Θ₁ →
-          a ≠ b → b ≠ c → c ≠ d_n → d_n ≠ a →
-          GM19.InOrderOn Θ₁ a b c d_n →
-          (a = n₁ ∨ b = n₁ ∨ (a ≠ n₁ ∧ b ≠ n₁ ∧ c ≠ n₁ ∧ d_n ≠ n₁)) →
-          w ∈ bp' a → w ∈ bp' c →
-          w ∈ bp' b ∨ w ∈ bp' d_n := by
-        intro a b c d_n ha hb hc hd_n hab hbc hcd hda hord' hcases hwa hwc
-        rcases hcases with ha_eq | hb_eq | ⟨ha_ne, hb_ne, hc_ne, hd_ne⟩
-        · have hΘ₁_eq : Θ₁ = Θ := by
-            rcases hΘ₁ with ⟨x₁, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
-            exact (connectedComponentIn_eq (ha_eq ▸ ha.2)).trans
-              (connectedComponentIn_eq hn₁_Θ.2).symm
-          rw [ha_eq] at hab hda hord' hwa
-          rw [hΘ₁_eq] at hb hc hd_n hord'
-          have hb_ne : b ≠ n₁ := Ne.symm hab
-          have hd_ne : d_n ≠ n₁ := hda
-          have hc_ne : c ≠ n₁ := fun h => h_inOrder_eq hab hda (h ▸ hord')
-          rw [hbp'_other b hb_ne, hbp'_other d_n hd_ne]
-          rw [hbp'_other c hc_ne] at hwc
-          rw [hbp'_n₁] at hwa
-          have hw_c₀ : w ∈ (π.cellGraph c₀).vertexSet := hsep.left_le.1 hwa.1
-          have hbp_u := border_cell_vertex_inter_borderPlus_subset π hc₀ hbd₀ htc₀
-            ⟨hc.1, hΘ_bd hc.2⟩ hw_c₀ hwc
-          have hn₁_cl : n₁ ∈ closure c₀ := (htc₀ ▸ Or.inl rfl : n₁ ∈ tilde c₀).1
-          rcases hbp_u with hw_n₁ | hw_n₂
-          · exact π.p7 Θ hΘ n₁ hn₁_Θ b hb c hc d_n hd_n hord' w hw_n₁ hwc
-          · have hn₂_cl : n₂ ∈ closure c₀ ∩ Θ := ⟨(htc₀ ▸ Or.inr rfl : n₂ ∈ tilde c₀).1, hn₂_Θ.2⟩
-            have hord₂ := inOrderOn_of_mem_closure_border_cell_left π.Γ hΘ hc₀ hc₀_Θ
-              hab hbc hcd hda hb.1 hd_n.1 hn₁_cl hord' hn₂_cl
-            exact π.p7 Θ hΘ n₂ hn₂_Θ b hb c hc d_n hd_n hord₂ w hw_n₂ hwc
-        · have hΘ₁_eq : Θ₁ = Θ := by
-            rcases hΘ₁ with ⟨x₁, _, rfl⟩; rcases hΘ with ⟨x₀, _, rfl⟩
-            exact (connectedComponentIn_eq (hb_eq ▸ hb.2)).trans
-              (connectedComponentIn_eq hn₁_Θ.2).symm
-          rw [hb_eq] at hab hbc hord' ⊢
-          rw [hΘ₁_eq] at ha hc hd_n hord'
-          have ha_ne : a ≠ n₁ := hab
-          have hc_ne : c ≠ n₁ := Ne.symm hbc
-          have hd_ne : d_n ≠ n₁ := fun h =>
-            h_inOrder_eq hbc ha_ne (h ▸ inOrderOn_cyclic hord')
-          rw [hbp'_n₁, hbp'_other d_n hd_ne]
-          rw [hbp'_other a ha_ne] at hwa
-          rw [hbp'_other c hc_ne] at hwc
-          have hn₁_cl : n₁ ∈ closure c₀ := (htc₀ ▸ Or.inl rfl : n₁ ∈ tilde c₀).1
-          have hn₂_cl : n₂ ∈ closure c₀ ∩ Θ := ⟨(htc₀ ▸ Or.inr rfl : n₂ ∈ tilde c₀).1, hn₂_Θ.2⟩
-          have hord₂ := inOrderOn_of_mem_closure_border_cell_mid π.Γ hΘ hc₀ hc₀_Θ
-            hab hbc hcd hda ha.1 hc.1 hn₁_cl hord' hn₂_cl
-          have hp₁ := π.p7 Θ hΘ a ha n₁ hn₁_Θ c hc d_n hd_n hord' w hwa hwc
-          have hp₂ := π.p7 Θ hΘ a ha n₂ hn₂_Θ c hc d_n hd_n hord₂ w hwa hwc
-          rcases hp₁ with hw_n₁ | hw_d
-          · rcases hp₂ with hw_n₂ | hw_d
-            · exact Or.inl ⟨hbp₁_A₁ hw_n₁, hbp₂_A₂ hw_n₂⟩
-            · exact Or.inr hw_d
-          · exact Or.inr hw_d
-        · rw [hbp'_other b hb_ne, hbp'_other d_n hd_ne]
-          rw [hbp'_other a ha_ne] at hwa
-          rw [hbp'_other c hc_ne] at hwc
-          exact π.p7 Θ₁ hΘ₁ a ha b hb c hc d_n hd_n hord' w hwa hwc
-      by_cases h12 : m₁ = m₂
-      · exact Or.inl (h12 ▸ hleft)
-      by_cases h23 : m₂ = m₃
-      · exact Or.inl (h23.symm ▸ hright)
-      by_cases h34 : m₃ = m₄
-      · exact Or.inr (h34 ▸ hright)
-      by_cases h41 : m₄ = m₁
-      · exact Or.inr (h41.symm ▸ hleft)
-      by_cases hm₁_n₁ : m₁ = n₁
-      · exact hp7_aux m₁ m₂ m₃ m₄ hm₁ hm₂ hm₃ hm₄ h12 h23 h34 h41 hord (Or.inl hm₁_n₁) hleft hright
-      by_cases hm₂_n₁ : m₂ = n₁
-      · exact hp7_aux m₁ m₂ m₃ m₄ hm₁ hm₂ hm₃ hm₄ h12 h23 h34 h41 hord
-          (Or.inr (Or.inl hm₂_n₁)) hleft hright
-      by_cases hm₃_n₁ : m₃ = n₁
-      · exact (hp7_aux m₃ m₄ m₁ m₂ hm₃ hm₄ hm₁ hm₂ h34 h41 h12 h23
-          (inOrderOn_cyclic2 hord) (Or.inl hm₃_n₁) hright hleft).symm
-      by_cases hm₄_n₁ : m₄ = n₁
-      · exact (hp7_aux m₃ m₄ m₁ m₂ hm₃ hm₄ hm₁ hm₂ h34 h41 h12 h23
-          (inOrderOn_cyclic2 hord) (Or.inr (Or.inl hm₄_n₁)) hright hleft).symm
-      exact hp7_aux m₁ m₂ m₃ m₄ hm₁ hm₂ hm₃ hm₄ h12 h23 h34 h41 hord
-        (Or.inr (Or.inr ⟨hm₁_n₁, hm₂_n₁, hm₃_n₁, hm₄_n₁⟩)) hleft hright }
+    p6 := split_border_cells_shared_vertex_mem π hc₀ hne hbd₀ htc₀ A₁ A₂ hsep hbp₁_A₁ hbp₂_A₂ c₁ hc₁
+      hc₁_ne_c₀ n₃ hne₁₃ htc₁ hd_iff hbd₁ cellG' bs' bp' hbp_def hcellG'_c₀ hcellG'_c₁ hcellG'_other
+      hbp'_n₁ hbp'_other hw_c₀_other
+    p7 := split_border_cells_mem_of_inOrder π hΘ hc₀ hc₀_Θ hbd₀ htc₀ hΘ_bd hn₁_Θ hn₂_Θ A₁ A₂ hsep
+      hbp₁_A₁ hbp₂_A₂ bs' bp' hbp_def hbp'_n₁ hbp'_other h_inOrder_eq
+  }
 
 private theorem merged_border_cell_graphs_are_small
     {α β : Type*} {G : Hypergraph α β} (π : Portrayal G)
@@ -1526,7 +1533,7 @@ private theorem merged_border_cell_graphs_are_small
         have hinc₁ : A₁.Inc e x := (inc_iff_of_le hsep.left_le he₁).2 hinc₀
         exact Or.inr ⟨A₁.vertex_mem_of_inc hinc₁, hx₂⟩
       · have hx_att₀ : x ∈ attachments G (π.cellGraph c₀) :=
-          ⟨hsep.right_le.1 hx₂, e, ⟨heG, he₀⟩, hinc⟩
+          ⟨hsep.right_le.vertexSet_subset hx₂, e, ⟨heG, he₀⟩, hinc⟩
         have hx_ov := π.attachments_cellGraph_subset_otherVertices hc₀ hx_att₀
         rcases hx_ov.2 with ⟨d, hd, hdc₀, hxd⟩
         exact Or.inl (border_cell_vertex_mem_borderPlus_of_mem_other π hc₀ hbd₀ htc₀
@@ -1558,7 +1565,7 @@ private theorem merged_border_cell_graphs_are_small
             have hinc₂ : A₂.Inc e x := (inc_iff_of_le hsep.right_le he₂).2 hinc₀
             exact Or.inr ⟨hx₁, A₂.vertex_mem_of_inc hinc₂⟩
           · have hx_att₀ : x ∈ attachments G (π.cellGraph c₀) :=
-              ⟨hsep.left_le.1 hx₁, e, ⟨heG, he₀⟩, hinc⟩
+              ⟨hsep.left_le.vertexSet_subset hx₁, e, ⟨heG, he₀⟩, hinc⟩
             have hx_ov := π.attachments_cellGraph_subset_otherVertices hc₀ hx_att₀
             rcases hx_ov.2 with ⟨d, hd, hdc₀, hxd⟩
             exact Or.inl (Or.inl (border_cell_vertex_mem_borderPlus_of_mem_other π hc₀ hbd₀ htc₀
@@ -1585,7 +1592,8 @@ private theorem merged_border_cell_graphs_are_small
       have hle_union : A₁ ∪ π.cellGraph c₁ ≤ π.cellGraph c₀ ∪ π.cellGraph c₁ :=
         (le_iff_of_le (union_le hA₁_le_G (π.cellGraph_le c₁ hc₁))
           (union_le (π.cellGraph_le c₀ hc₀) (π.cellGraph_le c₁ hc₁))).mpr
-          ⟨union_subset_union_left _ hsep.left_le.1, union_subset_union_left _ hsep.left_le.2⟩
+          ⟨union_subset_union_left _ hsep.left_le.vertexSet_subset,
+              union_subset_union_left _ hsep.left_le.edgeSet_subset⟩
       exact theorem_4_1_ii h𝒯 (htrue.1 c₀ hc₀) (htrue.1 c₁ hc₁) hle_union hatt_lt
     · rw [hcellG'_other c ⟨hc, by rintro (h | h) <;> [exact hc_c₀ h; exact hc_c₁ h]⟩]
       exact htrue.1 c hc
@@ -1708,13 +1716,9 @@ private theorem split_border_plus_eq_separator
     · exact Or.inr hEq
     · exact Or.inl ⟨hx, hEq⟩
 
-theorem claim_9_6
-    {α : Type u} {β : Type v} {G : Hypergraph α β}
-    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ}
-    (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
-    (htrue : π.IsTrue 𝒯)
-    (hred : π.IsRedundant 𝒯 θ (2 * p + 3))
-    (hwarp : π.warp ≤ p)
+theorem claim_9_6 {α : Type u} {β : Type v} {G : Hypergraph α β}
+    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ} (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
+    (htrue : π.IsTrue 𝒯) (hred : π.IsRedundant 𝒯 θ (2 * p + 3)) (hwarp : π.warp ≤ p)
     (hθ : 4 * p + 5 < θ)
     {Θ c₀ : Set π.S} (hΘ : Θ ∈ cuffs π.S) (hc₀ : c₀ ∈ π.Γ.C) (hc₀_Θ : (c₀ ∩ Θ).Nonempty)
     {n₁ n₂ : π.S} (hn₁_tc : n₁ ∈ tilde c₀) (hn₂_tc : n₂ ∈ tilde c₀) (hne : n₁ ≠ n₂) :
@@ -1722,12 +1726,8 @@ theorem claim_9_6
       {π.nodeVertex n₁} (π.warpAt Θ) := by
   classical
   have : T2Space π.S := π.isSurface.2.1
-  have hdom : π.domγ = π.Γ.N :=
-    theorem_8_4_proof
-      h𝒯 π htrue hred hwarp hθ
-  obtain ⟨_, _, hnode_cell⟩ :=
-    theorem_8_2_proof
-      h𝒯 π htrue hred hwarp hθ
+  have hdom : π.domγ = π.Γ.N := theorem_8_4_proof h𝒯 π htrue hred hwarp hθ
+  obtain ⟨_, _, hnode_cell⟩ := theorem_8_2_proof h𝒯 π htrue hred hwarp hθ
   have hsub_cuff₀ := π.Γ.border_cell_subset_cuff hc₀ hΘ hc₀_Θ
   have hbd₀ : (c₀ ∩ bd π.S).Nonempty := hsub_cuff₀.2.1 ▸ hc₀_Θ
   obtain ⟨u₀, v₀, huv_ne, htc₀_uv, hL₀, hL₀_int, _, _⟩ := π.Γ.border_cell_exists_ends hc₀ hbd₀
@@ -1741,8 +1741,7 @@ theorem claim_9_6
   have hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ := hsub_cuff₀.2.2.2.1 hn₁_tc
   have hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ := hsub_cuff₀.2.2.2.1 hn₂_tc
   have hn₁_bd : n₁ ∈ π.Γ.N ∩ bd π.S := ⟨hn₁_Θ.1, hΘ_bd hn₁_Θ.2⟩
-  have hbs₁_sub : π.borderSet n₁ ⊆ (π.cellGraph c₀).vertexSet :=
-    π.p3_subset c₀ hc₀ hbd₀ n₁ hn₁_tc
+  have hbs₁_sub : π.borderSet n₁ ⊆ (π.cellGraph c₀).vertexSet := π.p3_subset c₀ hc₀ hbd₀ n₁ hn₁_tc
   have hbp₂_sub : π.borderPlus n₂ ⊆ (π.cellGraph c₀).vertexSet :=
     π.borderPlus_subset_cellGraph hc₀ hbd₀ hn₂_tc
   have hn₁_in_c₀ : π.nodeVertex n₁ ∈ (π.cellGraph c₀).vertexSet :=
@@ -1756,8 +1755,7 @@ theorem claim_9_6
     rintro x (hx | ⟨_, rfl⟩)
     · exact hA₁_sub (Or.inl hx)
     · exact hA₁_sub (Or.inr rfl)
-  have hbp₂_A₂ : π.borderPlus n₂ ⊆ A₂.vertexSet :=
-    fun x hx => hA₂_sub (Or.inl hx)
+  have hbp₂_A₂ : π.borderPlus n₂ ⊆ A₂.vertexSet := fun x hx => hA₂_sub (Or.inl hx)
   have hn₁_mem_inter : π.nodeVertex n₁ ∈ A₁.vertexSet ∩ A₂.vertexSet :=
     ⟨hA₁_sub (Or.inr rfl), hA₂_sub (Or.inr rfl)⟩
   obtain ⟨c₁, hc₁, hc₁_Θ, hc₁_ne_c₀, n₃, hne₁₃, htc₁, hd_iff, hneighbors⟩ :=
@@ -1809,8 +1807,7 @@ theorem claim_9_6
       hbp'_n₁ hbp'_other hA₁_le_G hcellG'_le hw_c₀_other h_inOrder_eq
   have hbp₁_fin : (π.borderPlus n₁).Finite :=
     (π.cellGraph c₀).vertexSet_finite.subset (π.borderPlus_subset_cellGraph hc₀ hbd₀ hn₁_tc)
-  have hbp₂_fin : (π.borderPlus n₂).Finite :=
-    (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub
+  have hbp₂_fin : (π.borderPlus n₂).Finite := (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub
   have hbp₃_fin : (π.borderPlus n₃).Finite :=
     (π.cellGraph c₁).vertexSet_finite.subset (π.borderPlus_subset_cellGraph hc₁ hbd₁ hn₃_tc₁)
   have hinter_fin : (A₁.vertexSet ∩ A₂.vertexSet).Finite :=
@@ -1904,13 +1901,11 @@ theorem claim_9_6
     intro π''
     refine exists_congr fun ψ => forall₂_congr fun Θ' hΘ' => ?_
     rw [hwarpAt_eq (ψ '' Θ') (image_cuff_mem_cuffs ψ hΘ')]
-  have hπ'_true : π'.IsTrue 𝒯 :=
-    ⟨hπ'_central,
+  have hπ'_true : π'.IsTrue 𝒯 := ⟨hπ'_central,
       fun π'' hcent hsimp => htrue.2.1 π'' hcent ((hsimpler_iff π'').mp hsimp),
       fun π'' hcent htr hres =>
         htrue.2.2 π'' hcent ((htruer_iff π'').mp htr) ((hres_iff π'').mp hres)⟩
-  have hπ'_red : π'.IsRedundant 𝒯 θ (2 * p + 3) :=
-    ⟨hred.1, fun Z hZ hZ_le π'' hcent hsimp =>
+  have hπ'_red : π'.IsRedundant 𝒯 θ (2 * p + 3) := ⟨hred.1, fun Z hZ hZ_le π'' hcent hsimp =>
       hred.2 Z hZ hZ_le π'' hcent ((hsimpler_iff π'').mp hsimp)⟩
   have hπ'_warp : π'.warp ≤ p := hwarp'_eq ▸ hwarp
   have h94 := theorem_9_4_proof h𝒯 π' hπ'_true hπ'_red hπ'_warp hθ hΘ hn₁_Θ
@@ -2028,12 +2023,12 @@ theorem theorem_9_7_proof
   have hk_pos : 0 < k := by omega
   have hn'_range : n' ∈ range E.node := E.range_node ▸ hn'_Θ
   rcases hn'_range with ⟨idx, hidx_eq⟩
-  let idx' : Fin k := ⟨(idx.1 + 1) % k, Nat.mod_lt _ hk_pos⟩
+  let idx' : Fin k := ⟨(idx.val + 1) % k, Nat.mod_lt _ hk_pos⟩
   have hidx_ne : idx ≠ idx' := by
     intro hEq
-    have hval : idx.1 = (idx.1 + 1) % k := congrArg Fin.val hEq
-    have hi_lt : idx.1 < k := idx.2
-    by_cases hlast : idx.1 + 1 = k
+    have hval : idx.val = (idx.val + 1) % k := congrArg Fin.val hEq
+    have hi_lt : idx.val < k := idx.isLt
+    by_cases hlast : idx.val + 1 = k
     · rw [hlast, Nat.mod_self] at hval; omega
     · rw [Nat.mod_eq_of_lt (by omega)] at hval; omega
   let c₀ := E.cell idx

@@ -51,12 +51,12 @@ private theorem amp_cell_profile_eq {m M B R a t w Q : ℝ} (X : Setting 1) (hm 
   have hR0 : 0 ≤ R := by rw [hR]; positivity
   have hRa : 0 ≤ R * a := mul_nonneg hR0 ha0.le
   have he (x : I) (y : J) : f (x, y) = X.passTime ω x y := by
-    have hx : Pt.lon x.val = t := x.2.1
-    have hy : Pt.lon y.val = t + a := y.2.1
+    have hx : Pt.lon x.val = t := x.property.1
+    have hy : Pt.lon y.val = t + a := y.property.1
     rw [hfslab x (by rw [amp_slab_set]; exact ⟨by linarith, by linarith⟩)
       y (by rw [amp_slab_set]; exact ⟨by linarith, by linarith⟩)]
     exact amp_slabTime_eq X hm hρ hB hR ha ω hx hy
-      (amp_cell_dist_short ha0 hw hwa hB hwQ x.2 y.2 hshort).1
+      (amp_cell_dist_short ha0 hw hwa hB hwQ x.property y.property hshort).1
   have hb : ∀ (x : I) (y : J),
       |f (x, y) - dist x.val y.val| ≤ (M + 1) * ((B + 2) * a) := by
     intro x y
@@ -65,7 +65,7 @@ private theorem amp_cell_profile_eq {m M B R a t w Q : ℝ} (X : Setting 1) (hm 
       X.passTime ω x y ≤ M * dist x.val y.val at ht
     have h1 : 0 ≤ X.passTime ω x y := (mul_nonneg hm.le dist_nonneg).trans ht.1
     rw [he, abs_sub_le_iff]
-    have hd := (amp_cell_dist_short ha0 hw hwa hB hwQ x.2 y.2 hshort).1
+    have hd := (amp_cell_dist_short ha0 hw hwa hB hwQ x.property y.property hshort).1
     rw [dist_comm] at hd
     have h2 := mul_le_mul_of_nonneg_left hd hM.le
     have h3 : 0 ≤ (B + 2) * a := by positivity
@@ -112,7 +112,7 @@ theorem amp_exists_step_errors {m M R a w Q C η : ℝ} (X : Setting 1) (hm : 0 
     ∃ (color : Fin n → Fin b) (Z : Fin n → ℤ → ℤ → X.Ω → ℝ),
       (∀ i j k, Measurable (Z i j k)) ∧
       (∀ (j k : Fin n → ℤ) (r : Fin b),
-        iIndepFun (fun i : {i // color i = r} => Z i.1 (j i.1) (k i.1)) X.P) ∧
+        iIndepFun (fun i : {i // color i = r} => Z i.val (j i.val) (k i.val)) X.P) ∧
       (∀ i j k, ∫⁻ ω, ENNReal.ofReal (Real.exp ((b : ℝ) * (η * Z i j k ω / Q))) ∂X.P ≤ 2) ∧
       ∀ᵐ ω ∂X.P, (∀ (i : Fin n) (j k : ℤ) (x y : Pt 1),
           x ∈ vseg ((i : ℝ) * a) (j * w) w → y ∈ vseg ((i : ℝ) * a + a) (k * w) w →
@@ -148,7 +148,7 @@ theorem amp_exists_step_errors {m M R a w Q C η : ℝ} (X : Setting 1) (hm : 0 
       amp_cell_profile_eq X hm hρ hB hR ha hw.le hwa hwQ ω (hVc i ω) (hω i) j k hs
   refine ⟨color, Z, fun i j k => (hFm i j k).comp (hVm i), ?_, ?_, ?_⟩
   · intro j k r
-    exact (hVi r).comp (fun i => F i.1 (j i.1) (k i.1)) (fun i => hFm i.1 _ _)
+    exact (hVi r).comp (fun i => F i.val (j i.val) (k i.val)) (fun i => hFm i.val _ _)
   · intro i j k
     by_cases hs : |((k - j : ℤ) : ℝ)| * w ≤ B * a
     · refine (lintegral_congr_ae (hVae.mono fun ω hω => ?_)).trans_le
