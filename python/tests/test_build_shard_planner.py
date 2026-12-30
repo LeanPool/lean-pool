@@ -914,3 +914,29 @@ def test_projects_that_share_much_work_are_planned_together(
     built = _shard_modules(giant_pool)[holder["shard"]]
     assert {f"LeanPool.Giant.Cert{index:02d}" for index in range(3)} <= set(built)
     assert max(plan["shard_seconds"]) <= PLANNER["SHARD_SECONDS"]
+
+
+def test_a_project_without_file_times_is_divided_by_equal_shares(
+    giant_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """One large file of data must not pass for most of the project's work."""
+    monkeypatch.delenv("BUILD_TIMES")
+    monkeypatch.setitem(
+        PLANNER["PoolCosts"].__init__.__globals__,
+        "load_measured_costs",
+        lambda: {"Giant": 20 * HOUR},
+    )
+    base = giant_pool / "LeanPool/Giant/Base.lean"
+    base.write_text("import Mathlib.Order.Basic\n" * 5000)
+    plan = _plan(monkeypatch, capsys, root=giant_pool, COLD="true")
+    parts = [entry["parts"] for entry in plan["matrix"]["include"] if entry["parts"]]
+    # The base has an equal share too, so its other importer joins the project.
+    assert sorted(parts) == [f"Giant, Reader (part {part} of 2)" for part in (1, 2)]
+    first, second = (
+        sum(name.startswith("LeanPool.Giant.") for name in modules)
+        for modules in _shard_modules(giant_pool).values()
+        if any(name.startswith("LeanPool.Giant.") for name in modules)
+    )
+    assert first == second == 21

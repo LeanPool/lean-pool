@@ -45,13 +45,13 @@ that long.
 Shards are balanced by predicted build cost using greedy
 longest-processing-time assignment, deterministically (ties break on
 name). A module's cost is the time that CI recorded when it last compiled it
-(`lean_pool.build_times`). A module without one is estimated from its source
-size and its project's seconds per byte. Those come from the project's recorded
-modules, else from `build-costs.json` (written by `measure-build-costs.py`),
-else from the whole pool. Costs only balance the shards: with wrong ones a job
-takes longer, and the assembling job still compiles whatever is missing. File
-count is a poor proxy: a certificate project can hold a few files that each take
-15 minutes of kernel checking.
+(`lean_pool.build_times`). A module without one gets an equal share of what its
+project costs. That comes from the project's recorded modules, else from
+`build-costs.json` (written by `measure-build-costs.py`), else from the
+project's source size and the pool's seconds per byte. Costs only balance the
+shards: with wrong ones a job takes longer, and the assembling job still
+compiles whatever is missing. File count is a poor proxy: a certificate project
+can hold a few files that each take 15 minutes of kernel checking.
 
 Environment:
     CHANGED_FILES_PATH
@@ -410,28 +410,28 @@ class PoolCosts:
         times = load_build_times(Path(recorded)) if recorded and combine else {}
         self.measured = load_measured_costs()
         self.sources: dict[Path, float] = {}
-        sizes = {
-            name: {path: path.stat().st_size for path in paths}
+        unit_bytes = {
+            name: sum(path.stat().st_size for path in paths)
             for name, paths in sources.items()
         }
-        unit_bytes = {name: sum(paths.values()) for name, paths in sizes.items()}
-        for name, paths in sizes.items():
-            known = [path for path in paths if module_name(path) in times]
-            known_bytes = sum(paths[path] for path in known)
+        for name, paths in sources.items():
+            known = [times[m] for m in map(module_name, paths) if m in times]
             # The recorded modules speak for the project once they are half of it.
-            if known_bytes and 2 * known_bytes >= unit_bytes[name]:
-                seconds = math.fsum(times[module_name(path)] for path in known)
-                self.measured[name] = seconds * unit_bytes[name] / known_bytes
+            if known and 2 * len(known) >= len(paths):
+                self.measured[name] = math.fsum(known) * len(paths) / len(known)
         costs = project_costs(unit_bytes, self.measured)
         # Without a measurement the costs above are source bytes, not seconds.
         known_units = [name for name in sources if name in self.measured]
         self.in_seconds = sum(unit_bytes[name] for name in known_units) > 0 and all(
             costs[name] == self.measured[name] for name in known_units
         )
-        for name, paths in sizes.items():
-            rate = costs[name] / unit_bytes[name] if unit_bytes[name] else 0.0
-            for path, size in paths.items():
-                self.sources[path] = times.get(module_name(path), size * rate)
+        for name, paths in sources.items():
+            for path in paths:
+                # Every file its equal share. By size, a few large files of data
+                # hide the proofs that take the time: SandierSerfaty would leave
+                # 295 minutes to the assembling job, instead of none.
+                share = costs[name] / len(paths)
+                self.sources[path] = times.get(module_name(path), share)
 
     def of(self, paths: Iterable[Path]) -> float:
         """The summed build seconds of these sources."""

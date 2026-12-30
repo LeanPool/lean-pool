@@ -193,8 +193,11 @@ runners of the same run.
 
 Times only balance the shards. If they are missing or wrong, a shard takes longer
 than planned, stops at 310 minutes, and `finalize` compiles the rest. A module
-without a time is estimated from its project's other modules, else from
-`scripts/ci/build-costs.json`. That table is now only the fallback.
+without a time gets an equal share of its project's cost, which comes from the
+project's other modules, else from `scripts/ci/build-costs.json`, now only a
+fallback, else from the project's size. Equal shares divide projects better than
+shares by file size do: with the project's total known but no file's, SandierSerfaty
+takes 167 minutes divided equally, against 325 by size and 165 with real times.
 
 ### Cold runs in the merge queue
 
