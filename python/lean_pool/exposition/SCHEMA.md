@@ -40,8 +40,8 @@ exposition/
   p/<Project>/index.html  # per-project graph page (one per project)
   assets/…                # shared JS/CSS (copied verbatim from static/)
   data/index.json
-  data/decls.json
-  data/projects/<Project>.json
+  data/decls-<part>.json.gz   # parts 0 to 7
+  data/projects/<Project>.json.gz
 ```
 
 `<Project>` is the second component of the module name
@@ -55,7 +55,13 @@ doc-gen4 root `../../..`. doc-gen4 page for a non-private declaration
 `Foo.bar` in module `LeanPool.A.B`: `<docs-root>/LeanPool/A/B.html#Foo.bar`.
 GitHub source: `https://github.com/LeanPool/lean-pool/blob/main/<LeanPool/A/B.lean>#L<line>-L<endLine>`.
 
-## `data/projects/<Project>.json` (shard)
+## `data/projects/<Project>.json.gz` (shard)
+
+The shards are gzip-compressed JSON, because GitHub Pages limits the size of the
+site and they are its largest data. Pages serves them as `application/gzip` without a
+`Content-Encoding`, so a reader decompresses them itself (`DecompressionStream` in the
+browser). Equal shards are equal files: the gzip header records neither a time nor a
+file name.
 
 ```json
 {"schema": 1,
@@ -145,16 +151,20 @@ All command positions are **UTF-8 byte offsets** into the module source
 ```json
 {"t": "d", "s": 100, "e": 420, "d": [12, 13],       // declaration command: shard ids it defines
  "ed": [[380, 420, ":= sorry"]],                     // surgery edits (theorem proof → sorry,
- "un": ["LMF.termℍ"]}                                //   by-blocks in def values → sorry)
+ "un": ["LMF.termℍ"],                                //   by-blocks in def values → sorry)
+ "sd": [4, 7]}                                       // ids its source text mentions
 {"t": "c", "s": 0, "e": 14, "k": "ns",              // context command; k ∈ ns|end|open|var|
  "ns": "Foo", "q": "Bar.Foo"}                        //   sec|opt|univ|nota
 {"t": "c", "k": "var", "b": [[s, e, ["Γ", "h"]], …]} // variable: per-binder ranges + idents
 {"t": "c", "k": "nota", "kn": ["…"], "nd": [4]}      // notation: kinds defined, expansion deps
 ```
 
-Non-exposed declarations have no entry. `tdeps` (statement-only deps ⊆
-`deps`) remains per proof-kind declaration; `"alias": true` marks alias
-commands whose bodies stay verbatim (closure follows `deps`).
+Non-exposed declarations have no entry. `sd` holds references that the elaborated
+`deps` can miss, such as simp lists. The builder follows it only from a declaration
+whose body it emits, so a command that defines nothing but theorems and lemmas has
+none, unless one is an alias. `tdeps` (statement-only deps ⊆ `deps`) remains per
+proof-kind declaration; `"alias": true` marks alias commands whose bodies stay
+verbatim (closure follows `deps`).
 
 The builder (`static/assets/minimal.js`, shared verbatim with the node
 validation harness) is a port of LML's `assembleTarget`: dependency cone +
@@ -180,12 +190,16 @@ is the sum. The last four fields are schema 1.1 additions (null / 0 for
 pseudo-projects); the landing table shows branch and license columns and an
 authors line under the title. `loc` (schema 1.2) is the project's line count.
 
-## `data/decls.json` (all-declarations viewer index)
+## `data/decls-<part>.json.gz` (all-declarations viewer index)
 
-Compact arrays to keep the file small (~55K rows):
+Eight gzip files (`DECLARATION_PARTS` in `generate.py`, `PART_COUNT` in `viewer.js`),
+because Chrome and Node allow no string over 2^29 − 24 characters, which one file would
+reach at about 6.6 million declarations. Each is a complete index of its share of the rows, in order. Their `commit`
+must agree: rows refer to `projects`, `kinds` and declarations by number, and another
+deployment numbers them differently. The rows are compact arrays:
 
 ```json
-{"schema": 1,
+{"schema": 1, "commit": "abc123",
  "kinds": ["lemma", "theorem", …],
  "projects": ["ABCExceptions", …],       // slugs, same order as index.json
  "decls": [["Foo.aux", 0, 0, 12, 1, 3, 7, 5, 41], …]}

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import shutil
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
@@ -142,6 +144,25 @@ def test_addresses_are_shortened_to_the_same_place(address: str, expected: str) 
     short = shorten(f'href="{address}"').removeprefix("href=").strip('"')
     assert short == expected
     assert urljoin(SITE + PAGE, short) == urljoin(SITE + PAGE, address)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs Node's URL parser")
+@pytest.mark.parametrize(
+    ("address", "expected"), [("./foo//../bar", "foo/bar"), ("./a//b", "a//b")]
+)
+def test_empty_path_segments_count_as_in_a_browser(address: str, expected: str) -> None:
+    """`..` removes an empty segment. `urljoin` ignores those, so Node resolves here."""
+    short = shorten(f'href="{address}"').removeprefix("href=").strip('"')
+    assert short == expected
+    script = "const [page, ...links] = process.argv.slice(1);"
+    script += "for (const link of links) console.log(new URL(link, page).href);"
+    result = subprocess.run(
+        ["node", "-e", script, SITE + PAGE, address, short],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert result.stdout.splitlines() == [f"{SITE}LeanPool/Demo/Section/{expected}"] * 2
 
 
 @pytest.mark.parametrize(

@@ -334,8 +334,10 @@ ones has the same inputs there, and passed. The argument has three conditions:
   project, so such a group builds or replays the pool as before. So does a cold
   group, because main takes over its build.
 
-Of the 186 merges between December 19 and 29 that changed only pool content, 150
-would have qualified. The others need imports that cost over 2400 CPU seconds.
+Between December 19 and 29, 235 merges changed only pool content. Of these, 50
+touched projects that have since been removed, so their cost is unknown. Of the
+other 185, 150 would have qualified, and the rest need imports that cost over 2400
+CPU seconds.
 
 Merges now arrive faster than main can check them, and a new push replaces main's
 waiting run. A run of main therefore picks up the compiled projects and the results
@@ -391,14 +393,28 @@ to 502 seconds, and a squashfs image was not finished after 100 minutes.
 saved no image. The last archive is kept until `exposition-verify.yml` reads images
 too. The archives and the fallback, there and in `proof-profile.yml`, can then go.
 
+The Lean dependencies stay in an archive. A read-only squashfs image of the same
+files restored in 13 to 76 seconds instead of 73 to 91, depending on how far the
+runner is from the artifact storage. But the first build then reads Mathlib from the
+compressed image. Counting that build, the image took 91 to 123 seconds and the
+archive 112 to 159, about 30 seconds less on average, which does not pay for a second
+format.
+
 ### Packing and checkout
 
 Packing the projects of a pull request walked the whole build output, for 80 to
 96 seconds. It now visits only those projects.
 
-Fetching less Git history does not help. On the same day a full fetch took 40 to
-54 seconds, a fetch of one commit 43 to 70, and a fetch without old file contents
-90 once the files were written.
+`actions/checkout` fetches every branch when it is asked for all history, and the
+repository has over 1,100. The jobs that need history ask for a depth that no
+history reaches, `2147483647`, which Git reads as "all". They get the complete
+history of the commit under test and no other branch. On December 29, 2026, on an
+Azure machine, that took 33 to 38 seconds instead of 64 to 67. Older commits that a
+step compares with are in that history, or the step fetches them by their ID.
+
+Fetching less history than that does not help: one commit took 37 to 39 seconds,
+because GitHub then has to pack its files anew. A fetch without old file contents
+took one second, and writing the files then 63 to 69 instead of 15.
 
 Documentation retains its separate, integrity-checked SQLite checkpoints. They
 still depend on available cache capacity; this change reduces duplicate data
@@ -457,7 +473,9 @@ under `.lake/exposition-cache/v1/<project>/<fingerprint>/`. Each key covers:
 
 - All Lean sources under the project, including its entry module.
 - Local transitive imports from the entry module's Lake `.setup.json` inventory.
-- The toolchain, dependency manifest, Lake configuration, extractor, and driver.
+- The toolchain, dependency manifest, Lake configuration, and extractor.
+- The driver's version, `DRIVER_DIGEST` in `extract.py`. Editing the driver keeps the
+  saved outputs, unless the edit also changes this value.
 
 Run after `lake build LeanPool` so compiler inventories reflect the current
 source tree. A missing or malformed inventory conservatively hashes the entire
@@ -476,7 +494,30 @@ CI uploads `exposition-extraction-diagnostics`, containing per-project wall time
 cache-hit flags, and extraction logs. Local timings are in
 `.lake/exposition-timings.json`; failed process logs are retained next to the
 project's cache generations. This makes cold-run hotspots measurable without
-changing extraction semantics or skipping projects.
+changing extraction semantics.
+
+By default every project must be extracted, with no time limit; the
+verification workflow runs this way. `--project-seconds` (or
+`EXTRACT_PROJECT_SECONDS`) sets a positive, finite limit for one Lean process.
+`--max-omitted` (or `EXTRACT_MAX_OMITTED`) lets daily publication omit a limited
+number of projects that time out or return unusable output after a successful
+Lean exit. Their records are excluded from both assembled streams, including
+records produced by a successful transitive importer. Each omission appears
+in the run warnings and in the `failed` timings, and is retried on the next run.
+A nonzero Lean exit fails the run because the status alone cannot distinguish
+a project error from an extractor I/O error. Strict verification requires every
+project to succeed.
+
+The daily publisher sets a two-hour project limit and uses two workers. On a
+warm run, three stalled projects can occupy two two-hour groups; a cold run
+also has to extract the rest of the pool. On December 28, setup took 21 minutes
+and cancelled extraction was followed by a one-minute cache save. The successful
+December 22 job used roughly 17 minutes after extraction for cache saving, site
+generation, and uploads. The 330-minute job ends extraction by minute 285 from
+the start of its steps, with setup counted against that budget. If this deadline
+expires, the job saves completed generations for the next run and leaves the
+deployed site online. [December 28 job](https://github.com/LeanPool/lean-pool/actions/runs/52208052149/job/161445766033)
+[December 22 job](https://github.com/LeanPool/lean-pool/actions/runs/50952122729/job/157294482118)
 
 The local SumDifferenceExponent smoke test produced identical SHA-256 hashes
 for both output files on cold extraction, cache reuse, and forced refresh.

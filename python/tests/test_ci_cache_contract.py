@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import runpy
 import shlex
 import subprocess
 from pathlib import Path
@@ -18,6 +19,8 @@ from lean_pool.workflow_disk import COMPRESSION_SCRIPT
 WORKFLOWS = Path(__file__).resolve().parents[2] / ".github/workflows"
 ACTIONS = WORKFLOWS.parent / "actions"
 RESTORE_POOL = "./.github/actions/restore-pool-build"
+# The largest depth Git knows, which it reads as no limit.
+ALL_HISTORY = 2147483647
 
 
 DEPENDENCY_PIN = (
@@ -395,23 +398,36 @@ def test_gate_passes_only_when_the_planned_jobs_do(mode: str, jobs: list[str]) -
             assert not passes(**{name: result}), (name, result)
 
 
-def test_main_rebuilds_passes_whenever_a_checker_input_changes() -> None:
-    """A merge that changes only a checker input must still run CI on main.
+def test_main_runs_whenever_something_its_lean_jobs_read_changes() -> None:
+    """A merge that changes a checker, an action or a module must run CI on main.
 
-    Otherwise main's saved passes go stale and the next small PR validates the
-    whole pool in one job.
+    Otherwise main's saved passes go stale, and a fault in a step that only main
+    takes, such as saving the pool build, stays hidden.
     """
     workflow = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())
     patterns = workflow.get("on", workflow.get(True))["push"]["paths"]
 
     def covered(name: str) -> bool:
+        folder = name.rpartition("/")[0]
         return any(
             name == pattern
             or (pattern.endswith("/**") and name.startswith(pattern[:-2]))
+            or (pattern == f"{folder}/*.py" and name.endswith(".py"))
             for pattern in patterns
         )
 
-    assert [name for name in GLOBAL_INPUTS if not covered(name)] == []
+    root = WORKFLOWS.parents[1]
+    planner = runpy.run_path(str(root / "scripts/ci/plan-build-shards.py"))
+    modules = [
+        name
+        for name in planner["lean_job_python"]()
+        if name.startswith("python/lean_pool/") and (root / name).is_file()
+    ]
+    actions = [str(path.relative_to(root)) for path in ACTIONS.rglob("*.*")]
+    assert "python/lean_pool/slim_setup.py" in modules
+    assert ".github/actions/restore-pool-build/fetch.py" in actions
+    inputs = [*GLOBAL_INPUTS, *modules, *actions]
+    assert [name for name in inputs if not covered(name)] == []
 
 
 def test_shards_validate_their_projects_and_assembly_decides() -> None:
@@ -721,6 +737,87 @@ def test_assembly_restores_projects_once_and_main_owns_full_cache():
                     assert "github.ref == 'refs/heads/main'" in step["if"]
 
 
+@pytest.mark.parametrize(
+    ("workflow", "checkouts"),
+    [
+        ("content-pr-guard.yml", 1),
+        ("docs.yml", 1),
+        ("exposition-verify.yml", 1),
+        ("lean_action_ci.yml", 6),
+        ("python_ci.yml", 1),
+    ],
+)
+def test_checks_fetch_the_history_of_their_own_commit_only(
+    workflow: str, checkouts: int
+) -> None:
+    """Depth 0 fetches over a thousand branches, which takes twice as long."""
+    jobs = yaml.safe_load((WORKFLOWS / workflow).read_text())["jobs"]
+    depths = [
+        step["with"]["fetch-depth"]
+        for job in jobs.values()
+        for step in job.get("steps", [])
+        if "fetch-depth" in step.get("with", {})
+    ]
+    assert depths == [ALL_HISTORY] * checkouts
+
+
+def test_that_history_is_complete_and_leads_back_to_main(tmp_path: Path) -> None:
+    """The depth cuts nothing off, and a queue group still finds where main is."""
+    origin, clone = tmp_path / "origin", tmp_path / "clone"
+
+    def git(root: Path, *arguments: str) -> str:
+        identity = ("-c", "user.name=T", "-c", "user.email=t@example.com")
+        command = ["git", *identity, *arguments]
+        return subprocess.check_output(command, cwd=root, text=True).strip()
+
+    def commit(name: str) -> str:
+        git(origin, "commit", "--quiet", "--allow-empty", "-m", name)
+        return git(origin, "rev-parse", "HEAD")
+
+    for root in (origin, clone):
+        root.mkdir()
+        git(root, "init", "--quiet", "--initial-branch=main")
+    git(origin, "config", "uploadpack.allowAnySHA1InWant", "true")
+    first, main = commit("first"), commit("second")
+    git(origin, "checkout", "--quiet", "-b", "unrelated")
+    unrelated = commit("unrelated")
+    git(origin, "checkout", "--quiet", "-b", "queue", "main")
+    ahead, group = commit("group ahead"), commit("group")
+    git(origin, "checkout", "--quiet", "main")
+    git(clone, "remote", "add", "origin", f"file://{origin}")
+    git(
+        clone,
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        f"--depth={ALL_HISTORY}",
+        "origin",
+        group,
+    )
+    git(clone, "checkout", "--quiet", "--detach", group)
+    assert git(clone, "rev-parse", "--is-shallow-repository") == "false"
+    known = git(clone, "rev-list", "--all", "HEAD").splitlines()
+    assert known == [group, ahead, main, first]
+    assert unrelated not in known
+
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    checkers = {step.get("id"): step for step in jobs["plan"]["steps"]}["checkers"]
+    script = checkers["run"].split('echo "revision=$revision" >> "$GITHUB_OUTPUT"')[1]
+    output = tmp_path / "output"
+    subprocess.run(
+        ["bash", "-euo", "pipefail", "-c", script],
+        cwd=clone,
+        env={
+            "PATH": os.environ["PATH"],
+            "BASE_SHA": ahead,
+            "GITHUB_EVENT_NAME": "merge_group",
+            "GITHUB_OUTPUT": str(output),
+        },
+        check=True,
+    )
+    assert output.read_text() == f"receipts_base={main}\n"
+
+
 def test_queue_groups_hand_their_projects_from_pull_request_to_main() -> None:
     """A queue run reuses its PRs' files and results, and main those of the queue."""
     jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
@@ -862,6 +959,8 @@ def scope_repository(tmp_path: Path) -> tuple[Path, str]:
         ("docs.yml", "LeanPool/projects/example.yaml", False),
         ("docs.yml", "README.md", False),
         ("docs.yml", "docbuild/lakefile.toml", True),
+        ("docs.yml", "python/lean_pool/documentation_search.py", True),
+        ("docs.yml", "python/lean_pool/documents.py", False),
         ("docs.yml", "docbuild/名前.lean", True),
         ("docs.yml", "docbuild/line\nbreak.lean", True),
         ("docs.yml", "lean-toolchain", True),

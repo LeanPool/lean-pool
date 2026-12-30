@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import io
 import json
 import os
@@ -15,7 +16,12 @@ import pytest
 import yaml
 from click.testing import CliRunner
 
-from lean_pool.exposition import minimal_compile, minimal_files, minimal_results
+from lean_pool.exposition import (
+    generate,
+    minimal_compile,
+    minimal_files,
+    minimal_results,
+)
 from lean_pool.exposition import minimal_shards as shards
 from lean_pool.exposition.minimal_compile import compile_file, describe, judge
 from lean_pool.exposition.minimal_files import AssemblyFailure, Target
@@ -91,9 +97,7 @@ def _add_project(
             {"name": name, "kind": "theorem", "module": 0, "deps": []} for name in built
         ],
     }
-    path = root / f"site/data/projects/{project}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data))
+    generate._write_json(root / f"site/data/projects/{project}.json.gz", data)
     slug = project.lower()
     card = {"slug": slug, "entry_module": f"LeanPool.{project}"}
     card["main_declarations"] = names
@@ -200,7 +204,8 @@ def test_identical_files_are_not_compiled_again(workspace: Path) -> None:
     _compiled(workspace)
     # The merge queue tests another commit, and a new project moves every index.
     for path in (workspace / "site/data/projects").iterdir():
-        path.write_text(path.read_text().replace("a" * 40, "b" * 40))
+        data = json.loads(gzip.decompress(path.read_bytes()))
+        generate._write_json(path, data | {"commit": "b" * 40})
     _add_project(workspace, "Aardvark", ["Aardvark.new"])
     plan = _prepare()
     assert [file.name for file in plan.files if file.shard] == ["Aardvark.new"]
@@ -334,9 +339,49 @@ def test_a_batch_builds_what_single_runs_build(workspace: Path) -> None:
 
 
 @needs_node
+def test_a_file_too_large_to_compile_fails_without_a_shard(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """It counts as a failure at once, and no shard spends its memory on it."""
+    largest = max(Path(file.path).stat().st_size for file in _prepare().files[:2])
+    monkeypatch.setattr(minimal_files, "MAXIMUM_FILE_BYTES", largest)
+    assert "build" not in [file.stage for file in _prepare().files]
+    monkeypatch.setattr(minimal_files, "MAXIMUM_FILE_BYTES", largest - 1)
+    failed = [file for file in _prepare().files if file.stage == "build"]
+    assert failed
+    for file in failed:
+        assert not file.shard
+        assert file.message == "0 MB is too large to compile"
+        assert not Path(file.path).exists()
+    # Beta has one target, which is built alone.
+    monkeypatch.setattr(minimal_files, "MAXIMUM_FILE_BYTES", 1)
+    stages = [file.stage for file in _prepare().files]
+    assert stages == ["build", "build", "resolve", "build"]
+
+
+def test_the_project_with_the_most_data_is_assembled_first(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Repetitive data compresses to less than a shorter file of other data."""
+    contents = {"Short": os.urandom(5_000).hex(), "Long": "a" * 1_000_000}
+    for project, content in contents.items():
+        path = minimal_files.project_data(tmp_path, project)
+        generate._write_json(path, {"content": content})
+    started = []
+    monkeypatch.setattr(
+        minimal_files,
+        "_assemble_project",
+        lambda root, site, project, files: started.append(project) or {},
+    )
+    files = [(Target(project, "one"), tmp_path / project) for project in contents]
+    minimal_files.assemble(tmp_path, tmp_path, files, 1)
+    assert started == ["Long", "Short"]
+
+
+@needs_node
 def test_targets_without_site_data_are_named(workspace: Path) -> None:
     """A project without data is left out of the plan by name, as before."""
-    (workspace / "site/data/projects/Beta.json").unlink()
+    (workspace / "site/data/projects/Beta.json.gz").unlink()
     plan = _prepare()
     assert plan.projects_without_data == ["Beta"]
     _compile(plan)
