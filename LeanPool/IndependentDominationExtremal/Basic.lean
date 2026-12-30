@@ -39,6 +39,7 @@ noncomputable def tot (L : List V) (f : V → Nat) : Nat :=
 noncomputable def sz (L : List V) (P : V → Prop) : Nat :=
   tot L (fun x => gate (P x) 1)
 
+/-- No ordered pair of vertices in the set is adjacent. -/
 def independent (A : V → V → Prop) (S : V → Prop) : Prop :=
   ∀ x y, S x → S y → ¬ A x y
 

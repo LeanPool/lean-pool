@@ -20,25 +20,32 @@ of closed clique neighborhoods. No search over vertex subsets is used.
 namespace MaxInd
 namespace FortyFive
 
+/-- Row, column and omission labels of the three-by-three square. -/
 public abbrev K := Fin 3
+/-- Six distinct copies share each label on each side. -/
 public abbrev C := Fin 6
 
+/-- A point of the square or a labelled copy on one of the two sides. -/
 public inductive Vertex where
   | grid (i j : K)
   | side (b : Bool) (a : K) (k : C)
   deriving DecidableEq
 
+/-- Enumerate the eighteen vertices on side b, grouped by label. -/
 @[expose] public def sides (b : Bool) : List Vertex :=
   (List.finRange 3).flatMap (fun a => (List.finRange 6).map (.side b a))
 
+/-- List the nine points, then the vertices of the two cliques. -/
 @[expose] public def vertices : List Vertex :=
   ((List.finRange 3).flatMap (fun i => (List.finRange 3).map (.grid i)) ++
     sides false) ++ sides true
 
+/-- Select the nine points of the square. -/
 @[expose] public def isPoint : Vertex → Prop
   | .grid .. => True
   | .side .. => False
 
+/-- Join distinct vertices on each side and omit the specified row or column of points. -/
 @[expose] public def adj : Vertex → Vertex → Prop
   | .grid .., .grid .. => False
   | .grid i j, .side b a _ => (if b then j else i) ≠ a

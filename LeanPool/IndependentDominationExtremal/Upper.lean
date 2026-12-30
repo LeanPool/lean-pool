@@ -14,6 +14,7 @@ public import LeanPool.IndependentDominationExtremal.Count
 namespace MaxInd
 variable {V : Type}
 
+/-- Membership in the set of vertices of maximum degree on the enumeration L. -/
 def maxSet (L : List V) (A : V → V → Prop) (x : V) : Prop :=
   ∀ y, sz L (A y) ≤ sz L (A x)
 
