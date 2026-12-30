@@ -26,12 +26,11 @@ from pathlib import Path
 from lean_pool.documentation_search import MAXIMUM_PART_CHARACTERS
 from lean_pool.exposition.cones import compute_cone_metrics
 from lean_pool.exposition.layout import compute_layout
-from lean_pool.exposition.source_reader import read_source
+from lean_pool.exposition.source_reader import read_source, statement_slice
 from lean_pool.exposition.source_text import (
     ModuleSkeleton,
     SourceFile,
     module_skeleton,
-    statement_slice,
 )
 from lean_pool.registry import load_document
 
@@ -74,24 +73,39 @@ class SiteSummary:
 
 
 class SourceCache:
-    """Read and cache Lean source files by module name (one read per file)."""
+    """Read Lean source files by module name, holding one of them at a time.
+
+    The sources of the largest project take 3.7 GB. Its declarations come module by
+    module, and all that is needed of the other files is what they import.
+    """
 
     def __init__(self, repo_root: Path) -> None:
         """Remember the repository root that module paths resolve against."""
         self.repo_root = repo_root
-        self._files: dict[str, SourceFile | None] = {}
+        self._module: str | None = None
+        self._source: SourceFile | None = None
+        self._skeletons: dict[str, ModuleSkeleton | None] = {}
 
     def get(self, module: str) -> SourceFile | None:
         """Return the parsed source for ``module``, or ``None`` if missing."""
-        if module not in self._files:
+        if module != self._module:
+            self._source = None
             path = self.repo_root.joinpath(*module.split(".")).with_suffix(".lean")
             if path.is_file():
-                text = path.read_text(encoding="utf-8")
-                self._files[module] = read_source(text)
+                self._source = read_source(path.read_text(encoding="utf-8"))
             else:
                 logger.warning("source file missing for module %s: %s", module, path)
-                self._files[module] = None
-        return self._files[module]
+            self._module = module
+            if module not in self._skeletons:
+                source = self._source
+                self._skeletons[module] = module_skeleton(source) if source else None
+        return self._source
+
+    def skeleton(self, module: str) -> ModuleSkeleton | None:
+        """Return the imports of ``module``, or ``None`` if its source is missing."""
+        if module not in self._skeletons:
+            self.get(module)
+        return self._skeletons[module]
 
 
 def project_for_module(module: str) -> str:
@@ -254,10 +268,10 @@ def _remap_dependencies(records: list[dict], key: str = "deps") -> list[list[int
 
 def _refined_kind_and_statement(
     record: dict, source: SourceFile | None
-) -> tuple[str, str, tuple[int, int] | None]:
+) -> tuple[str, str]:
     """Refine the extractor kind and slice the statement from the source."""
     if source is None:
-        return record["k"], "", None
+        return record["k"], ""
     return statement_slice(source, record["r"], record["s"], record["k"])
 
 
@@ -411,14 +425,10 @@ def _closed_module_list(
     modules.
     """
     project_prefix = f"LeanPool.{slug}."
-    scanned: dict[str, ModuleSkeleton | None] = {}
 
     def imports_of(module: str) -> list[str]:
         """Same-project imports of one module, in source order."""
-        if module not in scanned:
-            source = source_cache.get(module)
-            scanned[module] = module_skeleton(source) if source else None
-        skeleton = scanned[module]
+        skeleton = source_cache.skeleton(module)
         if skeleton is None:
             return []
         return [
@@ -460,7 +470,9 @@ def _closed_module_list(
         visit(module, placed, order)
 
     modules = [module for module in order if module in included]
-    return modules, {index: scanned.get(module) for index, module in enumerate(modules)}
+    return modules, {
+        index: source_cache.skeleton(module) for index, module in enumerate(modules)
+    }
 
 
 def build_project_shard(
@@ -474,6 +486,11 @@ def build_project_shard(
     """Build one ``data/projects/<Project>.json.gz`` payload per SCHEMA.md."""
     command_tables = command_tables or CommandTables(None)
     ordered = _sorted_records(records)
+    # In the records' order, which goes through the sources one after the other.
+    statements = [
+        _refined_kind_and_statement(record, source_cache.get(record["m"]))
+        for record in ordered
+    ]
     declaration_modules = sorted({record["m"] for record in ordered})
     modules, skeletons = _closed_module_list(slug, declaration_modules, source_cache)
     module_indices = {module: index for index, module in enumerate(modules)}
@@ -482,8 +499,7 @@ def build_project_shard(
     layout = compute_layout(dependency_lists)
     nodes = []
     for index, record in enumerate(ordered):
-        source = source_cache.get(record["m"])
-        kind, statement, _ = _refined_kind_and_statement(record, source)
+        kind, statement = statements[index]
         nodes.append(
             _build_node(
                 record,

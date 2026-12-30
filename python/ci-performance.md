@@ -428,6 +428,18 @@ their output, measured on another machine:
   site of 92 projects from 353 to 215 seconds. It is separate from
   `source_text.py` because an edit to that file extracts every project again.
 
+The site generator builds three projects at a time, the largest ones first.
+ErdosNesetril holds a third of the pool's dependencies, so its own time and memory
+set the limit. Measured on it alone, with the same output:
+
+- Reading a statement went on through the proof after the statement had ended.
+  Stopping there, and skipping to the next token that matters, took this step from
+  202 to 5 seconds.
+- Counting what each declaration depends on hands on only the cones that are not
+  empty: from 118 to 32 seconds.
+- One source file is in memory at a time instead of all of them, which lowered the
+  peak from 9.6 to 6.1 GB. Three projects have to fit into a runner's 16 GB.
+
 A sample of 240 files took 5 seconds of processor time per file to compile, so
 the ten shards of a run that reuses nothing compile for about ten minutes each.
 

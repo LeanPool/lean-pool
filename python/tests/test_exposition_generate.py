@@ -509,7 +509,7 @@ def test_command_line_reports_totals_and_peak_memory(
     assert result.exit_code == 0, result.output
     totals, peak = result.output.splitlines()[-2:]
     assert totals.startswith("Wrote 2 projects (")
-    assert peak == "Peak memory: 2.4 GiB"
+    assert peak == "Peak memory of the largest process: 2.4 GiB"
 
 
 def test_dump_is_indexed_by_project_without_keeping_records(tmp_path: Path) -> None:
@@ -555,10 +555,13 @@ def test_command_tables_are_parsed_on_demand(tmp_path: Path) -> None:
 def test_peak_memory_reads_each_platform_unit(
     monkeypatch: pytest.MonkeyPatch, platform: str, reported: int
 ) -> None:
-    """Linux reports the peak in KiB and macOS in bytes."""
-    usage = SimpleNamespace(ru_maxrss=reported)
+    """Linux reports the peak in KiB and macOS in bytes; the larger process counts."""
+    peaks = {"self": SimpleNamespace(ru_maxrss=1)}
+    peaks["children"] = SimpleNamespace(ru_maxrss=reported)
     # A stand-in for the module, which is absent where these tests may also run.
-    module = SimpleNamespace(RUSAGE_SELF=0, getrusage=lambda _: usage)
+    module = SimpleNamespace(
+        RUSAGE_SELF="self", RUSAGE_CHILDREN="children", getrusage=peaks.get
+    )
     monkeypatch.setattr(command_line.sys, "platform", platform)
     monkeypatch.setattr(command_line, "resource", module)
     assert command_line.peak_memory_gibibytes() == 3.0
