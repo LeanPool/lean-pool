@@ -502,7 +502,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lean-validation-receipts
-          path: .lake/validation-cache/v1/passes.json
+          path: |
+            .lake/validation-cache/v1/passes.json
+            .lake/validation-cache/v1/challenges/passes.json
           include-hidden-files: true
           if-no-files-found: error
           compression-level: 1
@@ -819,7 +821,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lean-validation-receipts
-          path: .lake/validation-cache/v1/passes.json
+          path: |
+            .lake/validation-cache/v1/passes.json
+            .lake/validation-cache/v1/challenges/passes.json
           include-hidden-files: true
           if-no-files-found: error
           compression-level: 1
@@ -1462,7 +1466,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lean-validation-receipts
-          path: .lake/validation-cache/v1/passes.json
+          path: |
+            .lake/validation-cache/v1/passes.json
+            .lake/validation-cache/v1/challenges/passes.json
           include-hidden-files: true
           if-no-files-found: error
           compression-level: 1
@@ -1721,7 +1727,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lean-validation-receipts
-          path: .lake/validation-cache/v1/passes.json
+          path: |
+            .lake/validation-cache/v1/passes.json
+            .lake/validation-cache/v1/challenges/passes.json
           include-hidden-files: true
           if-no-files-found: warn
           compression-level: 1

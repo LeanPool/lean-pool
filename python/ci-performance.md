@@ -202,6 +202,13 @@ no Lean source: main validated all 716 pairs, could not save the passes, and eac
 later run validated them again, for about 15 minutes more. They are now also stored
 beside the lint and quality receipts, which every run saves.
 
+Main cannot read a queue run's cache, and the artifact that carries the queue's
+receipts to it held only those of lint and quality. After #1767 changed the
+checkers, the queue run reused all 672 pairs, but main validated them again, for 24
+of its 44 minutes
+([run](https://github.com/LeanPool/lean-pool/actions/runs/52617046028)). The artifact
+now holds the pairs' receipts as well.
+
 ### Pull requests that change a few projects
 
 Most pull requests add or edit one project. Their job still restored the whole
