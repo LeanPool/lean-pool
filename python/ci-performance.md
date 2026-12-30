@@ -183,6 +183,13 @@ no Lean source: main validated all 716 pairs, could not save the passes, and eac
 later run validated them again, for about 15 minutes more. They are now also stored
 beside the lint and quality receipts, which every run saves.
 
+Main cannot read a queue run's cache, and the artifact that carries the queue's
+receipts to it held only those of lint and quality. After #1767 changed the
+checkers, the queue run reused all 672 pairs, but main validated them again, for 24
+of its 44 minutes
+([run](https://github.com/LeanPool/lean-pool/actions/runs/52617046028)). The artifact
+now holds the pairs' receipts as well.
+
 ### Pull requests that change a few projects
 
 Most pull requests add or edit one project. Their job still restored the whole
@@ -199,14 +206,42 @@ projects, and every new one.
 Each check still runs. The text and registry checks read the whole pool.
 `lint-style` runs as in the other modes. Lint, the audits and the challenge check
 run for the affected projects (`--units`), and receipts of the others are carried
-over unread. The merge queue still builds and checks the whole pool before
-anything reaches main.
+over unread.
 
 On December 29, 2026 the job took 5 minutes 54 seconds for RowlandPrimes, 6
 minutes 42 seconds for RegularTilings, and 6 minutes 25 seconds for
 C19LightDeflection with the five projects it imports
 ([run](https://github.com/LeanPool/lean-pool/actions/runs/52421060250)). About a
 minute of each was disk cleanup, which the job no longer needs.
+
+### Queue groups that change a few projects
+
+The merge queue went on checking the whole pool for each of these pull requests:
+45 to 50 minutes in the median of the days before December 29, 2026, and 24 on that
+day with the checks' results reused. That time grows with the pool, and it repeats
+known results. No module imports the whole pool, so a project's result depends on
+its own sources, those of its imports, the pins and the checkers.
+
+A queue group therefore uses the `projects` mode too (`checks_projects_alone`). Its
+diff starts at the group ahead of it, or at main. Every project outside the affected
+ones has the same inputs there, and passed. The argument has three conditions:
+
+- *All groups ahead pass first.* The queue's grouping strategy is `ALLGREEN`.
+- *Main is green.* `main_status` reads the newest verdict of main's own run, which
+  still builds and checks the whole pool after each merge. After a failure there,
+  every group checks the whole pool again until main has recovered.
+- *Only pool content changed.* Pins, checkers, scripts and the workflow affect every
+  project, so such a group builds or replays the pool as before. So does a cold
+  group, because main takes over its build.
+
+Of the 186 merges between December 19 and 29 that changed only pool content, 150
+would have qualified. The others need imports that cost over 2400 CPU seconds.
+
+Merges now arrive faster than main can check them, and a new push replaces main's
+waiting run. A run of main therefore picks up the compiled projects and the results
+of every queue group since main's last success (`queue_build --event push`), not only
+those of the newest. Without that, one merge right behind a checker change would
+make main check the whole pool again.
 
 ### Work beside the restore
 
@@ -253,8 +288,8 @@ A few things did not help. Eight smaller archives unpacked four at a time took 3
 to 502 seconds, and a squashfs image was not finished after 100 minutes.
 
 `restore-pool-build` falls back to an archive (`LeanPoolBuild-v1`) while main has
-saved no image. The first image that settles retires the archives; the fallback
-can then be removed there and in `proof-profile.yml`.
+saved no image. The last archive is kept until `exposition-verify.yml` reads images
+too. The archives and the fallback, there and in `proof-profile.yml`, can then go.
 
 ### Packing and checkout
 

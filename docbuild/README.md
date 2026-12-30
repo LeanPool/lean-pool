@@ -123,6 +123,19 @@ must contain the replaced text exactly once: after a doc-gen update that rewrite
 rendering stops until the module is adapted. The Documentation preflight checks the
 pinned doc-gen for this, so such an update already fails in its pull request.
 
+Last, the largest module pages are stored compressed, as many as it takes to bring the
+documentation to `TARGET_BYTES`, 7 GB
+([`documentation_compression.py`](../python/lean_pool/documentation_compression.py)).
+Pages are taken by size, then by path, so the choice depends on nothing else. On the
+site of December 29, 2026 these were 334 of 122,957 pages, all of 1.3 MB or more. The
+log gives both numbers for each run. As the pool grows, smaller pages follow. With all
+of them compressed, that site's documentation would take 1.15 GB.
+
+`Module.html` is then a small page that fetches `Module.html.gz` from beside it and
+writes it into the document. Address, fragment, `?jump=src`, search, instance lists and
+the position on Back work as on any other page. Without JavaScript, or if the download
+fails, the page keeps its title and links to the compressed file.
+
 ## Size limit
 
 GitHub Pages refuses a site whose tar file is over 10 GB, and its error does not say how
