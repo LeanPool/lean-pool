@@ -467,7 +467,7 @@ theorem Matrix.traceLinearMap_comp_tensorToKronecker {n : Type*} [DecidableEq n]
 by ext; simp [TensorProduct.toKronecker_apply, trace_kronecker]
 
 theorem traceLinearMap_comp_transposeStarAlgEquiv_symm
-  {n : Type*} [DecidableEq n] [Fintype n] :
+  {n : Type*} [Fintype n] :
   traceLinearMap n ℂ ℂ ∘ₗ (transposeStarAlgEquiv n).symm.toLinearMap
     = traceLinearMap n ℂ ℂ ∘ₗ (unop ℂ).toLinearMap :=
 by rfl
