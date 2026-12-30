@@ -9,6 +9,7 @@ import re
 import runpy
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -280,6 +281,29 @@ def small_pool(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     subprocess.run(["git", "init", "-q"], check=True)
     subprocess.run(["git", "add", "LeanPool"], check=True)
     return tmp_path / "pool"
+
+
+def test_plans_the_whole_pool_without_the_python_tooling(small_pool: Path) -> None:
+    """The Lake cache workflow runs the planner with the system's bare `python3`."""
+    environment = {
+        name: value for name, value in os.environ.items() if name != "PYTHONPATH"
+    }
+    result = subprocess.run(
+        # `-S` leaves out the installed packages, PyYAML among them.
+        [sys.executable, "-S", str(ROOT / "scripts/ci/plan-build-shards.py")],
+        env=environment | {"FORCE_FULL": "true", "DIFF_AVAILABLE": "false"},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    plan = json.loads(result.stdout)
+    assert plan["mode"] == "sharded"
+    built = [
+        name for job in plan["matrix"]["include"] for name in job["projects"].split()
+    ]
+    assert {"Base", "Consumer", "Heavy", "Library", "Other", "UsesHeavy"} <= set(built)
+    assert len(built) == len(set(built))
 
 
 @pytest.fixture

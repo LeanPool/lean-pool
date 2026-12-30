@@ -89,11 +89,14 @@ from collections.abc import Iterable
 from itertools import batched
 from pathlib import Path
 
+# These two need only the standard library, so any `python3` can plan with them.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "python"))
+from lean_pool.build_times import load as load_build_times
+from lean_pool.project_split import Item, build_items
+
 try:
     from yaml import YAMLError
 
-    from lean_pool.build_times import load as load_build_times
-    from lean_pool.project_split import Item, build_items
     from lean_pool.registry import combine
     from lean_pool.validation_cache import read_receipts, unvalidated_units
 except ImportError:  # The Lake cache workflow plans without the Python tooling.
@@ -410,7 +413,7 @@ class PoolCosts:
     def __init__(self, sources: PoolSources) -> None:
         """Take recorded times where there are any, and estimate the others."""
         recorded = os.environ.get("BUILD_TIMES")
-        times = load_build_times(Path(recorded)) if recorded and combine else {}
+        times = load_build_times(Path(recorded)) if recorded else {}
         self.measured = load_measured_costs()
         self.sources: dict[Path, float] = {}
         unit_bytes = {
