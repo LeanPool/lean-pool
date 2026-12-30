@@ -233,8 +233,10 @@ ones has the same inputs there, and passed. The argument has three conditions:
   project, so such a group builds or replays the pool as before. So does a cold
   group, because main takes over its build.
 
-Of the 186 merges between December 19 and 29 that changed only pool content, 150
-would have qualified. The others need imports that cost over 2400 CPU seconds.
+Between December 19 and 29, 235 merges changed only pool content. Of these, 50
+touched projects that have since been removed, so their cost is unknown. Of the
+other 185, 150 would have qualified, and the rest need imports that cost over 2400
+CPU seconds.
 
 Merges now arrive faster than main can check them, and a new push replaces main's
 waiting run. A run of main therefore picks up the compiled projects and the results
