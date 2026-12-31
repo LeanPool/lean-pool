@@ -3,7 +3,8 @@ title: Reciprocal lattice action and native coarse-graining
 summary: Provides the shared reciprocal two-field lattice action, its first variation and centered
   update, together with reusable background, bond-current, infinite-dynamics and coarse-graining
   interfaces. The coarse modules expose native vector-force, consistency, convergence, polarized
-  tangent and two-carrier identities without adding an external field or continuum law.
+  tangent and two-carrier identities without adding an external field or continuum law. Adds
+  native finite-cube restoring-energy selection estimates and explicit lower-power counterprofiles.
 branch: mathematical physics
 entry_module: LeanPool.C19Core
 authors:
@@ -20,7 +21,8 @@ status: verified
 provenance: AI
 provenance_evidence: G. D. Partin directed the mathematical development; AI assistants assisted with
   the Lean implementation and downstream port. The source revision and downstream adaptations are
-  recorded explicitly.
+  recorded explicitly. Additive RestoringEnergySelection source at
+  https://github.com/gpartin/C19Core/tree/c76565ae71bdac0f54e02fed66b2f9adaeb013f0
 main_declarations:
 - LeanDirac.substrate_action
 - LeanDirac.substrate_action_variation
@@ -30,6 +32,9 @@ main_declarations:
 - C19Core.CoarseGraining.full_vector_convergence
 - C19Core.CoarseGraining.polarized_native_step_derivative
 - C19Core.CoarseGraining.twoChi_vector_force
+- C19Core.SixthOrderNative.native_spring_sobolev
+- C19Core.SixthOrderNative.native_radial6_spring_bound
+- C19Core.SixthOrderNative.full_tent_obstruction
 main_results:
 - declaration: LeanDirac.substrate_action
   informal: Defines the reciprocal two-field lattice action used by downstream derivations.
@@ -57,6 +62,19 @@ main_results:
   informal: >-
     The two-chi carrier force reduces to native spectral rates for a unit-modulus carrier whose
     profile and pointwise square are both eigenfunctions of the native stencil.
+- declaration: C19Core.SixthOrderNative.native_spring_sobolev
+  informal: >-
+    Actual C19 weighted spring controls the sixth moment on finite cyclic cubes with one zero
+    plane in each coordinate.
+- declaration: C19Core.SixthOrderNative.native_radial6_spring_bound
+  informal: >-
+    For aligned scalar near-vacuum deficits with 0 ≤ u ≤ 1 on finite zero-plane cubes, the
+    actual sixth-power well total is bounded by (8192/361) times the cube spring energy cubed.
+- declaration: C19Core.SixthOrderNative.full_tent_obstruction
+  informal: >-
+    Explicit finite native tent profiles show vanishing spring energy while quadratic transverse
+    and quartic aligned radial totals grow at least as m^4. These are counterprofiles to a
+    finite-energy continuity criterion, not physical equilibrium solutions.
 tags:
 - lattice-field-theory
 - reciprocal-action

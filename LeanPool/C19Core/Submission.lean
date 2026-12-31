@@ -10,7 +10,10 @@ public import LeanPool.C19Core.Incident
 public import LeanPool.C19Core.C19Fourier
 public import LeanPool.C19Core.V37Substrate
 public import LeanPool.C19Core.Extensions.CoarseGraining
+public import LeanPool.C19Core.RestoringEnergySelection
 meta import LeanPoolLinters.Challenge
+
+open scoped BigOperators
 
 /-! # Main theorem statements -/
 
@@ -122,3 +125,43 @@ public theorem problem_twoChi_vector_force :
           (-(C19Core.CoarseGraining.twoChiReferenceRate (Complex.normSq a)
             (Complex.normSq b + Complex.normSq c) L : ℝ) • c) :=
   C19Core.CoarseGraining.twoChi_vector_force
+
+public theorem problem_native_spring_sobolev :
+    ∀ (N : ℕ) (u : C19Core.SixthOrderSobolev.Cube N → ℝ),
+      (∀ y z, u (0,y,z) = 0) → (∀ x z, u (x,0,z) = 0) →
+      (∀ x y, u (x,y,0) = 0) →
+      C19Core.SixthOrderSobolev.mass6 u ≤ 512 * (C19Core.SixthOrderNative.cubeNativeSpring N u)^3 :=
+  C19Core.SixthOrderNative.native_spring_sobolev
+
+public theorem problem_native_radial6_spring_bound :
+    ∀ (N : ℕ) (u : C19Core.SixthOrderSobolev.Cube N → ℝ),
+      (∀ y z, u (0,y,z) = 0) → (∀ x z, u (x,0,z) = 0) →
+      (∀ x y, u (x,y,0) = 0) → (∀ x, 0 ≤ u x ∧ u x ≤ 1) →
+      (∑ x : C19Core.SixthOrderSobolev.Cube N, LeanDirac.substrateRadialWell 19
+        (LeanDirac.density ((C19Core.SixthOrderNative.alignedState u).chi x))) ≤
+        (8192/361 : ℝ) * (C19Core.SixthOrderNative.cubeNativeSpring N u)^3 :=
+  C19Core.SixthOrderNative.native_radial6_spring_bound
+
+public theorem problem_full_tent_obstruction :
+    ∀ m : ℕ, 0 < m →
+      let R := C19Core.SixthOrderNative.scaleRadius m
+      let a := C19Core.SixthOrderNative.scaleAmplitude m
+      (∑ edge : LeanDirac.C19Edge (C19Core.SixthOrderNative.TentSite R),
+        LeanDirac.substrateChiSpringBond
+          (C19Core.SixthOrderNative.transverseState
+            (C19Core.SixthOrderNative.tentPerturbation R a))
+          (LeanDirac.c19Bond (C19Core.SixthOrderNative.tentGeometry R) edge)) ≤ 24/(m:ℝ)^2 ∧
+      (∑ edge : LeanDirac.C19Edge (C19Core.SixthOrderNative.TentSite R),
+        LeanDirac.substrateChiSpringBond
+          (C19Core.SixthOrderNative.alignedState
+            (C19Core.SixthOrderNative.tentPerturbation R a))
+          (LeanDirac.c19Bond (C19Core.SixthOrderNative.tentGeometry R) edge)) ≤ 24/(m:ℝ)^2 ∧
+      (2/125 : ℝ)*(m:ℝ)^4 ≤
+        (∑ x : C19Core.SixthOrderNative.TentSite R, C19Core.SixthOrderNative.wellFamily 2
+          (LeanDirac.density ((C19Core.SixthOrderNative.transverseState
+            (C19Core.SixthOrderNative.tentPerturbation R a)).chi x))) ∧
+      ((37:ℝ)^4/(4*19^4))*(8/125)*(m:ℝ)^4 ≤
+        (∑ x : C19Core.SixthOrderNative.TentSite R, C19Core.SixthOrderNative.wellFamily 4
+          (LeanDirac.density ((C19Core.SixthOrderNative.alignedState
+            (C19Core.SixthOrderNative.tentPerturbation R a)).chi x))) :=
+  C19Core.SixthOrderNative.full_tent_obstruction
