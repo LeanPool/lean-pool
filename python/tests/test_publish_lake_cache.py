@@ -62,12 +62,23 @@ class FakeContainer:
     page_size: int = 2
     # Requests carried out whose reply is lost: the client sees a 503.
     lost_replies: set[tuple[str, str]] = field(default_factory=set)
+    connections: int = 0
+    # Requests served on a connection before the server drops it unannounced.
+    requests_per_connection: int | None = None
 
 
 def make_handler(state: FakeContainer) -> type[BaseHTTPRequestHandler]:
     """Build a request handler that serves `state` under `/lake`."""
 
     class Handler(BaseHTTPRequestHandler):
+        # Keep connections open between requests, as Blob Storage does.
+        protocol_version = "HTTP/1.1"
+
+        def setup(self) -> None:
+            state.connections += 1
+            self.served = 0
+            super().setup()
+
         def log_message(self, *_: object) -> None:
             """Keep test output quiet."""
 
@@ -76,6 +87,9 @@ def make_handler(state: FakeContainer) -> type[BaseHTTPRequestHandler]:
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            self.served += 1
+            if self.served == state.requests_per_connection:
+                self.close_connection = True
 
         def blob_name(self) -> tuple[str, dict[str, str]]:
             url = urllib.parse.urlsplit(self.path)
@@ -203,6 +217,39 @@ def write_publication(directory: Path, *artifacts: str) -> Path:
 def blob(name: str) -> str:
     """Return the blob name Lake requests for an artifact file."""
     return f"artifacts/{SCOPE}/{name.split('.')[0]}.art"
+
+
+def test_workers_reuse_their_connections(
+    publisher: ModuleType, served: tuple[FakeContainer, str], tmp_path: Path
+) -> None:
+    """A runner may open only a few thousand connections in four minutes."""
+    state, url = served
+    state.public_reads = True
+    files = [artifact(index) for index in range(200)]
+    publication = write_publication(tmp_path / "publication", *files)
+    map_blob = publisher.map_name(SCOPE, PLATFORM, TOOLCHAIN, REVISION)
+
+    publisher.publish(publisher.Container(url, TOKEN), publication, SCOPE, map_blob)
+    assert publisher.verify_public(url, SCOPE, map_blob) == len(files)
+
+    assert len(state.requests) > 2 * len(files)
+    # The main thread and the workers, once for uploading and once for reading.
+    assert state.connections <= 2 * (publisher.WORKERS + 1)
+
+
+def test_reconnects_when_the_server_drops_an_idle_connection(
+    publisher: ModuleType, served: tuple[FakeContainer, str], tmp_path: Path
+) -> None:
+    """A connection closed between two requests costs a retry, not the upload."""
+    state, url = served
+    state.requests_per_connection = 1
+    files = [artifact(index) for index in range(40)]
+    publication = write_publication(tmp_path / "publication", *files)
+    map_blob = publisher.map_name(SCOPE, PLATFORM, TOOLCHAIN, REVISION)
+
+    publisher.publish(publisher.Container(url, TOKEN), publication, SCOPE, map_blob)
+
+    assert state.blobs.keys() == {map_blob, *map(blob, files)}
 
 
 def test_uploads_new_artifacts_before_the_map(
