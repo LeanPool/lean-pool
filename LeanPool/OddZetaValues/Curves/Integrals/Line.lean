@@ -219,7 +219,7 @@ theorem ordinaryRat_period (hp : ∀ i, p i ∈ qbar)
   induction hv using Submodule.span_induction with
   | mem _ h =>
     obtain ⟨γ, rfl⟩ := h
-    rw [regularHolonomy_apply _ _ w.2]
+    rw [regularHolonomy_apply _ _ w.isLe]
     exact regularWord.mem_periodField curveTopology iteratedComparison γ _
       (fun a => (x a).property) (fun a => (y a).property)
   | zero => simp
