@@ -1,6 +1,6 @@
 slug: cubic-lattice-bessel-profile
 title: Finite-width Bessel profile from a cubic-lattice wave packet
-summary: "A nonzero narrow forward ring prepared for the free transverse C19 centered update has positive axial center travel and an initial transverse J0 profile with explicit finite-width and chart errors. The profile coefficient is positive. Later shape persistence and Maxwell identification remain open."
+summary: "A nonzero narrow forward ring prepared for the free transverse C19 centered update has an initial transverse J0 profile with explicit finite-width and chart errors for every dt and cubic site. Positive axial center travel is proved under StableStep dt at positive tick index. The profile coefficient is positive; later shape persistence and Maxwell identification remain open."
 branch: mathematical physics
 entry_module: LeanPool.C19Bessel
 authors:
